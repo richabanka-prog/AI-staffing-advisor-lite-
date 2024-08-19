@@ -1,14 +1,13 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
+import { MultiLevelDropdownContainer } from "../common/MultiLevelDropdown/styles";
 
 export const NavbarFilterContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
   position: relative;
-  background-color: #202E49;
   height: 100%;
-  padding: ${props => props.isVisible ? "0 1rem" : "0"};
 
   @media screen and ${devices.mobile} {
     .Navbar__dropdown {
@@ -21,13 +20,36 @@ export const NavbarFilterContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
+
+  .AccountsDropdown {
+    z-index: 2;
+    position: absolute;
+    left: 0;
+    top: 3.4rem;
+    min-width: 17.8rem;
+  }
+
+  ${MultiLevelDropdownContainer} {
+    max-height: 40vh;
+    overflow: auto;
+  }
 `;
+export const NavbarFilters = styled.div`
+  display: flex;
+  height: 100%;
+  justify-content: center;
+`
 export const NavbarTextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   height: 100%;
   justify-content: center;
+  padding: 0 1rem;
+  background-color: ${props => props.type === "account" ? "#202E49" : "#313A7C"};
+  min-width: 8rem;
+  box-shadow: 0px 4px 6px 0px #0000000D;
+  box-shadow: 0px 10px 15px 0px #0000001A;
 `
 
 export const SelectionText = styled.p`
@@ -40,7 +62,7 @@ export const SelectionText = styled.p`
   }
 `
 export const LabelContainer = styled.div`
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   font-size: 0.9rem;
   font-weight: 400;
   display: flex;

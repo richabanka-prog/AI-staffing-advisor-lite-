@@ -4,22 +4,17 @@ import { useShallow } from 'zustand/react/shallow';
 
 import {
   JobQualityContainer,
-  HeaderContainer,
   FiltersContainer,
   GroupFilter,
-  ContentContainer,
   ScoreContainer,
   BetaText,
-  TitleContainer,
   InfoContainer,
   Arrow,
   Link,
   InfoTitle,
-  TabContainer,
-  TabTitle,
-  HeaderContainerMobile,
-  HeaderContainerWeb,
-  MainContentContainer,
+  Header,
+  ContentContainer,
+  JobsContainer,
 } from "./styles";
 
 import Icon from "../../components/common/Icon";
@@ -33,7 +28,6 @@ import Dialog from "../../components/common/Dialog";
 import JobOptimisation from "./JobOptimisation";
 import GroupDropdown from "./GroupDropdown";
 import ScoreModal from "./ScoreModal";
-import Tab from "../../components/common/Tab";
 
 import { JOB_QUALITY_CONFIG } from "../../configs/Programmatic/JobQuality";
 import {
@@ -68,6 +62,7 @@ import {
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore } from "../../stores/global";
+import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 
 const ICON_STYLE = { cursor: "pointer" };
 
@@ -81,33 +76,13 @@ const BETA_TEXT = [
   "Click here",
 ];
 
-const TAB_OPTIONS = [
-  {
-    title: "Overall",
-    renderTitleText: () => (
-      <TabTitle>
-        <Icon name="overall" alt="overall" style={ICON_STYLE} />
-        <span> Overall</span>
-      </TabTitle>
-    ),
-  },
-  {
-    title: "Breakdown",
-    renderTitleText: () => (
-      <TabTitle>
-        <Icon name="breakdown" alt="breakdown" style={ICON_STYLE} />
-        <span> Breakdown</span>
-      </TabTitle>
-    ),
-  },
-];
-
 const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const { setEmbedUrl } = useGlobalDataStore(useShallow((state) => ({
+  const { setEmbedUrl, models } = useGlobalDataStore(useShallow((state) => ({
     setEmbedUrl: state.setEmbedUrl,
+    models: state.models,
   })))
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -118,7 +93,6 @@ const JobQuality = () => {
   const [isGetScoreExpanded, toggleGetScore] = useState(false);
   const [scoreJob, setScoreJob] = useState(null);
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
-  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0]?.title);
   const popupRef = useRef(null);
 
   const filters = useMemo(() => {
@@ -132,13 +106,13 @@ const JobQuality = () => {
     data: { data: jobsAggregated = [] } = {},
     isLoading: isJobsAggregationLoading,
   } = useFetchJobsAggregated(
-    buildPayload(filters, JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter]),
+    buildPayload(filters, JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter], models),
     parseFilters(filters, JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter]?.FIELDS)
   );
 
   const { data: { data: jobScore = [] } = {}, isLoading: isJobsScoreLoading } =
     useFetchJobsOverview(
-      buildPayload(filters, JOBS_API_CONFIG[SCORE_TYPE]),
+      buildPayload(filters, JOBS_API_CONFIG[SCORE_TYPE], models),
       parseFilters(filters, JOBS_API_CONFIG.SCORE.FIELDS)
     );
 
@@ -146,7 +120,7 @@ const JobQuality = () => {
     data: { data: jobInsights = [] } = {},
     isLoading: isJobsInsightsLoading,
   } = useFetchJobInsights(
-    buildPayload(filters, JOBS_API_CONFIG[INSIGHTS_TYPE]),
+    buildPayload(filters, JOBS_API_CONFIG[INSIGHTS_TYPE], models),
     parseFilters(filters, JOBS_API_CONFIG.INSIGHTS.FIELDS)
   );
 
@@ -155,7 +129,7 @@ const JobQuality = () => {
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     setEmbedUrl("")
     navigate({
-      pathname: "/",
+      pathname: PROGRAMMATIC_ROUTE,
       search: urlSearchParams,
     });
   };
@@ -184,10 +158,11 @@ const JobQuality = () => {
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
     const {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
       [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
     } = params || {};
-    if (!(agencyId && clientId)) {
+    if (!(accountId && subAccountId && clientId)) {
       handleNavigateToHome();
     }
   }, [searchParams]);
@@ -204,166 +179,101 @@ const JobQuality = () => {
 
   return (
     <JobQualityContainer>
-      <HeaderContainerMobile>
-        <HeaderContainer>
-          <TitleContainer>
-            <Icon
-              name="chevron-left-black"
-              style={ICON_STYLE}
-              onClick={handleNavigateToHome}
-            />
-            <Title
-              text={"Quality of jobs"}
-              styles={{
-                color: "var(--gray-900, #101828)",
-                fontSize: "1.25rem",
-                fontStyle: "normal",
-                fontWeight: 600,
-                lineHeight: "2.25rem",
-              }}
-            />
-            <BetaText onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}>
-              beta
-              <Icon name="info" alt="info" style={ICON_STYLE} />
-              {isBetaPopupExpanded && (
-                <div ref={popupRef}>
-                  <InfoContainer>
-                    <InfoTitle>Beta feature</InfoTitle>
-                    {BETA_TEXT[0]}
-                    <Link href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}>
-                      {BETA_TEXT[1]}
-                    </Link>
-                  </InfoContainer>
-                  <Arrow />
-                </div>
-              )}
-            </BetaText>
-          </TitleContainer>
-        </HeaderContainer>
-        <TabContainer>
-          <Tab
-            options={TAB_OPTIONS}
-            selected={selectedTab}
-            onTabChange={setSelectedTab}
-            link={false}
-          />
-        </TabContainer>
-      </HeaderContainerMobile>
-      <MainContentContainer>
-        {((window.innerWidth <= DEVICE_SIZES_PX.MOBILE &&
-          selectedTab === TAB_OPTIONS[1]?.title) ||
-          window.innerWidth > DEVICE_SIZES_PX.MOBILE) && (
-            <ContentContainer>
-              <HeaderContainerWeb>
-                <HeaderContainer>
-                  <TitleContainer>
-                    <Icon
-                      name="chevron-left-black"
-                      style={{ cursor: "pointer" }}
-                      onClick={handleNavigateToHome}
-                    />
-                    <Title
-                      text={"Quality of jobs"}
-                      styles={{
-                        color: "var(--gray-900, #101828)",
-                        fontSize: "1.25rem",
-                        fontStyle: "normal",
-                        fontWeight: 600,
-                        lineHeight: "2.25rem",
-                      }}
-                    />
-                    <BetaText
-                      onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}
-                    >
-                      beta
-                      <Icon name="info" alt="info" />
-                      {isBetaPopupExpanded && (
-                        <div ref={popupRef}>
-                          <InfoContainer>
-                            <InfoTitle>Beta feature</InfoTitle>
-                            {BETA_TEXT[0]}
-                            <Link
-                              href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}
-                            >
-                              {BETA_TEXT[1]}
-                            </Link>
-                          </InfoContainer>
-                          <Arrow />
-                        </div>
-                      )}
-                    </BetaText>
-                  </TitleContainer>
-                </HeaderContainer>
-                <TabContainer>
-                  <Tab
-                    options={TAB_OPTIONS}
-                    selected={selectedTab}
-                    onTabChange={setSelectedTab}
-                    link={false}
-                  />
-                </TabContainer>
-              </HeaderContainerWeb>
-              <FiltersContainer>
-                <SearchBox
-                  placeholder={`Search ${groupFilter.toLocaleLowerCase()}`}
-                  value={searchQuery}
-                  className="Job-quality__SearchBox"
-                  onChange={setSearchQuery}
-                />
-                <GroupFilter
-                  onClick={() => toggleGroupDropdown(!isGroupDropdownOpen)}
+      <Header>
+        <Icon
+          name="chevron-left-black"
+          style={{ cursor: "pointer" }}
+          onClick={handleNavigateToHome}
+        />
+        <Title
+          text={"Quality of jobs"}
+          styles={{
+            color: "var(--gray-900, #101828)",
+            fontSize: "1.25rem",
+            fontStyle: "normal",
+            fontWeight: 600,
+            lineHeight: "2.25rem",
+          }}
+        />
+        <BetaText
+          onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}
+        >
+          beta
+          <Icon name="info" alt="info" />
+          {isBetaPopupExpanded && (
+            <div ref={popupRef}>
+              <InfoContainer>
+                <InfoTitle>Beta feature</InfoTitle>
+                {BETA_TEXT[0]}
+                <Link
+                  href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}
                 >
-                  <Icon name="group" alt="group by" style={ICON_STYLE} />
-                  {`Group by: ${groupFilter}`}
-                  {isGroupDropdownOpen && (
-                    <GroupDropdown
-                      options={GROUP_OPTIONS}
-                      selected={groupFilter}
-                      className="JobQuality__Group-dropdown"
-                      onSelect={(opt) => setGroupFilter(opt.label)}
-                      onClose={() => {
-                        toggleGroupDropdown(false);
-                        setExpandedJob(null);
-                      }}
-                    />
-                  )}
-                </GroupFilter>
-              </FiltersContainer>
-              <JobDetails
-                jobs={jobsAggregated?.filter((item) =>
-                  item[searchColumn]
-                    .toLocaleLowerCase()
-                    .includes(searchQuery.toLocaleLowerCase())
-                )}
-                filters={filters}
-                type={groupFilter}
-                isLoading={isJobsAggregationLoading}
-                onGetScore={handleGetScore}
-                onJobExpand={handleJobExpand}
-              />
-            </ContentContainer>
+                  {BETA_TEXT[1]}
+                </Link>
+              </InfoContainer>
+              <Arrow />
+            </div>
           )}
-        {((window.innerWidth <= DEVICE_SIZES_PX.MOBILE &&
-          selectedTab === TAB_OPTIONS[0]?.title) ||
-          window.innerWidth > DEVICE_SIZES_PX.MOBILE) && (
-            <ScoreContainer>
-              <JobQualityWidget
-                config={{
-                  ...JOB_QUALITY_CONFIG,
-                  showTitle: false,
-                  viewMore: false,
-                  showSubtitle: true,
-                }}
-                data={parseJobScore(jobScore)}
-                isLoading={isJobsScoreLoading}
-              />
-              <ParameterVsScore
-                scores={parseJobInsights(jobInsights)}
-                isLoading={isJobsInsightsLoading}
-              />
-            </ScoreContainer>
-          )}
-      </MainContentContainer>
+        </BetaText>
+      </Header>
+      <ContentContainer>
+        <JobsContainer>
+          <FiltersContainer>
+            <SearchBox
+              placeholder={`Search ${groupFilter.toLocaleLowerCase()}`}
+              value={searchQuery}
+              className="Job-quality__SearchBox"
+              onChange={setSearchQuery}
+            />
+            <GroupFilter
+              onClick={() => toggleGroupDropdown(!isGroupDropdownOpen)}
+            >
+              <Icon name="group" alt="group by" style={ICON_STYLE} />
+              {`Group by: ${groupFilter}`}
+              {isGroupDropdownOpen && (
+                <GroupDropdown
+                  options={GROUP_OPTIONS}
+                  selected={groupFilter}
+                  className="JobQuality__Group-dropdown"
+                  onSelect={(opt) => setGroupFilter(opt.label)}
+                  onClose={() => {
+                    toggleGroupDropdown(false);
+                    setExpandedJob(null);
+                  }}
+                />
+              )}
+            </GroupFilter>
+          </FiltersContainer>
+          <JobDetails
+            jobs={jobsAggregated?.filter((item) =>
+              item[searchColumn]
+                .toLocaleLowerCase()
+                .includes(searchQuery.toLocaleLowerCase())
+            )}
+            filters={filters}
+            type={groupFilter}
+            isLoading={isJobsAggregationLoading}
+            onGetScore={handleGetScore}
+            onJobExpand={handleJobExpand}
+          />
+        </JobsContainer>
+        <ScoreContainer>
+          <JobQualityWidget
+            config={{
+              ...JOB_QUALITY_CONFIG,
+              showTitle: false,
+              viewMore: false,
+              showSubtitle: true,
+            }}
+            data={parseJobScore(jobScore)}
+            isLoading={isJobsScoreLoading}
+          />
+          <ParameterVsScore
+            scores={parseJobInsights(jobInsights)}
+            isLoading={isJobsInsightsLoading}
+          />
+        </ScoreContainer>
+      </ContentContainer>
       {isJobExpanded && (
         <Modal onClose={() => toggleJobExpansion(false)}>
           <Dialog onClose={() => toggleJobExpansion(false)}>

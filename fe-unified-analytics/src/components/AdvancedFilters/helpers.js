@@ -13,23 +13,27 @@ export const parseSuggestions = (suggestions, field) => {
 export const getSuggestionsFromHierarchy = (hierarchy, filters, search, type = "campaign") => {
   const results = []
   const {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
   } = filters || {};
-  for (const agency of hierarchy) {
-    if (!!agencyId && agency.id !== agencyId) continue
-    for (const client of agency.clients) {
-      if (!!clientId && client.id !== clientId) continue
-      for (const campaign of client.campaigns) {
-        if (type.startsWith("campaign")) {
-          if (campaign.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
-            results.push(campaign)
+  for (const account of hierarchy) {
+    if (!!accountId && account.id !== accountId) continue
+    for (const subAccount of account.subAccounts) {
+      if (!!subAccountId && subAccount.id !== subAccountId) continue
+      for (const client of subAccount.clients) {
+        if (!!clientId && client.id !== clientId) continue
+        for (const campaign of client.campaigns) {
+          if (type.startsWith("campaign")) {
+            if (campaign.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
+              results.push(campaign)
+            }
           }
-        }
-        if (type.startsWith("job")) {
-          for (const jobGroup of campaign.jobGroups) {
-            if (jobGroup.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
-              results.push(jobGroup)
+          if (type.startsWith("job")) {
+            for (const jobGroup of campaign.jobGroups) {
+              if (jobGroup.name.toLocaleLowerCase().includes(search.toLocaleLowerCase())) {
+                results.push(jobGroup)
+              }
             }
           }
         }
@@ -73,8 +77,11 @@ export const buildParams = (searchParams) => {
 
   const exchangeVisibility = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]
   const payload = {
-    ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-      agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
+    ...(params[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
+      accountIds: params[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+    }),
+    ...(params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] && {
+      subAccountIds: params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
     }),
     ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
       clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],

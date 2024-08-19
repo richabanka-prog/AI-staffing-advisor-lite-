@@ -1,16 +1,19 @@
 export const OPEN_JOBS_OVERVIEW_CONFIG = {
   "showTitle": true,
   "title": "Open jobs overview",
-  "dataMap": [
+  "labelTargetKey": "open_jobs_overview.job_type",
+  "labelValueKey": "value",
+  valueType: "sum",
+  breakupDataMap: [
     {
-      "label": "Male Candidates",
-      "dataTargetKey": "talent_neuron_gender_diversity.men",
-      "dataValueKey": "value"
+      label: "On track",
+      dataTargetKey: "open_jobs_overview.on_track",
+      dataValueKey: "value"
     },
     {
-      "label": "Female Candidates",
-      "dataTargetKey": "talent_neuron_gender_diversity.women",
-      "dataValueKey": "value"
+      label: "At risk",
+      dataTargetKey: "open_jobs_overview.at_risk",
+      dataValueKey: "value"
     }
   ],
   "colors": [
@@ -22,18 +25,25 @@ export const OPEN_JOBS_OVERVIEW_CONFIG = {
 
 export const OPEN_JOBS_OVERVIEW_DATA = [
   {
-    "talent_neuron_gender_diversity.date": {
-      "value": "2024-01-01"
+    "open_jobs_overview.job_type": {
+      "value": "Easy to fill Jobs"
     },
-    "talent_neuron_gender_diversity.men": {
-      "value": 75,
-      "rendered": "75.00",
-      "filterable_value": "75.0"
+    "open_jobs_overview.on_track": {
+      "value": 514
     },
-    "talent_neuron_gender_diversity.women": {
-      "value": 25,
-      "rendered": "25.00",
-      "filterable_value": "25.0"
+    "open_jobs_overview.at_risk": {
+      "value": 211
+    }
+  },
+  {
+    "open_jobs_overview.job_type": {
+      "value": "Hard to fill Jobs"
+    },
+    "open_jobs_overview.on_track": {
+      "value": 327
+    },
+    "open_jobs_overview.at_risk": {
+      "value": 728
     }
   }
 ]

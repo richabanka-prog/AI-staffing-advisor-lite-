@@ -2,7 +2,9 @@ import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
 
 export const ReportsContainer = styled.div`
-  height: calc(100vh - 4rem);
+  height: calc(100vh - 3.5rem);
+  /* overflow-y: auto; */
+  padding-bottom: 1rem;
 
   .ColumnSelectionModal {
     display: flex;
@@ -125,11 +127,12 @@ export const SelectColumnButton = styled.button`
   }
 `;
 export const Content = styled.div`
-  padding: 1rem;
+  padding: 2rem 5rem;
+  padding-bottom: 0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  height: calc(100vh - 6rem);
+  /* height: calc(100vh - 9rem); */
   overflow: auto;
 `;
 export const WidgetContainer = styled.div`

@@ -1,8 +1,32 @@
-import React from "react";
+import React, { useState, useEffect, useMemo } from "react";
+import { useShallow } from 'zustand/react/shallow';
+import {
+  parse,
+  startOfWeek,
+  startOfMonth,
+  endOfMonth,
+  endOfWeek,
+} from "date-fns";
+import { useSearchParams } from "react-router-dom";
 
-import { UnifiedViewContainer, ContentContainer } from "./styles";
+import {
+  UnifiedViewContainer,
+  ContentContainer,
+  EmptyContainer,
+  HeaderContainer,
+  FiltersContainer
+} from "./styles";
 
-import Subheader from "../../components/Subheader";
+import Subheader from "../../components/common/Subheader";
+import Loader from "../../components/common/Loader";
+import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import Datepicker from "../../components/common/Datepicker";
+import Upgrade from "../Upgrade";
+
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
+import { formatDate } from "../../utils/dateHelpers";
+import Mixpanel from "../../services/MixPanel";
 
 import DonutChartWidget from "../../widgets/common/DonutChartWidget";
 import StatWithProgressBarsWidget from "../../widgets/common/StatWithProgressBarsWidget"
@@ -25,35 +49,129 @@ import VisitorsEngagementWidget from "../../widgets/UnifiedView/VisitorsEngageme
 import { VISITORS_ENGAGEMENT_CONFIG, VISITORS_ENGAGEMENT_DATA } from "../../configs/UnifiedView/VisitorsEngagement";
 import ClickApplyHireWidget from "../../widgets/UnifiedView/ClickApplyHireWidget";
 import { CLICK_APPLY_HIRE_CONFIG, CLICK_APPLY_HIRE_DATA } from "../../configs/UnifiedView/ClickApplyHire";
-import SourcingEfficiencyWidget from "../../widgets/UnifiedView/SourcingEfficiency";
-import { SOURCING_EFFICIENCY_CONFIG } from "../../configs/UnifiedView/SourcingEfficiency";
+import SourcingEfficiencyWidget from "../../widgets/UnifiedView/SourcingEfficiencyWidget";
+import { SOURCING_EFFICIENCY_CONFIG, SOURCING_EFFICIENCY_DATA } from "../../configs/UnifiedView/SourcingEfficiency";
 import SourcingOverviewWidget from "../../widgets/UnifiedView/SourcingOverviewWidget";
-import { SOURCING_OVERVIEW_CONFIG, SOURCING_OVERVIEW_DATA } from "../../configs/UnifiedView/SourcingOverview";
+import { SOURCE_BREAKDOWN_CONFIG, SOURCE_BREAKDOWN_DATA, SOURCING_OVERVIEW_CONFIG, SOURCING_OVERVIEW_DATA } from "../../configs/UnifiedView/SourceBreakdown";
 import PieChartWithLegendsWidget from "../../widgets/common/PiechartWithLegendsWidget";
 import { VISITORS_BY_CONFIG, VISITORS_BY_DATA } from "../../configs/CareerSite/VisitorsBy";
+import { DIVERSITY_CONFIG, DIVERSITY_DATA } from "../../configs/UnifiedView/Diverity";
+import { LineChartWithBreakupWidgetContainer } from "../../widgets/common/LineChartWithBreakupWidget/styles";
+import LineChartWithBreakupWidget from "../../widgets/common/LineChartWithBreakupWidget";
+import { getFiltersForDashboard } from "./helpers";
+import { searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 
 const UnifiedView = ({
-  username,
-  hierarchyData,
+  localWidgetFilters,
   viewMode,
-  views,
-  dashboards,
-  isDbLoading = false,
 }) => {
+  let [searchParams, setSearchParams] = useSearchParams();
+
+  const {
+    embedUrl,
+    views,
+    products,
+    hierarchy
+  } = useGlobalDataStore(useShallow((state) => ({
+    embedUrl: state.embedUrl,
+    views: state.views,
+    products: state.products,
+    hierarchy: state.hierarchy
+  })))
+
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
+
+  const [selectedDate, setSelectedDate] = useState(null);
+
+  const combinedFilters = useMemo(() => {
+    const combined = {
+      ...getFiltersForDashboard(localWidgetFilters),
+    }
+    return combined
+  }, [localWidgetFilters])
+
+  const onDateChange = (date, option) => {
+    console.log("in date change", date);
+    let toEndDate = date;
+    if (option.key === "this week" || option.key === "this month") {
+      const start =
+        option.key === "this week"
+          ? startOfWeek(new Date(), { weekStartsOn: 1 })
+          : startOfMonth(new Date());
+      const end =
+        option.key === "this week"
+          ? endOfWeek(new Date(), { weekStartsOn: 1 })
+          : endOfMonth(new Date());
+      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+    }
+    if (option.key === "custom") {
+      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
+      if (date === dateOption.getDateFilterString()) {
+        toEndDate = dateOption.getDateFilterStringTillEnd();
+      }
+    }
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      Date: date,
+      dateProjectedSpend: toEndDate,
+    });
+  };
+
+  useEffect(() => {
+    if (!!globalFilters) {
+      const {
+        [LOOKER_FILTER_KEYS.DATE]: date,
+      } = globalFilters;
+      if (date) {
+        const [d1, d2] = date.split(" to ");
+        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+        setSelectedDate([start, end]);
+      } else {
+        setSelectedDate(null);
+      }
+    }
+  }, [globalFilters]);
+
+  useEffect(() => {
+    Mixpanel.trackEvent("Career Site Analytics Opened", {});
+  }, []);
+
+  const isUnlocked = !!products?.find(item => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey) &&
+    hierarchy?.[UNIFIED_VIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (!isUnlocked) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...UNIFIED_VIEW_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
+
   return (
     <UnifiedViewContainer>
-      <Subheader
-        name={username}
-        selectedDate={null}
-        hierarchyData={hierarchyData}
-        dashboards={dashboards}
-        viewMode={viewMode}
-        views={views}
-        onDateChange={() => { }}
-        datePickerDisabled={isDbLoading}
-      />
+      <HeaderContainer>
+        <Subheader
+          viewMode={viewMode}
+          views={views}
+          showWelcomeText
+        // datePickerDisabled={isDbLoading}
+        />
+        <FiltersContainer>
+          <Datepicker
+            selected={selectedDate}
+            // disabled={isDbLoading}
+            onChange={onDateChange}
+          />
+        </FiltersContainer>
+      </HeaderContainer>
       <ContentContainer>
-        <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
+        {/* <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
           <div style={{ flex: 1 }}>
             <OverviewWidget
               data={OVERVIEW_DATA}
@@ -79,17 +197,23 @@ const UnifiedView = ({
             />
           </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
-          <div style={{ flex: 3 }}>
+        <div style={{ display: "flex", gap: "1rem", height: "60vh" }}>
+          <div style={{ flex: 1 }}>
             <VisitorsEngagementWidget
               data={VISITORS_ENGAGEMENT_DATA}
               config={VISITORS_ENGAGEMENT_CONFIG}
             />
           </div>
-          <div style={{ flex: 4 }}>
-            <SourcingOverviewWidget
-              data={SOURCING_OVERVIEW_DATA}
-              config={SOURCING_OVERVIEW_CONFIG}
+          <div style={{ flex: 1 }}>
+            <PieChartWithLegendsWidget
+              data={SOURCE_BREAKDOWN_DATA}
+              config={SOURCE_BREAKDOWN_CONFIG}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <SourcingEfficiencyWidget
+              data={SOURCING_EFFICIENCY_DATA}
+              config={SOURCING_EFFICIENCY_CONFIG}
             />
           </div>
         </div>
@@ -102,19 +226,41 @@ const UnifiedView = ({
           </div>
           <div style={{ flex: 2 }}>
             <PieChartWithLegendsWidget
-              data={VISITORS_BY_DATA}
-              config={VISITORS_BY_CONFIG}
+              data={DIVERSITY_DATA}
+              config={DIVERSITY_CONFIG}
+              filters={{
+                diversity: "Ethnicity"
+              }}
+              onTriggerLocalFilter={(opt) => {
+                console.log({ opt })
+              }}
             />
           </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
+        <div style={{ height: "40vh", display: "flex" }}>
           <div style={{ flex: 1 }}>
             <CurrentHiringPipelineWidget
               data={CURRENT_HIRING_PIPELINE_DATA}
               config={CURRENT_HIRING_PIPELINE_CONFIG}
             />
           </div>
-        </div>
+        </div> */}
+        {
+          !!embedUrl && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={combinedFilters}
+            />
+          )
+        }
+        {
+          !embedUrl && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
       </ContentContainer>
     </UnifiedViewContainer>
   );

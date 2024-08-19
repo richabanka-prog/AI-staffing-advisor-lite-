@@ -8,7 +8,7 @@ export const NavBarContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0px 20px 0px 20px;
+  padding: 0 1.2rem 0 0;
 
   svg {
     color: #ffffff;
