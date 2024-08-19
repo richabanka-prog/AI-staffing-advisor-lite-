@@ -53,6 +53,18 @@ export const EmptyContainer = styled.div`
   height: 100%;
   flex: 1;
   display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   align-items: center;
   justify-content: center;
+
+  div {
+    text-align: center;
+  }
+
+  div:first-child {
+    color: #718096;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
 `;

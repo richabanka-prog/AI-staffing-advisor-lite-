@@ -23,6 +23,7 @@ export const LogoContainer = styled.div`
 
   @media screen and ${devices.mobile} {
     gap: 1rem;
+    padding: 0 1rem;
   }
 `;
 

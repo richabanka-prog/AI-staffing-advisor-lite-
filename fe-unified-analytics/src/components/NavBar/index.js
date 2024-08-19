@@ -86,8 +86,6 @@ const NavBar = ({
             />
           )}
         </HamburgerMenuContainer>
-        {/* <Logo name="ua" />
-        <Title>Analytics</Title> */}
         <NavBarFilter
           loadingStates={{
             edit: isEditLoading,

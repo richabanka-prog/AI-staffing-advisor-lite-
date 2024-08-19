@@ -311,8 +311,9 @@ export const Programmatic = ({
             />
             <Datepicker
               selected={selectedDate}
-              className="MainPage__Datepicker"
+              className="Datepicker__mobile"
               onChange={onDateChange}
+              disabled={isDbLoading}
             />
           </FiltersContainer>
         )}

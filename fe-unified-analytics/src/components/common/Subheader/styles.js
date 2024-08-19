@@ -5,6 +5,13 @@ export const SubheaderContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  @media screen and ${devices.mobile} {
+    padding: 0 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
 `
 export const TitleContainer = styled.div`
   display: flex;
@@ -43,6 +50,7 @@ export const SaveScheduleContainer = styled.div`
 
   @media screen and ${devices.mobile} {
     justify-content: center;
+    width: 100%;
 
     .Subheader__button {
       width: 100%;

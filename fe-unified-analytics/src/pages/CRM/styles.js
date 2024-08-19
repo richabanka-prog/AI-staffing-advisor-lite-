@@ -20,7 +20,20 @@ export const CRMContainer = styled.div`
     margin: 0 1.5rem 0 -3.5rem;
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
+    padding: 2rem 1rem;
+
+    .embeddedDashboard {
+      width: 100%;
+      height: ${(props) =>
+    props.isCurrentDashboardUADashboard
+      ? "calc(100vh - 19rem)"
+      : "calc(100vh - 3.5rem)"};
+      margin: 0 0 0 0;
+    }
+  }
+
+  @media screen and (min-width: ${SIZES.MOBILE}) and (max-width: ${SIZES.TABLET}) {
     .embeddedDashboard {
       height: calc(-11.5rem + 100vh);
       width: calc(100% + 4rem);
@@ -61,6 +74,20 @@ export const FiltersContainer = styled.div`
   align-items: center;
   justify-content: flex-end;
   padding-top: 1rem;
+
+  @media screen and ${devices.mobile} {
+    flex: 1;
+    width: 100%;
+    padding: 0 1rem 1rem 1rem;
+    flex-direction: column-reverse;
+    gap: 1rem;
+    align-items: flex-start;
+    border-bottom: 1px solid rgb(203, 213, 224);
+
+    .Datepicker__mobile {
+      width: 100%;
+    }
+  }
 `
 export const EmptyContainer = styled.div`min-height: 70vh;
   min-height: 70vh;

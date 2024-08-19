@@ -119,10 +119,14 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
     }
   }, [globalFilters]);
 
-  const isUnlocked = !!products?.find(item => item?.productKey === CRM_IDENTIFIERS.productKey) &&
-    hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+  const isLoading = !products?.length || !hierarchy;
 
-  if (!isUnlocked) {
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey) ||
+    !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
     const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
     return (
@@ -146,6 +150,7 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
             selected={selectedDate}
             disabled={isDbLoading}
             onChange={onDateChange}
+            className="Datepicker__mobile"
           />
         </FiltersContainer>
       </HeaderContainer>
@@ -158,7 +163,7 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
             onDbLoad={toggleDbLoad}
           />
         )}
-        {(!embedUrl || isCampaignsLoading || isLocationsLoading) && (
+        {(isLoading || isCampaignsLoading || isLocationsLoading) && (
           <EmptyContainer>
             <Loader size="medium" />
           </EmptyContainer>

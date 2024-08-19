@@ -28,8 +28,18 @@ export const ProgrammaticContainer = styled.div`
     margin: 0 1.5rem 0 -3.5rem;
   }
 
+  @media screen and ${devices.mobile} {
+    .embeddedDashboard {
+      width: 100%;
+      height: ${(props) =>
+    props.isCurrentDashboardUADashboard
+      ? "calc(100vh - 19rem)"
+      : "calc(100vh - 3.5rem)"};
+      margin: 0 0 0 0;
+    }
+  }
 
-  @media screen and ${devices.tablet} {
+  @media screen and (min-width: ${SIZES.MOBILE}) and (max-width: ${SIZES.TABLET}) {
     .embeddedDashboard {
       width: 100%;
       height: ${(props) =>
@@ -62,6 +72,10 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
 
+  @media screen and ${devices.mobile} {
+    padding: 2rem 1rem;
+  }
+
   @media only screen and (min-width: 1215px) and (max-width: 1536px) {
     padding: 2rem 3rem;
   }
@@ -74,6 +88,20 @@ export const FiltersContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   padding-top: 1rem;
+
+  @media screen and ${devices.mobile} {
+    flex: 1;
+    width: 100%;
+    padding: 0 1rem 0.5rem 1rem;
+    flex-direction: column-reverse;
+    gap: 1rem;
+    align-items: flex-start;
+    border-bottom: 1px solid rgb(203, 213, 224);
+
+    .Datepicker__mobile {
+      width: 100%;
+    }
+  }
 `
 export const EmptyContainer = styled.div`
   height: 90vh;

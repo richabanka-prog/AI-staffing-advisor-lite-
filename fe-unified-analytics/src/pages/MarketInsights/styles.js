@@ -23,7 +23,20 @@ export const MarketInsightsContainer = styled.div`
     margin: 0 1.5rem 0 -3.5rem;
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
+    padding: 2rem;
+
+    .embeddedDashboard {
+      width: calc(100% + 2rem);
+      height: ${(props) =>
+    props.isCurrentDashboardUADashboard
+      ? "calc(100vh - 19rem)"
+      : "calc(100vh - 3.5rem)"};
+      margin: 0 0 0 -1rem;
+    }
+  }
+
+  @media screen and (min-width: ${SIZES.MOBILE}) and (max-width: ${SIZES.TABLET}) {
     .embeddedDashboard {
       height: calc(-11.5rem + 100vh);
       width: calc(100% + 4rem);

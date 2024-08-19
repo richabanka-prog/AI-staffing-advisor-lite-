@@ -134,6 +134,10 @@ export const Content = styled.div`
   gap: 1rem;
   /* height: calc(100vh - 9rem); */
   overflow: auto;
+
+  @media screen and ${devices.mobile} {
+    padding: 2rem;
+  }
 `;
 export const WidgetContainer = styled.div`
   overflow-y: scroll;
@@ -255,6 +259,10 @@ export const MobileFiltersContainer = styled.div`
     justify-content: ${props => !!props.viewMode ? "space-between" : "flex-end"};
     margin-top: 0.75rem;
     margin-bottom: 0.75rem;
+
+    button {
+      font-size: 0.7rem;
+    }
   }
 `;
 

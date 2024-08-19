@@ -84,6 +84,7 @@ const UnifiedView = ({
   })))
 
   const [selectedDate, setSelectedDate] = useState(null);
+  const [isDbLoading, toggleDbLoading] = useState(false)
 
   const combinedFilters = useMemo(() => {
     const combined = {
@@ -139,10 +140,14 @@ const UnifiedView = ({
     Mixpanel.trackEvent("Career Site Analytics Opened", {});
   }, []);
 
-  const isUnlocked = !!products?.find(item => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey) &&
-    hierarchy?.[UNIFIED_VIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+  const isLoading = !products?.length || !hierarchy;
 
-  if (!isUnlocked) {
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !products.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey) ||
+    !hierarchy?.[UNIFIED_VIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
     const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
     return (
@@ -160,13 +165,13 @@ const UnifiedView = ({
           viewMode={viewMode}
           views={views}
           showWelcomeText
-        // datePickerDisabled={isDbLoading}
         />
         <FiltersContainer>
           <Datepicker
             selected={selectedDate}
-            // disabled={isDbLoading}
+            disabled={isDbLoading}
             onChange={onDateChange}
+            className="Datepicker__mobile"
           />
         </FiltersContainer>
       </HeaderContainer>
@@ -251,11 +256,12 @@ const UnifiedView = ({
               embedURL={embedUrl}
               lookerFilter={globalFilters}
               localWidgetFilters={combinedFilters}
+              onDbLoad={toggleDbLoading}
             />
           )
         }
         {
-          !embedUrl && (
+          isLoading && (
             <EmptyContainer>
               <Loader size="medium" />
             </EmptyContainer>
