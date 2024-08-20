@@ -5,7 +5,6 @@ import HighchartsReact from "highcharts-react-official";
 import {
   SourceWiseContainer,
   HeaderContainer,
-  EmptyContainer,
   LegendsContainer,
   LegendContainer,
   Legend,
@@ -17,7 +16,6 @@ import {
 
 import Title from "../../../components/common/Title";
 import Tooltip from "../../../components/common/Tooltip";
-import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 
@@ -34,6 +32,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -225,9 +224,7 @@ const SourceWiseWidget = ({
         </LegendsContainer>
       </HeaderContainer>
       {!chartData && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState/>
       )}
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />

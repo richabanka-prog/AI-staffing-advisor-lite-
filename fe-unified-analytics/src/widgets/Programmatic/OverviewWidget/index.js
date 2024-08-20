@@ -15,10 +15,9 @@ import {
   DescriptionIcon,
   Description,
   OverwidgetDataContainer,
-  EmptyContainer,
 } from "./styles";
 import Icon from "../../../components/common/Icon";
-import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseOverviewData, getStats } from "./helpers";
 
@@ -39,9 +38,7 @@ const OverviewWidget = ({ data, config, uiConfig }) => {
       </SummaryWidgetHeader>
       {
         !overviewData?.length && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
       {

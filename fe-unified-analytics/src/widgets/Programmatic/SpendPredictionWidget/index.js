@@ -7,13 +7,11 @@ import {
   SpendTrendsHeaderTitle,
   SpendTrendsHeaderContainer,
   SpendTrendsHeaderLegend,
-  EmptyContainer,
   LegendsContainer,
   Header
 } from "./styles";
-
-import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getMaxValue, getBudgetCap, getLegends } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
@@ -149,9 +147,7 @@ const SpendPredictionWidget = ({ data, config, uiConfig }) => {
       }
       {
         !chartOptions && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </SpendTrendsWidgetContainer >

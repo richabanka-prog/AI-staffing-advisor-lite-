@@ -7,13 +7,6 @@ export const HiringFunnelContainer = styled.div`
   padding: 0rem;
   position: relative;
 `;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 50vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;

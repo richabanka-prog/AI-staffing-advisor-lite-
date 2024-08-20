@@ -8,18 +8,6 @@ export const CompareContainer = styled.div`
   padding-left: 1rem;
   padding-right: 1rem;
 `;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 40vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
-`;
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;

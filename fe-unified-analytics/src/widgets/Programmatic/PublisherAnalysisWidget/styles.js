@@ -8,18 +8,6 @@ export const PublisherAnalysisContainer = styled.div`
   grid-area: six;
   position: relative;
 `;
-export const EmptyContainer = styled.div`
-  flex: 0.2;
-  min-height: 40vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
-`;
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;

@@ -7,13 +7,6 @@ export const JobCompensationCompareContainer = styled.div`
   padding: 0rem;
   position: relative;
 `;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
 export const HeaderContainer = styled.div`
   width: 100%;
   padding: 0rem 1rem 0.8rem 1rem;

@@ -4,8 +4,8 @@ import HighchartsReact from "highcharts-react-official";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import EmptyText from "../../../components/common/EmptyText";
 import { Text } from "../../../components/common/Title/styles";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import {
   constructChart,
@@ -15,7 +15,6 @@ import {
 } from "./helpers";
 import {
   TrendsAnalysisContainer,
-  EmptyContainer,
   HeaderLeft,
   HeaderRight,
   HeaderContainer,
@@ -168,9 +167,7 @@ const TrendAnalysis = ({
           </HeaderRight>
         </HeaderContainer>
         {!chartOptions && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )}
       </TextContainer>
       {!!chartOptions && (

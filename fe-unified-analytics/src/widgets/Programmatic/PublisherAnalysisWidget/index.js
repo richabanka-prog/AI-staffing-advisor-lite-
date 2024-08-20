@@ -7,7 +7,6 @@ import {
   PublisherAnalysisContainer,
   TextContainer,
   HeaderContainer,
-  EmptyContainer,
   Text,
   ChartContainer,
   Filters,
@@ -26,8 +25,8 @@ import {
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Tooltip from "../../../components/common/Tooltip";
-import EmptyText from "../../../components/common/EmptyText";
 import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import DetailedInsights from "../../../components/common/DetailedInsights";
@@ -338,9 +337,7 @@ const PublisherAnalysisWidget = ({
           )}
         </HeaderContainer>
         {!chartOptions?.options && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )}
       </TextContainer>
       <ChartContainer

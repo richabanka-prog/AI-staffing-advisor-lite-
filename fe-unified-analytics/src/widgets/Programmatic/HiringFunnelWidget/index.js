@@ -7,7 +7,6 @@ import {
   TextContainer,
   HeaderContainer,
   Link,
-  EmptyContainer,
   Stat,
   Stats,
   StatsContainer,
@@ -26,6 +25,7 @@ import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../../constants/AppConstants";
 import DetailedInsights from "../../../components/common/DetailedInsights";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
@@ -74,9 +74,7 @@ const HiringFunnelWidget = ({
           {!!config?.showTitle && <Title text={config.title} />}
         </HeaderContainer>
         {!chartData ? (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         ) : null}
         <StatsContainer
           screenWidth={uiConfig?.width}
