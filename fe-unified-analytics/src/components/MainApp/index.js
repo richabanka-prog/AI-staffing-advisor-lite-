@@ -20,6 +20,7 @@ import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
 import Schedules from "../../pages/Schedules";
+import JobSite from "../../pages/JobSite";
 
 import {
   getItemFromLocalStorage,
@@ -56,7 +57,7 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
-import { UPGRADE_ROUTE, CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
+import { UPGRADE_ROUTE, CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE , JOB_SITE_ROUTE} from "../../constants/AppRoutes";
 import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchLookerAccessToken, useFetchProducts, useFetchUserMetadata } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Mixpanel from "../../services/MixPanel";

@@ -253,9 +253,9 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
           </div>
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
-          <div style={{ flex: 1 }}>
+          {/* <div style={{ flex: 1 }}>
             <CTRWidget data={CTR_DATA} config={CTR_CONFIG} />
-          </div>
+          </div> */}
           <div style={{ flex: 1 }}>
             <StatWithLineChartWidget data={CTR_DATA} config={CTR_CONFIG} />
           </div>
