@@ -1,5 +1,5 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
-import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey, formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const getDesciptionFields = (item) => {
   if (item.diffValue === 0) {
@@ -8,26 +8,74 @@ const getDesciptionFields = (item) => {
     }
   } else if (!!item.diffValue) {
     const isSpend = item.title.toLocaleLowerCase().includes("spend")
-    const img = item.value >= 0 ? getIconUrl(isSpend ? "greenUp" : "redUp") : getIconUrl(isSpend ? "redDown" : "greenDown")
+    const img = item.diffValue >= 0 ? getIconUrl(isSpend ? "redUp" : "greenUp") : getIconUrl(isSpend ? "redDown" : "greenDown")
     return {
       descriptionImgSrc: img,
       description: `${convertNegativePercentageToPositive(
-        item.diff
+        item.diffPercentage
       )} from previous period`
     }
   }
 }
 
+const getDiffValue = (data, config, metric) => {
+  const prev = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  if (!prev) return 0
+  const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const diff = parseInt(current[metric?.metricTargetKey]?.[metric?.metricValueKey]) - parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
+  return diff
+}
+
+const getDiffPercentage = (data, config, metric) => {
+  const prev = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  if (!prev) return "N/A"
+  const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const diff = parseInt(current[metric?.metricTargetKey]?.[metric?.metricValueKey]) - parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
+  const prevValue = parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
+  const diffPercentage = (diff / prevValue) * 100
+  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
+}
+
+const getCurrentMetricValue = (data, config, metric) => {
+  const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  return current[metric?.metricTargetKey]?.[metric?.metricValueKey] || 0
+}
+
 export const parseOverviewData = (data, config) => {
-  const currencyKey = getCurrencyKey([data]);
+  if (!data || !config) return []
+  if (!config?.parseDiffFromPrevious) {
+    const currencyKey = getCurrencyKey([data]);
+    return config?.metrics?.map(item => {
+      const fields = {
+        title: item?.title || "",
+        diffValue: data[item?.diffTargetKey]?.[item?.diffValueKey],
+        diffPercentage: data[item?.diffTargetKey]?.[item?.diffValueKey],
+        diff: data[item?.diffTargetKey]?.[item?.diffValueKey] || "No change from previous period",
+        icon: item?.icon || item.title.toLowerCase(),
+        value: formatUAData({
+          column: item.title,
+          value: data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
+          currency: currencyKey,
+          minDecimalNo: 2,
+        })
+      }
+      return {
+        ...fields,
+        ...getDesciptionFields(fields)
+      }
+    }) || []
+  }
+  const currencyKey = getCurrencyKey(data);
   return config?.metrics?.map(item => {
     const fields = {
       title: item?.title || "",
-      diffValue: data[item?.diffTargetKey]?.value,
-      diff: data[item?.diffTargetKey]?.[item?.diffValueKey] || "No change from previous period",
+      diffValue: getDiffValue(data, config, item),
+      diffPercentage: getDiffPercentage(data, config, item),
+      diff: getDiffValue(data, config, item) || "No change from previous period",
+      icon: item?.icon || item.title.toLowerCase(),
       value: formatUAData({
         column: item.title,
-        value: data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
+        value: getCurrentMetricValue(data, config, item),
         currency: currencyKey,
         minDecimalNo: 2,
       })
@@ -39,9 +87,13 @@ export const parseOverviewData = (data, config) => {
   }) || []
 };
 
-export const getStats = (data) => {
-  if (data.length === 1) {
-    return data[0];
+export const getStats = (data, config) => {
+  if (!data?.length || !config) return null
+  if (!config?.parseDiffFromPrevious) {
+    if (data.length === 1) {
+      return data[0];
+    }
+    return data[1];
   }
-  return data[1];
+  return data
 };

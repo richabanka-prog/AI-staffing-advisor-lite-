@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo } from "react";
 
 import {
   CurrentHiringPipelineWidgetContainer,
@@ -7,55 +7,70 @@ import {
   StatsContainer,
   Stat,
   StatsTitle,
-  StatsValue
+  StatsValue,
+  EmptyContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
+import EmptyText from "../../../components/common/EmptyText";
 
-import { getColumns } from "./helpers";
-import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import { getColumns, getStats, parseTableData } from "./helpers";
 
 const CurrentHiringPipelineWidget = ({
   config,
   data,
-  filters,
   uiConfig,
-  onTriggerLocalFilter,
 }) => {
+  const tableData = parseTableData(data, config)
+
   const columns = useMemo(() => {
-    return getColumns(config);
-  }, [config]);
+    return getColumns(tableData, config);
+  }, [tableData, config]);
+
+  const stats = getStats(data, config)
 
   return (
     <CurrentHiringPipelineWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      <StatsContainer>
-        <Stat>
-          <StatsTitle>Current Open req</StatsTitle>
-          <StatsValue>924</StatsValue>
-        </Stat>
-        <Stat>
-          <StatsTitle>Active candidates</StatsTitle>
-          <StatsValue>26332</StatsValue>
-        </Stat>
-        <Stat>
-          <StatsTitle>Estimated hire in the next 30 days</StatsTitle>
-          <StatsValue>60</StatsValue>
-        </Stat>
-      </StatsContainer>
       {
-        !!columns?.length && (
-          <TableContainer>
-            <DataTable
-              data={data}
-              columns={columns}
-              headerOptionsEnabled={false}
-            />
-          </TableContainer>
+        !!data?.length && (
+          <>
+            <StatsContainer>
+              <Stat>
+                <StatsTitle>Current Open req</StatsTitle>
+                <StatsValue>{stats?.openReq}</StatsValue>
+              </Stat>
+              <Stat>
+                <StatsTitle>Active candidates</StatsTitle>
+                <StatsValue>{stats?.activeCandidates}</StatsValue>
+              </Stat>
+              <Stat>
+                <StatsTitle>Estimated hire in the next 30 days</StatsTitle>
+                <StatsValue>{stats?.estimatedHire}</StatsValue>
+              </Stat>
+            </StatsContainer>
+            {
+              !!columns?.length && (
+                <TableContainer>
+                  <DataTable
+                    data={tableData.slice(1)}
+                    columns={columns}
+                    headerOptionsEnabled={false}
+                  />
+                </TableContainer>
+              )
+            }
+          </>
+        )
+      }
+      {
+        !data?.length && (
+          <EmptyContainer>
+            <EmptyText text="No data available" />
+          </EmptyContainer>
         )
       }
     </CurrentHiringPipelineWidgetContainer>

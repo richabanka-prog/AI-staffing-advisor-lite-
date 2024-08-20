@@ -1,25 +1,67 @@
 import React from "react";
+
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { RightAlign } from "./styles";
 
 const NUMBER_TYPES = ["number", "percentage"];
 
-const parseSeconds = (secondsValue, config) => {
+const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
   return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
 }
 
-export const getColumns = (config) => {
-  if (!config || !config?.columns) return [];
+export const getStats = (data, config) => {
+  if (!data?.length || !config) return null;
+  const stats = data.reduce((acc, item) => {
+    const openReq = parseInt(acc.openReq + item[config.openReqTargetKey][config.openReqValueKey])
+    const activeCandidates = acc.activeCandidates + item[config.activeCandidatesTargetKey][config.activeCandidatesValueKey]
+    const estimatedHire = acc.estimatedHire + (item?.[config.estimatedHireTargetKey]?.[config.estimatedHireValueKey] || 0)
+    return {
+      openReq,
+      activeCandidates,
+      estimatedHire
+    }
+  }, {
+    openReq: 0,
+    activeCandidates: 0,
+    estimatedHire: 0
+  })
+  return {
+    openReq: formatNumberThousandSeparatedWithoutCurrency(stats.openReq),
+    activeCandidates: formatNumberThousandSeparatedWithoutCurrency(stats.activeCandidates),
+    estimatedHire: formatNumberThousandSeparatedWithoutCurrency(stats.estimatedHire)
+  }
+}
 
-  return config.columns.map((col) => ({
+export const parseTableData = (data, config) => {
+  const rows = config.columns.map(column => {
+    return [
+      column.title,
+      ...data.map(row => {
+        const value = row[column.dataTargetKey][column.dataValueKey]
+        if (column.type === "time") {
+          return parseSeconds(value);
+        }
+        return value
+      })
+    ]
+  })
+  return rows
+}
+
+export const getColumns = (data, config) => {
+  if (!config || !config?.columns || !data?.length) return [];
+
+  const columns = data[0]
+
+  return columns.map((col, index) => ({
     header: NUMBER_TYPES.includes(col.type) ? (
-      <RightAlign>{col.title}</RightAlign>
+      <RightAlign>{col}</RightAlign>
     ) : (
-      col.title
+      col
     ),
-    accessorFn: (row) => row[col.dataTargetKey][col.dataValueKey],
+    accessorFn: (row) => row[index],
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {

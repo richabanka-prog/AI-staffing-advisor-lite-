@@ -126,13 +126,7 @@ const ScheduleReportForm = ({
 
   const defaultSelectionText = (() => {
     if (!currentProduct) return "N/A"
-    switch (currentProduct.productKey) {
-      case PROGRAMMATIC_IDENTIFIERS.productKey: return "All instances"
-      case CAREER_SITE_IDENTIFIERS.productKey: return "All accounts"
-      case CRM_IDENTIFIERS.productKey: return "All accounts"
-      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "All accounts"
-      default: return "All instances"
-    }
+    return "All accounts"
   })()
 
   useEffect(() => {

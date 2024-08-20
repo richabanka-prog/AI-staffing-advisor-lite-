@@ -49,18 +49,22 @@ export const parseData = (data, config, filter) => {
       !!config?.isTriggerLocalFilterRequired) ||
     !filter
   ) {
-    return data.map((item, index) => ({
-      name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-      value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
-      color: config?.colors?.[index],
-    }));
+    return data
+      .filter(item => !!item?.[config?.labelTargetKey]?.[config?.labelValueKey])
+      .map((item, index) => ({
+        name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
+        value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
+        color: config?.colors?.[index],
+      }));
   }
 
-  return data.map((item, index) => ({
-    name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-    value: item?.[filter?.targetKey]?.[filter?.valueKey],
-    color: config?.colors?.[index],
-  }));
+  return data
+    .filter(item => !!item?.[config?.labelTargetKey]?.[config?.labelValueKey])
+    .map((item, index) => ({
+      name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
+      value: item?.[filter?.targetKey]?.[filter?.valueKey],
+      color: config?.colors?.[index],
+    }));
 };
 
 export const constructChartDataAndLegends = (data, uiConfig) => {

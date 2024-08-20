@@ -2,11 +2,13 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import {
+  EmptyContainer,
   ViewSelectionContainer,
   ViewsContainer,
 } from "./styles"
 
 import View from './View';
+import EmptyText from '../../common/EmptyText';
 
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
@@ -38,6 +40,13 @@ const ViewSelection = ({
           )
         }
       </ViewsContainer>
+      {
+        (!views?.length && !loadingStates?.get) && (
+          <EmptyContainer>
+            <EmptyText text="No results found" />
+          </EmptyContainer>
+        )
+      }
     </ViewSelectionContainer>
   );
 }
