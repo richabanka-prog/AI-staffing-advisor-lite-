@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import NewVisitorsByKeywordsWidget from ".";
+import MultipleColumnChartWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
