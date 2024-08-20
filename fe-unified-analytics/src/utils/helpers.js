@@ -12,7 +12,7 @@ import {
   DEVICE_SIZES_PX,
   PROGRAMMATIC_IDENTIFIERS,
 } from "../constants/AppConstants";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 
@@ -505,6 +505,9 @@ export const getScreenName = () => {
   }
   if (window.location.pathname === CAREER_SITE_ROUTE) {
     return "Career Analytics";
+  }
+  if (window.location.pathname === JOB_SITE_ROUTE) {
+    return "Job Site Analytics";
   }
   return "Programmatic Analytics";
 };

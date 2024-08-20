@@ -33,6 +33,7 @@ const Subheader = ({
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
     currentProduct: state.currentProduct,
   })))
+
   return (
     <SubheaderContainer>
       <TitleContainer>

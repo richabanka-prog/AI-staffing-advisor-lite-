@@ -56,6 +56,7 @@ var webpackConfig = {
     click_apply_hire_widget: './src/widgets/UnifiedView/ClickApplyHireWidget/looker.js',
     current_hiring_pipeline_widget: './src/widgets/UnifiedView/CurrentHiringPipelineWidget/looker.js',
     stat_list_with_breakup_chart_widget: './src/widgets/common/StatListWithBreakupChartWidget/looker.js',
+    multiple_column_chart_widget: './src/widgets/common/MultipleColumnChartWidget/looker.js',
   },
   output: {
     filename: "[name].js",

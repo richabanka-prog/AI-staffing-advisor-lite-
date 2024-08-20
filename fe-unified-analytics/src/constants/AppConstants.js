@@ -19,7 +19,7 @@ import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic
 import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
 import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
 import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
@@ -208,6 +208,19 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
   subtitle: "Track, manage and forecast your campaign performance",
 }
 
+export const JOB_SITE_IDENTIFIERS = {
+  productKey: "JOBSITE",
+  apiIdentifierKey: "job-site",
+  display: "Job Site",
+  dashboardMapIdentifierKey: "jobSite",
+  icon: "jobSite",
+  route: JOB_SITE_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  ],
+}
+
 export const PRODUCTS_MAP = {
   [PROGRAMMATIC_IDENTIFIERS.productKey]: {
     id: PROGRAMMATIC_IDENTIFIERS.productKey,
@@ -224,6 +237,10 @@ export const PRODUCTS_MAP = {
   [UNIFIED_VIEW_IDENTIFIERS.productKey]: {
     id: UNIFIED_VIEW_IDENTIFIERS.productKey,
     ...UNIFIED_VIEW_IDENTIFIERS
+  },
+  [JOB_SITE_IDENTIFIERS.productKey]: {
+    id: JOB_SITE_IDENTIFIERS.productKey,
+    ...JOB_SITE_IDENTIFIERS
   },
 }
 
@@ -555,6 +572,10 @@ export const DASHBOARD_MAP = {
   unifiedView: {
     dashboardKey: "unified-view",
     route: UNIFIED_VIEW_ROUTE
+  },
+  jobSite: {
+    dashboardKey: "jobSite",
+    route: JOB_SITE_ROUTE
   }
 };
 
@@ -642,9 +663,3 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   WIDGET_NAME: 'WIDGET_NAME',
   FILTERS: 'FILTERS'
 }
-
-export const LOCAL_STORAGE_KEY = {
-  SHOW_MARKET_INSIGHTS: "showMarketInsights",
-  MARKET_INSIGHTS_DASHBOARD_ID: "marketInsightsDashboardId",
-  CRM_DASHBOARD_ID: "crmDashboardId",
-};
