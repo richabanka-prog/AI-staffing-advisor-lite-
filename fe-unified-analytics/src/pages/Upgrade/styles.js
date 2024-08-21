@@ -1,0 +1,139 @@
+import styled, { css } from "styled-components";
+
+export const UpgradeContainer = styled.div`
+  padding: 2rem 5rem;
+  width: 100%;
+  height: calc(100vh - 3.4rem);
+  overflow: auto;
+`
+export const Wrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+`
+export const HeroContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  border-bottom: ${props => !!props.border ? "1px solid #9A9A9A" : "none"};
+`
+export const TextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 3;
+  padding: 2rem;
+`
+export const Title = styled.div`
+  color: #D4980E;
+  font-weight: 600;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+`
+export const EntityText = styled.div`
+  color: #3D4759;
+  font-weight: 400;
+  font-size: 1.2rem;
+  padding-top: 0.5rem;
+`
+export const HeroText = styled.div`
+  color: #111928;
+  font-weight: 600;
+  font-size: 1.6rem;
+`
+export const Subtext = styled.div`
+  color: #637381;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+`
+export const ButtonsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+`
+export const ImageContainer = styled.div`
+  display: flex;
+  flex: 5;
+  overflow: hidden;
+  height: 600px;
+  margin-top: 2rem;
+
+  @keyframes slideVertical { 
+    from {
+      transform: translateY(0px);
+    }
+    to {
+      transform: translateY(calc(var(--imageHeight) * -1));
+    }
+  }
+
+  ${(props) =>
+    !!props.slide ?
+      css`
+      img {
+        --imageHeight: 400px;
+        height: calc(var(--imageHeight) * 2);
+        animation: slideVertical 8s linear infinite;
+        object-fit: cover;
+        width: 100%;
+    }
+    ` :
+      css`
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    `}
+`
+export const ContentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+export const ContentTextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 20%;
+  text-align: center;
+`
+export const VideoContainer = styled.div`
+  flex: 1;
+  margin: 1rem 10%;
+  border-radius: 2.5rem 2.5rem;
+  overflow: hidden;
+
+  @keyframes slideHorizontal { 
+    from {
+      transform: translateX(0px);
+    }
+    to {
+      transform: translateX(calc(var(--imageWidth) * -1));
+    }
+  }
+
+  ${(props) =>
+    !!props.slide ?
+      css`
+      img {
+      --imageWidth: 800px;
+      width: calc(var(--imageWidth) * 2);
+      animation: slideHorizontal 8s linear infinite;
+      object-fit: contain;
+      height: 100%;
+    }
+    ` :
+      css`
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    `}
+`

@@ -1,111 +1,64 @@
 export const OVERVIEW_CONFIG = {
   "showTitle": true,
   "title": "Overview",
+  "prevCurrentTargetKey": "unified_overview.prev_current",
+  "prevCurrentValueKey": "value",
+  "parseDiffFromPrevious": true,
   "metrics": [
     {
-      "title": "Spend",
-      "metricTargetKey": "entity_performance.spend_converted",
+      "title": "Open jobs",
+      "metricTargetKey": "unified_overview.open_jobs",
       "metricValueKey": "value",
-      "diffTargetKey": "Spend_converted_diff",
-      "diffValueKey": "rendered"
+      "icon": "jobs",
+      diffTargetKey: "open_job_diff",
+      diffValueKey: "rendered",
+      showDecimal: false
     },
     {
-      "title": "CPC",
-      "metricTargetKey": "entity_performance.CPC",
+      "title": "Hires",
+      "metricTargetKey": "unified_overview.unique_job_hires",
       "metricValueKey": "value",
-      "diffTargetKey": "CPC_converted_diff",
-      "diffValueKey": "rendered"
+      "icon": "hires",
+      diffTargetKey: "hires_diff",
+      diffValueKey: "rendered",
+      showDecimal: false
     },
     {
-      "title": "CPA",
-      "metricTargetKey": "entity_performance.CPA",
-      "metricValueKey": "value",
-      "diffTargetKey": "CPA_converted_diff",
-      "diffValueKey": "rendered"
+      "title": "Average fill rate",
+      "metricTargetKey": "unified_overview.fill_rate",
+      "metricValueKey": "rendered",
+      "icon": "fill-rate",
+      diffTargetKey: "fill_rate_diff",
+      diffValueKey: "rendered",
+      showDecimal: false
     },
-    {
-      "title": "CPH",
-      "metricTargetKey": "entity_performance.CPH",
-      "metricValueKey": "value",
-      "diffTargetKey": "CPH_converted_diff",
-      "diffValueKey": "rendered"
-    }
   ]
 }
 
 export const OVERVIEW_DATA = [
   {
-    "entity_performance.prev_current": {
-      "value": "Previous"
-    },
-    "entity_performance.spend_converted": {
-      "value": 426585.09,
-      "rendered": "426,585.09"
-    },
-    "entity_performance.CPC": {
-      "value": 1.71
-    },
-    "entity_performance.CPA": {
-      "value": 67.8
-    },
-    "entity_performance.CPH": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "entity_performance.currency": {
-      "value": "$"
-    },
-    "Spend_converted_diff": {
-      "rendered": "",
-      "value": null
-    },
-    "CPC_converted_diff": {
-      "rendered": "",
-      "value": null
-    },
-    "CPA_converted_diff": {
-      "rendered": "",
-      "value": null
-    },
-    "CPH_converted_diff": {
-      "rendered": "",
-      "value": null
-    }
-  },
-  {
-    "entity_performance.prev_current": {
+    "unified_overview.prev_current": {
       "value": "Current"
     },
-    "entity_performance.spend_converted": {
-      "value": 355618.08,
-      "rendered": "355,618.08"
+    "unified_overview.open_jobs": {
+      "value": 405
     },
-    "entity_performance.CPC": {
-      "value": 1.38
+    "unified_overview.unique_job_hires": {
+      "value": 572
     },
-    "entity_performance.CPA": {
-      "value": 58.13
+    "unified_overview.fill_rate": {
+      "value": 0.5854659999999999,
+      "rendered": "59%"
     },
-    "entity_performance.CPH": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "open_job_diff": {
+      "rendered": "",
+      "value": null
     },
-    "entity_performance.currency": {
-      "value": "$"
+    "hires_diff": {
+      "rendered": "",
+      "value": null
     },
-    "Spend_converted_diff": {
-      "rendered": "-16.64%",
-      "value": -0.16636073708061386
-    },
-    "CPC_converted_diff": {
-      "rendered": "-19.30%",
-      "value": -0.19298245614035092
-    },
-    "CPA_converted_diff": {
-      "rendered": "-14.26%",
-      "value": -0.14262536873156334
-    },
-    "CPH_converted_diff": {
+    "fill_rate_diff": {
       "rendered": "",
       "value": null
     }

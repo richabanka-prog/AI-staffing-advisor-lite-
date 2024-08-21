@@ -18,3 +18,5 @@ export const UNIFIED_ANALYTICS_CLOUDFRONT_URL = (() => {
 })()
 
 export const getIconUrl = (name) => `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/icons/${name}.svg`
+
+export const getImageUrl = (name) => `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/images/${name}`

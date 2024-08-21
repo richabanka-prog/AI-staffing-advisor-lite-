@@ -1,5 +1,5 @@
 import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
-import { searchHierarchyData } from "../../utils/searchHelpers"
+import { searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers"
 
 export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) => {
   const text = {
@@ -10,30 +10,14 @@ export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) =
 
   const selection = searchHierarchyData(hierarchyData, filters, product)
   text.selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-  switch (product.productKey) {
-    case PROGRAMMATIC_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.AGENCY_ID] || "All instances"
-      break
-    case CAREER_SITE_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    case CRM_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    default:
-      return text
-  }
-
+  text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
   return text
 }
 
 const getProgrammaticBreadcrumbText = ({
   selection,
   filters,
-  selectedAgencyOption,
+  selectedAccountOption,
   currentEntity,
   clientOptions,
   campaignOptions,
@@ -41,7 +25,7 @@ const getProgrammaticBreadcrumbText = ({
 }) => {
   if (!selection) return ""
 
-  const crumbs = [selectedAgencyOption?.value || ""]
+  const crumbs = [selectedAccountOption?.value || ""]
   if (selection[LOOKER_FILTER_KEYS.CLIENT_ID]) {
     crumbs.push(selection[LOOKER_FILTER_KEYS.CLIENT_ID])
   } else if (currentEntity === LOOKER_FILTER_KEYS.CLIENT_ID) {
@@ -145,7 +129,6 @@ const getBreadCrumbText = ({
   product,
   filters,
   selection,
-  selectedAgencyOption,
   selectedAccountOption,
   currentEntity,
   clientOptions,
@@ -162,7 +145,7 @@ const getBreadCrumbText = ({
       return getProgrammaticBreadcrumbText({
         selection,
         filters,
-        selectedAgencyOption,
+        selectedAccountOption,
         currentEntity,
         clientOptions,
         campaignOptions,
@@ -192,7 +175,7 @@ const getBreadCrumbText = ({
       return getUnifiedViewBreadcrumbText({
         selection,
         filters,
-        selectedAgencyOption,
+        selectedAccountOption,
         currentEntity,
         accountOptions,
         subAccountOptions,
@@ -207,7 +190,6 @@ export const getSelectionTextBreadcrumbMobile = ({
   hierarchyData,
   filters,
   product,
-  selectedAgencyOption,
   selectedAccountOption,
   currentEntity,
   clientOptions,
@@ -224,7 +206,6 @@ export const getSelectionTextBreadcrumbMobile = ({
     selection: selection?.name,
     filters,
     product,
-    selectedAgencyOption,
     selectedAccountOption,
     currentEntity,
     clientOptions,
@@ -235,4 +216,40 @@ export const getSelectionTextBreadcrumbMobile = ({
     siteOptions
   })
   return text
+}
+
+export const getSelectionText = (hierarchy, globalFilters, product) => {
+  let filterDetails = searchHierarchyData(hierarchy, globalFilters, product)
+  if (!filterDetails) {
+    filterDetails = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+  }
+  if (!filterDetails || !product) return ""
+
+
+  const accountSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || filterDetails?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  let productSelection
+
+  switch (product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey:
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+        filterDetails?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+        filterDetails?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+        "All clients"
+      break
+    case CAREER_SITE_IDENTIFIERS.productKey:
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SITE_ID] ||
+        "All sites"
+      break
+    case CRM_IDENTIFIERS.productKey:
+      productSelection = ""
+      break
+    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+      productSelection = ""
+      break
+    default:
+      productSelection = ""
+  }
+  return {
+    accountSelection, productSelection
+  }
 }

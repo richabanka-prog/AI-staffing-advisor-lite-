@@ -28,10 +28,53 @@ const parseSecondsForLabel = (secondsValue) => {
   return parseSeconds(secondsValue)
 }
 
-export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
-  if (!data?.length || !config || !filter) return null
+const parseScore = (data, config) => {
+  if (config?.scoreType === "percentage") {
+    const value = data[config.scoreTargetKey][config.scoreValueKey] * 100
+    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey], "standard", 0, 0)
+}
 
-  const { targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter
+const parseChartValues = (data, config) => {
+  if (config?.scoreType === "percentage") {
+    return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100)
+  }
+  return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey],).toFixed(2))
+}
+
+export const getScore = (data, config) => {
+  if (!data?.length || !config) return null
+
+  if (!config?.scoreParseType) {
+    const lastObj = data.at(-1)
+    return {
+      value: parseScore(lastObj, config),
+      label: config.scoreLabel
+    }
+  }
+  if (config?.scoreParseType === "sum") {
+    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0)
+    return {
+      value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
+      label: config.scoreLabel
+    }
+  }
+}
+
+export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
+  if (!data?.length || !config) return null;
+
+let yAxisTargetKey, yAxisValueKey, type;
+
+if (filter) {
+  ({ targetKey : yAxisTargetKey, valueKey : yAxisValueKey, type } = filter);
+} else {
+  yAxisTargetKey = config.yAxisTargetKey;
+  yAxisValueKey = config.yAxisValueKey;
+  type = config.yAxistype;
+}
+
 
   return {
     chart: {
@@ -74,22 +117,27 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
         );
       },
     },
-    xAxis: [
-      {
-        type: "datetime",
-        tickLength: 0.8,
-        labels: {
-          formatter: function () {
-            const d = new Date(this.value);
-            const month = d.toLocaleDateString("en-US", {
-              month: "short",
-              timeZone: "UTC",
-            });
-            return `${d.getUTCDate()} ${month}`;
-          },
-        },
-      },
-    ],
+    // xAxis: [
+    //   {
+    //     type: "datetime",
+    //     tickLength: 0.8,
+    //     labels: {
+    //       formatter: function () {
+    //         const d = new Date(this.value);
+    //         const month = d.toLocaleDateString("en-US", {
+    //           month: "short",
+    //           timeZone: "UTC",
+    //         });
+    //         return `${d.getUTCDate()} ${month}`;
+    //       },
+    //     },
+    //   },
+    // ],
+    xAxis: {
+      categories: data.map(
+        (item) => item?.[config?.xAxisTargetKey]?.[config?.xAxisValueKey]
+      ),
+    },
     yAxis: [
       {
         min: 0,
@@ -112,7 +160,7 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
       {
         name: 'Demand',
         data: data.map(item => ({
-          x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
+          // x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
           y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
           color: "#6E78D9",
         })),

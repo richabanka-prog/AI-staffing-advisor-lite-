@@ -1,47 +1,38 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 
 import {
   ClickApplyHireWidgetContainer,
   Header,
   ContentContainer,
-  StatsContainer,
   ChartContainer,
-  StatValue,
-  StatLabel,
-  StatDescriptionText,
-  StatDescriptionContainer,
-  EmptyContainer
+  EmptyContainer,
+  LegendsContainer,
+  Legend,
+  LegendText,
+  LegendBullet
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
-import Icon from "../../../components/common/Icon";
 import EmptyText from "../../../components/common/EmptyText";
 import Tab from "../../../components/common/Tab";
 
-import { constructChart, getStats } from "./helpers";
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { getDropdownOptionsStyles } from "../../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
+import { constructChart, getLegends } from "./helpers";
 
 const TAB_OPTIONS = [{ name: "Click vs Apply" }, { name: "Apply vs Hire" }];
-const LEGENDS = ["0%", "100%"];
 
 const ClickApplyHireWidget = ({
   data,
   config,
-  filters,
   uiConfig,
-  onTriggerLocalFilter,
 }) => {
-  const [selection, setSelection] = useState(null);
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0].name)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selection, uiConfig);
-  }, [data, config, selection, uiConfig]);
+    const labels = selectedTab.split(" vs ")
+    return constructChart(data, config, labels, uiConfig);
+  }, [data, config, uiConfig, selectedTab]);
 
-  const isMobile = !!uiConfig && uiConfig.width < DEVICE_SIZES_PX.MOBILE
+  const legends = getLegends(selectedTab.split(" vs "), config)
 
   return (
     <ClickApplyHireWidgetContainer>
@@ -54,25 +45,41 @@ const ClickApplyHireWidget = ({
         />
       </Header>
       {
-        !data?.length && (
+        !!data?.length && (
           <ContentContainer screenWidth={uiConfig?.width}>
             {
               (!!chartOptions) && (
-                <ChartContainer>
-                  <Chart options={chartOptions} />
-                </ChartContainer>
+                <>
+                  <ChartContainer>
+                    <Chart options={chartOptions} />
+                  </ChartContainer>
+                  {
+                    !!legends?.length && (
+                      <LegendsContainer>
+                        {
+                          legends.map(legend => (
+                            <Legend>
+                              <LegendBullet color={legend.color} />
+                              <LegendText>{legend.name}</LegendText>
+                            </Legend>
+                          ))
+                        }
+                      </LegendsContainer>
+                    )
+                  }
+                </>
               )
             }
           </ContentContainer>
         )
       }
-      {/* {
+      {
         !data?.length && (
           <EmptyContainer>
             <EmptyText text="No data available" />
           </EmptyContainer>
         )
-      } */}
+      }
     </ClickApplyHireWidgetContainer>
   );
 };

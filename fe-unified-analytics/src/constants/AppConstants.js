@@ -19,7 +19,7 @@ import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic
 import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
 import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
 import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE } from "./AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
@@ -69,8 +69,21 @@ export const COMMON_GLOBAL_FILTERS = [
   LOOKER_FILTER_KEYS.CURRENCY_RATE,
   LOOKER_FILTER_KEYS.DASHBOARD_ID,
   LOOKER_FILTER_KEYS.DATE,
-  // LOOKER_FILTER_KEYS.FILTER_ID,
 ]
+
+const CAREER_SITE_UNLOCK_TITLE = "All the career site insights you need, right at your fingertips."
+const CAREER_SITE_UNLOCK_TEXT = "Optimize your career site with data-driven decisions and real-time analytics. Tailor the experience to job seekers by leveraging insights on engagement and conversion, ensuring they receive relevant information about your brand. Empower your team to enhance the site continuously based on actionable data to align with organizational goals and attract top talent."
+const CAREER_SITE_PRODUCT_TITLE = "Personalize the experience"
+const CAREER_SITE_PRODUCT_TEXT = "It’s time to make a career site that your candidates ❤️ and your competitors envy, without spending months on end or half your employer branding budget. One that enables you to rock those talent sourcing goals."
+
+const CRM_UNLOCK_TITLE = "All the CRM analytics you need, right at your fingertips."
+const CRM_UNLOCK_TEXT = "Experience a seamless platform that consolidates data from every aspect of your CRM. Access real-time analytics and insights with just a click. Empower your team to collaborate more effectively by leveraging data-driven insights for success."
+const CRM_PRODUCT_TITLE = "AI-Powered Multi-Channel Engagement Platform"
+const CRM_PRODUCT_TEXT = "Make the most of your candidate database! Send automated yet personalized messages to job seekers on channels they like to use. Forge enduring relationships with your future hires, even before they apply to your jobs. Cut your dependence and spend on paid media in your hunt for great-fit talent."
+
+const OVERVIEW_UNLOCK_TITLE = "All Your Talent Sourcing Data and Predictive, Actionable Insights Unified in a Single View"
+const OVERVIEW_UNLOCK_TEXT = "Effortlessly integrate internal and third-party data into a unified platform. Say goodbye to fragmented information from career sites, CRMs, job boards, and more. Our solution empowers you to make informed decisions that elevate your sourcing strategy."
+
 
 export const PROGRAMMATIC_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
@@ -79,7 +92,111 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   dashboardMapIdentifierKey: "client",
   route: PROGRAMMATIC_ROUTE,
   icon: "programmatic",
+  modelKey: "programmatic",
   globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.AGENCY_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID,
+    LOOKER_FILTER_KEYS.CAMPAIGN_ID,
+    LOOKER_FILTER_KEYS.JOB_GROUP_ID,
+    LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
+    LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
+    LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD
+  ],
+  subtitle: "Track, manage and forecast your campaign performance",
+  unlockDetails: {
+    bannerSrc: "CS_banner.png",
+    widgetsSrc: "CS_widgets.png",
+    unlockTitle: CAREER_SITE_UNLOCK_TITLE,
+    unlockText: CAREER_SITE_UNLOCK_TEXT,
+    productTitle: CAREER_SITE_PRODUCT_TITLE,
+    productText: CAREER_SITE_PRODUCT_TEXT
+  },
+  isActive: (location) => location.pathname === PROGRAMMATIC_ROUTE
+}
+
+export const CAREER_SITE_IDENTIFIERS = {
+  productKey: "CS",
+  apiIdentifierKey: "career-site",
+  display: "Career site",
+  dashboardMapIdentifierKey: "careerSite",
+  route: CAREER_SITE_ROUTE,
+  icon: "career-site",
+  modelKey: "cs",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SITE_ID,
+  ],
+  subtitle: "Track, manage, and forecast your career site performance, etc",
+  unlockDetails: {
+    bannerSrc: "CS_banner.png",
+    widgetsSrc: "CS_widgets.png",
+    unlockTitle: CAREER_SITE_UNLOCK_TITLE,
+    unlockText: CAREER_SITE_UNLOCK_TEXT,
+    productTitle: CAREER_SITE_PRODUCT_TITLE,
+    productText: CAREER_SITE_PRODUCT_TEXT
+  },
+  isActive: (location) => location.pathname.includes(CAREER_SITE_ROUTE)
+}
+
+export const CRM_IDENTIFIERS = {
+  productKey: "CRM",
+  apiIdentifierKey: "crm",
+  display: "CRM",
+  dashboardMapIdentifierKey: "crm",
+  icon: "crm",
+  modelKey: "crm",
+  route: CRM_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  ],
+  subtitle: "This is the spot to track, manage, and forecast your job performance",
+  unlockDetails: {
+    bannerSrc: "CRM_banner.png",
+    widgetsSrc: "CRM_widgets.png",
+    unlockTitle: CRM_UNLOCK_TITLE,
+    unlockText: CRM_UNLOCK_TEXT,
+    productTitle: CRM_PRODUCT_TITLE,
+    productText: CRM_PRODUCT_TEXT
+  },
+  isActive: (location) => location.pathname.includes(CRM_ROUTE)
+}
+
+export const UNIFIED_VIEW_IDENTIFIERS = {
+  productKey: "ALL",
+  apiIdentifierKey: "unified-view",
+  display: "Overview",
+  icon: "overview",
+  modelKey: "all",
+  dashboardMapIdentifierKey: "unified-view",
+  route: UNIFIED_VIEW_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID,
+  ],
+  subtitle: "Track, manage, and forecast your your job performance, etc.",
+  unlockDetails: {
+    bannerSrc: "Overview_widgets.png",
+    unlockTitle: OVERVIEW_UNLOCK_TITLE,
+    unlockText: OVERVIEW_UNLOCK_TEXT,
+  }
+}
+
+export const MARKET_INSIGHTS_IDENTIFIERS = {
+  productKey: "PROGRAMMATIC",
+  apiIdentifierKey: "programmatic",
+  display: "Programmatic",
+  dashboardMapIdentifierKey: "client",
+  route: PROGRAMMATIC_ROUTE,
+  icon: "programmatic",
+  modelKey: "marketInsights",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
     LOOKER_FILTER_KEYS.AGENCY_ID,
     LOOKER_FILTER_KEYS.CLIENT_ID,
     LOOKER_FILTER_KEYS.CAMPAIGN_ID,
@@ -91,46 +208,17 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   subtitle: "Track, manage and forecast your campaign performance",
 }
 
-export const CAREER_SITE_IDENTIFIERS = {
-  productKey: "CS",
-  apiIdentifierKey: "career-site",
-  display: "Career site",
-  dashboardMapIdentifierKey: "careerSite",
-  route: CAREER_SITE_ROUTE,
-  icon: "career-site",
-  globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SITE_ID,
-  ],
-  subtitle: "Track, manage, and forecast your career site performance, etc",
-}
-
-export const CRM_IDENTIFIERS = {
-  productKey: "CRM",
-  apiIdentifierKey: "crm",
-  display: "CRM",
-  dashboardMapIdentifierKey: "crm",
-  icon: "crm",
-  route: CRM_ROUTE,
+export const JOB_SITE_IDENTIFIERS = {
+  productKey: "JOBSITE",
+  apiIdentifierKey: "job-site",
+  display: "Job Site",
+  dashboardMapIdentifierKey: "jobSite",
+  icon: "jobSite",
+  route: JOB_SITE_ROUTE,
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
-  subtitle: "This is the spot to track, manage, and forecast your job performance",
-}
-
-export const UNIFIED_VIEW_IDENTIFIERS = {
-  productKey: "UNIFIEDVIEW",
-  apiIdentifierKey: "unified-view",
-  display: "Unified view",
-  dashboardMapIdentifierKey: "unifiedView",
-  route: UNIFIED_VIEW_ROUTE,
-  globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID,
-  ]
 }
 
 export const PRODUCTS_MAP = {
@@ -149,6 +237,10 @@ export const PRODUCTS_MAP = {
   [UNIFIED_VIEW_IDENTIFIERS.productKey]: {
     id: UNIFIED_VIEW_IDENTIFIERS.productKey,
     ...UNIFIED_VIEW_IDENTIFIERS
+  },
+  [JOB_SITE_IDENTIFIERS.productKey]: {
+    id: JOB_SITE_IDENTIFIERS.productKey,
+    ...JOB_SITE_IDENTIFIERS
   },
 }
 
@@ -478,8 +570,12 @@ export const DASHBOARD_MAP = {
     route: CRM_ROUTE
   },
   unifiedView: {
-    dashboardKey: "unifiedView",
+    dashboardKey: "unified-view",
     route: UNIFIED_VIEW_ROUTE
+  },
+  jobSite: {
+    dashboardKey: "jobSite",
+    route: JOB_SITE_ROUTE
   }
 };
 
@@ -494,6 +590,8 @@ export const EXCHANGE_VISIBILITY_VALUES = {
 };
 
 export const LOOKER_FILTER_INITIAL_VALUES = {
+  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
+  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
   [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
   [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
@@ -509,7 +607,8 @@ export const LOOKER_FILTER_INITIAL_VALUES = {
 };
 
 export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
-  AGENCY_ID: "view_combined_event.agencyid",
+  ACCOUNT_ID: "view_combined_event.account_id",
+  SUB_ACCOUNT_ID: "view_combined_event.sub_account_id",
   CLIENT_ID: "view_combined_event.clientid",
   CAMPAIGN_ID: "view_combined_event.campaignid",
   JOB_GROUP_ID: "view_combined_event.jobgroupid",
@@ -542,6 +641,8 @@ export const MIXPANEL_ATTRIBUTES_KEY = {
   USER_EMAIL: 'User Email',
   TIMEFRAME: 'Timeframe',
   INSTANCE_NAME: 'Instance Name',
+  ACCOUNT_NAME: 'Account name',
+  SUB_ACCOUNT_NAME: 'Subaccount name',
   CLIENT_NAME: 'Client Name',
   CAMPAIGN_NAME: 'Campaign Name',
   JOB_GROUP_NAME: 'Job Group Name',
@@ -554,15 +655,11 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   USER_EMAIL: 'email',
   TIMEFRAME: 'TIMEFRAME',
   INSTANCE_NAME: 'INSTANCE_NAME',
+  ACCOUNT_NAME: 'ACCOUNT_NAME',
+  SUB_ACCOUNT_NAME: 'SUB_ACCOUNT_NAME',
   CLIENT_NAME: 'CLIENT_NAME',
   CAMPAIGN_NAME: 'CAMPAIGN_NAME',
   JOB_GROUP_NAME: 'JOB_GROUP_NAME',
   WIDGET_NAME: 'WIDGET_NAME',
   FILTERS: 'FILTERS'
 }
-
-export const LOCAL_STORAGE_KEY = {
-  SHOW_MARKET_INSIGHTS: "showMarketInsights",
-  MARKET_INSIGHTS_DASHBOARD_ID: "marketInsightsDashboardId",
-  CRM_DASHBOARD_ID: "crmDashboardId",
-};

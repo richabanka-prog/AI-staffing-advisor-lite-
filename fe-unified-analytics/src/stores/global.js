@@ -9,6 +9,7 @@ import {
 export const useGlobalDataStore = create((set) => ({
   products: [],
   embedUrl: "",
+  models: null,
   dashboards: null,
   additionalDashboards: [],
   hierarchy: null,
@@ -22,6 +23,7 @@ export const useGlobalDataStore = create((set) => ({
 
   setProducts: (products) => set({ products }),
   setEmbedUrl: (embedUrl) => set({ embedUrl }),
+  setModels: (models) => set({ models }),
   setDashboards: (dashboards) => set({ dashboards }),
   setAdditionalDashboards: (additionalDashboards) => set({ additionalDashboards }),
   setHierarchy: (hierarchy) => set({ hierarchy }),
