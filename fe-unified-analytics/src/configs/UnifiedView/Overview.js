@@ -1,6 +1,9 @@
 export const OVERVIEW_CONFIG = {
   "showTitle": true,
   "title": "Overview",
+  "prevCurrentTargetKey": "unified_overview.prev_current",
+  "prevCurrentValueKey": "value",
+  "parseDiffFromPrevious": true,
   "metrics": [
     {
       "title": "Open jobs",
@@ -8,23 +11,26 @@ export const OVERVIEW_CONFIG = {
       "metricValueKey": "value",
       "icon": "jobs",
       diffTargetKey: "open_job_diff",
-      diffValueKey: "rendered"
+      diffValueKey: "rendered",
+      showDecimal: false
     },
     {
       "title": "Hires",
-      "metricTargetKey": "unified_overview.hires",
+      "metricTargetKey": "unified_overview.unique_job_hires",
       "metricValueKey": "value",
       "icon": "hires",
       diffTargetKey: "hires_diff",
-      diffValueKey: "rendered"
+      diffValueKey: "rendered",
+      showDecimal: false
     },
     {
       "title": "Average fill rate",
-      "metricTargetKey": "unified_overview.avg_fill_rate",
-      "metricValueKey": "value",
+      "metricTargetKey": "unified_overview.fill_rate",
+      "metricValueKey": "rendered",
       "icon": "fill-rate",
       diffTargetKey: "fill_rate_diff",
-      diffValueKey: "rendered"
+      diffValueKey: "rendered",
+      showDecimal: false
     },
   ]
 }
@@ -35,57 +41,26 @@ export const OVERVIEW_DATA = [
       "value": "Current"
     },
     "unified_overview.open_jobs": {
-      "value": 1989,
-      "rendered": "1,989"
+      "value": 405
     },
-    "unified_overview.hires": {
-      "value": 1162,
-      "rendered": "1,162"
+    "unified_overview.unique_job_hires": {
+      "value": 572
     },
-    "unified_overview.avg_fill_rate": {
-      "value": 25.038057142857145,
-      "rendered": "25.04"
+    "unified_overview.fill_rate": {
+      "value": 0.5854659999999999,
+      "rendered": "59%"
     },
     "open_job_diff": {
-      "value": null,
-      "rendered": "∅"
+      "rendered": "",
+      "value": null
     },
     "hires_diff": {
-      "value": null,
-      "rendered": "∅"
+      "rendered": "",
+      "value": null
     },
     "fill_rate_diff": {
-      "value": null,
-      "rendered": "∅"
-    }
-  },
-  {
-    "unified_overview.prev_current": {
-      "value": "Previous"
-    },
-    "unified_overview.open_jobs": {
-      "value": 1954,
-      "rendered": "1,954"
-    },
-    "unified_overview.hires": {
-      "value": 5207,
-      "rendered": "5,207"
-    },
-    "unified_overview.avg_fill_rate": {
-      "value": 72.6862375,
-      "rendered": "72.69"
-    },
-    "open_job_diff": {
-      "value": -0.017596782302664656,
-      "rendered": "-1.76%"
-    },
-    "hires_diff": {
-      "value": 3.481067125645439,
-      "rendered": "348.11%"
-    },
-    "fill_rate_diff": {
-      "value": 1.9030302585093322,
-      "rendered": "190.30%"
+      "rendered": "",
+      "value": null
     }
   }
 ]

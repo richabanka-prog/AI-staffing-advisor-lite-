@@ -18,9 +18,8 @@ const parseChartData = (data, config, labels) => {
   if (!data?.length || !config || !labels?.length) return []
 
   const labelsArr = labels.map(label => label.toLocaleLowerCase())
-  const series = data.filter((item) => {
-    return labelsArr
-      .includes(item?.[config.labelTargetKey]?.[config.labelValueKey].toLocaleLowerCase())
+  const series = labelsArr.map(label => {
+    return data.find(item => item?.[config.labelTargetKey]?.[config.labelValueKey].toLocaleLowerCase() === label)
   })
   return series.map((item, index) => {
     const data = config?.dataMap?.map(mapItem => {

@@ -139,6 +139,9 @@ const NavBarFilter = ({
     params[LOOKER_FILTER_KEYS.CLIENT_ID] = ""
     params[LOOKER_FILTER_KEYS.CAMPAIGN_ID] = ""
     params[LOOKER_FILTER_KEYS.JOB_GROUP_ID] = ""
+    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      delete params[LOOKER_FILTER_KEYS.FILTER_ID];
+    }
     setSearchParams(params)
     toggleAccountsFilter(false)
   }
@@ -304,7 +307,7 @@ const NavBarFilter = ({
 
   const entityDropdownOptions = (() => {
     if (!!searchValue) {
-      return filtersMetadata[currentEntity]?.options?.filter(item => item?.value?.toLocaleLowerCase().includes(searchValue?.toLocaleLowerCase())) || []
+      return filtersMetadata?.[currentEntity]?.options?.filter(item => item?.value?.toLocaleLowerCase().includes(searchValue?.toLocaleLowerCase())) || []
     }
     return filtersMetadata?.[currentEntity]?.options || []
   })()

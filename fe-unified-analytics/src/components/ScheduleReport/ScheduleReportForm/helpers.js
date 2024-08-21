@@ -72,7 +72,9 @@ export const FILTERS_TO_HIDE = [
   "talent_pool_candidates",
   "talent_pool_location",
   "locations",
-  "outreach_campaign"
+  "outreach_campaign",
+  "diversityParam",
+  "diversityValuesParam"
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {

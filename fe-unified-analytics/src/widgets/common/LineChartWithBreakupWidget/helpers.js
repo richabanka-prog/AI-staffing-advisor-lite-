@@ -78,13 +78,13 @@ export const parseBreakupData = (data, config) => {
   }
 
   const sum = config.dataMap.reduce((acc, item) => {
-    const columnSum = data.reduce((a, i) => a + parseFloat(i[item.dataTargetKey][item.dataValueKey]), 0)
+    const columnSum = data.reduce((a, i) => a + parseFloat(i[item.dataTargetKey][item.dataValueKey] || 0), 0)
     return acc + columnSum
   }, 0)
 
   return config.dataMap.map((dataObj) => {
     const columnSum = data?.reduce((acc, item) => {
-      const value = parseFloat(item[dataObj.dataTargetKey][dataObj.dataValueKey])
+      const value = parseFloat(item[dataObj.dataTargetKey][dataObj.dataValueKey] || 0)
       return acc + value
     }, 0)
 
@@ -100,7 +100,7 @@ export const parseBreakupData = (data, config) => {
 export const parseLegends = (data, config) => {
   if (!config) return []
   const sum = config.dataMap.reduce((acc, item) => {
-    const columnSum = data.reduce((a, i) => a + parseFloat(i[item.dataTargetKey][item.dataValueKey]), 0)
+    const columnSum = data.reduce((a, i) => a + parseFloat(i[item.dataTargetKey][item.dataValueKey] || 0), 0)
     return acc + columnSum
   }, 0)
   return ["0", Number(sum)]

@@ -29,41 +29,40 @@ export const CLICK_APPLY_HIRE_CONFIG = {
 export const CLICK_APPLY_HIRE_DATA = [
   {
     "click_apply_hire.conversion_type": {
+      "value": "APPLY"
+    },
+    "click_apply_hire.programmatic_conversion": {
+      "value": 3060,
+      "rendered": "3,060"
+    },
+    "click_apply_hire.organic_conversion": {
+      "value": 8871,
+      "rendered": "8,871"
+    },
+    "click_apply_hire.crm_conversion": {
+      "value": 1026,
+      "rendered": "1,026"
+    },
+    "click_apply_hire.ats_conversion": {
+      "value": 1
+    }
+  },
+  {
+    "click_apply_hire.conversion_type": {
       "value": "Click"
     },
     "click_apply_hire.programmatic_conversion": {
-      "value": 9215,
-      "rendered": "9,215"
+      "value": 218
     },
     "click_apply_hire.organic_conversion": {
       "value": 0
     },
     "click_apply_hire.crm_conversion": {
-      "value": 3728,
-      "rendered": "3,728"
+      "value": 4149,
+      "rendered": "4,149"
     },
     "click_apply_hire.ats_conversion": {
-      "value": 1200
-    }
-  },
-  {
-    "click_apply_hire.conversion_type": {
-      "value": "APPLY"
-    },
-    "click_apply_hire.programmatic_conversion": {
-      "value": 2449,
-      "rendered": "2,449"
-    },
-    "click_apply_hire.organic_conversion": {
-      "value": 9404,
-      "rendered": "9,404"
-    },
-    "click_apply_hire.crm_conversion": {
-      "value": 1250,
-      "rendered": "1,250"
-    },
-    "click_apply_hire.ats_conversion": {
-      "value": 3000
+      "value": 3
     }
   },
   {
@@ -71,16 +70,16 @@ export const CLICK_APPLY_HIRE_DATA = [
       "value": "Hire"
     },
     "click_apply_hire.programmatic_conversion": {
-      "value": 102
+      "value": 74
     },
     "click_apply_hire.organic_conversion": {
-      "value": 159
+      "value": 115
     },
     "click_apply_hire.crm_conversion": {
-      "value": 494
+      "value": 452
     },
     "click_apply_hire.ats_conversion": {
-      "value": 10
+      "value": 0
     }
   }
 ]

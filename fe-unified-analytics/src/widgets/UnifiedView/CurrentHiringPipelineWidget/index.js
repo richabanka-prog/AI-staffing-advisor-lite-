@@ -48,7 +48,7 @@ const CurrentHiringPipelineWidget = ({
                 <StatsValue>{stats?.activeCandidates}</StatsValue>
               </Stat>
               <Stat>
-                <StatsTitle>Estimated hire in the next 30 days</StatsTitle>
+                <StatsTitle>Estimated hires in the next 30 days</StatsTitle>
                 <StatsValue>{stats?.estimatedHire}</StatsValue>
               </Stat>
             </StatsContainer>

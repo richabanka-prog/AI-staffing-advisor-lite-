@@ -38,7 +38,7 @@ const getDiffPercentage = (data, config, metric) => {
 
 const getCurrentMetricValue = (data, config, metric) => {
   const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
-  return current[metric?.metricTargetKey]?.[metric?.metricValueKey] || 0
+  return current?.[metric?.metricTargetKey]?.[metric?.metricValueKey] || 0
 }
 
 export const parseOverviewData = (data, config) => {
@@ -77,7 +77,7 @@ export const parseOverviewData = (data, config) => {
         column: item.title,
         value: getCurrentMetricValue(data, config, item),
         currency: currencyKey,
-        minDecimalNo: 2,
+        minDecimalNo: item?.showDecimal ? 2 : 0,
       })
     }
     return {

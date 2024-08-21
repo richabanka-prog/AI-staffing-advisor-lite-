@@ -28,9 +28,9 @@ export const getStats = (data, config) => {
     estimatedHire: 0
   })
   return {
-    openReq: formatNumberThousandSeparatedWithoutCurrency(stats.openReq),
-    activeCandidates: formatNumberThousandSeparatedWithoutCurrency(stats.activeCandidates),
-    estimatedHire: formatNumberThousandSeparatedWithoutCurrency(stats.estimatedHire)
+    openReq: formatNumberThousandSeparatedWithoutCurrency(stats.openReq, "standard", 0, 0),
+    activeCandidates: formatNumberThousandSeparatedWithoutCurrency(stats.activeCandidates, "standard", 0, 0),
+    estimatedHire: formatNumberThousandSeparatedWithoutCurrency(stats.estimatedHire, "standard", 0, 0)
   }
 }
 
