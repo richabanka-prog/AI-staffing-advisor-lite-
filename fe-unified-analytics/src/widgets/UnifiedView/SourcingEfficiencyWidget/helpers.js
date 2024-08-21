@@ -63,12 +63,12 @@ export const getStats = (data, config) => {
   if (!current) return null
   const currencyKey = getCurrencyKey(data);
   return [
-    { metricTargetKey: config.oversourcedApplicationsTargetKey, metricValueKey: config.oversourcedApplicationsValueKey, currencyKey, title: "Oversourced applications" },
-    { metricTargetKey: config.overspendTargetKey, metricValueKey: config.overspendValueKey, title: "Overspend" },
+    { metricTargetKey: config.oversourcedApplicationsTargetKey, metricValueKey: config.oversourcedApplicationsValueKey, title: "Oversourced applications" },
+    { metricTargetKey: config.overspendTargetKey, metricValueKey: config.overspendValueKey, currencyKey, title: "Overspend" },
   ].map(item => {
     const fields = {
       title: item.title,
-      value: !!currencyKey ? formatNumberThousandSeparated(current?.[item.metricTargetKey]?.[item.metricValueKey] || 0, currencyKey) : formatNumberThousandSeparatedWithoutCurrency(current?.[item.metricTargetKey]?.[item.metricValueKey] || 0),
+      value: !!item?.currencyKey ? formatNumberThousandSeparated(current?.[item.metricTargetKey]?.[item.metricValueKey] || 0, currencyKey) : formatNumberThousandSeparatedWithoutCurrency(current?.[item.metricTargetKey]?.[item.metricValueKey] || 0),
       diffValue: getDiffValue(data, config, item),
       diffPercentage: getDiffPercentage(data, config, item),
       diff: getDiffValue(data, config, item) || "No change from previous period",

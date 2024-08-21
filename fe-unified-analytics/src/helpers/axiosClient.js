@@ -80,7 +80,7 @@ userClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status) {
-      // logoutAndInvalidate();
+      logoutAndInvalidate();
     }
     return Promise.reject(error);
   }
@@ -93,8 +93,8 @@ unifiedAnalyticsClient.interceptors.response.use(
       refreshAndRefetchAccessToken();
     }
     if (error.response && error.response.status === 413) {
-      // cleanupAllCookies()
-      // logoutFromUAApp()
+      cleanupAllCookies()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }
@@ -108,7 +108,7 @@ unifiedServiceClient.interceptors.response.use(
     }
     if (error.response && error.response.status === 413) {
       cleanupAllCookies()
-      // logoutFromUAApp()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }
@@ -122,7 +122,7 @@ campaignManagementClient.interceptors.response.use(
     }
     if (error.response && error.response.status === 413) {
       cleanupAllCookies()
-      // logoutFromUAApp()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }
@@ -136,7 +136,7 @@ publisherManagementClient.interceptors.response.use(
     }
     if (error.response && error.response.status === 413) {
       cleanupAllCookies()
-      // logoutFromUAApp()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }
@@ -150,7 +150,7 @@ fnaDashboardClient.interceptors.response.use(
     }
     if (error.response && error.response.status === 413) {
       cleanupAllCookies()
-      // logoutFromUAApp()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }
@@ -164,7 +164,7 @@ jobsClient.interceptors.response.use(
     }
     if (error.response && error.response.status === 413) {
       cleanupAllCookies()
-      // logoutFromUAApp()
+      logoutFromUAApp()
     }
     return Promise.reject(error);
   }

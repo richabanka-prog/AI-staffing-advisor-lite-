@@ -21,11 +21,11 @@ const AuthenticatedRoute = ({ children }) => {
   useEffect(() => {
     setLocalStorageFromCookies();
 
-    // if (!getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY)) {
-    //   console.log('RefreshToken not available')
-    //   logoutFromUAApp();
-    //   return;
-    // }
+    if (!getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY)) {
+      console.log('RefreshToken not available')
+      logoutFromUAApp();
+      return;
+    }
     toggleLoggedIn(true);
   }, []);
 

@@ -44,7 +44,7 @@ const parseChartValues = (data, config) => {
 }
 
 export const getScore = (data, config) => {
-  if (!data?.length || !config) return null
+  if (!data?.length || !config || !config?.scoreType) return null
 
   if (!config?.scoreParseType) {
     const lastObj = data.at(-1)
@@ -65,15 +65,15 @@ export const getScore = (data, config) => {
 export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
   if (!data?.length || !config) return null;
 
-let yAxisTargetKey, yAxisValueKey, type;
+  let yAxisTargetKey, yAxisValueKey, type;
 
-if (filter) {
-  ({ targetKey : yAxisTargetKey, valueKey : yAxisValueKey, type } = filter);
-} else {
-  yAxisTargetKey = config.yAxisTargetKey;
-  yAxisValueKey = config.yAxisValueKey;
-  type = config.yAxistype;
-}
+  if (filter) {
+    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+  } else {
+    yAxisTargetKey = config.yAxisTargetKey;
+    yAxisValueKey = config.yAxisValueKey;
+    type = config.yAxistype;
+  }
 
 
   return {
@@ -117,27 +117,27 @@ if (filter) {
         );
       },
     },
-    // xAxis: [
-    //   {
-    //     type: "datetime",
-    //     tickLength: 0.8,
-    //     labels: {
-    //       formatter: function () {
-    //         const d = new Date(this.value);
-    //         const month = d.toLocaleDateString("en-US", {
-    //           month: "short",
-    //           timeZone: "UTC",
-    //         });
-    //         return `${d.getUTCDate()} ${month}`;
-    //       },
-    //     },
-    //   },
-    // ],
-    xAxis: {
-      categories: data.map(
-        (item) => item?.[config?.xAxisTargetKey]?.[config?.xAxisValueKey]
-      ),
-    },
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        labels: {
+          formatter: function () {
+            const d = new Date(this.value);
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
+          },
+        },
+      },
+    ],
+    // xAxis: {
+    //   categories: data.map(
+    //     (item) => item?.[config?.xAxisTargetKey]?.[config?.xAxisValueKey]
+    //   ),
+    // },
     yAxis: [
       {
         min: 0,
@@ -160,7 +160,7 @@ if (filter) {
       {
         name: 'Demand',
         data: data.map(item => ({
-          // x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
+          x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
           y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
           color: "#6E78D9",
         })),

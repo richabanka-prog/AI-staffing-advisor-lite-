@@ -71,6 +71,12 @@ export const COMMON_GLOBAL_FILTERS = [
   LOOKER_FILTER_KEYS.DATE,
 ]
 
+const PROGRAMMATIC_UNLOCK_TITLE = "Transparent Programmatic Job Advertising Platform"
+const PROGRAMMATIC_UNLOCK_TEXT = "Get your job ads in front of the right people – at the right place and time, for the right price! With our AI-driven approach to media planning and optimization, you can spend with precision on sources that deliver."
+const PROGRAMMATIC_PRODUCT_TITLE = "All the programmatic insights you need, right at your fingertips."
+const PROGRAMMATIC_PRODUCT_TEXT = "With predictive analytics and an easy-to-use dashboard, you can review and compare performance and costs across all your talent sources in real time. Whether it's a job site, search engine, or social channel, get 360° visibility, including unique stats from your job ad exchange—unlike other programmatic platforms."
+
+
 const CAREER_SITE_UNLOCK_TITLE = "All the career site insights you need, right at your fingertips."
 const CAREER_SITE_UNLOCK_TEXT = "Optimize your career site with data-driven decisions and real-time analytics. Tailor the experience to job seekers by leveraging insights on engagement and conversion, ensuring they receive relevant information about your brand. Empower your team to enhance the site continuously based on actionable data to align with organizational goals and attract top talent."
 const CAREER_SITE_PRODUCT_TITLE = "Personalize the experience"
@@ -106,12 +112,12 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   ],
   subtitle: "Track, manage and forecast your campaign performance",
   unlockDetails: {
-    bannerSrc: "CS_banner.png",
-    widgetsSrc: "CS_widgets.png",
-    unlockTitle: CAREER_SITE_UNLOCK_TITLE,
-    unlockText: CAREER_SITE_UNLOCK_TEXT,
-    productTitle: CAREER_SITE_PRODUCT_TITLE,
-    productText: CAREER_SITE_PRODUCT_TEXT
+    bannerSrc: "Programmatic_banner.png",
+    widgetsSrc: "Programmatic_widgets.png",
+    unlockTitle: PROGRAMMATIC_UNLOCK_TITLE,
+    unlockText: PROGRAMMATIC_UNLOCK_TEXT,
+    productTitle: PROGRAMMATIC_PRODUCT_TITLE,
+    productText: PROGRAMMATIC_PRODUCT_TEXT
   },
   isActive: (location) => location.pathname === PROGRAMMATIC_ROUTE
 }
@@ -286,7 +292,6 @@ export const DATE_OPTIONS = [
     display: "This week",
     getDateRange: () => {
       try {
-        console.log("localstorage this week", localStorage)
         const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
         return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
       } catch (e) {

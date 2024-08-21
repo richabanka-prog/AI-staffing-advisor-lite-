@@ -16,7 +16,6 @@ import EmptyText from '../../../components/common/EmptyText';
 import Dropdown from '../../../components/common/Dropdown';
 
 import { constructChartOptions, getScore } from './helpers';
-// import { constructChartOptions } from '../../JobSite/ApplicationFromAbandonmentRateWidget/helpers';
 import { MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
 import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
@@ -44,7 +43,7 @@ const ColumnChartWidget = ({
     );
   }
 
-  const score = getScore(data , config);
+  const score = getScore(data, config);
 
   useEffect(() => {
     if (!!config?.options?.length) {
