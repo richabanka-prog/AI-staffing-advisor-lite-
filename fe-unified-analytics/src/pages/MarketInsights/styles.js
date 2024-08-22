@@ -5,17 +5,10 @@ export const MarketInsightsContainer = styled.div`
   width: 100%;
   height: 100vh;
   overflow-y: scroll;
-  padding: 2rem 3rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-
-  @media only screen and (min-width: 1215px) and (max-width: 1536px) {
-    padding: 2rem 3rem;
-  }
-  @media only screen and (min-width: 1536px) {
-    padding: 2rem 5rem;
-  }
 
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);

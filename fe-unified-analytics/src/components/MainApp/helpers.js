@@ -20,7 +20,7 @@ import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStor
 import { getFiltersFromQueryString } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 import { searchHierarchyData } from "../../utils/searchHelpers";
-import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { CUSTOM_DASHBOARDS_ROUTE, DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 
 export const JOB_OPTIONS = [
   { id: 1, title: "View jobs", icon: "link" },
@@ -501,14 +501,14 @@ const buildProgrammaticEmbedUrlParams = (params) => {
       accountId: params[LOOKER_FILTER_KEYS.ACCOUNT_ID],
     }),
     ...(params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] && {
-      agencyIds: params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      subAccountId: params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
     }),
     ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
       currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
     }),
     ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
     ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
-    isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
+    isCustomDashboard: window.location.pathname === CUSTOM_DASHBOARDS_ROUTE
   };
   return paramsToPass
 }

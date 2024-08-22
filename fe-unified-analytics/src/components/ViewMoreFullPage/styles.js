@@ -2,7 +2,7 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
 
 export const ViewMoreFullPageContainer = styled.div`
-  padding: 0 5rem;
+  padding: 0 2rem;
 `;
 
 export const HeaderContainer = styled.div`

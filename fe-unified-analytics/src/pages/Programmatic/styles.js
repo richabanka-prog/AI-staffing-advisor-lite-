@@ -67,20 +67,13 @@ export const ProgrammaticContainer = styled.div`
   }
 `;
 export const ContentContainer = styled.div`
-  padding: 2rem 3rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
 
   @media screen and ${devices.mobile} {
     padding: 2rem 1rem;
-  }
-
-  @media only screen and (min-width: 1215px) and (max-width: 1536px) {
-    padding: 2rem 3rem;
-  }
-  @media only screen and (min-width: 1536px) {
-    padding: 2rem 5rem;
   }
 `
 export const FiltersContainer = styled.div`

@@ -127,7 +127,7 @@ export const SelectColumnButton = styled.button`
   }
 `;
 export const Content = styled.div`
-  padding: 2rem 5rem;
+  padding: 2rem;
   padding-bottom: 0;
   display: flex;
   flex-direction: column;

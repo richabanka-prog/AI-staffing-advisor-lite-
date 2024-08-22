@@ -13,12 +13,17 @@ import {
   Title,
   UpgradeContainer,
   ContentTextContainer,
-  VideoContainer
+  VideoContainer,
 } from './styles';
 
 import Icon from '../../components/common/Icon';
 import Button from '../../components/common/Button';
+
 import { getImageUrl } from '../../constants/ApiRoutes';
+import { UNIFIED_ANALYTICS_ORIGIN } from '../../constants/AppConstants';
+
+const PROD_EMAILS = "sales@joveo.com, akash@joveo.com, rohan@joveo.com, bharat@joveo.com"
+const DEV_EMAILS = "akash@joveo.com, rohan@joveo.com, bharat@joveo.com"
 
 const Upgrade = ({
   entity = "",
@@ -29,6 +34,11 @@ const Upgrade = ({
   productTitle = "",
   productText = ""
 }) => {
+  const handleRequestDemo = () => {
+    const emails = window.location.hostname === UNIFIED_ANALYTICS_ORIGIN.PROD ? PROD_EMAILS : DEV_EMAILS
+    window.location.href = `mailto:${emails}`
+  }
+
   return (
     <UpgradeContainer>
       <Wrapper>
@@ -42,7 +52,11 @@ const Upgrade = ({
             <HeroText>{unlockTitle}</HeroText>
             <Subtext>{unlockText}</Subtext>
             <ButtonsContainer>
-              <Button type="submit" text="Request demo" />
+              <Button
+                type="submit"
+                text={"Request demo"}
+                onClick={handleRequestDemo}
+              />
             </ButtonsContainer>
           </TextContainer>
           <ImageContainer slide={!(!!productTitle)}>
