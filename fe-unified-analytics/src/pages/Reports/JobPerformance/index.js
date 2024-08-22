@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
 
 import { JobPerformanceContainer } from './styles';
 
@@ -11,6 +12,7 @@ import { useFetchJobPerformanceData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
 import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
 import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const JOB_REQ_ID_KEY = "job_performance.job_ref_number"
 const EXPANSIONS_COLUMN = "No of expansions"
@@ -28,11 +30,15 @@ const JobPerformanceReport = ({
 }) => {
   let [searchParams] = useSearchParams();
 
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const {
     data: { data = [] } = {},
     isLoading,
   } = useFetchJobPerformanceData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE),
+    buildPayload(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE)
   );
 

@@ -1,5 +1,6 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { LabelText } from "../../../components/common/GaugeChart/styles";
 
 export const SourcingEfficiencyWidgetContainer = styled.div`
   display: flex;
@@ -46,29 +47,35 @@ export const StatsContainer = styled.div`
   align-items: center;
   gap: 2rem;
 `
-export const ChartContainer = styled.div``;
+export const ChartContainer = styled.div`
+  ${LabelText} {
+    width: 12rem;
+    white-space: break-spaces;
+    text-align: center;
+  }
+`;
 export const LegendsContainer = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
+  align-items: center;
+  gap: 0.7rem;
+  align-self: center;
+`
 export const Legend = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-`;
-export const Marker = styled.div`
-  background: ${(props) => props.color || "red"};
-  width: 0.9rem;
+  gap: 0.3rem;
+`
+export const LegendBullet = styled.div`
   height: 0.5rem;
-  border-radius: 0.3rem;
-`;
-export const Label = styled.div`
-  color: #6b7280;
+  width: 1rem;
+  border-radius: 0.5rem;
+  background-color: ${props => props.color};
+`
+export const LegendText = styled.p`
+  color: #718096;
   font-size: 0.9rem;
   font-weight: 400;
-  white-space: nowrap;
-`;
+`
 export const EmptyContainer = styled.div`
   width: 100%;
   height: 100%;

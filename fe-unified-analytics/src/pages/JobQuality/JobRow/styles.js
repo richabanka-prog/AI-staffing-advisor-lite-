@@ -26,7 +26,7 @@ export const RowContainer = styled.div`
 
   .JobRow__arrow {
     transform: ${(props) =>
-      props.isOpen ? "rotate(90deg)" : "rotate(270deg)"};
+    props.isOpen ? "rotate(90deg)" : "rotate(270deg)"};
   }
 
   @media screen and ${devices.mobile} {

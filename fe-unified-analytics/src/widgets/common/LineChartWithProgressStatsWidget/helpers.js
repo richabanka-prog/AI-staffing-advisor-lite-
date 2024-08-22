@@ -71,10 +71,19 @@ const parseChartValues = (data, config) => {
 export const getScore = (data, config) => {
   if (!data?.length || !config) return null
 
-  const lastObj = data.at(-1)
-  return {
-    value: parseScore(lastObj, config),
-    label: config.scoreLabel
+  if (!config?.scoreParseType) {
+    const lastObj = data.at(-1)
+    return {
+      value: parseScore(lastObj, config),
+      label: config.scoreLabel
+    }
+  }
+  if (config?.scoreParseType === "sum") {
+    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0)
+    return {
+      value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
+      label: config.scoreLabel
+    }
   }
 }
 
