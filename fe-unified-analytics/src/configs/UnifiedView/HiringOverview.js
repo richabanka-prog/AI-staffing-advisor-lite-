@@ -8,29 +8,29 @@ export const HIRING_OVERVIEW_CONFIG = {
   "iconWidth": 24,
   "isDiffIconRequired": true,
   "descriptionDefaultText": "No change from previous period",
-  "statTargetKey": "engagement_conversion_events.cs_visits",
-  "statValueKey": "value",
+  parseDiffFromPrevious: true,
+  prevCurrentTargetKey: "hiring_overview.prev_current",
+  prevCurrentValueKey: "value",
+  xAxisTargetKey: "hiring_overview.event_date",
+  xAxisValueKey: "value",
   "dataConfig": [
     {
-      "title": "Visited jobs page",
-      "countTargetKey": "visited_job_page",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "jobsite_visit_diff",
-      "descriptionValueKey": "rendered"
+      "title": "Time to fill",
+      "countTargetKey": "hiring_overview.time_to_fill",
+      "countValueKey": "value",
+      type: "averageDays"
     },
     {
-      "title": "Visitors applied for job",
-      "countTargetKey": "visitors_applied_for_job",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "job_applied_diff",
-      "descriptionValueKey": "rendered"
+      "title": "Time to hire",
+      "countTargetKey": "hiring_overview.time_to_hire",
+      "countValueKey": "value",
+      type: "averageDays"
     },
     {
-      "title": "Completed the application",
-      "countTargetKey": "completed_the_application",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "apply_completed_diff",
-      "descriptionValueKey": "rendered"
+      "title": "Offer acceptance rate",
+      "countTargetKey": "hiring_overview.offer_acceptance_rate",
+      "countValueKey": "value",
+      type: "averagePercentage"
     }
   ],
   "orientation": "vertical"
@@ -38,90 +38,283 @@ export const HIRING_OVERVIEW_CONFIG = {
 
 export const HIRING_OVERVIEW_DATA = [
   {
-    "engagement_conversion_events.prev_current": {
+    "hiring_overview.prev_current": {
       "value": "Previous"
     },
-    "engagement_conversion_events.cs_visits": {
-      "value": 48079,
-      "rendered": "48,079"
+    "hiring_overview.event_date": {
+      "value": "2024-07-23"
     },
-    "engagement_conversion_events.visited_jobsite": {
-      "value": 29725,
-      "rendered": "29,725"
+    "hiring_overview.time_to_fill": {
+      "value": 7.088002,
+      "rendered": "7.09"
     },
-    "engagement_conversion_events.applied_for_job": {
-      "value": 1189,
-      "rendered": "1,189"
+    "hiring_overview.time_to_hire": {
+      "value": 6.747549,
+      "rendered": "6.75"
     },
-    "engagement_conversion_events.completed_applications": {
-      "value": 0
-    },
-    "visited_job_page": {
-      "rendered": "61.83%",
-      "value": 0.618253291457809
-    },
-    "visitors_applied_for_job": {
-      "rendered": "4.00%",
-      "value": 0.04
-    },
-    "completed_the_application": {
-      "rendered": "0.00%",
-      "value": 0
-    },
-    "jobsite_visit_diff": {
-      "rendered": "",
-      "value": null
-    },
-    "job_applied_diff": {
-      "rendered": "",
-      "value": null
-    },
-    "apply_completed_diff": {
-      "rendered": "",
-      "value": null
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 62.3762,
+      "rendered": "62.38"
     }
   },
   {
-    "engagement_conversion_events.prev_current": {
+    "hiring_overview.prev_current": {
+      "value": "Previous"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-07-27"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 6.753235,
+      "rendered": "6.75"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.326964,
+      "rendered": "6.33"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 75.4747,
+      "rendered": "75.47"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Previous"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-07-29"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 7.04275,
+      "rendered": "7.04"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.37581,
+      "rendered": "6.38"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 74.2998,
+      "rendered": "74.30"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Previous"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-07-25"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 6.963937,
+      "rendered": "6.96"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.424444,
+      "rendered": "6.42"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 75.8462,
+      "rendered": "75.85"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Previous"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-07-28"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 6.890183,
+      "rendered": "6.89"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.235043,
+      "rendered": "6.24"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 75.4472,
+      "rendered": "75.45"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Previous"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-07-26"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 6.827478,
+      "rendered": "6.83"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.323974,
+      "rendered": "6.32"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 75.9455,
+      "rendered": "75.95"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Previous"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-07-24"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 7.021121,
+      "rendered": "7.02"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.515909,
+      "rendered": "6.52"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 76.2481,
+      "rendered": "76.25"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
       "value": "Current"
     },
-    "engagement_conversion_events.cs_visits": {
-      "value": 29116,
-      "rendered": "29,116"
+    "hiring_overview.event_date": {
+      "value": "2024-07-30"
     },
-    "engagement_conversion_events.visited_jobsite": {
-      "value": 17257,
-      "rendered": "17,257"
+    "hiring_overview.time_to_fill": {
+      "value": 7.138076,
+      "rendered": "7.14"
     },
-    "engagement_conversion_events.applied_for_job": {
-      "value": 39
+    "hiring_overview.time_to_hire": {
+      "value": 6.40795,
+      "rendered": "6.41"
     },
-    "engagement_conversion_events.completed_applications": {
-      "value": 0
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 73.8636,
+      "rendered": "73.86"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Current"
     },
-    "visited_job_page": {
-      "rendered": "59.27%",
-      "value": 0.5926981728259376
+    "hiring_overview.event_date": {
+      "value": "2024-08-03"
     },
-    "visitors_applied_for_job": {
-      "rendered": "0.23%",
-      "value": 0.002259952483050356
+    "hiring_overview.time_to_fill": {
+      "value": 6.942837,
+      "rendered": "6.94"
     },
-    "completed_the_application": {
-      "rendered": "0.00%",
-      "value": 0
+    "hiring_overview.time_to_hire": {
+      "value": 6.432927,
+      "rendered": "6.43"
     },
-    "jobsite_visit_diff": {
-      "rendered": "-41.94%",
-      "value": -0.4194449116904962
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 71.0392,
+      "rendered": "71.04"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Current"
     },
-    "job_applied_diff": {
-      "rendered": "-96.72%",
-      "value": -0.9671993271656855
+    "hiring_overview.event_date": {
+      "value": "2024-08-05"
     },
-    "apply_completed_diff": {
-      "rendered": "",
-      "value": null
+    "hiring_overview.time_to_fill": {
+      "value": 6.75022,
+      "rendered": "6.75"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.419355,
+      "rendered": "6.42"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 72.5417,
+      "rendered": "72.54"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Current"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-08-02"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 7.07518,
+      "rendered": "7.08"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.410463,
+      "rendered": "6.41"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 71.1375,
+      "rendered": "71.14"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Current"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-08-04"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 6.797646,
+      "rendered": "6.80"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.482255,
+      "rendered": "6.48"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 72.4324,
+      "rendered": "72.43"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Current"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-07-31"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 7.168889,
+      "rendered": "7.17"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.419878,
+      "rendered": "6.42"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 73.132,
+      "rendered": "73.13"
+    }
+  },
+  {
+    "hiring_overview.prev_current": {
+      "value": "Current"
+    },
+    "hiring_overview.event_date": {
+      "value": "2024-08-01"
+    },
+    "hiring_overview.time_to_fill": {
+      "value": 7.07275,
+      "rendered": "7.07"
+    },
+    "hiring_overview.time_to_hire": {
+      "value": 6.385965,
+      "rendered": "6.39"
+    },
+    "hiring_overview.offer_acceptance_rate": {
+      "value": 72.457,
+      "rendered": "72.46"
     }
   }
 ]
