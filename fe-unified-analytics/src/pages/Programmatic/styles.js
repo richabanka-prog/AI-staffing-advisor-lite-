@@ -60,9 +60,9 @@ export const ProgrammaticContainer = styled.div`
 
   @media only screen and (min-width: 1215px) and (max-width: 1536px) {
     .embeddedDashboard {
-      width: calc(100% + 3rem);
+      width: calc(100% + 7rem);
       height: calc(-13rem + 100vh);
-      margin: 0 0.76rem 0 -1.5rem;
+      margin: 0 0.76rem 0 -3.5rem;
     }
   }
 `;
@@ -97,7 +97,7 @@ export const FiltersContainer = styled.div`
   }
 `
 export const EmptyContainer = styled.div`
-  height: 90vh;
+  min-height: 65vh;
   width: 100%;
   display: flex;
   align-items: center;

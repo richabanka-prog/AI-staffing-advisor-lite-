@@ -123,6 +123,7 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
 
   const isLocked = !products?.length ||
     !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey) ||
     !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
 
@@ -155,14 +156,16 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
         </FiltersContainer>
       </HeaderContainer>
       <ContentContainer>
-        {!!embedUrl && (
-          <EmbeddedDashboard
-            embedURL={embedUrl}
-            lookerFilter={globalFilters}
-            localWidgetFilters={combinedFilters}
-            onDbLoad={toggleDbLoad}
-          />
-        )}
+        {
+          (!!embedUrl && !isLoading && !isLocked) && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={combinedFilters}
+              onDbLoad={toggleDbLoad}
+            />
+          )
+        }
         {(isLoading || isCampaignsLoading || isLocationsLoading) && (
           <EmptyContainer>
             <Loader size="medium" />

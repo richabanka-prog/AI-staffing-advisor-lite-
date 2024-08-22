@@ -48,7 +48,7 @@ const getDescription = (data, config) => {
   return ""
 }
 
-const getDesciptionFields = (item) => {
+const getDesciptionFields = (item, config) => {
   if (item.diffValue === 0) {
     return {
       description: "No change from previous period"
@@ -58,8 +58,8 @@ const getDesciptionFields = (item) => {
       description: "No data available"
     }
   } else if (!!item.diffValue) {
-    const isSpend = item.title.toLocaleLowerCase().includes("spend")
-    const img = item.diffValue >= 0 ? isSpend ? "redUp" : "greenUp" : isSpend ? "redDown" : "greenDown"
+    const isNormalDiff = config?.diffType === "normal"
+    const img = item.diffValue >= 0 ? isNormalDiff ? "greenUp" : "redUp" : isNormalDiff ? "redDown" : "greenDown"
     return {
       diffIcon: img,
       description: `${convertNegativePercentageToPositive(
@@ -167,7 +167,7 @@ export const parseData = (data, config) => {
     const chart = constructChart(data, config, item)
     return {
       ...fields,
-      ...getDesciptionFields(fields),
+      ...getDesciptionFields(fields, item),
       chart
     }
   });

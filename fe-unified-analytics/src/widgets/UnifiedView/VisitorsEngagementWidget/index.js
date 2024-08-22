@@ -43,7 +43,8 @@ const VisitorsEngagementWidget = ({
                     ...config,
                     scoreTargetKey: config?.scoreTargetKeyVisitors,
                     scoreParseType: config?.scoreParseTypeVisitors,
-                    scoreLabel: config.scoreLabelVisitors
+                    scoreLabel: config.scoreLabelVisitors,
+                    title: "Visitors"
                   }}
 
                 />
@@ -57,7 +58,8 @@ const VisitorsEngagementWidget = ({
                     ...config,
                     scoreTargetKey: config?.scoreTargetKeyEngagement,
                     scoreParseType: config?.scoreParseTypeEngagement,
-                    scoreLabel: config.scoreLabelEngagement
+                    scoreLabel: config.scoreLabelEngagement,
+                    title: "Score"
                   }}
                 />
               )

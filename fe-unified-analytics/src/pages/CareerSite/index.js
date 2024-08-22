@@ -123,6 +123,7 @@ const CareerSite = ({
 
   const isLocked = !products?.length ||
     !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey) ||
     !hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
 
@@ -156,7 +157,7 @@ const CareerSite = ({
       </HeaderContainer>
       <ContentContainer>
         {
-          !!embedUrl && (
+          (!!embedUrl && !isLoading && !isLocked) && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}

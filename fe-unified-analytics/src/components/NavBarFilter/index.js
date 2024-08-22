@@ -328,10 +328,11 @@ const NavBarFilter = ({
             <NavbarTextContainer type="account">
               <SelectionText>{`Account`}</SelectionText>
               <LabelContainer
+                style={{ pointerEvents: isAccountsFilterOpen ? "none" : "auto" }}
                 onClick={() => {
                   toggleAccountsFilter(!isAccountsFilterOpen)
                 }}
-                isOpen={isWebFilterOpen || isMobileFilterOpen}
+                isOpen={isAccountsFilterOpen}
               >
                 {accountSelection}
                 <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
@@ -342,6 +343,7 @@ const NavBarFilter = ({
                 <NavbarTextContainer>
                   <SelectionText>{currentProduct?.display || ""}</SelectionText>
                   <LabelContainer
+                    style={{ pointerEvents: (isWebFilterOpen || isMobileFilterOpen) ? "none" : "auto" }}
                     onClick={() => {
                       if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
                         toggleMobileFilter(!isMobileFilterOpen)
@@ -362,6 +364,7 @@ const NavBarFilter = ({
                 <NavbarTextContainer>
                   <SelectionText>{currentProduct?.display || ""}</SelectionText>
                   <LabelContainer
+                    style={{ pointerEvents: (isWebFilterOpen || isMobileFilterOpen) ? "none" : "auto" }}
                     onClick={() => {
                       if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
                         toggleMobileFilter(!isMobileFilterOpen)

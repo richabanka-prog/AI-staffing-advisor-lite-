@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 
 export const UpgradeContainer = styled.div`
-  padding: 2rem 5rem;
+  padding: 2rem;
   width: 100%;
   height: calc(100vh - 3.4rem);
   overflow: auto;
@@ -76,7 +76,7 @@ export const ImageContainer = styled.div`
       img {
         --imageHeight: 400px;
         height: calc(var(--imageHeight) * 2);
-        animation: slideVertical 8s linear infinite;
+        animation: slideVertical 10s linear infinite;
         object-fit: cover;
         width: 100%;
     }
@@ -106,7 +106,7 @@ export const ContentTextContainer = styled.div`
 export const VideoContainer = styled.div`
   flex: 1;
   margin: 1rem 10%;
-  border-radius: 2.5rem 2.5rem;
+  border-radius: 0.5rem;
   overflow: hidden;
 
   @keyframes slideHorizontal { 
@@ -124,7 +124,7 @@ export const VideoContainer = styled.div`
       img {
       --imageWidth: 800px;
       width: calc(var(--imageWidth) * 2);
-      animation: slideHorizontal 8s linear infinite;
+      animation: slideHorizontal 10s linear infinite;
       object-fit: contain;
       height: 100%;
     }

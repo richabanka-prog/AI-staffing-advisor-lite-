@@ -18,7 +18,7 @@ import Tab from "../../../components/common/Tab";
 
 import { constructChart, getLegends } from "./helpers";
 
-const TAB_OPTIONS = [{ name: "Click vs Apply" }, { name: "Apply vs Hire" }];
+const TAB_OPTIONS = [{ name: "Clicks vs Applies" }, { name: "Applies vs Hires" }];
 
 const ClickApplyHireWidget = ({
   data,

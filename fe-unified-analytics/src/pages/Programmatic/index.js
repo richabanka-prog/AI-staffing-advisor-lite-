@@ -12,7 +12,8 @@ import { useShallow } from "zustand/react/shallow";
 import {
   ProgrammaticContainer,
   ContentContainer,
-  FiltersContainer
+  FiltersContainer,
+  EmptyContainer
 } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
@@ -24,6 +25,7 @@ import Dialog from "../../components/common/Dialog";
 import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 import Datepicker from "../../components/common/Datepicker";
+import Loader from "../../components/common/Loader";
 import Upgrade from "../Upgrade";
 
 import {
@@ -264,10 +266,15 @@ export const Programmatic = ({
   }, [searchParams, views, advancedFilterOptions])
 
 
-  const isUnlocked = !!products?.find(item => item?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) &&
-    hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+  const isLoading = !products?.length || !hierarchy;
 
-  if (!isUnlocked) {
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) ||
+    !hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
     const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
     return (
@@ -317,13 +324,24 @@ export const Programmatic = ({
             />
           </FiltersContainer>
         )}
-        <EmbeddedDashboard
-          embedURL={embedUrl}
-          lookerFilter={globalFilters}
-          localWidgetFilters={localFilters}
-          onDbLoad={toggleDbLoad}
-          dashboards={dashboards}
-        />
+        {
+          (!!embedUrl && !isLoading && !isLocked) && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={localFilters}
+              onDbLoad={toggleDbLoad}
+              dashboards={dashboards}
+            />
+          )
+        }
+        {
+          isLoading && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
       </ContentContainer>
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>

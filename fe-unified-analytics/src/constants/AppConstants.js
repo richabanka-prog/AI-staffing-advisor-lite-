@@ -77,15 +77,15 @@ const PROGRAMMATIC_PRODUCT_TITLE = "All the programmatic insights you need, righ
 const PROGRAMMATIC_PRODUCT_TEXT = "With predictive analytics and an easy-to-use dashboard, you can review and compare performance and costs across all your talent sources in real time. Whether it's a job site, search engine, or social channel, get 360° visibility, including unique stats from your job ad exchange—unlike other programmatic platforms."
 
 
-const CAREER_SITE_UNLOCK_TITLE = "All the career site insights you need, right at your fingertips."
-const CAREER_SITE_UNLOCK_TEXT = "Optimize your career site with data-driven decisions and real-time analytics. Tailor the experience to job seekers by leveraging insights on engagement and conversion, ensuring they receive relevant information about your brand. Empower your team to enhance the site continuously based on actionable data to align with organizational goals and attract top talent."
-const CAREER_SITE_PRODUCT_TITLE = "Personalize the experience"
-const CAREER_SITE_PRODUCT_TEXT = "It’s time to make a career site that your candidates ❤️ and your competitors envy, without spending months on end or half your employer branding budget. One that enables you to rock those talent sourcing goals."
+const CAREER_SITE_UNLOCK_TITLE = "Hyper Personalized and Dynamic Career Sites That Let Your Brand Personality Shine Through"
+const CAREER_SITE_UNLOCK_TEXT = "Make your career site experience personal. Give job seekers relevant, up-to-date information about your brand and values. Real time tracking and analytics to improve engagement and conversion."
+const CAREER_SITE_PRODUCT_TITLE = "All the career site insights you need, right at your fingertips."
+const CAREER_SITE_PRODUCT_TEXT = "Optimize your career site with data-driven decisions and real-time analytics. Leverage insights on engagement and conversion to tailor the experience, ensuring job seekers get relevant brand information. Continuously enhance the site with actionable data to attract top talent."
 
-const CRM_UNLOCK_TITLE = "All the CRM analytics you need, right at your fingertips."
-const CRM_UNLOCK_TEXT = "Experience a seamless platform that consolidates data from every aspect of your CRM. Access real-time analytics and insights with just a click. Empower your team to collaborate more effectively by leveraging data-driven insights for success."
-const CRM_PRODUCT_TITLE = "AI-Powered Multi-Channel Engagement Platform"
-const CRM_PRODUCT_TEXT = "Make the most of your candidate database! Send automated yet personalized messages to job seekers on channels they like to use. Forge enduring relationships with your future hires, even before they apply to your jobs. Cut your dependence and spend on paid media in your hunt for great-fit talent."
+const CRM_UNLOCK_TITLE = "AI-Powered Multi-Channel Engagement Platform"
+const CRM_UNLOCK_TEXT = "Make the most of your candidate database! Send automated yet personalized messages to job seekers on channels they like to use. Forge enduring relationships with your future hires, even before they apply to your jobs. Cut your dependence and spend on paid media in your hunt for great-fit talent."
+const CRM_PRODUCT_TITLE = "All the CRM analytics you need, right at your fingertips."
+const CRM_PRODUCT_TEXT = "Experience a seamless platform that consolidates data from every aspect of your CRM. Access real-time analytics and insights with just a click. Empower your team to collaborate more effectively by leveraging data-driven insights for success."
 
 const OVERVIEW_UNLOCK_TITLE = "All Your Talent Sourcing Data and Predictive, Actionable Insights Unified in a Single View"
 const OVERVIEW_UNLOCK_TEXT = "Effortlessly integrate internal and third-party data into a unified platform. Say goodbye to fragmented information from career sites, CRMs, job boards, and more. Our solution empowers you to make informed decisions that elevate your sourcing strategy."

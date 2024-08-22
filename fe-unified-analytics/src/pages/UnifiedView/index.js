@@ -144,6 +144,7 @@ const UnifiedView = ({
 
   const isLocked = !products?.length ||
     !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey) ||
     !hierarchy?.[UNIFIED_VIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
 
@@ -251,7 +252,7 @@ const UnifiedView = ({
           </div>
         </div> */}
         {
-          !!embedUrl && (
+          (!!embedUrl && !isLoading && !isLocked) && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}
