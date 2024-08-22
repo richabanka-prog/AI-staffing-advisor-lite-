@@ -156,7 +156,7 @@ const NavbarFilterMobile = ({
                   <FilterContainer>
                     <DropdownOptionsContainer>
                       <BreadCrumbContainer>
-                        {currentEntity !== LOOKER_FILTER_KEYS.AGENCY_ID && (
+                        {currentEntity !== LOOKER_FILTER_KEYS.ACCOUNT_ID && (
                           <Icon
                             name="arrow-left"
                             onClick={filtersMetadata[currentEntity]?.onBack}

@@ -12,62 +12,37 @@ import { useShallow } from 'zustand/react/shallow';
 import {
   CareerSiteContainer,
   ContentContainer,
-  EmptyContainer
+  EmptyContainer,
+  FiltersContainer,
+  HeaderContainer
 } from "./styles"
 
-import Subheader from '../../components/Subheader';
+import Subheader from '../../components/common/Subheader';
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 import Loader from '../../components/common/Loader';
+import Datepicker from '../../components/common/Datepicker';
+import Upgrade from '../Upgrade';
 
 
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { formatDate } from '../../utils/dateHelpers';
 import Mixpanel from "../../services/MixPanel";
-
-import HorizontalBreakupWidget from '../../widgets/common/HorizontalBreakupWidget';
-import StatListWithIconWidget from '../../widgets/common/StatListWithIconWidget';
-import TrafficAndReachWidget from '../../widgets/CareerSite/TrafficAndReachWidget';
-import PieChartWithLegendsWidget from '../../widgets/common/PiechartWithLegendsWidget';
-import ColumnChartWidget from '../../widgets/common/ColumnChartWidget';
-import LineChartWithProgressStatsWidget from '../../widgets/common/LineChartWithProgressStatsWidget';
-import TableWidget from '../../widgets/common/SimpleTableWidget';
-import StatWithColumnChartWidget from '../../widgets/common/StatWithColumnChartWidget';
-import SpendAndImpactWidget from '../../widgets/CareerSite/SpendAndImpactWidget';
-import FunnelWidget from '../../widgets/common/FunnelWidget';
-import TimeDistributionWidget from '../../widgets/common/TimeDistributionWidget';
-import GeographicDistributionWidget from '../../widgets/common/GeographicDistributionWidget';
-import { OVERALL_SCORE_CONFIG, OVERALL_SCORE_DATA } from "../../configs/CareerSite/OverallScore";
-import { TRAFFIC_CONFIG, TRAFFIC_DATA } from '../../configs/CareerSite/Traffic';
-import { PAGE_WISE_METRICS_CONFIG, PAGE_WISE_METRICS_DATA } from '../../configs/CareerSite/PageWiseMetrics';
-import { VISITORS_BY_CONFIG, VISITORS_BY_DATA } from '../../configs/CareerSite/VisitorsBy';
-import { VISITORS_COMING_FROM_CONFIG, VISITORS_COMING_FROM_DATA } from '../../configs/CareerSite/VisitorsComingFrom';
-import { CONVERSION_CONFIG, CONVERSION_DATA } from '../../configs/CareerSite/Conversion';
-import { TRAFFIC_AND_REACH_CONFIG, TRAFFIC_AND_REACH_DATA } from '../../configs/CareerSite/TrafficAndReach';
-import { TIME_DISTRIBUTION_CONFIG, TIME_DISTRIBUTION_DATA } from '../../configs/CareerSite/TimeDistribution';
-import { GEOGRAPHIC_DISTRIBUTION_CONFIG, GEOGRAPHIC_DISTRIBUTION_DATA } from '../../configs/CareerSite/Demographic';
-import { ENGAGEMENT_SCORE_CONFIG, ENGAGEMENT_SCORE_DATA } from '../../configs/CareerSite/EngagementScore';
-import { ENGAGEMENT_METRICS_CONFIG, ENGAGEMENT_METRICS_DATA } from '../../configs/CareerSite/EngagementMetrics';
-import { CONVERSION_PERCENTAGE_CONFIG, CONVERSION_PERCENTAGE_DATA } from '../../configs/CareerSite/ConversionPercentage';
-import { CONVERSION_FUNNEL_CONFIG, CONVERSION_FUNNEL_DATA } from '../../configs/CareerSite/ConversionFunnel';
-import { BREAKDOWN_TRAFFIC_DATA } from '../../configs/CareerSite/BreakdownTraffic';
-// import { BREAKDOWN_SPEND_AND_IMPACT_CONFIG } from '../../configs/CareerSite/BreakdownSpendAndImpact';
-import { BREAKDOWN_TOP_SOURCES_CONFIG, BREAKDOWN_TOP_SOURCES_DATA } from '../../configs/CareerSite/BreakdownTopSources';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
-import BreakdownByCampaignWidget from '../../widgets/CareerSite/BreakdownByCampaignWidget';
-import { BREAKDOWN_BY_CAMPAIGN_CONFIG, BREAKDOWN_BY_CAMPAIGN_DATA } from '../../configs/CareerSite/BreakdownByCampaign';
-import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { buildPayload, getFiltersForDashboard } from './helpers';
 import { useFetchCampaigns, useFetchSources } from '../../api/careerSite';
+import { getSelectedEntityName, searchHierarchyAcrossProducts } from '../../utils/searchHelpers';
 
 const CareerSite = ({
   localWidgetFilters,
   viewMode,
-  isDbLoading = false
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { embedUrl } = useGlobalDataStore(useShallow((state) => ({
+  const { embedUrl, hierarchy, models, products } = useGlobalDataStore(useShallow((state) => ({
     embedUrl: state.embedUrl,
+    hierarchy: state.hierarchy,
+    models: state.models,
+    products: state.products
   })))
 
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
@@ -75,16 +50,17 @@ const CareerSite = ({
   })))
 
   const [selectedDate, setSelectedDate] = useState(null);
+  const [isDbLoading, toggleDbLoading] = useState(false)
 
   const {
     data: { data: campaigns = [] } = [],
     isLoading: isCampaignsLoading
-  } = useFetchCampaigns(buildPayload(getFiltersForDashboard(localWidgetFilters), "career_site_events.utm_campaign"))
+  } = useFetchCampaigns(buildPayload(getFiltersForDashboard(localWidgetFilters), "career_site_events.utm_campaign", models))
 
   const {
     data: { data: sources = [] } = [],
     isLoading: isSourcesLoading
-  } = useFetchSources(buildPayload(getFiltersForDashboard(localWidgetFilters), "career_site_events.utm_source"))
+  } = useFetchSources(buildPayload(getFiltersForDashboard(localWidgetFilters), "career_site_events.utm_source", models))
 
   const combinedFilters = useMemo(() => {
     const combined = {
@@ -143,158 +119,54 @@ const CareerSite = ({
     Mixpanel.trackEvent("Career Site Analytics Opened", {});
   }, []);
 
+  const isLoading = !products?.length || !hierarchy;
+
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey) ||
+    !hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (isLocked && !isLoading) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...CAREER_SITE_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
+
   return (
     <CareerSiteContainer>
-      <Subheader
-        selectedDate={selectedDate}
-        viewMode={viewMode}
-        onDateChange={onDateChange}
-        datePickerDisabled={isDbLoading}
-      />
+      <HeaderContainer>
+        <Subheader
+          title="Career site"
+          entity={getSelectedEntityName(hierarchy, globalFilters, CAREER_SITE_IDENTIFIERS)}
+          viewMode={viewMode}
+        />
+        <FiltersContainer>
+          <Datepicker
+            selected={selectedDate}
+            disabled={isDbLoading}
+            onChange={onDateChange}
+            className="Datepicker__mobile"
+          />
+        </FiltersContainer>
+      </HeaderContainer>
       <ContentContainer>
-        {/* <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
-          <div style={{ flex: 1 }}>
-            <HorizontalBreakupWidget
-              data={OVERALL_SCORE_DATA}
-              config={OVERALL_SCORE_CONFIG}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <StatListWithIconWidget
-              data={TRAFFIC_DATA}
-              config={TRAFFIC_CONFIG}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <PieChartWithLegendsWidget
-              data={VISITORS_COMING_FROM_DATA}
-              config={VISITORS_COMING_FROM_CONFIG}
-              uiConfig={{ width: 1189 }}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <StatListWithIconWidget
-              data={CONVERSION_DATA}
-              config={CONVERSION_CONFIG}
-            />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
-          <TrafficAndReachWidget
-            data={TRAFFIC_AND_REACH_DATA}
-            config={TRAFFIC_AND_REACH_CONFIG}
-            filters={{
-              "visitors": "unique^_visitors"
-            }}
-          // uiConfig={{
-          //   "width": 462
-          // }}
-          />
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
-          <div style={{ flex: 1 }}>
-            <PieChartWithLegendsWidget
-              data={VISITORS_BY_DATA}
-              config={VISITORS_BY_CONFIG}
-              uiConfig={{
-                "width": 462
-              }}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <TimeDistributionWidget
-              data={TIME_DISTRIBUTION_DATA}
-              config={TIME_DISTRIBUTION_CONFIG}
-              uiConfig={{
-                "width": 462
-              }}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <GeographicDistributionWidget
-              data={GEOGRAPHIC_DISTRIBUTION_DATA}
-              config={GEOGRAPHIC_DISTRIBUTION_CONFIG}
-              uiConfig={{
-                "width": 462
-              }}
-            />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
-          <div style={{ flex: 2 }}>
-            <LineChartWithProgressStatsWidget
-              data={ENGAGEMENT_SCORE_DATA}
-              config={ENGAGEMENT_SCORE_CONFIG}
-            />
-          </div>
-          <div style={{ flex: 5 }}>
-            <ColumnChartWidget
-              data={ENGAGEMENT_METRICS_DATA}
-              config={ENGAGEMENT_METRICS_CONFIG}
-              uiConfig={{
-                "width": 462
-              }}
-            />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
-          <div style={{ flex: 2, }}>
-            <LineChartWithProgressStatsWidget
-              config={CONVERSION_PERCENTAGE_CONFIG}
-              data={CONVERSION_PERCENTAGE_DATA}
-            />
-          </div>
-          <div style={{ flex: 5, display: "flex" }}>
-            <FunnelWidget
-              data={CONVERSION_FUNNEL_DATA}
-              config={CONVERSION_FUNNEL_CONFIG}
-              filters={{
-                "options": "[{\"career_site_events.utm_source\":\"Others\"},{\"career_site_events.utm_source\":\"QR\"}]",
-                "selection": "-NULL"
-              }}
-            // uiConfig={{
-            //   "width": 462
-            // }}
-            />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "50vh", width: "90vw" }}>
-          <BreakdownByCampaignWidget
-            config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
-            data={BREAKDOWN_BY_CAMPAIGN_DATA}
-            filters={{
-              "campaign": "",
-              "visitors": "unique^_visitors",
-              "campaigns": "[{\"career_site_events.utm_campaign\":\"test-campaign\"}]"
-            }}
-          // uiConfig={{
-          //   "width": 462
-          // }}
-          />
-        </div>
-        <div style={{ paddingBottom: "3rem", height: "50vh" }}>
-          <TableWidget
-            data={PAGE_WISE_METRICS_DATA}
-            config={PAGE_WISE_METRICS_CONFIG}
-            filters={{
-              "sort": "High visitors"
-            }}
-            uiConfig={{
-              "width": 462
-            }}
-          />
-        </div> */}
         {
           !!embedUrl && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}
               localWidgetFilters={combinedFilters}
+              onDbLoad={toggleDbLoading}
             />
           )
         }
         {
-          !embedUrl && (
+          isLoading && (
             <EmptyContainer>
               <Loader size="medium" />
             </EmptyContainer>

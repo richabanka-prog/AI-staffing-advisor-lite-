@@ -9,7 +9,7 @@ import { withTracing } from "../utils/helpers";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
-export const useFetchCategoriesAndLocationsData = (filters, category) => {
+export const useFetchCategoriesAndLocationsData = (filters, category, models) => {
   const categoryQueryEnabled =
     !!category &&
     !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
@@ -19,7 +19,7 @@ export const useFetchCategoriesAndLocationsData = (filters, category) => {
     {
       queryKey: ["categories", { ...filters }],
       queryFn: () =>
-        withTracing(getLookerData, buildCategoriesPayload(filters)),
+        withTracing(getLookerData, buildCategoriesPayload(filters, models)),
       staleTime: Infinity,
       keepPreviousData: true,
       retry: 1,
@@ -30,7 +30,7 @@ export const useFetchCategoriesAndLocationsData = (filters, category) => {
     {
       queryKey: ["locations", { ...filters, category }],
       queryFn: () =>
-        withTracing(getLookerData, buildLocationsPayload(filters, category)),
+        withTracing(getLookerData, buildLocationsPayload(filters, category, models)),
       staleTime: Infinity,
       keepPreviousData: true,
       retry: 1,
