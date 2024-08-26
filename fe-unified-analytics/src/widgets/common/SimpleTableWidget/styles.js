@@ -35,6 +35,7 @@ export const TableContainer = styled.div`
   flex: 1;
   height: 100%;
   overflow: auto;
+  border-top: none;
 `;
 export const RightAlign = styled.div`
   text-align: right;

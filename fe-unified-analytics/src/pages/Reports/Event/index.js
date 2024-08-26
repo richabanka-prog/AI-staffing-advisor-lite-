@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from "react";
+import { useShallow } from 'zustand/react/shallow';
 
 import { EventReportContainer } from "./styles";
 
@@ -10,6 +11,7 @@ import { useFetchEventReportData } from "../../../api/reports";
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from "../../../utils/helpers";
 import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers";
 import { EVENT_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
+import { useGlobalDataStore } from '../../../stores/global';
 
 const EventReport = ({
   lookFilters,
@@ -21,8 +23,12 @@ const EventReport = ({
   onLoad,
   onDownload,
 }) => {
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const { data: { data = [] } = {}, isLoading } = useFetchEventReportData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE),
+    buildPayload(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE)
   );
 

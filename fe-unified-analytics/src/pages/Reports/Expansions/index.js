@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { ExpansionsReportContainer } from './styles';
 
@@ -10,6 +11,7 @@ import { useFetchExpansionsData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
 import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
 import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const ExpansionsReport = ({
   lookFilters,
@@ -21,11 +23,15 @@ const ExpansionsReport = ({
   onLoad,
   onDownload
 }) => {
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const {
     data: { data = [] } = {},
     isLoading,
   } = useFetchExpansionsData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE),
+    buildPayload(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE)
   );
 

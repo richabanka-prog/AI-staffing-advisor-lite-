@@ -1,11 +1,12 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { getModel } from "../../utils/helpers";
 
 const COUNTRY_ID = "crm_talent_pool_data.country";
 const CAMPAIGN_FIELD_ID = "crm_engagement_rate.campaign";
 
-export const buildCountryListPayload = (params) => {
+export const buildCountryListPayload = (params, models) => {
   const payload = {
-    model: "crm",
+    model: getModel(models, CRM_IDENTIFIERS.modelKey),
     view: "crm_talent_pool_data",
     fields: [COUNTRY_ID],
     filters: {
@@ -20,9 +21,9 @@ export const buildCountryListPayload = (params) => {
   return payload;
 };
 
-export const buildCampaignListPayload = (params) => {
+export const buildCampaignListPayload = (params, models) => {
   const payload = {
-    model: "crm",
+    model: getModel(models, CRM_IDENTIFIERS.modelKey),
     view: "crm_engagement_rate",
     fields: [CAMPAIGN_FIELD_ID],
     filters: {
