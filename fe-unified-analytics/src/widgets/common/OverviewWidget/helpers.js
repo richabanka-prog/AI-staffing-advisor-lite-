@@ -4,7 +4,7 @@ import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey, form
 const getDesciptionFields = (item) => {
   if (item.diffValue === 0) {
     return {
-      description: "No change from previous period"
+      description: "No data available"
     }
   } else if (!!item.diffValue) {
     const isSpend = item.title.toLocaleLowerCase().includes("spend")

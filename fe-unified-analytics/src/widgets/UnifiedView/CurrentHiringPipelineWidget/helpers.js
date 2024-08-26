@@ -6,9 +6,11 @@ import { RightAlign } from "./styles";
 const NUMBER_TYPES = ["number", "percentage"];
 
 const parseSeconds = (secondsValue) => {
-  const date = new Date(secondsValue * 1000);
-  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+  const minsTotal = Math.floor(secondsValue / 60);
+  const hours = Math.floor(minsTotal / 60);
+  const mins = Math.floor(minsTotal % 60);
+  const seconds = Math.floor(secondsValue % 60);
+  return `${hours !== 0 ? hours + "h :" : ""}${mins}m : ${seconds}s`
 }
 
 export const getStats = (data, config) => {
