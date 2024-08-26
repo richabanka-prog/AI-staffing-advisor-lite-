@@ -236,13 +236,13 @@ function MainApp() {
       } else {
         const sections = [...getSections(additionalDashboards)];
         const selected = sections
-          .flatMap((item) => item.options)
-          .find((item) => {
-            if (!!item?.isActive) return item.isActive(location);
-            return true;
-          });
+          .flatMap(item => item.options)
+          .find(item => {
+            if (!!item?.isActive) return item.isActive(location)
+            return true
+          })
         if (selected?.title !== currentProduct?.title) {
-          setCurrentProduct(selected);
+          setCurrentProduct(selected)
         }
       }
     }
@@ -386,9 +386,9 @@ function MainApp() {
           : dashboards?.[DASHBOARD_MAP.client].id;
       setSearchParams({
         ...params,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
-      });
-      return;
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
+      })
+      return
     }
 
     const defaultFilter = doesDefaultFilterExist(views, location);

@@ -130,7 +130,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
           )}
         </>
       )}
-      {(!data?.length || !chartOptions) && <WidgetEmptyState />}
+      {!data?.length && <WidgetEmptyState />}
     </StatWithLineChartWidgetContainer>
   );
 };
