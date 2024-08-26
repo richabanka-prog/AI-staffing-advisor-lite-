@@ -15,10 +15,12 @@ export const Widget = styled.div`
   width: 100%;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
   padding: 1rem;
+  flex: 1;
 
   &:nth-child(odd) {
     background-color: #f7fafc;
@@ -73,7 +75,9 @@ export const ValueH7Med = styled.div`
 `;
 
 export const Span = styled.div`
+  flex:1;
   display: flex;
+  align-items: center;
 `;
 
 export const EmptyData = styled.p`
@@ -114,6 +118,8 @@ export const ContentContainer = styled.div`
   height: 100%;
   flex: 1;
   overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
 `;
 
 export const EmptyContainer = styled.div`

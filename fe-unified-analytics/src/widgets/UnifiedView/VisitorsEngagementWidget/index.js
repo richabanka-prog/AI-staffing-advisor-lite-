@@ -71,7 +71,6 @@ const VisitorsEngagementWidget = ({
         !data?.length && (
           <EmptyContainer>
             <EmptyText text="No data available" />
-            <EmptyText text="Upgrade your plan to access visitor and engagement insights" />
           </EmptyContainer>
         )
       }

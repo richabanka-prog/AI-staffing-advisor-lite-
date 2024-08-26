@@ -46,8 +46,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { getProductMetadata } from "./metadataHelpers";
-import { getSelectionText, getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
-import { UPGRADE_ROUTE } from "../../constants/AppRoutes";
+import { getBreadcrumbTextGlobal, getSelectionText, getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
 
 const NavBarFilter = ({
   loadingStates,
@@ -189,11 +188,11 @@ const NavBarFilter = ({
   };
 
   const selectedAccountOption = accountOptions?.find(
-    (accountOption) => accountOption.id === navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    (accountOption) => accountOption.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
   );
 
   const selectedSubAccountOption = subAccountOptions?.find(
-    (sa) => sa.id === navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+    (sa) => sa.id === globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
   );
 
   const filtersMetadata = getProductMetadata({
@@ -231,8 +230,6 @@ const NavBarFilter = ({
   ]);
 
   useEffect(() => {
-    if (!hierarchy || !currentProduct) return
-    const hierarchyData = hierarchy?.[currentProduct?.productKey]
     if (!!globalFilters) {
       const {
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
@@ -251,16 +248,8 @@ const NavBarFilter = ({
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       }))
-      // if (!isFiltersValid(hierarchyData, globalFilters)) {
-      //   const params = Object.fromEntries([...searchParams]);
-      //   const urlSearchParams = "?" + new URLSearchParams(params).toString();
-      //   navigate({
-      //     pathname: UPGRADE_ROUTE,
-      //     search: urlSearchParams,
-      //   });
-      // }
     }
-  }, [globalFilters, hierarchy, currentProduct, navigate, searchParams]);
+  }, [globalFilters, setNavFilters]);
 
   useEffect(() => {
     if (isWebFilterOpen || isMobileFilterOpen) {
@@ -291,6 +280,7 @@ const NavBarFilter = ({
   }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards, globalFilters])
 
   const { accountSelection, productSelection } = getSelectionText(hierarchy, globalFilters, currentProduct)
+  const { productFilterTitle = "", productFilterSelection = "" } = getBreadcrumbTextGlobal({ hierarchy, filters: globalFilters, product: currentProduct, views })
   const breadCrumbTextMobile = getSelectionTextBreadcrumbMobile({
     hierarchyData: hierarchy,
     filters: navFilters,
@@ -314,7 +304,12 @@ const NavBarFilter = ({
 
   const currentLevel = getCurrentLevel(navFilters, currentProduct)
 
-  const isProductsFiltersDisabled = !(!!globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] && !!globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
+  const shouldShowViewsDropdown = (() => {
+    if (Object.values(filtersMetadata || {}).length > 2) return true
+    if (!views?.length || !currentProduct) return false
+    const currentProductViews = views.filter(item => item.dashboardId === globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+    return !!currentProductViews?.length
+  })()
 
   if (!hierarchy) {
     return null;
@@ -339,9 +334,9 @@ const NavBarFilter = ({
               </LabelContainer>
             </NavbarTextContainer>
             {
-              (Object.values(filtersMetadata || {}).length > 2) ? (
+              shouldShowViewsDropdown && (
                 <NavbarTextContainer>
-                  <SelectionText>{currentProduct?.display || ""}</SelectionText>
+                  <SelectionText>{productFilterTitle}</SelectionText>
                   <LabelContainer
                     style={{ pointerEvents: (isWebFilterOpen || isMobileFilterOpen) ? "none" : "auto" }}
                     onClick={() => {
@@ -356,28 +351,7 @@ const NavBarFilter = ({
                     isOpen={isWebFilterOpen || isMobileFilterOpen}
                   >
                     <Icon name="navbar-filter" alt="saved reports" />
-                    {productSelection}
-                    <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
-                  </LabelContainer>
-                </NavbarTextContainer>
-              ) : (
-                <NavbarTextContainer>
-                  <SelectionText>{currentProduct?.display || ""}</SelectionText>
-                  <LabelContainer
-                    style={{ pointerEvents: (isWebFilterOpen || isMobileFilterOpen) ? "none" : "auto" }}
-                    onClick={() => {
-                      if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
-                        toggleMobileFilter(!isMobileFilterOpen)
-                      }
-                      else {
-                        toggleWebFilter(!isMobileFilterOpen)
-                      }
-                      setSearchValue("")
-                    }}
-                    isOpen={isWebFilterOpen || isMobileFilterOpen}
-                  >
-                    <Icon name="navbar-filter" alt="saved reports" />
-                    Saved views
+                    {productFilterSelection}
                     <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
                   </LabelContainer>
                 </NavbarTextContainer>

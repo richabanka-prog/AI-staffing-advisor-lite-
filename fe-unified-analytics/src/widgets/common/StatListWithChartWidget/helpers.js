@@ -115,7 +115,9 @@ const parseValueForCurrent = (data, config, dataMap) => {
   }
   if (dataMap?.type === "averageDays") {
     const average = current.reduce((acc, item) => acc + item[dataMap?.countTargetKey]?.[dataMap?.countValueKey], 0) / current.length
-    return `${parseInt(Math.ceil(average))} days`
+    const days = parseInt(average / 24)
+    const hours = parseInt(average % 24)
+    return `${days}d, ${hours}hrs`
   }
   if (dataMap?.type === "averagePercentage") {
     const average = current.reduce((acc, item) => acc + item[dataMap?.countTargetKey]?.[dataMap?.countValueKey], 0) / current.length
@@ -193,6 +195,7 @@ export const constructChart = (data, config, dataMap) => {
       "text": ""
     },
     "yAxis": {
+      min: 0,
       "title": {
         "enabled": false
       },

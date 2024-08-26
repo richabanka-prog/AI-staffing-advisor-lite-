@@ -29,7 +29,7 @@ export const Title = styled.div`
   font-size: 1.2rem;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.4rem;
 `
 export const EntityText = styled.div`
   color: #3D4759;
@@ -60,6 +60,7 @@ export const ImageContainer = styled.div`
   overflow: hidden;
   height: 600px;
   margin-top: 2rem;
+  padding-right: 2rem;
 
   @keyframes slideVertical { 
     from {

@@ -44,7 +44,15 @@ export const UnifiedViewContainer = styled.div`
     }
   }
 
-  @media only screen and (min-width: 1215px) and (max-width: 1536px) {
+  @media only screen and (min-width: 1215px) and (max-width: 1376px) {
+    .embeddedDashboard {
+      width: calc(100% + 2.5rem);
+      height: calc(-13rem + 100vh);
+      margin: 0 0.76rem 0 -1.5rem;
+    }
+  }
+
+  @media only screen and (min-width: 1376px) and (max-width: 1536px) {
     .embeddedDashboard {
       width: calc(100% + 7rem);
       height: calc(-13rem + 100vh);
@@ -78,13 +86,10 @@ export const FiltersContainer = styled.div`
   }
 `
 export const ContentContainer = styled.div`
-  padding: 1rem 0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  overflow-x: hidden;
-  height: 80vh;
-  overflow-y: scroll;
+  padding: 1rem 0;
 `
 export const EmptyContainer = styled.div`
   min-height: 70vh;

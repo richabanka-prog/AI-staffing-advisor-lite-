@@ -24,7 +24,7 @@ export const Header = styled.div`
 `
 export const Title = styled.span`
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.1rem;
   color: #3D4759;
 

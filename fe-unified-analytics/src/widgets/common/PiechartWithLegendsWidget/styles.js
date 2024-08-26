@@ -16,6 +16,7 @@ export const Header = styled.div`
   -webkit-box-pack: justify;
   gap: 1rem;
   align-items: center;
+  padding-right: 0.7rem;
 
   ${(props) =>
     !!props.screenWidth &&

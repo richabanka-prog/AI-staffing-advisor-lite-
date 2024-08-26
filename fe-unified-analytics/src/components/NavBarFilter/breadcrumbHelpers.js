@@ -14,6 +14,80 @@ export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) =
   return text
 }
 
+export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) => {
+  const results = searchHierarchyAcrossProducts(hierarchy, filters)
+  const selection = {
+    productFilterTitle: "",
+    productFilterSelection: ""
+  }
+  if (!product?.productKey || !results) return selection
+  switch (product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey: {
+      if (!!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+        selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || results?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+      } else if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else {
+        selection.productFilterTitle = "Clients"
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+      }
+      break
+    }
+    case CAREER_SITE_IDENTIFIERS.productKey: {
+      if (!!filters?.[LOOKER_FILTER_KEYS.SITE_ID]) {
+        selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.SITE_ID]
+      } else if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else {
+        selection.productFilterTitle = "Sites"
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.SITE_ID] || "All sites"
+      }
+      break
+    }
+    case CRM_IDENTIFIERS.productKey: {
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else {
+        selection.productFilterTitle = "Saved views"
+        selection.productFilterSelection = "No view selected"
+      }
+      break
+    }
+    case UNIFIED_VIEW_IDENTIFIERS.productKey: {
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else {
+        selection.productFilterTitle = "Saved views"
+        selection.productFilterSelection = "No view selected"
+      }
+      break
+    }
+    default: {
+      selection.productFilterTitle = "Saved views"
+      selection.productFilterSelection = "No view selected"
+    }
+  }
+  return selection
+}
+
 const getProgrammaticBreadcrumbText = ({
   selection,
   filters,

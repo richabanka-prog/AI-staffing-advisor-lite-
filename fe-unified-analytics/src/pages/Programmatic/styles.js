@@ -58,7 +58,15 @@ export const ProgrammaticContainer = styled.div`
     }
   }
 
-  @media only screen and (min-width: 1215px) and (max-width: 1536px) {
+  @media only screen and (min-width: 1215px) and (max-width: 1376px) {
+    .embeddedDashboard {
+      width: calc(100% + 3rem);
+      height: calc(-13rem + 100vh);
+      margin: 0 0.76rem 0 -1.5rem;
+    }
+  }
+
+  @media only screen and (min-width: 1376px) and (max-width: 1536px) {
     .embeddedDashboard {
       width: calc(100% + 7rem);
       height: calc(-13rem + 100vh);

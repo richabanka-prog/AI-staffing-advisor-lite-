@@ -17,7 +17,7 @@ import Option from "./Section/Option";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { getSections } from "./helpers";
-import { LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
+import { COMMON_GLOBAL_FILTERS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
 
 const Sidebar = ({
   dashboardList,
@@ -57,6 +57,17 @@ const Sidebar = ({
       }
       setCurrentProduct(opt)
       setSelectedOption(opt)
+      if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+      }
+      if (opt?.globalFilters) {
+        const commonFilters = [...COMMON_GLOBAL_FILTERS, ...opt?.globalFilters]
+        Object.keys(params).forEach(item => {
+          if (!commonFilters.includes(item)) {
+            delete params[item]
+          }
+        })
+      }
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setEmbedUrl("")
       navigate({
