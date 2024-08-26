@@ -20,7 +20,11 @@ export const useFetchCampaignPerformanceData = (payload, filters) => {
 }
 
 export const useFetchJobPerformanceData = (payload, filters) => {
-  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  const enabled = !!filters && (
+    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  )
 
   return useQuery(
     ['jobPerformance', { ...filters }],
@@ -50,7 +54,12 @@ export const useFetchCampaignPerformanceMetrics = (payload, filters) => {
 }
 
 export const useFetchJobPerformanceMetrics = (payload, filters) => {
-  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  const enabled = !!filters && (
+    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  )
+
   return useQuery(
     ['jobMetrics', { ...filters }],
     () => (
@@ -109,7 +118,11 @@ export const useFetchExpansionsData = (payload, filters) => {
 }
 
 export const useFetchEventReportData = (payload, filters) => {
-  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  const enabled = !!filters && (
+    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  )
 
   return useQuery(
     ['event', { ...filters }],
@@ -125,7 +138,11 @@ export const useFetchEventReportData = (payload, filters) => {
 }
 
 export const useFetchExpansionsMetrics = (payload, filters) => {
-  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  const enabled = !!filters && (
+    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  )
   return useQuery(
     ['expansionsMetrics', { ...filters }],
     () => (
@@ -140,7 +157,11 @@ export const useFetchExpansionsMetrics = (payload, filters) => {
 }
 
 export const useFetchTotalStatsData = (payload, filters) => {
-  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  const enabled = !!filters && (
+    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  )
 
   return useQuery(
     ['totalStats', { ...filters }],
@@ -156,7 +177,11 @@ export const useFetchTotalStatsData = (payload, filters) => {
 }
 
 export const useFetchTotalStatsMetrics = (payload, filters) => {
-  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  const enabled = !!filters && (
+    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  )
   return useQuery(
     ['totalStats', { ...filters }],
     () => (
@@ -171,7 +196,11 @@ export const useFetchTotalStatsMetrics = (payload, filters) => {
 }
 
 export const useFetchUtmTags = (payload, filters) => {
-  const enabled = !!filters && (!!filters[LOOKER_FILTER_KEYS.AGENCY_ID] && !!filters[LOOKER_FILTER_KEYS.CLIENT_ID])
+  const enabled = !!filters && (
+    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
+    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  )
   return useQuery(
     ['utmTags', { ...filters }],
     () => (

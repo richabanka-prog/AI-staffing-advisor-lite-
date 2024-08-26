@@ -20,3 +20,10 @@ export const ViewsContainer = styled.div`
    max-height: 50vh;
   }
 `
+export const EmptyContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 30vh;
+  flex: 1;
+`
