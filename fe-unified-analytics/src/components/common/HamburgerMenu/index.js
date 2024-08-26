@@ -57,14 +57,13 @@ const HamburgerMenu = ({
     useShallow((state) => ({
       dashboards: state.dashboards,
       showMarketInsights: state.showMarketInsights,
-      products: state.products,
+      products: state.products
     }))
   );
 
   const { setEmbedUrl } = useGlobalFiltersStore(
     useShallow((state) => ({
       setEmbedUrl: state.setEmbedUrl,
-      products: state.products
     }))
   );
 

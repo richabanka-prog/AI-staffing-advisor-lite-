@@ -60,15 +60,15 @@ const CareerSite = ({
     hierarchy: state.hierarchy,
     models: state.models,
     products: state.products,
-    dashboards : state.dashboards,
+    dashboards: state.dashboards,
   })))
 
-  const { globalFilters, embedUrl, setEmbedUrl , setCurrentProduct} = useGlobalFiltersStore(
+  const { globalFilters, embedUrl, setEmbedUrl, setCurrentProduct } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       embedUrl: state.embedUrl,
-      setCurrentProduct : state.setCurrentProduct,
-      setEmbedUrl : state.setEmbedUrl,
+      setCurrentProduct: state.setCurrentProduct,
+      setEmbedUrl: state.setEmbedUrl,
     }))
   );
 
