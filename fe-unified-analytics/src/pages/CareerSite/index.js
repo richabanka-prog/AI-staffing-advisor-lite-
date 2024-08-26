@@ -143,7 +143,8 @@ const CareerSite = ({
       <HeaderContainer>
         <Subheader
           title="Career site"
-          entity={getSelectedEntityName(hierarchy, globalFilters, CAREER_SITE_IDENTIFIERS)}
+          entity={getSelectedEntityName(hierarchy, globalFilters, CAREER_SITE_IDENTIFIERS).name}
+          entityType={getSelectedEntityName(hierarchy, globalFilters, CAREER_SITE_IDENTIFIERS).type}
           viewMode={viewMode}
         />
         <FiltersContainer>

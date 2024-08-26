@@ -184,7 +184,7 @@ export const UNIFIED_VIEW_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
     LOOKER_FILTER_KEYS.CLIENT_ID,
   ],
-  subtitle: "Track, manage, and forecast your your job performance, etc.",
+  subtitle: "Track, manage, and forecast your job performance, etc.",
   unlockDetails: {
     bannerSrc: "Overview_widgets.png",
     unlockTitle: OVERVIEW_UNLOCK_TITLE,

@@ -46,7 +46,7 @@ const Upgrade = ({
           <TextContainer>
             <Title>
               <Icon height="24" width="24" name="premium" alt="premium" />
-              Unlock analytics
+              <span>Unlock analytics</span>
             </Title>
             <EntityText>for <strong>{entity}</strong> with our</EntityText>
             <HeroText>{unlockTitle}</HeroText>

@@ -13,8 +13,14 @@ export const Wrapper = styled.div`
 `
 export const HeroContainer = styled.div`
   display: flex;
-  gap: 1rem;
-  border-bottom: ${props => !!props.border ? "1px solid #9A9A9A" : "none"};
+  gap: 5rem;
+  border-style: solid;
+  border-width: 1px;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-image: radial-gradient(#9A9A9A, #F1F1F1) 1;
+
 `
 export const TextContainer = styled.div`
   display: flex;
@@ -30,6 +36,10 @@ export const Title = styled.div`
   display: flex;
   align-items: center;
   gap: 0.4rem;
+
+  span {
+    padding-top: 0.2rem;
+  }
 `
 export const EntityText = styled.div`
   color: #3D4759;
@@ -41,6 +51,7 @@ export const HeroText = styled.div`
   color: #111928;
   font-weight: 600;
   font-size: 1.6rem;
+  padding-top: 0.8rem;
 `
 export const Subtext = styled.div`
   color: #637381;
@@ -52,7 +63,7 @@ export const ButtonsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding-top: 0.5rem;
+  padding-top: 2.5rem;
 `
 export const ImageContainer = styled.div`
   display: flex;
@@ -101,12 +112,12 @@ export const ContentTextContainer = styled.div`
   gap: 1rem;
   align-items: center;
   justify-content: center;
-  padding: 1rem 20%;
+  padding: 1rem 25%;
   text-align: center;
 `
 export const VideoContainer = styled.div`
   flex: 1;
-  margin: 1rem 10%;
+  margin: 1rem 2rem;
   border-radius: 0.5rem;
   overflow: hidden;
 

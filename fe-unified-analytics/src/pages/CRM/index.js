@@ -143,7 +143,8 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
       <HeaderContainer>
         <Subheader
           title="CRM"
-          entity={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS)}
+          entity={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).name}
+          entityType={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).type}
           viewMode={viewMode}
         />
         <FiltersContainer>

@@ -254,7 +254,7 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
   if (!hierarchy || !filters) return ""
   const searchResults = searchHierarchyData(hierarchy, filters, product)
   if (!searchResults) return ""
-  let entityName = ""
+  let entityName = "", entityType = ""
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
       entityName = searchResults.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
@@ -262,28 +262,43 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
         searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ? "Job Group" :
+        !!searchResults.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ? "Campaign" :
+          !!searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ? "Client" :
+            !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+              !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case CAREER_SITE_IDENTIFIERS.productKey:
       entityName = searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ? "Site" :
+        !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+          !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case CRM_IDENTIFIERS.productKey:
       entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case JOB_SITE_IDENTIFIERS.productKey:
       entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     default:
       entityName = ""
+      entityType = ""
   }
-  return entityName
+  return { name: entityName, type: entityType }
 }
 
 export const searchHierarchyAcrossProducts = (hierarchy, filters) => {

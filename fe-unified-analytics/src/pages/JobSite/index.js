@@ -211,7 +211,8 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
             hierarchy,
             globalFilters,
             JOB_SITE_IDENTIFIERS
-          )}
+          ).name}
+          entityType={getSelectedEntityName(hierarchy, globalFilters, JOB_SITE_IDENTIFIERS).type}
           viewMode={viewMode}
           scheduleEnabled={false}
         />
@@ -273,7 +274,7 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
               config={CONVERSION_PERCENTAGE_CONFIG}
             />
           </div>
-          <div style={{ flex: 1}}>
+          <div style={{ flex: 1 }}>
             <FunnelWidget
               data={CONVERSION_FUNNEL_DATA}
               config={CONVERSION_FUNNEL_CONFIG}

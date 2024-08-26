@@ -298,8 +298,9 @@ export const Programmatic = ({
       <ContentContainer>
         {isCurrentDashboardUADashboard && (
           <Subheader
-            title="Programmatic"
-            entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS)}
+            title={PROGRAMMATIC_IDENTIFIERS.display}
+            entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).name}
+            entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
             viewMode={viewMode}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}

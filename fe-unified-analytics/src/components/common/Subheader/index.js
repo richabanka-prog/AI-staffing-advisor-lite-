@@ -19,6 +19,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/globa
 const Subheader = ({
   title,
   entity,
+  entityType,
   showWelcomeText = false,
   saveViewEnabled = true,
   scheduleEnabled = true,
@@ -52,7 +53,7 @@ const Subheader = ({
           !showWelcomeText && (
             <>
               <Title>{title}</Title>
-              <Text>Showing {title} analytics for <strong>{entity}</strong></Text>
+              <Text>Showing analytics for {entityType} <strong>{entity}</strong></Text>
             </>
           )
         }
