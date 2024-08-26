@@ -19,7 +19,7 @@ import Dropdown from "../../../components/common/Dropdown";
 
 import { constructChartDataAndLegends, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import { getCurrencyKey, getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const DonutChartWidget = ({
@@ -35,8 +35,9 @@ const DonutChartWidget = ({
   const isEmptyData = parsedData?.every((item) => !item.value);
 
   const chartOptions = useMemo(() => {
-    return constructChartDataAndLegends(parsedData, uiConfig);
-  }, [data, config, selection]);
+    const currencyKey = getCurrencyKey(data)
+    return constructChartDataAndLegends(parsedData, currencyKey, config, uiConfig);
+  }, [data, config, uiConfig]);
 
   const handleDropdownUpdate = (updatedDropdownValue) => {
     setSelection(updatedDropdownValue);
