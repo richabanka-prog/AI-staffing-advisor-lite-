@@ -28,5 +28,5 @@ export const Line = styled.div`
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
-
+  gap: 8px;
 `

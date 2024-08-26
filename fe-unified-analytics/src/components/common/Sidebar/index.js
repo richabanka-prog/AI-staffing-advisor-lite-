@@ -18,7 +18,7 @@ import Option from "./Section/Option";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { getSections } from "./helpers";
-import { COMMON_GLOBAL_FILTERS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
+import { JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
 
 const Sidebar = ({
   dashboardList,

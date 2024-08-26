@@ -11,7 +11,8 @@ import {
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
-  COMMON_GLOBAL_FILTERS
+  COMMON_GLOBAL_FILTERS,
+  JOB_SITE_IDENTIFIERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
@@ -37,13 +38,14 @@ export const processHierarchyData = (hierarchyData, products) => {
     [CAREER_SITE_IDENTIFIERS.productKey]: [],
     [CRM_IDENTIFIERS.productKey]: [],
     [UNIFIED_VIEW_IDENTIFIERS.productKey]: [],
+    [JOB_SITE_IDENTIFIERS.productKey]: [],
   }
 
   const programmatic = hierarchyData.find(item => item.data.config.url.includes(PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey))
   const careerSite = hierarchyData.find(item => item.data.config.url.includes(CAREER_SITE_IDENTIFIERS.apiIdentifierKey))
   const crm = hierarchyData.find(item => item.data.config.url.includes(CRM_IDENTIFIERS.apiIdentifierKey))
   const unifiedView = hierarchyData.find(item => item.data.config.url.includes(UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey))
-
+  const jobSite = hierarchyData.find(item => item.data.config.url.includes(JOB_SITE_IDENTIFIERS.apiIdentifierKey))
 
   if (programmatic?.data?.data?.data?.length) {
     processed[PROGRAMMATIC_IDENTIFIERS.productKey] = programmatic.data.data.data
@@ -59,6 +61,10 @@ export const processHierarchyData = (hierarchyData, products) => {
 
   if (unifiedView?.data?.data?.data?.length) {
     processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data.data
+  }
+
+  if (jobSite?.data?.data?.data?.length) {
+    processed[JOB_SITE_IDENTIFIERS.productKey] = jobSite.data.data.data
   }
 
   return processed

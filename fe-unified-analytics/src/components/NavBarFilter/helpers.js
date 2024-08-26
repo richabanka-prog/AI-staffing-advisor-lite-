@@ -5,7 +5,8 @@ import {
   STATUS_OPTIONS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS
+  UNIFIED_VIEW_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS
 } from "../../constants/AppConstants";
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }]
@@ -178,6 +179,9 @@ export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
 };
 
 export const getAccountSubAccountOptions = (hierarchy) => {
+  if(!hierarchy?.length){
+    return [];
+  }
   return hierarchy.map(account => ({
     id: account.id,
     title: account.name,
@@ -240,6 +244,12 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
       if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
       if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return {
+        ...navFilters,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+      };
     default:
       return ""
   }

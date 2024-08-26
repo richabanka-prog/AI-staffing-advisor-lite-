@@ -2,7 +2,12 @@ import { getIconUrl } from "../../../constants/ApiRoutes";
 import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey, formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const getDesciptionFields = (item) => {
-  if (item.diffValue === 0) {
+  if(isNaN(Number(item.diffValue))){
+    return {
+      description: ""
+    }
+  }
+  else if (item.diffValue === 0) {
     return {
       description: "No data available"
     }

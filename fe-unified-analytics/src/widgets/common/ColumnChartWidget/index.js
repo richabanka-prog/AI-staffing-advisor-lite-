@@ -69,7 +69,7 @@ const ColumnChartWidget = ({
           )
         }
       </Header>
-      {!!config?.showStat && (
+      {(!!config?.showStat && !!data?.length) && (
         <StatContainer>
           <StatValue>{score?.value}</StatValue>
           <StatLabel>45 mins from last month</StatLabel>

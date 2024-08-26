@@ -139,7 +139,7 @@ const PieChartWithLegendsWidget = ({
           />
         )}
       </Header>
-      {!!config?.showStat && (
+      {(!!config?.showStat && !!data?.length) && (
         <StatContainer>
           <StatValue>{config?.scoreTargetKey ? score?.value : ""}</StatValue>
           <StatLabel>{config?.statLabel}</StatLabel>

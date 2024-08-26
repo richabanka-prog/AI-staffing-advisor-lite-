@@ -229,9 +229,9 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
 export const JOB_SITE_IDENTIFIERS = {
   productKey: "JOBSITE",
   apiIdentifierKey: "job-site",
-  display: "Job Site",
+  display: "Live jobs",
   dashboardMapIdentifierKey: "jobSite",
-  icon: "jobSite",
+  icon: "live-jobs",
   route: JOB_SITE_ROUTE,
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,

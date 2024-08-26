@@ -53,6 +53,7 @@ import {
   CRM_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
   CURRENCY_KEYS,
+  JOB_SITE_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -151,7 +152,7 @@ function MainApp() {
     )
   )
 
-  const hierarchyRes = useFetchHierarchies(products)
+  const hierarchyRes = useFetchHierarchies([...products, JOB_SITE_IDENTIFIERS])
 
   const {
     data: { data: filtersData = [] } = {},
@@ -184,7 +185,7 @@ function MainApp() {
           return
         }
       } else {
-        const sections = getSections(additionalDashboards)
+        const sections = [{ options: [{ ...JOB_SITE_IDENTIFIERS, title: JOB_SITE_IDENTIFIERS.display }] }, ...getSections(additionalDashboards)]
         const selected = sections
           .flatMap(item => item.options)
           .find(item => {

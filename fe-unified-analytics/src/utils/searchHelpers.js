@@ -294,6 +294,45 @@ const searchUnifiedView = (hierarchy, filters) => {
   return null;
 }
 
+const searchJobSite = (hierarchy, filters) => {
+  let {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+  } = filters || {};
+  if (!!accountId && !!hierarchy) {
+    for (const account of hierarchy) {
+      if (!!accountId && account.id !== accountId) continue;
+      if (!subAccountId) {
+        return {
+          id: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+          },
+          name: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+          },
+        };
+      }
+      for (const subAccount of account.subAccounts) {
+        if (!!subAccountId && subAccount.id !== subAccountId) continue;
+        if (!siteId) {
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+            },
+          };
+        }
+      }
+    }
+  }
+  return null;
+}
+
 export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_IDENTIFIERS) => {
   if (!product?.productKey || !hierarchy) return []
 
@@ -308,6 +347,8 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
       return searchCRM(hierarchyData, filters)
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return searchUnifiedView(hierarchyData, filters)
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return searchJobSite(hierarchyData, filters)
     default:
       return []
   }

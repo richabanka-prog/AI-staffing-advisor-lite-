@@ -100,7 +100,7 @@ const NavBarFilter = ({
       const accounts = hierarchy?.[currentProduct?.productKey]
       return getAccounts(accounts)
     }
-  }, [hierarchy, currentProduct])
+  }, [hierarchy, currentProduct]);
 
   const subAccountOptions = useMemo(() => {
     return getSubAccounts(navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID], accountOptions)

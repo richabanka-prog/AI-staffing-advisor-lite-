@@ -6,7 +6,14 @@ import {
   ContentContainer,
   StatsContainer,
   ChartContainer,
-  StatText,
+  ChartScoreContainer,
+  ScoreText,
+  LabelText,
+  Label,
+  Marker,
+  LegendsContainer,
+  Legend,
+  EmptyContainer
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
@@ -35,7 +42,10 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
   })();
 
   return (
-    <StatWithLineChartWidgetContainer screenWidth={uiConfig?.width} isEmpty={!data?.length || !chartOptions}>
+    <StatWithLineChartWidgetContainer
+      screenWidth={uiConfig?.width}
+      isEmpty={!data?.length || !chartOptions}
+    >
       <Header>
         <Title text={config?.title || ""} />
         {config?.optionSelection && !!chartOptions && (
@@ -78,7 +88,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
           )}
         </>
       )}
-      {(!data?.length || !chartOptions) && <WidgetEmptyState />}
+      {!data?.length && <WidgetEmptyState />}
     </StatWithLineChartWidgetContainer>
   );
 };
