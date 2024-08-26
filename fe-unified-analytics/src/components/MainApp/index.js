@@ -80,26 +80,33 @@ function MainApp() {
   let navigate = useNavigate();
 
   const {
-    products, setProducts,
-    embedUrl, setEmbedUrl,
-    models, setModels,
-    dashboards, setDashboards,
-    additionalDashboards, setAdditionalDashboards,
-    hierarchy, setHierarchy,
-    views, setViews,
-    accountCount, setAccountCount,
+    products,
+    setProducts,
+    setModels,
+    dashboards,
+    setDashboards,
+    additionalDashboards,
+    setAdditionalDashboards,
+    hierarchy,
+    setHierarchy,
+    views,
+    setViews,
     setTimezone,
     setUsername,
     setPublisherFilter,
     setPrimaryCurrency,
     setExchangeVisibility,
-    setShowMarketInsights
-  } = useGlobalDataStore()
+    setShowMarketInsights,
+  } = useGlobalDataStore();
 
   const {
-    globalFilters, setGlobalFilters,
-    currentProduct, setCurrentProduct
-  } = useGlobalFiltersStore()
+    globalFilters,
+    setGlobalFilters,
+    currentProduct,
+    setCurrentProduct,
+    embedUrl,
+    setEmbedUrl,
+  } = useGlobalFiltersStore();
 
   const prevLocation = usePrevLocation(location)
   const [lookerFilter, setLookerFilter] = useState(null);

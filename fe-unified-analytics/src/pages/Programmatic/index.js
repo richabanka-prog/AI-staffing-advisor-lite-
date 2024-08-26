@@ -61,25 +61,29 @@ export const Programmatic = ({
   let [searchParams, setSearchParams] = useSearchParams();
 
   const {
-    dashboards, embedUrl,
-    hierarchy, publisherFilter,
-    exchangeVisibility, views,
-    products
-  } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
-    embedUrl: state.embedUrl,
-    hierarchy: state.hierarchy,
-    views: state.views,
-    publisherFilter: state.publisherFilter,
-    exchangeVisibility: state.exchangeVisibility,
-    products: state.products
-  })))
+    dashboards,
+    hierarchy,
+    publisherFilter,
+    exchangeVisibility,
+    views,
+    products,
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+      hierarchy: state.hierarchy,
+      views: state.views,
+      publisherFilter: state.publisherFilter,
+      exchangeVisibility: state.exchangeVisibility,
+      products: state.products,
+    }))
+  );
 
-  const {
-    globalFilters
-  } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
-  })))
+  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+    }))
+  );
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);

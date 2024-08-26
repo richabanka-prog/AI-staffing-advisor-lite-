@@ -61,7 +61,7 @@ import {
 } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import Mixpanel from "../../services/MixPanel";
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalFiltersStore } from "../../stores/global";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 
 const ICON_STYLE = { cursor: "pointer" };
@@ -79,12 +79,18 @@ const BETA_TEXT = [
 const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
-  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
-
-  const { setEmbedUrl, models } = useGlobalDataStore(useShallow((state) => ({
-    setEmbedUrl: state.setEmbedUrl,
-    models: state.models,
-  })))
+  
+  const { models } = useGlobalDataStore(
+    useShallow((state) => ({
+      models: state.models,
+    }))
+  );
+  const { setEmbedUrl, globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      setEmbedUrl: state.setEmbedUrl,
+      globalFilters: state.globalFilters,
+    }))
+  );
 
   const [searchQuery, setSearchQuery] = useState("");
   const [groupFilter, setGroupFilter] = useState(GROUP_OPTIONS[0].label);

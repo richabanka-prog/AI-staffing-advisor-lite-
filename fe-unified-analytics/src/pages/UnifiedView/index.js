@@ -69,21 +69,20 @@ const UnifiedView = ({
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const {
-    embedUrl,
-    views,
-    products,
-    hierarchy
-  } = useGlobalDataStore(useShallow((state) => ({
-    embedUrl: state.embedUrl,
-    views: state.views,
-    products: state.products,
-    hierarchy: state.hierarchy
-  })))
+  const { views, products, hierarchy } = useGlobalDataStore(
+    useShallow((state) => ({
+      views: state.views,
+      products: state.products,
+      hierarchy: state.hierarchy,
+    }))
+  );
 
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
-  })))
+  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+    }))
+  );
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDbLoading, toggleDbLoading] = useState(false)

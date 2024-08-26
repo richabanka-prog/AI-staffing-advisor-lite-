@@ -25,16 +25,21 @@ import {
   LOOKER_FILTER_KEYS,
   PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
-import { useGlobalDataStore } from "../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
 const Sidebar = ({ dashboardList, updateDashboard }) => {
   const location = useLocation();
   let [searchParams] = useSearchParams();
 
-  const { showMarketInsights, dashboards, setEmbedUrl } = useGlobalDataStore(
+  const { showMarketInsights, dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       showMarketInsights: state.showMarketInsights,
       dashboards: state.dashboards,
+    }))
+  );
+
+  const { setEmbedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
       setEmbedUrl: state.setEmbedUrl,
     }))
   );

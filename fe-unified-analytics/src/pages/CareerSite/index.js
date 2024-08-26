@@ -38,16 +38,18 @@ const CareerSite = ({
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { embedUrl, hierarchy, models, products } = useGlobalDataStore(useShallow((state) => ({
-    embedUrl: state.embedUrl,
+  const { hierarchy, models, products } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     models: state.models,
     products: state.products
   })))
 
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
-  })))
+  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+    }))
+  );
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDbLoading, toggleDbLoading] = useState(false)

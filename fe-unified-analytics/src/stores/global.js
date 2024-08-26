@@ -8,9 +8,8 @@ import {
 
 export const useGlobalDataStore = create((set) => ({
   products: [],
-  embedUrl: "",
-  models: null,
   dashboards: null,
+  models: null,
   additionalDashboards: [],
   hierarchy: null,
   views: [],
@@ -23,7 +22,6 @@ export const useGlobalDataStore = create((set) => ({
   accountCount: 0,
 
   setProducts: (products) => set({ products }),
-  setEmbedUrl: (embedUrl) => set({ embedUrl }),
   setModels: (models) => set({ models }),
   setDashboards: (dashboards) => set({ dashboards }),
   setAdditionalDashboards: (additionalDashboards) => set({ additionalDashboards }),
@@ -40,6 +38,7 @@ export const useGlobalDataStore = create((set) => ({
 
 
 export const useGlobalFiltersStore = create((set) => ({
+  embedUrl: "",
   globalFilters: {
     ...LOOKER_FILTER_INITIAL_VALUES
   },
@@ -53,5 +52,6 @@ export const useGlobalFiltersStore = create((set) => ({
     filters["theme"] = filters[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true" ? "custom_dashboard_theme" : ""
     set((state) => ({ globalFilters: { ...LOOKER_FILTER_INITIAL_VALUES, ...filters } }))
   },
-  setCurrentProduct: (currentProduct) => set({ currentProduct })
+  setCurrentProduct: (currentProduct) => set({ currentProduct }),
+  setEmbedUrl: (embedUrl) => set({ embedUrl }),
 }))
