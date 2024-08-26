@@ -1,8 +1,8 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
 import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey, formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-const getDesciptionFields = (config , item) => {
-  if(isNaN(Number(item.diffValue))){
+const getDesciptionFields = (config, item) => {
+  if (isNaN(Number(item.diffValue))) {
     return {
       description: ""
     }
@@ -70,7 +70,7 @@ export const parseOverviewData = (data, config) => {
       };
       return {
         ...fields,
-        ...getDesciptionFields(config , fields)
+        ...getDesciptionFields(config, fields)
       }
     }) || []
   }

@@ -179,7 +179,7 @@ export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
 };
 
 export const getAccountSubAccountOptions = (hierarchy) => {
-  if(!hierarchy?.length){
+  if (!hierarchy?.length) {
     return [];
   }
   return hierarchy.map(account => ({

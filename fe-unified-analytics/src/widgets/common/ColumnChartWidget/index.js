@@ -35,8 +35,8 @@ const ColumnChartWidget = ({
     onTrackMixPanelEvent(
       "Column chart Option Selected",
       {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-      "Screen name": "Career site",
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": "Career site",
         "Option Selected": option?.display
       }
     );
@@ -58,25 +58,25 @@ const ColumnChartWidget = ({
         }
         {
           (!!config?.optionSelection && !!config?.options?.length) && (
-          <Dropdown
-            options={config?.options}
-            idKey="display"
-            valueKey="display"
-            selected={selection}
-            onChange={handleFilterChange}
-            {...getDropdownOptionsStyles(uiConfig)}
-          />
+            <Dropdown
+              options={config?.options}
+              idKey="display"
+              valueKey="display"
+              selected={selection}
+              onChange={handleFilterChange}
+              {...getDropdownOptionsStyles(uiConfig)}
+            />
           )
         }
       </Header>
       {
         (!!data?.length && !!chartOptions) && (
-        <ChartContainer>
-          <Chart options={chartOptions} />
-        </ChartContainer>
-      )}
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
+        )}
       {(!data?.length || !chartOptions) && (
-        <WidgetEmptyState/>
+        <WidgetEmptyState />
       )}
     </ColumnChartWidgetContainer>
   );
