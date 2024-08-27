@@ -22,7 +22,7 @@ export const getAdvancedFiltersFromFilters = (filterId, views) => {
 
 const getEntityCountPayload = (entityDataObj) => {
   const nonEmptyEntities = Object.keys(entityDataObj).filter(
-    (entityKey) => entityDataObj[entityKey] !== ""
+    (entityKey) => !!entityDataObj[entityKey]
   );
 
   const entityPayload = {
@@ -51,8 +51,8 @@ const getPageType = ({ clientId, campaignId, jobGroupId }) => {
 
 export const buildEntityCountSummaryPayload = (params) => {
   if (!params) return null
-  const { agencyId, clientId, campaignId, jobgroupId } = params
-  const payload = getEntityCountPayload({ agencyId, clientId, campaignId, jobgroupId });
+  const { accountId, subAccountId, clientId, campaignId, jobgroupId } = params
+  const payload = getEntityCountPayload({ accountId, subAccountId, clientId, campaignId, jobgroupId });
   const pageType = getPageType(params);
   return { payload, pageType }
 }

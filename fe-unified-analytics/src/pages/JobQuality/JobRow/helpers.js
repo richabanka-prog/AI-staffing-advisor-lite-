@@ -1,16 +1,18 @@
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
 import { getModel } from "../../../utils/helpers";
 
-export const buildPayload = (filters, row, config) => {
+export const buildPayload = (filters, row, config, models) => {
   if (!Object.entries(filters || {})?.length || !config) return null
 
   const filterMap = config.FILTER_MAP
 
   const payload = {
-    "model": getModel(),
+    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     "view": config.VIEW,
     "pivots": null,
     "filters": {
+      [filterMap.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+      [filterMap.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       [filterMap.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
       [filterMap.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
       ...config.getAdditionalFilters(row)
@@ -33,13 +35,15 @@ export const parseFilters = (filters, fields) => {
   if (!Object.keys(filters || {})?.length) return null
   if (!filters.isExpanded) return null
 
-  let agencyId, clientId
+  let accountId, subAccountId, clientId
 
-  agencyId = filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "";
+  accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
+  subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
   clientId = filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
 
   const payload = {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
     ...fields,
   }

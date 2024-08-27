@@ -20,11 +20,15 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1rem 0.3rem 1rem;
+
+  span {
+    padding-top: 0.4rem
+  }
 `
 export const Title = styled.span`
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.1rem;
   color: #3D4759;
 

@@ -197,12 +197,15 @@ export const isNullData = (data, config) => {
     return true;
   }
 
+  console.log("funnelValues", data, config);
+
   const funnelValues = data.map(
     (item) =>
       item[config?.["dataConfig"]?.statTargetKey][
-      config?.["dataConfig"]?.statValueKey
+        config?.["dataConfig"]?.statValueKey
       ]
   );
+
 
   const allValuesNull = funnelValues.every(
     (value) => value === 0 || value === null || value === undefined

@@ -9,9 +9,14 @@ import {
 } from "date-fns";
 import { useShallow } from "zustand/react/shallow";
 
-import { ProgrammaticContainer } from "./styles";
+import {
+  ProgrammaticContainer,
+  ContentContainer,
+  FiltersContainer,
+  EmptyContainer
+} from "./styles";
 
-import Subheader from "../../components/Subheader";
+import Subheader from "../../components/common/Subheader";
 import EntityCountSummaryData from "../../components/EntityCountSummaryData";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import AdvancedFilters from "../../components/AdvancedFilters";
@@ -19,6 +24,9 @@ import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
+import Datepicker from "../../components/common/Datepicker";
+import Loader from "../../components/common/Loader";
+import Upgrade from "../Upgrade";
 
 import {
   DATE_OPTIONS,
@@ -28,14 +36,16 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
   AMAZON_DEMO_EMAIL,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import { formatDate } from "../../utils/dateHelpers"
 import Mixpanel from "../../services/MixPanel";
 import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
-import { useFetchEntityCountSummary } from "../../api/common";
+import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 
 export const Programmatic = ({
   viewMoreDb,
@@ -53,16 +63,23 @@ export const Programmatic = ({
   const {
     dashboards, embedUrl,
     hierarchy, publisherFilter,
-    exchangeVisibility, views
+    exchangeVisibility, views,
+    products
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     embedUrl: state.embedUrl,
     hierarchy: state.hierarchy,
     views: state.views,
     publisherFilter: state.publisherFilter,
-    exchangeVisibility: state.exchangeVisibility
+    exchangeVisibility: state.exchangeVisibility,
+    products: state.products
   })))
-  const globalFilters = useGlobalFiltersStore(state => state.globalFilters)
+
+  const {
+    globalFilters
+  } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
@@ -133,7 +150,8 @@ export const Programmatic = ({
   useEffect(() => {
     if (!!globalFilters) {
       const {
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
@@ -157,7 +175,8 @@ export const Programmatic = ({
       }
       const prev = prevFilters.current;
       const shouldClear = (doesFilterHaveAdvancedFilters) ? false : (
-        agencyId !== prev?.agencyId ||
+        accountId !== prev?.accountId ||
+        subAccountId !== prev?.subAccountId ||
         clientId !== prev?.clientId ||
         campaignId !== prev?.campaignId ||
         jobGroupId !== prev?.jobgroupId
@@ -200,22 +219,24 @@ export const Programmatic = ({
         (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         hierarchy?.[0]?.clients?.length === 1 &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
         globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.clients?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.SUB_ACCOUNT_NAME]: hierarchy?.[0]?.subAccounts?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.subAccounts?.[0]?.clients?.[0]?.name,
         });
 
         return;
       } else if (
         (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: hierarchy?.[0]?.name,
         });
 
         return;
@@ -244,7 +265,25 @@ export const Programmatic = ({
     }
   }, [searchParams, views, advancedFilterOptions])
 
-  if (!embedUrl) return null;
+
+  const isLoading = !products?.length || !hierarchy;
+
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) ||
+    !hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (isLocked && !isLoading) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...PROGRAMMATIC_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
 
   return (
     <ProgrammaticContainer
@@ -256,34 +295,55 @@ export const Programmatic = ({
           entityCountData={entityCountSummary}
         />
       )}
-      {isCurrentDashboardUADashboard && (
-        <Subheader
-          selectedDate={selectedDate}
-          viewMode={viewMode}
-          onDateChange={onDateChange}
-          datePickerDisabled={isDbLoading}
-          advancedFilters={advancedFilters}
-          advancedFilterOptions={advancedFilterOptions}
-        />
-      )}
-      {isCurrentDashboardUADashboard && (
-        <AdvancedFilters
-          filters={advancedFilterOptions}
-          view={HOME_DASHBOARD_VIEW}
-          onChange={handleFilterSelection}
-          value={advancedFilters}
-          showPublisherFilter={publisherFilter}
-          className="AdvancedFilters_Main"
-          disabled={isDbLoading}
-        />
-      )}
-      <EmbeddedDashboard
-        embedURL={embedUrl}
-        lookerFilter={globalFilters}
-        localWidgetFilters={localFilters}
-        onDbLoad={toggleDbLoad}
-        dashboards={dashboards}
-      />
+      <ContentContainer>
+        {isCurrentDashboardUADashboard && (
+          <Subheader
+            title={PROGRAMMATIC_IDENTIFIERS.display}
+            entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).name}
+            entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
+            viewMode={viewMode}
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
+          />
+        )}
+        {isCurrentDashboardUADashboard && (
+          <FiltersContainer>
+            <AdvancedFilters
+              filters={advancedFilterOptions}
+              view={HOME_DASHBOARD_VIEW}
+              onChange={handleFilterSelection}
+              value={advancedFilters}
+              showPublisherFilter={publisherFilter}
+              className="AdvancedFilters_Main"
+              disabled={isDbLoading}
+            />
+            <Datepicker
+              selected={selectedDate}
+              className="Datepicker__mobile"
+              onChange={onDateChange}
+              disabled={isDbLoading}
+            />
+          </FiltersContainer>
+        )}
+        {
+          (!!embedUrl && !isLoading && !isLocked) && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={localFilters}
+              onDbLoad={toggleDbLoad}
+              dashboards={dashboards}
+            />
+          )
+        }
+        {
+          isLoading && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
+      </ContentContainer>
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>
           <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
