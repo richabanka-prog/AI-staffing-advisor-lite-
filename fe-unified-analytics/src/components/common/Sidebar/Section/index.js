@@ -7,12 +7,14 @@ import {
   Line,
   Body
 } from "./styles";
-import Option from '../Option';
+
+import Option from './Option';
 
 const Section = ({
   title,
   options,
   active,
+  onSelectExpandedOption,
   onChange
 }) => {
   return (
@@ -27,10 +29,13 @@ const Section = ({
             options.map(option => (
               <Option
                 key={option.title}
-                icon="demand"
-                hoverIcon="demand"
+                icon={option.icon}
+                hoverIcon={`${option.icon}-active`}
                 text={option.title}
-                active={option?.display === active?.display}
+                active={option?.title === active?.title}
+                expandable={!!option?.expandable}
+                expandableOptions={option?.expandableOptions || []}
+                onSelectExpandedOption={onSelectExpandedOption}
                 onClick={() => onChange(option)}
               />
             ))

@@ -6,7 +6,7 @@ export const CardWithDownArrowContainer = styled.div`
   position: relative;
   background: white;
   box-shadow: 0px 2px 12px 0px rgba(0, 0, 0, 0.2);
-  padding: 1rem 1.5rem;
+  padding: 1rem;
   border: 1px solid #e2e8f0;
   border-radius: 0.25rem;
   margin-bottom: 0.75rem;
