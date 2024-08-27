@@ -262,6 +262,7 @@ const NavBarFilter = ({
     const search = () => {
       if (!debouncedInputValue || debouncedInputValue.length < 1) {
         setSearchResults([])
+        toggleSearching(false)
         return
       }
       toggleSearching(true)

@@ -104,7 +104,7 @@ const NavbarFilterDropdown = ({
       case PROGRAMMATIC_IDENTIFIERS.productKey: return "medium"
       case CAREER_SITE_IDENTIFIERS.productKey: return "small"
       case CRM_IDENTIFIERS.productKey: return "small"
-      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "medium"
+      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "small"
       default: return "large"
     }
   })()

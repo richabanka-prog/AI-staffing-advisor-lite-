@@ -4,7 +4,6 @@ import { devices } from "../../../constants/AppConstants";
 export const ViewSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
-  /* min-width: 40vw; */
   flex: 1;
   gap: 1rem;
 `

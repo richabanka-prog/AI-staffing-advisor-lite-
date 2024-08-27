@@ -153,7 +153,7 @@ export const constructChart = (data, config) => {
           <ChartTooltip
             title={formatDate(this.x)}
             label={config?.title || ""}
-            value={`${formatNumberThousandSeparatedWithoutCurrency(this.y)}${config.scoreType === "percentage" ? "%" : ""}`}
+            value={`${formatNumberThousandSeparatedWithoutCurrency(this.y, "standard", 0, 0)}${config.scoreType === "percentage" ? "%" : ""}`}
           />
         );
       },
