@@ -127,7 +127,7 @@ const parseValueForCurrent = (data, config, dataMap) => {
   }
 }
 
-export const parseData = (data, config) => {
+export const parseData = (data, config, uiConfig) => {
   if (!data?.length || !config) return null;
   if (!config?.parseDiffFromPrevious) {
     let dataObj = null;
@@ -168,7 +168,7 @@ export const parseData = (data, config) => {
       diffValue: getDiffValue(data, config, item),
       diffPercentage: getDiffPercentage(data, config, item),
     }
-    const chart = constructChart(data, config, item)
+    const chart = constructChart(data, config, item, uiConfig)
     return {
       ...fields,
       ...getDesciptionFields(fields, item),
@@ -178,7 +178,7 @@ export const parseData = (data, config) => {
   return parsedData
 };
 
-export const constructChart = (data, config, currencySign, uiConfig) => {
+export const constructChart = (data, config, dataMap , uiConfig) => {
   if (!data?.length || !config) return null;
 
   const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
