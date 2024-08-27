@@ -61,7 +61,7 @@ import {
 } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import Mixpanel from "../../services/MixPanel";
-import { useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 
 const ICON_STYLE = { cursor: "pointer" };

@@ -19,9 +19,6 @@ import {
   DETAILED_INSIGHTS_ROUTE_IDENTIFIER,
   JOBS_BREAKDOWN_ROUTE,
   JOB_QUALITY_ROUTE_IDENTIFIER,
-  DETAILED_INSIGHTS_ROUTE_IDENTIFIER,
-  JOBS_BREAKDOWN_ROUTE,
-  JOB_QUALITY_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
