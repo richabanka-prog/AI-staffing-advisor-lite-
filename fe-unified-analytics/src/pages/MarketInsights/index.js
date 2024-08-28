@@ -70,10 +70,11 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { dashboards, embedUrl } = useGlobalDataStore(
+  const { dashboards, embedUrl, models } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
       embedUrl: state.embedUrl,
+      models: state.models
     }))
   );
   const { globalFilters } = useGlobalFiltersStore();
@@ -101,11 +102,9 @@ const MarketInsights = () => {
       isLoading: isLocationsListLoading,
     },
   ] = useFetchCategoriesAndLocationsData(
-    {
-      agencyId: agencyId || "",
-      clientId: clientId || "",
-    },
-    category
+    globalFilters,
+    category,
+    models
   );
 
   useEffect(() => {
@@ -239,10 +238,10 @@ const MarketInsights = () => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
+                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                maxWidth: "100%",
+                width: "100%",
+              }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -273,10 +272,10 @@ const MarketInsights = () => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
+                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                maxWidth: "100%",
+                width: "100%",
+              }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -291,7 +290,6 @@ const MarketInsights = () => {
       </FiltersContainer>
       {!!embedUrl && !!categoriesList?.length && !!locationsList?.length && (
         <EmbeddedDashboard
-          dashboardId={dashboards?.marketInsights?.id}
           embedURL={embedUrl}
           lookerFilter={globalFilters}
           localWidgetFilters={combinedFilters}
