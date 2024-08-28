@@ -80,8 +80,8 @@ const NavbarFilterDropdown = ({
   }, [views, selectedTab, globalFilters, currentProduct])
 
   useEffect(() => {
-    setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)
-  }, [])
+    setSelectedViewType(view => !view ? (!!metadata?.length ? VIEW_TYPES[0].name : VIEW_TYPES[1].name) : view)
+  }, [metadata])
 
   useEffect(() => {
     setSelectedTab(window.location.pathname?.includes("report") ? VIEW_TABS[1].name : VIEW_TABS[0].name)
@@ -101,10 +101,10 @@ const NavbarFilterDropdown = ({
 
   const dropdownType = (() => {
     switch (currentProduct?.productKey) {
-      case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
-      case CAREER_SITE_IDENTIFIERS.productKey: return "medium"
+      case PROGRAMMATIC_IDENTIFIERS.productKey: return "medium"
+      case CAREER_SITE_IDENTIFIERS.productKey: return "small"
       case CRM_IDENTIFIERS.productKey: return "small"
-      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "medium"
+      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "small"
       default: return "large"
     }
   })()
@@ -116,7 +116,7 @@ const NavbarFilterDropdown = ({
           (!isSearching && !isInTransiton) && (
             <HeaderFilterContainer>
               {
-                VIEW_TYPES.map(type => (
+                (!!metadata?.length ? VIEW_TYPES : VIEW_TYPES.slice(1)).map(type => (
                   <Button
                     key={type.name}
                     text={type.name}

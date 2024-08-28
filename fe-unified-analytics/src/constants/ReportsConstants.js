@@ -35,13 +35,9 @@ const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enab
 
 export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
 
-export const UNIFIED_ANALYTICS_REPORT_MODEL = {
-  [UNIFIED_ANALYTICS_ORIGIN.STAGING]: "ui_client_dashboard_stage",
-  [UNIFIED_ANALYTICS_ORIGIN.PRE_PROD]: "ui_client_dashboard_pre_prod",
-  [UNIFIED_ANALYTICS_ORIGIN.PROD]: "ui_client_dashboard_prod",
-}
-
 export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.agency_id`,
   CLIENT_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.client_id`,
   CAMPAIGN_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.campaign_id`,
@@ -52,6 +48,8 @@ export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${JOB_PERFORMANCE_VIEW}.agency_id`,
   CLIENT_ID: `${JOB_PERFORMANCE_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_PERFORMANCE_VIEW}.campaign_id`,
@@ -63,6 +61,8 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${JOB_SPONSORSHIP_VIEW}.agency_id`,
   CLIENT_ID: `${JOB_SPONSORSHIP_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_SPONSORSHIP_VIEW}.campaign_id`,
@@ -71,6 +71,8 @@ export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
 }
 
 export const EVENT_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${EVENT_VIEW}.agency_id`,
   CLIENT_ID: `${EVENT_VIEW}.client_id`,
   CAMPAIGN_ID: `${EVENT_VIEW}.campaign_id`,
@@ -81,6 +83,8 @@ export const EVENT_GLOBAL_FILTERS = {
 }
 
 export const EXPANSIONS_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${EXPANSIONS_VIEW}.agency_id`,
   CLIENT_ID: `${EXPANSIONS_VIEW}.client_id`,
   CAMPAIGN_ID: `${EXPANSIONS_VIEW}.campaign_id`,
@@ -90,6 +94,8 @@ export const EXPANSIONS_GLOBAL_FILTERS = {
 }
 
 export const TOTAL_STATS_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${TOTAL_STATS_VIEW}.agency_id`,
   CLIENT_ID: `${TOTAL_STATS_VIEW}.client_id`,
   CAMPAIGN_ID: `${TOTAL_STATS_VIEW}.campaign_id`,

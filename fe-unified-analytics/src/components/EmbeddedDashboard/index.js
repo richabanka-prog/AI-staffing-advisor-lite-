@@ -171,7 +171,7 @@ const EmbeddedDashboard = ({
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
-        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
+        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
         widgetFilter
       });
       dashboard.updateFilters({
@@ -179,7 +179,7 @@ const EmbeddedDashboard = ({
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
-        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
+        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
         widgetFilter
       });
       dashboard.run();

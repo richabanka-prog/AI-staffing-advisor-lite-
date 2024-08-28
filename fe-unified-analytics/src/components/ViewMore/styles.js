@@ -73,6 +73,9 @@ export const FilterContainer = styled.div`
       ? "rgba(0, 0, 0, 0.11) 0px 2px 12px, rgba(0, 0, 0, 0.04) 0px 1px 4px"
       : "none"};
 
+  display: flex;
+  gap: 1rem;
+
   ${(props) =>
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&

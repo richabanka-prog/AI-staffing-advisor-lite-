@@ -1,45 +1,93 @@
 import styled from "styled-components";
-import { SubheaderContainer } from "../../components/Subheader/styles";
 import { SIZES, devices } from "../../constants/AppConstants";
 
 export const CareerSiteContainer = styled.div`
   width: 100%;
   height: 100vh;
   overflow-y: scroll;
-
-  ${SubheaderContainer} & {
-    padding: 1rem 0 1.5rem 0 !important;
-    background-color: red;
-  }
+  padding: 2rem;
 
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);
     width: calc(100% + 7rem);
-    margin: 0px 1.5rem 0px -3.5rem;
+    margin: 0 1.5rem 0 -3.5rem;
   }
 
-  @media screen and ${devices.tablet} {
+  @media screen and ${devices.mobile} {
+    padding: 2rem 1rem;
+
+    .embeddedDashboard {
+      width: 100%;
+      height: ${(props) =>
+    props.isCurrentDashboardUADashboard
+      ? "calc(100vh - 19rem)"
+      : "calc(100vh - 3.5rem)"};
+      margin: 0 0 0 0;
+    }
+  }
+
+  @media screen and (min-width: ${SIZES.MOBILE}) and (max-width: ${SIZES.TABLET}) {
     .embeddedDashboard {
       height: calc(-11.5rem + 100vh);
       width: calc(100% + 4rem);
-      margin: 0px 0rem 0px -2rem;
+      margin: 0px 0rem 0 0;
     }
   }
 
   @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
     .embeddedDashboard {
-      width: calc(100% + 4rem);
+      width: calc(100% + 2rem);
       height: calc(-11.5rem + 100vh);
-      margin: 0px 0.5rem 0px -2rem;
+      margin: 0 0.75rem 0 -1rem;
+    }
+  }
+
+  @media only screen and (min-width: 1215px) and (max-width: 1376px) {
+    .embeddedDashboard {
+      width: calc(100% + 2.5rem);
+      height: calc(-13rem + 100vh);
+      margin: 0 0.76rem 0 -1.4rem;
+    }
+  }
+
+  @media only screen and (min-width: 1376px) and (max-width: 1536px) {
+    .embeddedDashboard {
+      width: calc(100% + 7rem);
+      height: calc(-13rem + 100vh);
+      margin: 0 0.76rem 0 -3.5rem;
     }
   }
 `
 export const ContentContainer = styled.div`
-  padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  overflow-x: hidden;
+  padding: 1rem 0;
+`
+export const HeaderContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+export const FiltersContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 1rem;
+
+  @media screen and ${devices.mobile} {
+    flex: 1;
+    width: 100%;
+    padding: 0 1rem 1rem 1rem;
+    flex-direction: column-reverse;
+    gap: 1rem;
+    align-items: flex-start;
+    border-bottom: 1px solid rgb(203, 213, 224);
+
+    .Datepicker__mobile {
+      width: 100%;
+    }
+  }
 `
 export const EmptyContainer = styled.div`
   min-height: 70vh;
