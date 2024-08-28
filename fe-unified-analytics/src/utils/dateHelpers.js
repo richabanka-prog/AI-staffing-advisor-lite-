@@ -17,7 +17,7 @@ export const parseDateToCurrentTimezone = (
 };
 
 export const formatDateForWidget = (timestamp) => {
-  const date = parseDateToCurrentTimezone(timestamp);
+  const date = parseDateToCurrentTimezone(timestamp, "T");
   const day = date.getUTCDate();
   const month = date.toLocaleString("default", {
     month: "short",
