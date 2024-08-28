@@ -92,8 +92,8 @@ export const constructChart = (data, config, labels) => {
         },
       },
       column: {
-        maxPointWidth: 9,
-        pointPadding: 0,
+        maxPointWidth: 16,
+        pointPadding: 0.2,
         groupPadding: 0.4,
       }
     },

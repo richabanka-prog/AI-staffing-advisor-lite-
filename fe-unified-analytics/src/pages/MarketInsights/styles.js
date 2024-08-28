@@ -9,6 +9,7 @@ export const MarketInsightsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  overflow-x: hidden;
 
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);

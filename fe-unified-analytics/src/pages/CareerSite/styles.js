@@ -6,6 +6,7 @@ export const CareerSiteContainer = styled.div`
   height: 100vh;
   overflow-y: scroll;
   padding: 2rem;
+  overflow-x: hidden;
 
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);

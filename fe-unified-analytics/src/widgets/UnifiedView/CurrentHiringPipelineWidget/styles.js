@@ -26,7 +26,6 @@ export const Header = styled.div`
 `;
 export const TableContainer = styled.div`
   background: #ffffff;
-  border: 1px solid #e8eaee;
   flex: 1;
   height: 100%;
   width: 100%;
@@ -34,11 +33,12 @@ export const TableContainer = styled.div`
 
   table {
     border: none;
+    border-collapse: collapse;
   }
 
   th {
     background-color: #FFFFFF !important;
-    border: none !important;
+    border: 1px solid rgb(237, 242, 247) !important;
   }
 
   th > div {
@@ -46,10 +46,6 @@ export const TableContainer = styled.div`
       font-size: 0.9rem;
       font-weight: 400;
     }
-
-  td {
-    border: none !important;
-  }
 
   td:first-child, th:first-child {
     background-color: #EFF3F8 !important;

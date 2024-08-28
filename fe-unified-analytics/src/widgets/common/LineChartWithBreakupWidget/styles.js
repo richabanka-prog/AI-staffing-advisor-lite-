@@ -19,7 +19,7 @@ export const Header = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
   flex: 1;
   height: 100%;
 `;
@@ -45,7 +45,7 @@ export const ScoreText = styled.h3`
   font-size: 1.5rem;
 `
 export const BreakupChartContainer = styled.div`
-  padding: 1rem 1rem 1rem 0;
+  padding: 1rem 0;
   height: 47%;
   overflow-y: scroll;
 `

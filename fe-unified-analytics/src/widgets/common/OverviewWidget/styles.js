@@ -2,7 +2,7 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const OverviewWidgetContainer = styled.div`
-  padding: 0.8rem 1rem;
+  padding: 0.8rem 0;
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -10,6 +10,11 @@ export const OverviewWidgetContainer = styled.div`
   overflow: auto;
   flex: 1;
   height: 100%;
+
+  #vis {
+    width: 100% !important;
+    margin: 0 !important;
+  }
 `;
 export const Widget = styled.div`
   width: 100%;
@@ -42,6 +47,7 @@ export const Header = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0.6rem 1rem;
 `;
 
 export const Label = styled.div`

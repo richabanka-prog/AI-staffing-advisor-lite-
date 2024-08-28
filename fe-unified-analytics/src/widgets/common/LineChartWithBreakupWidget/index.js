@@ -87,7 +87,7 @@ const LineChartWithBreakupWidget = ({ data, config, uiConfig }) => {
                 breakup={breakupData}
                 colors={config.colors}
                 legends={legends}
-                horizontalBreakupChartContainerStyle={{ paddingTop: "6rem" }}
+                horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
               />
             </BreakupChartContainer>
           </ContentContainer>

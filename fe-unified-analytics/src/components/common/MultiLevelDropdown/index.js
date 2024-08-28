@@ -19,6 +19,7 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 const MultiLevelDropdown = ({
   placeholder,
+  emptyPlaceholder,
   sections = [],
   selectedSection,
   selected,
@@ -82,9 +83,9 @@ const MultiLevelDropdown = ({
         }
       </Sections>
       {
-        (!filteredSections?.length && !!searchText) && (
+        (!filteredSections?.length) && (
           <EmptyContainer>
-            <EmptyText text="No results found" />
+            <EmptyText text={emptyPlaceholder} />
           </EmptyContainer>
         )
       }

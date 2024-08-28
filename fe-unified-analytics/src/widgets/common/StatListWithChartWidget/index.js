@@ -49,6 +49,7 @@ const StatListWithChartWidget = ({ data, config, uiConfig }) => {
                   diffIcon={item.diffIcon || null}
                   iconHeight={config?.iconHeight}
                   iconWidth={config?.iconWidth}
+                  titleAtTop
                 />
               </StatsContainer>
               <Chart options={item.chart} />

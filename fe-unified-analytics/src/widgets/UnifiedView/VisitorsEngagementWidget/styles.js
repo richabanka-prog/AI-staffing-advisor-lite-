@@ -2,6 +2,7 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { TabContainer, Option } from "../../../components/common/Tab/styles";
 import { Text } from "../../../components/common/Title/styles";
+import { ValueText } from "../../../components/common/HorizontalBreakupChart/styles";
 
 export const VisitorsEngagementWidgetContainer = styled.div`
   background: #FFFFFF;
@@ -16,7 +17,6 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-  background-color: teal;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -48,6 +48,10 @@ export const ContentContainer = styled.div`
   height: 100%;
   justify-content: center;
   gap: 1rem;
+
+  ${ValueText} {
+    font-size: 1.2rem;
+  }
 `
 export const EmptyContainer = styled.div`
   width: 100%;

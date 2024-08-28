@@ -430,6 +430,7 @@ const NavBarFilter = ({
             selectedSection={selectedAccountOption}
             selected={selectedSubAccountOption}
             sections={accountSubAccountOptions}
+            emptyPlaceholder="No accounts found"
             onSelect={onSubAccountSelect}
             onClose={() => toggleAccountsFilter(false)}
           />
