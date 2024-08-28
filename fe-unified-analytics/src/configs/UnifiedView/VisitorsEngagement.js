@@ -1,6 +1,6 @@
 export const VISITORS_ENGAGEMENT_CONFIG = {
   "showTitle": false,
-  "scoreTargetKeyVisitors": "visitors.total_visitors",
+  "scoreTargetKeyVisitors": "total_visitors",
   "scoreTargetKeyEngagement": "engagement.engagement_score",
   "scoreValueKey": "value",
   "scoreParseTypeVisitors": "sum",
@@ -8,8 +8,14 @@ export const VISITORS_ENGAGEMENT_CONFIG = {
   "xAxisValueKey": "value",
   "scoreLabelVisitors": "Total visitors",
   "scoreLabelEngagement": "Score",
-  colors: ["#4DCFE1", "#5C6BC0", "#64B4F6", "#4DCFE1", "#5C6BC0"],
-  dataMap: [
+  "colors": [
+    "#4DCFE1",
+    "#5C6BC0",
+    "#64B4F6",
+    "#4DCFE1",
+    "#5C6BC0"
+  ],
+  "dataMap": [
     {
       "label": "Career site",
       "dataTargetKey": "visitors.career_site_visit",
@@ -36,57 +42,21 @@ export const VISITORS_ENGAGEMENT_CONFIG = {
       "label": "Through CRM",
       "targetKey": "engagement.engagement_crm",
       "valueKey": "value"
-    },
+    }
   ]
 }
 
 export const VISITORS_ENGAGEMENT_DATA = [
   {
     "engagement.event_date": {
-      "value": "2024-05-13"
+      "value": "2024-08-01"
     },
     "visitors.career_site_visit": {
-      "value": 362
+      "value": 722
     },
     "visitors.job_site_visit": {
-      "value": 850
-    },
-    "visitors.total_visitors": {
-      "value": 1212,
-      "rendered": "1,212"
-    },
-    "engagement.engagement_organic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_score": {
-      "value": null,
-      "filterable_value": "NULL"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-14"
-    },
-    "visitors.career_site_visit": {
-      "value": 1055,
-      "rendered": "1,055"
-    },
-    "visitors.job_site_visit": {
-      "value": 2221,
-      "rendered": "2,221"
-    },
-    "visitors.total_visitors": {
-      "value": 3276,
-      "rendered": "3,276"
+      "value": 1560,
+      "rendered": "1,560"
     },
     "engagement.engagement_organic": {
       "value": 100,
@@ -98,123 +68,32 @@ export const VISITORS_ENGAGEMENT_DATA = [
       "filterable_value": "NULL"
     },
     "engagement.engagement_crm": {
-      "value": 15.24264,
-      "rendered": "15"
+      "value": 50,
+      "rendered": "50",
+      "filterable_value": "50.0"
     },
     "engagement.engagement_score": {
-      "value": 78.81066,
-      "rendered": "79"
+      "value": 83.33333333333333,
+      "rendered": "83"
+    },
+    "total_visitors": {
+      "rendered": "2282",
+      "value": 2282
     }
   },
   {
     "engagement.event_date": {
-      "value": "2024-05-15"
+      "value": "2024-08-02"
     },
     "visitors.career_site_visit": {
-      "value": 515
+      "value": 575
     },
     "visitors.job_site_visit": {
-      "value": 1003,
-      "rendered": "1,003"
-    },
-    "visitors.total_visitors": {
-      "value": 1518,
-      "rendered": "1,518"
+      "value": 1282,
+      "rendered": "1,282"
     },
     "engagement.engagement_organic": {
-      "value": 97.00133216666666,
-      "rendered": "97"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 7.62132,
-      "rendered": "8"
-    },
-    "engagement.engagement_score": {
-      "value": 74.656329125,
-      "rendered": "75"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-16"
-    },
-    "visitors.career_site_visit": {
-      "value": 427
-    },
-    "visitors.job_site_visit": {
-      "value": 824
-    },
-    "visitors.total_visitors": {
-      "value": 1251,
-      "rendered": "1,251"
-    },
-    "engagement.engagement_organic": {
-      "value": 88.35114844444445,
-      "rendered": "88"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 9.780426666666665,
-      "rendered": "10"
-    },
-    "engagement.engagement_score": {
-      "value": 68.708468,
-      "rendered": "69"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-17"
-    },
-    "visitors.career_site_visit": {
-      "value": 437
-    },
-    "visitors.job_site_visit": {
-      "value": 840
-    },
-    "visitors.total_visitors": {
-      "value": 1277,
-      "rendered": "1,277"
-    },
-    "engagement.engagement_organic": {
-      "value": 85.90596383333333,
-      "rendered": "86"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 7.335319999999999,
-      "rendered": "7"
-    },
-    "engagement.engagement_score": {
-      "value": 66.263302875,
-      "rendered": "66"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-18"
-    },
-    "visitors.career_site_visit": {
-      "value": 321
-    },
-    "visitors.job_site_visit": {
-      "value": 628
-    },
-    "visitors.total_visitors": {
-      "value": 949
-    },
-    "engagement.engagement_organic": {
-      "value": 88.72477106666666,
+      "value": 89.37871425,
       "rendered": "89"
     },
     "engagement.engagement_programmatic": {
@@ -222,29 +101,92 @@ export const VISITORS_ENGAGEMENT_DATA = [
       "filterable_value": "NULL"
     },
     "engagement.engagement_crm": {
-      "value": 7.335319999999999,
-      "rendered": "7"
+      "value": 26.837182,
+      "rendered": "27"
     },
     "engagement.engagement_score": {
-      "value": 73.0106423,
-      "rendered": "73"
+      "value": 68.53153683333333,
+      "rendered": "69"
+    },
+    "total_visitors": {
+      "rendered": "1857",
+      "value": 1857
     }
   },
   {
     "engagement.event_date": {
-      "value": "2024-05-19"
+      "value": "2024-08-03"
     },
     "visitors.career_site_visit": {
-      "value": 264
+      "value": 457
     },
     "visitors.job_site_visit": {
-      "value": 555
-    },
-    "visitors.total_visitors": {
-      "value": 819
+      "value": 893
     },
     "engagement.engagement_organic": {
-      "value": 90.60397588888888,
+      "value": 92.44206383333334,
+      "rendered": "92"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 19.475008,
+      "rendered": "19"
+    },
+    "engagement.engagement_score": {
+      "value": 68.11971188888889,
+      "rendered": "68"
+    },
+    "total_visitors": {
+      "rendered": "1350",
+      "value": 1350
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-04"
+    },
+    "visitors.career_site_visit": {
+      "value": 189
+    },
+    "visitors.job_site_visit": {
+      "value": 408
+    },
+    "engagement.engagement_organic": {
+      "value": 94.331547875,
+      "rendered": "94"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 14.606255999999998,
+      "rendered": "15"
+    },
+    "engagement.engagement_score": {
+      "value": 69.83978391666666,
+      "rendered": "70"
+    },
+    "total_visitors": {
+      "rendered": "597",
+      "value": 597
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-05"
+    },
+    "visitors.career_site_visit": {
+      "value": 311
+    },
+    "visitors.job_site_visit": {
+      "value": 587
+    },
+    "engagement.engagement_organic": {
+      "value": 90.8816228,
       "rendered": "91"
     },
     "engagement.engagement_programmatic": {
@@ -252,30 +194,30 @@ export const VISITORS_ENGAGEMENT_DATA = [
       "filterable_value": "NULL"
     },
     "engagement.engagement_crm": {
-      "value": 17.916784,
-      "rendered": "18"
+      "value": 31.6850048,
+      "rendered": "32"
     },
     "engagement.engagement_score": {
-      "value": 75.85231191666666,
-      "rendered": "76"
+      "value": 72.20493473333333,
+      "rendered": "72"
+    },
+    "total_visitors": {
+      "rendered": "898",
+      "value": 898
     }
   },
   {
     "engagement.event_date": {
-      "value": "2024-05-20"
+      "value": "2024-08-06"
     },
     "visitors.career_site_visit": {
-      "value": 338
+      "value": 354
     },
     "visitors.job_site_visit": {
-      "value": 714
-    },
-    "visitors.total_visitors": {
-      "value": 1052,
-      "rendered": "1,052"
+      "value": 762
     },
     "engagement.engagement_organic": {
-      "value": 88.01898423809523,
+      "value": 88.23468566666668,
       "rendered": "88"
     },
     "engagement.engagement_programmatic": {
@@ -283,347 +225,31 @@ export const VISITORS_ENGAGEMENT_DATA = [
       "filterable_value": "NULL"
     },
     "engagement.engagement_crm": {
-      "value": 17.916784,
-      "rendered": "18"
+      "value": 27.6267015,
+      "rendered": "28"
     },
     "engagement.engagement_score": {
-      "value": 75.37470083333334,
-      "rendered": "75"
+      "value": 70.41528511111112,
+      "rendered": "70"
+    },
+    "total_visitors": {
+      "rendered": "1116",
+      "value": 1116
     }
   },
   {
     "engagement.event_date": {
-      "value": "2024-05-21"
+      "value": "2024-08-07"
     },
     "visitors.career_site_visit": {
-      "value": 450
+      "value": 552
     },
     "visitors.job_site_visit": {
-      "value": 912
-    },
-    "visitors.total_visitors": {
-      "value": 1360,
-      "rendered": "1,360"
+      "value": 1483,
+      "rendered": "1,483"
     },
     "engagement.engagement_organic": {
-      "value": 89.51661120833333,
-      "rendered": "90"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 14.930653333333334,
-      "rendered": "15"
-    },
-    "engagement.engagement_score": {
-      "value": 75.95286322916667,
-      "rendered": "76"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-22"
-    },
-    "visitors.career_site_visit": {
-      "value": 89
-    },
-    "visitors.job_site_visit": {
-      "value": 227
-    },
-    "visitors.total_visitors": {
-      "value": 315
-    },
-    "engagement.engagement_organic": {
-      "value": 85.18529857407407,
-      "rendered": "85"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 12.797702857142857,
-      "rendered": "13"
-    },
-    "engagement.engagement_score": {
-      "value": 72.0056382037037,
-      "rendered": "72"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-23"
-    },
-    "visitors.career_site_visit": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "visitors.job_site_visit": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "visitors.total_visitors": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_organic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_score": {
-      "value": null,
-      "filterable_value": "NULL"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-24"
-    },
-    "visitors.career_site_visit": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "visitors.job_site_visit": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "visitors.total_visitors": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_organic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_score": {
-      "value": null,
-      "filterable_value": "NULL"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-25"
-    },
-    "visitors.career_site_visit": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "visitors.job_site_visit": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "visitors.total_visitors": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_organic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_score": {
-      "value": null,
-      "filterable_value": "NULL"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-26"
-    },
-    "visitors.career_site_visit": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "visitors.job_site_visit": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "visitors.total_visitors": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_organic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_score": {
-      "value": null,
-      "filterable_value": "NULL"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-27"
-    },
-    "visitors.career_site_visit": {
-      "value": 10
-    },
-    "visitors.job_site_visit": {
-      "value": 17
-    },
-    "visitors.total_visitors": {
-      "value": 27
-    },
-    "engagement.engagement_organic": {
-      "value": 82.45740528333333,
-      "rendered": "82"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 12.797702857142857,
-      "rendered": "13"
-    },
-    "engagement.engagement_score": {
-      "value": 70.59571095,
-      "rendered": "71"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-28"
-    },
-    "visitors.career_site_visit": {
-      "value": 232
-    },
-    "visitors.job_site_visit": {
-      "value": 611
-    },
-    "visitors.total_visitors": {
-      "value": 842
-    },
-    "engagement.engagement_organic": {
-      "value": 84.05218662121212,
-      "rendered": "84"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 13.6937905,
-      "rendered": "14"
-    },
-    "engagement.engagement_score": {
-      "value": 71.81367184545455,
-      "rendered": "72"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-29"
-    },
-    "visitors.career_site_visit": {
-      "value": 486
-    },
-    "visitors.job_site_visit": {
-      "value": 844
-    },
-    "visitors.total_visitors": {
-      "value": 1330,
-      "rendered": "1,330"
-    },
-    "engagement.engagement_organic": {
-      "value": 84.62319513194444,
-      "rendered": "85"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 12.172258222222222,
-      "rendered": "12"
-    },
-    "engagement.engagement_score": {
-      "value": 71.88948510833333,
-      "rendered": "72"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-30"
-    },
-    "visitors.career_site_visit": {
-      "value": 917
-    },
-    "visitors.job_site_visit": {
-      "value": 1848,
-      "rendered": "1,848"
-    },
-    "visitors.total_visitors": {
-      "value": 2765,
-      "rendered": "2,765"
-    },
-    "engagement.engagement_organic": {
-      "value": 85.59991091666666,
-      "rendered": "86"
-    },
-    "engagement.engagement_programmatic": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "engagement.engagement_crm": {
-      "value": 10.995903100000001,
-      "rendered": "11"
-    },
-    "engagement.engagement_score": {
-      "value": 70.86381571538462,
-      "rendered": "71"
-    }
-  },
-  {
-    "engagement.event_date": {
-      "value": "2024-05-31"
-    },
-    "visitors.career_site_visit": {
-      "value": 710
-    },
-    "visitors.job_site_visit": {
-      "value": 1464,
-      "rendered": "1,464"
-    },
-    "visitors.total_visitors": {
-      "value": 2174,
-      "rendered": "2,174"
-    },
-    "engagement.engagement_organic": {
-      "value": 86.52540375595238,
+      "value": 86.51027947619049,
       "rendered": "87"
     },
     "engagement.engagement_programmatic": {
@@ -631,12 +257,644 @@ export const VISITORS_ENGAGEMENT_DATA = [
       "filterable_value": "NULL"
     },
     "engagement.engagement_crm": {
-      "value": 11.057285636363638,
-      "rendered": "11"
+      "value": 30.822887,
+      "rendered": "31"
     },
     "engagement.engagement_score": {
-      "value": 70.35943822142858,
+      "value": 69.74143086666666,
       "rendered": "70"
+    },
+    "total_visitors": {
+      "rendered": "2035",
+      "value": 2035
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-08"
+    },
+    "visitors.career_site_visit": {
+      "value": 382
+    },
+    "visitors.job_site_visit": {
+      "value": 745
+    },
+    "engagement.engagement_organic": {
+      "value": 88.19649454166668,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 39.470026125000004,
+      "rendered": "39"
+    },
+    "engagement.engagement_score": {
+      "value": 73.52375200833333,
+      "rendered": "74"
+    },
+    "total_visitors": {
+      "rendered": "1127",
+      "value": 1127
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-09"
+    },
+    "visitors.career_site_visit": {
+      "value": 336
+    },
+    "visitors.job_site_visit": {
+      "value": 702
+    },
+    "engagement.engagement_organic": {
+      "value": 89.50799514814815,
+      "rendered": "90"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 46.19557877777778,
+      "rendered": "46"
+    },
+    "engagement.engagement_score": {
+      "value": 76.46555734074074,
+      "rendered": "76"
+    },
+    "total_visitors": {
+      "rendered": "1038",
+      "value": 1038
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-10"
+    },
+    "visitors.career_site_visit": {
+      "value": 249
+    },
+    "visitors.job_site_visit": {
+      "value": 513
+    },
+    "engagement.engagement_organic": {
+      "value": 86.64261158333335,
+      "rendered": "87"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 41.5760209,
+      "rendered": "42"
+    },
+    "engagement.engagement_score": {
+      "value": 73.68733436666666,
+      "rendered": "74"
+    },
+    "total_visitors": {
+      "rendered": "762",
+      "value": 762
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-11"
+    },
+    "visitors.career_site_visit": {
+      "value": 233
+    },
+    "visitors.job_site_visit": {
+      "value": 476
+    },
+    "engagement.engagement_organic": {
+      "value": 87.85691962121213,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 37.79638263636364,
+      "rendered": "38"
+    },
+    "engagement.engagement_score": {
+      "value": 73.8066676060606,
+      "rendered": "74"
+    },
+    "total_visitors": {
+      "rendered": "709",
+      "value": 709
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-12"
+    },
+    "visitors.career_site_visit": {
+      "value": 647
+    },
+    "visitors.job_site_visit": {
+      "value": 1473,
+      "rendered": "1,473"
+    },
+    "engagement.engagement_organic": {
+      "value": 86.78550965277778,
+      "rendered": "87"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 38.813350750000005,
+      "rendered": "39"
+    },
+    "engagement.engagement_score": {
+      "value": 73.21166752777778,
+      "rendered": "73"
+    },
+    "total_visitors": {
+      "rendered": "2120",
+      "value": 2120
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-13"
+    },
+    "visitors.career_site_visit": {
+      "value": 395
+    },
+    "visitors.job_site_visit": {
+      "value": 784
+    },
+    "engagement.engagement_organic": {
+      "value": 87.2731887051282,
+      "rendered": "87"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 43.52001607692308,
+      "rendered": "44"
+    },
+    "engagement.engagement_score": {
+      "value": 74.87569333333333,
+      "rendered": "75"
+    },
+    "total_visitors": {
+      "rendered": "1179",
+      "value": 1179
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-14"
+    },
+    "visitors.career_site_visit": {
+      "value": 649
+    },
+    "visitors.job_site_visit": {
+      "value": 1498,
+      "rendered": "1,498"
+    },
+    "engagement.engagement_organic": {
+      "value": 88.08085986904761,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 43.982872071428574,
+      "rendered": "44"
+    },
+    "engagement.engagement_score": {
+      "value": 75.41221928571429,
+      "rendered": "75"
+    },
+    "total_visitors": {
+      "rendered": "2147",
+      "value": 2147
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-15"
+    },
+    "visitors.career_site_visit": {
+      "value": 457
+    },
+    "visitors.job_site_visit": {
+      "value": 731
+    },
+    "engagement.engagement_organic": {
+      "value": 87.54585982777778,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 47.71734726666667,
+      "rendered": "48"
+    },
+    "engagement.engagement_score": {
+      "value": 75.98771716,
+      "rendered": "76"
+    },
+    "total_visitors": {
+      "rendered": "1188",
+      "value": 1188
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-16"
+    },
+    "visitors.career_site_visit": {
+      "value": 362
+    },
+    "visitors.job_site_visit": {
+      "value": 670
+    },
+    "engagement.engagement_organic": {
+      "value": 86.76174358854166,
+      "rendered": "87"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 50.9850130625,
+      "rendered": "51"
+    },
+    "engagement.engagement_score": {
+      "value": 76.2384848375,
+      "rendered": "76"
+    },
+    "total_visitors": {
+      "rendered": "1032",
+      "value": 1032
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-17"
+    },
+    "visitors.career_site_visit": {
+      "value": 429
+    },
+    "visitors.job_site_visit": {
+      "value": 1105,
+      "rendered": "1,105"
+    },
+    "engagement.engagement_organic": {
+      "value": 87.54046455392157,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 48.22724561764706,
+      "rendered": "48"
+    },
+    "engagement.engagement_score": {
+      "value": 75.37982023529412,
+      "rendered": "75"
+    },
+    "total_visitors": {
+      "rendered": "1534",
+      "value": 1534
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-18"
+    },
+    "visitors.career_site_visit": {
+      "value": 202
+    },
+    "visitors.job_site_visit": {
+      "value": 492
+    },
+    "engagement.engagement_organic": {
+      "value": 86.8437720787037,
+      "rendered": "87"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 48.22724561764706,
+      "rendered": "48"
+    },
+    "engagement.engagement_score": {
+      "value": 75.35871911111111,
+      "rendered": "75"
+    },
+    "total_visitors": {
+      "rendered": "694",
+      "value": 694
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-19"
+    },
+    "visitors.career_site_visit": {
+      "value": 291
+    },
+    "visitors.job_site_visit": {
+      "value": 695
+    },
+    "engagement.engagement_organic": {
+      "value": 87.53620512719299,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 46.24022225,
+      "rendered": "46"
+    },
+    "engagement.engagement_score": {
+      "value": 75.50379738157895,
+      "rendered": "76"
+    },
+    "total_visitors": {
+      "rendered": "986",
+      "value": 986
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-20"
+    },
+    "visitors.career_site_visit": {
+      "value": 535
+    },
+    "visitors.job_site_visit": {
+      "value": 1404,
+      "rendered": "1,404"
+    },
+    "engagement.engagement_organic": {
+      "value": 88.15939487083332,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 44.84118573684211,
+      "rendered": "45"
+    },
+    "engagement.engagement_score": {
+      "value": 75.1217780825,
+      "rendered": "75"
+    },
+    "total_visitors": {
+      "rendered": "1939",
+      "value": 1939
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-21"
+    },
+    "visitors.career_site_visit": {
+      "value": 365
+    },
+    "visitors.job_site_visit": {
+      "value": 798
+    },
+    "engagement.engagement_organic": {
+      "value": 88.72323321031746,
+      "rendered": "89"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 44.8638447,
+      "rendered": "45"
+    },
+    "engagement.engagement_score": {
+      "value": 75.65519775714286,
+      "rendered": "76"
+    },
+    "total_visitors": {
+      "rendered": "1163",
+      "value": 1163
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-22"
+    },
+    "visitors.career_site_visit": {
+      "value": 698
+    },
+    "visitors.job_site_visit": {
+      "value": 1639,
+      "rendered": "1,639"
+    },
+    "engagement.engagement_organic": {
+      "value": 88.09944988257575,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 45.10842352380952,
+      "rendered": "45"
+    },
+    "engagement.engagement_score": {
+      "value": 75.24662816212121,
+      "rendered": "75"
+    },
+    "total_visitors": {
+      "rendered": "2337",
+      "value": 2337
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-23"
+    },
+    "visitors.career_site_visit": {
+      "value": 478
+    },
+    "visitors.job_site_visit": {
+      "value": 791
+    },
+    "engagement.engagement_organic": {
+      "value": 87.04667155072464,
+      "rendered": "87"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 43.46430736363636,
+      "rendered": "43"
+    },
+    "engagement.engagement_score": {
+      "value": 74.27486225072464,
+      "rendered": "74"
+    },
+    "total_visitors": {
+      "rendered": "1269",
+      "value": 1269
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-24"
+    },
+    "visitors.career_site_visit": {
+      "value": 489
+    },
+    "visitors.job_site_visit": {
+      "value": 1089,
+      "rendered": "1,089"
+    },
+    "engagement.engagement_organic": {
+      "value": 87.58639356944445,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 41.9231612173913,
+      "rendered": "42"
+    },
+    "engagement.engagement_score": {
+      "value": 73.81370875694445,
+      "rendered": "74"
+    },
+    "total_visitors": {
+      "rendered": "1578",
+      "value": 1578
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-25"
+    },
+    "visitors.career_site_visit": {
+      "value": 564
+    },
+    "visitors.job_site_visit": {
+      "value": 1260,
+      "rendered": "1,260"
+    },
+    "engagement.engagement_organic": {
+      "value": 87.52049373333335,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 41.1706306875,
+      "rendered": "41"
+    },
+    "engagement.engagement_score": {
+      "value": 73.30549280666668,
+      "rendered": "73"
+    },
+    "total_visitors": {
+      "rendered": "1824",
+      "value": 1824
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-26"
+    },
+    "visitors.career_site_visit": {
+      "value": 453
+    },
+    "visitors.job_site_visit": {
+      "value": 1013,
+      "rendered": "1,013"
+    },
+    "engagement.engagement_organic": {
+      "value": 88.00047474358976,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 43.523805460000005,
+      "rendered": "44"
+    },
+    "engagement.engagement_score": {
+      "value": 74.33220462179487,
+      "rendered": "74"
+    },
+    "total_visitors": {
+      "rendered": "1466",
+      "value": 1466
+    }
+  },
+  {
+    "engagement.event_date": {
+      "value": "2024-08-27"
+    },
+    "visitors.career_site_visit": {
+      "value": 211
+    },
+    "visitors.job_site_visit": {
+      "value": 592
+    },
+    "engagement.engagement_organic": {
+      "value": 88.4449016049383,
+      "rendered": "88"
+    },
+    "engagement.engagement_programmatic": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "engagement.engagement_crm": {
+      "value": 41.84981294230769,
+      "rendered": "42"
+    },
+    "engagement.engagement_score": {
+      "value": 74.35693778395063,
+      "rendered": "74"
+    },
+    "total_visitors": {
+      "rendered": "803",
+      "value": 803
     }
   }
 ]

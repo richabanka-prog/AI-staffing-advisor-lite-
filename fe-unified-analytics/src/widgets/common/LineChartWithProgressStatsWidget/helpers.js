@@ -149,6 +149,7 @@ export const constructChart = (data, config) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        console.log("in tooltip", this.y, formatNumberThousandSeparatedWithoutCurrency(this.y, "standard", 0, 0))
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDate(this.x)}

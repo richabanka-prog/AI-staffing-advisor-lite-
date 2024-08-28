@@ -16,6 +16,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+  background-color: teal;
 
   ${(props) =>
     !!props.screenWidth &&
