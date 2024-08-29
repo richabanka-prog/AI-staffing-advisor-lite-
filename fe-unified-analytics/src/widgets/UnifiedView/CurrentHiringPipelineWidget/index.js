@@ -8,14 +8,19 @@ import {
   Stat,
   StatsTitle,
   StatsValue,
-  EmptyContainer
+  EmptyContainer,
+  InfoContainer,
+  InfoText
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
 import EmptyText from "../../../components/common/EmptyText";
+import Icon from "../../../components/common/Icon";
 
 import { getColumns, getStats, parseTableData } from "./helpers";
+
+const INFO_TEXT = "This data reflects the current status and does not change with the date range selected."
 
 const CurrentHiringPipelineWidget = ({
   config,
@@ -34,17 +39,21 @@ const CurrentHiringPipelineWidget = ({
     <CurrentHiringPipelineWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
+        <InfoContainer>
+          <Icon name="info" />
+          <InfoText>{INFO_TEXT}</InfoText>
+        </InfoContainer>
       </Header>
       {
         !!data?.length && (
           <>
             <StatsContainer>
               <Stat>
-                <StatsTitle>Current Open req</StatsTitle>
+                <StatsTitle>Open jobs</StatsTitle>
                 <StatsValue>{stats?.openReq}</StatsValue>
               </Stat>
               <Stat>
-                <StatsTitle>Active candidates</StatsTitle>
+                <StatsTitle>Candidates</StatsTitle>
                 <StatsValue>{stats?.activeCandidates}</StatsValue>
               </Stat>
               <Stat>

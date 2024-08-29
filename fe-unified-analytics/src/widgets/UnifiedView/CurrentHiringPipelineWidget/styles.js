@@ -15,6 +15,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-right: 0.7rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -24,6 +25,16 @@ export const Header = styled.div`
       margin-bottom: 0.5rem;
     `}
 `;
+export const InfoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`
+export const InfoText = styled.p`
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 500;
+`
 export const TableContainer = styled.div`
   background: #ffffff;
   flex: 1;

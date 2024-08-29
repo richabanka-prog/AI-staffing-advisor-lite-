@@ -58,8 +58,10 @@ import { VISITORS_BY_CONFIG, VISITORS_BY_DATA } from "../../configs/CareerSite/V
 import { DIVERSITY_CONFIG, DIVERSITY_DATA } from "../../configs/UnifiedView/Diverity";
 import { LineChartWithBreakupWidgetContainer } from "../../widgets/common/LineChartWithBreakupWidget/styles";
 import LineChartWithBreakupWidget from "../../widgets/common/LineChartWithBreakupWidget";
+import HorizontalBreakupWidget from "../../widgets/common/HorizontalBreakupWidget"
+import { OVERALL_SCORE_CONFIG, OVERALL_SCORE_DATA } from "../../configs/CareerSite/OverallScore"
 import { getFiltersForDashboard } from "./helpers";
-import { searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
+import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 
 const UnifiedView = ({
   localWidgetFilters,
@@ -165,6 +167,8 @@ const UnifiedView = ({
         <Subheader
           viewMode={viewMode}
           views={views}
+          entity={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).name}
+          entityType={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).type}
           showWelcomeText
         />
         <FiltersContainer>
@@ -177,78 +181,80 @@ const UnifiedView = ({
         </FiltersContainer>
       </HeaderContainer>
       <ContentContainer>
-        {/* <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
-          <div style={{ flex: 1 }}>
-            <OverviewWidget
-              data={OVERVIEW_DATA}
-              config={OVERVIEW_CONFIG}
-            />
+        {/* <div style={{ display: "flex", flexDirection: "column", gap: "1rem", height: "70vh", overflow: "auto" }}>
+          <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
+            <div style={{ flex: 1 }}>
+              <OverviewWidget
+                data={OVERVIEW_DATA}
+                config={OVERVIEW_CONFIG}
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <StatListBreakupChartWidget
+                data={OPEN_JOBS_OVERVIEW_DATA}
+                config={OPEN_JOBS_OVERVIEW_CONFIG}
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <StatListWithChartWidget
+                data={HIRING_OVERVIEW_DATA}
+                config={HIRING_OVERVIEW_CONFIG}
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <DonutChartWidget
+                data={SPEND_OVERVIEW_DATA}
+                config={SPEND_OVERVIEW_CONFIG}
+              />
+            </div>
           </div>
-          <div style={{ flex: 1 }}>
-            <StatListBreakupChartWidget
-              data={OPEN_JOBS_OVERVIEW_DATA}
-              config={OPEN_JOBS_OVERVIEW_CONFIG}
-            />
+          <div style={{ display: "flex", gap: "1rem", height: "60vh" }}>
+            <div style={{ flex: 1 }}>
+              <VisitorsEngagementWidget
+                data={VISITORS_ENGAGEMENT_DATA}
+                config={VISITORS_ENGAGEMENT_CONFIG}
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <PieChartWithLegendsWidget
+                data={SOURCE_BREAKDOWN_DATA}
+                config={SOURCE_BREAKDOWN_CONFIG}
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <SourcingEfficiencyWidget
+                data={SOURCING_EFFICIENCY_DATA}
+                config={SOURCING_EFFICIENCY_CONFIG}
+              />
+            </div>
           </div>
-          <div style={{ flex: 1 }}>
-            <StatListWithChartWidget
-              data={HIRING_OVERVIEW_DATA}
-              config={HIRING_OVERVIEW_CONFIG}
-            />
+          <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
+            <div style={{ flex: 4 }}>
+              <ClickApplyHireWidget
+                data={CLICK_APPLY_HIRE_DATA}
+                config={CLICK_APPLY_HIRE_CONFIG}
+              />
+            </div>
+            <div style={{ flex: 2 }}>
+              <PieChartWithLegendsWidget
+                data={DIVERSITY_DATA}
+                config={DIVERSITY_CONFIG}
+                filters={{
+                  diversity: "Ethnicity"
+                }}
+                onTriggerLocalFilter={(opt) => {
+                  console.log({ opt })
+                }}
+              />
+            </div>
           </div>
-          <div style={{ flex: 1 }}>
-            <DonutChartWidget
-              data={SPEND_OVERVIEW_DATA}
-              config={SPEND_OVERVIEW_CONFIG}
-            />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "60vh" }}>
-          <div style={{ flex: 1 }}>
-            <VisitorsEngagementWidget
-              data={VISITORS_ENGAGEMENT_DATA}
-              config={VISITORS_ENGAGEMENT_CONFIG}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <PieChartWithLegendsWidget
-              data={SOURCE_BREAKDOWN_DATA}
-              config={SOURCE_BREAKDOWN_CONFIG}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <SourcingEfficiencyWidget
-              data={SOURCING_EFFICIENCY_DATA}
-              config={SOURCING_EFFICIENCY_CONFIG}
-            />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
-          <div style={{ flex: 4 }}>
-            <ClickApplyHireWidget
-              data={CLICK_APPLY_HIRE_DATA}
-              config={CLICK_APPLY_HIRE_CONFIG}
-            />
-          </div>
-          <div style={{ flex: 2 }}>
-            <PieChartWithLegendsWidget
-              data={DIVERSITY_DATA}
-              config={DIVERSITY_CONFIG}
-              filters={{
-                diversity: "Ethnicity"
-              }}
-              onTriggerLocalFilter={(opt) => {
-                console.log({ opt })
-              }}
-            />
-          </div>
-        </div>
-        <div style={{ height: "40vh", display: "flex" }}>
-          <div style={{ flex: 1 }}>
-            <CurrentHiringPipelineWidget
-              data={CURRENT_HIRING_PIPELINE_DATA}
-              config={CURRENT_HIRING_PIPELINE_CONFIG}
-            />
+          <div style={{ height: "40vh", display: "flex" }}>
+            <div style={{ flex: 1 }}>
+              <CurrentHiringPipelineWidget
+                data={CURRENT_HIRING_PIPELINE_DATA}
+                config={CURRENT_HIRING_PIPELINE_CONFIG}
+              />
+            </div>
           </div>
         </div> */}
         {

@@ -1,4 +1,6 @@
 export const CLICK_APPLY_HIRE_CONFIG = {
+  showTitle: true,
+  title: "Applies vs Hires",
   "labelTargetKey": "click_apply_hire.conversion_type",
   "labelValueKey": "value",
   "dataMap": [

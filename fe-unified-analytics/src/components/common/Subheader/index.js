@@ -39,24 +39,17 @@ const Subheader = ({
     <SubheaderContainer>
       <TitleContainer>
         {
-          showWelcomeText && (
-            <>
-              <WelcomeTextContainer>
-                <strong>Welcome,</strong>&nbsp;{username}&nbsp;
-                <Icon name="wave" height="24" width="24" />
-              </WelcomeTextContainer>
-              <Text>{currentProduct?.subtitle || ""}</Text>
-            </>
+          !!showWelcomeText && (
+            <WelcomeTextContainer>
+              <strong>Welcome,</strong>&nbsp;{username}&nbsp;
+              <Icon name="wave" height="24" width="24" />
+            </WelcomeTextContainer>
           )
         }
-        {
-          !showWelcomeText && (
-            <>
-              <Title>{title}</Title>
-              <Text>Showing analytics for {entityType} <strong>{entity}</strong></Text>
-            </>
-          )
-        }
+        <>
+          <Title>{title}</Title>
+          <Text>Showing analytics for {entityType} <strong>{entity}</strong></Text>
+        </>
       </TitleContainer>
       <SaveScheduleContainer>
         {

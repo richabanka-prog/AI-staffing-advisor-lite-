@@ -15,10 +15,14 @@ import {
 import Chart from "../../../components/common/Chart";
 import EmptyText from "../../../components/common/EmptyText";
 import Tab from "../../../components/common/Tab";
+import Title from "../../../components/common/Title";
 
 import { constructChart, getLegends } from "./helpers";
 
-const TAB_OPTIONS = [{ name: "Clicks vs Applies" }, { name: "Applies vs Hires" }];
+const TAB_OPTIONS = [
+  // { name: "Clicks vs Applies" },
+  { name: "Applies vs Hires" }
+];
 
 const ClickApplyHireWidget = ({
   data,
@@ -37,12 +41,15 @@ const ClickApplyHireWidget = ({
   return (
     <ClickApplyHireWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
-        <Tab
+        {/* <Tab
           options={TAB_OPTIONS}
           displayKey="name"
           selected={selectedTab}
           onTabChange={(opt) => setSelectedTab(opt.name)}
-        />
+        /> */}
+        {
+          !!config?.showTitle && <Title text={config?.title} />
+        }
       </Header>
       {
         !!data?.length && (

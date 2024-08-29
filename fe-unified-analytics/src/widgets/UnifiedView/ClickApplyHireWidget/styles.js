@@ -9,14 +9,14 @@ export const ClickApplyHireWidgetContainer = styled.div`
   flex-direction: column;
   padding: 0.8rem 1rem;
   gap: ${props => props.isEmpty ? "0" : "2rem"};
-  flex:1;
+  flex: 1;
   height: 100%;
 `
 export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-  border-bottom: 1px solid #E2E8F0;
+  /* border-bottom: 1px solid #E2E8F0; */
 
   ${(props) =>
     !!props.screenWidth &&
