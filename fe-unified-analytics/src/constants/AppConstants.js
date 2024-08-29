@@ -229,7 +229,7 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
 export const JOB_SITE_IDENTIFIERS = {
   productKey: "JOBSITE",
   apiIdentifierKey: "job-site",
-  display: "Live jobs",
+  display: "Job site",
   dashboardMapIdentifierKey: "jobSite",
   icon: "live-jobs",
   route: JOB_SITE_ROUTE,
