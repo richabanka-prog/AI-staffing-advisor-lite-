@@ -10,11 +10,6 @@ export const OverviewWidgetContainer = styled.div`
   overflow: auto;
   flex: 1;
   height: 100%;
-
-  #vis {
-    width: 100% !important;
-    margin: 0 !important;
-  }
 `;
 export const Widget = styled.div`
   width: 100%;
