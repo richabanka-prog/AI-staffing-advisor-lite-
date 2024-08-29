@@ -1,25 +1,31 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-export const SummaryWidgetWrapper = styled.div`
+export const OverviewWidgetContainer = styled.div`
+  padding: 0.8rem 0;
+  background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  max-width: ${(props) => (props.maxWidth ? props.maxWidth : "1096px")};
-  border-radius: 0.8rem;
-  background: #ffffff;
+  gap: 1rem;
   overflow: auto;
   flex: 1;
   height: 100%;
+
+  #vis {
+    width: 100% !important;
+    margin: 0 !important;
+  }
 `;
-// Uncomment for react run
 export const Widget = styled.div`
   width: 100%;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
   padding: 1rem;
+  flex: 1;
 
   &:nth-child(odd) {
     background-color: #f7fafc;
@@ -37,13 +43,11 @@ export const Widget = styled.div`
     `}
 `;
 
-export const SummaryWidgetHeader = styled.div`
+export const Header = styled.div`
   display: flex;
-  /* flex: 1; */
   justify-content: space-between;
-  padding: 0.5rem 1rem 0.8rem 1rem;
   align-items: center;
-  padding-top: 0.5rem;
+  padding: 0.6rem 1rem;
 `;
 
 export const Label = styled.div`
@@ -77,7 +81,9 @@ export const ValueH7Med = styled.div`
 `;
 
 export const Span = styled.div`
+  flex:1;
   display: flex;
+  align-items: center;
 `;
 
 export const EmptyData = styled.p`
@@ -113,23 +119,22 @@ export const Description = styled.span`
   line-height: 0.9rem;
 `;
 
-export const OverwidgetDataContainer = styled.div`
+export const ContentContainer = styled.div`
   border-top: 1px solid #e2e8f0;
-  height: 290px;
+  height: 100%;
+  flex: 1;
   overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
 `;
 
 export const EmptyContainer = styled.div`
   width: 100%;
-  min-height: 15rem;
+  height: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
 `;
 
 export const LabelInfo = styled.div`

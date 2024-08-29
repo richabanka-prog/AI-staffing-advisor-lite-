@@ -1,4 +1,5 @@
 import { CAREER_SITE_IDENTIFIERS, COMMON_GLOBAL_FILTERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { getModel } from "../../utils/helpers"
 
 export const getFiltersForDashboard = (filters) => {
   const csFilterKeys = [
@@ -16,9 +17,9 @@ export const getFiltersForDashboard = (filters) => {
   return csFilters
 }
 
-export const buildPayload = (filters, field) => {
+export const buildPayload = (filters, field, models) => {
   const payload = {
-    "model": "career-site",
+    "model": getModel(models, CAREER_SITE_IDENTIFIERS.modelKey),
     "view": "career_site_events",
     "fields": [
       field
