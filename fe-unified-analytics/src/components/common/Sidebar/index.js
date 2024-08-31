@@ -7,7 +7,8 @@ import {
   Title,
   Header,
   ContentContainer,
-  EmptyContainer
+  EmptyContainer,
+  OverviewContainer
 } from "./styles";
 
 import Section from "./Section";
@@ -46,7 +47,7 @@ const Sidebar = ({
 
   const [selectedOption, setSelectedOption] = useState(null)
 
-  const sections = getSections(dashboardList)
+  const sections = getSections(dashboardList, products)
 
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
@@ -92,7 +93,7 @@ const Sidebar = ({
       {
         !!products?.length && (
           <ContentContainer>
-            <div>
+            <OverviewContainer>
               <Option
                 icon={UNIFIED_VIEW_IDENTIFIERS.icon}
                 hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
@@ -102,7 +103,7 @@ const Sidebar = ({
                   handleProductSelect(UNIFIED_VIEW_IDENTIFIERS)
                 }}
               />
-            </div>
+            </OverviewContainer>
             {
               sections?.map(section => (
                 <Section

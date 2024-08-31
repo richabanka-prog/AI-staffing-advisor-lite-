@@ -41,6 +41,12 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
 `
+export const OverviewContainer = styled.div`
+  img {
+    height: 20px;
+    width: 20px
+  }
+`
 export const EmptyContainer = styled.div`
   flex: 1;
   display: flex;

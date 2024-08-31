@@ -18,6 +18,7 @@ const Option = ({
   text,
   active = false,
   expandable = false,
+  isLocked = false,
   expandableOptions = [],
   onSelectExpandedOption,
   onClick
@@ -38,10 +39,11 @@ const Option = ({
       <Icon name={(isHovering || active) ? hoverIcon : icon} alt={icon} height="18" width="18" />
       <Text active={active}>{text}</Text>
       {
+        !!isLocked && <Icon name="lock" />
+      }
+      {
         (!!expandable && !!expandableOptions?.length && isHovering) && (
           <DropdownDiv>
-            {/* <DropdownTitle>Dashboard</DropdownTitle>
-            <Separator /> */}
             {expandableOptions.map((opt) => (
               <DashboardDiv
                 selected={opt.isActive}

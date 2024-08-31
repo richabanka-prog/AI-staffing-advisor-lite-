@@ -16,7 +16,7 @@ export const NavbarFilterDropdownContainer = styled.div`
   z-index: 2;
   position: absolute;
   left: 0;
-  top: 3.4rem;
+  top: 3.5rem;
 
   .Navbar__dropdown {
     display: flex;

@@ -46,10 +46,16 @@ const Subheader = ({
             </WelcomeTextContainer>
           )
         }
-        <>
-          <Title>{title}</Title>
-          <Text>Showing analytics for {entityType} <strong>{entity}</strong></Text>
-        </>
+        {
+          <>
+            <Title>{title}</Title>
+            {
+              (!!entityType && !!entity) && (
+                <Text>Showing analytics for {entityType} <strong>{entity}</strong></Text>
+              )
+            }
+          </>
+        }
       </TitleContainer>
       <SaveScheduleContainer>
         {

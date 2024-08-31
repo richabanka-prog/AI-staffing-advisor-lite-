@@ -35,6 +35,7 @@ const Section = ({
                 active={option?.title === active?.title}
                 expandable={!!option?.expandable}
                 expandableOptions={option?.expandableOptions || []}
+                isLocked={option?.isLocked || false}
                 onSelectExpandedOption={onSelectExpandedOption}
                 onClick={() => onChange(option)}
               />

@@ -89,6 +89,7 @@ const NavBarFilter = ({
   const [isSearching, toggleSearching] = useState(false)
   const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.ACCOUNT_ID)
   const [isFilterChangeModalOpen, toggleFilterChangeModal] = useState(false)
+  const [currentLevel, setCurrentLevel] = useState("")
 
   const accountOptions = useMemo(() => {
     if (!!currentProduct && !!hierarchy) {
@@ -210,6 +211,12 @@ const NavBarFilter = ({
   })
 
   useEffect(() => {
+    if (!!currentProduct) {
+      setCurrentLevel(getCurrentLevel(navFilters, currentProduct))
+    }
+  }, [currentProduct, navFilters])
+
+  useEffect(() => {
     if (!!hierarchy && !!currentProduct) {
       const productHierarchy = hierarchy[currentProduct?.productKey]
       const queryParams = Object.fromEntries([...searchParams])
@@ -303,8 +310,6 @@ const NavBarFilter = ({
     return filtersMetadata?.[currentEntity]?.options || []
   })()
 
-  const currentLevel = getCurrentLevel(navFilters, currentProduct)
-
   const shouldShowViewsDropdown = (() => {
     if (Object.values(filtersMetadata || {}).length > 2) return true
     if (!views?.length || !currentProduct) return false
@@ -376,6 +381,7 @@ const NavBarFilter = ({
             }}
             searchResults={searchResults}
             currentLevel={currentLevel}
+            setCurrentLevel={setCurrentLevel}
             loadingStates={{ ...loadingStates, get: isSearching }}
             onFilterChange={(opt, payload) => {
               if (opt === "select") {

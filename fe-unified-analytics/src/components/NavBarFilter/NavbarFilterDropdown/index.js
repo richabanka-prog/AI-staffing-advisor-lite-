@@ -49,6 +49,7 @@ const NavbarFilterDropdown = ({
   searchValue,
   onSearchTextChange,
   currentLevel,
+  setCurrentLevel,
   onFilterChange,
   onClose,
   onSubmit
@@ -176,6 +177,7 @@ const NavbarFilterDropdown = ({
                       options={item.options}
                       selected={item.selected}
                       currentLevel={currentLevel}
+                      setCurrentLevel={setCurrentLevel}
                       expandable={index !== (metadata.length - 1)}
                       onSelect={item.onSelect}
                     />

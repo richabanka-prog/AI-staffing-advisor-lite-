@@ -27,7 +27,6 @@ looker.plugins.visualizations.add({
       </style>
     `;
 
-    console.log("element", element)
     element.style.width = "100%"
     element.style.margin = "0"
 

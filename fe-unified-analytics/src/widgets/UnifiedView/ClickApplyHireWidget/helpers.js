@@ -39,7 +39,7 @@ export const constructChart = (data, config, labels) => {
   return {
     chart: {
       type: 'column',
-      height: 200
+      height: 280
     },
     credits: {
       enabled: false
