@@ -120,7 +120,6 @@ export const Programmatic = ({
   };
 
   const onDateChange = (date, option) => {
-    console.log("in date change", date);
     let toEndDate = date;
     const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
     if (option.key === "this week" || option.key === "this month") {
