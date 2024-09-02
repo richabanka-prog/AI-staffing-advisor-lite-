@@ -30,11 +30,13 @@ const Sidebar = ({
 
   const {
     products,
+    hierarchy,
     dashboards,
     setEmbedUrl
   } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
     dashboards: state.dashboards,
+    hierarchy: state.hierarchy,
     setEmbedUrl: state.setEmbedUrl
   })))
 
@@ -84,6 +86,16 @@ const Sidebar = ({
     }
   }, [currentProduct])
 
+  const shouldShowOverview = (() => {
+    if (!hierarchy) return false
+    const doesHaveAccess = !!products?.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
+    if (!doesHaveAccess) return false
+    const isSingleAccountAndProduct = (hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey]?.length === 1) && (products.length === 2)
+    if (isSingleAccountAndProduct) return false
+    return true
+  })()
+
+
   return (
     <SidebarContainer>
       <Header>
@@ -93,17 +105,21 @@ const Sidebar = ({
       {
         !!products?.length && (
           <ContentContainer>
-            <OverviewContainer>
-              <Option
-                icon={UNIFIED_VIEW_IDENTIFIERS.icon}
-                hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
-                text={UNIFIED_VIEW_IDENTIFIERS.display}
-                active={location.pathname === UNIFIED_VIEW_IDENTIFIERS.route}
-                onClick={() => {
-                  handleProductSelect(UNIFIED_VIEW_IDENTIFIERS)
-                }}
-              />
-            </OverviewContainer>
+            {
+              shouldShowOverview && (
+                <OverviewContainer>
+                  <Option
+                    icon={UNIFIED_VIEW_IDENTIFIERS.icon}
+                    hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
+                    text={UNIFIED_VIEW_IDENTIFIERS.display}
+                    active={location.pathname === UNIFIED_VIEW_IDENTIFIERS.route}
+                    onClick={() => {
+                      handleProductSelect(UNIFIED_VIEW_IDENTIFIERS)
+                    }}
+                  />
+                </OverviewContainer>
+              )
+            }
             {
               sections?.map(section => (
                 <Section

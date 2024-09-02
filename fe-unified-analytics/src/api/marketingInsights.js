@@ -10,7 +10,10 @@ import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 export const useFetchCategoriesAndLocationsData = (filters, category, models) => {
-  const categoryQueryEnabled =
+  const categoryEnabled = !!models?.marketInsights &&
+    !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
+    !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+  const locationQueryEnabled = !!models?.marketInsights &&
     !!category &&
     !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
     !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
@@ -23,9 +26,7 @@ export const useFetchCategoriesAndLocationsData = (filters, category, models) =>
       staleTime: Infinity,
       keepPreviousData: true,
       retry: 1,
-      enabled:
-        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
-        !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      enabled: categoryEnabled,
     },
     {
       queryKey: ["locations", { ...filters, category }],
@@ -34,7 +35,7 @@ export const useFetchCategoriesAndLocationsData = (filters, category, models) =>
       staleTime: Infinity,
       keepPreviousData: true,
       retry: 1,
-      enabled: categoryQueryEnabled,
+      enabled: locationQueryEnabled,
     },
   ]);
 };
