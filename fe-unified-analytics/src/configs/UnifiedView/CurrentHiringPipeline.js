@@ -2,7 +2,7 @@
 export const CURRENT_HIRING_PIPELINE_CONFIG = {
   "showTitle": true,
   "title": "Current hiring pipeline",
-  "openReqTargetKey": "current_open_req.current_open_req",
+  "openReqTargetKey": "current_hiring_pipeline.open_jobs",
   "openReqValueKey": "value",
   "activeCandidatesTargetKey": "current_hiring_pipeline.candidate_count",
   "activeCandidatesValueKey": "value",
@@ -35,28 +35,30 @@ export const CURRENT_HIRING_PIPELINE_CONFIG = {
 
 export const CURRENT_HIRING_PIPELINE_DATA = [
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 0
+    },
     "current_hiring_pipeline.stage": {
       "value": "New"
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 10495,
-      "rendered": "10,495"
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 0.214843475753,
-      "rendered": "05:09:22"
+      "value": 5382,
+      "rendered": "5,382"
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 18562.474562,
-      "rendered": "18,562"
+      "value": 1469,
+      "rendered": "1,469"
     },
-    "current_open_req.current_open_req": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 223
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 1.0201,
+      "rendered": "24:28"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "29.49%",
-      "value": 0.2948779185749206
+      "rendered": "26.37%",
+      "value": 0.2637071880052918
     },
     "estimate_hire": {
       "rendered": "",
@@ -64,86 +66,118 @@ export const CURRENT_HIRING_PIPELINE_DATA = [
     }
   },
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 1
+    },
+    "current_hiring_pipeline.stage": {
+      "value": "Apply Start"
+    },
+    "current_hiring_pipeline.candidate_count": {
+      "value": 0
+    },
+    "current_hiring_pipeline.average_time_in_stage": {
+      "value": 1
+    },
+    "current_hiring_pipeline.open_jobs": {
+      "value": 4
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 0.0007,
+      "rendered": "00:01"
+    },
+    "percent_of_current_hiring_pipeline_count": {
+      "rendered": "0.00%",
+      "value": 0
+    },
+    "estimate_hire": {
+      "rendered": "0",
+      "value": 0
+    }
+  },
+  {
+    "current_hiring_pipeline.sort_by": {
+      "value": 2
+    },
     "current_hiring_pipeline.stage": {
       "value": "Applied"
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 10123,
-      "rendered": "10,123"
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 0.015308685426,
-      "rendered": "00:22:03"
+      "value": 6
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 1322.670062,
-      "rendered": "1,323"
+      "value": 228
     },
-    "current_open_req.current_open_req": {
-      "value": 371,
-      "filterable_value": "371.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 296
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 0.1583,
+      "rendered": "03:47"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "28.44%",
-      "value": 0.28442583799275095
+      "rendered": "0.03%",
+      "value": 0.00029398794649419373
     },
     "estimate_hire": {
-      "rendered": "2,985",
-      "value": 2985.0491697339216
+      "rendered": "0",
+      "value": 0
     }
   },
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 3
+    },
     "current_hiring_pipeline.stage": {
       "value": "Shortlisted"
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 5564,
-      "rendered": "5,564"
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 0.272877064418,
-      "rendered": "06:32:57"
+      "value": 4317,
+      "rendered": "4,317"
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 23576.565563,
-      "rendered": "23,577"
+      "value": 2372,
+      "rendered": "2,372"
     },
-    "current_open_req.current_open_req": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 0
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 1.6472,
+      "rendered": "39:31"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "15.63%",
-      "value": 0.1563316568795482
+      "rendered": "21.15%",
+      "value": 0.21152432750257238
     },
     "estimate_hire": {
-      "rendered": "1,583",
-      "value": 1582.5453625916664
+      "rendered": "0",
+      "value": 0.12691459650154344
     }
   },
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 4
+    },
     "current_hiring_pipeline.stage": {
       "value": "Declined by MFG"
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 3927,
-      "rendered": "3,927"
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 0.00018841296,
-      "rendered": "00:00:16"
+      "value": 8504,
+      "rendered": "8,504"
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 16.278167,
-      "rendered": "16"
+      "value": 3
     },
-    "current_open_req.current_open_req": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 18
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 0.0021,
+      "rendered": "00:03"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "11.03%",
-      "value": 0.11033688291983929
+      "rendered": "41.67%",
+      "value": 0.41667891616443725
     },
     "estimate_hire": {
       "rendered": "",
@@ -151,142 +185,148 @@ export const CURRENT_HIRING_PIPELINE_DATA = [
     }
   },
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 5
+    },
     "current_hiring_pipeline.stage": {
       "value": "Phone Screen"
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 1607,
-      "rendered": "1,607"
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 0.038123900817,
-      "rendered": "00:54:54"
+      "value": 31
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 3293.907235,
-      "rendered": "3,294"
+      "value": 143
     },
-    "current_open_req.current_open_req": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 0
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 0.0993,
+      "rendered": "02:22"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "4.52%",
-      "value": 0.04515186423534039
+      "rendered": "0.15%",
+      "value": 0.0015189377235533344
     },
     "estimate_hire": {
-      "rendered": "177",
-      "value": 177.31137085218174
+      "rendered": "1",
+      "value": 1.2917046401097554
     }
   },
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 6
+    },
     "current_hiring_pipeline.stage": {
       "value": "Presented"
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 1441,
-      "rendered": "1,441"
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 0.038175578114,
-      "rendered": "00:54:58"
+      "value": 80
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 3298.367515,
-      "rendered": "3,298"
+      "value": 1343,
+      "rendered": "1,343"
     },
-    "current_open_req.current_open_req": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 0
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 0.9326,
+      "rendered": "22:22"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "4.05%",
-      "value": 0.04048776376050125
+      "rendered": "0.39%",
+      "value": 0.00391983928658925
     },
     "estimate_hire": {
-      "rendered": "65",
-      "value": 65.0638363631255
+      "rendered": "0",
+      "value": 0.012151501788426675
     }
   },
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 7
+    },
     "current_hiring_pipeline.stage": {
       "value": "Hired - Push to Workday",
       "filterable_value": "\"Hired - Push to Workday\""
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 993
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 1.241990691304,
-      "rendered": "29:48:28"
+      "value": 144
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 107307.995652,
-      "rendered": "107,308"
+      "value": 2086,
+      "rendered": "2,086"
     },
-    "current_open_req.current_open_req": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 0
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 1.4486,
+      "rendered": "34:45"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "2.79%",
-      "value": 0.027900311876598017
+      "rendered": "0.71%",
+      "value": 0.00705571071586065
     },
     "estimate_hire": {
-      "rendered": "40",
-      "value": 40.20434941417774
+      "rendered": "0",
+      "value": 0.0564456857268852
     }
   },
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 8
+    },
     "current_hiring_pipeline.stage": {
       "value": "Accepted"
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 900
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 0.041256236655,
-      "rendered": "00:59:25"
+      "value": 1158,
+      "rendered": "1,158"
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 3564.537367,
-      "rendered": "3,565"
+      "value": 300
     },
-    "current_open_req.current_open_req": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 7
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 0.2083,
+      "rendered": "04:59"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "2.53%",
-      "value": 0.025287291731055605
+      "rendered": "5.67%",
+      "value": 0.05673967367337939
     },
     "estimate_hire": {
-      "rendered": "25",
-      "value": 25.110280688938214
+      "rendered": "1",
+      "value": 0.8170513008966633
     }
   },
   {
+    "current_hiring_pipeline.sort_by": {
+      "value": 9
+    },
     "current_hiring_pipeline.stage": {
       "value": "Rejected by HM"
     },
     "current_hiring_pipeline.candidate_count": {
-      "value": 541
-    },
-    "current_hiring_pipeline.formated_average_duration": {
-      "value": 0.000608665272,
-      "rendered": "00:00:53"
+      "value": 787
     },
     "current_hiring_pipeline.average_time_in_stage": {
-      "value": 52.587866,
-      "rendered": "53"
+      "value": 64
     },
-    "current_open_req.current_open_req": {
-      "value": 0,
-      "filterable_value": "0.0"
+    "current_hiring_pipeline.open_jobs": {
+      "value": 0
+    },
+    "current_hiring_pipeline.formated_average_duration": {
+      "value": 0.0444,
+      "rendered": "01:03"
     },
     "percent_of_current_hiring_pipeline_count": {
-      "rendered": "1.52%",
-      "value": 0.015200472029445647
+      "rendered": "3.86%",
+      "value": 0.03856141898182174
     },
     "estimate_hire": {
       "rendered": "",

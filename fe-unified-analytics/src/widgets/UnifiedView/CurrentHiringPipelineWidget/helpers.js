@@ -5,12 +5,10 @@ import { RightAlign } from "./styles";
 
 const NUMBER_TYPES = ["number", "percentage"];
 
-const parseSeconds = (secondsValue) => {
-  const minsTotal = Math.floor(secondsValue / 60);
-  const hours = Math.floor(minsTotal / 60);
-  const mins = Math.floor(minsTotal % 60);
-  const seconds = Math.floor(secondsValue % 60);
-  return `${hours !== 0 ? hours + "h :" : ""}${mins}m : ${seconds}s`
+const parseMinutes = (minsValue) => {
+  const hours = Math.floor(minsValue / 60);
+  const mins = Math.floor(minsValue % 60);
+  return `${hours !== 0 ? hours + "h :" : ""}${mins}m`
 }
 
 export const getStats = (data, config) => {
@@ -43,7 +41,7 @@ export const parseTableData = (data, config) => {
       ...data.map(row => {
         const value = row[column.dataTargetKey][column.dataValueKey]
         if (column.type === "time") {
-          return parseSeconds(value);
+          return parseMinutes(value);
         }
         return value
       })
@@ -74,7 +72,7 @@ export const getColumns = (data, config) => {
         return "-";
       }
       if (col.type === "time") {
-        return parseSeconds(cell.getValue(), col);
+        return parseMinutes(cell.getValue(), col);
       }
       if (!NUMBER_TYPES.includes(col?.type)) return cell.getValue();
       let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
