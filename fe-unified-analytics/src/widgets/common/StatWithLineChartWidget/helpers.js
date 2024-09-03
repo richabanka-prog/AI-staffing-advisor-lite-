@@ -20,10 +20,10 @@ const isDataSame = (data) => {
 }
 
 const getPrefix = (type) => {
-  if(type === "percentage"){
+  if (type === "percentage") {
     return "%";
   }
-  if(type === "time"){
+  if (type === "time") {
     return "s";
   }
   return "";
@@ -82,7 +82,7 @@ const parseScore = (data, config, filter) => {
     yAxisValueKey = config.yAxisValueKey;
     type = config.yAxistype;
   }
-  if(!yAxisTargetKey || !yAxisValueKey){
+  if (!yAxisTargetKey || !yAxisValueKey) {
     return null;
   }
   if (config?.scoreType === "percentage") {
@@ -102,21 +102,20 @@ const getDiffValue = (data, config) => {
   return diff
 }
 
-export const getDesciptionFields = (data, config , filter) => {
-  if(config?.options) {
+export const getDesciptionFields = (data, config, filter) => {
+  if (config?.options) {
     return {
-      description: `${config?.scorePrefix} ${
-        filter?.display.startsWith(config?.scorePrefix)
+      description: `${config?.scorePrefix} ${filter?.display.startsWith(config?.scorePrefix)
           ? filter?.display.split(" ").slice(1)
           : filter?.display
-      }`,
+        }`,
     };
   }
-  else if(config?.parseDiffFromPrevious){
-    const diffValue = getDiffValue(data , config);
+  else if (config?.parseDiffFromPrevious) {
+    const diffValue = getDiffValue(data, config);
     return {
-      diffIcon : getDiffIcon(parseInt(diffValue)),
-      description : getDescription(diffValue),
+      diffIcon: getDiffIcon(parseInt(diffValue)),
+      description: getDescription(diffValue),
     }
   }
 }
@@ -135,19 +134,19 @@ export const getScore = (data, config, filter) => {
     type = config.yAxistype;
   }
 
-  if(!yAxisTargetKey || !yAxisValueKey){
+  if (!yAxisTargetKey || !yAxisValueKey) {
     return null;
   }
 
   let currentData = config?.parseDiffFromPrevious
     ? data.filter(
-        (item) =>
-          item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] ===
-          "Current"
-      )
+      (item) =>
+        item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] ===
+        "Current"
+    )
     : data;
-  
-  if(!currentData?.length){
+
+  if (!currentData?.length) {
     return null;
   }
 
@@ -155,28 +154,28 @@ export const getScore = (data, config, filter) => {
     const lastObj = currentData.at(-1)
     return {
       value: parseScore(lastObj, config, filter),
-      ...getDesciptionFields(data , config , filter)
+      ...getDesciptionFields(data, config, filter)
     };
   }
   if (config?.scoreParseType === "sum") {
     const sum = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0)
     return {
       value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
-      ...getDesciptionFields(data , config , filter)
+      ...getDesciptionFields(data, config, filter)
     }
   }
   if (config?.scoreParseType === "averageTime") {
     const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / currentData?.length
     return {
-      value : parseSecondsForLabel(average, 1),
-      ...getDesciptionFields(data , config , filter)
+      value: parseSecondsForLabel(average, 1),
+      ...getDesciptionFields(data, config, filter)
     }
   }
   if (config?.scoreParseType === "averagePercentage") {
     const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / currentData?.length
     return {
-      value : `${Number(average).toFixed(2)*100} %` ,
-      ...getDesciptionFields(data , config , filter)
+      value: `${Number(average).toFixed(2) * 100} %`,
+      ...getDesciptionFields(data, config, filter)
     }
   }
 }
@@ -192,12 +191,12 @@ function getSeriesData(data, config, filter) {
     type = config.yAxistype;
   }
 
-  if(!yAxisTargetKey || !yAxisValueKey){
+  if (!yAxisTargetKey || !yAxisValueKey) {
     return null;
   }
-  
+
   let seriesData = [];
-  
+
   if (config?.multi) {
     seriesData = config?.seriesDataMap.map((mapItem) => ({
       name: mapItem?.display,
@@ -239,7 +238,7 @@ function getSeriesData(data, config, filter) {
   return seriesData;
 }
 
-const getYAxisData = (data , config , filter) => {
+const getYAxisData = (data, config, filter) => {
   if (!data?.length || !config) return null;
 
   let yAxisTargetKey, yAxisValueKey, type;
@@ -252,15 +251,15 @@ const getYAxisData = (data , config , filter) => {
     type = config.yAxistype;
   }
 
-  if(!yAxisTargetKey || !yAxisValueKey){
+  if (!yAxisTargetKey || !yAxisValueKey) {
     return null;
   }
 
-  if(config?.multi){
+  if (config?.multi) {
     const yAxisSeriesData = config?.seriesDataMap.map((item, index) => ({
       title: {
         enabled: true,
-        text : item?.display,
+        text: item?.display,
       },
       visible: true,
       labels: {
@@ -271,10 +270,10 @@ const getYAxisData = (data , config , filter) => {
           return this.value;
         },
       },
-      gridLineWidth: 0, 
+      gridLineWidth: 0,
       lineWidth: 1,
       min: 0,
-      opposite : index === 0,
+      opposite: index === 0,
     }));
     return yAxisSeriesData;
   }
@@ -288,13 +287,13 @@ const getYAxisData = (data , config , filter) => {
         return parseSecondsForLabel(this.value);
       },
     },
-    gridLineWidth: 0, 
+    gridLineWidth: 0,
     lineWidth: 1,
-    min : 0,
+    min: 0,
   }
 }
 
-export const constructChart = (data, config , filter, uiConfig) => {
+export const constructChart = (data, config, filter, uiConfig) => {
   if (!data?.length || !config) return null;
 
   let yAxisTargetKey, yAxisValueKey, type;
@@ -307,7 +306,7 @@ export const constructChart = (data, config , filter, uiConfig) => {
     type = config.yAxistype;
   }
 
-  if(!yAxisTargetKey || !yAxisValueKey){
+  if (!yAxisTargetKey || !yAxisValueKey) {
     return null;
   }
 
@@ -324,7 +323,7 @@ export const constructChart = (data, config , filter, uiConfig) => {
     chart: {
       type: "spline",
       height: getChartHeight(uiConfig?.width, config, 80, 120, 200),
-      borderRadius : "0.5rem",
+      borderRadius: "0.5rem",
     },
     credits: {
       enabled: false,
@@ -380,6 +379,6 @@ export const constructChart = (data, config , filter, uiConfig) => {
         },
       },
     },
-    series: getSeriesData(data , config, filter),
+    series: getSeriesData(data, config, filter),
   };
 };
