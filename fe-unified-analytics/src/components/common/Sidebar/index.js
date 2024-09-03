@@ -88,10 +88,7 @@ const Sidebar = ({
 
   const shouldShowOverview = (() => {
     const doesHaveAccess = !!products?.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
-    if (!doesHaveAccess) return false
-    const isSingleAccountAndProduct = (accountCount === 1) && (products.length === 2)
-    if (isSingleAccountAndProduct) return false
-    return true
+    return doesHaveAccess
   })()
 
   return (

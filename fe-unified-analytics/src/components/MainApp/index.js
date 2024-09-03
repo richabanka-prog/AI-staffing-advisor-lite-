@@ -453,9 +453,9 @@ function MainApp() {
 
   const defaultRoute = (() => {
     if (!products?.length) return ""
-    const prods = products.filter(item => item.productKey !== UNIFIED_VIEW_IDENTIFIERS.productKey)
-    if (prods?.length === 1) return prods[0]?.route
-    return UNIFIED_VIEW_ROUTE
+    const unified = products.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
+    if (!!unified) return unified.route
+    return products[0].route
   })()
 
   return (
