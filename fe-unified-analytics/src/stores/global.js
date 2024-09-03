@@ -20,6 +20,7 @@ export const useGlobalDataStore = create((set) => ({
   primaryCurrency: "usd",
   exchangeVisibility: EXCHANGE_VISIBILITY.NA,
   showMarketInsights: false,
+  accountCount: 0,
 
   setProducts: (products) => set({ products }),
   setEmbedUrl: (embedUrl) => set({ embedUrl }),
@@ -34,6 +35,7 @@ export const useGlobalDataStore = create((set) => ({
   setPrimaryCurrency: (primaryCurrency) => set({ primaryCurrency }),
   setExchangeVisibility: (exchangeVisibility) => set({ exchangeVisibility }),
   setShowMarketInsights: (showMarketInsights) => set({ showMarketInsights }),
+  setAccountCount: (accountCount) => set({ accountCount }),
 }))
 
 

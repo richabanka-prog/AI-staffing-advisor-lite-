@@ -13,7 +13,7 @@ import {
 } from '../../../utils/helpers';
 
 export const isDataValid = (data, config) => {
-  const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const current = data?.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
   if (!current?.length) return false
   const programmatic = current?.[config.programmaticApplicationsTargetKey][config.programmaticApplicationsValueKey] || 0
   const oversourced = current?.[config.oversourcedApplicationsTargetKey][config.oversourcedApplicationsValueKey] || 0
@@ -40,17 +40,17 @@ const getDesciptionFields = (item) => {
 }
 
 const getDiffValue = (data, config, metric) => {
-  const prev = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  const prev = data?.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
   if (!prev) return 0
-  const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const current = data?.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
   const diff = parseInt(current[metric?.metricTargetKey]?.[metric?.metricValueKey]) - parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
   return diff
 }
 
 const getDiffPercentage = (data, config, metric) => {
-  const prev = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  const prev = data?.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
   if (!prev) return 0
-  const current = data.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const current = data?.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
   const diff = parseInt(current[metric?.metricTargetKey]?.[metric?.metricValueKey]) - parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
   const prevValue = parseInt(prev[metric?.metricTargetKey]?.[metric?.metricValueKey])
   const diffPercentage = (diff / prevValue) * 100

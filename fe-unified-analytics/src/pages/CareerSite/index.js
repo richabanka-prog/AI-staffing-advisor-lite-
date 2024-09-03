@@ -73,7 +73,6 @@ const CareerSite = ({
 
 
   const onDateChange = (date, option) => {
-    console.log("in date change", date);
     let toEndDate = date;
     if (option.key === "this week" || option.key === "this month") {
       const start =
@@ -168,7 +167,7 @@ const CareerSite = ({
           )
         }
         {
-          isLoading && (
+          (isLoading || isCampaignsLoading || isSourcesLoading) && (
             <EmptyContainer>
               <Loader size="medium" />
             </EmptyContainer>

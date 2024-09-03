@@ -30,14 +30,14 @@ const Sidebar = ({
 
   const {
     products,
-    hierarchy,
     dashboards,
+    accountCount,
     setEmbedUrl
   } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
     dashboards: state.dashboards,
-    hierarchy: state.hierarchy,
-    setEmbedUrl: state.setEmbedUrl
+    accountCount: state.accountCount,
+    setEmbedUrl: state.setEmbedUrl,
   })))
 
   const {
@@ -87,14 +87,12 @@ const Sidebar = ({
   }, [currentProduct])
 
   const shouldShowOverview = (() => {
-    if (!hierarchy) return false
     const doesHaveAccess = !!products?.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
     if (!doesHaveAccess) return false
-    const isSingleAccountAndProduct = (hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey]?.length === 1) && (products.length === 2)
+    const isSingleAccountAndProduct = (accountCount === 1) && (products.length === 2)
     if (isSingleAccountAndProduct) return false
     return true
   })()
-
 
   return (
     <SidebarContainer>

@@ -51,6 +51,7 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
+  UNIFIED_VIEW_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -85,6 +86,7 @@ function MainApp() {
     additionalDashboards, setAdditionalDashboards,
     hierarchy, setHierarchy,
     views, setViews,
+    accountCount, setAccountCount,
     setTimezone,
     setUsername,
     setPublisherFilter,
@@ -198,6 +200,7 @@ function MainApp() {
       setExchangeVisibility(userMetadata.exchangeVisibility);
       setAdditionalDashboards(userMetadata.additionalDashboards);
       setShowMarketInsights(userMetadata?.showMarketInsights)
+      setAccountCount(userMetadata?.accountCount || 0)
     }
   }, [userMetadata])
 
@@ -448,6 +451,13 @@ function MainApp() {
     }
   }
 
+  const defaultRoute = (() => {
+    if (!products?.length) return ""
+    const prods = products.filter(item => item.productKey !== UNIFIED_VIEW_IDENTIFIERS.productKey)
+    if (prods?.length === 1) return prods[0]?.route
+    return UNIFIED_VIEW_ROUTE
+  })()
+
   return (
     <MainAppContainer>
       <Wrapper>
@@ -510,8 +520,16 @@ function MainApp() {
             />}
             />
             <Route path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`} exact element={<Navigate to={MARKET_INSIGHTS_ROUTE} />} />
-            <Route path="/" exact element={<Navigate to={UNIFIED_VIEW_ROUTE} />} />
-            <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
+            {
+              !!products?.length && (
+                <Route path="/" exact element={<Navigate to={defaultRoute} />} />
+              )
+            }
+            {
+              (!isProductsLoading && !!products?.length) && (
+                <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
+              )
+            }
           </Routes>
           {
             (isEmbedUrlLoading || isProductsLoading || isUserMetadataLoading) && (

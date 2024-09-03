@@ -35,6 +35,7 @@ export const getStats = (data, config) => {
 }
 
 export const parseTableData = (data, config) => {
+  if (!data?.length || !config) return [];
   const rows = config.columns.map(column => {
     return [
       column.title,

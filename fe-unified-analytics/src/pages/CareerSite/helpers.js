@@ -18,6 +18,7 @@ export const getFiltersForDashboard = (filters) => {
 }
 
 export const buildPayload = (filters, field, models) => {
+  if (!models) return null
   const payload = {
     "model": getModel(models, CAREER_SITE_IDENTIFIERS.modelKey),
     "view": "career_site_events",
