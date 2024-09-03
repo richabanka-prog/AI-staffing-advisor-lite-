@@ -7,7 +7,8 @@ import {
   getHierarchyData,
   getEntityCount,
   getLookerData,
-  getProductsForUser
+  getProductsForUser,
+  getUserMetadata
 } from '../services/apis';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/commonHelper';
 import {
@@ -64,6 +65,18 @@ export const useFetchLookerAccessToken = () => {
   );
 }
 
+export const useFetchUserMetadata = () => {
+  return useQuery(
+    ['userMetadata'],
+    getUserMetadata,
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+  );
+}
+
 export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
   return useQuery(
     ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
@@ -92,35 +105,9 @@ export const useFetchHierarchies = (products = []) => {
   return useQueries(apis)
 }
 
-export const useFetchHierarchy = (productId) => {
-  return useQuery(
-    "hierarchy",
-    () => getHierarchyData(productId),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!productId && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-    },
-  );
-}
-
-export const useFetchEntityCountSummary = ({ payload, pageType }) => {
-  return useQuery(
-    ['entityCountSummary', { ...payload, pageType }],
-    () => (
-      getEntityCount(payload, pageType)
-    ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!payload && !!pageType && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
-    },
-  );
-}
-
 export const useFetchFilterDataViewMore = (payload, filters) => {
   return useQuery(
-    ["hierarchy", { ...filters }],
+    ["viewMoreFilters", { ...filters }],
     () => getLookerData(payload),
     {
       staleTime: Infinity,

@@ -136,6 +136,7 @@ const DataTable = ({
         {...{
           style: {
             width: table.getCenterTotalSize(),
+            border: "none",
           },
         }}
       >

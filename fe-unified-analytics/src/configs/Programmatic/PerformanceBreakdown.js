@@ -64,8 +64,13 @@ export const PERFORMANCE_METRICS_CONFIG = {
       value: "value"
     },
     {
-      name: "agencyId",
-      target: "entity_performance.agency_id",
+      name: "accountId",
+      target: "entity_performance.account_id",
+      value: "value"
+    },
+    {
+      name: "subAccountId",
+      target: "entity_performance.sub_account_id",
       value: "value"
     },
     {
