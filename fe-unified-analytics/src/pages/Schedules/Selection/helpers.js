@@ -25,7 +25,8 @@ export const getSelectionText = ({ schedule, query, hierarchyData, product, dash
     const { filters, view } = query
     const filterMap = Object.values(REPORTS_CONFIG_MAP).find(item => item.VIEW === view)?.GLOBAL_FILTERS
     const filterObj = {
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: filters[filterMap.AGENCY_ID],
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters[filterMap.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[filterMap.SUB_ACCOUNT_ID],
       [LOOKER_FILTER_KEYS.CLIENT_ID]: filters[filterMap.CLIENT_ID],
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters[filterMap.CAMPAIGN_ID],
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters[filterMap.JOB_GROUP_ID],

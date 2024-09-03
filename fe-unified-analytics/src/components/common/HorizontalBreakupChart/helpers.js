@@ -10,6 +10,9 @@ export const parseData = (data, scale, colors) => {
         value: item.removePercentage
           ? `${Number(item.value)}`
           : `${Number(item.value)}%`,
+        labelValue: item?.labelValue || (item.removePercentage
+          ? `${Number(item.value)}`
+          : `${Number(item.value)}%`),
         color: colors[index],
         width: `${!!scale?.[index] ? scale[index] : item.value}%`,
         left: `${prevLeft}%`,
