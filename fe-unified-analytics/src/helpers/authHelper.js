@@ -41,7 +41,7 @@ export const handleFetchAndSaveAccessToken = async () => {
   }
 };
 
-const getAccountAppUrl = () => {
+export const getAccountAppUrl = () => {
   if (window.location.origin.includes("localhost")) {
     return "http://localhost:4300";
   }
