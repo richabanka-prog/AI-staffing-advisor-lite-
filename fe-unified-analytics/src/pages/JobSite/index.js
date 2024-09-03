@@ -289,12 +289,6 @@ const JobSite = ({ localWidgetFilters, viewMode }) => {
               config={APPLICATION_FORM_ABANDONMENT_RATE_CONFIG}
             />
           </div>
-          <div style={{ flex: 1, width: "50%" }}>
-            <ApplicationFromAbandonmentRateWidget
-              data={APPLICATION_FORM_ABANDONMENT_RATE_DATA}
-              config={APPLICATION_FORM_ABANDONMENT_RATE_CONFIG}
-            />
-          </div>
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
           <div style={{ flex: 1 }}>

@@ -58,7 +58,7 @@ const FunnelWidget = ({
 
       const parsed = parseFunnelData(funnelData, config?.dataConfig);
       const stats = parsed.stats;
-      const options = constructFunnelChart(parsed?.parsedData);
+      const options = constructFunnelChart(parsed?.parsedData, uiConfig , config);
 
       return {
         stats,

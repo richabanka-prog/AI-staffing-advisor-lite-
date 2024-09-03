@@ -30,7 +30,7 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
   const progressBarStats = getProgressBarStats(data, config)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config);
+    return constructChart(data, config, uiConfig);
   }, [data, config]);
 
   return (

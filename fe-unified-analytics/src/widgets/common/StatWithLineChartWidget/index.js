@@ -33,8 +33,8 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
   const currencySign = getCurrencySign(data)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, currencySign);
-  }, [data, config]);
+    return constructChart(data, config, selectedMetric, uiConfig);
+  }, [data, config , selectedMetric]);
 
   const stat = (() => {
     if (!data?.length || !config) return "";
