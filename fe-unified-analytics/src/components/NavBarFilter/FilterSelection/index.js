@@ -19,6 +19,7 @@ const FilterSelection = ({
   displayKey = "value",
   valueKey = "id",
   currentLevel,
+  setCurrentLevel,
   expandable = true,
   selected,
   onSelect
@@ -46,6 +47,7 @@ const FilterSelection = ({
                     onClick={() => onSelect(option[valueKey])}
                     isSelected={option[valueKey] === selected}
                     isCurrentLevel={isCurrentLevel}
+                    onMouseEnter={() => setCurrentLevel(title)}
                   >
                     <Label
                       isSelected={option[valueKey] === selected}
