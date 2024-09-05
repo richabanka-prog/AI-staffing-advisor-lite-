@@ -11,6 +11,7 @@ import {
   getCurrencyKey,
   getCurrencySign,
   formatUAData,
+  getChartHeight,
 } from "../../../utils/helpers";
 import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 

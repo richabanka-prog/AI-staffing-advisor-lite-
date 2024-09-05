@@ -4,7 +4,7 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
   metrics: [
     {
       title: "Total searches",
-      icon: "spend",
+      icon: "search_green",
       metricTargetKey: "job_search_performance.total_searches",
       metricValueKey: "value",
       diffTargetKey: "total_searches_diff",
@@ -12,7 +12,7 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
     },
     {
       title: "Search efficiency",
-      icon: "spend",
+      icon: "settings",
       metricTargetKey: "job_search_performance.search_efficiency",
       metricValueKey: "rendered",
       diffTargetKey: "search_efficiency_diff",
@@ -20,7 +20,7 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
     },
     {
       title: "Search with zero result",
-      icon: "spend",
+      icon: "late",
       metricTargetKey: "job_search_performance.search_with_zero_result",
       metricValueKey: "value",
       diffTargetKey: "search_with_zero_result_diff",
@@ -28,7 +28,7 @@ export const JOB_SEARCH_PERFORMANCE_CONFIG = {
     },
     {
       title: "Avg search depth",
-      icon: "spend",
+      icon: "cpc_blue",
       metricTargetKey: "job_search_performance.avg_search_depth",
       metricValueKey: "value",
       diffTargetKey: "avg_search_depth_diff",

@@ -63,11 +63,11 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
     yAxisValueKey = config.yAxisValueKey;
     type = config.yAxistype;
   }
-
+  let xAxisKeyType = config?.xAxisKeyType;
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
+      height: getChartHeight(uiConfig?.width, config, 200, 220, 300),
       type: "column",
       panning: true,
       panKey: "shift",
@@ -92,7 +92,7 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDateForWidget(this.x)}
+            title={xAxisKeyType === "time" ? formatDateForWidget(this.x) : this.x}
             label={filter?.display}
             value={value}
           />
@@ -101,10 +101,16 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
     },
     xAxis: [
       {
-        type: "datetime",
+        type: xAxisKeyType === "date" ? "datetime" : "category",
+        ...(xAxisKeyType !== "date" && {
+          categories: data.map(
+            (item) => item?.[config?.xAxisTargetKey]?.[config?.xAxisValueKey]
+          ),
+        }),
         tickLength: 0.8,
         labels: {
           formatter: function () {
+            if (xAxisKeyType !== "date") return this.value;
             const d = parseDateToCurrentTimezone(this.value, "T");
             const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
@@ -116,11 +122,6 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
         },
       },
     ],
-    // xAxis: {
-    //   categories: data.map(
-    //     (item) => item?.[config?.xAxisTargetKey]?.[config?.xAxisValueKey]
-    //   ),
-    // },
     yAxis: [
       {
         min: 0,
@@ -143,11 +144,15 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
     series: [
       {
         name: "Demand",
-        data: data.map((item) => ({
+        data: xAxisKeyType==="date" ? data.map((item) => ({
           x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
           y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
           color: "#6E78D9",
-        })),
+        })) : 
+         data.map(
+          (item) => item?.[config?.yAxisTargetKey]?.[config?.yAxisValueKey] || 0
+        ),
+        color :"#525DC2",
       },
     ],
     plotOptions: {

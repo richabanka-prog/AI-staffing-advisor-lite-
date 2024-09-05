@@ -118,6 +118,7 @@ export const constructChart = (data, config, uiConfig) => {
       labels: {
         enabled: false,
       },
+      min : 0,
     },
     xAxis: [
       {

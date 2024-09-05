@@ -127,15 +127,6 @@ const FunnelWidget = ({
             />
           )
         }
-        {!!config?.showFirstFunnelLevelCheckbox && (
-          <Checkbox
-            key={"firstFunnelLevelCheckbox"}
-            id={"firstFunnelLevelCheckbox"}
-            label={config?.showFirstFunnelLevelLabel}
-            checked={showFirstFunnelLevel}
-            onChange={handleFunnelCheckboxChange}
-          />
-        )}
       </HeaderContainer>
       {
         !!data?.length && (
