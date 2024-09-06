@@ -13,7 +13,7 @@ import {
   Marker,
   LegendsContainer,
   Legend,
-  EmptyContainer
+  Description
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
@@ -21,9 +21,8 @@ import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 
 import { constructChart , getScore} from "./helpers";
-import { formatNumberThousandSeparated, getCurrencySign, getDropdownOptionsStyles} from "../../../utils/helpers";
-import { CURRENCY_SIGN_TO_KEY_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import EmptyText from "../../../components/common/EmptyText";
+import { getCurrencySign, getDropdownOptionsStyles} from "../../../utils/helpers";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
@@ -63,13 +62,31 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
       </Header>
       {!!data?.length && (
         <>
-          <ContentContainer>
+          <ContentContainer isBorder={config?.applyChartBorder}>
             <ChartScoreContainer>
               <ScoreText>{score?.value}</ScoreText>
               <LabelText>
-                {config?.options
-                  ? `${config.scorePrefix} ${selectedMetric?.display}`
-                  : config?.statLabel}
+                {config?.parseDiffFromPrevious ? (
+                  <>
+                    {!!score?.description && (
+                      <Description>
+                        {score?.diffIcon && (
+                          <Icon
+                            name={score?.diffIcon}
+                            alt={"diffIcon"}
+                            style={{
+                              marginRight: "0.25rem",
+                            }}
+                          />
+                        )}
+                        {"  "}
+                        {score?.description}
+                      </Description>
+                    )}
+                  </>
+                ) : (
+                  score?.description
+                )}
               </LabelText>
             </ChartScoreContainer>
             <ChartContainer>

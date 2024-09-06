@@ -1,8 +1,6 @@
 export const CTR_CONFIG = {
   showTitle: true,
   title: "CTR",
-  scoreTargetKey: "ctr_percent.ctr_percent",
-  scoreValueKey: "value",
   xAxisTargetKey: "ctr_percent.event_date",
   xAxisValueKey: "value",
   yAxisTargetKey: "ctr_percent.ctr_percent",
@@ -14,6 +12,7 @@ export const CTR_CONFIG = {
   optionSelection: true,
   multi : true,
   legends : true,
+  applyChartBorder : true,
   seriesDataMap : [
     {
       display : "Applies",
@@ -27,7 +26,19 @@ export const CTR_CONFIG = {
       valueKey : "value",
       color : "#546DFE"
     },
-  ]
+  ],
+  options: [
+    {
+      targetKey: "traffic.unique_visitors",
+      valueKey: "value",
+      display: "Search results",
+    },
+    {
+      targetKey: "traffic.total_visitors",
+      valueKey: "value",
+      display: "Job listings",
+    },
+  ],
 };
 
 export const CTR_DATA = [

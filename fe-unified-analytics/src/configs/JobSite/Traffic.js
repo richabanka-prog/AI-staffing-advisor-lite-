@@ -1,8 +1,6 @@
 export const TRAFFIC_CONFIG = {
   showTitle: true,
   title: "Traffic",
-  scoreTargetKey: "traffic.total_visitors",
-  scoreValueKey: "value",
   scoreParseType : "sum",
   xAxisTargetKey: "traffic.event_timestamp_date",
   xAxisValueKey: "value",
@@ -12,6 +10,7 @@ export const TRAFFIC_CONFIG = {
   progressBarColorRequired: true,
   optionSelection: true,
   showStat : true,
+  applyChartBorder : true,
   options: [
     {
       targetKey: "traffic.unique_visitors",
