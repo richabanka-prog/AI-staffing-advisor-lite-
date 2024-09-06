@@ -55,15 +55,19 @@ export const parseOverviewData = (data, config) => {
         title: item?.title || "",
         diffValue: data[item?.diffTargetKey]?.[item?.diffValueKey],
         diffPercentage: data[item?.diffTargetKey]?.[item?.diffValueKey],
-        diff: data[item?.diffTargetKey]?.[item?.diffValueKey] || "No change from previous period",
+        diff:
+          data[item?.diffTargetKey]?.[item?.diffValueKey] ||
+          "No change from previous period",
         icon: item?.icon || item.title.toLowerCase(),
         value: formatUAData({
           column: item.title,
-          value: data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
+          value: item?.parseInt
+            ? parseInt(data[item?.metricTargetKey]?.[item?.metricValueKey])
+            : data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
           currency: currencyKey,
-          minDecimalNo: 2,
-        })
-      }
+          minDecimalNo: item?.parseInt ? 0 : 2,
+        }),
+      };
       return {
         ...fields,
         ...getDesciptionFields(fields)
