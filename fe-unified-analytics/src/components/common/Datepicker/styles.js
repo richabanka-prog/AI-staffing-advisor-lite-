@@ -17,6 +17,14 @@ export const DatepickerContainer = styled.div`
       padding-bottom: 4rem;
       display: flex;
       justify-content: flex-end;
+      position: relative;
+
+      .WeekSelection {
+        position: absolute;
+        top: 0.6rem;
+        left: 9rem;
+        z-index: 2;
+      }
 
       @media only screen and (max-width: 720px) {
         min-width: 94vw;
@@ -31,16 +39,16 @@ export const DatepickerContainer = styled.div`
         min-width: 75vw;
       }
       @media only screen and (min-width: 1000px) and (max-width: 1150px) {
-        min-width: 65vw;
+        min-width: 68vw;
       }
       @media only screen and (min-width: 1150px) and (max-width: 1300px) {
         min-width: 57vw;
       }
       @media only screen and (min-width: 1300px) and (max-width: 1450px) {
-        min-width: 50vw;
+        min-width: 53vw;
       }
       @media only screen and (min-width: 1450px) and (max-width: 1600px) {
-        min-width: 44vw;
+        min-width: 49vw;
       }
       @media only screen and (min-width: 1600px) {
         min-width: 40vw;

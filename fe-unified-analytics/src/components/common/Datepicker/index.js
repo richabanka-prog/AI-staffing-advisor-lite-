@@ -9,11 +9,13 @@ import { DatepickerContainer, OptionsContainer, ButtonsContainer, CalendarButton
 import Icon from "../Icon"
 import CustomInput from "./CustomInput"
 import BottomModal from '../BottomModal';
+import WeekSelection from './WeekSelection';
 
-import { AMAZON_DEMO_AGENCY_ID, DATE_OPTIONS, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants'
+import { DATE_OPTIONS, DEVICE_SIZES_PX } from '../../../constants/AppConstants'
 import Mixpanel from '../../../services/MixPanel';
 import { getScreenName } from '../../../utils/helpers';
-import { useGlobalFiltersStore } from "../../../stores/global";
+import { useGlobalDataStore } from "../../../stores/global";
+import { getWeekOptionsForYear } from './helpers';
 
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
@@ -25,9 +27,11 @@ const Datepicker = ({
   className = "",
   onChange
 }) => {
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
-  })))
+  const { weekStart } = useGlobalDataStore(
+    useShallow((state) => ({
+      weekStart: state.weekStart
+    }))
+  );
 
   const [dateRange, setDateRange] = useState(null);
   const [dateOption, setDateOption] = useState(null);
@@ -37,12 +41,17 @@ const Datepicker = ({
   });
   const [isMobileView, toggleMobileView] = useState(false)
   const [isOpen, togglePicker] = useState(false)
+  const [isWeekOptionSelected, toggleWeekOption] = useState(false)
   const ref = useRef(null);
 
   const onOptionChange = (opt) => {
-    setDateOption(opt);
-    if (opt.key !== 'custom') {
-      setDateRange(opt.getDateRange());
+    if (opt.key === "week") {
+      toggleWeekOption(true)
+    } else {
+      setDateOption(opt);
+      if (opt.key !== 'custom') {
+        setDateRange(opt.getDateRange());
+      }
     }
   }
 
@@ -58,7 +67,16 @@ const Datepicker = ({
         togglePicker(false)
       }
     }
+    toggleWeekOption(false)
   }
+
+  const handleWeekSelection = (selection) => {
+    setDateOption(DATE_OPTIONS.find(item => item.key === "week"))
+    console.log({ selection })
+    setDateRange([selection.start, selection.end])
+    toggleWeekOption(false)
+  }
+  console.log({ dateRange, dateOption })
 
   const isValid = useMemo(() => {
     if (!!dateOption) {
@@ -69,6 +87,8 @@ const Datepicker = ({
     }
     return false
   }, [dateRange, dateOption]);
+
+  const weeks = getWeekOptionsForYear(weekStart)
 
   useEffect(() => {
     const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
@@ -90,10 +110,13 @@ const Datepicker = ({
       }
       setDateRange(selected);
       const option = DATE_OPTIONS.find((item) => {
-        const dr = item.getDateRange();
-        const d1Match = dr?.[0] && isSameDay(dr[0], selected[0])
-        const d2Match = dr?.[1] ? isSameDay(dr[1], selected[1]) : true;
-        return d1Match && d2Match;
+        if (!!item?.getDateRange) {
+          const dr = item.getDateRange();
+          const d1Match = dr?.[0] && isSameDay(dr[0], selected[0])
+          const d2Match = dr?.[1] ? isSameDay(dr[1], selected[1]) : true;
+          return d1Match && d2Match;
+        }
+        return false
       })
       if (option) {
         setDateOption(option);
@@ -130,11 +153,6 @@ const Datepicker = ({
     }
   }, [window.innerWidth])
 
-  const weekStartDay = (() => {
-    if (globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) return 0
-    return 1;
-  })()
-
   return (
     <DatepickerContainer className={className}>
       {
@@ -165,19 +183,9 @@ const Datepicker = ({
                     startDate={dateRange?.[0]}
                     endDate={dateRange?.[1]}
                     maxDate={new Date()}
-                    calendarStartDay={weekStartDay}
-                    onChange={(d) => {
-                      const selectsRange = dateOption?.key !== 'today' && dateOption?.key !== 'yesterday';
-                      if (!Array.isArray(d)) {
-                        setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
-                        setDateRange([d])
-                      } else {
-                        setDateRange(d)
-                        if (selectsRange) {
-                          setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
-                        }
-                      }
-                    }}
+                    calendarStartDay={weekStart}
+                    locale="en-GB"
+                    showWeekNumbers
                     monthsShown={1}
                     dateFormat="dd MMM yyyy"
                     formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
@@ -191,6 +199,18 @@ const Datepicker = ({
                       });
                     }}
                     inline
+                    onChange={(d) => {
+                      const selectsRange = dateOption?.key !== 'today' && dateOption?.key !== 'yesterday';
+                      if (!Array.isArray(d)) {
+                        setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
+                        setDateRange([d])
+                      } else {
+                        setDateRange(d)
+                        if (selectsRange) {
+                          setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
+                        }
+                      }
+                    }}
                   >
                     <>
                       <OptionsContainer className="Options">
@@ -236,71 +256,91 @@ const Datepicker = ({
           </>
         )
           : (
-            <DatePicker
-              calendarClassName="Datepicker"
-              placeholderText='Please select a date'
-              ref={ref}
-              selected={dateRange?.[0]}
-              selectsRange={dateOption?.key !== 'today' && dateOption?.key !== 'yesterday'}
-              startDate={dateRange?.[0]}
-              endDate={dateRange?.[1]}
-              maxDate={new Date()}
-              calendarStartDay={weekStartDay}
-              onChange={(d) => {
-                const selectsRange = dateOption?.key !== 'today' && dateOption?.key !== 'yesterday';
-                if (!Array.isArray(d)) {
-                  setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
-                  setDateRange([d])
-                } else {
-                  setDateRange(d)
-                  if (selectsRange) {
+            <>
+              <DatePicker
+                calendarClassName="Datepicker"
+                placeholderText='Please select a date'
+                ref={ref}
+                selected={dateRange?.[0]}
+                selectsRange={dateOption?.key !== 'today' && dateOption?.key !== 'yesterday'}
+                startDate={dateRange?.[0]}
+                endDate={dateRange?.[1]}
+                maxDate={new Date()}
+                calendarStartDay={weekStart}
+                onChange={(d) => {
+                  const selectsRange = dateOption?.key !== 'today' && dateOption?.key !== 'yesterday';
+                  if (!Array.isArray(d)) {
                     setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
+                    setDateRange([d])
+                  } else {
+                    setDateRange(d)
+                    if (selectsRange) {
+                      setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
+                    }
                   }
-                }
-              }}
-              monthsShown={2}
-              dateFormat="dd MMM yyyy"
-              formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
-              customInput={<CustomInput label={dateOption?.display} disabled={disabled} />}
-              shouldCloseOnSelect={false}
-              openToDate={dateRange?.[0]}
-              disabled={disabled}
-            >
-              <>
-                <OptionsContainer>
+                }}
+                monthsShown={2}
+                dateFormat="dd MMM yyyy"
+                formatWeekDay={nameOfDay => nameOfDay.substr(0, 1)}
+                customInput={<CustomInput label={dateOption?.display} disabled={disabled} />}
+                shouldCloseOnSelect={false}
+                openToDate={dateRange?.[0]}
+                disabled={disabled}
+                showWeekNumbers
+              >
+                <>
+                  <OptionsContainer>
+                    {
+                      DATE_OPTIONS.map((opt) => (
+                        <Option
+                          key={opt.key}
+                          active={dateOption?.key === opt.key}
+                          onClick={() => onOptionChange(opt)}
+                        >
+                          {opt.display}
+                          {!!opt?.expandable && <Icon name="arrow-right" />}
+                          {dateOption?.key === opt.key && <Icon name="tick" />}
+                        </Option>
+                      ))
+                    }
+                  </OptionsContainer>
                   {
-                    DATE_OPTIONS.map((opt) => (
-                      <Option
-                        key={opt.key}
-                        active={dateOption?.key === opt.key}
-                        onClick={() => onOptionChange(opt)}
-                      >
-                        {opt.display}
-                        {dateOption?.key === opt.key && <Icon name="tick" />}
-                      </Option>
-                    ))
+                    !!isWeekOptionSelected && (
+                      <WeekSelection
+                        options={weeks}
+                        className="WeekSelection"
+                        selected={null}
+                        idKey="weekNumber"
+                        displayKey="display"
+                        onSubmit={handleWeekSelection}
+                        onClose={() => {
+                          toggleWeekOption(false)
+                        }}
+                      />
+                    )
                   }
-                </OptionsContainer>
-                <ButtonsContainer>
-                  <CalendarButton
-                    onClick={() => {
-                      ref.current.setOpen(false);
-                      setDateOption(prevState.option)
-                      setDateRange(prevState.range)
-                    }}
-                  >
-                    Cancel
-                  </CalendarButton>
-                  <CalendarButton
-                    submit
-                    disabled={!isValid}
-                    onClick={onSubmit}
-                  >
-                    Apply
-                  </CalendarButton>
-                </ButtonsContainer>
-              </>
-            </DatePicker>
+                  <ButtonsContainer>
+                    <CalendarButton
+                      onClick={() => {
+                        ref.current.setOpen(false);
+                        setDateOption(prevState.option)
+                        setDateRange(prevState.range)
+                        toggleWeekOption(false)
+                      }}
+                    >
+                      Cancel
+                    </CalendarButton>
+                    <CalendarButton
+                      submit
+                      disabled={!isValid}
+                      onClick={onSubmit}
+                    >
+                      Apply
+                    </CalendarButton>
+                  </ButtonsContainer>
+                </>
+              </DatePicker>
+            </>
           )
       }
     </DatepickerContainer>

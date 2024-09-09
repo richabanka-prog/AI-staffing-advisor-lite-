@@ -20,6 +20,7 @@ export const useGlobalDataStore = create((set) => ({
   exchangeVisibility: EXCHANGE_VISIBILITY.NA,
   showMarketInsights: false,
   accountCount: 0,
+  weekStart: 0,
 
   setProducts: (products) => set({ products }),
   setModels: (models) => set({ models }),
@@ -34,6 +35,7 @@ export const useGlobalDataStore = create((set) => ({
   setExchangeVisibility: (exchangeVisibility) => set({ exchangeVisibility }),
   setShowMarketInsights: (showMarketInsights) => set({ showMarketInsights }),
   setAccountCount: (accountCount) => set({ accountCount }),
+  setWeekStart: (weekStart) => set({ weekStart }),
 }))
 
 

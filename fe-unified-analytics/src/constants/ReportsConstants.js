@@ -551,6 +551,8 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "entity_performance.applies" },
       { name: "CPA", key: "entity_performance.CPA" },
+      { name: "Target CPA", key: "entity_performance.target_CPA" },
+      { name: "Max CPA", key: "entity_performance.max_CPA" },
       { name: "CTA", key: "entity_performance.CTA" },
       { name: "Apply starts", key: "entity_performance.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "entity_performance.avg_apply_duration" },
@@ -605,6 +607,8 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "job_performance.applies" },
       { name: "CPA", key: "job_performance.CPA" },
+      { name: "Target CPA", key: "job_performance..target_CPA" },
+      { name: "Max CPA", key: "job_performance..max_CPA" },
       { name: "CTA", key: "job_performance.CTA" },
       { name: "Apply starts", key: "job_performance.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "job_performance.avg_apply_duration" },
@@ -655,6 +659,8 @@ export const EXPANSIONS_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "expansion_report.applies" },
       { name: "CPA", key: "expansion_report.CPA" },
+      { name: "Target CPA", key: "expansion_report..target_CPA" },
+      { name: "Max CPA", key: "expansion_report..max_CPA" },
       { name: "CTA", key: "expansion_report.CTA" },
       { name: "Apply starts", key: "expansion_report.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "expansion_report.avg_apply_duration" },

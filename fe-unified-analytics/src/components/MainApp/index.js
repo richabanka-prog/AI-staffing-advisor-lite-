@@ -98,6 +98,7 @@ function MainApp() {
     setExchangeVisibility,
     setShowMarketInsights,
     setAccountCount,
+    setWeekStart
   } = useGlobalDataStore();
 
   const {
@@ -211,7 +212,7 @@ function MainApp() {
       setAdditionalDashboards(userMetadata.additionalDashboards);
       setShowMarketInsights(userMetadata?.showMarketInsights)
       setAccountCount(userMetadata?.accountCount || 0)
-
+      setWeekStart(userMetadata.weekStart || 1);
     }
     if (!!userMetadata && userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR) {
       setSearchParams(prev => {
