@@ -129,7 +129,7 @@ export const PROGRAMMATIC_IDENTIFIERS = {
 export const CAREER_SITE_IDENTIFIERS = {
   productKey: "CS",
   apiIdentifierKey: "career-site",
-  display: "Career site",
+  display: "Career & Job site",
   dashboardMapIdentifierKey: "careerSite",
   route: CAREER_SITE_ROUTE,
   icon: "career-site",
@@ -229,7 +229,7 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
 export const JOB_SITE_IDENTIFIERS = {
   productKey: "JOBSITE",
   apiIdentifierKey: "job-site",
-  display: "Job site",
+  display: "Career & Job site",
   dashboardMapIdentifierKey: "jobSite",
   icon: "live-jobs",
   route: JOB_SITE_ROUTE,

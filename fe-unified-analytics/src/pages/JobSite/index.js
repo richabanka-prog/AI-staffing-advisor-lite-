@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { css } from "styled-components";
 import {
   parse,
   startOfWeek,
@@ -15,14 +16,16 @@ import {
   EmptyContainer,
   HeaderContainer,
   FiltersContainer,
+  TabContainer,
 } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Loader from "../../components/common/Loader";
 import Datepicker from "../../components/common/Datepicker";
+import Tab from "../../components/common/RouterTab";
 
-import { DATE_OPTIONS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CAREER_SITE_IDENTIFIERS, DATE_OPTIONS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { formatDate } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 
@@ -121,14 +124,30 @@ import { buildPayload, getFiltersForDashboard } from "./helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useFetchCampaigns, useFetchSources } from "../../api/careerSite";
 import { getSelectedEntityName } from "../../utils/searchHelpers";
+import { CAREER_SITE_ROUTE, JOB_SITE_ROUTE } from "../../constants/AppRoutes";
+
+export const TAB_OPTIONS = [
+  {
+    title: "Career site",
+    redirect: CAREER_SITE_IDENTIFIERS,
+    route: CAREER_SITE_ROUTE,
+  },
+  {
+    title: "Job site",
+    redirect: JOB_SITE_IDENTIFIERS,
+    route: JOB_SITE_ROUTE,
+  },
+];
 
 const JobSite = ({ localWidgetFilters, viewMode }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+  let location = useLocation();
 
-  const { hierarchy, products } = useGlobalDataStore(
+  const { hierarchy, products, dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
+      dashboards : state.dashboards,
     }))
   );
 
@@ -141,6 +160,7 @@ const JobSite = ({ localWidgetFilters, viewMode }) => {
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDbLoading, toggleDbLoading] = useState(false);
+  const [selectedTab, setSelectedTab] = useState("");
 
   const isLoading = !products?.length || !hierarchy;
 
@@ -179,6 +199,27 @@ const JobSite = ({ localWidgetFilters, viewMode }) => {
   };
 
   useEffect(() => {
+    const tab = TAB_OPTIONS.find((item) => item.route === location.pathname);
+    const toSet = tab?.title;
+    setSelectedTab(toSet);
+    if (
+      toSet === "Career site" ||
+      toSet === "Job site"
+    ) {
+      const params = Object.fromEntries([...searchParams]);
+      const dashboardId = !!tab?.redirect?.dashboardMapIdentifierKey
+        ? dashboards?.[tab?.redirect?.dashboardMapIdentifierKey]?.id
+        : "";
+      if (!!dashboardId) {
+        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
+          dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id;
+      }
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      setSearchParams(urlSearchParams);
+    }
+  }, [location.pathname, searchParams]);
+
+  useEffect(() => {
     if (!!globalFilters) {
       const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
       if (date) {
@@ -196,11 +237,36 @@ const JobSite = ({ localWidgetFilters, viewMode }) => {
     Mixpanel.trackEvent("Job Site Analytics Opened", {});
   }, []);
 
+  const tabCustomStyle = (props) => css`
+    border-bottom: none;
+    background-color : ${props.active ? "#fff" : "#E2E8F0"};
+    color : #3D4759;
+    width: 132px;
+    border-radius: 6px;
+    height: 32px;
+    margin-left: ${props.active ? "6px" : ""};
+
+    &:hover {
+      background-color : #EFF3F8;
+      border-bottom: none;
+    }
+  `;
+
   return (
     <JobSiteContainer>
       <HeaderContainer>
+      <TabContainer>
+        <Tab
+          options={
+            TAB_OPTIONS
+          }
+          selected={selectedTab}
+          onTabChange={setSelectedTab}
+          linkKey='route'
+          tabOptionStyle={tabCustomStyle}
+        />
+      </TabContainer>
         <Subheader
-          title="Job site"
           entity={
             getSelectedEntityName(
               hierarchy,
@@ -298,7 +364,7 @@ const JobSite = ({ localWidgetFilters, viewMode }) => {
             />
           </div>
           <div style={{ flex: 1 }}>
-            <MultipleColumnChartWidget
+            <ColumnChartWidget
               data={NEW_VISITORS_BY_KEYWORDS_DATA}
               config={NEW_VISITORS_BY_KEYWORDS_CONFIG}
             />

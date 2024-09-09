@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { css } from 'styled-components';
 import {
   parse,
   startOfWeek,
@@ -14,34 +15,52 @@ import {
   ContentContainer,
   EmptyContainer,
   FiltersContainer,
-  HeaderContainer
+  HeaderContainer,
+  TabContainer
 } from "./styles"
 
 import Subheader from '../../components/common/Subheader';
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 import Loader from '../../components/common/Loader';
 import Datepicker from '../../components/common/Datepicker';
+import Tab from '../../components/common/RouterTab';
 import Upgrade from '../Upgrade';
 
 
-import { CAREER_SITE_IDENTIFIERS, DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, COMMON_GLOBAL_FILTERS, DATE_OPTIONS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { formatDate } from '../../utils/dateHelpers';
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { buildPayload, getFiltersForDashboard } from './helpers';
 import { useFetchCampaigns, useFetchSources } from '../../api/careerSite';
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from '../../utils/searchHelpers';
+import { CAREER_SITE_ROUTE, JOB_SITE_ROUTE } from '../../constants/AppRoutes';
+
+export const TAB_OPTIONS = [
+  {
+    title: "Career site",
+    redirect: CAREER_SITE_IDENTIFIERS,
+    route: CAREER_SITE_ROUTE,
+  },
+  {
+    title: "Job site",
+    redirect: JOB_SITE_IDENTIFIERS,
+    route: JOB_SITE_ROUTE,
+  },
+];
 
 const CareerSite = ({
   localWidgetFilters,
   viewMode,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+  let location = useLocation();
 
-  const { hierarchy, models, products } = useGlobalDataStore(useShallow((state) => ({
+  const { hierarchy, models, products, dashboards } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     models: state.models,
-    products: state.products
+    products: state.products,
+    dashboards : state.dashboards,
   })))
 
   const { globalFilters, embedUrl } = useGlobalFiltersStore(
@@ -52,7 +71,8 @@ const CareerSite = ({
   );
 
   const [selectedDate, setSelectedDate] = useState(null);
-  const [isDbLoading, toggleDbLoading] = useState(false)
+  const [isDbLoading, toggleDbLoading] = useState(false);
+  const [selectedTab, setSelectedTab] = useState("");
 
   const {
     data: { data: campaigns = [] } = [],
@@ -101,6 +121,26 @@ const CareerSite = ({
   };
 
   useEffect(() => {
+    const tab = TAB_OPTIONS.find(item => item.route === location.pathname)
+    const toSet = tab?.title
+    setSelectedTab(toSet)
+    if (
+      toSet === "Career site" ||
+      toSet === "Job site"
+    ) {
+      const params = Object.fromEntries([...searchParams]);
+      const dashboardId = !!tab?.redirect?.dashboardMapIdentifierKey ? dashboards?.[tab?.redirect?.dashboardMapIdentifierKey]?.id : ""
+      if (!!dashboardId) {
+        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
+          dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id;
+      }
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      setSearchParams(urlSearchParams);
+    }
+  }, [location.pathname, searchParams])
+
+
+  useEffect(() => {
     if (!!globalFilters) {
       const {
         [LOOKER_FILTER_KEYS.DATE]: date,
@@ -139,13 +179,48 @@ const CareerSite = ({
     )
   }
 
+  const tabCustomStyle = (props) => css`
+    border-bottom: none;
+    background-color : ${props.active ? "#fff" : "#E2E8F0"};
+    color : #3D4759;
+    width: 132px;
+    border-radius: 6px;
+    height: 32px;
+    margin-right: ${props.active ? "6px" : ""};
+
+    &:hover {
+      background-color : #EFF3F8;;
+      border-bottom: none;
+    }
+  `;
+
   return (
     <CareerSiteContainer>
       <HeaderContainer>
+        <TabContainer>
+          <Tab
+            options={TAB_OPTIONS}
+            selected={selectedTab}
+            onTabChange={setSelectedTab}
+            linkKey="route"
+            tabOptionStyle={tabCustomStyle}
+          />
+        </TabContainer>
         <Subheader
-          title="Career site"
-          entity={getSelectedEntityName(hierarchy, globalFilters, CAREER_SITE_IDENTIFIERS).name}
-          entityType={getSelectedEntityName(hierarchy, globalFilters, CAREER_SITE_IDENTIFIERS).type}
+          entity={
+            getSelectedEntityName(
+              hierarchy,
+              globalFilters,
+              CAREER_SITE_IDENTIFIERS
+            ).name
+          }
+          entityType={
+            getSelectedEntityName(
+              hierarchy,
+              globalFilters,
+              CAREER_SITE_IDENTIFIERS
+            ).type
+          }
           viewMode={viewMode}
         />
         <FiltersContainer>
@@ -176,7 +251,7 @@ const CareerSite = ({
           )
         }
       </ContentContainer>
-    </CareerSiteContainer >
+    </CareerSiteContainer>
   );
 }
 

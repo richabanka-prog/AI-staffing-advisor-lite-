@@ -38,45 +38,40 @@ const Subheader = ({
   return (
     <SubheaderContainer>
       <TitleContainer>
-        {
-          !!showWelcomeText && (
+        {!!showWelcomeText && (
+          <>
             <WelcomeTextContainer>
               <strong>Welcome,</strong>&nbsp;{username}&nbsp;
               <Icon name="wave" height="24" width="24" />
             </WelcomeTextContainer>
-          )
-        }
-        {
+            <Text>{currentProduct?.subtitle || ""}</Text>
+          </>
+        )}
+        {title && !showWelcomeText && (
           <>
             <Title>{title}</Title>
-            {
-              (!!entityType && !!entity) && (
-                <Text>Showing analytics for {entityType} <strong>{entity}</strong></Text>
-              )
-            }
+            <Text>
+              Showing analytics for {entityType} <strong>{entity}</strong>
+            </Text>
           </>
-        }
+        )}
       </TitleContainer>
       <SaveScheduleContainer>
-        {
-          saveViewEnabled && (
-            <SaveFilters
-              type="dashboard"
-              viewMode={viewMode}
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-            />
-          )
-        }
-        {
-          scheduleEnabled && (
-            <ScheduleReport
-              type="dashboard"
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-            />
-          )
-        }
+        {saveViewEnabled && (
+          <SaveFilters
+            type="dashboard"
+            viewMode={viewMode}
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
+          />
+        )}
+        {scheduleEnabled && (
+          <ScheduleReport
+            type="dashboard"
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
+          />
+        )}
       </SaveScheduleContainer>
     </SubheaderContainer>
   );
