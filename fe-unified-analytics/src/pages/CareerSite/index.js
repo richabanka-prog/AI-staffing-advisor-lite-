@@ -63,10 +63,12 @@ const CareerSite = ({
     dashboards : state.dashboards,
   })))
 
-  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+  const { globalFilters, embedUrl, setEmbedUrl , setCurrentProduct} = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       embedUrl: state.embedUrl,
+      setCurrentProduct : state.setCurrentProduct,
+      setEmbedUrl : state.setEmbedUrl,
     }))
   );
 
@@ -134,8 +136,10 @@ const CareerSite = ({
         params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
           dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id;
       }
+      setCurrentProduct(tab?.redirect)
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setSearchParams(urlSearchParams);
+      setEmbedUrl("")
     }
   }, [location.pathname, searchParams])
 

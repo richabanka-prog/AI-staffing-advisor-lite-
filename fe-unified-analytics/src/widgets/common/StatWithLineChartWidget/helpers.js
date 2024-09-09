@@ -222,7 +222,7 @@ export const constructChart = (data, config , filter, uiConfig) => {
   return {
     chart: {
       type: "spline",
-      height: getChartHeight(uiConfig?.width, config, 80, 120, 160),
+      height: getChartHeight(uiConfig?.width, config, 80, 120, 200),
       borderRadius : "0.5rem",
     },
     credits: {

@@ -7,13 +7,6 @@ export const JobSiteContainer = styled.div`
   overflow-y: scroll;
   padding: 2rem;
 
-  @media only screen and (min-width: 1215px) and (max-width: 1536px) {
-    padding: 2rem;
-  }
-  @media only screen and (min-width: 1536px) {
-    padding: 2rem 5rem;
-  }
-
   .embeddedDashboard {
     height: calc(-3.5rem + 100vh);
     width: calc(100% + 7rem);

@@ -151,10 +151,12 @@ const JobSite = ({ localWidgetFilters, viewMode }) => {
     }))
   );
 
-  const { embedUrl, globalFilters } = useGlobalFiltersStore(
+  const { embedUrl, globalFilters, setEmbedUrl, setCurrentProduct} = useGlobalFiltersStore(
     useShallow((state) => ({
       embedUrl: state.embedUrl,
       globalFilters: state.globalFilters,
+      setEmbedUrl: state.setEmbedUrl,
+      setCurrentProduct: state.setCurrentProduct,
     }))
   );
 
@@ -214,8 +216,10 @@ const JobSite = ({ localWidgetFilters, viewMode }) => {
         params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
           dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id;
       }
+      setCurrentProduct(tab?.redirect)
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setSearchParams(urlSearchParams);
+      setEmbedUrl("")
     }
   }, [location.pathname, searchParams]);
 
