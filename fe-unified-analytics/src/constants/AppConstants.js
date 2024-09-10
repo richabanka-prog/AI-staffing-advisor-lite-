@@ -237,6 +237,7 @@ export const JOB_SITE_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
+  isActive: (location) => location.pathname.includes(JOB_SITE_ROUTE)
 }
 
 export const PRODUCTS_MAP = {
