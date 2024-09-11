@@ -72,11 +72,9 @@ const Datepicker = ({
 
   const handleWeekSelection = (selection) => {
     setDateOption(DATE_OPTIONS.find(item => item.key === "week"))
-    console.log({ selection })
-    setDateRange([selection.start, selection.end])
+    setDateRange([selection[0].start, selection[0].end])
     toggleWeekOption(false)
   }
-  console.log({ dateRange, dateOption })
 
   const isValid = useMemo(() => {
     if (!!dateOption) {

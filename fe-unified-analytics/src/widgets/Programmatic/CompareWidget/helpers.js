@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { getWeek } from "date-fns";
+import { format, getWeek, startOfWeek, endOfWeek } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
@@ -49,8 +49,11 @@ const formatDate = (timestamp, filter) => {
   switch (filter.display) {
     case "Daily":
       return formatted
-    case "Weekly":
-      return `Week ${getWeek(new Date(timestamp))}`
+    case "Weekly": {
+      const weekNo = getWeek(new Date(timestamp))
+      const weekRange = `${format(startOfWeek(new Date(timestamp)), "d MMM")} - ${format(endOfWeek(new Date(timestamp)), "d MMM")}`
+      return `Week ${weekNo} \n ${weekRange}`
+    }
     case "Monthly":
       return new Date(timestamp).toLocaleString("default", {
         month: "short",

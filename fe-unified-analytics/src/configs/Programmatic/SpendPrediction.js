@@ -13,3 +13,4 @@ export const SPEND_PREDICTION_CONFIG = {
   dateFilterTargetKey: "entity_performance.event_publisher_date",
   dateFilterValueKey: "value",
 }
+
