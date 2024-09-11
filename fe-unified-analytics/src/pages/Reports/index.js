@@ -667,7 +667,7 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
-      const payload = buildPayloadForDownload(lookFilters, columnsSelected, selectedTab, advancedFilterOptions)
+      const payload = buildPayloadForDownload(lookFilters, columnsSelected, selectedTab, advancedFilterOptions, models)
       const response = await getReportsDownloadUsingRunInlineQuery(payload);
       downloadCSV(response.data, selectedTab);
       setIsDownloadingReport(false);

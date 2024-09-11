@@ -159,11 +159,12 @@ export const buildPayloadForDownload = (
   filters,
   columns,
   type = CAMPAIGN_REPORT_TITLE,
-  advancedFilters
+  advancedFilters,
+  models
 ) => {
   const config = REPORTS_CONFIG_MAP[type]
 
-  let payload = buildPayload(filters, columns, advancedFilters, type)
+  let payload = buildPayload(filters, columns, advancedFilters, type, models)
   const fields = [
     ...payload.fields,
     ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD,
