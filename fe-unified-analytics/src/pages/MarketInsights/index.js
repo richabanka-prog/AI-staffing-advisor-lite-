@@ -31,6 +31,16 @@ import Mixpanel from "../../services/MixPanel";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 
+const CATEGORY_DEFAULT = {
+  [CATEGORY_ID]: "",
+  [CATEGORY_LABEL]: "Account Manager",
+}
+
+const LOCATION_DEFAULT = {
+  [LOCATION_ID]: "",
+  [LOCATION_LABEL]: "New York-Newark-Jersey City MSA, NY",
+}
+
 const PAGE_TITLE = "Market Insights";
 
 const NEW_YORK_LOCATION_ID = "268";
@@ -70,10 +80,10 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { dashboards, embedUrl } = useGlobalDataStore(
+  const { embedUrl, models } = useGlobalDataStore(
     useShallow((state) => ({
-      dashboards: state.dashboards,
       embedUrl: state.embedUrl,
+      models: state.models
     }))
   );
   const { globalFilters } = useGlobalFiltersStore();
@@ -89,8 +99,6 @@ const MarketInsights = () => {
     };
   }, [globalFilters, category, location]);
 
-  const { clientId, agencyId } = combinedFilters || {};
-
   const [
     {
       data: { data: categoriesList = [] } = {},
@@ -101,12 +109,30 @@ const MarketInsights = () => {
       isLoading: isLocationsListLoading,
     },
   ] = useFetchCategoriesAndLocationsData(
-    {
-      agencyId: agencyId || "",
-      clientId: clientId || "",
-    },
-    category
+    globalFilters,
+    category,
+    models
   );
+
+  const categories = useMemo(() => {
+    if (!categoriesList?.length) return [CATEGORY_DEFAULT]
+    return categoriesList
+      .map((item) => ({
+        [CATEGORY_ID]: `${item[CATEGORY_ID]}`,
+        [CATEGORY_LABEL]: `${item[CATEGORY_LABEL]}`,
+      }))
+      ?.filter((item) => !!item[CATEGORY_ID] && !!item[CATEGORY_LABEL])
+  }, [categoriesList])
+
+  const locations = useMemo(() => {
+    if (!locationsList?.length) return [LOCATION_DEFAULT]
+    return locationsList
+      .map((item) => ({
+        [LOCATION_ID]: `${item[LOCATION_ID]}`,
+        [LOCATION_LABEL]: `${item[LOCATION_LABEL]}`,
+      }))
+      .filter((item) => !!item[LOCATION_ID] && !!item[LOCATION_LABEL])
+  }, [locationsList])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -221,12 +247,7 @@ const MarketInsights = () => {
       </HeaderContainer>
       <FiltersContainer>
         <MultiSelectDropdown
-          options={categoriesList
-            ?.map((item) => ({
-              [CATEGORY_ID]: `${item[CATEGORY_ID]}`,
-              [CATEGORY_LABEL]: `${item[CATEGORY_LABEL]}`,
-            }))
-            .filter((item) => !!item[CATEGORY_ID] && !!item[CATEGORY_LABEL])}
+          options={categories}
           selected={category}
           idKey={CATEGORY_ID}
           valueKey={CATEGORY_LABEL}
@@ -239,10 +260,10 @@ const MarketInsights = () => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
+                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                maxWidth: "100%",
+                width: "100%",
+              }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -255,12 +276,7 @@ const MarketInsights = () => {
           }
         />
         <MultiSelectDropdown
-          options={locationsList
-            ?.map((item) => ({
-              [LOCATION_ID]: `${item[LOCATION_ID]}`,
-              [LOCATION_LABEL]: `${item[LOCATION_LABEL]}`,
-            }))
-            .filter((item) => !!item[LOCATION_ID] && !!item[LOCATION_LABEL])}
+          options={locations}
           idKey={LOCATION_ID}
           valueKey={LOCATION_LABEL}
           selected={location}
@@ -273,10 +289,10 @@ const MarketInsights = () => {
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
               ? MULTISELECT_DROPDOWN_BUTTON_STYLE
               : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
+                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                maxWidth: "100%",
+                width: "100%",
+              }
           }
           dropdownMenuStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -289,9 +305,8 @@ const MarketInsights = () => {
           }
         />
       </FiltersContainer>
-      {!!embedUrl && !!categoriesList?.length && !!locationsList?.length && (
+      {!!embedUrl && !!categories?.length && !!locations?.length && (
         <EmbeddedDashboard
-          dashboardId={dashboards?.marketInsights?.id}
           embedURL={embedUrl}
           lookerFilter={globalFilters}
           localWidgetFilters={combinedFilters}

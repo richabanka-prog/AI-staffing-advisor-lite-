@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { CampaignPerformanceContainer } from "./styles"
 
@@ -10,6 +11,7 @@ import { useFetchCampaignPerformanceData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers"
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const CampaignPerformanceReport = ({
   lookFilters,
@@ -21,11 +23,15 @@ const CampaignPerformanceReport = ({
   onLoad,
   onDownload
 }) => {
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const {
     data: { data = [] } = {},
     isLoading,
   } = useFetchCampaignPerformanceData(
-    buildPayload(lookFilters, columnSelections, advancedFilters),
+    buildPayload(lookFilters, columnSelections, advancedFilters, CAMPAIGN_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters)
   );
 

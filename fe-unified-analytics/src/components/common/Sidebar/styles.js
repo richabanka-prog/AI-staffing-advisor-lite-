@@ -20,11 +20,15 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1rem 0.3rem 1rem;
+
+  span {
+    padding-top: 0.4rem
+  }
 `
 export const Title = styled.span`
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.1rem;
   color: #3D4759;
 
@@ -36,6 +40,12 @@ export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+`
+export const OverviewContainer = styled.div`
+  img {
+    height: 20px;
+    width: 20px
+  }
 `
 export const EmptyContainer = styled.div`
   flex: 1;

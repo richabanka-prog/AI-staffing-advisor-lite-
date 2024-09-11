@@ -3,14 +3,21 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
   LOCAL_STORAGE_KEY,
   LOOKER_FILTER_KEYS,
+  MARKET_INSIGHTS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
+  UNIFIED_VIEW_IDENTIFIERS,
 } from "../../../constants/AppConstants";
 
 import {
+  CAREER_SITE_ROUTE,
+  CRM_ROUTE,
   MARKET_INSIGHTS_ROUTE,
   REPORTS_ROUTE,
+  UNIFIED_VIEW_ROUTE,
 } from "../../../constants/AppRoutes";
 import Icon from "../Icon";
 import {
@@ -23,7 +30,6 @@ import {
   CustomLink,
 } from "./styles";
 
-import { getItemFromLocalStorage } from "../../../helpers/commonHelper";
 import { useGlobalDataStore } from "../../../stores/global";
 
 const HamburgerMenu = ({
@@ -41,8 +47,6 @@ const HamburgerMenu = ({
       setEmbedUrl: state.setEmbedUrl,
     }))
   );
-
-  const marketInsightsDashboardId = dashboards?.marketInsights?.id || ""
 
   const queryParams = useMemo(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -65,6 +69,54 @@ const HamburgerMenu = ({
   );
 
   const routesList = [
+    {
+      name: "Overview",
+      route: UNIFIED_VIEW_ROUTE,
+      iconName: window.location.pathname.includes(UNIFIED_VIEW_ROUTE)
+        ? `${UNIFIED_VIEW_IDENTIFIERS.icon}-active`
+        : UNIFIED_VIEW_IDENTIFIERS.icon,
+      isActive: window.location.pathname.includes(UNIFIED_VIEW_ROUTE),
+      isLink: false,
+      iconStyle: {
+        height: "19px",
+        width: "19px",
+        marginRight: "0.5rem",
+        cursor: "pointer",
+      },
+      dashboardId: dashboards?.[UNIFIED_VIEW_IDENTIFIERS.dashboardMapIdentifierKey].id || "",
+    },
+    {
+      name: "Career site",
+      route: CAREER_SITE_ROUTE,
+      iconName: window.location.pathname.includes(CAREER_SITE_ROUTE)
+        ? `${CAREER_SITE_IDENTIFIERS.icon}-active`
+        : CAREER_SITE_IDENTIFIERS.icon,
+      isActive: window.location.pathname.includes(CAREER_SITE_ROUTE),
+      isLink: false,
+      iconStyle: {
+        height: "19px",
+        width: "19px",
+        marginRight: "0.5rem",
+        cursor: "pointer",
+      },
+      dashboardId: dashboards?.[CAREER_SITE_IDENTIFIERS.dashboardMapIdentifierKey].id || "",
+    },
+    {
+      name: "CRM",
+      route: CRM_ROUTE,
+      iconName: window.location.pathname.includes(CRM_ROUTE)
+        ? `${CRM_IDENTIFIERS.icon}-active`
+        : CRM_IDENTIFIERS.icon,
+      isActive: window.location.pathname.includes(CRM_ROUTE),
+      isLink: false,
+      iconStyle: {
+        height: "19px",
+        width: "19px",
+        marginRight: "0.5rem",
+        cursor: "pointer",
+      },
+      dashboardId: dashboards?.[CRM_IDENTIFIERS.dashboardMapIdentifierKey].id || "",
+    },
     {
       name: "Analytics",
       iconName: "bar-chart-hamburger-inactive",
@@ -110,7 +162,7 @@ const HamburgerMenu = ({
           cursor: "pointer",
         },
         isLink: false,
-        dashboardId: marketInsightsDashboardId,
+        dashboardId: dashboards ? [MARKET_INSIGHTS_IDENTIFIERS.dashboardMapIdentifierKey].id : "",
       },
     ]) : [])
   ];
