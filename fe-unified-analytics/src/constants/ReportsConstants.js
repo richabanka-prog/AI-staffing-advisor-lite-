@@ -657,7 +657,6 @@ export const EXPANSIONS_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "expansion_report.applies" },
       { name: "CPA", key: "expansion_report.CPA" },
-      { name: "Target CPA", key: "expansion_report.cpa_target" },
       { name: "CTA", key: "expansion_report.CTA" },
       { name: "Apply starts", key: "expansion_report.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "expansion_report.avg_apply_duration" },
