@@ -25,8 +25,8 @@ export const SPEND_OVERVIEW_DATA = [
       "value": "£"
     },
     "spend_overview.total_spend": {
-      "value": 85791.57384817822,
-      "rendered": "85,791.57"
+      "value": 285791.57384817822,
+      "rendered": "285,791.57"
     }
   }
 ]

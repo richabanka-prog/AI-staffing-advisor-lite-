@@ -156,8 +156,8 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
         (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]) ||
-        (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 
     default:
       return false
@@ -166,8 +166,8 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
 
 export const hasFilterLevelChanged = (prev, current, product = PROGRAMMATIC_IDENTIFIERS) => {
   const globalFilters = product.globalFilters
-  const prevChangeCount = globalFilters.findIndex(item => !prev[item])
-  const currentChangeCount = globalFilters.findIndex(item => !current[item])
+  const prevChangeCount = globalFilters.findIndex(item => !prev?.[item])
+  const currentChangeCount = globalFilters.findIndex(item => !current?.[item])
   return prevChangeCount !== currentChangeCount
 }
 
