@@ -10,6 +10,10 @@ export const FilterSelectionContainer = styled.div`
   transition: width 0.2s linear;
   border-bottom: 1px solid #E2E6F1;
 
+  &:only-child {
+    width: 25vw;
+  }
+
   @media screen and (max-width: 1100px) {
     width: ${props => props.isCurrentLevel ? "30vw" : "15vw"};
   }
