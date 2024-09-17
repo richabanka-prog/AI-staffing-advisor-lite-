@@ -76,7 +76,7 @@ const getDiffValue = (data, config, metric) => {
   const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / prev.length
   const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.countTargetKey]?.[metric?.countValueKey]), 0) / current.length
   const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
-  return diff
+  return isNaN(diff) ? "N/A" : diff
 }
 
 const getDiffPercentage = (data, config, metric) => {
@@ -163,7 +163,7 @@ export const parseData = (data, config) => {
       value: parseValueForCurrent(data, config, item) || "N/A",
       icon: item?.icon || "",
       diff: getDiffValue(data, config, item),
-      diffValue: getDiffValue(data, config, item) || "N/A",
+      diffValue: getDiffValue(data, config, item),
       diffPercentage: getDiffPercentage(data, config, item),
     }
     const chart = constructChart(data, config, item)
