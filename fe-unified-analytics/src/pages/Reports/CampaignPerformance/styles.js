@@ -22,7 +22,7 @@ export const CampaignPerformanceContainer = styled.div`
       height: 70vh;
     }
     @media only screen and (min-height: 950px) and (max-height: 1000px) {
-      height: 73vh;
+      height: 71vh;
     }
     @media only screen and (min-height: 1000px) {
       height: 74vh;

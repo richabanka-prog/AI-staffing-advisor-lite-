@@ -69,6 +69,7 @@ export const Label = styled.p`
   font-weight: 400;
   font-size: 0.9rem;
   text-align: ${(props) => (props.lastItem ? "right" : "left")};
+  white-space: nowrap;
 
   ${(props) =>
     !!props.lastItem &&

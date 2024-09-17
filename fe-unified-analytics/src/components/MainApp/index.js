@@ -11,9 +11,16 @@ import {
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
-import Sidebar from "../Sidebar"
-import Reports from "../../pages/Reports";
+import Sidebar from "../common/Sidebar"
+import HamburgerMenu from "../common/HamburgerMenu";
 import ErrorPage from "../../pages/Error";
+import Upgrade from "../../pages/Upgrade";
+import MarketInsights from "../../pages/MarketInsights";
+import CareerSite from "../../pages/CareerSite";
+import CRM from "../../pages/CRM";
+import UnifiedView from "../../pages/UnifiedView";
+import Schedules from "../../pages/Schedules";
+import JobSite from "../../pages/JobSite";
 
 import {
   getItemFromLocalStorage,
@@ -24,13 +31,11 @@ import {
   hasGlobalFiltersChanged,
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
-  doesFilterIdExist,
   doesDefaultFilterExist,
   hasFiltersChangedInSavedFilter,
   buildEmbedUrlParams,
   buildAccessTokenPayload,
   handleWindowEvents,
-  setMixPanelAttributes,
   getWebViewDashboardList,
   getMobileViewDashboardList,
   hasFilterLevelChanged
@@ -41,26 +46,23 @@ import {
   DASHBOARD_MAP,
   USERNAME_LS_KEY,
   TIMEZONE_LS_KEY,
-  LOCAL_STORAGE_KEY,
   PRODUCTS_MAP,
   COMMON_GLOBAL_FILTERS,
   PROGRAMMATIC_IDENTIFIERS,
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  UNIFIED_VIEW_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
-import HamburgerMenu from "../common/HamburgerMenu";
 import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers"
-import { CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE } from "../../constants/AppRoutes";
-import MarketInsights from "../../pages/MarketInsights";
-import CareerSite from "../../pages/CareerSite";
-import CRM from "../../pages/CRM";
-import UnifiedView from "../../pages/UnifiedView";
-import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchHierarchy, useFetchLookerAccessToken, useFetchProducts } from "../../api/common";
+import { UPGRADE_ROUTE, CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE } from "../../constants/AppRoutes";
+import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchLookerAccessToken, useFetchProducts, useFetchUserMetadata } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import Schedules from "../../pages/Schedules";
 import Mixpanel from "../../services/MixPanel";
+import { getSections } from "../common/Sidebar/helpers";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location)
@@ -79,10 +81,12 @@ function MainApp() {
   const {
     products, setProducts,
     embedUrl, setEmbedUrl,
+    models, setModels,
     dashboards, setDashboards,
     additionalDashboards, setAdditionalDashboards,
     hierarchy, setHierarchy,
     views, setViews,
+    accountCount, setAccountCount,
     setTimezone,
     setUsername,
     setPublisherFilter,
@@ -121,6 +125,11 @@ function MainApp() {
   } = useFetchProducts()
 
   const {
+    data: { data: userMetadata = null } = {},
+    isLoading: isUserMetadataLoading
+  } = useFetchUserMetadata()
+
+  const {
     data: { data: embeddedUrl } = {},
     isFetching: isEmbedUrlLoading,
     isError: isEmbedUrlError,
@@ -149,7 +158,7 @@ function MainApp() {
 
   useEffect(() => {
     if (!!products?.length) {
-      const currentRoute = products.find(item => location.pathname.startsWith(item.route))
+      const currentRoute = products.find(item => location.pathname === item.route)
       const params = Object.fromEntries([...searchParams]);
       if (!!currentRoute) {
         if (!currentProduct) {
@@ -165,20 +174,35 @@ function MainApp() {
           }
           return
         }
-
-        if (location.pathname.slice(0, 5) !== prevLocation?.pathname?.slice(0, 5)) {
-          const newParams = {}
-          COMMON_GLOBAL_FILTERS.slice(0, 3).forEach(item => {
-            if (!!params[item]) {
-              newParams[item] = params[item]
-            }
+      } else {
+        const sections = getSections(additionalDashboards)
+        const selected = sections
+          .flatMap(item => item.options)
+          .find(item => {
+            if (!!item?.isActive) return item.isActive(location)
+            return true
           })
-          setSearchParams(newParams)
-          return
+        if (selected?.title !== currentProduct?.title) {
+          setCurrentProduct(selected)
         }
       }
     }
-  }, [searchParams, location.pathname, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
+  }, [searchParams, location, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
+
+  useEffect(() => {
+    if (!!userMetadata) {
+      setDashboards(userMetadata.dashboards);
+      setModels(userMetadata.models);
+      setPrimaryCurrency(userMetadata.primaryCurrency.toLowerCase());
+      setTimezone(userMetadata.timezone);
+      setItemInLocalStorage(TIMEZONE_LS_KEY, userMetadata.timezone)
+      setPublisherFilter(userMetadata.showPublisherFilter);
+      setExchangeVisibility(userMetadata.exchangeVisibility);
+      setAdditionalDashboards(userMetadata.additionalDashboards);
+      setShowMarketInsights(userMetadata?.showMarketInsights)
+      setAccountCount(userMetadata?.accountCount || 0)
+    }
+  }, [userMetadata])
 
   useEffect(() => {
     if (!embedUrl) {
@@ -194,8 +218,6 @@ function MainApp() {
               }
             }
           }
-        } else {
-          refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
         }
       }
     }
@@ -226,14 +248,6 @@ function MainApp() {
       navigate("/error")
     } else if (!!embeddedUrl) {
       setEmbedUrl(embeddedUrl.embedUrl);
-      setDashboards(embeddedUrl.dashboards);
-      setPrimaryCurrency(embeddedUrl.primaryCurrency.toLowerCase());
-      setTimezone(embeddedUrl.timezone);
-      setItemInLocalStorage(TIMEZONE_LS_KEY, embeddedUrl.timezone)
-      setPublisherFilter(embeddedUrl.showPublisherFilter);
-      setExchangeVisibility(embeddedUrl.exchangeVisibility);
-      setAdditionalDashboards(embeddedUrl.additionalDashboards);
-      setShowMarketInsights(embeddedUrl?.showMarketInsights)
     }
   }, [embeddedUrl, isEmbedUrlError])
 
@@ -277,7 +291,7 @@ function MainApp() {
     }
 
     const defaultFilter = doesDefaultFilterExist(views, location)
-    if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.AGENCY_ID]) && !isDefaultFilterApplied) {
+    if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.ACCOUNT_ID]) && !isDefaultFilterApplied) {
       console.log("Applying default filter", defaultFilter)
       filterApiUtil({
         option: "select",
@@ -361,32 +375,46 @@ function MainApp() {
   }, [currentDashboardId, dashboards]);
 
   const isNavbarFilterVisible = useMemo(() => {
-    if (!dashboards || !hierarchy || !embedUrl) return false;
+    if (!dashboards || !hierarchy) return false;
     if (location.pathname === SCHEDULES_ROUTE) return false
     if (!!hierarchy && isCurrentDashboardUADashboard) return true;
+    if (location.pathname === UPGRADE_ROUTE) return true;
     return false;
-  }, [dashboards, hierarchy, isCurrentDashboardUADashboard, embedUrl, location]);
+  }, [dashboards, hierarchy, isCurrentDashboardUADashboard, location]);
 
   const handleUpdateDashboard = (dashboardId, route) => {
-    const params = new URLSearchParams(searchParams);
-    params.set(LOOKER_FILTER_KEYS.DASHBOARD_ID, dashboardId);
+    const params = Object.fromEntries([...searchParams]);
+    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId
     const isAdditional = additionalDashboards?.find(
       (item) => item?.id === dashboardId
     );
-    params.set(LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD, !!isAdditional);
-    if (!!params.get(LOOKER_FILTER_KEYS.FILTER_ID)) {
-      params.delete(LOOKER_FILTER_KEYS.FILTER_ID);
+    // params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] = !!isAdditional;
+    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      delete params[LOOKER_FILTER_KEYS.FILTER_ID];
     }
     if (!!isAdditional) {
       Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
+
+    // navigate({
+    //   pathname: route,
+    //   search: "?" + new URLSearchParams(params).toString(),
+    // });
+
     if (location.pathname === route) {
-      setSearchParams(params)
+      setTimeout(() => {
+        setSearchParams({
+          ...params,
+        })
+      }, 100)
     } else {
-      navigate({
-        pathname: route,
-        search: "?" + params.toString(),
-      });
+      setEmbedUrl("")
+      setTimeout(() => {
+        navigate({
+          pathname: route,
+          search: "?" + new URLSearchParams(params).toString(),
+        });
+      }, 0)
     }
   };
 
@@ -423,13 +451,15 @@ function MainApp() {
     }
   }
 
+  const defaultRoute = (() => {
+    if (!products?.length) return ""
+    const unified = products.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
+    if (!!unified) return unified.route
+    return products[0].route
+  })()
+
   return (
     <MainAppContainer>
-      <NavBar
-        setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
-        isHamburgerMenuOpen={isHamburgerMenuOpen}
-        isNavbarFilterVisible={isNavbarFilterVisible}
-      />
       <Wrapper>
         <Sidebar
           dashboardList={getWebViewDashboardList({
@@ -441,6 +471,11 @@ function MainApp() {
           dashboards={dashboards}
         />
         <ContentContainer>
+          <NavBar
+            setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+            isHamburgerMenuOpen={isHamburgerMenuOpen}
+            isNavbarFilterVisible={isNavbarFilterVisible}
+          />
           <Routes>
             <Route
               path={SCHEDULES_ROUTE}
@@ -462,6 +497,12 @@ function MainApp() {
             />
             <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
               viewMode={viewMode}
+              localWidgetFilters={localWidgetFilters}
+            />}
+            />
+            <Route path={JOB_SITE_ROUTE} element={<JobSite
+              viewMode={viewMode}
+              localWidgetFilters={localWidgetFilters}
             />}
             />
             <Route path={ERROR_ROUTE} element={
@@ -479,11 +520,19 @@ function MainApp() {
             />}
             />
             <Route path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`} exact element={<Navigate to={MARKET_INSIGHTS_ROUTE} />} />
-            <Route path="/" exact element={<Navigate to={PROGRAMMATIC_ROUTE} />} />
-            <Route path="*" element={<Navigate to="/404" />} />
+            {
+              !!products?.length && (
+                <Route path="/" exact element={<Navigate to={defaultRoute} />} />
+              )
+            }
+            {
+              (!isProductsLoading && !!products?.length) && (
+                <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
+              )
+            }
           </Routes>
           {
-            (isEmbedUrlLoading || isProductsLoading) && (
+            (isEmbedUrlLoading || isProductsLoading || isUserMetadataLoading) && (
               <EmptyContainer>
                 <Loader size="medium" />
               </EmptyContainer>

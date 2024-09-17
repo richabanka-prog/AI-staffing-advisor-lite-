@@ -26,6 +26,7 @@ const CardWithDownArrow = ({ data, textColor, ...props }) => {
       cardWidth={cardWidth}
       ref={myElementRef}
       width={data.width}
+      value={data.value}
     >
       <CardContent>
         <Score color={!!textColor ? textColor : data.color}>
