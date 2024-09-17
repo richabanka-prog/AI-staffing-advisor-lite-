@@ -13,6 +13,7 @@ export const SOURCE_BREAKDOWN_CONFIG = {
   "labelValueKey": "value",
   optionIdKey: "display",
   optionValueKey: "display",
+  orientation: "vertical",
   "options": [
     {
       "targetKey": "source_breakdown.unique_visitors",

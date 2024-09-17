@@ -187,7 +187,7 @@ function MainApp() {
         }
       }
     }
-  }, [searchParams, location, products, globalFilters, dashboards, prevLocation, currentProduct, setSearchParams])
+  }, [searchParams, location, products, globalFilters, dashboards, currentProduct, setSearchParams])
 
   useEffect(() => {
     if (!!userMetadata) {
@@ -362,6 +362,14 @@ function MainApp() {
   useEffect(() => {
     setCurrentDashboardId(globalFilters?.[LOOKER_FILTER_KEYS.DASHBOARD_ID]);
   }, [globalFilters]);
+
+  useEffect(() => {
+    if (location.pathname !== prevLocation) {
+      if (EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
+        setEmbedUrl("")
+      }
+    }
+  }, [location.pathname, prevLocation]);
 
   const isCurrentDashboardUADashboard = useMemo(() => {
     if (!dashboards) {

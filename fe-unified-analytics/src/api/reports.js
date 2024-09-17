@@ -14,13 +14,13 @@ export const useFetchCampaignPerformanceData = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
+      enabled: !!filters && !!payload && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
 
 export const useFetchJobPerformanceData = (payload, filters) => {
-  const enabled = !!filters && (
+  const enabled = !!filters && !!payload && (
     !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
@@ -48,13 +48,13 @@ export const useFetchCampaignPerformanceMetrics = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
+      enabled: !!filters && !!payload && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
     },
   );
 }
 
 export const useFetchJobPerformanceMetrics = (payload, filters) => {
-  const enabled = !!filters && (
+  const enabled = !!filters && !!payload && (
     !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
@@ -86,7 +86,7 @@ export const useFetchCIFFields = (clientId) => useQuery(
 );
 
 export const useFetchJobSponsorshipData = (payload, filters) => {
-  const enabled = !!filters;
+  const enabled = !!filters && !!payload
 
   return useQuery(
     ['jobSponsorship', { ...filters }],
@@ -102,7 +102,7 @@ export const useFetchJobSponsorshipData = (payload, filters) => {
 }
 
 export const useFetchExpansionsData = (payload, filters) => {
-  const enabled = !!filters;
+  const enabled = !!filters && !!payload;
 
   return useQuery(
     ['expansions', { ...filters }],
@@ -118,7 +118,7 @@ export const useFetchExpansionsData = (payload, filters) => {
 }
 
 export const useFetchEventReportData = (payload, filters) => {
-  const enabled = !!filters && (
+  const enabled = !!filters && !!payload && (
     !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
@@ -138,7 +138,7 @@ export const useFetchEventReportData = (payload, filters) => {
 }
 
 export const useFetchExpansionsMetrics = (payload, filters) => {
-  const enabled = !!filters && (
+  const enabled = !!filters && !!payload && (
     !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
@@ -157,7 +157,7 @@ export const useFetchExpansionsMetrics = (payload, filters) => {
 }
 
 export const useFetchTotalStatsData = (payload, filters) => {
-  const enabled = !!filters && (
+  const enabled = !!filters && !!payload && (
     !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
@@ -177,7 +177,7 @@ export const useFetchTotalStatsData = (payload, filters) => {
 }
 
 export const useFetchTotalStatsMetrics = (payload, filters) => {
-  const enabled = !!filters && (
+  const enabled = !!filters && !!payload && (
     !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
@@ -196,7 +196,7 @@ export const useFetchTotalStatsMetrics = (payload, filters) => {
 }
 
 export const useFetchUtmTags = (payload, filters) => {
-  const enabled = !!filters && (
+  const enabled = !!filters && !!payload && (
     !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
     !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]

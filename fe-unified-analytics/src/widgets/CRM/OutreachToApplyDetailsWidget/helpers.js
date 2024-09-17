@@ -23,11 +23,11 @@ const getDiffFromLastMonth = (item, dataToParse, config) => {
   } else if (diffFromLastMonth > 0) {
     return `${convertNegativePercentageToPositive(
       diffFromLastMonthRendered
-    )} up from previous period`;
+    )} from previous period`;
   } else if (diffFromLastMonth < 0) {
     return `${convertNegativePercentageToPositive(
       diffFromLastMonthRendered
-    )} down from previous period`;
+    )} from previous period`;
   } else {
     return "No change from previous period";
   }
@@ -65,14 +65,14 @@ export const parseData = (data, config) => {
         item.descriptionValueKey
       ] === "number"
         ? formatNumberThousandSeparatedWithoutCurrency(
-            dataToParse?.[item.descriptionTargetKey]?.[item.descriptionValueKey]
-          )
+          dataToParse?.[item.descriptionTargetKey]?.[item.descriptionValueKey]
+        )
         : dataToParse?.[item.descriptionTargetKey]?.[item.descriptionValueKey],
     diffFromLastMonth: getDiffFromLastMonth(item, dataToParse, config),
     diffIcon: getDiffIcon(item, dataToParse, config),
     emailPercentage:
       dataToParse?.[item.emailPercentageTargetKey]?.[
-        item.emailPercentageValueKey
+      item.emailPercentageValueKey
       ],
     showSMSValues: !!item.smsPercentageTargetKey,
     emailValue:
@@ -86,7 +86,7 @@ export const parseData = (data, config) => {
       Math.min(
         Math.floor(
           dataToParse?.[item.progressBarTargetKey]?.[item.progressBarValueKey] *
-            100
+          100
         ),
         100
       ) || 0,

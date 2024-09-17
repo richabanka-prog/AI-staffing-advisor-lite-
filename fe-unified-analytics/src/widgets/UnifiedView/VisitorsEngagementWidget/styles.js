@@ -3,6 +3,8 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { TabContainer, Option } from "../../../components/common/Tab/styles";
 import { Text } from "../../../components/common/Title/styles";
 import { ValueText } from "../../../components/common/HorizontalBreakupChart/styles";
+import { ContentContainer as LineChartWithBreakupContent } from "../../common/LineChartWithBreakupWidget/styles"
+import { ContentContainer as LineChartWithProgressContent } from "../../common/LineChartWithProgressStatsWidget/styles"
 
 export const VisitorsEngagementWidgetContainer = styled.div`
   background: #FFFFFF;
@@ -48,6 +50,14 @@ export const ContentContainer = styled.div`
   height: 100%;
   justify-content: center;
   gap: 1rem;
+
+  ${LineChartWithBreakupContent} {
+    gap: 2rem;
+  }
+
+  ${LineChartWithProgressContent} {
+    gap: 2rem;
+  }
 
   ${ValueText} {
     font-size: 1.2rem;

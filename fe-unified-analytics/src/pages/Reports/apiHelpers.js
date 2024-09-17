@@ -65,6 +65,8 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
   const isRightView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
   if (!isRightView) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
+  const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
+  if (!model) return null
 
   const advancedFiltersSelected = parseAdvancedFilters(filters, advancedFilters)
   const fields = parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API)
@@ -73,7 +75,7 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
   const filterMap = config.GLOBAL_FILTERS
 
   const payload = {
-    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
+    model,
     "view": config.VIEW,
     "pivots": null,
     "filters": {
@@ -108,6 +110,8 @@ export const buildMetricPayload = (
   models
 ) => {
   if (!Object.entries(filters || {})?.length) return null
+  const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
+  if (!model) return null
   const config = REPORTS_CONFIG_MAP[type]
   let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, date, currency;
   const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
@@ -125,7 +129,7 @@ export const buildMetricPayload = (
   currency = filters?.[filterMap.CURRENCY_RATE] || "";
 
   const payload = {
-    model: getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
+    model,
     view: view,
     fields: [
       `${view}.conversion_type`,
@@ -238,8 +242,11 @@ export const buildUTMPayload = (filters, type, models) => {
   if (!Object.entries(filters || {})?.length) return null
   if (type !== TOTAL_STATS_REPORT_TITLE) return null
 
+  const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
+  if (!model) return null
+
   const payload = {
-    model: getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
+    model,
     view: "filter_data",
     fields: UTM_FIELDS,
     pivots: null,

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import {
   ButtonsContainer,
@@ -39,6 +39,30 @@ const Upgrade = ({
     window.location.href = `mailto:${emails}`
   }
 
+  useEffect(() => {
+
+    const scrollers = document.querySelectorAll(".scroller");
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      addAnimation();
+    }
+
+    function addAnimation() {
+      scrollers.forEach((scroller) => {
+        scroller.setAttribute("data-animated", true);
+
+        const scrollerInner = scroller.querySelector(".scroller__inner");
+        const scrollerContent = Array.from(scrollerInner.children);
+
+        scrollerContent.forEach((item) => {
+          const duplicatedItem = item.cloneNode(true);
+          duplicatedItem.setAttribute("aria-hidden", true);
+          scrollerInner.appendChild(duplicatedItem);
+        });
+      });
+    }
+  }, [])
+
   return (
     <UpgradeContainer>
       <Wrapper>
@@ -70,8 +94,10 @@ const Upgrade = ({
                 <HeroText>{productTitle}</HeroText>
                 <Subtext>{productText}</Subtext>
               </ContentTextContainer>
-              <VideoContainer slide>
-                <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
+              <VideoContainer className="scroller">
+                <div class="scroller__inner">
+                  <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
+                </div>
               </VideoContainer>
             </ContentContainer>
           )

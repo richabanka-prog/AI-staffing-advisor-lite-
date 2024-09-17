@@ -28,10 +28,12 @@ export const Header = styled.div`
 `;
 export const ContentContainer = styled.div`
   display: flex;
+  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
   align-items: center;
   gap: 1rem;
   justify-content: center;
   flex: 1;
+
 
   ${(props) =>
     !!props.screenWidth &&

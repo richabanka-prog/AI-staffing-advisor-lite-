@@ -75,4 +75,5 @@ export const InnerText = styled.p`
   color: #1A202C;
   font-weight: 700;
   font-size: 1.3rem;
+  font-family: "San Francisco";
 `

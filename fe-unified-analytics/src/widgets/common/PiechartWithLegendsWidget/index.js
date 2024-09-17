@@ -13,7 +13,7 @@ import {
   IconContainer,
   InfoContainer,
   Arrow,
-  StatContainer, 
+  StatContainer,
   StatValue,
   StatLabel,
 } from "./styles";
@@ -68,8 +68,8 @@ const PieChartWithLegendsWidget = ({
   };
 
   let score = null;
-  if(config?.scoreTargetKey){
-    score = getScore(data , config);
+  if (config?.scoreTargetKey) {
+    score = getScore(data, config);
   }
 
   useEffect(() => {
@@ -95,6 +95,8 @@ const PieChartWithLegendsWidget = ({
     options,
     config?.isTriggerLocalFilterRequired,
   ]);
+
+  const orientation = config?.orientation || "horizontal"
 
   return (
     <PieChartWithLegendsWidgetContainer>
@@ -143,7 +145,7 @@ const PieChartWithLegendsWidget = ({
         </StatContainer>
       )}
       {!!chartOptions && !!data?.length && !isEmptyData && (
-        <ContentContainer screenWidth={uiConfig?.width}>
+        <ContentContainer screenWidth={uiConfig?.width} orientation={orientation}>
           <ChartContainer>
             <Chart options={chartOptions?.options} />
           </ChartContainer>

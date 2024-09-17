@@ -11,8 +11,12 @@ export const OptionContainer = styled.div`
   position: relative;
 
   &:hover {
-    background-color: #E4E8FF;
+    background-color: ${props => !props.active ? "#EDF2F7" : "#E4E8FF"};
     border-radius: 0.4rem;
+
+    img {
+      filter: ${props => !props.active ? "invert(50%)" : "none"};
+    }
   }
 
   img:last-child {
@@ -44,6 +48,7 @@ export const DropdownDiv = styled.div`
   width: max-content;
   max-height: 40vh;
   overflow-y: auto;
+  z-index: 2;
 `;
 export const DashboardDiv = styled.div`
   font-size: 0.9rem;

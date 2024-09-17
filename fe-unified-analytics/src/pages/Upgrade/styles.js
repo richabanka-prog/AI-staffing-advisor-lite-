@@ -87,8 +87,9 @@ export const ImageContainer = styled.div`
   flex: 5;
   overflow: hidden;
   height: 600px;
-  margin-top: 2rem;
+  margin-top: 1rem;
   padding-right: 2rem;
+  border-radius: 0.4rem;
 
   @media screen and ${devices.mobile} {
     display: none;
@@ -126,6 +127,43 @@ export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+
+  .scroller {
+    max-width: 90vw;
+  }
+
+  @keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+
+
+  .scroller__inner {
+    padding-block: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .scroller[data-animated="true"] {
+    overflow: hidden;
+    -webkit-mask: linear-gradient(
+      90deg,
+      transparent,
+      white 10%,
+      white 90%,
+      transparent
+    );
+    mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+  }
+
+  .scroller[data-animated="true"] .scroller__inner {
+    width: max-content;
+    height: 300px;
+    flex-wrap: nowrap;
+    animation: scroll 40s forwards linear infinite;
+  }
 `
 export const ContentTextContainer = styled.div`
   display: flex;
@@ -145,55 +183,4 @@ export const VideoContainer = styled.div`
   margin: 1rem 2rem;
   border-radius: 0.5rem;
   overflow: hidden;
-
-  @keyframes slideHorizontal { 
-    from {
-      transform: translateX(0px);
-    }
-    to {
-      transform: translateX(calc(var(--imageWidth) * -1));
-    }
-  }
-
-  ${(props) =>
-    !!props.slide ?
-      css`
-      img {
-      --imageWidth: 800px;
-      width: calc(var(--imageWidth) * 2);
-      animation: slideHorizontal 10s linear infinite;
-      object-fit: contain;
-      height: 100%;
-    }
-    ` :
-      css`
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-    `}
-
-  @media screen and ${devices.mobile} {
-    margin: 1rem;
-
-    ${(props) =>
-    !!props.slide ?
-      css`
-      img {
-      --imageWidth: 90vw;
-      width: calc(var(--imageWidth) * 2);
-      animation: slideHorizontal 10s linear infinite;
-      object-fit: contain;
-      height: 100%;
-    }
-    ` :
-      css`
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-    `}
-  }
 `
