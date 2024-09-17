@@ -98,6 +98,7 @@ function MainApp() {
     setPrimaryCurrency,
     setExchangeVisibility,
     setShowMarketInsights,
+    setAccountCount,
   } = useGlobalDataStore();
 
   const {
