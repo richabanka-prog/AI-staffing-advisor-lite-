@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   JobRowContainer,
@@ -34,6 +35,7 @@ import DataTable from '../../../components/common/DataTable';
 import Pagination from '../../../components/common/Pagination';
 import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
 import Mixpanel from '../../../services/MixPanel';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const COLUMNS = [
   {
@@ -132,6 +134,10 @@ const JobRow = ({
   onGetScore,
   onExpand
 }) => {
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
   const [searchQuery, setSearchQuery] = useState("")
@@ -150,7 +156,8 @@ const JobRow = ({
     buildPayload(
       filters,
       job,
-      JOBS_API_CONFIG[BREAKDOWN_TYPE][type]
+      JOBS_API_CONFIG[BREAKDOWN_TYPE][type],
+      models
     ),
     parseFilters(
       { filters, isExpanded },

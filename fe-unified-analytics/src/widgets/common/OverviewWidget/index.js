@@ -1,9 +1,8 @@
 import React, { useMemo } from "react";
 
 import {
-  SummaryWidgetWrapper,
-  SummaryWidgetHeader,
-  Title,
+  OverviewWidgetContainer,
+  Header,
   Widget,
   Label,
   Span,
@@ -14,10 +13,12 @@ import {
   CalulatedInfo,
   DescriptionIcon,
   Description,
-  OverwidgetDataContainer,
+  ContentContainer,
   EmptyContainer,
 } from "./styles";
+
 import Icon from "../../../components/common/Icon";
+import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 
 import { parseOverviewData, getStats } from "./helpers";
@@ -25,33 +26,26 @@ import { parseOverviewData, getStats } from "./helpers";
 const OverviewWidget = ({ data, config, uiConfig }) => {
   const overviewData = useMemo(() => {
     if (!data?.length) return [];
-    const stats = getStats(data);
+    const stats = getStats(data, config);
     const parsedData = parseOverviewData(stats, config);
     return parsedData;
   }, [data, config]);
 
   return (
-    <SummaryWidgetWrapper>
-      <SummaryWidgetHeader>
+    <OverviewWidgetContainer>
+      <Header>
         {
-          config?.showTitle && <Title>{config?.title}</Title>
+          !!config?.showTitle && <Title text={config?.title || ""} />
         }
-      </SummaryWidgetHeader>
-      {
-        !overviewData?.length && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        )
-      }
+      </Header>
       {
         overviewData?.length > 0 && (
-          <OverwidgetDataContainer>
+          <ContentContainer>
             {
               overviewData.map((item) => (
                 <Widget screenWidth={uiConfig?.width} key={item.title}>
                   <Span>
-                    <Icon name={item.title.toLowerCase()} />
+                    <Icon name={item.icon} />
                     <WidgetRight>
                       <LabelInfo>
                         <Label>{item.title}</Label>
@@ -80,10 +74,17 @@ const OverviewWidget = ({ data, config, uiConfig }) => {
                   </Span>
                 </Widget>
               ))}
-          </OverwidgetDataContainer>
+          </ContentContainer>
         )
       }
-    </SummaryWidgetWrapper>
+      {
+        !overviewData?.length && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+    </OverviewWidgetContainer>
   );
 };
 

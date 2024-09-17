@@ -24,6 +24,40 @@ export const parseOptions = (optionsStr, config) => {
   }
 }
 
+const parseScore = (data, config) => {
+  if (config?.scoreType === "percentage") {
+    const value = data[config.scoreTargetKey][config.scoreValueKey] * 100
+    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
+  }
+  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey], "standard", 0, 0)
+}
+
+const parseChartValues = (data, config) => {
+  if (config?.scoreType === "percentage") {
+    return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100)
+  }
+  return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey],).toFixed(2))
+}
+
+export const getScore = (data, config) => {
+  if (!data?.length || !config) return null
+
+  if (!config?.scoreParseType) {
+    const lastObj = data.at(-1)
+    return {
+      value: parseScore(lastObj, config),
+      label: config.scoreLabel
+    }
+  }
+  if (config?.scoreParseType === "sum") {
+    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0)
+    return {
+      value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
+      label: config.scoreLabel
+    }
+  }
+}
+
 export const parseData = (data, config, filter) => {
   if (!data?.length || !config) return null;
 
@@ -49,18 +83,22 @@ export const parseData = (data, config, filter) => {
       !!config?.isTriggerLocalFilterRequired) ||
     !filter
   ) {
-    return data.map((item, index) => ({
-      name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-      value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
-      color: config?.colors?.[index],
-    }));
+    return data
+      .filter(item => !!item?.[config?.labelTargetKey]?.[config?.labelValueKey])
+      .map((item, index) => ({
+        name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
+        value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
+        color: config?.colors?.[index],
+      }));
   }
 
-  return data.map((item, index) => ({
-    name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-    value: item?.[filter?.targetKey]?.[filter?.valueKey],
-    color: config?.colors?.[index],
-  }));
+  return data
+    .filter(item => !!item?.[config?.labelTargetKey]?.[config?.labelValueKey])
+    .map((item, index) => ({
+      name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
+      value: item?.[filter?.targetKey]?.[filter?.valueKey],
+      color: config?.colors?.[index],
+    }));
 };
 
 export const constructChartDataAndLegends = (data, uiConfig) => {
