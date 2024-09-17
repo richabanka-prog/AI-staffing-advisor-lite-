@@ -89,7 +89,7 @@ export const getProgressBarStats = (data, config) => {
     value: parseProgressBarStats(lastObj, item),
     displayValue: parseProgressBarScale(lastObj, item),
     color: !!config.progressBarColorRequired
-      ? lastObj[item.targetKey][item.valueKey] > 30
+      ? parseProgressBarStats(lastObj, item) > 30
         ? "#6E78D9"
         : "#EC2B2B"
       : null,

@@ -19,6 +19,16 @@ const isDataSame = (data) => {
   return data.every((item, index, arr) => index > 0 ? item === arr[index - 1] : true)
 }
 
+const getPrefix = (type) => {
+  if(type === "percentage"){
+    return "%";
+  }
+  if(type === "time"){
+    return "s";
+  }
+  return "";
+}
+
 const getDiffIcon = (value) => {
   if (value > 0) {
     return "greenUp";
@@ -140,7 +150,7 @@ export const getScore = (data, config, filter) => {
     }
   }
   if (config?.scoreParseType === "averageTime") {
-    const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / data?.length
+    const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / currentData?.length
     return {
       value : parseSecondsForLabel(average),
       ...getDesciptionFields(data , config , filter)
@@ -257,11 +267,11 @@ export const constructChart = (data, config , filter, uiConfig) => {
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formattedDate}
-            label={formatNumberThousandSeparated(
-              this.y,
-              CURRENCY_SIGN_TO_KEY_MAP[currencySign]
-            )}
+            title={formatDate(this.x)}
+            label={config?.multi ? this.series?.name : config?.title || ""}
+            value={`${formatNumberThousandSeparatedWithoutCurrency(
+              this.y
+            )}${getPrefix(config?.scoreType)}`}
           />
         );
       },
