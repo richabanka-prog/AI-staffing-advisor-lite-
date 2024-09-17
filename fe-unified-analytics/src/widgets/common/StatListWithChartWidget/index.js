@@ -34,7 +34,7 @@ const StatListWithChartWidget = ({ data, config, uiConfig }) => {
       {!!breakdownData?.length && (
         <ContentContainer>
           {breakdownData.map((item, index) => (
-            <Row>
+            <Row key={item.title}>
               <StatsContainer
                 orientation={orientation}
                 isDescriptionRequired={isDescriptionRequired}
@@ -57,7 +57,7 @@ const StatListWithChartWidget = ({ data, config, uiConfig }) => {
         </ContentContainer>
       )}
       {!breakdownData?.length && (
-        <WidgetEmptyState/>
+        <WidgetEmptyState />
       )}
     </StatListWithChartWidgetContainer>
   );

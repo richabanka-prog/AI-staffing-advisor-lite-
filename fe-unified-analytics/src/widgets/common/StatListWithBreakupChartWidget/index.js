@@ -29,7 +29,7 @@ const StatListBreakupChartWidget = ({ data, config, uiConfig }) => {
           <ContentContainer>
             {
               breakupData.map(item => (
-                <StatsContiner>
+                <StatsContiner key={item.label}>
                   <StatTitle>{item.label}</StatTitle>
                   <StatValue>{item.value}</StatValue>
                   <HorizontalBreakupChart
@@ -45,7 +45,7 @@ const StatListBreakupChartWidget = ({ data, config, uiConfig }) => {
       }
       {
         !data?.length && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
     </StatListBreakupChartWidgetContainer>

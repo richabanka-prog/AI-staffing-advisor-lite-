@@ -52,7 +52,7 @@ export const getLegends = (data, nameKey, valueKey, valueKey2, config) => {
   }
 
   const sortedByKey2 = [...data].sort(
-    (a, b) => b[valueKey2].value - a[valueKey2].value
+    (a, b) => b?.[valueKey2]?.value - a?.[valueKey2]?.value
   );
   return sortedByKey2
     .filter((pub) => !!pub?.[nameKey]?.[valueKey])
@@ -141,8 +141,8 @@ export const constructChart = (
       height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
       width:
         !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? window.innerHeight / 2
           : 200,
     },

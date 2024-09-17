@@ -410,7 +410,7 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
-    dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID : true)
+    // dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID : true)
     if (publisherFilter) {
       return dimensions
     }

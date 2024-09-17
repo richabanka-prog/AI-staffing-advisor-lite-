@@ -64,7 +64,7 @@ const ClickApplyHireWidget = ({
                       <LegendsContainer>
                         {
                           legends.map(legend => (
-                            <Legend>
+                            <Legend key={legend.name}>
                               <LegendBullet color={legend.color} />
                               <LegendText>{legend.name}</LegendText>
                             </Legend>
