@@ -17,7 +17,8 @@ export const CURRENT_HIRING_PIPELINE_CONFIG = {
     {
       "title": "Candidates",
       "dataTargetKey": "current_hiring_pipeline.candidate_count",
-      "dataValueKey": "value"
+      "dataValueKey": "value",
+      "type": "number"
     },
     {
       "title": "Percentage of active candidates",

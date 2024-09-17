@@ -44,6 +44,9 @@ export const parseTableData = (data, config) => {
         if (column.type === "time") {
           return parseMinutes(value);
         }
+        if (column.type === "number") {
+          return formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
+        }
         return value
       })
     ]
@@ -67,22 +70,9 @@ export const getColumns = (data, config) => {
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
       if (!cell.getValue() && cell.getValue() !== 0) {
-        if (NUMBER_TYPES.includes(col?.type)) {
-          return <RightAlign>-</RightAlign>;
-        }
-        return "-";
+        return <RightAlign>-</RightAlign>;
       }
-      if (col.type === "time") {
-        return parseMinutes(cell.getValue(), col);
-      }
-      if (!NUMBER_TYPES.includes(col?.type)) return cell.getValue();
-      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
-        cell.getValue()
-      )}`;
-      if (col.type === "percentage") {
-        formatted += "%";
-      }
-      return <RightAlign>{formatted}</RightAlign>;
+      return cell.getValue()
     },
     sortingFn: "alphanumeric",
   }));
