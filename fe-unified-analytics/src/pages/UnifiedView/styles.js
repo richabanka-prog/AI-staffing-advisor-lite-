@@ -30,10 +30,10 @@ export const UnifiedViewContainer = styled.div`
     }
   }
 
-  @media screen and (min-width: ${SIZES.MOBILE}) and (max-width: ${SIZES.TABLET}) {
+  @media screen and (min-width: ${SIZES.MOBILE_SMALL}) and (max-width: ${SIZES.TABLET}) {
     .embeddedDashboard {
-      height: calc(-11.5rem + 100vh);
-      width: calc(100% + 4rem);
+      height: calc(-19rem + 100vh);
+      width: 100%;
       margin: 0px 0rem 0 0;
     }
   }
