@@ -20,14 +20,7 @@ import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStor
 import { getFiltersFromQueryString } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 import { searchHierarchyData } from "../../utils/searchHelpers";
-import { DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, UNIFIED_VIEW_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
-
-const GLOBAL_FILTERS = [
-  LOOKER_FILTER_KEYS.AGENCY_ID,
-  LOOKER_FILTER_KEYS.CLIENT_ID,
-  LOOKER_FILTER_KEYS.CAMPAIGN_ID,
-  LOOKER_FILTER_KEYS.JOB_GROUP_ID
-]
+import { CUSTOM_DASHBOARDS_ROUTE, DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 
 export const JOB_OPTIONS = [
   { id: 1, title: "View jobs", icon: "link" },
@@ -53,20 +46,7 @@ export const processHierarchyData = (hierarchyData, products) => {
 
 
   if (programmatic?.data?.data?.data?.length) {
-    const processedData = programmatic.data.data?.data.map((hierarchyDataObj) => {
-      let value = hierarchyDataObj.name
-      if (!!hierarchyDataObj?.subAccount) {
-        value += ` - ${hierarchyDataObj.subAccount}`
-      }
-      if (!!hierarchyDataObj?.currency?.name && !!hierarchyDataObj?.currency?.unicode) {
-        value += ` - ${hierarchyDataObj.currency.unicode} ${hierarchyDataObj.currency.name}`
-      }
-      return {
-        ...hierarchyDataObj,
-        value,
-      }
-    });
-    processed[PROGRAMMATIC_IDENTIFIERS.productKey] = processedData
+    processed[PROGRAMMATIC_IDENTIFIERS.productKey] = programmatic.data.data.data
   }
 
   if (careerSite?.data?.data?.data?.length) {
@@ -78,7 +58,7 @@ export const processHierarchyData = (hierarchyData, products) => {
   }
 
   if (unifiedView?.data?.data?.data?.length) {
-    processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data
+    processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data.data
   }
 
   return processed
@@ -134,9 +114,10 @@ export const hasFilterBeenChangedOrApplied = (prev, current) => {
 export const hasNavFiltersChanged = (prev, current) => {
   const prevFull = { ...LOOKER_FILTER_INITIAL_VALUES, ...prev }
   const currentFull = { ...LOOKER_FILTER_INITIAL_VALUES, ...current }
-  return !!currentFull?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
+  return !!currentFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     (
-      (prevFull?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== currentFull?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+      (prevFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
+      (prevFull?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
       (prevFull?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
       (prevFull?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== currentFull?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
       (prevFull?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== currentFull?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
@@ -148,8 +129,9 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
   if (!product) return false
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
-      return !!current?.[LOOKER_FILTER_KEYS.AGENCY_ID] &&
-        ((prev?.[LOOKER_FILTER_KEYS.AGENCY_ID] !== current?.[LOOKER_FILTER_KEYS.AGENCY_ID]) ||
+      return !!current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+        ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
+          (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
           (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
           (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
           (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) ||
@@ -174,8 +156,8 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
         (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]) ||
-        (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 
     default:
       return false
@@ -184,8 +166,8 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
 
 export const hasFilterLevelChanged = (prev, current, product = PROGRAMMATIC_IDENTIFIERS) => {
   const globalFilters = product.globalFilters
-  const prevChangeCount = globalFilters.findIndex(item => !prev[item])
-  const currentChangeCount = globalFilters.findIndex(item => !current[item])
+  const prevChangeCount = globalFilters.findIndex(item => !prev?.[item])
+  const currentChangeCount = globalFilters.findIndex(item => !current?.[item])
   return prevChangeCount !== currentChangeCount
 }
 
@@ -206,7 +188,7 @@ export const searchFiltersForParams = (filters, params, type = "dashboard") => {
   const filtersByType = type === "dashboard" ? dbFilters : reportFilters
   return filtersByType?.find(item => {
     const itemFilterMap = getFiltersFromQueryString(item?.value)
-    const filterKeys = [LOOKER_FILTER_KEYS.AGENCY_ID, LOOKER_FILTER_KEYS.CLIENT_ID, LOOKER_FILTER_KEYS.CAMPAIGN_ID, LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+    const filterKeys = [LOOKER_FILTER_KEYS.ACCOUNT_ID, LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID, LOOKER_FILTER_KEYS.CLIENT_ID, LOOKER_FILTER_KEYS.CAMPAIGN_ID, LOOKER_FILTER_KEYS.JOB_GROUP_ID]
     return filterKeys.every(key => {
       if ((!!itemFilterMap?.[key]) && (!!params?.[key])) {
         return itemFilterMap[key] === params[key]
@@ -268,7 +250,7 @@ export const handleWindowEvents = ({
     });
   }
   if (event.data?.type === "filter") {
-    let agencyId, clientId, campaignId, jobGroupId, jobGroupName;
+    let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, jobGroupName;
     console.log("event data ", event.data)
     if (
       !!event.data.payload[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
@@ -278,70 +260,89 @@ export const handleWindowEvents = ({
       clientId = event.data.payload[LOOKER_FILTER_KEYS.CLIENT_ID];
       console.log("client", clientId, "campaign", campaignId)
       if (!!clientId) {
-        for (let item of hierarchyData) {
-          const clients = item.clients;
-          const client = clients.find((cl) => cl.id === clientId)
-          if (!!client) {
-            agencyId = item.id;
-            break
+        for (let account of hierarchyData) {
+          const subAccounts = account.subAccounts
+          for (let subAccount of subAccounts) {
+            const clients = subAccount.clients;
+            const client = clients.find((cl) => cl.id === clientId)
+            if (!!client) {
+              accountId = account.id;
+              subAccountId = subAccount.id
+              agencyId = client.agencyId
+              break
+            }
           }
         }
       }
       if (!!campaignId) {
-        for (let item of hierarchyData) {
-          const clients = item.clients;
-          const client = clients.find((cl) => {
-            const campaigns = cl.campaigns;
-            return !!campaigns.find((c) => c.id === campaignId);
-          });
-          if (!!client) {
-            clientId = client.id;
-            agencyId = item.id;
-            break;
+        for (let account of hierarchyData) {
+          const subAccounts = account.subAccounts
+          for (let subAccount of subAccounts) {
+            const clients = subAccount.clients;
+            const client = clients.find((cl) => {
+              const campaigns = cl.campaigns;
+              return !!campaigns.find((c) => c.id === campaignId);
+            });
+            if (!!client) {
+              clientId = client.id;
+              agencyId = client.agencyId
+              accountId = account.id;
+              subAccountId = subAccount.id
+              break
+            }
           }
         }
       }
-      console.log({ clientId, agencyId, campaignId });
+      console.log({ accountId, subAccountId, agencyId, clientId, campaignId });
       console.log("Updating global filters", event.data);
       const params = Object.fromEntries([...searchParams]);
       console.log("Existing filter params", params);
-      if ((!!agencyId && !!clientId) || !!campaignId) {
+      if ((!!accountId && !!subAccountId && !!clientId && !!agencyId) || !!campaignId) {
         setSearchParams({
           ...params,
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
           [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+          [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
           ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
         });
       }
     } else if (!!event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
       console.log("event data", event.data)
       jobGroupId = event.data.payload[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
-      for (const agency of hierarchyData) {
-        for (const client of agency.clients) {
-          for (const campaign of client.campaigns) {
-            const jobGroup = campaign.jobGroups.find(
-              (group) => group.id === jobGroupId
-            );
-            if (jobGroup) {
-              agencyId = agency.id;
-              clientId = client.id;
-              campaignId = campaign.id;
-              jobGroupName = jobGroup.name
-              break;
+
+      for (let account of hierarchyData) {
+        for (let subAccount of account.subAccounts) {
+          for (let client of subAccount.clients) {
+            for (const campaign of client.campaigns) {
+              const jobGroup = campaign.jobGroups.find(
+                (group) => group.id === jobGroupId
+              );
+              if (jobGroup) {
+                accountId = account.id;
+                subAccountId = subAccount.id
+                clientId = client.id;
+                agencyId = client.agencyId
+                campaignId = campaign.id;
+                jobGroupName = jobGroup.name
+                break;
+              }
             }
           }
         }
       }
       const params = Object.fromEntries([...searchParams]);
       console.log("Existing filter params", params);
-      console.log("params", { clientId, agencyId, campaignId, jobGroupId, jobGroupName })
-      if (!!clientId && !!agencyId && !!campaignId && !!jobGroupId) {
+      console.log("params", { accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, jobGroupName })
+      if (!!accountId && !!subAccountId && !!agencyId && !!clientId && !!campaignId && !!jobGroupId) {
         if (event.data.payload?.type === JOB_OPTIONS[0].title) {
           const params = Object.fromEntries([...searchParams]);
           const urlSearchParams = "?" + new URLSearchParams(params).toString();
           const jgDetails = {
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
             [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+            [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
             [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
             [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
             [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE] || "this month",
@@ -359,6 +360,8 @@ export const handleWindowEvents = ({
         } else if (event.data.payload?.type === JOB_OPTIONS[1].title) {
           setSearchParams({
             ...params,
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
             [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
             [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
             [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
@@ -377,6 +380,12 @@ export const setMixPanelAttributes = (params, hierarchyData) => {
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME
     );
     removeItemFromLocalStorage(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.ACCOUNT_NAME
+    );
+    removeItemFromLocalStorage(
+      MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.SUB_ACCOUNT_NAME
+    );
+    removeItemFromLocalStorage(
       MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME
     );
     removeItemFromLocalStorage(
@@ -389,8 +398,11 @@ export const setMixPanelAttributes = (params, hierarchyData) => {
     const searchRes = searchHierarchyData(hierarchyData, params)
     if (!!searchRes?.name) {
       const { name } = searchRes
-      if (!!name[LOOKER_FILTER_KEYS.AGENCY_ID]) {
-        setItemInLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.INSTANCE_NAME, !!name[LOOKER_FILTER_KEYS.AGENCY_ID])
+      if (!!name[LOOKER_FILTER_KEYS.ACCOUNT_ID]) {
+        setItemInLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.ACCOUNT_NAME, !!name[LOOKER_FILTER_KEYS.ACCOUNT_ID])
+      }
+      if (!!name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+        setItemInLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.SUB_ACCOUNT_NAME, !!name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
       }
       if (!!name[LOOKER_FILTER_KEYS.CLIENT_ID]) {
         setItemInLocalStorage(MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY.CLIENT_NAME, !!name[LOOKER_FILTER_KEYS.CLIENT_ID])
@@ -415,15 +427,7 @@ export const getWebViewDashboardList = ({
   currentDashboardId,
   additionalDashboards,
 }) => {
-  const UA_DASHBOARD = {
-    name: "Programmatic Analytics",
-    id: currentUADashboardId,
-    iconName: currentDashboardId === currentUADashboardId ? "main-dashboard-active" : 'main-dashboard-inactive',
-    isActive: currentDashboardId === currentUADashboardId,
-  };
-  if (!additionalDashboards) {
-    return [UA_DASHBOARD];
-  }
+  if (!additionalDashboards) return []
   const additionalDashboardsWebView = additionalDashboards.map(
     (dashboardObj) => ({
       ...dashboardObj,
@@ -434,7 +438,7 @@ export const getWebViewDashboardList = ({
           : "custom-dashboard-inactive",
     })
   );
-  return [UA_DASHBOARD].concat(additionalDashboardsWebView);
+  return additionalDashboardsWebView;
 }
 
 export const getMobileViewDashboardList = ({
@@ -493,12 +497,18 @@ const buildProgrammaticEmbedUrlParams = (params) => {
     ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
       agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
     }),
+    ...(params[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
+      accountId: params[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+    }),
+    ...(params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] && {
+      subAccountId: params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+    }),
     ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
       currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
     }),
     ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
     ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
-    isCustomDashboard: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] || false
+    isCustomDashboard: window.location.pathname === CUSTOM_DASHBOARDS_ROUTE
   };
   return paramsToPass
 }

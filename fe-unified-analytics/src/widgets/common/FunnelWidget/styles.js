@@ -34,6 +34,12 @@ export const HeaderContainer = styled.div`
   align-items: center;
 
   ${(props) =>
+    !!props.showFirstFunnelLevelCheckbox &&
+    css`
+      justify-content: space-between;
+    `}
+
+  ${(props) =>
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.TABLET &&
     css`
