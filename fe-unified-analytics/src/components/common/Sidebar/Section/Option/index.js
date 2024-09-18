@@ -36,7 +36,7 @@ const Option = ({
         }
       }}
     >
-      <Icon name={(isHovering || active) ? hoverIcon : icon} alt={icon} height="18" width="18" />
+      <Icon name={(active) ? hoverIcon : icon} alt={icon} height="18" width="18" />
       <Text active={active}>{text}</Text>
       {
         !!isLocked && <Icon name="lock" />

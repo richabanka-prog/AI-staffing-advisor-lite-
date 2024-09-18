@@ -13,10 +13,6 @@ export const OptionContainer = styled.div`
   &:hover {
     background-color: ${props => !props.active ? "#EDF2F7" : "#E4E8FF"};
     border-radius: 0.4rem;
-
-    img {
-      filter: ${props => !props.active ? "invert(50%)" : "none"};
-    }
   }
 
   img:last-child {
@@ -31,10 +27,6 @@ export const Text = styled.p`
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
-
-  &:hover {
-    color: #303F9F;
-  }
 `
 export const DropdownDiv = styled.div`
   position: absolute;
