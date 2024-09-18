@@ -24,6 +24,8 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
     config?.dataConfig?.[0]?.descriptionTargetKey
   );
 
+  console.log('breakdownData',breakdownData)
+
   return (
     <StatListWithIconWidgetContainer>
       <Header>
