@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
 import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
 const searchViews = (views, searchValue, product, dashboards) => {
@@ -178,6 +178,33 @@ const searchCRM = (hierarchyData, searchValue) => {
 const searchUnifiedView = (hierarchyData, searchValue) => {
   return []
 }
+
+const searchJobSite = (hierarchyData, searchValue) => {
+  let results = []
+  const accounts = hierarchyData?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!accounts?.length) {
+    results = [...results, ...accounts.map(item => ({
+      name: item.name, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.id }).toString()
+    }))]
+  }
+
+  for (const account of hierarchyData) {
+    const subAccounts = account.subAccounts
+    if (!!subAccounts?.length) {
+      for (const subAccount of subAccounts) {
+        if (subAccount.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+          }
+          results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
+        }
+      }
+    }
+  }
+  return results.map(item => ({ ...item, product: JOB_SITE_IDENTIFIERS }))
+}
+
 export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue = "", product, dashboards, filters }) => {
   if (!product?.productKey || !hierarchyData) return []
 
@@ -195,6 +222,8 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
       return [...results, ...searchCRM(hierarchy, searchValue, filters)]
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return [...results, ...searchUnifiedView(hierarchy, searchValue, filters)]
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return [...results, ...searchJobSite(hierarchy, searchValue, filters)]
     default:
       return results
   }

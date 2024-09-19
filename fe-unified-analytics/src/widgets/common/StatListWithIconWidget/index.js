@@ -45,6 +45,7 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
               diffIcon={item.diffIcon || null}
               iconHeight={config?.iconHeight}
               iconWidth={config?.iconWidth}
+              titleAtTop={config?.titleAtTop}
             />
           ))}
         </StatsContainer>

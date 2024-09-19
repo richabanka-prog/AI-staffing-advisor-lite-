@@ -67,8 +67,8 @@ const parseSeconds = (secondsValue) => {
   return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
 }
 
-const parseSecondsForLabel = (secondsValue) => {
-  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
+  if (secondsValue <= 60) return `${(secondsValue).toFixed(decimalPlaces)}s`
   return parseSeconds(secondsValue)
 }
 
@@ -152,7 +152,7 @@ export const getScore = (data, config, filter) => {
   if (config?.scoreParseType === "averageTime") {
     const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / currentData?.length
     return {
-      value : parseSecondsForLabel(average),
+      value : parseSecondsForLabel(average, 1),
       ...getDesciptionFields(data , config , filter)
     }
   }

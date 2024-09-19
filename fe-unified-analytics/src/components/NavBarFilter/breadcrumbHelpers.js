@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
 import { searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers"
 
 export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) => {
@@ -68,6 +68,19 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
       break
     }
     case UNIFIED_VIEW_IDENTIFIERS.productKey: {
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else {
+        selection.productFilterTitle = "Saved views"
+        selection.productFilterSelection = "No view selected"
+      }
+      break
+    }
+    case JOB_SITE_IDENTIFIERS.productKey: {
       if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
         const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
@@ -199,6 +212,32 @@ const getUnifiedViewBreadcrumbText = ({
   return crumbs.filter(Boolean).join(" / ")
 }
 
+const getJobSiteBreadcrumbText = ({
+  selection,
+  filters,
+  selectedAccountOption,
+  currentEntity,
+  subAccountOptions,
+  siteOptions,
+}) => {
+  if (!selection) return ""
+
+  const crumbs = [selectedAccountOption?.value || ""]
+  if (selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    crumbs.push(selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
+  } else if (currentEntity === LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID) {
+    crumbs.push(subAccountOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
+  }
+
+  if (selection[LOOKER_FILTER_KEYS.SITE_ID]) {
+    crumbs.push(selection[LOOKER_FILTER_KEYS.SITE_ID])
+  } else if (currentEntity === LOOKER_FILTER_KEYS.SITE_ID) {
+    crumbs.push(siteOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SITE_ID])?.value || "")
+  }
+
+  return crumbs.filter(Boolean).join(" / ")
+}
+
 const getBreadCrumbText = ({
   product,
   filters,
@@ -247,6 +286,16 @@ const getBreadCrumbText = ({
       })
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return getUnifiedViewBreadcrumbText({
+        selection,
+        filters,
+        selectedAccountOption,
+        currentEntity,
+        accountOptions,
+        subAccountOptions,
+        siteOptions
+      })
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return getJobSiteBreadcrumbText({
         selection,
         filters,
         selectedAccountOption,
@@ -318,6 +367,9 @@ export const getSelectionText = (hierarchy, globalFilters, product) => {
       productSelection = ""
       break
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
+      productSelection = ""
+      break
+    case JOB_SITE_IDENTIFIERS.productKey:
       productSelection = ""
       break
     default:

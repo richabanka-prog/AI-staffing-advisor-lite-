@@ -165,6 +165,12 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
         (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
     // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+
     default:
       return false
   }
@@ -530,6 +536,17 @@ const buildCareerSiteEmbedUrlParams = (params) => {
   return paramsToPass
 }
 
+const buildJobSiteEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...JOB_SITE_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+
 const buildCRMEmbedUrlParams = (params) => {
   const paramsToPass = [
     ...CRM_IDENTIFIERS.globalFilters,
@@ -565,6 +582,9 @@ export const buildEmbedUrlParams = (currentProduct, params) => {
     }
     case UNIFIED_VIEW_IDENTIFIERS.productKey: {
       return buildUnifiedViewEmbedUrlParams(params)
+    }
+    case JOB_SITE_IDENTIFIERS.productKey: {
+      return buildJobSiteEmbedUrlParams(params)
     }
     default:
       return buildProgrammaticEmbedUrlParams(params)

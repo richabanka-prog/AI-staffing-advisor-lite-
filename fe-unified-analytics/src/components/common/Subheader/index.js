@@ -47,9 +47,9 @@ const Subheader = ({
             <Text>{currentProduct?.subtitle || ""}</Text>
           </>
         )}
-        {title && !showWelcomeText && (
+        {!showWelcomeText && (
           <>
-            <Title>{title}</Title>
+            {!!title && <Title>{title}</Title>}
             <Text>
               Showing analytics for {entityType} <strong>{entity}</strong>
             </Text>

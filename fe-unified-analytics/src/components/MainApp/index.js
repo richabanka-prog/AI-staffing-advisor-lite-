@@ -16,11 +16,10 @@ import HamburgerMenu from "../common/HamburgerMenu";
 import ErrorPage from "../../pages/Error";
 import Upgrade from "../../pages/Upgrade";
 import MarketInsights from "../../pages/MarketInsights";
-import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
 import Schedules from "../../pages/Schedules";
-import JobSite from "../../pages/JobSite";
+import CareerAndJobSite from "../../pages/CareerAndJobSite";
 
 import {
   getItemFromLocalStorage,
@@ -522,7 +521,7 @@ function MainApp() {
               path={MARKET_INSIGHTS_ROUTE}
               element={<MarketInsights />}
             />
-            <Route path={CAREER_SITE_ROUTE} element={<CareerSite
+            <Route path={CAREER_SITE_ROUTE} element={<CareerAndJobSite
               viewMode={viewMode}
               localWidgetFilters={localWidgetFilters}
             />}
@@ -537,7 +536,7 @@ function MainApp() {
               localWidgetFilters={localWidgetFilters}
             />}
             />
-            <Route path={JOB_SITE_ROUTE} element={<JobSite
+            <Route path={JOB_SITE_ROUTE} element={<CareerAndJobSite
               viewMode={viewMode}
               localWidgetFilters={localWidgetFilters}
             />}
