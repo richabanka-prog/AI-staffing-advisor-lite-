@@ -38,6 +38,7 @@ import {
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   PROGRAMMATIC_IDENTIFIERS,
+  UNIFIED_VIEW_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { hasFilterLevelChanged } from "../MainApp/helpers"
 import useDebounce from "../../utils/useDebounce";
@@ -93,7 +94,7 @@ const NavBarFilter = ({
 
   const accountOptions = useMemo(() => {
     if (!!currentProduct && !!hierarchy) {
-      return getAccounts(hierarchy[currentProduct?.productKey])
+      return getAccounts(hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey])
     }
   }, [hierarchy, currentProduct])
 
@@ -128,7 +129,7 @@ const NavBarFilter = ({
 
   const accountSubAccountOptions = useMemo(() => {
     if (!hierarchy || !currentProduct) return []
-    return getAccountSubAccountOptions(hierarchy[currentProduct?.productKey])
+    return getAccountSubAccountOptions(hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey])
   }, [hierarchy, currentProduct])
 
   const onSubAccountSelect = (option) => {
