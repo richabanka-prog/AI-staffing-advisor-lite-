@@ -1,7 +1,7 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
 import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey, formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-const getDesciptionFields = (item) => {
+const getDesciptionFields = (config , item) => {
   if(isNaN(Number(item.diffValue))){
     return {
       description: ""
@@ -12,8 +12,8 @@ const getDesciptionFields = (item) => {
       description: "No data available"
     }
   } else if (!!item.diffValue) {
-    const isSpend = item.title.toLocaleLowerCase().includes("spend")
-    const img = item.diffValue >= 0 ? getIconUrl(isSpend ? "redUp" : "greenUp") : getIconUrl(isSpend ? "redDown" : "greenDown")
+    const isNormalDiff = config?.diffType === "normal"
+    const img = item.diffValue >= 0 ? getIconUrl(isNormalDiff ? "greenUp" : "redUp") : getIconUrl(isNormalDiff ? "redDown" : "greenDown");
     return {
       descriptionImgSrc: img,
       description: `${convertNegativePercentageToPositive(
@@ -70,7 +70,7 @@ export const parseOverviewData = (data, config) => {
       };
       return {
         ...fields,
-        ...getDesciptionFields(fields)
+        ...getDesciptionFields(config , fields)
       }
     }) || []
   }

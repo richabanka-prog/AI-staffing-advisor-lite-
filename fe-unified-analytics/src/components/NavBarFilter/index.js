@@ -381,7 +381,7 @@ const NavBarFilter = ({
             searchValue={searchValue}
             onSearchTextChange={(val) => {
               setSearchValue(val)
-            if (!!val) {
+              if (!!val) {
                 toggleSearching(true)
               }
             }}
@@ -393,10 +393,10 @@ const NavBarFilter = ({
               if (opt === "select") {
                 toggleMobileFilter(false)
                 toggleWebFilter(false)
-            }
+              }
               onFilterChange(opt, payload)
-          }}
-        />
+            }}
+          />
         )
       }
       <NavbarFilterMobile
@@ -425,13 +425,13 @@ const NavBarFilter = ({
       />
       {
         isFilterChangeModalOpen && (
-        <FilterChangeModal
-          onClose={() => toggleFilterChangeModal(false)}
-          onSubmit={() => {
+          <FilterChangeModal
+            onClose={() => toggleFilterChangeModal(false)}
+            onSubmit={() => {
               toggleFilterChangeModal(false)
               handleSubmitAndCancel(toggleMobileFilter, "submit", true)
-          }}
-        />
+            }}
+          />
         )
       }
       {
