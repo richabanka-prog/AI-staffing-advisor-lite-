@@ -473,11 +473,11 @@ export const getMobileViewDashboardList = ({
       isActive:
         currentDashboardId === dashboardObj?.id &&
         !window.location.pathname.includes("reports"),
-      iconName:
-        currentDashboardId === dashboardObj?.id &&
-          !window.location.pathname.includes("reports")
-          ? "custom-dashboard-hamburger-active"
-          : "custom-dashboard-hamburger-inactive",
+      // iconName:
+      //   currentDashboardId === dashboardObj?.id &&
+      //     !window.location.pathname.includes("reports")
+      //     ? "custom-dashboard-hamburger-active"
+      //     : "custom-dashboard-hamburger-inactive",
       iconStyle: {
         width: "19px",
         height: "19px",
@@ -485,7 +485,7 @@ export const getMobileViewDashboardList = ({
       },
     })
   );
-  return [UA_DASHBOARD].concat(additionalDashboardsMobileView);
+  return [].concat(additionalDashboardsMobileView);
 }
 
 const buildProgrammaticEmbedUrlParams = (params) => {
