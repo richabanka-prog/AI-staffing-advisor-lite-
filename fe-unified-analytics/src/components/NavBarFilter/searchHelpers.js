@@ -179,30 +179,47 @@ const searchUnifiedView = (hierarchyData, searchValue) => {
   return []
 }
 
-const searchJobSite = (hierarchyData, searchValue) => {
+const searchJobSite = (hierarchyData, searchValue, filters) => {
   let results = []
-  const accounts = hierarchyData?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
-  if (!!accounts?.length) {
-    results = [...results, ...accounts.map(item => ({
-      name: item.name, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.id }).toString()
-    }))]
-  }
 
   for (const account of hierarchyData) {
+    const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
+    if (isValidAccount) {
+      const filters = {
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id
+      }
+      // results.push({ name: account.name, value: new URLSearchParams(filters).toString() })
+    }
+    if (!isValidAccount && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) continue
     const subAccounts = account.subAccounts
     if (!!subAccounts?.length) {
       for (const subAccount of subAccounts) {
-        if (subAccount.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+        const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
+        if (isValidSubAccount) {
           const filters = {
             [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
             [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
-          results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
+          // results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
+        }
+        if (!isValidSubAccount && !!filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
+        const sites = subAccount.sites
+        if (!!sites?.length) {
+          for (const site of sites) {
+            if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+              }
+              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+            }
+          }
         }
       }
     }
   }
-  return results.map(item => ({ ...item, product: JOB_SITE_IDENTIFIERS }))
+  return results.map(item => ({ ...item, product: CAREER_SITE_IDENTIFIERS }))
 }
 
 export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue = "", product, dashboards, filters }) => {

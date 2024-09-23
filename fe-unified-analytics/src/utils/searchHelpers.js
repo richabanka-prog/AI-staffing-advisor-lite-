@@ -327,6 +327,21 @@ const searchJobSite = (hierarchy, filters) => {
             },
           };
         }
+        for (const site of subAccount.sites) {
+          if (!!siteId && site.id !== siteId) continue;
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
+            },
+          };
+        }
       }
     }
   }
@@ -393,10 +408,12 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
         !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case JOB_SITE_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+      entityName = searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ? "Site" :
+        !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+          !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     default:
       entityName = ""

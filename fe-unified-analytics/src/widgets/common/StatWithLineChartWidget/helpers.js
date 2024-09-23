@@ -72,9 +72,21 @@ const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
   return parseSeconds(secondsValue)
 }
 
-const parseScore = (data, config) => {
+const parseScore = (data, config, filter) => {
+  let yAxisTargetKey, yAxisValueKey, type;
+
+  if (filter) {
+    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+  } else {
+    yAxisTargetKey = config.yAxisTargetKey;
+    yAxisValueKey = config.yAxisValueKey;
+    type = config.yAxistype;
+  }
+  if(!yAxisTargetKey || !yAxisValueKey){
+    return null;
+  }
   if (config?.scoreType === "percentage") {
-    const value = data[config.scoreTargetKey][config.scoreValueKey] * 100
+    const value = data[yAxisTargetKey][yAxisValueKey] * 100
     return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
   }
   return formatNumberThousandSeparatedWithoutCurrency(data[config.yAxisTargetKey][config.yAxisValueKey], "standard", 0, 0)
@@ -134,11 +146,15 @@ export const getScore = (data, config, filter) => {
           "Current"
       )
     : data;
+  
+  if(!currentData?.length){
+    return null;
+  }
 
   if (!config?.scoreParseType) {
     const lastObj = currentData.at(-1)
     return {
-      value: parseScore(lastObj, config),
+      value: parseScore(lastObj, config, filter),
       ...getDesciptionFields(data , config , filter)
     };
   }

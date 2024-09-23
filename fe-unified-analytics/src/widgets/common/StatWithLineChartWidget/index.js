@@ -60,7 +60,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
           />
         )}
       </Header>
-      {!!data?.length && (
+      {!!data?.length && !!chartOptions && (
         <>
           <ContentContainer isBorder={config?.applyChartBorder}>
             <ChartScoreContainer>
@@ -105,7 +105,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
           )}
         </>
       )}
-      {!data?.length && <WidgetEmptyState />}
+      {(!data?.length || !chartOptions) && <WidgetEmptyState />}
     </StatWithLineChartWidgetContainer>
   );
 };

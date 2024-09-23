@@ -81,15 +81,18 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
       break
     }
     case JOB_SITE_IDENTIFIERS.productKey: {
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      if (!!filters?.[LOOKER_FILTER_KEYS.SITE_ID]) {
+        selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.SITE_ID]
+      } else if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
         const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view
         }
       } else {
-        selection.productFilterTitle = "Saved views"
-        selection.productFilterSelection = "No view selected"
+        selection.productFilterTitle = "Sites"
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.SITE_ID] || "All sites"
       }
       break
     }
@@ -370,7 +373,8 @@ export const getSelectionText = (hierarchy, globalFilters, product) => {
       productSelection = ""
       break
     case JOB_SITE_IDENTIFIERS.productKey:
-      productSelection = ""
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SITE_ID] ||
+        "All sites"
       break
     default:
       productSelection = ""
