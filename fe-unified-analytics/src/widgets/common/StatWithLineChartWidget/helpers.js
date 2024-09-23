@@ -145,6 +145,10 @@ export const getScore = (data, config, filter) => {
         "Current"
     )
     : data;
+  
+  if(!currentData?.length){
+    return null;
+  }
 
   if (!currentData?.length) {
     return null;
