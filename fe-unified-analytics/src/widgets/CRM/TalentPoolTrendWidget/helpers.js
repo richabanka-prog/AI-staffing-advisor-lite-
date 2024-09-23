@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { getFormattedDate } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getFormattedDate } from "../../../utils/helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 const ALL_LOCATIONS = {
@@ -98,7 +98,7 @@ export const constructChart = ({
         const multiSeriesList = [
           {
             label: selectedMetricLabel,
-            value: this.y || "0",
+            value: formatNumberThousandSeparatedWithoutCurrency(this.y) || "0",
           },
           {
             label: "Location",

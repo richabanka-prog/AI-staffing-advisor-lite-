@@ -10,6 +10,7 @@ export const SearchBoxContainer = styled.div`
 
   input {
     color: #4a5568;
+    flex: 1;
   }
 
   input::placeholder {
