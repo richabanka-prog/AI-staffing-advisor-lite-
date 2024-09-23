@@ -94,7 +94,7 @@ const NavBarFilter = ({
 
   const accountOptions = useMemo(() => {
     if (!!currentProduct && !!hierarchy) {
-      const accounts = hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey]?.length ? hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey] : hierarchy[currentProduct?.productKey]
+      const accounts = hierarchy?.[currentProduct?.productKey]
       return getAccounts(accounts)
     }
   }, [hierarchy, currentProduct])
@@ -106,12 +106,6 @@ const NavBarFilter = ({
   const siteOptions = useMemo(() => {
     return getSites(navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions)
   }, [subAccountOptions, navFilters])
-
-  const agencyOptions = useMemo(() => {
-    if (!!currentProduct?.productKey && !!hierarchy) {
-      return getAgencyOptions(hierarchy[currentProduct?.productKey], exchangeVisibility)
-    }
-  }, [hierarchy, exchangeVisibility, currentProduct])
 
   const clientOptions = useMemo(
     () => getClientOptions(navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions),
