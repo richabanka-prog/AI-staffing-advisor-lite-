@@ -10,9 +10,9 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   DEVICE_SIZES_PX,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../constants/AppConstants";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
-import { UNIFIED_ANALYTICS_REPORT_MODEL } from "../constants/ReportsConstants";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 
@@ -33,11 +33,10 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   width: "100%",
 };
 
-export const getModel = () => {
-  const model =
-    UNIFIED_ANALYTICS_REPORT_MODEL[window.location.origin] ||
-    UNIFIED_ANALYTICS_REPORT_MODEL[UNIFIED_ANALYTICS_ORIGIN.PRE_PROD];
-  return model;
+export const getModel = (models, key) => {
+  if (!models) return ""
+  if (!!key) return models[key]
+  return models[PROGRAMMATIC_IDENTIFIERS.modelKey]
 };
 
 export const formatNumberThousandSeparated = (
@@ -506,6 +505,9 @@ export const getScreenName = () => {
   }
   if (window.location.pathname === CAREER_SITE_ROUTE) {
     return "Career Analytics";
+  }
+  if (window.location.pathname === JOB_SITE_ROUTE) {
+    return "Job Site Analytics";
   }
   return "Programmatic Analytics";
 };
