@@ -94,7 +94,8 @@ const NavBarFilter = ({
 
   const accountOptions = useMemo(() => {
     if (!!currentProduct && !!hierarchy) {
-      return getAccounts(hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey])
+      const accounts = hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey]?.length ? hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey] : hierarchy[currentProduct?.productKey]
+      return getAccounts(accounts)
     }
   }, [hierarchy, currentProduct])
 
@@ -129,7 +130,8 @@ const NavBarFilter = ({
 
   const accountSubAccountOptions = useMemo(() => {
     if (!hierarchy || !currentProduct) return []
-    return getAccountSubAccountOptions(hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey])
+    const accounts = hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey]?.length ? hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey] : hierarchy[currentProduct?.productKey]
+    return getAccountSubAccountOptions(accounts)
   }, [hierarchy, currentProduct])
 
   const onSubAccountSelect = (option) => {

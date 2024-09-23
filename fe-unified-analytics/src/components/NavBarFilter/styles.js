@@ -50,6 +50,7 @@ export const NavbarTextContainer = styled.div`
   min-width: 8rem;
   box-shadow: 0px 4px 6px 0px #0000000D;
   box-shadow: 0px 10px 15px 0px #0000001A;
+  cursor: pointer;
 
   @media screen and ${devices.mobile} {
    &:first-child {
