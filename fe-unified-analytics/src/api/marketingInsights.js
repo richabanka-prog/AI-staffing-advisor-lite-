@@ -9,8 +9,11 @@ import { withTracing } from "../utils/helpers";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
-export const useFetchCategoriesAndLocationsData = (filters, category) => {
-  const categoryQueryEnabled =
+export const useFetchCategoriesAndLocationsData = (filters, category, models) => {
+  const categoryEnabled = !!models?.marketInsights &&
+    !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
+    !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+  const locationQueryEnabled = !!models?.marketInsights &&
     !!category &&
     !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
     !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
@@ -19,22 +22,20 @@ export const useFetchCategoriesAndLocationsData = (filters, category) => {
     {
       queryKey: ["categories", { ...filters }],
       queryFn: () =>
-        withTracing(getLookerData, buildCategoriesPayload(filters)),
+        withTracing(getLookerData, buildCategoriesPayload(filters, models)),
       staleTime: Infinity,
       keepPreviousData: true,
       retry: 1,
-      enabled:
-        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
-        !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      enabled: categoryEnabled,
     },
     {
       queryKey: ["locations", { ...filters, category }],
       queryFn: () =>
-        withTracing(getLookerData, buildLocationsPayload(filters, category)),
+        withTracing(getLookerData, buildLocationsPayload(filters, category, models)),
       staleTime: Infinity,
       keepPreviousData: true,
       retry: 1,
-      enabled: categoryQueryEnabled,
+      enabled: locationQueryEnabled,
     },
   ]);
 };

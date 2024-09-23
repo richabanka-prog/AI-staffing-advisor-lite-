@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   JgBreakdownContainer,
@@ -47,6 +48,7 @@ import {
 import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
 import ColumnSelection from '../ColumnSelection';
 import ColumnSelectionMobileView from '../ColumnSelectionMobileView';
+import { useGlobalDataStore } from '../../stores/global';
 
 const JOB_PERFORMANCE_PARSE_KEY = "job_performance.conversion_type"
 const JOB_PERFORMANCE_TYPE_KEY = "job_performance.conversion"
@@ -60,6 +62,11 @@ const JobLevelBreakdown = ({
   let [searchParams] = useSearchParams()
   let navigate = useNavigate();
   let location = useLocation()
+
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [advancedFiltersForApi, setAdvancedFiltersForApi] = useState(null)
   const [columnSelections, setColumnSelections] = useState(null)
@@ -75,6 +82,8 @@ const JobLevelBreakdown = ({
       return location.state
     } else if (!!jobGroupDetails) {
       return {
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.AGENCY_ID],
         [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
@@ -94,7 +103,7 @@ const JobLevelBreakdown = ({
     data: { data: jobMetrics = [] } = {},
     isLoading: isJobMetricsLoading,
   } = useFetchJobPerformanceMetrics(
-    buildMetricPayload(jgDetails, "job", "job"),
+    buildMetricPayload(jgDetails, "job", "job", models),
     parseLookerFiltersForMetric(jgDetails, "job")
   );
 
@@ -180,7 +189,7 @@ const JobLevelBreakdown = ({
     data: { data = [] } = {},
     isLoading: isDataLoading,
   } = useFetchJobPerformanceData(
-    buildJobPayload(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions),
+    buildJobPayload(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions, models),
     parseJobLookerFilters(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions)
   );
 

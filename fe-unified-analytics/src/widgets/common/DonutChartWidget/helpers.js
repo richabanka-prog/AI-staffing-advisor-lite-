@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparated } from "../../../utils/helpers";
 import { InnerText } from "./styles";
 
 export const parseData = (data, config, filter) => {
@@ -45,8 +45,10 @@ export const parseData = (data, config, filter) => {
   }));
 };
 
-export const constructChartDataAndLegends = (data, uiConfig) => {
+export const constructChartDataAndLegends = (data, currencyKey, config, uiConfig) => {
   if (!data?.length) return null;
+
+  const total = data.reduce((acc, item) => acc + item.value, 0)
 
   return {
     options: {
@@ -60,7 +62,7 @@ export const constructChartDataAndLegends = (data, uiConfig) => {
       },
       subtitle: {
         useHTML: true,
-        text: renderToStaticMarkup(<InnerText>2344</InnerText>),
+        text: renderToStaticMarkup(<InnerText>{formatNumberThousandSeparated(total, currencyKey, "compact")}</InnerText>),
         floating: true,
         verticalAlign: 'middle',
         y: 10
@@ -78,7 +80,8 @@ export const constructChartDataAndLegends = (data, uiConfig) => {
           return renderToStaticMarkup(
             <ChartTooltip
               title={this.key}
-              label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+              label={config?.label}
+              value={formatNumberThousandSeparated(this.y, currencyKey)}
             />
           );
         },

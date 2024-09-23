@@ -9,11 +9,13 @@ import {
 } from "date-fns";
 import { useSearchParams } from "react-router-dom";
 
-import { CRMContainer, EmptyContainer, ContentContainer } from "./styles";
+import { CRMContainer, EmptyContainer, ContentContainer, HeaderContainer, FiltersContainer } from "./styles";
 
-import Subheader from "../../components/Subheader";
+import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Loader from "../../components/common/Loader";
+import Datepicker from "../../components/common/Datepicker";
+import Upgrade from "../Upgrade";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
@@ -22,9 +24,10 @@ import {
   buildCampaignListPayload,
   buildCountryListPayload,
 } from "./apiHelpers";
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CRM_IDENTIFIERS, DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { formatDate } from "../../utils/dateHelpers";
 import { parsePayloadFilters } from "./helpers";
+import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
 
 const CRM = ({ viewMode, localWidgetFilters }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -33,21 +36,30 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
 
   const params = Object.fromEntries([...searchParams]);
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const { embedUrl, hierarchy, models, products } = useGlobalDataStore(
     useShallow((state) => ({
-      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+      hierarchy: state.hierarchy,
+      models: state.models,
+      products: state.products
     }))
   );
 
+  const {
+    globalFilters
+  } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+  })))
+
   const { data: { data: campaigns } = [], isLoading: isCampaignsLoading } =
     useFetchCampaigns(
-      buildCampaignListPayload(params),
+      buildCampaignListPayload(params, models),
       parsePayloadFilters(params)
     );
 
   const { data: { data: locations } = [], isLoading: isLocationsLoading } =
     useFetchLocations(
-      buildCountryListPayload(params),
+      buildCountryListPayload(params, models),
       parsePayloadFilters(params)
     );
 
@@ -62,12 +74,6 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
       }),
     };
   }, [localWidgetFilters, campaigns, locations]);
-
-  const { embedUrl } = useGlobalDataStore(
-    useShallow((state) => ({
-      embedUrl: state.embedUrl,
-    }))
-  );
 
   useEffect(() => {
     Mixpanel.trackEvent("CRM Analytics Opened", {});
@@ -113,24 +119,55 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
     }
   }, [globalFilters]);
 
+  const isLoading = !products?.length || !hierarchy;
+
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey) ||
+    !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (isLocked && !isLoading) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...CRM_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
+
   return (
     <CRMContainer>
-      <Subheader
-        selectedDate={selectedDate}
-        viewMode={viewMode}
-        onDateChange={onDateChange}
-        datePickerDisabled={isDbLoading}
-      />
-      <ContentContainer>
-        {!!embedUrl && (
-          <EmbeddedDashboard
-            embedURL={embedUrl}
-            lookerFilter={globalFilters}
-            localWidgetFilters={combinedFilters}
-            onDbLoad={toggleDbLoad}
+      <HeaderContainer>
+        <Subheader
+          title="CRM"
+          entity={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).name}
+          entityType={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).type}
+          viewMode={viewMode}
+        />
+        <FiltersContainer>
+          <Datepicker
+            selected={selectedDate}
+            disabled={isDbLoading}
+            onChange={onDateChange}
+            className="Datepicker__mobile"
           />
-        )}
-        {(!embedUrl || isCampaignsLoading || isLocationsLoading) && (
+        </FiltersContainer>
+      </HeaderContainer>
+      <ContentContainer>
+        {
+          (!!embedUrl && !isLoading && !isLocked) && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={combinedFilters}
+              onDbLoad={toggleDbLoad}
+            />
+          )
+        }
+        {(isLoading || isCampaignsLoading || isLocationsLoading) && (
           <EmptyContainer>
             <Loader size="medium" />
           </EmptyContainer>

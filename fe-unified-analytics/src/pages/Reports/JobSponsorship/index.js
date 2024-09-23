@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from "react";
+import { useShallow } from 'zustand/react/shallow';
 
 import { JobSponsorshipContainer } from "./styles";
 
@@ -10,6 +11,7 @@ import { useFetchJobSponsorshipData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
 import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
 import { JOB_SPONSORSHIP_REPORT_TITLE } from "../../../constants/ReportsConstants";
+import { useGlobalDataStore } from '../../../stores/global';
 
 const JobSponsorshipReport = ({
   lookFilters,
@@ -19,8 +21,12 @@ const JobSponsorshipReport = ({
   onLoad,
   onDownload,
 }) => {
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const { data: { data = [] } = {}, isLoading } = useFetchJobSponsorshipData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE),
+    buildPayload(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE)
   );
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { toast, Slide } from "react-toastify"
 
 const OPTIONS = {
-  position: "top-center",
+  position: "bottom-right",
   autoClose: 2500,
   hideProgressBar: false,
   closeOnClick: true,
