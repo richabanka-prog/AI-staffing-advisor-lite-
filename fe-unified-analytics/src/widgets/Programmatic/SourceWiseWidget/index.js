@@ -1,5 +1,5 @@
 import React, { useMemo, useCallback, useState, useEffect } from "react";
-import Highcharts from "highcharts";
+import Highcharts, { time } from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
 import {
@@ -78,7 +78,9 @@ const SourceWiseWidget = ({
         metrics,
         currencyKey,
         filter.display,
-        uiConfig
+        uiConfig,
+        config,
+        timeFilter
       );
       const legends = metrics.map((metric) => ({
         name: metric.source,
@@ -88,7 +90,7 @@ const SourceWiseWidget = ({
     }
 
     return null;
-  }, [data, filter, config?.dateKey, uiConfig]);
+  }, [data, filter, config, uiConfig, timeFilter]);
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
@@ -169,8 +171,8 @@ const SourceWiseWidget = ({
             customOptionsContainerStyle={
               uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                 ? {
-                    right: 0,
-                  }
+                  right: 0,
+                }
                 : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
             }
             dropdownButtonStyle={
@@ -224,7 +226,7 @@ const SourceWiseWidget = ({
         </LegendsContainer>
       </HeaderContainer>
       {!chartData && (
-        <WidgetEmptyState/>
+        <WidgetEmptyState />
       )}
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />

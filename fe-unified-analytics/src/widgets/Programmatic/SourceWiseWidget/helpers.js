@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { endOfWeek, getWeek, startOfWeek, format } from "date-fns";
 
 import {
   formatUAData,
@@ -19,6 +20,36 @@ export const TIME_OPTIONS = [
   { key: "Weekly", display: "Weekly" },
   { key: "Monthly", display: "Monthly" }
 ]
+
+const formatDate = (timestamp, filter) => {
+  let formatted = ""
+
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  formatted = `${day} ${month}, ${year}`;
+  if (!filter) {
+    return formatted
+  }
+  switch (filter.display) {
+    case "Daily":
+      return formatted
+    case "Weekly": {
+      const weekNo = getWeek(new Date(timestamp))
+      const weekRange = `${format(startOfWeek(new Date(timestamp)), "d MMM")} - ${format(endOfWeek(new Date(timestamp)), "d MMM")}`
+      return `Week ${weekNo} \n ${weekRange}`
+    }
+    case "Monthly":
+      return new Date(timestamp).toLocaleString("default", {
+        month: "short",
+        timeZone: "UTC",
+      })
+  }
+};
 
 export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => {
   const sources = Object.keys(data[0][metricTargetKey]);
@@ -40,7 +71,7 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
-export const constructChartOptions = (data, currencyKey, metric, uiConfig, config) => {
+export const constructChartOptions = (data, currencyKey, metric, uiConfig, config, timeFilter) => {
   return {
     chart: {
       type: "areaspline",
@@ -64,13 +95,16 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const d = parseDateToCurrentTimezone(this.value, "T");
-          const day = d.getUTCDate();
-          const month = d.toLocaleDateString("en-US", {
-            month: "short",
-            timeZone: "UTC",
-          });
-          return `${day} ${month}`;
+          if (!timeFilter || timeFilter?.display === "Daily") {
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${day} ${month}`;
+          }
+          return formatDate(this.value, timeFilter);
         },
       },
     },
@@ -106,7 +140,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
         });
         return renderToStaticMarkup(
           <ChartTooltip
-            title={getFormattedDate(this.x)}
+            title={formatDate(this.x, timeFilter)}
             multiSeriesList={multiSeriesList}
           />
         );

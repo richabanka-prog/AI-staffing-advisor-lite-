@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import DatePicker from 'react-datepicker';
-import { isSameDay, format } from 'date-fns';
+import { isSameDay, format, compareAsc } from 'date-fns';
 import { useShallow } from "zustand/react/shallow";
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -16,6 +16,7 @@ import Mixpanel from '../../../services/MixPanel';
 import { getScreenName } from '../../../utils/helpers';
 import { useGlobalDataStore } from "../../../stores/global";
 import { getWeekOptionsForYear } from './helpers';
+import { formatDate } from '../../../utils/dateHelpers';
 
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
@@ -57,7 +58,11 @@ const Datepicker = ({
 
   const onSubmit = () => {
     if (!!dateOption && isValid) {
-      onChange(dateOption.getDateFilterString(dateRange), dateOption);
+      const dateString = dateOption.key !== "week" ? dateOption.getDateFilterString(dateRange) : `${formatDate(
+        dateRange[0],
+        "start"
+      )} to ${formatDate(dateRange[1], "end")}`;
+      onChange(dateString, dateOption);
       ref.current.setOpen(false);
       Mixpanel.trackEvent("Date Filter Applied", {
         'Screen name': getScreenName(),
@@ -71,8 +76,9 @@ const Datepicker = ({
   }
 
   const handleWeekSelection = (selection) => {
+    const sorted = selection.sort((a, b) => compareAsc(a.start, b.start))
     setDateOption(DATE_OPTIONS.find(item => item.key === "week"))
-    setDateRange([selection[0].start, selection[0].end])
+    setDateRange([selection[0].start, selection.at(-1).end])
     toggleWeekOption(false)
   }
 
@@ -285,6 +291,9 @@ const Datepicker = ({
                 openToDate={dateRange?.[0]}
                 disabled={disabled}
                 showWeekNumbers
+                onClickOutside={() => {
+                  toggleWeekOption(false)
+                }}
               >
                 <>
                   <OptionsContainer>

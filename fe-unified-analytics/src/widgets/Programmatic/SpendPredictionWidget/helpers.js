@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { endOfWeek, format, startOfWeek, getWeek } from "date-fns";
 
 import { BudgetCapLegend, PredictedSpendLegend, PredictedSpendLegendContainer, SpendLegend } from "./styles";
 
@@ -34,6 +35,42 @@ const LEGENDS = [
     element: <BudgetCapLegend />,
   },
 ];
+
+export const TIME_OPTIONS = [
+  { key: "Daily", display: "Daily" },
+  { key: "Weekly", display: "Weekly" },
+  { key: "Monthly", display: "Monthly" }
+]
+
+const formatDate = (timestamp, filter) => {
+  let formatted = ""
+
+  const date = new Date(timestamp);
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  formatted = `${day} ${month}, ${year}`;
+  if (!filter) {
+    return formatted
+  }
+  switch (filter.display) {
+    case "Daily":
+      return formatted
+    case "Weekly": {
+      const weekNo = getWeek(new Date(timestamp))
+      const weekRange = `${format(startOfWeek(new Date(timestamp)), "d MMM")} - ${format(endOfWeek(new Date(timestamp)), "d MMM")}`
+      return `Week ${weekNo} \n ${weekRange}`
+    }
+    case "Monthly":
+      return new Date(timestamp).toLocaleString("default", {
+        month: "short",
+        timeZone: "UTC",
+      })
+  }
+};
 
 export const getLegends = (filter) => {
   if (!filter) return LEGENDS
@@ -168,7 +205,7 @@ const getSeriesType = (filter) => {
 }
 
 
-export const constructChart = (data, config, extremes, filter, uiConfig) => {
+export const constructChart = (data, config, extremes, filter, uiConfig, timeFilter) => {
   const currSpend = getCurrentSpendData(data, config, filter);
   const projSpend = getProjectedSpendData(data, config, filter);
 
@@ -197,7 +234,7 @@ export const constructChart = (data, config, extremes, filter, uiConfig) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = getFormattedDate(this.x);
+        const formattedDate = formatDate(this.x, timeFilter);
         const label = (() => {
           if (!!filter) {
             return projSpend?.[0]?.x === this.x
@@ -244,13 +281,16 @@ export const constructChart = (data, config, extremes, filter, uiConfig) => {
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const d = parseDateToCurrentTimezone(this.value, "T");
-          const day = d.getUTCDate();
-          const month = d.toLocaleDateString("en-US", {
-            month: "short",
-            timeZone: "UTC",
-          });
-          return `${day} ${month}`;
+          if (!timeFilter || timeFilter?.display === "Daily") {
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${day} ${month}`;
+          }
+          return formatDate(this.value, timeFilter);
         },
       },
       minPadding: 0,
@@ -259,11 +299,10 @@ export const constructChart = (data, config, extremes, filter, uiConfig) => {
     },
     yAxis: {
       title: {
-        text: `${!!filter ? filter.display : "Spend"} ${
-          filter?.display === "Spend" || filter?.display === "CPA" || !filter
-            ? `(${currencySign})`
-            : ""
-        }`,
+        text: `${!!filter ? filter.display : "Spend"} ${filter?.display === "Spend" || filter?.display === "CPA" || !filter
+          ? `(${currencySign})`
+          : ""
+          }`,
       },
       min: 0,
       lineWidth: 1,
@@ -281,35 +320,35 @@ export const constructChart = (data, config, extremes, filter, uiConfig) => {
       },
       plotLines: !!config?.shouldDisplayBudget
         ? [
-            {
-              color: "#E2E6F1",
-              value: Number(budgetCap),
-              width: 2,
-            },
-          ]
+          {
+            color: "#E2E6F1",
+            value: Number(budgetCap),
+            width: 2,
+          },
+        ]
         : null,
       plotBands: !!config?.shouldDisplayBudget
         ? [
-            {
-              // color: "rgba(210, 214, 220, 0.3)",
-              color: "#f6f7fb90",
-              from: getGoalFrom(budgetCap, filter),
-              to: getGoalTo(budgetCap, filter),
-              zIndex: 1,
-              label: {
-                text: getGoalText(filter, budgetCap, currencyKey),
-                align: "left",
-                y: getGoalTextPosition(filter),
-                style: {
-                  color: "#252F3F",
-                  fontWeight: "500",
-                  fontSize: "0.8rem",
-                  lineHeight: "1rem",
-                  marginLeft: "0.5rem",
-                },
+          {
+            // color: "rgba(210, 214, 220, 0.3)",
+            color: "#f6f7fb90",
+            from: getGoalFrom(budgetCap, filter),
+            to: getGoalTo(budgetCap, filter),
+            zIndex: 1,
+            label: {
+              text: getGoalText(filter, budgetCap, currencyKey),
+              align: "left",
+              y: getGoalTextPosition(filter),
+              style: {
+                color: "#252F3F",
+                fontWeight: "500",
+                fontSize: "0.8rem",
+                lineHeight: "1rem",
+                marginLeft: "0.5rem",
               },
             },
-          ]
+          },
+        ]
         : null,
       minPadding: 0,
       maxPadding: 0,

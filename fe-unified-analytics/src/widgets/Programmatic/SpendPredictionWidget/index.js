@@ -13,7 +13,7 @@ import {
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
-import { constructChart, getMaxValue, getBudgetCap, getLegends } from "./helpers";
+import { constructChart, getMaxValue, getBudgetCap, getLegends, TIME_OPTIONS } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 const CUSTOM_OPTION_STYLE = {
@@ -31,17 +31,24 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 
-const SpendPredictionWidget = ({ data, config, uiConfig }) => {
+const SpendPredictionWidget = ({
+  data,
+  config,
+  uiConfig,
+  triggerFilters,
+  onTriggerLocalFilter
+}) => {
   const [selectedFilter, setSelectedFilter] = useState(null)
   const [extremeValues, setExtremeValues] = useState(null);
+  const [timeFilter, setTimeFilter] = useState(null)
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config && !!extremeValues) {
-      const options = constructChart(data, config, extremeValues, selectedFilter);
+      const options = constructChart(data, config, extremeValues, selectedFilter, uiConfig, timeFilter);
       return options;
     }
     return null;
-  }, [data, config, extremeValues, selectedFilter]);
+  }, [data, config, extremeValues, selectedFilter, uiConfig, timeFilter]);
 
   useEffect(() => {
     if (config?.options?.length && !!config?.optionSelection) {
@@ -86,6 +93,12 @@ const SpendPredictionWidget = ({ data, config, uiConfig }) => {
     }
   }, [chartOptions]);
 
+  useEffect(() => {
+    if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
+      setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
+    }
+  }, [config?.timeFilter, triggerFilters?.timeFilter])
+
   return (
     <SpendTrendsWidgetContainer>
       <SpendTrendsHeaderContainer screenWidth={uiConfig?.width}>
@@ -93,36 +106,68 @@ const SpendPredictionWidget = ({ data, config, uiConfig }) => {
           {config?.showTitle && (
             <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>
           )}
-          {!!config?.optionSelection && (
-            <Dropdown
-              idKey="display"
-              valueKey="display"
-              options={config?.options}
-              selected={selectedFilter}
-              onChange={setSelectedFilter}
-              customOptionStyle={
-                !!uiConfig &&
-                  !!uiConfig.width &&
-                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                  ? CUSTOM_OPTION_STYLE
-                  : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }
-              }
-              dropdownButtonStyle={
-                !!uiConfig &&
-                  !!uiConfig.width &&
-                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-              customOptionsContainerStyle={
-                !!uiConfig &&
-                  !!uiConfig.width &&
-                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                  ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                  : {}
-              }
-            />
-          )}
+          {
+            !!config?.optionSelection && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={config?.options}
+                selected={selectedFilter}
+                onChange={setSelectedFilter}
+                customOptionStyle={
+                  !!uiConfig &&
+                    !!uiConfig.width &&
+                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                    ? CUSTOM_OPTION_STYLE
+                    : { ...CUSTOM_OPTION_STYLE, minWidth: "10rem" }
+                }
+                dropdownButtonStyle={
+                  !!uiConfig &&
+                    !!uiConfig.width &&
+                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+                customOptionsContainerStyle={
+                  !!uiConfig &&
+                    !!uiConfig.width &&
+                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                    ? CUSTOM_OPTIONS_CONTAINER_STYLE
+                    : {}
+                }
+              />
+            )
+          }
+          {
+            !!config?.timeFilter && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={TIME_OPTIONS}
+                selected={timeFilter}
+                onChange={(option) => {
+                  if (!!onTriggerLocalFilter) {
+                    onTriggerLocalFilter({
+                      field: config?.timeFilterUpdateKey,
+                      value: option.key,
+                    })
+                  }
+                }}
+                customOptionsContainerStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? {
+                      right: 0,
+                    }
+                    : {}
+                }
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+              />
+            )
+          }
         </Header>
         <LegendsContainer screenWidth={uiConfig?.width}>
           {getLegends(selectedFilter).map((legend) => (
@@ -147,7 +192,7 @@ const SpendPredictionWidget = ({ data, config, uiConfig }) => {
       }
       {
         !chartOptions && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
     </SpendTrendsWidgetContainer >

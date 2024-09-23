@@ -304,6 +304,7 @@ export const DATE_OPTIONS = [
     key: "week",
     display: "Week",
     expandable: true,
+    getDateFilterString: () => ""
     // getDateRange: () => {
     //   try {
     //     const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1

@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { differenceInDays, format, subDays } from "date-fns";
+import { differenceInDays, endOfWeek, format, getWeek, startOfWeek, subDays } from "date-fns";
 
 import { Legend, LegendContainer, DateRangeString, PeriodFilterString } from "./styles"
 
@@ -17,12 +17,47 @@ import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, DEVICE_SIZES_PX } from "../../.
 import { UNITS_CONFIG } from "../../../constants/Units";
 import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
+export const TIME_OPTIONS = [
+  { key: "Daily", display: "Daily" },
+  { key: "Weekly", display: "Weekly" },
+  { key: "Monthly", display: "Monthly" }
+]
+
 const getDateRangeString = (label, dateFilterString) => {
   const [d1, d2] = dateFilterString.split(" to ");
   const date1 = new Date(d1);
   const date2 = new Date(d2);
 
   return `${label} ${format(date1, "dd MMM yyyy")} - ${format(date2, "dd MMM yyyy")}`;
+};
+
+const formatDate = (date, filter) => {
+  let formatted = ""
+
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  formatted = `${day} ${month}, ${year}`;
+  if (!filter) {
+    return formatted
+  }
+  switch (filter.display) {
+    case "Daily":
+      return formatted
+    case "Weekly": {
+      const weekNo = getWeek(date)
+      const weekRange = `${format(startOfWeek(date), "d MMM")} - ${format(endOfWeek(date), "d MMM")}`
+      return `Week ${weekNo} \n ${weekRange}`
+    }
+    case "Monthly":
+      return date.toLocaleString("default", {
+        month: "short",
+        timeZone: "UTC",
+      })
+  }
 };
 
 export const getDayDifference = (dateFilter) => {
@@ -134,7 +169,7 @@ const decreaseDate = (originalDate, daysToDecrease) => {
   return format(subDays(date, daysToDecrease), "yyyy-MM-dd")
 }
 
-export const constructChart = ({ data, key, displayKey, daysDifference, config, uiConfig }) => {
+export const constructChart = ({ data, key, displayKey, daysDifference, config, uiConfig, timeFilter }) => {
   if (!data?.length || !key) {
     return null;
   }
@@ -152,19 +187,19 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
   return {
     chart: {
       type: "spline",
-      height: getChartHeight(uiConfig?.width, config , 150 , 280 , 280),
+      height: getChartHeight(uiConfig?.width, config, 150, 280, 280),
     },
     title: false,
     xAxis: {
       categories: dates,
       labels: {
-        step:
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? 7
-            : Math.ceil(dates.length / 15), // show max 15 labels on x axis
-        allowOverlap: true,
+        // step:
+        //   !!uiConfig &&
+        //     !!uiConfig.width &&
+        //     uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        //     ? 7
+        //     : Math.ceil(dates.length / 15), // show max 15 labels on x axis
+        // allowOverlap: true,
         style: {
           color: "#777777",
           fontStyle: "normal",
@@ -172,13 +207,16 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const d = parseDateToCurrentTimezone(this.value, "T");
-          const day = d.getUTCDate();
-          const month = d.toLocaleDateString("en-US", {
-            month: "short",
-            timeZone: "UTC",
-          });
-          return `${day} ${month}`;
+          if (!timeFilter || timeFilter?.display === "Daily") {
+            const d = parseDateToCurrentTimezone(this.value);
+            const day = d.getUTCDate();
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${day} ${month}`;
+          }
+          return formatDate(new Date(this.value), timeFilter);
         },
       },
     },
@@ -198,17 +236,17 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         const prevDateData = data.find(
           (item) =>
             item[config.periodTargetKey][config.periodValueKey] ===
-              "Previous" &&
+            "Previous" &&
             item[config.dateTargetKey][config.dateValueKey] === this.x
         );
         const prevDate =
           prevDateData?.[config.modifiedDateTargetKey]?.[
-            config.modifiedDateValueKey
+          config.modifiedDateValueKey
           ] || decreaseDate(this.x, daysDifference);
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
-            ? getFormattedDate(prevDate)
-            : getFormattedDate(currentDate),
+            ? formatDate(new Date(prevDate), timeFilter)
+            : formatDate(new Date(currentDate), timeFilter),
           value: formatUAData({
             column: displayKey,
             value: point.y,
@@ -218,7 +256,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         }));
         if (multiSeriesList?.length === 1) {
           multiSeriesList.unshift({
-            label: getFormattedDate(prevDate),
+            label: formatDate(new Date(prevDate), timeFilter),
             value: "N/A",
           });
         }

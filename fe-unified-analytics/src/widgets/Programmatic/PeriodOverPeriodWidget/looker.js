@@ -71,6 +71,15 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in trend analysis widget", trendAnalysisFilters);
 
+    let triggerFilters = null
+    if (!!configs?.timeFilter) {
+      triggerFilters = {
+        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
+      };
+    }
+
+    console.log("Trigger filters in trend analysis widget", triggerFilters)
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in trend analysis widget", uiConfig);
@@ -85,6 +94,7 @@ looker.plugins.visualizations.add({
           config={configs}
           uiConfig={uiConfig}
           filters={trendAnalysisFilters}
+          triggerFilters={triggerFilters}
           onTriggerLocalFilter={(option) => {
             onTriggerLocalFilter.call(this, option)
           }}

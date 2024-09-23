@@ -60,6 +60,16 @@ const WeekSelection = ({
     }
   }
 
+  const isDisabled = (option) => {
+    if (!selectedOptions?.length) return false
+    const isSelected = selectedOptions.find(item => item[idKey] === option[idKey])
+    if (!!isSelected) return false
+    const first = options.findIndex(item => item[idKey] === selectedOptions[0][idKey])
+    const last = options.findIndex(item => item[idKey] === selectedOptions.at(-1)[idKey])
+    const current = options.findIndex(item => item[idKey] === option[idKey])
+    return !(current === (first - 1) || current === (last + 1))
+  }
+
   useEffect(() => {
     if (!!options?.length) {
       if (selected?.find(item => item.name === "All")) {
@@ -89,20 +99,26 @@ const WeekSelection = ({
       <Body>
         <Options>
           {options.length > 0 ? (
-            options.map((option) => (
-              <CheckboxContainer key={JSON.stringify(option)}>
-                <Checkbox
-                  key={option[idKey]}
-                  id={option[idKey]}
-                  // label={option[displayKey]}
-                  checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
-                  onChange={() => handleOnChange(option)}
-                />
-                <TextContainer>
-                  <Title>{`Week ${option?.weekNumber || ""} ${!!option?.current ? " (Current)" : ""}`}</Title>
-                  <Text>{option?.display || ""}</Text>
-                </TextContainer>
-              </CheckboxContainer>
+            options.map((option, index) => (
+              <Tooltip
+                key={JSON.stringify(option)}
+                text={isDisabled(option) ? "Select adjacent weeks" : ""}
+                position={index === 0 ? "bottom" : "top"}
+              >
+                <CheckboxContainer disabled={isDisabled(option)}>
+                  <Checkbox
+                    key={option[idKey]}
+                    id={option[idKey]}
+                    disabled={isDisabled(option)}
+                    checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
+                    onChange={() => handleOnChange(option)}
+                  />
+                  <TextContainer>
+                    <Title>{`Week ${option?.weekNumber || ""} ${!!option?.current ? " (Current)" : ""}`}</Title>
+                    <Text>{option?.display || ""}</Text>
+                  </TextContainer>
+                </CheckboxContainer>
+              </Tooltip>
             ))
           ) : (
             <EmptySearchResult>No results found</EmptySearchResult>

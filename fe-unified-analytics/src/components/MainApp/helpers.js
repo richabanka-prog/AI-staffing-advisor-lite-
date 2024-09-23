@@ -591,3 +591,11 @@ export const buildEmbedUrlParams = (currentProduct, params) => {
       return buildProgrammaticEmbedUrlParams(params)
   }
 }
+
+export const getWeekStartDay = (filters, accounts) => {
+  const accountId = filters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+  const subAccountId = filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID];
+  const account = accounts.find(acc => acc.id === accountId)
+  if (!subAccountId) return Object.values(account?.weekStartDay || {})[0]
+  return account.weekStartDay[subAccountId]
+}

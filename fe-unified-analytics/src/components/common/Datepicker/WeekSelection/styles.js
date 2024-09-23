@@ -43,7 +43,7 @@ export const CheckboxContainer = styled.div`
   font-size: 0.9rem;
   font-weight: 400;
   color: #252F3F;
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
 
   &:hover {
     background-color: #edf2f7;

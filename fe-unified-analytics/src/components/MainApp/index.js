@@ -37,7 +37,8 @@ import {
   handleWindowEvents,
   getWebViewDashboardList,
   getMobileViewDashboardList,
-  hasFilterLevelChanged
+  hasFilterLevelChanged,
+  getWeekStartDay
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -88,8 +89,9 @@ function MainApp() {
     additionalDashboards,
     setAdditionalDashboards,
     hierarchy,
-    setHierarchy,
     views,
+    weekStartForAccounts,
+    setHierarchy,
     setViews,
     setTimezone,
     setUsername,
@@ -97,8 +99,9 @@ function MainApp() {
     setPrimaryCurrency,
     setExchangeVisibility,
     setShowMarketInsights,
+    setWeekStart,
     setAccountCount,
-    setWeekStart
+    setWeekStartForAccounts
   } = useGlobalDataStore();
 
   const {
@@ -212,7 +215,7 @@ function MainApp() {
       setAdditionalDashboards(userMetadata.additionalDashboards);
       setShowMarketInsights(userMetadata?.showMarketInsights)
       setAccountCount(userMetadata?.accountCount || 0)
-      setWeekStart(userMetadata.weekStart || 1);
+      setWeekStartForAccounts(userMetadata?.weekStartDay)
     }
     if (!!userMetadata && userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR) {
       setSearchParams(prev => {
@@ -359,7 +362,9 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, views, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading, currentProduct]);
+    const weekStart = getWeekStartDay(params, weekStartForAccounts)
+    setWeekStart(weekStart)
+  }, [searchParams, dashboards, views, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading, currentProduct, weekStartForAccounts]);
 
   useEffect(() => {
     window.onmessage = (event) => {
