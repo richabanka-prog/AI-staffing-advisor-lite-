@@ -45,7 +45,7 @@ const HorizontalBreakupChart = ({
             width={item.width}
           >
             <ValueText lastItem={data.length > 1 && index === data.length - 1}>
-              {item.value}
+              {item.labelValue}
             </ValueText>
             <Label lastItem={data.length > 1 && index === data.length - 1}>
               {item.label}

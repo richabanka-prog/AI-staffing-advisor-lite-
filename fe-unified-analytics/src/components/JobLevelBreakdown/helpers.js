@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import { JOB_PERFORMANCE_DIMENSION_GROUPS, JOB_PERFORMANCE_VIEW, JOB_PERFORMANCE_GLOBAL_FILTERS } from "../../constants/ReportsConstants"
 import { getModel } from "../../utils/helpers"
 
@@ -64,6 +64,8 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
   const payload = {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
@@ -78,7 +80,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
   return payload
 }
 
-export const buildJobPayload = (filters, columns, advancedFilters) => {
+export const buildJobPayload = (filters, columns, advancedFilters, models) => {
   if (!Object.keys(filters || {})?.length) return null
   if (Object.keys(filters)[0].startsWith("entity_performance")) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
@@ -87,12 +89,14 @@ export const buildJobPayload = (filters, columns, advancedFilters) => {
   const customFilters = parseColumnsForFilters(columns)
 
   const payload = {
-    "model": getModel(),
+    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     "view": JOB_PERFORMANCE_VIEW,
     "pivots": null,
     "filters": {
-      [JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       [JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
       [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
       [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
       [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
@@ -116,6 +120,8 @@ export const buildJobPayload = (filters, columns, advancedFilters) => {
 export const parseJobLookerFilters = (filters) => {
   if (!Object.keys(filters || {})?.length) return null
   const payload = {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
@@ -126,8 +132,8 @@ export const parseJobLookerFilters = (filters) => {
   return payload
 }
 
-export const buildJobMetricsPayload = (filters) => ({
-  "model": getModel(),
+export const buildJobMetricsPayload = (filters, models) => ({
+  "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
   "view": JOB_PERFORMANCE_VIEW,
   "fields": [
     "job_performance.conversion_type",
@@ -136,6 +142,8 @@ export const buildJobMetricsPayload = (filters) => ({
   "pivots": null,
   "fill_fields": null,
   "filters": {
+    [JOB_PERFORMANCE_GLOBAL_FILTERS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+    [JOB_PERFORMANCE_GLOBAL_FILTERS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
     [JOB_PERFORMANCE_GLOBAL_FILTERS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
     [JOB_PERFORMANCE_GLOBAL_FILTERS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
     [JOB_PERFORMANCE_GLOBAL_FILTERS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
