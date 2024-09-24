@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { TotalStatsContainer } from "./styles"
 
@@ -10,6 +11,7 @@ import { useFetchTotalStatsData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers"
 import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const TotalStatsReport = ({
   lookFilters,
@@ -21,11 +23,15 @@ const TotalStatsReport = ({
   onLoad,
   onDownload
 }) => {
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const {
     data: { data = [] } = {},
     isLoading,
   } = useFetchTotalStatsData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE),
+    buildPayload(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE)
   );
 
