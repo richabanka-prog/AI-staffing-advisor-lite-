@@ -87,7 +87,6 @@ export const ImageContainer = styled.div`
   flex: 5;
   overflow: hidden;
   height: 600px;
-  margin-top: 1rem;
   padding-right: 2rem;
   border-radius: 0.4rem;
 

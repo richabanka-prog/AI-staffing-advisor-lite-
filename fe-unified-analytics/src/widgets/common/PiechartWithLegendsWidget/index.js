@@ -98,6 +98,8 @@ const PieChartWithLegendsWidget = ({
 
   const orientation = config?.orientation || "horizontal"
 
+  console.log("orientation in pie chart with legend", orientation, config)
+
   return (
     <PieChartWithLegendsWidgetContainer>
       <Header screenWidth={uiConfig?.width}>
