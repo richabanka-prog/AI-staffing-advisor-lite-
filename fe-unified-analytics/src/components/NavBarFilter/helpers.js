@@ -294,3 +294,17 @@ export const isFiltersValid = (hierarchy, filters) => {
   }
   return true
 }
+
+export const isProductAccessible = ({
+  products,
+  hierarchy,
+  globalFilters,
+  currentProduct
+}) => {
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === currentProduct.productKey) ||
+    !hierarchy?.[currentProduct.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+  return !isLocked
+}

@@ -29,6 +29,7 @@ import {
   getInitialNavFilters,
   isFiltersValid,
   getAccountSubAccountOptions,
+  isProductAccessible,
 } from "./helpers";
 import {
   CRM_IDENTIFIERS,
@@ -58,11 +59,13 @@ const NavBarFilter = ({
   let navigate = useNavigate();
 
   const {
+    products,
     dashboards,
     hierarchy,
     views,
     exchangeVisibility
   } = useGlobalDataStore(useShallow((state) => ({
+    products: state.products,
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
@@ -308,6 +311,7 @@ const NavBarFilter = ({
   })()
 
   const shouldShowViewsDropdown = (() => {
+    if (!isProductAccessible({ products, hierarchy, globalFilters, currentProduct })) return false
     if (Object.values(filtersMetadata || {}).length > 2) return true
     if (!views?.length || !currentProduct) return false
     const currentProductViews = views.filter(item => item.dashboardId === globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID])
