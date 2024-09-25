@@ -79,7 +79,7 @@ looker.plugins.visualizations.add({
     console.log(`uiConfig in ${configs?.title || ""} pie chart with legends widget`, uiConfig);
 
     const targetKeys = configs?.filterTargets || []
-    console.log("filter targets in performance metrics", targetKeys)
+    console.log("filter targets in pie chart with legends widget", targetKeys)
 
     const filters = {};
     targetKeys?.forEach((item) => {

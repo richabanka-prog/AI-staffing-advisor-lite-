@@ -13,7 +13,8 @@ const NOT_JOB_FIELDS = [
   "campaign_info.campaign_name",
   "client_info.client_name",
   "jg_info.job_group_name",
-  "entity_performance.agency_id",
+  "entity_performance.account_id",
+  "entity_performance.sub_account_id",
   "entity_performance.campaign_id",
   "entity_performance.client_id",
   "entity_performance.currency_rate",
@@ -72,7 +73,7 @@ looker.plugins.visualizations.add({
           (item) => item.key === "this month"
         ).getDateFilterStringTillEnd() === dateFilter)
 
-      if (!!queryResponse?.applied_filters?.["entity_performance.agency_id"]?.value && queryResponse.applied_filters["entity_performance.agency_id"].value === AMAZON_DEMO_AGENCY_ID) {
+      if (!!queryResponse?.applied_filters?.["entity_performance.account_id"]?.value && queryResponse.applied_filters["entity_performance.account_id"].value === AMAZON_DEMO_AGENCY_ID) {
         console.log("Amazon agency")
         const weekDateString = `${formatDate(
           startOfWeek(new Date(), { weekStartsOn: 0 }),

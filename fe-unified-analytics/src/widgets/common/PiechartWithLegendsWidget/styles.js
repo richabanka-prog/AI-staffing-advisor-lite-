@@ -16,6 +16,7 @@ export const Header = styled.div`
   -webkit-box-pack: justify;
   gap: 1rem;
   align-items: center;
+  padding-right: 0.7rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -27,10 +28,12 @@ export const Header = styled.div`
 `;
 export const ContentContainer = styled.div`
   display: flex;
+  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
   align-items: center;
   gap: 1rem;
   justify-content: center;
   flex: 1;
+
 
   ${(props) =>
     !!props.screenWidth &&
@@ -73,7 +76,7 @@ export const EmptyContainer = styled.div`
 export const IconContainer = styled.div`
   position: relative;
   overflow: visible;
-`
+`;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
@@ -107,4 +110,20 @@ export const Arrow = styled.div`
   border-right: 10px solid transparent;
   border-top: 10px solid #e2e8f0;
   transform: rotateZ(180deg);
+`;
+
+export const StatContainer = styled.div``;
+
+export const StatValue = styled.div`
+  color: var(--gray-text-04, #3d4759);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+`;
+
+export const StatLabel = styled.div`
+  color: var(--Plain-Gray-500, #6b7280);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: normal;
 `;

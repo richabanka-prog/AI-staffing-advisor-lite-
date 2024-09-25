@@ -4,7 +4,6 @@ import { devices } from "../../../constants/AppConstants";
 export const ViewSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
-  /* min-width: 40vw; */
   flex: 1;
   gap: 1rem;
 `
@@ -19,4 +18,11 @@ export const ViewsContainer = styled.div`
   @media screen and ${devices.mobile} {
    max-height: 50vh;
   }
+`
+export const EmptyContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 30vh;
+  flex: 1;
 `

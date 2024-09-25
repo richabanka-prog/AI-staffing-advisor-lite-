@@ -131,7 +131,7 @@ const Datepicker = ({
   }, [window.innerWidth])
 
   const weekStartDay = (() => {
-    if (globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID) return 0
+    if (globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) return 0
     return 1;
   })()
 

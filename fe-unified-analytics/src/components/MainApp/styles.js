@@ -21,7 +21,8 @@ export const Wrapper = styled.div`
 `;
 
 export const ContentContainer = styled.div`
-  margin-left: 4rem;
+  margin-left: 14rem;
+  /* padding: 0 8rem; */
 
   @media screen and ${devices.mobile} {
     margin-left: 0;
