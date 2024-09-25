@@ -14,7 +14,7 @@ import {
 
 export const isDataValid = (data, config) => {
   const current = data?.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
-  if (!current?.length) return false
+  if (!current) return false
   const programmatic = current?.[config.programmaticApplicationsTargetKey][config.programmaticApplicationsValueKey] || 0
   const oversourced = current?.[config.oversourcedApplicationsTargetKey][config.oversourcedApplicationsValueKey] || 0
   const overspend = current?.[config.overspendTargetKey][config.overspendValueKey] || 0
