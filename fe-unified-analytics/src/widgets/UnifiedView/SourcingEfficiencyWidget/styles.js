@@ -106,6 +106,7 @@ export const ChartLabel = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
   font-family: "San Francisco";
+  text-align: center;
 `
 export const ChartValue = styled.p`
   color: #374151;
