@@ -48,7 +48,7 @@ export const EntityCountSummaryDiv = styled.div`
   }
 
   &.first-child {
-    padding-left: 2.3rem;
+    padding-left: 1.8rem;
   }
 
   @media screen and ${devices.mobile} {

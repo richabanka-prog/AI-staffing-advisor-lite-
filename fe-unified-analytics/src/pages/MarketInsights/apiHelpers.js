@@ -1,25 +1,28 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, MARKET_INSIGHTS_IDENTIFIERS } from "../../constants/AppConstants";
+import { getModel } from "../../utils/helpers";
 
-const MARKET_INSIGHTS_MODEL = "market_insights";
-
-export const buildCategoriesPayload = (lookerFilter) => {
+export const buildCategoriesPayload = (lookerFilter, models) => {
   if (!Object.entries(lookerFilter || {})?.length) return null;
-  let agencyId, clientId;
+  let accountId, subAccountId, clientId, agencyId;
 
-  agencyId = lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "";
+  accountId = lookerFilter?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
+  subAccountId = lookerFilter?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
+  agencyId = lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
   clientId = lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
 
   const payload = {
-    model: MARKET_INSIGHTS_MODEL,
+    model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
     view: "category_mapping",
     fields: [
       "category_mapping.talent_profile_id",
       "category_mapping.talent_profile_label",
     ],
     filters: {
-      [`category_mapping.agency_id`]: agencyId,
+      [`sub_accounts.account_id`]: accountId,
+      [`sub_accounts.sub_account_id`]: subAccountId,
       ...(clientId && {
         [`category_mapping.client_id`]: clientId,
+        [`category_mapping.agency_id`]: agencyId,
       }),
     },
     sorts: ["category_mapping.talent_profile_label"],
@@ -29,11 +32,11 @@ export const buildCategoriesPayload = (lookerFilter) => {
   return payload;
 };
 
-export const buildLocationsPayload = (lookerFilter, category) => {
+export const buildLocationsPayload = (lookerFilter, category, models) => {
   if (!Object.entries(lookerFilter || {})?.length) return null;
 
   const payload = {
-    model: MARKET_INSIGHTS_MODEL,
+    model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
     view: "location_mapping",
     fields: ["location_mapping.location_id", "location_mapping.location_label"],
     filters: {
