@@ -95,3 +95,22 @@ export const Banner = styled.div`
   font-size: 0.8rem;
   font-weight: 400;
 `
+export const ChartTextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+`
+export const ChartLabel = styled.p`
+  color: #718096;
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-family: "San Francisco";
+`
+export const ChartValue = styled.p`
+  color: #374151;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: "San Francisco";
+  text-align: center;
+`

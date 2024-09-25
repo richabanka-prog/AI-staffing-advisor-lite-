@@ -11,6 +11,7 @@ import {
   getCurrencyKey,
   convertNegativePercentageToPositive
 } from '../../../utils/helpers';
+import { ChartLabel, ChartTextContainer, ChartValue } from './styles';
 
 export const isDataValid = (data, config) => {
   const current = data?.find(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
@@ -91,7 +92,7 @@ export const getLegends = (config) => {
 
 const getChartLabels = (data, config) => {
   if (!data?.length || !config) return null
-  const label = "Applications";
+  const label = "Applications through programmatic";
   const current = data.find(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current")
   const value = formatNumberThousandSeparatedWithoutCurrency(current?.[config.programmaticApplicationsTargetKey]?.[config.programmaticApplicationsValueKey] || 0);
   return { label, value }
@@ -124,20 +125,19 @@ export const constructChart = (data, config) => {
       plotBorderWidth: 0,
       plotShadow: false,
       type: "pie",
-      height: config?.chartHeight || 160,
+      height: config?.chartHeight || 170,
     },
     credits: {
       enabled: false,
     },
     title: {
-      text: `${chartLabels.value}<br>${chartLabels.label}`,
-      align: 'center',
+      useHTML: true,
+      text: renderToStaticMarkup(<ChartTextContainer>
+        <ChartValue>{chartLabels.value}</ChartValue>
+        <ChartLabel>{chartLabels.label}</ChartLabel>
+      </ChartTextContainer>),
       verticalAlign: 'middle',
-      y: 60,
-      style: {
-        fontSize: '12px',
-        whitespace: "nowrap"
-      }
+      y: 70,
     },
     tooltip: {
       useHTML: true,
