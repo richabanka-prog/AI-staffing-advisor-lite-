@@ -1,118 +1,59 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 
 import {
   StatWithLineChartWidgetContainer,
   Header,
   ContentContainer,
+  StatsContainer,
   ChartContainer,
-  ChartScoreContainer,
-  ScoreText,
-  LabelText,
-  Label,
-  Marker,
-  LegendsContainer,
-  Legend
+  StatText,
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 
-import { constructChart , getScore} from "./helpers";
+import { constructChart } from "./helpers";
 import { formatNumberThousandSeparated, getCurrencySign } from "../../../utils/helpers";
-import { CURRENCY_SIGN_TO_KEY_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 import EmptyText from "../../../components/common/EmptyText";
-import Dropdown from "../../../components/common/Dropdown";
 
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
-
-const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter }) => {
-  const [selectedMetric, setSelectedMetric] = useState(null);
+const StatWithLineChartWidget = ({ data, config, uiConfig }) => {
   const currencySign = getCurrencySign(data)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selectedMetric);
-  }, [data, config , selectedMetric]);
+    return constructChart(data, config, currencySign);
+  }, [data, config]);
 
-  const score = getScore(data, config, selectedMetric);
-
-  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
-  };
-
-  const onMetricChange = (option) => {
-    setSelectedMetric(option);
-    if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
-      onTriggerLocalFilter({
-        field: config?.metricUpdateFilter,
-        value: option?.[config?.optionIdKey],
-      });
-    }
-  };
-
-  useEffect(() => {
-    if (!!config?.options?.length) {
-      setSelectedMetric((sel) => sel || config?.options[0]);
-    }
-  }, [config]);
+  const stat = (() => {
+    if (!data?.length || !config) return "";
+    return data.at(-1)[config.statTargetKey][[config.statValueKey]];
+  })();
 
   return (
     <StatWithLineChartWidgetContainer screenWidth={uiConfig?.width}>
       <Header>
         <Title text={config?.title || ""} />
-        {config?.optionSelection && !!chartOptions && (
-          <Dropdown
-            options={config?.options}
-            idKey={config?.optionIdKey}
-            valueKey={config?.optionValueKey}
-            selected={selectedMetric}
-            onChange={onMetricChange}
-            placeholder="Please select metric"
-            dropdownButtonStyle={
-              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                ? DROPDOWN_BUTTON_STYLE
-                : {}
-            }
-            customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-            style={
-              uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: "auto" } : {}
-            }
-            uiConfig={uiConfig}
-          />
-        )}
       </Header>
       {!!data?.length ? (
-        <>
-          <ContentContainer>
-            <ChartScoreContainer>
-              <ScoreText>{score?.value}</ScoreText>
-              <LabelText>
-                {config?.options
-                  ? `${config.scorePrefix} ${selectedMetric?.display}`
-                  : config?.statLabel}
-              </LabelText>
-            </ChartScoreContainer>
-            <ChartContainer>
-              {!!chartOptions && <Chart options={chartOptions} />}
-            </ChartContainer>
-          </ContentContainer>
-          {(config?.legends && config?.multi) && (
-            <LegendsContainer>
-              {config?.seriesDataMap.map((legend) => (
-                <Legend key={legend.display}>
-                  <Marker color={legend.color} />
-                  <Label>{legend.display}</Label>
-                </Legend>
-              ))}
-            </LegendsContainer>
-          )}
-        </>
+        <ContentContainer>
+          <StatsContainer>
+            {config && <Icon name={config?.icon} alt={config?.icon} />}
+            <StatText>
+              {config?.currencyRequired
+                ? formatNumberThousandSeparated(
+                  stat,
+                  CURRENCY_SIGN_TO_KEY_MAP[currencySign]
+                )
+                : stat}
+              <br />
+              {config?.additionalText ? config.additionalText : ""}
+            </StatText>
+          </StatsContainer>
+          <ChartContainer>
+            {!!chartOptions && <Chart options={chartOptions} />}
+          </ChartContainer>
+        </ContentContainer>
       ) : (
         <EmptyText
           text="No data available"
