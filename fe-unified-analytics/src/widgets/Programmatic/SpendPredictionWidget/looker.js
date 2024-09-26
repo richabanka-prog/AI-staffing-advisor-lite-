@@ -12,18 +12,19 @@ import { endOfWeek, startOfWeek } from "date-fns";
 const NOT_JOB_FIELDS = [
   "campaign_info.campaign_name",
   "client_info.client_name",
-  "jg_info.job_group_name",
-  "entity_performance.account_id",
-  "entity_performance.sub_account_id",
+  "entity_performance.agency_id",
   "entity_performance.campaign_id",
   "entity_performance.client_id",
   "entity_performance.currency_rate",
-  "entity_performance.event_publisher_date",
-  "entity_performance.publisher_name",
-  "entity_performance.job_group_id",
   "entity_performance.entity_parameter",
+  "entity_performance.event_publisher_date",
+  "entity_performance.exchange_visibility",
+  "entity_performance.job_group_id",
   "entity_performance.pixel_config",
-  "entity_performance.exchange_visibility"
+  "entity_performance.publisher_name",
+  "jg_info.job_group_name",
+  "sub_accounts.account_id",
+  "sub_accounts.sub_account_id",
 ]
 
 looker.plugins.visualizations.add({
