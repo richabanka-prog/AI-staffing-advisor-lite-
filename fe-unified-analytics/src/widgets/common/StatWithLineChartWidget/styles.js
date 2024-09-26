@@ -8,14 +8,17 @@ export const StatWithLineChartWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-  height: calc(100vh - 20px);
-  justify-content: space-between;
+  height: 100%;
 `;
 export const Header = styled.div``;
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  height: 100%;
+  flex: 1;
+  padding: 1rem 0;
+  justify-content: space-between;
 `;
 export const StatsContainer = styled.div`
   display: flex;

@@ -23,7 +23,7 @@ export const constructChart = (data, config, currencySign) => {
 
   return {
     chart: {
-      height: 150,
+      height: 180,
     },
     credits: {
       enabled: false,
