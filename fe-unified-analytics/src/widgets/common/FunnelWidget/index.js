@@ -26,6 +26,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Checkbox from "../../../components/common/Checkbox";
 
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
@@ -44,6 +45,9 @@ const FunnelWidget = ({
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null)
+  const [showFirstFunnelLevel, setShowFirstFunnelLevel] = useState(false)
+
+  const [funnelData, setFunnelData] = useState(data);
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
@@ -52,7 +56,7 @@ const FunnelWidget = ({
         return null;
       }
 
-      const parsed = parseFunnelData(data, config?.dataConfig);
+      const parsed = parseFunnelData(funnelData, config?.dataConfig);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed?.parsedData);
 
@@ -63,7 +67,7 @@ const FunnelWidget = ({
     }
 
     return null;
-  }, [data, config]);
+  }, [data, config, showFirstFunnelLevel]);
 
   const handleOptionChange = (option) => {
     if (onTriggerLocalFilter) {
@@ -95,9 +99,19 @@ const FunnelWidget = ({
     }
   }, [options, filters, config]);
 
+  const handleFunnelCheckboxChange = (event) => {
+    if (event.target.checked) {
+      setShowFirstFunnelLevel(true);
+      setFunnelData(data.slice(1));
+    } else {
+      setShowFirstFunnelLevel(false);
+      setFunnelData(data);
+    }
+  };
+
   return (
     <FunnelWidgetContainer>
-      <HeaderContainer screenWidth={uiConfig?.width}>
+      <HeaderContainer screenWidth={uiConfig?.width} showFirstFunnelLevelCheckbox={!!config?.showFirstFunnelLevelCheckbox}>
         {
           !!config?.showTitle && <Title text={config.title} />
         }
@@ -113,6 +127,15 @@ const FunnelWidget = ({
             />
           )
         }
+        {!!config?.showFirstFunnelLevelCheckbox && (
+          <Checkbox
+            key={"firstFunnelLevelCheckbox"}
+            id={"firstFunnelLevelCheckbox"}
+            label={config?.showFirstFunnelLevelLabel}
+            checked={showFirstFunnelLevel}
+            onChange={handleFunnelCheckboxChange}
+          />
+        )}
       </HeaderContainer>
       {
         !!data?.length && (

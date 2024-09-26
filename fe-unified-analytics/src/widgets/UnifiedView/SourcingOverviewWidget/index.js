@@ -26,7 +26,7 @@ import {
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
 import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
-import SourcingEfficiencyWidget from '../SourcingEfficiency';
+import SourcingEfficiencyWidget from '../SourcingEfficiencyWidget';
 import { VISITORS_COMING_FROM_CONFIG, VISITORS_COMING_FROM_DATA } from '../../../configs/CareerSite/VisitorsComingFrom';
 import { SOURCING_EFFICIENCY_CONFIG, SOURCING_EFFICIENCY_DATA } from '../../../configs/UnifiedView/SourcingEfficiency';
 
