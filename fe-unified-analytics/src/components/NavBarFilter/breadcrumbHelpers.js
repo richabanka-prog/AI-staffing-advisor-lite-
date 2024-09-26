@@ -15,7 +15,7 @@ export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) =
 }
 
 export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) => {
-  const results = searchHierarchyAcrossProducts(hierarchy, filters)
+  const results = searchHierarchyData(hierarchy, filters, product)
   const selection = {
     productFilterTitle: "",
     productFilterSelection: ""
