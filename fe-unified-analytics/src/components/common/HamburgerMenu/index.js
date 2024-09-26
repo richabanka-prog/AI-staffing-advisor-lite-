@@ -176,7 +176,7 @@ const HamburgerMenu = ({
           onClick: () => handleProductSelect(PROGRAMMATIC_IDENTIFIERS)
         },
         {
-          name: "Career site",
+          name: "Career & Job Site",
           route: CAREER_SITE_ROUTE,
           iconName: window.location.pathname.includes(CAREER_SITE_ROUTE)
             ? `${CAREER_SITE_IDENTIFIERS.icon}-active`

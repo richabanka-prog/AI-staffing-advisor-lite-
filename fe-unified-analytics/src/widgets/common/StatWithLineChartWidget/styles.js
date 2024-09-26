@@ -50,6 +50,8 @@ export const LabelText = styled.p`
 
 export const LegendsContainer = styled.div`
   display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 1rem;
 `;
 export const Legend = styled.div`

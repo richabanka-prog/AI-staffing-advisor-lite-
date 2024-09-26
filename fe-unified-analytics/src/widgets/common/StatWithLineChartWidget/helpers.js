@@ -89,7 +89,7 @@ const parseScore = (data, config, filter) => {
     const value = data[yAxisTargetKey][yAxisValueKey] * 100
     return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
   }
-  return formatNumberThousandSeparatedWithoutCurrency(data[config.yAxisTargetKey][config.yAxisValueKey], "standard", 0, 0)
+  return formatNumberThousandSeparatedWithoutCurrency(data[yAxisTargetKey][yAxisValueKey], "standard", 0, 0)
 }
 
 const getDiffValue = (data, config) => {
@@ -172,6 +172,13 @@ export const getScore = (data, config, filter) => {
       ...getDesciptionFields(data , config , filter)
     }
   }
+  if (config?.scoreParseType === "averagePercentage") {
+    const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / currentData?.length
+    return {
+      value : `${Number(average).toFixed(2)*100} %` ,
+      ...getDesciptionFields(data , config , filter)
+    }
+  }
 }
 
 function getSeriesData(data, config, filter) {
@@ -194,11 +201,15 @@ function getSeriesData(data, config, filter) {
   if (config?.multi) {
     seriesData = config?.seriesDataMap.map((mapItem) => ({
       name: mapItem?.display,
+      yAxis : mapItem?.axis,
       data: data?.map((dataItem) => ({
-        y: dataItem[mapItem?.targetKey][mapItem?.valueKey],
+        y: mapItem?.type === "percentage" ? Number(dataItem[yAxisTargetKey][yAxisValueKey]).toFixed(2) * 100 : dataItem[mapItem?.targetKey][mapItem?.valueKey],
         x: Date.parse(dataItem[config.xAxisTargetKey][config.xAxisValueKey]),
       })),
       color: mapItem?.color,
+      tooltip: {
+        valueSuffix: mapItem?.type,
+    },
     }));
   } else {
     seriesData = [
@@ -217,6 +228,61 @@ function getSeriesData(data, config, filter) {
     ];
   }
   return seriesData;
+}
+
+const getYAxisData = (data , config , filter) => {
+  if (!data?.length || !config) return null;
+
+  let yAxisTargetKey, yAxisValueKey, type;
+
+  if (filter) {
+    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+  } else {
+    yAxisTargetKey = config.yAxisTargetKey;
+    yAxisValueKey = config.yAxisValueKey;
+    type = config.yAxistype;
+  }
+
+  if(!yAxisTargetKey || !yAxisValueKey){
+    return null;
+  }
+
+  if(config?.multi){
+    const yAxisSeriesData = config?.seriesDataMap.map((item, index) => ({
+      title: {
+        enabled: true,
+        text : item?.display,
+      },
+      visible: true,
+      labels: {
+        formatter: function () {
+          if (item?.type === "percentage") {
+            return `${Number(this.value).toFixed(0)}${getPrefix(item?.type)}`
+          }
+          return this.value;
+        },
+      },
+      gridLineWidth: 0, 
+      lineWidth: 1,
+      min: 0,
+      opposite : index === 0,
+    }));
+    return yAxisSeriesData;
+  }
+  return {
+    title: {
+      enabled: false,
+    },
+    visible: config?.yAxisTargetKey ? true : false,
+    labels: {
+      formatter: function () {
+        return parseSecondsForLabel(this.value);
+      },
+    },
+    gridLineWidth: 0, 
+    lineWidth: 1,
+    min : 0,
+  }
 }
 
 export const constructChart = (data, config , filter, uiConfig) => {
@@ -257,24 +323,23 @@ export const constructChart = (data, config , filter, uiConfig) => {
     title: {
       text: "",
     },
-    yAxis: {
-      title: {
-        enabled: false,
+    yAxis: getYAxisData(data, config, filter),
+    xAxis: [
+      {
+        type: "datetime",
+        tickLength: 0.8,
+        labels: {
+          formatter: function () {
+            const d = new Date(this.value);
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${d.getUTCDate()} ${month}`;
+          },
+        },
       },
-      visible: false,
-      labels: {
-        enabled: false,
-      },
-      gridLineWidth: 0, 
-      lineWidth: 1,
-      min : 0,
-    },
-    xAxis: {
-      type: "datetime",
-      labels: {
-        format: "{value:%b}", // Short month name (e.g., Jan, Feb)
-      },
-    },
+    ],
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
@@ -287,7 +352,7 @@ export const constructChart = (data, config , filter, uiConfig) => {
             label={config?.multi ? this.series?.name : config?.title || ""}
             value={`${formatNumberThousandSeparatedWithoutCurrency(
               this.y
-            )}${getPrefix(config?.scoreType)}`}
+            )}${getPrefix(config?.multi ? this.series.tooltipOptions?.valueSuffix : config?.scoreType)}`}
           />
         );
       },
