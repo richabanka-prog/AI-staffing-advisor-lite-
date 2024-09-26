@@ -12,21 +12,15 @@ import {
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 import EmptyText from "../../../components/common/EmptyText";
+import Chart from "../../../components/common/Chart";
 
 import { parseData } from "./helpers";
-import { constructChart } from "./helpers";
-import Chart from "../../../components/common/Chart";
 
 const StatListWithChartWidget = ({ data, config, uiConfig }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
   }, [data, config]);
 
-  const chartOptions = useMemo(() => {
-    return constructChart(data, config)
-  }, [data, config])
-
-  console.log({ chartOptions })
   const orientation = config?.orientation || "horizontal";
 
   const isDescriptionRequired = Boolean(
@@ -55,9 +49,10 @@ const StatListWithChartWidget = ({ data, config, uiConfig }) => {
                   diffIcon={item.diffIcon || null}
                   iconHeight={config?.iconHeight}
                   iconWidth={config?.iconWidth}
+                  titleAtTop
                 />
               </StatsContainer>
-              <Chart options={chartOptions} />
+              <Chart options={item.chart} />
             </Row>
           ))}
         </ContentContainer>

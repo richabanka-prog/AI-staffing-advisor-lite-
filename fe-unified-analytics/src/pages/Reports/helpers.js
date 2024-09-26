@@ -106,6 +106,8 @@ export const getLookerFiltersFromParams = ({
   if (!type) return null
 
   const {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
@@ -116,6 +118,8 @@ export const getLookerFiltersFromParams = ({
   } = filters || {};
   const globalFiltersMap = REPORTS_CONFIG_MAP[type].GLOBAL_FILTERS
   return {
+    [globalFiltersMap.ACCOUNT_ID]: accountId,
+    [globalFiltersMap.SUB_ACCOUNT_ID]: subAccountId,
     [globalFiltersMap.AGENCY_ID]: agencyId,
     [globalFiltersMap.CLIENT_ID]: clientId,
     [globalFiltersMap.CAMPAIGN_ID]: campaignId,

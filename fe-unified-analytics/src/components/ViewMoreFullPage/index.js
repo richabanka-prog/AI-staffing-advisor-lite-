@@ -22,6 +22,7 @@ import ViewMore from "../ViewMore";
 import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import { useGlobalDataStore } from "../../stores/global";
+import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 
 const ViewMoreFullPage = ({
   dbDetails,
@@ -46,7 +47,7 @@ const ViewMoreFullPage = ({
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     setEmbedUrl("")
     navigate({
-      pathname: "/",
+      pathname: PROGRAMMATIC_ROUTE,
       search: urlSearchParams,
     });
   }, [navigate, searchParams]);
