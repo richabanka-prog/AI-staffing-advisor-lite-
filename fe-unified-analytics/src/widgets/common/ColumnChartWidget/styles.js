@@ -35,3 +35,18 @@ export const EmptyContainer = styled.div`
   justify-content: center;
 `;
 
+export const StatContainer = styled.div``;
+
+export const StatValue = styled.div`
+  color: var(--gray-text-04, #3d4759);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+`;
+
+export const StatLabel = styled.div`
+  color: var(--Plain-Gray-500, #6b7280);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: normal;
+`;

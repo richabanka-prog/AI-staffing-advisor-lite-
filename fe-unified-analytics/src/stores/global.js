@@ -9,6 +9,7 @@ import {
 export const useGlobalDataStore = create((set) => ({
   products: [],
   embedUrl: "",
+  models: null,
   dashboards: null,
   additionalDashboards: [],
   hierarchy: null,
@@ -19,9 +20,11 @@ export const useGlobalDataStore = create((set) => ({
   primaryCurrency: "usd",
   exchangeVisibility: EXCHANGE_VISIBILITY.NA,
   showMarketInsights: false,
+  accountCount: 0,
 
   setProducts: (products) => set({ products }),
   setEmbedUrl: (embedUrl) => set({ embedUrl }),
+  setModels: (models) => set({ models }),
   setDashboards: (dashboards) => set({ dashboards }),
   setAdditionalDashboards: (additionalDashboards) => set({ additionalDashboards }),
   setHierarchy: (hierarchy) => set({ hierarchy }),
@@ -32,6 +35,7 @@ export const useGlobalDataStore = create((set) => ({
   setPrimaryCurrency: (primaryCurrency) => set({ primaryCurrency }),
   setExchangeVisibility: (exchangeVisibility) => set({ exchangeVisibility }),
   setShowMarketInsights: (showMarketInsights) => set({ showMarketInsights }),
+  setAccountCount: (accountCount) => set({ accountCount }),
 }))
 
 

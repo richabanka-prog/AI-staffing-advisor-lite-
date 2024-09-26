@@ -42,9 +42,11 @@ const ViewMore = ({
   loaderContainerStyle = {},
 }) => {
   const {
-    dashboards
+    dashboards,
+    models
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
+    models: state.models,
   })))
 
   const {
@@ -64,7 +66,7 @@ const ViewMore = ({
     data: { data: filterDataRes = [] } = {},
     isLoading: isFilterDataLoading
   } = useFetchFilterDataViewMore(
-    buildFilterDataPayload({ dbDetails, globalFilters }),
+    buildFilterDataPayload({ dbDetails, globalFilters, models }),
     { dbDetails, globalFilters },
   )
 
@@ -186,7 +188,7 @@ const ViewMore = ({
           pixelConfig: JSON.stringify({
             width: window.innerWidth,
           }),
-          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
+          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
         });
         dashboard.updateFilters({
           ...lookerFilters,
@@ -194,7 +196,7 @@ const ViewMore = ({
           pixelConfig: JSON.stringify({
             width: window.innerWidth,
           }),
-          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
+          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
         });
         dashboard.run();
       }

@@ -8,7 +8,8 @@ import {
   Ul,
   Bullet
 } from "./styles"
-import Optimise from "../../../assets/icons/optimiseWhite.svg"
+
+import Icon from '../../../components/common/Icon';
 
 const JbOptimisePrompt = () => {
   return (
@@ -23,7 +24,7 @@ const JbOptimisePrompt = () => {
         <Text><Bullet />Clear and Concise Job Titles</Text>
       </Ul>
       <Button>
-        <img src={Optimise} alt="optimise" />
+        <Icon name="optimiseWhite" alt="optimise" />
         Optimise your Job description
       </Button>
     </JbOptimisePromptContainer>
