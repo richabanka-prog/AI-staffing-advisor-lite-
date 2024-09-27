@@ -1,27 +1,28 @@
 export const CONVERSION_CONFIG = {
-  showTitle: true,
-  title: "Conversion",
-  orientation: "vertical",
-  isDiffIconRequired: true,
-  descriptionSuffix: " from previous period",
-  descriptionDefaultText: "No change from previous period",
-  dataConfig: [
-    {
-      countTargetKey: "visitors_started_the_application",
-      countValueKey: "rendered",
-      descriptionTargetKey: "apply_start_diff",
-      descriptionValueKey: "rendered",
-      title: "Visitors started the application",
-    },
-    {
-      countTargetKey: "visitors_completed_the_application",
-      countValueKey: "rendered",
-      descriptionTargetKey: "apply_completed_diff",
-      descriptionValueKey: "rendered",
-      title: "Visitors completed the application",
-      
-    },
-  ],
+    "showTitle": true,
+    "title": "Conversion",
+    "orientation": "vertical",
+    "isDiffIconRequired": true,
+    "descriptionSuffix": " from previous period",
+    "descriptionDefaultText": "No change from previous period",
+    "titleAtTop": true,
+    "dataConfig": [
+        {
+            "countTargetKey": "visitors_started_the_application",
+            "countValueKey": "rendered",
+            "descriptionTargetKey": "apply_start_diff",
+            "descriptionValueKey": "rendered",
+            "title": "Visitors started the application"
+        },
+        {
+            "countTargetKey": "visitors_completed_the_application",
+            "countValueKey": "rendered",
+            "descriptionTargetKey": "apply_completed_diff",
+            "descriptionValueKey": "rendered",
+            "title": "Visitors completed the application"
+        }
+    ],
+    "titleAtTop" : true,
 };
 
 export const CONVERSION_DATA = [
