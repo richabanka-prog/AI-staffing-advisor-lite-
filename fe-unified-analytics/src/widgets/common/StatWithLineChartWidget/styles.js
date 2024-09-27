@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const StatWithLineChartWidgetContainer = styled.div`
   display: flex;
@@ -10,7 +11,19 @@ export const StatWithLineChartWidgetContainer = styled.div`
   flex: 1;
   height: 100%;
 `;
-export const Header = styled.div``;
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      display: block;
+    `}
+`;
+
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;

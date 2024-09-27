@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   StatWithLineChartWidgetContainer,
@@ -35,10 +35,23 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
     return constructChart(data, config, selectedMetric, uiConfig);
   }, [data, config , selectedMetric]);
 
-  const stat = (() => {
-    if (!data?.length || !config) return "";
-    return data.at(-1)[config.statTargetKey][[config.statValueKey]];
-  })();
+  const score = getScore(data , config , selectedMetric);
+
+  const onMetricChange = (option) => {
+    setSelectedMetric(option);
+    if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
+      onTriggerLocalFilter({
+        field: config?.metricUpdateFilter,
+        value: option?.[config?.optionIdKey],
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (!!config?.options?.length) {
+      setSelectedMetric((sel) => sel || config?.options[0]);
+    }
+  }, [config]);
 
   return (
     <StatWithLineChartWidgetContainer

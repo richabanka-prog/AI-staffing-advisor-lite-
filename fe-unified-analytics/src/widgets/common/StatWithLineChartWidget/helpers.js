@@ -201,15 +201,21 @@ function getSeriesData(data, config, filter) {
   if (config?.multi) {
     seriesData = config?.seriesDataMap.map((mapItem) => ({
       name: mapItem?.display,
-      yAxis : mapItem?.axis,
+      yAxis: mapItem?.axis,
       data: data?.map((dataItem) => ({
-        y: mapItem?.type === "percentage" ? Number(dataItem[yAxisTargetKey][yAxisValueKey]).toFixed(2) * 100 : dataItem[mapItem?.targetKey][mapItem?.valueKey],
+        y:
+          mapItem?.type === "percentage"
+            ? Number(dataItem[yAxisTargetKey][yAxisValueKey]).toFixed(2) * 100
+            : dataItem[mapItem?.targetKey][mapItem?.valueKey],
         x: Date.parse(dataItem[config.xAxisTargetKey][config.xAxisValueKey]),
       })),
       color: mapItem?.color,
       tooltip: {
         valueSuffix: mapItem?.type,
-    },
+      },
+      marker: {
+        enabled: false
+      },
     }));
   } else {
     seriesData = [
@@ -224,6 +230,9 @@ function getSeriesData(data, config, filter) {
         )
           ? "#F57850"
           : gradient,
+        marker: {
+          enabled: false,
+        },
       },
     ];
   }
@@ -344,8 +353,6 @@ export const constructChart = (data, config , filter, uiConfig) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = Highcharts.dateFormat("%b %Y", this.x);
-
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDate(this.x)}
