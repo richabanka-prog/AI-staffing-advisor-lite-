@@ -91,7 +91,7 @@ export const parseOverviewData = (data, config) => {
     }
     return {
       ...fields,
-      ...getDesciptionFields(fields)
+      ...getDesciptionFields(config, fields)
     }
   }) || []
 };
