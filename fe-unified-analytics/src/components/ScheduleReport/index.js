@@ -36,8 +36,9 @@ const ScheduleReport = ({
 }) => {
   let [searchParams] = useSearchParams()
 
-  const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
+  const { hierarchy, models } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
+    models: state.models,
   })))
 
   const { globalFilters, currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
@@ -60,7 +61,7 @@ const ScheduleReport = ({
     try {
       if (!!payload) {
         let { once, filters_string, ...body } = payload
-        const downloadPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions)
+        const downloadPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions, models)
         const queryRes = await createQuery(downloadPayload)
         if (!!queryRes?.data) {
           const { id: queryId, slug: querySlug } = queryRes.data

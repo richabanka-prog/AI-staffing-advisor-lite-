@@ -164,6 +164,11 @@ const NavBarFilter = ({
 
       const selections = searchHierarchyData(hierarchy, updatedSearchParams, currentProduct)
 
+      if (!updatedSearchParams?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+        updatedSearchParams[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] =
+          selections?.id?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
+      }
+
       Mixpanel.trackEvent("Navigation Filter Action", {
         ...(!!selections?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
           [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: selections.name[LOOKER_FILTER_KEYS.ACCOUNT_ID],

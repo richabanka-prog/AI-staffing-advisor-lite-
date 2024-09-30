@@ -236,7 +236,9 @@ function MainApp() {
       if (!!productsError) {
         navigate(NOT_FOUND_ROUTE)
       } else if (!!productsRes?.length) {
-        setProducts(productsRes.map((item) => (PRODUCTS_MAP[item])))
+        setProducts(productsRes
+          .filter(item => !!PRODUCTS_MAP[item])
+          .map((item) => (PRODUCTS_MAP[item])))
       } else if (!productsRes?.length) {
         navigate(NOT_FOUND_ROUTE)
       }
@@ -364,7 +366,7 @@ function MainApp() {
   }, [globalFilters]);
 
   useEffect(() => {
-    if (location.pathname !== prevLocation) {
+    if (location.pathname !== prevLocation.pathname) {
       if (EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
         setEmbedUrl("")
       }
@@ -461,7 +463,7 @@ function MainApp() {
 
   const defaultRoute = (() => {
     if (!products?.length) return ""
-    const unified = products.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
+    const unified = products.find(item => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
     if (!!unified) return unified.route
     return products[0].route
   })()
