@@ -95,7 +95,7 @@ const TrendAnalysis = ({
     }
 
     return null;
-  }, [data, trendAnalysisOption, config, uiConfig]);
+  }, [data, trendAnalysisOption, config, uiConfig, timeFilter]);
 
   useEffect(() => {
     if (config?.options?.metrics?.length && !trendAnalysisOption) {
