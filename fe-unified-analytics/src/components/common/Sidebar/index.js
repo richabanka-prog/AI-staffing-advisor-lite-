@@ -87,7 +87,7 @@ const Sidebar = ({
   }, [currentProduct])
 
   const shouldShowOverview = (() => {
-    const doesHaveAccess = !!products?.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
+    const doesHaveAccess = !!products?.find(item => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
     return doesHaveAccess
   })()
 
