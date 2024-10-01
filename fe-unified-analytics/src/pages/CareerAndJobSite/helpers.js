@@ -26,10 +26,10 @@ export const buildPayload = (filters, field, models, identifiers) => {
       field
     ],
     "filters": {
-      "career_site_events.event_month": filters["career_site_events.event_month"] || "this month",
-      "career_site_events.account_id": filters["career_site_events.account_id"],
-      "career_site_events.sub_account_id": filters["career_site_events.sub_account_id"],
-      "career_site_events.website_id": filters["career_site_events.website_id"],
+      "career_site_events.event_month": filters[LOOKER_FILTER_KEYS.DATE] || "this month",
+      "career_site_events.account_id": filters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      "career_site_events.sub_account_id": filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      "career_site_events.website_id": filters[LOOKER_FILTER_KEYS.SITE_ID],
     },
     "sorts": [],
     "limit": "-1",

@@ -63,7 +63,7 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDbLoading, toggleDbLoading] = useState(false);
   const [selectedTab, setSelectedTab] = useState("");
-  const [tabIdentifiers , setTabIdentifiers] = useState(TAB_OPTIONS[0]?.redirect);
+  const [tabIdentifiers, setTabIdentifiers] = useState(TAB_OPTIONS[0]?.redirect);
 
   const { hierarchy, products, dashboards, models } = useGlobalDataStore(
     useShallow((state) => ({
@@ -109,7 +109,7 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
       ...(!!sources?.length && selectedTab === "Career site" && { sources: JSON.stringify(sources) }),
     };
     return combined;
-  }, [localWidgetFilters]);
+  }, [localWidgetFilters, selectedTab, campaigns, sources]);
 
   const onDateChange = (date, option) => {
     let toEndDate = date;
@@ -220,6 +220,7 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
       border-bottom: none;
     }
   `;
+
   return (
     <CareerAndJobSiteContainer>
       <HeaderContainer>
