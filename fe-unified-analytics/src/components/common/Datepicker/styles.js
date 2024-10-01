@@ -42,7 +42,7 @@ export const DatepickerContainer = styled.div`
         min-width: 68vw;
       }
       @media only screen and (min-width: 1150px) and (max-width: 1300px) {
-        min-width: 57vw;
+        min-width: 60vw;
       }
       @media only screen and (min-width: 1300px) and (max-width: 1450px) {
         min-width: 53vw;
@@ -51,7 +51,7 @@ export const DatepickerContainer = styled.div`
         min-width: 49vw;
       }
       @media only screen and (min-width: 1600px) {
-        min-width: 40vw;
+        min-width: 44vw;
       }
 
       @media screen and (min-width: 320px) and (max-width: 767px) {

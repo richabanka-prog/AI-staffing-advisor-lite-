@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { compareDesc } from "date-fns";
 
 import useOnClickOutside from "../../../../utils/useOnClickOutside";
 import {
@@ -34,20 +35,12 @@ const WeekSelection = ({
   const wrapperRef = useRef(null);
 
   const handleOnChange = (option) => {
-    if (option[displayKey] === "All") {
-      const doesExist = selectedOptions.find(item => item[displayKey] === option[displayKey])
-      if (!!doesExist) {
-        setSelectedOptions([])
-      } else {
-        setSelectedOptions(options)
-      }
+    const doesExist = selectedOptions.find(item => item[idKey] === option[idKey])
+    if (!!doesExist) {
+      setSelectedOptions(so => so.filter(item => item[idKey] !== option[idKey]))
     } else {
-      const doesExist = selectedOptions.find(item => item[idKey] === option[idKey])
-      if (!!doesExist) {
-        setSelectedOptions(so => so.filter(item => item[idKey] !== option[idKey]))
-      } else {
-        setSelectedOptions(so => [...so, option])
-      }
+      const sorted = [...selectedOptions, option].sort((a, b) => compareDesc(a[idKey], b[idKey]))
+      setSelectedOptions(sorted)
     }
   }
 
@@ -105,13 +98,17 @@ const WeekSelection = ({
                 text={isDisabled(option) ? "Select adjacent weeks" : ""}
                 position={index === 0 ? "bottom" : "top"}
               >
-                <CheckboxContainer disabled={isDisabled(option)}>
+                <CheckboxContainer disabled={isDisabled(option)} onClick={() => {
+                  if (!isDisabled(option)) {
+                    handleOnChange(option)
+                  }
+                }}>
                   <Checkbox
                     key={option[idKey]}
                     id={option[idKey]}
                     disabled={isDisabled(option)}
                     checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
-                    onChange={() => handleOnChange(option)}
+                    onChange={() => { }}
                   />
                   <TextContainer>
                     <Title>{`Week ${option?.weekNumber || ""} ${!!option?.current ? " (Current)" : ""}`}</Title>

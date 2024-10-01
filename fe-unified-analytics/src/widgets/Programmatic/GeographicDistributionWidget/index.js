@@ -76,7 +76,7 @@ const GeographicDistributionWidget = ({
   };
 
   const noLocationCount = useMemo(() => {
-    const noLocationCountObj = data.find(
+    const noLocationCountObj = data?.find(
       (dataObj) => dataObj[config?.stateTargetKey][config?.hcValueKey] === null
     );
     if (!noLocationCountObj) {
@@ -389,7 +389,7 @@ const GeographicDistributionWidget = ({
         </EmptyContainer>
       )}
       {!data?.length || (!isLoading && !chartOptions) ? (
-        <WidgetEmptyState/>
+        <WidgetEmptyState />
       ) : null}
       {
         (!!chartOptions && !isLoading && !!data?.length) ? (

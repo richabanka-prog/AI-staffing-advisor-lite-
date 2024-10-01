@@ -26,7 +26,6 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import Checkbox from "../../../components/common/Checkbox";
 
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
@@ -45,9 +44,6 @@ const FunnelWidget = ({
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null)
-  const [showFirstFunnelLevel, setShowFirstFunnelLevel] = useState(false)
-
-  const [funnelData, setFunnelData] = useState(data);
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
@@ -56,9 +52,9 @@ const FunnelWidget = ({
         return null;
       }
 
-      const parsed = parseFunnelData(funnelData, config?.dataConfig);
+      const parsed = parseFunnelData(data, config?.dataConfig);
       const stats = parsed.stats;
-      const options = constructFunnelChart(parsed?.parsedData, uiConfig , config);
+      const options = constructFunnelChart(parsed?.parsedData, uiConfig, config);
 
       return {
         stats,
@@ -67,7 +63,7 @@ const FunnelWidget = ({
     }
 
     return null;
-  }, [data, config, showFirstFunnelLevel]);
+  }, [data, config]);
 
   const handleOptionChange = (option) => {
     if (onTriggerLocalFilter) {
@@ -99,16 +95,6 @@ const FunnelWidget = ({
     }
   }, [options, filters, config]);
 
-  const handleFunnelCheckboxChange = (event) => {
-    if (event.target.checked) {
-      setShowFirstFunnelLevel(true);
-      setFunnelData(data.slice(1));
-    } else {
-      setShowFirstFunnelLevel(false);
-      setFunnelData(data);
-    }
-  };
-
   return (
     <FunnelWidgetContainer isEmpty={!data?.length || !chartData}>
       <HeaderContainer screenWidth={uiConfig?.width} showFirstFunnelLevelCheckbox={!!config?.showFirstFunnelLevelCheckbox}>
@@ -131,45 +117,45 @@ const FunnelWidget = ({
       {
         !!data?.length && (
           <ContentContainer>
-          {!!chartData?.stats?.length && (
-            <StatsContainer
-              screenWidth={uiConfig?.width}
-              isNormalWidget={!!config?.viewMore}
-            >
-              {!!chartData?.stats &&
-                chartData.stats.map((stat, index) => (
-                  <StatContainer key={stat.title}>
-                    <Stats firstChild={index === 0} lastChild={index === chartData?.stats?.length - 1}>
-                      <Title
-                        title={stat.title}
-                        text={stat.title}
-                        styles={STATS_TITLE_STYLE}
-                      />
-                      {stat.value !== 0 ? (
-                        <>
-                          <Value>{stat.value.toLocaleString("en-US")}</Value>
-                          {index !== 0 ? (
-                            <Stat>{getDrop(stat.drop)}</Stat>
-                          ) : null}
-                        </>
-                      ) : (
-                        <EmptyText
-                          text="No data"
-                          style={{ width: "max-content" }}
+            {!!chartData?.stats?.length && (
+              <StatsContainer
+                screenWidth={uiConfig?.width}
+                isNormalWidget={!!config?.viewMore}
+              >
+                {!!chartData?.stats &&
+                  chartData.stats.map((stat, index) => (
+                    <StatContainer key={stat.title}>
+                      <Stats firstChild={index === 0} lastChild={index === chartData?.stats?.length - 1}>
+                        <Title
+                          title={stat.title}
+                          text={stat.title}
+                          styles={STATS_TITLE_STYLE}
                         />
-                      )}
-                    </Stats>
-                  </StatContainer>
-                ))}
-            </StatsContainer>
-          )}
-          {!!chartData?.options && <Chart options={chartData?.options} />}
-        </ContentContainer>
+                        {stat.value !== 0 ? (
+                          <>
+                            <Value>{stat.value.toLocaleString("en-US")}</Value>
+                            {index !== 0 ? (
+                              <Stat>{getDrop(stat.drop)}</Stat>
+                            ) : null}
+                          </>
+                        ) : (
+                          <EmptyText
+                            text="No data"
+                            style={{ width: "max-content" }}
+                          />
+                        )}
+                      </Stats>
+                    </StatContainer>
+                  ))}
+              </StatsContainer>
+            )}
+            {!!chartData?.options && <Chart options={chartData?.options} />}
+          </ContentContainer>
         )
       }
       {
         (!data?.length || !chartData) && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
     </FunnelWidgetContainer>
