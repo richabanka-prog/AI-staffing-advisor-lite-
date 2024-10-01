@@ -108,7 +108,14 @@ const WeekSelection = ({
                     id={option[idKey]}
                     disabled={isDisabled(option)}
                     checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
-                    onChange={() => { }}
+                    onChange={(e) => {
+                      if (!isDisabled(option)) {
+                        handleOnChange(option)
+                      }
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                    }}
                   />
                   <TextContainer>
                     <Title>{`Week ${option?.weekNumber || ""} ${!!option?.current ? " (Current)" : ""}`}</Title>

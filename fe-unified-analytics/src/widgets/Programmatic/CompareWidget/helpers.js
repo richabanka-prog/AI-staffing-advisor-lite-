@@ -9,7 +9,7 @@ import {
   DEVICE_SIZES_PX,
 } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
-import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formateDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const COLORS = [
   "#7681E8",
@@ -31,36 +31,6 @@ export const TIME_OPTIONS = [
   { key: "Weekly", display: "Weekly" },
   { key: "Monthly", display: "Monthly" }
 ]
-
-const formatDate = (timestamp, filter) => {
-  let formatted = ""
-
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  formatted = `${day} ${month}, ${year}`;
-  if (!filter) {
-    return formatted
-  }
-  switch (filter.display) {
-    case "Daily":
-      return formatted
-    case "Weekly": {
-      const weekNo = getWeek(new Date(timestamp))
-      const weekRange = `${format(startOfWeek(new Date(timestamp)), "d MMM")} - ${format(endOfWeek(new Date(timestamp)), "d MMM")}`
-      return `Week ${weekNo} \n ${weekRange}`
-    }
-    case "Monthly":
-      return new Date(timestamp).toLocaleString("default", {
-        month: "short",
-        timeZone: "UTC",
-      })
-  }
-};
 
 const isDataNull = (data, key) => {
   return data.every((item) => item[key]?.value === null);
@@ -183,7 +153,7 @@ export const constructChart = ({
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate =
-          xAxisKeyType === "date" ? formatDate(this.x, timeFilter) : this.key;
+          xAxisKeyType === "date" ? formateDateWithTimeFilter(this.x, timeFilter) : this.key;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
@@ -254,7 +224,7 @@ export const constructChart = ({
               });
               return `${day} ${month}`;
             }
-            return formatDate(this.value, timeFilter);
+            return formateDateWithTimeFilter(this.value, timeFilter);
           },
         },
         lineColor: "#929AAF",

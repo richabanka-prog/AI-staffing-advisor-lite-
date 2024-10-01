@@ -7,11 +7,14 @@ const Checkbox = ({
   label,
   checked,
   onChange,
+  onClick,
   disabled,
   isPreSelected = false,
 }) => {
   return (
-    <CheckboxContainer isPreSelected={isPreSelected} htmlFor={id}>
+    <CheckboxContainer isPreSelected={isPreSelected} htmlFor={id} onClick={(e) => {
+      if (onClick) onClick(e)
+    }}>
       <input
         type="checkbox"
         checked={checked}

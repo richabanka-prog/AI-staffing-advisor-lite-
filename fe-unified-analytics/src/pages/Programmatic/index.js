@@ -140,7 +140,7 @@ export const Programmatic = ({
     if (option.key === "custom") {
       const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
       if (date === dateOption.getDateFilterString()) {
-        toEndDate = dateOption.getDateFilterStringTillEnd();
+        // toEndDate = dateOption.getDateFilterStringTillEnd();
       }
     }
     setSearchParams({

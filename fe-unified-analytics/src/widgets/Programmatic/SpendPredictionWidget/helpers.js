@@ -14,7 +14,7 @@ import {
   formatUAData,
   getChartHeight,
 } from "../../../utils/helpers";
-import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formateDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const LEGENDS = [
   {
@@ -41,36 +41,6 @@ export const TIME_OPTIONS = [
   { key: "Weekly", display: "Weekly" },
   { key: "Monthly", display: "Monthly" }
 ]
-
-const formatDate = (timestamp, filter) => {
-  let formatted = ""
-
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  formatted = `${day} ${month}, ${year}`;
-  if (!filter) {
-    return formatted
-  }
-  switch (filter.display) {
-    case "Daily":
-      return formatted
-    case "Weekly": {
-      const weekNo = getWeek(new Date(timestamp))
-      const weekRange = `${format(startOfWeek(new Date(timestamp)), "d MMM")} - ${format(endOfWeek(new Date(timestamp)), "d MMM")}`
-      return `Week ${weekNo} \n ${weekRange}`
-    }
-    case "Monthly":
-      return new Date(timestamp).toLocaleString("default", {
-        month: "short",
-        timeZone: "UTC",
-      })
-  }
-};
 
 export const getLegends = (filter) => {
   if (!filter) return LEGENDS
@@ -234,7 +204,7 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = formatDate(this.x, timeFilter);
+        const formattedDate = formateDateWithTimeFilter(this.x, timeFilter);
         const label = (() => {
           if (!!filter) {
             return projSpend?.[0]?.x === this.x
@@ -290,7 +260,7 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
             });
             return `${day} ${month}`;
           }
-          return formatDate(this.value, timeFilter);
+          return formateDateWithTimeFilter(this.value, timeFilter);
         },
       },
       minPadding: 0,

@@ -1,4 +1,10 @@
-import { parse } from "date-fns";
+import {
+  endOfWeek,
+  format,
+  getWeek,
+  parse,
+  startOfWeek
+} from "date-fns";
 
 export const formatDate = (date, type) => {
   const month =
@@ -26,3 +32,33 @@ export const formatDateForWidget = (timestamp) => {
   const year = date.getUTCFullYear();
   return `${day} ${month}, ${year}`;
 };
+
+export const formateDateWithTimeFilter = (timestamp, timeFilter) => {
+  let formatted = ""
+
+  const date = parseDateToCurrentTimezone(timestamp, "T");
+  const day = date.getUTCDate();
+  const month = date.toLocaleString("default", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const year = date.getUTCFullYear();
+  formatted = `${day} ${month}, ${year}`;
+  if (!timeFilter) {
+    return formatted
+  }
+  switch (timeFilter.display) {
+    case "Daily":
+      return formatted
+    case "Weekly": {
+      const weekNo = getWeek(date)
+      const weekRange = `${format(startOfWeek(date), "d MMM")} - ${format(endOfWeek(date), "d MMM")}`
+      return `Week ${weekNo} \n ${weekRange}`
+    }
+    case "Monthly":
+      return date.toLocaleString("default", {
+        month: "short",
+        timeZone: "UTC",
+      })
+  }
+}

@@ -1,4 +1,4 @@
-import { eachWeekOfInterval, endOfWeek, format, getWeek, startOfYear } from "date-fns"
+import { eachWeekOfInterval, endOfWeek, format, getWeek, isFuture, startOfYear } from "date-fns"
 
 export const getWeekOptionsForYear = (weekStartsOn) => {
   const yearStart = startOfYear(new Date())
@@ -8,7 +8,8 @@ export const getWeekOptionsForYear = (weekStartsOn) => {
     end: yearEnd
   }, { weekStartsOn })
   const weekRanges = startOfWeeks.reverse().map((week, index) => {
-    const end = endOfWeek(week, { weekStartsOn })
+    const weekEnd = endOfWeek(week, { weekStartsOn })
+    const end = isFuture(weekEnd) ? new Date() : weekEnd
     return {
       start: week,
       end,

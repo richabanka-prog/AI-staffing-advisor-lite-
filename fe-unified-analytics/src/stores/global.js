@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
 import {
+  DATE_OPTIONS,
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_INITIAL_VALUES,
   LOOKER_FILTER_KEYS
@@ -54,6 +55,13 @@ export const useGlobalFiltersStore = create((set) => ({
       filters[filter] = decodeURIComponent(filters[filter])
     }
     filters["theme"] = filters[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true" ? "custom_dashboard_theme" : ""
+    const date = filters[LOOKER_FILTER_KEYS.DATE]
+    const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
+    if (date !== dateOption.getDateFilterString()) {
+      filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
+    } else {
+      filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = dateOption.getDateFilterStringTillEnd();
+    }
     set((state) => ({ globalFilters: { ...LOOKER_FILTER_INITIAL_VALUES, ...filters } }))
   },
   setCurrentProduct: (currentProduct) => set({ currentProduct }),

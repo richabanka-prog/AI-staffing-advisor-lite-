@@ -11,7 +11,7 @@ import {
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
-import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formateDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -20,36 +20,6 @@ export const TIME_OPTIONS = [
   { key: "Weekly", display: "Weekly" },
   { key: "Monthly", display: "Monthly" }
 ]
-
-const formatDate = (timestamp, filter) => {
-  let formatted = ""
-
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  formatted = `${day} ${month}, ${year}`;
-  if (!filter) {
-    return formatted
-  }
-  switch (filter.display) {
-    case "Daily":
-      return formatted
-    case "Weekly": {
-      const weekNo = getWeek(new Date(timestamp))
-      const weekRange = `${format(startOfWeek(new Date(timestamp)), "d MMM")} - ${format(endOfWeek(new Date(timestamp)), "d MMM")}`
-      return `Week ${weekNo} \n ${weekRange}`
-    }
-    case "Monthly":
-      return new Date(timestamp).toLocaleString("default", {
-        month: "short",
-        timeZone: "UTC",
-      })
-  }
-};
 
 export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => {
   const sources = Object.keys(data[0][metricTargetKey]);
@@ -104,7 +74,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
             });
             return `${day} ${month}`;
           }
-          return formatDate(this.value, timeFilter);
+          return formateDateWithTimeFilter(this.value, timeFilter);
         },
       },
     },
@@ -140,7 +110,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
         });
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDate(this.x, timeFilter)}
+            title={formateDateWithTimeFilter(this.x, timeFilter)}
             multiSeriesList={multiSeriesList}
           />
         );

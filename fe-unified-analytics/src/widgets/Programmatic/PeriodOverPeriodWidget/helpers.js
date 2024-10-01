@@ -15,7 +15,7 @@ import {
 } from "../../../utils/helpers";
 import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
-import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formateDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
@@ -29,35 +29,6 @@ const getDateRangeString = (label, dateFilterString) => {
   const date2 = new Date(d2);
 
   return `${label} ${format(date1, "dd MMM yyyy")} - ${format(date2, "dd MMM yyyy")}`;
-};
-
-const formatDate = (date, filter) => {
-  let formatted = ""
-
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  formatted = `${day} ${month}, ${year}`;
-  if (!filter) {
-    return formatted
-  }
-  switch (filter.display) {
-    case "Daily":
-      return formatted
-    case "Weekly": {
-      const weekNo = getWeek(date)
-      const weekRange = `${format(startOfWeek(date), "d MMM")} - ${format(endOfWeek(date), "d MMM")}`
-      return `Week ${weekNo} \n ${weekRange}`
-    }
-    case "Monthly":
-      return date.toLocaleString("default", {
-        month: "short",
-        timeZone: "UTC",
-      })
-  }
 };
 
 export const getDayDifference = (dateFilter) => {
@@ -216,7 +187,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
             });
             return `${day} ${month}`;
           }
-          return formatDate(new Date(this.value), timeFilter);
+          return formateDateWithTimeFilter(new Date(this.value), timeFilter);
         },
       },
     },
@@ -245,8 +216,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
           ] || decreaseDate(this.x, daysDifference);
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
-            ? formatDate(new Date(prevDate), timeFilter)
-            : formatDate(new Date(currentDate), timeFilter),
+            ? formateDateWithTimeFilter(new Date(prevDate), timeFilter)
+            : formateDateWithTimeFilter(new Date(currentDate), timeFilter),
           value: formatUAData({
             column: displayKey,
             value: point.y,
@@ -256,7 +227,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         }));
         if (multiSeriesList?.length === 1) {
           multiSeriesList.unshift({
-            label: formatDate(new Date(prevDate), timeFilter),
+            label: formateDateWithTimeFilter(new Date(prevDate), timeFilter),
             value: "N/A",
           });
         }

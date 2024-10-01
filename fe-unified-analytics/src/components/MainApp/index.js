@@ -395,7 +395,7 @@ function MainApp() {
         setEmbedUrl("")
       }
     }
-  }, [location.pathname, prevLocation]);
+  }, [location.pathname, prevLocation, setEmbedUrl]);
 
   useEffect(() => {
     if (!!window?.clarity) {
