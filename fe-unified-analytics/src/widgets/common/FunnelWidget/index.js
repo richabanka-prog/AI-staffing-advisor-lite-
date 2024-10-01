@@ -46,23 +46,22 @@ const FunnelWidget = ({
   const [selection, setSelection] = useState(null)
 
   const chartData = useMemo(() => {
-    if (!!data?.length && !!config) {
-      const nullData = isNullData(data, config);
-      if (nullData) {
-        return null;
-      }
-
-      const parsed = parseFunnelData(data, config?.dataConfig);
-      const stats = parsed?.stats;
-      const options = constructFunnelChart(parsed?.parsedData, uiConfig, config);
-
-      return {
-        stats,
-        options,
-      };
+    if (!data?.length || !config) return null
+    const nullData = isNullData(data, config);
+    if (nullData) {
+      return null;
     }
 
-    return null;
+    const parsed = parseFunnelData(data, config?.dataConfig);
+    const stats = parsed?.stats;
+    const options = constructFunnelChart(parsed?.parsedData, uiConfig, config);
+
+    console.log("chart data in funnel widget", { stats, options })
+
+    return {
+      stats,
+      options,
+    };
   }, [data, config]);
 
   const handleOptionChange = (option) => {
@@ -115,14 +114,14 @@ const FunnelWidget = ({
         }
       </HeaderContainer>
       {
-        !!data?.length && (
+        (!!data?.length && !!chartData) && (
           <ContentContainer>
             {!!chartData?.stats?.length && (
               <StatsContainer
                 screenWidth={uiConfig?.width}
                 isNormalWidget={!!config?.viewMore}
               >
-                {!!chartData?.stats &&
+                {
                   chartData.stats.map((stat, index) => (
                     <StatContainer key={stat.title}>
                       <Stats firstChild={index === 0} lastChild={index === chartData?.stats?.length - 1}>
@@ -146,7 +145,8 @@ const FunnelWidget = ({
                         )}
                       </Stats>
                     </StatContainer>
-                  ))}
+                  ))
+                }
               </StatsContainer>
             )}
             {!!chartData?.options && <Chart options={chartData?.options} />}
