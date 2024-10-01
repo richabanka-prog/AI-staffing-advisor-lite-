@@ -1,4 +1,6 @@
 import {
+  addDays,
+  addWeeks,
   endOfWeek,
   format,
   getWeek,
@@ -33,10 +35,10 @@ export const formatDateForWidget = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
-export const formateDateWithTimeFilter = (timestamp, timeFilter, format = "T") => {
+export const formateDateWithTimeFilter = (timestamp, timeFilter, dateFormat = "T") => {
   let formatted = ""
 
-  const date = parseDateToCurrentTimezone(timestamp, format);
+  const date = parseDateToCurrentTimezone(timestamp, dateFormat);
   const day = date.getUTCDate();
   const month = date.toLocaleString("default", {
     month: "short",
@@ -52,7 +54,7 @@ export const formateDateWithTimeFilter = (timestamp, timeFilter, format = "T") =
       return formatted
     case "Weekly": {
       const weekNo = getWeek(date)
-      const weekRange = `${format(startOfWeek(date), "d MMM")} - ${format(endOfWeek(date), "d MMM")}`
+      const weekRange = `${format(startOfWeek(date, { weekStartsOn: 1 }), "d MMM")} - ${format(endOfWeek(date, { weekStartsOn: 1 }), "d MMM")}`
       return `Week ${weekNo} \n ${weekRange}`
     }
     case "Monthly":
