@@ -107,12 +107,13 @@ const getDateList = (data, dateKey, periodTargetKey, periodValueKey) => {
   return prevValueList.map((trendAnalysisObj) => trendAnalysisObj[dateKey].value);
 };
 
-const getPreviousData = (data, key, periodTargetKey, periodValueKey) => {
+const getPreviousData = (data, key, dateTargetKey, dateValueKey, periodTargetKey, periodValueKey) => {
   return data
     .filter(
       (item) => item[periodTargetKey]?.[periodValueKey] === "Previous"
     )
     .map((item) => ({
+      x: Date.parse(item[dateTargetKey][dateValueKey]),
       y: formatNumber(
         ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
           ? Number(item[key]?.rendered.split("%")[0])
@@ -121,12 +122,13 @@ const getPreviousData = (data, key, periodTargetKey, periodValueKey) => {
     }));
 };
 
-const getCurrentData = (data, key, periodTargetKey, periodValueKey) => {
+const getCurrentData = (data, key, dateTargetKey, dateValueKey, periodTargetKey, periodValueKey) => {
   return data
     .filter(
       (item) => item[periodTargetKey]?.[periodValueKey] === "Current"
     )
     .map((item) => ({
+      x: Date.parse(item[dateTargetKey][dateValueKey]),
       y: formatNumber(
         ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
           ? Number(item[key]?.rendered.split("%")[0])
@@ -162,7 +164,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
     },
     title: false,
     xAxis: {
-      categories: dates,
+      type: "datetime",
+      // categories: dates,
       labels: {
         // step:
         //   !!uiConfig &&
@@ -179,7 +182,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         },
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {
-            const d = parseDateToCurrentTimezone(this.value);
+            const d = parseDateToCurrentTimezone(this.value, "T");
             const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
               month: "short",
@@ -216,8 +219,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
           ] || decreaseDate(this.x, daysDifference);
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
-            ? formateDateWithTimeFilter(new Date(prevDate), timeFilter)
-            : formateDateWithTimeFilter(new Date(currentDate), timeFilter),
+            ? formateDateWithTimeFilter(Date.parse(prevDate), timeFilter)
+            : formateDateWithTimeFilter(currentDate, timeFilter),
           value: formatUAData({
             column: displayKey,
             value: point.y,
@@ -227,7 +230,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         }));
         if (multiSeriesList?.length === 1) {
           multiSeriesList.unshift({
-            label: formateDateWithTimeFilter(new Date(prevDate), timeFilter),
+            label: formateDateWithTimeFilter(Date.parse(prevDate), timeFilter),
             value: "N/A",
           });
         }
@@ -278,6 +281,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         data: getPreviousData(
           data,
           key,
+          config.modifiedDateTargetKey,
+          config.modifiedDateValueKey,
           config.periodTargetKey,
           config.periodValueKey
         ),
@@ -294,6 +299,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         data: getCurrentData(
           data,
           key,
+          config.modifiedDateTargetKey,
+          config.modifiedDateValueKey,
           config.periodTargetKey,
           config.periodValueKey
         ),

@@ -33,10 +33,10 @@ export const formatDateForWidget = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
-export const formateDateWithTimeFilter = (timestamp, timeFilter) => {
+export const formateDateWithTimeFilter = (timestamp, timeFilter, format = "T") => {
   let formatted = ""
 
-  const date = parseDateToCurrentTimezone(timestamp, "T");
+  const date = parseDateToCurrentTimezone(timestamp, format);
   const day = date.getUTCDate();
   const month = date.toLocaleString("default", {
     month: "short",
