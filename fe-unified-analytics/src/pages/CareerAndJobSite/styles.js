@@ -100,18 +100,22 @@ export const EmptyContainer = styled.div`
 export const TabContainer = styled.div`
   display: flex;
   align-items: center;
-  background-color: #E2E8F0;
+  background-color: #e2e8f0;
   padding: 6px;
   width: fit-content;
   border-radius: 6px;
   div {
-    gap : 4px;
+    gap: 4px;
+    @media screen and ${devices.mobile} {
+      display: flex;
+      width: 100%;
+    }
   }
   a {
     text-decoration: none;
   }
-
   @media screen and ${devices.mobile} {
-    display: none;
+    display: flex;
+    width: 100%;
   }
 `;

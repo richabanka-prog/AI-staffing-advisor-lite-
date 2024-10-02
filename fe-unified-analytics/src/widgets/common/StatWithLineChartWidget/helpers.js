@@ -43,11 +43,11 @@ const getDescription = (diffValue) => {
   if (isNaN(diffValue)) {
     return "";
   }
-  const parsedValue = parseInt(diffValue, 10);
-  if (parsedValue === 0) {
+  const parsedValue = diffValue.toFixed(1);
+  if (parsedValue === 0.0) {
     return "No change";
   }
-  return `${parseSecondsForLabel(Math.abs(diffValue))} from previous period`;
+  return `${parsedValue}s from previous period`;
 }
 
 const formatDate = (timestamp) => {
@@ -114,8 +114,8 @@ export const getDesciptionFields = (data, config, filter) => {
   else if (config?.parseDiffFromPrevious) {
     const diffValue = getDiffValue(data, config);
     return {
-      diffIcon: getDiffIcon(parseInt(diffValue)),
-      description: getDescription(diffValue),
+      diffIcon : getDiffIcon(diffValue),
+      description : getDescription(diffValue),
     }
   }
 }
@@ -185,14 +185,15 @@ export const getScore = (data, config, filter) => {
 }
 
 function getSeriesData(data, config, filter) {
-  let yAxisTargetKey, yAxisValueKey, type;
+  let yAxisTargetKey, yAxisValueKey, type, display;
 
   if (filter) {
-    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type , display} = filter);
   } else {
     yAxisTargetKey = config.yAxisTargetKey;
     yAxisValueKey = config.yAxisValueKey;
     type = config.yAxistype;
+    display = config?.title;
   }
 
   if (!yAxisTargetKey || !yAxisValueKey) {
@@ -223,7 +224,7 @@ function getSeriesData(data, config, filter) {
   } else {
     seriesData = [
       {
-        name: config?.title,
+        name: display,
         data: data?.map((item) => ({
           y: item[yAxisTargetKey][yAxisValueKey],
           x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
@@ -359,7 +360,7 @@ export const constructChart = (data, config, filter, uiConfig) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDate(this.x)}
-            label={config?.multi ? this.series?.name : config?.title || ""}
+            label={this?.series?.name || ""}
             value={`${formatNumberThousandSeparatedWithoutCurrency(
               this.y
             )}${getPrefix(config?.multi ? this.series.tooltipOptions?.valueSuffix : config?.scoreType)}`}
