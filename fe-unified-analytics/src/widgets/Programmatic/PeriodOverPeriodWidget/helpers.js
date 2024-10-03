@@ -135,6 +135,35 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
       new Date(b[config.dateTargetKey][config.dateValueKey])
   );
 
+  let currentData = data.filter(item => item[config.periodTargetKey]?.[config.periodValueKey] === "Current")
+  let previousData = data.filter(item => item[config.periodTargetKey]?.[config.periodValueKey] === "Previous")
+
+  if (currentData?.length !== previousData?.length) {
+    previousData = previousData.filter(item => {
+      const doesCurrentExist = currentData?.find(curr => curr[config.modifiedDateTargetKey][config.modifiedDateValueKey] === item[config.modifiedDateTargetKey][config.modifiedDateValueKey])
+      return !!doesCurrentExist
+    })
+  }
+
+  currentData = currentData.map((item) => ({
+    x: Date.parse(item[config.modifiedDateTargetKey][config.modifiedDateValueKey]),
+    y: formatNumber(
+      ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
+        ? Number(item[key]?.rendered.split("%")[0])
+        : item[key]?.value) || 0
+    ),
+  }))
+
+  previousData = previousData.map((item) => ({
+    x: Date.parse(item[config.modifiedDateTargetKey][config.modifiedDateValueKey]),
+    y: formatNumber(
+      ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
+        ? Number(item[key]?.rendered.split("%")[0])
+        : item[key]?.value) || 0
+    ),
+  }))
+
+
   const currencyKey = getCurrencyKey(data);
 
   return {
@@ -245,14 +274,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         color: "#4DCFE1",
         dashStyle: "ShortDash",
         showInLegend: false,
-        data: getPreviousData(
-          data,
-          key,
-          config.modifiedDateTargetKey,
-          config.modifiedDateValueKey,
-          config.periodTargetKey,
-          config.periodValueKey
-        ),
+        data: previousData
       },
       {
         name: "Current period",
@@ -263,14 +285,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         },
         color: "#5C6BC0",
         showInLegend: false,
-        data: getCurrentData(
-          data,
-          key,
-          config.modifiedDateTargetKey,
-          config.modifiedDateValueKey,
-          config.periodTargetKey,
-          config.periodValueKey
-        ),
+        data: currentData
       },
     ],
     credits: {
