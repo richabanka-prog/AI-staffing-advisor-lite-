@@ -55,7 +55,7 @@ export const useGlobalFiltersStore = create((set) => ({
       filters[filter] = decodeURIComponent(filters[filter])
     }
     filters["theme"] = filters[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true" ? "custom_dashboard_theme" : ""
-    const date = filters[LOOKER_FILTER_KEYS.DATE]
+    const date = filters[LOOKER_FILTER_KEYS.DATE] || LOOKER_FILTER_INITIAL_VALUES[LOOKER_FILTER_KEYS.DATE]
     const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
     if (date !== dateOption.getDateFilterString()) {
       filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
