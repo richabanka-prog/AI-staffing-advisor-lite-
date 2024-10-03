@@ -213,6 +213,7 @@ export const constructChart = ({
         }),
         tickLength: 0.8,
         labels: {
+          useHTML: timeFilter?.display === "Weekly",
           formatter: function () {
             if (xAxisKeyType !== "date") return this.value;
             if (!timeFilter || timeFilter?.display === "Daily") {

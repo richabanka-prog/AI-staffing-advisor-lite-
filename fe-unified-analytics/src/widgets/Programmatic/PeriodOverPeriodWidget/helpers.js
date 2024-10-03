@@ -180,6 +180,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
           fontWeight: "400",
           fontSize: "0.8rem",
         },
+        useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {
             const d = parseDateToCurrentTimezone(this.value, "T");

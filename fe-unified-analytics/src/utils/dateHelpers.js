@@ -1,3 +1,4 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   addDays,
   addWeeks,
@@ -7,6 +8,7 @@ import {
   parse,
   startOfWeek
 } from "date-fns";
+import WeeklyAxisLabel from "../components/common/WeeklyAxisLabel";
 
 export const formatDate = (date, type) => {
   const month =
@@ -53,9 +55,11 @@ export const formateDateWithTimeFilter = (timestamp, timeFilter, dateFormat = "T
     case "Daily":
       return formatted
     case "Weekly": {
-      const weekNo = getWeek(date)
+      const weekNo = `Week ${getWeek(date)}`
       const weekRange = `${format(startOfWeek(date, { weekStartsOn: 1 }), "d MMM")} - ${format(endOfWeek(date, { weekStartsOn: 1 }), "d MMM")}`
-      return `Week ${weekNo} \n ${weekRange}`
+      return renderToStaticMarkup(
+        <WeeklyAxisLabel weekNo={weekNo} range={weekRange} />
+      );
     }
     case "Monthly":
       return date.toLocaleString("default", {
