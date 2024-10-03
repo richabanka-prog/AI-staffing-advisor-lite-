@@ -38,10 +38,15 @@ export const formatDateForWidget = (timestamp) => {
   return `${day} ${month}, ${year}`;
 };
 
-export const formateDateWithTimeFilter = (timestamp, timeFilter, dateFormat = "T") => {
+export const formatDateWithTimeFilter = ({
+  value,
+  timeFilter,
+  dateFormat = "T",
+  returnType = "string"
+}) => {
   let formatted = ""
 
-  const date = parseDateToCurrentTimezone(timestamp, dateFormat);
+  const date = parseDateToCurrentTimezone(value, dateFormat);
   const day = date.getUTCDate();
   const month = date.toLocaleString("default", {
     month: "short",
@@ -58,6 +63,7 @@ export const formateDateWithTimeFilter = (timestamp, timeFilter, dateFormat = "T
     case "Weekly": {
       const weekNo = `Week ${getWeek(date)}`
       const weekRange = `${format(startOfWeek(date, { weekStartsOn: 1 }), "d MMM")} - ${format(endOfWeek(date, { weekStartsOn: 1 }), "d MMM")}`
+      if (returnType === "string") return `${weekNo} (${weekRange})`
       return renderToStaticMarkup(
         <WeeklyAxisLabel weekNo={weekNo} range={weekRange} />
       );

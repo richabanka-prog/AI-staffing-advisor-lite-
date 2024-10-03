@@ -9,7 +9,7 @@ import {
   DEVICE_SIZES_PX,
 } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
-import { formateDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const COLORS = [
   "#7681E8",
@@ -153,7 +153,7 @@ export const constructChart = ({
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate =
-          xAxisKeyType === "date" ? formateDateWithTimeFilter(this.x, timeFilter) : this.key;
+          xAxisKeyType === "date" ? formatDateWithTimeFilter({ value: this.x, timeFilter }) : this.key;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
@@ -225,7 +225,7 @@ export const constructChart = ({
               });
               return `${day} ${month}`;
             }
-            return formateDateWithTimeFilter(this.value, timeFilter);
+            return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html" });
           },
         },
         lineColor: "#929AAF",

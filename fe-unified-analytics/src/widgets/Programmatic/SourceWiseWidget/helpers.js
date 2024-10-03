@@ -11,7 +11,7 @@ import {
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
-import { formateDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -75,7 +75,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
             });
             return `${day} ${month}`;
           }
-          return formateDateWithTimeFilter(this.value, timeFilter);
+          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html" });
         },
       },
     },
@@ -111,7 +111,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
         });
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formateDateWithTimeFilter(this.x, timeFilter)}
+            title={formatDateWithTimeFilter({ value: this.x, timeFilter })}
             multiSeriesList={multiSeriesList}
           />
         );

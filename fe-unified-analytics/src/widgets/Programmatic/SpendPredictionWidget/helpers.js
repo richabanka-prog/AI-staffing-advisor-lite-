@@ -14,7 +14,7 @@ import {
   formatUAData,
   getChartHeight,
 } from "../../../utils/helpers";
-import { formateDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const LEGENDS = [
   {
@@ -204,7 +204,7 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = formateDateWithTimeFilter(this.x, timeFilter);
+        const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter });
         const label = (() => {
           if (!!filter) {
             return projSpend?.[0]?.x === this.x
@@ -261,7 +261,7 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
             });
             return `${day} ${month}`;
           }
-          return formateDateWithTimeFilter(this.value, timeFilter);
+          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html" });
         },
       },
       minPadding: 0,
