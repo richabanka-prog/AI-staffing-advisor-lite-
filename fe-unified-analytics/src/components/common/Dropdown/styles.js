@@ -8,7 +8,7 @@ export const DropdownContainer = styled.div`
 export const Button = styled.button`
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 1rem;
   background-color: #ffffff;
   padding: 0.5rem 1rem;
@@ -18,6 +18,7 @@ export const Button = styled.button`
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
+  min-width: 100px;
 
   img {
     transform: ${(props) => (props.active ? "rotateX(180deg)" : "initial")};

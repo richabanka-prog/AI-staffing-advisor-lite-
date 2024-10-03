@@ -2,15 +2,15 @@ import { getIconUrl } from "../../../constants/ApiRoutes";
 import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey, formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const getDesciptionFields = (config , item) => {
-  if(isNaN(Number(item.diffValue))){
+  if(item.diffValue === null){
     return {
-      description: ""
+      description: "No data available"
     }
   }
   else if (item.diffValue === 0) {
     return {
-      description: "No data available"
-    }
+      description: "No change from previous period",
+    };
   } else if (!!item.diffValue) {
     const isNormalDiff = config?.diffType === "normal"
     const img = item.diffValue >= 0 ? getIconUrl(isNormalDiff ? "greenUp" : "redUp") : getIconUrl(isNormalDiff ? "redDown" : "greenDown");
@@ -54,7 +54,9 @@ export const parseOverviewData = (data, config) => {
       const fields = {
         title: item?.title || "",
         diffValue: data[item?.diffTargetKey]?.[item?.diffValueKey],
-        diffPercentage: data[item?.diffTargetKey]?.[item?.diffValueKey],
+        diffPercentage: `${formatNumberThousandSeparatedWithoutCurrency(
+          data[item?.diffTargetKey]?.[item?.diffValueKey] * 100
+        )}%`,
         diff:
           data[item?.diffTargetKey]?.[item?.diffValueKey] ||
           "No change from previous period",
