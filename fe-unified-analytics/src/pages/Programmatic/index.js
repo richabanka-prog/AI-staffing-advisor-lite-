@@ -125,17 +125,23 @@ export const Programmatic = ({
 
   const onDateChange = (date, option) => {
     let toEndDate = date;
-    const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
-    if (option.key === "this week" || option.key === "this month") {
-      const start =
-        option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn })
-          : startOfMonth(new Date());
-      const end =
-        option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn })
-          : endOfMonth(new Date());
+    if (option.key === "this month") {
+      const start = startOfMonth(new Date());
+      const end = endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+    }
+    if (option.key === "week") {
+      const THIS_WEEK = `${formatDate(
+        startOfWeek(new Date(), { weekStartsOn: 1 }),
+        "start"
+      )} to ${formatDate(new Date(), "end")}`
+
+      if (date === THIS_WEEK) {
+        toEndDate = `${formatDate(
+          startOfWeek(new Date(), { weekStartsOn: 1 }),
+          "start"
+        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: 1 }), "end")}`
+      }
     }
     if (option.key === "custom") {
       const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
