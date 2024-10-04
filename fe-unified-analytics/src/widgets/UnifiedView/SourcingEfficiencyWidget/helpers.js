@@ -3,8 +3,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
-import { getIconUrl } from "../../../constants/ApiRoutes";
-
 import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
@@ -31,7 +29,7 @@ const getDesciptionFields = (item) => {
     }
   } else if (!!item.diffValue) {
     const isSpend = item.title.toLocaleLowerCase().includes("spend")
-    const img = item.diffValue >= 0 ? getIconUrl(isSpend ? "redUp" : "greenUp") : getIconUrl(isSpend ? "redDown" : "greenDown")
+    const img = item.diffValue >= 0 ? isSpend ? "redUp" : "greenUp" : isSpend ? "redDown" : "greenDown"
     return {
       descriptionImgSrc: img,
       description: `${convertNegativePercentageToPositive(
