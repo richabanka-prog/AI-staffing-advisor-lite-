@@ -163,7 +163,6 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
     ),
   }))
 
-
   const currencyKey = getCurrencyKey(data);
 
   return {
@@ -203,19 +202,17 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const currentDate = this.x;
-        const prevDateData = data.find(
+        const prevDateEntry = data.find(
           (item) =>
             item[config.periodTargetKey][config.periodValueKey] ===
             "Previous" &&
-            item[config.dateTargetKey][config.dateValueKey] === this.x
-        );
-        const prevDate =
-          prevDateData?.[config.modifiedDateTargetKey]?.[
-          config.modifiedDateValueKey
-          ] || decreaseDate(this.x, daysDifference);
+            Date.parse(item[config.modifiedDateTargetKey][config.modifiedDateValueKey]) === this.x
+        )
+        const previousDate = !!prevDateEntry ? prevDateEntry[config.dateTargetKey][config.dateValueKey] : decreaseDate(this.x, daysDifference);
+        const prevDate = Date.parse(previousDate)
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
-            ? formatDateWithTimeFilter({ value: Date.parse(prevDate), timeFilter })
+            ? formatDateWithTimeFilter({ value: prevDate, timeFilter })
             : formatDateWithTimeFilter({ value: currentDate, timeFilter }),
           value: formatUAData({
             column: displayKey,
@@ -226,7 +223,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         }));
         if (multiSeriesList?.length === 1) {
           multiSeriesList.unshift({
-            label: formatDateWithTimeFilter({ value: Date.parse(prevDate), timeFilter }),
+            label: formatDateWithTimeFilter({ value: prevDate, timeFilter }),
             value: "N/A",
           });
         }

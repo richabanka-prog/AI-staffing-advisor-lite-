@@ -44,6 +44,7 @@ export const formatDateWithTimeFilter = ({
   dateFormat = "T",
   returnType = "string"
 }) => {
+  if (!value) return ""
   let formatted = ""
 
   const date = parseDateToCurrentTimezone(value, dateFormat);

@@ -9,7 +9,6 @@ export const SummaryWidgetWrapper = styled.div`
   background: #ffffff;
   overflow: auto;
 `;
-// Uncomment for react run
 export const Widget = styled.div`
   width: 100%;
   background: #ffffff;
@@ -113,7 +112,7 @@ export const Description = styled.span`
 
 export const OverwidgetDataContainer = styled.div`
   border-top: 1px solid #e2e8f0;
-  height: 290px;
+  height: 320px;
   overflow-y: scroll;
 `;
 
