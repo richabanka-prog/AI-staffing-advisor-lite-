@@ -37,7 +37,7 @@ const Subheader = ({
 
   return (
     <SubheaderContainer>
-      <TitleContainer isTitlePresent={!!title}>
+      <TitleContainer isTitlePresent={!!title || !!showWelcomeText}>
         {!!showWelcomeText && (
           <>
             <WelcomeTextContainer>

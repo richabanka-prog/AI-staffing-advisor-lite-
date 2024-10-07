@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
+  convertNegativePercentageToPositive,
   formatNumberThousandSeparatedWithoutCurrency,
   getChartHeight,
 } from "../../../utils/helpers";
@@ -47,7 +48,7 @@ const getDescription = (diffPercentage) => {
   if (parsedValue === 0.00) {
     return "No change";
   }
-  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}% from previous period`
+  return `${convertNegativePercentageToPositive(parsedValue)}% from previous period`
 }
 
 const formatDate = (timestamp) => {
