@@ -119,5 +119,6 @@ export const TabContainer = styled.div`
   @media screen and ${devices.mobile} {
     display: flex;
     width: 100%;
+    position: static;
   }
 `;

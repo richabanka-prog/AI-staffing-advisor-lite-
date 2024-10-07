@@ -19,6 +19,9 @@ export const TitleContainer = styled.div`
   gap: 0.4rem;
   position: ${props => props.isTitlePresent ? "static" : "relative"};
   top : 72px;
+  @media screen and ${devices.mobile} {
+    position: static;
+  }
 `
 export const WelcomeTextContainer = styled.div`
   color: #1A202C;
