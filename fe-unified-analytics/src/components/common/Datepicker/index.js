@@ -42,7 +42,8 @@ const Datepicker = ({
   });
   const [isMobileView, toggleMobileView] = useState(false)
   const [isOpen, togglePicker] = useState(false)
-  const [isWeekOptionSelected, toggleWeekOption] = useState(false)
+  const [isWeekOptionOpen, toggleWeekOption] = useState(false)
+  const [weekOptions, setWeekOptions] = useState(null)
   const ref = useRef(null);
 
   const onOptionChange = (opt) => {
@@ -79,6 +80,7 @@ const Datepicker = ({
     const sorted = selection.sort((a, b) => compareAsc(a.start, b.start))
     setDateOption(DATE_OPTIONS.find(item => item.key === "week"))
     setDateRange([selection[0].start, selection.at(-1).end])
+    setWeekOptions(selection)
     toggleWeekOption(false)
   }
 
@@ -127,10 +129,27 @@ const Datepicker = ({
         prev.option = option;
         opt = option
       } else {
-        const custom = DATE_OPTIONS.find(item => item.key === 'custom')
-        setDateOption(custom)
-        prev.option = custom;
-        opt = custom
+        // Check for week option
+        const weeks = getWeekOptionsForYear(weekStart)
+        const doesStartMatch = weeks?.find(item => isSameDay(item.start, selected[0]))
+        if (!!doesStartMatch) {
+          const doesEndMatch = weeks?.find(item => isSameDay(item.end, selected[1]))
+          if (!!doesEndMatch) {
+            const week = DATE_OPTIONS.find(item => item.key === 'week')
+            setDateOption(week)
+            prev.option = week;
+            opt = week
+            const startIndex = weeks?.findIndex(item => isSameDay(item.start, selected[0]))
+            const endIndex = weeks?.findIndex(item => isSameDay(item.end, selected[1]))
+            const weekSelected = weeks?.slice(endIndex, startIndex + 1).sort((a, b) => compareAsc(a.start, b.start))
+            setWeekOptions(weekSelected)
+          }
+        } else {
+          const custom = DATE_OPTIONS.find(item => item.key === 'custom')
+          setDateOption(custom)
+          prev.option = custom;
+          opt = custom
+        }
       }
       setPrevState(prev)
     } else {
@@ -147,7 +166,7 @@ const Datepicker = ({
       const optionNode = [...optionsContainer.childNodes].find(item => item.innerText === opt.display)
       optionsContainer.scrollTo({ left: optionNode.offsetLeft - 50 })
     }
-  }, [selected, isOpen]);
+  }, [selected, isOpen, weekStart]);
 
   useEffect(() => {
     if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
@@ -312,11 +331,11 @@ const Datepicker = ({
                     }
                   </OptionsContainer>
                   {
-                    !!isWeekOptionSelected && (
+                    !!isWeekOptionOpen && (
                       <WeekSelection
+                        selected={weekOptions}
                         options={weeks}
                         className="WeekSelection"
-                        selected={null}
                         idKey="weekNumber"
                         displayKey="display"
                         onSubmit={handleWeekSelection}

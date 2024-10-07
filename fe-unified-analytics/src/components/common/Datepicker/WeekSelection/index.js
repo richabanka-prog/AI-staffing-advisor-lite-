@@ -60,18 +60,12 @@ const WeekSelection = ({
     const first = options.findIndex(item => item[idKey] === selectedOptions[0][idKey])
     const last = options.findIndex(item => item[idKey] === selectedOptions.at(-1)[idKey])
     const current = options.findIndex(item => item[idKey] === option[idKey])
-    return !(current === (first - 1) || current === (last + 1))
+    return !(current === (last - 1) || current === (first + 1))
   }
 
   useEffect(() => {
-    if (!!options?.length) {
-      if (selected?.find(item => item.name === "All")) {
-        setSelectedOptions(options)
-      } else {
-        setSelectedOptions(selected || [])
-      }
-    }
-  }, [selected, options]);
+    setSelectedOptions(!!selected?.length ? selected : [])
+  }, [selected]);
 
   useEffect(() => {
     if (options?.find(item => item.name === "All")) {
