@@ -35,16 +35,14 @@ const TalentPoolTrendWidget = ({
   onTriggerLocalFilter,
 }) => {
   const [selectedMetric, setSelectedMetric] = useState(null);
-
   const [selectedCountry, setSelectedCountry] = useState(null);
-
   const [countryList, setCountryList] = useState(null);
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const onMetricChange = (option) => {
@@ -206,7 +204,7 @@ const TalentPoolTrendWidget = ({
           </Header>
         </HeaderContainer>
         {!chartOptions && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )}
       </TextContainer>
       {!!chartOptions && (

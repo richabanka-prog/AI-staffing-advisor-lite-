@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, getFormattedDate , getChartHeight} from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getFormattedDate, getChartHeight } from "../../../utils/helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
@@ -56,8 +56,8 @@ export const constructChart = ({
       labels: {
         step:
           !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
+            !!uiConfig.width &&
+            uiConfig.width < DEVICE_SIZES_PX.MOBILE
             ? 7
             : Math.ceil(dates.length / 7), // show max 15 labels on x axis
         allowOverlap: false,
@@ -68,7 +68,7 @@ export const constructChart = ({
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const d = parseDateToCurrentTimezone(this.value, "T");
+          const d = parseDateToCurrentTimezone(this.value);
           const day = d.getUTCDate();
           const month = d.toLocaleDateString("en-US", {
             month: "short",
