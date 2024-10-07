@@ -195,14 +195,14 @@ const PerformanceMetrics = ({
                 </div>
               ),
             },
-            ...(!!config?.showTargetCpa ? ([{
+            {
               id: 13,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.targetCpa}
                 </div>
               ),
-            }]) : []),
+            },
             {
               id: 9,
               element: (

@@ -6,7 +6,7 @@ const WeeklyAxisLabel = ({ weekNo, range }) => {
   return (
     <WeeklyAxisLabelContainer>
       <Text>{weekNo}</Text>
-      <SubText>{range}</SubText>
+      {/* <SubText>{range}</SubText> */}
     </WeeklyAxisLabelContainer>
   );
 }
