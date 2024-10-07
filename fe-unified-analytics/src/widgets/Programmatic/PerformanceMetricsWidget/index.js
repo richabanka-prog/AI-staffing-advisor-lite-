@@ -259,7 +259,6 @@ const PerformanceMetrics = ({
   const columns = useMemo(() => {
     let cols = [level?.display, ...COMMON_COLUMNS]
       .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
-      .filter(item => item === "Target CPA" ? !!config?.showTargetCpa : true)
       .map(item => item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item)
       .map(item => item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item)
     if (
