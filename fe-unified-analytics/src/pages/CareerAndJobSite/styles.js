@@ -98,6 +98,8 @@ export const EmptyContainer = styled.div`
 `;
 
 export const TabContainer = styled.div`
+  position: absolute;
+  top : 84px;
   display: flex;
   align-items: center;
   background-color: #e2e8f0;

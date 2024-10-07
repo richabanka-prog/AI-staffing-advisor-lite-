@@ -64,7 +64,7 @@ export const parseOverviewData = (data, config) => {
         value: formatUAData({
           column: item.title,
           value: item?.parseInt
-            ? parseInt(data[item?.metricTargetKey]?.[item?.metricValueKey])
+            ? Math.round(data[item?.metricTargetKey]?.[item?.metricValueKey])
             : data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
           currency: currencyKey,
           minDecimalNo: item?.parseInt ? 0 : 2,

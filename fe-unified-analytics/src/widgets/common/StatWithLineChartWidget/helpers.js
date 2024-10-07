@@ -39,15 +39,15 @@ const getDiffIcon = (value) => {
   return null;
 };
 
-const getDescription = (diffValue) => {
-  if (isNaN(diffValue)) {
+const getDescription = (diffPercentage) => {
+  if (isNaN(diffPercentage)) {
     return "";
   }
-  const parsedValue = diffValue.toFixed(1);
-  if (parsedValue === 0.0) {
+  const parsedValue = diffPercentage.toFixed(2);
+  if (parsedValue === 0.00) {
     return "No change";
   }
-  return `${parsedValue}s from previous period`;
+  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}% from previous period`
 }
 
 const formatDate = (timestamp) => {
@@ -102,6 +102,17 @@ const getDiffValue = (data, config) => {
   return diff
 }
 
+const getDiffPercentage = (data, config) => {
+  const prev = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
+  const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  if (!current?.length) return 0;
+  const prevAvg = prev.reduce((acc, item) => acc + item[config?.yAxisTargetKey][config?.yAxisValueKey], 0) / prev.length
+  const currentAvg = current.reduce((acc, item) => acc + item[config?.yAxisTargetKey][config?.yAxisValueKey], 0) / current.length
+  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
+  const diffPercentage = (diff / prevAvg) * 100
+  return diffPercentage;
+}
+
 export const getDesciptionFields = (data, config, filter) => {
   if (config?.options) {
     return {
@@ -113,9 +124,10 @@ export const getDesciptionFields = (data, config, filter) => {
   }
   else if (config?.parseDiffFromPrevious) {
     const diffValue = getDiffValue(data, config);
+    const diffPercentage = getDiffPercentage(data, config);
     return {
       diffIcon : getDiffIcon(diffValue),
-      description : getDescription(diffValue),
+      description : getDescription(diffPercentage),
     }
   }
 }
