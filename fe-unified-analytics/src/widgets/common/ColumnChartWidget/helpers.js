@@ -92,7 +92,7 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={xAxisKeyType === "time" ? formatDateForWidget(this.x) : this.x}
+            title={xAxisKeyType === "date" ? formatDateForWidget(this.x) : this.x}
             label={filter?.display}
             value={value}
           />
@@ -144,15 +144,15 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
     series: [
       {
         name: "Demand",
-        data: xAxisKeyType==="date" ? data.map((item) => ({
+        data: xAxisKeyType === "date" ? data.map((item) => ({
           x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
           y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
           color: "#6E78D9",
-        })) : 
-         data.map(
-          (item) => item?.[config?.yAxisTargetKey]?.[config?.yAxisValueKey] || 0
-        ),
-        color :"#525DC2",
+        })) :
+          data.map(
+            (item) => item?.[config?.yAxisTargetKey]?.[config?.yAxisValueKey] || 0
+          ),
+        color: "#525DC2",
       },
     ],
     plotOptions: {

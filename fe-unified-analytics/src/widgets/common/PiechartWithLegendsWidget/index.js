@@ -84,9 +84,9 @@ const PieChartWithLegendsWidget = ({
       !!options
     ) {
       const selectedFilterTarget = options?.find(
-          (obj) =>
-            obj?.[config?.optionIdKey] === filters?.[config?.filterTargetKey1]
-        ) || options[0];
+        (obj) =>
+          obj?.[config?.optionIdKey] === filters?.[config?.filterTargetKey1]
+      ) || options[0];
       setSelection(selectedFilterTarget);
     }
   }, [
@@ -97,47 +97,45 @@ const PieChartWithLegendsWidget = ({
 
   const orientation = config?.orientation || "horizontal"
 
-  console.log("orientation in pie chart with legend", orientation, config)
-
   return (
     <PieChartWithLegendsWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {
           !!config?.infoText && (
-          <IconContainer>
-            <Icon
-              name="info"
-              onMouseEnter={() => toggleHovering(true)}
-              onMouseLeave={() => toggleHovering(false)}
-              height="18"
-              width="18"
-              style={{ cursor: "pointer", paddingTop: "0.1rem" }}
-            />
+            <IconContainer>
+              <Icon
+                name="info"
+                onMouseEnter={() => toggleHovering(true)}
+                onMouseLeave={() => toggleHovering(false)}
+                height="18"
+                width="18"
+                style={{ cursor: "pointer", paddingTop: "0.1rem" }}
+              />
               {
                 isInfoHovering && (
-              <>
-                <InfoContainer screenWidth={uiConfig?.width}>
-                  <p>{config?.infoText || ""}</p>
-                </InfoContainer>
-                <Arrow />
-              </>
+                  <>
+                    <InfoContainer screenWidth={uiConfig?.width}>
+                      <p>{config?.infoText || ""}</p>
+                    </InfoContainer>
+                    <Arrow />
+                  </>
                 )
               }
-          </IconContainer>
+            </IconContainer>
           )
         }
         {!!config?.optionSelection &&
           !!options?.length && (
-          <Dropdown
-            options={options || []}
-            idKey={config?.optionIdKey || "name"}
-            valueKey={config?.optionValueKey || "name"}
-            selected={selection}
-            onChange={handleDropdownUpdate}
-            {...getDropdownOptionsStyles(uiConfig)}
-          />
-        )}
+            <Dropdown
+              options={options || []}
+              idKey={config?.optionIdKey || "name"}
+              valueKey={config?.optionValueKey || "name"}
+              selected={selection}
+              onChange={handleDropdownUpdate}
+              {...getDropdownOptionsStyles(uiConfig)}
+            />
+          )}
       </Header>
       {(!!config?.showStat && !!data?.length) && (
         <StatContainer>
@@ -162,7 +160,7 @@ const PieChartWithLegendsWidget = ({
         </ContentContainer>
       )}
       {(!data?.length || !chartOptions || isEmptyData) && (
-        <WidgetEmptyState/>
+        <WidgetEmptyState />
       )}
     </PieChartWithLegendsWidgetContainer>
   );
