@@ -37,6 +37,7 @@ export const OptionsContainer = styled.div`
   max-height: 35vh;
   z-index: 2;
   width: 100%;
+  word-wrap: break-word;
 `;
 export const Option = styled.div`
   padding: 0.7rem;

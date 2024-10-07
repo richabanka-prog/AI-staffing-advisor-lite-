@@ -17,8 +17,6 @@ export const TitleContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  position: ${props => props.isTitlePresent ? "static" : "relative"};
-  top : 72px;
   @media screen and ${devices.mobile} {
     position: static;
   }

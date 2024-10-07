@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { SIZES, devices } from "../../constants/AppConstants";
+import { SaveScheduleContainer , Text} from "../../components/common/Subheader/styles";
 
 export const CareerAndJobSiteContainer = styled.div`
   width: 100%;
@@ -69,12 +70,24 @@ export const HeaderContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  ${SaveScheduleContainer} {
+    margin-top: -8rem;
+    @media screen and ${devices.mobile}{
+      margin-top: 0rem;
+    }
+  }
+  ${Text} {
+    margin-top: 2rem;
+    @media screen and ${devices.mobile}{
+      margin-top: 0rem;
+    }
+  }
 `
 export const FiltersContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-top: 1rem;
+  margin-top: -3rem;
 
   @media screen and ${devices.mobile} {
     flex: 1;
@@ -84,6 +97,7 @@ export const FiltersContainer = styled.div`
     gap: 1rem;
     align-items: flex-start;
     border-bottom: 1px solid rgb(203, 213, 224);
+    margin-top: 0rem;
 
     .Datepicker__mobile {
       width: 100%;
@@ -98,8 +112,6 @@ export const EmptyContainer = styled.div`
 `;
 
 export const TabContainer = styled.div`
-  position: absolute;
-  top : 84px;
   display: flex;
   align-items: center;
   background-color: #e2e8f0;
