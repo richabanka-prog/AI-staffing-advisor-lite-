@@ -17,6 +17,8 @@ export const TitleContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  position: ${props => props.isTitlePresent ? "static" : "relative"};
+  top : 72px;
 `
 export const WelcomeTextContainer = styled.div`
   color: #1A202C;
