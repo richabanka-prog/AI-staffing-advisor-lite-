@@ -67,6 +67,7 @@ export const Programmatic = ({
     exchangeVisibility,
     views,
     products,
+    weekStart
   } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
@@ -75,6 +76,7 @@ export const Programmatic = ({
       publisherFilter: state.publisherFilter,
       exchangeVisibility: state.exchangeVisibility,
       products: state.products,
+      weekStart: state.weekStart
     }))
   );
 
@@ -132,15 +134,15 @@ export const Programmatic = ({
     }
     if (option.key === "week") {
       const THIS_WEEK = `${formatDate(
-        startOfWeek(new Date(), { weekStartsOn: 1 }),
+        startOfWeek(new Date(), { weekStartsOn: weekStart }),
         "start"
       )} to ${formatDate(new Date(), "end")}`
 
       if (date === THIS_WEEK) {
         toEndDate = `${formatDate(
-          startOfWeek(new Date(), { weekStartsOn: 1 }),
+          startOfWeek(new Date(), { weekStartsOn: weekStart }),
           "start"
-        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: 1 }), "end")}`
+        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: weekStart }), "end")}`
       }
     }
     if (option.key === "custom") {
