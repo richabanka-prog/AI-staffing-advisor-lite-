@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   SpendAndImpactWidgetContainer,
@@ -34,16 +34,15 @@ const SpendAndImpactWidget = ({
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null);
-  const stats = parseData(data, config)
   const [isInfoHovering, toggleHovering] = useState(false)
 
+  const stats = useMemo(() => {
+    if (!data?.length || !config || !selection) return null
+    return parseData(data, config, selection)
+  }, [data, config, selection])
+
   const handleCampaignFilterChange = (option) => {
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
-        field: config?.campaignUpdateFilterKey,
-        value: option.key,
-      });
-    }
+    setSelection(option);
   };
 
   useEffect(() => {
@@ -113,8 +112,8 @@ const SpendAndImpactWidget = ({
               </SpendContainer>
               <ImpactContainer>
                 <Impact>
-                  <ProgressBar color="#8089DE" value={stats?.applicationPercentValue || 0} />
-                  <ImpactValue>{`${stats?.application} (${stats?.applicationPercent})`}</ImpactValue>
+                  <ProgressBar color="#8089DE" value={stats?.applicationsPercentValue || 0} />
+                  <ImpactValue>{`${stats?.applications} (${stats?.applicationsPercent})`}</ImpactValue>
                   <DescText>Applications impacted</DescText>
                 </Impact>
                 <Impact>
@@ -128,7 +127,7 @@ const SpendAndImpactWidget = ({
         }
         {
           !data?.length && (
-            <WidgetEmptyState/>
+            <WidgetEmptyState />
           )
         }
       </ContentContainer>
