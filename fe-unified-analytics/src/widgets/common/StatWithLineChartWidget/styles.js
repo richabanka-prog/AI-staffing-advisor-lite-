@@ -31,12 +31,12 @@ export const ContentContainer = styled.div`
   border : ${props => props.isBorder ? "1px solid #EDF2F7" : "none"};
   border-radius: 0.5rem;
 `;
-// export const StatsContainer = styled.div`
-//   display: flex;
-//   gap: 0.5rem;
-//   align-items: center;
-//   margin-bottom: 1rem;
-// `;
+
+export const StatsIconContainer = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+`;
 // export const StatText = styled.p`
 //   color: #374151;
 //   font-size: 1.1rem;
@@ -46,14 +46,15 @@ export const ChartContainer = styled.div``;
 
 export const ChartScoreContainer = styled.div`
   display: flex;
-  flex-direction: column;
-  padding-left: 2rem;
-  padding-top: 1rem;
+  flex-direction: ${props => props?.isIconPresent ? "row" : "column"};
+  padding-left: ${props => props?.isIconPresent ? "" : "2rem"};
+  padding-top: ${props => props?.isIconPresent ? "" : "1rem"};
+  gap : ${props => props?.isIconPresent ? "0.5rem" : "0"};
 `;
 export const ScoreText = styled.h3`
   color: #374151;
-  font-weight: 700;
-  font-size: 1.5rem;
+  font-weight: ${props => props?.isIconPresent ? "600" : "700"};
+  font-size: ${props => props?.isIconPresent ? "1.1rem" : "1.5rem"};
 `
 export const LabelText = styled.p`
   color: #374151;
@@ -90,12 +91,6 @@ export const EmptyContainer = styled.div`
   flex: 1;
   padding: 1rem 0;
   justify-content: space-between;
-`;
-export const StatsContainer = styled.div`
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: center;
 `;
 
 export const Description = styled.h4`

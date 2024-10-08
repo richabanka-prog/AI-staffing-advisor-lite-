@@ -4,9 +4,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
   convertNegativePercentageToPositive,
+  formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   getChartHeight,
+  getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
+import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -89,6 +92,9 @@ const parseScore = (data, config, filter) => {
   if (config?.scoreType === "percentage") {
     const value = data[yAxisTargetKey][yAxisValueKey] * 100
     return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
+  }
+  if (config?.currencyRequired) {
+    return data[yAxisTargetKey][yAxisValueKey];
   }
   return formatNumberThousandSeparatedWithoutCurrency(data[yAxisTargetKey][yAxisValueKey], "standard", 0, 0)
 }
@@ -240,7 +246,15 @@ function getSeriesData(data, config, filter) {
         name: display,
         data: data?.map((item) => ({
           y: item[yAxisTargetKey][yAxisValueKey],
-          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+          x:
+            config?.xAxisType === "month"
+              ? Date.parse(
+                  getDateStringFromMonthAndYear(
+                    item[config.dateMonthTargetKey][config.dateMonthValueKey],
+                    item[config.dateYearTargetKey][config.dateYearValueKey]
+                  )
+                )
+              : Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
         })),
         color: isDataSame(
           data?.map((item) => item[yAxisTargetKey][yAxisValueKey])
@@ -299,7 +313,7 @@ const getYAxisData = (data, config, filter) => {
     title: {
       enabled: false,
     },
-    visible: config?.yAxisTargetKey ? true : false,
+    visible: config?.enableYAxis ? true : false,
     labels: {
       formatter: function () {
         return parseSecondsForLabel(this.value);
@@ -311,7 +325,7 @@ const getYAxisData = (data, config, filter) => {
   }
 }
 
-export const constructChart = (data, config, filter, uiConfig) => {
+export const constructChart = (data, config, filter,currencySign, uiConfig) => {
   if (!data?.length || !config) return null;
 
   let yAxisTargetKey, yAxisValueKey, type;
@@ -361,7 +375,11 @@ export const constructChart = (data, config, filter, uiConfig) => {
               month: "short",
               timeZone: "UTC",
             });
-            return `${d.getUTCDate()} ${month}`;
+            if (config?.xAxisType === "month") {
+              return month; 
+            } else {
+              return `${d.getUTCDate()} ${month}`; 
+            }
           },
         },
       },
@@ -370,13 +388,33 @@ export const constructChart = (data, config, filter, uiConfig) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const d = new Date(this.x);
+        const month = d.toLocaleDateString("en-US", {
+          month: "short",
+          timeZone: "UTC",
+        });
+        const year = d.getUTCFullYear();
+        const title = config?.xAxisType === "month" ? `${month} ${year}` : formatDate(this.x)
+        const formattedValue = formatNumberThousandSeparatedWithoutCurrency(
+          this.y
+        );
+        const suffix = config?.multi
+          ? this.series.tooltipOptions?.valueSuffix
+          : config?.scoreType;
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDate(this.x)}
-            label={this?.series?.name || ""}
-            value={`${formatNumberThousandSeparatedWithoutCurrency(
-              this.y
-            )}${getPrefix(config?.multi ? this.series.tooltipOptions?.valueSuffix : config?.scoreType)}`}
+            title={title}
+            label={
+              config?.xAxisType === "month" ? "" : this?.series?.name || ""
+            }
+            value={
+              config?.xAxisType === "month"
+                ? formatNumberThousandSeparated(
+                    this.y,
+                    CURRENCY_SIGN_TO_KEY_MAP[currencySign]
+                  )
+                : `${formattedValue}${getPrefix(suffix)}`
+            }
           />
         );
       },

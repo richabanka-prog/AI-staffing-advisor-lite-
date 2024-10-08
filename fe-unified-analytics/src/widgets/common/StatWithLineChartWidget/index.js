@@ -4,7 +4,6 @@ import {
   StatWithLineChartWidgetContainer,
   Header,
   ContentContainer,
-  StatsContainer,
   ChartContainer,
   ChartScoreContainer,
   ScoreText,
@@ -13,7 +12,8 @@ import {
   Marker,
   LegendsContainer,
   Legend,
-  Description
+  Description,
+  StatsIconContainer
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
@@ -21,8 +21,8 @@ import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 
 import { constructChart, getScore } from "./helpers";
-import { getCurrencySign, getDropdownOptionsStyles } from "../../../utils/helpers";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { formatNumberThousandSeparated, getCurrencySign, getDropdownOptionsStyles } from "../../../utils/helpers";
+import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
@@ -32,7 +32,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
   const currencySign = getCurrencySign(data)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selectedMetric, uiConfig);
+    return constructChart(data, config, selectedMetric, currencySign ,uiConfig);
   }, [data, config, selectedMetric]);
 
   const score = getScore(data, config, selectedMetric);
@@ -76,8 +76,20 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
       {!!data?.length && !!chartOptions && (
         <>
           <ContentContainer isBorder={config?.applyChartBorder}>
-            <ChartScoreContainer>
-              <ScoreText>{score?.value}</ScoreText>
+            <ChartScoreContainer isIconPresent={!!config?.icon}>
+              <StatsIconContainer>
+                {config?.icon && <Icon name={config?.icon} alt={config?.icon} />}
+              </StatsIconContainer>
+              <ScoreText isIconPresent={!!config?.icon}>
+                {config?.currencyRequired
+                  ? formatNumberThousandSeparated(
+                      score?.value,
+                      CURRENCY_SIGN_TO_KEY_MAP[currencySign]
+                    )
+                  : score?.value}
+                <br />
+                {config?.additionalText ? config.additionalText : ""}
+              </ScoreText>
               <LabelText>
                 {config?.parseDiffFromPrevious ? (
                   <>
