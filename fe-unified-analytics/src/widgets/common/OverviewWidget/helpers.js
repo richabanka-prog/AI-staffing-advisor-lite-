@@ -100,6 +100,16 @@ export const parseOverviewData = (data, config) => {
 
 export const getStats = (data, config) => {
   if (!data?.length || !config) return null
+  if (config?.prevCurrentTargetKey) {
+    const currentData = data.find(
+      (item) =>
+        item[config?.prevCurrentTargetKey][config?.prevCurrentValueKey] ===
+        "Current"
+    );
+    if (!currentData) {
+      return null;
+    }
+  }
   if (!config?.parseDiffFromPrevious) {
     if (data.length === 1) {
       return data[0];
