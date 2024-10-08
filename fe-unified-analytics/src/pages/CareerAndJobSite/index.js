@@ -1,3 +1,4 @@
+import React, { useEffect, useMemo, useState } from "react";
 import {
   endOfMonth,
   endOfWeek,
@@ -5,7 +6,6 @@ import {
   startOfMonth,
   startOfWeek,
 } from "date-fns";
-import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { css } from "styled-components";
 import { useShallow } from "zustand/react/shallow";
@@ -24,6 +24,7 @@ import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/RouterTab";
 import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import Upgrade from "../Upgrade";
 
 import {
   CAREER_SITE_IDENTIFIERS,
@@ -40,8 +41,7 @@ import {
   getSelectedEntityName,
   searchHierarchyAcrossProducts,
 } from "../../utils/searchHelpers";
-import { buildPayload, getFiltersForDashboard } from "./helpers";
-import Upgrade from "../Upgrade";
+import { buildPayload, getFiltersForDashboard, isProductLocked } from "./helpers";
 import { useFetchCampaigns, useFetchSources } from "../../api/careerSite";
 
 export const TAB_OPTIONS = [
@@ -57,9 +57,23 @@ export const TAB_OPTIONS = [
   },
 ];
 
+const TAB_CUSTOM_STYLES = (props) => css`
+    border-bottom: none;
+    background-color: ${props.active ? "#fff" : "#E2E8F0"};
+    color: #3d4759;
+    width: 132px;
+    border-radius: 6px;
+    height: 32px;
+    &:hover {
+      background-color: #eff3f8;
+      border-bottom: none;
+    }
+  `;
+
 const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation();
+
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDbLoading, toggleDbLoading] = useState(false);
   const [selectedTab, setSelectedTab] = useState("");
@@ -74,13 +88,13 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
     }))
   );
 
-  const { embedUrl, globalFilters, setEmbedUrl, setCurrentProduct } =
+  const { embedUrl, globalFilters, setEmbedUrl, currentProduct } =
     useGlobalFiltersStore(
       useShallow((state) => ({
         embedUrl: state.embedUrl,
         globalFilters: state.globalFilters,
         setEmbedUrl: state.setEmbedUrl,
-        setCurrentProduct: state.setCurrentProduct,
+        currentProduct: state.currentProduct,
       }))
     );
 
@@ -151,7 +165,6 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
         params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
           dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id;
       }
-      setCurrentProduct(tab?.redirect);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setSearchParams(urlSearchParams);
     }
@@ -184,18 +197,11 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
     Mixpanel.trackEvent("Career and Job Site Analytics Opened", {});
   }, []);
 
-  const isLoading = !products?.length || !hierarchy;
+  const doesBothCsJsExist = products?.filter(item => [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(item.productKey))?.length == 2
 
-  const isLocked =
-    !products?.length ||
-    !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
-    !products.find(
-      (item) => item.productKey === CAREER_SITE_IDENTIFIERS.productKey
-    ) ||
-    !hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.find(
-      (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-    );
+  const isLoading = !products?.length || !hierarchy || !embedUrl;
+
+  const isLocked = isProductLocked({ products, hierarchy, globalFilters, currentProduct });
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);
@@ -208,32 +214,24 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
     );
   }
 
-  const tabCustomStyle = (props) => css`
-    border-bottom: none;
-    background-color: ${props.active ? "#fff" : "#E2E8F0"};
-    color: #3d4759;
-    width: 132px;
-    border-radius: 6px;
-    height: 32px;
-    &:hover {
-      background-color: #eff3f8;
-      border-bottom: none;
-    }
-  `;
-
   return (
     <CareerAndJobSiteContainer>
       <HeaderContainer>
-        <TabContainer>
-          <Tab
-            options={TAB_OPTIONS}
-            selected={selectedTab}
-            onTabChange={setSelectedTab}
-            linkKey="route"
-            tabOptionStyle={tabCustomStyle}
-          />
-        </TabContainer>
+        {
+          doesBothCsJsExist && (
+            <TabContainer>
+              <Tab
+                options={TAB_OPTIONS}
+                selected={selectedTab}
+                onTabChange={setSelectedTab}
+                linkKey="route"
+                tabOptionStyle={TAB_CUSTOM_STYLES}
+              />
+            </TabContainer>
+          )
+        }
         <Subheader
+          title={doesBothCsJsExist ? "" : currentProduct?.display}
           entity={
             getSelectedEntityName(
               hierarchy,
@@ -260,14 +258,15 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
         </FiltersContainer>
       </HeaderContainer>
       <ContentContainer>
-        {!!embedUrl && (
-          <EmbeddedDashboard
-            embedURL={embedUrl}
-            lookerFilter={globalFilters}
-            localWidgetFilters={combinedFilters}
-            onDbLoad={toggleDbLoading}
-          />
-        )}
+        {
+          (!!embedUrl && !isLoading) && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={combinedFilters}
+              onDbLoad={toggleDbLoading}
+            />
+          )}
         {isLoading && (
           <EmptyContainer>
             <Loader size="medium" />

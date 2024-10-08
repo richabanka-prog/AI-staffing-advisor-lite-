@@ -54,6 +54,7 @@ import {
   UNIFIED_VIEW_IDENTIFIERS,
   CURRENCY_KEYS,
   JOB_SITE_IDENTIFIERS,
+  CAREER_AND_JOB_SITE_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -156,7 +157,7 @@ function MainApp() {
     )
   )
 
-  const hierarchyRes = useFetchHierarchies([...products, JOB_SITE_IDENTIFIERS])
+  const hierarchyRes = useFetchHierarchies(products)
 
   const {
     data: { data: filtersData = [] } = {},
@@ -189,7 +190,7 @@ function MainApp() {
           return
         }
       } else {
-        const sections = [{ options: [{ ...JOB_SITE_IDENTIFIERS, title: JOB_SITE_IDENTIFIERS.display }] }, ...getSections(additionalDashboards)]
+        const sections = [...getSections(additionalDashboards)]
         const selected = sections
           .flatMap(item => item.options)
           .find(item => {
@@ -430,18 +431,12 @@ function MainApp() {
     const isAdditional = additionalDashboards?.find(
       (item) => item?.id === dashboardId
     );
-    // params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] = !!isAdditional;
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
       delete params[LOOKER_FILTER_KEYS.FILTER_ID];
     }
     if (!!isAdditional) {
       Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
-
-    // navigate({
-    //   pathname: route,
-    //   search: "?" + new URLSearchParams(params).toString(),
-    // });
 
     if (location.pathname === route) {
       setTimeout(() => {

@@ -129,7 +129,7 @@ export const PROGRAMMATIC_IDENTIFIERS = {
 export const CAREER_SITE_IDENTIFIERS = {
   productKey: "CS",
   apiIdentifierKey: "career-site",
-  display: "Career & Job site",
+  display: "Career site",
   dashboardMapIdentifierKey: "careerSite",
   route: CAREER_SITE_ROUTE,
   icon: "career-site",
@@ -229,7 +229,7 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
 export const JOB_SITE_IDENTIFIERS = {
   productKey: "JOB_SITE",
   apiIdentifierKey: "job-site",
-  display: "Career & Job site",
+  display: "Job site",
   dashboardMapIdentifierKey: "jobSite",
   icon: "live-jobs",
   route: JOB_SITE_ROUTE,
@@ -238,6 +238,20 @@ export const JOB_SITE_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
   isActive: (location) => location.pathname.includes(JOB_SITE_ROUTE)
+}
+
+export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
+  productKey: "CAREER_AND_JOB_SITE",
+  apiIdentifierKey: "job-site",
+  display: "Career & Job site",
+  dashboardMapIdentifierKey: "careerSite",
+  icon: "career-site",
+  route: CAREER_SITE_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  ],
+  isActive: (location) => location.pathname.includes(JOB_SITE_ROUTE) || location.pathname.includes(CAREER_SITE_ROUTE)
 }
 
 export const PRODUCTS_MAP = {

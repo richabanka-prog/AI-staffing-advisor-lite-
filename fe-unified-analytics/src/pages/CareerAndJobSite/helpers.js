@@ -39,3 +39,20 @@ export const buildPayload = (filters, field, models, identifiers) => {
 
   return payload
 }
+
+export const isProductLocked = ({
+  products,
+  hierarchy,
+  globalFilters,
+  currentProduct
+}) => {
+  return !products?.length ||
+    !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(
+      (item) => item.productKey === currentProduct?.productKey
+    ) ||
+    !hierarchy?.[currentProduct?.productKey]?.find(
+      (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    );
+}
