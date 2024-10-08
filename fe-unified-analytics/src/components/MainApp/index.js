@@ -184,7 +184,7 @@ function MainApp() {
     )
   )
 
-  const hierarchyRes = useFetchHierarchies(products);
+  const hierarchyRes = useFetchHierarchies(products)
 
   const { data: { data: filtersData = [] } = {}, isLoading: isFiltersLoading } =
     useFetchFilters();
