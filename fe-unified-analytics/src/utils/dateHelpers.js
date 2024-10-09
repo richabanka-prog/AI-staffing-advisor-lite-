@@ -42,7 +42,8 @@ export const formatDateWithTimeFilter = ({
   value,
   timeFilter,
   dateFormat = "T",
-  returnType = "string"
+  returnType = "string",
+  weekStartDay = 1
 }) => {
   if (!value) return ""
   let formatted = ""
@@ -63,7 +64,7 @@ export const formatDateWithTimeFilter = ({
       return formatted
     case "Weekly": {
       const weekNo = `Week ${getWeek(date)}`
-      const weekRange = `${format(startOfWeek(date, { weekStartsOn: 1 }), "d MMM")} - ${format(endOfWeek(date, { weekStartsOn: 1 }), "d MMM")}`
+      const weekRange = `${format(startOfWeek(date, { weekStartsOn: weekStartDay }), "d MMM")} - ${format(endOfWeek(date, { weekStartsOn: weekStartDay }), "d MMM")}`
       if (returnType === "string") return `${weekNo} (${weekRange})`
       return renderToStaticMarkup(
         <WeeklyAxisLabel weekNo={weekNo} range={weekRange} />

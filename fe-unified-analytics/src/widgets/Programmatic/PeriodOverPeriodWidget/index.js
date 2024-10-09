@@ -89,13 +89,14 @@ const TrendAnalysis = ({
         daysDifference,
         config,
         uiConfig,
-        timeFilter
+        timeFilter,
+        weekStartDay: filters?.weekStartDay,
       });
       return options;
     }
 
     return null;
-  }, [data, trendAnalysisOption, config, uiConfig, timeFilter]);
+  }, [data, trendAnalysisOption, config, uiConfig, timeFilter, filters]);
 
   useEffect(() => {
     if (config?.options?.metrics?.length && !trendAnalysisOption) {

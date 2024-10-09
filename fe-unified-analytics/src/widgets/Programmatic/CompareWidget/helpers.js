@@ -48,7 +48,8 @@ export const constructChart = ({
   multiColor,
   config,
   uiConfig,
-  timeFilter
+  timeFilter,
+  weekStartDay
 }) => {
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||
@@ -62,6 +63,8 @@ export const constructChart = ({
       ? new Date(a[xAxisKey].value) - new Date(b[xAxisKey].value)
       : a[xAxisKey].value - b[xAxisKey].value
   );
+
+  const weekStart = parseInt(weekStartDay)
 
   let series = [];
 
@@ -153,7 +156,7 @@ export const constructChart = ({
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate =
-          xAxisKeyType === "date" ? formatDateWithTimeFilter({ value: this.x, timeFilter }) : this.key;
+          xAxisKeyType === "date" ? formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart }) : this.key;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
@@ -225,7 +228,7 @@ export const constructChart = ({
               });
               return `${day} ${month}`;
             }
-            return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html" });
+            return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
           },
         },
         lineColor: "#929AAF",

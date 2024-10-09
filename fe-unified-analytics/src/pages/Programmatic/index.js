@@ -98,7 +98,7 @@ export const Programmatic = ({
   } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
 
   const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return globalFilters;
+    if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart) };
     const combined = advancedFilters
       .map((item) => ({
         ...item,
@@ -111,16 +111,13 @@ export const Programmatic = ({
         }),
         {}
       );
-    console.log("localfilters", {
-      ...globalFilters,
-      ...combined,
-    });
     return {
       ...globalFilters,
       ...combined,
+      ...{ weekStartDay: String(weekStart) }
     };
-  }, [globalFilters, advancedFilters, advancedFilterOptions]);
-
+  }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
+  console.log({ weekStart })
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
   };

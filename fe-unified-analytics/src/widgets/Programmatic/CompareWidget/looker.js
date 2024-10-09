@@ -85,12 +85,14 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
-    let triggerFilters = null
-    if (!!configs?.timeFilter) {
-      triggerFilters = {
-        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
-      };
-    }
+    const targetKeys = configs?.filterTargets || []
+
+    const triggerFilters = {};
+    targetKeys?.forEach((item) => {
+      if (!!queryResponse.applied_filters[item.target]?.[item.value]) {
+        triggerFilters[item.name] = queryResponse.applied_filters[item.target]?.[item.value];
+      }
+    });
 
     console.log("Trigger filters in compare widget", triggerFilters)
 

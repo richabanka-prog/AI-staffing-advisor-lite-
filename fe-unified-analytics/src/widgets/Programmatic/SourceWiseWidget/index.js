@@ -80,7 +80,8 @@ const SourceWiseWidget = ({
         filter.display,
         uiConfig,
         config,
-        timeFilter
+        timeFilter,
+        triggerFilters?.weekStartDay
       );
       const legends = metrics.map((metric) => ({
         name: metric.source,

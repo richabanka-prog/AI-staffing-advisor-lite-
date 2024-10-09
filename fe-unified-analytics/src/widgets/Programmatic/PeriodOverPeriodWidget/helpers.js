@@ -124,10 +124,12 @@ const decreaseDate = (originalDate, daysToDecrease) => {
   return format(subDays(date, daysToDecrease), "yyyy-MM-dd")
 }
 
-export const constructChart = ({ data, key, displayKey, daysDifference, config, uiConfig, timeFilter }) => {
+export const constructChart = ({ data, key, displayKey, daysDifference, config, uiConfig, timeFilter, weekStartDay }) => {
   if (!data?.length || !key) {
     return null;
   }
+
+  const weekStart = parseInt(weekStartDay)
 
   data.sort(
     (a, b) =>
@@ -185,7 +187,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
             });
             return `${day} ${month}`;
           }
-          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html" });
+          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
         },
       },
     },
@@ -212,8 +214,8 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         const prevDate = Date.parse(previousDate)
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
-            ? formatDateWithTimeFilter({ value: prevDate, timeFilter })
-            : formatDateWithTimeFilter({ value: currentDate, timeFilter }),
+            ? formatDateWithTimeFilter({ value: prevDate, timeFilter, weekStartDay: weekStart })
+            : formatDateWithTimeFilter({ value: currentDate, timeFilter, weekStartDay: weekStart }),
           value: formatUAData({
             column: displayKey,
             value: point.y,
@@ -223,7 +225,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         }));
         if (multiSeriesList?.length === 1) {
           multiSeriesList.unshift({
-            label: formatDateWithTimeFilter({ value: prevDate, timeFilter }),
+            label: formatDateWithTimeFilter({ value: prevDate, timeFilter, weekStartDay: weekStart }),
             value: "N/A",
           });
         }

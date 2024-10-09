@@ -41,7 +41,9 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
-export const constructChartOptions = (data, currencyKey, metric, uiConfig, config, timeFilter) => {
+export const constructChartOptions = (data, currencyKey, metric, uiConfig, config, timeFilter, weekStartDay) => {
+  const weekStart = parseInt(weekStartDay)
+
   return {
     chart: {
       type: "areaspline",
@@ -75,7 +77,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
             });
             return `${day} ${month}`;
           }
-          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html" });
+          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
         },
       },
     },
@@ -111,7 +113,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
         });
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDateWithTimeFilter({ value: this.x, timeFilter })}
+            title={formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart })}
             multiSeriesList={multiSeriesList}
           />
         );

@@ -64,14 +64,16 @@ looker.plugins.visualizations.add({
     }
     console.log("config in trend analysis widget", configs);
 
-    const dateFilter =
-      queryResponse.applied_filters[configs?.dateFilterTargetKey]?.[configs?.dateFilterValueKey];
-    const periodFilter = queryResponse.applied_filters[configs?.periodFilterTargetKey]?.[configs?.periodFilterValueKey]
-    const trendAnalysisFilters = {
-      date: dateFilter,
-      period: periodFilter
-    }
-    console.log("filters in trend analysis widget", trendAnalysisFilters);
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {};
+    targetKeys?.forEach((item) => {
+      if (!!queryResponse.applied_filters[item.target]?.[item.value]) {
+        filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value];
+      }
+    });
+
+    console.log("filters in trend analysis widget", filters);
 
     let triggerFilters = null
     if (!!configs?.timeFilter) {
@@ -95,7 +97,7 @@ looker.plugins.visualizations.add({
           data={data}
           config={configs}
           uiConfig={uiConfig}
-          filters={trendAnalysisFilters}
+          filters={filters}
           triggerFilters={triggerFilters}
           onTriggerLocalFilter={(option) => {
             onTriggerLocalFilter.call(this, option)

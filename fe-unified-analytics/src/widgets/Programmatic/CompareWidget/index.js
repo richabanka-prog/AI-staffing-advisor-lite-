@@ -110,7 +110,8 @@ const CompareWidget = ({
           multiColor: config.multiColor,
           config,
           uiConfig,
-          timeFilter
+          timeFilter,
+          weekStartDay: triggerFilters?.weekStartDay
         });
         return options;
       }
@@ -118,7 +119,7 @@ const CompareWidget = ({
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked, config, filters, uiConfig, timeFilter]);
+  }, [data, compareOption, isRatioChecked, config, filters, uiConfig, timeFilter, triggerFilters]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);
