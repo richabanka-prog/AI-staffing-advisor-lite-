@@ -42,7 +42,7 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
 };
 
 export const constructChartOptions = (data, currencyKey, metric, uiConfig, config, timeFilter, weekStartDay) => {
-  const weekStart = parseInt(weekStartDay)
+  const weekStart = parseInt(weekStartDay || 1)
 
   return {
     chart: {

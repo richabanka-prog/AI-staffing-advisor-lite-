@@ -129,7 +129,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
     return null;
   }
 
-  const weekStart = parseInt(weekStartDay)
+  const weekStart = parseInt(weekStartDay || 1)
 
   data.sort(
     (a, b) =>

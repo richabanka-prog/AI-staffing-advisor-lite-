@@ -64,7 +64,7 @@ export const constructChart = ({
       : a[xAxisKey].value - b[xAxisKey].value
   );
 
-  const weekStart = parseInt(weekStartDay)
+  const weekStart = parseInt(weekStartDay || 1)
 
   let series = [];
 

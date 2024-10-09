@@ -114,10 +114,10 @@ export const Programmatic = ({
     return {
       ...globalFilters,
       ...combined,
-      ...{ weekStartDay: String(weekStart) }
+      weekStartDay: String(weekStart)
     };
   }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
-  console.log({ weekStart })
+
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
   };
