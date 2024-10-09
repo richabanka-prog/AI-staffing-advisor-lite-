@@ -4,7 +4,11 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const SpendTrendsWidgetContainer = styled.div`
   padding: 0rem 1.5rem 0.4rem 0.4rem;
   background-color: white;
-  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  height: 100%;
 `;
 export const SpendTrendsHeaderTitle = styled.p`
   font-style: normal;
@@ -21,7 +25,6 @@ export const SpendTrendsHeaderContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&

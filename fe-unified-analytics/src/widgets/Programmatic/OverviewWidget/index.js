@@ -38,7 +38,7 @@ const OverviewWidget = ({ data, config, uiConfig }) => {
       </SummaryWidgetHeader>
       {
         !overviewData?.length && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
       {

@@ -261,9 +261,6 @@ const CompareWidget = ({
             </LegendContainer>
           )}
         </HeaderContainer>
-        {!chartOptions || !data || data.length === 0 ? (
-          <WidgetEmptyState/>
-        ) : null}
       </TextContainer>
       {!!chartOptions && (
         <HighchartsReact
@@ -272,6 +269,9 @@ const CompareWidget = ({
           immutable
         />
       )}
+      {!chartOptions || !data || data.length === 0 ? (
+        <WidgetEmptyState />
+      ) : null}
     </CompareContainer>
   );
 };

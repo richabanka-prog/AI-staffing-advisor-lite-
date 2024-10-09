@@ -73,9 +73,6 @@ const HiringFunnelWidget = ({
         <HeaderContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config.title} />}
         </HeaderContainer>
-        {!chartData ? (
-          <WidgetEmptyState/>
-        ) : null}
         <StatsContainer
           screenWidth={uiConfig?.width}
           isNormalWidget={!!config?.viewMore}
@@ -132,6 +129,9 @@ const HiringFunnelWidget = ({
           <DetailedInsights disabled={!!config?.viewMoreDisabled} />
         </Link>
       )}
+      {!chartData ? (
+        <WidgetEmptyState />
+      ) : null}
     </HiringFunnelContainer>
   );
 };

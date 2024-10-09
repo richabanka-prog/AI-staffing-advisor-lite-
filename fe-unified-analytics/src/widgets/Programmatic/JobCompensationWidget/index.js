@@ -77,8 +77,8 @@ const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
           </Link>
         )}
       </HeaderContainer>
-      {totalJobsData === 0 && (
-        <WidgetEmptyState/>
+      {!totalJobsData && (
+        <WidgetEmptyState />
       )}
       {!isSalaryDataAvailable && totalJobsData > 0 && (
         <EmptyContainer>

@@ -3,8 +3,12 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const SourceWiseContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  flex: 1;
 `;
 export const HeaderContainer = styled.div`
   width: 100%;

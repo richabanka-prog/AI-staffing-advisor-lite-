@@ -336,52 +336,56 @@ const PublisherAnalysisWidget = ({
             </Link>
           )}
         </HeaderContainer>
-        {!chartOptions?.options && (
-          <WidgetEmptyState/>
-        )}
       </TextContainer>
-      <ChartContainer
-        screenWidth={uiConfig?.width}
-        isViewMore={!config?.viewMore}
-      >
-        <LegendsContainer
-          screenWidth={uiConfig?.width}
-          isViewMore={!config?.viewMore}
-        >
-          {chartOptions?.options &&
-            chartOptions?.legends?.map((legend) => (
-              <LegendContainer
-                key={legend.name}
-                screenWidth={uiConfig?.width}
-                isViewMore={!config?.viewMore}
-              >
-                <Legend color={legend.color} />
-                <Tooltip
-                  text={legend.name}
-                  style={{
-                    width:
-                      uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
-                        ? "6rem"
-                        : "auto",
-                  }}
-                >
-                  <Text screenWidth={uiConfig?.width}>
-                    {getTrimmedText(config, legend.name)}
-                  </Text>
-                </Tooltip>
-              </LegendContainer>
-            ))}
-        </LegendsContainer>
-        <div className="chart-container">
-          {!!chartOptions && (
-            <HighchartsReact
-              highcharts={Highcharts}
-              options={chartOptions.options}
-            />
-          )}
-          {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
-        </div>
-      </ChartContainer>
+      {
+        !!chartOptions?.options && (
+          <ChartContainer
+            screenWidth={uiConfig?.width}
+            isViewMore={!config?.viewMore}
+          >
+            <LegendsContainer
+              screenWidth={uiConfig?.width}
+              isViewMore={!config?.viewMore}
+            >
+              {chartOptions?.options &&
+                chartOptions?.legends?.map((legend) => (
+                  <LegendContainer
+                    key={legend.name}
+                    screenWidth={uiConfig?.width}
+                    isViewMore={!config?.viewMore}
+                  >
+                    <Legend color={legend.color} />
+                    <Tooltip
+                      text={legend.name}
+                      style={{
+                        width:
+                          uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
+                            ? "6rem"
+                            : "auto",
+                      }}
+                    >
+                      <Text screenWidth={uiConfig?.width}>
+                        {getTrimmedText(config, legend.name)}
+                      </Text>
+                    </Tooltip>
+                  </LegendContainer>
+                ))}
+            </LegendsContainer>
+            <div className="chart-container">
+              {!!chartOptions && (
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={chartOptions.options}
+                />
+              )}
+              {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
+            </div>
+          </ChartContainer>
+        )
+      }
+      {!chartOptions?.options && (
+        <WidgetEmptyState />
+      )}
     </PublisherAnalysisContainer>
   );
 };

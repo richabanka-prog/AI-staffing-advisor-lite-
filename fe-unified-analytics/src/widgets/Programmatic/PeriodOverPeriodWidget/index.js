@@ -207,10 +207,10 @@ const TrendAnalysis = ({
             </Text>
           </HeaderRight>
         </HeaderContainer>
-        {!chartOptions && (
-          <WidgetEmptyState />
-        )}
       </TextContainer>
+      {!chartOptions && (
+        <WidgetEmptyState />
+      )}
       {!!chartOptions && (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       )}

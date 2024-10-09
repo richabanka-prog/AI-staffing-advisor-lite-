@@ -2,11 +2,12 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const PublisherAnalysisContainer = styled.div`
-  flex: 0.35;
   background: #ffffff;
-  border-radius: 0.5rem;
-  grid-area: six;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex: 1;
 `;
 export const TextContainer = styled.div`
   display: flex;

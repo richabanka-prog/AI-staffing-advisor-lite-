@@ -3,10 +3,14 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const TimeDistributionContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
   position: relative;
   padding-left: 1rem;
   padding-right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  flex: 1;
 `;
 export const HeaderContainer = styled.div`
   width: 100%;

@@ -101,7 +101,7 @@ const SpendPredictionWidget = ({
 
   return (
     <SpendTrendsWidgetContainer>
-      <SpendTrendsHeaderContainer screenWidth={uiConfig?.width}>
+      <SpendTrendsHeaderContainer screenWidth={uiConfig?.width} isEmpty={!chartOptions}>
         <Header>
           {config?.showTitle && (
             <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>

@@ -172,7 +172,7 @@ const GeographicDistributionWidget = ({
 
   useEffect(() => {
     setChartOptions(null);
-    if (!config.countryFilter) {
+    if (!config?.countryFilter) {
       setSelectedCountry(null);
     }
   }, [filters?.metric, data]);
@@ -418,7 +418,6 @@ const GeographicDistributionWidget = ({
           )
         ) : null
       }
-
     </GeographicDistributionContainer>
   );
 };
