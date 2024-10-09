@@ -73,29 +73,33 @@ const HiringFunnelWidget = ({
         <HeaderContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config.title} />}
         </HeaderContainer>
-        <StatsContainer
-          screenWidth={uiConfig?.width}
-          isNormalWidget={!!config?.viewMore}
-        >
-          {!!chartData?.stats &&
-            chartData.stats.map((stat, index) => (
-              <Stats key={stat.title}>
-                <Title
-                  title={stat.title}
-                  text={stat.title}
-                  styles={STATS_TITLE_STYLE}
-                />
-                {stat.value !== 0 ? (
-                  <>
-                    <Value>{stat.value.toLocaleString("en-US")}</Value>
-                    {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
-                  </>
-                ) : (
-                  <EmptyText text="No data" style={{ width: "max-content" }} />
-                )}
-              </Stats>
-            ))}
-        </StatsContainer>
+        {
+          !!chartData?.stats?.length && (
+            <StatsContainer
+              screenWidth={uiConfig?.width}
+              isNormalWidget={!!config?.viewMore}
+            >
+              {!!chartData?.stats &&
+                chartData.stats.map((stat, index) => (
+                  <Stats key={stat.title}>
+                    <Title
+                      title={stat.title}
+                      text={stat.title}
+                      styles={STATS_TITLE_STYLE}
+                    />
+                    {stat.value !== 0 ? (
+                      <>
+                        <Value>{stat.value.toLocaleString("en-US")}</Value>
+                        {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
+                      </>
+                    ) : (
+                      <EmptyText text="No data" style={{ width: "max-content" }} />
+                    )}
+                  </Stats>
+                ))}
+            </StatsContainer>
+          )
+        }
       </TextContainer>
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />
