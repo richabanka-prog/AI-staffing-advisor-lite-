@@ -216,7 +216,7 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
 
   return (
     <CareerAndJobSiteContainer>
-      <HeaderContainer>
+      <HeaderContainer isTabView={doesBothCsJsExist}>
         {
           doesBothCsJsExist && (
             <TabContainer>
@@ -248,7 +248,7 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
           }
           viewMode={viewMode}
         />
-        <FiltersContainer>
+        <FiltersContainer isTabView={doesBothCsJsExist}>
           <Datepicker
             selected={selectedDate}
             disabled={isDbLoading}

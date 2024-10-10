@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { SIZES, devices } from "../../constants/AppConstants";
-import { SaveScheduleContainer , Text} from "../../components/common/Subheader/styles";
+import { SaveScheduleContainer, Text } from "../../components/common/Subheader/styles";
 
 export const CareerAndJobSiteContainer = styled.div`
   width: 100%;
@@ -71,13 +71,13 @@ export const HeaderContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   ${SaveScheduleContainer} {
-    margin-top: -8rem;
+    margin-top: ${props => props.isTabView ? "-8rem" : "-3.5rem"};
     @media screen and ${devices.mobile}{
       margin-top: 0rem;
     }
   }
   ${Text} {
-    margin-top: 2rem;
+    margin-top: ${props => props.isTabView ? "2rem" : "3rem"};
     @media screen and ${devices.mobile}{
       margin-top: 0rem;
     }
