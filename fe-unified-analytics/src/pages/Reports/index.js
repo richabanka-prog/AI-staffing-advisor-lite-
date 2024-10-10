@@ -379,6 +379,7 @@ const Reports = ({
     globalFilters
   ])
 
+
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
 
