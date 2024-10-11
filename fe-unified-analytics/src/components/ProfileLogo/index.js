@@ -53,7 +53,6 @@ const ProfileLogo = () => {
   } = useGlobalFiltersStore()
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isInitCurrencySet, toggleInitCurrencySet] = useState(false);
   const [isExchangeSet, toggleExchange] = useState(false)
   const dropdownRef = useRef(null);
 
@@ -110,21 +109,6 @@ const ProfileLogo = () => {
     setIsOpen,
     currentProduct
   })
-
-  useEffect(() => {
-    const params = Object.fromEntries([...searchParams]);
-    if (
-      !isInitCurrencySet &&
-      primaryCurrency !== CURRENCY_KEYS.DOLLAR &&
-      !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
-    ) {
-      setSearchParams({
-        ...params,
-        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: primaryCurrency,
-      });
-      toggleInitCurrencySet(true);
-    }
-  }, [primaryCurrency, isInitCurrencySet, searchParams, setSearchParams]);
 
   useOnClickOutside(dropdownRef, () => {
     setIsOpen(false)

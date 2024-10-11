@@ -52,6 +52,7 @@ import {
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
+  CURRENCY_KEYS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -166,9 +167,10 @@ function MainApp() {
           return
         }
         setCurrentProduct(currentRoute)
-        if (!Object.keys(params || {})?.length) {
+        if (!Object.keys(params || {})?.length || !params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
           if (!!dashboards) {
             setSearchParams({
+              ...params,
               [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
             })
           }
@@ -190,7 +192,7 @@ function MainApp() {
   }, [searchParams, location, products, globalFilters, dashboards, currentProduct, setSearchParams])
 
   useEffect(() => {
-    if (!!userMetadata) {
+    if (!!userMetadata && !models) {
       setDashboards(userMetadata.dashboards);
       setModels(userMetadata.models);
       setPrimaryCurrency(userMetadata.primaryCurrency.toLowerCase());
@@ -201,8 +203,15 @@ function MainApp() {
       setAdditionalDashboards(userMetadata.additionalDashboards);
       setShowMarketInsights(userMetadata?.showMarketInsights)
       setAccountCount(userMetadata?.accountCount || 0)
+
     }
-  }, [userMetadata])
+    if (!!userMetadata && userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR) {
+      setSearchParams(prev => {
+        const params = Object.fromEntries([...prev])
+        return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] ? params : { ...params, [LOOKER_FILTER_KEYS.CURRENCY_RATE]: userMetadata.primaryCurrency.toLowerCase() }
+      })
+    }
+  }, [userMetadata, setSearchParams, models])
 
   useEffect(() => {
     if (!embedUrl) {
@@ -324,8 +333,9 @@ function MainApp() {
           setViewMode("update")
         } else {
           setViewMode("new")
-          searchParams.delete(LOOKER_FILTER_KEYS.FILTER_ID);
-          setSearchParams(searchParams);
+          const paramsCopy = { ...params }
+          delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
+          setSearchParams(paramsCopy)
         }
       } else {
         setViewMode("")
@@ -372,6 +382,14 @@ function MainApp() {
       }
     }
   }, [location.pathname, prevLocation]);
+
+  useEffect(() => {
+    if (!!window?.clarity) {
+      const email = localStorage.getItem("email")
+      console.log("Identifying user", email)
+      window.clarity('identify', email, null, null, email)
+    }
+  }, [])
 
   const isCurrentDashboardUADashboard = useMemo(() => {
     if (!dashboards) {
