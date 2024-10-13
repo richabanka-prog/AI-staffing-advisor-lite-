@@ -426,7 +426,7 @@ const Reports = ({
       const config = REPORTS_CONFIG_MAP[selectedTab]
       const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
         .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
-      let defaultMetrics = config.DEFAULT_COLUMNS.metrics
+      let defaultMetrics = config.DEFAULT_COLUMNS.metrics.map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
 
       if (globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) {
         defaultMetrics = defaultMetrics
