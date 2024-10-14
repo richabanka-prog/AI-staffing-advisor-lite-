@@ -81,3 +81,4 @@ export const ContentContainer = styled.div`
   justify-content: center;
   flex : 1;
 `;
+export const ChartContainer = styled.div``;

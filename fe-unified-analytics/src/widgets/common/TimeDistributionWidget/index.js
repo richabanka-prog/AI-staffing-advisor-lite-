@@ -7,6 +7,7 @@ import {
   Filters,
   TitleContainer,
   ContentContainer,
+  ChartContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -102,7 +103,9 @@ const TimeDistributionWidget = ({
       {
         !!timeChartOptions && (
           <ContentContainer>
-            <Chart options={timeChartOptions} />
+            <ChartContainer>
+              <Chart options={timeChartOptions} />
+            </ChartContainer>
           </ContentContainer>
         )
       }
