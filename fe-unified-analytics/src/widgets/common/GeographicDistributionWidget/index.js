@@ -60,7 +60,7 @@ const GeographicDistributionWidget = ({
     setSelectedCountry(option);
     onTrackMixPanelEvent(
       config?.mixPanelCountryDropdownEventName ||
-        "Geographic Distribution Option Selected",
+      "Geographic Distribution Option Selected",
       {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
         "Option Selected": metricFilter?.display,
@@ -151,7 +151,7 @@ const GeographicDistributionWidget = ({
   ]);
 
   return (
-    <GeographicDistributionContainer>
+    <GeographicDistributionContainer isEmpty={(!data?.length || (!isLoading && !chartOptions))}>
       <HeaderContainer screenWidth={uiConfig?.width}>
         <TitleContainer screenWidth={uiConfig?.width}>
           {
@@ -211,7 +211,7 @@ const GeographicDistributionWidget = ({
         )
       }
       {(!data?.length || (!isLoading && !chartOptions)) && (
-        <WidgetEmptyState/>
+        <WidgetEmptyState />
       )}
       {
         !!chartOptions && !isLoading && !!data?.length && (

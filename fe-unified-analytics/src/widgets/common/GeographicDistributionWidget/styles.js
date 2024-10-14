@@ -7,6 +7,9 @@ export const GeographicDistributionContainer = styled.div`
   padding: 0.8rem 1rem;
   flex: 1;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: ${props => props.isEmpty ? "0" : "1rem"};
 `;
 export const EmptyContainer = styled.div`
   width: 100%;

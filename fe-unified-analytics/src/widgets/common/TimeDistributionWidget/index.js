@@ -60,7 +60,7 @@ const TimeDistributionWidget = ({
   };
 
   return (
-    <TimeDistributionContainer>
+    <TimeDistributionContainer isEmpty={!timeChartOptions}>
       <HeaderContainer screenWidth={uiConfig?.width}>
         <Filters screenWidth={uiConfig?.width}>
           {
@@ -96,7 +96,7 @@ const TimeDistributionWidget = ({
       </HeaderContainer>
       {
         !timeChartOptions && (
-         <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
       {
