@@ -55,7 +55,6 @@ import {
   CURRENCY_KEYS,
   JOB_SITE_IDENTIFIERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
-  CURRENCY_KEYS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
