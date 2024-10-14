@@ -102,11 +102,11 @@ const TimeDistributionWidget = ({
       }
       {
         !!timeChartOptions && (
-          <ContentContainer>
-            <ChartContainer>
-              <Chart options={timeChartOptions} />
-            </ChartContainer>
-          </ContentContainer>
+          // <ContentContainer>
+          <ChartContainer>
+            <Chart options={timeChartOptions} />
+          </ChartContainer>
+          // </ContentContainer>
         )
       }
     </TimeDistributionContainer>
