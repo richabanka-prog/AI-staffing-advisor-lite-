@@ -72,11 +72,11 @@ export const constructTimeChart = (
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
-      height: getChartHeight(uiConfig?.width, config, 260, 290, 340),
+      height: getChartHeight(uiConfig?.width, config, 225, 210, 310),
       spacing:
         !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? [10, 10, 0, 10]
           : [32, 32, 0, 32],
       marginBottom: 100,
