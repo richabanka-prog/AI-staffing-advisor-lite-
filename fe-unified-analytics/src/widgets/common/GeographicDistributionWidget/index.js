@@ -8,6 +8,7 @@ import {
   Link,
   HeaderRight,
   ContentContainer,
+  ChartContainer,
 } from "./styles";
 import {
   constructDemographicChart,
@@ -150,6 +151,8 @@ const GeographicDistributionWidget = ({
     uiConfig,
   ]);
 
+  console.log({ chartOptions })
+
   return (
     <GeographicDistributionContainer isEmpty={(!data?.length || (!isLoading && !chartOptions))}>
       <HeaderContainer screenWidth={uiConfig?.width}>
@@ -216,11 +219,13 @@ const GeographicDistributionWidget = ({
       {
         !!chartOptions && !isLoading && !!data?.length && (
           <ContentContainer>
-            <Chart
-              options={chartOptions}
-              constructorType={"mapChart"}
-              key="mapChart"
-            />
+            <ChartContainer>
+              <Chart
+                options={chartOptions}
+                constructorType={"mapChart"}
+                key="mapChart"
+              />
+            </ChartContainer>
           </ContentContainer>
         )
       }

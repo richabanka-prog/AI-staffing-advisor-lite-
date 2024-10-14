@@ -116,3 +116,4 @@ export const ContentContainer = styled.div`
     align-items: center;
     justify-content: center;
 `;
+export const ChartContainer = styled.div``;

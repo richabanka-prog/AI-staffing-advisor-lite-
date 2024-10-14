@@ -124,8 +124,8 @@ export const constructDemographicChart = async (
       height: getChartHeight(uiConfig?.width, config, 220, 240, 320),
       spacing:
         !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.TABLET
+          !!uiConfig.width &&
+          uiConfig.width < DEVICE_SIZES_PX.TABLET
           ? [10, 32, 0, 32]
           : [32, 32, 0, 32],
       zoomType: "null",
