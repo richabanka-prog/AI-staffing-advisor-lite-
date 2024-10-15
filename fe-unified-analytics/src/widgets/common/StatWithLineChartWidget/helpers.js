@@ -124,8 +124,8 @@ export const getDesciptionFields = (data, config, filter) => {
   if (config?.options) {
     return {
       description: `${config?.scorePrefix} ${filter?.display.startsWith(config?.scorePrefix)
-          ? filter?.display.split(" ").slice(1)
-          : filter?.display
+        ? filter?.display.split(" ").slice(1)
+        : filter?.display
         }`,
     };
   }
@@ -133,8 +133,8 @@ export const getDesciptionFields = (data, config, filter) => {
     const diffValue = getDiffValue(data, config);
     const diffPercentage = getDiffPercentage(data, config);
     return {
-      diffIcon : getDiffIcon(diffValue),
-      description : getDescription(diffPercentage),
+      diffIcon: getDiffIcon(diffValue),
+      description: getDescription(diffPercentage),
     }
   }
 }
@@ -164,8 +164,8 @@ export const getScore = (data, config, filter) => {
         "Current"
     )
     : data;
-  
-  if(!currentData?.length){
+
+  if (!currentData?.length) {
     return null;
   }
 
@@ -197,7 +197,7 @@ export const getScore = (data, config, filter) => {
   if (config?.scoreParseType === "averagePercentage") {
     const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / currentData?.length
     return {
-      value: `${Number(average).toFixed(2) * 100} %`,
+      value: `${(Number(average) * 100).toFixed(2)} %`,
       ...getDesciptionFields(data, config, filter)
     }
   }
@@ -207,7 +207,7 @@ function getSeriesData(data, config, filter) {
   let yAxisTargetKey, yAxisValueKey, type, display;
 
   if (filter) {
-    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type , display} = filter);
+    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type, display } = filter);
   } else {
     yAxisTargetKey = config.yAxisTargetKey;
     yAxisValueKey = config.yAxisValueKey;
@@ -249,11 +249,11 @@ function getSeriesData(data, config, filter) {
           x:
             config?.xAxisType === "month"
               ? Date.parse(
-                  getDateStringFromMonthAndYear(
-                    item[config.dateMonthTargetKey][config.dateMonthValueKey],
-                    item[config.dateYearTargetKey][config.dateYearValueKey]
-                  )
+                getDateStringFromMonthAndYear(
+                  item[config.dateMonthTargetKey][config.dateMonthValueKey],
+                  item[config.dateYearTargetKey][config.dateYearValueKey]
                 )
+              )
               : Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
         })),
         color: isDataSame(
@@ -325,7 +325,7 @@ const getYAxisData = (data, config, filter) => {
   }
 }
 
-export const constructChart = (data, config, filter,currencySign, uiConfig) => {
+export const constructChart = (data, config, filter, currencySign, uiConfig) => {
   if (!data?.length || !config) return null;
 
   let yAxisTargetKey, yAxisValueKey, type;
@@ -376,9 +376,9 @@ export const constructChart = (data, config, filter,currencySign, uiConfig) => {
               timeZone: "UTC",
             });
             if (config?.xAxisType === "month") {
-              return month; 
+              return month;
             } else {
-              return `${d.getUTCDate()} ${month}`; 
+              return `${d.getUTCDate()} ${month}`;
             }
           },
         },
@@ -410,9 +410,9 @@ export const constructChart = (data, config, filter,currencySign, uiConfig) => {
             value={
               config?.xAxisType === "month"
                 ? formatNumberThousandSeparated(
-                    this.y,
-                    CURRENCY_SIGN_TO_KEY_MAP[currencySign]
-                  )
+                  this.y,
+                  CURRENCY_SIGN_TO_KEY_MAP[currencySign]
+                )
                 : `${formattedValue}${getPrefix(suffix)}`
             }
           />
