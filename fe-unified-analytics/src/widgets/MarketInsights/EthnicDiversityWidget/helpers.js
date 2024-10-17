@@ -3,8 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { getChartHeight } from "../../../utils/helpers";
 
+export const isDataNull = (data, config) => {
+  if (!data || !config) return true
+  const isEmpty = config?.dataMap.every((dataObj) => !data?.[dataObj?.dataTargetKey]?.[dataObj?.dataValueKey]);
+  return isEmpty
+}
+
 export const getChartDataOptions = ({ dataToParse, config, uiConfig }) => {
-  if (!dataToParse || !config) {
+  if (!dataToParse || !config || isDataNull(dataToParse, config)) {
     return null;
   }
 
@@ -19,7 +25,7 @@ export const getChartDataOptions = ({ dataToParse, config, uiConfig }) => {
     chart: {
       type: "bar",
       zoomType: "y",
-      height: getChartHeight(uiConfig?.width, 160, 180, 200),
+      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
     },
     title: null,
     credits: {
