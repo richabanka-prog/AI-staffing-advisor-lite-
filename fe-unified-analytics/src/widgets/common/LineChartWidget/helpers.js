@@ -58,6 +58,7 @@ export const constructChart = (data, config) => {
       title: {
         enabled: false,
       },
+      min: 0,
       visible: false,
       labels: {
         enabled: false,

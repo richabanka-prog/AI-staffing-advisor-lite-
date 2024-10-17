@@ -14,7 +14,6 @@ import Loader from "../common/Loader";
 import Sidebar from "../common/Sidebar";
 import HamburgerMenu from "../common/HamburgerMenu";
 import ErrorPage from "../../pages/Error";
-import Upgrade from "../../pages/Upgrade";
 import MarketInsights from "../../pages/MarketInsights";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
@@ -39,6 +38,7 @@ import {
   getMobileViewDashboardList,
   hasFilterLevelChanged,
   getWeekStartDay,
+  getApiIdentifierKey
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -177,9 +177,12 @@ function MainApp() {
     refetch: refetchEmbedUrl,
     status,
   } = useFetchEmbeddedUrl(
-    currentProduct?.apiIdentifierKey,
-    buildEmbedUrlParams(currentProduct, Object.fromEntries([...searchParams]))
-  );
+    getApiIdentifierKey(currentProduct),
+    buildEmbedUrlParams(
+      currentProduct,
+      Object.fromEntries([...searchParams])
+    )
+  )
 
   const hierarchyRes = useFetchHierarchies(products);
 
@@ -276,10 +279,10 @@ function MainApp() {
         return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
           ? params
           : {
-              ...params,
-              [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-                userMetadata.primaryCurrency.toLowerCase(),
-            };
+            ...params,
+            [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
+              userMetadata.primaryCurrency.toLowerCase(),
+          };
       });
     }
   }, [userMetadata, setSearchParams, models]);
@@ -619,7 +622,7 @@ function MainApp() {
             setRoadmapIframe={setRoadmapIframe}
             showRoadmapFeature={showRoadmapFeature}
             unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
-          />  
+          />
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
             <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />} />
@@ -668,7 +671,7 @@ function MainApp() {
                 setRoadmapIframe={setRoadmapIframe}
                 setSeenRoadmapFeatures={setSeenRoadmapFeatures}
               />
-              }
+            }
             />
             <Route
               path={`${PROGRAMMATIC_ROUTE}/*`}
@@ -700,10 +703,10 @@ function MainApp() {
           {(isEmbedUrlLoading ||
             isProductsLoading ||
             isUserMetadataLoading) && (
-            <EmptyContainer>
-              <Loader size="medium" />
-            </EmptyContainer>
-          )}
+              <EmptyContainer>
+                <Loader size="medium" />
+              </EmptyContainer>
+            )}
           {!isEmbedUrlLoading && !!embedUrl && status === "success" && (
             <Outlet />
           )}

@@ -19,7 +19,7 @@ import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic
 import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
 import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
 import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE } from "./AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE, MARKET_INSIGHTS_ROUTE } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
@@ -207,22 +207,15 @@ export const UNIFIED_VIEW_IDENTIFIERS = {
 
 export const MARKET_INSIGHTS_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
-  apiIdentifierKey: "programmatic",
+  apiIdentifierKey: "market-insights",
   display: "Programmatic",
   dashboardMapIdentifierKey: "client",
-  route: PROGRAMMATIC_ROUTE,
+  route: MARKET_INSIGHTS_ROUTE,
   icon: "programmatic",
   modelKey: "marketInsights",
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.AGENCY_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID,
-    LOOKER_FILTER_KEYS.CAMPAIGN_ID,
-    LOOKER_FILTER_KEYS.JOB_GROUP_ID,
-    LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
-    LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
-    LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD
   ],
   subtitle: "Track, manage and forecast your campaign performance",
 }

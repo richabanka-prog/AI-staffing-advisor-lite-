@@ -63,13 +63,14 @@ const NavBarFilter = ({
     dashboards,
     hierarchy,
     views,
-    exchangeVisibility
+    exchangeVisibility,
   } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
-    exchangeVisibility: state.exchangeVisibility
+    exchangeVisibility: state.exchangeVisibility,
+    setEmbedUrl: state.setEmbedUrl
   })))
 
   const {
