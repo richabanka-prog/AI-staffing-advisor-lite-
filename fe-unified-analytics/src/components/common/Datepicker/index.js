@@ -126,6 +126,7 @@ const Datepicker = ({
       })
       if (option) {
         setDateOption(option);
+        setWeekOptions([])
         prev.option = option;
         opt = option
       } else {
@@ -143,10 +144,13 @@ const Datepicker = ({
             const endIndex = weeks?.findIndex(item => isSameDay(item.end, selected[1]))
             const weekSelected = weeks?.slice(endIndex, startIndex + 1).sort((a, b) => compareAsc(a.start, b.start))
             setWeekOptions(weekSelected)
+          } else {
+            setWeekOptions([])
           }
         } else {
           const custom = DATE_OPTIONS.find(item => item.key === 'custom')
           setDateOption(custom)
+          setWeekOptions([])
           prev.option = custom;
           opt = custom
         }
@@ -156,6 +160,7 @@ const Datepicker = ({
       const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
       setDateRange(thisMonth.getDateRange());
       setDateOption(thisMonth)
+      setWeekOptions([])
       setPrevState({
         range: thisMonth.getDateRange(),
         option: thisMonth

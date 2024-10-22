@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { compareDesc } from "date-fns";
+import { compareAsc } from "date-fns";
 
 import useOnClickOutside from "../../../../utils/useOnClickOutside";
 import {
@@ -39,7 +39,7 @@ const WeekSelection = ({
     if (!!doesExist) {
       setSelectedOptions(so => so.filter(item => item[idKey] !== option[idKey]))
     } else {
-      const sorted = [...selectedOptions, option].sort((a, b) => compareDesc(a[idKey], b[idKey]))
+      const sorted = [...selectedOptions, option].sort((a, b) => compareAsc(a[idKey], b[idKey]))
       setSelectedOptions(sorted)
     }
   }
@@ -60,22 +60,25 @@ const WeekSelection = ({
     const first = options.findIndex(item => item[idKey] === selectedOptions[0][idKey])
     const last = options.findIndex(item => item[idKey] === selectedOptions.at(-1)[idKey])
     const current = options.findIndex(item => item[idKey] === option[idKey])
-    return !(current === (first - 1) || current === (last + 1))
+    return !(current === (first + 1) || current === (last - 1))
   }
+
+  const isSelectionValid = () => {
+    if (!selectedOptions?.length) return false
+    const weekNumbers = selectedOptions.map(item => item[idKey])
+    const isConsecutive = weekNumbers.every((item, index) => {
+      if (index === 0) return true
+      return item - weekNumbers[index - 1] === 1
+    })
+
+    return isConsecutive
+  }
+
+  const disabledText = !selectedOptions?.length ? "Select at least one week" : isSelectionValid() ? "" : "Select adjacent weeks"
 
   useEffect(() => {
     setSelectedOptions(!!selected?.length ? selected : [])
   }, [selected]);
-
-  useEffect(() => {
-    if (options?.find(item => item.name === "All")) {
-      if (!selectedOptions?.find(item => item.name === "All") && selectedOptions.length === options.length - 1) {
-        setSelectedOptions(options)
-      } else if (selectedOptions?.find(item => item.name === "All") && selectedOptions.length === options.length - 1) {
-        setSelectedOptions(so => so.filter(item => item[displayKey] !== "All"))
-      }
-    }
-  }, [selectedOptions, options])
 
   useOnClickOutside(wrapperRef, () => {
     onClose()
@@ -123,8 +126,8 @@ const WeekSelection = ({
           )}
         </Options>
       </Body>
-      <Footer disabled={!selectedOptions.length} onClick={!!selectedOptions.length ? handleSubmit : null}>
-        <Tooltip text={!selectedOptions.length ? "Select atleast 1 option" : ""}>
+      <Footer disabled={!isSelectionValid()} onClick={isSelectionValid() ? handleSubmit : null}>
+        <Tooltip text={disabledText}>
           <Submit>DONE</Submit>
         </Tooltip>
       </Footer>
