@@ -57,10 +57,11 @@ const WeekSelection = ({
     if (!selectedOptions?.length) return false
     const isSelected = selectedOptions.find(item => item[idKey] === option[idKey])
     if (!!isSelected) return false
-    const first = options.findIndex(item => item[idKey] === selectedOptions[0][idKey])
-    const last = options.findIndex(item => item[idKey] === selectedOptions.at(-1)[idKey])
-    const current = options.findIndex(item => item[idKey] === option[idKey])
-    return !(current === (first + 1) || current === (last - 1))
+    const prev = options.findIndex(item => item[idKey] === (option[idKey] - 1))
+    const next = options.findIndex(item => item[idKey] === (option[idKey] + 1))
+    const isPreviousSelected = !!selectedOptions.find(item => item[idKey] === options?.[prev]?.[idKey])
+    const isNextSelected = !!selectedOptions.find(item => item[idKey] === options?.[next]?.[idKey])
+    return !(isPreviousSelected || isNextSelected)
   }
 
   const isSelectionValid = () => {
