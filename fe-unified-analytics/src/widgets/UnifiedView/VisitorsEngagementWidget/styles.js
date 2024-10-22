@@ -19,6 +19,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+  border-bottom: 1px solid #EDF2F7;
 
   ${(props) =>
     !!props.screenWidth &&
