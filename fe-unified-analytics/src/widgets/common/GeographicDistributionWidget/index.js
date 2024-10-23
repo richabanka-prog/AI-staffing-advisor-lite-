@@ -177,7 +177,7 @@ const GeographicDistributionWidget = ({
         <HeaderRight screenWidth={uiConfig?.width}>
           {
             (!!config?.countrySelection && !!data?.length) &&
-            (countriesList && countriesList.length > 1 ? (
+            (!!countriesList?.length && (
               <Dropdown
                 idKey="display"
                 valueKey="display"
@@ -186,11 +186,7 @@ const GeographicDistributionWidget = ({
                 onChange={onCountryChange}
                 {...getDropdownOptionsStyles(uiConfig)}
               />
-            ) : selectedCountry && !!selectedCountry.display ? (
-              <span className="Demographic__label">
-                {selectedCountry.display}
-              </span>
-            ) : null)}
+            ))}
           {
             config?.viewMore &&
             !!chartOptions &&

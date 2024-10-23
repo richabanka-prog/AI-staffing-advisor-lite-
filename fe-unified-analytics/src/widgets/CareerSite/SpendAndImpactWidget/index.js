@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   SpendAndImpactWidgetContainer,
   Header,
+  TitleContainer,
   InfoContainer,
   IconContainer,
   Arrow,
@@ -62,31 +63,33 @@ const SpendAndImpactWidget = ({
       {
         !!config?.showTitle && (
           <Header>
-            <Title text={config?.title || ""} />
-            {
-              !!config?.infoText && (
-                <IconContainer>
-                  <Icon
-                    name="info"
-                    onMouseEnter={() => toggleHovering(true)}
-                    onMouseLeave={() => toggleHovering(false)}
-                    height="18"
-                    width="18"
-                    style={{ cursor: "pointer", paddingTop: "0.1rem" }}
-                  />
-                  {
-                    isInfoHovering && (
-                      <>
-                        <InfoContainer screenWidth={uiConfig?.width}>
-                          <p>{config?.infoText || ""}</p>
-                        </InfoContainer>
-                        <Arrow />
-                      </>
-                    )
-                  }
-                </IconContainer>
-              )
-            }
+            <TitleContainer>
+              <Title text={config?.title || ""} />
+              {
+                !!config?.infoText && (
+                  <IconContainer>
+                    <Icon
+                      name="info"
+                      onMouseEnter={() => toggleHovering(true)}
+                      onMouseLeave={() => toggleHovering(false)}
+                      height="18"
+                      width="18"
+                      style={{ cursor: "pointer", paddingTop: "0.1rem" }}
+                    />
+                    {
+                      isInfoHovering && (
+                        <>
+                          <InfoContainer screenWidth={uiConfig?.width}>
+                            <p>{config?.infoText || ""}</p>
+                          </InfoContainer>
+                          <Arrow />
+                        </>
+                      )
+                    }
+                  </IconContainer>
+                )
+              }
+            </TitleContainer>
             {!!config?.optionSelection && (
               <Dropdown
                 options={options}

@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   PieChartWithLegendsWidgetContainer,
   Header,
+  TitleContainer,
   ContentContainer,
   ChartContainer,
   LegendsContainer,
@@ -100,31 +101,33 @@ const PieChartWithLegendsWidget = ({
   return (
     <PieChartWithLegendsWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
       <Header screenWidth={uiConfig?.width}>
-        {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          !!config?.infoText && (
-            <IconContainer>
-              <Icon
-                name="info"
-                onMouseEnter={() => toggleHovering(true)}
-                onMouseLeave={() => toggleHovering(false)}
-                height="18"
-                width="18"
-                style={{ cursor: "pointer", paddingTop: "0.1rem" }}
-              />
-              {
-                isInfoHovering && (
-                  <>
-                    <InfoContainer screenWidth={uiConfig?.width}>
-                      <p>{config?.infoText || ""}</p>
-                    </InfoContainer>
-                    <Arrow />
-                  </>
-                )
-              }
-            </IconContainer>
-          )
-        }
+        <TitleContainer>
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {
+            !!config?.infoText && (
+              <IconContainer>
+                <Icon
+                  name="info"
+                  onMouseEnter={() => toggleHovering(true)}
+                  onMouseLeave={() => toggleHovering(false)}
+                  height="18"
+                  width="18"
+                  style={{ cursor: "pointer", paddingTop: "0.1rem" }}
+                />
+                {
+                  isInfoHovering && (
+                    <>
+                      <InfoContainer screenWidth={uiConfig?.width}>
+                        <p>{config?.infoText || ""}</p>
+                      </InfoContainer>
+                      <Arrow />
+                    </>
+                  )
+                }
+              </IconContainer>
+            )
+          }
+        </TitleContainer>
         {!!config?.optionSelection &&
           !!options?.length && (
             <Dropdown

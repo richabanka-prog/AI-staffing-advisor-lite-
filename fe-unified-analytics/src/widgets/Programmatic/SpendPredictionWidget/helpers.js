@@ -31,7 +31,7 @@ const LEGENDS = [
     ),
   },
   {
-    title: "Budget cap",
+    title: "Max budget",
     element: <BudgetCapLegend />,
   },
 ];

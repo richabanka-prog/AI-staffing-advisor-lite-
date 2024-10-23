@@ -80,12 +80,12 @@ export const Legend = styled.span`
   .l1 {
     width: 0.8rem;
     height: 0.4rem;
-    background-color: #828deb;
+    background-color: #6E78D9;
   }
   .l2 {
     width: 0.8rem;
     height: 0.1rem;
-    background-color: #202e8c;
+    background-color: #30388D80;
   }
 `;
 export const Link = styled.a`

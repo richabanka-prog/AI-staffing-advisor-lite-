@@ -18,19 +18,23 @@ const parseChartData = (data, config, labels) => {
   if (!data?.length || !config || !labels?.length) return []
 
   const labelsArr = labels.map(label => label.toLocaleLowerCase())
-  const series = labelsArr.map(label => {
+  const seriesData = labelsArr.map(label => {
     return data.find(item => item?.[config.labelTargetKey]?.[config.labelValueKey].toLocaleLowerCase() === label)
   })
-  return series.map((item, index) => {
-    const data = config?.dataMap?.map(mapItem => {
+
+  const series = seriesData.map((item, index) => ({
+    name: item?.[config.labelTargetKey]?.[config.labelValueKey],
+    type: index === 0 ? "column" : "spline",
+    color: config?.colors[index],
+    yAxis: index,
+    marker: {
+      enabled: !!data && data.length === 1,
+    },
+    data: config?.dataMap?.map(mapItem => {
       return item?.[mapItem.dataTargetKey]?.[mapItem.dataValueKey]
-    })
-    return {
-      name: item?.[config.labelTargetKey]?.[config.labelValueKey],
-      data,
-      color: config?.colors[index]
-    }
-  })
+    }),
+  }))
+  return series
 }
 
 export const constructChart = (data, config, labels, uiConfig) => {
@@ -42,49 +46,84 @@ export const constructChart = (data, config, labels, uiConfig) => {
       height: getChartHeight(uiConfig?.width, config, 200, 280, 280),
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: '',
-    },
-    subtitle: {
-      enabled: false
-    },
-    xAxis: {
-      type: "category",
-      categories: config?.dataMap.map(item => item.name),
-    },
-    yAxis: {
-      min: 0,
-      title: {
-        enabled: false
-      }
-    },
-    legend: {
-      enabled: false
+      text: "",
     },
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const name = this.series.name
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y)
-        const xAxisLabel = this.x
+        const title = this.key;
+        const dataSet1 = data.find(item => item[config.labelTargetKey][config.labelValueKey] === labels[0])
+        const dataSet2 = data.find(item => item[config.labelTargetKey][config.labelValueKey] === labels[1])
+        const dataMap = config.dataMap.find(item => item.name === title)
+        const value1 = dataSet1[dataMap.dataTargetKey][dataMap.dataValueKey]
+        const value2 = dataSet2[dataMap.dataTargetKey][dataMap.dataValueKey]
+
+        const multiSeriesList = [
+          {
+            label: labels[0],
+            value: formatNumberThousandSeparatedWithoutCurrency(value1),
+          },
+          {
+            label: labels[1],
+            value: formatNumberThousandSeparatedWithoutCurrency(value2),
+          },
+        ];
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={xAxisLabel}
-            label={name}
-            value={value}
+            title={title}
+            multiSeriesList={multiSeriesList}
           />
         );
       },
     },
+    xAxis: [
+      {
+        type: "category",
+        categories: config?.dataMap.map(item => item.name),
+        tickLength: 0.8,
+        lineColor: '#929AAF',
+        lineWidth: 2
+      },
+    ],
+    yAxis: [
+      {
+        min: 0,
+        title: {
+          text: labels[0],
+        },
+        labels: {
+          style: {
+            color: "#777777",
+          },
+        },
+      },
+      {
+        min: 0,
+        title: {
+          text: labels[1],
+        },
+        labels: {
+          style: {
+            color: "#777777",
+          },
+        },
+        opposite: true,
+      },
+    ],
+    legend: {
+      enabled: false,
+    },
+    series: chartData,
     plotOptions: {
       series: {
-        lineWidth: 2,
-        borderRadiusTopLeft: "5px",
-        borderRadiusTopRight: "5px",
+        lineWidth: 1,
+        borderRadiusTopLeft: "3px",
+        borderRadiusTopRight: "3px",
         states: {
           inactive: {
             opacity: 1,
@@ -92,11 +131,8 @@ export const constructChart = (data, config, labels, uiConfig) => {
         },
       },
       column: {
-        maxPointWidth: 16,
-        pointPadding: 0.2,
-        groupPadding: 0.4,
-      }
+        pointWidth: 15,
+      },
     },
-    series: chartData
-  }
+  };
 }

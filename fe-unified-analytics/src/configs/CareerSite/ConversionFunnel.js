@@ -9,7 +9,7 @@ export const CONVERSION_FUNNEL_CONFIG = {
     "statTargetKey": "conversion_funnel.value",
     "statValueKey": "value",
     "dropTargetKey": "conversion_funnel.drop_from_prev_state",
-    "dropValueKey": "rendered"
+    "dropValueKey": "value"
   },
   "filterTargets": [
     {
@@ -31,19 +31,17 @@ export const CONVERSION_FUNNEL_CONFIG = {
   "defaultOptionKey": "-NULL",
   "defaultOptionDisplay": "All sources"
 }
-
 export const CONVERSION_FUNNEL_DATA = [
   {
     "conversion_funnel.sortBy": {
       "value": 0
     },
     "conversion_funnel.metric": {
-      "value": "CS Visit"
+      "value": "Career Site Visit"
     },
     "conversion_funnel.value": {
-      "value": 20206,
-      "rendered": "20,206",
-      "filterable_value": "20206.0"
+      "value": 8445,
+      "rendered": "8,445"
     },
     "conversion_funnel.conversion_from_previous_state": {
       "value": null,
@@ -62,17 +60,16 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": "Job Page Visit"
     },
     "conversion_funnel.value": {
-      "value": 11677,
-      "rendered": "11,677",
-      "filterable_value": "11677.0"
+      "value": 5265,
+      "rendered": "5,265"
     },
     "conversion_funnel.conversion_from_previous_state": {
-      "value": 0.57789765416213,
-      "rendered": "57.79%"
+      "value": 0.623446,
+      "rendered": "62.34%"
     },
     "conversion_funnel.drop_from_prev_state": {
-      "value": "42.21%",
-      "filterable_value": "\"42.21%\""
+      "value": "37.66%",
+      "filterable_value": "\"37.66%\""
     }
   },
   {
@@ -83,16 +80,16 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": "Apply Started"
     },
     "conversion_funnel.value": {
-      "value": 25,
-      "filterable_value": "25.0"
+      "value": 2444,
+      "rendered": "2,444"
     },
     "conversion_funnel.conversion_from_previous_state": {
-      "value": 0.00214096086323542,
-      "rendered": "0.21%"
+      "value": 0.464198,
+      "rendered": "46.42%"
     },
     "conversion_funnel.drop_from_prev_state": {
-      "value": "99.79%",
-      "filterable_value": "\"99.79%\""
+      "value": "53.58%",
+      "filterable_value": "\"53.58%\""
     }
   },
   {
@@ -100,20 +97,19 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 3
     },
     "conversion_funnel.metric": {
-      "value": "Apply Finish"
+      "value": "Apply Finished"
     },
     "conversion_funnel.value": {
-      "value": 0,
-      "filterable_value": "0.0"
+      "value": 2124,
+      "rendered": "2,124"
     },
     "conversion_funnel.conversion_from_previous_state": {
-      "value": 0,
-      "rendered": "0.00%",
-      "filterable_value": "0.0"
+      "value": 0.869067,
+      "rendered": "86.91%"
     },
     "conversion_funnel.drop_from_prev_state": {
-      "value": "100%",
-      "filterable_value": "\"100%\""
+      "value": "13.09%",
+      "filterable_value": "\"13.09%\""
     }
   },
   {
@@ -124,15 +120,15 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": "Hired"
     },
     "conversion_funnel.value": {
-      "value": 0,
-      "filterable_value": "0.0"
+      "value": 0
     },
     "conversion_funnel.conversion_from_previous_state": {
-      "value": null,
-      "filterable_value": "NULL"
+      "value": 0,
+      "rendered": "0.00%"
     },
     "conversion_funnel.drop_from_prev_state": {
-      "value": "No Drop"
+      "value": "100.00%",
+      "filterable_value": "\"100.00%\""
     }
   }
 ]

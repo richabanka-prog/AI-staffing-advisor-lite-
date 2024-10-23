@@ -26,6 +26,11 @@ export const Header = styled.div`
       margin-bottom: 0.5rem;
     `}
 `;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
@@ -74,6 +79,7 @@ export const Label = styled.div`
 export const IconContainer = styled.div`
   position: relative;
   overflow: visible;
+  display: flex;
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;
