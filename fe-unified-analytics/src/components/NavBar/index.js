@@ -115,7 +115,7 @@ const NavBar = ({
           isNavbarFilterVisible={isNavbarFilterVisible}
         />
       </LogoContainer>
-      <AppSwitcher id="app-switch"/>
+      {/* <AppSwitcher id="app-switch"/> */}
       <ProfileContainer>
         <ProfileLogo />
       </ProfileContainer>
