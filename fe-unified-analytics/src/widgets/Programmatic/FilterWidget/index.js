@@ -26,6 +26,8 @@ import FilterGroup from "./FilterGroup";
 import Mixpanel from "../../../services/MixPanel";
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../../configs/Programmatic/HiringFunnel";
 import { SOURCE_WISE_CONFIG_HOME } from "../../../configs/Programmatic/SourceWise";
+import { useGlobalFiltersStore } from "../../../stores/global";
+import { useShallow } from "zustand/react/shallow";
 
 const FilterWidget = ({
   data,
@@ -49,6 +51,12 @@ const FilterWidget = ({
       setSelected((sel) => sel.filter((item) => item !== option));
     }
   };
+
+  const { globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
 
   const onSubmit = () => {
     if (onFilterChange) {
@@ -161,9 +169,24 @@ const FilterWidget = ({
     return [];
   }, [data, selected, filters, config, dashboardKey]);
 
+  const filterOptionsBasedOnFilteredData = (filterGroup, filteredData) => {
+    const allowedFilterOptions = new Set(
+      filteredData?.map((option) => option?.["filter_data.attributes"])
+    );
+    return filterGroup?.map((group) => {
+      const filteredOptions = group.options.filter((option) =>
+        allowedFilterOptions.has(option.filterValue)
+      );
+      return { ...group, options: filteredOptions };
+    });
+  }
+  
+
   useEffect(() => {
     if (!!filteredData?.length && !!config) {
-      const initialFilterGroups = parseGroupData(filteredData, config);
+      const storedFilterGroup = JSON.parse(localStorage.getItem(globalFilters?.clientId));
+      const updatedStoredFilterGroup = filterOptionsBasedOnFilteredData(storedFilterGroup, filteredData);
+      const initialFilterGroups = updatedStoredFilterGroup || parseGroupData(filteredData, config);
       setFilterGroups(initialFilterGroups);
       setPreviousGroups(initialFilterGroups);
     }
@@ -269,6 +292,11 @@ const FilterWidget = ({
           }
         });
       });
+      
+      localStorage.setItem(
+        globalFilters?.clientId || "order",
+        JSON.stringify(filterGroupsCopy)
+      );
       setSelected(final);
       setFilterGroups(filterGroupsCopy);
     }
