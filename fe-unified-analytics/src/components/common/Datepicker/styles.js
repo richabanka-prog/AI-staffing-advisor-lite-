@@ -25,6 +25,7 @@ export const DatepickerContainer = styled.div`
         top: 0.6rem;
         left: 9rem;
         z-index: 2;
+        max-width: fit-content;
       }
 
       @media screen and (min-width: 320px) and (max-width: 767px) {

@@ -47,8 +47,8 @@ export const ChartContainer = styled.div``;
 export const ChartScoreContainer = styled.div`
   display: flex;
   flex-direction: ${props => props?.isIconPresent ? "row" : "column"};
-  padding-left: ${props => props?.isIconPresent ? "" : "2rem"};
-  padding-top: ${props => props?.isIconPresent ? "" : "1rem"};
+  padding-left: ${props => (props?.isIconPresent || !props?.isBorder) ? "" : "2rem"};
+  padding-top: ${props => (props?.isIconPresent || !props?.isBorder) ? "" : "1rem"};
   gap : ${props => props?.isIconPresent ? "0.5rem" : "0"};
 `;
 export const ScoreText = styled.h3`

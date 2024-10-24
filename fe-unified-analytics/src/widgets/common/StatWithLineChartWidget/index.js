@@ -32,7 +32,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
   const currencySign = getCurrencySign(data)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selectedMetric, currencySign ,uiConfig);
+    return constructChart(data, config, selectedMetric, currencySign, uiConfig);
   }, [data, config, selectedMetric]);
 
   const score = getScore(data, config, selectedMetric);
@@ -76,16 +76,16 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
       {!!data?.length && !!chartOptions && (
         <>
           <ContentContainer isBorder={config?.applyChartBorder}>
-            <ChartScoreContainer isIconPresent={!!config?.icon}>
+            <ChartScoreContainer isIconPresent={!!config?.icon} isBorder={config?.applyChartBorder}>
               <StatsIconContainer>
                 {config?.icon && <Icon name={config?.icon} alt={config?.icon} />}
               </StatsIconContainer>
               <ScoreText isIconPresent={!!config?.icon}>
                 {config?.currencyRequired
                   ? formatNumberThousandSeparated(
-                      score?.value,
-                      CURRENCY_SIGN_TO_KEY_MAP[currencySign]
-                    )
+                    score?.value,
+                    CURRENCY_SIGN_TO_KEY_MAP[currencySign]
+                  )
                   : score?.value}
                 <br />
                 {config?.additionalText ? config.additionalText : ""}
