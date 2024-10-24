@@ -373,11 +373,15 @@ const PerformanceMetrics = ({
               <strong>Note : </strong>
               {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
             </Note>
-            <Pagination
-              pageCount={pageCount}
-              currentPage={page}
-              onPageChange={setPage}
-            />
+            {
+              pageCount > 1 && (
+                <Pagination
+                  pageCount={pageCount}
+                  currentPage={page}
+                  onPageChange={setPage}
+                />
+              )
+            }
           </PaginationContainer>
         )}
       </Body>

@@ -83,7 +83,7 @@ const SimpleTableWidget = ({
         )
       }
       {
-        (pageCount > 0 && !!data?.length) && (
+        (pageCount > 1 && !!data?.length) && (
           <PaginationContainer>
             <Pagination
               pageCount={pageCount}
