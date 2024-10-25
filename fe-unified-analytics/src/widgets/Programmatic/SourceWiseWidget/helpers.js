@@ -1,13 +1,17 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { endOfWeek, getWeek, startOfWeek, format } from "date-fns";
 
 import {
   formatUAData,
-  getFormattedDate
+  getChartHeight,
+  getFormattedDate,
+  getYAxisLabel
 } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -37,25 +41,13 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
-const getYAxisLabel = (displayKey, currency) => {
-  const type = UNITS_CONFIG.find(item => item.name === displayKey.toLowerCase())?.type
-  if (type === "currency") {
-    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`
-  }
-  if (type === "percentage") {
-    return `${displayKey} (%)`
-  }
-  return displayKey
-}
+export const constructChartOptions = (data, currencyKey, metric, uiConfig, config, timeFilter, weekStartDay) => {
+  const weekStart = parseInt(weekStartDay || 1)
 
-export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
   return {
     chart: {
       type: "areaspline",
-      height:
-        !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 240
-          : 300,
+      height: getChartHeight(uiConfig?.width, config, 240, 280, 300),
       marginRight: 80,
     },
     title: {
@@ -74,11 +66,18 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
           fontWeight: "400",
           fontSize: "0.8rem",
         },
+        useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
-          const d = new Date(this.value);
-          const day = d.getUTCDate();
-          const month = d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC", });
-          return `${day} ${month}`;
+          if (!timeFilter || timeFilter?.display === "Daily") {
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${day} ${month}`;
+          }
+          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
         },
       },
     },
@@ -96,15 +95,25 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
         const totalSpend = this.points[0].total;
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name,
-          value: formatUAData({ value: point.y, currency: currencyKey, column: metric, type: "standard" })
+          value: formatUAData({
+            value: point.y,
+            currency: currencyKey,
+            column: metric,
+            type: "standard",
+          }),
         }));
         multiSeriesList.unshift({
           label: "Total",
-          value: formatUAData({ value: totalSpend, currency: currencyKey, column: metric, type: "standard" })
+          value: formatUAData({
+            value: totalSpend,
+            currency: currencyKey,
+            column: metric,
+            type: "standard",
+          }),
         });
         return renderToStaticMarkup(
           <ChartTooltip
-            title={getFormattedDate(this.x)}
+            title={formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart })}
             multiSeriesList={multiSeriesList}
           />
         );
@@ -123,7 +132,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig) => {
       fillColor: d.color,
       color: d.color,
       marker: {
-        enabled: false
+        enabled: false,
       },
       data: d.metrics.map((metric) => ({
         y: metric.value,

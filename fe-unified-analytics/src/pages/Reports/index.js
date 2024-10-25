@@ -143,21 +143,22 @@ const Reports = ({
   let location = useLocation()
   const navigate = useNavigate();
 
-  const {
-    hierarchy,
-    views,
-    publisherFilter,
-    exchangeVisibility,
-    models
-  } = useGlobalDataStore(useShallow((state) => ({
-    embedUrl: state.embedUrl,
-    hierarchy: state.hierarchy,
-    views: state.views,
-    publisherFilter: state.publisherFilter,
-    exchangeVisibility: state.exchangeVisibility,
-    models: state.models,
-  })))
-  const { globalFilters } = useGlobalFiltersStore()
+  const { hierarchy, views, publisherFilter, exchangeVisibility, models } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        hierarchy: state.hierarchy,
+        views: state.views,
+        publisherFilter: state.publisherFilter,
+        exchangeVisibility: state.exchangeVisibility,
+        models: state.models,
+      }))
+    );
+
+  const { globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
 
   const [selectedTab, setSelectedTab] = useState("")
   const [selectedDate, setSelectedDate] = useState(null);
@@ -378,6 +379,7 @@ const Reports = ({
     globalFilters
   ])
 
+
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
 
@@ -409,7 +411,7 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
-    dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID : true)
+    // dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID : true)
     if (publisherFilter) {
       return dimensions
     }

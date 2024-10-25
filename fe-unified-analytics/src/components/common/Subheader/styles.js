@@ -17,6 +17,9 @@ export const TitleContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  @media screen and ${devices.mobile} {
+    position: static;
+  }
 `
 export const WelcomeTextContainer = styled.div`
   color: #1A202C;

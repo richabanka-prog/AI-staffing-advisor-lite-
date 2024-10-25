@@ -5,7 +5,7 @@ import { LabelText } from "../../../components/common/GaugeChart/styles";
 export const SourcingEfficiencyWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   padding: 0.8rem 1rem;
   background: #ffffff;
   height: 100%;
@@ -76,14 +76,6 @@ export const LegendText = styled.p`
   font-size: 0.9rem;
   font-weight: 400;
 `
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
 export const Banner = styled.div`
   background: #EFF3F8;
   border-radius: 0.4rem;

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -107,13 +107,13 @@ export const parseLegends = (data, config) => {
 }
 
 
-export const constructChart = (data, config) => {
+export const constructChart = (data, config, uiConfig) => {
   if (!data?.length || !config) return null;
 
   return {
     chart: {
       type: "spline",
-      height: 80,
+      height: getChartHeight(uiConfig?.width, config, 80, 80, 80),
     },
     credits: {
       enabled: false,
@@ -154,7 +154,9 @@ export const constructChart = (data, config) => {
           <ChartTooltip
             title={formatDate(this.x)}
             label={config?.title || ""}
-            value={`${formatNumberThousandSeparatedWithoutCurrency(this.y)}${config.scoreType === "percentage" ? "%" : ""}`}
+            value={`${formatNumberThousandSeparatedWithoutCurrency(this.y)}${
+              config.scoreType === "percentage" ? "%" : ""
+            }`}
           />
         );
       },
@@ -176,13 +178,19 @@ export const constructChart = (data, config) => {
       },
     },
 
-    series: [{
-      name: config?.title,
-      data: data.map(item => ({
-        y: parseChartValues(item, config),
-        x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
-      })),
-      color: isDataSame(data.map(item => item[config.scoreTargetKey][config.scoreValueKey])) ? "#F57850" : gradient
-    }],
-  }
+    series: [
+      {
+        name: config?.title,
+        data: data.map((item) => ({
+          y: parseChartValues(item, config),
+          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+        })),
+        color: isDataSame(
+          data.map((item) => item[config.scoreTargetKey][config.scoreValueKey])
+        )
+          ? "#F57850"
+          : gradient,
+      },
+    ],
+  };
 }

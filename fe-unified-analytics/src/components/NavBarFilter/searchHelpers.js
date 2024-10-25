@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
 import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
 const searchViews = (views, searchValue, product, dashboards) => {
@@ -178,6 +178,50 @@ const searchCRM = (hierarchyData, searchValue) => {
 const searchUnifiedView = (hierarchyData, searchValue) => {
   return []
 }
+
+const searchJobSite = (hierarchyData, searchValue, filters) => {
+  let results = []
+
+  for (const account of hierarchyData) {
+    const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
+    if (isValidAccount) {
+      const filters = {
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id
+      }
+      // results.push({ name: account.name, value: new URLSearchParams(filters).toString() })
+    }
+    if (!isValidAccount && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) continue
+    const subAccounts = account.subAccounts
+    if (!!subAccounts?.length) {
+      for (const subAccount of subAccounts) {
+        const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
+        if (isValidSubAccount) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+          }
+          // results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
+        }
+        if (!isValidSubAccount && !!filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
+        const sites = subAccount.sites
+        if (!!sites?.length) {
+          for (const site of sites) {
+            if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+              }
+              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+            }
+          }
+        }
+      }
+    }
+  }
+  return results.map(item => ({ ...item, product: CAREER_SITE_IDENTIFIERS }))
+}
+
 export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue = "", product, dashboards, filters }) => {
   if (!product?.productKey || !hierarchyData) return []
 
@@ -195,6 +239,8 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
       return [...results, ...searchCRM(hierarchy, searchValue, filters)]
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return [...results, ...searchUnifiedView(hierarchy, searchValue, filters)]
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return [...results, ...searchJobSite(hierarchy, searchValue, filters)]
     default:
       return results
   }

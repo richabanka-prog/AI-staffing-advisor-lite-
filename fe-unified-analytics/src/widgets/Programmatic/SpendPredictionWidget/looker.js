@@ -8,6 +8,7 @@ import { getPixelConfig } from "../../../utils/helpers";
 import { SPEND_PREDICTION_CONFIG } from "../../../configs/Programmatic/SpendPrediction";
 import { formatDate } from "../../../utils/dateHelpers";
 import { endOfWeek, startOfWeek } from "date-fns";
+import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 const NOT_JOB_FIELDS = [
   "campaign_info.campaign_name",
@@ -40,11 +41,21 @@ looker.plugins.visualizations.add({
   },
   // Set up the initial state of the visualization
   create: function (element) {
+    // Insert a <style> tag with some styles we'll use later.
+    element.innerHTML = `
+      <style>
+      </style>
+    `;
+
+    // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
+    container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
     // Render to the target element
     this.chart = ReactDOM.render(<SpendTrendsWidget config={SPEND_PREDICTION_CONFIG} />, this._textElement);
   },
@@ -96,19 +107,32 @@ looker.plugins.visualizations.add({
 
     configs = { ...configs, shouldDisplayBudget, isWeekly };
 
+    let triggerFilters = null
+    if (!!configs?.timeFilter) {
+      triggerFilters = {
+        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
+      };
+    }
+
+    console.log("Trigger filters in spend prediction widget", triggerFilters)
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in Spend prediction widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <SpendTrendsWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}
+          triggerFilters={triggerFilters}
+          onTriggerLocalFilter={(option) => {
+            onTriggerLocalFilter.call(this, option)
+          }}
         />
       </div>,
       this._textElement

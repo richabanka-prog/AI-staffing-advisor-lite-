@@ -3,8 +3,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, getFormattedDate } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getFormattedDate, getChartHeight } from "../../../utils/helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const ALL_LOCATIONS = {
   display: "All Locations",
@@ -44,12 +45,7 @@ export const constructChart = ({
   return {
     chart: {
       type: "spline",
-      height:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 150
-          : 280,
+      height: getChartHeight(uiConfig?.width, config, 150, 280, 280),
     },
     title: false,
     xAxis: {
@@ -72,7 +68,7 @@ export const constructChart = ({
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const d = new Date(this.value);
+          const d = parseDateToCurrentTimezone(this.value);
           const day = d.getUTCDate();
           const month = d.toLocaleDateString("en-US", {
             month: "short",

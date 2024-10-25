@@ -30,7 +30,6 @@ export const CONVERSION_FUNNEL_CONFIG = {
   optionValueKey: "display",
   defaultOptionKey: "-NULL",
   defaultOptionDisplay: "All sources",
-  showFirstFunnelLevelCheckbox: true,
   showFirstFunnelLevelLabel: "Start from job details"
 };
 

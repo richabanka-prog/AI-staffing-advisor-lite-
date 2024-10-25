@@ -20,10 +20,10 @@ import {
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
-import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { DASHBOARD_MAP } from "../../../constants/AppConstants";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 HighchartsAccessibility(Highcharts);
 HighchartsSankey(Highcharts);
@@ -77,10 +77,8 @@ const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
           </Link>
         )}
       </HeaderContainer>
-      {totalJobsData === 0 && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+      {!totalJobsData && (
+        <WidgetEmptyState />
       )}
       {!isSalaryDataAvailable && totalJobsData > 0 && (
         <EmptyContainer>

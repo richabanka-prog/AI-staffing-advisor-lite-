@@ -73,8 +73,14 @@ const NavBarFilter = ({
   })))
 
   const {
-    globalFilters, currentProduct
-  } = useGlobalFiltersStore()
+    globalFilters,
+    currentProduct,
+    setEmbedUrl
+  } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+    currentProduct: state.currentProduct,
+    setEmbedUrl: state.setEmbedUrl
+  })))
 
   const [isWebFilterOpen, toggleWebFilter] = useState(false);
   const [isMobileFilterOpen, toggleMobileFilter] = useState(false);
@@ -100,7 +106,7 @@ const NavBarFilter = ({
       const accounts = hierarchy?.[currentProduct?.productKey]
       return getAccounts(accounts)
     }
-  }, [hierarchy, currentProduct])
+  }, [hierarchy, currentProduct]);
 
   const subAccountOptions = useMemo(() => {
     return getSubAccounts(navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID], accountOptions)
@@ -141,6 +147,9 @@ const NavBarFilter = ({
     params[LOOKER_FILTER_KEYS.JOB_GROUP_ID] = ""
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
       delete params[LOOKER_FILTER_KEYS.FILTER_ID];
+    }
+    if (!isProductAccessible({ products, hierarchy, globalFilters: params, currentProduct })) {
+      setEmbedUrl("")
     }
     setSearchParams(params)
     toggleAccountsFilter(false)

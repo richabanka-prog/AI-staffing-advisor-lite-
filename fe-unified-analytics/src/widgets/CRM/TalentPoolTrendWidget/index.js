@@ -4,15 +4,15 @@ import HighchartsReact from "highcharts-react-official";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, parseLocations } from "./helpers";
 import {
   TalentPoolTrendWidgetContainer,
-  EmptyContainer,
   Header,
   HeaderContainer,
   TextContainer,
+  ContentContainer,
 } from "./styles";
 import {
   DEVICE_SIZES_PX,
@@ -35,16 +35,14 @@ const TalentPoolTrendWidget = ({
   onTriggerLocalFilter,
 }) => {
   const [selectedMetric, setSelectedMetric] = useState(null);
-
   const [selectedCountry, setSelectedCountry] = useState(null);
-
   const [countryList, setCountryList] = useState(null);
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
     ...(uiConfig &&
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-        width: "100%",
-      }),
+      width: "100%",
+    }),
   };
 
   const onMetricChange = (option) => {
@@ -206,13 +204,13 @@ const TalentPoolTrendWidget = ({
           </Header>
         </HeaderContainer>
         {!chartOptions && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState />
         )}
       </TextContainer>
       {!!chartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        <ContentContainer>
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+        </ContentContainer>
       )}
     </TalentPoolTrendWidgetContainer>
   );

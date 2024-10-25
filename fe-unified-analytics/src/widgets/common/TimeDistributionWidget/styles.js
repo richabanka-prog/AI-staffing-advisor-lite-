@@ -3,22 +3,12 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const TimeDistributionContainer = styled.div`
   background: #ffffff;
-  position: relative;
   padding: 0.8rem 1rem;
   flex: 1;
   height: 100%;
-`;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
+  flex-direction: column;
+  gap: ${props => props.isEmpty ? "0" : "1rem"};
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -84,3 +74,10 @@ export const TitleContainer = styled.div`
     margin-top: 0.1rem;
   }
 `;
+export const ContentContainer = styled.div`
+  display : flex;
+  align-items : center;
+  justify-content: center;
+  flex : 1;
+`;
+export const ChartContainer = styled.div``;

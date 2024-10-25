@@ -63,15 +63,15 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data speed and impact widget >>>>>>", data);
+    console.log("data spend and impact widget", data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs speed and impact widget", configs);
+    console.log("configs spend and impact widget", configs);
 
-    console.log("queryResponse speed and impact widget", queryResponse);
+    console.log("queryResponse spend and impact widget", queryResponse);
 
     const targetKeys = configs?.filterTargets || []
 
@@ -85,7 +85,7 @@ looker.plugins.visualizations.add({
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in speed and impact widget", uiConfig);
+    console.log("uiConfig in spend and impact widget", uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

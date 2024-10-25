@@ -1,14 +1,15 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { getWeek } from "date-fns";
+import { format, getWeek, startOfWeek, endOfWeek } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import {
   CURRENCY_KEY_TO_SIGN_MAP,
   DEVICE_SIZES_PX,
 } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const COLORS = [
   "#7681E8",
@@ -31,48 +32,8 @@ export const TIME_OPTIONS = [
   { key: "Monthly", display: "Monthly" }
 ]
 
-const formatDate = (timestamp, filter) => {
-  let formatted = ""
-
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  formatted = `${day} ${month}, ${year}`;
-  if (!filter) {
-    return formatted
-  }
-  switch (filter.display) {
-    case "Daily":
-      return formatted
-    case "Weekly":
-      return `Week ${getWeek(new Date(timestamp))}`
-    case "Monthly":
-      return new Date(timestamp).toLocaleString("default", {
-        month: "short",
-        timeZone: "UTC",
-      })
-  }
-};
-
 const isDataNull = (data, key) => {
   return data.every((item) => item[key]?.value === null);
-};
-
-const getYAxisLabel = (displayKey, currency) => {
-  const type = UNITS_CONFIG.find(
-    (item) => item.name === displayKey.toLowerCase()
-  )?.type;
-  if (type === "currency") {
-    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
-  }
-  if (type === "percentage") {
-    return `${displayKey} (%)`;
-  }
-  return displayKey;
 };
 
 export const constructChart = ({
@@ -87,7 +48,8 @@ export const constructChart = ({
   multiColor,
   config,
   uiConfig,
-  timeFilter
+  timeFilter,
+  weekStartDay
 }) => {
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||
@@ -101,6 +63,8 @@ export const constructChart = ({
       ? new Date(a[xAxisKey].value) - new Date(b[xAxisKey].value)
       : a[xAxisKey].value - b[xAxisKey].value
   );
+
+  const weekStart = parseInt(weekStartDay || 1)
 
   let series = [];
 
@@ -172,17 +136,7 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: !config?.viewMore
-        ? 250
-        : !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 180
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.TABLET
-            ? 210
-            : 250,
+      height: getChartHeight(uiConfig?.width, config, 180, 210, 250),
       panning: true,
       panKey: "shift",
       zoomType: "x",
@@ -202,7 +156,7 @@ export const constructChart = ({
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate =
-          xAxisKeyType === "date" ? formatDate(this.x, timeFilter) : this.key;
+          xAxisKeyType === "date" ? formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart }) : this.key;
         const value1 = Number(this.y.toFixed(2));
         if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
           return renderToStaticMarkup(
@@ -262,21 +216,23 @@ export const constructChart = ({
         }),
         tickLength: 0.8,
         labels: {
+          useHTML: timeFilter?.display === "Weekly",
           formatter: function () {
             if (xAxisKeyType !== "date") return this.value;
             if (!timeFilter || timeFilter?.display === "Daily") {
-              const d = new Date(this.value);
+              const d = parseDateToCurrentTimezone(this.value, "T");
+              const day = d.getUTCDate();
               const month = d.toLocaleDateString("en-US", {
                 month: "short",
                 timeZone: "UTC",
               });
-              return `${d.getUTCDate()} ${month}`;
+              return `${day} ${month}`;
             }
-            return formatDate(this.value, timeFilter);
+            return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
           },
         },
-        lineColor: '#929AAF',
-        lineWidth: 2
+        lineColor: "#929AAF",
+        lineWidth: 2,
       },
     ],
     yAxis: [

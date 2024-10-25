@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparated } from "../../../utils/helpers";
+import { formatNumberThousandSeparated, getChartHeight } from "../../../utils/helpers";
 import { InnerText } from "./styles";
 
 export const parseData = (data, config, filter) => {
@@ -54,7 +54,7 @@ export const constructChartDataAndLegends = (data, currencyKey, config, uiConfig
     options: {
       chart: {
         type: "pie",
-        height: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 200 : 200,
+        height: getChartHeight(uiConfig?.width, config, 200, 200, 200),
         width: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 200 : 200,
       },
       title: {
@@ -64,8 +64,8 @@ export const constructChartDataAndLegends = (data, currencyKey, config, uiConfig
         useHTML: true,
         text: renderToStaticMarkup(<InnerText>{formatNumberThousandSeparated(total, currencyKey, "compact")}</InnerText>),
         floating: true,
-        verticalAlign: 'middle',
-        y: 10
+        verticalAlign: "middle",
+        y: 10,
       },
       credits: {
         enabled: false,
@@ -93,8 +93,8 @@ export const constructChartDataAndLegends = (data, currencyKey, config, uiConfig
               enabled: false,
             },
           ],
-          size: '100%',
-          innerSize: '70%',
+          size: "100%",
+          innerSize: "70%",
         },
       },
       series: [

@@ -45,9 +45,9 @@ const MultipleColumnChartWidget = ({ config, data, uiConfig }) => {
           <EmptyText text="No data available" />
         </EmptyContainer>
       )}
-      {config?.legends && (
+      {(!!data?.length && config?.legends) && (
         <LegendsContainer>
-          {config.legends.map((legend) => (
+          {config?.legends.map((legend) => (
             <Legend key={legend.name}>
               <Marker color={legend.color} />
               <Label>{legend.name}</Label>

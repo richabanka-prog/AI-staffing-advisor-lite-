@@ -4,22 +4,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { getChartHeight } from "../../../utils/helpers";
 
 export const constructChartOptions = ({ data, config, uiConfig }) => {
   if (!data?.length || !config) return null;
 
   return {
     chart: {
-      height:
-        !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 200
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.TABLET
-          ? 220
-          : 250,
+      height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
       type: "column",
       panning: true,
       panKey: "shift",

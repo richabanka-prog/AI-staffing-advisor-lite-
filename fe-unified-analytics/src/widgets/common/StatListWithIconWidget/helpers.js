@@ -55,6 +55,16 @@ export const parseData = (data, config) => {
   if (!dataObj) {
     return null;
   }
+  if (config?.prevCurrentTargetKey) {
+    const currentData = data.find(
+      (item) =>
+        item[config?.prevCurrentTargetKey][config?.prevCurrentValueKey] ===
+        "Current"
+    );
+    if (!currentData) {
+      return null;
+    }
+  }
   const parsedData = config?.dataConfig.map((item) => ({
     title: item?.title || "",
     value: parseValueType(dataObj, item) || "N/A",

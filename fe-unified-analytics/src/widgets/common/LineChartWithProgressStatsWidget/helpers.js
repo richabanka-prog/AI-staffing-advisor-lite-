@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -16,17 +17,6 @@ const gradient = {
 const isDataSame = (data) => {
   return data.every((item, index, arr) => index > 0 ? item === arr[index - 1] : true)
 }
-
-const formatDate = (timestamp) => {
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  return `${day} ${month}, ${year}`;
-};
 
 const parseScore = (data, config) => {
   if (config?.scoreType === "percentage") {
@@ -99,20 +89,20 @@ export const getProgressBarStats = (data, config) => {
     value: parseProgressBarStats(lastObj, item),
     displayValue: parseProgressBarScale(lastObj, item),
     color: !!config.progressBarColorRequired
-      ? lastObj[item.targetKey][item.valueKey] > 30
+      ? parseProgressBarStats(lastObj, item) > 30
         ? "#6E78D9"
         : "#EC2B2B"
       : null,
   }));
 };
 
-export const constructChart = (data, config) => {
+export const constructChart = (data, config, uiConfig) => {
   if (!data?.length || !config) return null;
 
   return {
     chart: {
       type: "spline",
-      height: 80,
+      height: getChartHeight(uiConfig?.width , config , 80, 80, 80),
     },
     credits: {
       enabled: false,
@@ -128,6 +118,7 @@ export const constructChart = (data, config) => {
       labels: {
         enabled: false,
       },
+      min : 0,
     },
     xAxis: [
       {
@@ -135,12 +126,13 @@ export const constructChart = (data, config) => {
         tickLength: 0.8,
         labels: {
           formatter: function () {
-            const d = new Date(this.value);
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
               month: "short",
               timeZone: "UTC",
             });
-            return `${d.getUTCDate()} ${month}`;
+            return `${day} ${month}`;
           },
         },
       },
@@ -151,7 +143,7 @@ export const constructChart = (data, config) => {
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDate(this.x)}
+            title={formatDateForWidget(this.x)}
             label={config?.title || ""}
             value={`${formatNumberThousandSeparatedWithoutCurrency(this.y, "standard", 0, 0)}${config.scoreType === "percentage" ? "%" : ""}`}
           />

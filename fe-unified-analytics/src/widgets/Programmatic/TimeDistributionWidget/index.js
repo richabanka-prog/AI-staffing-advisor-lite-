@@ -5,7 +5,6 @@ import HighchartsReact from "highcharts-react-official";
 import {
   TimeDistributionContainer,
   HeaderContainer,
-  EmptyContainer,
   Link,
   Filters,
   InfoContainer,
@@ -18,9 +17,9 @@ import {
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Icon from "../../../components/common/Icon";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -168,9 +167,7 @@ const TimeDistributionWidget = ({
         )}
       </HeaderContainer>
       {!timeChartOptions && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState/>
       )}
       {!!timeChartOptions && (
         <HighchartsReact highcharts={Highcharts} options={timeChartOptions} />

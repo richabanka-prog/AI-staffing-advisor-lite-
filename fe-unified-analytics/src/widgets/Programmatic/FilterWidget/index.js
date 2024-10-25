@@ -7,16 +7,15 @@ import {
   Options,
   Selection,
   Footer,
-  EmptyContainer,
   Body,
   BlankLine,
 } from "./styles";
 
 import Checkbox from "../../../components/common/Checkbox";
-import EmptyText from "../../../components/common/EmptyText";
 import Button from "../../../components/common/Button";
 import RadioButton from "../../../components/common/RadioButton";
 import Title from "../../../components/common/Title";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import {
   DEVICE_SIZES_PX,
@@ -292,9 +291,7 @@ const FilterWidget = ({
         config.inputType === "radio" &&
         !!config?.title && <BlankLine />}
       {!filteredData?.length && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState/>
       )}
       <Body>
         {!!filteredData?.length &&

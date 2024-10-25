@@ -2,8 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 
 const PARTIAL_DATA_COLORS = ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"];
 const COMPLETE_DATA_COLORS = [
@@ -132,19 +131,16 @@ const getSeriesData = (data) => {
   return seriesData;
 };
 
-export const constructFunnelChart = (data, uiConfig) => {
-  if (!data?.length) return null
+export const constructFunnelChart = (data, uiConfig, config) => {
+  if (!data?.length) return null;
 
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
     chart: {
-      height: !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 220 : 230,
+      height: getChartHeight(uiConfig?.width, config, 220, 230, 230),
       margin: 0,
-      width: window.innerWidth
+      width: window.innerWidth,
     },
     title: {
       text: "",
@@ -197,12 +193,10 @@ export const isNullData = (data, config) => {
     return true;
   }
 
-  console.log("funnelValues", data, config);
-
   const funnelValues = data.map(
     (item) =>
       item[config?.["dataConfig"]?.statTargetKey][
-        config?.["dataConfig"]?.statValueKey
+      config?.["dataConfig"]?.statValueKey
       ]
   );
 

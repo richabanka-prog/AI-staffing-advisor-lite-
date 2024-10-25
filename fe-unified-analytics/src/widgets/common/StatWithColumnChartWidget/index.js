@@ -10,14 +10,13 @@ import {
   StatDescriptionContainer,
   StatDescriptionText,
   ChartContainer,
-  EmptyContainer
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Icon from "../../../components/common/Icon";
-import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getStats, parseOptions } from "./helpers";
 
@@ -83,7 +82,7 @@ const StatWithColumnChartWidget = ({
   }, [config, filters, filterOptions]);
 
   return (
-    <StatWithColumnChartWidgetContainer screenWidth={uiConfig?.width}>
+    <StatWithColumnChartWidgetContainer screenWidth={uiConfig?.width} isEmpty={!data?.length}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection && (
@@ -118,9 +117,7 @@ const StatWithColumnChartWidget = ({
         </ChartContainer>
         {
           !data?.length && (
-            <EmptyContainer>
-              <EmptyText text="No data available" />
-            </EmptyContainer>
+            <WidgetEmptyState/>
           )
         }
       </ContentContainer>

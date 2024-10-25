@@ -5,14 +5,13 @@ import {
   Header,
   StatsContainer,
   ContentContainer,
-  EmptyContainer,
   Row
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
-import EmptyText from "../../../components/common/EmptyText";
 import Chart from "../../../components/common/Chart";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData } from "./helpers";
 
@@ -28,14 +27,14 @@ const StatListWithChartWidget = ({ data, config, uiConfig }) => {
   );
 
   return (
-    <StatListWithChartWidgetContainer>
+    <StatListWithChartWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
       {!!breakdownData?.length && (
         <ContentContainer>
           {breakdownData.map((item, index) => (
-            <Row>
+            <Row key={item.title}>
               <StatsContainer
                 orientation={orientation}
                 isDescriptionRequired={isDescriptionRequired}
@@ -58,9 +57,7 @@ const StatListWithChartWidget = ({ data, config, uiConfig }) => {
         </ContentContainer>
       )}
       {!breakdownData?.length && (
-        <EmptyContainer>
-          <EmptyText text="No data available" />
-        </EmptyContainer>
+        <WidgetEmptyState />
       )}
     </StatListWithChartWidgetContainer>
   );

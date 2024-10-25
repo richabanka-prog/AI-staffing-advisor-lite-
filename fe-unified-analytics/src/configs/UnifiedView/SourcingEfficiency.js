@@ -23,61 +23,59 @@ export const SOURCING_EFFICIENCY_DATA = [
       "value": "Previous"
     },
     "sourcing_efficiency.unique_visitors": {
-      "value": 22576,
-      "rendered": "22,576"
+      "value": 3919,
+      "rendered": "3,919"
     },
     "sourcing_efficiency.apply_finished": {
-      "value": 13908,
-      "rendered": "13,908"
+      "value": 2764,
+      "rendered": "2,764"
     },
     "sourcing_efficiency.conversion_rate": {
-      "value": 0.3706928,
-      "rendered": "37.07%"
+      "value": 0.557439166667,
+      "rendered": "55.74%"
     },
     "crm_conversion.applications": {
-      "value": 39110,
-      "rendered": "39,110",
-      "filterable_value": "39110.0"
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "crm_conversion.apply_finished": {
-      "value": 24998,
-      "rendered": "24,998",
-      "filterable_value": "24998.0"
+      "value": 1578,
+      "rendered": "1,578",
+      "filterable_value": "1578.0"
     },
     "crm_conversion.conversion_rate": {
-      "value": 0.6391715673740731,
-      "rendered": "63.92%"
+      "value": null,
+      "filterable_value": "NULL"
     },
     "programmatic_combined_view.applies": {
-      "value": 4436,
-      "rendered": "4,436",
-      "filterable_value": "4436.0"
+      "value": 169,
+      "filterable_value": "169.0"
     },
     "programmatic_combined_view.currency": {
       "value": "$"
     },
     "programmatic_combined_view.avg_cpa": {
-      "value": 0.72
+      "value": 1.22
     },
     "potential_cs_js_applies": {
-      "rendered": "8,369",
-      "value": 8368.7606528
+      "rendered": "2,185",
+      "value": 2184.604094167973
     },
     "potential_crm_applies": {
-      "rendered": "24,998",
-      "value": 24998
+      "rendered": "",
+      "value": null
     },
     "excess_owned_applications": {
-      "rendered": "0",
-      "value": 0
+      "rendered": "",
+      "value": null
     },
     "oversourced_applications": {
-      "rendered": "0",
-      "value": 0
+      "rendered": "169",
+      "value": 169
     },
     "overspend": {
-      "rendered": "$0.00",
-      "value": 0
+      "rendered": "$206.18",
+      "value": 206.18
     },
     "oversourced_application_diff": {
       "rendered": "",
@@ -93,69 +91,68 @@ export const SOURCING_EFFICIENCY_DATA = [
       "value": "Current"
     },
     "sourcing_efficiency.unique_visitors": {
-      "value": 23047,
-      "rendered": "23,047"
+      "value": 2641,
+      "rendered": "2,641"
     },
     "sourcing_efficiency.apply_finished": {
-      "value": 24667,
-      "rendered": "24,667"
+      "value": 2020,
+      "rendered": "2,020"
     },
     "sourcing_efficiency.conversion_rate": {
-      "value": 0.596777866667,
-      "rendered": "59.68%"
+      "value": 0.540749333333,
+      "rendered": "54.07%"
     },
     "crm_conversion.applications": {
-      "value": 38372,
-      "rendered": "38,372",
-      "filterable_value": "38372.0"
+      "value": 0,
+      "filterable_value": "0.0"
     },
     "crm_conversion.apply_finished": {
-      "value": 27496,
-      "rendered": "27,496",
-      "filterable_value": "27496.0"
+      "value": 1460,
+      "rendered": "1,460",
+      "filterable_value": "1460.0"
     },
     "crm_conversion.conversion_rate": {
-      "value": 0.7165641613676639,
-      "rendered": "71.66%"
+      "value": null,
+      "filterable_value": "NULL"
     },
     "programmatic_combined_view.applies": {
-      "value": 5867,
-      "rendered": "5,867",
-      "filterable_value": "5867.0"
+      "value": 1546,
+      "rendered": "1,546",
+      "filterable_value": "1546.0"
     },
     "programmatic_combined_view.currency": {
       "value": "$"
     },
     "programmatic_combined_view.avg_cpa": {
-      "value": 0.63
+      "value": 0.48
     },
     "potential_cs_js_applies": {
-      "rendered": "13,754",
-      "value": 13753.939493074347
+      "rendered": "1,428",
+      "value": 1428.118989332453
     },
     "potential_crm_applies": {
-      "rendered": "27,496",
-      "value": 27496
+      "rendered": "",
+      "value": null
     },
     "excess_owned_applications": {
-      "rendered": "0",
-      "value": 0
+      "rendered": "",
+      "value": null
     },
     "oversourced_applications": {
-      "rendered": "0",
-      "value": 0
+      "rendered": "1,546",
+      "value": 1546
     },
     "overspend": {
-      "rendered": "$0.00",
-      "value": 0
+      "rendered": "$742.08",
+      "value": 742.0799999999999
     },
     "oversourced_application_diff": {
-      "rendered": "",
-      "value": null
+      "rendered": "815%",
+      "value": 8.14792899408284
     },
     "overspend_diff": {
-      "rendered": "",
-      "value": null
+      "rendered": "260%",
+      "value": 2.5991851779998054
     }
   }
 ]

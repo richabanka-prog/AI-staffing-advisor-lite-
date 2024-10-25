@@ -9,15 +9,6 @@ export const TalentPoolTrendWidgetContainer = styled.div`
   height: 100%;
 `;
 
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
-
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -148,4 +139,11 @@ export const PeriodFilterString = styled.span`
     css`
       width: fit-content;
     `}
+`;
+
+export const ContentContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
 `;

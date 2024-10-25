@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { css } from "styled-components";
 import {
   parse,
   startOfWeek,
@@ -9,13 +10,22 @@ import {
 } from "date-fns";
 import { useShallow } from "zustand/react/shallow";
 
-import { JobSiteContainer, ContentContainer, EmptyContainer } from "./styles";
+import {
+  JobSiteContainer,
+  ContentContainer,
+  EmptyContainer,
+  HeaderContainer,
+  FiltersContainer,
+  TabContainer,
+} from "./styles";
 
 import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Loader from "../../components/common/Loader";
+import Datepicker from "../../components/common/Datepicker";
+import Tab from "../../components/common/RouterTab";
 
-import { DATE_OPTIONS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CAREER_SITE_IDENTIFIERS, DATE_OPTIONS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { formatDate } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 
@@ -32,6 +42,15 @@ import FunnelWidget from "../../widgets/common/FunnelWidget";
 import TimeDistributionWidget from "../../widgets/common/TimeDistributionWidget";
 import GeographicDistributionWidget from "../../widgets/common/GeographicDistributionWidget";
 import MultipleColumnChartWidget from "../../widgets/common/MultipleColumnChartWidget";
+import BreakdownByCampaignWidget from "../../widgets/CareerSite/BreakdownByCampaignWidget";
+import LineChartWithProgressStatsWidget from "../../widgets/common/LineChartWithProgressStatsWidget";
+import OverviewWidget from "../../widgets/common/OverviewWidget";
+import CTRWidget from "../../widgets/JobSite/CTR";
+import SimpleTableWidget from "../../widgets/common/SimpleTableWidget";
+import ApplicationFromAbandonmentRateWidget from "../../widgets/JobSite/ApplicationFromAbandonmentRateWidget";
+import ColumnChartWidget from "../../widgets/common/ColumnChartWidget";
+import PageLoadTimeWidget from "../../widgets/JobSite/PageLoadTimeWidget";
+
 import {
   OVERALL_SCORE_CONFIG,
   OVERALL_SCORE_DATA,
@@ -58,29 +77,19 @@ import {
   CONVERSION_FUNNEL_DATA,
 } from "../../configs/JobSite/ConversionFunnel";
 import { BREAKDOWN_TRAFFIC_DATA } from "../../configs/CareerSite/BreakdownTraffic";
-// import { BREAKDOWN_SPEND_AND_IMPACT_CONFIG } from '../../configs/CareerSite/BreakdownSpendAndImpact';
 import {
   BREAKDOWN_TOP_SOURCES_CONFIG,
   BREAKDOWN_TOP_SOURCES_DATA,
 } from "../../configs/CareerSite/BreakdownTopSources";
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import BreakdownByCampaignWidget from "../../widgets/CareerSite/BreakdownByCampaignWidget";
 import {
   BREAKDOWN_BY_CAMPAIGN_CONFIG,
   BREAKDOWN_BY_CAMPAIGN_DATA,
 } from "../../configs/CareerSite/BreakdownByCampaign";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
-import { buildPayload, getFiltersForDashboard } from "./helpers";
-import { useFetchCampaigns, useFetchSources } from "../../api/careerSite";
-import LineChartWithProgressStatsWidget from "../../widgets/common/LineChartWithProgressStatsWidget";
-import OverviewWidget from "../../widgets/common/OverviewWidget";
 import {
   JOB_SEARCH_PERFORMANCE_CONFIG,
   JOB_SEARCH_PERFORMANCE_DATA,
 } from "../../configs/JobSite/JobSearchPerformance";
-import CTRWidget from "../../widgets/JobSite/CTR";
 import { CTR_CONFIG, CTR_DATA } from "../../configs/JobSite/CTR";
-import SimpleTableWidget from "../../widgets/common/SimpleTableWidget";
 import {
   MOST_SEARCHED_CONFIG,
   MOST_SEARCHED_DATA,
@@ -97,65 +106,72 @@ import {
   APPLICATION_FORM_ABANDONMENT_RATE_CONFIG,
   APPLICATION_FORM_ABANDONMENT_RATE_DATA,
 } from "../../configs/JobSite/ApplicationFormAbandonmentRate";
-import ApplicationFromAbandonmentRateWidget from "../../widgets/JobSite/ApplicationFromAbandonmentRateWidget";
-import ColumnChartWidget from "../../widgets/common/ColumnChartWidget"
 import {
   NEW_VISITORS_BY_KEYWORDS_CONFIG,
   NEW_VISITORS_BY_KEYWORDS_DATA,
 } from "../../configs/JobSite/NewVisitorsByKeywords";
-import PageLoadTimeWidget from "../../widgets/JobSite/PageLoadTimeWidget";
 import {
   PAGE_LOAD_TIME_CONFIG,
   PAGE_LOAD_TIME_DATA,
 } from "../../configs/JobSite/PageLoadTime";
-import { HeaderContainer } from "./styles";
-import { FiltersContainer } from "./styles";
-import Datepicker from "../../components/common/Datepicker";
+import {
+  SEO_SCORE_CONFIG,
+  SEO_SCORE_DATA,
+} from "../../configs/JobSite/SEOScore";
+
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { buildPayload, getFiltersForDashboard } from "./helpers";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useFetchCampaigns, useFetchSources } from "../../api/careerSite";
 import { getSelectedEntityName } from "../../utils/searchHelpers";
-import { SEO_SCORE_CONFIG, SEO_SCORE_DATA } from "../../configs/JobSite/SEOScore";
+import { CAREER_SITE_ROUTE, JOB_SITE_ROUTE } from "../../constants/AppRoutes";
 
-const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
+export const TAB_OPTIONS = [
+  {
+    title: "Career site",
+    redirect: CAREER_SITE_IDENTIFIERS,
+    route: CAREER_SITE_ROUTE,
+  },
+  {
+    title: "Job site",
+    redirect: JOB_SITE_IDENTIFIERS,
+    route: JOB_SITE_ROUTE,
+  },
+];
+
+const JobSite = ({ localWidgetFilters, viewMode }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+  let location = useLocation();
 
-  const { embedUrl, hierarchy } = useGlobalDataStore(
+  const { hierarchy, products, dashboards } = useGlobalDataStore(
     useShallow((state) => ({
-      embedUrl: state.embedUrl,
       hierarchy: state.hierarchy,
+      products: state.products,
+      dashboards : state.dashboards,
     }))
   );
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const { embedUrl, globalFilters, setEmbedUrl, setCurrentProduct} = useGlobalFiltersStore(
     useShallow((state) => ({
+      embedUrl: state.embedUrl,
       globalFilters: state.globalFilters,
+      setEmbedUrl: state.setEmbedUrl,
+      setCurrentProduct: state.setCurrentProduct,
     }))
   );
 
   const [selectedDate, setSelectedDate] = useState(null);
+  const [isDbLoading, toggleDbLoading] = useState(false);
+  const [selectedTab, setSelectedTab] = useState("");
 
-  const { data: { data: campaigns = [] } = [], isLoading: isCampaignsLoading } =
-    useFetchCampaigns(
-      buildPayload(
-        getFiltersForDashboard(localWidgetFilters),
-        "career_site_events.utm_campaign"
-      )
-    );
-
-  const { data: { data: sources = [] } = [], isLoading: isSourcesLoading } =
-    useFetchSources(
-      buildPayload(
-        getFiltersForDashboard(localWidgetFilters),
-        "career_site_events.utm_source"
-      )
-    );
+  const isLoading = !products?.length || !hierarchy;
 
   const combinedFilters = useMemo(() => {
     const combined = {
       ...getFiltersForDashboard(localWidgetFilters),
-      ...(!!campaigns?.length && { campaigns: JSON.stringify(campaigns) }),
-      ...(!!sources?.length && { sources: JSON.stringify(sources) }),
     };
     return combined;
-  }, [localWidgetFilters, campaigns, sources]);
+  }, [localWidgetFilters]);
 
   const onDateChange = (date, option) => {
     console.log("in date change", date);
@@ -185,6 +201,29 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
   };
 
   useEffect(() => {
+    const tab = TAB_OPTIONS.find((item) => item.route === location.pathname);
+    const toSet = tab?.title;
+    setSelectedTab(toSet);
+    if (
+      toSet === "Career site" ||
+      toSet === "Job site"
+    ) {
+      const params = Object.fromEntries([...searchParams]);
+      const dashboardId = !!tab?.redirect?.dashboardMapIdentifierKey
+        ? dashboards?.[tab?.redirect?.dashboardMapIdentifierKey]?.id
+        : "";
+      if (!!dashboardId) {
+        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
+          dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id;
+      }
+      setCurrentProduct(tab?.redirect)
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      setSearchParams(urlSearchParams);
+      setEmbedUrl("")
+    }
+  }, [location.pathname, searchParams]);
+
+  useEffect(() => {
     if (!!globalFilters) {
       const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
       if (date) {
@@ -199,22 +238,54 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
   }, [globalFilters]);
 
   useEffect(() => {
-    Mixpanel.trackEvent("Career Site Analytics Opened", {});
+    Mixpanel.trackEvent("Job Site Analytics Opened", {});
   }, []);
+
+  const tabCustomStyle = (props) => css`
+    border-bottom: none;
+    background-color : ${props.active ? "#fff" : "#E2E8F0"};
+    color : #3D4759;
+    width: 132px;
+    border-radius: 6px;
+    height: 32px;
+    margin-left: ${props.active ? "6px" : ""};
+
+    &:hover {
+      background-color : #EFF3F8;
+      border-bottom: none;
+    }
+  `;
 
   return (
     <JobSiteContainer>
       <HeaderContainer>
+      <TabContainer>
+        <Tab
+          options={
+            TAB_OPTIONS
+          }
+          selected={selectedTab}
+          onTabChange={setSelectedTab}
+          linkKey='route'
+          tabOptionStyle={tabCustomStyle}
+        />
+      </TabContainer>
         <Subheader
-          title="Job site"
-          entity={getSelectedEntityName(
-            hierarchy,
-            globalFilters,
-            JOB_SITE_IDENTIFIERS
-          ).name}
-          entityType={getSelectedEntityName(hierarchy, globalFilters, JOB_SITE_IDENTIFIERS).type}
+          entity={
+            getSelectedEntityName(
+              hierarchy,
+              globalFilters,
+              JOB_SITE_IDENTIFIERS
+            ).name
+          }
+          entityType={
+            getSelectedEntityName(
+              hierarchy,
+              globalFilters,
+              JOB_SITE_IDENTIFIERS
+            ).type
+          }
           viewMode={viewMode}
-          scheduleEnabled={false}
         />
         <FiltersContainer>
           <Datepicker
@@ -225,10 +296,7 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
         </FiltersContainer>
       </HeaderContainer>
       <ContentContainer>
-        <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
-          {/* <div style={{ width: "25%" }}>
-            <LineChartWidget data={TRAFFIC_DATA} config={TRAFFIC_CONFIG} />
-          </div> */}
+        {/* <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
           <div style={{ width: "25%" }}>
             <StatWithLineChartWidget data={TRAFFIC_DATA} config={TRAFFIC_CONFIG} />
           </div>
@@ -254,9 +322,6 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
           </div>
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
-          {/* <div style={{ flex: 1 }}>
-            <CTRWidget data={CTR_DATA} config={CTR_CONFIG} />
-          </div> */}
           <div style={{ flex: 1 }}>
             <StatWithLineChartWidget data={CTR_DATA} config={CTR_CONFIG} />
           </div>
@@ -294,12 +359,6 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
               config={APPLICATION_FORM_ABANDONMENT_RATE_CONFIG}
             />
           </div>
-          <div style={{ flex: 1, width: "50%" }}>
-            <ApplicationFromAbandonmentRateWidget
-              data={APPLICATION_FORM_ABANDONMENT_RATE_DATA}
-              config={APPLICATION_FORM_ABANDONMENT_RATE_CONFIG}
-            />
-          </div>
         </div>
         <div style={{ display: "flex", gap: "1rem", height: "400px" }}>
           <div style={{ flex: 1 }}>
@@ -309,7 +368,7 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
             />
           </div>
           <div style={{ flex: 1 }}>
-            <MultipleColumnChartWidget
+            <ColumnChartWidget
               data={NEW_VISITORS_BY_KEYWORDS_DATA}
               config={NEW_VISITORS_BY_KEYWORDS_CONFIG}
             />
@@ -320,144 +379,21 @@ const JobSite = ({ localWidgetFilters, viewMode, isDbLoading = false }) => {
               config={PAGE_LOAD_TIME_CONFIG}
             />
           </div>
-          {/* <div style={{ flex: 1 }}>
-            <PageLoadTimeWidget
-              data={PAGE_LOAD_TIME_DATA}
-              config={PAGE_LOAD_TIME_CONFIG}
-            />
-          </div> */}
-        </div>
-
-        {/* <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
-          <TrafficAndReachWidget
-            data={TRAFFIC_AND_REACH_DATA}
-            config={TRAFFIC_AND_REACH_CONFIG}
-            filters={{
-              visitors: "unique^_visitors",
-            }}
-            uiConfig={{
-              width: 462,
-            }}
-          />
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "40vh" }}>
-          <div style={{ flex: 1 }}>
-            <PieChartWithLegendsWidget
-              data={VISITORS_BY_DATA}
-              config={VISITORS_BY_CONFIG}
-              uiConfig={{
-                width: 462,
-              }}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <TimeDistributionWidget
-              data={TIME_DISTRIBUTION_DATA}
-              config={TIME_DISTRIBUTION_CONFIG}
-              uiConfig={{
-                width: 462,
-              }}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <GeographicDistributionWidget
-              data={GEOGRAPHIC_DISTRIBUTION_DATA}
-              config={GEOGRAPHIC_DISTRIBUTION_CONFIG}
-              uiConfig={{
-                width: 462,
-              }}
-            />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
-          <div style={{ flex: 2 }}>
-            <LineChartWithProgressStatsWidget
-              data={ENGAGEMENT_SCORE_DATA}
-              config={ENGAGEMENT_SCORE_CONFIG}
-            />
-          </div>
-          <div style={{ flex: 5 }}>
-            <ColumnChartWidget
-              data={ENGAGEMENT_METRICS_DATA}
-              config={ENGAGEMENT_METRICS_CONFIG}
-              uiConfig={{
-                width: 462,
-              }}
-            />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: "1rem", height: "38vh" }}>
-          <div style={{ flex: 2 }}>
-            <LineChartWithProgressStatsWidget
-              config={CONVERSION_PERCENTAGE_CONFIG}
-              data={CONVERSION_PERCENTAGE_DATA}
-            />
-          </div>
-          <div style={{ flex: 5, display: "flex" }}>
-            <FunnelWidget
-              data={CONVERSION_FUNNEL_DATA}
-              config={CONVERSION_FUNNEL_CONFIG}
-              filters={{
-                options:
-                  '[{"career_site_events.utm_source":"Others"},{"career_site_events.utm_source":"QR"}]',
-                selection: "-NULL",
-              }}
-              // uiConfig={{
-              //   "width": 462
-              // }}
-            />
-          </div>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            gap: "1rem",
-            height: "50vh",
-            width: "90vw",
-          }}
-        >
-          <BreakdownByCampaignWidget
-            config={BREAKDOWN_BY_CAMPAIGN_CONFIG}
-            data={BREAKDOWN_BY_CAMPAIGN_DATA}
-            filters={{
-              campaign: "",
-              visitors: "unique^_visitors",
-              campaigns:
-                '[{"career_site_events.utm_campaign":"test-campaign"}]',
-            }}
-            // uiConfig={{
-            //   "width": 462
-            // }}
-          />
-        </div>
-        <div style={{ paddingBottom: "3rem", height: "50vh" }}>
-          <TableWidget
-            data={PAGE_WISE_METRICS_DATA}
-            config={PAGE_WISE_METRICS_CONFIG}
-            filters={{
-              sort: "High visitors",
-            }}
-            uiConfig={{
-              width: 462,
-            }}
-          />
         </div> */}
-        {/* {
-          !!embedUrl && (
-            <EmbeddedDashboard
-              embedURL={embedUrl}
-              lookerFilter={globalFilters}
-              localWidgetFilters={combinedFilters}
-            />
-          )
-        }
-        {
-          !embedUrl && (
-            <EmptyContainer>
-              <Loader size="medium" />
-            </EmptyContainer>
-          )
-        } */}
+
+        {!!embedUrl && (
+          <EmbeddedDashboard
+            embedURL={embedUrl}
+            lookerFilter={globalFilters}
+            localWidgetFilters={combinedFilters}
+            onDbLoad={toggleDbLoading}
+          />
+        )}
+        {isLoading && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )}
       </ContentContainer>
     </JobSiteContainer>
   );

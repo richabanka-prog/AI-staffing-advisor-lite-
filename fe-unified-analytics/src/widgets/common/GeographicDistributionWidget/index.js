@@ -7,6 +7,8 @@ import {
   EmptyContainer,
   Link,
   HeaderRight,
+  ContentContainer,
+  ChartContainer,
 } from "./styles";
 import {
   constructDemographicChart,
@@ -17,9 +19,9 @@ import {
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Loader from "../../../components/common/Loader";
-import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -59,7 +61,7 @@ const GeographicDistributionWidget = ({
     setSelectedCountry(option);
     onTrackMixPanelEvent(
       config?.mixPanelCountryDropdownEventName ||
-        "Geographic Distribution Option Selected",
+      "Geographic Distribution Option Selected",
       {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
         "Option Selected": metricFilter?.display,
@@ -149,8 +151,10 @@ const GeographicDistributionWidget = ({
     uiConfig,
   ]);
 
+  console.log({ chartOptions })
+
   return (
-    <GeographicDistributionContainer>
+    <GeographicDistributionContainer isEmpty={(!data?.length || (!isLoading && !chartOptions))}>
       <HeaderContainer screenWidth={uiConfig?.width}>
         <TitleContainer screenWidth={uiConfig?.width}>
           {
@@ -210,17 +214,19 @@ const GeographicDistributionWidget = ({
         )
       }
       {(!data?.length || (!isLoading && !chartOptions)) && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState />
       )}
       {
         !!chartOptions && !isLoading && !!data?.length && (
-          <Chart
-            options={chartOptions}
-            constructorType={"mapChart"}
-            key="mapChart"
-          />
+          <ContentContainer>
+            <ChartContainer>
+              <Chart
+                options={chartOptions}
+                constructorType={"mapChart"}
+                key="mapChart"
+              />
+            </ChartContainer>
+          </ContentContainer>
         )
       }
     </GeographicDistributionContainer>

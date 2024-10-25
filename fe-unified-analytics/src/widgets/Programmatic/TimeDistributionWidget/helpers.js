@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatUAData, isColorAxisRequired } from "../../../utils/helpers";
+import { formatUAData, getChartHeight, isColorAxisRequired } from "../../../utils/helpers";
 import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 Heat(Highcharts);
@@ -126,21 +126,7 @@ export const constructTimeChart = (
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
-      height:
-        !config?.viewMore &&
-          !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 290
-          : !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? 225
-            : !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.TABLET
-              ? 290
-              : 310,
+      height: getChartHeight(uiConfig?.width, config, 225, 210, 310),
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&

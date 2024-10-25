@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 
 export const parseData = (data, config) => {
   if (!data?.length || !config) return null
@@ -15,20 +15,20 @@ export const parseData = (data, config) => {
   }))
 }
 
-export const constructChartData = (data) => {
+export const constructChartData = (data, config , uiConfig) => {
   if (!data?.length) return null
 
   return {
     chart: {
-      type: 'pie',
-      height: 300,
-      width: 400
+      type: "pie",
+      height: getChartHeight(uiConfig?.width, config, 220, 250, 300),
+      width: 400,
     },
     title: {
-      text: ""
+      text: "",
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     tooltip: {
       useHTML: true,
@@ -47,31 +47,31 @@ export const constructChartData = (data) => {
         shadow: false,
         borderWidth: 0,
         showInLegend: false,
-        data: data.map(item => ({
+        data: data.map((item) => ({
           name: item.name,
           y: item.value,
-          color: item.color
-        }))
+          color: item.color,
+        })),
       },
     },
     series: [
       {
-        type: 'pie',
-        name: 'Browser share',
+        type: "pie",
+        name: "Browser share",
         dataLabels: {
-          connectorColor: 'grey',
-          color: 'black',
+          connectorColor: "grey",
+          color: "black",
           softConnector: false,
           connectorWidth: 1,
-          verticalAlign: 'top',
+          verticalAlign: "top",
           distance: 20,
           formatter: function () {
             if (this.percentage !== 0) return this.point.name;
-          }
-        }
-      }
-    ]
-  }
+          },
+        },
+      },
+    ],
+  };
 
 
   // return {

@@ -113,7 +113,7 @@ const ViewMore = ({
   }, [dashboards, dbDetails]);
 
   useEffect(() => {
-    console.log("view more db", viewMoreDbId, globalFilters, advancedFilters);
+    console.log("view more db", viewMoreDbId, globalFilters, advancedFilters, dashboard);
     if (!!viewMoreDbId && !!globalFilters && !dashboard) {
       const combined = advancedFilters?.reduce(
         (acc, item) => ({
@@ -312,6 +312,7 @@ const ViewMore = ({
             <Loader size="medium" />
           </LoaderContainer>
         )}
+        {/* {(!isFilterDataLoading) && <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />} */}
         <ViewMoreDb id="view-more-db" setupDone={isDbSetupDone} />
       </ViewMoreDBContainer>
       {jobCompareLinkModalOpen && (

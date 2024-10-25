@@ -3,16 +3,13 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
   padding: 0rem;
   position: relative;
-`;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 50vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  flex: 1;
 `;
 export const TextContainer = styled.div`
   display: flex;

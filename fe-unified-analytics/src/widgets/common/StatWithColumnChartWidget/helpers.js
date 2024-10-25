@@ -2,8 +2,8 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
+import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 export const parseOptions = (optionsStr, config) => {
   const defaultOpt = config.defaultOption
@@ -23,17 +23,6 @@ export const parseOptions = (optionsStr, config) => {
     return [defaultOpt]
   }
 }
-
-const formatDate = (timestamp) => {
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  return `${day} ${month}, ${year}`;
-};
 
 const getDesciptionFields = (diff, config) => {
   if (diff === Infinity) {
@@ -128,14 +117,11 @@ export const constructChart = (data, config, filter, uiConfig) => {
 
   return {
     chart: {
-      height: !!uiConfig &&
-        !!uiConfig.width &&
-        uiConfig.width < DEVICE_SIZES_PX.MOBILE
-        ? 140 : 160,
+      height: getChartHeight(uiConfig?.width, config, 140, 160, 160),
       type: "column",
       panning: true,
       panKey: "shift",
-      zoomType: "x"
+      zoomType: "x",
     },
     credits: {
       enabled: false,
@@ -149,7 +135,7 @@ export const constructChart = (data, config, filter, uiConfig) => {
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDate(this.x)}
+            title={formatDateForWidget(this.x)}
             value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
             label={filter?.display || ""}
           />
@@ -164,12 +150,13 @@ export const constructChart = (data, config, filter, uiConfig) => {
         maxPadding: 0.05,
         labels: {
           formatter: function () {
-            const d = new Date(this.value);
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
               month: "short",
               timeZone: "UTC",
             });
-            return `${d.getUTCDate()} ${month}`;
+            return `${day} ${month}`;
           },
         },
       },
@@ -186,9 +173,9 @@ export const constructChart = (data, config, filter, uiConfig) => {
     },
     series: [
       {
-        name: 'Demand',
+        name: "Demand",
         data: chartData,
-      }
+      },
     ],
     plotOptions: {
       series: {
@@ -205,5 +192,5 @@ export const constructChart = (data, config, filter, uiConfig) => {
         maxPointWidth: 20,
       },
     },
-  }
+  };
 }

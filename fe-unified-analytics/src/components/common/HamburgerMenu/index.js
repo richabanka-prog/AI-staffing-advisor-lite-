@@ -53,12 +53,17 @@ const HamburgerMenu = ({
   const location = useLocation();
   let navigate = useNavigate();
 
-  const { dashboards, showMarketInsights, setEmbedUrl, products } = useGlobalDataStore(
+  const { dashboards, showMarketInsights, products } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
       showMarketInsights: state.showMarketInsights,
-      setEmbedUrl: state.setEmbedUrl,
       products: state.products
+    }))
+  );
+
+  const { setEmbedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      setEmbedUrl: state.setEmbedUrl,
     }))
   );
 
@@ -170,7 +175,7 @@ const HamburgerMenu = ({
           onClick: () => handleProductSelect(PROGRAMMATIC_IDENTIFIERS)
         },
         {
-          name: "Career site",
+          name: "Career & Job Site",
           route: CAREER_SITE_ROUTE,
           iconName: window.location.pathname.includes(CAREER_SITE_ROUTE)
             ? `${CAREER_SITE_IDENTIFIERS.icon}-active`

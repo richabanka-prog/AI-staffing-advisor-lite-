@@ -34,10 +34,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -51,7 +53,6 @@ looker.plugins.visualizations.add({
     // Clear any errors from previous updates
     this.clearErrors();
 
-    console.log('filters', config)
     // Throw some errors and exit if the shape of the data isn't what this chart needs
     if (queryResponse.fields.dimensions.length == 0) {
       // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
@@ -83,12 +84,14 @@ looker.plugins.visualizations.add({
     }
     console.log("filters in compare widget", filters)
 
-    let triggerFilters = null
-    if (!!configs?.timeFilter) {
-      triggerFilters = {
-        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
-      };
-    }
+    const targetKeys = configs?.filterTargets || []
+
+    const triggerFilters = {};
+    targetKeys?.forEach((item) => {
+      if (!!queryResponse.applied_filters[item.target]?.[item.value]) {
+        triggerFilters[item.name] = queryResponse.applied_filters[item.target]?.[item.value];
+      }
+    });
 
     console.log("Trigger filters in compare widget", triggerFilters)
 
@@ -101,7 +104,7 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <CompareWidget

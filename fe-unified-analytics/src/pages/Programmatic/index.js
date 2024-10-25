@@ -61,25 +61,31 @@ export const Programmatic = ({
   let [searchParams, setSearchParams] = useSearchParams();
 
   const {
-    dashboards, embedUrl,
-    hierarchy, publisherFilter,
-    exchangeVisibility, views,
-    products
-  } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
-    embedUrl: state.embedUrl,
-    hierarchy: state.hierarchy,
-    views: state.views,
-    publisherFilter: state.publisherFilter,
-    exchangeVisibility: state.exchangeVisibility,
-    products: state.products
-  })))
+    dashboards,
+    hierarchy,
+    publisherFilter,
+    exchangeVisibility,
+    views,
+    products,
+    weekStart
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+      hierarchy: state.hierarchy,
+      views: state.views,
+      publisherFilter: state.publisherFilter,
+      exchangeVisibility: state.exchangeVisibility,
+      products: state.products,
+      weekStart: state.weekStart
+    }))
+  );
 
-  const {
-    globalFilters
-  } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
-  })))
+  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+    }))
+  );
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
@@ -92,7 +98,7 @@ export const Programmatic = ({
   } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
 
   const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return globalFilters;
+    if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart) };
     const combined = advancedFilters
       .map((item) => ({
         ...item,
@@ -105,15 +111,12 @@ export const Programmatic = ({
         }),
         {}
       );
-    console.log("localfilters", {
-      ...globalFilters,
-      ...combined,
-    });
     return {
       ...globalFilters,
       ...combined,
+      weekStartDay: String(weekStart)
     };
-  }, [globalFilters, advancedFilters, advancedFilterOptions]);
+  }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
@@ -121,22 +124,28 @@ export const Programmatic = ({
 
   const onDateChange = (date, option) => {
     let toEndDate = date;
-    const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
-    if (option.key === "this week" || option.key === "this month") {
-      const start =
-        option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn })
-          : startOfMonth(new Date());
-      const end =
-        option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn })
-          : endOfMonth(new Date());
+    if (option.key === "this month") {
+      const start = startOfMonth(new Date());
+      const end = endOfMonth(new Date());
       toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+    }
+    if (option.key === "week") {
+      const THIS_WEEK = `${formatDate(
+        startOfWeek(new Date(), { weekStartsOn: weekStart }),
+        "start"
+      )} to ${formatDate(new Date(), "end")}`
+
+      if (date === THIS_WEEK) {
+        toEndDate = `${formatDate(
+          startOfWeek(new Date(), { weekStartsOn: weekStart }),
+          "start"
+        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: weekStart }), "end")}`
+      }
     }
     if (option.key === "custom") {
       const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
       if (date === dateOption.getDateFilterString()) {
-        toEndDate = dateOption.getDateFilterStringTillEnd();
+        // toEndDate = dateOption.getDateFilterStringTillEnd();
       }
     }
     setSearchParams({

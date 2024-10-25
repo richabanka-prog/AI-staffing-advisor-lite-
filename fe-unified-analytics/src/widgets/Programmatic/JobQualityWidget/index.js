@@ -19,11 +19,11 @@ import {
 
 import DetailedInsights from '../../../components/common/DetailedInsights';
 import Title from "../../../components/common/Title";
-import EmptyText from "../../../components/common/EmptyText";
 import Icon from "../../../components/common/Icon";
 import { default as ScoreIndicator } from "../../../components/common/ScoreBanner"
 import GaugeChart from '../../../components/common/GaugeChart';
 import Loader from '../../../components/common/Loader';
+import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 import { getOptimisedScore, getJobCount, getOriginalScore } from './helpers';
 
@@ -57,9 +57,7 @@ const JobQualityWidget = ({
       }
       {
         (!isLoading && !data?.[0]) && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
       {

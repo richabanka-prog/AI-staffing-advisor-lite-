@@ -51,3 +51,6 @@ export const HamburgerMenuContainer = styled.span`
     margin-top: 0.3rem;
   }
 `;
+
+export const AppSwitcher = styled.div`
+`;

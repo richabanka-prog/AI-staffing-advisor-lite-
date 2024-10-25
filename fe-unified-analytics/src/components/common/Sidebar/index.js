@@ -18,7 +18,7 @@ import Option from "./Section/Option";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { getSections } from "./helpers";
-import { COMMON_GLOBAL_FILTERS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
+import { JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS, COMMON_GLOBAL_FILTERS, CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS } from "../../../constants/AppConstants";
 
 const Sidebar = ({
   dashboardList,
@@ -28,24 +28,21 @@ const Sidebar = ({
   let navigate = useNavigate();
   let location = useLocation()
 
-  const {
-    products,
-    dashboards,
-    accountCount,
-    setEmbedUrl
-  } = useGlobalDataStore(useShallow((state) => ({
-    products: state.products,
-    dashboards: state.dashboards,
-    accountCount: state.accountCount,
-    setEmbedUrl: state.setEmbedUrl,
-  })))
+  const { products, dashboards } = useGlobalDataStore(
+    useShallow((state) => ({
+      products: state.products,
+      dashboards: state.dashboards,
+    }))
+  );
 
-  const {
-    currentProduct, setCurrentProduct,
-  } = useGlobalFiltersStore(useShallow((state) => ({
-    currentProduct: state.currentProduct,
-    setCurrentProduct: state.setCurrentProduct,
-  })))
+  const { currentProduct, setCurrentProduct, setEmbedUrl } =
+    useGlobalFiltersStore(
+      useShallow((state) => ({
+        currentProduct: state.currentProduct,
+        setCurrentProduct: state.setCurrentProduct,
+        setEmbedUrl: state.setEmbedUrl,
+      }))
+    );
 
   const [selectedOption, setSelectedOption] = useState(null)
 
@@ -58,8 +55,6 @@ const Sidebar = ({
       if (!!dashboardId) {
         params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards[opt.dashboardMapIdentifierKey].id
       }
-      setCurrentProduct(opt)
-      setSelectedOption(opt)
       if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
         delete params[LOOKER_FILTER_KEYS.FILTER_ID]
       }
@@ -82,9 +77,17 @@ const Sidebar = ({
 
   useEffect(() => {
     if (!!currentProduct) {
-      setSelectedOption({ ...currentProduct, title: currentProduct?.title || currentProduct.display })
+      const doesCSExist = products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey)
+      const doesJSExist = products.find(item => item.productKey === JOB_SITE_IDENTIFIERS.productKey)
+      const doesBothCsJsExist = !!doesCSExist && !!doesJSExist
+      const isCurrentProductCsJs = [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(currentProduct.productKey)
+      if (!!doesBothCsJsExist && isCurrentProductCsJs) {
+        setSelectedOption({ ...CAREER_AND_JOB_SITE_IDENTIFIERS, title: CAREER_AND_JOB_SITE_IDENTIFIERS.display })
+      } else {
+        setSelectedOption({ ...currentProduct, title: currentProduct?.title || currentProduct.display })
+      }
     }
-  }, [currentProduct])
+  }, [currentProduct, products])
 
   const shouldShowOverview = (() => {
     const doesHaveAccess = !!products?.find(item => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)

@@ -6,7 +6,7 @@ export const LineChartWithProgressStatsWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: ${props => props.isEmpty ? "0" : "1rem"};
   height: 100%;
   overflow: hidden;
 `;
@@ -49,14 +49,6 @@ export const ProgressBarContainer = styled.div`
   height: 47%;
   overflow-y: scroll;
 `
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
 export const IconContainer = styled.div`
   position: relative;
   overflow: visible;

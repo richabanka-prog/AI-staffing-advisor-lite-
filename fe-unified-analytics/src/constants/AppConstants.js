@@ -227,16 +227,31 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
 }
 
 export const JOB_SITE_IDENTIFIERS = {
-  productKey: "JOBSITE",
+  productKey: "JOB_SITE",
   apiIdentifierKey: "job-site",
-  display: "Job Site",
+  display: "Job site",
   dashboardMapIdentifierKey: "jobSite",
-  icon: "jobSite",
+  icon: "live-jobs",
   route: JOB_SITE_ROUTE,
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
+  isActive: (location) => location.pathname.includes(JOB_SITE_ROUTE)
+}
+
+export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
+  productKey: "CAREER_AND_JOB_SITE",
+  apiIdentifierKey: "job-site",
+  display: "Career & Job site",
+  dashboardMapIdentifierKey: "careerSite",
+  icon: "career-site",
+  route: CAREER_SITE_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  ],
+  isActive: (location) => location.pathname.includes(JOB_SITE_ROUTE) || location.pathname.includes(CAREER_SITE_ROUTE)
 }
 
 export const PRODUCTS_MAP = {
@@ -300,77 +315,105 @@ export const DATE_OPTIONS = [
     },
   },
   {
-    key: "this week",
-    display: "This week",
-    getDateRange: () => {
-      try {
-        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-        return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
-      } catch (e) {
-        return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
-      }
-    },
-    getDateFilterString: () => {
-      try {
-        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-        return `${formatDate(
-          startOfWeek(new Date(), { weekStartsOn }),
-          "start"
-        )} to ${formatDate(new Date(), "end")}`;
-      } catch (e) {
-        return `${formatDate(
-          startOfWeek(new Date(), { weekStartsOn: 1 }),
-          "start"
-        )} to ${formatDate(new Date(), "end")}`;
-      }
-    },
+    key: "week",
+    display: "Week",
+    expandable: true,
+    getDateFilterString: () => ""
+    // getDateRange: () => {
+    //   try {
+    //     const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+    //     return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
+    //   } catch (e) {
+    //     return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
+    //   }
+    // },
+    // getDateFilterString: () => {
+    //   try {
+    //     const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+    //     return `${formatDate(
+    //       startOfWeek(new Date(), { weekStartsOn }),
+    //       "start"
+    //     )} to ${formatDate(new Date(), "end")}`;
+    //   } catch (e) {
+    //     return `${formatDate(
+    //       startOfWeek(new Date(), { weekStartsOn: 1 }),
+    //       "start"
+    //     )} to ${formatDate(new Date(), "end")}`;
+    //   }
+    // },
   },
-  {
-    key: "last week",
-    display: "Last week",
-    getDateRange: () => {
-      try {
-        const today = new Date();
-        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-          weekStartsOn,
-        });
-        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-        return [startOfLastWeek, endOfLastWeek];
-      } catch (e) {
-        const today = new Date();
-        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-          weekStartsOn: 1,
-        });
-        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-        return [startOfLastWeek, endOfLastWeek];
-      }
-    },
-    getDateFilterString: () => {
-      try {
-        const today = new Date();
-        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-          weekStartsOn,
-        });
-        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-          endOfLastWeek,
-          "end"
-        )}`;
-      } catch (e) {
-        const today = new Date();
-        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-          weekStartsOn: 1,
-        });
-        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-          endOfLastWeek,
-          "end"
-        )}`;
-      }
-    },
-  },
+  // {
+  //   key: "this week",
+  //   display: "This week",
+  //   getDateRange: () => {
+  //     try {
+  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+  //       return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
+  //     } catch (e) {
+  //       return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
+  //     }
+  //   },
+  //   getDateFilterString: () => {
+  //     try {
+  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+  //       return `${formatDate(
+  //         startOfWeek(new Date(), { weekStartsOn }),
+  //         "start"
+  //       )} to ${formatDate(new Date(), "end")}`;
+  //     } catch (e) {
+  //       return `${formatDate(
+  //         startOfWeek(new Date(), { weekStartsOn: 1 }),
+  //         "start"
+  //       )} to ${formatDate(new Date(), "end")}`;
+  //     }
+  //   },
+  // },
+  // {
+  //   key: "last week",
+  //   display: "Last week",
+  //   getDateRange: () => {
+  //     try {
+  //       const today = new Date();
+  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+  //         weekStartsOn,
+  //       });
+  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+  //       return [startOfLastWeek, endOfLastWeek];
+  //     } catch (e) {
+  //       const today = new Date();
+  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+  //         weekStartsOn: 1,
+  //       });
+  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+  //       return [startOfLastWeek, endOfLastWeek];
+  //     }
+  //   },
+  // getDateFilterString: () => {
+  //   try {
+  //     const today = new Date();
+  //     const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+  //     const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+  //       weekStartsOn,
+  //     });
+  //     const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+  //     return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+  //       endOfLastWeek,
+  //       "end"
+  //     )}`;
+  //   } catch (e) {
+  //     const today = new Date();
+  //     const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+  //       weekStartsOn: 1,
+  //     });
+  //     const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+  //     return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+  //       endOfLastWeek,
+  //       "end"
+  //     )}`;
+  //   }
+  // },
+  // },
   {
     key: "this month",
     display: "This month",

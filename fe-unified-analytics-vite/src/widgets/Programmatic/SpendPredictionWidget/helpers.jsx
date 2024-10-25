@@ -13,6 +13,7 @@ import {
 import SpendIcon from "./assets/spend";
 import BudgetCapIcon from "./assets/budgetCap";
 import ProjectedSpendIcon from "./assets/projectedSpend";
+import { parseDateToCurrentTimezone } from "../../../../../fe-unified-analytics/src/utils/dateHelpers";
 
 export const LEGENDS = [
   {
@@ -164,7 +165,7 @@ export const constructChart = (data, config, extremes) => {
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const d = new Date(this.value);
+          const d = parseDateToCurrentTimezone(this.value, "T");
           const day = d.getUTCDate();
           const month = d.toLocaleDateString("en-US", {
             month: "short",

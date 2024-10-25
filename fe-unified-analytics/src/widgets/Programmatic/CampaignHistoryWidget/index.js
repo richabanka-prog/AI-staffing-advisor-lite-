@@ -4,7 +4,6 @@ import {
   CampaignHistoryWidgetContainer,
   Header,
   ContentContainer,
-  EmptyContainer,
   LegendsContainer,
   Legend,
   LegendText,
@@ -18,8 +17,8 @@ import {
 } from "./styles";
 
 import Title from "../../../components/common/Title";
-import EmptyText from "../../../components/common/EmptyText";
 import Bullet from "../../../components/common/Bullet";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState"
 
 import { LEGENDS, parseData, getCurrentMonth, getActiveStatus } from "./helpers";
 
@@ -73,9 +72,7 @@ const CampaignHistoryWidget = ({
       }
       {
         !data?.length && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </CampaignHistoryWidgetContainer>

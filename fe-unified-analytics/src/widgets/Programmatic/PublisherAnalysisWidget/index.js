@@ -7,7 +7,6 @@ import {
   PublisherAnalysisContainer,
   TextContainer,
   HeaderContainer,
-  EmptyContainer,
   Text,
   ChartContainer,
   Filters,
@@ -26,8 +25,8 @@ import {
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Tooltip from "../../../components/common/Tooltip";
-import EmptyText from "../../../components/common/EmptyText";
 import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import DetailedInsights from "../../../components/common/DetailedInsights";
@@ -337,54 +336,56 @@ const PublisherAnalysisWidget = ({
             </Link>
           )}
         </HeaderContainer>
-        {!chartOptions?.options && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        )}
       </TextContainer>
-      <ChartContainer
-        screenWidth={uiConfig?.width}
-        isViewMore={!config?.viewMore}
-      >
-        <LegendsContainer
-          screenWidth={uiConfig?.width}
-          isViewMore={!config?.viewMore}
-        >
-          {chartOptions?.options &&
-            chartOptions?.legends?.map((legend) => (
-              <LegendContainer
-                key={legend.name}
-                screenWidth={uiConfig?.width}
-                isViewMore={!config?.viewMore}
-              >
-                <Legend color={legend.color} />
-                <Tooltip
-                  text={legend.name}
-                  style={{
-                    width:
-                      uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
-                        ? "6rem"
-                        : "auto",
-                  }}
-                >
-                  <Text screenWidth={uiConfig?.width}>
-                    {getTrimmedText(config, legend.name)}
-                  </Text>
-                </Tooltip>
-              </LegendContainer>
-            ))}
-        </LegendsContainer>
-        <div className="chart-container">
-          {!!chartOptions && (
-            <HighchartsReact
-              highcharts={Highcharts}
-              options={chartOptions.options}
-            />
-          )}
-          {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
-        </div>
-      </ChartContainer>
+      {
+        !!chartOptions?.options && (
+          <ChartContainer
+            screenWidth={uiConfig?.width}
+            isViewMore={!config?.viewMore}
+          >
+            <LegendsContainer
+              screenWidth={uiConfig?.width}
+              isViewMore={!config?.viewMore}
+            >
+              {chartOptions?.options &&
+                chartOptions?.legends?.map((legend) => (
+                  <LegendContainer
+                    key={legend.name}
+                    screenWidth={uiConfig?.width}
+                    isViewMore={!config?.viewMore}
+                  >
+                    <Legend color={legend.color} />
+                    <Tooltip
+                      text={legend.name}
+                      style={{
+                        width:
+                          uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
+                            ? "6rem"
+                            : "auto",
+                      }}
+                    >
+                      <Text screenWidth={uiConfig?.width}>
+                        {getTrimmedText(config, legend.name)}
+                      </Text>
+                    </Tooltip>
+                  </LegendContainer>
+                ))}
+            </LegendsContainer>
+            <div className="chart-container">
+              {!!chartOptions && (
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={chartOptions.options}
+                />
+              )}
+              {chartOptions?.options && chartOptions?.circles?.map((item) => item)}
+            </div>
+          </ChartContainer>
+        )
+      }
+      {!chartOptions?.options && (
+        <WidgetEmptyState />
+      )}
     </PublisherAnalysisContainer>
   );
 };

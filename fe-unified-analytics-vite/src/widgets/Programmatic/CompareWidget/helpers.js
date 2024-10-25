@@ -8,6 +8,7 @@ import {
   DEVICE_SIZES_PX,
 } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
+import { parseDateToCurrentTimezone } from "../../../../../fe-unified-analytics/src/utils/dateHelpers";
 
 const COLORS = [
   "#7681E8",
@@ -240,12 +241,13 @@ export const constructChart = ({
         labels: {
           formatter: function () {
             if (xAxisKeyType !== "date") return this.value;
-            const d = new Date(this.value);
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
               month: "short",
               timeZone: "UTC",
             });
-            return `${d.getUTCDate()} ${month}`;
+            return `${day} ${month}`;
           },
         },
       },

@@ -8,7 +8,6 @@ export const PerformanceMetricsContainer = styled.div`
   width: 100%;
   border-radius: 12px;
   background: #ffffff;
-  grid-area: eight;
 `;
 export const HeaderContainer = styled.div`
   display: flex;

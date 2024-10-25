@@ -9,7 +9,6 @@ import {
   Legend,
   Marker,
   Label,
-  EmptyContainer,
   IconContainer,
   InfoContainer,
   Arrow,
@@ -20,9 +19,9 @@ import {
 
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
-import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 import Icon from "../../../components/common/Icon";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChartDataAndLegends, getScore, parseData, parseOptions } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -48,7 +47,7 @@ const PieChartWithLegendsWidget = ({
   }, [config, filters])
 
   const chartOptions = useMemo(() => {
-    return constructChartDataAndLegends(parsedData, uiConfig);
+    return constructChartDataAndLegends(parsedData, uiConfig, config);
   }, [data, config, selection]);
 
   const handleDropdownUpdate = (updatedDropdownValue) => {
@@ -98,10 +97,8 @@ const PieChartWithLegendsWidget = ({
 
   const orientation = config?.orientation || "horizontal"
 
-  console.log("orientation in pie chart with legend", orientation, config)
-
   return (
-    <PieChartWithLegendsWidgetContainer>
+    <PieChartWithLegendsWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {
@@ -140,7 +137,7 @@ const PieChartWithLegendsWidget = ({
             />
           )}
       </Header>
-      {!!config?.showStat && (
+      {(!!config?.showStat && !!data?.length) && (
         <StatContainer>
           <StatValue>{config?.scoreTargetKey ? score?.value : ""}</StatValue>
           <StatLabel>{config?.statLabel}</StatLabel>
@@ -163,9 +160,7 @@ const PieChartWithLegendsWidget = ({
         </ContentContainer>
       )}
       {(!data?.length || !chartOptions || isEmptyData) && (
-        <EmptyContainer>
-          <EmptyText text="No data available" />
-        </EmptyContainer>
+        <WidgetEmptyState />
       )}
     </PieChartWithLegendsWidgetContainer>
   );

@@ -155,6 +155,14 @@ const PerformanceMetrics = ({
                 </div>
               ),
             }]) : []),
+            ...(!!config?.showFiscalWeek ? ([{
+              id: 15,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.fiscalWeek}
+                </div>
+              ),
+            }]) : []),
             {
               id: 5,
               element: (
@@ -184,6 +192,14 @@ const PerformanceMetrics = ({
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.cpa}
+                </div>
+              ),
+            },
+            {
+              id: 13,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.targetCpa}
                 </div>
               ),
             },

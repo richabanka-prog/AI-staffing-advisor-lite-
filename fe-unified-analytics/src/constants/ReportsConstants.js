@@ -551,6 +551,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "entity_performance.applies" },
       { name: "CPA", key: "entity_performance.CPA" },
+      { name: "Target CPA", key: "entity_performance.cpa_target" },
       { name: "CTA", key: "entity_performance.CTA" },
       { name: "Apply starts", key: "entity_performance.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "entity_performance.avg_apply_duration" },
@@ -605,6 +606,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "job_performance.applies" },
       { name: "CPA", key: "job_performance.CPA" },
+      { name: "Target CPA", key: "job_performance.cpa_target" },
       { name: "CTA", key: "job_performance.CTA" },
       { name: "Apply starts", key: "job_performance.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "job_performance.avg_apply_duration" },

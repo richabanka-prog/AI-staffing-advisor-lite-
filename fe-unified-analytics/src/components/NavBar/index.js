@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
@@ -8,6 +8,7 @@ import {
   ProfileContainer,
   LogoContainer,
   HamburgerMenuContainer,
+  AppSwitcher,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -20,6 +21,7 @@ import { filterApiUtil } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { getAccountAppUrl } from "../../helpers/authHelper";
 
 const NavBar = ({
   setIsHamburgerMenuOpen,
@@ -67,6 +69,24 @@ const NavBar = ({
     }
   };
 
+  useEffect(() => {
+    initAppSwitcher();
+  }, []);
+
+  const initAppSwitcher = () => {
+    console.log("Implementing initAppSwitcher");
+    window["appSwitcher"] &&
+      window["appSwitcher"].init(
+        {
+          hostUrl: getAccountAppUrl(),
+          botName: "appSwitch",
+          widgetId: "app-switch",
+          widgetContainerName: "appswitch-web-widget-container",
+        },
+        "app-switch"
+      );
+  };
+
   return (
     <NavBarContainer>
       <LogoContainer>
@@ -95,6 +115,7 @@ const NavBar = ({
           isNavbarFilterVisible={isNavbarFilterVisible}
         />
       </LogoContainer>
+      {/* <AppSwitcher id="app-switch"/> */}
       <ProfileContainer>
         <ProfileLogo />
       </ProfileContainer>

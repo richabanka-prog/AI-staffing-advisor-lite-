@@ -16,11 +16,10 @@ import HamburgerMenu from "../common/HamburgerMenu";
 import ErrorPage from "../../pages/Error";
 import Upgrade from "../../pages/Upgrade";
 import MarketInsights from "../../pages/MarketInsights";
-import CareerSite from "../../pages/CareerSite";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
 import Schedules from "../../pages/Schedules";
-import JobSite from "../../pages/JobSite";
+import CareerAndJobSite from "../../pages/CareerAndJobSite";
 
 import {
   getItemFromLocalStorage,
@@ -38,7 +37,8 @@ import {
   handleWindowEvents,
   getWebViewDashboardList,
   getMobileViewDashboardList,
-  hasFilterLevelChanged
+  hasFilterLevelChanged,
+  getWeekStartDay
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -53,6 +53,8 @@ import {
   CRM_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
   CURRENCY_KEYS,
+  JOB_SITE_IDENTIFIERS,
+  CAREER_AND_JOB_SITE_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -80,26 +82,38 @@ function MainApp() {
   let navigate = useNavigate();
 
   const {
-    products, setProducts,
-    embedUrl, setEmbedUrl,
-    models, setModels,
-    dashboards, setDashboards,
-    additionalDashboards, setAdditionalDashboards,
-    hierarchy, setHierarchy,
-    views, setViews,
-    accountCount, setAccountCount,
+    products,
+    setProducts,
+    models,
+    setModels,
+    dashboards,
+    setDashboards,
+    additionalDashboards,
+    setAdditionalDashboards,
+    hierarchy,
+    views,
+    weekStartForAccounts,
+    setHierarchy,
+    setViews,
     setTimezone,
     setUsername,
     setPublisherFilter,
     setPrimaryCurrency,
     setExchangeVisibility,
-    setShowMarketInsights
-  } = useGlobalDataStore()
+    setShowMarketInsights,
+    setWeekStart,
+    setAccountCount,
+    setWeekStartForAccounts
+  } = useGlobalDataStore();
 
   const {
-    globalFilters, setGlobalFilters,
-    currentProduct, setCurrentProduct
-  } = useGlobalFiltersStore()
+    globalFilters,
+    setGlobalFilters,
+    currentProduct,
+    setCurrentProduct,
+    embedUrl,
+    setEmbedUrl,
+  } = useGlobalFiltersStore();
 
   const prevLocation = usePrevLocation(location)
   const [lookerFilter, setLookerFilter] = useState(null);
@@ -177,7 +191,7 @@ function MainApp() {
           return
         }
       } else {
-        const sections = getSections(additionalDashboards)
+        const sections = [...getSections(additionalDashboards)]
         const selected = sections
           .flatMap(item => item.options)
           .find(item => {
@@ -203,7 +217,7 @@ function MainApp() {
       setAdditionalDashboards(userMetadata.additionalDashboards);
       setShowMarketInsights(userMetadata?.showMarketInsights)
       setAccountCount(userMetadata?.accountCount || 0)
-
+      setWeekStartForAccounts(userMetadata?.weekStartDay)
     }
     if (!!userMetadata && userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR) {
       setSearchParams(prev => {
@@ -350,7 +364,9 @@ function MainApp() {
       ...LOOKER_FILTER_INITIAL_VALUES,
       ...params
     });
-  }, [searchParams, dashboards, views, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading, currentProduct]);
+    const weekStart = getWeekStartDay(params, weekStartForAccounts)
+    setWeekStart(weekStart)
+  }, [searchParams, dashboards, views, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading, currentProduct, weekStartForAccounts]);
 
   useEffect(() => {
     window.onmessage = (event) => {
@@ -381,7 +397,7 @@ function MainApp() {
         setEmbedUrl("")
       }
     }
-  }, [location.pathname, prevLocation]);
+  }, [location.pathname, prevLocation, setEmbedUrl]);
 
   useEffect(() => {
     if (!!window?.clarity) {
@@ -416,18 +432,12 @@ function MainApp() {
     const isAdditional = additionalDashboards?.find(
       (item) => item?.id === dashboardId
     );
-    // params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] = !!isAdditional;
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
       delete params[LOOKER_FILTER_KEYS.FILTER_ID];
     }
     if (!!isAdditional) {
       Mixpanel.trackEvent("Custom Dashboard Opened", {});
     }
-
-    // navigate({
-    //   pathname: route,
-    //   search: "?" + new URLSearchParams(params).toString(),
-    // });
 
     if (location.pathname === route) {
       setTimeout(() => {
@@ -513,7 +523,7 @@ function MainApp() {
               path={MARKET_INSIGHTS_ROUTE}
               element={<MarketInsights />}
             />
-            <Route path={CAREER_SITE_ROUTE} element={<CareerSite
+            <Route path={CAREER_SITE_ROUTE} element={<CareerAndJobSite
               viewMode={viewMode}
               localWidgetFilters={localWidgetFilters}
             />}
@@ -528,7 +538,7 @@ function MainApp() {
               localWidgetFilters={localWidgetFilters}
             />}
             />
-            <Route path={JOB_SITE_ROUTE} element={<JobSite
+            <Route path={JOB_SITE_ROUTE} element={<CareerAndJobSite
               viewMode={viewMode}
               localWidgetFilters={localWidgetFilters}
             />}

@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatUAData } from "../../../utils/helpers";
+import { formatUAData, getChartHeight } from "../../../utils/helpers";
 
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
@@ -52,7 +52,7 @@ export const getLegends = (data, nameKey, valueKey, valueKey2, config) => {
   }
 
   const sortedByKey2 = [...data].sort(
-    (a, b) => b[valueKey2].value - a[valueKey2].value
+    (a, b) => b?.[valueKey2]?.value - a?.[valueKey2]?.value
   );
   return sortedByKey2
     .filter((pub) => !!pub?.[nameKey]?.[valueKey])
@@ -138,14 +138,7 @@ export const constructChart = (
   return {
     chart: {
       type: "variablepie",
-      height:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? !config.viewMore
-            ? window.innerHeight / 2
-            : 200
-          : 200,
+      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
       width:
         !!uiConfig &&
           !!uiConfig.width &&

@@ -4,6 +4,7 @@ export const ENGAGEMENT_METRICS_CONFIG = {
   "optionSelection": true,
   "xAxisTargetKey": "career_site_events.event_date",
   "xAxisValueKey": "value",
+  "xAxisKeyType" : "date",
   "options": [
     {
       "targetKey": "career_site_events.average_session_duration",

@@ -36,20 +36,20 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
 
   const params = Object.fromEntries([...searchParams]);
 
-  const { embedUrl, hierarchy, models, products } = useGlobalDataStore(
+  const { hierarchy, models, products } = useGlobalDataStore(
     useShallow((state) => ({
-      embedUrl: state.embedUrl,
       hierarchy: state.hierarchy,
       models: state.models,
-      products: state.products
+      products: state.products,
     }))
   );
 
-  const {
-    globalFilters
-  } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
-  })))
+  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+    }))
+  );
 
   const { data: { data: campaigns } = [], isLoading: isCampaignsLoading } =
     useFetchCampaigns(
