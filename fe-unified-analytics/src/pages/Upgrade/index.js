@@ -95,7 +95,7 @@ const Upgrade = ({
                 <Subtext>{productText}</Subtext>
               </ContentTextContainer>
               <VideoContainer className="scroller">
-                <div class="scroller__inner">
+                <div className="scroller__inner">
                   <img src={getImageUrl(widgetsSrc)} alt={widgetsSrc} />
                 </div>
               </VideoContainer>

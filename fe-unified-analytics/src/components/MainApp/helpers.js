@@ -11,7 +11,8 @@ import {
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
-  COMMON_GLOBAL_FILTERS
+  COMMON_GLOBAL_FILTERS,
+  JOB_SITE_IDENTIFIERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
@@ -37,13 +38,14 @@ export const processHierarchyData = (hierarchyData, products) => {
     [CAREER_SITE_IDENTIFIERS.productKey]: [],
     [CRM_IDENTIFIERS.productKey]: [],
     [UNIFIED_VIEW_IDENTIFIERS.productKey]: [],
+    [JOB_SITE_IDENTIFIERS.productKey]: [],
   }
 
   const programmatic = hierarchyData.find(item => item.data.config.url.includes(PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey))
   const careerSite = hierarchyData.find(item => item.data.config.url.includes(CAREER_SITE_IDENTIFIERS.apiIdentifierKey))
   const crm = hierarchyData.find(item => item.data.config.url.includes(CRM_IDENTIFIERS.apiIdentifierKey))
   const unifiedView = hierarchyData.find(item => item.data.config.url.includes(UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey))
-
+  const jobSite = hierarchyData.find(item => item.data.config.url.includes(JOB_SITE_IDENTIFIERS.apiIdentifierKey))
 
   if (programmatic?.data?.data?.data?.length) {
     processed[PROGRAMMATIC_IDENTIFIERS.productKey] = programmatic.data.data.data
@@ -59,6 +61,10 @@ export const processHierarchyData = (hierarchyData, products) => {
 
   if (unifiedView?.data?.data?.data?.length) {
     processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data.data
+  }
+
+  if (jobSite?.data?.data?.data?.length) {
+    processed[JOB_SITE_IDENTIFIERS.productKey] = jobSite.data.data.data
   }
 
   return processed
@@ -156,6 +162,13 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
         (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[LOOKER_FILTER_KEYS.SITE_ID] !== current?.[LOOKER_FILTER_KEYS.SITE_ID]) ||
         (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
     // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
 
@@ -524,6 +537,17 @@ const buildCareerSiteEmbedUrlParams = (params) => {
   return paramsToPass
 }
 
+const buildJobSiteEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...JOB_SITE_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+
 const buildCRMEmbedUrlParams = (params) => {
   const paramsToPass = [
     ...CRM_IDENTIFIERS.globalFilters,
@@ -560,7 +584,18 @@ export const buildEmbedUrlParams = (currentProduct, params) => {
     case UNIFIED_VIEW_IDENTIFIERS.productKey: {
       return buildUnifiedViewEmbedUrlParams(params)
     }
+    case JOB_SITE_IDENTIFIERS.productKey: {
+      return buildJobSiteEmbedUrlParams(params)
+    }
     default:
       return buildProgrammaticEmbedUrlParams(params)
   }
+}
+
+export const getWeekStartDay = (filters, accounts) => {
+  const accountId = filters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+  const subAccountId = filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID];
+  const account = accounts.find(acc => acc.id === accountId)
+  if (!subAccountId) return Object.values(account?.weekStartDay || {})[0]
+  return account.weekStartDay[subAccountId]
 }

@@ -7,8 +7,9 @@ export const JobQualityContainer = styled.div`
   flex-direction: column;
   gap: 0.8rem;
   padding: 0.6rem;
-  border-radius: 0.5rem;
   position: relative;
+  height: 100%;
+  flex: 1;
 `
 export const HeaderContainer = styled.div`
   width: 100%;

@@ -4,7 +4,6 @@ import {
   ColumnChartWidgetContainer,
   Header,
   ChartContainer,
-  EmptyContainer,
   StatContainer,
   StatLabel,
   StatValue
@@ -12,8 +11,8 @@ import {
 
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
-import EmptyText from '../../../components/common/EmptyText';
 import Dropdown from '../../../components/common/Dropdown';
+import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 import { constructChartOptions, getScore } from './helpers';
 import { MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
@@ -52,7 +51,7 @@ const ColumnChartWidget = ({
   }, [config])
 
   return (
-    <ColumnChartWidgetContainer>
+    <ColumnChartWidgetContainer isEmpty={!data?.length || !chartOptions}>
       <Header screenWidth={uiConfig?.width}>
         {
           !!config?.showTitle && <Title text={config?.title || ""} />
@@ -70,26 +69,15 @@ const ColumnChartWidget = ({
           )
         }
       </Header>
-      {!!config?.showStat && (
-        <StatContainer>
-          <StatValue>{score?.value}</StatValue>
-          <StatLabel>45 mins from last month</StatLabel>
-        </StatContainer>
-      )}
       {
         (!!data?.length && !!chartOptions) && (
           <ChartContainer>
             <Chart options={chartOptions} />
           </ChartContainer>
-        )
-      }
-      {
-        (!data?.length || !chartOptions) && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
-        )
-      }
+        )}
+      {(!data?.length || !chartOptions) && (
+        <WidgetEmptyState />
+      )}
     </ColumnChartWidgetContainer>
   );
 }

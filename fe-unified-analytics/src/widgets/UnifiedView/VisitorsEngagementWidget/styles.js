@@ -63,13 +63,3 @@ export const ContentContainer = styled.div`
     font-size: 1.2rem;
   }
 `
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: center;
-`;

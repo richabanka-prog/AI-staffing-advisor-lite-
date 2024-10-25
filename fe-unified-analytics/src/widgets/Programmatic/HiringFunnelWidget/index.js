@@ -7,7 +7,6 @@ import {
   TextContainer,
   HeaderContainer,
   Link,
-  EmptyContainer,
   Stat,
   Stats,
   StatsContainer,
@@ -26,6 +25,7 @@ import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../../constants/AppConstants";
 import DetailedInsights from "../../../components/common/DetailedInsights";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const STATS_TITLE_STYLE = {
   overflow: "hidden",
@@ -73,34 +73,33 @@ const HiringFunnelWidget = ({
         <HeaderContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config.title} />}
         </HeaderContainer>
-        {!chartData ? (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        ) : null}
-        <StatsContainer
-          screenWidth={uiConfig?.width}
-          isNormalWidget={!!config?.viewMore}
-        >
-          {!!chartData?.stats &&
-            chartData.stats.map((stat, index) => (
-              <Stats key={stat.title}>
-                <Title
-                  title={stat.title}
-                  text={stat.title}
-                  styles={STATS_TITLE_STYLE}
-                />
-                {stat.value !== 0 ? (
-                  <>
-                    <Value>{stat.value.toLocaleString("en-US")}</Value>
-                    {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
-                  </>
-                ) : (
-                  <EmptyText text="No data" style={{ width: "max-content" }} />
-                )}
-              </Stats>
-            ))}
-        </StatsContainer>
+        {
+          !!chartData?.stats?.length && (
+            <StatsContainer
+              screenWidth={uiConfig?.width}
+              isNormalWidget={!!config?.viewMore}
+            >
+              {!!chartData?.stats &&
+                chartData.stats.map((stat, index) => (
+                  <Stats key={stat.title}>
+                    <Title
+                      title={stat.title}
+                      text={stat.title}
+                      styles={STATS_TITLE_STYLE}
+                    />
+                    {stat.value !== 0 ? (
+                      <>
+                        <Value>{stat.value.toLocaleString("en-US")}</Value>
+                        {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
+                      </>
+                    ) : (
+                      <EmptyText text="No data" style={{ width: "max-content" }} />
+                    )}
+                  </Stats>
+                ))}
+            </StatsContainer>
+          )
+        }
       </TextContainer>
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />
@@ -134,6 +133,9 @@ const HiringFunnelWidget = ({
           <DetailedInsights disabled={!!config?.viewMoreDisabled} />
         </Link>
       )}
+      {!chartData ? (
+        <WidgetEmptyState />
+      ) : null}
     </HiringFunnelContainer>
   );
 };

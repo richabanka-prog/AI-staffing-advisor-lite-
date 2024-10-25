@@ -1,6 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { getChartHeight } from "../../../utils/helpers";
 
 export const ENTITY_PLURAL = {
   Category: "categories",
@@ -33,12 +34,7 @@ export const constructChartOptions = (
       type: "column",
       panning: true,
       zoomType: "x",
-      height:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? 230
-          : 280,
+      height: getChartHeight(uiConfig?.width, config, 230, 280, 280),
     },
     title: null,
     credits: {

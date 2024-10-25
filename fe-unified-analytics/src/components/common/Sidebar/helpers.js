@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
+import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
 import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
@@ -45,15 +45,29 @@ const SECTIONS = [
 ]
 
 export const getSections = (customDashboards, products) => {
+  if (!products?.length) return SECTIONS
   const customDbs = { ...SECTIONS[1].options[0], expandableOptions: customDashboards }
+
+  const doesCSExist = products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey)
+  const doesJSExist = products.find(item => item.productKey === JOB_SITE_IDENTIFIERS.productKey)
+
+  const csJsOption = (!!doesCSExist && !!doesJSExist) ?
+    CAREER_AND_JOB_SITE_IDENTIFIERS : (!!doesCSExist ? CAREER_SITE_IDENTIFIERS : (!!doesJSExist ? JOB_SITE_IDENTIFIERS : CAREER_SITE_IDENTIFIERS))
+
+  const productOptions = [
+    PROGRAMMATIC_IDENTIFIERS,
+    csJsOption,
+    CRM_IDENTIFIERS
+  ]
 
   return [
     ...[{
-      ...SECTIONS[0], options: SECTIONS[0].options.map(item => ({
-        ...item,
-        title: item.display,
-        isLocked: item.isLocked ? item.isLocked(products) : false
-      }))
+      ...SECTIONS[0], options: productOptions
+        .map(item => ({
+          ...item,
+          title: item.display,
+          isLocked: item.isLocked ? item.isLocked(products) : false
+        }))
     }],
     {
       ...SECTIONS[1], options: [

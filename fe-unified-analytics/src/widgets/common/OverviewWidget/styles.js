@@ -6,7 +6,7 @@ export const OverviewWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: ${props => props.isEmpty ? "0" : "1rem"};
   overflow: auto;
   flex: 1;
   height: 100%;
@@ -121,15 +121,6 @@ export const ContentContainer = styled.div`
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
-`;
-
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 `;
 
 export const LabelInfo = styled.div`

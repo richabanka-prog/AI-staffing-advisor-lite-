@@ -5,20 +5,15 @@ import { CustomDashboardsContainer } from './styles';
 
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalFiltersStore } from "../../stores/global";
 
 const CustomDashboards = () => {
-  const {
-    embedUrl,
-  } = useGlobalDataStore(useShallow((state) => ({
-    embedUrl: state.embedUrl,
-  })))
-
-  const {
-    globalFilters
-  } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
-  })))
+  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+    }))
+  );
 
   return (
     <CustomDashboardsContainer>

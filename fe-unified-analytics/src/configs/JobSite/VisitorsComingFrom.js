@@ -8,6 +8,7 @@ export const VISITORS_COMING_FROM_CONFIG = {
   valueRenderedKey: "rendered",
   colors: ["#525DC2", "#649EF5", "#59CEE0", "#ED8C8C", "#A7A7A7"],
   isTriggerLocalFilterRequired: false,
+  chartHeight : 200,
 };
 
 export const VISITORS_COMING_FROM_DATA = [

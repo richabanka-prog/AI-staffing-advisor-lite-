@@ -10,15 +10,14 @@ import {
   StatLabel,
   StatDescriptionText,
   StatDescriptionContainer,
-  EmptyContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Chart from "../../../components/common/Chart";
 import Icon from "../../../components/common/Icon";
-import EmptyText from "../../../components/common/EmptyText";
 import Tab from "../../../components/common/Tab";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getStats } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -122,9 +121,7 @@ const TrafficAndReachWidget = ({
       }
       {
         !data?.length && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </TrafficAndReachWidgetContainer>

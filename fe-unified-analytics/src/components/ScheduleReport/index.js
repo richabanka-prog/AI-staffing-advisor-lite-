@@ -87,9 +87,7 @@ const ScheduleReport = ({
     try {
       if (!!payload) {
         let { once, ...body } = payload;
-        const lookml_dashboard_id = Object.fromEntries([...searchParams])[
-          LOOKER_FILTER_KEYS.DASHBOARD_ID
-        ];
+        const lookml_dashboard_id = `${globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]}_report`;
         body = { ...body, lookml_dashboard_id };
         await scheduleReport({ payload: body, type: once ? "once" : "" });
         alert("Report scheduled successfully");

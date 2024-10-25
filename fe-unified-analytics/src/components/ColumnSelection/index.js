@@ -96,7 +96,7 @@ const ColumnSelection = ({
           value={selectedMetrics}
           title="Metrics"
           max={5}
-          onChange={(metric) => setSelectedMetrics(metric)}
+          onChange={setSelectedMetrics}
         />
       </Body>
       <Footer>

@@ -1,14 +1,19 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
 import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey, formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-const getDesciptionFields = (item) => {
-  if (item.diffValue === 0) {
+const getDesciptionFields = (config , item) => {
+  if(item.diffValue === null){
     return {
       description: "No data available"
     }
+  }
+  else if (item.diffValue === 0) {
+    return {
+      description: "No change from previous period",
+    };
   } else if (!!item.diffValue) {
-    const isSpend = item.title.toLocaleLowerCase().includes("spend")
-    const img = item.diffValue >= 0 ? getIconUrl(isSpend ? "redUp" : "greenUp") : getIconUrl(isSpend ? "redDown" : "greenDown")
+    const isNormalDiff = config?.diffType === "normal"
+    const img = item.diffValue >= 0 ? getIconUrl(isNormalDiff ? "greenUp" : "redUp") : getIconUrl(isNormalDiff ? "redDown" : "greenDown");
     return {
       descriptionImgSrc: img,
       description: `${convertNegativePercentageToPositive(
@@ -49,19 +54,25 @@ export const parseOverviewData = (data, config) => {
       const fields = {
         title: item?.title || "",
         diffValue: data[item?.diffTargetKey]?.[item?.diffValueKey],
-        diffPercentage: data[item?.diffTargetKey]?.[item?.diffValueKey],
-        diff: data[item?.diffTargetKey]?.[item?.diffValueKey] || "No change from previous period",
+        diffPercentage: `${formatNumberThousandSeparatedWithoutCurrency(
+          data[item?.diffTargetKey]?.[item?.diffValueKey] * 100
+        )}%`,
+        diff:
+          data[item?.diffTargetKey]?.[item?.diffValueKey] ||
+          "No change from previous period",
         icon: item?.icon || item.title.toLowerCase(),
         value: formatUAData({
           column: item.title,
-          value: data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
+          value: item?.parseInt
+            ? Math.round(data[item?.metricTargetKey]?.[item?.metricValueKey])
+            : data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
           currency: currencyKey,
-          minDecimalNo: 2,
-        })
-      }
+          minDecimalNo: item?.parseInt ? 0 : 2,
+        }),
+      };
       return {
         ...fields,
-        ...getDesciptionFields(fields)
+        ...getDesciptionFields(config, fields)
       }
     }) || []
   }
@@ -82,13 +93,23 @@ export const parseOverviewData = (data, config) => {
     }
     return {
       ...fields,
-      ...getDesciptionFields(fields)
+      ...getDesciptionFields(config, fields)
     }
   }) || []
 };
 
 export const getStats = (data, config) => {
   if (!data?.length || !config) return null
+  if (config?.prevCurrentTargetKey) {
+    const currentData = data.find(
+      (item) =>
+        item[config?.prevCurrentTargetKey][config?.prevCurrentValueKey] ===
+        "Current"
+    );
+    if (!currentData) {
+      return null;
+    }
+  }
   if (!config?.parseDiffFromPrevious) {
     if (data.length === 1) {
       return data[0];

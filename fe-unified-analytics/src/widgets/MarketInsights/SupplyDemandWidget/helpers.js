@@ -5,13 +5,14 @@ import Highcharts from "highcharts";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
   formatNumberThousandSeparatedWithoutCurrency,
+  getChartHeight,
   getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
 
 export const SUPPLY_COLOR = "#485ABB";
 export const DEMAND_COLOR = "#64B5F6";
 
-export const constructChartOptions = (data, config, isRatio = false) => {
+export const constructChartOptions = (data, config, isRatio = false, uiConfig) => {
   if (!data?.length || !config) return null;
 
   const {
@@ -88,7 +89,7 @@ export const constructChartOptions = (data, config, isRatio = false) => {
 
   return {
     chart: {
-      height: 200,
+      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
       type: "column",
       panning: true,
       panKey: "shift",

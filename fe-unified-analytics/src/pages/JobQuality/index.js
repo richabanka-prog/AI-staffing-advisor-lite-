@@ -61,7 +61,7 @@ import {
 } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import Mixpanel from "../../services/MixPanel";
-import { useGlobalDataStore } from "../../stores/global";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 
 const ICON_STYLE = { cursor: "pointer" };
@@ -80,10 +80,17 @@ const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const { setEmbedUrl, models } = useGlobalDataStore(useShallow((state) => ({
-    setEmbedUrl: state.setEmbedUrl,
-    models: state.models,
-  })))
+  const { models } = useGlobalDataStore(
+    useShallow((state) => ({
+      models: state.models,
+    }))
+  );
+  const { setEmbedUrl, globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      setEmbedUrl: state.setEmbedUrl,
+      globalFilters: state.globalFilters,
+    }))
+  );
 
   const [searchQuery, setSearchQuery] = useState("");
   const [groupFilter, setGroupFilter] = useState(GROUP_OPTIONS[0].label);
@@ -96,11 +103,11 @@ const JobQuality = () => {
   const popupRef = useRef(null);
 
   const filters = useMemo(() => {
-    const params = Object.fromEntries([...searchParams]);
+    const params = globalFilters;
     if (!Object.entries(params || {})?.length)
       return LOOKER_FILTER_INITIAL_VALUES;
     return params;
-  }, [searchParams]);
+  }, [globalFilters]);
 
   const {
     data: { data: jobsAggregated = [] } = {},

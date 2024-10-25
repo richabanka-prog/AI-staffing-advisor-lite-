@@ -23,11 +23,11 @@ import {
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Loader from "../../../components/common/Loader";
-import EmptyText from "../../../components/common/EmptyText";
 import TabFilter from "../../../components/common/TabFilter";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Icon from "../../../components/common/Icon";
 import Legends from "./Legends";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -76,7 +76,7 @@ const GeographicDistributionWidget = ({
   };
 
   const noLocationCount = useMemo(() => {
-    const noLocationCountObj = data.find(
+    const noLocationCountObj = data?.find(
       (dataObj) => dataObj[config?.stateTargetKey][config?.hcValueKey] === null
     );
     if (!noLocationCountObj) {
@@ -172,7 +172,7 @@ const GeographicDistributionWidget = ({
 
   useEffect(() => {
     setChartOptions(null);
-    if (!config.countryFilter) {
+    if (!config?.countryFilter) {
       setSelectedCountry(null);
     }
   }, [filters?.metric, data]);
@@ -389,9 +389,7 @@ const GeographicDistributionWidget = ({
         </EmptyContainer>
       )}
       {!data?.length || (!isLoading && !chartOptions) ? (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState />
       ) : null}
       {
         (!!chartOptions && !isLoading && !!data?.length) ? (
@@ -420,7 +418,6 @@ const GeographicDistributionWidget = ({
           )
         ) : null
       }
-
     </GeographicDistributionContainer>
   );
 };

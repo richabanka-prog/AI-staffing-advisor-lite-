@@ -15,7 +15,7 @@ const searchProgrammatic = (hierarchy, filters) => {
         if (!!clientId) {
           let matchingSubAccount, matchingClient, matchingAgency, matchingCampaign, matchingJobGroup;
           for (const hierarchyItem of hierarchy) {
-            matchingSubAccount = hierarchyItem?.subAccounts?.find(subAccount =>
+            matchingSubAccount = hierarchyItem?.subAccounts?.find(subAccount => 
               subAccount?.clients?.some(client => client?.id === clientId)
             );
             if (!!matchingSubAccount) {
@@ -34,17 +34,17 @@ const searchProgrammatic = (hierarchy, filters) => {
                 [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
                 [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.id,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.agencyId,
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.agencyId, 
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,  
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,  
               },
               name: {
                 [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
                 [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount?.name,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.name,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.name,
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.name,     
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.name,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.name,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.name, 
               },
             };
           }
@@ -151,7 +151,7 @@ const searchCareerSites = (hierarchy, filters) => {
         if (!!siteId) {
           let matchingSubAccount, matchingSite;
           for (const hierarchyItem of hierarchy) {
-            matchingSubAccount = hierarchyItem?.subAccounts?.find(subAccount =>
+            matchingSubAccount = hierarchyItem?.subAccounts?.find(subAccount => 
               subAccount?.sites?.some(site => site?.id === siteId)
             );
             if (!!matchingSubAccount) {
@@ -294,6 +294,86 @@ const searchUnifiedView = (hierarchy, filters) => {
   return null;
 }
 
+const searchJobSite = (hierarchy, filters) => {
+  let {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+  } = filters || {};
+  if (!!accountId && !!hierarchy) {
+    for (const account of hierarchy) {
+      if (!!accountId && account.id !== accountId) continue;
+      if (!subAccountId) {
+        if (!!siteId) {
+          let matchingSubAccount, matchingSite;
+          for (const hierarchyItem of hierarchy) {
+            matchingSubAccount = hierarchyItem?.subAccounts?.find(subAccount =>
+              subAccount?.sites?.some(site => site?.id === siteId)
+            );
+            if (!!matchingSubAccount) {
+              matchingSite = matchingSubAccount?.sites?.find(site => site?.id === siteId);
+              break;
+            }
+          }
+          if (!!matchingSubAccount && !!matchingSite) {
+            return {
+              id: {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
+                [LOOKER_FILTER_KEYS.SITE_ID]: matchingSite.id,
+              },
+              name: {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.name,
+                [LOOKER_FILTER_KEYS.SITE_ID]: matchingSite.name,
+              },
+            };
+          }
+        }
+        return {
+          id: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+          },
+          name: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+          },
+        };
+      }
+      for (const subAccount of account.subAccounts) {
+        if (!!subAccountId && subAccount.id !== subAccountId) continue;
+        if (!siteId) {
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+            },
+          };
+        }
+        for (const site of subAccount.sites) {
+          if (!!siteId && site.id !== siteId) continue;
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
+            },
+          };
+        }
+      }
+    }
+  }
+  return null;
+}
+
 export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_IDENTIFIERS) => {
   if (!product?.productKey || !hierarchy) return []
 
@@ -308,6 +388,8 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
       return searchCRM(hierarchyData, filters)
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       return searchUnifiedView(hierarchyData, filters)
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return searchJobSite(hierarchyData, filters)
     default:
       return []
   }
@@ -352,10 +434,12 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
         !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case JOB_SITE_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+      entityName = searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ? "Site" :
+        !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+          !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     default:
       entityName = ""

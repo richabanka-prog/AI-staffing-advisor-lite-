@@ -74,7 +74,12 @@ export const FILTERS_TO_HIDE = [
   "locations",
   "outreach_campaign",
   "diversityParam",
-  "diversityValuesParam"
+  "diversityValuesParam",
+  "compareDatePeriod",
+  "sourceWiseDatePeriod",
+  "periodOverPeriodDatePeriod",
+  "performanceBreakdownEntityFilter",
+  "sort_by"
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {

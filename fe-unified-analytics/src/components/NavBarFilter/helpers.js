@@ -5,7 +5,8 @@ import {
   STATUS_OPTIONS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS
+  UNIFIED_VIEW_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS
 } from "../../constants/AppConstants";
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }]
@@ -178,6 +179,9 @@ export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
 };
 
 export const getAccountSubAccountOptions = (hierarchy) => {
+  if (!hierarchy?.length) {
+    return [];
+  }
   return hierarchy.map(account => ({
     id: account.id,
     title: account.name,
@@ -204,6 +208,8 @@ export const getCurrentLevel = (navFilters, product) => {
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
       if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return DROPDOWN_ENTITY.SITES
     default:
       return ""
   }
@@ -240,6 +246,13 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
       if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
       if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return {
+        ...navFilters,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
+      };
     default:
       return ""
   }
@@ -263,6 +276,10 @@ export const getCurrentEntity = (globalFilters, product) => {
       if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
       return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
+      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
+      return LOOKER_FILTER_KEYS.SITE_ID
+    case JOB_SITE_IDENTIFIERS.productKey:
       if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
       return LOOKER_FILTER_KEYS.SITE_ID

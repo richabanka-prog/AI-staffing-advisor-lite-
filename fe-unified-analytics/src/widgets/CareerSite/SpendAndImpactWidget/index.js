@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   SpendAndImpactWidgetContainer,
@@ -14,14 +14,13 @@ import {
   ImpactContainer,
   Impact,
   ImpactValue,
-  EmptyContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
 import ProgressBar from "../../../components/common/ProgressBar";
-import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData, parseOptions } from "./helpers";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
@@ -35,16 +34,15 @@ const SpendAndImpactWidget = ({
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null);
-  const stats = parseData(data, config)
   const [isInfoHovering, toggleHovering] = useState(false)
 
+  const stats = useMemo(() => {
+    if (!data?.length || !config || !selection) return null
+    return parseData(data, config, selection)
+  }, [data, config, selection])
+
   const handleCampaignFilterChange = (option) => {
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
-        field: config?.campaignUpdateFilterKey,
-        value: option.key,
-      });
-    }
+    setSelection(option);
   };
 
   useEffect(() => {
@@ -60,7 +58,7 @@ const SpendAndImpactWidget = ({
   }, [options, filters]);
 
   return (
-    <SpendAndImpactWidgetContainer>
+    <SpendAndImpactWidgetContainer isEmpty={!data?.length}>
       {
         !!config?.showTitle && (
           <Header>
@@ -114,8 +112,8 @@ const SpendAndImpactWidget = ({
               </SpendContainer>
               <ImpactContainer>
                 <Impact>
-                  <ProgressBar color="#8089DE" value={stats?.applicationPercentValue || 0} />
-                  <ImpactValue>{`${stats?.application} (${stats?.applicationPercent})`}</ImpactValue>
+                  <ProgressBar color="#8089DE" value={stats?.applicationsPercentValue || 0} />
+                  <ImpactValue>{`${stats?.applications} (${stats?.applicationsPercent})`}</ImpactValue>
                   <DescText>Applications impacted</DescText>
                 </Impact>
                 <Impact>
@@ -129,9 +127,7 @@ const SpendAndImpactWidget = ({
         }
         {
           !data?.length && (
-            <EmptyContainer>
-              <EmptyText text="No data available" />
-            </EmptyContainer>
+            <WidgetEmptyState />
           )
         }
       </ContentContainer>

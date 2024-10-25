@@ -5,7 +5,6 @@ import {
   Header,
   Description,
   ContentContainer,
-  EmptyContainer,
   InfoContainer,
   Arrow,
   IconContainer
@@ -13,8 +12,8 @@ import {
 
 import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
-import EmptyText from "../../../components/common/EmptyText";
 import Icon from "../../../components/common/Icon";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { getScoreBreakup, getDescripton } from "./helpers";
 
@@ -29,7 +28,7 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
   const description = getDescripton(data, config)
 
   return (
-    <HorizontalBreakupWidgetContainer>
+    <HorizontalBreakupWidgetContainer isEmpty={!data?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {
@@ -81,9 +80,7 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
       }
       {
         !data?.length && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
+          <WidgetEmptyState/>
         )
       }
     </HorizontalBreakupWidgetContainer>

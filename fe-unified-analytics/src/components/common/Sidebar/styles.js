@@ -39,7 +39,7 @@ export const Title = styled.span`
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 12px;
 `
 export const OverviewContainer = styled.div`
   img {
@@ -53,4 +53,9 @@ export const EmptyContainer = styled.div`
   align-items: center;
   justify-content: center;
 `
-
+export const SubContentContainer = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction : column;
+  gap : 8px;
+`

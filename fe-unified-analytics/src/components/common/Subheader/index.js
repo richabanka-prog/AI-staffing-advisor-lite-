@@ -37,46 +37,41 @@ const Subheader = ({
 
   return (
     <SubheaderContainer>
-      <TitleContainer>
-        {
-          !!showWelcomeText && (
+      <TitleContainer isTitlePresent={!!title || !!showWelcomeText}>
+        {!!showWelcomeText && (
+          <>
             <WelcomeTextContainer>
               <strong>Welcome,</strong>&nbsp;{username}&nbsp;
               <Icon name="wave" height="24" width="24" />
             </WelcomeTextContainer>
-          )
-        }
-        {
-          <>
-            <Title>{title}</Title>
-            {
-              (!!entityType && !!entity) && (
-                <Text>Showing analytics for {entityType} <strong>{entity}</strong></Text>
-              )
-            }
+            <Text>{currentProduct?.subtitle || ""}</Text>
           </>
-        }
+        )}
+        {!showWelcomeText && (
+          <>
+            {!!title && <Title>{title}</Title>}
+            <Text>
+              Showing analytics for {entityType} <strong>{entity}</strong>
+            </Text>
+          </>
+        )}
       </TitleContainer>
       <SaveScheduleContainer>
-        {
-          saveViewEnabled && (
-            <SaveFilters
-              type="dashboard"
-              viewMode={viewMode}
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-            />
-          )
-        }
-        {
-          scheduleEnabled && (
-            <ScheduleReport
-              type="dashboard"
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-            />
-          )
-        }
+        {saveViewEnabled && (
+          <SaveFilters
+            type="dashboard"
+            viewMode={viewMode}
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
+          />
+        )}
+        {scheduleEnabled && (
+          <ScheduleReport
+            type="dashboard"
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
+          />
+        )}
       </SaveScheduleContainer>
     </SubheaderContainer>
   );

@@ -11,6 +11,7 @@ import {
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   DEVICE_SIZES_PX,
   PROGRAMMATIC_IDENTIFIERS,
+  CURRENCY_KEY_TO_SIGN_MAP,
 } from "../constants/AppConstants";
 import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
@@ -525,3 +526,27 @@ export const getDropdownOptionsStyles = (uiConfig) => ({
       : {},
   customOptionsContainerStyle: CUSTOM_OPTIONS_CONTAINER_STYLE,
 });
+
+export const getYAxisLabel = (displayKey, currency) => {
+  const type = UNITS_CONFIG.find(
+    (item) => item.name === displayKey.toLowerCase()
+  )?.type;
+  if (type === "currency") {
+    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
+  }
+  if (type === "percentage") {
+    return `${displayKey} (%)`;
+  }
+  return displayKey;
+};
+
+export const getChartHeight = (screenWidth , config , defaultHeightMobile , defaultHeightTablet, defaultHeight) => {
+  if (screenWidth) {
+    if (screenWidth < DEVICE_SIZES_PX.MOBILE)
+      return config?.chartHeightMobile || defaultHeightMobile;
+    if (screenWidth < DEVICE_SIZES_PX.TABLET)
+      return config?.chartHeight || defaultHeightTablet;
+    return config?.chartHeight || defaultHeight;
+  }
+  return defaultHeight;
+}

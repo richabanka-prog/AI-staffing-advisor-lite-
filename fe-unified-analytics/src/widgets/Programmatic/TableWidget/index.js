@@ -247,7 +247,7 @@ const TableWidget = ({
     const title = column.title;
     const titleUnit = unitsConfig?.find(
       (item) =>
-        title.toLocaleLowerCase().startsWith(item.name.toLocaleLowerCase()) &&
+        title.toLocaleLowerCase().includes(item.name.toLocaleLowerCase()) &&
         !title.toLocaleLowerCase().includes("ratio")
     );
     const type = titleUnit?.type || column?.type;

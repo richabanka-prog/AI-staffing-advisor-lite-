@@ -8,7 +8,6 @@ import {
   TextContainer,
   HeaderContainer,
   Link,
-  EmptyContainer,
   Label,
   Filters,
   Legend,
@@ -19,8 +18,8 @@ import { TIME_OPTIONS, constructChart } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
@@ -111,7 +110,8 @@ const CompareWidget = ({
           multiColor: config.multiColor,
           config,
           uiConfig,
-          timeFilter
+          timeFilter,
+          weekStartDay: triggerFilters?.weekStartDay
         });
         return options;
       }
@@ -119,7 +119,7 @@ const CompareWidget = ({
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked, config, filters, uiConfig, timeFilter]);
+  }, [data, compareOption, isRatioChecked, config, filters, uiConfig, timeFilter, triggerFilters]);
 
   const onFilterChange = (option) => {
     setCompareOption(option);
@@ -262,11 +262,6 @@ const CompareWidget = ({
             </LegendContainer>
           )}
         </HeaderContainer>
-        {!chartOptions || !data || data.length === 0 ? (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
-        ) : null}
       </TextContainer>
       {!!chartOptions && (
         <HighchartsReact
@@ -275,6 +270,9 @@ const CompareWidget = ({
           immutable
         />
       )}
+      {!chartOptions || !data || data.length === 0 ? (
+        <WidgetEmptyState />
+      ) : null}
     </CompareContainer>
   );
 };

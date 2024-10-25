@@ -3,21 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { DEVICE_SIZES_PX } from '../../../constants/AppConstants';
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
-
-const formatDate = (timestamp) => {
-  const date = new Date(timestamp);
-  const day = date.getUTCDate();
-  const month = date.toLocaleString("default", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const year = date.getUTCFullYear();
-  return `${day} ${month}, ${year}`;
-};
 
 const getCurrentData = (data, config) => {
   if (!data?.length || !config) return []
@@ -74,28 +63,19 @@ export const getStats = (data, config, selection) => {
 export const constructChart = (data, config, filter, uiConfig) => {
   if (!data?.length || !config || !filter) return null
 
-  const height = (() => {
-    if (!!uiConfig?.width) {
-      if (uiConfig?.width < DEVICE_SIZES_PX.MOBILE) return 160
-      if (uiConfig?.width < DEVICE_SIZES_PX.TABLET) return 180
-      return 200
-    }
-    return 200
-  })()
-
   return {
     chart: {
-      height
+      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: '',
+      text: "",
     },
     yAxis: {
       title: {
-        enabled: false
+        enabled: false,
       },
       // visible: false,
       labels: {
@@ -109,12 +89,13 @@ export const constructChart = (data, config, filter, uiConfig) => {
         tickInterval: TICK_INTERVAL_PER_DAY,
         labels: {
           formatter: function () {
-            const d = new Date(this.value);
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
               month: "short",
               timeZone: "UTC",
             });
-            return `${d.getUTCDate()} ${month}`;
+            return `${day} ${month}`;
           },
         },
       },
@@ -125,7 +106,7 @@ export const constructChart = (data, config, filter, uiConfig) => {
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formatDate(this.x)}
+            title={formatDateForWidget(this.x)}
             label={filter.display}
             value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
           />
@@ -133,29 +114,31 @@ export const constructChart = (data, config, filter, uiConfig) => {
       },
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
 
     plotOptions: {
       line: {
         marker: {
           // enabled: false
-        }
+        },
       },
       series: {
         label: {
           // enabled: false
-        }
-      }
+        },
+      },
     },
 
-    series: [{
-      name: config?.title,
-      data: getCurrentData(data, config).map(item => ({
-        y: item[config.plotTargetKey][config.plotValueKey],
-        x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
-      })),
-      color: config?.lineChartColor
-    }],
-  }
+    series: [
+      {
+        name: config?.title,
+        data: getCurrentData(data, config).map((item) => ({
+          y: item[config.plotTargetKey][config.plotValueKey],
+          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+        })),
+        color: config?.lineChartColor,
+      },
+    ],
+  };
 }

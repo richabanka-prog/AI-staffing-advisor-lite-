@@ -80,13 +80,18 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { embedUrl, models } = useGlobalDataStore(
+  const { models } = useGlobalDataStore(
     useShallow((state) => ({
-      embedUrl: state.embedUrl,
-      models: state.models
+      models: state.models,
     }))
   );
-  const { globalFilters } = useGlobalFiltersStore();
+
+  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+    }))
+  );
 
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");

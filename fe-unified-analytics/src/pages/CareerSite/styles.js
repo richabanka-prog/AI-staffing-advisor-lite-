@@ -96,3 +96,19 @@ export const EmptyContainer = styled.div`
   align-items: center;
   justify-content: center;
 `;
+
+export const TabContainer = styled.div`
+  display: flex;
+  align-items: center;
+  background-color: #E2E8F0;
+  padding: 6px;
+  width: fit-content;
+  border-radius: 6px;
+  a {
+    text-decoration: none;
+  }
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
+`;

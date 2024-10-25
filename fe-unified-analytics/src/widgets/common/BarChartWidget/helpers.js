@@ -2,9 +2,9 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 
-export const constructChartOptions = (data, config) => {
+export const constructChartOptions = (data, config, uiConfig) => {
   if (!config) return null
 
   const {
@@ -16,17 +16,17 @@ export const constructChartOptions = (data, config) => {
 
   return {
     chart: {
-      type: 'bar',
-      height: 250,
+      type: "bar",
+      height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: ""
+      text: "",
     },
     legend: {
-      enabled: false
+      enabled: false,
     },
     yAxis: {
       title: {
@@ -42,7 +42,12 @@ export const constructChartOptions = (data, config) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "standard", 0, 0)
+        const value = formatNumberThousandSeparatedWithoutCurrency(
+          this.y,
+          "standard",
+          0,
+          0
+        );
 
         return renderToStaticMarkup(
           <ChartTooltip
@@ -66,21 +71,25 @@ export const constructChartOptions = (data, config) => {
           // width: 50
         },
         borderWidth: 0,
-        maxPointWidth: 40
+        maxPointWidth: 40,
       },
     },
-    series: [{
-      name: 'Year 1800',
-      data: [10],
-      color: config.colors[0]
-    }, {
-      name: 'Year 1900',
-      data: [5],
-      color: config.colors[1]
-    }, {
-      name: 'Year 2000',
-      data: [21],
-      color: config.colors[2]
-    }]
-  }
+    series: [
+      {
+        name: "Year 1800",
+        data: [10],
+        color: config.colors[0],
+      },
+      {
+        name: "Year 1900",
+        data: [5],
+        color: config.colors[1],
+      },
+      {
+        name: "Year 2000",
+        data: [21],
+        color: config.colors[2],
+      },
+    ],
+  };
 }

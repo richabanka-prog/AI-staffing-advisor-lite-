@@ -5,14 +5,13 @@ import HighchartsReact from "highcharts-react-official";
 import {
   JobCompensationCompareContainer,
   HeaderContainer,
-  EmptyContainer,
   LegendsContainer,
   SubText,
 } from "./styles";
 import { constructChartOptions, ENTITY_PLURAL } from "./helpers";
 
 import Title from "../../../components/common/Title";
-import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { chunkArray } from "../../../utils/helpers";
 
@@ -58,9 +57,7 @@ const JobCompensationCompareWidget = ({
         )}
       </HeaderContainer>
       {!chartOptions && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+       <WidgetEmptyState/>
       )}
       {!!chartOptions && (
         <HighchartsReact

@@ -3,9 +3,8 @@ import { devices } from "../../constants/AppConstants";
 
 export const ReportsContainer = styled.div`
   height: calc(100vh - 3.5rem);
-  /* overflow-y: auto; */
-  padding-bottom: 1rem;
-
+  display: flex;
+  flex-direction: column;
   .ColumnSelectionModal {
     display: flex;
     justify-content: center;
@@ -132,7 +131,7 @@ export const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  /* height: calc(100vh - 9rem); */
+  flex : 1;
   overflow: auto;
 
   @media screen and ${devices.mobile} {

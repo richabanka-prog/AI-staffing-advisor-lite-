@@ -5,7 +5,6 @@ import {
   Header,
   ContentContainer,
   ChartContainer,
-  EmptyContainer,
   LegendsContainer,
   Legend,
   LegendText,
@@ -13,9 +12,9 @@ import {
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
-import EmptyText from "../../../components/common/EmptyText";
 import Tab from "../../../components/common/Tab";
 import Title from "../../../components/common/Title";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getLegends } from "./helpers";
 
@@ -39,7 +38,7 @@ const ClickApplyHireWidget = ({
   const legends = getLegends(selectedTab.split(" vs "), config)
 
   return (
-    <ClickApplyHireWidgetContainer>
+    <ClickApplyHireWidgetContainer isEmpty={!data?.length}>
       <Header screenWidth={uiConfig?.width}>
         {/* <Tab
           options={TAB_OPTIONS}
@@ -65,7 +64,7 @@ const ClickApplyHireWidget = ({
                       <LegendsContainer>
                         {
                           legends.map(legend => (
-                            <Legend>
+                            <Legend key={legend.name}>
                               <LegendBullet color={legend.color} />
                               <LegendText>{legend.name}</LegendText>
                             </Legend>
@@ -82,9 +81,7 @@ const ClickApplyHireWidget = ({
       }
       {
         !data?.length && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
+          <WidgetEmptyState />
         )
       }
     </ClickApplyHireWidgetContainer>

@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { endOfWeek, format, startOfWeek, getWeek } from "date-fns";
 
 import { BudgetCapLegend, PredictedSpendLegend, PredictedSpendLegendContainer, SpendLegend } from "./styles";
 
@@ -11,7 +12,9 @@ import {
   getCurrencyKey,
   getCurrencySign,
   formatUAData,
+  getChartHeight,
 } from "../../../utils/helpers";
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const LEGENDS = [
   {
@@ -32,6 +35,12 @@ const LEGENDS = [
     element: <BudgetCapLegend />,
   },
 ];
+
+export const TIME_OPTIONS = [
+  { key: "Daily", display: "Daily" },
+  { key: "Weekly", display: "Weekly" },
+  { key: "Monthly", display: "Monthly" }
+]
 
 export const getLegends = (filter) => {
   if (!filter) return LEGENDS
@@ -166,7 +175,7 @@ const getSeriesType = (filter) => {
 }
 
 
-export const constructChart = (data, config, extremes, filter) => {
+export const constructChart = (data, config, extremes, filter, uiConfig, timeFilter) => {
   const currSpend = getCurrentSpendData(data, config, filter);
   const projSpend = getProjectedSpendData(data, config, filter);
 
@@ -180,7 +189,7 @@ export const constructChart = (data, config, extremes, filter) => {
 
   return {
     chart: {
-      height: 260,
+      height: getChartHeight(uiConfig?.width, config, 200, 240, 260),
       type: "area",
       events: {
         load: function () {
@@ -195,13 +204,15 @@ export const constructChart = (data, config, extremes, filter) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = getFormattedDate(this.x);
+        const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter });
         const label = (() => {
           if (!!filter) {
-            return projSpend?.[0]?.x === this.x ? filter.display : this.series.name
+            return projSpend?.[0]?.x === this.x
+              ? filter.display
+              : this.series.name;
           }
-          return projSpend?.[0]?.x === this.x ? "Spend" : this.series.name
-        })()
+          return projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
+        })();
         const formattedSpend = (() => {
           return formatUAData({
             value: this.y,
@@ -209,8 +220,8 @@ export const constructChart = (data, config, extremes, filter) => {
             column: filter?.display || "Spend",
             minDecimalNo: 0,
             maxDecimalNo: 2,
-            type: "standard"
-          })
+            type: "standard",
+          });
         })();
         return renderToStaticMarkup(
           <ChartTooltip
@@ -239,14 +250,18 @@ export const constructChart = (data, config, extremes, filter) => {
           fontWeight: "400",
           fontSize: "0.8rem",
         },
+        useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
-          const d = new Date(this.value);
-          const day = d.getUTCDate();
-          const month = d.toLocaleDateString("en-US", {
-            month: "short",
-            timeZone: "UTC",
-          });
-          return `${day} ${month}`;
+          if (!timeFilter || timeFilter?.display === "Daily") {
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${day} ${month}`;
+          }
+          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html" });
         },
       },
       minPadding: 0,
@@ -255,7 +270,10 @@ export const constructChart = (data, config, extremes, filter) => {
     },
     yAxis: {
       title: {
-        text: `${!!filter ? filter.display : "Spend"} ${((filter?.display === "Spend" || filter?.display === "CPA") || !filter) ? `(${currencySign})` : ""}`,
+        text: `${!!filter ? filter.display : "Spend"} ${filter?.display === "Spend" || filter?.display === "CPA" || !filter
+          ? `(${currencySign})`
+          : ""
+          }`,
       },
       min: 0,
       lineWidth: 1,
@@ -300,7 +318,8 @@ export const constructChart = (data, config, extremes, filter) => {
                 marginLeft: "0.5rem",
               },
             },
-          }]
+          },
+        ]
         : null,
       minPadding: 0,
       maxPadding: 0,
@@ -325,7 +344,7 @@ export const constructChart = (data, config, extremes, filter) => {
         color: "#6E78D933",
         lineColor: "#2E3B93B3",
         marker: {
-          symbol: 'circle',
+          symbol: "circle",
           enabled: !!data && data.length === 1,
           fillColor: "#fff", // Set marker fill color to white (transparent background)
           lineWidth: 2, // Increase line width to create a border effect

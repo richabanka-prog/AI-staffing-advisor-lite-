@@ -46,6 +46,7 @@ const Option = ({
           <DropdownDiv>
             {expandableOptions.map((opt) => (
               <DashboardDiv
+                key={opt.id}
                 selected={opt.isActive}
                 onClick={() => {
                   onSelectExpandedOption(opt?.id, CUSTOM_DASHBOARDS_ROUTE)

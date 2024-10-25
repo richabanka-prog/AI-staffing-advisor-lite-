@@ -4,12 +4,11 @@ import {
   StatListWithIconWidgetContainer,
   Header,
   StatsContainer,
-  EmptyContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
-import EmptyText from "../../../components/common/EmptyText";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData } from "./helpers";
 
@@ -27,7 +26,7 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
   console.log('breakdownData',breakdownData)
 
   return (
-    <StatListWithIconWidgetContainer>
+    <StatListWithIconWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
@@ -46,15 +45,12 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
               diffIcon={item.diffIcon || null}
               iconHeight={config?.iconHeight}
               iconWidth={config?.iconWidth}
+              titleAtTop={config?.titleAtTop}
             />
           ))}
         </StatsContainer>
       )}
-      {!breakdownData?.length && (
-        <EmptyContainer>
-          <EmptyText text="No data available" />
-        </EmptyContainer>
-      )}
+      {!breakdownData?.length && <WidgetEmptyState/>}
     </StatListWithIconWidgetContainer>
   );
 };

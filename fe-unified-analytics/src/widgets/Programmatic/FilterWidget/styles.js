@@ -76,13 +76,6 @@ export const Footer = styled.div`
   gap: 0.8rem;
   border-top: 0.5px solid #e0e0e0;
 `;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 50vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
 export const Body = styled.div`
   flex-grow: 1;
   overflow-y: auto;

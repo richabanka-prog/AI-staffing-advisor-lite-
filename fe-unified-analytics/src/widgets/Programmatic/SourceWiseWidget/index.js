@@ -1,11 +1,10 @@
 import React, { useMemo, useCallback, useState, useEffect } from "react";
-import Highcharts from "highcharts";
+import Highcharts, { time } from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
 import {
   SourceWiseContainer,
   HeaderContainer,
-  EmptyContainer,
   LegendsContainer,
   LegendContainer,
   Legend,
@@ -17,7 +16,6 @@ import {
 
 import Title from "../../../components/common/Title";
 import Tooltip from "../../../components/common/Tooltip";
-import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 
@@ -34,6 +32,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -79,7 +78,10 @@ const SourceWiseWidget = ({
         metrics,
         currencyKey,
         filter.display,
-        uiConfig
+        uiConfig,
+        config,
+        timeFilter,
+        triggerFilters?.weekStartDay
       );
       const legends = metrics.map((metric) => ({
         name: metric.source,
@@ -89,7 +91,7 @@ const SourceWiseWidget = ({
     }
 
     return null;
-  }, [data, filter, config?.dateKey, uiConfig]);
+  }, [data, filter, config, uiConfig, timeFilter]);
 
   const getTrimmedText = useCallback((text) => {
     if (text) {
@@ -170,8 +172,8 @@ const SourceWiseWidget = ({
             customOptionsContainerStyle={
               uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                 ? {
-                    right: 0,
-                  }
+                  right: 0,
+                }
                 : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
             }
             dropdownButtonStyle={
@@ -225,9 +227,7 @@ const SourceWiseWidget = ({
         </LegendsContainer>
       </HeaderContainer>
       {!chartData && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState />
       )}
       {!!chartData?.options && (
         <HighchartsReact highcharts={Highcharts} options={chartData.options} />

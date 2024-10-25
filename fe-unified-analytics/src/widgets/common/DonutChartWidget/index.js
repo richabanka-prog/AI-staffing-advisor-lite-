@@ -9,13 +9,12 @@ import {
   Legend,
   Marker,
   Label,
-  EmptyContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
-import EmptyText from "../../../components/common/EmptyText";
 import Dropdown from "../../../components/common/Dropdown";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChartDataAndLegends, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -84,7 +83,7 @@ const DonutChartWidget = ({
   const orientation = config?.orientation || "horizontal"
 
   return (
-    <DonutChartWidgetContainer>
+    <DonutChartWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
       <Header screenWidth={uiConfig?.width}>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!config?.optionSelection &&
@@ -116,9 +115,7 @@ const DonutChartWidget = ({
         </ContentContainer>
       )}
       {(!data?.length || !chartOptions || isEmptyData) && (
-        <EmptyContainer>
-          <EmptyText text="No data available" />
-        </EmptyContainer>
+        <WidgetEmptyState/>
       )}
     </DonutChartWidgetContainer>
   );

@@ -4,7 +4,7 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const OutreachToApplyDetailsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   padding: 0.8rem 1rem;
   background: #ffffff;
   border-radius: 0.5rem;
@@ -100,15 +100,6 @@ export const ContentValueText = styled.p`
   color: var(--Cool-Gray-800, #2d3748);
   font-weight: 600;
   line-height: 30px;
-`;
-
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 `;
 
 export const DiffFromLastMonthContainer = styled.div`

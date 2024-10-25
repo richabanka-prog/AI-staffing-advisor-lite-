@@ -1,6 +1,7 @@
 import {
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
   LOOKER_FILTER_KEYS,
   PROGRAMMATIC_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS
@@ -281,6 +282,84 @@ const getCRMMetadata = ({
     },
   }
 }
+const getJobSiteMetaData = ({
+  accountOptions,
+  subAccountOptions,
+  siteOptions,
+  setNavFilters,
+  setSearchValue,
+  setCurrentEntity,
+  navFilters
+}) => {
+  return {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.ACCOUNTS,
+      count: accountOptions?.length || 0,
+      options: accountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      onSelect: (opt) => {
+        setNavFilters({
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: "",
+        });
+        setSearchValue("");
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID);
+        }
+      },
+    },
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
+      count: subAccountOptions?.length || 0,
+      options: subAccountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: LOOKER_FILTER_KEYS.ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters((nf) => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SITE_ID]: "",
+        }));
+        setSearchValue("");
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SITE_ID);
+        }
+      },
+      onBack: () => {
+        setSearchValue("");
+        setCurrentEntity(LOOKER_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: "",
+        }));
+      },
+    },
+    [LOOKER_FILTER_KEYS.SITE_ID]: {
+      title: DROPDOWN_ENTITY.SITES,
+      count: siteOptions?.length || 0,
+      options: siteOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SITE_ID],
+      back: LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters((nf) => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SITE_ID]: opt,
+        }));
+        setSearchValue("");
+      },
+      onBack: () => {
+        setSearchValue("");
+        setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID);
+        setNavFilters((nf) => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SITE_ID]: "",
+        }));
+      },
+    },
+  };
+}
 
 const getUnifiedViewMetadata = ({
   accountOptions,
@@ -386,6 +465,16 @@ export const getProductMetadata = ({
       return getUnifiedViewMetadata({
         accountOptions,
         subAccountOptions,
+        setNavFilters,
+        setSearchValue,
+        setCurrentEntity,
+        navFilters,
+      });
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return getJobSiteMetaData({
+        accountOptions,
+        subAccountOptions,
+        siteOptions,
         setNavFilters,
         setSearchValue,
         setCurrentEntity,

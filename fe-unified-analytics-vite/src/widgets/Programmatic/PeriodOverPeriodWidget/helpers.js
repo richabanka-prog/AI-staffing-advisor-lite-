@@ -13,6 +13,7 @@ import {
 } from "../../../utils/helpers";
 import { CURRENCY_KEY_TO_SIGN_MAP, DATE_OPTIONS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../constants/Units";
+import { parseDateToCurrentTimezone } from "../../../../../fe-unified-analytics/src/utils/dateHelpers";
 
 const getDateRangeString = (label, dateFilterString) => {
   const [d1, d2] = dateFilterString.split(" to ");
@@ -176,7 +177,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
           fontSize: "0.8rem",
         },
         formatter: function () {
-          const d = new Date(this.value);
+          const d = parseDateToCurrentTimezone(this.value, "T");
           const day = d.getUTCDate();
           const month = d.toLocaleDateString("en-US", {
             month: "short",

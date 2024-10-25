@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 
 const PARTIAL_DATA_COLORS = ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"];
 const COMPLETE_DATA_COLORS = [
@@ -119,12 +119,12 @@ const getSeriesData = (data) => {
   return seriesData;
 };
 
-export const constructFunnelChart = (data, config) => {
+export const constructFunnelChart = (data, config, uiConfig) => {
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
     chart: {
-      height: config?.widgetHeight || 220,
+      height: getChartHeight(uiConfig?.width, config, 180, 200, 220),
       margin: 0,
     },
     title: {
@@ -138,7 +138,7 @@ export const constructFunnelChart = (data, config) => {
     },
     yAxis: {
       visible: false,
-      min: !!config?.showLogScale ? null : (0 - seriesMaxValue / 20),
+      min: !!config?.showLogScale ? null : 0 - seriesMaxValue / 20,
       legend: {
         enabled: false,
       },
