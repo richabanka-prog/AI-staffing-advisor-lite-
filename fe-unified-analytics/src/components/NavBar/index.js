@@ -69,23 +69,23 @@ const NavBar = ({
     }
   };
 
-  useEffect(() => {
-    initAppSwitcher();
-  }, []);
+  // useEffect(() => {
+  //   initAppSwitcher();
+  // }, []);
 
-  const initAppSwitcher = () => {
-    console.log("Implementing initAppSwitcher");
-    window["appSwitcher"] &&
-      window["appSwitcher"].init(
-        {
-          hostUrl: getAccountAppUrl(),
-          botName: "appSwitch",
-          widgetId: "app-switch",
-          widgetContainerName: "appswitch-web-widget-container",
-        },
-        "app-switch"
-      );
-  };
+  // const initAppSwitcher = () => {
+  //   console.log("Implementing initAppSwitcher");
+  //   window["appSwitcher"] &&
+  //     window["appSwitcher"].init(
+  //       {
+  //         hostUrl: getAccountAppUrl(),
+  //         botName: "appSwitch",
+  //         widgetId: "app-switch",
+  //         widgetContainerName: "appswitch-web-widget-container",
+  //       },
+  //       "app-switch"
+  //     );
+  // };
 
   return (
     <NavBarContainer>
