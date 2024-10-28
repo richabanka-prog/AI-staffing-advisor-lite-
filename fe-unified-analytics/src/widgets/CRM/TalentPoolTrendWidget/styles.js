@@ -2,18 +2,19 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const TalentPoolTrendWidgetContainer = styled.div`
-  padding: 0 1rem;
+  padding: 0.8rem 1rem;
   background-color: white;
-  grid-area: seven;
-  border-radius: 0.5rem;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1;
 `;
 
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-bottom: 2rem;
 `;
 
 export const HeaderContainer = styled.div`
@@ -71,9 +72,9 @@ export const Legend = styled.span`
     background-color: #249e97;
 
     ${(props) =>
-      !!props.screenWidth &&
-      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-      css`
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
         margin-left: 0;
         width: 0.8rem;
       `}
@@ -142,8 +143,12 @@ export const PeriodFilterString = styled.span`
 `;
 
 export const ContentContainer = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  /* display: flex;
+  align-items: center; */
+  /* justify-content: center; */
   flex: 1;
 `;
+export const ChartContainer = styled.div`
+  /* display: flex;
+  align-items: center; */
+`
