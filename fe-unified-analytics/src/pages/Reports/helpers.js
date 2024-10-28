@@ -7,6 +7,9 @@ import {
 import {
   REPORTS_CONFIG_MAP,
   CAMPAIGN_REPORT_TITLE,
+  JOB_PERFORMANCE_REPORT_TITLE,
+  EXPANSIONS_REPORT_TITLE,
+  TOTAL_STATS_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
@@ -187,4 +190,51 @@ export const parseUTMTags = (utms) => {
     columnFilterKey: `total_stats_report.${item["filter_data.attributes"]}_label`
   }))
   return utmTags
+}
+
+export const getColumnsFromFilters = ({
+  filterId,
+  views,
+  dimensions,
+  metrics
+}) => {
+  if (!filterId || !views?.length || !dimensions?.length || !metrics?.length) return []
+  const currentView = views.find(item => item.filterId === filterId)
+  if (!!currentView) {
+    const filtersInView = Object.fromEntries(new URLSearchParams(currentView.value))
+    const columnsToBeSelected = filtersInView["fields"]?.split(",") || []
+    const selectedDimensions = dimensions
+      .filter(item => !!item.options.find(opt => columnsToBeSelected.includes(opt.key)))
+      .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))
+    const selectedMetrics = metrics
+      .filter(item => !!item.options.find(opt => columnsToBeSelected.includes(opt.key)))
+      .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))
+    return {
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics
+    }
+  }
+  return []
+}
+
+export const checkMetricsLoadState = ({
+  selectedTab,
+  campaignMetricsStatus,
+  jobPerformanceMetricsStatus,
+  expansionMetricsStatus,
+  totalStatsMetricsStatus,
+}) => {
+  if (!selectedTab) return false
+  switch (selectedTab) {
+    case CAMPAIGN_REPORT_TITLE:
+      return campaignMetricsStatus === "success"
+    case JOB_PERFORMANCE_REPORT_TITLE:
+      return jobPerformanceMetricsStatus === "success"
+    case EXPANSIONS_REPORT_TITLE:
+      return expansionMetricsStatus === "success"
+    case TOTAL_STATS_REPORT_TITLE:
+      return totalStatsMetricsStatus === "success"
+    default:
+      return false
+  }
 }

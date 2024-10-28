@@ -41,14 +41,14 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
   return payload
 }
 
-const parseColumnsForFields = (columns, additionalFields) => {
+export const parseColumnsForFields = (columns, additionalFields) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].flatMap(item => item.options.map(opt => opt.key))
   const combined = [...dimensions, ...metrics, ...additionalFields]
   return combined
 }
 
-const parseColumnsForFilters = (columns) => {
+export const parseColumnsForFilters = (columns) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => ({ key: opt.name, filterKey: opt.columnFilterKey }))).filter(item => !!item.filterKey)
   const metrics = [...columns.metrics].flatMap(item => item.options).filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
 

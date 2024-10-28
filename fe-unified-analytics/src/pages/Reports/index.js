@@ -106,7 +106,9 @@ import {
   getLookerFiltersFromParams,
   downloadCSV,
   getDimensionFilters,
-  parseUTMTags
+  parseUTMTags,
+  getColumnsFromFilters,
+  checkMetricsLoadState
 } from './helpers';
 import {
   useFetchCampaignPerformanceMetrics,
@@ -175,11 +177,13 @@ const Reports = ({
   const [hoverId, setHoverId] = useState("")
   const [isScheduleDownloadOptionsOpen, toggleScheduleDownloadOptions] = useState(false)
   const [scheduleDownloadOption, setScheduleDownloadOption] = useState(SCHEDULE_DOWNLOAD_OPTIONS[0])
+  const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false)
   const prevFilters = useRef(null);
 
   const {
     data: { data: campaignMetrics = [] } = {},
     isLoading: isCampaignMetricsLoading,
+    status: campaignMetricsStatus
   } = useFetchCampaignPerformanceMetrics(
     buildMetricPayload(lookFilters, CAMPAIGN_REPORT_TITLE, models),
     parseLookerFiltersForMetrics(lookFilters, CAMPAIGN_REPORT_TITLE)
@@ -188,6 +192,7 @@ const Reports = ({
   const {
     data: { data: jobPerformanceMetrics = [] } = {},
     isLoading: isJobPerformanceMetricsLoading,
+    status: jobPerformanceMetricsStatus
   } = useFetchJobPerformanceMetrics(
     buildMetricPayload(lookFilters, JOB_PERFORMANCE_REPORT_TITLE, models),
     parseLookerFiltersForMetrics(lookFilters, JOB_PERFORMANCE_REPORT_TITLE)
@@ -196,6 +201,7 @@ const Reports = ({
   const {
     data: { data: expansionMetrics = [] } = {},
     isLoading: isexpansionMetricsLoading,
+    status: expansionMetricsStatus
   } = useFetchExpansionsMetrics(
     buildMetricPayload(lookFilters, EXPANSIONS_REPORT_TITLE, models),
     parseLookerFiltersForMetrics(lookFilters, EXPANSIONS_REPORT_TITLE)
@@ -204,6 +210,7 @@ const Reports = ({
   const {
     data: { data: totalStatsMetrics = [] } = {},
     isLoading: isTotalStatsMetricsLoading,
+    status: totalStatsMetricsStatus
   } = useFetchTotalStatsMetrics(
     buildMetricPayload(lookFilters, TOTAL_STATS_REPORT_TITLE, models),
     parseLookerFiltersForMetrics(lookFilters, TOTAL_STATS_REPORT_TITLE)
@@ -634,6 +641,51 @@ const Reports = ({
   }, [selectedTab])
 
   useEffect(() => {
+    if (!selectedTab || !!isInitialColumnsSet) return
+    const hasSelectedTabBeenUpdated = (() => {
+      const tab = REPORTS_TABS.find(item => item.title === selectedTab)
+      if (!window.location.href.includes(tab.redirect)) return false
+      return true
+    })()
+    if (!hasSelectedTabBeenUpdated) {
+      return
+    }
+    const hasMetricsLoaded = checkMetricsLoadState({
+      selectedTab,
+      campaignMetricsStatus,
+      jobPerformanceMetricsStatus,
+      expansionMetricsStatus,
+      totalStatsMetricsStatus
+    })
+
+    if (!hasMetricsLoaded) return
+
+    const metrics = getColumnMetrics()
+
+    const filterId = globalFilters[LOOKER_FILTER_KEYS.FILTER_ID]
+    const columnsFromView = getColumnsFromFilters({ filterId, views, dimensions, metrics })
+    if (columnsFromView?.dimensions?.length && columnsFromView?.metrics?.length) {
+      setColumnSelections(columnsFromView)
+      toggleInitialColumnsSet(true)
+    }
+  }, [
+    selectedTab,
+    views,
+    globalFilters,
+    dimensions,
+    isInitialColumnsSet,
+    campaignMetrics,
+    campaignMetricsStatus,
+    jobPerformanceMetrics,
+    jobPerformanceMetricsStatus,
+    expansionMetrics,
+    expansionMetricsStatus,
+    totalStatsMetrics,
+    totalStatsMetricsStatus,
+    campaignMetricKeys
+  ])
+
+  useEffect(() => {
     if (location?.state && !!advancedFilterOptions) {
       const opt = advancedFilterOptions.find(item => item.name === location.state.key)
       if (!!opt) {
@@ -809,6 +861,7 @@ const Reports = ({
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
+                columnSelections={columnsSelected}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
               />

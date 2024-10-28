@@ -20,6 +20,8 @@ import { useCreateFilter, useEditFilter } from '../../api/filters';
 import Mixpanel from '../../services/MixPanel';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { searchHierarchyData } from '../../utils/searchHelpers';
+import { parseColumnsForFields, parseColumnsForFilters } from '../../pages/Reports/apiHelpers';
+import { REPORTS_CONFIG_MAP } from '../../constants/ReportsConstants';
 
 const SAVE_FILTER_TITLE = "Save as new"
 const UPDATE_FILTER_TITLE = "Save view"
@@ -33,6 +35,7 @@ const SaveFilters = ({
   type = "dashboard",
   viewMode,
   selectedTab,
+  columnSelections,
   advancedFilters,
   advancedFilterOptions
 }) => {
@@ -58,12 +61,22 @@ const SaveFilters = ({
   const { mutateAsync: updateFilter, isLoading: isUpdateFilterLoading } = useEditFilter();
 
   const handleSaveFilterForReports = async (payload) => {
+    const config = REPORTS_CONFIG_MAP[selectedTab]
+    const fields = parseColumnsForFields(columnSelections, config.ADDITIONAL_FIELDS_IN_API)
+    const columnFilters = parseColumnsForFilters(columnSelections)
+    const filterStringWithFields = `${payload.value}&${new URLSearchParams({ fields, columnFilters: JSON.stringify(columnFilters) }).toString()}`
+
+    const payloadWithFields = {
+      ...payload,
+      value: filterStringWithFields,
+    }
+
     try {
       if (saveFilterOption.name === SAVE_FILTER_OPTIONS[0].name) {
         await updateFilter({
           payload: {
             ...filterToEdit,
-            ...payload
+            ...payloadWithFields
           },
           filterId: filterToEdit?.filterId
         });
@@ -74,7 +87,7 @@ const SaveFilters = ({
         });
       } else {
         const { data } = await createFilter({
-          ...payload,
+          ...payloadWithFields,
           dashboardId: selectedTab
         });
         alert("View created successfully");

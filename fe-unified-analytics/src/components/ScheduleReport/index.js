@@ -61,8 +61,8 @@ const ScheduleReport = ({
     try {
       if (!!payload) {
         let { once, filters_string, ...body } = payload
-        const downloadPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions, models)
-        const queryRes = await createQuery(downloadPayload)
+        const queryPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions, models)
+        const queryRes = await createQuery(queryPayload)
         if (!!queryRes?.data) {
           const { id: queryId, slug: querySlug } = queryRes.data
           await createLookerQueryMap({
