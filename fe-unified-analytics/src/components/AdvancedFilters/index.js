@@ -55,7 +55,7 @@ const AdvancedFilters = ({
   value,
   onChange,
 }) => {
-  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
 
   const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
@@ -96,7 +96,7 @@ const AdvancedFilters = ({
     setCurrentFilter(option)
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
-    scrollToBottomAutoComplete()
+    // scrollToBottomAutoComplete()
   }
 
   const handleExtendedFilterSelection = (payload) => {
@@ -144,7 +144,7 @@ const AdvancedFilters = ({
     setClickedLabel(item)
     setCurrentFilter(filterOptions.find(i => i.name === item.key))
     if (!isExtendedFiltersOpen) {
-      scrollToBottomAutoComplete()
+      // scrollToBottomAutoComplete()
     }
   }
 
@@ -296,7 +296,7 @@ const AdvancedFilters = ({
                 }}
                 onSubmit={handleExtendedFilterSelection}
                 onTextChange={(text) => setSearchText(text)}
-                onSelect={scrollToBottomAutoComplete}
+              // onSelect={scrollToBottomAutoComplete}
               />
               :
               <MultiSelect

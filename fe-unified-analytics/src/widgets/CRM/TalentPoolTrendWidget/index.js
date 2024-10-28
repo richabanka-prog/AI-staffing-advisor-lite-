@@ -13,6 +13,7 @@ import {
   HeaderContainer,
   TextContainer,
   ContentContainer,
+  ChartContainer,
 } from "./styles";
 import {
   DEVICE_SIZES_PX,
@@ -203,15 +204,17 @@ const TalentPoolTrendWidget = ({
             )}
           </Header>
         </HeaderContainer>
+      </TextContainer>
+      <ContentContainer>
         {!chartOptions && (
           <WidgetEmptyState />
         )}
-      </TextContainer>
-      {!!chartOptions && (
-        <ContentContainer>
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-        </ContentContainer>
-      )}
+        {!!chartOptions && (
+          <ChartContainer>
+            <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+          </ChartContainer>
+        )}
+      </ContentContainer>
     </TalentPoolTrendWidgetContainer>
   );
 };
