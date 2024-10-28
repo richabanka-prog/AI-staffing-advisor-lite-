@@ -19,8 +19,10 @@ const getDateList = (data, dateKey) =>
 
 const getData = (data, config) =>
   data.map(
-    (item) =>
-      item?.[config?.candidateCountTargetKey][config?.candidateCountValueKey]
+    (item) => ({
+      x: Date.parse(item[config.dateTargetKey][config.dateValueKey]),
+      y: item?.[config?.candidateCountTargetKey][config?.candidateCountValueKey]
+    })
   );
 
 export const constructChart = ({
@@ -49,33 +51,34 @@ export const constructChart = ({
     },
     title: false,
     xAxis: {
-      categories: dates,
+      // categories: dates,
+      type: "datetime",
       title: {
         text: "(Dates)",
       },
       labels: {
-        step:
-          !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            ? 7
-            : Math.ceil(dates.length / 7), // show max 15 labels on x axis
-        allowOverlap: false,
-        style: {
-          color: "#777777",
-          fontStyle: "normal",
-          fontWeight: "400",
-          fontSize: "0.8rem",
-        },
+        // step:
+        //   !!uiConfig &&
+        //     !!uiConfig.width &&
+        //     uiConfig.width < DEVICE_SIZES_PX.MOBILE
+        //     ? 7
+        //     : Math.ceil(dates.length / 7), // show max 15 labels on x axis
+        // allowOverlap: false,
+        // style: {
+        //   color: "#777777",
+        //   fontStyle: "normal",
+        //   fontWeight: "400",
+        //   fontSize: "0.8rem",
+        // },
         formatter: function () {
-          const d = parseDateToCurrentTimezone(this.value);
+
+          const d = parseDateToCurrentTimezone(this.value, "T");
           const day = d.getUTCDate();
           const month = d.toLocaleDateString("en-US", {
             month: "short",
             timeZone: "UTC",
           });
-          const currentXAxisLabel = `${day} ${month}`;
-          return currentXAxisLabel; // Display label for the first occurrence
+          return `${day} ${month}`;
         },
       },
     },
