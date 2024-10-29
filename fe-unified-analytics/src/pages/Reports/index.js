@@ -263,7 +263,6 @@ const Reports = ({
           final[key] = lf[key]
         }
       }
-      console.log({ advancedFilters: final })
       return final
     })
   }
