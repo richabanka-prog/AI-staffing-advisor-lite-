@@ -117,15 +117,6 @@ export const ViewMoreFilterDb = styled.div`
     display: ${(props) => (props.setupDone ? "initial" : "none")};
   }
 `;
-export const HeaderMask = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 2.5rem;
-  width: 105%;
-  background-color: #ffffff;
-  display: ${(props) => (props.setupDone ? "initial" : "none")};
-`;
 export const LoaderContainer = styled.div`
   height: 100%;
   width: 100%;
