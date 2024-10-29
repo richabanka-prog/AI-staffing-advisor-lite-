@@ -317,7 +317,6 @@ function MainApp() {
 
     const defaultFilter = doesDefaultFilterExist(views, location)
     if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.ACCOUNT_ID]) && !isDefaultFilterApplied) {
-      console.log("Applying default filter", defaultFilter)
       filterApiUtil({
         option: "select",
         payload: defaultFilter,
