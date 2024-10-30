@@ -29,7 +29,7 @@ export const parseOptions = (optionsStr, config) => {
 const getDesciptionFields = (diff, config) => {
   if (diff === Infinity) {
     return {
-      text: "No data available"
+      text: ""
     }
   }
   if (diff === 0) {
