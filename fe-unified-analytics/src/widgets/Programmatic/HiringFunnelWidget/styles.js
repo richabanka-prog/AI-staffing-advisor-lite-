@@ -1,6 +1,5 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { Text } from "../../../components/common/Title/styles"
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
@@ -89,13 +88,6 @@ export const Stats = styled.div`
   text-align: left;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
-  }
-
-  ${Text} {
-    max-width: 110px;
-    text-overflow: ellipsis;
-    word-break: initial;
-    width: auto;
   }
 `;
 export const Value = styled.span`
