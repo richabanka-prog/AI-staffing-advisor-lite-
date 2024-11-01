@@ -65,6 +65,8 @@ export const StatsContainer = styled.div`
   justify-content: space-between;
   margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
+  overflow: auto;
+  padding-bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -86,7 +88,6 @@ export const Stats = styled.div`
   gap: 0.3rem;
   border-right: 1px solid rgb(226, 232, 240);
   text-align: left;
-  overflow: auto;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
   }
