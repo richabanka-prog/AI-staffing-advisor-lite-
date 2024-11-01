@@ -1,5 +1,6 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { Text } from "../../../components/common/Title/styles"
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
@@ -10,7 +11,7 @@ export const HiringFunnelContainer = styled.div`
   gap: 0.8rem;
   height: 100%;
   flex: 1;
-  overflow: auto;
+  /* overflow: auto; */
 `;
 export const TextContainer = styled.div`
   display: flex;
@@ -89,12 +90,19 @@ export const Stats = styled.div`
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
   }
+
+  ${Text} {
+    max-width: 110px;
+    text-overflow: ellipsis;
+    word-break: initial;
+    width: auto;
+  }
 `;
 export const Value = styled.span`
   font-size: 1.1rem;
   font-weight: 600;
   color: #252f3f;
-  /* width: max-content; */
+  width: max-content;
   word-break: break-all;
 `;
 export const Stat = styled.span`
