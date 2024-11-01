@@ -401,8 +401,10 @@ function MainApp() {
   useEffect(() => {
     if (!!window?.clarity) {
       const email = localStorage.getItem("email")
-      console.log("Identifying user", email)
-      window.clarity('identify', email, null, null, email)
+      console.log("Identifying user by email", email)
+      if (!!email) {
+        window.clarity('identify', email, null, null, email)
+      }
     }
   }, [])
 
