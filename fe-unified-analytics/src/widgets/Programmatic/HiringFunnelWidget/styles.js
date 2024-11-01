@@ -10,6 +10,7 @@ export const HiringFunnelContainer = styled.div`
   gap: 0.8rem;
   height: 100%;
   flex: 1;
+  overflow: auto;
 `;
 export const TextContainer = styled.div`
   display: flex;
@@ -93,7 +94,7 @@ export const Value = styled.span`
   font-size: 1.1rem;
   font-weight: 600;
   color: #252f3f;
-  width: max-content;
+  /* width: max-content; */
   word-break: break-all;
 `;
 export const Stat = styled.span`
