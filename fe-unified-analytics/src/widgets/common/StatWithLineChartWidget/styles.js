@@ -49,6 +49,7 @@ export const ChartScoreContainer = styled.div`
   flex-direction: ${props => props?.isIconPresent ? "row" : "column"};
   padding-left: ${props => (props?.isIconPresent || !props?.isBorder) ? "" : "2rem"};
   padding-top: ${props => (props?.isIconPresent || !props?.isBorder) ? "" : "1rem"};
+  padding-bottom: ${props => (props?.isMulti) ? "0.8rem" : ""};
   gap : ${props => props?.isIconPresent ? "0.5rem" : "0"};
 `;
 export const ScoreText = styled.h3`

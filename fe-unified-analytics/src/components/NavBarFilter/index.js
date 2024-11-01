@@ -277,7 +277,7 @@ const NavBarFilter = ({
       setNavFilters(nf => getInitialNavFilters(globalFilters, nf, currentProduct))
       setCurrentEntity(getCurrentEntity(globalFilters, currentProduct))
     }
-  }, [isWebFilterOpen, isMobileFilterOpen, globalFilters, currentProduct])
+  }, [isWebFilterOpen, isMobileFilterOpen, globalFilters, currentProduct, setNavFilters])
 
   useEffect(() => {
     const search = () => {

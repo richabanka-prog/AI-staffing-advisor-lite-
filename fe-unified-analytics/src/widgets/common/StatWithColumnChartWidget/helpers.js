@@ -5,6 +5,8 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
+const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
+
 export const parseOptions = (optionsStr, config) => {
   const defaultOpt = config.defaultOption
   try {
@@ -27,7 +29,7 @@ export const parseOptions = (optionsStr, config) => {
 const getDesciptionFields = (diff, config) => {
   if (diff === Infinity) {
     return {
-      text: "No data available"
+      text: ""
     }
   }
   if (diff === 0) {
@@ -146,6 +148,7 @@ export const constructChart = (data, config, filter, uiConfig) => {
       {
         type: "datetime",
         tickLength: 0.8,
+        tickInterval: TICK_INTERVAL_PER_DAY,
         minPadding: 0.05,
         maxPadding: 0.05,
         labels: {

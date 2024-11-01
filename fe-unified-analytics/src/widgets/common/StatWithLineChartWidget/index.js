@@ -76,7 +76,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
       {!!data?.length && !!chartOptions && (
         <>
           <ContentContainer isBorder={config?.applyChartBorder}>
-            <ChartScoreContainer isIconPresent={!!config?.icon} isBorder={config?.applyChartBorder}>
+            <ChartScoreContainer isIconPresent={!!config?.icon} isBorder={config?.applyChartBorder} isMulti={!!config?.multi}>
               <StatsIconContainer>
                 {config?.icon && <Icon name={config?.icon} alt={config?.icon} />}
               </StatsIconContainer>

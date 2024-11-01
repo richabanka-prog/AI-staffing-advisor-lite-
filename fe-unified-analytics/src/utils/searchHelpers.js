@@ -15,7 +15,7 @@ const searchProgrammatic = (hierarchy, filters) => {
         if (!!clientId) {
           let matchingSubAccount, matchingClient, matchingAgency, matchingCampaign, matchingJobGroup;
           for (const hierarchyItem of hierarchy) {
-            matchingSubAccount = hierarchyItem?.subAccounts?.find(subAccount => 
+            matchingSubAccount = hierarchyItem?.subAccounts?.find(subAccount =>
               subAccount?.clients?.some(client => client?.id === clientId)
             );
             if (!!matchingSubAccount) {
@@ -34,17 +34,17 @@ const searchProgrammatic = (hierarchy, filters) => {
                 [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
                 [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.id,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.agencyId, 
-                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,  
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,  
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.agencyId,
+                [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,
               },
               name: {
                 [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
                 [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount?.name,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.name,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.name,     
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.name,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.name,
-                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.name, 
+                [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.name,
               },
             };
           }
@@ -149,29 +149,23 @@ const searchCareerSites = (hierarchy, filters) => {
       if (!!accountId && account.id !== accountId) continue;
       if (!subAccountId) {
         if (!!siteId) {
-          let matchingSubAccount, matchingSite;
-          for (const hierarchyItem of hierarchy) {
-            matchingSubAccount = hierarchyItem?.subAccounts?.find(subAccount => 
-              subAccount?.sites?.some(site => site?.id === siteId)
-            );
-            if (!!matchingSubAccount) {
-              matchingSite = matchingSubAccount?.sites?.find(site => site?.id === siteId);
-              break;
+          const subAccount = account.subAccounts?.find(item => item.sites?.some(site => site?.id === siteId));
+          if (!!subAccount) {
+            const site = subAccount?.sites?.find(site => site?.id === siteId);
+            if (!!site) {
+              return {
+                id: {
+                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                  [LOOKER_FILTER_KEYS.SITE_ID]: site.id,
+                },
+                name: {
+                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+                  [LOOKER_FILTER_KEYS.SITE_ID]: site.name,
+                },
+              };
             }
-          }
-          if (!!matchingSubAccount && !!matchingSite) {
-            return {
-              id: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
-                [LOOKER_FILTER_KEYS.SITE_ID]: matchingSite.id,
-              },
-              name: {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.name,
-                [LOOKER_FILTER_KEYS.SITE_ID]: matchingSite.name,
-              },
-            };
           }
         }
         return {

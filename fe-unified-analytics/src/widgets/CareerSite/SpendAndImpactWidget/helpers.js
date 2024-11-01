@@ -48,7 +48,17 @@ export const parseData = (data, config, selection) => {
     applicationsPercentValue,
     hires: formatNumberThousandSeparatedWithoutCurrency(hires || 0),
     hiresPercent,
-    hiresPercentValue
+    hiresPercentValue,
+    isEmpty: isDataNull({
+      spend,
+      applications,
+      hires
+    })
   }
   return stats
+}
+
+export const isDataNull = (data) => {
+  if (!data) return true
+  return !data["spend"] && !data["applications"] && !data["hires"]
 }
