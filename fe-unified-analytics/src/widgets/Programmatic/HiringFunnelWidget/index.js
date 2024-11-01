@@ -88,7 +88,7 @@ const HiringFunnelWidget = ({
               {!!chartData?.stats &&
                 chartData.stats.map((stat, index, self) => (
                   <Stats key={stat.title}>
-                    <Tooltip text={stat.title}>
+                    <Tooltip text={stat.title} position="bottom">
                       <Title
                         title={stat.title}
                         text={stat.title}

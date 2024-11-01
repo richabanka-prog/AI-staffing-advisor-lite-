@@ -86,6 +86,7 @@ export const Stats = styled.div`
   gap: 0.3rem;
   border-right: 1px solid rgb(226, 232, 240);
   text-align: left;
+  overflow: auto;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
   }
