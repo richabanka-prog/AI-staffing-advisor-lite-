@@ -10,6 +10,7 @@ export const HiringFunnelContainer = styled.div`
   gap: 0.8rem;
   height: 100%;
   flex: 1;
+  /* overflow: auto; */
 `;
 export const TextContainer = styled.div`
   display: flex;
@@ -64,6 +65,8 @@ export const StatsContainer = styled.div`
   justify-content: space-between;
   margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
+  overflow: auto;
+  padding-bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&

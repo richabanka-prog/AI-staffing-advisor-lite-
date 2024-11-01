@@ -6,16 +6,24 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
+const GREEN = "#89CB8C"
+const RED = "#F57850"
+
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
-    [0, "#89CB8C"],
-    [1, "#F57850"],
+    [0, GREEN],
+    [1, RED],
   ]
 }
 
 const isDataSame = (data) => {
   return data.every((item, index, arr) => index > 0 ? item === arr[index - 1] : true)
+}
+
+const getChartColor = (data) => {
+  const value = data[0]
+  return value >= 70 ? GREEN : RED
 }
 
 const parseScore = (data, config) => {
@@ -102,7 +110,7 @@ export const constructChart = (data, config, uiConfig) => {
   return {
     chart: {
       type: "spline",
-      height: getChartHeight(uiConfig?.width , config , 80, 80, 80),
+      height: getChartHeight(uiConfig?.width, config, 80, 80, 80),
     },
     credits: {
       enabled: false,
@@ -118,7 +126,7 @@ export const constructChart = (data, config, uiConfig) => {
       labels: {
         enabled: false,
       },
-      min : 0,
+      min: 0,
     },
     xAxis: [
       {
@@ -173,7 +181,9 @@ export const constructChart = (data, config, uiConfig) => {
         y: parseChartValues(item, config),
         x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
       })),
-      color: isDataSame(data.map(item => item[config.scoreTargetKey][config.scoreValueKey])) ? "#F57850" : gradient
+      color: isDataSame(data.map(item => item[config.scoreTargetKey][config.scoreValueKey]))
+        ? getChartColor(data.map(item => item[config.scoreTargetKey][config.scoreValueKey]), config)
+        : gradient
     }],
   }
 }

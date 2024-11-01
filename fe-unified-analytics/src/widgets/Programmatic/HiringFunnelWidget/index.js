@@ -26,14 +26,20 @@ import EmptyText from "../../../components/common/EmptyText";
 import { DASHBOARD_MAP } from "../../../constants/AppConstants";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Tooltip from "../../../components/common/Tooltip";
 
-const STATS_TITLE_STYLE = {
-  overflow: "hidden",
-  display: "-webkit-box",
-  WebkitBoxOrient: "vertical",
-  wordBreak: "break-all",
-  width: "max-content",
-};
+const getTitleStyles = (count) => {
+  if (count <= 4) return {}
+  return {
+    overflow: "hidden",
+    // display: "-webkit-box",
+    // WebkitBoxOrient: "vertical",
+    wordBreak: "break-all",
+    width: "110px",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  };
+}
 
 const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
@@ -80,13 +86,15 @@ const HiringFunnelWidget = ({
               isNormalWidget={!!config?.viewMore}
             >
               {!!chartData?.stats &&
-                chartData.stats.map((stat, index) => (
+                chartData.stats.map((stat, index, self) => (
                   <Stats key={stat.title}>
-                    <Title
-                      title={stat.title}
-                      text={stat.title}
-                      styles={STATS_TITLE_STYLE}
-                    />
+                    <Tooltip text={stat.title} position="bottom">
+                      <Title
+                        title={stat.title}
+                        text={stat.title}
+                        styles={getTitleStyles(self.length)}
+                      />
+                    </Tooltip>
                     {stat.value !== 0 ? (
                       <>
                         <Value>{stat.value.toLocaleString("en-US")}</Value>

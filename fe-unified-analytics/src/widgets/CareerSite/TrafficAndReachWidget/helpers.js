@@ -22,7 +22,7 @@ const getDesciptionFields = (current, previous) => {
   const diffPercent = ((current - previous) / previous) * 100
   if (previous === 0) {
     return {
-      text: "No data available"
+      text: ""
     }
   }
   if (diffPercent === 0) {

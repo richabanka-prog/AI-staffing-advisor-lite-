@@ -57,6 +57,8 @@ const SpendAndImpactWidget = ({
     }
   }, [options, filters]);
 
+  const isDataEmpty = !!stats?.isEmpty
+
   return (
     <SpendAndImpactWidgetContainer isEmpty={!data?.length}>
       {
@@ -102,7 +104,7 @@ const SpendAndImpactWidget = ({
       }
       <ContentContainer>
         {
-          !!data?.length && (
+          (!!data?.length && !isDataEmpty) && (
             <>
               <SpendContainer>
                 <SpendValueContainer>
@@ -126,7 +128,7 @@ const SpendAndImpactWidget = ({
           )
         }
         {
-          !data?.length && (
+          (!data?.length || isDataEmpty) && (
             <WidgetEmptyState />
           )
         }
