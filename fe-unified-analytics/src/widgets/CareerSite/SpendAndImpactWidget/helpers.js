@@ -1,6 +1,7 @@
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers"
 
 export const parseOptions = (optionsStr, config) => {
+  if (!config) return []
   const DEFAULT_OPTION = config.defaultOption
   try {
     const optionsArr = JSON.parse(optionsStr)
