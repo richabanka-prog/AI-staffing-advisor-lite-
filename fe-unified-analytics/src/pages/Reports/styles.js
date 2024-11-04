@@ -192,6 +192,7 @@ export const DownloadContainer = styled.div`
   align-items: center;
   justify-content: flex-end;
   flex: 0 0 3rem;
+  gap: 1rem;
 
   @media screen and ${devices.mobile} {
     display: none;

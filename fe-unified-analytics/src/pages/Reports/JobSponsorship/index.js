@@ -17,6 +17,8 @@ const JobSponsorshipReport = ({
   lookFilters,
   advancedFilters,
   columnSelections,
+  page,
+  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
@@ -103,6 +105,9 @@ const JobSponsorshipReport = ({
           data={data}
           columns={columns}
           className="JobSponsorshipTable"
+          page={page}
+          pageSize={25}
+          onPageCountChange={onPageCountChange}
         />
       )}
     </JobSponsorshipContainer>

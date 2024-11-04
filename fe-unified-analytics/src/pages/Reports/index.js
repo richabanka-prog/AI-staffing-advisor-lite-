@@ -61,6 +61,7 @@ import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileVie
 import Button from '../../components/common/Button';
 import SaveFilters from '../../components/SaveFilter';
 import ScheduleReport from '../../components/ScheduleReport';
+import Pagination from '../../components/common/Pagination';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -178,6 +179,8 @@ const Reports = ({
   const [isScheduleDownloadOptionsOpen, toggleScheduleDownloadOptions] = useState(false)
   const [scheduleDownloadOption, setScheduleDownloadOption] = useState(SCHEDULE_DOWNLOAD_OPTIONS[0])
   const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false)
+  const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(1)
   const prevFilters = useRef(null);
 
   const {
@@ -638,6 +641,7 @@ const Reports = ({
 
   useEffect(() => {
     setColumnSelections(null)
+    setPage(1)
   }, [selectedTab])
 
   useEffect(() => {
@@ -900,6 +904,11 @@ const Reports = ({
                 columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
                 isDownloading={isDownloadingReport}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
                 onDownload={handleReportDownload}
@@ -911,6 +920,11 @@ const Reports = ({
                 advancedFilters={advancedFilterOptions}
                 columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
@@ -923,6 +937,11 @@ const Reports = ({
                 advancedFilters={advancedFilterOptions}
                 columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
@@ -935,6 +954,11 @@ const Reports = ({
                 advancedFilters={advancedFilterOptions}
                 columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
@@ -947,6 +971,11 @@ const Reports = ({
                 advancedFilters={advancedFilterOptions}
                 columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
@@ -959,6 +988,11 @@ const Reports = ({
                 advancedFilters={advancedFilterOptions}
                 columnSelections={columnsSelected}
                 pinnedColumns={pinnedColumns}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
@@ -1001,6 +1035,12 @@ const Reports = ({
                 type="submit"
                 className={`Report__button ${isDownloadingReport ? "loading-svg" : ""}`}
                 onClick={handleReportDownload}
+              />
+              <Pagination
+                currentPage={page}
+                pageCount={pageCount}
+                itemsPerPage={25}
+                onPageChange={setPage}
               />
             </DownloadContainer>
           )

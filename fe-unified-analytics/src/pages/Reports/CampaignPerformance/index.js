@@ -18,6 +18,8 @@ const CampaignPerformanceReport = ({
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
@@ -100,6 +102,9 @@ const CampaignPerformanceReport = ({
             pinnedColumns={pinnedColumns}
             className="CampaignPerformanceTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
           />
         )
       }

@@ -92,7 +92,7 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
       ...customFilters,
     },
     "fill_fields": null,
-    "limit": "100",
+    "limit": "-1",
     "sorts": config.SORTS,
     "column_limit": "100",
     "total": false,

@@ -23,6 +23,8 @@ const JobPerformanceReport = ({
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
@@ -121,6 +123,9 @@ const JobPerformanceReport = ({
             data={data}
             columns={columns}
             pinnedColumns={pinnedColumns}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
             className="JobPerformanceTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
           />

@@ -29,16 +29,16 @@ const Th = ({
   const [isOptionsOpen, toggleOptions] = useState(false)
   const optionsRef = useRef(null)
 
-  // const getSortSrc = (state) => {
-  //   switch (state) {
-  //     case "asc":
-  //       return sorting
-  //     case "desc":
-  //       return sorting
-  //     default:
-  //       return sort
-  //   }
-  // }
+  const getSortSrc = (state) => {
+    switch (state) {
+      case "asc":
+        return "arrow-up-solid"
+      case "desc":
+        return "arrow-down-solid"
+      default:
+        return "arrow-up"
+    }
+  }
 
   const handleOptionSelect = (opt) => {
     onOptionSelect(opt)
@@ -67,9 +67,9 @@ const Th = ({
             }}>
               <Icon name="three-dots" />
             </ImageContainer>
-            {/* <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
-          <Icon name={getSortSrc(header.column.getIsSorted())} alt="sort" />
-        </ImageContainer> */}
+            <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
+              <Icon name={getSortSrc(header.column.getIsSorted())} alt="sort" />
+            </ImageContainer>
           </OptionsContainer>
         )
       }

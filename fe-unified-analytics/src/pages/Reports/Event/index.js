@@ -18,6 +18,8 @@ const EventReport = ({
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
@@ -114,6 +116,9 @@ const EventReport = ({
           data={data}
           columns={columns}
           pinnedColumns={pinnedColumns}
+          page={page}
+          pageSize={25}
+          onPageCountChange={onPageCountChange}
           className="EventReportTable"
           onPinnedColumnsChange={onPinnedColumnsChange}
         />

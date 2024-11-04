@@ -18,6 +18,8 @@ const TotalStatsReport = ({
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
@@ -99,6 +101,9 @@ const TotalStatsReport = ({
             columns={columns}
             pinnedColumns={pinnedColumns}
             className="TotalStatsTable"
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
             onPinnedColumnsChange={onPinnedColumnsChange}
           />
         )

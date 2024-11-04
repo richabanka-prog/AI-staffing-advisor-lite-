@@ -18,6 +18,8 @@ const ExpansionsReport = ({
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
@@ -106,6 +108,9 @@ const ExpansionsReport = ({
             data={data}
             columns={columns}
             pinnedColumns={pinnedColumns}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
             className="ExpansionsTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
           />

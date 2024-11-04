@@ -19,6 +19,7 @@ const DataTable = ({
   columns: cols,
   searchText = "",
   page,
+  pageSize = 10,
   pinnedColumns = [],
   className,
   headerOptionsEnabled = true,
@@ -40,7 +41,11 @@ const DataTable = ({
     getSortedRowModel: getSortedRowModel(),
     state: {
       globalFilter: searchText,
-      sorting
+      sorting,
+      pagination: {
+        pageSize: pageSize,
+        pageIndex: page - 1
+      },
     },
     onSortingChange: setSorting,
   });
