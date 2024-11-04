@@ -46,9 +46,7 @@ const SpendAndImpactWidget = ({
   };
 
   useEffect(() => {
-    if (!!filters?.[config?.optionsListKey]) {
-      setOptions(parseOptions(filters[config.optionsListKey], config));
-    }
+    setOptions(parseOptions(filters?.[config?.optionsListKey], config));
   }, [filters, config])
 
   useEffect(() => {
