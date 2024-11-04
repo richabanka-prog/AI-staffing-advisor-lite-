@@ -40,6 +40,25 @@ export const SPEND_AND_IMPACT_DATA = [
       "filterable_value": "0.0"
     },
     "spend_and_impact.apply_completed": {
+      "value": 9745,
+      "rendered": "9,745"
+    },
+    "spend_and_impact.hired": {
+      "value": 0
+    }
+  },
+  {
+    "spend_and_impact.utm_campaign": {
+      "value": "zalo"
+    },
+    "employer_branding_budget.currency": {
+      "value": "$"
+    },
+    "employer_branding_budget.total_spend": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "spend_and_impact.apply_completed": {
       "value": 0
     },
     "spend_and_impact.hired": {
