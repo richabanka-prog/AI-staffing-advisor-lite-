@@ -53,7 +53,9 @@ export const parseMetricsData = (data, config, currencyKey) => {
     CAMPAIGN_ID: `${config?.view}.campaignid`,
     JOB_GROUP_ID: `${config?.view}.jobgroupid`,
     ENTITY_ID: `${config?.view}.entity_id`,
-    FISCAL_WEEK: `${config?.view}.fiscal_week`
+    FISCAL_WEEK: `${config?.view}.fiscal_week`,
+    APPLY_STARTS: `${config?.view}.apply_starts`,
+    CPAS: `${config?.view}.CPAS`,
   };
   return data.filter(
     (item) =>
@@ -79,6 +81,8 @@ export const parseMetricsData = (data, config, currencyKey) => {
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
       jobGroupId: d[METRICS_KEYS.JOB_GROUP_ID]?.value,
       entityId: d[METRICS_KEYS.ENTITY_ID]?.value,
-      fiscalWeek: d[METRICS_KEYS.FISCAL_WEEK]?.value
+      fiscalWeek: d[METRICS_KEYS.FISCAL_WEEK]?.value,
+      applyStarts: parseColumnData(d[METRICS_KEYS.APPLY_STARTS]?.value, currencyKey, "clicks"),
+      cpas: parseColumnData(d[METRICS_KEYS.CPAS]?.value, currencyKey, "cpa"),
     }));
 };
