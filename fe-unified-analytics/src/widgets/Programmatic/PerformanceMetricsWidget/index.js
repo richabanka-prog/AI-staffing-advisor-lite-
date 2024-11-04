@@ -179,22 +179,36 @@ const PerformanceMetrics = ({
                 </div>
               ),
             },
-            {
+            ...(!!config?.isAmazonDSP ? ([{
+              id: 7,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.applyStarts}
+                </div>
+              ),
+            }]) : ([{
               id: 7,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.applies}
                 </div>
               ),
-            },
-            {
+            }])),
+            ...(!!config?.isAmazonDSP ? ([{
+              id: 8,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.cpas}
+                </div>
+              ),
+            }]) : ([{
               id: 8,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.cpa}
                 </div>
               ),
-            },
+            }])),
             {
               id: 13,
               element: (
@@ -261,6 +275,8 @@ const PerformanceMetrics = ({
       .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
       .map(item => item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item)
       .map(item => item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item)
+      .map(item => item === "CPA" ? (!!config?.isAmazonDSP ? "CPAS" : item) : item)
+      .map(item => item === "applies" ? (!!config?.isAmazonDSP ? "Apply starts" : item) : item)
     if (
       filters?.date?.includes("this month") ||
       DATE_OPTIONS.find(

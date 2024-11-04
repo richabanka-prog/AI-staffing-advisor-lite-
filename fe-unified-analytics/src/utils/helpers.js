@@ -219,6 +219,7 @@ export const formatUAData = ({
     column.toLocaleLowerCase().includes(item.name)
   )?.type;
 
+
   switch (unit) {
     case "currency": {
       const maxDec = column.toLocaleLowerCase().includes("spend")
@@ -540,7 +541,7 @@ export const getYAxisLabel = (displayKey, currency) => {
   return displayKey;
 };
 
-export const getChartHeight = (screenWidth , config , defaultHeightMobile , defaultHeightTablet, defaultHeight) => {
+export const getChartHeight = (screenWidth, config, defaultHeightMobile, defaultHeightTablet, defaultHeight) => {
   if (screenWidth) {
     if (screenWidth < DEVICE_SIZES_PX.MOBILE)
       return config?.chartHeightMobile || defaultHeightMobile;
