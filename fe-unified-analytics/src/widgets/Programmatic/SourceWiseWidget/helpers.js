@@ -30,7 +30,7 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
       date,
       value: data.find(
         (d) => d[dateKey].value === date.value
-      )[metricTargetKey][source][metricValueKey],
+      )[metricTargetKey][source][metricValueKey] || 0,
     })),
   }));
   const sortedData = parsedData.sort((a, b) => {
