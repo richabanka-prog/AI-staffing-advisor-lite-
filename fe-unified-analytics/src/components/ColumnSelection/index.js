@@ -13,6 +13,7 @@ import Button from '../common/Button'
 import MultiselectList from '../common/MultiselectList';
 import Tooltip from '../common/Tooltip';
 import Mixpanel from '../../services/MixPanel';
+import Reorder from './Reorder';
 
 const ColumnSelection = ({
   dimensions,
@@ -23,11 +24,14 @@ const ColumnSelection = ({
 }) => {
   const [selectedDimensions, setSelectedDimensions] = useState([])
   const [selectedMetrics, setSelectedMetrics] = useState([])
+  const [columnOrder, setColumnOrder] = useState([])
+  const [isInitialOrderSet, toggleInitialOrderSet] = useState(false)
 
   const handleSubmit = () => {
     onSubmit({
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
+      order: columnOrder
     })
     Mixpanel.trackEvent("Columns Selected", {
       Dimensions: selectedDimensions.map(dimension => ({
@@ -61,6 +65,20 @@ const ColumnSelection = ({
   }
 
   useEffect(() => {
+    if (!!isInitialOrderSet) {
+      console.log("setting default column order", selectedDimensions)
+      setColumnOrder([
+        {
+          title: "Frozen", options: selectedDimensions.flatMap(item => item.options)
+        },
+        {
+          title: "Scrolls", options: selectedMetrics.flatMap(item => item.options)
+        }
+      ])
+    }
+  }, [selectedDimensions, selectedMetrics, isInitialOrderSet])
+
+  useEffect(() => {
     if (!!selections?.dimensions?.length) {
       setSelectedDimensions(selections.dimensions)
     } else {
@@ -71,6 +89,13 @@ const ColumnSelection = ({
     } else {
       setSelectedMetrics([])
     }
+    if (!!selections?.order?.length) {
+      console.log("setting column order")
+      setColumnOrder(selections.order)
+    } else {
+      setColumnOrder([])
+    }
+    toggleInitialOrderSet(true)
   }, [selections])
 
   const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0 || !metrics?.length
@@ -97,6 +122,13 @@ const ColumnSelection = ({
           title="Metrics"
           max={5}
           onChange={setSelectedMetrics}
+        />
+        <Reorder
+          title="Selected columns"
+          frozen={selectedDimensions}
+          scrolls={selectedMetrics}
+          order={columnOrder}
+          onChange={setColumnOrder}
         />
       </Body>
       <Footer>

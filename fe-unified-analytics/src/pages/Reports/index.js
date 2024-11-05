@@ -138,6 +138,15 @@ const SCHEDULE_DOWNLOAD_OPTIONS = [
   { name: "Download now" }
 ]
 
+const COLUMN_ORDER = [
+  {
+    title: "Frozen", options: []
+  },
+  {
+    title: "Scrolls", options: []
+  }
+]
+
 const Reports = ({
   viewMode,
   onAdvancedFilterChange
@@ -181,6 +190,14 @@ const Reports = ({
   const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false)
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
+  const [columnOrder, setColumnOrder] = useState([
+    {
+      title: "Frozen", options: []
+    },
+    {
+      title: "Scrolls", options: []
+    }
+  ])
   const prevFilters = useRef(null);
 
   const {
@@ -452,7 +469,8 @@ const Reports = ({
       }
       return {
         dimensions: defaultDimensions,
-        metrics: defaultMetrics
+        metrics: defaultMetrics,
+        order: COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? defaultDimensions : defaultMetrics).flatMap(item => item.options) }))
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
@@ -470,7 +488,8 @@ const Reports = ({
     }
     return {
       dimensions: selectedDimensions,
-      metrics: selectedMetrics
+      metrics: selectedMetrics,
+      order: COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? selectedDimensions : selectedMetrics).flatMap(item => item.options) }))
     }
   }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter, globalFilters])
 
