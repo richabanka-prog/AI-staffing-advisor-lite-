@@ -23,8 +23,6 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
     config?.dataConfig?.[0]?.descriptionTargetKey
   );
 
-  console.log('breakdownData',breakdownData)
-
   return (
     <StatListWithIconWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
@@ -50,7 +48,7 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
           ))}
         </StatsContainer>
       )}
-      {!breakdownData?.length && <WidgetEmptyState/>}
+      {!breakdownData?.length && <WidgetEmptyState />}
     </StatListWithIconWidgetContainer>
   );
 };

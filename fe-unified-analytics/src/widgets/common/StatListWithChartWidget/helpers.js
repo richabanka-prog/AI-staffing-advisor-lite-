@@ -45,7 +45,7 @@ const getDescription = (data, config) => {
       ) || ""
         }${config?.descriptionSuffix || ""}`
     }
-    return `${config?.descriptionDefaultText || ""}`
+    return ``
   }
   return ""
 }
@@ -178,7 +178,7 @@ export const parseData = (data, config, uiConfig) => {
   return parsedData
 };
 
-export const constructChart = (data, config, dataMap , uiConfig) => {
+export const constructChart = (data, config, dataMap, uiConfig) => {
   if (!data?.length || !config) return null;
 
   const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
@@ -187,7 +187,7 @@ export const constructChart = (data, config, dataMap , uiConfig) => {
   return {
     "chart": {
       "type": "spline",
-      "height": getChartHeight(uiConfig?.width , config, 70, 70 ,70),
+      "height": getChartHeight(uiConfig?.width, config, 70, 70, 70),
       width: 100
     },
     "credits": {

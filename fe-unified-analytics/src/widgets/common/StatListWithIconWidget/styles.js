@@ -1,10 +1,11 @@
 import styled from "styled-components";
+import { StatsContainer as StatsCardContainer } from "../../../components/common/StatsCard/styles";
 
 export const StatListWithIconWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "1.4rem"};
+  gap: ${props => props.isEmpty ? "0" : "1.3rem"};
   padding: 0.8rem 1rem;
   height: 100%;
 `;
@@ -14,9 +15,13 @@ export const StatsContainer = styled.div`
   display: flex;
   flex-direction: ${(props) =>
     props.orientation === "horizontal" ? "row" : "column"};
-  gap: ${(props) => (props.isDescriptionRequired ? "1.5rem" : "2rem")};
+  gap: ${(props) => (props.isDescriptionRequired ? "1.5rem" : "1.3rem")};
   align-items: center;
   flex: 1;
   overflow-y: scroll;
+
+  ${StatsCardContainer} {
+    gap: 0.2rem;
+  }
 `;
 
