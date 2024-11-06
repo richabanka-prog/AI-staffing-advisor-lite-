@@ -316,7 +316,7 @@ export const handleWindowEvents = ({
           [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
           [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+          // [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
           ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
         });
       }
@@ -375,7 +375,7 @@ export const handleWindowEvents = ({
             ...params,
             [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
             [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-            [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+            // [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
             [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
             [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
             [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,

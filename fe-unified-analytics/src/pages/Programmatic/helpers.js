@@ -36,7 +36,7 @@ const getEntityCountPayload = (entityDataObj) => {
   return entityPayload;
 };
 
-const getPageType = ({ clientId, campaignId, jobGroupId }) => {
+const getPageType = ({ clientId, campaignId, jobgroupId: jobGroupId }) => {
   if (!!jobGroupId) {
     return PAGE_TYPE.JOB_GROUP_SUMMARY;
   }
@@ -52,7 +52,7 @@ const getPageType = ({ clientId, campaignId, jobGroupId }) => {
 export const buildEntityCountSummaryPayload = (params) => {
   if (!params) return null
   const { accountId, subAccountId, clientId, campaignId, jobgroupId } = params
-  const payload = getEntityCountPayload({ accountId, subAccountId, clientId, campaignId, jobgroupId });
+  const payload = getEntityCountPayload({ accountId, subAccountId, clientId, campaignId, jobGroupId: jobgroupId });
   const pageType = getPageType(params);
   return { payload, pageType }
 }
