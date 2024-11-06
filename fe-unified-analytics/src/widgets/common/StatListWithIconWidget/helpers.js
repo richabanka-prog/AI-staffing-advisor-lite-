@@ -23,7 +23,7 @@ const getDescription = (data, config) => {
       ) || ""
         }${config?.descriptionSuffix || ""}`
     }
-    return `${config?.descriptionDefaultText || ""}`
+    return ``
   }
   return ""
 }
