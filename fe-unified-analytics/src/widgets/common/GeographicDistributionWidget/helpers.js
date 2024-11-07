@@ -121,7 +121,9 @@ export const constructDemographicChart = async (
   return {
     chart: {
       map: mapData,
-      height: getChartHeight(uiConfig?.width, config, 220, 240, 320),
+      height: (9 / 16 * 100) + '%',
+      // width: "100%",
+      // height: getChartHeight(uiConfig?.width, config, 220, 240, 320),
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&

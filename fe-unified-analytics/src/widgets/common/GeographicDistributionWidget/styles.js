@@ -111,9 +111,9 @@ export const CountryFilterContainer = styled.div`
 `;
 
 export const ContentContainer = styled.div`
-    display : flex;
+    /* display : flex;
     flex : 1;
     align-items: center;
-    justify-content: center;
+    justify-content: center; */
 `;
 export const ChartContainer = styled.div``;
