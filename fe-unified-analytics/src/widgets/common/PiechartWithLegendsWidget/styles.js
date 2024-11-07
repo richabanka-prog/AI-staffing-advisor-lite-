@@ -51,6 +51,7 @@ export const LegendsContainer = styled.div`
   flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
   height: 100%;
   overflow-y: auto;
+  justify-content: ${props => props.orientation === "horizontal" ? "center" : "flex-start"};
 `;
 export const Legend = styled.div`
   display: flex;
