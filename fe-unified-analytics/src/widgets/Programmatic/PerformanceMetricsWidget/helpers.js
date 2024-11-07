@@ -11,6 +11,7 @@ export const COMMON_COLUMNS = [
   "CPA",
   "Target CPA",
   "CTA %",
+  "CTAS %",
   "hires",
   "CPH",
 ];
@@ -56,6 +57,7 @@ export const parseMetricsData = (data, config, currencyKey) => {
     FISCAL_WEEK: `${config?.view}.fiscal_week`,
     APPLY_STARTS: `${config?.view}.apply_starts`,
     CPAS: `${config?.view}.CPAS`,
+    CTAS: `${config?.view}.CTAS`,
   };
   return data.filter(
     (item) =>
@@ -84,5 +86,6 @@ export const parseMetricsData = (data, config, currencyKey) => {
       fiscalWeek: d[METRICS_KEYS.FISCAL_WEEK]?.value,
       applyStarts: parseColumnData(d[METRICS_KEYS.APPLY_STARTS]?.value, currencyKey, "clicks"),
       cpas: parseColumnData(d[METRICS_KEYS.CPAS]?.value, currencyKey, "cpa"),
+      ctas: d[METRICS_KEYS.CTAS]?.rendered,
     }));
 };

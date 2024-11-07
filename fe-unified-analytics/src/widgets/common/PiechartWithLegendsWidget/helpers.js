@@ -61,7 +61,7 @@ export const getScore = (data, config) => {
 export const parseData = (data, config, filter) => {
   if (!data?.length || !config) return null;
 
-  const colors = config.colors;
+  const colors = config?.colors || [];
 
   if (!!config.dataMap?.length) {
     const dataToParse = data?.[0];
@@ -73,7 +73,7 @@ export const parseData = (data, config, filter) => {
     return config.dataMap.map((item, index) => ({
       name: item.label,
       value: dataToParse[item.dataTargetKey][item.dataValueKey],
-      color: colors[index],
+      color: colors[index % colors.length],
     }));
   }
 
@@ -88,7 +88,7 @@ export const parseData = (data, config, filter) => {
       .map((item, index) => ({
         name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
         value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
-        color: config?.colors?.[index],
+        color: colors[index % colors.length],
       }));
   }
 
@@ -97,7 +97,7 @@ export const parseData = (data, config, filter) => {
     .map((item, index) => ({
       name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
       value: item?.[filter?.targetKey]?.[filter?.valueKey],
-      color: config?.colors?.[index],
+      color: colors[index % colors.length],
     }));
 };
 
