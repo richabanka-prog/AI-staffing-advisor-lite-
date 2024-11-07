@@ -32,8 +32,9 @@ export const ContentContainer = styled.div`
   align-items: center;
   gap: 1rem;
   justify-content: center;
-  flex: 1;
-
+  flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
+  height: 100%;
+  padding-bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -47,6 +48,10 @@ export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
+  height: 100%;
+  overflow-y: auto;
+  justify-content: ${props => props.orientation === "horizontal" ? "center" : "flex-start"};
 `;
 export const Legend = styled.div`
   display: flex;

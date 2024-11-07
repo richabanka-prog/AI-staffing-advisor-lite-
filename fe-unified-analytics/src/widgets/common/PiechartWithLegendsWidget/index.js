@@ -148,7 +148,7 @@ const PieChartWithLegendsWidget = ({
           <ChartContainer>
             <Chart options={chartOptions?.options} />
           </ChartContainer>
-          <LegendsContainer>
+          <LegendsContainer orientation={orientation}>
             {chartOptions?.legends &&
               chartOptions.legends.map((legend) => (
                 <Legend key={legend.label}>
