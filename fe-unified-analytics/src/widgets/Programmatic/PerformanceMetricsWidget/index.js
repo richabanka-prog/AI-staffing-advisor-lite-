@@ -171,14 +171,14 @@ const PerformanceMetrics = ({
                 </div>
               ),
             },
-            {
+            ...(!config?.isAmazonDSP ? ([{
               id: 6,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.cpc}
                 </div>
               ),
-            },
+            }]) : []),
             ...(!!config?.isAmazonDSP ? ([{
               id: 7,
               element: (
@@ -209,14 +209,14 @@ const PerformanceMetrics = ({
                 </div>
               ),
             }])),
-            {
+            ...(!config?.isAmazonDSP ? ([{
               id: 13,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.targetCpa}
                 </div>
               ),
-            },
+            }]) : []),
             {
               id: 9,
               element: (
@@ -225,6 +225,14 @@ const PerformanceMetrics = ({
                 </div>
               ),
             },
+            ...(!!config?.isAmazonDSP ? ([{
+              id: 15,
+              element: (
+                <div className="Table__right-align Table__text">
+                  {campaign.ctas}
+                </div>
+              ),
+            }]) : []),
             {
               id: 10,
               element: (
@@ -273,6 +281,8 @@ const PerformanceMetrics = ({
   const columns = useMemo(() => {
     let cols = [level?.display, ...COMMON_COLUMNS]
       .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
+      .filter(item => ["CPC", "Target CPA"].includes(item) ? !config?.isAmazonDSP : true)
+      .filter(item => item === "CTAS %" ? !!config?.isAmazonDSP : true)
       .map(item => item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item)
       .map(item => item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item)
       .map(item => item === "CPA" ? (!!config?.isAmazonDSP ? "CPAS" : item) : item)
