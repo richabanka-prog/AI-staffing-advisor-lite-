@@ -121,7 +121,7 @@ export const constructDemographicChart = async (
   return {
     chart: {
       map: mapData,
-      height: (9 / 16 * 100) + '%',
+      height: (12 / 16 * 100) + '%',
       // width: "100%",
       // height: getChartHeight(uiConfig?.width, config, 220, 240, 320),
       spacing:
@@ -245,6 +245,7 @@ export const getCountriesList = (data, countryKey) => {
   if (!data || data.length === 0 || !countryKey) {
     return [];
   }
+  console.log({ data, countryKey });
 
   const countriesList = data
     .reduce((acc, curr) => {
