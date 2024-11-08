@@ -245,7 +245,6 @@ export const getCountriesList = (data, countryKey) => {
   if (!data || data.length === 0 || !countryKey) {
     return [];
   }
-  console.log({ data, countryKey });
 
   const countriesList = data
     .reduce((acc, curr) => {
