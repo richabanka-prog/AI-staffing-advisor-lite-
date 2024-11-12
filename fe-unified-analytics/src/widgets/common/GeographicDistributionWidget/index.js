@@ -219,13 +219,13 @@ const GeographicDistributionWidget = ({
       {
         !!chartOptions && !isLoading && !!data?.length && (
           <ContentContainer>
-            <ChartContainer>
-              <Chart
-                options={chartOptions}
-                constructorType={"mapChart"}
-                key="mapChart"
-              />
-            </ChartContainer>
+            {/* <ChartContainer> */}
+            <Chart
+              options={chartOptions}
+              constructorType={"mapChart"}
+              key="mapChart"
+            />
+            {/* </ChartContainer> */}
           </ContentContainer>
         )
       }

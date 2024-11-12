@@ -492,8 +492,8 @@ function MainApp() {
 
   const defaultRoute = (() => {
     if (!products?.length) return ""
-    const unified = products.find(item => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
-    if (!!unified) return unified.route
+    const programmatic = products.find(item => item?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
+    if (!!programmatic) return programmatic.route
     return products[0].route
   })()
 
