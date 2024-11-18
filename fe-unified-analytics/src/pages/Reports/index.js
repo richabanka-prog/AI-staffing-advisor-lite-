@@ -598,7 +598,7 @@ const Reports = ({
       return
     }
     const prev = prevFilters.current;
-    if (!!prev?.selectedTab && (selectedTab !== prev?.selectedTab || !params[LOOKER_FILTER_KEYS.FILTER_ID])) {
+    if (!!prev?.selectedTab && (selectedTab !== prev?.selectedTab && !params[LOOKER_FILTER_KEYS.FILTER_ID])) {
       setAdvancedFilters([])
       const globalFilters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
       setLookFilters(globalFilters)
