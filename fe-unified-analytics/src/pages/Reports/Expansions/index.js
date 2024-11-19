@@ -9,7 +9,7 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { EXPANSIONS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchExpansionsData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
 import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -107,7 +107,7 @@ const ExpansionsReport = ({
           <DataTable
             data={data}
             columns={columns}
-            pinnedColumns={pinnedColumns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
             page={page}
             pageSize={25}
             onPageCountChange={onPageCountChange}

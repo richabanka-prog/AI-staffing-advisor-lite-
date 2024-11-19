@@ -9,7 +9,7 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { TOTAL_STATS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchTotalStatsData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers"
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers"
 import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -99,7 +99,7 @@ const TotalStatsReport = ({
           <DataTable
             data={data}
             columns={columns}
-            pinnedColumns={pinnedColumns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
             className="TotalStatsTable"
             page={page}
             pageSize={25}

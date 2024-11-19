@@ -10,7 +10,7 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchJobPerformanceData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
 import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -122,7 +122,7 @@ const JobPerformanceReport = ({
           <DataTable
             data={data}
             columns={columns}
-            pinnedColumns={pinnedColumns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
             page={page}
             pageSize={25}
             onPageCountChange={onPageCountChange}

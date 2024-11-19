@@ -296,3 +296,10 @@ export const parseColumnsForTable = (columns) => {
     metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key })))
   }
 }
+
+export const parsePinnedColumns = (columns) => {
+  if (!columns?.order?.length) return []
+  return columns.order?.[0].options
+    .map(item => ({ ...item, label: item.name, dataTargetKey: item.key }))
+    .map(item => `${JSON.stringify(item)}`)
+}

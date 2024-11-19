@@ -9,7 +9,7 @@ import ReportsLoader from "../../../components/common/ReportsLoader";
 import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchJobSponsorshipData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
 import { JOB_SPONSORSHIP_REPORT_TITLE } from "../../../constants/ReportsConstants";
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -104,6 +104,7 @@ const JobSponsorshipReport = ({
         <DataTable
           data={data}
           columns={columns}
+          pinnedColumns={parsePinnedColumns(columnSelections)}
           className="JobSponsorshipTable"
           page={page}
           pageSize={25}

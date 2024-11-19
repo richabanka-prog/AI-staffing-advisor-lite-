@@ -9,7 +9,7 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchCampaignPerformanceData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers"
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers"
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -99,7 +99,7 @@ const CampaignPerformanceReport = ({
           <DataTable
             data={data}
             columns={columns}
-            pinnedColumns={pinnedColumns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
             className="CampaignPerformanceTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
             page={page}
