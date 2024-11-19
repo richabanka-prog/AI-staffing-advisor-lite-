@@ -18,6 +18,15 @@ const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
 
 const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
+export const COLUMN_ORDER = [
+  {
+    title: "Frozen", options: []
+  },
+  {
+    title: "Scrolls", options: []
+  }
+]
+
 export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS
   const VIEW = REPORTS_CONFIG_MAP[type].VIEW
@@ -203,6 +212,7 @@ export const getColumnsFromFilters = ({
   if (!!currentView) {
     const filtersInView = Object.fromEntries(new URLSearchParams(currentView.value))
     const columnsToBeSelected = filtersInView["fields"]?.split(",") || []
+    const order = JSON.parse(filtersInView["order"] || "[]")
     const selectedDimensions = dimensions
       .filter(item => !!item.options.find(opt => columnsToBeSelected.includes(opt.key)))
       .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))
@@ -211,7 +221,8 @@ export const getColumnsFromFilters = ({
       .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))
     return {
       dimensions: selectedDimensions,
-      metrics: selectedMetrics
+      metrics: selectedMetrics,
+      order: COLUMN_ORDER.map((item, index) => ({ ...item, options: index === 0 ? order?.dimensions : order?.metrics }))
     }
   }
   return []

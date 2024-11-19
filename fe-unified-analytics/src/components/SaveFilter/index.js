@@ -20,7 +20,7 @@ import { useCreateFilter, useEditFilter } from '../../api/filters';
 import Mixpanel from '../../services/MixPanel';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { searchHierarchyData } from '../../utils/searchHelpers';
-import { parseColumnsForFields, parseColumnsForFilters } from '../../pages/Reports/apiHelpers';
+import { parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable } from '../../pages/Reports/apiHelpers';
 import { REPORTS_CONFIG_MAP } from '../../constants/ReportsConstants';
 
 const SAVE_FILTER_TITLE = "Save as new"
@@ -64,7 +64,8 @@ const SaveFilters = ({
     const config = REPORTS_CONFIG_MAP[selectedTab]
     const fields = parseColumnsForFields(columnSelections, config.ADDITIONAL_FIELDS_IN_API)
     const columnFilters = parseColumnsForFilters(columnSelections)
-    const filterStringWithFields = `${payload.value}&${new URLSearchParams({ fields, columnFilters: JSON.stringify(columnFilters) }).toString()}`
+    const order = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
+    const filterStringWithFields = `${payload.value}&${new URLSearchParams({ fields, columnFilters: JSON.stringify(columnFilters), order: JSON.stringify(order) }).toString()}`
 
     const payloadWithFields = {
       ...payload,

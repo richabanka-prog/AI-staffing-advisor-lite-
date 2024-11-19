@@ -35,7 +35,7 @@ const JobSponsorshipReport = ({
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
 
-    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
 
     if (!dimensions?.length || !metrics?.length) return []
 

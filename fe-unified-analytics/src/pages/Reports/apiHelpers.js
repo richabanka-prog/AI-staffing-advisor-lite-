@@ -292,7 +292,7 @@ export const parseUTMLookerFilters = (filters, type) => {
 export const parseColumnsForTable = (columns) => {
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return []
   return {
-    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key }))),
-    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
+    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key }))),
+    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key })))
   }
 }

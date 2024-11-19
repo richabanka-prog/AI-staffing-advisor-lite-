@@ -25,7 +25,6 @@ const ColumnSelection = ({
   const [selectedDimensions, setSelectedDimensions] = useState([])
   const [selectedMetrics, setSelectedMetrics] = useState([])
   const [columnOrder, setColumnOrder] = useState([])
-  const [isInitialOrderSet, toggleInitialOrderSet] = useState(false)
 
   const handleSubmit = () => {
     onSubmit({
@@ -62,21 +61,27 @@ const ColumnSelection = ({
         setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...prevDate, options }])
       }
     }
+    setColumnOrder([
+      {
+        title: "Frozen", options: dimens.flatMap(item => item.options)
+      },
+      {
+        title: "Scrolls", options: selectedMetrics.flatMap(item => item.options)
+      }
+    ])
   }
 
-  useEffect(() => {
-    if (!!isInitialOrderSet) {
-      console.log("setting default column order", selectedDimensions)
-      setColumnOrder([
-        {
-          title: "Frozen", options: selectedDimensions.flatMap(item => item.options)
-        },
-        {
-          title: "Scrolls", options: selectedMetrics.flatMap(item => item.options)
-        }
-      ])
-    }
-  }, [selectedDimensions, selectedMetrics, isInitialOrderSet])
+  const handleMetricsSelection = (selection) => {
+    setSelectedMetrics(selection)
+    setColumnOrder([
+      {
+        title: "Frozen", options: selectedDimensions.flatMap(item => item.options)
+      },
+      {
+        title: "Scrolls", options: selection.flatMap(item => item.options)
+      }
+    ])
+  }
 
   useEffect(() => {
     if (!!selections?.dimensions?.length) {
@@ -90,12 +95,10 @@ const ColumnSelection = ({
       setSelectedMetrics([])
     }
     if (!!selections?.order?.length) {
-      console.log("setting column order")
       setColumnOrder(selections.order)
     } else {
       setColumnOrder([])
     }
-    toggleInitialOrderSet(true)
   }, [selections])
 
   const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0 || !metrics?.length
@@ -121,7 +124,7 @@ const ColumnSelection = ({
           value={selectedMetrics}
           title="Metrics"
           max={5}
-          onChange={setSelectedMetrics}
+          onChange={handleMetricsSelection}
         />
         <Reorder
           title="Selected columns"

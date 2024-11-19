@@ -24,20 +24,14 @@ const Th = ({
   onOptionSelect,
   isLastHeaderColumn,
   optionsEnabled = true,
+  sortingEnabled = true,
   ...props
 }) => {
   const [isOptionsOpen, toggleOptions] = useState(false)
   const optionsRef = useRef(null)
 
   const getSortSrc = (state) => {
-    switch (state) {
-      case "asc":
-        return "arrow-up-solid"
-      case "desc":
-        return "arrow-down-solid"
-      default:
-        return "arrow-up"
-    }
+    return "arrow-down-solid"
   }
 
   const handleOptionSelect = (opt) => {
@@ -60,13 +54,17 @@ const Th = ({
           )
       }
       {
-        optionsEnabled && (
+        (optionsEnabled || sortingEnabled) && (
           <OptionsContainer className={isLastHeaderColumn && 'lastColumnOption'}>
-            <ImageContainer active={isOptionsOpen} onClick={() => {
-              toggleOptions(!isOptionsOpen)
-            }}>
-              <Icon name="three-dots" />
-            </ImageContainer>
+            {
+              optionsEnabled && (
+                <ImageContainer active={isOptionsOpen} onClick={() => {
+                  toggleOptions(!isOptionsOpen)
+                }}>
+                  <Icon name="three-dots" />
+                </ImageContainer>
+              )
+            }
             <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
               <Icon name={getSortSrc(header.column.getIsSorted())} alt="sort" />
             </ImageContainer>

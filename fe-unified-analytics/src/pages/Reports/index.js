@@ -109,7 +109,8 @@ import {
   getDimensionFilters,
   parseUTMTags,
   getColumnsFromFilters,
-  checkMetricsLoadState
+  checkMetricsLoadState,
+  COLUMN_ORDER
 } from './helpers';
 import {
   useFetchCampaignPerformanceMetrics,
@@ -136,15 +137,6 @@ const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 const SCHEDULE_DOWNLOAD_OPTIONS = [
   // { name: "Schedule" },
   { name: "Download now" }
-]
-
-const COLUMN_ORDER = [
-  {
-    title: "Frozen", options: []
-  },
-  {
-    title: "Scrolls", options: []
-  }
 ]
 
 const Reports = ({
@@ -489,7 +481,7 @@ const Reports = ({
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
-      order: COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? selectedDimensions : selectedMetrics).flatMap(item => item.options) }))
+      order: columnSelections?.order || COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? selectedDimensions : selectedMetrics).flatMap(item => item.options) }))
     }
   }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter, globalFilters])
 

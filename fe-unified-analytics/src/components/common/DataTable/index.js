@@ -22,7 +22,7 @@ const DataTable = ({
   pageSize = 10,
   pinnedColumns = [],
   className,
-  headerOptionsEnabled = true,
+  headerOptionsEnabled = false,
   onPageCountChange,
   onPinnedColumnsChange,
   tableContainerStyle = {}
