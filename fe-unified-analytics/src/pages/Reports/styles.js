@@ -190,7 +190,7 @@ export const TabContainer = styled.div`
 export const DownloadContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   flex: 0 0 3rem;
   gap: 1rem;
 
@@ -214,6 +214,18 @@ export const DownloadContainer = styled.div`
   }
 `;
 
+export const PaginationTextContainer = styled.div`
+  display: flex;
+  align-items: center;
+  color: #374151;
+  font-weight: 400;
+  font-size: 0.8rem;
+`
+export const PaginationContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`
 export const MobileFiltersContainer = styled.div`
   display: none;
 

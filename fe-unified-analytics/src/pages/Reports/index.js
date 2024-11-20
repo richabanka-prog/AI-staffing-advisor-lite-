@@ -42,6 +42,8 @@ import {
   ButtonContainer,
   FiltersContainer,
   ButtonsDropdownContainer,
+  PaginationTextContainer,
+  PaginationContainer,
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -1040,19 +1042,24 @@ const Reports = ({
         {
           !isLoading && (
             <DownloadContainer>
-              <Button
-                text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
-                icon={isDownloadingReport ? "loading" : "download"}
-                type="submit"
-                className={`Report__button ${isDownloadingReport ? "loading-svg" : ""}`}
-                onClick={handleReportDownload}
-              />
-              <Pagination
-                currentPage={page}
-                pageCount={pageCount}
-                itemsPerPage={25}
-                onPageChange={setPage}
-              />
+              <PaginationTextContainer>
+                <p><strong>Note:&nbsp;</strong>Only the first 5000 records are shown</p>
+              </PaginationTextContainer>
+              <PaginationContainer>
+                <Button
+                  text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
+                  icon={isDownloadingReport ? "loading" : "download"}
+                  type="submit"
+                  className={`Report__button ${isDownloadingReport ? "loading-svg" : ""}`}
+                  onClick={handleReportDownload}
+                />
+                <Pagination
+                  currentPage={page}
+                  pageCount={pageCount}
+                  itemsPerPage={25}
+                  onPageChange={setPage}
+                />
+              </PaginationContainer>
             </DownloadContainer>
           )
         }
