@@ -61,13 +61,3 @@ export const Option = styled.div`
   padding: 0.7rem 1rem;
   border-radius: 0.3rem;
 `
-export const EmptyContainer = styled.div`
-  padding: 0.5rem;
-  background-color: #FAFAFA;
-  height: 100%;
-  min-height: 40vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #9fa6b2;
-`;

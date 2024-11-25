@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 
 import {
@@ -8,12 +8,41 @@ import {
   SectionTitle,
   SectionBody,
   SectionContainer,
-  EmptyContainer,
   Option
 } from './styles'
 
-import Loader from '../../common/Loader'
 import Icon from '../../common/Icon';
+
+
+const reorderWithinSection = (source, destination, options) => {
+  const sectionIndex = options.findIndex(item => item.title === source.droppableId);
+  const targetOption = options[sectionIndex].options[source.index];
+  const newOptions = Array.from(options[sectionIndex].options);
+  newOptions.splice(source.index, 1);
+  newOptions.splice(destination.index, 0, targetOption);
+  return [
+    ...options.slice(0, sectionIndex),
+    { ...options[sectionIndex], options: newOptions },
+    ...options.slice(sectionIndex + 1),
+  ];
+};
+
+const reorderBetweenSections = (source, destination, options) => {
+  const sourceSectionIndex = options.findIndex(item => item.title === source.droppableId);
+  const destinationSectionIndex = options.findIndex(item => item.title === destination.droppableId);
+  const sourceOption = options[sourceSectionIndex].options[source.index];
+  const newSourceOptions = Array.from(options[sourceSectionIndex].options);
+  newSourceOptions.splice(source.index, 1);
+  const newDestinationOptions = Array.from(options[destinationSectionIndex].options);
+  newDestinationOptions.splice(destination.index, 0, sourceOption);
+  return [
+    ...options.slice(0, sourceSectionIndex),
+    { ...options[sourceSectionIndex], options: newSourceOptions },
+    ...options.slice(sourceSectionIndex + 1, destinationSectionIndex),
+    { ...options[destinationSectionIndex], options: newDestinationOptions },
+    ...options.slice(destinationSectionIndex + 1),
+  ];
+};
 
 const Reorder = ({
   title,
@@ -26,51 +55,17 @@ const Reorder = ({
   const [options, setOptions] = useState([])
 
   const onReorder = (result) => {
-    const { source, destination } = result
-    if (!destination) return
-    if (source.droppableId === destination.droppableId && source.index === destination.index) return
-    if (source.droppableId === destination.droppableId) {
-      const sectionIndex = options.findIndex(item => item.title === source.droppableId)
-      const targetOption = options.find(item => item.title === source.droppableId)?.options[source.index]
-      const targetSection = options.find(item => item.title === source.droppableId)
-      targetSection.options.splice(source.index, 1)
-      const newTargetSection = {
-        ...targetSection,
-        options: [
-          ...targetSection.options.slice(0, destination.index),
-          targetOption,
-          ...targetSection.options.slice(destination.index),
-        ]
-      }
-      setOptions([
-        ...options.slice(0, sectionIndex),
-        newTargetSection,
-        ...options.slice(sectionIndex + 1),
-      ])
-      return
-    }
+    const { source, destination } = result;
+    if (!destination) return;
+    if (source.droppableId === destination.droppableId && source.index === destination.index) return;
 
-    const sourceSection = options.find(item => item.title === source.droppableId)
-    const destinationSection = options.find(item => item.title === destination.droppableId)
-    const newSourceSection = {
-      ...sourceSection,
-      options: [
-        ...sourceSection.options.slice(0, source.index),
-        ...sourceSection.options.slice(source.index + 1),
-      ]
+    let newOptions;
+    if (source.droppableId === destination.droppableId) {
+      newOptions = reorderWithinSection(source, destination, options);
+    } else {
+      newOptions = reorderBetweenSections(source, destination, options);
     }
-    const newDestinationSection = {
-      ...destinationSection,
-      options: [
-        ...destinationSection.options.slice(0, destination.index),
-        sourceSection.options[source.index],
-        ...destinationSection.options.slice(destination.index),
-      ]
-    }
-    setOptions([
-      [newSourceSection, newDestinationSection].find(item => item.title === "Frozen"),
-      [newSourceSection, newDestinationSection].find(item => item.title === "Scrolls"),
-    ])
+    setOptions(newOptions);
   }
 
   useEffect(() => {
@@ -147,13 +142,6 @@ const Reorder = ({
               </Droppable>
             ))
           }
-          {/* {
-            !options?.length && (
-              <EmptyContainer className='Empty'>
-                <Loader size='small' />
-              </EmptyContainer>
-            )
-          } */}
         </SectionContainer>
       </DragDropContext>
     </ReorderContainer>
