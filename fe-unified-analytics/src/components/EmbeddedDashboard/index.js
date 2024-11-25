@@ -84,6 +84,7 @@ const EmbeddedDashboard = ({
           });
 
           console.log("Dashboard Performance Metrics:", {
+            dashboardId : lookerFilter?.dashboardId,
             totalTime: `${totalTime.toFixed(2)}ms`,
             initializationTime: `${initializationDuration.toFixed(2)}ms`,
             runTime: `${runDuration.toFixed(2)}ms`
