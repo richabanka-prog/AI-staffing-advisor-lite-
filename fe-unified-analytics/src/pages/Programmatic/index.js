@@ -274,7 +274,7 @@ export const Programmatic = ({
   }, [searchParams, views, advancedFilterOptions])
 
 
-  const isLoading = !products?.length || !hierarchy;
+  const isLoading = !products?.length || !hierarchy || !embedUrl;
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -334,7 +334,7 @@ export const Programmatic = ({
           </FiltersContainer>
         )}
         {
-          (!!embedUrl && !isLoading && !isLocked) && (
+          (!!embedUrl && !isLoading) && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}

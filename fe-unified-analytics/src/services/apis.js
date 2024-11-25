@@ -55,7 +55,7 @@ export const getLookerAccessToken = () => {
 };
 
 export const getHierarchyData = (productId) => {
-  const url = `/${productId}/hierarchy${productId === PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey ? "/v2" : ""}`
+  const url = `/${productId}/hierarchy`
   return unifiedServiceClient.get(url, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),

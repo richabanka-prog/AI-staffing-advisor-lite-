@@ -151,8 +151,6 @@ const GeographicDistributionWidget = ({
     uiConfig,
   ]);
 
-  console.log({ chartOptions })
-
   return (
     <GeographicDistributionContainer isEmpty={(!data?.length || (!isLoading && !chartOptions))}>
       <HeaderContainer screenWidth={uiConfig?.width}>

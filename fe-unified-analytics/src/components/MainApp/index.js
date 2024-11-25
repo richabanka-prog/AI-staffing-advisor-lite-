@@ -700,9 +700,8 @@ function MainApp() {
               <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
             )}
           </Routes>
-          {(isEmbedUrlLoading ||
-            isProductsLoading ||
-            isUserMetadataLoading) && (
+          {
+            (isProductsLoading || isUserMetadataLoading) && (
               <EmptyContainer>
                 <Loader size="medium" />
               </EmptyContainer>
