@@ -505,7 +505,7 @@ export const getMobileViewDashboardList = ({
 const buildProgrammaticEmbedUrlParams = (params) => {
   const filters = getLookerFilterWithoutDashboardId(params)
   const paramsToPass = {
-    ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
+    ...(!!Object.entries(filters || {}).length && { filters: new URLSearchParams(filters).toString() }),
     ...((window.location.pathname === CUSTOM_DASHBOARDS_ROUTE && !!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
     isCustomDashboard: window.location.pathname === CUSTOM_DASHBOARDS_ROUTE
   };
