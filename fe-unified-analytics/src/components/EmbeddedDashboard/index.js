@@ -28,8 +28,8 @@ const EmbeddedDashboard = ({
   const previousDashboard = useRef(null)
   const initializationTimer = useRef(null);
   const runTimer = useRef(null);
-  const initializationDuration = null;
-  const runDuration = null;
+  let initializationDuration = null;
+  let runDuration = null;
   
 
   const setupDashboard = (d) => {
