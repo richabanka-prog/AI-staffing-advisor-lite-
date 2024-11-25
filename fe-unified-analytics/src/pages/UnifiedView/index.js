@@ -30,8 +30,6 @@ import Mixpanel from "../../services/MixPanel";
 
 import DonutChartWidget from "../../widgets/common/DonutChartWidget";
 import StatWithProgressBarsWidget from "../../widgets/common/StatWithProgressBarsWidget"
-import EmployerBranding from "../../widgets/UnifiedView/EmployerBranding"
-import HiringGaps from "../../widgets/UnifiedView/HiringGaps"
 
 import { SPEND_OVERVIEW_CONFIG, SPEND_OVERVIEW_DATA } from "../../configs/UnifiedView/SpendOverview";
 import { AT_RISK_CONFIG, AT_RISK_DATA } from "../../configs/UnifiedView/AtRisk";
@@ -51,7 +49,6 @@ import ClickApplyHireWidget from "../../widgets/UnifiedView/ClickApplyHireWidget
 import { CLICK_APPLY_HIRE_CONFIG, CLICK_APPLY_HIRE_DATA } from "../../configs/UnifiedView/ClickApplyHire";
 import SourcingEfficiencyWidget from "../../widgets/UnifiedView/SourcingEfficiencyWidget";
 import { SOURCING_EFFICIENCY_CONFIG, SOURCING_EFFICIENCY_DATA } from "../../configs/UnifiedView/SourcingEfficiency";
-import SourcingOverviewWidget from "../../widgets/UnifiedView/SourcingOverviewWidget";
 import { SOURCE_BREAKDOWN_CONFIG, SOURCE_BREAKDOWN_DATA, SOURCING_OVERVIEW_CONFIG, SOURCING_OVERVIEW_DATA } from "../../configs/UnifiedView/SourceBreakdown";
 import PieChartWithLegendsWidget from "../../widgets/common/PiechartWithLegendsWidget";
 import { VISITORS_BY_CONFIG, VISITORS_BY_DATA } from "../../configs/CareerSite/VisitorsBy";
