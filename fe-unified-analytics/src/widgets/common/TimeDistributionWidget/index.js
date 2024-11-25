@@ -6,14 +6,17 @@ import {
   Link,
   Filters,
   TitleContainer,
-  ContentContainer,
   ChartContainer,
+  GlobeIconContainer,
+  GlobeIconTextContainer,
+  GlobeIconArrow,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
+import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructTimeChart } from "./helpers";
@@ -28,6 +31,7 @@ const TimeDistributionWidget = ({
   onViewMore,
 }) => {
   const [metricFilter, setMetricFilter] = useState(null);
+  const [isGlobeHovering, toggleGlobeHovering] = useState(false);
 
   useEffect(() => {
     if (config?.options?.length) {
@@ -94,6 +98,26 @@ const TimeDistributionWidget = ({
             </Link>
           )
         }
+        {
+          !!config?.showUTCInfo && (
+            <GlobeIconContainer inViewMore={config?.viewMore}>
+              <Icon
+                className="GlobeIcon"
+                name="globe"
+                onMouseEnter={() => toggleGlobeHovering(true)}
+                onMouseLeave={() => toggleGlobeHovering(false)}
+              />
+              {isGlobeHovering && (
+                <>
+                  <GlobeIconTextContainer>
+                    Results are in UTC timezone
+                  </GlobeIconTextContainer>
+                  <GlobeIconArrow />
+                </>
+              )}
+            </GlobeIconContainer>
+          )
+        }
       </HeaderContainer>
       {
         !timeChartOptions && (
@@ -102,11 +126,9 @@ const TimeDistributionWidget = ({
       }
       {
         !!timeChartOptions && (
-          // <ContentContainer>
           <ChartContainer>
             <Chart options={timeChartOptions} />
           </ChartContainer>
-          // </ContentContainer>
         )
       }
     </TimeDistributionContainer>
