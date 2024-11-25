@@ -39,6 +39,15 @@ export const Title = styled.span`
 `;
 
 export const ProfileContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .roadmap-logo {
+    @media screen and ${devices.mobile} {
+      display: none;
+    }
+  }
 `;
 
 export const HamburgerMenuContainer = styled.span`
@@ -53,4 +62,21 @@ export const HamburgerMenuContainer = styled.span`
 `;
 
 export const AppSwitcher = styled.div`
+`;
+
+export const RoadmapNavBarContainer = styled.div`
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding-left: 2rem;
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
+`;
+
+export const RoadmapNavBarHeader = styled.span`
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
 `;

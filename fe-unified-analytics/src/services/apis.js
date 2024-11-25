@@ -250,3 +250,42 @@ export const deleteLookerQueryMap = (queryId) => {
     },
   });
 };
+
+// Roadmap APIs
+export const getRoadmapFeatures = (status, page = 0, size = 10) => {
+  return unifiedServiceClient.get("/roadmap/features", {
+    params: {
+      status,
+      page,
+      size,
+    },
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const getRoadmapFeature = (featureId) => {
+  return unifiedServiceClient.get(`/roadmap/${featureId}`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const likeRoadmapFeature = (featureId) => {
+  return unifiedServiceClient.post(`/roadmap/features/${featureId}/like`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const dislikeRoadmapFeature = (featureId) => {
+  return unifiedServiceClient.post(`/roadmap/features/${featureId}/dislike`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+

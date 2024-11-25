@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -9,6 +9,8 @@ import {
   LogoContainer,
   HamburgerMenuContainer,
   AppSwitcher,
+  RoadmapNavBarContainer,
+  RoadmapNavBarHeader,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -22,6 +24,7 @@ import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
+import { ROADMAP_ROUTE } from "../../constants/AppRoutes";
 
 const NavBar = ({
   setIsHamburgerMenuOpen,
@@ -30,10 +33,13 @@ const NavBar = ({
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
+  let location = useLocation();
 
-  const { dashboards } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
-  })))
+  const { dashboards } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+    }))
+  );
 
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
@@ -87,11 +93,20 @@ const NavBar = ({
   //     );
   // };
 
+  const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
+  
+  const handleNavigateToRoadmap = () => {
+    if (!isRoadmapRoute) {
+      navigate(ROADMAP_ROUTE);
+    }
+  };
+
   return (
     <NavBarContainer>
-      <LogoContainer>
-        <HamburgerMenuContainer>
-          {!isHamburgerMenuOpen && (
+      {!isRoadmapRoute && (
+        <LogoContainer>
+          <HamburgerMenuContainer>
+            {!isHamburgerMenuOpen && (
             <Icon
               name="hamburger"
               alt="hamburger"
@@ -113,10 +128,33 @@ const NavBar = ({
           }}
           onFilterChange={handleViewOptionChange}
           isNavbarFilterVisible={isNavbarFilterVisible}
-        />
-      </LogoContainer>
+          />
+        </LogoContainer>
+      )}
+      {!!isRoadmapRoute && (
+        <RoadmapNavBarContainer>
+          <Icon
+            name="arrow-full-right-white"
+            alt="arrow-full-right-white"
+            height="24"
+            width="24"
+            style={{ color: "#fff !important", cursor: "pointer" }}
+            onClick={() => navigate(-1)}
+          />
+          <RoadmapNavBarHeader>What's new</RoadmapNavBarHeader>
+        </RoadmapNavBarContainer>
+      )}
       {/* <AppSwitcher id="app-switch"/> */}
       <ProfileContainer>
+        <Icon 
+          name="giftbox" 
+          alt="roadmap-logo" 
+          onClick={handleNavigateToRoadmap} 
+          style={{ 
+            cursor: "pointer",
+          }}
+          className="roadmap-logo"
+        />
         <ProfileLogo />
       </ProfileContainer>
     </NavBarContainer>
