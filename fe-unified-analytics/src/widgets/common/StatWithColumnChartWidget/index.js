@@ -19,6 +19,8 @@ import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getStats, parseOptions } from "./helpers";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 
 const StatWithColumnChartWidget = ({
   data,
@@ -57,6 +59,11 @@ const StatWithColumnChartWidget = ({
   const handleFilterChange = (opt, filter) => {
     if (!filter?.isTrigger) {
       setSelections({ ...selections, [filter?.name]: opt });
+      onTrackMixPanelEvent("Stat with column chart option selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": config?.screenName || "",
+        "Selection Made": opt,
+      });
     } else if (!!onTriggerLocalFilter) {
       onTriggerLocalFilter({
         field: filter?.updateKey,

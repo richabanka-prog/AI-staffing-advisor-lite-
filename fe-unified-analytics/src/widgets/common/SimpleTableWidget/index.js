@@ -41,7 +41,7 @@ const SimpleTableWidget = ({
         "Table widget sort Option Selected",
         {
           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": "Career site",
+          "Screen name": config?.screenName || "Career Analytics",
           "Option Selected": option.key
         }
       );

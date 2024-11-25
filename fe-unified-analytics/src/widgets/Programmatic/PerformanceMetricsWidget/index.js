@@ -39,6 +39,7 @@ const PerformanceMetrics = ({
   const onSortFilterChange = (option) => {
     onTrackMixPanelEvent("Performance Breakdown Widget Action", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "Programmatic Analytics",
       "Option Selected": option,
       "Level Selected": level?.display,
     });
@@ -53,6 +54,7 @@ const PerformanceMetrics = ({
   const handleLevelChange = (option) => {
     onTrackMixPanelEvent("Performance Breakdown Widget Action", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "Programmatic Analytics",
       "Option Selected": filters?.sort,
       "Level Selected": option?.display,
     });

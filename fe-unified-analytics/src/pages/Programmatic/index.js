@@ -45,6 +45,7 @@ import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from ".
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 export const Programmatic = ({
   viewMoreDb,
@@ -119,6 +120,13 @@ export const Programmatic = ({
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
+    onTrackMixPanelEvent(
+      "Advance filter change",
+      {
+        "Screen name": "Programmatic Analytics",
+        "Filters Selected": filters
+      }
+    );
   };
 
   const onDateChange = (date, option) => {
@@ -152,6 +160,13 @@ export const Programmatic = ({
       Date: date,
       dateProjectedSpend: toEndDate,
     });
+    onTrackMixPanelEvent(
+      "Date filter selected",
+      {
+        "Screen name": "Programmatic Analytics",
+        "Date Selected": date
+      }
+    );
   };
 
   useEffect(() => {

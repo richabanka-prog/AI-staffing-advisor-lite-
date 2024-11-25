@@ -131,6 +131,7 @@ import {
 import Mixpanel from '../../services/MixPanel';
 import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -256,11 +257,26 @@ const Reports = ({
       Date: date,
       dateProjectedSpend: toEndDate,
     });
+    onTrackMixPanelEvent(
+      "Date filter selected",
+      {
+        "Screen name": "Reports",
+        "Date Selected": date
+      }
+    );
   };
 
   const handleColumnSelection = (columns) => {
     setColumnSelections(columns)
     toggleColumnSelection(false)
+
+    onTrackMixPanelEvent(
+      "Selecting columns",
+      {
+        "Screen name": "Reports",
+        "Columns Selected": columns
+      }
+    );
   }
 
   const handleFilterSelection = (filters) => {
@@ -276,6 +292,13 @@ const Reports = ({
       }
       return final
     })
+    onTrackMixPanelEvent(
+      "Advance filter change",
+      {
+        "Screen name": "Reports",
+        "Filters Selected": filters
+      }
+    );
   }
 
   useEffect(() => {

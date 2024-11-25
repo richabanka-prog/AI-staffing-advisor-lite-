@@ -25,6 +25,8 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData, parseOptions } from "./helpers";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const SpendAndImpactWidget = ({
   data,
@@ -44,6 +46,13 @@ const SpendAndImpactWidget = ({
 
   const handleCampaignFilterChange = (option) => {
     setSelection(option);
+    if(!!option){
+      onTrackMixPanelEvent("Spend And Impact Option selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": config?.screenName || "",
+        "Selection Made": option,
+      });
+    }
   };
 
   useEffect(() => {

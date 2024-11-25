@@ -28,6 +28,7 @@ import { CRM_IDENTIFIERS, DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../constan
 import { formatDate } from "../../utils/dateHelpers";
 import { parsePayloadFilters } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 const CRM = ({ viewMode, localWidgetFilters }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -103,6 +104,13 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
       Date: date,
       dateProjectedSpend: toEndDate,
     });
+    onTrackMixPanelEvent(
+      "Date filter selected",
+      {
+        "Screen name": "CRM Analytics",
+        "Date Selected": date
+      }
+    );
   };
 
   useEffect(() => {

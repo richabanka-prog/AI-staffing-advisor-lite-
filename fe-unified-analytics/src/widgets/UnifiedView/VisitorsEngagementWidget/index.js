@@ -11,6 +11,8 @@ import Tab from "../../../components/common/Tab";
 import LineChartWithBreakupWidget from "../../common/LineChartWithBreakupWidget";
 import LineChartWithProgressStatsWidget from "../../common/LineChartWithProgressStatsWidget";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const TAB_OPTIONS = [{ name: "Visitors" }, { name: "Engagement" }];
 
@@ -21,6 +23,18 @@ const VisitorsEngagementWidget = ({
 }) => {
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0].name)
 
+  const handleTabChange = (option) => {
+    setSelectedTab(option.name);
+
+    if (!!option) {
+      onTrackMixPanelEvent("Overview Analytics Widget Action", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": config?.screenName || "Programmatic Analytics",
+        "Selection Made": option?.name,
+      });
+    }
+  };
+
   return (
     <VisitorsEngagementWidgetContainer isEmpty={!data?.length}>
       <Header screenWidth={uiConfig?.width}>
@@ -28,7 +42,7 @@ const VisitorsEngagementWidget = ({
           options={TAB_OPTIONS}
           displayKey="name"
           selected={selectedTab}
-          onTabChange={(opt) => setSelectedTab(opt.name)}
+          onTabChange={handleTabChange}
         />
       </Header>
       {

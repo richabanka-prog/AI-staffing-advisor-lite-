@@ -114,7 +114,7 @@ const OutreachToApplyDetailsWidget = ({
     if (!!selectedCampaignObj) {
       onTrackMixPanelEvent("CRM Analytics Widget Action", {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-        "Screen name": "CRM Analytics",
+        "Screen name": config?.screenName || "CRM Analytics",
         "Selection Made": selectedCampaignObj?.display,
       });
     }

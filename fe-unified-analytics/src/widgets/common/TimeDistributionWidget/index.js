@@ -58,8 +58,9 @@ const TimeDistributionWidget = ({
 
   const onFilterChange = (option) => {
     setMetricFilter(option);
-    onTrackMixPanelEvent("Time Distribution on Option Selected", {
+    onTrackMixPanelEvent("Time Distribution Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "",
       "Selection Made": option?.display,
     });
   };

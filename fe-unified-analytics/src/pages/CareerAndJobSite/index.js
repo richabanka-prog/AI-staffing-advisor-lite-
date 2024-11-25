@@ -43,6 +43,7 @@ import {
 } from "../../utils/searchHelpers";
 import { buildPayload, getFiltersForDashboard, isProductLocked } from "./helpers";
 import { useFetchCampaigns, useFetchSources } from "../../api/careerSite";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 export const TAB_OPTIONS = [
   {
@@ -149,6 +150,14 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
       Date: date,
       dateProjectedSpend: toEndDate,
     });
+
+    onTrackMixPanelEvent(
+      "Date filter selected",
+      {
+        "Screen name": "Career and Job Analytics",
+        "Date Selected": date
+      }
+    );
   };
 
   useEffect(() => {
@@ -233,18 +242,10 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
         <Subheader
           title={doesBothCsJsExist ? "" : currentProduct?.display}
           entity={
-            getSelectedEntityName(
-              hierarchy,
-              globalFilters,
-              tabIdentifiers,
-            ).name
+            getSelectedEntityName(hierarchy, globalFilters, tabIdentifiers).name
           }
           entityType={
-            getSelectedEntityName(
-              hierarchy,
-              globalFilters,
-              tabIdentifiers,
-            ).type
+            getSelectedEntityName(hierarchy, globalFilters, tabIdentifiers).type
           }
           viewMode={viewMode}
         />

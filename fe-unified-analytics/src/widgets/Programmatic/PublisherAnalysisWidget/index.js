@@ -245,6 +245,7 @@ const PublisherAnalysisWidget = ({
                       "Publisher Comparison Option Selected",
                       {
                         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                        "Screen name": config?.screenName || "Programmatic Analytics",
                         "Selection Made": option?.display,
                       }
                     );
@@ -279,6 +280,7 @@ const PublisherAnalysisWidget = ({
                         "Compensation Performance Action",
                         {
                           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                          "Screen name": config?.screenName || "Programmatic Analytics",
                           "Category Selected": option,
                           "Metric Selected": compareOption?.display
                         }
@@ -305,6 +307,7 @@ const PublisherAnalysisWidget = ({
                         "Compensation Performance Action",
                         {
                           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                          "Screen name": config?.screenName || "Programmatic Analytics",
                           "Category Selected": initialDropdownSelectedOption,
                           "Metric Selected": option?.display
                         }

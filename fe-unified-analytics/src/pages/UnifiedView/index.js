@@ -62,6 +62,7 @@ import HorizontalBreakupWidget from "../../widgets/common/HorizontalBreakupWidge
 import { OVERALL_SCORE_CONFIG, OVERALL_SCORE_DATA } from "../../configs/CareerSite/OverallScore"
 import { getFiltersForDashboard } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 import CompareWidget from "../../widgets/Programmatic/CompareWidget"
 import SourceWiseWidget from "../../widgets/Programmatic/SourceWiseWidget"
@@ -139,6 +140,13 @@ const UnifiedView = ({
       Date: date,
       dateProjectedSpend: toEndDate,
     });
+    onTrackMixPanelEvent(
+      "Date filter selected",
+      {
+        "Screen name": "Programmatic Analytics",
+        "Date Selected": date
+      }
+    );
   };
 
   useEffect(() => {

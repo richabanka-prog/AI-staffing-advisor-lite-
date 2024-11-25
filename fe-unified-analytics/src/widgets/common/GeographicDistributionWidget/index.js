@@ -51,8 +51,8 @@ const GeographicDistributionWidget = ({
       "Geographic Distribution Option Selected",
       {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-        "Screen name": "Detailed Insights Page",
-        "Country Selected": option?.display
+        "Screen name": config?.screenName || "Detailed Insights Page",
+        "Option Selected": option?.display
       }
     );
   };
@@ -61,9 +61,9 @@ const GeographicDistributionWidget = ({
     setSelectedCountry(option);
     onTrackMixPanelEvent(
       config?.mixPanelCountryDropdownEventName ||
-      "Geographic Distribution Option Selected",
+        "Geographic Distribution Country Option Selected",
       {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
         "Option Selected": metricFilter?.display,
         "Country Selected": option?.display,
         ...(!!config.screenName && { "Screen Name": config.screenName || "" }),

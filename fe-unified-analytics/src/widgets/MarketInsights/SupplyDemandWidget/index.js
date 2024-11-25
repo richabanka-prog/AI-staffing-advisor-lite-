@@ -128,8 +128,8 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
                     onChange={(e) => {
                       toggleRatio(e.target.checked);
                       onTrackMixPanelEvent("Market Insights Widget Action", {
+                        "Screen name": config?.screenName || "Market Insights",
                         Action: e.target.checked ? "Selected" : "Unselected",
-
                       });
                     }}
                   />
