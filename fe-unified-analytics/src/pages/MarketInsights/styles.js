@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
+import { Option, TabContainer } from "../../components/common/Tab/styles";
 
 export const MarketInsightsContainer = styled.div`
   width: 100%;
@@ -44,4 +45,26 @@ export const HeaderContainer = styled.div`
   gap: 1rem;
   align-items: center;
   width: fit-content;
+`;
+
+export const TabsContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #CBD5E0;
+
+  ${TabContainer} {
+    background-color: inherit;
+    gap: 0.5rem;
+  }
+
+  ${Option} {
+    background-color: inherit;
+   padding: 0.5rem 1rem 0.5rem 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
 `;

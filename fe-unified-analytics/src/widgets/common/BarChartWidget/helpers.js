@@ -6,6 +6,26 @@ import { LabelText } from './styles';
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
+import { LabelText } from './styles';
+
+export const parseOptions = (optionsStr, config) => {
+  const defaultOpt = config.defaultOption
+  try {
+    const optArr = JSON.parse(optionsStr)
+    if (!optArr || !optArr?.length === 0) return [defaultOpt]
+    return [
+      defaultOpt,
+      ...optArr
+        .filter(item => !!Object.values(item)[0])
+        .map(item => ({
+          display: Object.values(item)[0],
+          key: Object.values(item)[0]
+        }))
+    ]
+  } catch (e) {
+    return [defaultOpt]
+  }
+}
 
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);

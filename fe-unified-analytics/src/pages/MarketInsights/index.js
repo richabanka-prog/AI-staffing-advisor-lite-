@@ -8,9 +8,14 @@ import {
   FiltersContainer,
   EmptyContainer,
   HeaderContainer,
+  TabsContainer
 } from "./styles";
+import EmbeddedDashboard from "../../components/EmbeddedDashboard";
+import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
+import PremiumFeature from "../../components/common/PremiumFeature";
+import Loader from "../../components/common/Loader";
+import Tab from "../../components/common/Tab";
 
-import { useFetchCategoriesAndLocationsData } from "../../api/marketingInsights";
 import {
   CATEGORY_ID,
   CATEGORY_LABEL,
@@ -18,18 +23,15 @@ import {
   LOCATION_LABEL,
   SEARCH_PARAMS_KEYS,
 } from "./constants";
-import EmbeddedDashboard from "../../components/EmbeddedDashboard";
-import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import {
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
-import Loader from "../../components/common/Loader";
-import PremiumFeature from "../../components/common/PremiumFeature";
 import Mixpanel from "../../services/MixPanel";
-
+import { useFetchCategoriesAndLocationsData } from "../../api/marketingInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import CompetitorInsights from "../CompetitorInsights";
 
 const CATEGORY_DEFAULT = {
   [CATEGORY_ID]: "",
@@ -77,8 +79,14 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
   </>
 );
 
+const TABS = [
+  { title: "Overview", icon: "chart-in-box" },
+  { title: "Competitor insights", icon: "profile-square" },
+]
+
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
+  const [selectedTab, setSelectedTab] = useState(TABS[0].title);
 
   const { models } = useGlobalDataStore(
     useShallow((state) => ({
@@ -310,13 +318,34 @@ const MarketInsights = () => {
           }
         />
       </FiltersContainer>
-      {!!embedUrl && !!categories?.length && !!locations?.length && (
-        <EmbeddedDashboard
-          embedURL={embedUrl}
-          lookerFilter={globalFilters}
-          localWidgetFilters={combinedFilters}
+      <TabsContainer>
+        <Tab
+          options={TABS}
+          selected={selectedTab}
+          onTabChange={(opt) => setSelectedTab(opt?.title)}
         />
-      )}
+      </TabsContainer>
+      {
+        (selectedTab === TABS[0].title) && (
+          <>
+            {
+              !!embedUrl && !!categories?.length && !!locations?.length && (
+                <EmbeddedDashboard
+                  embedURL={embedUrl}
+                  lookerFilter={globalFilters}
+                  localWidgetFilters={combinedFilters}
+                />
+              )
+            }
+          </>
+        )
+      }
+      {
+        (selectedTab === TABS[1].title) && (
+          <CompetitorInsights
+          />
+        )
+      }
       {(isCategoriesListLoading || isLocationsListLoading || !embedUrl) && (
         <EmptyContainer>
           <Loader size="medium" />
