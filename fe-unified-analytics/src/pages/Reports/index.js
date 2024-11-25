@@ -184,14 +184,6 @@ const Reports = ({
   const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false)
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
-  const [columnOrder, setColumnOrder] = useState([
-    {
-      title: "Frozen", options: []
-    },
-    {
-      title: "Scrolls", options: []
-    }
-  ])
   const prevFilters = useRef(null);
 
   const {

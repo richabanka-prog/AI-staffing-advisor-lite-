@@ -30,10 +30,6 @@ const Th = ({
   const [isOptionsOpen, toggleOptions] = useState(false)
   const optionsRef = useRef(null)
 
-  const getSortSrc = (state) => {
-    return "arrow-down-solid"
-  }
-
   const handleOptionSelect = (opt) => {
     onOptionSelect(opt)
     toggleOptions(false)
@@ -66,7 +62,7 @@ const Th = ({
               )
             }
             <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
-              <Icon name={getSortSrc(header.column.getIsSorted())} alt="sort" />
+              <Icon name="arrow-down-solid" alt="sort" />
             </ImageContainer>
           </OptionsContainer>
         )
