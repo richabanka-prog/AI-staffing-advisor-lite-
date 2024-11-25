@@ -3,6 +3,7 @@ import { LookerEmbedSDK } from "@looker/embed-sdk";
 import * as Sentry from "@sentry/react";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import Mixpanel from "../../services/MixPanel";
 
 const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   const lookerFilterCopy = { ...lookerFilter };
@@ -25,6 +26,11 @@ const EmbeddedDashboard = ({
   const [inInit, toggleInInit] = useState(false)
   const previousLocalFilters = useRef(null)
   const previousDashboard = useRef(null)
+  const initializationTimer = useRef(null);
+  const runTimer = useRef(null);
+  const initializationDuration = null;
+  const runDuration = null;
+  
 
   const setupDashboard = (d) => {
     console.log("dashboard setup done");
@@ -39,14 +45,22 @@ const EmbeddedDashboard = ({
       console.log("Initialising dashboard with embed url", embedURL, inInit, dashboard);
       toggleInInit(true)
       let dbLoadSpan
+      
+      // Start initialization timer
+      initializationTimer.current = performance.now();
+      
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithUrl(embedURL)
         .appendTo(document.getElementById(id))
         .withClassName("embeddedDashboard")
         .on("dashboard:loaded", () => {
-          console.log("Dashboard loaded")
+          // Calculate initialization time
+          initializationDuration = performance.now() - initializationTimer.current;
+          console.log("Dashboard loaded, initialization time:", initializationDuration);
         })
         .on("dashboard:run:start", () => {
+          // Start run timer
+          runTimer.current = performance.now();
           console.log("Dashboard run started");
           onDbLoad(true)
           toggleInInit(false)
@@ -57,7 +71,23 @@ const EmbeddedDashboard = ({
           });
         })
         .on("dashboard:run:complete", () => {
-          console.log("Dashboard run complete");
+          // Calculate all timing metrics
+          runDuration = performance.now() - runTimer.current;
+          const totalTime = initializationDuration + runDuration;
+
+          // Single Mixpanel event with all metrics
+          Mixpanel.trackEvent('Dashboard Performance Metrics', {
+            dashboardId: lookerFilter?.dashboardId,
+            totalDuration: totalTime,
+            initializationDuration,
+            runDuration,
+          });
+
+          console.log("Dashboard Performance Metrics:", {
+            totalTime: `${totalTime.toFixed(2)}ms`,
+            initializationTime: `${initializationDuration.toFixed(2)}ms`,
+            runTime: `${runDuration.toFixed(2)}ms`
+          });
           onDbLoad(false)
           dbLoadSpan?.finish()
         })
