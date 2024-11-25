@@ -7,7 +7,7 @@ export const BreakupChartWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-  height: calc(100vh - 20px);
+  height: 100%;
   flex-direction: column;
   justify-content: space-between;
 `;

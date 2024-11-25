@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 import * as Sentry from "@sentry/react";
 
-import { AMAZON_DEMO_AGENCY_ID, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   const lookerFilterCopy = { ...lookerFilter };
@@ -171,7 +171,6 @@ const EmbeddedDashboard = ({
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
-        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
         widgetFilter
       });
       dashboard.updateFilters({
@@ -179,7 +178,6 @@ const EmbeddedDashboard = ({
         pixelConfig: JSON.stringify({
           width: window.innerWidth,
         }),
-        renameTo: localWidgetFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : "",
         widgetFilter
       });
       dashboard.run();

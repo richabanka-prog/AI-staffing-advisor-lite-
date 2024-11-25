@@ -35,7 +35,6 @@ import {
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
-  AMAZON_DEMO_EMAIL,
   PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";

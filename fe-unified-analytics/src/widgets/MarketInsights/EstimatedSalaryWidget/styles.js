@@ -8,7 +8,7 @@ export const EstimatedSalaryWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
-  height: calc(100vh - 20px);
+  height: 100%;
   justify-content: space-between;
 
   ${(props) =>

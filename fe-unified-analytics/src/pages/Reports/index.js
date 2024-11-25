@@ -86,8 +86,6 @@ import {
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   MIXPANEL_ATTRIBUTES_KEY,
-  AMAZON_DEMO_AGENCY_ID,
-  AMAZON_DEMO_EMAIL,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate } from "../../utils/dateHelpers"
@@ -235,7 +233,7 @@ const Reports = ({
 
   const onDateChange = (date, option) => {
     let toEndDate = date;
-    const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
+    const weekStartsOn = 1;
     if (option.key === "this week" || option.key === "this month") {
       const start =
         option.key === "this week"
@@ -362,21 +360,6 @@ const Reports = ({
     if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys
 
-    if (globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) {
-      return metrics
-        .map(item => item.title === "Applies" ? ({
-          ...item,
-          options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
-        }) : item)
-        // .map(item => item.title === "Applies" ? ({
-        //   ...item,
-        //   options: item.options.map(opt => opt.name === "Apply starts" ? ({ ...opt, name: "COE starts" }) : opt)
-        // }) : item)
-        .map(item => item.title === "Hires" ? ({
-          ...item,
-          options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
-        }) : item)
-    }
     return metrics
       .filter(item => item.title !== "Goals")
       .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media Spend") }) : item)
@@ -423,7 +406,6 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
-    // dimensions = dimensions.filter(item => item.title === "Week" ? globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID : true)
     if (publisherFilter) {
       return dimensions
     }
@@ -442,17 +424,6 @@ const Reports = ({
         .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
       let defaultMetrics = config.DEFAULT_COLUMNS.metrics.map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
 
-      if (globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) {
-        defaultMetrics = defaultMetrics
-          .map(item => item.title === "Applies" ? ({
-            ...item,
-            options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
-          }) : item)
-          .map(item => item.title === "Hires" ? ({
-            ...item,
-            options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
-          }) : item)
-      }
       return {
         dimensions: defaultDimensions,
         metrics: defaultMetrics,
@@ -460,18 +431,7 @@ const Reports = ({
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
-    let selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
-    if (globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID) {
-      selectedMetrics = selectedMetrics
-        .map(item => item.title === "Applies" ? ({
-          ...item,
-          options: item.options.map(opt => opt.name.includes("Applies") ? ({ ...opt, name: opt.name.replace("Applies", "COE") }) : opt)
-        }) : item)
-        .map(item => item.title === "Hires" ? ({
-          ...item,
-          options: item.options.map(opt => opt.name.includes("Hires") ? ({ ...opt, name: opt.name.replace("Hires", "D1S") }) : opt)
-        }) : item)
-    }
+    let selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics") 
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
