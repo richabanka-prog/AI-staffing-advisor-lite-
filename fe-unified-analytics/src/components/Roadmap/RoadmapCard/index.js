@@ -34,22 +34,13 @@ const RoadmapCard = ({ data }) => {
   const [localLikedState, setLocalLikedState] = useState(isLiked);
   const [localDislikedState, setLocalDislikedState] = useState(isDisliked);
 
-  const handleLike = async (id) => {
+  const handleVote = async (id, isLike) => {
     try {
-      await likeRoadmapFeature(id);
-      setLocalLikedState(true);
-      setLocalDislikedState(false);
+      await (isLike ? likeRoadmapFeature(id) : dislikeRoadmapFeature(id));
+      setLocalLikedState(isLike);
+      setLocalDislikedState(!isLike);
     } catch (error) {
-      console.log("error in like", error);
-    }
-  };
-  const handleDislike = async (id) => {
-    try {
-      await dislikeRoadmapFeature(id);
-      setLocalDislikedState(true);
-      setLocalLikedState(false);
-    } catch (error) {
-      console.log("error in dislike", error);
+      console.log(`error in ${isLike ? 'like' : 'dislike'}`, error);
     }
   };
 
@@ -69,7 +60,7 @@ const RoadmapCard = ({ data }) => {
             name={localLikedState ? "thumbUp-blue" : "thumbUp"}
             alt="like"
             style={{ cursor: "pointer"}}
-            onClick={() => handleLike(id)}
+            onClick={() => handleVote(id, true)}
             height={20}
             width={20}
           />
@@ -77,7 +68,7 @@ const RoadmapCard = ({ data }) => {
             name={localDislikedState ? "thumbDown-blue" : "thumbDown"}
             alt="dislike"
             style={{ cursor: "pointer" }}
-            onClick={() => handleDislike(id)}
+            onClick={() => handleVote(id, false)}
             height={20}
             width={20}
           />

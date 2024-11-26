@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
+import { useSearchParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -15,7 +15,6 @@ import {
 
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
-import Logo from "../common/Logo";
 import Icon from "../common/Icon";
 
 import { useDeleteFilter, useEditFilter } from "../../api/filters";
@@ -94,12 +93,6 @@ const NavBar = ({
   // };
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
-  
-  const handleNavigateToRoadmap = () => {
-    if (!isRoadmapRoute) {
-      navigate(ROADMAP_ROUTE);
-    }
-  };
 
   return (
     <NavBarContainer>
@@ -146,15 +139,16 @@ const NavBar = ({
       )}
       {/* <AppSwitcher id="app-switch"/> */}
       <ProfileContainer>
-        <Icon 
-          name="giftbox" 
-          alt="roadmap-logo" 
-          onClick={handleNavigateToRoadmap} 
-          style={{ 
-            cursor: "pointer",
-          }}
-          className="roadmap-logo"
-        />
+        <Link to={ROADMAP_ROUTE}>
+          <Icon 
+            name="giftbox" 
+            alt="roadmap-logo" 
+            style={{ 
+              cursor: "pointer",
+            }}
+            className="roadmap-logo"
+          />
+        </Link>
         <ProfileLogo />
       </ProfileContainer>
     </NavBarContainer>
