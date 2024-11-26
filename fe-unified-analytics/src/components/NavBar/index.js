@@ -145,6 +145,9 @@ const NavBar = ({
             alt="roadmap-logo" 
             style={{ 
               cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
             className="roadmap-logo"
           />
