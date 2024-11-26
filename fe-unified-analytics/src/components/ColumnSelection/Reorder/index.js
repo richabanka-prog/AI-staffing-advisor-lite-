@@ -35,13 +35,12 @@ const reorderBetweenSections = (source, destination, options) => {
   newSourceOptions.splice(source.index, 1);
   const newDestinationOptions = Array.from(options[destinationSectionIndex].options);
   newDestinationOptions.splice(destination.index, 0, sourceOption);
+  const frozenOptions = sourceSectionIndex === 0 ? newSourceOptions : newDestinationOptions
+  const scrollOptions = sourceSectionIndex === 0 ? newDestinationOptions : newSourceOptions
   return [
-    ...options.slice(0, sourceSectionIndex),
-    { ...options[sourceSectionIndex], options: newSourceOptions },
-    ...options.slice(sourceSectionIndex + 1, destinationSectionIndex),
-    { ...options[destinationSectionIndex], options: newDestinationOptions },
-    ...options.slice(destinationSectionIndex + 1),
-  ];
+    { title: "Frozen", options: frozenOptions },
+    { title: "Scrolls", options: scrollOptions }
+  ]
 };
 
 const Reorder = ({
