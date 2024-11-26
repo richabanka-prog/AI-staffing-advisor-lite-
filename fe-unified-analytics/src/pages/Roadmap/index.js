@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import {
   ContentContainer,
   EmptyStateContainer,
@@ -39,9 +39,17 @@ const RoadmapSidebarOptions = [
 ];
 
 const Roadmap = () => {
-  const { data: roadmapFeatures } = useFetchRoadmapFeatures();
-  const [selectedOption, setSelectedOption] = useState(null);
+  const { data: roadmapFeatures, refetch } = useFetchRoadmapFeatures();
+  const [selectedOption, setSelectedOption] = useState(RoadmapSidebarOptions[0].value);
+  const [shouldRefetch, setShouldRefetch] = useState(false);
   
+  useEffect(() => {
+    if (shouldRefetch) {
+      refetch();
+      setShouldRefetch(false);
+    }
+  }, [shouldRefetch, refetch]);
+
   const features = useMemo(() => {
     const allFeatures = roadmapFeatures?.data?.content || [];
     if (selectedOption) {
@@ -50,12 +58,12 @@ const Roadmap = () => {
     return allFeatures;
   }, [roadmapFeatures, selectedOption]);
 
-  useEffect(() => {
-    setSelectedOption(RoadmapSidebarOptions[0].value);
-  }, [roadmapFeatures]);
-
   const handleOptionChange = (option) => {
     setSelectedOption(option);
+  };
+
+  const handleVoteAction = () => {
+    setShouldRefetch(true);
   };
 
   return (
@@ -68,7 +76,11 @@ const Roadmap = () => {
       <ContentContainer>
         {features?.length > 0 ? (
           features?.map((roadmapItem) => {
-            return <RoadmapCard data={roadmapItem} key={roadmapItem?.id} />;
+            return <RoadmapCard 
+              data={roadmapItem} 
+              key={roadmapItem?.id}
+              onVoteAction={handleVoteAction}
+            />;
           })
         ) : (
           <EmptyStateContainer>
