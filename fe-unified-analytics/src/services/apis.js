@@ -273,19 +273,10 @@ export const getRoadmapFeature = (featureId) => {
   });
 };
 
-export const likeRoadmapFeature = (featureId) => {
-  return unifiedServiceClient.post(`/roadmap/features/${featureId}/like`, {
+export const voteRoadmapFeature = (featureId, isLike) => {
+  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
-
-export const dislikeRoadmapFeature = (featureId) => {
-  return unifiedServiceClient.post(`/roadmap/features/${featureId}/dislike`, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
