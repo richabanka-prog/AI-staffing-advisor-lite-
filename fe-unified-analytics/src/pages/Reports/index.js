@@ -878,7 +878,7 @@ const Reports = ({
                 disabled={isLoading}
               >
                 <Icon name="column" />
-                <span>Select columns</span>
+                <span>Manage columns</span>
               </SelectColumnButton>
             }
           </RightFilters>
