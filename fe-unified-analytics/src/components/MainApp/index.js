@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useMemo } from "react";
+import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate, Navigate } from "react-router-dom";
 
 import {
@@ -550,8 +550,8 @@ function MainApp() {
     }
   };
 
-  const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
-    const params = Object.fromEntries([...searchParams]);
+  const onAdvancedFilterChange = useCallback((advancedFilters, advancedFilterOptions) => {
+    const params = Object.fromEntries([...searchParams])
     const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID];
     const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(
       filterId,
@@ -590,7 +590,7 @@ function MainApp() {
         setViewMode("");
       }
     }
-  };
+  }, [])
 
   const defaultRoute = (() => {
     if (!products?.length) return "";
@@ -693,23 +693,30 @@ function MainApp() {
               exact
               element={<Navigate to={MARKET_INSIGHTS_ROUTE} />}
             />
-            {!!products?.length && (
-              <Route path="/" exact element={<Navigate to={defaultRoute} />} />
-            )}
-            {!isProductsLoading && !!products?.length && (
-              <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
-            )}
-          </Routes>
+            {
+              !!products?.length && (
+                <Route path="/" exact element={<Navigate to={defaultRoute} />} />
+              )
+            }
+            {
+              !isProductsLoading && !!products?.length && (
+                <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
+              )
+            }
+          </Routes >
           {
             (isProductsLoading || isUserMetadataLoading) && (
               <EmptyContainer>
                 <Loader size="medium" />
               </EmptyContainer>
-            )}
-          {!isEmbedUrlLoading && !!embedUrl && status === "success" && (
-            <Outlet />
-          )}
-        </ContentContainer>
+            )
+          }
+          {
+            !isEmbedUrlLoading && !!embedUrl && status === "success" && (
+              <Outlet />
+            )
+          }
+        </ContentContainer >
         {(isHamburgerMenuOpen && !isRoadmapRoute) && (
           <HamburgerMenu
             setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
@@ -721,8 +728,8 @@ function MainApp() {
             })}
           />
         )}
-      </Wrapper>
-    </MainAppContainer>
+      </Wrapper >
+    </MainAppContainer >
   );
 }
 export default MainApp;

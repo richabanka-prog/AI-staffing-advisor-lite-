@@ -47,7 +47,7 @@ import {
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
-import Tab from '../../components/common/RouterTab'
+import Tab from '../../components/common/Tab'
 import Datepicker from "../../components/common/Datepicker";
 import Modal from '../../components/common/Modal';
 import Icon from '../../components/common/Icon';
@@ -142,6 +142,7 @@ const SCHEDULE_DOWNLOAD_OPTIONS = [
 
 const Reports = ({
   viewMode,
+  setViewMode,
   onAdvancedFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -269,6 +270,7 @@ const Reports = ({
   const handleColumnSelection = (columns) => {
     setColumnSelections(columns)
     toggleColumnSelection(false)
+    setViewMode("update")
 
     onTrackMixPanelEvent(
       "Selecting columns",
@@ -578,7 +580,7 @@ const Reports = ({
       if (!(accountId && subAccountId && clientId)) {
         navigate({
           pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
-          search: new URLSearchParams(Object.fromEntries([...searchParams])).toString()
+          search: new URLSearchParams(params).toString()
         });
       }
     }
@@ -760,7 +762,7 @@ const Reports = ({
 
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
-  }, [advancedFilters, advancedFilterOptions, onAdvancedFilterChange])
+  }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
 
   return (
     <ReportsContainer>
@@ -770,7 +772,19 @@ const Reports = ({
             tabOptions
           }
           selected={selectedTab}
-          onTabChange={setSelectedTab}
+          onTabChange={(tab) => {
+            setSelectedTab(tab.title)
+            toggleInitialColumnsSet(false)
+            const params = Object.fromEntries([...searchParams]);
+            if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+              delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+            }
+            const urlSearchParams = "?" + new URLSearchParams(params).toString();
+            navigate({
+              pathname: tab.redirect,
+              search: urlSearchParams,
+            });
+          }}
         />
       </TabContainer>
       <TabDropdownContainer>

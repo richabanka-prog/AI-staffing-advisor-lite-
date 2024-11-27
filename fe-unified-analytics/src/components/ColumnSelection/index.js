@@ -63,26 +63,60 @@ const ColumnSelection = ({
         setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...prevDate, options }])
       }
     }
-    setColumnOrder([
-      {
-        title: COLUMN_ORDER[0].title, options: dimens.flatMap(item => item.options)
-      },
-      {
-        title: COLUMN_ORDER[1].title, options: selectedMetrics.flatMap(item => item.options)
+    setColumnOrder(colOrder => {
+      const selected = [
+        ...dimens.flatMap(item => item.options),
+        ...selectedMetrics.flatMap(item => item.options)
+      ]
+      const newEntry = dimens
+        .flatMap(item => item.options)
+        .filter(item => !colOrder[1].options.find(opt => opt.key === item.key))
+        .find(item => !colOrder[0].options.find(opt => opt.key === item.key))
+      let dimensions
+      if (!!newEntry) {
+        dimensions = [...colOrder[0].options, newEntry]
+        return [
+          {
+            title: COLUMN_ORDER[0].title, options: dimensions
+          },
+          colOrder[1]
+        ]
+      } else {
+        const combined = [...colOrder[0].options, ...colOrder[1].options]
+        const removed = combined.find(item => !selected.find(opt => opt.key === item.key))
+        dimensions = colOrder.map(item => ({ ...item, options: item.options.filter(opt => opt.key !== removed.key) }))
+        return dimensions
       }
-    ])
+    })
   }
 
   const handleMetricsSelection = (selection) => {
     setSelectedMetrics(selection)
-    setColumnOrder([
-      {
-        title: COLUMN_ORDER[0].title, options: selectedDimensions.flatMap(item => item.options)
-      },
-      {
-        title: COLUMN_ORDER[1].title, options: selection.flatMap(item => item.options)
+    setColumnOrder(colOrder => {
+      const selected = [
+        ...selection.flatMap(item => item.options),
+        ...selectedDimensions.flatMap(item => item.options)
+      ]
+      const newEntry = selection
+        .flatMap(item => item.options)
+        .filter(item => !colOrder[0].options.find(opt => opt.key === item.key))
+        .find(item => !colOrder[1].options.find(opt => opt.key === item.key))
+      let metrics
+      if (!!newEntry) {
+        metrics = [...colOrder[1].options, newEntry]
+        return [
+          colOrder[0],
+          {
+            title: COLUMN_ORDER[1].title, options: metrics
+          }
+        ]
+      } else {
+        const combined = [...colOrder[0].options, ...colOrder[1].options]
+        const removed = combined.find(item => !selected.find(opt => opt.key === item.key))
+        metrics = colOrder.map(item => ({ ...item, options: item.options.filter(opt => opt.key !== removed.key) }))
+        return metrics
       }
-    ])
+    })
   }
 
   useEffect(() => {

@@ -59,9 +59,10 @@ function MainContent({
   dbDetails,
   isCurrentDashboardUADashboard,
   viewMode,
+  setViewMode,
   onAdvancedFilterChange
 }) {
-  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
 
   const {
     publisherFilter,
@@ -129,6 +130,7 @@ function MainContent({
       <Routes>
         <Route path="reports/*" element={<Reports
           viewMode={viewMode}
+          setViewMode={setViewMode}
           onAdvancedFilterChange={onAdvancedFilterChange}
         />} />
         <Route

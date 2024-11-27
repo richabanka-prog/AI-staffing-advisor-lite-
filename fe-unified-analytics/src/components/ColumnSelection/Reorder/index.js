@@ -66,6 +66,7 @@ const Reorder = ({
       newOptions = reorderBetweenSections(source, destination, options);
     }
     setOptions(newOptions);
+    onChange(newOptions)
   }
 
   useEffect(() => {
@@ -81,10 +82,6 @@ const Reorder = ({
       setOptions(order)
     }
   }, [frozen, scrolls, order])
-
-  useEffect(() => {
-    onChange(options)
-  }, [options, onChange])
 
   return (
     <ReorderContainer>
@@ -114,8 +111,8 @@ const Reorder = ({
                         {
                           !!option.options.length && option.options.map((item, index) => (
                             <Draggable
-                              key={item[valueKey]}
-                              draggableId={item[valueKey]}
+                              key={item?.[valueKey]}
+                              draggableId={item?.[valueKey]}
                               index={index}
                             >
                               {
@@ -127,7 +124,7 @@ const Reorder = ({
                                   // isDragging={snapshot.isDragging}
                                   >
                                     <Icon name="activeDragAndDrop" />
-                                    {item[valueKey]}
+                                    {item?.[valueKey] || ""}
                                   </Option>
                                 )
                               }
