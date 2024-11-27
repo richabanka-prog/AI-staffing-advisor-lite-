@@ -13,6 +13,7 @@ import {
 
 import Icon from '../../common/Icon';
 
+import { COLUMN_ORDER } from '../../../pages/Reports/helpers';
 
 const reorderWithinSection = (source, destination, options) => {
   const sectionIndex = options.findIndex(item => item.title === source.droppableId);
@@ -38,8 +39,8 @@ const reorderBetweenSections = (source, destination, options) => {
   const frozenOptions = sourceSectionIndex === 0 ? newSourceOptions : newDestinationOptions
   const scrollOptions = sourceSectionIndex === 0 ? newDestinationOptions : newSourceOptions
   return [
-    { title: "Frozen", options: frozenOptions },
-    { title: "Scrolls", options: scrollOptions }
+    { title: COLUMN_ORDER[0].title, options: frozenOptions },
+    { title: COLUMN_ORDER[1].title, options: scrollOptions }
   ]
 };
 
@@ -71,8 +72,8 @@ const Reorder = ({
     if (!order?.length) {
       if (!!frozen?.length && !!scrolls?.length) {
         setOptions([
-          { title: "Frozen", options: frozen.flatMap(item => item.options) },
-          { title: "Scrolls", options: scrolls.flatMap(item => item.options) }
+          { title: COLUMN_ORDER[0].title, options: frozen.flatMap(item => item.options) },
+          { title: COLUMN_ORDER[1].title, options: scrolls.flatMap(item => item.options) }
         ])
         return
       }

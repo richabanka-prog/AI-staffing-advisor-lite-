@@ -186,15 +186,15 @@ export const getMenuItems = ({
       isDisabled:
         !getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency) || getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency).length <= 1,
     },
-    ...(currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
-      && currentProduct?.productKey !== MARKET_INSIGHTS_IDENTIFIERS.productKey
+    ...((currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
+      && currentProduct?.apiIdentifierKey !== MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey
       && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN
     ) ? [{
       text: "Exchange visibility",
       element: () => {
         return getExchangeVisibility(isJaxSet, handleJAXExchange)
       }
-    }] : [],
+    }] : []),
     {
       text: "Scheduled reports",
       prefixIconRequired: true,

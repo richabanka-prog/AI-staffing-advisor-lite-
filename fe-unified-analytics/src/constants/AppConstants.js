@@ -207,7 +207,7 @@ export const UNIFIED_VIEW_IDENTIFIERS = {
 
 export const MARKET_INSIGHTS_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
-  apiIdentifierKey: "market-insights",
+  apiIdentifierKey: "market-insight",
   display: "Programmatic",
   dashboardMapIdentifierKey: "client",
   route: MARKET_INSIGHTS_ROUTE,

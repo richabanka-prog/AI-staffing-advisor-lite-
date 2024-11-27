@@ -454,7 +454,7 @@ const Reports = ({
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
-    let selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics") 
+    let selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
@@ -1018,7 +1018,7 @@ const Reports = ({
           !isLoading && (
             <DownloadContainer>
               <PaginationTextContainer>
-                <p><strong>Note:&nbsp;</strong>Only the first 5000 records are shown</p>
+                <p><strong>Note:&nbsp;</strong>Showing first 5000 records</p>
               </PaginationTextContainer>
               <PaginationContainer>
                 <Button

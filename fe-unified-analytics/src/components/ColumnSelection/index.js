@@ -15,6 +15,8 @@ import Tooltip from '../common/Tooltip';
 import Mixpanel from '../../services/MixPanel';
 import Reorder from './Reorder';
 
+import { COLUMN_ORDER } from '../../pages/Reports/helpers';
+
 const ColumnSelection = ({
   dimensions,
   metrics,
@@ -63,10 +65,10 @@ const ColumnSelection = ({
     }
     setColumnOrder([
       {
-        title: "Frozen", options: dimens.flatMap(item => item.options)
+        title: COLUMN_ORDER[0].title, options: dimens.flatMap(item => item.options)
       },
       {
-        title: "Scrolls", options: selectedMetrics.flatMap(item => item.options)
+        title: COLUMN_ORDER[1].title, options: selectedMetrics.flatMap(item => item.options)
       }
     ])
   }
@@ -75,10 +77,10 @@ const ColumnSelection = ({
     setSelectedMetrics(selection)
     setColumnOrder([
       {
-        title: "Frozen", options: selectedDimensions.flatMap(item => item.options)
+        title: COLUMN_ORDER[0].title, options: selectedDimensions.flatMap(item => item.options)
       },
       {
-        title: "Scrolls", options: selection.flatMap(item => item.options)
+        title: COLUMN_ORDER[1].title, options: selection.flatMap(item => item.options)
       }
     ])
   }
@@ -106,7 +108,7 @@ const ColumnSelection = ({
   return (
     <ColumnSelectionContainer>
       <Header>
-        <Title>Select columns</Title>
+        <Title>Manage columns</Title>
         <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>
       <Body>
@@ -127,7 +129,7 @@ const ColumnSelection = ({
           onChange={handleMetricsSelection}
         />
         <Reorder
-          title="Selected columns"
+          title="Column Layout"
           frozen={selectedDimensions}
           scrolls={selectedMetrics}
           order={columnOrder}

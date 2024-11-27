@@ -20,10 +20,10 @@ const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
 export const COLUMN_ORDER = [
   {
-    title: "Frozen", options: []
+    title: "Pinned columns", options: []
   },
   {
-    title: "Scrolls", options: []
+    title: "Scrollable columns", options: []
   }
 ]
 
