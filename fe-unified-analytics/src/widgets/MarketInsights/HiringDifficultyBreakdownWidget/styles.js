@@ -16,6 +16,7 @@ export const StatsContainer = styled.div`
   gap: 2rem;
   align-items: center;
   justify-content: space-between;
+  flex: 1;
 `
 export const RightAlign = styled.div`
   text-align: right;
