@@ -15,6 +15,8 @@ import Icon from '../../common/Icon';
 
 import { COLUMN_ORDER } from '../../../pages/Reports/helpers';
 
+const MAX_FREEZE_LENGTH = 4
+
 const reorderWithinSection = (source, destination, options) => {
   const sectionIndex = options.findIndex(item => item.title === source.droppableId);
   const targetOption = options[sectionIndex].options[source.index];
@@ -96,6 +98,7 @@ const Reorder = ({
                 key={option.title}
                 droppableId={option.title}
                 index={index}
+                isDropDisabled={index === 0 ? (options?.[0]?.options?.length === MAX_FREEZE_LENGTH) : false}
               >
                 {
                   (provided) => (
