@@ -219,14 +219,14 @@ const PerformanceMetrics = ({
                 </div>
               ),
             }]) : []),
-            {
+            ...(!config?.isAmazonDSP ? ([{
               id: 9,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.cta || "-"}
                 </div>
               ),
-            },
+            }]) : []),
             ...(!!config?.isAmazonDSP ? ([{
               id: 15,
               element: (
@@ -235,22 +235,22 @@ const PerformanceMetrics = ({
                 </div>
               ),
             }]) : []),
-            {
+            ...(!config?.isAmazonDSP ? ([{
               id: 10,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.hires}
                 </div>
               ),
-            },
-            {
+            }]) : []),
+            ...(!config?.isAmazonDSP ? ([{
               id: 11,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.cph}
                 </div>
               ),
-            },
+            }]) : []),
           ],
         });
       });
