@@ -94,6 +94,7 @@ import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
 import Roadmap from "../../pages/Roadmap";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
+import InsightSidebar from "../InsightSidebar";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location);
@@ -160,6 +161,7 @@ function MainApp() {
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false)
   const prevFilters = useRef(null);
+  const [isInsightsOpen, setIsInsightsOpen] = useState(true);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -742,20 +744,27 @@ function MainApp() {
               <Outlet />
             )
           }
-        </ContentContainer >
-        {(isHamburgerMenuOpen && !isRoadmapRoute) && (
-          <HamburgerMenu
-            setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
-            updateDashboard={handleUpdateDashboard}
-            dashboardList={getMobileViewDashboardList({
-              currentDashboardId,
-              currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
-              additionalDashboards,
-            })}
-          />
-        )}
-      </Wrapper >
-    </MainAppContainer >
+        </ContentContainer>
+        {
+          isHamburgerMenuOpen && (
+            <HamburgerMenu
+              setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+              updateDashboard={handleUpdateDashboard}
+              dashboardList={getMobileViewDashboardList({
+                currentDashboardId,
+                currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
+                additionalDashboards
+              })}
+            />
+          )
+        }
+        {
+          !!isInsightsOpen && (
+            <InsightSidebar onClose={() => setIsInsightsOpen(false)}/>
+          )
+        }
+      </Wrapper>
+    </MainAppContainer>
   );
 }
 export default MainApp;
