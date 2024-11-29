@@ -65,6 +65,9 @@ const Reorder = ({
     if (source.droppableId === destination.droppableId) {
       newOptions = reorderWithinSection(source, destination, options);
     } else {
+      if (destination.droppableId === COLUMN_ORDER[0].title) {
+        if (options?.[0]?.options?.length === MAX_FREEZE_LENGTH) return
+      }
       newOptions = reorderBetweenSections(source, destination, options);
     }
     setOptions(newOptions);
@@ -98,7 +101,6 @@ const Reorder = ({
                 key={option.title}
                 droppableId={option.title}
                 index={index}
-                isDropDisabled={index === 0 ? (options?.[0]?.options?.length === MAX_FREEZE_LENGTH) : false}
               >
                 {
                   (provided) => (
