@@ -168,27 +168,41 @@ export const parseCSVData = (data) => {
   return rows;
 };
 
-export const downloadCSV = (csvData, selectedTab) => {
-  const rows = parseCSVData(csvData);
+export const downloadCSV = async (csvData, selectedTab, format) => {
+  const href = window.URL.createObjectURL(csvData.data);
+  const link = document.createElement('a');
+  link.href = href;
+  link.setAttribute('download', `${selectedTab} report ${getCurrentFormattedDate()}.${format}`)
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 
-  // Create a new Excel workbook
-  const workbook = XLSX.utils.book_new();
-  const worksheet = XLSX.utils.aoa_to_sheet(rows);
 
-  // Add the worksheet to the workbook
-  XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
 
-  const new_workbook = XLSX.utils.book_new();
-  workbook.SheetNames.forEach((name) => {
-    const csv = XLSX.utils.sheet_to_csv(workbook.Sheets[name]);
-    const wb = XLSX.read(csv, { type: "string" });
-    XLSX.utils.book_append_sheet(new_workbook, wb.Sheets.Sheet1, name);
-  });
+  // if (format === "csv") {
+  //   const rows = parseCSVData(csvData.data);
 
-  // Your existing code to create the XLSX file
-  const excelFileName =
-    `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
-  XLSX.writeFile(new_workbook, excelFileName);
+  //   // Create a new Excel workbook
+  //   const workbook = XLSX.utils.book_new();
+  //   const worksheet = XLSX.utils.aoa_to_sheet(rows);
+
+  //   // Add the worksheet to the workbook
+  //   XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+
+  //   const new_workbook = XLSX.utils.book_new();
+  //   workbook.SheetNames.forEach((name) => {
+  //     const csv = XLSX.utils.sheet_to_csv(workbook.Sheets[name]);
+  //     const wb = XLSX.read(csv, { type: "string" });
+  //     XLSX.utils.book_append_sheet(new_workbook, wb.Sheets.Sheet1, name);
+  //   });
+
+  //   // Your existing code to create the XLSX file
+  //   const excelFileName =
+  //     `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
+  //   XLSX.writeFile(new_workbook, excelFileName);
+  // } else {
+
+  // }
 };
 
 export const parseUTMTags = (utms) => {

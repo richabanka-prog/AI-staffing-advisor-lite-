@@ -64,6 +64,7 @@ import Button from '../../components/common/Button';
 import SaveFilters from '../../components/SaveFilter';
 import ScheduleReport from '../../components/ScheduleReport';
 import Pagination from '../../components/common/Pagination';
+import ReportDownloadForm from './ReportDownloadForm';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -184,6 +185,7 @@ const Reports = ({
   const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false)
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
+  const [isReportDownloadFormOpen, toggleReportDownloadForm] = useState(false)
   const prevFilters = useRef(null);
 
   const {
@@ -270,7 +272,9 @@ const Reports = ({
   const handleColumnSelection = (columns) => {
     setColumnSelections(columns)
     toggleColumnSelection(false)
-    setViewMode("update")
+    if (globalFilters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      setViewMode("update")
+    }
 
     onTrackMixPanelEvent(
       "Selecting columns",
@@ -708,15 +712,15 @@ const Reports = ({
     return columnNamesList;
   }
 
-  const handleReportDownload = async () => {
+  const handleReportDownload = async (format) => {
     try {
       if (!selectedTab) {
         return;
       }
       setIsDownloadingReport(true);
       const payload = buildPayloadForDownload(lookFilters, columnsSelected, selectedTab, advancedFilterOptions, models)
-      const response = await getReportsDownloadUsingRunInlineQuery(payload);
-      downloadCSV(response.data, selectedTab);
+      const response = await getReportsDownloadUsingRunInlineQuery(payload, format);
+      downloadCSV(response, selectedTab, format);
       setIsDownloadingReport(false);
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         "Report Type": selectedTab,
@@ -1035,18 +1039,18 @@ const Reports = ({
                 <p><strong>Note:&nbsp;</strong>Showing first 5000 records</p>
               </PaginationTextContainer>
               <PaginationContainer>
-                <Button
-                  text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
-                  icon={isDownloadingReport ? "loading" : "download"}
-                  type="submit"
-                  className={`Report__button ${isDownloadingReport ? "loading-svg" : ""}`}
-                  onClick={handleReportDownload}
-                />
                 <Pagination
                   currentPage={page}
                   pageCount={pageCount}
                   itemsPerPage={25}
                   onPageChange={setPage}
+                />
+                <Button
+                  text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
+                  icon={isDownloadingReport ? "loading" : "download"}
+                  type="submit"
+                  className={`Report__button ${isDownloadingReport ? "loading-svg" : ""}`}
+                  onClick={() => toggleReportDownloadForm(true)}
                 />
               </PaginationContainer>
             </DownloadContainer>
@@ -1063,6 +1067,17 @@ const Reports = ({
               onSubmit={handleColumnSelection}
               onClose={() => {
                 toggleColumnSelection(false)
+              }} />
+          </Modal>
+        )
+      }
+      {
+        isReportDownloadFormOpen && (
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleReportDownloadForm}>
+            <ReportDownloadForm
+              onSubmit={handleReportDownload}
+              onClose={() => {
+                toggleReportDownloadForm(false)
               }} />
           </Modal>
         )

@@ -266,9 +266,9 @@ function MainApp() {
       setPublisherFilter(userMetadata.showPublisherFilter);
       setExchangeVisibility(userMetadata.exchangeVisibility);
       setAdditionalDashboards(userMetadata.additionalDashboards);
-      setShowMarketInsights(userMetadata?.showMarketInsights);
-      setAccountCount(userMetadata?.accountCount || 0);
-      setWeekStartForAccounts(userMetadata?.weekStartDay);
+      setShowMarketInsights(userMetadata?.showMarketInsights)
+      setAccountCount(userMetadata?.accountCount || 0)
+      setWeekStartForAccounts(userMetadata?.weekStartDays)
     }
     if (
       !!userMetadata &&
