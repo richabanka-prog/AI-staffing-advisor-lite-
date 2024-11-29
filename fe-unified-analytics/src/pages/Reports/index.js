@@ -844,7 +844,7 @@ const Reports = ({
                             className="Report__button"
                             onClick={() => {
                               if (opt.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name) {
-                                handleReportDownload()
+                                toggleReportDownloadForm(true)
                               }
                               setScheduleDownloadOption(opt)
                               toggleScheduleDownloadOptions(false)
@@ -917,7 +917,7 @@ const Reports = ({
                 }}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
-                onDownload={handleReportDownload}
+                onDownload={() => toggleReportDownloadForm(true)}
               />
             } />
             <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
@@ -934,7 +934,7 @@ const Reports = ({
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
-                onDownload={handleReportDownload}
+                onDownload={() => toggleReportDownloadForm(true)}
               />
             } />
             <Route path={JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER} element={
@@ -951,7 +951,7 @@ const Reports = ({
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
-                onDownload={handleReportDownload}
+                onDownload={() => toggleReportDownloadForm(true)}
               />
             } />
             <Route path={EXPANSIONS_REPORT_ROUTE_IDENTIFIER} element={
@@ -968,7 +968,7 @@ const Reports = ({
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
-                onDownload={handleReportDownload}
+                onDownload={() => toggleReportDownloadForm(true)}
               />
             } />
             <Route path={EVENT_REPORT_ROUTE_IDENTIFIER} element={
@@ -985,7 +985,7 @@ const Reports = ({
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
-                onDownload={handleReportDownload}
+                onDownload={() => toggleReportDownloadForm(true)}
               />
             } />
             <Route path={TOTAL_STATS_REPORT_ROUTE_IDENTIFIER} element={
@@ -1002,7 +1002,7 @@ const Reports = ({
                 isDownloading={isDownloadingReport}
                 onPinnedColumnsChange={setPinnedColumns}
                 onLoad={toggleLoading}
-                onDownload={handleReportDownload}
+                onDownload={() => toggleReportDownloadForm(true)}
               />
             } />
             <Route
