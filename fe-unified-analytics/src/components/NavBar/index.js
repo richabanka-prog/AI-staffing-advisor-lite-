@@ -135,9 +135,9 @@ const NavBar = ({
         </LogoContainer>
       )}
       
-      {!!isRoadmapRoute && (
+      {isRoadmapRoute && (
         <RoadmapNavBarContainer>
-          {!!isRoadmapIframeNavbar ? (
+          {isRoadmapIframeNavbar ? (
             <RoadmapIframeBackButton onClick={handleRoadmapIframeBackClick}>
               <Icon
                 name="arrow-circle-left"
