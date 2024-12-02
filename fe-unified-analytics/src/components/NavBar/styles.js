@@ -80,3 +80,16 @@ export const RoadmapNavBarHeader = styled.span`
   font-weight: 600;
   color: #ffffff;
 `;
+
+export const RoadmapIframeBackButton = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+`
+
+export const RoadmapIframeBackButtonText = styled.span`
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 24px;
+` 

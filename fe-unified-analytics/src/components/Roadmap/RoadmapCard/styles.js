@@ -53,7 +53,12 @@ export const ContentInfoContainer = styled.div`
   gap: 8px;
 `;
 
-export const ContentImageContainer = styled.div``;
+export const ContentImage = styled.img`
+  width: 560px;
+  height: 360px;
+  border-radius: 4px;
+  box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.06);
+`;
 
 export const Title = styled.div`
   color: #303f9f;

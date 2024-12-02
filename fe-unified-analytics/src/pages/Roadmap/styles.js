@@ -2,8 +2,10 @@ import styled from "styled-components"
 
 export const RoadmapContainer = styled.div`
    display: flex;
-   padding: 20px;
+   padding: ${({ setPadding }) => setPadding ? "20px" : "0px"};
    height: 100vh;
+   width: 100vw;
+   justify-content: center;
 `
 
 export const ContentContainer = styled.div`
@@ -51,4 +53,18 @@ export const EmptyStateText = styled.span`
    line-height: 20px;
    width: 318px;
    text-wrap: balance;
+`
+
+export const IframeContainer = styled.div`
+   display: flex;
+   justify-content: center;
+   height: 100%;
+   width: 100%;
+   overflow: auto;
+
+   iframe {
+      width: 1440px;
+      height: 100%;
+      border: none;
+   }
 `

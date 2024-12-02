@@ -147,6 +147,7 @@ function MainApp() {
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
   const [viewMode, setViewMode] = useState("");
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
+  const [roadmapIframe, setRoadmapIframe] = useState(null);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -599,11 +600,12 @@ function MainApp() {
             setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
             isHamburgerMenuOpen={isHamburgerMenuOpen}
             isNavbarFilterVisible={isNavbarFilterVisible}
-          />
+            roadmapIframe={roadmapIframe}
+            setRoadmapIframe={setRoadmapIframe}
+          />  
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
             <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />} />
-            <Route path={ROADMAP_ROUTE} element={<Roadmap />} />
             <Route
               path={CAREER_SITE_ROUTE}
               element={
@@ -641,7 +643,13 @@ function MainApp() {
               }
             />
             <Route path={ERROR_ROUTE} element={<ErrorPage />} />
-            <Route path={ROADMAP_ROUTE} element={<Roadmap />} />
+            <Route path={ROADMAP_ROUTE} element={
+              <Roadmap
+                roadmapIframe={roadmapIframe}
+                setRoadmapIframe={setRoadmapIframe}
+              />
+              }
+            />
             <Route
               path={`${PROGRAMMATIC_ROUTE}/*`}
               element={

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import {
   ContentContainer,
+  ContentImage,
   ContentImageContainer,
   ContentInfoContainer,
   Description,
@@ -17,7 +18,7 @@ import { getItemFromLocalStorage } from "../../../helpers/commonHelper";
 import { EMAIL_LS_KEY } from "../../../constants/AppConstants";
 import { voteRoadmapFeature } from "../../../services/apis";
 
-const RoadmapCard = ({ data , onVoteAction }) => {
+const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe }) => {
   const { title, description, status, id, detailUrls, imageUrls } = data;
   const imageUrl = imageUrls?.[0];
 
@@ -45,7 +46,7 @@ const RoadmapCard = ({ data , onVoteAction }) => {
   const handleLearnMore = (id) => {
     const navigateUrl = detailUrls?.["FigmaProto"];
     if(!!navigateUrl){
-      window.open(navigateUrl, "_blank");
+      setRoadmapIframe(navigateUrl);
     }
   };
 
@@ -81,9 +82,7 @@ const RoadmapCard = ({ data , onVoteAction }) => {
             }} 
           />
         </ContentInfoContainer>
-        <ContentImageContainer>
-          {imageUrl && <img src={imageUrl} alt="roadmap" />}
-        </ContentImageContainer>
+        {imageUrl && <ContentImage src={imageUrl} alt="roadmap" />}
       </ContentContainer>
       <LearnMoreContainer onClick={() => handleLearnMore(id)}>
         <LearnMoreButton>Learn More</LearnMoreButton>

@@ -11,6 +11,8 @@ import {
   AppSwitcher,
   RoadmapNavBarContainer,
   RoadmapNavBarHeader,
+  RoadmapIframeBackButton,
+  RoadmapIframeBackButtonText,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -29,6 +31,8 @@ const NavBar = ({
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
+  roadmapIframe,
+  setRoadmapIframe,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -93,10 +97,16 @@ const NavBar = ({
   // };
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
+  const isDefaultNavbar = !isRoadmapRoute;
+  const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframe;
+
+  const handleRoadmapIframeBackClick = () => {
+    setRoadmapIframe(null);
+  }
 
   return (
     <NavBarContainer>
-      {!isRoadmapRoute && (
+      {isDefaultNavbar && (
         <LogoContainer>
           <HamburgerMenuContainer>
             {!isHamburgerMenuOpen && (
@@ -124,35 +134,55 @@ const NavBar = ({
           />
         </LogoContainer>
       )}
+      
       {!!isRoadmapRoute && (
         <RoadmapNavBarContainer>
-          <Icon
-            name="arrow-full-right-white"
-            alt="arrow-full-right-white"
-            height="24"
-            width="24"
-            style={{ color: "#fff !important", cursor: "pointer" }}
-            onClick={() => navigate(-1)}
-          />
-          <RoadmapNavBarHeader>What's new</RoadmapNavBarHeader>
+          {!!isRoadmapIframeNavbar ? (
+            <RoadmapIframeBackButton onClick={handleRoadmapIframeBackClick}>
+              <Icon
+                name="arrow-circle-left"
+                alt="arrow-circle-left"
+                height="20"
+                width="20"
+                style={{ cursor: "pointer", filter: "invert(1) brightness(2)" }}
+              />
+              <RoadmapIframeBackButtonText>Back</RoadmapIframeBackButtonText>
+            </RoadmapIframeBackButton>
+          ) : (
+            <>
+              <Icon
+                name="arrow-full-right-white"
+                alt="arrow-full-right-white"
+                height="24"
+                width="24"
+                style={{ color: "#fff !important", cursor: "pointer" }}
+                onClick={() => navigate(-1)}
+              />
+              <RoadmapNavBarHeader>What's new</RoadmapNavBarHeader>
+            </>
+          )}
         </RoadmapNavBarContainer>
       )}
-      {/* <AppSwitcher id="app-switch"/> */}
+
       <ProfileContainer>
-        <Link to={ROADMAP_ROUTE}>
-          <Icon 
-            name="giftbox" 
-            alt="roadmap-logo" 
-            style={{ 
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-            className="roadmap-logo"
-          />
-        </Link>
-        <ProfileLogo />
+        {!roadmapIframe && (
+          <>
+            <Link to={ROADMAP_ROUTE}>
+              <Icon 
+                name="giftbox" 
+                alt="roadmap-logo" 
+                style={{ 
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+                className="roadmap-logo"
+              />
+            </Link>
+            <ProfileLogo />
+          </>
+        )}
       </ProfileContainer>
     </NavBarContainer>
   );

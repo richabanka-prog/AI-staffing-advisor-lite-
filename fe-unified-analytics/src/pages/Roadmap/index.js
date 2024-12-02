@@ -5,6 +5,7 @@ import {
   EmptyStateHeader,
   EmptyStateText,
   EmptyStateTextContainer,
+  IframeContainer,
   RoadmapContainer,
 } from "./styles";
 import RoadmapCard from "../../components/Roadmap/RoadmapCard";
@@ -38,11 +39,13 @@ const RoadmapSidebarOptions = [
   },
 ];
 
-const Roadmap = () => {
+const Roadmap = ({ roadmapIframe, setRoadmapIframe }) => {
   const { data: roadmapFeatures, refetch } = useFetchRoadmapFeatures();
-  const [selectedOption, setSelectedOption] = useState(RoadmapSidebarOptions[0].value);
+  const [selectedOption, setSelectedOption] = useState(
+    RoadmapSidebarOptions[0].value
+  );
   const [shouldRefetch, setShouldRefetch] = useState(false);
-  
+
   useEffect(() => {
     if (shouldRefetch) {
       refetch();
@@ -67,37 +70,49 @@ const Roadmap = () => {
   };
 
   return (
-    <RoadmapContainer>
-      <RoadmapSidebar
-        selectedOption={selectedOption}
-        handleOptionChange={handleOptionChange}
-        RoadmapSidebarOptions={RoadmapSidebarOptions}
-      />
-      <ContentContainer>
-        {features?.length > 0 ? (
-          features?.map((roadmapItem) => {
-            return <RoadmapCard 
-              data={roadmapItem} 
-              key={roadmapItem?.id}
-              onVoteAction={handleVoteAction}
-            />;
-          })
-        ) : (
-          <EmptyStateContainer>
-            <Icon name="no-updates-roadmap" alt="no-updates-roadmap" />
-            <EmptyStateTextContainer>
-              <EmptyStateHeader>No updates yet!</EmptyStateHeader>
-              <EmptyStateText>
-                {
-                  RoadmapSidebarOptions.find(
-                    (option) => option.value === selectedOption
-                  )?.emptyStateText
-                }
-              </EmptyStateText>
-            </EmptyStateTextContainer>
-          </EmptyStateContainer>
-        )}
-      </ContentContainer>
+    <RoadmapContainer setPadding={!roadmapIframe}>
+      {!roadmapIframe && (
+        <>
+          <RoadmapSidebar
+            selectedOption={selectedOption}
+            handleOptionChange={handleOptionChange}
+            RoadmapSidebarOptions={RoadmapSidebarOptions}
+          />
+          <ContentContainer>
+            {features?.length > 0 ? (
+              features?.map((roadmapItem) => {
+                return (
+                  <RoadmapCard
+                    data={roadmapItem}
+                    key={roadmapItem?.id}
+                    onVoteAction={handleVoteAction}
+                    setRoadmapIframe={setRoadmapIframe}
+                  />
+                );
+              })
+            ) : (
+              <EmptyStateContainer>
+                <Icon name="no-updates-roadmap" alt="no-updates-roadmap" />
+                <EmptyStateTextContainer>
+                  <EmptyStateHeader>No updates yet!</EmptyStateHeader>
+                  <EmptyStateText>
+                    {
+                      RoadmapSidebarOptions.find(
+                        (option) => option.value === selectedOption
+                      )?.emptyStateText
+                    }
+                  </EmptyStateText>
+                </EmptyStateTextContainer>
+              </EmptyStateContainer>
+            )}
+          </ContentContainer>
+        </>
+      )}
+      {roadmapIframe && (
+        <IframeContainer>
+          <iframe src={roadmapIframe} title="Roadmap"/>
+        </IframeContainer>
+      )}
     </RoadmapContainer>
   );
 };
