@@ -111,7 +111,7 @@ import {
   parseUTMTags,
   getColumnsFromFilters,
   checkMetricsLoadState,
-  COLUMN_ORDER
+  parseColumnOrder
 } from './helpers';
 import {
   useFetchCampaignPerformanceMetrics,
@@ -456,7 +456,7 @@ const Reports = ({
       return {
         dimensions: defaultDimensions,
         metrics: defaultMetrics,
-        order: COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? defaultDimensions : defaultMetrics).flatMap(item => item.options) }))
+        order: parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
@@ -464,7 +464,7 @@ const Reports = ({
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
-      order: columnSelections?.order || COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? selectedDimensions : selectedMetrics).flatMap(item => item.options) }))
+      order: parseColumnOrder({ dimensions: selectedDimensions, metrics: selectedMetrics, order: columnSelections?.order })
     }
   }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter, globalFilters])
 
@@ -1039,12 +1039,16 @@ const Reports = ({
                 <p><strong>Note:&nbsp;</strong>Showing first 5000 records</p>
               </PaginationTextContainer>
               <PaginationContainer>
-                <Pagination
-                  currentPage={page}
-                  pageCount={pageCount}
-                  itemsPerPage={25}
-                  onPageChange={setPage}
-                />
+                {
+                  pageCount > 1 && (
+                    <Pagination
+                      currentPage={page}
+                      pageCount={pageCount}
+                      itemsPerPage={25}
+                      onPageChange={setPage}
+                    />
+                  )
+                }
                 <Button
                   text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
                   icon={isDownloadingReport ? "loading" : "download"}

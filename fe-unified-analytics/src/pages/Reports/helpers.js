@@ -26,6 +26,7 @@ export const COLUMN_ORDER = [
     title: "Scrollable columns", options: []
   }
 ]
+export const MAX_FREEZE_LENGTH = 4
 
 export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS
@@ -262,4 +263,38 @@ export const checkMetricsLoadState = ({
     default:
       return false
   }
+}
+
+export const parseColumnOrder = ({ dimensions, metrics, order }) => {
+  if (!!order?.length) {
+    if (order[0].options.length <= MAX_FREEZE_LENGTH) return order
+    return [
+      {
+        ...order[0],
+        options: order[0].options.slice(0, MAX_FREEZE_LENGTH)
+      },
+      {
+        ...order[1],
+        options: [
+          ...order[0].options.slice(MAX_FREEZE_LENGTH),
+          ...order[1].options
+        ]
+      }
+    ]
+  }
+  const newOrder = COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? dimensions : metrics).flatMap(item => item.options) }))
+  if (newOrder[0].options.length <= MAX_FREEZE_LENGTH) return newOrder
+  return [
+    {
+      ...newOrder[0],
+      options: newOrder[0].options.slice(0, MAX_FREEZE_LENGTH)
+    },
+    {
+      ...newOrder[1],
+      options: [
+        ...newOrder[0].options.slice(MAX_FREEZE_LENGTH),
+        ...newOrder[1].options
+      ]
+    }
+  ]
 }

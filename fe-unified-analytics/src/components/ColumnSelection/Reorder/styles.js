@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { Text } from '../../common/EmptyText/styles';
 
 export const ReorderContainer = styled.div`
   border: 1px solid #E2E8F0;
@@ -60,4 +61,14 @@ export const Option = styled.div`
   font-size: 0.9rem;
   padding: 0.7rem 1rem;
   border-radius: 0.3rem;
+`
+export const EmptyContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 15vh;
+
+  ${Text} {
+    font-size: 0.8rem;
+  }
 `

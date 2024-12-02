@@ -15,7 +15,7 @@ import Tooltip from '../common/Tooltip';
 import Mixpanel from '../../services/MixPanel';
 import Reorder from './Reorder';
 
-import { COLUMN_ORDER } from '../../pages/Reports/helpers';
+import { COLUMN_ORDER, MAX_FREEZE_LENGTH } from '../../pages/Reports/helpers';
 
 const ColumnSelection = ({
   dimensions,
@@ -48,6 +48,7 @@ const ColumnSelection = ({
   const handleReset = () => {
     setSelectedDimensions([])
     setSelectedMetrics([])
+    setColumnOrder([])
   }
 
   const handleDimensionSelection = (dimens) => {
@@ -70,16 +71,22 @@ const ColumnSelection = ({
       ]
       const newEntry = dimens
         .flatMap(item => item.options)
-        .filter(item => !colOrder[1].options.find(opt => opt.key === item.key))
-        .find(item => !colOrder[0].options.find(opt => opt.key === item.key))
+        .filter(item => !colOrder[1]?.options?.find(opt => opt.key === item.key))
+        .find(item => !colOrder[0]?.options?.find(opt => opt.key === item.key))
       let dimensions
       if (!!newEntry) {
-        dimensions = [...colOrder[0].options, newEntry]
+        dimensions = [...colOrder[0]?.options || [], newEntry]
         return [
           {
-            title: COLUMN_ORDER[0].title, options: dimensions
+            title: COLUMN_ORDER[0].title, options: dimensions.slice(0, MAX_FREEZE_LENGTH)
           },
-          colOrder[1]
+          {
+            ...colOrder[1],
+            options: [
+              ...dimensions.slice(MAX_FREEZE_LENGTH),
+              ...colOrder[1]?.options || []
+            ]
+          }
         ]
       } else {
         const combined = [...colOrder[0].options, ...colOrder[1].options]
