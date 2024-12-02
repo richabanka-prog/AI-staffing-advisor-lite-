@@ -63,7 +63,7 @@ export const IframeContainer = styled.div`
    overflow: auto;
 
    iframe {
-      width: 1440px;
+      width: 100%;
       height: 100%;
       border: none;
    }
