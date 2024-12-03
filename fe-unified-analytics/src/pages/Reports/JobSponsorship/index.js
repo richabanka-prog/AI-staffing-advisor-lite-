@@ -27,7 +27,7 @@ const JobSponsorshipReport = ({
     models: state.models,
   })))
 
-  const { data: { data = [] } = {}, isLoading } = useFetchJobSponsorshipData(
+  const { data: { data = [] } = {}, status } = useFetchJobSponsorshipData(
     buildPayload(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE)
   );
@@ -88,19 +88,18 @@ const JobSponsorshipReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading);
-  }, [isLoading, onLoad]);
+    onLoad(status !== "success");
+  }, [status, onLoad]);
 
   return (
     <JobSponsorshipContainer>
-      {isLoading && (
+      {status !== "success" && (
         <ReportsLoader
           isDownloading={isDownloading}
-          isLoading={isLoading}
           onDownload={onDownload}
         />
       )}
-      {!isLoading && !!columns?.length && (
+      {status === "success" && !!columns?.length && (
         <DataTable
           data={data}
           columns={columns}

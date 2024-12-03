@@ -31,7 +31,7 @@ const TotalStatsReport = ({
 
   const {
     data: { data = [] } = {},
-    isLoading,
+    status,
   } = useFetchTotalStatsData(
     buildPayload(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE)
@@ -80,22 +80,21 @@ const TotalStatsReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading)
-  }, [isLoading, onLoad])
+    onLoad(status !== "success")
+  }, [status, onLoad])
 
   return (
     <TotalStatsContainer>
       {
-        (isLoading) && (
+        (status !== "success") && (
           <ReportsLoader
             isDownloading={isDownloading}
-            isLoading={isLoading}
             onDownload={onDownload}
           />
         )
       }
       {
-        (!isLoading && !!columns?.length) && (
+        (status === "success" && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}

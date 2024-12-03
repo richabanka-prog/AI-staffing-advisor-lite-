@@ -38,7 +38,7 @@ const JobPerformanceReport = ({
 
   const {
     data: { data = [] } = {},
-    isLoading,
+    status,
   } = useFetchJobPerformanceData(
     buildPayload(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE)
@@ -103,22 +103,21 @@ const JobPerformanceReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading)
-  }, [isLoading, onLoad])
+    onLoad(status !== "success")
+  }, [onLoad, status])
 
   return (
     <JobPerformanceContainer>
       {
-        (isLoading) && (
+        (status !== "success") && (
           <ReportsLoader
             isDownloading={isDownloading}
-            isLoading={isLoading}
             onDownload={onDownload}
           />
         )
       }
       {
-        (!isLoading && !!columns?.length) && (
+        (status === "success" && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}

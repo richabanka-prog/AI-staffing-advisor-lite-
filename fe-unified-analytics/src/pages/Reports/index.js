@@ -7,7 +7,8 @@ import {
   Navigate,
   useLocation,
   useNavigate,
-  Link
+  Link,
+  createSearchParams
 } from "react-router-dom";
 import {
   parse,
@@ -99,6 +100,7 @@ import {
   EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
   EVENT_REPORT_ROUTE_IDENTIFIER,
   TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
+  CAMPAIGN_PERFORMANCE_REPORT_ROUTE,
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -583,8 +585,8 @@ const Reports = ({
       } = params || {};
       if (!(accountId && subAccountId && clientId)) {
         navigate({
-          pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
-          search: new URLSearchParams(params).toString()
+          pathname: CAMPAIGN_PERFORMANCE_REPORT_ROUTE,
+          search: createSearchParams(params).toString()
         });
       }
     }

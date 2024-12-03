@@ -29,7 +29,7 @@ const EventReport = ({
     models: state.models,
   })))
 
-  const { data: { data = [] } = {}, isLoading } = useFetchEventReportData(
+  const { data: { data = [] } = {}, status } = useFetchEventReportData(
     buildPayload(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE)
   );
@@ -99,30 +99,33 @@ const EventReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading);
-  }, [isLoading, onLoad]);
+    onLoad(status !== "success");
+  }, [onLoad, status]);
 
   return (
     <EventReportContainer>
-      {isLoading && (
-        <ReportsLoader
-          isDownloading={isDownloading}
-          isLoading={isLoading}
-          onDownload={onDownload}
-        />
-      )}
-      {!isLoading && !!columns?.length && (
-        <DataTable
-          data={data}
-          columns={columns}
-          pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
-          className="EventReportTable"
-          onPinnedColumnsChange={onPinnedColumnsChange}
-        />
-      )}
+      {
+        status !== "success" && (
+          <ReportsLoader
+            isDownloading={isDownloading}
+            onDownload={onDownload}
+          />
+        )
+      }
+      {
+        (status === "success" && !!columns?.length) && (
+          <DataTable
+            data={data}
+            columns={columns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
+            className="EventReportTable"
+            onPinnedColumnsChange={onPinnedColumnsChange}
+          />
+        )
+      }
     </EventReportContainer>
   );
 };

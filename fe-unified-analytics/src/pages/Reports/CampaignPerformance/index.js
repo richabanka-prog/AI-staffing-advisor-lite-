@@ -31,7 +31,7 @@ const CampaignPerformanceReport = ({
 
   const {
     data: { data = [] } = {},
-    isLoading,
+    status
   } = useFetchCampaignPerformanceData(
     buildPayload(lookFilters, columnSelections, advancedFilters, CAMPAIGN_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters)
@@ -80,22 +80,21 @@ const CampaignPerformanceReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading)
-  }, [isLoading, onLoad])
+    onLoad(status !== "success")
+  }, [onLoad, status])
 
   return (
     <CampaignPerformanceContainer>
       {
-        (isLoading) && (
+        (status !== "success") && (
           <ReportsLoader
             isDownloading={isDownloading}
-            isLoading={isLoading}
             onDownload={onDownload}
           />
         )
       }
       {
-        (!isLoading && !!columns?.length) && (
+        (status === "success" && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}

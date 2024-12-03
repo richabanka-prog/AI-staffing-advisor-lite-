@@ -61,9 +61,12 @@ const FilterWidget = ({
   const onSubmit = () => {
     if (onFilterChange) {
       let payload = null;
+      const ordered = filterGroups
+        .flatMap(item => item.options.map(opt => opt.filterValue))
+        .filter(item => selected.includes(item))
       if (config?.combineFilterValues) {
         payload = {
-          [config?.filtersToUpdate[0].name]: selected.join(","),
+          [config?.filtersToUpdate[0].name]: ordered.join(","),
         };
       } else {
         payload = {
@@ -77,9 +80,9 @@ const FilterWidget = ({
         };
       }
       if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
-        payload["sortOrder"] = selected.join(",");
-        for (let index = 0; index < selected.length; index++) {
-          payload[`row${index + 1}`] = selected[index];
+        payload["sortOrder"] = ordered.join(",");
+        for (let index = 0; index < ordered.length; index++) {
+          payload[`row${index + 1}`] = ordered[index];
         }
       }
       setPreviousSelected(selected);
@@ -180,7 +183,7 @@ const FilterWidget = ({
       return { ...group, options: filteredOptions };
     });
   }
-  
+
 
   useEffect(() => {
     if (!!filteredData?.length && !!config) {
@@ -292,7 +295,7 @@ const FilterWidget = ({
           }
         });
       });
-      
+
       localStorage.setItem(
         globalFilters?.clientId || "order",
         JSON.stringify(filterGroupsCopy)
@@ -319,7 +322,7 @@ const FilterWidget = ({
         config.inputType === "radio" &&
         !!config?.title && <BlankLine />}
       {!filteredData?.length && (
-        <WidgetEmptyState/>
+        <WidgetEmptyState />
       )}
       <Body>
         {!!filteredData?.length &&

@@ -31,7 +31,7 @@ const ExpansionsReport = ({
 
   const {
     data: { data = [] } = {},
-    isLoading,
+    status,
   } = useFetchExpansionsData(
     buildPayload(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE)
@@ -80,30 +80,27 @@ const ExpansionsReport = ({
     ]
   }, [data, columnSelections])
 
-
-
   useEffect(() => {
     // Push a page view event to the data layer
     window.dataLayer.push({ event: 'pageview', page: `reports/${EXPANSIONS_REPORT_ROUTE_IDENTIFIER}` });
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading)
-  }, [isLoading, onLoad])
+    onLoad(status !== "success")
+  }, [onLoad, status])
 
   return (
     <ExpansionsReportContainer>
       {
-        (isLoading) && (
+        (status !== "success") && (
           <ReportsLoader
             isDownloading={isDownloading}
-            isLoading={isLoading}
             onDownload={onDownload}
           />
         )
       }
       {
-        (!isLoading && !!columns?.length) && (
+        (status === "success" && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}
