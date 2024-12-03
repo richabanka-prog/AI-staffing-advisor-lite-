@@ -69,9 +69,9 @@ export const Title = styled.div`
 
 export const Description = styled.div`
   color: #3d4759;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 18px;
+  line-height: 20px;
 `;
 
 export const LearnMoreContainer = styled.div`

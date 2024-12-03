@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   ContentContainer,
   ContentImage,
-  ContentImageContainer,
   ContentInfoContainer,
   Description,
   LearnMoreButton,

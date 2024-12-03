@@ -582,6 +582,7 @@ function MainApp() {
   })();
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
+  const showRoadmapFeature = !!userMetadata?.showRoadmapFeature;
 
   return (
     <MainAppContainer>
@@ -602,6 +603,7 @@ function MainApp() {
             isNavbarFilterVisible={isNavbarFilterVisible}
             roadmapIframe={roadmapIframe}
             setRoadmapIframe={setRoadmapIframe}
+            showRoadmapFeature={showRoadmapFeature}
           />  
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />

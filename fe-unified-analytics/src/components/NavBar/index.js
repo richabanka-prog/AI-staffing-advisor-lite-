@@ -33,6 +33,7 @@ const NavBar = ({
   isNavbarFilterVisible,
   roadmapIframe,
   setRoadmapIframe,
+  showRoadmapFeature,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -156,7 +157,7 @@ const NavBar = ({
                 height="24"
                 width="24"
                 style={{ color: "#fff !important", cursor: "pointer" }}
-                onClick={() => navigate(-1)}
+                onClick={() => navigate('/')}
               />
               <RoadmapNavBarHeader>What's new</RoadmapNavBarHeader>
             </>
@@ -167,7 +168,7 @@ const NavBar = ({
       <ProfileContainer>
         {!roadmapIframe && (
           <>
-            <Link to={ROADMAP_ROUTE}>
+            {showRoadmapFeature && <Link to={ROADMAP_ROUTE}>
               <Icon 
                 name="giftbox" 
                 alt="roadmap-logo" 
@@ -179,7 +180,7 @@ const NavBar = ({
                 }}
                 className="roadmap-logo"
               />
-            </Link>
+            </Link>}
             <ProfileLogo />
           </>
         )}
