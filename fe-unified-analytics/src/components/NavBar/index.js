@@ -9,10 +9,6 @@ import {
   LogoContainer,
   HamburgerMenuContainer,
   AppSwitcher,
-  RoadmapNavBarContainer,
-  RoadmapNavBarHeader,
-  RoadmapIframeBackButton,
-  RoadmapIframeBackButtonText,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -26,6 +22,7 @@ import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
 import { ROADMAP_ROUTE } from "../../constants/AppRoutes";
+import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 
 const NavBar = ({
   setIsHamburgerMenuOpen,
@@ -137,32 +134,11 @@ const NavBar = ({
       )}
       
       {isRoadmapRoute && (
-        <RoadmapNavBarContainer>
-          {isRoadmapIframeNavbar ? (
-            <RoadmapIframeBackButton onClick={handleRoadmapIframeBackClick}>
-              <Icon
-                name="arrow-circle-left"
-                alt="arrow-circle-left"
-                height="20"
-                width="20"
-                style={{ cursor: "pointer", filter: "invert(1) brightness(2)" }}
-              />
-              <RoadmapIframeBackButtonText>Back</RoadmapIframeBackButtonText>
-            </RoadmapIframeBackButton>
-          ) : (
-            <>
-              <Icon
-                name="arrow-full-right-white"
-                alt="arrow-full-right-white"
-                height="24"
-                width="24"
-                style={{ color: "#fff !important", cursor: "pointer" }}
-                onClick={() => navigate('/')}
-              />
-              <RoadmapNavBarHeader>What's new</RoadmapNavBarHeader>
-            </>
-          )}
-        </RoadmapNavBarContainer>
+        <RoadmapNavBar
+          isRoadmapIframeNavbar={isRoadmapIframeNavbar} 
+          handleRoadmapIframeBackClick={handleRoadmapIframeBackClick} 
+          navigate={navigate} 
+        />
       )}
 
       <ProfileContainer>
