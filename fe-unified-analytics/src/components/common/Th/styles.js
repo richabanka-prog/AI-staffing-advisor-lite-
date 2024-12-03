@@ -20,7 +20,7 @@ export const ThContainer = styled.div`
   font-size: 0.9rem;
   font-weight: 500;
   color: #374151;
-  padding: 0.6rem 1rem 0.6rem 1rem;
+  padding: 0.6rem 0.5rem;
   position: ${props => props.isPinned ? "sticky" : "relative"};
   white-space: nowrap;
   min-height: 3rem;

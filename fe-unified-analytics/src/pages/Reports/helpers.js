@@ -10,6 +10,7 @@ import {
   JOB_PERFORMANCE_REPORT_TITLE,
   EXPANSIONS_REPORT_TITLE,
   TOTAL_STATS_REPORT_TITLE,
+  EVENT_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
@@ -249,6 +250,7 @@ export const checkMetricsLoadState = ({
   jobPerformanceMetricsStatus,
   expansionMetricsStatus,
   totalStatsMetricsStatus,
+  eventMetricKeys
 }) => {
   if (!selectedTab) return false
   switch (selectedTab) {
@@ -258,6 +260,8 @@ export const checkMetricsLoadState = ({
       return jobPerformanceMetricsStatus === "success"
     case EXPANSIONS_REPORT_TITLE:
       return expansionMetricsStatus === "success"
+    case EVENT_REPORT_TITLE:
+      return !!eventMetricKeys?.length
     case TOTAL_STATS_REPORT_TITLE:
       return totalStatsMetricsStatus === "success"
     default:

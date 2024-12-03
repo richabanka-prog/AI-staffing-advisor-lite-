@@ -653,7 +653,8 @@ const Reports = ({
       campaignMetricsStatus,
       jobPerformanceMetricsStatus,
       expansionMetricsStatus,
-      totalStatsMetricsStatus
+      totalStatsMetricsStatus,
+      eventMetricKeys
     })
 
     if (!hasMetricsLoaded) return
@@ -670,17 +671,12 @@ const Reports = ({
     selectedTab,
     views,
     globalFilters,
-    dimensions,
     isInitialColumnsSet,
-    campaignMetrics,
     campaignMetricsStatus,
-    jobPerformanceMetrics,
     jobPerformanceMetricsStatus,
-    expansionMetrics,
     expansionMetricsStatus,
-    totalStatsMetrics,
     totalStatsMetricsStatus,
-    campaignMetricKeys
+    eventMetricKeys
   ])
 
   useEffect(() => {

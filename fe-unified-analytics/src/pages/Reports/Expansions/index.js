@@ -57,7 +57,7 @@ const ExpansionsReport = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
-          return [0, 1, 2, 3].includes(index) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
+          return [0, 1, 2, 3].includes(index) ? <div style={{ minWidth: "10rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
         },
         sortingFn: "alphanumeric"
       })),
