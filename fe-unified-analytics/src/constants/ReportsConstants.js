@@ -855,7 +855,7 @@ export const EXPANSIONS_COLUMN_DEFAULTS = {
       title: "Job location",
       options: [
         { name: "Original City", key: "inbound_jobs.job_city", mojoKey: "city" },
-        { name: "Expanded City", key: "expansion_report.job_city" },
+        { name: "Expanded Job City", key: "expansion_report.job_city" },
       ]
     }
   ],

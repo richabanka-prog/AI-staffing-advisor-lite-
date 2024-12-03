@@ -296,7 +296,7 @@ const AdvancedFilters = ({
                 }}
                 onSubmit={handleExtendedFilterSelection}
                 onTextChange={(text) => setSearchText(text)}
-              // onSelect={scrollToBottomAutoComplete}
+                onSelect={() => { }}
               />
               :
               <MultiSelect

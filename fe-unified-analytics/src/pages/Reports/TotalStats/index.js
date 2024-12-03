@@ -44,7 +44,7 @@ const TotalStatsReport = ({
 
     const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
 
-    if (!dimensions?.length || !metrics?.length) return []
+    if (!dimensions?.length && !metrics?.length) return []
 
     return [
       ...dimensions.map((item, index) => ({

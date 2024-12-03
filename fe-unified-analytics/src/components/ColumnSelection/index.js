@@ -106,13 +106,15 @@ const ColumnSelection = ({
       ]
       const newEntry = selection
         .flatMap(item => item.options)
-        .filter(item => !colOrder[0].options.find(opt => opt.key === item.key))
-        .find(item => !colOrder[1].options.find(opt => opt.key === item.key))
+        .filter(item => !colOrder?.[0]?.options?.find(opt => opt.key === item.key))
+        .find(item => !colOrder?.[1]?.options?.find(opt => opt.key === item.key))
       let metrics
       if (!!newEntry) {
-        metrics = [...colOrder[1].options, newEntry]
+        metrics = [...colOrder?.[1]?.options || [], newEntry]
         return [
-          colOrder[0],
+          {
+            title: COLUMN_ORDER[0].title, options: colOrder?.[0]?.options || []
+          },
           {
             title: COLUMN_ORDER[1].title, options: metrics
           }
