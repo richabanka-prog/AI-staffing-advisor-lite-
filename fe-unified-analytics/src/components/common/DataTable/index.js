@@ -59,8 +59,6 @@ const DataTable = ({
     onSortingChange: setSorting,
   });
 
-
-
   const handleOptionSelect = (id, opt) => {
     switch (opt.title) {
       case "Freeze":
@@ -172,7 +170,7 @@ const DataTable = ({
         }
       })
     })
-  }, [columns])
+  }, [columns, sorting])
 
   return (
     <TableContainer className={className || ""} style={tableContainerStyle}>
