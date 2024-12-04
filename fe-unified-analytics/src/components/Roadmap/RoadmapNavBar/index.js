@@ -10,7 +10,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick, na
            alt="arrow-circle-left"
            height="20"
            width="20"
-           style={{ cursor: "pointer", filter: "invert(1) brightness(2)" }}
+           style={{ cursor: "pointer", filter: "invert(1) brightness(10)" }}
          />
          <RoadmapIframeBackButtonText>Back</RoadmapIframeBackButtonText>
        </RoadmapIframeBackButton>
