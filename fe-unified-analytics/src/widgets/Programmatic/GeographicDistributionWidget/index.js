@@ -12,7 +12,8 @@ import {
   CountryFilterContainer,
   CheckNoLocationTextContainer,
   CheckNoLocationText,
-  ContentContainer
+  ContentContainer,
+  ChartContainer
 } from "./styles";
 import {
   constructDemographicChart,
@@ -395,12 +396,14 @@ const GeographicDistributionWidget = ({
         (!!chartOptions && !isLoading && !!data?.length) ? (
           !!config?.showLegends ? (
             <ContentContainer>
-              <HighchartsReact
-                highcharts={Highcharts}
-                options={chartOptions}
-                constructorType={"mapChart"}
-                key="mapChart"
-              />
+              <ChartContainer>
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={chartOptions}
+                  constructorType={"mapChart"}
+                  key="mapChart"
+                />
+              </ChartContainer>
               <Legends
                 data={data}
                 config={config}
