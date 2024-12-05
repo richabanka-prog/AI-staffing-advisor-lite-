@@ -53,6 +53,8 @@ export const StatsContainer = styled.div`
   justify-content: space-between;
   margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
+  overflow-x: auto;
+  padding-bottom: 0.8rem;
 
   ${(props) =>
     !!props.screenWidth &&
