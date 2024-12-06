@@ -50,6 +50,15 @@ export const ContentInfoContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 100%;
+`;
+
+export const RoadmapContentText = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 `;
 
 export const ContentImage = styled.img`

@@ -9,6 +9,7 @@ import {
   LikeDislikeContainer,
   RoadmapCardContainer,
   RoadmapCardHeader,
+  RoadmapContentText,
   RoadmapDate,
   Status,
   Title,
@@ -19,7 +20,7 @@ import { EMAIL_LS_KEY, SEEN_ROADMAP_FEATURES_LS_KEY } from "../../../constants/A
 import { voteRoadmapFeature } from "../../../services/apis";
 
 const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFeatures }) => {
-  const { title, description, status, id, detailUrls, imageUrls, createdAt } = data;
+  const { title, description, status, id, detailUrls, imageUrls, updatedAt } = data;
   const imageUrl = imageUrls?.[0];
 
   const email = getItemFromLocalStorage(EMAIL_LS_KEY);
@@ -44,7 +45,6 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFea
   };
 
   const handleLearnMore = (id, status) => {
-    // unstringify the seenRoadmapFeatures array
     const seenRoadmapFeatures = JSON.parse(getItemFromLocalStorage(SEEN_ROADMAP_FEATURES_LS_KEY)) || [];
     if(!seenRoadmapFeatures.includes(id)){
       const newSeenRoadmapFeatures = [...seenRoadmapFeatures, id];
@@ -65,14 +65,11 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFea
 
   const formatDate = (dateString, status) => {
     const date = new Date(dateString);
-    if(status === "RELEASED"){
-      return date.toLocaleDateString('en-US', { 
-        month: 'short', 
-        day: 'numeric', 
-        year: 'numeric' 
-      });
-    }
-    return null;
+    return date.toLocaleDateString('en-US', { 
+      month: 'short', 
+      day: 'numeric', 
+      year: 'numeric' 
+    });
   };
 
   return (
@@ -98,26 +95,28 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFea
           />
         </LikeDislikeContainer>
       </RoadmapCardHeader>
-      <RoadmapDate>{formatDate(createdAt, status)}</RoadmapDate>
+      <RoadmapDate>{formatDate(updatedAt, status)}</RoadmapDate>
       <ContentContainer>
         <ContentInfoContainer>
-          <Title>{title}</Title>
-          <Description 
+          <RoadmapContentText>
+            <Title>{title}</Title>
+            <Description 
             dangerouslySetInnerHTML={{ 
               __html: description 
-            }} 
-          />
+              }} 
+            />
+          </RoadmapContentText>
+          <LearnMoreContainer onClick={() => handleLearnMore(id, status)}>
+            <LearnMoreButton>{status === "UPCOMING" ? "View demo" : "View release notes"}</LearnMoreButton>
+            <Icon
+              name="arrow-full-right"
+              alt="arrow-full-right"
+              className="arrow-full-right"
+            />
+          </LearnMoreContainer>
         </ContentInfoContainer>
         {imageUrl && <ContentImage src={imageUrl} alt="roadmap" />}
       </ContentContainer>
-      <LearnMoreContainer onClick={() => handleLearnMore(id, status)}>
-        <LearnMoreButton>{status === "UPCOMING" ? "View demo" : "View release notes"}</LearnMoreButton>
-        <Icon
-          name="arrow-full-right"
-          alt="arrow-full-right"
-          className="arrow-full-right"
-        />
-      </LearnMoreContainer>
     </RoadmapCardContainer>
   );
 };
