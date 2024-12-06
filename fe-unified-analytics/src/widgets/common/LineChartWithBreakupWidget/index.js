@@ -35,8 +35,8 @@ const LineChartWithBreakupWidget = ({ data, config, uiConfig }) => {
   const legends = parseLegends(data, config)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config);
-  }, [data, config]);
+    return constructChart(data, config, uiConfig);
+  }, [data, config, uiConfig]);
 
   return (
     <LineChartWithBreakupWidgetContainer isEmpty={!chartOptions && !breakupData?.length && !score}>
@@ -94,7 +94,7 @@ const LineChartWithBreakupWidget = ({ data, config, uiConfig }) => {
       }
       {
         (!chartOptions && !breakupData?.length && !score) && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
     </LineChartWithBreakupWidgetContainer>

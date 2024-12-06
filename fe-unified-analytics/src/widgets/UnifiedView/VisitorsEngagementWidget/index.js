@@ -59,7 +59,7 @@ const VisitorsEngagementWidget = ({
                     scoreLabel: config.scoreLabelVisitors,
                     title: "Visitors"
                   }}
-
+                  uiConfig={uiConfig}
                 />
               )
             }
@@ -74,6 +74,7 @@ const VisitorsEngagementWidget = ({
                     scoreLabel: config.scoreLabelEngagement,
                     title: "Score"
                   }}
+                  uiConfig={uiConfig}
                 />
               )
             }
@@ -82,7 +83,7 @@ const VisitorsEngagementWidget = ({
       }
       {
         !data?.length && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
     </VisitorsEngagementWidgetContainer>

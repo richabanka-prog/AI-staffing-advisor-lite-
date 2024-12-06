@@ -6,7 +6,7 @@ export const VISITORS_ENGAGEMENT_CONFIG = {
   "scoreParseTypeVisitors": "sum",
   "xAxisTargetKey": "engagement.event_date",
   "xAxisValueKey": "value",
-  "scoreLabelVisitors": "Total visitors",
+  "scoreLabelVisitors": "Visitors",
   "scoreLabelEngagement": "Score",
   "colors": [
     "#4DCFE1",
@@ -43,7 +43,8 @@ export const VISITORS_ENGAGEMENT_CONFIG = {
       "targetKey": "engagement.engagement_crm",
       "valueKey": "value"
     }
-  ]
+  ],
+  "chartHeight": 120
 }
 
 export const VISITORS_ENGAGEMENT_DATA = [
