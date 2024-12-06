@@ -9,16 +9,17 @@ import {
   LikeDislikeContainer,
   RoadmapCardContainer,
   RoadmapCardHeader,
+  RoadmapDate,
   Status,
   Title,
 } from "./styles";
 import Icon from "../../common/Icon";
 import { getItemFromLocalStorage } from "../../../helpers/commonHelper";
-import { EMAIL_LS_KEY } from "../../../constants/AppConstants";
+import { EMAIL_LS_KEY, SEEN_ROADMAP_FEATURES_LS_KEY } from "../../../constants/AppConstants";
 import { voteRoadmapFeature } from "../../../services/apis";
 
-const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe }) => {
-  const { title, description, status, id, detailUrls, imageUrls } = data;
+const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFeatures }) => {
+  const { title, description, status, id, detailUrls, imageUrls, createdAt } = data;
   const imageUrl = imageUrls?.[0];
 
   const email = getItemFromLocalStorage(EMAIL_LS_KEY);
@@ -42,11 +43,36 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe }) => {
     }
   };
 
-  const handleLearnMore = (id) => {
-    const navigateUrl = detailUrls?.["FigmaProto"];
+  const handleLearnMore = (id, status) => {
+    // unstringify the seenRoadmapFeatures array
+    const seenRoadmapFeatures = JSON.parse(getItemFromLocalStorage(SEEN_ROADMAP_FEATURES_LS_KEY)) || [];
+    if(!seenRoadmapFeatures.includes(id)){
+      const newSeenRoadmapFeatures = [...seenRoadmapFeatures, id];
+      setSeenRoadmapFeatures(newSeenRoadmapFeatures);
+      localStorage.setItem(SEEN_ROADMAP_FEATURES_LS_KEY, JSON.stringify(newSeenRoadmapFeatures));
+    }
+    let navigateUrl;
+    if(status === "UPCOMING"){
+      navigateUrl = detailUrls?.["FigmaProto"];
+    }
+    if(status === "RELEASED"){
+      navigateUrl = detailUrls?.["ReleaseNotes"];
+    }
     if(!!navigateUrl){
       setRoadmapIframe(navigateUrl);
     }
+  };
+
+  const formatDate = (dateString, status) => {
+    const date = new Date(dateString);
+    if(status === "RELEASED"){
+      return date.toLocaleDateString('en-US', { 
+        month: 'short', 
+        day: 'numeric', 
+        year: 'numeric' 
+      });
+    }
+    return null;
   };
 
   return (
@@ -72,6 +98,7 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe }) => {
           />
         </LikeDislikeContainer>
       </RoadmapCardHeader>
+      <RoadmapDate>{formatDate(createdAt, status)}</RoadmapDate>
       <ContentContainer>
         <ContentInfoContainer>
           <Title>{title}</Title>
@@ -83,8 +110,8 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe }) => {
         </ContentInfoContainer>
         {imageUrl && <ContentImage src={imageUrl} alt="roadmap" />}
       </ContentContainer>
-      <LearnMoreContainer onClick={() => handleLearnMore(id)}>
-        <LearnMoreButton>Learn More</LearnMoreButton>
+      <LearnMoreContainer onClick={() => handleLearnMore(id, status)}>
+        <LearnMoreButton>{status === "UPCOMING" ? "View demo" : "View release notes"}</LearnMoreButton>
         <Icon
           name="arrow-full-right"
           alt="arrow-full-right"

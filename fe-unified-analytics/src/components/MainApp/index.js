@@ -55,6 +55,7 @@ import {
   CURRENCY_KEYS,
   JOB_SITE_IDENTIFIERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
+  SEEN_ROADMAP_FEATURES_LS_KEY,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -88,6 +89,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
 import Roadmap from "../../pages/Roadmap";
+import { useFetchRoadmapFeatures } from "../../api/roadmap";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location);
@@ -148,6 +150,8 @@ function MainApp() {
   const [viewMode, setViewMode] = useState("");
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
   const [roadmapIframe, setRoadmapIframe] = useState(null);
+  const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
+  const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -183,6 +187,17 @@ function MainApp() {
     useFetchFilters();
 
   useFetchCIFFields(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+
+  const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
+  const showRoadmapFeature = !!userMetadata?.showRoadmapFeature;
+
+  const { data: roadmapFeatures, refetch: refetchRoadmapFeatures } = useFetchRoadmapFeatures();
+
+  useEffect(() => {
+    const roadmapFeatureIds = roadmapFeatures?.data?.content?.map((item) => item.id);
+    const seenRoadmapFeatures = JSON.parse(getItemFromLocalStorage(SEEN_ROADMAP_FEATURES_LS_KEY)) || [];
+    setUnseenRoadmapFeaturesCount(roadmapFeatureIds?.filter((id) => !seenRoadmapFeatures.includes(id)).length);
+  }, [roadmapFeatures, seenRoadmapFeatures]);
 
   useEffect(() => {
     setGlobalFilters(searchParams);
@@ -581,9 +596,6 @@ function MainApp() {
     return products[0].route;
   })();
 
-  const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
-  const showRoadmapFeature = !!userMetadata?.showRoadmapFeature;
-
   return (
     <MainAppContainer>
       <Wrapper>
@@ -604,6 +616,7 @@ function MainApp() {
             roadmapIframe={roadmapIframe}
             setRoadmapIframe={setRoadmapIframe}
             showRoadmapFeature={showRoadmapFeature}
+            unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
           />  
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
@@ -647,8 +660,11 @@ function MainApp() {
             <Route path={ERROR_ROUTE} element={<ErrorPage />} />
             <Route path={ROADMAP_ROUTE} element={
               <Roadmap
+                roadmapFeatures={roadmapFeatures}
+                refetch={refetchRoadmapFeatures}
                 roadmapIframe={roadmapIframe}
                 setRoadmapIframe={setRoadmapIframe}
+                setSeenRoadmapFeatures={setSeenRoadmapFeatures}
               />
               }
             />

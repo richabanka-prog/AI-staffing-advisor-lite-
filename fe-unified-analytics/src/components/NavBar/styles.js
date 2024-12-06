@@ -42,12 +42,6 @@ export const ProfileContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-
-  .roadmap-logo {
-    @media screen and ${devices.mobile} {
-      display: none;
-    }
-  }
 `;
 
 export const HamburgerMenuContainer = styled.span`
@@ -62,4 +56,33 @@ export const HamburgerMenuContainer = styled.span`
 `;
 
 export const AppSwitcher = styled.div`
+`;
+
+export const NotificationIcon = styled.div`
+  display: ${({ display }) => display ? "block" : "none"};
+  background-color: red;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  background-color: red;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+`;
+
+export const RoadmapLogo = styled.div`
+  position: relative;
+
+  @media screen and ${devices.mobile} {
+      display: none;
+  }
 `;

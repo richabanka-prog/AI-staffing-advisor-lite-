@@ -4,7 +4,6 @@ export const RoadmapCardContainer = styled.div`
   padding: 24px 32px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
   width: 1020px;
   justify-content: space-between;
   align-items: flex-start;
@@ -71,6 +70,12 @@ export const Description = styled.div`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
+
+  ul {
+    margin: 0; /* Remove extra margin around the list */
+    padding-left: 14px; /* Ensure space for bullet points */
+    list-style-position: outside; /* Align bullets outside the text */
+  }
 `;
 
 export const LearnMoreContainer = styled.div`
@@ -79,6 +84,7 @@ export const LearnMoreContainer = styled.div`
   justify-content: center;
   cursor: pointer;
   gap: 8px;
+  margin-top: 16px;
 `;
 
 export const LearnMoreButton = styled.div`
@@ -87,4 +93,13 @@ export const LearnMoreButton = styled.div`
   font-size: 14px;
   font-weight: 500;
   line-height: 24px;
+`;
+
+export const RoadmapDate = styled.div`
+  color: #718096;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  margin-top: 16px;
+  margin-bottom: 2px;
 `;

@@ -3,7 +3,6 @@ import { devices } from "../../../constants/AppConstants";
 
 export const RoadmapNavBarContainer = styled.div`
   display: flex;
-  gap: 20px;
   align-items: center;
   padding-left: 2rem;
 
@@ -13,20 +12,14 @@ export const RoadmapNavBarContainer = styled.div`
 `;
 
 export const RoadmapNavBarHeader = styled.span`
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   color: #ffffff;
+  line-height: 24px;
 `;
 
 export const RoadmapIframeBackButton = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 `
-
-export const RoadmapIframeBackButtonText = styled.span`
-  font-size: 16px;
-  font-weight: 500;
-  color: #ffffff;
-  line-height: 24px;
-` 

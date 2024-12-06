@@ -9,6 +9,8 @@ import {
   LogoContainer,
   HamburgerMenuContainer,
   AppSwitcher,
+  NotificationIcon,
+  RoadmapLogo,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -31,6 +33,7 @@ const NavBar = ({
   roadmapIframe,
   setRoadmapIframe,
   showRoadmapFeature,
+  unseenRoadmapFeaturesCount,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -145,18 +148,23 @@ const NavBar = ({
         {!roadmapIframe && (
           <>
             {showRoadmapFeature && <Link to={ROADMAP_ROUTE}>
-              <Icon 
-                name="giftbox" 
-                alt="roadmap-logo" 
-                style={{ 
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-                className="roadmap-logo"
-              />
-            </Link>}
+              <RoadmapLogo>
+                <Icon 
+                  name="giftbox" 
+                  alt="roadmap-logo" 
+                  style={{ 
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                />
+                <NotificationIcon 
+                  display={showRoadmapFeature && unseenRoadmapFeaturesCount > 0} 
+                >{unseenRoadmapFeaturesCount}</NotificationIcon>
+              </RoadmapLogo>
+              </Link>
+            }
             <ProfileLogo />
           </>
         )}

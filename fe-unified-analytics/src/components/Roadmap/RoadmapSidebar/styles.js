@@ -4,9 +4,9 @@ export const RoadmapSidebarContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 2rem 0 2rem 4rem;
-  min-width: 280px;
+  width: 280px;
   align-items: center;
+  margin-right: 5rem;
 `;
 
 export const RoadmapSidebarOption = styled.div`

@@ -1,11 +1,36 @@
 import styled from "styled-components"
 
 export const RoadmapContainer = styled.div`
-   display: flex;
-   padding: ${({ setPadding }) => setPadding ? "20px" : "0px"};
+   padding: ${({ setPadding }) => setPadding ? "20px 20px 20px 6rem" : "0px"};
    height: 100vh;
    width: 100vw;
-   justify-content: center;
+`
+
+export const RoadmapHeader = styled.div`
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   margin-bottom: 32px;
+`
+
+export const RoadmapBodyContainer = styled.div`
+   display: flex;
+   height: 100%;
+   width: 100%;
+`
+
+export const RoadmapHeaderText = styled.div`
+   color: #161E2E;
+   font-size: 20px;
+   font-weight: 600;
+   line-height: 28px;
+`
+
+export const RoadmapSubHeaderText = styled.div`
+   color: #565D70;
+   font-size: 14px;
+   font-weight: 400;
+   line-height: 20px;
 `
 
 export const ContentContainer = styled.div`
@@ -15,10 +40,7 @@ export const ContentContainer = styled.div`
    height: 100%;
    width: 100%;
    overflow-y: auto;
-   padding-bottom: 100px;
-   align-items: center;
-   padding-right: 80px;
-   /* justify-content: center; */
+   padding-bottom: 150px;
 `
 
 export const EmptyStateContainer = styled.div`

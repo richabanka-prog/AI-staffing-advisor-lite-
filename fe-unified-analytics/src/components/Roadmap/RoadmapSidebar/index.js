@@ -12,6 +12,7 @@ const RoadmapSidebar = ({selectedOption, handleOptionChange, RoadmapSidebarOptio
           style={{
             background:
               selectedOption === option.value ? "#e4e8ff" : "transparent",
+            color: selectedOption === option.value ? "#303F9F" : "#3D4759",
           }}
           onClick={() => handleOptionChange(option?.value)}
         >
