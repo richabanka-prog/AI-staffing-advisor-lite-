@@ -68,6 +68,7 @@ export const InsightContentTitle = styled.div`
   align-items: center;
   white-space: nowrap;
   gap: 4px;
+  justify-content: space-between;
 
   .vertical-line {
     flex: 1;

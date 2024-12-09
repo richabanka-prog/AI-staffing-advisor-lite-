@@ -1,16 +1,84 @@
-import React from 'react'
-import { InsightContentAnswer, InsightContentCardContainer } from './styles';
-import { InsightContentTitle } from '../styles';
-import Icon from '../../common/Icon';
+import React, { useState } from "react";
+import {
+  FeedbackButtonContainer,
+  FeedbackCancelButton,
+  FeedbackContainer,
+  FeedbackHeader,
+  FeedbackInput,
+  FeedbackSubmitButton,
+  InsightContentAnswer,
+  InsightContentAnswerContainer,
+  InsightContentCardContainer,
+  InsightContentQuestion,
+  InsightVoteContainer,
+} from "./styles";
+import { InsightContentTitle } from "../styles";
+import Icon from "../../common/Icon";
 
-const InsightContentCard = ({question, answer}) => {
+const InsightContentCard = ({ question, answer }) => {
+  const [displayAnswer, setDisplayAnswer] = useState(false);
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+
+  const handleFeedback = (type) => {
+    if (type === "like") {
+      // TODO: handle like
+    }
+    if (type === "dislike") {
+      // TODO: handle dislike
+      setIsFeedbackOpen(true);
+    }
+  };
+
   return (
     <InsightContentCardContainer>
-      <InsightContentTitle>
-         {question}
-         <Icon icon="chevron-down" className="chevron-down" alt="chevron-down" />
-      </InsightContentTitle>
-      <InsightContentAnswer>{answer}</InsightContentAnswer>
+      <InsightContentQuestion>
+        {question}
+        <Icon
+          name="chevron-down"
+          className="chevron-down"
+          alt="chevron-down"
+          style={{
+            cursor: "pointer",
+            transform: displayAnswer ? "rotate(180deg)" : "rotate(270deg)",
+          }}
+          onClick={() => setDisplayAnswer(!displayAnswer)}
+        />
+      </InsightContentQuestion>
+      {displayAnswer && (
+        <InsightContentAnswerContainer>
+          <InsightContentAnswer>{answer}</InsightContentAnswer>
+          <InsightVoteContainer>
+            <Icon
+              name="thumbUp"
+              className="thumbUp"
+              alt="thumb-up"
+              height={16}
+              width={16}
+              onClick={() => handleFeedback("like")}
+              style={{ cursor: "pointer" }}
+            />
+            <Icon
+              name="thumbDown"
+              className="thumbDown"
+              alt="thumb-down"
+              height={16}
+              width={16}
+              onClick={() => handleFeedback("dislike")}
+              style={{ cursor: "pointer" }}
+            />
+          </InsightVoteContainer>
+          {isFeedbackOpen && (
+            <FeedbackContainer>
+              <FeedbackHeader>Additional Feedback :</FeedbackHeader>
+              <FeedbackInput />
+              <FeedbackButtonContainer>
+                <FeedbackCancelButton>Cancel</FeedbackCancelButton>
+                <FeedbackSubmitButton>Submit</FeedbackSubmitButton>
+              </FeedbackButtonContainer>
+            </FeedbackContainer>
+          )}
+        </InsightContentAnswerContainer>
+      )}
     </InsightContentCardContainer>
   );
 };
