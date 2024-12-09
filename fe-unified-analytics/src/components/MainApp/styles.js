@@ -21,7 +21,8 @@ export const Wrapper = styled.div`
 `;
 
 export const ContentContainer = styled.div`
-  margin-left: ${({ isSidebar }) => isSidebar ? "14rem" : "0"};
+  margin-left: ${props => props.isSidebarExpanded ? "14rem" : "5rem"};
+  transition: margin-left 0.3s ease-out;
   /* padding: 0 8rem; */
 
   @media screen and ${devices.mobile} {

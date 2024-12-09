@@ -4,6 +4,8 @@ import { useShallow } from "zustand/react/shallow";
 
 import {
   NavBarContainer,
+  TitleAndFilterContainer,
+  TitleContainer,
   Title,
   ProfileContainer,
   LogoContainer,
@@ -109,42 +111,48 @@ const NavBar = ({
   return (
     <NavBarContainer>
       {isDefaultNavbar && (
-        <LogoContainer>
-          <HamburgerMenuContainer>
-            {!isHamburgerMenuOpen && (
-            <Icon
-              name="hamburger"
-              alt="hamburger"
-              onClick={handleHamburgerClick}
+        <TitleAndFilterContainer>
+          <TitleContainer>
+            <Logo name="ua" />
+            <Title>Analytics</Title>
+          </TitleContainer>
+          <LogoContainer>
+            <HamburgerMenuContainer>
+              {!isHamburgerMenuOpen && (
+                <Icon
+                  name="hamburger"
+                  alt="hamburger"
+                  onClick={handleHamburgerClick}
+                />
+              )}
+              {isHamburgerMenuOpen && (
+                <Icon
+                  name="hamburger-close"
+                  alt="hamburger-close"
+                  onClick={handleHamburgerClose}
+                />
+              )}
+            </HamburgerMenuContainer>
+            <NavBarFilter
+              loadingStates={{
+                edit: isEditLoading,
+                delete: isDeleteLoading,
+              }}
+              onFilterChange={handleViewOptionChange}
+              isNavbarFilterVisible={isNavbarFilterVisible}
             />
-          )}
-          {isHamburgerMenuOpen && (
-            <Icon
-              name="hamburger-close"
-              alt="hamburger-close"
-              onClick={handleHamburgerClose}
-            />
-          )}
-        </HamburgerMenuContainer>
-        <NavBarFilter
-          loadingStates={{
-            edit: isEditLoading,
-            delete: isDeleteLoading,
-          }}
-          onFilterChange={handleViewOptionChange}
-          isNavbarFilterVisible={isNavbarFilterVisible}
-          />
-        </LogoContainer>
+          </LogoContainer>
+        </TitleAndFilterContainer>
       )}
-      
+
       {isRoadmapRoute && (
         <RoadmapNavBar
-          isRoadmapIframeNavbar={isRoadmapIframeNavbar} 
+          isRoadmapIframeNavbar={isRoadmapIframeNavbar}
           handleRoadmapIframeBackClick={handleRoadmapIframeBackClick}
           searchParams={searchParams}
         />
       )}
-
+      {/* <AppSwitcher id="app-switch"/> */}
       <ProfileContainer>
         {!roadmapIframe && (
           <>

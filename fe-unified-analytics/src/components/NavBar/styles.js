@@ -14,7 +14,18 @@ export const NavBarContainer = styled.div`
     color: #ffffff;
   }
 `;
-
+export const TitleAndFilterContainer = styled.div`
+  display: flex;
+  align-items: center;
+  height: 100%;
+`
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 1rem;
+  width: 14rem;
+`
 export const LogoContainer = styled.div`
   display: flex;
   align-items: center;

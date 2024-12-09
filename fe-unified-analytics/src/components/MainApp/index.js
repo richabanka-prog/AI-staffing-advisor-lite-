@@ -152,6 +152,7 @@ function MainApp() {
   const [roadmapIframe, setRoadmapIframe] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
+  const [isSidebarExpanded, toggleSidebarExpanded] = useState(false)
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -603,26 +604,28 @@ function MainApp() {
 
   return (
     <MainAppContainer>
-      <Wrapper>
-        {!isRoadmapRoute && <Sidebar
-          dashboardList={getWebViewDashboardList({
-            currentDashboardId,
-            currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
-            additionalDashboards,
-          })}
-          updateDashboard={handleUpdateDashboard}
-          dashboards={dashboards}
-        />}
-        <ContentContainer isSidebar={!isRoadmapRoute}>
-          <NavBar
-            setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
-            isHamburgerMenuOpen={isHamburgerMenuOpen}
-            isNavbarFilterVisible={isNavbarFilterVisible}
-            roadmapIframe={roadmapIframe}
-            setRoadmapIframe={setRoadmapIframe}
-            showRoadmapFeature={showRoadmapFeature}
-            unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
-          />
+      <Wrapper isSidebarExpanded={isSidebarExpanded}>
+        <NavBar
+          setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+          isHamburgerMenuOpen={isHamburgerMenuOpen}
+          isNavbarFilterVisible={isNavbarFilterVisible}
+        />
+        {
+          !isRoadmapRoute && (
+            <Sidebar
+              dashboardList={getWebViewDashboardList({
+                currentDashboardId,
+                currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
+                additionalDashboards,
+              })}
+              updateDashboard={handleUpdateDashboard}
+              dashboards={dashboards}
+              expanded={isSidebarExpanded}
+              handleSidebarToggle={() => toggleSidebarExpanded(sb => !sb)}
+            />
+          )
+        }
+        <ContentContainer isSidebarExpanded={isSidebarExpanded}>
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
             <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />} />
