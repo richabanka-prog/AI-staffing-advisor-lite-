@@ -309,7 +309,8 @@ export const DatepickerContainer = styled.div`
 
 export const Button = styled.button`
     background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
+    border: 1px solid #d0d5dd;
+    box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
     border-radius: 0.3rem;
     padding: 0.6rem 0.7rem;
     color: #374151;
@@ -319,6 +320,12 @@ export const Button = styled.button`
     align-items: center;
     gap: 0.9rem;
     cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+
+    &:hover {
+      box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+      transition: box-shadow 0.3s;
+      transform: scale(${(props) => (props.disabled ? "1" : "1.02")});
+  }
 
     @media screen and ${devices.mobile} {
         width: 100%

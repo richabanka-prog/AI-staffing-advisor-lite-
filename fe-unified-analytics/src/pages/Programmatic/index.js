@@ -56,7 +56,6 @@ export const Programmatic = ({
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
-  viewMode,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -80,7 +79,10 @@ export const Programmatic = ({
     }))
   );
 
-  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+  const {
+    globalFilters,
+    embedUrl,
+  } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       embedUrl: state.embedUrl,
@@ -323,9 +325,11 @@ export const Programmatic = ({
             title={PROGRAMMATIC_IDENTIFIERS.display}
             entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).name}
             entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
-            viewMode={viewMode}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
+            selectedDate={selectedDate}
+            onDateChange={onDateChange}
+            isDbLoading={isDbLoading}
           />
         )}
         {isCurrentDashboardUADashboard && (
@@ -337,12 +341,6 @@ export const Programmatic = ({
               value={advancedFilters}
               showPublisherFilter={publisherFilter}
               className="AdvancedFilters_Main"
-              disabled={isDbLoading}
-            />
-            <Datepicker
-              selected={selectedDate}
-              className="Datepicker__mobile"
-              onChange={onDateChange}
               disabled={isDbLoading}
             />
           </FiltersContainer>

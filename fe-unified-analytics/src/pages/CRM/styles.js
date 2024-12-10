@@ -70,26 +70,6 @@ export const HeaderContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
 `
-export const FiltersContainer = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-top: 1rem;
-
-  @media screen and ${devices.mobile} {
-    flex: 1;
-    width: 100%;
-    padding: 0 1rem 1rem 1rem;
-    flex-direction: column-reverse;
-    gap: 1rem;
-    align-items: flex-start;
-    border-bottom: 1px solid rgb(203, 213, 224);
-
-    .Datepicker__mobile {
-      width: 100%;
-    }
-  }
-`
 export const EmptyContainer = styled.div`min-height: 70vh;
   min-height: 70vh;
   display: flex;

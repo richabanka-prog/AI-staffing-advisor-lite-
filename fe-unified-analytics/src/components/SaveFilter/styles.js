@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
 
 export const SaveFiltersContainer = styled.div`
+  position: relative;
 
   .SaveFilterModal {
     display: flex;
@@ -86,21 +87,24 @@ export const MobileFiltersContainer = styled.div`
     margin-bottom: 0.75rem;
   }
 `
-export const ButtonsDropdownContainer = styled.div`
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
+export const Button = styled.button`
+  background: #313A7CB5;
+  color: #E8EAF6;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 1.9rem;
+  padding: 0.5rem 0.8rem;
   justify-content: center;
-  z-index: 2;
+  align-items: center;
+  border: none;
+  cursor: pointer;
   display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.7rem;
+  align-items: center;
 
-  .SaveFilter__button {
-    padding: 0.5rem 0.8rem;
-    justify-content: center;
-    white-space: nowrap;
-    width: 100%;
+  &:hover {
+    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+    transition: box-shadow 0.3s;
+    transform: scale(${(props) => (props.disabled ? "1" : "1.02")});
   }
 `

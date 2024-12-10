@@ -144,8 +144,6 @@ const SCHEDULE_DOWNLOAD_OPTIONS = [
 ]
 
 const Reports = ({
-  viewMode,
-  setViewMode,
   onAdvancedFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -163,9 +161,19 @@ const Reports = ({
       }))
     );
 
-  const { globalFilters } = useGlobalFiltersStore(
+  const {
+    globalFilters,
+    viewMode,
+    setViewMode,
+    advancedFilters,
+    setAdvancedFilters,
+  } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
+      viewMode: state.viewMode,
+      setViewMode: state.setViewMode,
+      advancedFilters: state.advancedFilters,
+      setAdvancedFilters: state.setAdvancedFilters,
     }))
   );
 
@@ -173,7 +181,6 @@ const Reports = ({
   const [selectedDate, setSelectedDate] = useState(null);
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
   const [columnSelections, setColumnSelections] = useState(null)
-  const [advancedFilters, setAdvancedFilters] = useState([])
   const [lookFilters, setLookFilters] = useState(null)
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
@@ -865,14 +872,6 @@ const Reports = ({
           </LeftFilters>
           <RightFilters>
             <FiltersContainer>
-              <SaveFilters
-                type="reports"
-                viewMode={viewMode}
-                selectedTab={selectedTab}
-                columnSelections={columnsSelected}
-                advancedFilters={advancedFilters}
-                advancedFilterOptions={advancedFilterOptions}
-              />
               <ScheduleReport
                 type="reports"
                 filters={lookFilters}

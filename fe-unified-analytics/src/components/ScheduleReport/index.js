@@ -183,7 +183,6 @@ const ScheduleReport = ({
     <ScheduleReportContainer>
       <Button
         text="Schedule report"
-        type="submit"
         className="Schedule__button"
         onClick={() => {
           toggleScheduleModal(true);

@@ -18,6 +18,7 @@ import {
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 import Icon from "../common/Icon";
+import SaveFilters from "../SaveFilter";
 
 import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
@@ -29,6 +30,7 @@ import { ROADMAP_ROUTE } from "../../constants/AppRoutes";
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 
 const NavBar = ({
+  saveViewEnabled = true,
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
@@ -81,6 +83,7 @@ const NavBar = ({
     }
   };
 
+  const selectedTab = location?.pathname.startsWith(REPORTS_ROUTE) ? REPORTS_TABS.find(item => item.route === location?.pathname).title : ""
   // useEffect(() => {
   //   initAppSwitcher();
   // }, []);

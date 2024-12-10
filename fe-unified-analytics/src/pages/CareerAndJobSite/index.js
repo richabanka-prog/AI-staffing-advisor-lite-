@@ -71,7 +71,7 @@ const TAB_CUSTOM_STYLES = (props) => css`
     }
   `;
 
-const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
+const CareerAndJobSite = ({ localWidgetFilters }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation();
 
@@ -89,7 +89,12 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
     }))
   );
 
-  const { embedUrl, globalFilters, setEmbedUrl, currentProduct } =
+  const {
+    embedUrl,
+    globalFilters,
+    setEmbedUrl,
+    currentProduct,
+  } =
     useGlobalFiltersStore(
       useShallow((state) => ({
         embedUrl: state.embedUrl,
@@ -247,16 +252,7 @@ const CareerAndJobSite = ({ localWidgetFilters, viewMode }) => {
           entityType={
             getSelectedEntityName(hierarchy, globalFilters, tabIdentifiers).type
           }
-          viewMode={viewMode}
         />
-        <FiltersContainer isTabView={doesBothCsJsExist}>
-          <Datepicker
-            selected={selectedDate}
-            disabled={isDbLoading}
-            onChange={onDateChange}
-            className="Datepicker__mobile"
-          />
-        </FiltersContainer>
       </HeaderContainer>
       <ContentContainer>
         {

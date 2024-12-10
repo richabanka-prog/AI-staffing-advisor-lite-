@@ -70,14 +70,16 @@ export const HeaderContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  padding-bottom: 1rem;
   ${SaveScheduleContainer} {
-    margin-top: ${props => props.isTabView ? "-8rem" : "-3.5rem"};
+    /* margin-top: ${props => props.isTabView ? "-8rem" : "-3.5rem"}; */
     @media screen and ${devices.mobile}{
       margin-top: 0rem;
     }
   }
   ${Text} {
-    margin-top: ${props => props.isTabView ? "2rem" : "3rem"};
+    /* margin-top: ${props => props.isTabView ? "2rem" : "3rem"}; */
+
     @media screen and ${devices.mobile}{
       margin-top: 0rem;
     }

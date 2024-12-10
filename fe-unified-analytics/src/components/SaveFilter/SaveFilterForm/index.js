@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -11,6 +11,7 @@ import {
   Inputs,
   Label,
   InputContainer,
+  FiltersContainer,
   Selections,
   TextBox
 } from "./styles"
@@ -21,8 +22,9 @@ import Tooltip from '../../common/Tooltip';
 import TextInput from '../../common/TextInput';
 import Checkbox from '../../common/Checkbox';
 import ErrorMessage from '../../common/ErrorMessage';
+import FilterLabel from '../../common/FilterLabel';
 
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
+import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 import { parseFilterExpressions } from "../../../utils/helpers"
 import { useGlobalFiltersStore } from '../../../stores/global';
 
@@ -63,6 +65,28 @@ const SaveFilterForm = ({
   })()
 
   const selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || defaultSelectionText
+
+  const advancedFilterSelection = useMemo(() => {
+    if (!advancedFilters?.length) return <TextBox>None</TextBox>
+    return (
+      <FiltersContainer>
+        {
+          advancedFilters?.slice(0, 1)?.map((item) => (
+            <FilterLabel
+              key={item.key}
+              label={`${item.key} ${item.matcher}`}
+              text={item.value}
+            />
+          ))
+        }
+        {
+          advancedFilters?.length > 1 && (
+            <span>+ {advancedFilters?.length - 1} filters</span>
+          )
+        }
+      </FiltersContainer>
+    )
+  }, [advancedFilters])
 
   const handleSubmit = () => {
     const advancedFiltersMap = advancedFilters?.reduce((acc, item) => {
@@ -137,6 +161,10 @@ const SaveFilterForm = ({
             <TextBox title={selectionText}>
               {selectionText}
             </TextBox>
+          </InputContainer>
+          <InputContainer>
+            <Label>Applied filters</Label>
+            {advancedFilterSelection}
           </InputContainer>
         </Inputs>
         <Selections>

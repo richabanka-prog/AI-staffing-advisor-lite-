@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -10,9 +10,9 @@ import {
   WelcomeTextContainer
 } from './styles';
 
-import SaveFilters from '../../SaveFilter';
 import ScheduleReport from '../../ScheduleReport';
 import Icon from '../Icon';
+import Datepicker from '../Datepicker';
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 
@@ -21,11 +21,10 @@ const Subheader = ({
   entity,
   entityType,
   showWelcomeText = false,
-  saveViewEnabled = true,
   scheduleEnabled = true,
-  viewMode,
   advancedFilters,
-  advancedFilterOptions
+  advancedFilterOptions,
+  onDateChange
 }) => {
   const { username } = useGlobalDataStore(useShallow((state) => ({
     username: state.username,
@@ -34,6 +33,8 @@ const Subheader = ({
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
     currentProduct: state.currentProduct,
   })))
+
+  const [selectedDate, setSelectedDate] = useState(null);
 
   return (
     <SubheaderContainer>
@@ -50,21 +51,23 @@ const Subheader = ({
         {!showWelcomeText && (
           <>
             {!!title && <Title>{title}</Title>}
-            <Text>
-              Showing analytics for {entityType} <strong>{entity}</strong>
-            </Text>
+            {
+              !!entity && (
+                <Text>
+                  Showing analytics for {entityType} <strong>{entity}</strong>
+                </Text>
+              )
+            }
           </>
         )}
       </TitleContainer>
       <SaveScheduleContainer>
-        {saveViewEnabled && (
-          <SaveFilters
-            type="dashboard"
-            viewMode={viewMode}
-            advancedFilters={advancedFilters}
-            advancedFilterOptions={advancedFilterOptions}
-          />
-        )}
+        <Datepicker
+          selected={selectedDate}
+          className="Datepicker__mobile"
+          onChange={onDateChange}
+        // disabled={isDbLoading}
+        />
         {scheduleEnabled && (
           <ScheduleReport
             type="dashboard"

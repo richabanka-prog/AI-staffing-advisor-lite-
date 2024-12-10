@@ -4,15 +4,16 @@ import { useShallow } from 'zustand/react/shallow';
 
 import {
   ButtonContainer,
-  ButtonsDropdownContainer,
-  SaveFiltersContainer
+  SaveFiltersContainer,
+  Button
 } from './styles';
 
-import Button from '../common/Button';
+import Icon from '../common/Icon';
 import BottomModal from '../common/BottomModal';
 import SaveFiltersForm from "./SaveFilterForm"
 import Modal from '../common/Modal';
 import { alert } from "../common/Toast"
+import Dropdown from '../common/Dropdown';
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 import { getScreenName } from '../../utils/helpers';
@@ -23,21 +24,26 @@ import { searchHierarchyData } from '../../utils/searchHelpers';
 import { parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable } from '../../pages/Reports/apiHelpers';
 import { REPORTS_CONFIG_MAP } from '../../constants/ReportsConstants';
 
-const SAVE_FILTER_TITLE = "Save as new"
-const UPDATE_FILTER_TITLE = "Save view"
+const SAVE_FILTER_TITLE = "Sav view as new"
+const UPDATE_FILTER_TITLE = "Save changes to existing view"
 
 const SAVE_FILTER_OPTIONS = [
   { name: "Update filter", title: UPDATE_FILTER_TITLE },
   { name: "Save filter as new", title: SAVE_FILTER_TITLE }
 ]
 
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  top: "100%",
+  border: "1px solid #E2E8F0",
+  borderRadius: "0.5rem",
+  boxShadow: "0px 1px 3px 0px #0000001A",
+  boxShadow: "0px 1px 2px 0px #0000000F",
+}
+
 const SaveFilters = ({
   type = "dashboard",
-  viewMode,
   selectedTab,
   columnSelections,
-  advancedFilters,
-  advancedFilterOptions
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -47,9 +53,18 @@ const SaveFilters = ({
     views: state.views,
   })))
 
-  const { currentProduct, globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+  const {
+    currentProduct,
+    globalFilters,
+    advancedFilters,
+    advancedFilterOptions,
+    viewMode,
+  } = useGlobalFiltersStore(useShallow((state) => ({
     currentProduct: state.currentProduct,
     globalFilters: state.globalFilters,
+    advancedFilters: state.advancedFilters,
+    advancedFilterOptions: state.advancedFilterOptions,
+    viewMode: state.viewMode,
   })))
 
   const [saveFilterOption, setSaveFilterOption] = useState(SAVE_FILTER_OPTIONS[0])
@@ -156,6 +171,18 @@ const SaveFilters = ({
     }
   }
 
+  const handleSaveFilterOptionChange = (option) => {
+    setSaveFilterOption(option)
+    toggleSaveOptions(false)
+    toggleSaveFiltersModal(true);
+    if (option?.title === SAVE_FILTER_OPTIONS[0].title) {
+      const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
+      setFilterToEdit(toEdit)
+    } else {
+      setFilterToEdit(null)
+    }
+  }
+
   const checkFilterUniqueness = (name) => {
     return views?.some(item => item.name === name)
   }
@@ -164,7 +191,14 @@ const SaveFilters = ({
 
   const selection = searchHierarchyData(hierarchy, globalFilters, currentProduct)
 
-  if (!viewMode) return null
+  if (!viewMode) {
+    return (
+      <Button>
+        <Icon name="saved" />
+        Saved view
+      </Button>
+    )
+  }
 
   return (
     <SaveFiltersContainer>
@@ -174,8 +208,6 @@ const SaveFilters = ({
             {
               viewMode === "new" && (
                 <Button
-                  text={SAVE_FILTER_OPTIONS[1].name}
-                  className="SaveFilter__button"
                   onClick={() => {
                     setSaveFilterOption(SAVE_FILTER_OPTIONS[1])
                     toggleSaveFiltersModal(true);
@@ -183,50 +215,49 @@ const SaveFilters = ({
                       "Screen name": getScreenName()
                     });
                   }}
-                />
+                >
+                  <Icon name="file" />
+                  {SAVE_FILTER_OPTIONS[1].name}
+                </Button>
               )
             }
             {
               viewMode === "update" && (
                 <>
                   <Button
-                    text="Save filter"
-                    className="SaveFilter__button"
                     onClick={() => {
                       toggleSaveOptions(!isSaveOptionsOpen)
                     }}
-                  />
-                  <Button
-                    icon="arrow-down-solid"
-                    className="SaveFilter__button SaveFilter__button_dropdown"
-                    onClick={() => {
-                      toggleSaveOptions(!isSaveOptionsOpen);
-                    }}
-                  />
+                  >
+                    <Icon name="file" />
+                    Save view
+                  </Button>
                   {
                     isSaveOptionsOpen && (
-                      <ButtonsDropdownContainer>
-                        {
-                          SAVE_FILTER_OPTIONS.map(opt => (
-                            <Button
-                              key={opt.name}
-                              text={opt.name}
-                              className="SaveFilter__button"
-                              onClick={() => {
-                                setSaveFilterOption(opt)
-                                toggleSaveOptions(false)
-                                toggleSaveFiltersModal(true);
-                                if (opt?.title === SAVE_FILTER_OPTIONS[0].title) {
-                                  const toEdit = views?.find(item => item.filterId === Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.FILTER_ID])
-                                  setFilterToEdit(toEdit)
-                                } else {
-                                  setFilterToEdit(null)
-                                }
-                              }}
-                            />
-                          ))
-                        }
-                      </ButtonsDropdownContainer>
+                      <Dropdown
+                        idKey="name"
+                        valueKey="title"
+                        options={SAVE_FILTER_OPTIONS}
+                        showSelected={false}
+                        isOpen
+                        onClose={() => toggleSaveOptions(false)}
+                        customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                        // selected={compareOption}
+                        onChange={handleSaveFilterOptionChange}
+                      // displayFormatter={getLegendOption}
+                      // customOptionsContainerStyle={
+                      //   uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                      //     ? {
+                      //       right: 0,
+                      //     }
+                      //     : {}
+                      // }
+                      // dropdownButtonStyle={
+                      //   uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                      //     ? DROPDOWN_BUTTON_STYLE
+                      //     : {}
+                      // }
+                      />
                     )
                   }
                 </>

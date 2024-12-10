@@ -137,6 +137,8 @@ function MainApp() {
     setCurrentProduct,
     embedUrl,
     setEmbedUrl,
+    viewMode,
+    setViewMode
   } = useGlobalFiltersStore();
 
   const prevLocation = usePrevLocation(location);
@@ -147,7 +149,6 @@ function MainApp() {
   const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
   const [dbDetails, setDbDetails] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
-  const [viewMode, setViewMode] = useState("");
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
   const [roadmapIframe, setRoadmapIframe] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
@@ -647,25 +648,25 @@ function MainApp() {
                 />
               }
             />
-            <Route
-              path={UNIFIED_VIEW_ROUTE}
-              element={
-                <UnifiedView
-                  viewMode={viewMode}
-                  localWidgetFilters={localWidgetFilters}
-                />
-              }
+            <Route path={CAREER_SITE_ROUTE} element={<CareerAndJobSite
+              localWidgetFilters={localWidgetFilters}
+            />}
             />
-            <Route
-              path={JOB_SITE_ROUTE}
-              element={
-                <CareerAndJobSite
-                  viewMode={viewMode}
-                  localWidgetFilters={localWidgetFilters}
-                />
-              }
+            <Route path={CRM_ROUTE} element={<CRM
+              localWidgetFilters={localWidgetFilters}
+            />}
             />
-            <Route path={ERROR_ROUTE} element={<ErrorPage />} />
+            <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
+              localWidgetFilters={localWidgetFilters}
+            />}
+            />
+            <Route path={JOB_SITE_ROUTE} element={<CareerAndJobSite
+              localWidgetFilters={localWidgetFilters}
+            />}
+            />
+            <Route path={ERROR_ROUTE} element={
+              <ErrorPage />
+            } />
             <Route path={ROADMAP_ROUTE} element={
               <Roadmap
                 roadmapFeatures={roadmapFeatures}
@@ -676,25 +677,15 @@ function MainApp() {
               />
             }
             />
-            <Route
-              path={`${PROGRAMMATIC_ROUTE}/*`}
-              element={
-                <MainContent
-                  viewMoreDb={viewMoreDb}
-                  setViewMoreDb={setViewMoreDb}
-                  jobGroupDetails={jobGroupDetails}
-                  setJobGroupDetails={setJobGroupDetails}
-                  dbDetails={dbDetails}
-                  isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
-                  viewMode={viewMode}
-                  onAdvancedFilterChange={onAdvancedFilterChange}
-                />
-              }
-            />
-            <Route
-              path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`}
-              exact
-              element={<Navigate to={MARKET_INSIGHTS_ROUTE} />}
+            <Route path={`${PROGRAMMATIC_ROUTE}/*`} element={<MainContent
+              viewMoreDb={viewMoreDb}
+              setViewMoreDb={setViewMoreDb}
+              jobGroupDetails={jobGroupDetails}
+              setJobGroupDetails={setJobGroupDetails}
+              dbDetails={dbDetails}
+              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              onAdvancedFilterChange={onAdvancedFilterChange}
+            />}
             />
             {
               !!products?.length && (

@@ -9,7 +9,7 @@ import {
 } from "date-fns";
 import { useSearchParams } from "react-router-dom";
 
-import { CRMContainer, EmptyContainer, ContentContainer, HeaderContainer, FiltersContainer } from "./styles";
+import { CRMContainer, EmptyContainer, ContentContainer, HeaderContainer } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
@@ -30,7 +30,7 @@ import { parsePayloadFilters } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
-const CRM = ({ viewMode, localWidgetFilters }) => {
+const CRM = ({ localWidgetFilters }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -45,7 +45,10 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
     }))
   );
 
-  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+  const {
+    globalFilters,
+    embedUrl,
+  } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       embedUrl: state.embedUrl,
@@ -153,16 +156,7 @@ const CRM = ({ viewMode, localWidgetFilters }) => {
           title="CRM"
           entity={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).name}
           entityType={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).type}
-          viewMode={viewMode}
         />
-        <FiltersContainer>
-          <Datepicker
-            selected={selectedDate}
-            disabled={isDbLoading}
-            onChange={onDateChange}
-            className="Datepicker__mobile"
-          />
-        </FiltersContainer>
       </HeaderContainer>
       <ContentContainer>
         {
