@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import Icon from "../../common/Icon";
 import { RoadmapNavBarContainer, RoadmapIframeBackButton, RoadmapNavBarHeader } from "./styles";
 
-const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) => {
+const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick, searchParams }) => {
   const navigate = useNavigate();
 
   return (
@@ -26,7 +26,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
            height="20"
            width="20"
            style={{ filter: "invert(1) brightness(10)", cursor: "pointer" }}
-           onClick={() => navigate('/')}
+           onClick={() => navigate(`/?${searchParams.toString()}`)}
          />
          <RoadmapNavBarHeader>Return to dashboard</RoadmapNavBarHeader>
        </RoadmapIframeBackButton>

@@ -63,7 +63,7 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFea
     }
   };
 
-  const formatDate = (dateString, status) => {
+  const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', { 
       month: 'short', 

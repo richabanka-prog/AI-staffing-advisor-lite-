@@ -105,6 +105,7 @@ const NavBar = ({
     setRoadmapIframe(null);
   }
 
+
   return (
     <NavBarContainer>
       {isDefaultNavbar && (
@@ -139,7 +140,8 @@ const NavBar = ({
       {isRoadmapRoute && (
         <RoadmapNavBar
           isRoadmapIframeNavbar={isRoadmapIframeNavbar} 
-          handleRoadmapIframeBackClick={handleRoadmapIframeBackClick} 
+          handleRoadmapIframeBackClick={handleRoadmapIframeBackClick}
+          searchParams={searchParams}
         />
       )}
 
@@ -147,7 +149,7 @@ const NavBar = ({
         {!roadmapIframe && (
           <>
             {showRoadmapFeature && (
-              <Link to={ROADMAP_ROUTE}>
+              <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`}>
                 <RoadmapLogo>
                   <Icon
                     name="giftbox"
