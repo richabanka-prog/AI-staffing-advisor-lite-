@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
 import { TooltipContainer } from "../../common/Tooltip/styles";
+import { FilterLabelContainer, RemoveContainer } from "../../common/FilterLabel/styles";
 
 export const ScheduleReportFormContainer = styled.div`
   background-color: #FFFFFF;
@@ -27,6 +28,27 @@ export const Header = styled.div`
 
   @media screen and ${devices.mobile} {
     img {
+      display: none;
+    }
+  }
+`
+export const FiltersContainer = styled.div`
+  border: 1px solid #E2E8F0;
+  border-radius: 0.3rem;
+  padding: 0.6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  ${FilterLabelContainer} {
+    background: #E2E8F0;
+    border-radius: 10rem;
+    cursor: default;
+    
+    ${RemoveContainer} {
       display: none;
     }
   }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useShallow } from "zustand/react/shallow";
 
@@ -13,7 +13,8 @@ import {
   InputContainer,
   TextBox,
   Selections,
-  FrequencyContainer
+  FrequencyContainer,
+  FiltersContainer
 } from "./styles"
 
 import Icon from '../../common/Icon';
@@ -22,8 +23,14 @@ import Tooltip from '../../common/Tooltip';
 import TextInput from '../../common/TextInput';
 import Dropdown from '../../common/Dropdown';
 import ErrorMessage from '../../common/ErrorMessage';
+import FilterLabel from '../../common/FilterLabel';
 
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, EMAIL_LS_KEY, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS, TIMEZONE_LS_KEY, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
+import {
+  EMAIL_LS_KEY,
+  LOOKER_FILTER_KEYS,
+  LOOKER_USER_ID_KEY,
+  TIMEZONE_LS_KEY
+} from '../../../constants/AppConstants';
 import {
   DAYS,
   FREQUENCY_OPTIONS,
@@ -79,6 +86,28 @@ const ScheduleReportForm = ({
     format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
   })
   const [isNameNotUnique, toggleNameUnique] = useState(false)
+
+  const advancedFilterSelection = useMemo(() => {
+    if (!advancedFilters?.length) return <TextBox>None</TextBox>
+    return (
+      <FiltersContainer>
+        {
+          advancedFilters?.slice(0, 1)?.map((item) => (
+            <FilterLabel
+              key={item.key}
+              label={`${item.key} ${item.matcher}`}
+              text={item.value}
+            />
+          ))
+        }
+        {
+          advancedFilters?.length > 1 && (
+            <span>+ {advancedFilters?.length - 1} filters</span>
+          )
+        }
+      </FiltersContainer>
+    )
+  }, [advancedFilters])
 
   const handleSubmit = () => {
     const params = Object.fromEntries([...searchParams])
@@ -207,6 +236,10 @@ const ScheduleReportForm = ({
             <TextBox title={formState.selectionText}>
               {formState.selectionText}
             </TextBox>
+          </InputContainer>
+          <InputContainer>
+            <Label>Applied filters</Label>
+            {advancedFilterSelection}
           </InputContainer>
         </Inputs>
         <Selections>
