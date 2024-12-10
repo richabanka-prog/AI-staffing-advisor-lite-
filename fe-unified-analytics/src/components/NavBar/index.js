@@ -83,7 +83,7 @@ const NavBar = ({
     }
   };
 
-  const selectedTab = location?.pathname.startsWith(REPORTS_ROUTE) ? REPORTS_TABS.find(item => item.route === location?.pathname).title : ""
+  const selectedTab = location?.pathname.startsWith(REPORTS_ROUTE) ? REPORTS_TABS.find(item => item.route === location?.pathname)?.title : ""
   // useEffect(() => {
   //   initAppSwitcher();
   // }, []);

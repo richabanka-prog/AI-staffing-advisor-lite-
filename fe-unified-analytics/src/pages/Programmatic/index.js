@@ -1,12 +1,5 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import {
-  parse,
-  startOfWeek,
-  startOfMonth,
-  endOfMonth,
-  endOfWeek,
-} from "date-fns";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -89,7 +82,6 @@ export const Programmatic = ({
     }))
   );
 
-  const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
@@ -131,46 +123,6 @@ export const Programmatic = ({
     );
   };
 
-  const onDateChange = (date, option) => {
-    let toEndDate = date;
-    if (option.key === "this month") {
-      const start = startOfMonth(new Date());
-      const end = endOfMonth(new Date());
-      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
-    }
-    if (option.key === "week") {
-      const THIS_WEEK = `${formatDate(
-        startOfWeek(new Date(), { weekStartsOn: weekStart }),
-        "start"
-      )} to ${formatDate(new Date(), "end")}`
-
-      if (date === THIS_WEEK) {
-        toEndDate = `${formatDate(
-          startOfWeek(new Date(), { weekStartsOn: weekStart }),
-          "start"
-        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: weekStart }), "end")}`
-      }
-    }
-    if (option.key === "custom") {
-      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
-      if (date === dateOption.getDateFilterString()) {
-        // toEndDate = dateOption.getDateFilterStringTillEnd();
-      }
-    }
-    setSearchParams({
-      ...Object.fromEntries([...searchParams]),
-      Date: date,
-      dateProjectedSpend: toEndDate,
-    });
-    onTrackMixPanelEvent(
-      "Date filter selected",
-      {
-        "Screen name": "Programmatic Analytics",
-        "Date Selected": date
-      }
-    );
-  };
-
   useEffect(() => {
     if (!!globalFilters) {
       const {
@@ -180,16 +132,7 @@ export const Programmatic = ({
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
         [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
-        Date: date,
       } = globalFilters;
-      if (date) {
-        const [d1, d2] = date.split(" to ");
-        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
-        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
-        setSelectedDate([start, end]);
-      } else {
-        setSelectedDate(null);
-      }
       let doesFilterHaveAdvancedFilters = false
       if (!!filterId) {
         const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
@@ -327,9 +270,7 @@ export const Programmatic = ({
             entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
-            selectedDate={selectedDate}
-            onDateChange={onDateChange}
-            isDbLoading={isDbLoading}
+            filtersDisabled={isDbLoading}
           />
         )}
         {isCurrentDashboardUADashboard && (

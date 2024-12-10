@@ -157,7 +157,7 @@ const Sidebar = ({
           </EmptyContainer>
         )
       }
-      <CollapseToggleContainer onClick={handleSidebarToggle} isExpanded={expanded}>
+      <CollapseToggleContainer onClick={handleSidebarToggle} isExpanded={expanded} className="CollapseToggleContainer">
         <Tooltip text={expanded ? "Collapse" : "Expand"} >
           <Icon name={`arrow-${expanded ? "left" : "right"}`} />
         </Tooltip>

@@ -1,12 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useShallow } from 'zustand/react/shallow';
-import {
-  parse,
-  startOfWeek,
-  startOfMonth,
-  endOfMonth,
-  endOfWeek,
-} from "date-fns";
 import { useSearchParams } from "react-router-dom";
 
 import {
@@ -53,7 +46,6 @@ const UnifiedView = ({
     }))
   );
 
-  const [selectedDate, setSelectedDate] = useState(null);
   const [isDbLoading, toggleDbLoading] = useState(false)
 
   const combinedFilters = useMemo(() => {
@@ -62,56 +54,6 @@ const UnifiedView = ({
     }
     return combined
   }, [localWidgetFilters])
-
-  const onDateChange = (date, option) => {
-    console.log("in date change", date);
-    let toEndDate = date;
-    if (option.key === "this week" || option.key === "this month") {
-      const start =
-        option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn: 1 })
-          : startOfMonth(new Date());
-      const end =
-        option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn: 1 })
-          : endOfMonth(new Date());
-      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
-    }
-    if (option.key === "custom") {
-      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
-      if (date === dateOption.getDateFilterString()) {
-        toEndDate = dateOption.getDateFilterStringTillEnd();
-      }
-    }
-    setSearchParams({
-      ...Object.fromEntries([...searchParams]),
-      Date: date,
-      dateProjectedSpend: toEndDate,
-    });
-    onTrackMixPanelEvent(
-      "Date filter selected",
-      {
-        "Screen name": "Programmatic Analytics",
-        "Date Selected": date
-      }
-    );
-  };
-
-  useEffect(() => {
-    if (!!globalFilters) {
-      const {
-        [LOOKER_FILTER_KEYS.DATE]: date,
-      } = globalFilters;
-      if (date) {
-        const [d1, d2] = date.split(" to ");
-        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
-        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
-        setSelectedDate([start, end]);
-      } else {
-        setSelectedDate(null);
-      }
-    }
-  }, [globalFilters]);
 
   useEffect(() => {
     Mixpanel.trackEvent("Career Site Analytics Opened", {});
@@ -144,6 +86,7 @@ const UnifiedView = ({
           entity={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).name}
           entityType={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).type}
           showWelcomeText
+          filtersDisabled={isDbLoading}
         />
       </HeaderContainer>
       <ContentContainer>

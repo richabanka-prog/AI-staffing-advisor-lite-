@@ -14,6 +14,16 @@ export const SidebarContainer = styled.div`
   height: 100%;
   z-index: 2;
 
+  &:hover {
+    .CollapseToggleContainer {
+      display: flex;
+    }
+  }
+
+  .CollapseToggleContainer {
+    display: none;
+  }
+
   @media screen and ${devices.mobile} {
     display: none;
   }
@@ -22,7 +32,6 @@ export const CollapseToggleContainer = styled.div`
   position: absolute;
   top: 1.8rem;
   right: -0.75rem;
-  display: flex;
   align-items: center;
   justify-content: center;
   height: 1.5rem;

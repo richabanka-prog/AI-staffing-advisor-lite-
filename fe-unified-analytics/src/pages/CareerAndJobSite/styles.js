@@ -7,6 +7,9 @@ export const CareerAndJobSiteContainer = styled.div`
   height: 100vh;
   overflow-y: scroll;
   padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   overflow-x: hidden;
 
   .embeddedDashboard {
@@ -82,27 +85,6 @@ export const HeaderContainer = styled.div`
 
     @media screen and ${devices.mobile}{
       margin-top: 0rem;
-    }
-  }
-`
-export const FiltersContainer = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-top: -3rem;
-
-  @media screen and ${devices.mobile} {
-    flex: 1;
-    width: 100%;
-    padding: 0 1rem 1rem 1rem;
-    flex-direction: column-reverse;
-    gap: 1rem;
-    align-items: flex-start;
-    border-bottom: 1px solid rgb(203, 213, 224);
-    margin-top: 0rem;
-
-    .Datepicker__mobile {
-      width: 100%;
     }
   }
 `

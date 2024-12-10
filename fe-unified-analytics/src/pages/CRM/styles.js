@@ -6,6 +6,9 @@ export const CRMContainer = styled.div`
   height: 100vh;
   overflow-y: scroll;
   padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   overflow-x: hidden;
 
   .embeddedDashboard {
