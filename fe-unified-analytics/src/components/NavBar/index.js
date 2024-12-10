@@ -140,31 +140,35 @@ const NavBar = ({
         <RoadmapNavBar
           isRoadmapIframeNavbar={isRoadmapIframeNavbar} 
           handleRoadmapIframeBackClick={handleRoadmapIframeBackClick} 
-          navigate={navigate} 
         />
       )}
 
       <ProfileContainer>
         {!roadmapIframe && (
           <>
-            {showRoadmapFeature && <Link to={ROADMAP_ROUTE}>
-              <RoadmapLogo>
-                <Icon 
-                  name="giftbox" 
-                  alt="roadmap-logo" 
-                  style={{ 
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                />
-                <NotificationIcon 
-                  display={showRoadmapFeature && unseenRoadmapFeaturesCount > 0} 
-                >{unseenRoadmapFeaturesCount}</NotificationIcon>
-              </RoadmapLogo>
+            {showRoadmapFeature && (
+              <Link to={ROADMAP_ROUTE}>
+                <RoadmapLogo>
+                  <Icon
+                    name="giftbox"
+                    alt="roadmap-logo"
+                    style={{
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  />
+                  {showRoadmapFeature &&
+                    !!unseenRoadmapFeaturesCount &&
+                    unseenRoadmapFeaturesCount > 0 && (
+                      <NotificationIcon>
+                        {unseenRoadmapFeaturesCount}
+                      </NotificationIcon>
+                    )}
+                </RoadmapLogo>
               </Link>
-            }
+            )}
             <ProfileLogo />
           </>
         )}

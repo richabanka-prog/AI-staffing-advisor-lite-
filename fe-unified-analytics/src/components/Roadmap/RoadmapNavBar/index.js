@@ -1,10 +1,14 @@
+import { useNavigate } from "react-router-dom";
 import Icon from "../../common/Icon";
 import { RoadmapNavBarContainer, RoadmapIframeBackButton, RoadmapNavBarHeader } from "./styles";
 
-const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick, navigate }) => (
-   <RoadmapNavBarContainer>
-     {isRoadmapIframeNavbar ? (
-       <RoadmapIframeBackButton onClick={handleRoadmapIframeBackClick}>
+const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) => {
+  const navigate = useNavigate();
+
+  return (
+    <RoadmapNavBarContainer>
+      {isRoadmapIframeNavbar ? (
+        <RoadmapIframeBackButton onClick={handleRoadmapIframeBackClick}>
          <Icon
            name="arrow-circle-left"
            alt="arrow-circle-left"
@@ -28,6 +32,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick, na
        </RoadmapIframeBackButton>
      )}
    </RoadmapNavBarContainer>
-);
+  );
+};
 
 export default RoadmapNavBar;

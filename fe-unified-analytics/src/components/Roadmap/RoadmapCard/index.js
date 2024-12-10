@@ -59,7 +59,7 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFea
       navigateUrl = detailUrls?.["ReleaseNotes"];
     }
     if(!!navigateUrl){
-      setRoadmapIframe(navigateUrl);
+      setRoadmapIframe({navigateUrl , status});
     }
   };
 

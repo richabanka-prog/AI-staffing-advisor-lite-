@@ -14,7 +14,6 @@ import {
 } from "./styles";
 import RoadmapCard from "../../components/Roadmap/RoadmapCard";
 import RoadmapSidebar from "../../components/Roadmap/RoadmapSidebar";
-import { useFetchRoadmapFeatures } from "../../api/roadmap";
 import Icon from "../../components/common/Icon";
 
 const RoadmapSidebarOptions = [
@@ -48,6 +47,7 @@ const Roadmap = ({ roadmapFeatures , refetch , roadmapIframe, setRoadmapIframe, 
     RoadmapSidebarOptions[0].value
   );
   const [shouldRefetch, setShouldRefetch] = useState(false);
+  const roadmapIframeUrl = roadmapIframe?.navigateUrl;
 
   useEffect(() => {
     if (shouldRefetch) {
@@ -73,8 +73,8 @@ const Roadmap = ({ roadmapFeatures , refetch , roadmapIframe, setRoadmapIframe, 
   };
 
   return (
-    <RoadmapContainer setPadding={!roadmapIframe}>
-      {!roadmapIframe && (
+    <RoadmapContainer setPadding={!roadmapIframeUrl}>
+      {!roadmapIframeUrl && (
         <>
           <RoadmapHeader>
             <RoadmapHeaderText>What’s new?</RoadmapHeaderText>
@@ -121,9 +121,17 @@ const Roadmap = ({ roadmapFeatures , refetch , roadmapIframe, setRoadmapIframe, 
           </RoadmapBodyContainer>
         </>
       )}
-      {roadmapIframe && (
+      {roadmapIframeUrl && (
         <IframeContainer>
-          <iframe src={roadmapIframe} title="Roadmap"/>
+          <iframe 
+            src={roadmapIframeUrl} 
+            title="Roadmap"
+            style={{ 
+              width: '100%',
+              height: roadmapIframe?.status === "UPCOMING" ? '100%' : 'calc(100vh - 3.5rem)',
+              border: 'none',
+            }}
+          />
         </IframeContainer>
       )}
     </RoadmapContainer>
