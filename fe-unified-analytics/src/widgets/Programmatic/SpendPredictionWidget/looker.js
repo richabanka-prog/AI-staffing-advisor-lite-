@@ -6,8 +6,8 @@ import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
 import { getPixelConfig } from "../../../utils/helpers";
 import { SPEND_PREDICTION_CONFIG } from "../../../configs/Programmatic/SpendPrediction";
-import { formatDate } from "../../../utils/dateHelpers";
-import { endOfWeek, startOfWeek } from "date-fns";
+import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { getDate, isLastDayOfMonth } from "date-fns";
 import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 const NOT_JOB_FIELDS = [
@@ -85,12 +85,23 @@ looker.plugins.visualizations.add({
           (item) => item.key === "this month"
         ).getDateFilterStringTillEnd() === dateFilter)
 
-      console.log({ isDateValid })
+      let isMonthFilter = false
+      if (!isDateValid) {
+        let [start, end] = dateFilter.split(" to ")
+        start = parseDateToCurrentTimezone(start.split(" ")[0], "yyyy-MM-dd")
+        end = parseDateToCurrentTimezone(end.split(" ")[0], "yyyy-MM-dd")
+        isMonthFilter = (getDate(start) === 1 && isLastDayOfMonth(end))
+      }
+
+      isDateValid = isDateValid || isMonthFilter
+
+      console.log({ isDateValid, isMonthFilter })
 
       const filters = Object.entries(queryResponse.applied_filters)
-      const isJobFiltersApplied = filters.filter(([key]) => !NOT_JOB_FIELDS.includes(key)).some(([key, value]) => !!value?.value)
+      const isJobFiltersApplied = filters.filter(([key]) => !NOT_JOB_FIELDS.includes(key)).some(([_, value]) => !!value?.value)
       return isDateValid && (!isJobFiltersApplied)
     })()
+
     console.log("Budget displayed", shouldDisplayBudget)
 
     configs = { ...configs, shouldDisplayBudget, isWeekly };

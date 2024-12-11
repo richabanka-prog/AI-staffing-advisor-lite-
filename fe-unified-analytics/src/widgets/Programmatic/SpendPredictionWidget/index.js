@@ -10,6 +10,7 @@ import {
   LegendsContainer,
   Header
 } from "./styles";
+
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
@@ -29,7 +30,6 @@ const DROPDOWN_BUTTON_STYLE = {
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   width: "100%",
 };
-
 
 const SpendPredictionWidget = ({
   data,
