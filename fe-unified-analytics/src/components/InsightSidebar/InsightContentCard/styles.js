@@ -70,6 +70,10 @@ export const FeedbackInput = styled.input`
    border: 1px solid #E2E8F0;
    border-radius: 4px;
    margin-top: 4px;
+   color: #3D4759;
+   font-size: 14px;
+   font-weight: 400;
+   line-height: 20px;
 `;
 
 export const FeedbackButtonContainer = styled.div`

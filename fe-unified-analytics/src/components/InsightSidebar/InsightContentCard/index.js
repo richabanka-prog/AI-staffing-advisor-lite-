@@ -22,11 +22,17 @@ const InsightContentCard = ({ question, answer }) => {
   const handleFeedback = (type) => {
     if (type === "like") {
       // TODO: handle like
+      setIsFeedbackOpen(true);
     }
     if (type === "dislike") {
       // TODO: handle dislike
       setIsFeedbackOpen(true);
     }
+  };
+
+  const handleFeedbackSubmit = () => {
+    // TODO: handle feedback submit
+    setIsFeedbackOpen(false);
   };
 
   return (
@@ -72,8 +78,8 @@ const InsightContentCard = ({ question, answer }) => {
               <FeedbackHeader>Additional Feedback :</FeedbackHeader>
               <FeedbackInput />
               <FeedbackButtonContainer>
-                <FeedbackCancelButton>Cancel</FeedbackCancelButton>
-                <FeedbackSubmitButton>Submit</FeedbackSubmitButton>
+                <FeedbackCancelButton onClick={() => setIsFeedbackOpen(false)}>Cancel</FeedbackCancelButton>
+                <FeedbackSubmitButton onClick={handleFeedbackSubmit}>Submit</FeedbackSubmitButton>
               </FeedbackButtonContainer>
             </FeedbackContainer>
           )}
