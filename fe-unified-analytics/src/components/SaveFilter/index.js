@@ -28,8 +28,8 @@ const SAVE_FILTER_TITLE = "Sav view as new"
 const UPDATE_FILTER_TITLE = "Save changes to existing view"
 
 const SAVE_FILTER_OPTIONS = [
-  { name: "Update filter", title: UPDATE_FILTER_TITLE },
-  { name: "Save filter as new", title: SAVE_FILTER_TITLE }
+  { name: "Update view", title: UPDATE_FILTER_TITLE },
+  { name: "Save view as new", title: SAVE_FILTER_TITLE }
 ]
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {

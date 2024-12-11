@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { SIZES, devices } from "../../constants/AppConstants";
+import { devices } from "../../constants/AppConstants";
 import { SaveScheduleContainer, Text } from "../../components/common/Subheader/styles";
 
 export const CareerAndJobSiteContainer = styled.div`
@@ -11,57 +11,6 @@ export const CareerAndJobSiteContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   overflow-x: hidden;
-
-  .embeddedDashboard {
-    height: calc(-3.5rem + 100vh);
-    width: calc(100% + 7rem);
-    margin: 0 1.5rem 0 -3.5rem;
-  }
-
-  @media screen and ${devices.mobile} {
-    padding: 2rem 1rem;
-
-    .embeddedDashboard {
-      width: 100%;
-      height: ${(props) =>
-    props.isCurrentDashboardUADashboard
-      ? "calc(100vh - 19rem)"
-      : "calc(100vh - 3.5rem)"};
-      margin: 0 0 0 0;
-    }
-  }
-
-  @media screen and (min-width: ${SIZES.MOBILE}) and (max-width: ${SIZES.TABLET}) {
-    .embeddedDashboard {
-      height: calc(-11.5rem + 100vh);
-      width: calc(100% + 4rem);
-      margin: 0px 0rem 0 0;
-    }
-  }
-
-  @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
-    .embeddedDashboard {
-      width: calc(100% + 2rem);
-      height: calc(-11.5rem + 100vh);
-      margin: 0 0.75rem 0 -1rem;
-    }
-  }
-
-  @media only screen and (min-width: 1215px) and (max-width: 1376px) {
-    .embeddedDashboard {
-      width: calc(100% + 2.5rem);
-      height: calc(-13rem + 100vh);
-      margin: 0 0.76rem 0 -1.4rem;
-    }
-  }
-
-  @media only screen and (min-width: 1376px) and (max-width: 1536px) {
-    .embeddedDashboard {
-      width: calc(100% + 7rem);
-      height: calc(-13rem + 100vh);
-      margin: 0 0.76rem 0 -3.5rem;
-    }
-  }
 `
 export const ContentContainer = styled.div`
   display: flex;
@@ -75,7 +24,7 @@ export const HeaderContainer = styled.div`
   gap: 1rem;
   padding-bottom: 1rem;
   ${SaveScheduleContainer} {
-    /* margin-top: ${props => props.isTabView ? "-8rem" : "-3.5rem"}; */
+    margin-top: ${props => props.isTabView ? "-5.5rem" : "0"};
     @media screen and ${devices.mobile}{
       margin-top: 0rem;
     }

@@ -53,8 +53,8 @@ export const StatsContainer = styled.div`
   justify-content: space-between;
   margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
-  overflow-x: auto;
-  padding-bottom: 0.8rem;
+  overflow: auto;
+  padding-bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -74,19 +74,12 @@ export const Stats = styled.div`
   padding-right: 1rem;
   flex: 1 1 0%;
   gap: 0.3rem;
+  border-right: 1px solid rgb(226, 232, 240);
+  text-align: left;
 
-  ${(props) =>
-    !!props.firstChild &&
-    css`
-      padding-left: 0;
-    `}
-
-  ${(props) =>
-    !!props.lastChild &&
-    css`
-      border-right: 0;
-      padding-right: 0;
-    `}
+  &:last-child {
+    border-right: 0px solid rgb(226, 232, 240);
+  }
 `;
 export const Value = styled.span`
   font-size: 1.1rem;

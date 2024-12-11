@@ -22,18 +22,23 @@ import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
+import Tooltip from "../../../components/common/Tooltip";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
-const STATS_TITLE_STYLE = {
-  overflow: "hidden",
-  display: "-webkit-box",
-  WebkitBoxOrient: "vertical",
-  wordBreak: "break-all",
-  width: "max-content",
-};
+const getTitleStyles = (count) => {
+  if (count <= 4) return {}
+  return {
+    overflow: "hidden",
+    wordBreak: "break-all",
+    width: "110px",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  };
+}
 
 const FunnelWidget = ({
   data,
@@ -116,39 +121,36 @@ const FunnelWidget = ({
       {
         (!!data?.length && !!chartData) && (
           <ContentContainer>
-            {!!chartData?.stats?.length && (
-              <StatsContainer
-                screenWidth={uiConfig?.width}
-                isNormalWidget={!!config?.viewMore}
-              >
-                {
-                  chartData.stats.map((stat, index) => (
-                    <StatContainer key={stat.title}>
-                      <Stats firstChild={index === 0} lastChild={index === chartData?.stats?.length - 1}>
-                        <Title
-                          title={stat.title}
-                          text={stat.title}
-                          styles={STATS_TITLE_STYLE}
-                        />
+            {
+              !!chartData?.stats?.length && (
+                <StatsContainer
+                  screenWidth={uiConfig?.width}
+                  isNormalWidget={!!config?.viewMore}
+                >
+                  {
+                    !!chartData?.stats &&
+                    chartData.stats.map((stat, index, self) => (
+                      <Stats key={stat.title}>
+                        <Tooltip text={stat.title} position="bottom">
+                          <Title
+                            text={stat.title}
+                            styles={getTitleStyles(self.length)}
+                          />
+                        </Tooltip>
                         {stat.value !== 0 ? (
                           <>
                             <Value>{stat.value.toLocaleString("en-US")}</Value>
-                            {index !== 0 ? (
-                              <Stat>{getDrop(stat.drop)}</Stat>
-                            ) : null}
+                            {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
                           </>
                         ) : (
-                          <EmptyText
-                            text="No data"
-                            style={{ width: "max-content" }}
-                          />
+                          <EmptyText text="No data" style={{ width: "max-content" }} />
                         )}
                       </Stats>
-                    </StatContainer>
-                  ))
-                }
-              </StatsContainer>
-            )}
+                    ))
+                  }
+                </StatsContainer>
+              )
+            }
             {!!chartData?.options && <Chart options={chartData?.options} />}
           </ContentContainer>
         )

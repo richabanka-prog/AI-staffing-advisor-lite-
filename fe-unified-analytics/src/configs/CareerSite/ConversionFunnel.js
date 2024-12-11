@@ -37,11 +37,11 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 0
     },
     "conversion_funnel.metric": {
-      "value": "Career Site Visit"
+      "value": "Unique Career Site Visit"
     },
     "conversion_funnel.value": {
-      "value": 8445,
-      "rendered": "8,445"
+      "value": 23262,
+      "rendered": "23,262"
     },
     "conversion_funnel.conversion_from_previous_state": {
       "value": null,
@@ -57,19 +57,19 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 1
     },
     "conversion_funnel.metric": {
-      "value": "Job Page Visit"
+      "value": "Unique Job Page Visit"
     },
     "conversion_funnel.value": {
-      "value": 5265,
-      "rendered": "5,265"
+      "value": 16053,
+      "rendered": "16,053"
     },
     "conversion_funnel.conversion_from_previous_state": {
-      "value": 0.623446,
-      "rendered": "62.34%"
+      "value": 0.690095,
+      "rendered": "69.01%"
     },
     "conversion_funnel.drop_from_prev_state": {
-      "value": "37.66%",
-      "filterable_value": "\"37.66%\""
+      "value": "30.99%",
+      "filterable_value": "\"30.99%\""
     }
   },
   {
@@ -77,19 +77,19 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 2
     },
     "conversion_funnel.metric": {
-      "value": "Apply Started"
+      "value": "Unique Visitors Started Apply"
     },
     "conversion_funnel.value": {
-      "value": 2444,
-      "rendered": "2,444"
+      "value": 6926,
+      "rendered": "6,926"
     },
     "conversion_funnel.conversion_from_previous_state": {
-      "value": 0.464198,
-      "rendered": "46.42%"
+      "value": 0.431446,
+      "rendered": "43.14%"
     },
     "conversion_funnel.drop_from_prev_state": {
-      "value": "53.58%",
-      "filterable_value": "\"53.58%\""
+      "value": "56.86%",
+      "filterable_value": "\"56.86%\""
     }
   },
   {
@@ -97,19 +97,19 @@ export const CONVERSION_FUNNEL_DATA = [
       "value": 3
     },
     "conversion_funnel.metric": {
-      "value": "Apply Finished"
+      "value": "Unique Visitors Finished Apply"
     },
     "conversion_funnel.value": {
-      "value": 2124,
-      "rendered": "2,124"
+      "value": 5030,
+      "rendered": "5,030"
     },
     "conversion_funnel.conversion_from_previous_state": {
-      "value": 0.869067,
-      "rendered": "86.91%"
+      "value": 0.726249,
+      "rendered": "72.62%"
     },
     "conversion_funnel.drop_from_prev_state": {
-      "value": "13.09%",
-      "filterable_value": "\"13.09%\""
+      "value": "27.38%",
+      "filterable_value": "\"27.38%\""
     }
   },
   {

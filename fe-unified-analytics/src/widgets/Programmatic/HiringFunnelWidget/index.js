@@ -32,8 +32,6 @@ const getTitleStyles = (count) => {
   if (count <= 4) return {}
   return {
     overflow: "hidden",
-    // display: "-webkit-box",
-    // WebkitBoxOrient: "vertical",
     wordBreak: "break-all",
     width: "110px",
     textOverflow: "ellipsis",
