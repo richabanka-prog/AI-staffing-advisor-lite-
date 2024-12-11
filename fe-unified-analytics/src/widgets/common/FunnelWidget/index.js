@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 
 import {
   FunnelWidgetContainer,
@@ -29,12 +29,15 @@ import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
-const getTitleStyles = (count) => {
+const getTitleStyles = (count, ref) => {
   if (count <= 4) return {}
+  const containerWidth = ref?.current?.clientWidth
+  const totalWidth = containerWidth - 32
+  const width = totalWidth / count
   return {
     overflow: "hidden",
     wordBreak: "break-all",
-    width: "110px",
+    width: `${width - 32}px`,
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   };
@@ -49,6 +52,7 @@ const FunnelWidget = ({
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null)
+  const containerRef = useRef(null)
 
   const chartData = useMemo(() => {
     if (!data?.length || !config) return null
@@ -60,8 +64,6 @@ const FunnelWidget = ({
     const parsed = parseFunnelData(data, config?.dataConfig);
     const stats = parsed?.stats;
     const options = constructFunnelChart(parsed?.parsedData, uiConfig, config);
-
-    console.log("chart data in funnel widget", { stats, options })
 
     return {
       stats,
@@ -100,7 +102,7 @@ const FunnelWidget = ({
   }, [options, filters, config]);
 
   return (
-    <FunnelWidgetContainer isEmpty={!data?.length || !chartData}>
+    <FunnelWidgetContainer isEmpty={!data?.length || !chartData} ref={containerRef}>
       <HeaderContainer screenWidth={uiConfig?.width} showFirstFunnelLevelCheckbox={!!config?.showFirstFunnelLevelCheckbox}>
         {
           !!config?.showTitle && <Title text={config.title} />
@@ -134,7 +136,7 @@ const FunnelWidget = ({
                         <Tooltip text={stat.title} position="bottom">
                           <Title
                             text={stat.title}
-                            styles={getTitleStyles(self.length)}
+                            styles={getTitleStyles(self.length, containerRef)}
                           />
                         </Tooltip>
                         {stat.value !== 0 ? (
