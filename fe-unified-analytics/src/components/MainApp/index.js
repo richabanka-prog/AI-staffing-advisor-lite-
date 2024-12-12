@@ -11,7 +11,7 @@ import {
 import NavBar from "../NavBar";
 import MainContent from "../MainContent";
 import Loader from "../common/Loader";
-import Sidebar from "../common/Sidebar"
+import Sidebar from "../common/Sidebar";
 import HamburgerMenu from "../common/HamburgerMenu";
 import ErrorPage from "../../pages/Error";
 import Upgrade from "../../pages/Upgrade";
@@ -38,7 +38,7 @@ import {
   getWebViewDashboardList,
   getMobileViewDashboardList,
   hasFilterLevelChanged,
-  getWeekStartDay
+  getWeekStartDay,
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -55,30 +55,54 @@ import {
   CURRENCY_KEYS,
   JOB_SITE_IDENTIFIERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
+  SEEN_ROADMAP_FEATURES_LS_KEY,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
-import { toFilterExpression } from "../../utils/helpers"
-import { UPGRADE_ROUTE, CAREER_SITE_ROUTE, CRM_ROUTE, EMBED_URL_REFRETCH_ROUTES, ERROR_ROUTE, MARKET_INSIGHTS_ROUTE, MARKET_INSIGHTS_ROUTE_IDENTIFIER, NOT_FOUND_ROUTE, PROGRAMMATIC_ROUTE, SCHEDULES_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE } from "../../constants/AppRoutes";
-import { useFetchAccessToken, useFetchEmbeddedUrl, useFetchHierarchies, useFetchLookerAccessToken, useFetchProducts, useFetchUserMetadata } from "../../api/common";
+import { toFilterExpression } from "../../utils/helpers";
+import {
+  UPGRADE_ROUTE,
+  CAREER_SITE_ROUTE,
+  CRM_ROUTE,
+  EMBED_URL_REFRETCH_ROUTES,
+  ERROR_ROUTE,
+  MARKET_INSIGHTS_ROUTE,
+  MARKET_INSIGHTS_ROUTE_IDENTIFIER,
+  NOT_FOUND_ROUTE,
+  PROGRAMMATIC_ROUTE,
+  SCHEDULES_ROUTE,
+  UNIFIED_VIEW_ROUTE,
+  JOB_SITE_ROUTE,
+  ROADMAP_ROUTE,
+} from "../../constants/AppRoutes";
+import {
+  useFetchAccessToken,
+  useFetchEmbeddedUrl,
+  useFetchHierarchies,
+  useFetchLookerAccessToken,
+  useFetchProducts,
+  useFetchUserMetadata,
+} from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
+import Roadmap from "../../pages/Roadmap";
+import { useFetchRoadmapFeatures } from "../../api/roadmap";
 
 const usePrevLocation = (location) => {
-  const prevLocRef = useRef(location)
+  const prevLocRef = useRef(location);
   useEffect(() => {
-    prevLocRef.current = location
-  }, [location])
+    prevLocRef.current = location;
+  }, [location]);
 
-  return prevLocRef.current
-}
+  return prevLocRef.current;
+};
 
 function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
-  let location = useLocation()
+  let location = useLocation();
   let navigate = useNavigate();
 
   const {
@@ -103,7 +127,7 @@ function MainApp() {
     setShowMarketInsights,
     setWeekStart,
     setAccountCount,
-    setWeekStartForAccounts
+    setWeekStartForAccounts,
   } = useGlobalDataStore();
 
   const {
@@ -115,7 +139,7 @@ function MainApp() {
     setEmbedUrl,
   } = useGlobalFiltersStore();
 
-  const prevLocation = usePrevLocation(location)
+  const prevLocation = usePrevLocation(location);
   const [lookerFilter, setLookerFilter] = useState(null);
   const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
   const [viewMoreDb, setViewMoreDb] = useState(null);
@@ -125,85 +149,107 @@ function MainApp() {
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
   const [viewMode, setViewMode] = useState("");
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
+  const [roadmapIframe, setRoadmapIframe] = useState(null);
+  const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
+  const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
 
-  useFetchAccessToken(buildAccessTokenPayload())
+  useFetchAccessToken(buildAccessTokenPayload());
 
-  const {
-    data: { data: lookerAccessToken } = {},
-  } = useFetchLookerAccessToken()
+  const { data: { data: lookerAccessToken } = {} } =
+    useFetchLookerAccessToken();
 
   const {
     data: { data: productsRes = [] } = {},
     isError: productsError,
     status: productsStatus,
-    isLoading: isProductsLoading
-  } = useFetchProducts()
+    isLoading: isProductsLoading,
+  } = useFetchProducts();
 
   const {
     data: { data: userMetadata = null } = {},
-    isLoading: isUserMetadataLoading
-  } = useFetchUserMetadata()
+    isLoading: isUserMetadataLoading,
+  } = useFetchUserMetadata();
 
   const {
     data: { data: embeddedUrl } = {},
     isFetching: isEmbedUrlLoading,
     isError: isEmbedUrlError,
     refetch: refetchEmbedUrl,
-    status
+    status,
   } = useFetchEmbeddedUrl(
     currentProduct?.apiIdentifierKey,
-    buildEmbedUrlParams(
-      currentProduct,
-      Object.fromEntries([...searchParams])
-    )
-  )
+    buildEmbedUrlParams(currentProduct, Object.fromEntries([...searchParams]))
+  );
 
-  const hierarchyRes = useFetchHierarchies(products)
+  const hierarchyRes = useFetchHierarchies(products);
 
-  const {
-    data: { data: filtersData = [] } = {},
-    isLoading: isFiltersLoading,
-  } = useFetchFilters()
+  const { data: { data: filtersData = [] } = {}, isLoading: isFiltersLoading } =
+    useFetchFilters();
 
   useFetchCIFFields(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
+  const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
+  const showRoadmapFeature = !!userMetadata?.showRoadmapFeature;
+
+  const { data: roadmapFeatures, refetch: refetchRoadmapFeatures } = useFetchRoadmapFeatures();
+
   useEffect(() => {
-    setGlobalFilters(searchParams)
-  }, [searchParams])
+    const roadmapFeatureIds = roadmapFeatures?.data?.content?.map((item) => item.id);
+    const seenRoadmapFeatures = JSON.parse(getItemFromLocalStorage(SEEN_ROADMAP_FEATURES_LS_KEY)) || [];
+    setUnseenRoadmapFeaturesCount(roadmapFeatureIds?.filter((id) => !seenRoadmapFeatures.includes(id)).length);
+  }, [roadmapFeatures, seenRoadmapFeatures]);
+
+  useEffect(() => {
+    setGlobalFilters(searchParams);
+  }, [searchParams]);
 
   useEffect(() => {
     if (!!products?.length) {
-      const currentRoute = products.find(item => location.pathname === item.route)
+      const currentRoute = products.find(
+        (item) => location.pathname === item.route
+      );
       const params = Object.fromEntries([...searchParams]);
       if (!!currentRoute) {
         if (!currentProduct) {
-          setCurrentProduct(currentRoute)
-          return
+          setCurrentProduct(currentRoute);
+          return;
         }
-        setCurrentProduct(currentRoute)
-        if (!Object.keys(params || {})?.length || !params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) {
+        setCurrentProduct(currentRoute);
+        if (
+          !Object.keys(params || {})?.length ||
+          !params[LOOKER_FILTER_KEYS.DASHBOARD_ID]
+        ) {
           if (!!dashboards) {
             setSearchParams({
               ...params,
-              [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || ""
-            })
+              [LOOKER_FILTER_KEYS.DASHBOARD_ID]:
+                dashboards?.[currentRoute.dashboardMapIdentifierKey]?.id || "",
+            });
           }
-          return
+          return;
         }
       } else {
-        const sections = [...getSections(additionalDashboards)]
+        const sections = [...getSections(additionalDashboards)];
         const selected = sections
-          .flatMap(item => item.options)
-          .find(item => {
-            if (!!item?.isActive) return item.isActive(location)
-            return true
-          })
+          .flatMap((item) => item.options)
+          .find((item) => {
+            if (!!item?.isActive) return item.isActive(location);
+            return true;
+          });
         if (selected?.title !== currentProduct?.title) {
-          setCurrentProduct(selected)
+          setCurrentProduct(selected);
         }
       }
     }
-  }, [searchParams, location, products, globalFilters, dashboards, currentProduct, setSearchParams])
+  }, [
+    searchParams,
+    location,
+    products,
+    globalFilters,
+    dashboards,
+    currentProduct,
+    setSearchParams,
+  ]);
 
   useEffect(() => {
     if (!!userMetadata && !models) {
@@ -211,120 +257,149 @@ function MainApp() {
       setModels(userMetadata.models);
       setPrimaryCurrency(userMetadata.primaryCurrency.toLowerCase());
       setTimezone(userMetadata.timezone);
-      setItemInLocalStorage(TIMEZONE_LS_KEY, userMetadata.timezone)
+      setItemInLocalStorage(TIMEZONE_LS_KEY, userMetadata.timezone);
       setPublisherFilter(userMetadata.showPublisherFilter);
       setExchangeVisibility(userMetadata.exchangeVisibility);
       setAdditionalDashboards(userMetadata.additionalDashboards);
-      setShowMarketInsights(userMetadata?.showMarketInsights)
-      setAccountCount(userMetadata?.accountCount || 0)
-      setWeekStartForAccounts(userMetadata?.weekStartDay)
+      setShowMarketInsights(userMetadata?.showMarketInsights);
+      setAccountCount(userMetadata?.accountCount || 0);
+      setWeekStartForAccounts(userMetadata?.weekStartDay);
     }
-    if (!!userMetadata && userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR) {
-      setSearchParams(prev => {
-        const params = Object.fromEntries([...prev])
-        return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] ? params : { ...params, [LOOKER_FILTER_KEYS.CURRENCY_RATE]: userMetadata.primaryCurrency.toLowerCase() }
-      })
+    if (
+      !!userMetadata &&
+      userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR
+    ) {
+      setSearchParams((prev) => {
+        const params = Object.fromEntries([...prev]);
+        return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
+          ? params
+          : {
+              ...params,
+              [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
+                userMetadata.primaryCurrency.toLowerCase(),
+            };
+      });
     }
-  }, [userMetadata, setSearchParams, models])
+  }, [userMetadata, setSearchParams, models]);
 
   useEffect(() => {
     if (!embedUrl) {
       if (!!currentProduct) {
         if (!!Object.keys(dashboards || {})?.length) {
           if (EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
-            const dashboardId = searchParams.get(LOOKER_FILTER_KEYS.DASHBOARD_ID)
+            const dashboardId = searchParams.get(
+              LOOKER_FILTER_KEYS.DASHBOARD_ID
+            );
             if (!!dashboardId) {
-              if (currentProduct.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
-                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
-              } else if (dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id === dashboardId) {
-                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true })
+              if (
+                currentProduct.productKey ===
+                PROGRAMMATIC_IDENTIFIERS.productKey
+              ) {
+                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true });
+              } else if (
+                dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id ===
+                dashboardId
+              ) {
+                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true });
               }
             }
           }
         }
       }
     }
-  }, [location.pathname, currentProduct, searchParams, dashboards, embedUrl])
+  }, [location.pathname, currentProduct, searchParams, dashboards, embedUrl]);
 
   useEffect(() => {
     if (!!lookerAccessToken?.userName) {
       setUsername(lookerAccessToken.userName);
     } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {
-      setUsername(getItemFromLocalStorage(USERNAME_LS_KEY))
+      setUsername(getItemFromLocalStorage(USERNAME_LS_KEY));
     }
-  }, [lookerAccessToken])
+  }, [lookerAccessToken]);
 
   useEffect(() => {
     if (productsStatus === "success") {
       if (!!productsError) {
-        navigate(NOT_FOUND_ROUTE)
+        navigate(NOT_FOUND_ROUTE);
       } else if (!!productsRes?.length) {
-        setProducts(productsRes
-          .filter(item => !!PRODUCTS_MAP[item])
-          .map((item) => (PRODUCTS_MAP[item])))
+        setProducts(
+          productsRes
+            .filter((item) => !!PRODUCTS_MAP[item])
+            .map((item) => PRODUCTS_MAP[item])
+        );
       } else if (!productsRes?.length) {
-        navigate(NOT_FOUND_ROUTE)
+        navigate(NOT_FOUND_ROUTE);
       }
     }
-  }, [productsRes, productsError, productsStatus])
+  }, [productsRes, productsError, productsStatus]);
 
   useEffect(() => {
     if (!!isEmbedUrlError) {
-      navigate("/error")
+      navigate("/error");
     } else if (!!embeddedUrl) {
       setEmbedUrl(embeddedUrl.embedUrl);
     }
-  }, [embeddedUrl, isEmbedUrlError])
+  }, [embeddedUrl, isEmbedUrlError]);
 
   useEffect(() => {
-    const isValid = !!hierarchyRes?.length &&
-      hierarchyRes.every(item => item.status === "success") &&
-      hierarchyRes.some(item => !!item?.data?.data?.data?.length) &&
-      !hierarchy
+    const isValid =
+      !!hierarchyRes?.length &&
+      hierarchyRes.every((item) => item.status === "success") &&
+      hierarchyRes.some((item) => !!item?.data?.data?.data?.length) &&
+      !hierarchy;
     if (isValid) {
-      const processedData = processHierarchyData(hierarchyRes, products)
-      setHierarchy(processedData)
+      const processedData = processHierarchyData(hierarchyRes, products);
+      setHierarchy(processedData);
     }
-  }, [hierarchyRes, products, hierarchy])
+  }, [hierarchyRes, products, hierarchy]);
 
   useEffect(() => {
     if (!!filtersData?.length) {
       setViews(filtersData);
     }
-  }, [filtersData])
+  }, [filtersData]);
 
   useEffect(() => {
-    if (!dashboards || !views || isFiltersLoading || !currentProduct) return
+    if (!dashboards || !views || isFiltersLoading || !currentProduct) return;
 
     const params = Object.fromEntries([...searchParams]);
-    if (!Object.keys(params).length) return
-    console.log("Search params in main app", params)
+    if (!Object.keys(params).length) return;
+    console.log("Search params in main app", params);
 
-    let dbs = Object.values(dashboards).map(item => item.id)
+    let dbs = Object.values(dashboards).map((item) => item.id);
     if (!!additionalDashboards?.length) {
-      dbs.push(...additionalDashboards.map(item => item.id))
+      dbs.push(...additionalDashboards.map((item) => item.id));
     }
-    const dbId = !!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] ? decodeURIComponent(params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) : ""
-    const isCorrectDbInParams = dbs.includes(dbId)
+    const dbId = !!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]
+      ? decodeURIComponent(params[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+      : "";
+    const isCorrectDbInParams = dbs.includes(dbId);
     if (!isCorrectDbInParams) {
-      const dashboardId = location.pathname === MARKET_INSIGHTS_ROUTE ? dashboards?.[DASHBOARD_MAP.marketInsights].id : dashboards?.[DASHBOARD_MAP.client].id
+      const dashboardId =
+        location.pathname === MARKET_INSIGHTS_ROUTE
+          ? dashboards?.[DASHBOARD_MAP.marketInsights].id
+          : dashboards?.[DASHBOARD_MAP.client].id;
       setSearchParams({
         ...params,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
-      })
-      return
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+      });
+      return;
     }
 
-    const defaultFilter = doesDefaultFilterExist(views, location)
-    if (!!defaultFilter && (!params[LOOKER_FILTER_KEYS.ACCOUNT_ID]) && !isDefaultFilterApplied) {
+    const defaultFilter = doesDefaultFilterExist(views, location);
+    if (
+      !!defaultFilter &&
+      !params[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+      !isDefaultFilterApplied
+    ) {
       filterApiUtil({
         option: "select",
         payload: defaultFilter,
         navigate,
-        searchParams
-      })
-      toggleDefaultFilterApplied(true)
-      return
+        searchParams,
+      });
+      toggleDefaultFilterApplied(true);
+      return;
     }
 
     // const filterWithIdInParams = doesFilterIdExist(views, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
@@ -336,36 +411,49 @@ function MainApp() {
     //   return
     // }
 
-    setLookerFilter(lf => {
+    setLookerFilter((lf) => {
       if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        setViewMode("new")
+        setViewMode("new");
       } else if (hasFilterBeenChangedOrApplied(lf, params)) {
-        setViewMode("")
+        setViewMode("");
       } else if (hasGlobalFiltersChanged(lf, params, currentProduct)) {
         if (!hasFilterLevelChanged(lf, params, currentProduct)) {
-          setViewMode("update")
+          setViewMode("update");
         } else {
-          setViewMode("new")
-          const paramsCopy = { ...params }
-          delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
-          setSearchParams(paramsCopy)
+          setViewMode("new");
+          const paramsCopy = { ...params };
+          delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID];
+          setSearchParams(paramsCopy);
         }
       } else {
-        setViewMode("")
+        setViewMode("");
       }
       return {
         ...LOOKER_FILTER_INITIAL_VALUES,
         ...params,
-        theme: params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true" ? "custom_dashboard_theme" : ""
-      }
+        theme:
+          params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true"
+            ? "custom_dashboard_theme"
+            : "",
+      };
     });
     setLocalWidgetFilters({
       ...LOOKER_FILTER_INITIAL_VALUES,
-      ...params
+      ...params,
     });
-    const weekStart = getWeekStartDay(params, weekStartForAccounts)
-    setWeekStart(weekStart)
-  }, [searchParams, dashboards, views, location, additionalDashboards, isDefaultFilterApplied, isFiltersLoading, currentProduct, weekStartForAccounts]);
+    const weekStart = getWeekStartDay(params, weekStartForAccounts);
+    setWeekStart(weekStart);
+  }, [
+    searchParams,
+    dashboards,
+    views,
+    location,
+    additionalDashboards,
+    isDefaultFilterApplied,
+    isFiltersLoading,
+    currentProduct,
+    weekStartForAccounts,
+  ]);
 
   useEffect(() => {
     window.onmessage = (event) => {
@@ -378,9 +466,9 @@ function MainApp() {
         searchParams,
         hierarchyData: hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey],
         setSearchParams,
-        setJobGroupDetails
-      })
-    }
+        setJobGroupDetails,
+      });
+    };
     return () => {
       window.onmessage = null;
     };
@@ -393,20 +481,20 @@ function MainApp() {
   useEffect(() => {
     if (location.pathname !== prevLocation.pathname) {
       if (EMBED_URL_REFRETCH_ROUTES.includes(location.pathname)) {
-        setEmbedUrl("")
+        setEmbedUrl("");
       }
     }
   }, [location.pathname, prevLocation, setEmbedUrl]);
 
   useEffect(() => {
     if (!!window?.clarity) {
-      const email = localStorage.getItem("email")
-      console.log("Identifying user by email", email)
+      const email = localStorage.getItem("email");
+      console.log("Identifying user by email", email);
       if (!!email) {
-        window.clarity('identify', email, null, null, email)
+        window.clarity("identify", email, null, null, email);
       }
     }
-  }, [])
+  }, []);
 
   const isCurrentDashboardUADashboard = useMemo(() => {
     if (!dashboards) {
@@ -421,7 +509,7 @@ function MainApp() {
 
   const isNavbarFilterVisible = useMemo(() => {
     if (!dashboards || !hierarchy) return false;
-    if (location.pathname === SCHEDULES_ROUTE) return false
+    if (location.pathname === SCHEDULES_ROUTE) return false;
     if (!!hierarchy && isCurrentDashboardUADashboard) return true;
     if (location.pathname === UPGRADE_ROUTE) return true;
     return false;
@@ -429,7 +517,7 @@ function MainApp() {
 
   const handleUpdateDashboard = (dashboardId, route) => {
     const params = Object.fromEntries([...searchParams]);
-    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId
+    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId;
     const isAdditional = additionalDashboards?.find(
       (item) => item?.id === dashboardId
     );
@@ -444,158 +532,191 @@ function MainApp() {
       setTimeout(() => {
         setSearchParams({
           ...params,
-        })
-      }, 100)
+        });
+      }, 100);
     } else {
-      setEmbedUrl("")
+      setEmbedUrl("");
       setTimeout(() => {
         navigate({
           pathname: route,
           search: "?" + new URLSearchParams(params).toString(),
         });
-      }, 0)
+      }, 0);
     }
   };
 
   const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
-    const params = Object.fromEntries([...searchParams])
+    const params = Object.fromEntries([...searchParams]);
     const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID];
-    const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(filterId, views, params)
+    const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(
+      filterId,
+      views,
+      params
+    );
     if (!!filterId) {
-      const advFiltersInFilter = getAdvancedFiltersFromFilters(filterId, views)
+      const advFiltersInFilter = getAdvancedFiltersFromFilters(filterId, views);
       if (!!advFiltersInFilter?.length) {
         if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {
-          const advFiltersApplied = advancedFilters.map(item => ({ ...advancedFilterOptions.find(opt => opt.name === item.key), value: item.value }))
-          const isAdvancedFiltersSame = (advFiltersApplied?.length === advFiltersInFilter?.length) && advFiltersInFilter.every(item => {
-            const [key] = Object.entries(item)[0]
-            const entry = advFiltersApplied.find(i => i.filter === key)
-            if (!!entry) {
-              const expr = toFilterExpression(item, advancedFilterOptions)
-              return entry.value === expr.value
-            }
-            return false
-          })
-          const isSame = isAdvancedFiltersSame && !hasGlobalFiltersChanged
-          setViewMode(isSame ? "" : "update")
+          const advFiltersApplied = advancedFilters.map((item) => ({
+            ...advancedFilterOptions.find((opt) => opt.name === item.key),
+            value: item.value,
+          }));
+          const isAdvancedFiltersSame =
+            advFiltersApplied?.length === advFiltersInFilter?.length &&
+            advFiltersInFilter.every((item) => {
+              const [key] = Object.entries(item)[0];
+              const entry = advFiltersApplied.find((i) => i.filter === key);
+              if (!!entry) {
+                const expr = toFilterExpression(item, advancedFilterOptions);
+                return entry.value === expr.value;
+              }
+              return false;
+            });
+          const isSame = isAdvancedFiltersSame && !hasGlobalFiltersChanged;
+          setViewMode(isSame ? "" : "update");
         } else {
-          setViewMode("update")
+          setViewMode("update");
         }
       } else if (!!advancedFilters?.length) {
-        setViewMode("update")
+        setViewMode("update");
       } else if (hasGlobalFiltersChanged) {
-        setViewMode("update")
+        setViewMode("update");
       } else {
-        setViewMode("")
+        setViewMode("");
       }
     }
-  }
+  };
 
   const defaultRoute = (() => {
-    if (!products?.length) return ""
-    const programmatic = products.find(item => item?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
-    if (!!programmatic) return programmatic.route
-    return products[0].route
-  })()
+    if (!products?.length) return "";
+    const unified = products.find(
+      (item) => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey
+    );
+    if (!!unified) return unified.route;
+    return products[0].route;
+  })();
 
   return (
     <MainAppContainer>
       <Wrapper>
-        <Sidebar
+        {!isRoadmapRoute && <Sidebar
           dashboardList={getWebViewDashboardList({
             currentDashboardId,
             currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
-            additionalDashboards
+            additionalDashboards,
           })}
           updateDashboard={handleUpdateDashboard}
           dashboards={dashboards}
-        />
-        <ContentContainer>
+        />}
+        <ContentContainer isSidebar={!isRoadmapRoute}>
           <NavBar
             setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
             isHamburgerMenuOpen={isHamburgerMenuOpen}
             isNavbarFilterVisible={isNavbarFilterVisible}
-          />
+            roadmapIframe={roadmapIframe}
+            setRoadmapIframe={setRoadmapIframe}
+            showRoadmapFeature={showRoadmapFeature}
+            unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
+          />  
           <Routes>
+            <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
+            <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />} />
             <Route
-              path={SCHEDULES_ROUTE}
-              element={<Schedules />}
+              path={CAREER_SITE_ROUTE}
+              element={
+                <CareerAndJobSite
+                  viewMode={viewMode}
+                  localWidgetFilters={localWidgetFilters}
+                />
+              }
             />
             <Route
-              path={MARKET_INSIGHTS_ROUTE}
-              element={<MarketInsights />}
+              path={CRM_ROUTE}
+              element={
+                <CRM
+                  viewMode={viewMode}
+                  localWidgetFilters={localWidgetFilters}
+                />
+              }
             />
-            <Route path={CAREER_SITE_ROUTE} element={<CareerAndJobSite
-              viewMode={viewMode}
-              localWidgetFilters={localWidgetFilters}
-            />}
+            <Route
+              path={UNIFIED_VIEW_ROUTE}
+              element={
+                <UnifiedView
+                  viewMode={viewMode}
+                  localWidgetFilters={localWidgetFilters}
+                />
+              }
             />
-            <Route path={CRM_ROUTE} element={<CRM
-              viewMode={viewMode}
-              localWidgetFilters={localWidgetFilters}
-            />}
+            <Route
+              path={JOB_SITE_ROUTE}
+              element={
+                <CareerAndJobSite
+                  viewMode={viewMode}
+                  localWidgetFilters={localWidgetFilters}
+                />
+              }
             />
-            <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
-              viewMode={viewMode}
-              localWidgetFilters={localWidgetFilters}
-            />}
+            <Route path={ERROR_ROUTE} element={<ErrorPage />} />
+            <Route path={ROADMAP_ROUTE} element={
+              <Roadmap
+                roadmapFeatures={roadmapFeatures}
+                refetch={refetchRoadmapFeatures}
+                roadmapIframe={roadmapIframe}
+                setRoadmapIframe={setRoadmapIframe}
+                setSeenRoadmapFeatures={setSeenRoadmapFeatures}
+              />
+              }
             />
-            <Route path={JOB_SITE_ROUTE} element={<CareerAndJobSite
-              viewMode={viewMode}
-              localWidgetFilters={localWidgetFilters}
-            />}
+            <Route
+              path={`${PROGRAMMATIC_ROUTE}/*`}
+              element={
+                <MainContent
+                  viewMoreDb={viewMoreDb}
+                  setViewMoreDb={setViewMoreDb}
+                  jobGroupDetails={jobGroupDetails}
+                  setJobGroupDetails={setJobGroupDetails}
+                  dbDetails={dbDetails}
+                  isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+                  viewMode={viewMode}
+                  onAdvancedFilterChange={onAdvancedFilterChange}
+                />
+              }
             />
-            <Route path={ERROR_ROUTE} element={
-              <ErrorPage />
-            } />
-            <Route path={`${PROGRAMMATIC_ROUTE}/*`} element={<MainContent
-              viewMoreDb={viewMoreDb}
-              setViewMoreDb={setViewMoreDb}
-              jobGroupDetails={jobGroupDetails}
-              setJobGroupDetails={setJobGroupDetails}
-              dbDetails={dbDetails}
-              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
-              viewMode={viewMode}
-              onAdvancedFilterChange={onAdvancedFilterChange}
-            />}
+            <Route
+              path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`}
+              exact
+              element={<Navigate to={MARKET_INSIGHTS_ROUTE} />}
             />
-            <Route path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`} exact element={<Navigate to={MARKET_INSIGHTS_ROUTE} />} />
-            {
-              !!products?.length && (
-                <Route path="/" exact element={<Navigate to={defaultRoute} />} />
-              )
-            }
-            {
-              (!isProductsLoading && !!products?.length) && (
-                <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
-              )
-            }
+            {!!products?.length && (
+              <Route path="/" exact element={<Navigate to={defaultRoute} />} />
+            )}
+            {!isProductsLoading && !!products?.length && (
+              <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
+            )}
           </Routes>
-          {
-            (isEmbedUrlLoading || isProductsLoading || isUserMetadataLoading) && (
-              <EmptyContainer>
-                <Loader size="medium" />
-              </EmptyContainer>
-            )
-          }
-          {
-            (!isEmbedUrlLoading && !!embedUrl && status === "success") && (
-              <Outlet />
-            )
-          }
+          {(isEmbedUrlLoading ||
+            isProductsLoading ||
+            isUserMetadataLoading) && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )}
+          {!isEmbedUrlLoading && !!embedUrl && status === "success" && (
+            <Outlet />
+          )}
         </ContentContainer>
-        {
-          isHamburgerMenuOpen && (
-            <HamburgerMenu
-              setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
-              updateDashboard={handleUpdateDashboard}
-              dashboardList={getMobileViewDashboardList({
-                currentDashboardId,
-                currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
-                additionalDashboards
-              })}
-            />
-          )
-        }
+        {(isHamburgerMenuOpen && !isRoadmapRoute) && (
+          <HamburgerMenu
+            setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+            updateDashboard={handleUpdateDashboard}
+            dashboardList={getMobileViewDashboardList({
+              currentDashboardId,
+              currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
+              additionalDashboards,
+            })}
+          />
+        )}
       </Wrapper>
     </MainAppContainer>
   );
