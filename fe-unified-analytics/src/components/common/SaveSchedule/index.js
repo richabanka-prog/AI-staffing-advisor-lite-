@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -339,6 +339,10 @@ const SaveOrSchedule = ({
     toggleIsOpen(false);
     toggleSaveOptions(false);
   });
+
+  useEffect(() => {
+    toggleScheduleModal(mode === "edit")
+  }, [mode])
 
   if (mode === "edit") {
     return <SaveOrScheduleContainer>

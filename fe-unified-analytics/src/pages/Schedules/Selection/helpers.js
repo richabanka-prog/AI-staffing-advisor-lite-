@@ -9,7 +9,7 @@ export const getSelectionText = ({ schedule, query, hierarchyData, product, dash
     const filters = getFiltersFromQueryString(schedule?.filters_string)
     let prod = product
     if (!product?.key) {
-      const dashboardKey = Object.entries(dashboards || {}).find(([key, value]) => value.id === schedule.lookml_dashboard_id)?.[0]
+      const dashboardKey = Object.entries(dashboards || {}).find(([key, value]) => `${value.id}_report` === schedule.lookml_dashboard_id)
       if (!dashboardKey) return ""
       prod = products.find(item => item.dashboardMapIdentifierKey === dashboardKey)
     }

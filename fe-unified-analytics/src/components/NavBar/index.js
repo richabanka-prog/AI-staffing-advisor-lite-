@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useSearchParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
@@ -18,12 +18,13 @@ import {
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 import Icon from "../common/Icon";
+import Logo from "../common/Logo";
 
 import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalDataStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
 import { ROADMAP_ROUTE } from "../../constants/AppRoutes";
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
@@ -82,7 +83,6 @@ const NavBar = ({
     }
   };
 
-  const selectedTab = location?.pathname.startsWith(REPORTS_ROUTE) ? REPORTS_TABS.find(item => item.route === location?.pathname)?.title : ""
   // useEffect(() => {
   //   initAppSwitcher();
   // }, []);
@@ -108,7 +108,6 @@ const NavBar = ({
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframe(null);
   }
-
 
   return (
     <NavBarContainer>
