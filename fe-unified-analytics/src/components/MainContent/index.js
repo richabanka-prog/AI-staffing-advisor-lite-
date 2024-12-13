@@ -37,14 +37,10 @@ function MainContent({
     globalFilters,
     advancedFilters,
     setAdvancedFilters,
-    advancedFilterOptions,
-    setAdvancedFilterOptions
   } = useGlobalFiltersStore(useShallow((state) => ({
     globalFilters: state.globalFilters,
     advancedFilters: state.advancedFilters,
     setAdvancedFilters: state.setAdvancedFilters,
-    advancedFilterOptions: state.advancedFilterOptions,
-    setAdvancedFilterOptions: state.setAdvancedFilterOptions
   })));
 
   const {
@@ -57,13 +53,12 @@ function MainContent({
     globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]
   );
 
-  useEffect(() => {
-    const advFilters = buildAdvancedFilterOptions({
+  const advancedFilterOptions = useMemo(() => {
+    return buildAdvancedFilterOptions({
       globalFilters,
       publisherFilter,
       cifFields
     })
-    setAdvancedFilterOptions(advFilters)
   }, [publisherFilter, cifFields, globalFilters])
 
   useEffect(() => {
@@ -74,8 +69,6 @@ function MainContent({
     <MainContentContainer>
       <Routes>
         <Route path="reports/*" element={<Reports
-          viewMode={viewMode}
-          setViewMode={setViewMode}
           onAdvancedFilterChange={onAdvancedFilterChange}
         />} />
         <Route
@@ -129,7 +122,6 @@ function MainContent({
               advancedFilterOptions={advancedFilterOptions}
               setAdvancedFilters={setAdvancedFilters}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
-              viewMode={viewMode}
             />
           }
         />

@@ -16,17 +16,17 @@ import {
   TextBox
 } from "./styles"
 
-import Icon from '../../common/Icon';
-import Button from '../../common/Button';
-import Tooltip from '../../common/Tooltip';
-import TextInput from '../../common/TextInput';
-import Checkbox from '../../common/Checkbox';
-import ErrorMessage from '../../common/ErrorMessage';
-import FilterLabel from '../../common/FilterLabel';
+import Icon from '../../../common/Icon';
+import Button from '../../../common/Button';
+import Tooltip from '../../../common/Tooltip';
+import TextInput from '../../../common/TextInput';
+import Checkbox from '../../../common/Checkbox';
+import ErrorMessage from '../../../common/ErrorMessage';
+import FilterLabel from '../../../common/FilterLabel';
 
-import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
-import { parseFilterExpressions } from "../../../utils/helpers"
-import { useGlobalFiltersStore } from '../../../stores/global';
+import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
+import { parseFilterExpressions } from "../../../../utils/helpers"
+import { useGlobalFiltersStore } from '../../../../stores/global';
 
 const MAIN_DBNOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard."
 const REPORTS_NOTE_TEXT = "This view will be saved with all the filters applied throughout reports."

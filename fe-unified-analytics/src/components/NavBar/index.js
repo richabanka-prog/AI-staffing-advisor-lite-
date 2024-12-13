@@ -18,7 +18,6 @@ import {
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 import Icon from "../common/Icon";
-import SaveFilters from "../SaveFilter";
 
 import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";

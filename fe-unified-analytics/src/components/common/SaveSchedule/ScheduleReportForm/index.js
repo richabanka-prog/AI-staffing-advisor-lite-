@@ -17,20 +17,20 @@ import {
   FiltersContainer
 } from "./styles"
 
-import Icon from '../../common/Icon';
-import Button from '../../common/Button';
-import Tooltip from '../../common/Tooltip';
-import TextInput from '../../common/TextInput';
-import Dropdown from '../../common/Dropdown';
-import ErrorMessage from '../../common/ErrorMessage';
-import FilterLabel from '../../common/FilterLabel';
+import Icon from '../../../common/Icon';
+import Button from '../../../common/Button';
+import Tooltip from '../../../common/Tooltip';
+import TextInput from '../../../common/TextInput';
+import Dropdown from '../../../common/Dropdown';
+import ErrorMessage from '../../../common/ErrorMessage';
+import FilterLabel from '../../../common/FilterLabel';
 
 import {
   EMAIL_LS_KEY,
   LOOKER_FILTER_KEYS,
   LOOKER_USER_ID_KEY,
   TIMEZONE_LS_KEY
-} from '../../../constants/AppConstants';
+} from '../../../../constants/AppConstants';
 import {
   DAYS,
   FREQUENCY_OPTIONS,
@@ -45,10 +45,10 @@ import {
   REPORTS_NOTE_TEXT,
   FILTERS_TO_HIDE
 } from './helpers';
-import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../utils/helpers';
-import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
-import { searchHierarchyData } from '../../../utils/searchHelpers';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../../utils/helpers';
+import { getItemFromLocalStorage } from '../../../../helpers/commonHelper';
+import { searchHierarchyData } from '../../../../utils/searchHelpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 
 const ScheduleReportForm = ({
   schedule,

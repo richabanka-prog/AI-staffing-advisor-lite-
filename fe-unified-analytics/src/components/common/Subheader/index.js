@@ -18,9 +18,9 @@ import {
   WelcomeTextContainer
 } from './styles';
 
-import ScheduleReport from '../../ScheduleReport';
 import Icon from '../Icon';
 import Datepicker from '../Datepicker';
+import SaveOrSchedule from '../SaveSchedule';
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
@@ -31,10 +31,8 @@ const Subheader = ({
   title,
   entity,
   entityType,
-  showWelcomeText = false,
-  scheduleEnabled = true,
-  advancedFilters,
   advancedFilterOptions,
+  showWelcomeText = false,
   filtersDisabled = false
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -131,19 +129,15 @@ const Subheader = ({
         )}
       </TitleContainer>
       <SaveScheduleContainer>
+        <SaveOrSchedule
+          advancedFilterOptions={advancedFilterOptions}
+        />
         <Datepicker
           selected={selectedDate}
           className="Datepicker__mobile"
           onChange={onDateChange}
           disabled={filtersDisabled}
         />
-        {scheduleEnabled && (
-          <ScheduleReport
-            type="dashboard"
-            advancedFilters={advancedFilters}
-            advancedFilterOptions={advancedFilterOptions}
-          />
-        )}
       </SaveScheduleContainer>
     </SubheaderContainer>
   );

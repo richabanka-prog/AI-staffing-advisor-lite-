@@ -15,7 +15,7 @@ import {
 import Pagination from '../../components/common/Pagination';
 import DataTable from '../../components/common/DataTable';
 import Loader from '../../components/common/Loader';
-import ScheduleReport from '../../components/ScheduleReport';
+// import ScheduleReport from '../../components/ScheduleReport';
 import { alert } from '../../components/common/Toast';
 import SearchBox from '../../components/common/SearchBox';
 import TabFilter from '../../components/common/TabFilter';
@@ -202,7 +202,7 @@ const Schedules = () => {
           </Body>
         )
       }
-      {
+      {/* {
         isEditing && (
           <ScheduleReport
             mode="edit"
@@ -215,7 +215,7 @@ const Schedules = () => {
             }}
           />
         )
-      }
+      } */}
     </SchedulesContainer>
   );
 }

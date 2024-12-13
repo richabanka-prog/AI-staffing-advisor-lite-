@@ -1,7 +1,7 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
-import { TooltipContainer } from "../../common/Tooltip/styles";
-import { FilterLabelContainer, RemoveContainer } from "../../common/FilterLabel/styles";
+import { devices } from "../../../../constants/AppConstants";
+import { TooltipContainer } from "../../../common/Tooltip/styles";
+import { FilterLabelContainer, RemoveContainer } from "../../../common/FilterLabel/styles";
 
 export const SaveFiltersContainer = styled.div`
   background-color: #FFFFFF;

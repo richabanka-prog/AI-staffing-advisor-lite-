@@ -8,7 +8,7 @@ import Loader from '../../components/common/Loader';
 import Selection from './Selection';
 
 import { getReadableCronDescription } from '../../utils/helpers';
-import { getStateFromCronExpression } from '../../components/ScheduleReport/ScheduleReportForm/helpers';
+import { getStateFromCronExpression } from '../../components/common/SaveSchedule/ScheduleReportForm/helpers';
 
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"

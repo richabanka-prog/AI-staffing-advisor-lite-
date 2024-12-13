@@ -62,10 +62,9 @@ import TotalStatsReport from './TotalStats';
 import BottomModal from '../../components/common/BottomModal';
 import ColumnSelectionMobileView from '../../components/ColumnSelectionMobileView';
 import Button from '../../components/common/Button';
-import SaveFilters from '../../components/SaveFilter';
-import ScheduleReport from '../../components/ScheduleReport';
 import Pagination from '../../components/common/Pagination';
 import ReportDownloadForm from './ReportDownloadForm';
+import SaveOrSchedule from '../../components/common/SaveSchedule';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -812,13 +811,13 @@ const Reports = ({
               className="AdvancedFilters_Reports"
             />
             <MobileFiltersContainer viewMode={viewMode}>
-              <SaveFilters
+              {/* <SaveFilters
                 type="reports"
                 viewMode={viewMode}
                 selectedTab={selectedTab}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
-              />
+              /> */}
               <ButtonContainer>
                 <Button
                   text="Download and schedule"
@@ -857,13 +856,13 @@ const Reports = ({
                           />
                         ))
                       }
-                      <ScheduleReport
+                      {/* <ScheduleReport
                         type="reports"
                         filters={lookFilters}
                         columnSelections={columnsSelected}
                         selectedTab={selectedTab}
                         advancedFilterOptions={advancedFilterOptions}
-                      />
+                      /> */}
                     </ButtonsDropdownContainer>
                   )
                 }
@@ -872,7 +871,7 @@ const Reports = ({
           </LeftFilters>
           <RightFilters>
             <FiltersContainer>
-              <ScheduleReport
+              <SaveOrSchedule
                 type="reports"
                 filters={lookFilters}
                 columnSelections={columnsSelected}
