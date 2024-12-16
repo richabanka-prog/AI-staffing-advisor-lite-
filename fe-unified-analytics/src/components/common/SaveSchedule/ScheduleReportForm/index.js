@@ -23,7 +23,7 @@ import Tooltip from '../../../common/Tooltip';
 import TextInput from '../../../common/TextInput';
 import Dropdown from '../../../common/Dropdown';
 import ErrorMessage from '../../../common/ErrorMessage';
-import FilterLabel from '../../../common/FilterLabel';
+import FilterLabel from '../FilterLabel';
 
 import {
   EMAIL_LS_KEY,
@@ -57,6 +57,7 @@ const ScheduleReportForm = ({
   checkUniqueness,
   advancedFilters,
   advancedFilterOptions,
+  showAdvancedFilters = false,
   isLoading,
   onClose,
   onSubmit
@@ -237,10 +238,14 @@ const ScheduleReportForm = ({
               {formState.selectionText}
             </TextBox>
           </InputContainer>
-          <InputContainer>
-            <Label>Applied filters</Label>
-            {advancedFilterSelection}
-          </InputContainer>
+          {
+            showAdvancedFilters && (
+              <InputContainer>
+                <Label>Applied filters</Label>
+                {advancedFilterSelection}
+              </InputContainer>
+            )
+          }
         </Inputs>
         <Selections>
           <FrequencyContainer>

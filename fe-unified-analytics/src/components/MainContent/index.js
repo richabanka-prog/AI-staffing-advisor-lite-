@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect } from "react";
+import React, { useMemo, useEffect, useState } from "react";
 import { Route, Routes, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
@@ -29,18 +29,12 @@ function MainContent({
   setJobGroupDetails,
   dbDetails,
   isCurrentDashboardUADashboard,
-  viewMode,
-  setViewMode,
   onAdvancedFilterChange
 }) {
   const {
     globalFilters,
-    advancedFilters,
-    setAdvancedFilters,
   } = useGlobalFiltersStore(useShallow((state) => ({
     globalFilters: state.globalFilters,
-    advancedFilters: state.advancedFilters,
-    setAdvancedFilters: state.setAdvancedFilters,
   })));
 
   const {
@@ -48,6 +42,8 @@ function MainContent({
   } = useGlobalDataStore(useShallow((state) => ({
     publisherFilter: state.publisherFilter,
   })))
+
+  const [advancedFilters, setAdvancedFilters] = useState([])
 
   const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
     globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]

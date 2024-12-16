@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { devices } from "../../../../constants/AppConstants";
 import { TooltipContainer } from "../../../common/Tooltip/styles";
-import { FilterLabelContainer, RemoveContainer } from "../../../common/FilterLabel/styles";
+import { FilterLabelContainer } from "../FilterLabel/styles";
 
 export const SaveFiltersContainer = styled.div`
   background-color: #FFFFFF;
@@ -58,15 +58,12 @@ export const FiltersContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  overflow: visible;
 
   ${FilterLabelContainer} {
     background: #E2E8F0;
     border-radius: 10rem;
     cursor: default;
-    
-    ${RemoveContainer} {
-      display: none;
-    }
   }
 `
 export const Inputs = styled.div`

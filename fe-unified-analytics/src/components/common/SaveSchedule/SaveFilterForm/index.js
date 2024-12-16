@@ -22,7 +22,7 @@ import Tooltip from '../../../common/Tooltip';
 import TextInput from '../../../common/TextInput';
 import Checkbox from '../../../common/Checkbox';
 import ErrorMessage from '../../../common/ErrorMessage';
-import FilterLabel from '../../../common/FilterLabel';
+import FilterLabel from '../FilterLabel';
 
 import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
 import { parseFilterExpressions } from "../../../../utils/helpers"
@@ -44,6 +44,7 @@ const SaveFilterForm = ({
   filter,
   isLoading,
   checkUniqueness,
+  showAdvancedFilters = false,
   advancedFilters,
   advancedFilterOptions,
   onClose,
@@ -162,10 +163,14 @@ const SaveFilterForm = ({
               {selectionText}
             </TextBox>
           </InputContainer>
-          <InputContainer>
-            <Label>Applied filters</Label>
-            {advancedFilterSelection}
-          </InputContainer>
+          {
+            showAdvancedFilters && (
+              <InputContainer>
+                <Label>Applied filters</Label>
+                {advancedFilterSelection}
+              </InputContainer>
+            )
+          }
         </Inputs>
         <Selections>
           <Checkbox

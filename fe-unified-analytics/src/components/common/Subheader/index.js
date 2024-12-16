@@ -31,7 +31,9 @@ const Subheader = ({
   title,
   entity,
   entityType,
+  advancedFilters,
   advancedFilterOptions,
+  showAdvancedFiltersInForm = false,
   showWelcomeText = false,
   filtersDisabled = false
 }) => {
@@ -130,7 +132,9 @@ const Subheader = ({
       </TitleContainer>
       <SaveScheduleContainer>
         <SaveOrSchedule
+          advancedFilters={advancedFilters}
           advancedFilterOptions={advancedFilterOptions}
+          showAdvancedFiltersInForm={showAdvancedFiltersInForm}
         />
         <Datepicker
           selected={selectedDate}

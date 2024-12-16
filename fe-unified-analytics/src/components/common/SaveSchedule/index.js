@@ -52,7 +52,9 @@ const SaveOrSchedule = ({
   type = "dashboard",
   selectedTab,
   columnSelections,
+  advancedFilters,
   advancedFilterOptions,
+  showAdvancedFiltersInForm = false,
   filters,
   schedule,
   mode,
@@ -73,12 +75,10 @@ const SaveOrSchedule = ({
   const {
     currentProduct,
     globalFilters,
-    advancedFilters,
     viewMode,
   } = useGlobalFiltersStore(useShallow((state) => ({
     currentProduct: state.currentProduct,
     globalFilters: state.globalFilters,
-    advancedFilters: state.advancedFilters,
     viewMode: state.viewMode,
   })))
 
@@ -355,6 +355,7 @@ const SaveOrSchedule = ({
               checkUniqueness={checkScheduleUniqueness}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
+              showAdvancedFilters={showAdvancedFiltersInForm}
               isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading}
               onClose={handleScheduleModalClose}
               onSubmit={handleScheduleSubmit}
@@ -367,6 +368,7 @@ const SaveOrSchedule = ({
                 checkUniqueness={checkScheduleUniqueness}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
+                showAdvancedFilters={showAdvancedFiltersInForm}
                 isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading}
                 onClose={handleScheduleModalClose}
                 onSubmit={handleScheduleSubmit}
@@ -442,6 +444,7 @@ const SaveOrSchedule = ({
               isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
+              showAdvancedFilters={showAdvancedFiltersInForm}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
             />
@@ -455,6 +458,7 @@ const SaveOrSchedule = ({
                 checkUniqueness={checkFilterUniqueness}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
+                showAdvancedFilters={showAdvancedFiltersInForm}
                 isLoading={isCreateFilterLoading || isUpdateFilterLoading}
                 onSubmit={handleSaveFilter}
                 onClose={() => toggleSaveFiltersModal(false)}
@@ -471,6 +475,7 @@ const SaveOrSchedule = ({
               checkUniqueness={checkScheduleUniqueness}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
+              showAdvancedFilters={showAdvancedFiltersInForm}
               isLoading={isScheduleLoading || isCreateQueryLoading}
               onClose={() => {
                 toggleScheduleModal(false)
@@ -485,6 +490,7 @@ const SaveOrSchedule = ({
                 checkUniqueness={checkScheduleUniqueness}
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
+                showAdvancedFilters={showAdvancedFiltersInForm}
                 isLoading={isScheduleLoading || isCreateQueryLoading}
                 onClose={() => {
                   toggleScheduleModal(false)

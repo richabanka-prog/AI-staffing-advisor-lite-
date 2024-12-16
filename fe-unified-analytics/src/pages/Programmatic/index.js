@@ -271,6 +271,7 @@ export const Programmatic = ({
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
             filtersDisabled={isDbLoading}
+            showAdvancedFiltersInForm={true}
           />
         )}
         {isCurrentDashboardUADashboard && (

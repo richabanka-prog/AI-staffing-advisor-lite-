@@ -164,19 +164,16 @@ const Reports = ({
     globalFilters,
     viewMode,
     setViewMode,
-    advancedFilters,
-    setAdvancedFilters,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       viewMode: state.viewMode,
       setViewMode: state.setViewMode,
-      advancedFilters: state.advancedFilters,
-      setAdvancedFilters: state.setAdvancedFilters,
     }))
   );
 
   const [selectedTab, setSelectedTab] = useState("")
+  const [advancedFilters, setAdvancedFilters] = useState([])
   const [selectedDate, setSelectedDate] = useState(null);
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
   const [columnSelections, setColumnSelections] = useState(null)
@@ -877,6 +874,7 @@ const Reports = ({
                 columnSelections={columnsSelected}
                 selectedTab={selectedTab}
                 advancedFilterOptions={advancedFilterOptions}
+                showAdvancedFiltersInForm={true}
               />
             </FiltersContainer>
             <Datepicker
