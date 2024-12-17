@@ -57,10 +57,6 @@ function MainContent({
     })
   }, [publisherFilter, cifFields, globalFilters])
 
-  useEffect(() => {
-    onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
-  }, [advancedFilters, advancedFilterOptions, onAdvancedFilterChange])
-
   return (
     <MainContentContainer>
       <Routes>
@@ -116,7 +112,10 @@ function MainContent({
               setJobGroupDetails={setJobGroupDetails}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
-              setAdvancedFilters={setAdvancedFilters}
+              setAdvancedFilters={(advFilters) => {
+                setAdvancedFilters(advFilters)
+                onAdvancedFilterChange(advFilters, advancedFilterOptions)
+              }}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
             />
           }

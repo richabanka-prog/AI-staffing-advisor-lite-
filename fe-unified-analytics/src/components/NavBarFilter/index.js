@@ -189,7 +189,7 @@ const NavBarFilter = ({
       }
 
       onTrackMixPanelEvent("Navigation Filter Action", {
-        "Screen name" : getScreenName(),
+        "Screen name": getScreenName(),
         ...(!!selections?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
           [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: selections.name[LOOKER_FILTER_KEYS.ACCOUNT_ID],
         }),

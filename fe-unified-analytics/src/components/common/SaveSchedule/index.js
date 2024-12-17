@@ -397,7 +397,6 @@ const SaveOrSchedule = ({
                   onMouseEnter={() => option.options && toggleSaveOptions(true)}
                   onMouseLeave={() => option.options && toggleSaveOptions(false)}
                   onClick={() => {
-                    console.log("clicked", option)
                     if (option.disabled) return
                     handleOptionSelect(option)
                   }}

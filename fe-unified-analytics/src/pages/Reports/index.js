@@ -873,6 +873,7 @@ const Reports = ({
                 filters={lookFilters}
                 columnSelections={columnsSelected}
                 selectedTab={selectedTab}
+                advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
                 showAdvancedFiltersInForm={true}
               />

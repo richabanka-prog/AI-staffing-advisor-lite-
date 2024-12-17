@@ -79,7 +79,9 @@ export const FILTERS_TO_HIDE = [
   "sourceWiseDatePeriod",
   "periodOverPeriodDatePeriod",
   "performanceBreakdownEntityFilter",
-  "sort_by"
+  "sort_by",
+  "visitorsParam",
+  "visitorsByCampaignParam"
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {

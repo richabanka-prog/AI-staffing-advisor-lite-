@@ -14,7 +14,7 @@ export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: ${props => props.bold ? "600" : "400"};
   color: #374151;
-  width: ${props => props.overflow ? "10rem" : "auto"};
+  max-width: ${props => props.overflow ? "10rem" : "auto"};
   overflow: ${props => props.overflow ? "hidden" : "visible"};
   text-overflow: ${props => props.overflow ? "ellipsis" : "auto"};
   white-space: nowrap;

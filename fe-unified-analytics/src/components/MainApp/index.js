@@ -154,6 +154,7 @@ function MainApp() {
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false)
+  const prevFilters = useRef(null);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -418,31 +419,13 @@ function MainApp() {
     //   return
     // }
 
-    setLookerFilter((lf) => {
-      if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        setViewMode("new");
-      } else if (hasFilterBeenChangedOrApplied(lf, params)) {
-        setViewMode("");
-      } else if (hasGlobalFiltersChanged(lf, params, currentProduct)) {
-        if (!hasFilterLevelChanged(lf, params, currentProduct)) {
-          setViewMode("update");
-        } else {
-          setViewMode("new");
-          const paramsCopy = { ...params };
-          delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID];
-          setSearchParams(paramsCopy);
-        }
-      } else {
-        setViewMode("");
-      }
-      return {
-        ...LOOKER_FILTER_INITIAL_VALUES,
-        ...params,
-        theme:
-          params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true"
-            ? "custom_dashboard_theme"
-            : "",
-      };
+    setLookerFilter({
+      ...LOOKER_FILTER_INITIAL_VALUES,
+      ...params,
+      theme:
+        params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true"
+          ? "custom_dashboard_theme"
+          : "",
     });
     setLocalWidgetFilters({
       ...LOOKER_FILTER_INITIAL_VALUES,
@@ -461,6 +444,28 @@ function MainApp() {
     currentProduct,
     weekStartForAccounts,
   ]);
+
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const prev = prevFilters.current;
+    if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      setViewMode("new");
+    } else if (hasFilterBeenChangedOrApplied(prev, params)) {
+      setViewMode("");
+    } else if (hasGlobalFiltersChanged(prev, params, currentProduct)) {
+      if (!hasFilterLevelChanged(prev, params, currentProduct)) {
+        setViewMode("update");
+      } else {
+        setViewMode("new");
+        const paramsCopy = { ...params };
+        delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID];
+        setSearchParams(paramsCopy);
+      }
+    } else {
+      setViewMode("");
+    }
+    prevFilters.current = params;
+  }, [searchParams, currentProduct])
 
   useEffect(() => {
     window.onmessage = (event) => {
@@ -592,7 +597,7 @@ function MainApp() {
         setViewMode("");
       }
     }
-  }, [])
+  }, [views, searchParams, setViewMode])
 
   const defaultRoute = (() => {
     if (!products?.length) return "";

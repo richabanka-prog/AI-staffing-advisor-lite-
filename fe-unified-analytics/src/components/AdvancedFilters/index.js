@@ -35,7 +35,7 @@ const EXTENDED_FILTERS = [
   { title: "ends with" },
 ]
 
-const MULTISELECT_FILTERS = [
+export const MULTISELECT_FILTERS = [
   {
     name: "Publisher type",
     placeholder: "Search publishers",

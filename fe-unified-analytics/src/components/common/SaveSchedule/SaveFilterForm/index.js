@@ -24,9 +24,10 @@ import Checkbox from '../../../common/Checkbox';
 import ErrorMessage from '../../../common/ErrorMessage';
 import FilterLabel from '../FilterLabel';
 
-import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
+import { LOOKER_FILTER_KEYS, STRING_SEPARATOR, EXPANSIONS_TYPES, PUBLISHER_TYPES } from '../../../../constants/AppConstants';
 import { parseFilterExpressions } from "../../../../utils/helpers"
 import { useGlobalFiltersStore } from '../../../../stores/global';
+import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';
 
 const MAIN_DBNOTE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard."
 const REPORTS_NOTE_TEXT = "This view will be saved with all the filters applied throughout reports."
@@ -69,6 +70,19 @@ const SaveFilterForm = ({
 
   const advancedFilterSelection = useMemo(() => {
     if (!advancedFilters?.length) return <TextBox>None</TextBox>
+    let appliedFiltersStr = ""
+    const entry = advancedFilters[0]
+    const isMultiSelect = MULTISELECT_FILTERS.find(i => i.name === entry.key)
+    if (!!isMultiSelect) {
+      const filterStrings = entry.value.split(STRING_SEPARATOR)
+      const multiselects = MULTISELECT_FILTERS.
+        flatMap(item => item.options)
+        .filter(item => filterStrings.includes(item.value))
+      appliedFiltersStr = multiselects.map(item => item.name).join(", ")
+    } else {
+      appliedFiltersStr = entry.value.split(STRING_SEPARATOR).join(", ")
+    }
+
     return (
       <FiltersContainer>
         {
@@ -76,7 +90,7 @@ const SaveFilterForm = ({
             <FilterLabel
               key={item.key}
               label={`${item.key} ${item.matcher}`}
-              text={item.value}
+              text={appliedFiltersStr}
             />
           ))
         }
