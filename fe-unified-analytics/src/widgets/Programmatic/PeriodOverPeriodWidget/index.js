@@ -58,6 +58,7 @@ const TrendAnalysis = ({
     setTrendAnalysisOption(option);
     onTrackMixPanelEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "Programmatic Analytics",
       "Option Selected": option?.display,
     });
   };
@@ -66,6 +67,7 @@ const TrendAnalysis = ({
     setPeriodOption(option);
     onTrackMixPanelEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "Programmatic Analytics",
       "Option Selected": option?.display,
     });
 
@@ -158,6 +160,13 @@ const TrendAnalysis = ({
                         field: config?.timeFilterUpdateKey,
                         value: option.key,
                       })
+                    }
+                    if(!!option){
+                      onTrackMixPanelEvent("Period over period widget time Option Selected", {
+                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                        "Screen name": config?.screenName || "Programmatic Analytics",
+                        "Selection Made": option?.key,
+                      });
                     }
                   }}
                   customOptionsContainerStyle={

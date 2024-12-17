@@ -85,6 +85,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
       title: {
         text: getYAxisLabel(metric, currencyKey),
       },
+      min: 0,
       opposite: true,
     },
     tooltip: {

@@ -52,7 +52,7 @@ const TrafficAndReachWidget = ({
         "Traffic and reach Option Selected",
         {
           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": "Career site",
+          "Screen name": config?.screenName || "Career Analytics",
           "Visitors Selected": option?.display
         }
       );

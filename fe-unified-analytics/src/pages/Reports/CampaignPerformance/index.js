@@ -9,7 +9,7 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchCampaignPerformanceData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers"
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers"
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -18,6 +18,8 @@ const CampaignPerformanceReport = ({
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
@@ -29,7 +31,7 @@ const CampaignPerformanceReport = ({
 
   const {
     data: { data = [] } = {},
-    isLoading,
+    status
   } = useFetchCampaignPerformanceData(
     buildPayload(lookFilters, columnSelections, advancedFilters, CAMPAIGN_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters)
@@ -40,9 +42,9 @@ const CampaignPerformanceReport = ({
 
     const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[CAMPAIGN_REPORT_TITLE].CURRENCY_KEY)
 
-    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
 
-    if (!dimensions?.length || !metrics?.length) return []
+    if (!dimensions?.length && !metrics?.length) return []
 
     return [
       ...dimensions.map((item) => ({
@@ -78,28 +80,30 @@ const CampaignPerformanceReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading)
-  }, [isLoading, onLoad])
+    onLoad(status !== "success")
+  }, [onLoad, status])
 
   return (
     <CampaignPerformanceContainer>
       {
-        (isLoading) && (
+        (status !== "success") && (
           <ReportsLoader
             isDownloading={isDownloading}
-            isLoading={isLoading}
             onDownload={onDownload}
           />
         )
       }
       {
-        (!isLoading && !!columns?.length) && (
+        (status === "success" && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}
-            pinnedColumns={pinnedColumns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
             className="CampaignPerformanceTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
           />
         )
       }

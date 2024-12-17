@@ -32,6 +32,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
       title: {
         enabled: false,
       },
+      min: 0,
     },
     xAxis: {
       title: {

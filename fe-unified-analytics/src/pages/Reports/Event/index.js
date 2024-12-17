@@ -9,7 +9,7 @@ import ReportsLoader from "../../../components/common/ReportsLoader";
 import { EVENT_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchEventReportData } from "../../../api/reports";
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from "../../../utils/helpers";
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers";
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers";
 import { EVENT_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -18,6 +18,8 @@ const EventReport = ({
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
@@ -27,7 +29,7 @@ const EventReport = ({
     models: state.models,
   })))
 
-  const { data: { data = [] } = {}, isLoading } = useFetchEventReportData(
+  const { data: { data = [] } = {}, status } = useFetchEventReportData(
     buildPayload(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE)
   );
@@ -37,9 +39,9 @@ const EventReport = ({
 
     const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[EVENT_REPORT_TITLE].CURRENCY_KEY)
 
-    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
 
-    if (!dimensions?.length || !metrics?.length) return []
+    if (!dimensions?.length && !metrics?.length) return []
 
     return [
       ...dimensions.map((item, index) => ({
@@ -97,27 +99,33 @@ const EventReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading);
-  }, [isLoading, onLoad]);
+    onLoad(status !== "success");
+  }, [onLoad, status]);
 
   return (
     <EventReportContainer>
-      {isLoading && (
-        <ReportsLoader
-          isDownloading={isDownloading}
-          isLoading={isLoading}
-          onDownload={onDownload}
-        />
-      )}
-      {!isLoading && !!columns?.length && (
-        <DataTable
-          data={data}
-          columns={columns}
-          pinnedColumns={pinnedColumns}
-          className="EventReportTable"
-          onPinnedColumnsChange={onPinnedColumnsChange}
-        />
-      )}
+      {
+        status !== "success" && (
+          <ReportsLoader
+            isDownloading={isDownloading}
+            onDownload={onDownload}
+          />
+        )
+      }
+      {
+        (status === "success" && !!columns?.length) && (
+          <DataTable
+            data={data}
+            columns={columns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
+            className="EventReportTable"
+            onPinnedColumnsChange={onPinnedColumnsChange}
+          />
+        )
+      }
     </EventReportContainer>
   );
 };

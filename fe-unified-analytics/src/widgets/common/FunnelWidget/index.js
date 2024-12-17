@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 
 import {
   FunnelWidgetContainer,
@@ -22,18 +22,26 @@ import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
 import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
+import Tooltip from "../../../components/common/Tooltip";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
-const STATS_TITLE_STYLE = {
-  overflow: "hidden",
-  display: "-webkit-box",
-  WebkitBoxOrient: "vertical",
-  wordBreak: "break-all",
-  width: "max-content",
-};
+const getTitleStyles = (count, ref) => {
+  if (count <= 4) return {}
+  const containerWidth = ref?.current?.clientWidth
+  const totalWidth = containerWidth - 32
+  const width = totalWidth / count
+  return {
+    overflow: "hidden",
+    wordBreak: "break-all",
+    width: `${width - 32}px`,
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  };
+}
 
 const FunnelWidget = ({
   data,
@@ -44,6 +52,7 @@ const FunnelWidget = ({
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null)
+  const containerRef = useRef(null)
 
   const chartData = useMemo(() => {
     if (!data?.length || !config) return null
@@ -55,8 +64,6 @@ const FunnelWidget = ({
     const parsed = parseFunnelData(data, config?.dataConfig);
     const stats = parsed?.stats;
     const options = constructFunnelChart(parsed?.parsedData, uiConfig, config);
-
-    console.log("chart data in funnel widget", { stats, options })
 
     return {
       stats,
@@ -74,7 +81,7 @@ const FunnelWidget = ({
         "Funnel chart Option Selected",
         {
           [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": "Career site",
+          "Screen name": config?.screenName || "",
           "Option Selected": option?.[config?.optionValueKey || "name"]
         }
       );
@@ -95,7 +102,7 @@ const FunnelWidget = ({
   }, [options, filters, config]);
 
   return (
-    <FunnelWidgetContainer isEmpty={!data?.length || !chartData}>
+    <FunnelWidgetContainer isEmpty={!data?.length || !chartData} ref={containerRef}>
       <HeaderContainer screenWidth={uiConfig?.width} showFirstFunnelLevelCheckbox={!!config?.showFirstFunnelLevelCheckbox}>
         {
           !!config?.showTitle && <Title text={config.title} />
@@ -116,39 +123,36 @@ const FunnelWidget = ({
       {
         (!!data?.length && !!chartData) && (
           <ContentContainer>
-            {!!chartData?.stats?.length && (
-              <StatsContainer
-                screenWidth={uiConfig?.width}
-                isNormalWidget={!!config?.viewMore}
-              >
-                {
-                  chartData.stats.map((stat, index) => (
-                    <StatContainer key={stat.title}>
-                      <Stats firstChild={index === 0} lastChild={index === chartData?.stats?.length - 1}>
-                        <Title
-                          title={stat.title}
-                          text={stat.title}
-                          styles={STATS_TITLE_STYLE}
-                        />
+            {
+              !!chartData?.stats?.length && (
+                <StatsContainer
+                  screenWidth={uiConfig?.width}
+                  isNormalWidget={!!config?.viewMore}
+                >
+                  {
+                    !!chartData?.stats &&
+                    chartData.stats.map((stat, index, self) => (
+                      <Stats key={stat.title}>
+                        <Tooltip text={stat.title} position="bottom">
+                          <Title
+                            text={stat.title}
+                            styles={getTitleStyles(self.length, containerRef)}
+                          />
+                        </Tooltip>
                         {stat.value !== 0 ? (
                           <>
                             <Value>{stat.value.toLocaleString("en-US")}</Value>
-                            {index !== 0 ? (
-                              <Stat>{getDrop(stat.drop)}</Stat>
-                            ) : null}
+                            {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
                           </>
                         ) : (
-                          <EmptyText
-                            text="No data"
-                            style={{ width: "max-content" }}
-                          />
+                          <EmptyText text="No data" style={{ width: "max-content" }} />
                         )}
                       </Stats>
-                    </StatContainer>
-                  ))
-                }
-              </StatsContainer>
-            )}
+                    ))
+                  }
+                </StatsContainer>
+              )
+            }
             {!!chartData?.options && <Chart options={chartData?.options} />}
           </ContentContainer>
         )

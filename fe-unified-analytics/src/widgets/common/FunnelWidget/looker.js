@@ -62,7 +62,7 @@ looker.plugins.visualizations.add({
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log(`configs in ${config?.title || ""} configs funnel widget`, configs);
+    console.log(`configs in ${config?.title || ""} funnel widget`, configs);
 
     console.log(`queryResponse in ${config?.title || ""} funnel widget`, queryResponse);
 

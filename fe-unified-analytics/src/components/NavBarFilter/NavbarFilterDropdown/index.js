@@ -21,7 +21,7 @@ import ViewSelection from '../ViewSelection';
 import FilterSelection from '../FilterSelection';
 import SearchBox from '../../common/SearchBox';
 import Icon from '../../common/Icon';
-import Tab from '../../common/RouterTab';
+import Tab from '../../common/Tab';
 import Title from '../../common/Title';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
@@ -204,7 +204,7 @@ const NavbarFilterDropdown = ({
                       displayKey="name"
                       selected={selectedTab}
                       link={false}
-                      onTabChange={setSelectedTab}
+                      onTabChange={(tab) => setSelectedTab(tab.name)}
                     />
                   </TabsContainer>
                 )

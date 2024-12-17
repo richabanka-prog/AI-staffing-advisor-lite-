@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   SpendAndImpactWidgetContainer,
   Header,
+  TitleContainer,
   InfoContainer,
   IconContainer,
   Arrow,
@@ -24,6 +25,8 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData, parseOptions } from "./helpers";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const SpendAndImpactWidget = ({
   data,
@@ -43,6 +46,13 @@ const SpendAndImpactWidget = ({
 
   const handleCampaignFilterChange = (option) => {
     setSelection(option);
+    if(!!option){
+      onTrackMixPanelEvent("Spend And Impact Option selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": config?.screenName || "",
+        "Selection Made": option,
+      });
+    }
   };
 
   useEffect(() => {
@@ -62,31 +72,33 @@ const SpendAndImpactWidget = ({
       {
         !!config?.showTitle && (
           <Header>
-            <Title text={config?.title || ""} />
-            {
-              !!config?.infoText && (
-                <IconContainer>
-                  <Icon
-                    name="info"
-                    onMouseEnter={() => toggleHovering(true)}
-                    onMouseLeave={() => toggleHovering(false)}
-                    height="18"
-                    width="18"
-                    style={{ cursor: "pointer", paddingTop: "0.1rem" }}
-                  />
-                  {
-                    isInfoHovering && (
-                      <>
-                        <InfoContainer screenWidth={uiConfig?.width}>
-                          <p>{config?.infoText || ""}</p>
-                        </InfoContainer>
-                        <Arrow />
-                      </>
-                    )
-                  }
-                </IconContainer>
-              )
-            }
+            <TitleContainer>
+              <Title text={config?.title || ""} />
+              {
+                !!config?.infoText && (
+                  <IconContainer>
+                    <Icon
+                      name="info"
+                      onMouseEnter={() => toggleHovering(true)}
+                      onMouseLeave={() => toggleHovering(false)}
+                      height="18"
+                      width="18"
+                      style={{ cursor: "pointer", paddingTop: "0.1rem" }}
+                    />
+                    {
+                      isInfoHovering && (
+                        <>
+                          <InfoContainer screenWidth={uiConfig?.width}>
+                            <p>{config?.infoText || ""}</p>
+                          </InfoContainer>
+                          <Arrow />
+                        </>
+                      )
+                    }
+                  </IconContainer>
+                )
+              }
+            </TitleContainer>
             {!!config?.optionSelection && (
               <Dropdown
                 options={options}

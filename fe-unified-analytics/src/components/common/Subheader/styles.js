@@ -40,7 +40,7 @@ export const Text = styled.div`
 `
 export const SaveScheduleContainer = styled.div`
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 1rem;
 
   .Subheader__button {

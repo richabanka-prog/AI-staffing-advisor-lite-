@@ -2,18 +2,19 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const SupplyDemandWidgetContainer = styled.div`
-  height: calc(100vh - 20px);
   padding: 0.75rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;
   padding-top: 0.75rem;
+  flex: 1;
+  height: 100%;
 
   ${(props) =>
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       padding-top: 0;
-      height: calc(-50px + 100vh);
+      height: 100%;
     `}
 `;
 export const Header = styled.div``;

@@ -24,7 +24,7 @@ const COLORS = [
   "#FFA996",
 ];
 const COLUMN_COLOR = "#6E78D9";
-const LINE_COLOR = "#B2B9CF";
+const LINE_COLOR = "#30388D80";
 
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },

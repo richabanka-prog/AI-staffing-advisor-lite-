@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { devices, SIZES } from "../../constants/AppConstants";
+import { devices } from "../../constants/AppConstants";
 
 export const ProgrammaticContainer = styled.div`
   display: flex;
@@ -17,61 +17,6 @@ export const ProgrammaticContainer = styled.div`
 
   .Multiselect {
     top: 2.5rem !important;
-  }
-
-  .embeddedDashboard {
-    height: ${(props) =>
-    props.isCurrentDashboardUADashboard
-      ? "calc(100vh - 15rem)"
-      : "calc(100vh - 3.5rem)"};
-    width: calc(100% + 7rem);
-    margin: 0 1.5rem 0 -3.5rem;
-  }
-
-  @media screen and ${devices.mobile} {
-    .embeddedDashboard {
-      width: 100%;
-      height: ${(props) =>
-    props.isCurrentDashboardUADashboard
-      ? "calc(100vh - 19rem)"
-      : "calc(100vh - 3.5rem)"};
-      margin: 0 0 0 0;
-    }
-  }
-
-  @media screen and (min-width: ${SIZES.MOBILE}) and (max-width: ${SIZES.TABLET}) {
-    .embeddedDashboard {
-      width: 100%;
-      height: ${(props) =>
-    props.isCurrentDashboardUADashboard
-      ? "calc(100vh - 19rem)"
-      : "calc(100vh - 3.5rem)"};
-      margin: 0 0.75rem 0 0;
-    }
-  }
-
-  @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
-    .embeddedDashboard {
-      width: calc(100% + 2rem);
-      height: calc(-13rem + 100vh);
-      margin: 0 0.76rem 0 -1rem;
-    }
-  }
-
-  @media only screen and (min-width: 1215px) and (max-width: 1376px) {
-    .embeddedDashboard {
-      width: calc(100% + 3rem);
-      height: calc(-13rem + 100vh);
-      margin: 0 0.76rem 0 -1.5rem;
-    }
-  }
-
-  @media only screen and (min-width: 1376px) and (max-width: 1536px) {
-    .embeddedDashboard {
-      width: calc(100% + 7rem);
-      height: calc(-13rem + 100vh);
-      margin: 0 0.76rem 0 -3.5rem;
-    }
   }
 `;
 export const ContentContainer = styled.div`

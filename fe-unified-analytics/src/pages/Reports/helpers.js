@@ -7,6 +7,10 @@ import {
 import {
   REPORTS_CONFIG_MAP,
   CAMPAIGN_REPORT_TITLE,
+  JOB_PERFORMANCE_REPORT_TITLE,
+  EXPANSIONS_REPORT_TITLE,
+  TOTAL_STATS_REPORT_TITLE,
+  EVENT_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
@@ -14,6 +18,16 @@ const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
 const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
 
 const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
+
+export const COLUMN_ORDER = [
+  {
+    title: "Pinned columns (Max 4)", options: []
+  },
+  {
+    title: "Scrollable columns", options: []
+  }
+]
+export const MAX_FREEZE_LENGTH = 4
 
 export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS
@@ -156,27 +170,41 @@ export const parseCSVData = (data) => {
   return rows;
 };
 
-export const downloadCSV = (csvData, selectedTab) => {
-  const rows = parseCSVData(csvData);
+export const downloadCSV = async (csvData, selectedTab, format) => {
+  const href = window.URL.createObjectURL(csvData.data);
+  const link = document.createElement('a');
+  link.href = href;
+  link.setAttribute('download', `${selectedTab} report ${getCurrentFormattedDate()}.${format}`)
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 
-  // Create a new Excel workbook
-  const workbook = XLSX.utils.book_new();
-  const worksheet = XLSX.utils.aoa_to_sheet(rows);
 
-  // Add the worksheet to the workbook
-  XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
 
-  const new_workbook = XLSX.utils.book_new();
-  workbook.SheetNames.forEach((name) => {
-    const csv = XLSX.utils.sheet_to_csv(workbook.Sheets[name]);
-    const wb = XLSX.read(csv, { type: "string" });
-    XLSX.utils.book_append_sheet(new_workbook, wb.Sheets.Sheet1, name);
-  });
+  // if (format === "csv") {
+  //   const rows = parseCSVData(csvData.data);
 
-  // Your existing code to create the XLSX file
-  const excelFileName =
-    `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
-  XLSX.writeFile(new_workbook, excelFileName);
+  //   // Create a new Excel workbook
+  //   const workbook = XLSX.utils.book_new();
+  //   const worksheet = XLSX.utils.aoa_to_sheet(rows);
+
+  //   // Add the worksheet to the workbook
+  //   XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+
+  //   const new_workbook = XLSX.utils.book_new();
+  //   workbook.SheetNames.forEach((name) => {
+  //     const csv = XLSX.utils.sheet_to_csv(workbook.Sheets[name]);
+  //     const wb = XLSX.read(csv, { type: "string" });
+  //     XLSX.utils.book_append_sheet(new_workbook, wb.Sheets.Sheet1, name);
+  //   });
+
+  //   // Your existing code to create the XLSX file
+  //   const excelFileName =
+  //     `${selectedTab} report ` + getCurrentFormattedDate() + ".xlsx";
+  //   XLSX.writeFile(new_workbook, excelFileName);
+  // } else {
+
+  // }
 };
 
 export const parseUTMTags = (utms) => {
@@ -187,4 +215,90 @@ export const parseUTMTags = (utms) => {
     columnFilterKey: `total_stats_report.${item["filter_data.attributes"]}_label`
   }))
   return utmTags
+}
+
+export const getColumnsFromFilters = ({
+  filterId,
+  views,
+  dimensions,
+  metrics
+}) => {
+  if (!filterId || !views?.length || !dimensions?.length || !metrics?.length) return []
+  const currentView = views.find(item => item.filterId === filterId)
+  if (!!currentView) {
+    const filtersInView = Object.fromEntries(new URLSearchParams(currentView.value))
+    const columnsToBeSelected = filtersInView["fields"]?.split(",") || []
+    const order = JSON.parse(filtersInView["order"] || "[]")
+    const selectedDimensions = dimensions
+      .filter(item => !!item.options.find(opt => columnsToBeSelected.includes(opt.key)))
+      .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))
+    const selectedMetrics = metrics
+      .filter(item => !!item.options.find(opt => columnsToBeSelected.includes(opt.key)))
+      .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))
+    return {
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics,
+      order: COLUMN_ORDER.map((item, index) => ({ ...item, options: index === 0 ? order?.dimensions : order?.metrics }))
+    }
+  }
+  return []
+}
+
+export const checkMetricsLoadState = ({
+  selectedTab,
+  campaignMetricsStatus,
+  jobPerformanceMetricsStatus,
+  expansionMetricsStatus,
+  totalStatsMetricsStatus,
+  eventMetricKeys
+}) => {
+  if (!selectedTab) return false
+  switch (selectedTab) {
+    case CAMPAIGN_REPORT_TITLE:
+      return campaignMetricsStatus === "success"
+    case JOB_PERFORMANCE_REPORT_TITLE:
+      return jobPerformanceMetricsStatus === "success"
+    case EXPANSIONS_REPORT_TITLE:
+      return expansionMetricsStatus === "success"
+    case EVENT_REPORT_TITLE:
+      return !!eventMetricKeys?.length
+    case TOTAL_STATS_REPORT_TITLE:
+      return totalStatsMetricsStatus === "success"
+    default:
+      return false
+  }
+}
+
+export const parseColumnOrder = ({ dimensions, metrics, order }) => {
+  if (!!order?.length) {
+    if (order[0].options.length <= MAX_FREEZE_LENGTH) return order
+    return [
+      {
+        ...order[0],
+        options: order[0].options.slice(0, MAX_FREEZE_LENGTH)
+      },
+      {
+        ...order[1],
+        options: [
+          ...order[0].options.slice(MAX_FREEZE_LENGTH),
+          ...order[1].options
+        ]
+      }
+    ]
+  }
+  const newOrder = COLUMN_ORDER.map((item, index) => ({ ...item, options: (index === 0 ? dimensions : metrics).flatMap(item => item.options) }))
+  if (newOrder[0].options.length <= MAX_FREEZE_LENGTH) return newOrder
+  return [
+    {
+      ...newOrder[0],
+      options: newOrder[0].options.slice(0, MAX_FREEZE_LENGTH)
+    },
+    {
+      ...newOrder[1],
+      options: [
+        ...newOrder[0].options.slice(MAX_FREEZE_LENGTH),
+        ...newOrder[1].options
+      ]
+    }
+  ]
 }

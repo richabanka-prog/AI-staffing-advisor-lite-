@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const DropdownContainer = styled.div`
-  position: relative;
+  position: ${props => !!props.showSelected ? "relative" : "static"};
   z-index: 1;
   ${(props) => props.style};
 `;

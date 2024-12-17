@@ -59,13 +59,15 @@ const getSeriesData = (data) => {
     return null;
   }
 
+  const entries = [
+    ...data.map((item) => ({ y: item.value || 0.01, name: item.name })),
+    { y: data[data.length - 1].value || 0.01, name: data[data.length - 1].name },
+  ]
+
   const seriesData = [
     {
       type: "areaspline",
-      data: [
-        ...data.map((item) => ({ y: item.value, name: item.name })),
-        { y: data[data.length - 1].value, name: data[data.length - 1].name },
-      ],
+      data: entries,
       zoneAxis: "x",
       zones: data.map((_, index) => ({
         value: index + 1,
@@ -138,7 +140,7 @@ export const constructFunnelChart = (data, config, uiConfig) => {
     },
     yAxis: {
       visible: false,
-      min: !!config?.showLogScale ? null : 0 - seriesMaxValue / 20,
+      min: !!config?.showLogScale ? 0.01 : 0 - seriesMaxValue / 20,
       legend: {
         enabled: false,
       },
@@ -155,7 +157,7 @@ export const constructFunnelChart = (data, config, uiConfig) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+            label={formatNumberThousandSeparatedWithoutCurrency(Math.floor(this.y))}
           />
         );
       },

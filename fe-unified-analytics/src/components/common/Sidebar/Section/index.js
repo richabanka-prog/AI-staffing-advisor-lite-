@@ -14,16 +14,19 @@ const Section = ({
   title,
   options,
   active,
+  expanded,
   onSelectExpandedOption,
   onChange
 }) => {
   return (
     <SectionContainer>
       <Header>
-        <Title>{title}</Title>
+        {
+          !!expanded && <Title>{title}</Title>
+        }
         <Line />
       </Header>
-      <Body>
+      <Body isExpanded={expanded}>
         {
           !!options?.length && (
             options.map(option => (
@@ -37,6 +40,7 @@ const Section = ({
                 expandableOptions={option?.expandableOptions || []}
                 isLocked={option?.isLocked || false}
                 onSelectExpandedOption={onSelectExpandedOption}
+                isExpanded={expanded}
                 onClick={() => onChange(option)}
               />
             ))

@@ -64,6 +64,7 @@ export const TableContainer = styled.div`
     font-weight: 600 !important;
     font-size: 0.9rem !important;
     white-space: nowrap;
+    border: 1px solid #E2E8F0 !important;
   }
 
   th:first-child > div {

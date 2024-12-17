@@ -125,6 +125,7 @@ const CompareWidget = ({
     setCompareOption(option);
     onTrackMixPanelEvent("Compare Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "Programmatic Analytics",
       "Selection Made": option?.display,
     });
   };
@@ -200,6 +201,13 @@ const CompareWidget = ({
                             value: option.key,
                           })
                         }
+                        if(!!option){
+                          onTrackMixPanelEvent("Compare Time Option Selected", {
+                            [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                            "Screen name": config?.screenName || "Programmatic Analytics",
+                            "Selection Made": option?.key,
+                          });
+                        }
                       }}
                       customOptionsContainerStyle={
                         uiConfig?.width < DEVICE_SIZES_PX.MOBILE
@@ -229,6 +237,7 @@ const CompareWidget = ({
                     toggleRatio(e.target.checked);
                     onTrackMixPanelEvent("Compare Widget Action", {
                       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                      "Screen name": config?.screenName || "Programmatic Analytics",
                       Action: "Plot Ratio",
                     });
                   }}

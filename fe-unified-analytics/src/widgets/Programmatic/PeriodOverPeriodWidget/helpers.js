@@ -193,6 +193,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
     },
     yAxis: {
       gridLineDashStyle: "longdash",
+      min: 0,
       title: {
         text: getYAxisLabel(displayKey, currencyKey),
       },

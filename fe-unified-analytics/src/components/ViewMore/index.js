@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 import { useShallow } from "zustand/react/shallow";
 
@@ -20,7 +20,6 @@ import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import JobCompare from "../JobCompare";
 
 import {
-  AMAZON_DEMO_AGENCY_ID,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
@@ -61,6 +60,10 @@ const ViewMore = ({
   const [jobCompareLinkModalOpen, setJobCompareLinkModalOpen] = useState(false);
   const [modalData, setModalData] = useState(null);
   const [isDropdownModalOpen, setIsDropdownModalOpen] = useState(false);
+  const initializationTimer = useRef(null);
+  const runTimer = useRef(null);
+  let initializationDuration = null;
+  let runDuration = null;
 
   const {
     data: { data: filterDataRes = [] } = {},
@@ -142,16 +145,43 @@ const ViewMore = ({
         viewMoreDbId,
         initFilters
       );
+      // Start initialization timer
+      initializationTimer.current = performance.now();
       LookerEmbedSDK.init(lookerUrl);
       LookerEmbedSDK.createDashboardWithId(viewMoreDbId)
         .appendTo(document.getElementById("view-more-db"))
         .withClassName("view-more-db-iframe")
         .withFilters(getLookerFilterWithoutDashboardId(initFilters))
+        .on("dashboard:loaded", () => {
+          // Calculate initialization time
+          initializationDuration = performance.now() - initializationTimer.current;
+          console.log("Dashboard loaded, initialization time:", initializationDuration);
+        })
         .on("dashboard:run:start", () => {
           console.log("Dashboard run started");
+          // Start run timer
+          runTimer.current = performance.now();
         })
         .on("dashboard:run:complete", () => {
           console.log("Dashboard run complete");
+          // Calculate all timing metrics
+          runDuration = performance.now() - runTimer.current;
+          const totalTime = initializationDuration + runDuration;
+
+          // Single Mixpanel event with all metrics
+          Mixpanel.trackEvent('Dashboard Performance Metrics', {
+            dashboardId: viewMoreDbId,
+            totalDuration: totalTime,
+            initializationDuration,
+            runDuration,
+          });
+
+          console.log("Dashboard Performance Metrics:", {
+            dashboardId: viewMoreDbId,
+            totalTime: `${totalTime.toFixed(2)}ms`,
+            initializationTime: `${initializationDuration.toFixed(2)}ms`,
+            runTime: `${runDuration.toFixed(2)}ms`
+          });
           toggleDbSetup(true);
         })
         .on("dashboard:edit:start", () => {
@@ -188,7 +218,6 @@ const ViewMore = ({
           pixelConfig: JSON.stringify({
             width: window.innerWidth,
           }),
-          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
         });
         dashboard.updateFilters({
           ...lookerFilters,
@@ -196,7 +225,6 @@ const ViewMore = ({
           pixelConfig: JSON.stringify({
             width: window.innerWidth,
           }),
-          renameTo: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === AMAZON_DEMO_AGENCY_ID ? AMAZON_DEMO_AGENCY_ID : ""
         });
         dashboard.run();
       }

@@ -23,6 +23,7 @@ import useOnClickOutside from '../../../../utils/useOnClickOutside';
 import { getFiltersFromQueryString } from '../../../../utils/helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { searchHierarchyData } from '../../../../utils/searchHelpers';
+import { getAdvancedFiltersFromFilters } from '../../../../pages/Programmatic/helpers';
 
 const OPTIONS = [
   { title: "Edit", icon: "edit" },
@@ -37,8 +38,9 @@ const View = ({
   onOptionChange,
   searchValue,
 }) => {
-  const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
+  const { hierarchy, views } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
+    views: state.views,
   })))
 
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
@@ -102,16 +104,18 @@ const View = ({
   const selectionText = useMemo(() => {
     if (!!view?.value) {
       const filterMap = getFiltersFromQueryString(view.value)
+      const advancedFilters = getAdvancedFiltersFromFilters(view.filterId, views)
       const selection = searchHierarchyData(hierarchy, filterMap, currentProduct)
-      return Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+      const selText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+      return `${selText} ${!!advancedFilters?.length ? `\xa0\xa0\xa0\xa0|\xa0\xa0\xa0\xa0${advancedFilters?.length} filters applied` : ""}`
     }
     return ""
-  }, [view?.value, hierarchy, currentProduct])
+  }, [view?.value, hierarchy, currentProduct, views])
 
   const escapeRegExp = (string) => {
     return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   };
-  
+
   const renderHighlightedText = (searchText = "", titleText = "") => {
     if (!searchText || searchText?.length <= 2) return titleText;
     const escapedSearchText = escapeRegExp(searchText.toLowerCase());
@@ -143,7 +147,7 @@ const View = ({
         </Selections>
         {
           !isEditing && (
-            <Title>{renderHighlightedText(searchValue , view?.name)|| ""}</Title>
+            <Title>{renderHighlightedText(searchValue, view?.name) || ""}</Title>
           )
         }
         {

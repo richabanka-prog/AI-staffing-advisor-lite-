@@ -51,8 +51,8 @@ const GeographicDistributionWidget = ({
       "Geographic Distribution Option Selected",
       {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-        "Screen name": "Detailed Insights Page",
-        "Country Selected": option?.display
+        "Screen name": config?.screenName || "Detailed Insights Page",
+        "Option Selected": option?.display
       }
     );
   };
@@ -61,9 +61,9 @@ const GeographicDistributionWidget = ({
     setSelectedCountry(option);
     onTrackMixPanelEvent(
       config?.mixPanelCountryDropdownEventName ||
-      "Geographic Distribution Option Selected",
+        "Geographic Distribution Country Option Selected",
       {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
         "Option Selected": metricFilter?.display,
         "Country Selected": option?.display,
         ...(!!config.screenName && { "Screen Name": config.screenName || "" }),
@@ -151,8 +151,6 @@ const GeographicDistributionWidget = ({
     uiConfig,
   ]);
 
-  console.log({ chartOptions })
-
   return (
     <GeographicDistributionContainer isEmpty={(!data?.length || (!isLoading && !chartOptions))}>
       <HeaderContainer screenWidth={uiConfig?.width}>
@@ -177,7 +175,7 @@ const GeographicDistributionWidget = ({
         <HeaderRight screenWidth={uiConfig?.width}>
           {
             (!!config?.countrySelection && !!data?.length) &&
-            (countriesList && countriesList.length > 1 ? (
+            (!!countriesList?.length && (
               <Dropdown
                 idKey="display"
                 valueKey="display"
@@ -186,11 +184,7 @@ const GeographicDistributionWidget = ({
                 onChange={onCountryChange}
                 {...getDropdownOptionsStyles(uiConfig)}
               />
-            ) : selectedCountry && !!selectedCountry.display ? (
-              <span className="Demographic__label">
-                {selectedCountry.display}
-              </span>
-            ) : null)}
+            ))}
           {
             config?.viewMore &&
             !!chartOptions &&

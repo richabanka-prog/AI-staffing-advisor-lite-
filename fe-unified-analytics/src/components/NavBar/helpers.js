@@ -11,7 +11,6 @@ const getFiltersForView = (payload, searchParams) => {
         ...Object.fromEntries([...searchParams]),
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
@@ -66,10 +65,11 @@ const getFiltersForView = (payload, searchParams) => {
   }
 }
 
-const getRoute = (payload) => {
+const getRoute = (payload, dashboards) => {
   const dashboardId = payload?.dashboardId
   const report = REPORTS_TABS.find(item => item.title === dashboardId)
   if (!!report) return report.route
+  if (dashboardId === dashboards[PROGRAMMATIC_IDENTIFIERS.dashboardMapIdentifierKey]?.id) return PROGRAMMATIC_IDENTIFIERS.route
   return payload.product.route
 }
 
@@ -86,7 +86,7 @@ export const filterApiUtil = async ({
   switch (option) {
     case "select":
       const params = getFiltersForView(payload, searchParams)
-      const pathname = getRoute(payload)
+      const pathname = getRoute(payload, dashboards)
       navigate({
         pathname,
         search: new URLSearchParams(params).toString()

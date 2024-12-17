@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useMemo } from "react";
+import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useSearchParams, Route, Routes, Outlet, useLocation, useNavigate, Navigate } from "react-router-dom";
 
 import {
@@ -14,7 +14,6 @@ import Loader from "../common/Loader";
 import Sidebar from "../common/Sidebar";
 import HamburgerMenu from "../common/HamburgerMenu";
 import ErrorPage from "../../pages/Error";
-import Upgrade from "../../pages/Upgrade";
 import MarketInsights from "../../pages/MarketInsights";
 import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
@@ -39,6 +38,7 @@ import {
   getMobileViewDashboardList,
   hasFilterLevelChanged,
   getWeekStartDay,
+  getApiIdentifierKey
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
@@ -137,6 +137,8 @@ function MainApp() {
     setCurrentProduct,
     embedUrl,
     setEmbedUrl,
+    viewMode,
+    setViewMode
   } = useGlobalFiltersStore();
 
   const prevLocation = usePrevLocation(location);
@@ -147,11 +149,12 @@ function MainApp() {
   const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
   const [dbDetails, setDbDetails] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
-  const [viewMode, setViewMode] = useState("");
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
   const [roadmapIframe, setRoadmapIframe] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
+  const [isSidebarExpanded, toggleSidebarExpanded] = useState(false)
+  const prevFilters = useRef(null);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -177,11 +180,14 @@ function MainApp() {
     refetch: refetchEmbedUrl,
     status,
   } = useFetchEmbeddedUrl(
-    currentProduct?.apiIdentifierKey,
-    buildEmbedUrlParams(currentProduct, Object.fromEntries([...searchParams]))
-  );
+    getApiIdentifierKey(currentProduct),
+    buildEmbedUrlParams(
+      currentProduct,
+      Object.fromEntries([...searchParams])
+    )
+  )
 
-  const hierarchyRes = useFetchHierarchies(products);
+  const hierarchyRes = useFetchHierarchies(products)
 
   const { data: { data: filtersData = [] } = {}, isLoading: isFiltersLoading } =
     useFetchFilters();
@@ -233,13 +239,13 @@ function MainApp() {
       } else {
         const sections = [...getSections(additionalDashboards)];
         const selected = sections
-          .flatMap((item) => item.options)
-          .find((item) => {
-            if (!!item?.isActive) return item.isActive(location);
-            return true;
-          });
+          .flatMap(item => item.options)
+          .find(item => {
+            if (!!item?.isActive) return item.isActive(location)
+            return true
+          })
         if (selected?.title !== currentProduct?.title) {
-          setCurrentProduct(selected);
+          setCurrentProduct(selected)
         }
       }
     }
@@ -263,9 +269,9 @@ function MainApp() {
       setPublisherFilter(userMetadata.showPublisherFilter);
       setExchangeVisibility(userMetadata.exchangeVisibility);
       setAdditionalDashboards(userMetadata.additionalDashboards);
-      setShowMarketInsights(userMetadata?.showMarketInsights);
-      setAccountCount(userMetadata?.accountCount || 0);
-      setWeekStartForAccounts(userMetadata?.weekStartDay);
+      setShowMarketInsights(userMetadata?.showMarketInsights)
+      setAccountCount(userMetadata?.accountCount || 0)
+      setWeekStartForAccounts(userMetadata?.weekStartDays)
     }
     if (
       !!userMetadata &&
@@ -276,10 +282,10 @@ function MainApp() {
         return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
           ? params
           : {
-              ...params,
-              [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-                userMetadata.primaryCurrency.toLowerCase(),
-            };
+            ...params,
+            [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
+              userMetadata.primaryCurrency.toLowerCase(),
+          };
       });
     }
   }, [userMetadata, setSearchParams, models]);
@@ -383,9 +389,9 @@ function MainApp() {
           : dashboards?.[DASHBOARD_MAP.client].id;
       setSearchParams({
         ...params,
-        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
-      });
-      return;
+        [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId
+      })
+      return
     }
 
     const defaultFilter = doesDefaultFilterExist(views, location);
@@ -413,31 +419,13 @@ function MainApp() {
     //   return
     // }
 
-    setLookerFilter((lf) => {
-      if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        setViewMode("new");
-      } else if (hasFilterBeenChangedOrApplied(lf, params)) {
-        setViewMode("");
-      } else if (hasGlobalFiltersChanged(lf, params, currentProduct)) {
-        if (!hasFilterLevelChanged(lf, params, currentProduct)) {
-          setViewMode("update");
-        } else {
-          setViewMode("new");
-          const paramsCopy = { ...params };
-          delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID];
-          setSearchParams(paramsCopy);
-        }
-      } else {
-        setViewMode("");
-      }
-      return {
-        ...LOOKER_FILTER_INITIAL_VALUES,
-        ...params,
-        theme:
-          params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true"
-            ? "custom_dashboard_theme"
-            : "",
-      };
+    setLookerFilter({
+      ...LOOKER_FILTER_INITIAL_VALUES,
+      ...params,
+      theme:
+        params[LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD] === "true"
+          ? "custom_dashboard_theme"
+          : "",
     });
     setLocalWidgetFilters({
       ...LOOKER_FILTER_INITIAL_VALUES,
@@ -456,6 +444,28 @@ function MainApp() {
     currentProduct,
     weekStartForAccounts,
   ]);
+
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const prev = prevFilters.current;
+    if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      setViewMode("new");
+    } else if (hasFilterBeenChangedOrApplied(prev, params)) {
+      setViewMode("");
+    } else if (hasGlobalFiltersChanged(prev, params, currentProduct)) {
+      if (!hasFilterLevelChanged(prev, params, currentProduct)) {
+        setViewMode("update");
+      } else {
+        setViewMode("new");
+        const paramsCopy = { ...params };
+        delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID];
+        setSearchParams(paramsCopy);
+      }
+    } else {
+      setViewMode("");
+    }
+    prevFilters.current = params;
+  }, [searchParams, currentProduct])
 
   useEffect(() => {
     window.onmessage = (event) => {
@@ -547,8 +557,8 @@ function MainApp() {
     }
   };
 
-  const onAdvancedFilterChange = (advancedFilters, advancedFilterOptions) => {
-    const params = Object.fromEntries([...searchParams]);
+  const onAdvancedFilterChange = useCallback((advancedFilters, advancedFilterOptions) => {
+    const params = Object.fromEntries([...searchParams])
     const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID];
     const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(
       filterId,
@@ -587,7 +597,7 @@ function MainApp() {
         setViewMode("");
       }
     }
-  };
+  }, [views, searchParams, setViewMode])
 
   const defaultRoute = (() => {
     if (!products?.length) return "";
@@ -600,26 +610,28 @@ function MainApp() {
 
   return (
     <MainAppContainer>
-      <Wrapper>
-        {!isRoadmapRoute && <Sidebar
-          dashboardList={getWebViewDashboardList({
-            currentDashboardId,
-            currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
-            additionalDashboards,
-          })}
-          updateDashboard={handleUpdateDashboard}
-          dashboards={dashboards}
-        />}
-        <ContentContainer isSidebar={!isRoadmapRoute}>
-          <NavBar
-            setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
-            isHamburgerMenuOpen={isHamburgerMenuOpen}
-            isNavbarFilterVisible={isNavbarFilterVisible}
-            roadmapIframe={roadmapIframe}
-            setRoadmapIframe={setRoadmapIframe}
-            showRoadmapFeature={showRoadmapFeature}
-            unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
-          />  
+      <Wrapper isSidebarExpanded={isSidebarExpanded}>
+        <NavBar
+          setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+          isHamburgerMenuOpen={isHamburgerMenuOpen}
+          isNavbarFilterVisible={isNavbarFilterVisible}
+        />
+        {
+          !isRoadmapRoute && (
+            <Sidebar
+              dashboardList={getWebViewDashboardList({
+                currentDashboardId,
+                currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
+                additionalDashboards,
+              })}
+              updateDashboard={handleUpdateDashboard}
+              dashboards={dashboards}
+              expanded={isSidebarExpanded}
+              handleSidebarToggle={() => toggleSidebarExpanded(sb => !sb)}
+            />
+          )
+        }
+        <ContentContainer isSidebarExpanded={isSidebarExpanded}>
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
             <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />} />
@@ -641,25 +653,25 @@ function MainApp() {
                 />
               }
             />
-            <Route
-              path={UNIFIED_VIEW_ROUTE}
-              element={
-                <UnifiedView
-                  viewMode={viewMode}
-                  localWidgetFilters={localWidgetFilters}
-                />
-              }
+            <Route path={CAREER_SITE_ROUTE} element={<CareerAndJobSite
+              localWidgetFilters={localWidgetFilters}
+            />}
             />
-            <Route
-              path={JOB_SITE_ROUTE}
-              element={
-                <CareerAndJobSite
-                  viewMode={viewMode}
-                  localWidgetFilters={localWidgetFilters}
-                />
-              }
+            <Route path={CRM_ROUTE} element={<CRM
+              localWidgetFilters={localWidgetFilters}
+            />}
             />
-            <Route path={ERROR_ROUTE} element={<ErrorPage />} />
+            <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView
+              localWidgetFilters={localWidgetFilters}
+            />}
+            />
+            <Route path={JOB_SITE_ROUTE} element={<CareerAndJobSite
+              localWidgetFilters={localWidgetFilters}
+            />}
+            />
+            <Route path={ERROR_ROUTE} element={
+              <ErrorPage />
+            } />
             <Route path={ROADMAP_ROUTE} element={
               <Roadmap
                 roadmapFeatures={roadmapFeatures}
@@ -668,46 +680,42 @@ function MainApp() {
                 setRoadmapIframe={setRoadmapIframe}
                 setSeenRoadmapFeatures={setSeenRoadmapFeatures}
               />
-              }
+            }
             />
-            <Route
-              path={`${PROGRAMMATIC_ROUTE}/*`}
-              element={
-                <MainContent
-                  viewMoreDb={viewMoreDb}
-                  setViewMoreDb={setViewMoreDb}
-                  jobGroupDetails={jobGroupDetails}
-                  setJobGroupDetails={setJobGroupDetails}
-                  dbDetails={dbDetails}
-                  isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
-                  viewMode={viewMode}
-                  onAdvancedFilterChange={onAdvancedFilterChange}
-                />
-              }
+            <Route path={`${PROGRAMMATIC_ROUTE}/*`} element={<MainContent
+              viewMoreDb={viewMoreDb}
+              setViewMoreDb={setViewMoreDb}
+              jobGroupDetails={jobGroupDetails}
+              setJobGroupDetails={setJobGroupDetails}
+              dbDetails={dbDetails}
+              isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              onAdvancedFilterChange={onAdvancedFilterChange}
+            />}
             />
-            <Route
-              path={`/${MARKET_INSIGHTS_ROUTE_IDENTIFIER}`}
-              exact
-              element={<Navigate to={MARKET_INSIGHTS_ROUTE} />}
-            />
-            {!!products?.length && (
-              <Route path="/" exact element={<Navigate to={defaultRoute} />} />
-            )}
-            {!isProductsLoading && !!products?.length && (
-              <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
-            )}
-          </Routes>
-          {(isEmbedUrlLoading ||
-            isProductsLoading ||
-            isUserMetadataLoading) && (
-            <EmptyContainer>
-              <Loader size="medium" />
-            </EmptyContainer>
-          )}
-          {!isEmbedUrlLoading && !!embedUrl && status === "success" && (
-            <Outlet />
-          )}
-        </ContentContainer>
+            {
+              !!products?.length && (
+                <Route path="/" exact element={<Navigate to={defaultRoute} />} />
+              )
+            }
+            {
+              !isProductsLoading && !!products?.length && (
+                <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
+              )
+            }
+          </Routes >
+          {
+            (isProductsLoading || isUserMetadataLoading) && (
+              <EmptyContainer>
+                <Loader size="medium" />
+              </EmptyContainer>
+            )
+          }
+          {
+            !isEmbedUrlLoading && !!embedUrl && status === "success" && (
+              <Outlet />
+            )
+          }
+        </ContentContainer >
         {(isHamburgerMenuOpen && !isRoadmapRoute) && (
           <HamburgerMenu
             setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
@@ -719,8 +727,8 @@ function MainApp() {
             })}
           />
         )}
-      </Wrapper>
-    </MainAppContainer>
+      </Wrapper >
+    </MainAppContainer >
   );
 }
 export default MainApp;

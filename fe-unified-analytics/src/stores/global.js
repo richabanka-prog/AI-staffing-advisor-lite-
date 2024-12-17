@@ -49,6 +49,7 @@ export const useGlobalFiltersStore = create((set) => ({
     ...LOOKER_FILTER_INITIAL_VALUES
   },
   currentProduct: null,
+  viewMode: "",
 
   setGlobalFilters: (searchParams) => {
     const filters = Object.fromEntries([...searchParams])
@@ -69,4 +70,5 @@ export const useGlobalFiltersStore = create((set) => ({
   },
   setCurrentProduct: (currentProduct) => set({ currentProduct }),
   setEmbedUrl: (embedUrl) => set({ embedUrl }),
+  setViewMode: (viewMode) => set({ viewMode }),
 }))
