@@ -622,6 +622,7 @@ const Reports = ({
         if (!!advancedFilters?.length) {
           const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
           setAdvancedFilters(parsed)
+          const globalFilters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
           const advancedFiltersMap = advancedFilters.reduce((acc, item) => {
             const [key, value] = Object.entries(item)[0]
             return {
@@ -629,7 +630,7 @@ const Reports = ({
               [key]: value
             }
           }, {})
-          setLookFilters(lf => ({ ...lf, ...advancedFiltersMap }))
+          setLookFilters({ ...globalFilters, ...advancedFiltersMap })
         }
       }
     }
