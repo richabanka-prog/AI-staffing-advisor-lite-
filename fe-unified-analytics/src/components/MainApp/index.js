@@ -191,7 +191,9 @@ function MainApp() {
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
   const showRoadmapFeature = !!userMetadata?.showRoadmapFeature;
 
-  const { data: roadmapFeatures, refetch: refetchRoadmapFeatures } = useFetchRoadmapFeatures();
+  const { data: roadmapFeatures, refetch: refetchRoadmapFeatures } = useFetchRoadmapFeatures({
+    disable: !showRoadmapFeature
+  });
 
   useEffect(() => {
     const roadmapFeatureIds = roadmapFeatures?.data?.content?.map((item) => item.id);
