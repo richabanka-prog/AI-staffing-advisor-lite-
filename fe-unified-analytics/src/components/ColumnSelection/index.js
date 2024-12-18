@@ -13,6 +13,9 @@ import Button from '../common/Button'
 import MultiselectList from '../common/MultiselectList';
 import Tooltip from '../common/Tooltip';
 import Mixpanel from '../../services/MixPanel';
+import Reorder from './Reorder';
+
+import { COLUMN_ORDER, MAX_FREEZE_LENGTH } from '../../pages/Reports/helpers';
 
 const ColumnSelection = ({
   dimensions,
@@ -23,11 +26,13 @@ const ColumnSelection = ({
 }) => {
   const [selectedDimensions, setSelectedDimensions] = useState([])
   const [selectedMetrics, setSelectedMetrics] = useState([])
+  const [columnOrder, setColumnOrder] = useState([])
 
   const handleSubmit = () => {
     onSubmit({
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
+      order: columnOrder
     })
     Mixpanel.trackEvent("Columns Selected", {
       Dimensions: selectedDimensions.map(dimension => ({
@@ -43,6 +48,7 @@ const ColumnSelection = ({
   const handleReset = () => {
     setSelectedDimensions([])
     setSelectedMetrics([])
+    setColumnOrder([])
   }
 
   const handleDimensionSelection = (dimens) => {
@@ -58,6 +64,68 @@ const ColumnSelection = ({
         setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...prevDate, options }])
       }
     }
+    setColumnOrder(colOrder => {
+      const selected = [
+        ...dimens.flatMap(item => item.options),
+        ...selectedMetrics.flatMap(item => item.options)
+      ]
+      const newEntry = dimens
+        .flatMap(item => item.options)
+        .filter(item => !colOrder[1]?.options?.find(opt => opt.key === item.key))
+        .find(item => !colOrder[0]?.options?.find(opt => opt.key === item.key))
+      let dimensions
+      if (!!newEntry) {
+        dimensions = [...colOrder[0]?.options || [], newEntry]
+        return [
+          {
+            title: COLUMN_ORDER[0].title, options: dimensions.slice(0, MAX_FREEZE_LENGTH)
+          },
+          {
+            ...colOrder[1],
+            options: [
+              ...dimensions.slice(MAX_FREEZE_LENGTH),
+              ...colOrder[1]?.options || []
+            ]
+          }
+        ]
+      } else {
+        const combined = [...colOrder[0].options, ...colOrder[1].options]
+        const removed = combined.find(item => !selected.find(opt => opt.key === item.key))
+        dimensions = colOrder.map(item => ({ ...item, options: item.options.filter(opt => opt.key !== removed.key) }))
+        return dimensions
+      }
+    })
+  }
+
+  const handleMetricsSelection = (selection) => {
+    setSelectedMetrics(selection)
+    setColumnOrder(colOrder => {
+      const selected = [
+        ...selection.flatMap(item => item.options),
+        ...selectedDimensions.flatMap(item => item.options)
+      ]
+      const newEntry = selection
+        .flatMap(item => item.options)
+        .filter(item => !colOrder?.[0]?.options?.find(opt => opt.key === item.key))
+        .find(item => !colOrder?.[1]?.options?.find(opt => opt.key === item.key))
+      let metrics
+      if (!!newEntry) {
+        metrics = [...colOrder?.[1]?.options || [], newEntry]
+        return [
+          {
+            title: COLUMN_ORDER[0].title, options: colOrder?.[0]?.options || []
+          },
+          {
+            title: COLUMN_ORDER[1].title, options: metrics
+          }
+        ]
+      } else {
+        const combined = [...colOrder[0].options, ...colOrder[1].options]
+        const removed = combined.find(item => !selected.find(opt => opt.key === item.key))
+        metrics = colOrder.map(item => ({ ...item, options: item.options.filter(opt => opt.key !== removed.key) }))
+        return metrics
+      }
+    })
   }
 
   useEffect(() => {
@@ -71,6 +139,11 @@ const ColumnSelection = ({
     } else {
       setSelectedMetrics([])
     }
+    if (!!selections?.order?.length) {
+      setColumnOrder(selections.order)
+    } else {
+      setColumnOrder([])
+    }
   }, [selections])
 
   const disabled = selectedDimensions.length === 0 || selectedMetrics.length === 0 || !metrics?.length
@@ -78,7 +151,7 @@ const ColumnSelection = ({
   return (
     <ColumnSelectionContainer>
       <Header>
-        <Title>Select columns</Title>
+        <Title>Manage columns</Title>
         <Icon name="close" width="16" height="16" style={{ cursor: 'pointer' }} onClick={onClose} />
       </Header>
       <Body>
@@ -96,7 +169,14 @@ const ColumnSelection = ({
           value={selectedMetrics}
           title="Metrics"
           max={5}
-          onChange={setSelectedMetrics}
+          onChange={handleMetricsSelection}
+        />
+        <Reorder
+          title="Column Layout"
+          frozen={selectedDimensions}
+          scrolls={selectedMetrics}
+          order={columnOrder}
+          onChange={setColumnOrder}
         />
       </Body>
       <Footer>

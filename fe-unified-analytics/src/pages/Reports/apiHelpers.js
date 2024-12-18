@@ -41,14 +41,14 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
   return payload
 }
 
-const parseColumnsForFields = (columns, additionalFields) => {
+export const parseColumnsForFields = (columns, additionalFields) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
   const metrics = [...columns.metrics].flatMap(item => item.options.map(opt => opt.key))
   const combined = [...dimensions, ...metrics, ...additionalFields]
   return combined
 }
 
-const parseColumnsForFilters = (columns) => {
+export const parseColumnsForFilters = (columns) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => ({ key: opt.name, filterKey: opt.columnFilterKey }))).filter(item => !!item.filterKey)
   const metrics = [...columns.metrics].flatMap(item => item.options).filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
 
@@ -92,7 +92,7 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
       ...customFilters,
     },
     "fill_fields": null,
-    "limit": "100",
+    "limit": "-1",
     "sorts": config.SORTS,
     "column_limit": "100",
     "total": false,
@@ -292,7 +292,14 @@ export const parseUTMLookerFilters = (filters, type) => {
 export const parseColumnsForTable = (columns) => {
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return []
   return {
-    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key }))),
-    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
+    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key }))),
+    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key })))
   }
+}
+
+export const parsePinnedColumns = (columns) => {
+  if (!columns?.order?.length) return []
+  return columns.order?.[0].options
+    .map(item => ({ ...item, label: item.name, dataTargetKey: item.key }))
+    .map(item => `${JSON.stringify(item)}`)
 }

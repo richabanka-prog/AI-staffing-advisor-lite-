@@ -1,12 +1,5 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import {
-  parse,
-  startOfWeek,
-  startOfMonth,
-  endOfMonth,
-  endOfWeek,
-} from "date-fns";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -35,7 +28,6 @@ import {
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
-  AMAZON_DEMO_EMAIL,
   PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
@@ -46,6 +38,7 @@ import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from ".
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 export const Programmatic = ({
   viewMoreDb,
@@ -56,7 +49,6 @@ export const Programmatic = ({
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
-  viewMode,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -80,14 +72,16 @@ export const Programmatic = ({
     }))
   );
 
-  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+  const {
+    globalFilters,
+    embedUrl,
+  } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       embedUrl: state.embedUrl,
     }))
   );
 
-  const [selectedDate, setSelectedDate] = useState(null);
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
@@ -120,39 +114,13 @@ export const Programmatic = ({
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
-  };
-
-  const onDateChange = (date, option) => {
-    let toEndDate = date;
-    if (option.key === "this month") {
-      const start = startOfMonth(new Date());
-      const end = endOfMonth(new Date());
-      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
-    }
-    if (option.key === "week") {
-      const THIS_WEEK = `${formatDate(
-        startOfWeek(new Date(), { weekStartsOn: weekStart }),
-        "start"
-      )} to ${formatDate(new Date(), "end")}`
-
-      if (date === THIS_WEEK) {
-        toEndDate = `${formatDate(
-          startOfWeek(new Date(), { weekStartsOn: weekStart }),
-          "start"
-        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: weekStart }), "end")}`
+    onTrackMixPanelEvent(
+      "Advance filter change",
+      {
+        "Screen name": "Programmatic Analytics",
+        "Filters Selected": filters
       }
-    }
-    if (option.key === "custom") {
-      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
-      if (date === dateOption.getDateFilterString()) {
-        // toEndDate = dateOption.getDateFilterStringTillEnd();
-      }
-    }
-    setSearchParams({
-      ...Object.fromEntries([...searchParams]),
-      Date: date,
-      dateProjectedSpend: toEndDate,
-    });
+    );
   };
 
   useEffect(() => {
@@ -164,16 +132,7 @@ export const Programmatic = ({
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
         [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
-        Date: date,
       } = globalFilters;
-      if (date) {
-        const [d1, d2] = date.split(" to ");
-        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
-        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
-        setSelectedDate([start, end]);
-      } else {
-        setSelectedDate(null);
-      }
       let doesFilterHaveAdvancedFilters = false
       if (!!filterId) {
         const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
@@ -274,7 +233,7 @@ export const Programmatic = ({
   }, [searchParams, views, advancedFilterOptions])
 
 
-  const isLoading = !products?.length || !hierarchy;
+  const isLoading = !products?.length || !hierarchy || !embedUrl;
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -309,9 +268,10 @@ export const Programmatic = ({
             title={PROGRAMMATIC_IDENTIFIERS.display}
             entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).name}
             entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
-            viewMode={viewMode}
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
+            filtersDisabled={isDbLoading}
+            showAdvancedFiltersInForm={true}
           />
         )}
         {isCurrentDashboardUADashboard && (
@@ -325,16 +285,10 @@ export const Programmatic = ({
               className="AdvancedFilters_Main"
               disabled={isDbLoading}
             />
-            <Datepicker
-              selected={selectedDate}
-              className="Datepicker__mobile"
-              onChange={onDateChange}
-              disabled={isDbLoading}
-            />
           </FiltersContainer>
         )}
         {
-          (!!embedUrl && !isLoading && !isLocked) && (
+          (!!embedUrl && !isLoading) && (
             <EmbeddedDashboard
               embedURL={embedUrl}
               lookerFilter={globalFilters}

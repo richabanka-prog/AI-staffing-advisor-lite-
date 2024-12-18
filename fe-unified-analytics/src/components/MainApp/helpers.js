@@ -12,7 +12,8 @@ import {
   CRM_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
   COMMON_GLOBAL_FILTERS,
-  JOB_SITE_IDENTIFIERS
+  JOB_SITE_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
@@ -21,7 +22,7 @@ import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStor
 import { getFiltersFromQueryString } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 import { searchHierarchyData } from "../../utils/searchHelpers";
-import { CUSTOM_DASHBOARDS_ROUTE, DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { CUSTOM_DASHBOARDS_ROUTE, DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 
 export const JOB_OPTIONS = [
   { id: 1, title: "View jobs", icon: "link" },
@@ -504,23 +505,8 @@ export const getMobileViewDashboardList = ({
 const buildProgrammaticEmbedUrlParams = (params) => {
   const filters = getLookerFilterWithoutDashboardId(params)
   const paramsToPass = {
-    ...(params[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-      clientIds: params[LOOKER_FILTER_KEYS.CLIENT_ID],
-    }),
-    ...(params[LOOKER_FILTER_KEYS.AGENCY_ID] && {
-      agencyIds: params[LOOKER_FILTER_KEYS.AGENCY_ID],
-    }),
-    ...(params[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
-      accountId: params[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-    }),
-    ...(params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] && {
-      subAccountId: params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-    }),
-    ...(params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && {
-      currencyRate: params[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-    }),
-    ...(!!Object.entries(filters || {})?.length && { filters: new URLSearchParams(filters).toString() }),
-    ...(!!params[LOOKER_FILTER_KEYS.DASHBOARD_ID] && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
+    ...(!!Object.entries(filters || {}).length && { filters: new URLSearchParams(filters).toString() }),
+    ...((window.location.pathname === CUSTOM_DASHBOARDS_ROUTE && !!params[LOOKER_FILTER_KEYS.DASHBOARD_ID]) && { dashboardId: params[LOOKER_FILTER_KEYS.DASHBOARD_ID] }),
     isCustomDashboard: window.location.pathname === CUSTOM_DASHBOARDS_ROUTE
   };
   return paramsToPass
@@ -529,7 +515,7 @@ const buildProgrammaticEmbedUrlParams = (params) => {
 const buildCareerSiteEmbedUrlParams = (params) => {
   const paramsToPass = [
     ...CAREER_SITE_IDENTIFIERS.globalFilters,
-    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+    ...COMMON_GLOBAL_FILTERS.filter(item => item !== LOOKER_FILTER_KEYS.DASHBOARD_ID)
   ]
     .filter(item => !!params[item])
     .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
@@ -551,7 +537,7 @@ const buildJobSiteEmbedUrlParams = (params) => {
 const buildCRMEmbedUrlParams = (params) => {
   const paramsToPass = [
     ...CRM_IDENTIFIERS.globalFilters,
-    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+    ...COMMON_GLOBAL_FILTERS.filter(item => item !== LOOKER_FILTER_KEYS.DASHBOARD_ID)
   ]
     .filter(item => !!params[item])
     .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
@@ -562,17 +548,32 @@ const buildCRMEmbedUrlParams = (params) => {
 const buildUnifiedViewEmbedUrlParams = (params) => {
   const paramsToPass = [
     ...UNIFIED_VIEW_IDENTIFIERS.globalFilters,
-    ...COMMON_GLOBAL_FILTERS.slice(0, 3)
+    ...COMMON_GLOBAL_FILTERS.filter(item => item !== LOOKER_FILTER_KEYS.DASHBOARD_ID)
   ]
     .filter(item => !!params[item])
     .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
 
   return paramsToPass
 }
+
+const buildMarketInsightsEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...MARKET_INSIGHTS_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.filter(item => item !== LOOKER_FILTER_KEYS.DASHBOARD_ID)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+
 export const buildEmbedUrlParams = (currentProduct, params) => {
   if (!params || !currentProduct) return null
   switch (currentProduct.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey: {
+      if (currentProduct.route === MARKET_INSIGHTS_ROUTE) {
+        return buildMarketInsightsEmbedUrlParams(params)
+      }
       return buildProgrammaticEmbedUrlParams(params)
     }
     case CAREER_SITE_IDENTIFIERS.productKey: {
@@ -596,6 +597,12 @@ export const getWeekStartDay = (filters, accounts) => {
   const accountId = filters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
   const subAccountId = filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID];
   const account = accounts.find(acc => acc.id === accountId)
-  if (!subAccountId) return Object.values(account?.weekStartDay || {})[0]
-  return account.weekStartDay[subAccountId]
+  if (typeof account?.weekStartDay === "number") return account.weekStartDay
+  return Object.values(account?.weekStartDay || {})[0]
+}
+
+export const getApiIdentifierKey = (product) => {
+  if (!product) return ""
+  if (product.route === MARKET_INSIGHTS_ROUTE) return MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey
+  return product.apiIdentifierKey
 }

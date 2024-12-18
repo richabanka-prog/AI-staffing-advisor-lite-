@@ -26,7 +26,7 @@ import BottomModal from '../../common/BottomModal';
 import Button from '../../common/Button';
 import SearchBox from '../../common/SearchBox';
 import Title from '../../common/Title';
-import Tab from '../../common/RouterTab';
+import Tab from '../../common/Tab';
 import ViewSelection from '../ViewSelection';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
@@ -198,7 +198,7 @@ const NavbarFilterMobile = ({
                             options={VIEW_TABS}
                             displayKey="name"
                             selected={selectedTab}
-                            onTabChange={setSelectedTab}
+                            onTabChange={(tab) => setSelectedTab(tab.name)}
                           />
                         </TabsContainer>
                       )

@@ -9,7 +9,7 @@ import ReportsLoader from "../../../components/common/ReportsLoader";
 import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchJobSponsorshipData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
 import { JOB_SPONSORSHIP_REPORT_TITLE } from "../../../constants/ReportsConstants";
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -17,6 +17,8 @@ const JobSponsorshipReport = ({
   lookFilters,
   advancedFilters,
   columnSelections,
+  page,
+  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
@@ -25,7 +27,7 @@ const JobSponsorshipReport = ({
     models: state.models,
   })))
 
-  const { data: { data = [] } = {}, isLoading } = useFetchJobSponsorshipData(
+  const { data: { data = [] } = {}, status } = useFetchJobSponsorshipData(
     buildPayload(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE)
   );
@@ -33,7 +35,7 @@ const JobSponsorshipReport = ({
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
 
-    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
 
     if (!dimensions?.length || !metrics?.length) return []
 
@@ -86,23 +88,26 @@ const JobSponsorshipReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading);
-  }, [isLoading, onLoad]);
+    onLoad(status !== "success");
+  }, [status, onLoad]);
 
   return (
     <JobSponsorshipContainer>
-      {isLoading && (
+      {status !== "success" && (
         <ReportsLoader
           isDownloading={isDownloading}
-          isLoading={isLoading}
           onDownload={onDownload}
         />
       )}
-      {!isLoading && !!columns?.length && (
+      {status === "success" && !!columns?.length && (
         <DataTable
           data={data}
           columns={columns}
+          pinnedColumns={parsePinnedColumns(columnSelections)}
           className="JobSponsorshipTable"
+          page={page}
+          pageSize={25}
+          onPageCountChange={onPageCountChange}
         />
       )}
     </JobSponsorshipContainer>

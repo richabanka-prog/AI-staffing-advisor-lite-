@@ -1,6 +1,6 @@
 export const CLICK_APPLY_HIRE_CONFIG = {
-  showTitle: true,
-  title: "Applies vs Hires",
+  "showTitle": true,
+  "title": "Applies vs Hires",
   "labelTargetKey": "click_apply_hire.conversion_type",
   "labelValueKey": "value",
   "dataMap": [
@@ -20,8 +20,13 @@ export const CLICK_APPLY_HIRE_CONFIG = {
       "dataValueKey": "value"
     },
     {
-      "name": "ATS",
-      "dataTargetKey": "click_apply_hire.ats_conversion",
+      "name": "Career Site",
+      "dataTargetKey": "click_apply_hire.career_site_conversion",
+      "dataValueKey": "value"
+    },
+    {
+      "name": "Others",
+      "dataTargetKey": "click_apply_hire.other_conversion",
       "dataValueKey": "value"
     }
   ],
@@ -34,39 +39,25 @@ export const CLICK_APPLY_HIRE_CONFIG = {
 export const CLICK_APPLY_HIRE_DATA = [
   {
     "click_apply_hire.conversion_type": {
-      "value": "Clicks"
-    },
-    "click_apply_hire.programmatic_conversion": {
-      "value": 16987,
-      "rendered": "16,987"
-    },
-    "click_apply_hire.organic_conversion": {
-      "value": 0
-    },
-    "click_apply_hire.crm_conversion": {
-      "value": 204
-    },
-    "click_apply_hire.ats_conversion": {
-      "value": 0
-    }
-  },
-  {
-    "click_apply_hire.conversion_type": {
       "value": "Applies"
     },
     "click_apply_hire.programmatic_conversion": {
-      "value": 5407,
-      "rendered": "5,407"
+      "value": 4592,
+      "rendered": "4,592"
+    },
+    "click_apply_hire.career_site_conversion": {
+      "value": 0
     },
     "click_apply_hire.organic_conversion": {
-      "value": 19384,
-      "rendered": "19,384"
+      "value": 14383,
+      "rendered": "14,383"
     },
     "click_apply_hire.crm_conversion": {
-      "value": 168
+      "value": 786
     },
-    "click_apply_hire.ats_conversion": {
-      "value": 0
+    "click_apply_hire.other_conversion": {
+      "value": 4690,
+      "rendered": "4,690"
     }
   },
   {
@@ -74,16 +65,19 @@ export const CLICK_APPLY_HIRE_DATA = [
       "value": "Hires"
     },
     "click_apply_hire.programmatic_conversion": {
-      "value": 151
+      "value": 107
+    },
+    "click_apply_hire.career_site_conversion": {
+      "value": 0
     },
     "click_apply_hire.organic_conversion": {
-      "value": 509
+      "value": 197
     },
     "click_apply_hire.crm_conversion": {
-      "value": 234
+      "value": 641
     },
-    "click_apply_hire.ats_conversion": {
-      "value": 0
+    "click_apply_hire.other_conversion": {
+      "value": 105
     }
   }
 ]

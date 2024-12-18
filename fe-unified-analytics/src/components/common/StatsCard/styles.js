@@ -39,7 +39,7 @@ export const LabelText = styled.div`
 `;
 export const Value = styled.h2`
   color: #3D4759;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 700;
   width: ${(props) =>
     !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE

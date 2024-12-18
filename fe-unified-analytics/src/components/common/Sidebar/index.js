@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 
@@ -8,13 +8,16 @@ import {
   Header,
   ContentContainer,
   EmptyContainer,
-  OverviewContainer
+  OverviewContainer,
+  CollapseToggleContainer
 } from "./styles";
 
 import Section from "./Section";
 import Logo from "../Logo";
 import Loader from "../Loader";
 import Option from "./Section/Option";
+import Icon from "../Icon";
+import Tooltip from "../Tooltip"
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { getSections } from "./helpers";
@@ -22,6 +25,8 @@ import { JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS, COM
 
 const Sidebar = ({
   dashboardList,
+  expanded = false,
+  handleSidebarToggle,
   updateDashboard
 }) => {
   let [searchParams] = useSearchParams();
@@ -45,6 +50,12 @@ const Sidebar = ({
     );
 
   const [selectedOption, setSelectedOption] = useState(null)
+  const [isHovering, toggleHovering] = useState(false);
+
+  const shouldSidebarExpand = useMemo(() => {
+    if (!!expanded) return true
+    return isHovering
+  }, [expanded, isHovering])
 
   const sections = getSections(dashboardList, products)
 
@@ -95,11 +106,15 @@ const Sidebar = ({
   })()
 
   return (
-    <SidebarContainer>
-      <Header>
+    <SidebarContainer
+      isExpanded={shouldSidebarExpand}
+      onMouseEnter={() => toggleHovering(true)}
+      onMouseLeave={() => toggleHovering(false)}
+    >
+      {/* <Header>
         <Logo name="ua" />
         <Title>Analytics</Title>
-      </Header>
+      </Header> */}
       {
         !!products?.length && (
           <ContentContainer>
@@ -111,6 +126,7 @@ const Sidebar = ({
                     hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
                     text={UNIFIED_VIEW_IDENTIFIERS.display}
                     active={location.pathname === UNIFIED_VIEW_IDENTIFIERS.route}
+                    isExpanded={shouldSidebarExpand}
                     onClick={() => {
                       handleProductSelect(UNIFIED_VIEW_IDENTIFIERS)
                     }}
@@ -125,6 +141,7 @@ const Sidebar = ({
                   title={section.title}
                   options={section.options}
                   active={selectedOption}
+                  expanded={shouldSidebarExpand}
                   onChange={handleProductSelect}
                   onSelectExpandedOption={updateDashboard}
                 />
@@ -140,7 +157,12 @@ const Sidebar = ({
           </EmptyContainer>
         )
       }
-    </SidebarContainer>
+      <CollapseToggleContainer onClick={handleSidebarToggle} isExpanded={expanded} className="CollapseToggleContainer">
+        <Tooltip text={expanded ? "Collapse" : "Expand"} >
+          <Icon name={`arrow-${expanded ? "left" : "right"}`} />
+        </Tooltip>
+      </CollapseToggleContainer>
+    </SidebarContainer >
   );
 };
 

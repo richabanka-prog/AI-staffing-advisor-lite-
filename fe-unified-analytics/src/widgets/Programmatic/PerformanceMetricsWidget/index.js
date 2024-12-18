@@ -39,6 +39,7 @@ const PerformanceMetrics = ({
   const onSortFilterChange = (option) => {
     onTrackMixPanelEvent("Performance Breakdown Widget Action", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "Programmatic Analytics",
       "Option Selected": option,
       "Level Selected": level?.display,
     });
@@ -53,6 +54,7 @@ const PerformanceMetrics = ({
   const handleLevelChange = (option) => {
     onTrackMixPanelEvent("Performance Breakdown Widget Action", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "Programmatic Analytics",
       "Option Selected": filters?.sort,
       "Level Selected": option?.display,
     });
@@ -217,14 +219,14 @@ const PerformanceMetrics = ({
                 </div>
               ),
             }]) : []),
-            {
+            ...(!config?.isAmazonDSP ? ([{
               id: 9,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.cta || "-"}
                 </div>
               ),
-            },
+            }]) : []),
             ...(!!config?.isAmazonDSP ? ([{
               id: 15,
               element: (
@@ -233,22 +235,22 @@ const PerformanceMetrics = ({
                 </div>
               ),
             }]) : []),
-            {
+            ...(!config?.isAmazonDSP ? ([{
               id: 10,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.hires}
                 </div>
               ),
-            },
-            {
+            }]) : []),
+            ...(!config?.isAmazonDSP ? ([{
               id: 11,
               element: (
                 <div className="Table__right-align Table__text">
                   {campaign.cph}
                 </div>
               ),
-            },
+            }]) : []),
           ],
         });
       });
@@ -281,7 +283,7 @@ const PerformanceMetrics = ({
   const columns = useMemo(() => {
     let cols = [level?.display, ...COMMON_COLUMNS]
       .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
-      .filter(item => ["CPC", "Target CPA"].includes(item) ? !config?.isAmazonDSP : true)
+      .filter(item => ["CPC", "Target CPA", "CPH", "hires", "CTA %"].includes(item) ? !config?.isAmazonDSP : true)
       .filter(item => item === "CTAS %" ? !!config?.isAmazonDSP : true)
       .map(item => item === "hires" ? (!!config?.showMediaSpend ? "D1S" : item) : item)
       .map(item => item === "applies" ? (!!config?.showMediaSpend ? "COE" : item) : item)
@@ -373,11 +375,15 @@ const PerformanceMetrics = ({
               <strong>Note : </strong>
               {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
             </Note>
-            <Pagination
-              pageCount={pageCount}
-              currentPage={page}
-              onPageChange={setPage}
-            />
+            {
+              pageCount > 1 && (
+                <Pagination
+                  pageCount={pageCount}
+                  currentPage={page}
+                  onPageChange={setPage}
+                />
+              )
+            }
           </PaginationContainer>
         )}
       </Body>

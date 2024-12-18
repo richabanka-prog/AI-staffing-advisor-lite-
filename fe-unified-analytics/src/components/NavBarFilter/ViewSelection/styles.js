@@ -6,6 +6,7 @@ export const ViewSelectionContainer = styled.div`
   flex-direction: column;
   flex: 1;
   gap: 1rem;
+  overflow-x: auto;
 `
 export const Header = styled.div`
   display: flex;

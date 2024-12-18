@@ -24,12 +24,13 @@ const LOCATIONS = [
 const BarChartWidget = ({
   config,
   data,
+  uiConfig,
 }) => {
   const [selection, setSelection] = useState(null)
 
   const chartOptions = useMemo(() => {
-    return constructChartOptions(data, config)
-  }, [data, config])
+    return constructChartOptions(data, config, uiConfig)
+  }, [data, config, uiConfig])
 
   return (
     <BarChartWidgetContainer>

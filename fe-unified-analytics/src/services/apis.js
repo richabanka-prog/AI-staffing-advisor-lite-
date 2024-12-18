@@ -55,7 +55,7 @@ export const getLookerAccessToken = () => {
 };
 
 export const getHierarchyData = (productId) => {
-  const url = `/${productId}/hierarchy${productId === PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey ? "/v2" : ""}`
+  const url = `/${productId}/hierarchy`
   return unifiedServiceClient.get(url, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
@@ -91,11 +91,12 @@ export const getLookerData = (payload) => {
   });
 };
 
-export const getReportsDownloadUsingRunInlineQuery = (payload) => {
-  return lookerApiClient.post("queries/run/csv", payload, {
+export const getReportsDownloadUsingRunInlineQuery = (payload, format) => {
+  return lookerApiClient.post(`queries/run/${format}`, payload, {
     headers: {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
+    responseType: "blob"
   });
 };
 

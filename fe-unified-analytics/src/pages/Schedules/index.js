@@ -15,10 +15,10 @@ import {
 import Pagination from '../../components/common/Pagination';
 import DataTable from '../../components/common/DataTable';
 import Loader from '../../components/common/Loader';
-import ScheduleReport from '../../components/ScheduleReport';
 import { alert } from '../../components/common/Toast';
 import SearchBox from '../../components/common/SearchBox';
 import TabFilter from '../../components/common/TabFilter';
+import SaveOrSchedule from '../../components/common/SaveSchedule';
 
 import { ALL_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteLookerQueryMap, useDeleteScheduleReport, useFetchLookerQueryMap, useFetchSchedules } from '../../api/schedules';
@@ -134,10 +134,6 @@ const Schedules = () => {
     })),
   ]
 
-  const checkScheduleUniqueness = (name) => {
-    return schedules?.some(item => item.name === name)
-  }
-
   useEffect(() => {
     if (!!searchText) {
       setProductFilter(ALL_PRODUCTS)
@@ -204,10 +200,9 @@ const Schedules = () => {
       }
       {
         isEditing && (
-          <ScheduleReport
+          <SaveOrSchedule
             mode="edit"
             schedule={scheduleToEdit}
-            checkUniqueness={checkScheduleUniqueness}
             type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
             onClose={() => {
               setScheduleToEdit(null)

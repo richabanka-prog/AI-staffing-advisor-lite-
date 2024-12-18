@@ -17,7 +17,7 @@ const Dropdown = ({
   showSelected = true,
   isOpen = false,
   onChange,
-  onClose = () => {},
+  onClose = () => { },
   displayFormatter = (value) => value,
   customOptionsContainerStyle = {},
   customOptionStyle = {},
@@ -32,7 +32,7 @@ const Dropdown = ({
     if (!!selected && !!options?.length) {
       return (
         options.find((option) => option[valueKey] === selected[valueKey])?.[
-          valueKey
+        valueKey
         ] || placeholder
       );
     }
@@ -57,6 +57,7 @@ const Dropdown = ({
       className={className ? className : ""}
       ref={wrapperRef}
       style={style}
+      showSelected={showSelected}
     >
       {showSelected && (
         <Button

@@ -15,11 +15,11 @@ export const OptionContainer = styled.div`
     border-radius: 0.4rem;
   }
 
-  img:last-child {
+  /* img:last-child {
     margin-bottom: 2px;
     height: 15px;
     width: 12px;
-  }
+  } */
 `;
 
 export const Text = styled.p`

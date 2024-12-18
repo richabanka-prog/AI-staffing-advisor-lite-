@@ -104,6 +104,7 @@ const SourceWiseWidget = ({
     setFilter(option);
     onTrackMixPanelEvent("Source Wise Distribution Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "Programmatic Analytics",
       "Selection Made": option?.display,
     });
   };
@@ -166,6 +167,13 @@ const SourceWiseWidget = ({
                 onTriggerLocalFilter({
                   field: config?.timeFilterUpdateKey,
                   value: option.key,
+                });
+              }
+              if(!!option){
+                onTrackMixPanelEvent("Source wise widget Time Option Selected", {
+                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                  "Screen name": config?.screenName || "Programmatic Analytics",
+                  "Selection Made": option?.key,
                 });
               }
             }}

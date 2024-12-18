@@ -61,7 +61,7 @@ export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
-
+  align-items: stretch;
 
   @media screen and ${devices.mobile} {
     display: block;
@@ -77,7 +77,7 @@ export const RightFilters = styled.div`
 `;
 export const FiltersContainer = styled.div`
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 0.5rem;
 
   @media screen and ${devices.mobile} {
@@ -109,7 +109,8 @@ export const MoreFilter = styled.span`
 `;
 export const SelectColumnButton = styled.button`
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #d0d5dd;
+  box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
   border-radius: 0.3rem;
   padding: 0.6rem 0.7rem;
   color: #374151;
@@ -119,6 +120,12 @@ export const SelectColumnButton = styled.button`
   align-items: center;
   gap: 0.9rem;
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
+
+  &:hover {
+    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+    transition: box-shadow 0.3s;
+    transform: scale(${(props) => (props.disabled ? "1" : "1.02")});
+  }
 
   @media screen and ${devices.mobile} {
     margin-top: 0.75rem;
@@ -190,8 +197,9 @@ export const TabContainer = styled.div`
 export const DownloadContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   flex: 0 0 3rem;
+  gap: 1rem;
 
   @media screen and ${devices.mobile} {
     display: none;
@@ -213,6 +221,18 @@ export const DownloadContainer = styled.div`
   }
 `;
 
+export const PaginationTextContainer = styled.div`
+  display: flex;
+  align-items: center;
+  color: #374151;
+  font-weight: 400;
+  font-size: 0.8rem;
+`
+export const PaginationContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`
 export const MobileFiltersContainer = styled.div`
   display: none;
 

@@ -50,6 +50,7 @@ const TalentPoolTrendWidget = ({
     setSelectedMetric(option);
     onTrackMixPanelEvent("Talent pool trend metric Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      "Screen name": config?.screenName || "CRM Analytics",
       "Option Selected": option[config?.optionIdKey],
     });
 
@@ -62,7 +63,7 @@ const TalentPoolTrendWidget = ({
 
     onTrackMixPanelEvent("CRM Analytics Widget Action", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-      "Screen name": "CRM Analytics",
+      "Screen name": config?.screenName || "CRM Analytics",
       "Selection Made": [
         option?.[config?.optionValueKey],
         selectedCountry?.display,

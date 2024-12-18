@@ -136,3 +136,4 @@ export const ContentContainer = styled.div`
   justify-content: space-evenly;
   gap: 2rem;
 `
+export const ChartContainer = styled.div``;

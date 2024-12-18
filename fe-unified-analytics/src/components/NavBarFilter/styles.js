@@ -28,11 +28,6 @@ export const NavbarFilterContainer = styled.div`
     top: 3.5rem;
     min-width: 17.8rem;
   }
-
-  ${MultiLevelDropdownContainer} {
-    max-height: 40vh;
-    overflow: auto;
-  }
 `;
 export const NavbarFilters = styled.div`
   display: flex;

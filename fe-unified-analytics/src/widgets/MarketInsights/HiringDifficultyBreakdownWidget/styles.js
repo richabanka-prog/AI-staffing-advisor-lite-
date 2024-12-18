@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import Icon from "../../../components/common/Icon";
 
 export const HiringDifficultyBreakdownWidgetContainer = styled.div`
   background: #ffffff;
@@ -16,6 +17,12 @@ export const StatsContainer = styled.div`
   gap: 2rem;
   align-items: center;
   justify-content: space-between;
+  flex: 1;
+
+  img {
+    height: 28px;
+    width: 28px;
+  }
 `
 export const RightAlign = styled.div`
   text-align: right;

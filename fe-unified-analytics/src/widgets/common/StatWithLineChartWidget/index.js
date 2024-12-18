@@ -22,9 +22,10 @@ import Title from "../../../components/common/Title";
 
 import { constructChart, getScore } from "./helpers";
 import { formatNumberThousandSeparated, getCurrencySign, getDropdownOptionsStyles } from "../../../utils/helpers";
-import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import { CURRENCY_SIGN_TO_KEY_MAP, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 
 const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter }) => {
@@ -43,6 +44,13 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
       onTriggerLocalFilter({
         field: config?.metricUpdateFilter,
         value: option?.[config?.optionIdKey],
+      });
+    }
+    if (!!option) {
+      onTrackMixPanelEvent("Stat with line chart widget option selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        "Screen name": config?.screenName || "",
+        "Option Selected": option,
       });
     }
   };
@@ -130,7 +138,10 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
           )}
         </>
       )}
-      {(!data?.length || !chartOptions) && <WidgetEmptyState />}
+      {(
+        !data?.length ||
+        !chartOptions
+      ) && <WidgetEmptyState />}
     </StatWithLineChartWidgetContainer>
   );
 };

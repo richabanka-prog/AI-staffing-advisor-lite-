@@ -49,6 +49,8 @@ import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { getProductMetadata } from "./metadataHelpers";
 import { getBreadcrumbTextGlobal, getSelectionText, getSelectionTextBreadcrumbMobile, getSelectionTextBreadcrumbWeb } from "./breadcrumbHelpers";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
+import { getScreenName } from "../../utils/helpers";
 
 const NavBarFilter = ({
   loadingStates,
@@ -63,13 +65,14 @@ const NavBarFilter = ({
     dashboards,
     hierarchy,
     views,
-    exchangeVisibility
+    exchangeVisibility,
   } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
-    exchangeVisibility: state.exchangeVisibility
+    exchangeVisibility: state.exchangeVisibility,
+    setEmbedUrl: state.setEmbedUrl
   })))
 
   const {
@@ -153,6 +156,13 @@ const NavBarFilter = ({
     }
     setSearchParams(params)
     toggleAccountsFilter(false)
+    onTrackMixPanelEvent(
+      "Account filter selected",
+      {
+        "Screen name": getScreenName(),
+        "Account Selected": option?.display
+      }
+    );
   }
 
   const handleSubmitAndCancel = (toggleFilter, type = "cancel", forceSubmit = false) => {
@@ -178,7 +188,8 @@ const NavBarFilter = ({
           selections?.id?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
       }
 
-      Mixpanel.trackEvent("Navigation Filter Action", {
+      onTrackMixPanelEvent("Navigation Filter Action", {
+        "Screen name": getScreenName(),
         ...(!!selections?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
           [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: selections.name[LOOKER_FILTER_KEYS.ACCOUNT_ID],
         }),

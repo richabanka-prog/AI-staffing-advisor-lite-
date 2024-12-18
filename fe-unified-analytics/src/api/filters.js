@@ -24,11 +24,8 @@ export const useCreateFilter = () => {
   return useMutation(
     createFilter,
     {
-      onSuccess: (response) => {
+      onSuccess: () => {
         queryClient.invalidateQueries('filters');
-        queryClient.setQueryData(["filters"], (old) => {
-          return !!old?.data ? [response.data, ...old?.data] : [response.data]
-        });
       },
     },
   );

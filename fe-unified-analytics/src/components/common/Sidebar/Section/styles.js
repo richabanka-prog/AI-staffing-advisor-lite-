@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../../../constants/AppConstants";
+import { DashboardName, Text } from "./Option/styles";
 
 export const SectionContainer = styled.div`
   display: flex;
@@ -29,4 +30,8 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  ${Text} {
+    display: ${props => props.isExpanded ? "block" : "none"}
+  }
 `

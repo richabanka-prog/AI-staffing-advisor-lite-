@@ -8,7 +8,7 @@ import Loader from '../../components/common/Loader';
 import Selection from './Selection';
 
 import { getReadableCronDescription } from '../../utils/helpers';
-import { getStateFromCronExpression } from '../../components/ScheduleReport/ScheduleReportForm/helpers';
+import { getStateFromCronExpression } from '../../components/common/SaveSchedule/ScheduleReportForm/helpers';
 
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
@@ -39,7 +39,7 @@ export const getColumns = ({
       accessorFn: (row) => ({ name: row["name"], type: row["lookml_dashboard_id"] }),
       cellProcessor: (cell) => <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
         <ReportName>{cell.getValue().name}</ReportName>
-        <ReportType>{Object.values(dashboards || {})?.find(item => item.id === cell.getValue().type) ? "Analytics" : "Reports"}</ReportType>
+        <ReportType>{Object.values(dashboards || {})?.find(item => `${item.id}_report` === cell.getValue().type) ? "Analytics" : "Reports"}</ReportType>
       </div>
     },
     {

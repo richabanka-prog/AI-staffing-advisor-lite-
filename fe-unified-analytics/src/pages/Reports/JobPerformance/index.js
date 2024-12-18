@@ -10,7 +10,7 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchJobPerformanceData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
 import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
 
@@ -23,6 +23,8 @@ const JobPerformanceReport = ({
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
@@ -36,7 +38,7 @@ const JobPerformanceReport = ({
 
   const {
     data: { data = [] } = {},
-    isLoading,
+    status,
   } = useFetchJobPerformanceData(
     buildPayload(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE)
@@ -47,9 +49,9 @@ const JobPerformanceReport = ({
 
     const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[JOB_PERFORMANCE_REPORT_TITLE].CURRENCY_KEY)
 
-    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
 
-    if (!dimensions?.length || !metrics?.length) return []
+    if (!dimensions?.length && !metrics?.length) return []
 
     return [
       ...dimensions.map((item, index) => ({
@@ -101,26 +103,28 @@ const JobPerformanceReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading)
-  }, [isLoading, onLoad])
+    onLoad(status !== "success")
+  }, [onLoad, status])
 
   return (
     <JobPerformanceContainer>
       {
-        (isLoading) && (
+        (status !== "success") && (
           <ReportsLoader
             isDownloading={isDownloading}
-            isLoading={isLoading}
             onDownload={onDownload}
           />
         )
       }
       {
-        (!isLoading && !!columns?.length) && (
+        (status === "success" && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}
-            pinnedColumns={pinnedColumns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
             className="JobPerformanceTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
           />

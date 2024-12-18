@@ -29,7 +29,7 @@ export const LabelText = styled.p`
   font-weight: 400;
 `;
 export const ChartContainer = styled.div`
-  height: 43%;
+  height: 49%;
   border-radius: 0.5rem;
   border: 1px solid #EDF2F7;
 `

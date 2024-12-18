@@ -1,9 +1,11 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useSearchParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
   NavBarContainer,
+  TitleAndFilterContainer,
+  TitleContainer,
   Title,
   ProfileContainer,
   LogoContainer,
@@ -16,17 +18,19 @@ import {
 import ProfileLogo from "../ProfileLogo";
 import NavBarFilter from "../NavBarFilter";
 import Icon from "../common/Icon";
+import Logo from "../common/Logo";
 
 import { useDeleteFilter, useEditFilter } from "../../api/filters";
 import { filterApiUtil } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalDataStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
 import { ROADMAP_ROUTE } from "../../constants/AppRoutes";
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 
 const NavBar = ({
+  saveViewEnabled = true,
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
@@ -105,46 +109,51 @@ const NavBar = ({
     setRoadmapIframe(null);
   }
 
-
   return (
     <NavBarContainer>
       {isDefaultNavbar && (
-        <LogoContainer>
-          <HamburgerMenuContainer>
-            {!isHamburgerMenuOpen && (
-            <Icon
-              name="hamburger"
-              alt="hamburger"
-              onClick={handleHamburgerClick}
+        <TitleAndFilterContainer>
+          <TitleContainer>
+            <Logo name="ua" />
+            <Title>Analytics</Title>
+          </TitleContainer>
+          <LogoContainer>
+            <HamburgerMenuContainer>
+              {!isHamburgerMenuOpen && (
+                <Icon
+                  name="hamburger"
+                  alt="hamburger"
+                  onClick={handleHamburgerClick}
+                />
+              )}
+              {isHamburgerMenuOpen && (
+                <Icon
+                  name="hamburger-close"
+                  alt="hamburger-close"
+                  onClick={handleHamburgerClose}
+                />
+              )}
+            </HamburgerMenuContainer>
+            <NavBarFilter
+              loadingStates={{
+                edit: isEditLoading,
+                delete: isDeleteLoading,
+              }}
+              onFilterChange={handleViewOptionChange}
+              isNavbarFilterVisible={isNavbarFilterVisible}
             />
-          )}
-          {isHamburgerMenuOpen && (
-            <Icon
-              name="hamburger-close"
-              alt="hamburger-close"
-              onClick={handleHamburgerClose}
-            />
-          )}
-        </HamburgerMenuContainer>
-        <NavBarFilter
-          loadingStates={{
-            edit: isEditLoading,
-            delete: isDeleteLoading,
-          }}
-          onFilterChange={handleViewOptionChange}
-          isNavbarFilterVisible={isNavbarFilterVisible}
-          />
-        </LogoContainer>
+          </LogoContainer>
+        </TitleAndFilterContainer>
       )}
-      
+
       {isRoadmapRoute && (
         <RoadmapNavBar
-          isRoadmapIframeNavbar={isRoadmapIframeNavbar} 
+          isRoadmapIframeNavbar={isRoadmapIframeNavbar}
           handleRoadmapIframeBackClick={handleRoadmapIframeBackClick}
           searchParams={searchParams}
         />
       )}
-
+      {/* <AppSwitcher id="app-switch"/> */}
       <ProfileContainer>
         {!roadmapIframe && (
           <>

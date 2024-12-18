@@ -401,7 +401,7 @@ const TableWidget = ({
         fillEmptyRows
         maxRows={config?.maxRows || 10}
       />
-      {config?.pagination && pageCount > 0 && (
+      {config?.pagination && pageCount > 1 && (
         <PaginationContainer>
           <Pagination
             pageCount={pageCount}

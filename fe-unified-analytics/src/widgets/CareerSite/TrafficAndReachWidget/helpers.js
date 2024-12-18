@@ -77,7 +77,7 @@ export const constructChart = (data, config, filter, uiConfig) => {
       title: {
         enabled: false,
       },
-      // visible: false,
+      min: 0,
       labels: {
         // enabled: false
       },
