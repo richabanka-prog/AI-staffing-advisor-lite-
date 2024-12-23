@@ -26,7 +26,7 @@ export const ContentContainer = styled.div`
   /* padding: 0 8rem; */
 
   .embeddedDashboard {
-    height: calc(-3.5rem + 100vh);
+    height: ${props => !!props.doesHaveFilters ? "calc(-13rem + 100vh)" : "calc(-12rem + 100vh)"};
     width: calc(100% + 7rem);
     margin: 0 1.5rem 0 -3.5rem;
   }
@@ -55,7 +55,7 @@ export const ContentContainer = styled.div`
   @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {
     .embeddedDashboard {
       width: calc(100% + 2rem);
-      height: calc(-11.5rem + 100vh);
+      height: ${props => !!props.doesHaveFilters ? "calc(-15rem + 100vh)" : "calc(-12rem + 100vh)"};
       margin: 0 0.75rem 0 -1rem;
     }
   }
@@ -63,7 +63,7 @@ export const ContentContainer = styled.div`
   @media only screen and (min-width: 1215px) and (max-width: 1376px) {
     .embeddedDashboard {
       width: ${props => props.isSidebarExpanded ? "calc(100% + 2.5rem)" : "calc(100% + 7rem)"};
-      height: calc(-11rem + 100vh);
+      height: ${props => !!props.doesHaveFilters ? "calc(-13rem + 100vh)" : "calc(-12rem + 100vh)"};
       margin: ${props => props.isSidebarExpanded ? "0 0.76rem 0 -1.5rem" : "0 0.76rem 0 -3.5rem"};
     }
   }

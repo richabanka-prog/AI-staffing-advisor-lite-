@@ -353,7 +353,7 @@ const ScheduleReportForm = ({
               )
             }
           </FrequencyContainer>
-          <InputContainer>
+          {/* <InputContainer>
             <Label>Destination</Label>
             <Dropdown
               options={DESTINATION_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
@@ -386,7 +386,7 @@ const ScheduleReportForm = ({
               customOptionsContainerStyle={{ maxHeight: "8vh", width: "100%" }}
               dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
             />
-          </InputContainer>
+          </InputContainer> */}
         </Selections>
       </Body>
       <Footer>

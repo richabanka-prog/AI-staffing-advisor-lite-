@@ -32,6 +32,7 @@ const Option = ({
       active={active}
       onMouseEnter={() => toggleHovering(true)}
       onMouseLeave={() => toggleHovering(false)}
+      isExpanded={isExpanded}
       onClick={() => {
         if (!expandable) {
           onClick()

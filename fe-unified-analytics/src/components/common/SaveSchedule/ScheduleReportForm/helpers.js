@@ -1,7 +1,7 @@
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
 
-export const MAIN_DB_NOTE_TEXT = "This view will be downloaded with all the filters applied throughout the main dashboard."
-export const REPORTS_NOTE_TEXT = "This view will be downloaded with all the filters applied throughout reports."
+export const MAIN_DB_NOTE_TEXT = "This view will be emailed as a PNG file, with all the filters applied throughout the main dashboard."
+export const REPORTS_NOTE_TEXT = "This view will be emailed as a CSV file, with all the filters applied throughout reports."
 
 export const FREQUENCY_OPTIONS = ["Daily", "Weekly", "Monthly", "Send now"]
 
