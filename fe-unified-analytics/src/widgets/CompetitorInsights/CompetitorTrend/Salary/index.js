@@ -18,7 +18,6 @@ import { constructChart, getLegends } from './helpers';
 import { CHART_TYPES } from '../helpers';
 
 const DESCRIPTION = "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
-const labels = ["Applies", "Hires"]
 
 const Salary = ({
   data,
@@ -27,10 +26,10 @@ const Salary = ({
   uiConfig
 }) => {
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, labels, uiConfig, type);
+    return constructChart({ data, config, uiConfig, type });
   }, [data, config, uiConfig, type]);
 
-  const legends = getLegends(labels, config)
+  const legends = getLegends(config)
 
   if (type === CHART_TYPES[0]) {
     return (

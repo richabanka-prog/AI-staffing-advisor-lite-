@@ -38,25 +38,6 @@ const parseSecondsForLabel = (secondsValue) => {
   return parseSeconds(secondsValue)
 }
 
-export const parseOptions = (optionsStr, config) => {
-  const defaultOpt = config.defaultOption
-  try {
-    const optArr = JSON.parse(optionsStr)
-    if (!optArr || !optArr?.length === 0) return [defaultOpt]
-    return [
-      defaultOpt,
-      ...optArr
-        .filter(item => !!Object.values(item)[0])
-        .map(item => ({
-          display: Object.values(item)[0],
-          key: Object.values(item)[0]
-        }))
-    ]
-  } catch (e) {
-    return [defaultOpt]
-  }
-}
-
 export const constructChartOptions = ({ data, config, uiConfig, selections }) => {
   if (!config || !data?.length) return null
   const filters = config.filters

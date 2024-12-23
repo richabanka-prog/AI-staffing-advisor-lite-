@@ -36,7 +36,9 @@ const CompetitorTrendWidget = ({
   const toggleText = `View ${(chartType === CHART_TYPES[0] ? CHART_TYPES[1] : CHART_TYPES[0])?.toLocaleLowerCase()}`
 
   return (
-    <CompetitorTrendWidgetContainer isEmpty={!data?.length}>
+    <CompetitorTrendWidgetContainer
+      isEmpty={!data?.length}
+    >
       <Header screenWidth={uiConfig?.width}>
         <Tab
           options={TAB_OPTIONS}
@@ -57,8 +59,8 @@ const CompetitorTrendWidget = ({
             {
               selectedTab === TAB_OPTIONS[0].name && (
                 <RecruitementSpend
-                  data={CLICK_APPLY_HIRE_DATA}
-                  config={CLICK_APPLY_HIRE_CONFIG}
+                  data={data?.recruitmentSpend}
+                  config={config?.recruitmentSpend}
                   type={chartType}
                 />
               )
@@ -66,8 +68,8 @@ const CompetitorTrendWidget = ({
             {
               selectedTab === TAB_OPTIONS[1].name && (
                 <Salary
-                  data={VISITORS_COMING_FROM_DATA}
-                  config={VISITORS_COMING_FROM_CONFIG}
+                  data={data?.marketShare}
+                  config={config?.marketShare}
                   type={chartType}
                 />
               )
@@ -75,8 +77,8 @@ const CompetitorTrendWidget = ({
             {
               selectedTab === TAB_OPTIONS[2].name && (
                 <RecruitementSpend
-                  data={CLICK_APPLY_HIRE_DATA}
-                  config={CLICK_APPLY_HIRE_CONFIG}
+                  data={data?.salary}
+                  config={config?.salary}
                   type={chartType}
                 />
               )

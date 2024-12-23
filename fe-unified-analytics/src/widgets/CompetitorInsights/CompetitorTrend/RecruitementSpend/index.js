@@ -25,10 +25,10 @@ const RecruitementSpend = ({
   uiConfig
 }) => {
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, labels, uiConfig, type);
+    return constructChart({ data, config, uiConfig, type });
   }, [data, config, uiConfig, type]);
 
-  const legends = getLegends(labels, config)
+  const legends = getLegends(config)
 
   return (
     <RecruitementSpendContainer>
