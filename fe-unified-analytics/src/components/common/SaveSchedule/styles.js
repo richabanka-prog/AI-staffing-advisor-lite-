@@ -28,7 +28,7 @@ export const DropdownContent = styled.div`
   border-radius: 4px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   z-index: 1000;
-  min-width: 200px;
+  min-width: 100%;
 `;
 
 export const DropdownItem = styled.div`
@@ -43,8 +43,8 @@ export const DropdownItem = styled.div`
   gap: 0.5rem;
 
   img {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     margin-top: 2px;
   }
 

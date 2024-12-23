@@ -56,6 +56,7 @@ import {
   JOB_SITE_IDENTIFIERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
   SEEN_ROADMAP_FEATURES_LS_KEY,
+  SIDEBAR_EXPANSION_LS_KEY,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -506,7 +507,11 @@ function MainApp() {
         window.clarity("identify", email, null, null, email);
       }
     }
+    const sidebarExpansion = getItemFromLocalStorage(SIDEBAR_EXPANSION_LS_KEY)
+    toggleSidebarExpanded(sidebarExpansion === "true")
   }, []);
+
+
 
   const isCurrentDashboardUADashboard = useMemo(() => {
     if (!dashboards) {
@@ -627,11 +632,16 @@ function MainApp() {
               updateDashboard={handleUpdateDashboard}
               dashboards={dashboards}
               expanded={isSidebarExpanded}
-              handleSidebarToggle={() => toggleSidebarExpanded(sb => !sb)}
+              handleSidebarToggle={() => {
+                toggleSidebarExpanded(sb => {
+                  setItemInLocalStorage(SIDEBAR_EXPANSION_LS_KEY, !sb)
+                  return !sb
+                })
+              }}
             />
           )
         }
-        <ContentContainer isSidebarExpanded={isSidebarExpanded}>
+        <ContentContainer isSidebarExpanded={isSidebarExpanded} doesHaveFilters={!!(location?.pathname === PROGRAMMATIC_ROUTE)}>
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
             <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />} />

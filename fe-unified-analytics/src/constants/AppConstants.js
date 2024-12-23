@@ -46,6 +46,7 @@ export const TIMEZONE_LS_KEY = "timezone"
 export const LOOKER_USER_ID_LS_KEY = "lookerUserId"
 export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
 export const SEEN_ROADMAP_FEATURES_LS_KEY = "seenRoadmapFeatures"
+export const SIDEBAR_EXPANSION_LS_KEY = "isSidebarExpanded"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 

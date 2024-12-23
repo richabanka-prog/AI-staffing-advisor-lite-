@@ -15,6 +15,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 1rem;
 `
 export const Title = styled.p`
   color: #718096;

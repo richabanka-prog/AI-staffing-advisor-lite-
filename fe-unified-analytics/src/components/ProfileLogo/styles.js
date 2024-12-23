@@ -14,7 +14,6 @@ export const ProfileLogoButton = styled.button`
 `;
 
 export const DropdownButton = styled.button`
-  background: #ffffff;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -39,6 +38,7 @@ export const DropdownButton = styled.button`
 
   &:hover {
     box-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    background-color: #4F61BE;
   }
 `;
 

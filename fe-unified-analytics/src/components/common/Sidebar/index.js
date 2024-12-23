@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 
@@ -32,6 +32,7 @@ const Sidebar = ({
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
   let location = useLocation()
+  const containerRef = useRef(null)
 
   const { products, dashboards } = useGlobalDataStore(
     useShallow((state) => ({
@@ -110,11 +111,7 @@ const Sidebar = ({
       isExpanded={shouldSidebarExpand}
       onMouseEnter={() => toggleHovering(true)}
       onMouseLeave={() => toggleHovering(false)}
-    >
-      {/* <Header>
-        <Logo name="ua" />
-        <Title>Analytics</Title>
-      </Header> */}
+      ref={containerRef}>
       {
         !!products?.length && (
           <ContentContainer>
@@ -157,7 +154,15 @@ const Sidebar = ({
           </EmptyContainer>
         )
       }
-      <CollapseToggleContainer onClick={handleSidebarToggle} isExpanded={expanded} className="CollapseToggleContainer">
+      <CollapseToggleContainer onClick={() => {
+        handleSidebarToggle()
+        if (expanded) {
+          containerRef.current.style.pointerEvents = "none"
+          setTimeout(() => {
+            containerRef.current.style.pointerEvents = "auto"
+          }, 100);
+        }
+      }} isExpanded={expanded} className="CollapseToggleContainer">
         <Tooltip text={expanded ? "Collapse" : "Expand"} >
           <Icon name={`arrow-${expanded ? "left" : "right"}`} />
         </Tooltip>
