@@ -507,7 +507,7 @@ function MainApp() {
         window.clarity("identify", email, null, null, email);
       }
     }
-    const sidebarExpansion = getItemFromLocalStorage(SIDEBAR_EXPANSION_LS_KEY)
+    const sidebarExpansion = getItemFromLocalStorage(SIDEBAR_EXPANSION_LS_KEY) || "false"
     toggleSidebarExpanded(sidebarExpansion === "true")
   }, []);
 
