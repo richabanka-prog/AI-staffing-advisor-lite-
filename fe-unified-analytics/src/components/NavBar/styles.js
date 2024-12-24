@@ -23,7 +23,7 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding-left: 1rem;
+  padding-left: 2rem;
   width: 14rem;
 `
 export const LogoContainer = styled.div`
@@ -41,7 +41,7 @@ export const LogoContainer = styled.div`
 export const Title = styled.span`
   font-style: normal;
   font-weight: 500;
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: #e8eaf6;
 
   @media screen and ${devices.mobile} {

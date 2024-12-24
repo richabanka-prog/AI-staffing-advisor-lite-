@@ -47,6 +47,10 @@ export const NavbarTextContainer = styled.div`
   box-shadow: 0px 10px 15px 0px #0000001A;
   cursor: pointer;
 
+  &:hover {
+    background-color: ${props => props.type === "account" ? "#313557" : "#394281"};
+  }
+
   @media screen and ${devices.mobile} {
    &:first-child {
     display: none;

@@ -2,9 +2,10 @@ import styled from "styled-components";
 
 export const OptionContainer = styled.div`
   background: ${props => !!props.active ? "#E4E8FF" : "inherit"};
-  padding: 0.8rem 1rem;
+  padding: ${props => !props.isExpanded ? "0.8rem" : "0.8rem 1rem"};
   display: flex;
   align-items: center;
+  justify-content: ${props => !props.isExpanded ? "center" : "flex-start"};
   gap: 1rem;
   cursor: pointer;
   border-radius: 0.4rem;

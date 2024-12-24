@@ -114,8 +114,8 @@ const NavBar = ({
       {isDefaultNavbar && (
         <TitleAndFilterContainer>
           <TitleContainer>
-            <Logo name="ua" />
-            <Title>Analytics</Title>
+            <Logo name="ua" height="22" width="22" />
+            <Title>Unified Analytics</Title>
           </TitleContainer>
           <LogoContainer>
             <HamburgerMenuContainer>
