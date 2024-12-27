@@ -640,6 +640,7 @@ function MainApp() {
           setRoadmapIframe={setRoadmapIframe}
           showRoadmapFeature={showRoadmapFeature}
           unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
+          setIsInsightsOpen={setIsInsightsOpen}
         />
         {
           !isRoadmapRoute && (

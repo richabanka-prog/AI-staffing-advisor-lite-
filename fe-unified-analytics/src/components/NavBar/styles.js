@@ -56,7 +56,6 @@ export const Title = styled.span`
 export const ProfileContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 20px;
 `;
 
 export const HamburgerMenuContainer = styled.span`
@@ -112,6 +111,7 @@ export const InsightIconContainer = styled.div`
   border-radius: 30px;
   background: #EDF2F7;
   gap: 8px;
+  margin-right: 20px;
 `;
 
 export const InsightText = styled.span`

@@ -160,6 +160,16 @@ const NavBar = ({
       <ProfileContainer>
         {!roadmapIframe && (
           <>
+            {!!location.pathname.includes("programmatic") && (
+              <InsightIconContainer onClick={() => setIsInsightsOpen(true)}>
+                <Icon
+                  name="insightsIcon"
+                  className="insights-icon"
+                  style={{ height: 20, width: 20, filter: "brightness(2)" }}
+                />
+                <InsightText>Insights</InsightText>
+              </InsightIconContainer>
+            )}
             {showRoadmapFeature && (
               <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`} state={{ prevLocation: location.pathname, prevSearchParams: searchParams.toString() }}>
                 <RoadmapLogo>
@@ -188,11 +198,6 @@ const NavBar = ({
             <ProfileLogo />
           </>
         )}
-        {!!location.pathname.includes("programmatic") && <InsightIconContainer onClick={() => setIsInsightsOpen(true)}>
-          <Icon name="insightsIcon" className="insights-icon" style={{height: 20, width: 20 , filter: "brightness(2)"}}/>
-          <InsightText>Insights</InsightText>
-        </InsightIconContainer>}
-        <ProfileLogo />
       </ProfileContainer>
     </NavBarContainer>
   );
