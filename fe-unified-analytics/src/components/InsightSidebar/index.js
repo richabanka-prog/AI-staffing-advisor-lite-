@@ -32,7 +32,7 @@ const InsightSidebar = ({ onClose, params }) => {
       ? "CLIENT"
       : subAccountId
       ? "SUBACCOUNT"
-      : null;
+      : "ACCOUNT";
     const entityId = jobgroupId
       ? jobgroupId
       : campaignId
@@ -41,7 +41,7 @@ const InsightSidebar = ({ onClose, params }) => {
       ? clientId
       : subAccountId
       ? subAccountId
-      : null;
+      : accountId;
 
     const payload = {
       account_id: accountId,
