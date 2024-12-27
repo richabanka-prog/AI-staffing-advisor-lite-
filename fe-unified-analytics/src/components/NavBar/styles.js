@@ -56,7 +56,7 @@ export const Title = styled.span`
 export const ProfileContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 20px;
 `;
 
 export const HamburgerMenuContainer = styled.span`
@@ -101,4 +101,22 @@ export const RoadmapLogo = styled.div`
   @media screen and ${devices.mobile} {
       display: none;
   }
+`;
+export const InsightIconContainer = styled.div`
+  cursor: pointer;
+  width: 108px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+  background: #EDF2F7;
+  gap: 8px;
+`;
+
+export const InsightText = styled.span`
+  color: #131A39;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 36px;
 `;

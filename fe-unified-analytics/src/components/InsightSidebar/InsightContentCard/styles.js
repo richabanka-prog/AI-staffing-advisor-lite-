@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const InsightContentCardContainer = styled.div`
    display: flex;
-   padding: 24px 20px;
+   padding: 16px 20px;
    flex-direction: column;
    align-self: stretch;
    border-radius: 8px;

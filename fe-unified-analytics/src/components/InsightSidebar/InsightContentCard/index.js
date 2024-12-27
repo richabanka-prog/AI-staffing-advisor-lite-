@@ -12,33 +12,73 @@ import {
   InsightContentQuestion,
   InsightVoteContainer,
 } from "./styles";
-import { InsightContentTitle } from "../styles";
 import Icon from "../../common/Icon";
+import { postFeedback } from "../../../services/apis";
 
-const InsightContentCard = ({ question, answer }) => {
+const InsightContentCard = ({ name, description, insightId, likedBy, dislikedBy, onVote }) => {
   const [displayAnswer, setDisplayAnswer] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const [feedback, setFeedback] = useState("");
 
-  const handleFeedback = (type) => {
+  const email = localStorage.getItem("email");
+  const likedByAccountIds = likedBy;
+  const dislikedByAccountIds = dislikedBy;
+
+  const isLiked = likedByAccountIds?.includes(email);
+  const isDisliked = dislikedByAccountIds?.includes(email);
+
+  const [isFeedbackLiked, setIsFeedbackLiked] = useState(isLiked);
+  const [isFeedbackDisliked, setIsFeedbackDisliked] = useState(isDisliked);
+
+  const handleFeedback = async (type) => {
     if (type === "like") {
-      // TODO: handle like
-      setIsFeedbackOpen(true);
+      const payload = {
+        "eventId": insightId,
+        "featureType": "INSIGHTS",
+        "userId": email,
+        "liked": true,
+        "comments": "" 
+      }
+      try {
+        setIsFeedbackLiked(true);
+        setIsFeedbackDisliked(false);
+        setIsFeedbackOpen(false);
+        await postFeedback(payload);
+        onVote();
+      } catch (error) {
+        console.log(error);
+      }
     }
     if (type === "dislike") {
-      // TODO: handle dislike
+      setIsFeedbackLiked(false);
+      setIsFeedbackDisliked(true);
       setIsFeedbackOpen(true);
     }
   };
 
-  const handleFeedbackSubmit = () => {
-    // TODO: handle feedback submit
+  const handleFeedbackSubmit = async () => {
+    // feedback is only when the insight is disliked
     setIsFeedbackOpen(false);
+    const payload = {
+      "eventId": insightId,
+      "featureType": "INSIGHTS",
+      "userId": email,
+      "liked": false,
+      "comments": feedback
+    }
+    try {
+      await postFeedback(payload);
+      setFeedback("");
+      onVote();
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
     <InsightContentCardContainer>
       <InsightContentQuestion>
-        {question}
+        {name}
         <Icon
           name="chevron-down"
           className="chevron-down"
@@ -46,25 +86,27 @@ const InsightContentCard = ({ question, answer }) => {
           style={{
             cursor: "pointer",
             transform: displayAnswer ? "rotate(180deg)" : "rotate(270deg)",
+            height: 24,
+            width: 24,
           }}
           onClick={() => setDisplayAnswer(!displayAnswer)}
         />
       </InsightContentQuestion>
       {displayAnswer && (
         <InsightContentAnswerContainer>
-          <InsightContentAnswer>{answer}</InsightContentAnswer>
+          <InsightContentAnswer>{description}</InsightContentAnswer>
           <InsightVoteContainer>
             <Icon
-              name="thumbUp"
+              name= {isFeedbackLiked ? "thumbUp-blue" : "thumbUp"}
               className="thumbUp"
               alt="thumb-up"
               height={16}
               width={16}
-              onClick={() => handleFeedback("like")}
+              onClick={() => handleFeedback("like" , )}
               style={{ cursor: "pointer" }}
             />
             <Icon
-              name="thumbDown"
+              name= {isFeedbackDisliked ? "thumbDown-blue" : "thumbDown"}
               className="thumbDown"
               alt="thumb-down"
               height={16}
@@ -76,9 +118,13 @@ const InsightContentCard = ({ question, answer }) => {
           {isFeedbackOpen && (
             <FeedbackContainer>
               <FeedbackHeader>Additional Feedback :</FeedbackHeader>
-              <FeedbackInput />
+              <FeedbackInput value={feedback} onChange={(e) => setFeedback(e.target.value)} />
               <FeedbackButtonContainer>
-                <FeedbackCancelButton onClick={() => setIsFeedbackOpen(false)}>Cancel</FeedbackCancelButton>
+                <FeedbackCancelButton onClick={() => {
+                  setIsFeedbackLiked(isLiked);
+                  setIsFeedbackDisliked(isDisliked);
+                  setIsFeedbackOpen(false);
+                }}>Cancel</FeedbackCancelButton>
                 <FeedbackSubmitButton onClick={handleFeedbackSubmit}>Submit</FeedbackSubmitButton>
               </FeedbackButtonContainer>
             </FeedbackContainer>

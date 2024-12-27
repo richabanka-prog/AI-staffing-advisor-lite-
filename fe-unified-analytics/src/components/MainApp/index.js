@@ -161,7 +161,7 @@ function MainApp() {
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false)
   const prevFilters = useRef(null);
-  const [isInsightsOpen, setIsInsightsOpen] = useState(true);
+  const [isInsightsOpen, setIsInsightsOpen] = useState(false);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -760,7 +760,7 @@ function MainApp() {
         }
         {
           !!isInsightsOpen && (
-            <InsightSidebar onClose={() => setIsInsightsOpen(false)}/>
+            <InsightSidebar onClose={() => setIsInsightsOpen(false)} params={searchParams} />
           )
         }
       </Wrapper>

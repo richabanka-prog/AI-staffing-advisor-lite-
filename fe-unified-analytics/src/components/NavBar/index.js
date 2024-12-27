@@ -13,6 +13,8 @@ import {
   AppSwitcher,
   NotificationIcon,
   RoadmapLogo,
+  InsightIconContainer,
+  InsightText,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -39,6 +41,7 @@ const NavBar = ({
   setRoadmapIframe,
   showRoadmapFeature,
   unseenRoadmapFeaturesCount,
+  setIsInsightsOpen,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -185,6 +188,11 @@ const NavBar = ({
             <ProfileLogo />
           </>
         )}
+        {!!location.pathname.includes("programmatic") && <InsightIconContainer onClick={() => setIsInsightsOpen(true)}>
+          <Icon name="insightsIcon" className="insights-icon" style={{height: 20, width: 20 , filter: "brightness(2)"}}/>
+          <InsightText>Insights</InsightText>
+        </InsightIconContainer>}
+        <ProfileLogo />
       </ProfileContainer>
     </NavBarContainer>
   );
