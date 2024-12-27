@@ -18,37 +18,21 @@ const InsightSidebar = ({ onClose, params }) => {
   const location = useLocation();
 
   const buildInsightPayload = () => {
-    const accountId = params.get("accountId");
-    const subAccountId = params.get("subAccountId");
-    const clientId = params.get("clientId");
-    const campaignId = params.get("campaignId");
-    const jobgroupId = params.get("jobgroupId");
+    const entities = [
+      { id: params.get("jobgroupId"), type: "JOBGROUP" },
+      { id: params.get("campaignId"), type: "CAMPAIGN" },
+      { id: params.get("clientId"), type: "CLIENT" },
+      { id: params.get("subAccountId"), type: "SUBACCOUNT" },
+      { id: params.get("accountId"), type: "ACCOUNT" }
+    ];
 
-    const entityType = jobgroupId
-      ? "JOBGROUP"
-      : campaignId
-      ? "CAMPAIGN"
-      : clientId
-      ? "CLIENT"
-      : subAccountId
-      ? "SUBACCOUNT"
-      : "ACCOUNT";
-    const entityId = jobgroupId
-      ? jobgroupId
-      : campaignId
-      ? campaignId
-      : clientId
-      ? clientId
-      : subAccountId
-      ? subAccountId
-      : accountId;
+    const { id: entityId, type: entityType } = entities.find(entity => entity.id) || {};
 
-    const payload = {
-      account_id: accountId,
+    return {
+      account_id: params.get("accountId"),
       entity_type: entityType,
       entity_id: entityId,
     };
-    return payload;
   };
 
   const {
@@ -59,7 +43,7 @@ const InsightSidebar = ({ onClose, params }) => {
 
   useEffect(() => {
     refetchInsights();
-  }, [params]);
+  }, [params, refetchInsights]);
 
   const isProgrammatic = location.pathname.includes("programmatic");
 
