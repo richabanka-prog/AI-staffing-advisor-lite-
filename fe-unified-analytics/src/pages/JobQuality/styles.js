@@ -1,5 +1,7 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
+import { JobQualityContainer as JobQualityWidgetContainer } from "../../widgets/Programmatic/JobQualityWidget/styles"
+import { EmptyContainer } from "../../components/common/WidgetEmptyState/styles";
 
 export const JobQualityContainer = styled.div`
   background: #ffffff;
@@ -118,6 +120,15 @@ export const ScoreContainer = styled.div`
   min-width: 20rem;
   border-radius: 0.5rem;
   border: 1px solid #e2e6f1;
+
+  ${JobQualityWidgetContainer} {
+    height: auto;
+    padding: 1rem 0.6rem;
+  }
+
+  ${EmptyContainer} {
+    min-height: 40vh;
+  }
 
   @media screen and ${devices.mobile} {
     width: 100%;

@@ -245,7 +245,9 @@ function MainApp() {
             if (!!item?.isActive) return item.isActive(location)
             return true
           })
-        if (selected?.title !== currentProduct?.title) {
+        if (!currentProduct) {
+          setCurrentProduct(selected)
+        } else if (selected?.title !== currentProduct?.title) {
           setCurrentProduct(selected)
         }
       }
