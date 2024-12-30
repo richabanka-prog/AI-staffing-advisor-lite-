@@ -19,7 +19,7 @@ import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic
 import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
 import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
 import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE, MARKET_INSIGHTS_ROUTE } from "./AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE, MARKET_INSIGHTS_ROUTE, JOB_QUALITY_ROUTE } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
@@ -122,7 +122,7 @@ export const PROGRAMMATIC_IDENTIFIERS = {
     productTitle: PROGRAMMATIC_PRODUCT_TITLE,
     productText: PROGRAMMATIC_PRODUCT_TEXT
   },
-  isActive: (location) => location.pathname === PROGRAMMATIC_ROUTE,
+  isActive: (location) => (location.pathname === PROGRAMMATIC_ROUTE || location.pathname === JOB_QUALITY_ROUTE),
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
