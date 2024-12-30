@@ -49,6 +49,9 @@ const JobQualityWidget = ({
         )
       }
       {
+        (config?.showSubtitle && !isLoading) && <ScoreTitle>Overall score</ScoreTitle>
+      }
+      {
         isLoading && (
           <EmptyContainer>
             <Loader />
@@ -57,7 +60,7 @@ const JobQualityWidget = ({
       }
       {
         (!isLoading && !data?.[0]) && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
       {
@@ -72,9 +75,6 @@ const JobQualityWidget = ({
                   <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
                 </ScoreBanner>
               )
-            }
-            {
-              config?.showSubtitle && <ScoreTitle>Overall score</ScoreTitle>
             }
             {
               !uiConfig?.width && (
