@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { TabContainer } from "../../../components/common/Tab/styles";
 
 export const JobOptimisationContainer = styled.div`
 
@@ -52,6 +53,10 @@ export const TabsContainer = styled.div`
   gap: 1rem;
   background-color: #ffffff;
   margin-top: 2rem;
+
+  ${TabContainer} {
+    background-color: #ffffff;
+  }
 
   a {
     text-decoration: none;
@@ -113,6 +118,12 @@ export const JDContainerInner = styled.div`
   height: ${props => props.expanded ? "100%" : props.type === "opt" ? "16vh" : "10vh"};
   width: 100%;
   overflow: ${props => props.expanded ? "auto" : "hidden"};
+
+  *, *:before, *:after {
+      margin: revert;
+      padding: revert;
+      outline: revert;
+  }
 `
 export const ExpansionText = styled.p`
   color: #5665D1;
