@@ -65,7 +65,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
       opposite: true,
       labels: {
         // enabled: false,
-        zIndex: 1
+        zIndex: 2
       }
       // min: 0,
     },
