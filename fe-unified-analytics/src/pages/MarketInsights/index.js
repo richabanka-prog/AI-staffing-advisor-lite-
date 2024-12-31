@@ -29,9 +29,10 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
-import { useFetchCategoriesAndLocationsData } from "../../api/marketingInsights";
+import { useFetchCategoriesAndLocationsData, useFetchCompetitors } from "../../api/marketingInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import CompetitorInsights from "../CompetitorInsights";
+import { buildCompetitorsPayload } from "./apiHelpers";
 
 const CATEGORY_DEFAULT = {
   [CATEGORY_ID]: "",
@@ -104,14 +105,6 @@ const MarketInsights = () => {
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
 
-  const combinedFilters = useMemo(() => {
-    return {
-      ...globalFilters,
-      ...(category && { category }),
-      ...(location && { location }),
-    };
-  }, [globalFilters, category, location]);
-
   const [
     {
       data: { data: categoriesList = [] } = {},
@@ -126,6 +119,21 @@ const MarketInsights = () => {
     category,
     models
   );
+
+  const { data: { data: competitors = [] } = [], isLoading: isCompetitorsLoading } =
+    useFetchCompetitors(
+      buildCompetitorsPayload(globalFilters, models),
+      globalFilters
+    );
+
+  const combinedFilters = useMemo(() => {
+    return {
+      ...globalFilters,
+      ...(category && { category }),
+      ...(location && { location }),
+      ...(!!competitors?.length && selectedTab === TABS[1].title && { competitors: JSON.stringify(competitors) }),
+    };
+  }, [globalFilters, category, location, competitors]);
 
   const categories = useMemo(() => {
     if (!categoriesList?.length) return [CATEGORY_DEFAULT]

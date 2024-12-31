@@ -10,28 +10,41 @@ import {
 
 import Tab from "../../../components/common/Tab";
 import Icon from "../../../components/common/Icon/";
-
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
-import RecruitementSpend from "./RecruitementSpend/index.js";
-import { CLICK_APPLY_HIRE_CONFIG, CLICK_APPLY_HIRE_DATA } from "../../../configs/UnifiedView/ClickApplyHire.js";
-import { VISITORS_COMING_FROM_CONFIG, VISITORS_COMING_FROM_DATA } from "../../../configs/CareerSite/VisitorsComingFrom.js";
+import RecruitementSpend from "./RecruitementSpend";
+import Salary from "./Salary";
+
 import { CHART_TYPES } from "./helpers.js";
-import Salary from "./Salary/index.js";
 
 const TAB_OPTIONS = [{ name: "Recruitement spend" }, { name: "Market Share" }, { name: "Salary" }];
 
 const CompetitorTrendWidget = ({
   data,
   config,
+  filters,
   uiConfig,
+  onTriggerLocalFilter
 }) => {
-  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0].name)
+  const [selectedTab, setSelectedTab] = useState("")
   const [chartType, setChartType] = useState(CHART_TYPES[0])
 
   const onTabChange = (opt) => {
-    setSelectedTab(opt.name)
-    setChartType(CHART_TYPES[0])
+    if (!!onTriggerLocalFilter) {
+      const tab = config.filterTargets.find(item => item.name === "tab")
+      onTriggerLocalFilter({
+        field: tab.updateKey,
+        value: opt.name
+      })
+    }
   }
+
+  useEffect(() => {
+    if (!!filters?.tab) {
+      const tab = TAB_OPTIONS.find(item => item.name.toLocaleLowerCase() === filters.tab.toLocaleLowerCase())
+      setSelectedTab(tab.name)
+      setChartType(CHART_TYPES[0])
+    }
+  }, [filters])
 
   const toggleText = `View ${(chartType === CHART_TYPES[0] ? CHART_TYPES[1] : CHART_TYPES[0])?.toLocaleLowerCase()}`
 
@@ -54,43 +67,43 @@ const CompetitorTrendWidget = ({
         </ToggleContainer>
       </Header>
       {
-        !!data?.length && (
-          <ContentContainer screenWidth={uiConfig?.width}>
-            {
-              selectedTab === TAB_OPTIONS[0].name && (
-                <RecruitementSpend
-                  data={data?.recruitmentSpend}
-                  config={config?.recruitmentSpend}
-                  type={chartType}
-                />
-              )
-            }
-            {
-              selectedTab === TAB_OPTIONS[1].name && (
-                <Salary
-                  data={data?.marketShare}
-                  config={config?.marketShare}
-                  type={chartType}
-                />
-              )
-            }
-            {
-              selectedTab === TAB_OPTIONS[2].name && (
-                <RecruitementSpend
-                  data={data?.salary}
-                  config={config?.salary}
-                  type={chartType}
-                />
-              )
-            }
-          </ContentContainer>
-        )
+        // !!data?.length && (
+        <ContentContainer screenWidth={uiConfig?.width}>
+          {
+            selectedTab === TAB_OPTIONS[0].name && (
+              <RecruitementSpend
+                data={data?.recruitmentSpend}
+                config={config?.recruitmentSpend}
+                type={chartType}
+              />
+            )
+          }
+          {
+            selectedTab === TAB_OPTIONS[1].name && (
+              <Salary
+                data={data?.marketShare}
+                config={config?.marketShare}
+                type={chartType}
+              />
+            )
+          }
+          {
+            selectedTab === TAB_OPTIONS[2].name && (
+              <RecruitementSpend
+                data={data?.salary}
+                config={config?.salary}
+                type={chartType}
+              />
+            )
+          }
+        </ContentContainer>
+        // )
       }
-      {
+      {/* {
         !data?.length && (
           <WidgetEmptyState />
         )
-      }
+      } */}
     </CompetitorTrendWidgetContainer>
   );
 };

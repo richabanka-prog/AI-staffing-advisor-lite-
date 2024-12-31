@@ -1,4 +1,4 @@
-import { useQueries } from "react-query";
+import { useQueries, useQuery } from "react-query";
 import {
   buildCategoriesPayload,
   buildLocationsPayload,
@@ -39,3 +39,18 @@ export const useFetchCategoriesAndLocationsData = (filters, category, models) =>
     },
   ]);
 };
+
+export const useFetchCompetitors = (payload, filters) => {
+  return useQuery(
+    ["competitors", { ...filters }],
+    () => (
+      getLookerData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+    },
+  );
+}
+

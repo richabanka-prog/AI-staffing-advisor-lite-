@@ -2,6 +2,14 @@ import { VISITORS_COMING_FROM_CONFIG, VISITORS_COMING_FROM_DATA } from "../Caree
 
 export const COMPETITOR_TREND_CONFIG = {
   "showTitle": false,
+  "filterTargets": [
+    {
+      "name": "tab",
+      "target": "trend_trigger",
+      "value": "value",
+      "updateKey": "trend_view.trend_trigger"
+    }
+  ],
   "recruitmentSpend": {
     "title": "Recruitment Spend",
     "xAxisTargetKey": "trend_view.client_name",
@@ -14,7 +22,22 @@ export const COMPETITOR_TREND_CONFIG = {
     "colors": ["#525DC2", "#82B2F9"],
     "chartHeight": 250
   },
-  "marketShare": VISITORS_COMING_FROM_CONFIG,
+  "marketShare": {
+    "showTitle": true,
+    "title": "Visitors coming from",
+    "labelTargetKey": "career_site_events.event_source",
+    "labelValueKey": "value",
+    "valueTargetKey": "career_site_events.total_users",
+    "valueValueKey": "value",
+    "colors": [
+      "#525DC2",
+      "#649EF5",
+      "#59CEE0",
+      "#ED8C8C",
+      "#A7A7A7"
+    ],
+    "isTriggerLocalFilterRequired": false
+  },
   "salary": {
     "title": "Salary",
     "xAxisTargetKey": "trend_view.client_name",

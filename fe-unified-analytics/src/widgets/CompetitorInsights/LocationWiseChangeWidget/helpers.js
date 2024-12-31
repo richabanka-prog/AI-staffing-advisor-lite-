@@ -63,6 +63,10 @@ export const constructChartOptions = (data, config, uiConfig) => {
       },
       gridLineWidth: 1,
       opposite: true,
+      labels: {
+        // enabled: false,
+        zIndex: 1
+      }
       // min: 0,
     },
     xAxis: {

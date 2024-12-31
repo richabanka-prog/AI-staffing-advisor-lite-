@@ -19,7 +19,7 @@ import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic
 import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
 import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
 import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE, MARKET_INSIGHTS_ROUTE, JOB_QUALITY_ROUTE } from "./AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, JOB_SITE_ROUTE, MARKET_INSIGHTS_ROUTE, JOB_QUALITY_ROUTE, COMPETITOR_INSIGHTS_ROUTE } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
@@ -219,7 +219,20 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
-  subtitle: "Track, manage and forecast your campaign performance",
+}
+
+export const COMPETITOR_INSIGHTS_IDENTIFIERS = {
+  productKey: "PROGRAMMATIC",
+  apiIdentifierKey: "competitor-insight",
+  display: "Programmatic",
+  dashboardMapIdentifierKey: "client",
+  route: COMPETITOR_INSIGHTS_ROUTE,
+  icon: "programmatic",
+  modelKey: "competitorInsights",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  ],
 }
 
 export const JOB_SITE_IDENTIFIERS = {

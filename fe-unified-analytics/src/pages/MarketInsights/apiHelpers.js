@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS, MARKET_INSIGHTS_IDENTIFIERS } from "../../constants/AppConstants";
+import { COMPETITOR_INSIGHTS_IDENTIFIERS, LOOKER_FILTER_KEYS, MARKET_INSIGHTS_IDENTIFIERS } from "../../constants/AppConstants";
 import { getModel } from "../../utils/helpers";
 
 export const buildCategoriesPayload = (lookerFilter, models) => {
@@ -48,3 +48,30 @@ export const buildLocationsPayload = (lookerFilter, category, models) => {
   };
   return payload;
 };
+
+export const buildCompetitorsPayload = (filters, models) => {
+  const payload = {
+    model: getModel(models, COMPETITOR_INSIGHTS_IDENTIFIERS.modelKey),
+    "view": "competitor_clients_config",
+    "pivots": null,
+    "filters": {
+      "competitor_clients_config.main_agency_id": filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+      "competitor_clients_config.main_client_id": filters[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
+    },
+    "fill_fields": null,
+    "limit": "-1",
+    "sorts": [
+      "clients.client_name"
+    ],
+    "column_limit": "100",
+    "total": false,
+    "row_total": null,
+    "subtotals": null,
+    "fields": [
+      "clients.client_name",
+      "clients.client_id"
+    ],
+    "cache": true
+  };
+  return payload;
+} 

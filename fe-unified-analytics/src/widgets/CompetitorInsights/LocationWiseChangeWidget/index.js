@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 
 import {
   LocationWiseChangeWidgetContainer,
@@ -55,6 +55,22 @@ const LocationWiseChangeWidget = ({
     }
   }
 
+  useEffect(() => {
+    if (!!config) {
+      if (!!config?.filters?.length && !!Object.keys(filterOptions)?.length) {
+        const triggerFilters = config.filters.filter(item => !!item?.isTrigger)
+        const selections = triggerFilters.reduce((acc, item) => {
+          const selection = filterOptions[item.name]?.find(opt => opt.key === filters?.[item.name]) || filterOptions[item.name][0]
+          return {
+            ...acc,
+            [item.name]: selection || null
+          }
+        }, {})
+        setSelections(selections)
+      }
+    }
+  }, [config, filters, filterOptions]);
+
   return (
     <LocationWiseChangeWidgetContainer>
       <Header>
@@ -71,7 +87,7 @@ const LocationWiseChangeWidget = ({
                 valueKey={item?.optionValueKey || "name"}
                 selected={selections?.[item?.name]}
                 onChange={(opt) => handleFilterChange(opt, item)}
-                customOptionsContainerStyle={{ width: "100%" }}
+                customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
               />
             ))
           )

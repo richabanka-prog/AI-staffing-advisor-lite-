@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import SimpleTableWidget from ".";
+import TopCompetitorWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
@@ -40,7 +40,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <SimpleTableWidget config={null} />,
+      <TopCompetitorWidget config={null} />,
       this._textElement
     );
   },
@@ -91,7 +91,7 @@ looker.plugins.visualizations.add({
       <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
-        <SimpleTableWidget
+        <TopCompetitorWidget
           data={data}
           config={configs}
           filters={filters}

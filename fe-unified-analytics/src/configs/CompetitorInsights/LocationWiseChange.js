@@ -12,57 +12,49 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
   showDataLabels: false,
   "filters": [
     {
-      "name": "jobPostings",
+      "name": "metric",
       "isTrigger": true,
-      "getOptionsFromFilters": true,
-      "optionsTargetKey": "campaigns",
-      "updateKey": "career_site_events.utm_campaign",
-      "optionIdKey": "key",
-      "optionValueKey": "display",
-      "defaultOption": {
-        "display": "All campaigns",
-        "key": "-NULL"
-      }
-    },
-    {
-      "name": "visitors",
-      "isTrigger": true,
-      "updateKey": "career_site_events.visitors_by_campaign_param",
+      "updateKey": "location_wise_trigger",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "options": [
         {
-          "key": "unique^_visitors",
-          "display": "Unique visitors"
+          "key": "% changes in job postings",
+          "display": "Job posting"
         },
         {
-          "key": "total^_visitors",
-          "display": "Total visitors"
+          "key": "% changes in average salary",
+          "display": "Average salary"
         },
-        {
-          "key": "new^_visitors",
-          "display": "New visitors"
-        },
-        {
-          "key": "returning^_visitors",
-          "display": "Returning visitors"
-        }
       ]
-    }
+    },
+    {
+      "name": "competitors",
+      "isTrigger": true,
+      "getOptionsFromFilters": true,
+      "optionsTargetKey": "competitors",
+      "updateKey": "career_site_events.job_country",
+      "optionIdKey": "key",
+      "optionValueKey": "display",
+      "defaultOption": {
+        "display": "All competitors",
+        "key": "-NULL"
+      }
+    },
   ],
   "filterTargets": [
     {
-      "name": "visitors",
+      "name": "metric",
       "target": "career_site_events.visitors_by_campaign_param",
       "value": "value"
     },
     {
-      "name": "campaign",
+      "name": "competitors",
       "target": "career_site_events.utm_campaign",
       "value": "value"
     },
     {
-      "name": "campaigns",
+      "name": "competitor",
       "target": "career_site_events.campaigns",
       "value": "value"
     }
