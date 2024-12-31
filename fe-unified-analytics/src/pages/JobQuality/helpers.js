@@ -21,7 +21,7 @@ export const parseJobInsights = (data) => {
 }
 
 export const buildPayload = (filters, config, models) => {
-  if (!Object.entries(filters || {})?.length || !config) return null
+  if (!Object.entries(filters || {})?.length || !config || !models) return null
 
   const filterMap = config.FILTER_MAP
 
