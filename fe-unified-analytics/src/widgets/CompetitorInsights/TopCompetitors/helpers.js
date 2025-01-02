@@ -1,8 +1,9 @@
-import React from "react";
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
 import { RightAlign } from "./styles";
+
 import DiffCell from "./DiffCell";
 import InfoDropdown from "./InfoDropdown";
+
+import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
 
 const COLUMNS_CONFIG = [
   {
@@ -36,7 +37,7 @@ const COLUMNS_CONFIG = [
 
   },
   {
-    "title": "Recruitement spent",
+    "title": "Recruitment spent",
     "dataTargetKey": "top_competitors.recruitment_spent",
     "dataValueKey": "value",
     "type": "currency",
