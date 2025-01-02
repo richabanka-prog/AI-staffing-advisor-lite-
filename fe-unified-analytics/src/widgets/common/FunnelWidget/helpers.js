@@ -169,7 +169,7 @@ export const constructFunnelChart = (data, uiConfig, config) => {
     },
     yAxis: {
       visible: false,
-      min: !!config?.showLogScale ? 0 : 0 - seriesMaxValue / 20,
+      min: !!config?.showLogScale ? 0.01 : 0 - seriesMaxValue / 20,
       legend: {
         enabled: false,
       },
