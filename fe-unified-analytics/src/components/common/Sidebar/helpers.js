@@ -37,7 +37,7 @@ const SECTIONS = [
         dashboardMapIdentifierKey: "marketInsights",
         icon: "market-insights",
         modelKey: "marketInsights",
-        isActive: (location) => location.pathname === MARKET_INSIGHTS_ROUTE,
+        isActive: (location) => location.pathname.includes(MARKET_INSIGHTS_ROUTE),
         isLocked: false
       }
     ]

@@ -37,7 +37,7 @@ export const DropdownContainer = styled.div`
   line-height: 1.5rem;
   position: absolute;
   top: 1.6rem;
-  right: -1rem;
+  left: -1.1rem;
   width: 12.1rem;
   padding: 1rem 1.2rem;
   z-index: 1;

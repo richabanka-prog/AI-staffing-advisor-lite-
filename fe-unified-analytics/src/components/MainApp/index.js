@@ -57,6 +57,8 @@ import {
   CAREER_AND_JOB_SITE_IDENTIFIERS,
   SEEN_ROADMAP_FEATURES_LS_KEY,
   SIDEBAR_EXPANSION_LS_KEY,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -77,6 +79,7 @@ import {
   UNIFIED_VIEW_ROUTE,
   JOB_SITE_ROUTE,
   ROADMAP_ROUTE,
+  COMPETITOR_INSIGHTS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -126,6 +129,7 @@ function MainApp() {
     setPrimaryCurrency,
     setExchangeVisibility,
     setShowMarketInsights,
+    setShowCompetitorInsights,
     setWeekStart,
     setAccountCount,
     setWeekStartForAccounts,
@@ -246,7 +250,21 @@ function MainApp() {
             return true
           })
         if (!currentProduct) {
-          setCurrentProduct(selected)
+          if (selected.route === MARKET_INSIGHTS_ROUTE) {
+            if (location.pathname.includes(COMPETITOR_INSIGHTS_ROUTE)) {
+              setCurrentProduct({
+                ...selected,
+                ...COMPETITOR_INSIGHTS_IDENTIFIERS,
+              })
+            } else {
+              setCurrentProduct({
+                ...selected,
+                ...MARKET_INSIGHTS_IDENTIFIERS,
+              })
+            }
+          } else {
+            setCurrentProduct(selected)
+          }
         } else if (selected?.title !== currentProduct?.title) {
           setCurrentProduct(selected)
         }
@@ -273,6 +291,7 @@ function MainApp() {
       setExchangeVisibility(userMetadata.exchangeVisibility);
       setAdditionalDashboards(userMetadata.additionalDashboards);
       setShowMarketInsights(userMetadata?.showMarketInsights)
+      setShowCompetitorInsights(userMetadata?.showCompetitorInsights)
       setAccountCount(userMetadata?.accountCount || 0)
       setWeekStartForAccounts(userMetadata?.weekStartDays)
     }
@@ -386,10 +405,11 @@ function MainApp() {
       : "";
     const isCorrectDbInParams = dbs.includes(dbId);
     if (!isCorrectDbInParams) {
-      const dashboardId =
-        location.pathname === MARKET_INSIGHTS_ROUTE
-          ? dashboards?.[DASHBOARD_MAP.marketInsights].id
-          : dashboards?.[DASHBOARD_MAP.client].id;
+      const dashboardId = (() => {
+        if (location.pathname.includes(MARKET_INSIGHTS_ROUTE)) return dashboards?.[DASHBOARD_MAP.marketInsights].id
+        if (location.pathname.includes(COMPETITOR_INSIGHTS_ROUTE)) return dashboards?.[DASHBOARD_MAP.competitorInsights].id
+        return dashboards?.[DASHBOARD_MAP.client].id
+      })()
       setSearchParams({
         ...params,
         [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId

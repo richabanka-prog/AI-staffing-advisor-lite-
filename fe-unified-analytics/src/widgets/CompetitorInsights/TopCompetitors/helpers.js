@@ -85,7 +85,7 @@ export const getColumns = (config, data) => {
   const currency = getCurrencyKey(data)
 
   return COLUMNS_CONFIG.map((col) => ({
-    header: NUMBER_TYPES.includes(col.type) ? (
+    header: (NUMBER_TYPES.includes(col.type) && !col?.shouldShowDiff) ? (
       <RightAlign>{col.title}</RightAlign>
     ) : (
       col.title

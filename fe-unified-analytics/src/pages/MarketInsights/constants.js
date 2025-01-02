@@ -1,3 +1,5 @@
+import { COMPETITOR_INSIGHTS_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+
 export const CATEGORY_ID = "category_mapping.talent_profile_id";
 export const CATEGORY_LABEL = "category_mapping.talent_profile_label";
 export const LOCATION_ID = "location_mapping.location_id";
@@ -7,3 +9,58 @@ export const SEARCH_PARAMS_KEYS = {
   CATEGORY_ID: "categoryId",
   LOCATION_ID: "locationId",
 };
+
+export const CATEGORY_DEFAULT = {
+  [CATEGORY_ID]: "",
+  [CATEGORY_LABEL]: "Account Manager",
+}
+
+export const LOCATION_DEFAULT = {
+  [LOCATION_ID]: "",
+  [LOCATION_LABEL]: "New York-Newark-Jersey City MSA, NY",
+}
+
+export const PAGE_TITLE = "Market Insights";
+
+export const NEW_YORK_LOCATION_ID = "268";
+
+export const MULTISELECT_DROPDOWN_MENU_STYLE = {
+  marginTop: "0",
+  zIndex: "3",
+};
+
+export const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
+  maxHeight: "10rem",
+};
+
+export const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "1rem",
+  backgroundColor: "#ffffff",
+  padding: "0.5rem 1rem",
+  border: "1px solid rgba(0, 0, 0, 0.12)",
+  borderRadius: "0.3rem",
+  color: "#374151",
+  fontSize: "0.9rem",
+  fontWeight: "500",
+  cursor: "pointer",
+  maxWidth: "20rem",
+};
+
+
+export const TABS = [
+  {
+    ...PROGRAMMATIC_IDENTIFIERS,
+    ...MARKET_INSIGHTS_IDENTIFIERS,
+    title: "Overview",
+    icon: "chart-in-box"
+  },
+  {
+    ...PROGRAMMATIC_IDENTIFIERS,
+    ...COMPETITOR_INSIGHTS_IDENTIFIERS,
+    title: "Competitor insights",
+    icon: "profile-square"
+  }
+]

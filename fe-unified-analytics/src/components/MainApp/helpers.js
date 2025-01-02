@@ -13,7 +13,8 @@ import {
   UNIFIED_VIEW_IDENTIFIERS,
   COMMON_GLOBAL_FILTERS,
   JOB_SITE_IDENTIFIERS,
-  MARKET_INSIGHTS_IDENTIFIERS
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
@@ -22,7 +23,7 @@ import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStor
 import { getFiltersFromQueryString } from "../../utils/helpers";
 import Mixpanel from "../../services/MixPanel";
 import { searchHierarchyData } from "../../utils/searchHelpers";
-import { CUSTOM_DASHBOARDS_ROUTE, DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
+import { COMPETITOR_INSIGHTS_ROUTE, CUSTOM_DASHBOARDS_ROUTE, DETAILED_INSIGHTS_ROUTE, JOBS_BREAKDOWN_ROUTE, JOB_QUALITY_ROUTE, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 
 export const JOB_OPTIONS = [
   { id: 1, title: "View jobs", icon: "link" },
@@ -567,12 +568,26 @@ const buildMarketInsightsEmbedUrlParams = (params) => {
   return paramsToPass
 }
 
+const buildCompetitorInsightsEmbedUrlParams = (params) => {
+  const paramsToPass = [
+    ...COMPETITOR_INSIGHTS_IDENTIFIERS.globalFilters,
+    ...COMMON_GLOBAL_FILTERS.filter(item => item !== LOOKER_FILTER_KEYS.DASHBOARD_ID)
+  ]
+    .filter(item => !!params[item])
+    .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
+
+  return paramsToPass
+}
+
 export const buildEmbedUrlParams = (currentProduct, params) => {
   if (!params || !currentProduct) return null
   switch (currentProduct.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey: {
-      if (currentProduct.route === MARKET_INSIGHTS_ROUTE) {
+      if (currentProduct.route.includes(MARKET_INSIGHTS_ROUTE)) {
         return buildMarketInsightsEmbedUrlParams(params)
+      }
+      if (currentProduct.route.includes(COMPETITOR_INSIGHTS_ROUTE)) {
+        return buildCompetitorInsightsEmbedUrlParams(params)
       }
       return buildProgrammaticEmbedUrlParams(params)
     }
@@ -604,5 +619,6 @@ export const getWeekStartDay = (filters, accounts) => {
 export const getApiIdentifierKey = (product) => {
   if (!product) return ""
   if (product.route === MARKET_INSIGHTS_ROUTE) return MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey
+  if (product.route === COMPETITOR_INSIGHTS_ROUTE) return COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey
   return product.apiIdentifierKey
 }

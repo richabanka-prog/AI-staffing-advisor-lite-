@@ -1,6 +1,7 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX, devices } from "../../../constants/AppConstants";
 import { PerformanceFiltersContainer } from "../../common/SimpleTableWidget/PerformanceFilters/styles";
+import { ThContainer } from "../../../components/common/Th/styles";
 
 export const TopCompetitorWidgetContainer = styled.div`
   background: #ffffff;
@@ -37,6 +38,10 @@ export const TableContainer = styled.div`
   height: 100%;
   overflow: auto;
   border-top: none;
+
+  ${ThContainer} {
+    padding: 0.6rem 1rem;
+  }
 `;
 export const RightAlign = styled.div`
   text-align: right;

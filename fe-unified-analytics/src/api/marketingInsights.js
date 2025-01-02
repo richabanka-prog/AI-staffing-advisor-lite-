@@ -56,7 +56,7 @@ export const useFetchCompetitorsLocationsData = (filters, payload, apiEnabled) =
   );
 }
 
-export const useFetchCompetitors = (payload, filters, apiEnabled) => {
+export const useFetchCompetitors = (filters, payload, apiEnabled) => {
   return useQuery(
     ["competitors", { ...filters }],
     () => (

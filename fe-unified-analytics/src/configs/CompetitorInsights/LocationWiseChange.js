@@ -14,7 +14,7 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
     {
       "name": "metric",
       "isTrigger": true,
-      "updateKey": "location_wise_trigger",
+      "updateKey": "location_wise_change.client_wise_changes",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "options": [
@@ -33,7 +33,7 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
       "isTrigger": true,
       "getOptionsFromFilters": true,
       "optionsTargetKey": "competitors",
-      "updateKey": "career_site_events.job_country",
+      "updateKey": "location_wise_change.client_name",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "defaultOption": {
@@ -45,17 +45,17 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
   "filterTargets": [
     {
       "name": "metric",
-      "target": "career_site_events.visitors_by_campaign_param",
+      "target": "location_wise_change.client_wise_changes",
       "value": "value"
     },
     {
       "name": "competitors",
-      "target": "career_site_events.utm_campaign",
+      "target": "location_wise_change.competitors",
       "value": "value"
     },
     {
       "name": "competitor",
-      "target": "career_site_events.campaigns",
+      "target": "location_wise_change.client_name",
       "value": "value"
     }
   ],
@@ -72,28 +72,15 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
 export const LOCATION_WISE_CHANGE_DATA = [
   {
     "location_wise_change.location": {
-      "value": "Arizona"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.5,
-      "rendered": "-50.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"T-Mobile\" : \"0.00%\", \"Vitalia UK\" : \"-100.00%\"}",
-      "filterable_value": "\"{\\\"T-Mobile\\\" : 0.00%}, {\\\"Vitalia UK\\\" : -100.00%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
       "value": "Arkansas"
     },
     "location_wise_change.metric_diff": {
-      "value": 0.5,
-      "rendered": "50.00%"
+      "value": null,
+      "filterable_value": "NULL"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"Vitalia UK\" : \"50.00%\"}",
-      "filterable_value": "\"{\\\"Vitalia UK\\\" : 50.00%}\""
+      "value": "",
+      "filterable_value": "EMPTY"
     }
   },
   {
@@ -101,12 +88,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "California"
     },
     "location_wise_change.metric_diff": {
-      "value": -1.984375,
-      "rendered": "-198.44%"
+      "value": 0.380952,
+      "rendered": "38.10%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"Comcast\" : \"-500.00%\", \"Spectrum\" : \"0.00%\", \"T-Mobile\" : \"-300.00%\", \"Vitalia UK\" : \"6.25%\"}",
-      "filterable_value": "\"{\\\"Comcast\\\" : -500.00%}, {\\\"Spectrum\\\" : 0.00%}, {\\\"T-Mobile\\\" : -300.00%}, {\\\"Vitalia UK\\\" : 6.25%}\""
+      "value": "{\"AT&T\" : 33.33%}, {\"Vitalia UK\" : 42.86%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 33.33%}, {\\\"Vitalia UK\\\" : 42.86%}\""
     }
   },
   {
@@ -114,38 +101,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Colorado"
     },
     "location_wise_change.metric_diff": {
-      "value": -1.22916675,
-      "rendered": "-122.92%"
+      "value": -0.002976,
+      "rendered": "-0.30%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"Comcast\" : \"50.00%\", \"Spectrum\" : \"-600.00%\", \"T-Mobile\" : \"25.00%\", \"Vitalia UK\" : \"33.33%\", \"Comcast1\" : \"50.00%\", \"Comcast2\" : \"50.00%\", \"Comcast3\" : \"50.00%\"}",
-      "filterable_value": "\"{\\\"Comcast\\\" : 50.00%}, {\\\"Spectrum\\\" : -600.00%}, {\\\"T-Mobile\\\" : 25.00%}, {\\\"Vitalia UK\\\" : 33.33%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Connecticut"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.142857,
-      "rendered": "14.29%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : \"14.29%\"}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : 14.29%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Delaware"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.5,
-      "rendered": "50.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"50.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : 50.00%}\""
+      "value": "{\"AT&T\" : 0.00%}, {\"Comcast\" : -33.33%}, {\"Spectrum\" : 32.14%}, {\"Vitalia UK\" : 0.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 0.00%}, {\\\"Comcast\\\" : -33.33%}, {\\\"Spectrum\\\" : 32.14%}, {\\\"Vitalia UK\\\" : 0.00%}\""
     }
   },
   {
@@ -153,12 +114,13 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Florida"
     },
     "location_wise_change.metric_diff": {
-      "value": 0.3416665,
-      "rendered": "34.17%"
+      "value": -3,
+      "rendered": "-300.00%",
+      "filterable_value": "-3.0"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : 83.33%, \"Vitalia UK\" : -15.00%}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : 83.33%}, {\\\"Vitalia UK\\\" : -15.00%}\""
+      "value": "{\"Vitalia UK\" : -300.00%}",
+      "filterable_value": "\"{\\\"Vitalia UK\\\" : -300.00%}\""
     }
   },
   {
@@ -166,25 +128,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Georgia"
     },
     "location_wise_change.metric_diff": {
-      "value": -2.0095236,
-      "rendered": "-200.95%"
+      "value": 0.25,
+      "rendered": "25.00%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : -1100.00%, \"Comcast\" : 66.67%, \"Spectrum\" : 0.00%, \"T-Mobile\" : 66.67%, \"Vitalia UK\" : -38.10%}",
-      "filterable_value": "\"{\\\"AT&T\\\" : -1100.00%}, {\\\"Comcast\\\" : 66.67%}, {\\\"Spectrum\\\" : 0.00%}, {\\\"T-Mobile\\\" : 66.67%}, {\\\"Vitalia UK\\\" : -38.10%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Illinois"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.1153845,
-      "rendered": "-11.54%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"T-Mobile\" : 0.00%, \"Vitalia UK\" : -23.08%}",
-      "filterable_value": "\"{\\\"T-Mobile\\\" : 0.00%}, {\\\"Vitalia UK\\\" : -23.08%}\""
+      "value": "{\"AT&T\" : 25.00%}, {\"Vitalia UK\" : 25.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 25.00%}, {\\\"Vitalia UK\\\" : 25.00%}\""
     }
   },
   {
@@ -192,13 +141,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Kansas"
     },
     "location_wise_change.metric_diff": {
-      "value": -7,
-      "rendered": "-700.00%",
-      "filterable_value": "-7.0"
+      "value": 0.5,
+      "rendered": "50.00%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"T-Mobile\" : -700.00%}",
-      "filterable_value": "\"{\\\"T-Mobile\\\" : -700.00%}\""
+      "value": "{\"T-Mobile\" : 50.00%}",
+      "filterable_value": "\"{\\\"T-Mobile\\\" : 50.00%}\""
     }
   },
   {
@@ -206,109 +154,18 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Maryland"
     },
     "location_wise_change.metric_diff": {
-      "value": 0.285714,
-      "rendered": "28.57%"
+      "value": -23,
+      "rendered": "-2,300.00%",
+      "filterable_value": "-23.0"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"Vitalia UK\" : 28.57%}",
-      "filterable_value": "\"{\\\"Vitalia UK\\\" : 28.57%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Massachusetts"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.181818,
-      "rendered": "18.18%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : 0.00%, \"Vitalia UK\" : 36.36%}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : 0.00%}, {\\\"Vitalia UK\\\" : 36.36%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Michigan"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0,
-      "rendered": "0.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Comcast\" : 0.00%, \"Spectrum\" : 0.00%}",
-      "filterable_value": "\"{\\\"Comcast\\\" : 0.00%}, {\\\"Spectrum\\\" : 0.00%}\""
+      "value": "{\"AT&T\" : -2300.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : -2300.00%}\""
     }
   },
   {
     "location_wise_change.location": {
       "value": "Missouri"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -2,
-      "rendered": "-200.00%",
-      "filterable_value": "-2.0"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : -200.00%}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : -200.00%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "New Jersey"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.160130666667,
-      "rendered": "16.01%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : 83.33%, \"Comcast\" : 0.00%, \"Vitalia UK\" : -35.29%}",
-      "filterable_value": "\"{\\\"AT&T\\\" : 83.33%}, {\\\"Comcast\\\" : 0.00%}, {\\\"Vitalia UK\\\" : -35.29%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "New York"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -1.30587125,
-      "rendered": "-130.59%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Comcast\" : -600.00%, \"Spectrum\" : 33.33%, \"T-Mobile\" : 62.50%, \"Vitalia UK\" : -18.18%}",
-      "filterable_value": "\"{\\\"Comcast\\\" : -600.00%}, {\\\"Spectrum\\\" : 33.33%}, {\\\"T-Mobile\\\" : 62.50%}, {\\\"Vitalia UK\\\" : -18.18%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "North Carolina"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.4166665,
-      "rendered": "41.67%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : 50.00%, \"Vitalia UK\" : 33.33%}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : 50.00%}, {\\\"Vitalia UK\\\" : 33.33%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "North Dakota"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.833333,
-      "rendered": "83.33%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Vitalia UK\" : 83.33%}",
-      "filterable_value": "\"{\\\"Vitalia UK\\\" : 83.33%}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Ohio"
     },
     "location_wise_change.metric_diff": {
       "value": 0,
@@ -321,7 +178,33 @@ export const LOCATION_WISE_CHANGE_DATA = [
   },
   {
     "location_wise_change.location": {
-      "value": "Oklahoma"
+      "value": "New Jersey"
+    },
+    "location_wise_change.metric_diff": {
+      "value": 0.022222333333,
+      "rendered": "2.22%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"AT&T\" : 66.67%}, {\"Comcast\" : 0.00%}, {\"Vitalia UK\" : -60.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 66.67%}, {\\\"Comcast\\\" : 0.00%}, {\\\"Vitalia UK\\\" : -60.00%}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "New Mexico"
+    },
+    "location_wise_change.metric_diff": {
+      "value": 0,
+      "rendered": "0.00%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"AT&T\" : 0.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 0.00%}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "North Carolina"
     },
     "location_wise_change.metric_diff": {
       "value": -1,
@@ -329,8 +212,21 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "filterable_value": "-1.0"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"Vitalia UK\" : -100.00%}",
-      "filterable_value": "\"{\\\"Vitalia UK\\\" : -100.00%}\""
+      "value": "{\"Spectrum\" : -100.00%}",
+      "filterable_value": "\"{\\\"Spectrum\\\" : -100.00%}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "Ohio"
+    },
+    "location_wise_change.metric_diff": {
+      "value": 0,
+      "rendered": "0.00%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"AT&T\" : 0.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 0.00%}\""
     }
   },
   {
@@ -338,12 +234,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Pennsylvania"
     },
     "location_wise_change.metric_diff": {
-      "value": -0.142857,
-      "rendered": "-14.29%"
+      "value": -0.0833335,
+      "rendered": "-8.33%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : 50.00%, \"Comcast\" : -142.86%, \"Vitalia UK\" : 50.00%}",
-      "filterable_value": "\"{\\\"AT&T\\\" : 50.00%}, {\\\"Comcast\\\" : -142.86%}, {\\\"Vitalia UK\\\" : 50.00%}\""
+      "value": "{\"AT&T\" : 0.00%}, {\"Comcast\" : -16.67%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 0.00%}, {\\\"Comcast\\\" : -16.67%}\""
     }
   },
   {
@@ -351,12 +247,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Tennessee"
     },
     "location_wise_change.metric_diff": {
-      "value": 0.77451,
-      "rendered": "77.45%"
+      "value": 0,
+      "rendered": "0.00%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"Comcast\" : 88.24%, \"T-Mobile\" : 66.67%}",
-      "filterable_value": "\"{\\\"Comcast\\\" : 88.24%}, {\\\"T-Mobile\\\" : 66.67%}\""
+      "value": "{\"AT&T\" : 0.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 0.00%}\""
     }
   },
   {
@@ -364,12 +260,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Texas"
     },
     "location_wise_change.metric_diff": {
-      "value": -9.02272725,
-      "rendered": "-902.27%"
+      "value": 0.1214286,
+      "rendered": "12.14%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : -2200.00%, \"Spectrum\" : 0.00%, \"T-Mobile\" : -1400.00%, \"Vitalia UK\" : -9.09%}",
-      "filterable_value": "\"{\\\"AT&T\\\" : -2200.00%}, {\\\"Spectrum\\\" : 0.00%}, {\\\"T-Mobile\\\" : -1400.00%}, {\\\"Vitalia UK\\\" : -9.09%}\""
+      "value": "{\"AT&T\" : 0.00%}, {\"Comcast\" : 85.71%}, {\"Spectrum\" : 0.00%}, {\"T-Mobile\" : 50.00%}, {\"Vitalia UK\" : -75.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : 0.00%}, {\\\"Comcast\\\" : 85.71%}, {\\\"Spectrum\\\" : 0.00%}, {\\\"T-Mobile\\\" : 50.00%}, {\\\"Vitalia UK\\\" : -75.00%}\""
     }
   },
   {
@@ -377,12 +273,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Virginia"
     },
     "location_wise_change.metric_diff": {
-      "value": 0.363285333333,
-      "rendered": "36.33%"
+      "value": -2.0714285,
+      "rendered": "-207.14%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : 95.65%, \"T-Mobile\" : 46.67%, \"Vitalia UK\" : -33.33%}",
-      "filterable_value": "\"{\\\"AT&T\\\" : 95.65%}, {\\\"T-Mobile\\\" : 46.67%}, {\\\"Vitalia UK\\\" : -33.33%}\""
+      "value": "{\"AT&T\" : -214.29%}, {\"Vitalia UK\" : -200.00%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : -214.29%}, {\\\"Vitalia UK\\\" : -200.00%}\""
     }
   },
   {
@@ -390,26 +286,25 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Washington"
     },
     "location_wise_change.metric_diff": {
-      "value": -1.541666666667,
-      "rendered": "-154.17%"
+      "value": -0.0625,
+      "rendered": "-6.25%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : -200.00%, \"Comcast\" : 50.00%, \"T-Mobile\" : -312.50%}",
-      "filterable_value": "\"{\\\"AT&T\\\" : -200.00%}, {\\\"Comcast\\\" : 50.00%}, {\\\"T-Mobile\\\" : -312.50%}\""
+      "value": "{\"AT&T\" : -25.00%}, {\"T-Mobile\" : 12.50%}",
+      "filterable_value": "\"{\\\"AT&T\\\" : -25.00%}, {\\\"T-Mobile\\\" : 12.50%}\""
     }
   },
   {
     "location_wise_change.location": {
-      "value": "Washington, D.C.",
-      "filterable_value": "\"Washington, D.C.\""
+      "value": "Wisconsin"
     },
     "location_wise_change.metric_diff": {
-      "value": 0.666667,
-      "rendered": "66.67%"
+      "value": 0.5,
+      "rendered": "50.00%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : 66.67%}",
-      "filterable_value": "\"{\\\"AT&T\\\" : 66.67%}\""
+      "value": "{\"Spectrum\" : 50.00%}",
+      "filterable_value": "\"{\\\"Spectrum\\\" : 50.00%}\""
     }
   }
 ]

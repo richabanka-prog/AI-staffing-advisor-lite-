@@ -73,6 +73,7 @@ const TopCompetitorWidget = ({
               data={data}
               columns={columns}
               headerOptionsEnabled={false}
+              sortingEnabled={false}
               page={page}
               onPageCountChange={(count) => {
                 setPageCount(count)
