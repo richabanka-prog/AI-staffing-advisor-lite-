@@ -20,6 +20,10 @@ export const Header = styled.div`
   gap: 1rem;
   border-bottom: 1px solid #E2E8F0;
 
+  ${Option} {
+    padding: 0.5rem 0.8rem;
+  }
+
   ${(props) =>
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&

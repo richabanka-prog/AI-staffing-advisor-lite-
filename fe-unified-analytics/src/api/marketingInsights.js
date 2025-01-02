@@ -9,11 +9,11 @@ import { withTracing } from "../utils/helpers";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
-export const useFetchCategoriesAndLocationsData = (filters, category, models) => {
-  const categoryEnabled = !!models?.marketInsights &&
+export const useFetchCategoriesAndLocationsData = (filters, category, models, apiEnabled) => {
+  const categoryEnabled = apiEnabled && !!models?.marketInsights &&
     !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
     !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
-  const locationQueryEnabled = !!models?.marketInsights &&
+  const locationQueryEnabled = apiEnabled && !!models?.marketInsights &&
     !!category &&
     !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
     !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
@@ -40,7 +40,23 @@ export const useFetchCategoriesAndLocationsData = (filters, category, models) =>
   ]);
 };
 
-export const useFetchCompetitors = (payload, filters) => {
+export const useFetchCompetitorsLocationsData = (filters, payload, apiEnabled) => {
+  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+
+  return useQuery(
+    ["competitorsLocations", { ...filters }],
+    () => (
+      getLookerData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled
+    },
+  );
+}
+
+export const useFetchCompetitors = (payload, filters, apiEnabled) => {
   return useQuery(
     ["competitors", { ...filters }],
     () => (
@@ -49,7 +65,7 @@ export const useFetchCompetitors = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+      enabled: apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
     },
   );
 }

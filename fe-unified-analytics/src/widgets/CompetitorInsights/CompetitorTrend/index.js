@@ -12,7 +12,7 @@ import Tab from "../../../components/common/Tab";
 import Icon from "../../../components/common/Icon/";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import RecruitementSpend from "./RecruitementSpend";
-import Salary from "./Salary";
+import MarketShare from "./MarketShare";
 
 import { CHART_TYPES } from "./helpers.js";
 
@@ -25,7 +25,7 @@ const CompetitorTrendWidget = ({
   uiConfig,
   onTriggerLocalFilter
 }) => {
-  const [selectedTab, setSelectedTab] = useState("")
+  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0].name)
   const [chartType, setChartType] = useState(CHART_TYPES[0])
 
   const onTabChange = (opt) => {
@@ -80,7 +80,7 @@ const CompetitorTrendWidget = ({
             }
             {
               selectedTab === TAB_OPTIONS[1].name && (
-                <Salary
+                <MarketShare
                   data={data}
                   config={config?.marketShare}
                   type={chartType}

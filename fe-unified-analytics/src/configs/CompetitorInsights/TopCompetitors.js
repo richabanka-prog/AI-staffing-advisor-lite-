@@ -3,7 +3,7 @@ export const TOP_COMPETITORS_CONFIG = {
   "showTitle": true,
   "title": "Top competitors (% Change MoM)",
   "sortSelection": true,
-  "sortFilterKey": "career_site_events.sort_by",
+  "sortFilterKey": "top_competitors.sort_by",
   "sortOptions": [
     {
       "key": "All",
@@ -29,7 +29,7 @@ export const TOP_COMPETITORS_CONFIG = {
   "filterTargets": [
     {
       "name": "sort",
-      "target": "career_site_events.sort_by",
+      "target": "top_competitors.sort_by",
       "value": "value"
     }
   ]

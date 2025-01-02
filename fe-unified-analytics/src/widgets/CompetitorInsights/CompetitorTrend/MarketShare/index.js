@@ -8,7 +8,7 @@ import {
   LegendBullet,
   LegendsContainer,
   LegendText,
-  SalaryContainer
+  MarketShareContainer
 } from './styles';
 
 import Chart from '../../../../components/common/Chart';
@@ -19,7 +19,7 @@ import { CHART_TYPES } from '../helpers';
 
 const DESCRIPTION = "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
 
-const Salary = ({
+const MarketShare = ({
   data,
   config,
   type,
@@ -42,7 +42,7 @@ const Salary = ({
   }
 
   return (
-    <SalaryContainer>
+    <MarketShareContainer>
       <Description>{DESCRIPTION}</Description>
       {
         (!!chartOptions) && (
@@ -67,8 +67,8 @@ const Salary = ({
           </>
         )
       }
-    </SalaryContainer>
+    </MarketShareContainer>
   );
 }
 
-export default Salary;
+export default MarketShare;

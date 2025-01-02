@@ -49,13 +49,30 @@ export const buildLocationsPayload = (lookerFilter, category, models) => {
   return payload;
 };
 
+export const buildCompetitorsLocationsPayload = (filters, models) => {
+  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
+
+  const payload = {
+    model: getModel(models, COMPETITOR_INSIGHTS_IDENTIFIERS.modelKey),
+    view: "category_location",
+    fields: ["competitor_inbound_norm_jobs.category_id", "competitor_inbound_norm_jobs.category_label", "competitor_inbound_norm_jobs.job_country_code", "competitor_inbound_norm_jobs.job_country"],
+    filters: {},
+    sorts: ["competitor_inbound_norm_jobs.category_label"],
+    limit: -1,
+    cache: true,
+  };
+  return payload;
+};
+
 export const buildCompetitorsPayload = (filters, models) => {
+  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
+
   const payload = {
     model: getModel(models, COMPETITOR_INSIGHTS_IDENTIFIERS.modelKey),
     "view": "competitor_clients_config",
     "pivots": null,
     "filters": {
-      "competitor_clients_config.main_agency_id": filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+      "competitor_clients_config.main_agency_id": filters[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
       "competitor_clients_config.main_client_id": filters[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
     },
     "fill_fields": null,

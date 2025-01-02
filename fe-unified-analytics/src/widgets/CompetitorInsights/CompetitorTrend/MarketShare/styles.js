@@ -1,6 +1,6 @@
 import styled from "styled-components"
 
-export const SalaryContainer = styled.div`
+export const MarketShareContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;

@@ -33,11 +33,12 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
-import { useFetchCategoriesAndLocationsData, useFetchCompetitors } from "../../api/marketingInsights";
+import { useFetchCategoriesAndLocationsData, useFetchCompetitors, useFetchCompetitorsLocationsData } from "../../api/marketingInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import CompetitorInsights from "../CompetitorInsights";
-import { buildCompetitorsPayload } from "./apiHelpers";
+import { buildCompetitorsLocationsPayload, buildCompetitorsPayload } from "./apiHelpers";
 import { COMPETITOR_INSIGHTS_ROUTE, COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
+import { getAgencyId } from "./helpers";
 
 const CATEGORY_DEFAULT = {
   [CATEGORY_ID]: "",
@@ -96,10 +97,11 @@ const MarketInsights = () => {
   const navigate = useNavigate();
 
 
-  const { models, dashboards } = useGlobalDataStore(
+  const { models, dashboards, hierarchy } = useGlobalDataStore(
     useShallow((state) => ({
       models: state.models,
       dashboards: state.dashboards,
+      hierarchy: state.hierarchy,
     }))
   );
 
@@ -114,6 +116,8 @@ const MarketInsights = () => {
   const [location, setLocation] = useState("");
   const [selectedTab, setSelectedTab] = useState(TABS[0].title);
 
+  const agencyId = getAgencyId({ hierarchy, filters: globalFilters })
+
   const [
     {
       data: { data: categoriesList = [] } = {},
@@ -126,13 +130,22 @@ const MarketInsights = () => {
   ] = useFetchCategoriesAndLocationsData(
     globalFilters,
     category,
-    models
+    models,
+    selectedTab === TABS[0].title
   );
 
   const { data: { data: competitors = [] } = [], isLoading: isCompetitorsLoading } =
     useFetchCompetitors(
-      buildCompetitorsPayload(globalFilters, models),
-      globalFilters
+      buildCompetitorsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      globalFilters,
+      selectedTab === TABS[1].title
+    );
+
+  const { data: { data: competitorsLocations = [] } = [], isLoading: isCompetitorsLocationsLoading } =
+    useFetchCompetitorsLocationsData(
+      globalFilters,
+      buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, category, models),
+      selectedTab === TABS[1].title
     );
 
   const combinedFilters = useMemo(() => {
