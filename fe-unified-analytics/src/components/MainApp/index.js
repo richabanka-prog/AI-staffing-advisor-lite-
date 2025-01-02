@@ -650,7 +650,7 @@ function MainApp() {
         <ContentContainer isSidebarExpanded={isSidebarExpanded} doesHaveFilters={!!(location?.pathname === PROGRAMMATIC_ROUTE)} isRoadmapRoute={!!isRoadmapRoute}>
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
-            <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />} />
+            <Route path={`${MARKET_INSIGHTS_ROUTE}/*`} element={<MarketInsights />} />
             <Route
               path={CAREER_SITE_ROUTE}
               element={

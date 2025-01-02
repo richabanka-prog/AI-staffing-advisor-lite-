@@ -211,7 +211,7 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "market-insight",
   display: "Programmatic",
-  dashboardMapIdentifierKey: "client",
+  dashboardMapIdentifierKey: "marketInsights",
   route: MARKET_INSIGHTS_ROUTE,
   icon: "programmatic",
   modelKey: "marketInsights",
@@ -225,7 +225,7 @@ export const COMPETITOR_INSIGHTS_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "competitor-insight",
   display: "Programmatic",
-  dashboardMapIdentifierKey: "client",
+  dashboardMapIdentifierKey: "competitorInsights",
   route: COMPETITOR_INSIGHTS_ROUTE,
   icon: "programmatic",
   modelKey: "competitorInsights",
@@ -626,6 +626,7 @@ export const DASHBOARD_MAP = {
     filtersConfig: SOURCE_WISE_FILTER_CONFIG
   },
   marketInsights: "marketInsights",
+  competitorInsights: "competitorInsights",
   programmatic: {
     dashboardKey: "client",
     route: "/"

@@ -1,13 +1,11 @@
-import { VISITORS_COMING_FROM_CONFIG, VISITORS_COMING_FROM_DATA } from "../CareerSite/VisitorsComingFrom"
-
 export const COMPETITOR_TREND_CONFIG = {
   "showTitle": false,
   "filterTargets": [
     {
       "name": "tab",
-      "target": "trend_trigger",
+      "target": "trend_view.trend_view",
       "value": "value",
-      "updateKey": "trend_view.trend_trigger"
+      "updateKey": "trend_view.trend_view"
     }
   ],
   "recruitmentSpend": {
@@ -52,192 +50,159 @@ export const COMPETITOR_TREND_CONFIG = {
   },
 }
 
-export const COMPETITOR_TREND_DATA = {
-  "recruitmentSpend": [
-    {
-      "trend_view.client_name": {
-        "value": "AT&T",
-        "filterable_value": "\"AT&T\""
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 1637.89,
-        "rendered": "1,637.89"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
+export const COMPETITOR_TREND_DATA = [
+  {
+    "trend_view.client_name": {
+      "value": "AT&T",
+      "filterable_value": "\"AT&T\""
     },
-    {
-      "trend_view.client_name": {
-        "value": "Comcast"
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 1388.64,
-        "rendered": "1,388.64"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
+    "trend_view.prev_current": {
+      "value": "PREVIOUS"
     },
-    {
-      "trend_view.client_name": {
-        "value": "Spectrum"
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 925.76
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
+    "trend_view.metric": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
-    {
-      "trend_view.client_name": {
-        "value": "T-Mobile",
-        "filterable_value": "\"T-Mobile\""
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 2777.29,
-        "rendered": "2,777.29"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
-    },
-    {
-      "trend_view.client_name": {
-        "value": "Vitalia UK"
-      },
-      "trend_view.prev_current": {
-        "value": "PREVIOUS"
-      },
-      "trend_view.metric": {
-        "value": 6699.25,
-        "rendered": "6,699.25"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
-    },
-    {
-      "trend_view.client_name": {
-        "value": "Vitalia UK"
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 8260.65,
-        "rendered": "8,260.65"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
+    "trend_view.currency": {
+      "value": "$"
     }
-  ],
-  "marketShare": VISITORS_COMING_FROM_DATA,
-  "salary": [
-    {
-      "trend_view.client_name": {
-        "value": "AT&T",
-        "filterable_value": "\"AT&T\""
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 1637.89,
-        "rendered": "1,637.89"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "AT&T",
+      "filterable_value": "\"AT&T\""
     },
-    {
-      "trend_view.client_name": {
-        "value": "Comcast"
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 1388.64,
-        "rendered": "1,388.64"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
+    "trend_view.prev_current": {
+      "value": "CURRENT"
     },
-    {
-      "trend_view.client_name": {
-        "value": "Spectrum"
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 925.76
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
+    "trend_view.metric": {
+      "value": 0,
+      "filterable_value": "0.0"
     },
-    {
-      "trend_view.client_name": {
-        "value": "T-Mobile",
-        "filterable_value": "\"T-Mobile\""
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 2777.29,
-        "rendered": "2,777.29"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
-    },
-    {
-      "trend_view.client_name": {
-        "value": "Vitalia UK"
-      },
-      "trend_view.prev_current": {
-        "value": "PREVIOUS"
-      },
-      "trend_view.metric": {
-        "value": 6699.25,
-        "rendered": "6,699.25"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
-    },
-    {
-      "trend_view.client_name": {
-        "value": "Vitalia UK"
-      },
-      "trend_view.prev_current": {
-        "value": "CURRENT"
-      },
-      "trend_view.metric": {
-        "value": 8260.65,
-        "rendered": "8,260.65"
-      },
-      "trend_view.currency": {
-        "value": "$"
-      }
+    "trend_view.currency": {
+      "value": "$"
     }
-  ]
-}
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
+    },
+    "trend_view.prev_current": {
+      "value": "PREVIOUS"
+    },
+    "trend_view.metric": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
+    },
+    "trend_view.prev_current": {
+      "value": "CURRENT"
+    },
+    "trend_view.metric": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Spectrum"
+    },
+    "trend_view.prev_current": {
+      "value": "PREVIOUS"
+    },
+    "trend_view.metric": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Spectrum"
+    },
+    "trend_view.prev_current": {
+      "value": "CURRENT"
+    },
+    "trend_view.metric": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "T-Mobile",
+      "filterable_value": "\"T-Mobile\""
+    },
+    "trend_view.prev_current": {
+      "value": "PREVIOUS"
+    },
+    "trend_view.metric": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "T-Mobile",
+      "filterable_value": "\"T-Mobile\""
+    },
+    "trend_view.prev_current": {
+      "value": "CURRENT"
+    },
+    "trend_view.metric": {
+      "value": 0,
+      "filterable_value": "0.0"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Vitalia UK"
+    },
+    "trend_view.prev_current": {
+      "value": "PREVIOUS"
+    },
+    "trend_view.metric": {
+      "value": 231967.74,
+      "rendered": "231,967.74"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Vitalia UK"
+    },
+    "trend_view.prev_current": {
+      "value": "CURRENT"
+    },
+    "trend_view.metric": {
+      "value": 223454.55,
+      "rendered": "223,454.55"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  }
+]

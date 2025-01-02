@@ -37,239 +37,238 @@ export const TOP_COMPETITORS_CONFIG = {
 
 export const TOP_COMPETITORS_DATA = [
   {
-    "top_competitor_month_by_month_changes.client_name": {
+    "top_competitors.client_name": {
       "value": "Vitalia UK"
     },
-    "top_competitor_month_by_month_changes.job_posting_count": {
-      "value": 232
+    "top_competitors.job_posting_count": {
+      "value": 123
     },
-    "top_competitor_month_by_month_changes.job_posting_count_diff": {
-      "value": -0.120773,
-      "rendered": "-12.08%"
+    "top_competitors.job_posting_count_diff": {
+      "value": -0.025,
+      "rendered": "-2.50%"
     },
-    "top_competitor_month_by_month_changes.market_share": {
-      "value": 0.12,
-      "rendered": "12.00%"
+    "top_competitors.market_share": {
+      "value": 0.21,
+      "rendered": "21.00%"
     },
-    "top_competitor_month_by_month_changes.salary": {
-      "value": 221432.43243243243,
-      "rendered": "221,432.43"
+    "top_competitors.salary": {
+      "value": 223454.54545454544,
+      "rendered": "223,454.55"
     },
-    "top_competitor_month_by_month_changes.salary_diff": {
-      "value": 0.03056190283874128,
-      "rendered": "3.06%"
+    "top_competitors.salary_diff": {
+      "value": 0.036699915298163195,
+      "rendered": "3.67%"
     },
-    "top_competitor_month_by_month_changes.recruitment_spent": {
-      "value": 8218.351736829338,
-      "rendered": "8,218.35"
+    "top_competitors.recruitment_spent": {
+      "value": 0.5637500292857143,
+      "rendered": "0.56"
     },
-    "top_competitor_month_by_month_changes.recruitment_spent_diff": {
-      "value": -0.22675745079505838,
-      "rendered": "-22.68%"
+    "top_competitors.recruitment_spent_diff": {
+      "value": 0.9998913127471767,
+      "rendered": "99.99%"
     },
-    "top_competitor_month_by_month_changes.states": {
-      "value": "[\n  \"Virginia\",\n  \"Texas\",\n  \"Oklahoma\",\n  \"California\",\n  \"North Carolina\",\n  \"Florida\",\n  \"New Jersey\",\n  \"Illinois\",\n  \"Pennsylvania\",\n  \"Georgia\",\n  \"Maryland\",\n  \"North Dakota\",\n  \"Arizona\",\n  \"Colorado\",\n  \"Arkansas\",\n  \"New York\",\n  \"Massachusetts\"\n]",
-      "filterable_value": "\"[\n  \\\"Virginia\\\",\n  \\\"Texas\\\",\n  \\\"Oklahoma\\\",\n  \\\"California\\\",\n  \\\"North Carolina\\\",\n  \\\"Florida\\\",\n  \\\"New Jersey\\\",\n  \\\"Illinois\\\",\n  \\\"Pennsylvania\\\",\n  \\\"Georgia\\\",\n  \\\"Maryland\\\",\n  \\\"North Dakota\\\",\n  \\\"Arizona\\\",\n  \\\"Colorado\\\",\n  \\\"Arkansas\\\",\n  \\\"New York\\\",\n  \\\"Massachusetts\\\"\n]\""
+    "top_competitors.states": {
+      "value": "[\n  \"Washington\",\n  \"Georgia\",\n  \"North Dakota\",\n  \"Maryland\",\n  \"Arizona\",\n  \"California\",\n  \"Arkansas\",\n  \"Colorado\",\n  \"Virginia\",\n  \"Texas\",\n  \"New York\",\n  \"Massachusetts\",\n  \"Florida\",\n  \"North Carolina\",\n  \"New Jersey\",\n  \"Illinois\"\n]",
+      "filterable_value": "\"[\n  \\\"Washington\\\",\n  \\\"Georgia\\\",\n  \\\"North Dakota\\\",\n  \\\"Maryland\\\",\n  \\\"Arizona\\\",\n  \\\"California\\\",\n  \\\"Arkansas\\\",\n  \\\"Colorado\\\",\n  \\\"Virginia\\\",\n  \\\"Texas\\\",\n  \\\"New York\\\",\n  \\\"Massachusetts\\\",\n  \\\"Florida\\\",\n  \\\"North Carolina\\\",\n  \\\"New Jersey\\\",\n  \\\"Illinois\\\"\n]\""
     },
-    "top_competitor_month_by_month_changes.locations": {
-      "value": 17
+    "top_competitors.locations": {
+      "value": 16
     },
-    "top_competitor_month_by_month_changes.locations_diff": {
-      "value": "[\n  \"Oklahoma\",\n  \"Pennsylvania\",\n  \"North Dakota\",\n  \"Arkansas\"\n]",
-      "filterable_value": "\"[\n  \\\"Oklahoma\\\",\n  \\\"Pennsylvania\\\",\n  \\\"North Dakota\\\",\n  \\\"Arkansas\\\"\n]\""
+    "top_competitors.locations_diff": {
+      "value": "[\n  \"Washington\",\n  \"North Dakota\",\n  \"Arkansas\"\n]",
+      "filterable_value": "\"[\n  \\\"Washington\\\",\n  \\\"North Dakota\\\",\n  \\\"Arkansas\\\"\n]\""
     },
-    "top_competitor_month_by_month_changes.currency": {
+    "top_competitors.currency": {
       "value": "$"
     }
   },
   {
-    "top_competitor_month_by_month_changes.client_name": {
-      "value": "Spectrum"
-    },
-    "top_competitor_month_by_month_changes.job_posting_count": {
-      "value": 26
-    },
-    "top_competitor_month_by_month_changes.job_posting_count_diff": {
-      "value": 0.333333,
-      "rendered": "33.33%"
-    },
-    "top_competitor_month_by_month_changes.market_share": {
-      "value": 0.24,
-      "rendered": "24.00%"
-    },
-    "top_competitor_month_by_month_changes.salary": {
-      "value": 0,
-      "rendered": "0.00",
-      "filterable_value": "0.0"
-    },
-    "top_competitor_month_by_month_changes.salary_diff": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "top_competitor_month_by_month_changes.recruitment_spent": {
-      "value": 921.0221774032877,
-      "rendered": "921.02"
-    },
-    "top_competitor_month_by_month_changes.recruitment_spent_diff": {
-      "value": 0.33333333333333337,
-      "rendered": "33.33%"
-    },
-    "top_competitor_month_by_month_changes.states": {
-      "value": "[\n  \"Ohio\",\n  \"Florida\",\n  \"Missouri\",\n  \"Connecticut\",\n  \"Texas\",\n  \"Georgia\",\n  \"California\",\n  \"Colorado\",\n  \"North Carolina\",\n  \"New York\",\n  \"Michigan\",\n  \"Massachusetts\"\n]",
-      "filterable_value": "\"[\n  \\\"Ohio\\\",\n  \\\"Florida\\\",\n  \\\"Missouri\\\",\n  \\\"Connecticut\\\",\n  \\\"Texas\\\",\n  \\\"Georgia\\\",\n  \\\"California\\\",\n  \\\"Colorado\\\",\n  \\\"North Carolina\\\",\n  \\\"New York\\\",\n  \\\"Michigan\\\",\n  \\\"Massachusetts\\\"\n]\""
-    },
-    "top_competitor_month_by_month_changes.locations": {
-      "value": 12
-    },
-    "top_competitor_month_by_month_changes.locations_diff": {
-      "value": "[\n  \"Ohio\",\n  \"Florida\",\n  \"Missouri\",\n  \"Connecticut\",\n  \"Texas\",\n  \"North Carolina\",\n  \"Massachusetts\"\n]",
-      "filterable_value": "\"[\n  \\\"Ohio\\\",\n  \\\"Florida\\\",\n  \\\"Missouri\\\",\n  \\\"Connecticut\\\",\n  \\\"Texas\\\",\n  \\\"North Carolina\\\",\n  \\\"Massachusetts\\\"\n]\""
-    },
-    "top_competitor_month_by_month_changes.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "top_competitor_month_by_month_changes.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
-    },
-    "top_competitor_month_by_month_changes.job_posting_count": {
-      "value": 46
-    },
-    "top_competitor_month_by_month_changes.job_posting_count_diff": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "top_competitor_month_by_month_changes.market_share": {
-      "value": 0.14,
-      "rendered": "14.00%"
-    },
-    "top_competitor_month_by_month_changes.salary": {
-      "value": 0,
-      "rendered": "0.00",
-      "filterable_value": "0.0"
-    },
-    "top_competitor_month_by_month_changes.salary_diff": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "top_competitor_month_by_month_changes.recruitment_spent": {
-      "value": 1629.5007754058167,
-      "rendered": "1,629.50"
-    },
-    "top_competitor_month_by_month_changes.recruitment_spent_diff": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "top_competitor_month_by_month_changes.states": {
-      "value": "[\n  \"California\",\n  \"Delaware\",\n  \"New Jersey\",\n  \"Washington, D.C.\",\n  \"Virginia\",\n  \"Georgia\",\n  \"Texas\",\n  \"Washington\",\n  \"Pennsylvania\"\n]",
-      "filterable_value": "\"[\n  \\\"California\\\",\n  \\\"Delaware\\\",\n  \\\"New Jersey\\\",\n  \\\"Washington, D.C.\\\",\n  \\\"Virginia\\\",\n  \\\"Georgia\\\",\n  \\\"Texas\\\",\n  \\\"Washington\\\",\n  \\\"Pennsylvania\\\"\n]\""
-    },
-    "top_competitor_month_by_month_changes.locations": {
-      "value": 9
-    },
-    "top_competitor_month_by_month_changes.locations_diff": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "top_competitor_month_by_month_changes.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "top_competitor_month_by_month_changes.client_name": {
-      "value": "Comcast"
-    },
-    "top_competitor_month_by_month_changes.job_posting_count": {
-      "value": 39
-    },
-    "top_competitor_month_by_month_changes.job_posting_count_diff": {
-      "value": 0.152174,
-      "rendered": "15.22%"
-    },
-    "top_competitor_month_by_month_changes.market_share": {
-      "value": 0.12,
-      "rendered": "12.00%"
-    },
-    "top_competitor_month_by_month_changes.salary": {
-      "value": 0,
-      "rendered": "0.00",
-      "filterable_value": "0.0"
-    },
-    "top_competitor_month_by_month_changes.salary_diff": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "top_competitor_month_by_month_changes.recruitment_spent": {
-      "value": 1381.5332661049317,
-      "rendered": "1,381.53"
-    },
-    "top_competitor_month_by_month_changes.recruitment_spent_diff": {
-      "value": 0.15217391304347816,
-      "rendered": "15.22%"
-    },
-    "top_competitor_month_by_month_changes.states": {
-      "value": "[\n  \"New York\",\n  \"Washington\",\n  \"Colorado\",\n  \"Pennsylvania\",\n  \"Tennessee\",\n  \"New Jersey\",\n  \"California\",\n  \"Michigan\",\n  \"Georgia\"\n]",
-      "filterable_value": "\"[\n  \\\"New York\\\",\n  \\\"Washington\\\",\n  \\\"Colorado\\\",\n  \\\"Pennsylvania\\\",\n  \\\"Tennessee\\\",\n  \\\"New Jersey\\\",\n  \\\"California\\\",\n  \\\"Michigan\\\",\n  \\\"Georgia\\\"\n]\""
-    },
-    "top_competitor_month_by_month_changes.locations": {
-      "value": 9
-    },
-    "top_competitor_month_by_month_changes.locations_diff": {
-      "value": "[\n  \"New York\",\n  \"Colorado\",\n  \"Tennessee\",\n  \"Michigan\"\n]",
-      "filterable_value": "\"[\n  \\\"New York\\\",\n  \\\"Colorado\\\",\n  \\\"Tennessee\\\",\n  \\\"Michigan\\\"\n]\""
-    },
-    "top_competitor_month_by_month_changes.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "top_competitor_month_by_month_changes.client_name": {
+    "top_competitors.client_name": {
       "value": "T-Mobile",
       "filterable_value": "\"T-Mobile\""
     },
-    "top_competitor_month_by_month_changes.job_posting_count": {
-      "value": 78
+    "top_competitors.job_posting_count": {
+      "value": 55
     },
-    "top_competitor_month_by_month_changes.job_posting_count_diff": {
-      "value": -2,
-      "rendered": "-200.00%",
-      "filterable_value": "-2.0"
+    "top_competitors.job_posting_count_diff": {
+      "value": -0.71875,
+      "rendered": "-71.88%"
     },
-    "top_competitor_month_by_month_changes.market_share": {
-      "value": 0.19,
-      "rendered": "19.00%"
+    "top_competitors.market_share": {
+      "value": 0.1,
+      "rendered": "10.00%"
     },
-    "top_competitor_month_by_month_changes.salary": {
+    "top_competitors.salary": {
       "value": 0,
       "rendered": "0.00",
       "filterable_value": "0.0"
     },
-    "top_competitor_month_by_month_changes.salary_diff": {
+    "top_competitors.salary_diff": {
       "value": null,
       "filterable_value": "NULL"
     },
-    "top_competitor_month_by_month_changes.recruitment_spent": {
-      "value": 2763.0665322098635,
-      "rendered": "2,763.07"
+    "top_competitors.recruitment_spent": {
+      "value": 0.25208334642857144,
+      "rendered": "0.25"
     },
-    "top_competitor_month_by_month_changes.recruitment_spent_diff": {
-      "value": -2.0000000000000004,
-      "rendered": "-200.00%"
+    "top_competitors.recruitment_spent_diff": {
+      "value": 0.9998177500333756,
+      "rendered": "99.98%"
     },
-    "top_competitor_month_by_month_changes.states": {
-      "value": "[\n  \"Colorado\",\n  \"Virginia\",\n  \"Arizona\",\n  \"California\",\n  \"New York\",\n  \"Illinois\",\n  \"Texas\",\n  \"Tennessee\",\n  \"Georgia\",\n  \"Washington\",\n  \"Kansas\"\n]",
-      "filterable_value": "\"[\n  \\\"Colorado\\\",\n  \\\"Virginia\\\",\n  \\\"Arizona\\\",\n  \\\"California\\\",\n  \\\"New York\\\",\n  \\\"Illinois\\\",\n  \\\"Texas\\\",\n  \\\"Tennessee\\\",\n  \\\"Georgia\\\",\n  \\\"Washington\\\",\n  \\\"Kansas\\\"\n]\""
+    "top_competitors.states": {
+      "value": "[\n  \"Utah\",\n  \"California\",\n  \"Colorado\",\n  \"Washington\",\n  \"Kansas\",\n  \"Texas\",\n  \"Tennessee\",\n  \"New York\",\n  \"Virginia\"\n]",
+      "filterable_value": "\"[\n  \\\"Utah\\\",\n  \\\"California\\\",\n  \\\"Colorado\\\",\n  \\\"Washington\\\",\n  \\\"Kansas\\\",\n  \\\"Texas\\\",\n  \\\"Tennessee\\\",\n  \\\"New York\\\",\n  \\\"Virginia\\\"\n]\""
     },
-    "top_competitor_month_by_month_changes.locations": {
+    "top_competitors.locations": {
+      "value": 9
+    },
+    "top_competitors.locations_diff": {
+      "value": "[\n  \"Utah\",\n  \"Colorado\"\n]",
+      "filterable_value": "\"[\n  \\\"Utah\\\",\n  \\\"Colorado\\\"\n]\""
+    },
+    "top_competitors.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "top_competitors.client_name": {
+      "value": "Comcast"
+    },
+    "top_competitors.job_posting_count": {
+      "value": 19
+    },
+    "top_competitors.job_posting_count_diff": {
+      "value": 0.321429,
+      "rendered": "32.14%"
+    },
+    "top_competitors.market_share": {
+      "value": 0.16,
+      "rendered": "16.00%"
+    },
+    "top_competitors.salary": {
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "top_competitors.salary_diff": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "top_competitors.recruitment_spent": {
+      "value": 0.08708333785714285,
+      "rendered": "0.09"
+    },
+    "top_competitors.recruitment_spent_diff": {
+      "value": 0.9999280467664236,
+      "rendered": "99.99%"
+    },
+    "top_competitors.states": {
+      "value": "[\n  \"Texas\",\n  \"Pennsylvania\",\n  \"Tennessee\",\n  \"Colorado\",\n  \"California\",\n  \"Maryland\",\n  \"New York\"\n]",
+      "filterable_value": "\"[\n  \\\"Texas\\\",\n  \\\"Pennsylvania\\\",\n  \\\"Tennessee\\\",\n  \\\"Colorado\\\",\n  \\\"California\\\",\n  \\\"Maryland\\\",\n  \\\"New York\\\"\n]\""
+    },
+    "top_competitors.locations": {
+      "value": 7
+    },
+    "top_competitors.locations_diff": {
+      "value": "[\n  \"Texas\",\n  \"Maryland\"\n]",
+      "filterable_value": "\"[\n  \\\"Texas\\\",\n  \\\"Maryland\\\"\n]\""
+    },
+    "top_competitors.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "top_competitors.client_name": {
+      "value": "AT&T",
+      "filterable_value": "\"AT&T\""
+    },
+    "top_competitors.job_posting_count": {
+      "value": 17
+    },
+    "top_competitors.job_posting_count_diff": {
+      "value": 0.585366,
+      "rendered": "58.54%"
+    },
+    "top_competitors.market_share": {
+      "value": 0.18,
+      "rendered": "18.00%"
+    },
+    "top_competitors.salary": {
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "top_competitors.salary_diff": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "top_competitors.recruitment_spent": {
+      "value": 0.07791667071428571,
+      "rendered": "0.08"
+    },
+    "top_competitors.recruitment_spent_diff": {
+      "value": 0.999956033710934,
+      "rendered": "100.00%"
+    },
+    "top_competitors.states": {
+      "value": "[\n  \"Texas\",\n  \"Washington\",\n  \"Georgia\",\n  \"California\"\n]",
+      "filterable_value": "\"[\n  \\\"Texas\\\",\n  \\\"Washington\\\",\n  \\\"Georgia\\\",\n  \\\"California\\\"\n]\""
+    },
+    "top_competitors.locations": {
+      "value": 4
+    },
+    "top_competitors.locations_diff": {
+      "value": "[\n  \"Washington\"\n]",
+      "filterable_value": "\"[\n  \\\"Washington\\\"\n]\""
+    },
+    "top_competitors.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "top_competitors.client_name": {
+      "value": "Spectrum"
+    },
+    "top_competitors.job_posting_count": {
+      "value": 16
+    },
+    "top_competitors.job_posting_count_diff": {
+      "value": -0.066667,
+      "rendered": "-6.67%"
+    },
+    "top_competitors.market_share": {
+      "value": 0.11,
+      "rendered": "11.00%"
+    },
+    "top_competitors.salary": {
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
+    },
+    "top_competitors.salary_diff": {
+      "value": null,
+      "filterable_value": "NULL"
+    },
+    "top_competitors.recruitment_spent": {
+      "value": 0.07333333714285714,
+      "rendered": "0.07"
+    },
+    "top_competitors.recruitment_spent_diff": {
+      "value": 0.9998868945661675,
+      "rendered": "99.99%"
+    },
+    "top_competitors.states": {
+      "value": "[\n  \"Michigan\",\n  \"Georgia\",\n  \"Texas\",\n  \"Connecticut\",\n  \"Colorado\",\n  \"New York\",\n  \"North Carolina\",\n  \"Ohio\",\n  \"Florida\",\n  \"Missouri\",\n  \"California\"\n]",
+      "filterable_value": "\"[\n  \\\"Michigan\\\",\n  \\\"Georgia\\\",\n  \\\"Texas\\\",\n  \\\"Connecticut\\\",\n  \\\"Colorado\\\",\n  \\\"New York\\\",\n  \\\"North Carolina\\\",\n  \\\"Ohio\\\",\n  \\\"Florida\\\",\n  \\\"Missouri\\\",\n  \\\"California\\\"\n]\""
+    },
+    "top_competitors.locations": {
       "value": 11
     },
-    "top_competitor_month_by_month_changes.locations_diff": {
-      "value": "[\n  \"Virginia\",\n  \"Arizona\",\n  \"Illinois\",\n  \"Tennessee\",\n  \"Washington\",\n  \"Kansas\"\n]",
-      "filterable_value": "\"[\n  \\\"Virginia\\\",\n  \\\"Arizona\\\",\n  \\\"Illinois\\\",\n  \\\"Tennessee\\\",\n  \\\"Washington\\\",\n  \\\"Kansas\\\"\n]\""
+    "top_competitors.locations_diff": {
+      "value": "[\n  \"Michigan\",\n  \"Georgia\",\n  \"Texas\",\n  \"New York\",\n  \"North Carolina\",\n  \"Ohio\",\n  \"Florida\",\n  \"California\"\n]",
+      "filterable_value": "\"[\n  \\\"Michigan\\\",\n  \\\"Georgia\\\",\n  \\\"Texas\\\",\n  \\\"New York\\\",\n  \\\"North Carolina\\\",\n  \\\"Ohio\\\",\n  \\\"Florida\\\",\n  \\\"California\\\"\n]\""
     },
-    "top_competitor_month_by_month_changes.currency": {
+    "top_competitors.currency": {
       "value": "$"
     }
   }

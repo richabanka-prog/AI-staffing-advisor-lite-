@@ -57,6 +57,10 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
   const chartData = parseChartData(data, config)
   const currency = getCurrencyKey(data)
 
+  const currentData = data.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "CURRENT")
+  const previousData = data.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "PREVIOUS")
+  const categories = (currentData?.length > previousData?.length ? currentData : previousData)?.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey])
+
   if (type === CHART_TYPES[0]) {
     return {
       chart: {
@@ -74,7 +78,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
       },
       xAxis: {
         type: "category",
-        categories: data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]),
+        categories,
       },
       yAxis: {
         min: 0,
@@ -162,7 +166,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
         enabled: false
       },
       type: "category",
-      categories: data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]),
+      categories,
       tickLength: 0,
     },
     legend: {

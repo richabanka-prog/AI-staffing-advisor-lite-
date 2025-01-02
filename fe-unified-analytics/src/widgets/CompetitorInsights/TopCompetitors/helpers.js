@@ -7,59 +7,59 @@ import InfoDropdown from "./InfoDropdown";
 const COLUMNS_CONFIG = [
   {
     "title": "Company",
-    "dataTargetKey": "top_competitor_month_by_month_changes.client_name",
+    "dataTargetKey": "top_competitors.client_name",
     "dataValueKey": "value"
   },
   {
     "title": "# of job postings",
-    "dataTargetKey": "top_competitor_month_by_month_changes.job_posting_count",
+    "dataTargetKey": "top_competitors.job_posting_count",
     "dataValueKey": "value",
     "type": "number",
     "shouldShowDiff": true,
-    "diffTargetKey": "top_competitor_month_by_month_changes.job_posting_count_diff",
+    "diffTargetKey": "top_competitors.job_posting_count_diff",
     "diffValueKey": "rendered"
   },
   {
     "title": "Market share",
-    "dataTargetKey": "top_competitor_month_by_month_changes.market_share",
+    "dataTargetKey": "top_competitors.market_share",
     "dataValueKey": "value",
     "type": "percentage",
   },
   {
     "title": "Salary",
-    "dataTargetKey": "top_competitor_month_by_month_changes.salary",
+    "dataTargetKey": "top_competitors.salary",
     "dataValueKey": "value",
     "type": "currency",
     "shouldShowDiff": true,
-    "diffTargetKey": "top_competitor_month_by_month_changes.salary_diff",
+    "diffTargetKey": "top_competitors.salary_diff",
     "diffValueKey": "rendered"
 
   },
   {
     "title": "Recruitement spent",
-    "dataTargetKey": "top_competitor_month_by_month_changes.recruitment_spent",
+    "dataTargetKey": "top_competitors.recruitment_spent",
     "dataValueKey": "value",
     "type": "currency",
     "shouldShowDiff": true,
-    "diffTargetKey": "top_competitor_month_by_month_changes.recruitment_spent_diff",
+    "diffTargetKey": "top_competitors.recruitment_spent_diff",
     "diffValueKey": "rendered"
 
   },
   {
     "title": "Location",
-    "dataTargetKey": "top_competitor_month_by_month_changes.locations",
+    "dataTargetKey": "top_competitors.locations",
     "dataValueKey": "value",
     "withInfoDropdown": true,
     "descriptionText": "Recruiting in $$$ new locations",
     "descriptionDefaultText": "No new location",
-    "descriptionTargetKey": "top_competitor_month_by_month_changes.locations",
+    "descriptionTargetKey": "top_competitors.locations",
     "descriptionValueKey": "value",
     "dropdownContent": {
-      "titleTargetKey": "top_competitor_month_by_month_changes.client_name",
+      "titleTargetKey": "top_competitors.client_name",
       "titleValueKey": "value",
-      "itemsTargetKey": "top_competitor_month_by_month_changes.states",
+      "itemsTargetKey": "top_competitors.states",
       "itemsValueKey": "value",
-      "itemsBadgeTargetKey": "top_competitor_month_by_month_changes.locations_diff",
+      "itemsBadgeTargetKey": "top_competitors.locations_diff",
       "itemsBadgeValueKey": "value"
     }
   },

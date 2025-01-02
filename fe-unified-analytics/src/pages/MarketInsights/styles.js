@@ -68,3 +68,6 @@ export const TabsContainer = styled.div`
     text-decoration: none;
   }
 `;
+export const ContentContainer = styled.div`
+  flex: 1;
+`

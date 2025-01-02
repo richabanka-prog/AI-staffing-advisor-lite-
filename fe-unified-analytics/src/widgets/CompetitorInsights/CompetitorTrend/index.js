@@ -16,7 +16,7 @@ import Salary from "./Salary";
 
 import { CHART_TYPES } from "./helpers.js";
 
-const TAB_OPTIONS = [{ name: "Recruitement spend" }, { name: "Market Share" }, { name: "Salary" }];
+const TAB_OPTIONS = [{ name: "Recruitment spend" }, { name: "Market Share" }, { name: "Salary" }];
 
 const CompetitorTrendWidget = ({
   data,
@@ -67,43 +67,43 @@ const CompetitorTrendWidget = ({
         </ToggleContainer>
       </Header>
       {
-        // !!data?.length && (
-        <ContentContainer screenWidth={uiConfig?.width}>
-          {
-            selectedTab === TAB_OPTIONS[0].name && (
-              <RecruitementSpend
-                data={data?.recruitmentSpend}
-                config={config?.recruitmentSpend}
-                type={chartType}
-              />
-            )
-          }
-          {
-            selectedTab === TAB_OPTIONS[1].name && (
-              <Salary
-                data={data?.marketShare}
-                config={config?.marketShare}
-                type={chartType}
-              />
-            )
-          }
-          {
-            selectedTab === TAB_OPTIONS[2].name && (
-              <RecruitementSpend
-                data={data?.salary}
-                config={config?.salary}
-                type={chartType}
-              />
-            )
-          }
-        </ContentContainer>
-        // )
+        !!data?.length && (
+          <ContentContainer screenWidth={uiConfig?.width}>
+            {
+              selectedTab === TAB_OPTIONS[0].name && (
+                <RecruitementSpend
+                  data={data}
+                  config={config?.recruitmentSpend}
+                  type={chartType}
+                />
+              )
+            }
+            {
+              selectedTab === TAB_OPTIONS[1].name && (
+                <Salary
+                  data={data}
+                  config={config?.marketShare}
+                  type={chartType}
+                />
+              )
+            }
+            {
+              selectedTab === TAB_OPTIONS[2].name && (
+                <RecruitementSpend
+                  data={data}
+                  config={config?.salary}
+                  type={chartType}
+                />
+              )
+            }
+          </ContentContainer>
+        )
       }
-      {/* {
+      {
         !data?.length && (
           <WidgetEmptyState />
         )
-      } */}
+      }
     </CompetitorTrendWidgetContainer>
   );
 };

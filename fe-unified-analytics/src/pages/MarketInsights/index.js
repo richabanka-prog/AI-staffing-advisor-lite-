@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Routes, useSearchParams, Route, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -8,7 +8,8 @@ import {
   FiltersContainer,
   EmptyContainer,
   HeaderContainer,
-  TabsContainer
+  TabsContainer,
+  ContentContainer
 } from "./styles";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
@@ -24,8 +25,11 @@ import {
   SEARCH_PARAMS_KEYS,
 } from "./constants";
 import {
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  DASHBOARD_MAP,
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
+  MARKET_INSIGHTS_IDENTIFIERS,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
@@ -33,6 +37,7 @@ import { useFetchCategoriesAndLocationsData, useFetchCompetitors } from "../../a
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import CompetitorInsights from "../CompetitorInsights";
 import { buildCompetitorsPayload } from "./apiHelpers";
+import { COMPETITOR_INSIGHTS_ROUTE, COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER, MARKET_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 
 const CATEGORY_DEFAULT = {
   [CATEGORY_ID]: "",
@@ -81,17 +86,20 @@ const dropdownFormatter = (key, selectedOptionLabel) => (
 );
 
 const TABS = [
-  { title: "Overview", icon: "chart-in-box" },
-  { title: "Competitor insights", icon: "profile-square" },
+  { title: "Overview", icon: "chart-in-box", dashboardMapIdentifier: MARKET_INSIGHTS_IDENTIFIERS.dashboardMapIdentifierKey, route: MARKET_INSIGHTS_ROUTE },
+  { title: "Competitor insights", icon: "profile-square", dashboardMapIdentifier: COMPETITOR_INSIGHTS_IDENTIFIERS.dashboardMapIdentifierKey, route: COMPETITOR_INSIGHTS_ROUTE },
 ]
 
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
-  const [selectedTab, setSelectedTab] = useState(TABS[0].title);
+  const locationGlobal = useLocation();
+  const navigate = useNavigate();
 
-  const { models } = useGlobalDataStore(
+
+  const { models, dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       models: state.models,
+      dashboards: state.dashboards,
     }))
   );
 
@@ -104,6 +112,7 @@ const MarketInsights = () => {
 
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
+  const [selectedTab, setSelectedTab] = useState(TABS[0].title);
 
   const [
     {
@@ -154,6 +163,17 @@ const MarketInsights = () => {
       }))
       .filter((item) => !!item[LOCATION_ID] && !!item[LOCATION_LABEL])
   }, [locationsList])
+
+  const handleTabChange = (opt) => {
+    setSelectedTab(opt?.title)
+    const params = Object.fromEntries([...searchParams]);
+    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards[opt?.dashboardMapIdentifier].id
+    const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    navigate({
+      pathname: opt?.route,
+      search: urlSearchParams,
+    });
+  }
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -223,6 +243,14 @@ const MarketInsights = () => {
       }
     }
   }, [isLocationsListLoading, locationsList, searchParams]);
+
+  useEffect(() => {
+    if (locationGlobal?.pathname === COMPETITOR_INSIGHTS_ROUTE) {
+      setSelectedTab(TABS[1].title)
+    } else {
+      setSelectedTab(TABS[0].title)
+    }
+  }, [locationGlobal])
 
   useEffect(() => {
     Mixpanel.trackEvent("Market Insights Opened", {});
@@ -330,30 +358,33 @@ const MarketInsights = () => {
         <Tab
           options={TABS}
           selected={selectedTab}
-          onTabChange={(opt) => setSelectedTab(opt?.title)}
+          onTabChange={handleTabChange}
         />
       </TabsContainer>
-      {
-        (selectedTab === TABS[0].title) && (
-          <>
-            {
-              !!embedUrl && !!categories?.length && !!locations?.length && (
-                <EmbeddedDashboard
-                  embedURL={embedUrl}
-                  lookerFilter={globalFilters}
-                  localWidgetFilters={combinedFilters}
-                />
-              )
-            }
-          </>
-        )
-      }
-      {
-        (selectedTab === TABS[1].title) && (
-          <CompetitorInsights
-          />
-        )
-      }
+      <ContentContainer>
+        <Routes>
+          <Route path={`/${COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER}`} element={
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={combinedFilters}
+            />
+            // <CompetitorInsights />
+          } />
+          <Route path={"/"} element={
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={combinedFilters}
+            />
+          } />
+        </Routes>
+        {
+          (!!embedUrl && !!categories?.length && !!locations?.length) && (
+            <Outlet />
+          )
+        }
+      </ContentContainer>
       {(isCategoriesListLoading || isLocationsListLoading || !embedUrl) && (
         <EmptyContainer>
           <Loader size="medium" />
