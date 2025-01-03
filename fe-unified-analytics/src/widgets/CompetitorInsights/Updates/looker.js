@@ -4,7 +4,6 @@ import UpdatesWidget from ".";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
-import { onTriggerLocalFilter } from "../../../helpers/eventHandler";
 
 looker.plugins.visualizations.add({
   // Id and Label are legacy properties that no longer have any function besides documenting
@@ -17,7 +16,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(TALENT_POOL_TREND_CONFIG),
+      default: JSON.stringify(null),
     },
   },
   // Set up the initial state of the visualization
