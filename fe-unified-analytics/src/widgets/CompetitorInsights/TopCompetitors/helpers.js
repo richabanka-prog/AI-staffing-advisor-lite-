@@ -1,3 +1,5 @@
+import React from 'react';
+
 import { RightAlign } from "./styles";
 
 import DiffCell from "./DiffCell";
