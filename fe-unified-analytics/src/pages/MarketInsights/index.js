@@ -1,5 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Routes, useSearchParams, Route, Outlet, useLocation, useNavigate } from "react-router-dom";
+import {
+  Routes,
+  useSearchParams,
+  Route,
+  Outlet,
+  useLocation,
+  useNavigate
+} from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -11,6 +18,7 @@ import {
   TabsContainer,
   ContentContainer
 } from "./styles";
+
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import PremiumFeature from "../../components/common/PremiumFeature";
@@ -25,13 +33,13 @@ import {
   LOCATION_LABEL,
   SEARCH_PARAMS_KEYS,
   TABS,
-  CATEGORY_DEFAULT,
-  LOCATION_DEFAULT,
   PAGE_TITLE,
-  NEW_YORK_LOCATION_ID,
   MULTISELECT_DROPDOWN_MENU_STYLE,
   MULTISELECT_OPTIONS_CONTAINER_STYLE,
   MULTISELECT_DROPDOWN_BUTTON_STYLE,
+  LOCATION_ID_COMPETITOR,
+  LOCATION_LABEL_COMPETITOR,
+  CATEGORY_ID_COMPETITOR,
 } from "./constants";
 import { getAgencyId, dropdownFormatter } from "./helpers";
 
@@ -80,7 +88,7 @@ const MarketInsights = () => {
 
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
-  const [selectedTab, setSelectedTab] = useState(TABS[0].title);
+  const [selectedTab, setSelectedTab] = useState(TABS[0].label);
 
   const agencyId = getAgencyId({ hierarchy, filters: globalFilters })
 
@@ -97,21 +105,21 @@ const MarketInsights = () => {
     globalFilters,
     category,
     models,
-    selectedTab === TABS[0].title
+    selectedTab === TABS[0].label
   );
 
   const { data: { data: competitors = [] } = [], isLoading: isCompetitorsLoading } =
     useFetchCompetitors(
       globalFilters,
       buildCompetitorsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
-      selectedTab === TABS[1].title
+      selectedTab === TABS[1].label
     );
 
   const { data: { data: competitorsLocations = [] } = [], isLoading: isCompetitorsLocationsLoading } =
     useFetchCompetitorsLocationsData(
       globalFilters,
       buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
-      selectedTab === TABS[1].title
+      selectedTab === TABS[1].label
     );
 
   const combinedFilters = useMemo(() => {
@@ -119,41 +127,42 @@ const MarketInsights = () => {
       ...globalFilters,
       ...(category && { category }),
       ...(location && { location }),
-      ...(!!competitors?.length && selectedTab === TABS[1].title && { competitors: JSON.stringify(competitors) }),
+      ...(!!competitors?.length && selectedTab === TABS[1].label && { location_wise_competitors: JSON.stringify(competitors) }),
     };
   }, [globalFilters, category, location, competitors]);
 
   const categories = useMemo(() => {
-    if (!categoriesList?.length) return [CATEGORY_DEFAULT]
+    if (!categoriesList?.length) return []
     return categoriesList
       .map((item) => ({
-        [CATEGORY_ID]: `${item[CATEGORY_ID]}`,
-        [CATEGORY_LABEL]: `${item[CATEGORY_LABEL]}`,
+        id: `${item[CATEGORY_ID]}`,
+        value: `${item[CATEGORY_LABEL]}`,
       }))
-      ?.filter((item) => !!item[CATEGORY_ID] && !!item[CATEGORY_LABEL])
+      ?.filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
   }, [categoriesList])
 
   const locations = useMemo(() => {
-    if (selectedTab === TABS[0].title) {
-      if (!locationsList?.length) return [LOCATION_DEFAULT]
+    if (selectedTab === TABS[0].label) {
+      if (!locationsList?.length) return []
       return locationsList
         .map((item) => ({
-          [LOCATION_ID]: `${item[LOCATION_ID]}`,
-          [LOCATION_LABEL]: `${item[LOCATION_LABEL]}`,
+          id: `${item[LOCATION_ID]}`,
+          value: `${item[LOCATION_LABEL]}`,
         }))
-        .filter((item) => !!item[LOCATION_ID] && !!item[LOCATION_LABEL])
+        .filter((item) => !!item.id && !!item.value)
     }
-    if (selectedTab === TABS[1].title) {
-      console.log({ competitorsLocations })
+    if (selectedTab === TABS[1].label) {
       if (!competitorsLocations?.length) return []
-      return competitorsLocations
+      const categoryId = globalFilters?.[SEARCH_PARAMS_KEYS.CATEGORY_ID]
+      const locationList = competitorsLocations.filter(item => item[CATEGORY_ID_COMPETITOR] === categoryId)
+      return locationList
         .map((item) => ({
-          [LOCATION_ID]: `${item[LOCATION_ID]}`,
-          [LOCATION_LABEL]: `${item[LOCATION_LABEL]}`,
+          id: `${item[LOCATION_ID_COMPETITOR]}`,
+          value: `${item[LOCATION_LABEL_COMPETITOR]}`,
         }))
-        .filter((item) => !!item[LOCATION_ID] && !!item[LOCATION_LABEL])
+        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
-  }, [locationsList, competitorsLocations, selectedTab])
+  }, [locationsList, competitorsLocations, selectedTab, categories, globalFilters])
 
   const handleTabChange = (opt) => {
     setSelectedTab(opt?.title)
@@ -168,79 +177,49 @@ const MarketInsights = () => {
   }
 
   useEffect(() => {
-    const params = Object.fromEntries([...searchParams]);
-    setSearchParams({
-      ...params,
-      [SEARCH_PARAMS_KEYS.CATEGORY_ID]:
-        params[SEARCH_PARAMS_KEYS.CATEGORY_ID] || "",
-      [SEARCH_PARAMS_KEYS.LOCATION_ID]:
-        params[SEARCH_PARAMS_KEYS.LOCATION_ID] || "",
-    });
-  }, [searchParams]);
-
-  useEffect(() => {
-    if (!isCategoriesListLoading && categoriesList?.length) {
+    if (categories?.length) {
       const params = Object.fromEntries([...searchParams]);
       const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
-      const categoryObj = categoriesList.find(
-        (obj) => obj[CATEGORY_ID] === categoryId
+      const categoryObj = categories.find(
+        (obj) => obj.id === categoryId
       );
 
-      if (!!categoryObj) {
+      if (!!categoryObj && !!categoryId) {
         setCategory(categoryId);
-        setSearchParams({
-          ...params,
-          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: categoryId,
-        });
       } else {
-        setCategory(categoriesList?.[0]?.[CATEGORY_ID]);
+        setCategory(categories?.[0]?.id || "");
         setSearchParams({
           ...params,
-          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: categoriesList?.[0]?.[CATEGORY_ID],
+          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: categories?.[0]?.id || "",
         });
       }
     }
-  }, [isCategoriesListLoading, categoriesList, searchParams]);
+  }, [categories, searchParams]);
 
   useEffect(() => {
-    if (!isLocationsListLoading && locationsList?.length) {
+    if (!!locations?.length) {
       const params = Object.fromEntries([...searchParams]);
-      const locationId = params[SEARCH_PARAMS_KEYS.LOCATION_ID];
-
-      const paramLocationObj = locationsList.find(
-        (obj) => obj[LOCATION_ID] === locationId
-      );
-
-      const newYorkLocationObj = locationsList.find(
-        (obj) => obj[LOCATION_ID] === NEW_YORK_LOCATION_ID
-      );
-      if (!!paramLocationObj) {
-        setLocation(locationId);
-        setSearchParams({
-          ...params,
-          [SEARCH_PARAMS_KEYS.LOCATION_ID]: locationId,
-        });
-      } else if (!!newYorkLocationObj) {
-        setLocation(newYorkLocationObj?.[LOCATION_ID]);
-        setSearchParams({
-          ...params,
-          [SEARCH_PARAMS_KEYS.LOCATION_ID]: newYorkLocationObj?.[LOCATION_ID],
-        });
-      } else {
-        setLocation(locationsList?.[0]?.[LOCATION_ID]);
-        setSearchParams({
-          ...params,
-          [SEARCH_PARAMS_KEYS.LOCATION_ID]: locationsList?.[0]?.[LOCATION_ID],
-        });
+      const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
+      if (!!categoryId) {
+        const locationId = params[SEARCH_PARAMS_KEYS.LOCATION_ID];
+        if (!!locationId && !!locations.find((loc) => loc.id === locationId)) {
+          setLocation(locationId);
+        } else {
+          setLocation(locations?.[0]?.id || "");
+          setSearchParams({
+            ...params,
+            [SEARCH_PARAMS_KEYS.LOCATION_ID]: locations?.[0]?.id || "",
+          });
+        }
       }
     }
-  }, [isLocationsListLoading, locationsList, searchParams]);
+  }, [locations, searchParams]);
 
   useEffect(() => {
     if (locationGlobal?.pathname === COMPETITOR_INSIGHTS_ROUTE) {
-      setSelectedTab(TABS[1].title)
+      setSelectedTab(TABS[1].label)
     } else {
-      setSelectedTab(TABS[0].title)
+      setSelectedTab(TABS[0].label)
     }
   }, [locationGlobal])
 
@@ -250,37 +229,35 @@ const MarketInsights = () => {
 
   const handleUpdateCategory = (updatedValue) => {
     const params = Object.fromEntries([...searchParams]);
-    setCategory(updatedValue);
     setSearchParams({
       ...params,
       [SEARCH_PARAMS_KEYS.CATEGORY_ID]: updatedValue,
     });
-    const categoryObj = categoriesList.find(
-      (item) => item[CATEGORY_ID] === updatedValue
+    const categoryObj = categories.find(
+      (item) => item.id === updatedValue
     );
     Mixpanel.trackEvent("Job Category Selected", {
       "Screen name": "Market Insights",
-      "Job Category Selected": categoryObj[CATEGORY_LABEL],
+      "Job Category Selected": categoryObj.value,
     });
   };
 
   const handleUpdateLocation = (updatedValue) => {
     const params = Object.fromEntries([...searchParams]);
-    setLocation(updatedValue);
     setSearchParams({
       ...params,
       [SEARCH_PARAMS_KEYS.LOCATION_ID]: updatedValue,
     });
-    const locationObj = locationsList.find(
-      (item) => item[LOCATION_ID] === updatedValue
+    const locationObj = locations.find(
+      (item) => item.id === updatedValue
     );
     Mixpanel.trackEvent("Location Selected", {
       "Screen name": "Market Insights",
-      "Location Selected": locationObj[LOCATION_LABEL],
+      "Location Selected": locationObj.value,
     });
   };
 
-  const canShowCompetitorInsights = (selectedTab === TABS[1].title && globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] && !!showCompetitorInsights)
+  const canShowCompetitorInsights = (selectedTab === TABS[1].label && globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] && !!showCompetitorInsights)
   const lockType = !showCompetitorInsights ? "unlock" : "locked"
 
   return (
@@ -293,12 +270,10 @@ const MarketInsights = () => {
         <MultiSelectDropdown
           options={categories}
           selected={category}
-          idKey={CATEGORY_ID}
-          valueKey={CATEGORY_LABEL}
           onChange={handleUpdateCategory}
           title="Category"
-          displayFormatterHtml={(selectedOption) =>
-            dropdownFormatter("Category", selectedOption?.[CATEGORY_LABEL])
+          displayFormatterHtml={
+            (selectedOption) => dropdownFormatter("Category", selectedOption?.value)
           }
           dropdownButtonStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -321,13 +296,11 @@ const MarketInsights = () => {
         />
         <MultiSelectDropdown
           options={locations}
-          idKey={LOCATION_ID}
-          valueKey={LOCATION_LABEL}
           selected={location}
           onChange={handleUpdateLocation}
           title="Location"
-          displayFormatterHtml={(selectedOption) =>
-            dropdownFormatter("Location", selectedOption?.[LOCATION_LABEL])
+          displayFormatterHtml={
+            (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
           }
           dropdownButtonStyle={
             window.innerWidth > DEVICE_SIZES_PX.MOBILE
@@ -353,6 +326,7 @@ const MarketInsights = () => {
         <Tab
           options={TABS}
           selected={selectedTab}
+          displayKey="label"
           onTabChange={handleTabChange}
         />
       </TabsContainer>
@@ -366,7 +340,13 @@ const MarketInsights = () => {
                 localWidgetFilters={combinedFilters}
               />
             ) : (
-              <Locked type={lockType} />
+              <>
+                {
+                  (!isCompetitorsLoading && !isCompetitorsLocationsLoading && !isCategoriesListLoading) && (
+                    <Locked type={lockType} />
+                  )
+                }
+              </>
             )
             // <CompetitorInsights />
           } />

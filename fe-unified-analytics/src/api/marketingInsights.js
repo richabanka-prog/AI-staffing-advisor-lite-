@@ -10,7 +10,7 @@ import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 export const useFetchCategoriesAndLocationsData = (filters, category, models, apiEnabled) => {
-  const categoryEnabled = apiEnabled && !!models?.marketInsights &&
+  const categoryEnabled = !!models?.marketInsights &&
     !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
     !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
   const locationQueryEnabled = apiEnabled && !!models?.marketInsights &&

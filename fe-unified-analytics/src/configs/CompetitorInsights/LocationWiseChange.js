@@ -45,12 +45,12 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
   "filterTargets": [
     {
       "name": "metric",
-      "target": "location_wise_change.client_wise_changes",
+      "target": "location_wise_change.location_wise_changes",
       "value": "value"
     },
     {
       "name": "competitors",
-      "target": "location_wise_change.competitors",
+      "target": "location_wise_change.location_wise_competitors",
       "value": "value"
     },
     {

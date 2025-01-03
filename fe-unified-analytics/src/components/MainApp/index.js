@@ -250,7 +250,7 @@ function MainApp() {
             return true
           })
         if (!currentProduct) {
-          if (selected.route === MARKET_INSIGHTS_ROUTE) {
+          if (selected?.route === MARKET_INSIGHTS_ROUTE) {
             if (location.pathname.includes(COMPETITOR_INSIGHTS_ROUTE)) {
               setCurrentProduct({
                 ...selected,

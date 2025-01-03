@@ -565,7 +565,9 @@ const buildMarketInsightsEmbedUrlParams = (params) => {
     .filter(item => !!params[item])
     .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
 
-  return paramsToPass
+  return {
+    ...(!!Object.entries(paramsToPass || {}).length && { filters: new URLSearchParams(paramsToPass).toString() }),
+  }
 }
 
 const buildCompetitorInsightsEmbedUrlParams = (params) => {
@@ -576,7 +578,9 @@ const buildCompetitorInsightsEmbedUrlParams = (params) => {
     .filter(item => !!params[item])
     .reduce((acc, item) => ({ ...acc, [item]: params[item] }), {})
 
-  return paramsToPass
+  return {
+    ...(!!Object.entries(paramsToPass || {}).length && { filters: new URLSearchParams(paramsToPass).toString() }),
+  }
 }
 
 export const buildEmbedUrlParams = (currentProduct, params) => {

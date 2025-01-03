@@ -64,7 +64,7 @@ export const LOOKER_FILTER_KEYS = {
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
   CUSTOM_DASHBOARD: "isCustomDashboard",
   FILTER_ID: "filterId",
-  EXCHANGE_VISIBILITY: "exchangeVisibility"
+  EXCHANGE_VISIBILITY: "exchangeVisibility",
 };
 
 export const COMMON_GLOBAL_FILTERS = [
@@ -218,6 +218,7 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID
   ],
 }
 
@@ -232,6 +233,7 @@ export const COMPETITOR_INSIGHTS_IDENTIFIERS = {
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID
   ],
 }
 

@@ -5,20 +5,15 @@ export const CATEGORY_LABEL = "category_mapping.talent_profile_label";
 export const LOCATION_ID = "location_mapping.location_id";
 export const LOCATION_LABEL = "location_mapping.location_label";
 
+export const CATEGORY_ID_COMPETITOR = "competitor_inbound_norm_jobs.category_id";
+export const CATEGORY_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_category_label";
+export const LOCATION_ID_COMPETITOR = "competitor_inbound_norm_jobs.job_country_code";
+export const LOCATION_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_country";
+
 export const SEARCH_PARAMS_KEYS = {
   CATEGORY_ID: "categoryId",
   LOCATION_ID: "locationId",
 };
-
-export const CATEGORY_DEFAULT = {
-  [CATEGORY_ID]: "",
-  [CATEGORY_LABEL]: "Account Manager",
-}
-
-export const LOCATION_DEFAULT = {
-  [LOCATION_ID]: "",
-  [LOCATION_LABEL]: "New York-Newark-Jersey City MSA, NY",
-}
 
 export const PAGE_TITLE = "Market Insights";
 
@@ -54,13 +49,14 @@ export const TABS = [
   {
     ...PROGRAMMATIC_IDENTIFIERS,
     ...MARKET_INSIGHTS_IDENTIFIERS,
-    title: "Overview",
+    label: "Overview",
     icon: "chart-in-box"
   },
   {
     ...PROGRAMMATIC_IDENTIFIERS,
     ...COMPETITOR_INSIGHTS_IDENTIFIERS,
-    title: "Competitor insights",
+    label: "Competitor insights",
+    title: "Market insights",
     icon: "profile-square"
   }
 ]

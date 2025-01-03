@@ -55,7 +55,12 @@ export const buildCompetitorsLocationsPayload = (filters, models) => {
   const payload = {
     model: getModel(models, COMPETITOR_INSIGHTS_IDENTIFIERS.modelKey),
     view: "category_location",
-    fields: ["competitor_inbound_norm_jobs.category_id", "competitor_inbound_norm_jobs.category_label", "competitor_inbound_norm_jobs.job_country_code", "competitor_inbound_norm_jobs.job_country"],
+    fields: [
+      "competitor_inbound_norm_jobs.category_id",
+      "competitor_inbound_norm_jobs.category_label",
+      "competitor_inbound_norm_jobs.job_country_code",
+      "competitor_inbound_norm_jobs.job_country"
+    ],
     filters: {},
     sorts: ["competitor_inbound_norm_jobs.category_label"],
     limit: -1,
