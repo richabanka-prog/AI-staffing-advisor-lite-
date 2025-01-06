@@ -4,7 +4,7 @@ export const DiffCellContainer = styled.div`
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
 `;
 
 export const DiffContainer = styled.div`

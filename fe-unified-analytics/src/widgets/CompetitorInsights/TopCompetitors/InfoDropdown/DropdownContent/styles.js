@@ -9,7 +9,7 @@ export const ItemsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  max-height: 10rem;
+  height: 10rem;
   overflow-y: auto;
   padding-right: 0.6rem;
 `
@@ -18,7 +18,7 @@ export const Title = styled.p`
   font-weight: 600;
   color: #1A202C;
 `
-export const Item = styled.p`
+export const Item = styled.div`
   font-size: 0.9rem;
   font-weight: 400;
   color: #3D4759;

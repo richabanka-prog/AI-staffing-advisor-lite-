@@ -13,25 +13,36 @@ import DropdownContent from './DropdownContent';
 
 import { parseData } from './helpers';
 
-const InfoDropdown = ({ data, config }) => {
-  const [isGlobeHovering, setIsGlobeHovering] = useState(false)
+const InfoDropdown = ({
+  data,
+  config,
+  total,
+  index
+}) => {
+  const [isHovering, setIsHovering] = useState(false)
 
   const parsedData = useMemo(() => parseData({ data, config }), [data, config])
+
+  const position = (() => {
+    if ([0, 1].includes(index)) return "bottom"
+    if ([total - 1, total - 2].includes(index)) return "top"
+    return "bottom"
+  })()
 
   return (
     <InfoDropdownContainer>
       <ValueContainer
-        onMouseEnter={() => setIsGlobeHovering(true)}
-        onMouseLeave={() => setIsGlobeHovering(false)}
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
       >
         <Value>{parsedData?.value}</Value>
         {
-          isGlobeHovering && (
+          isHovering && (
             <>
-              <DropdownContainer>
+              <DropdownContainer position={position}>
                 <DropdownContent {...parsedData?.dropdownContent} />
               </DropdownContainer>
-              <Arrow />
+              <Arrow position={position} />
             </>
           )
         }

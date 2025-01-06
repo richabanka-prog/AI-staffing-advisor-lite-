@@ -89,7 +89,7 @@ const MultiSelectDropdown = ({
       .split(",")
       .some((selectedOption) => selectedOption === "");
     if (allSelected) {
-      const allOptionsIdList = options.map((option) => option[idKey]);
+      const allOptionsIdList = options?.map((option) => option[idKey]);
       setSelectedOptions(allOptionsIdList);
     } else {
       setSelectedOptions(selected.split(","));

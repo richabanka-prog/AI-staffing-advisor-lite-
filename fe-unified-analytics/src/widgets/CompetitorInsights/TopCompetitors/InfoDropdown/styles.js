@@ -4,28 +4,30 @@ export const InfoDropdownContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  position: relative;
   `
 export const ValueContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  position: relative;
 `
 export const Value = styled.p`
   font-size: 0.9rem;
   font-weight: 500;
   color: #303F9F;
   cursor: pointer;
+  overflow: hidden;
 `
 export const Arrow = styled.div`
   position: absolute;
-  top: 1rem;
-  left: -2px;
+  top: ${({ position }) => position === "top" ? "-0.5rem" : "1rem"};
+  left: -5px;
   width: 0;
   height: 0;
   border-left: 10px solid transparent;
   border-right: 10px solid transparent;
-  border-top: 10px solid #e2e8f0;
+  border-top: ${({ position }) => position === "bottom" ? "10px solid #e2e8f0" : "0"};
+  border-bottom: ${({ position }) => position === "top" ? "10px solid #e2e8f0" : "0"};
   transform: rotateZ(180deg);
 `;
 export const DropdownContainer = styled.div`
@@ -36,7 +38,7 @@ export const DropdownContainer = styled.div`
   font-size: 0.8rem;
   line-height: 1.5rem;
   position: absolute;
-  top: 1.6rem;
+  top: ${({ position }) => position === "top" ? "-14.5rem" : "1.6rem"};
   left: -1.1rem;
   width: 12.1rem;
   padding: 1rem 1.2rem;

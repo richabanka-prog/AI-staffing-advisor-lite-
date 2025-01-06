@@ -106,7 +106,7 @@ export const getColumns = (config, data) => {
         return <DiffCell data={cell.row.original} config={col} />
       }
       if (col.withInfoDropdown) {
-        return <InfoDropdown data={cell.row.original} config={col} />
+        return <InfoDropdown data={cell.row.original} config={col} total={data?.length || 0} index={cell.row.index} />
       }
       if (col.type === "time") {
         return parseSeconds(cell.getValue(), col);

@@ -50,13 +50,15 @@ export const TABS = [
     ...PROGRAMMATIC_IDENTIFIERS,
     ...MARKET_INSIGHTS_IDENTIFIERS,
     label: "Overview",
-    icon: "chart-in-box"
+    icon: "chart-in-box",
+    activeIcon: "chart-in-box-blue",
   },
   {
     ...PROGRAMMATIC_IDENTIFIERS,
     ...COMPETITOR_INSIGHTS_IDENTIFIERS,
     label: "Competitor insights",
     title: "Market insights",
-    icon: "profile-square"
+    icon: "profile-square",
+    activeIcon: "profile-square-blue",
   }
 ]
