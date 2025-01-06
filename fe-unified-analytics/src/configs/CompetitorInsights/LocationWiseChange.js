@@ -1,15 +1,15 @@
 export const LOCATION_WISE_CHANGE_CONFIG = {
-  showTitle: true,
-  title: "Location wise change",
-  optionSelection: true,
-  xAxisTargetKey: "location_wise_change.location",
-  xAxisValueKey: "value",
-  yAxisTargetKey: "location_wise_change.metric_diff",
-  yAxisValueKey: "value",
-  yAxisType: "percentage",
-  tooltipTargetKey: "location_wise_change.client_wise_changes",
-  tooltipValueKey: "value",
-  showDataLabels: false,
+  "showTitle": true,
+  "title": "Location wise change",
+  "optionSelection": true,
+  "xAxisTargetKey": "location_wise_change.location",
+  "xAxisValueKey": "value",
+  "yAxisTargetKey": "location_wise_change.metric_diff",
+  "yAxisValueKey": "value",
+  "yAxisType": "percentage",
+  "tooltipTargetKey": "location_wise_change.client_wise_changes",
+  "tooltipValueKey": "value",
+  "showDataLabels": false,
   "filters": [
     {
       "name": "metric",
@@ -19,13 +19,13 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
       "optionValueKey": "display",
       "options": [
         {
-          "key": "% changes in job postings",
-          "display": "Job posting"
+          "display": "% changes in job postings",
+          "key": "job-postings"
         },
         {
-          "key": "% changes in average salary",
-          "display": "Average salary"
-        },
+          "display": "% changes in average salary",
+          "key": "avg-salary"
+        }
       ]
     },
     {
@@ -40,7 +40,7 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
         "display": "All competitors",
         "key": "-NULL"
       }
-    },
+    }
   ],
   "filterTargets": [
     {
@@ -50,7 +50,7 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
     },
     {
       "name": "competitors",
-      "target": "location_wise_change.location_wise_competitors",
+      "target": "location_wise_change.competitors",
       "value": "value"
     },
     {
@@ -59,14 +59,14 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
       "value": "value"
     }
   ],
-  colors: [
+  "colors": [
     "#7681E8",
     "#649EF5",
     "#59CEE0",
     "#C5E08C",
     "#9FA6B2"
   ],
-  chartHeight: 300,
+  "chartHeight": 300
 }
 
 export const LOCATION_WISE_CHANGE_DATA = [

@@ -6,7 +6,7 @@ export const UPDATES_CONFIG = {
   metricTargetKey: "competitor_updates.metric",
   metricValueKey: "value",
   updateTargetKey: "competitor_updates.value",
-  updateValueKey: "value"
+  updateValueKey: "value",
 }
 
 export const UPDATES_DATA = [
@@ -87,5 +87,18 @@ export const UPDATES_DATA = [
       "value": "Georgia, California",
       "filterable_value": "\"Georgia, California\""
     }
-  }
+  },
+  {
+    "clients.client_name": {
+      "value": "Vitalia UK"
+    },
+    "competitor_updates.metric": {
+      "value": "SALARY",
+      "filterable_value": "\"JOB_LOCATION\""
+    },
+    "competitor_updates.value": {
+      "value": "45.16%",
+      "filterable_value": "\"Georgia, California\""
+    }
+  },
 ]

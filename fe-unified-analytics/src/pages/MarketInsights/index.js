@@ -260,6 +260,8 @@ const MarketInsights = () => {
   const canShowCompetitorInsights = (selectedTab === TABS[1].label && globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] && !!showCompetitorInsights)
   const lockType = !showCompetitorInsights ? "unlock" : "locked"
 
+  const isLoading = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesListLoading || isLocationsListLoading || !embedUrl
+
   return (
     <MarketInsightsContainer>
       <HeaderContainer>
@@ -337,12 +339,12 @@ const MarketInsights = () => {
               <EmbeddedDashboard
                 embedURL={embedUrl}
                 lookerFilter={globalFilters}
-                localWidgetFilters={combinedFilters}
+                localWidgetFilters={{ ...combinedFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }}
               />
             ) : (
               <>
                 {
-                  (!isCompetitorsLoading && !isCompetitorsLocationsLoading && !isCategoriesListLoading) && (
+                  (!isLoading) && (
                     <Locked type={lockType} />
                   )
                 }
@@ -364,11 +366,13 @@ const MarketInsights = () => {
           )
         }
       </ContentContainer>
-      {(isCategoriesListLoading || isLocationsListLoading || !embedUrl) && (
-        <EmptyContainer>
-          <Loader size="medium" />
-        </EmptyContainer>
-      )}
+      {
+        isLoading && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )
+      }
     </MarketInsightsContainer>
   );
 };

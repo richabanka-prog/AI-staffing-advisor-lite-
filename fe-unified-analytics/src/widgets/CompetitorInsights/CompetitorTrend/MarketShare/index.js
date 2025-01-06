@@ -14,7 +14,7 @@ import {
 import Chart from '../../../../components/common/Chart';
 import PieChartWithLegendsWidget from '../../../common/PiechartWithLegendsWidget';
 
-import { constructChart, getLegends } from './helpers';
+import { constructChart, getLegends, processMarketShareData } from './helpers';
 import { CHART_TYPES } from '../helpers';
 
 const DESCRIPTION = "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
@@ -25,16 +25,21 @@ const MarketShare = ({
   type,
   uiConfig
 }) => {
-  const chartOptions = useMemo(() => {
-    return constructChart({ data, config, uiConfig, type });
-  }, [data, config, uiConfig, type]);
+  const processedData = useMemo(() => {
+    return processMarketShareData(data, config, type)
+  }, [data, config, type])
 
-  const legends = getLegends(config)
+  const chartOptions = useMemo(() => {
+    if (type === CHART_TYPES[0]) return null
+    return constructChart({ data: processedData, config, uiConfig, type });
+  }, [processedData, config, uiConfig, type]);
+
+  const legends = getLegends(data, config)
 
   if (type === CHART_TYPES[0]) {
     return (
       <PieChartWithLegendsWidget
-        data={data}
+        data={processedData}
         config={{ ...config, showTitle: false }}
         uiConfig={uiConfig}
       />

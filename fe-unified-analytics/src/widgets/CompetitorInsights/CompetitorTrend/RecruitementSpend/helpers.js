@@ -1,65 +1,100 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
-
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getChartHeight, getCurrencyKey } from "../../../../utils/helpers";
+import { differenceInMonths, isThisMonth } from 'date-fns';
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
+import {
+  formatNumberThousandSeparated,
+  formatNumberThousandSeparatedWithoutCurrency,
+  getChartHeight,
+  getCurrencyKey
+} from "../../../../utils/helpers";
 import { CHART_TYPES } from '../helpers';
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
 
 export const LABELS = ["Current month", "Previous month"]
-
-export const getLegends = (config) => {
-  if (!LABELS?.length || !config) return []
-
-  return LABELS.map((item, index) => ({
-    name: item,
-    color: config?.colors[index]
-  }))
-}
 
 const getCurrentData = (data, config) => {
   if (!data?.length || !config) return []
   return data
-    .filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "CURRENT")
-    .map(item => item?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
+    .filter(item => {
+      const date = parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey])
+      return isThisMonth(date)
+    })
 }
 
 const getPreviousData = (data, config) => {
   if (!data?.length || !config) return []
   return data
-    .filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "PREVIOUS")
-    .map(item => item?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
+    .filter(item => {
+      const date = parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey])
+      return differenceInMonths(new Date(), date) === 1
+    })
 }
 
-const parseChartData = (data, config) => {
+const getCategories = (data, config) => {
+  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
+  return uniqueData
+}
+
+const parseChartData = (data, config, type) => {
   if (!data?.length || !config) return []
 
   const currentData = getCurrentData(data, config)
   const previousData = getPreviousData(data, config)
 
-  return [
-    {
-      name: LABELS[0],
-      color: config.colors[0],
-      data: currentData
-    },
-    {
-      name: LABELS[1],
-      color: config.colors[1],
-      data: previousData
-    },
-  ]
+  if (type === CHART_TYPES[0]) {
+    return [
+      {
+        name: LABELS[0],
+        color: config.colors[0],
+        data: currentData.map(item => item?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
+      },
+      {
+        name: LABELS[1],
+        color: config.colors[1],
+        data: previousData.map(item => item?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
+      },
+    ]
+  }
+
+  const categories = getCategories(data, config)
+  return categories.map((category, index) => ({
+    name: category,
+    color: config?.colors[index],
+    data: data
+      .filter(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
+      .map(item => ({
+        x: Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]),
+        y: item[config.yAxisTargetKey]?.[config.yAxisValueKey]
+      }))
+  }))
+}
+
+export const getLegends = (data, config, type) => {
+  if (type === CHART_TYPES[0]) {
+    if (!LABELS?.length || !config) return []
+
+    return LABELS.map((item, index) => ({
+      name: item,
+      color: config?.colors[index]
+    }))
+  }
+  const categories = getCategories(data, config)
+
+  return categories.map((item, index) => ({
+    name: item,
+    color: config?.colors[index]
+  }))
 }
 
 export const constructChart = ({ data, config, uiConfig, type }) => {
   if (!data?.length || !config) return null
-  const chartData = parseChartData(data, config)
-  const currency = getCurrencyKey(data)
 
-  const currentData = data.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "CURRENT")
-  const previousData = data.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "PREVIOUS")
-  const categories = (currentData?.length > previousData?.length ? currentData : previousData)?.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey])
+  const chartData = parseChartData(data, config, type)
+  const currency = getCurrencyKey(data)
+  const categories = getCategories(data, config)
 
   if (type === CHART_TYPES[0]) {
     return {
@@ -126,6 +161,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
       series: chartData
     }
   }
+
   return {
     chart: {
       height: getChartHeight(uiConfig?.width, config, 200, 280, 250),
@@ -143,14 +179,14 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter: { display: "Monthly" } })
         const name = this.series.name
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y)
-        const xAxisLabel = this.x
+        const value = config.yAxisValueType === "currency" ? formatNumberThousandSeparated(this.y, currency) : formatNumberThousandSeparatedWithoutCurrency(this.y)
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={xAxisLabel}
-            label={name}
+            title={name}
+            label={formattedDate}
             value={value}
           />
         );
@@ -165,8 +201,13 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
       title: {
         enabled: false
       },
-      type: "category",
-      categories,
+      type: "datetime",
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return formatDateWithTimeFilter({ value: this.value, timeFilter: { display: "Monthly" } });
+        },
+      },
       tickLength: 0,
     },
     legend: {

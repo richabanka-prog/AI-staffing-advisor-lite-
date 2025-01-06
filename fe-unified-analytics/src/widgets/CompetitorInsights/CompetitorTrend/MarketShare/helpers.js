@@ -1,38 +1,59 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
-
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../../utils/helpers";
+import { isSameMonth } from 'date-fns';
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
-export const LABELS = ["Current month", "Previous month"]
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../../utils/helpers";
+import { CHART_TYPES } from '../helpers';
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
 
-export const getLegends = (config) => {
-  if (!LABELS?.length || !config) return []
+const getLatestData = (data, config) => {
+  if (!data?.length || !config) return []
+  const latestMonth = data
+    .map(item => parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey]))
+    .sort((a, b) => b - a)[0]
 
-  return LABELS.map((item, index) => ({
+  return data
+    .filter(item => {
+      const date = parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey])
+      return isSameMonth(date, latestMonth)
+    })
+}
+
+const getCategories = (data, config) => {
+  const uniqueData = [...new Set(data.map(item => item?.[config.labelTargetKey]?.[config.labelValueKey]))]
+  return uniqueData
+}
+
+export const processMarketShareData = (data, config, type) => {
+  if (type === CHART_TYPES[1]) return data
+  return getLatestData(data, config)
+}
+
+export const getLegends = (data, config) => {
+  const categories = getCategories(data, config)
+
+  return categories.map((item, index) => ({
     name: item,
     color: config?.colors[index]
   }))
 }
 
-const parseChartData = (data, config, labels) => {
-  if (!data?.length || !config || !labels?.length) return []
+const parseChartData = (data, config) => {
+  if (!data?.length || !config) return []
 
-  const labelsArr = labels.map(label => label.toLocaleLowerCase())
-  const series = labelsArr.map(label => {
-    return data.find(item => item?.[config.labelTargetKey]?.[config.labelValueKey].toLocaleLowerCase() === label)
-  })
-  return series.map((item, index) => {
-    const data = config?.dataMap?.map(mapItem => {
-      return item?.[mapItem.dataTargetKey]?.[mapItem.dataValueKey]
-    })
-    return {
-      name: item?.[config.labelTargetKey]?.[config.labelValueKey],
-      data,
-      color: config?.colors[index]
-    }
-  })
+  const categories = getCategories(data, config)
+  return categories.map((category, index) => ({
+    name: category,
+    color: config?.colors[index],
+    data: data
+      .filter(item => item?.[config.labelTargetKey]?.[config.labelValueKey] === category)
+      .map(item => ({
+        x: Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]),
+        y: item[config.valueTargetKey]?.[config.valueValueKey]
+      }))
+  }))
 }
 
 export const constructChart = ({ data, config, uiConfig }) => {
@@ -55,14 +76,14 @@ export const constructChart = ({ data, config, uiConfig }) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter: { display: "Monthly" } })
         const name = this.series.name
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y)
-        const xAxisLabel = this.x
+        const value = `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={xAxisLabel}
-            label={name}
+            title={name}
+            label={formattedDate}
             value={value}
           />
         );
@@ -77,8 +98,13 @@ export const constructChart = ({ data, config, uiConfig }) => {
       title: {
         enabled: false
       },
-      type: "category",
-      categories: data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]),
+      type: "datetime",
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return formatDateWithTimeFilter({ value: this.value, timeFilter: { display: "Monthly" } });
+        },
+      },
       tickLength: 0,
     },
     legend: {

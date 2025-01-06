@@ -28,7 +28,7 @@ const RecruitementSpend = ({
     return constructChart({ data, config, uiConfig, type });
   }, [data, config, uiConfig, type]);
 
-  const legends = getLegends(config)
+  const legends = getLegends(data, config, type)
 
   return (
     <RecruitementSpendContainer>

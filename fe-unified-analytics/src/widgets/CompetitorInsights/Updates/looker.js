@@ -63,6 +63,15 @@ looker.plugins.visualizations.add({
     }
     console.log("config in competitor updates widget", configs);
 
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {}
+    targetKeys.forEach((item) => {
+      filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value]
+    })
+
+    console.log(`filters ${configs?.title || ""} widget`, filters)
+
     const uiConfig = getPixelConfig(queryResponse);
 
     console.log("uiConfig in competitor updates widget", uiConfig);
@@ -75,6 +84,7 @@ looker.plugins.visualizations.add({
         <UpdatesWidget
           data={data}
           config={configs}
+          filters={filters}
           uiConfig={uiConfig}
         />
       </div>,

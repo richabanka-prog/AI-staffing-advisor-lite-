@@ -14,19 +14,27 @@ export const COMPETITOR_TREND_CONFIG = {
     "xAxisValueKey": "value",
     "yAxisTargetKey": "trend_view.metric",
     "yAxisValueKey": "value",
-    "prevCurrentTargetKey": "trend_view.prev_current",
-    "prevCurrentValueKey": "value",
+    "dateTargetKey": "trend_view.month",
+    "dateValueKey": "value",
     "yAxisValueType": "currency",
-    "colors": ["#525DC2", "#82B2F9"],
+    "colors": [
+      "#525DC2",
+      "#649EF5",
+      "#59CEE0",
+      "#ED8C8C",
+      "#A7A7A7"
+    ],
     "chartHeight": 250
   },
   "marketShare": {
     "showTitle": true,
     "title": "Visitors coming from",
-    "labelTargetKey": "career_site_events.event_source",
+    "labelTargetKey": "trend_view.client_name",
     "labelValueKey": "value",
-    "valueTargetKey": "career_site_events.total_users",
+    "valueTargetKey": "trend_view.metric",
     "valueValueKey": "value",
+    "dateTargetKey": "trend_view.month",
+    "dateValueKey": "value",
     "colors": [
       "#525DC2",
       "#649EF5",
@@ -42,10 +50,16 @@ export const COMPETITOR_TREND_CONFIG = {
     "xAxisValueKey": "value",
     "yAxisTargetKey": "trend_view.metric",
     "yAxisValueKey": "value",
-    "prevCurrentTargetKey": "trend_view.prev_current",
-    "prevCurrentValueKey": "value",
+    "dateTargetKey": "trend_view.month",
+    "dateValueKey": "value",
     "yAxisValueType": "currency",
-    "colors": ["#525DC2", "#82B2F9"],
+    "colors": [
+      "#525DC2",
+      "#649EF5",
+      "#59CEE0",
+      "#ED8C8C",
+      "#A7A7A7"
+    ],
     "chartHeight": 250
   },
 }
@@ -53,123 +67,14 @@ export const COMPETITOR_TREND_CONFIG = {
 export const COMPETITOR_TREND_DATA = [
   {
     "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "Vitalia UK"
     },
-    "trend_view.prev_current": {
-      "value": "PREVIOUS"
-    },
-    "trend_view.metric": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
-    },
-    "trend_view.prev_current": {
-      "value": "CURRENT"
+    "trend_view.month": {
+      "value": "2024-06-01",
+      "filterable_value": "\"2024-06-01\""
     },
     "trend_view.metric": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.prev_current": {
-      "value": "PREVIOUS"
-    },
-    "trend_view.metric": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.prev_current": {
-      "value": "CURRENT"
-    },
-    "trend_view.metric": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Spectrum"
-    },
-    "trend_view.prev_current": {
-      "value": "PREVIOUS"
-    },
-    "trend_view.metric": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Spectrum"
-    },
-    "trend_view.prev_current": {
-      "value": "CURRENT"
-    },
-    "trend_view.metric": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "T-Mobile",
-      "filterable_value": "\"T-Mobile\""
-    },
-    "trend_view.prev_current": {
-      "value": "PREVIOUS"
-    },
-    "trend_view.metric": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "T-Mobile",
-      "filterable_value": "\"T-Mobile\""
-    },
-    "trend_view.prev_current": {
-      "value": "CURRENT"
-    },
-    "trend_view.metric": {
-      "value": 0,
-      "filterable_value": "0.0"
+      "value": 1.200831
     },
     "trend_view.currency": {
       "value": "$"
@@ -179,12 +84,12 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.client_name": {
       "value": "Vitalia UK"
     },
-    "trend_view.prev_current": {
-      "value": "PREVIOUS"
+    "trend_view.month": {
+      "value": "2024-07-01",
+      "filterable_value": "\"2024-07-01\""
     },
     "trend_view.metric": {
-      "value": 231967.74,
-      "rendered": "231,967.74"
+      "value": 1.182664
     },
     "trend_view.currency": {
       "value": "$"
@@ -194,12 +99,57 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.client_name": {
       "value": "Vitalia UK"
     },
-    "trend_view.prev_current": {
-      "value": "CURRENT"
+    "trend_view.month": {
+      "value": "2024-08-01",
+      "filterable_value": "\"2024-08-01\""
     },
     "trend_view.metric": {
-      "value": 223454.55,
-      "rendered": "223,454.55"
+      "value": 0.782665
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Vitalia UK"
+    },
+    "trend_view.month": {
+      "value": "2024-09-01",
+      "filterable_value": "\"2024-09-01\""
+    },
+    "trend_view.metric": {
+      "value": 0.720758
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Vitalia UK"
+    },
+    "trend_view.month": {
+      "value": "2024-10-01",
+      "filterable_value": "\"2024-10-01\""
+    },
+    "trend_view.metric": {
+      "value": 1.000468
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Vitalia UK"
+    },
+    "trend_view.month": {
+      "value": "2024-11-01",
+      "filterable_value": "\"2024-11-01\""
+    },
+    "trend_view.metric": {
+      "value": 0.633925
     },
     "trend_view.currency": {
       "value": "$"

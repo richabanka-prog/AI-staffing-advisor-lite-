@@ -62,7 +62,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
         enabled: false,
       },
       gridLineWidth: 1,
-      opposite: true,
+      // opposite: true,
       labels: {
         // enabled: false,
         zIndex: 2

@@ -23,12 +23,13 @@ import { parseUpdates } from './helpers'
 const Updates = ({
   data,
   config,
+  filters,
   uiConfig
 }) => {
   const updates = useMemo(() => {
-    const results = parseUpdates(data, config)
+    const results = parseUpdates(data, config, filters)
     return results
-  }, [data, config])
+  }, [data, config, filters])
 
   return (
     <UpdatesContainer>
