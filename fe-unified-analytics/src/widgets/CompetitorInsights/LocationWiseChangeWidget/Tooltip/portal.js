@@ -30,7 +30,7 @@ export const TooltipPortal = ({ chart, children }) => {
           formatter,
           useHTML: true,
           style: {
-            "vertical-algin": "top",
+            "vertical-align": "top",
             top: "0px",
             height: "40px"
           }

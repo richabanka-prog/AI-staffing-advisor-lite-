@@ -104,7 +104,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
     series: [
       {
         name: config.title,
-        data: data.slice(0, 50).map((item, index) => {
+        data: data.map((item) => {
           const x = xAxisKeyType === "date" ? Date.parse(item[xAxisTargetKey]?.[xAxisValueKey]) : item[xAxisTargetKey]?.[xAxisValueKey]
           const y = config.yAxisType === "percentage" ?
             (item?.[yAxisTargetKey]?.[yAxisValueKey] || 0) * 100 :
