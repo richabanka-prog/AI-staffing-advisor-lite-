@@ -1,7 +1,12 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import {
+  EmptyStateContainer,
+  EmptyStateHeader,
+  EmptyStateText,
+  EmptyStateTextContainer,
   InsightContentContainer,
   InsightContentTitle,
+  InsightOverlay,
   InsightSidebarContainer,
   InsightSidebarContent,
   InsightSidebarContentHeader,
@@ -12,10 +17,11 @@ import {
 import Icon from "../common/Icon";
 import InsightContentCard from "./InsightContentCard";
 import { useFetchInsights } from "../../api/insights";
-import { useLocation } from "react-router-dom";
+import useOnClickOutside from "../../utils/useOnClickOutside";
 
 const InsightSidebar = ({ onClose, params }) => {
-  const location = useLocation();
+  const ref = useRef(null);
+  useOnClickOutside(ref, onClose);
 
   const buildInsightPayload = () => {
     const entities = [
@@ -23,10 +29,11 @@ const InsightSidebar = ({ onClose, params }) => {
       { id: params.get("campaignId"), type: "CAMPAIGN" },
       { id: params.get("clientId"), type: "CLIENT" },
       { id: params.get("subAccountId"), type: "SUBACCOUNT" },
-      { id: params.get("accountId"), type: "ACCOUNT" }
+      { id: params.get("accountId"), type: "ACCOUNT" },
     ];
 
-    const { id: entityId, type: entityType } = entities.find(entity => entity.id) || {};
+    const { id: entityId, type: entityType } =
+      entities.find((entity) => entity.id) || {};
 
     return {
       account_id: params.get("accountId"),
@@ -45,11 +52,9 @@ const InsightSidebar = ({ onClose, params }) => {
     refetchInsights();
   }, [params, refetchInsights]);
 
-  const isProgrammatic = location.pathname.includes("programmatic");
-
-  if (insights?.data && isProgrammatic) {
-    return (
-      <InsightSidebarContainer>
+  return (
+    <InsightOverlay>
+      <InsightSidebarContainer ref={ref}>
         <InsightSidebarHeader>
           <InsightSidebarHeaderTitle>
             <Icon
@@ -68,40 +73,60 @@ const InsightSidebar = ({ onClose, params }) => {
             style={{ cursor: "pointer" }}
           />
         </InsightSidebarHeader>
-        <InsightSidebarContent>
-          <InsightSidebarContentHeader>
-            Here are the <TextBold>Insights</TextBold> to improve your overall
-            performance.
-          </InsightSidebarContentHeader>
-          {Object.keys(insights?.data).map((item) => {
-            const insightData = insights?.data[item];
-            return (
-              <InsightContentContainer>
-                <InsightContentTitle>
-                  {item}
-                  <span className="vertical-line"></span>
-                </InsightContentTitle>
-                {insightData.map((content) => {
-                  return (
-                    <InsightContentCard
-                      key={content.id}
-                      name={content.insightName}
-                      description={content.insightDescription}
-                      insightId={content.id}
-                      likedBy={content.likedBy}
-                      dislikedBy={content.dislikedBy}
-                      onVote={refetchInsights}
-                    />
-                  );
-                })}
-              </InsightContentContainer>
-            );
-          })}
-        </InsightSidebarContent>
+        {insights?.data &&
+          Object.keys(insights?.data).length > 0 &&
+          !isInsightsLoading && (
+            <InsightSidebarContent>
+              <InsightSidebarContentHeader>
+                Here are the <TextBold>Insights</TextBold> to improve your
+                overall performance.
+              </InsightSidebarContentHeader>
+              {Object.keys(insights?.data).map((item) => {
+                const insightData = insights?.data[item];
+                return (
+                  <InsightContentContainer>
+                    <InsightContentTitle>
+                      {item}
+                      <span className="vertical-line"></span>
+                    </InsightContentTitle>
+                    {insightData.map((content) => {
+                      return (
+                        <InsightContentCard
+                          key={content.id}
+                          name={content.insightName}
+                          description={content.insightDescription}
+                          insightId={content.id}
+                          likedBy={content.likedBy}
+                          dislikedBy={content.dislikedBy}
+                          onVote={refetchInsights}
+                        />
+                      );
+                    })}
+                  </InsightContentContainer>
+                );
+              })}
+            </InsightSidebarContent>
+          )}
+        {(!insights?.data || Object.keys(insights?.data).length === 0) &&
+          !isInsightsLoading && (
+            <InsightSidebarContent
+              style={{ justifyContent: "center", alignItems: "center" }}
+            >
+              <EmptyStateContainer>
+                <Icon name="no-updates-roadmap" alt="no-updates-roadmap" />
+                <EmptyStateTextContainer>
+                  <EmptyStateHeader>No insights</EmptyStateHeader>
+                  <EmptyStateText>
+                    There are no insights at the moment. Check back later for
+                    updates!
+                  </EmptyStateText>
+                </EmptyStateTextContainer>
+              </EmptyStateContainer>
+            </InsightSidebarContent>
+          )}
       </InsightSidebarContainer>
-    );
-  }
-  return null;
+    </InsightOverlay>
+  );
 };
 
 export default InsightSidebar;

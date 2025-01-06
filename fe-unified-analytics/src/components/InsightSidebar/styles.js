@@ -1,5 +1,15 @@
 import styled from "styled-components";
 
+export const InsightOverlay = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:rgba(169, 175, 193, 0.7);
+  z-index: 1000;
+`;
+
 export const InsightSidebarContainer = styled.div`
   width: 440px;
   height: 100vh;
@@ -78,3 +88,38 @@ export const InsightContentTitle = styled.div`
     stroke-width: 1px;
   }
 `;
+
+
+export const EmptyStateContainer = styled.div`
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+   height: 100%;
+   width: 100%;
+   gap: 24px;
+`
+
+export const EmptyStateTextContainer = styled.div`
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+`
+
+export const EmptyStateHeader = styled.span`
+   color: #374151;
+   text-align: center;
+   font-size: 16px;
+   font-weight: 600;
+   line-height: 24px;
+`  
+
+export const EmptyStateText = styled.span`
+   color: #374151;
+   text-align: center;
+   font-size: 14px;
+   font-weight: 400;
+   line-height: 20px;
+   width: 318px;
+   text-wrap: balance;
+`
