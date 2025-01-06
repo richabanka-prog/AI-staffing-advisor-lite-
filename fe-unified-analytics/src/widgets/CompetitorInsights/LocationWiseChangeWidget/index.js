@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useCallback } from 'react';
 
 import {
   LocationWiseChangeWidgetContainer,
@@ -9,6 +9,7 @@ import {
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
+import Tooltip from './Tooltip';
 
 import { constructChartOptions, parseOptions } from './helpers';
 
@@ -20,6 +21,11 @@ const LocationWiseChangeWidget = ({
   onTriggerLocalFilter
 }) => {
   const [selections, setSelections] = useState(null);
+  const [chart, setChart] = useState(null);
+
+  const callback = useCallback((chart) => {
+    setChart(chart);
+  }, []);
 
   const filterOptions = useMemo(() => {
     if (!!config?.filters?.length && !!filters) {
@@ -96,7 +102,8 @@ const LocationWiseChangeWidget = ({
       {
         (!!data?.length && !!chartOptions) && (
           <ChartContainer>
-            <Chart options={chartOptions} />
+            <Chart options={chartOptions} callback={callback} />
+            <Tooltip data={data} config={config} chart={chart} />
           </ChartContainer>
         )
       }

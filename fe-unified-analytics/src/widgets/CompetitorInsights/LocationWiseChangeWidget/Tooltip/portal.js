@@ -1,0 +1,69 @@
+import { useEffect, useState, useRef } from "react";
+import ReactDOM from "react-dom";
+
+const generateTooltipId = (chartId) =>
+  `highcharts-custom-tooltip-${chartId}`;
+
+
+export const TooltipPortal = ({ chart, children }) => {
+  const isInit = useRef(false);
+  const [context, setContext] = useState(
+    null
+  );
+
+  useEffect(() => {
+    if (chart) {
+      const formatter = function () {
+        if (this.points && this.points[0]) {
+          if (!isInit.current) {
+            isInit.current = true;
+            chart.tooltip.refresh([this.points[0].point]);
+          }
+
+          setContext(this.points[0]);
+        }
+
+        return `<div id="${generateTooltipId(chart.index)}"></div>`;
+      };
+      chart.update({
+        tooltip: {
+          formatter,
+          useHTML: true,
+          style: {
+            "vertical-algin": "top",
+            top: "0px",
+            height: "40px"
+          }
+        }
+      });
+    }
+  }, [chart]);
+
+  useEffect(() => {
+    if (context) {
+      const tooltip = context.series.chart.tooltip;
+      const textEl = tooltip.label.text.element;
+      tooltip.label.box.attr({
+        height: textEl.offsetHeight + 12,
+        width: textEl.offsetWidth + 16
+      });
+
+      tooltip.label.attr({
+        minHeight: 120,
+        minWidth: 100
+      });
+
+      tooltip.label.text.css({
+        top: "8px"
+      });
+    }
+  }, [context]);
+
+  const node = chart && document.getElementById(generateTooltipId(chart.index));
+
+  return node && context
+    ? ReactDOM.createPortal(children(context), node)
+    : null;
+};
+
+export default TooltipPortal;

@@ -82,7 +82,7 @@ const parseSeconds = (secondsValue) => {
 }
 
 export const getColumns = (config, data) => {
-  if (!config || !data?.length) return [];
+  if (!config) return [];
 
   const currency = getCurrencyKey(data)
 

@@ -13,6 +13,7 @@ import {
 
 import Chart from '../../../../components/common/Chart';
 import PieChartWithLegendsWidget from '../../../common/PiechartWithLegendsWidget';
+import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
 import { constructChart, getLegends, processMarketShareData } from './helpers';
 import { CHART_TYPES } from '../helpers';
@@ -70,6 +71,11 @@ const MarketShare = ({
               )
             }
           </>
+        )
+      }
+      {
+        !chartOptions?.length && (
+          <WidgetEmptyState />
         )
       }
     </MarketShareContainer>

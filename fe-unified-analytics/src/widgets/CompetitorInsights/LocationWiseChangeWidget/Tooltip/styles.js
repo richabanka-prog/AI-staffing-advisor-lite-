@@ -4,17 +4,19 @@ export const TooltipContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  min-width: 10rem;
+  min-width: 60px;
   background-color: #ffffff;
+  font-family: 'San Francisco';
 `
 export const ItemsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  height: 10rem;
-  max-height: 10rem;
-  overflow-y: auto;
+  max-height: 120px;
+  height: auto;
+  overflow: scroll;
   padding-right: 0.6rem;
+  pointer-events: auto;
 `
 export const Title = styled.p`
   font-size: 0.8rem;

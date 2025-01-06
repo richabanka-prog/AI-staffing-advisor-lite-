@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { DropdownContainer } from "../../../components/common/Dropdown/styles";
 
 export const LocationWiseChangeWidgetContainer = styled.div`
   display: flex;
@@ -13,12 +14,18 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  ${DropdownContainer} {
+    z-index: 4;
+  }
 `
 export const ChartContainer = styled.div`
-
+  .highcharts-axis-labels, .highcharts-yaxis-labels {
+    z-index: 1 !important;
+  }
 `
 export const LabelText = styled.p`
-  color: #718096;
+  color: ${props => props.value > 0 ? "#388E3C" : (props.value < 0 ? "#D32F2F" : "#718096")};
   font-size: 0.8rem;
   font-weight: 400;
 `

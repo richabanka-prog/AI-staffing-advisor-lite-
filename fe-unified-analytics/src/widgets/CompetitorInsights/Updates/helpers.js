@@ -22,7 +22,7 @@ const UPDATE_TYPES = [
     }
   },
   {
-    type: "SALARY",
+    type: "JOB_SALARY",
     title: "Significant salary changes",
     description: "$$1 has $$2 salaries for $$3 in $$4 by $$5",
     getDescription: (item, config, filters) => {
@@ -40,12 +40,13 @@ export const parseUpdates = (data, config) => {
   if (!data?.length || !config) return []
 
   return data
-    .filter((item) => UPDATE_TYPES.find((type) => type.type === item[config.metricTargetKey][config.metricValueKey]))
     .map((item) => {
       const updateType = UPDATE_TYPES.find((type) => type.type === item[config.metricTargetKey][config.metricValueKey])
+      if (!updateType) return null;
       return {
         title: updateType.title,
         description: updateType.getDescription(item, config)
       }
     })
+    .filter(Boolean);
 }

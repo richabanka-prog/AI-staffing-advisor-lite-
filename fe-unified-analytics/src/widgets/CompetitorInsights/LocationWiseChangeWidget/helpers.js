@@ -3,9 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { LabelText } from './styles';
 
-import Tooltip from "./Tooltip"
-
-import { getChartHeight } from '../../../utils/helpers';
+import { getChartHeight, formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
 const POSITIVE_COLOR = "#525DC2"
 const NEGATIVE_COLOR = "#82B2F9"
@@ -61,12 +59,9 @@ export const constructChartOptions = (data, config, uiConfig) => {
       title: {
         enabled: false,
       },
+      zIndex: 1,
       gridLineWidth: 1,
-      // opposite: true,
-      labels: {
-        // enabled: false,
-        zIndex: 2
-      }
+      opposite: true,
       // min: 0,
     },
     xAxis: {
@@ -77,22 +72,12 @@ export const constructChartOptions = (data, config, uiConfig) => {
       categories: data.map(item => item[xAxisTargetKey]?.[xAxisValueKey]),
       gridLineWidth: 0,
       lineWidth: 0,
-      tickLength: 0
+      tickLength: 0,
     },
     tooltip: {
       useHTML: true,
+      shared: true,
       backgroundColor: "#FFFFFF",
-      formatter: function () {
-        const entry = data?.find(item => item[xAxisTargetKey]?.[xAxisValueKey] === this.x)
-        const parsed = JSON.parse(entry?.[config.tooltipTargetKey]?.[config.tooltipValueKey] || "{}")
-        const items = Object.entries(parsed).map(([label, value]) => ({ label, value }))
-        return renderToStaticMarkup(
-          <Tooltip
-            title={this.x}
-            items={items}
-          />
-        );
-      },
     },
     plotOptions: {
       bar: {
@@ -100,8 +85,9 @@ export const constructChartOptions = (data, config, uiConfig) => {
           enabled: !!config.showDataLabels,
           useHTML: true,
           formatter: function () {
+            const value = `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
             return renderToStaticMarkup(
-              <LabelText>{this.name}</LabelText>
+              <LabelText value={this.y}>{value}</LabelText>
             );
           },
         },

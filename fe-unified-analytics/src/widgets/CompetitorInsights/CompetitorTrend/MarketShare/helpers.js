@@ -57,6 +57,7 @@ const parseChartData = (data, config) => {
 }
 
 export const constructChart = ({ data, config, uiConfig }) => {
+  if (!data?.length || !config) return null
   const chartData = parseChartData(data, config)
 
   return {
@@ -76,7 +77,11 @@ export const constructChart = ({ data, config, uiConfig }) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter: { display: "Monthly" } })
+        const date = parseDateToCurrentTimezone(this.x, "T");
+        const formattedDate = date.toLocaleString("default", {
+          month: "long",
+          timeZone: "UTC",
+        })
         const name = this.series.name
         const value = `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
 
