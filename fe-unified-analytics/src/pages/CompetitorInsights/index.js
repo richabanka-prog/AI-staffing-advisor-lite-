@@ -34,7 +34,7 @@ import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../util
 
 import Updates from "../../widgets/CompetitorInsights/Updates";
 import CompetitorBenefits from "../../widgets/CompetitorInsights/CompetitorBenefits";
-import { UPDATES_CONFIG } from "../../configs/CompetitorInsights/Updates";
+import { UPDATES_CONFIG, UPDATES_DATA } from "../../configs/CompetitorInsights/Updates";
 import { COMPETITOR_BENEFITS_CONFIG } from "../../configs/CompetitorInsights/CompetitorBenefits";
 import SimpleTableWidget from "../../widgets/common/SimpleTableWidget";
 import { PAGE_WISE_METRICS_CONFIG, PAGE_WISE_METRICS_DATA } from "../../configs/CareerSite/PageWiseMetrics"
@@ -170,12 +170,19 @@ const CompetitorInsights = ({
           <div style={{ display: "flex", gap: "1rem", height: "50vh", flex: "1" }}>
             <Updates
               config={UPDATES_CONFIG}
+              data={UPDATES_DATA}
             />
           </div>
           <div style={{ display: "flex", gap: "1rem", height: "50vh", flex: "2" }}>
             <CompetitorTrendWidget
               config={COMPETITOR_TREND_CONFIG}
-              data={COMPETITOR_TREND_DATA}
+              data={[]}
+              filters={{
+                tab: "Salary"
+              }}
+              onTriggerLocalFilter={(val) => {
+                console.log("trigger change", val)
+              }}
             />
           </div>
           <div style={{ display: "flex", gap: "1rem", height: "50vh", flex: "1" }}>
@@ -187,20 +194,28 @@ const CompetitorInsights = ({
           </div>
         </div>
         <div style={{ display: "flex", gap: "1rem", overflow: "auto" }}>
-          <div style={{ display: "flex", gap: "1rem", height: "40vh", flex: "3" }}>
+          <div style={{ display: "flex", gap: "1rem", height: "40vh", flex: "1" }}>
             <LocationWiseChangeWidget
               config={LOCATION_WISE_CHANGE_CONFIG}
               data={LOCATION_WISE_CHANGE_DATA}
+              filters={{
+                "metric": "job-postings",
+                "competitors": "[{\"clients.client_name\":\"AT&T\",\"clients.client_id\":\"9b0fb9e1-bdc8-4470-ad52-98d52e27af82\"},{\"clients.client_name\":\"Comcast\",\"clients.client_id\":\"f96b94a2-09db-4d2c-9ffd-9e78d110ca43\"},{\"clients.client_name\":\"Spectrum\",\"clients.client_id\":\"c114e29d-7121-422f-8e80-02cc563f2e28\"},{\"clients.client_name\":\"T-Mobile\",\"clients.client_id\":\"6cc7cfe2-7a4a-4254-9824-fafb5ae1fb69\"},{\"clients.client_name\":\"Vitalia UK\",\"clients.client_id\":\"83939934-7213-456c-9afb-6275252bc907\"}]",
+                "competitor": "Spectrum"
+              }}
+              onTriggerLocalFilter={(val) => {
+                console.log("trigger change location", val)
+              }}
             />
           </div>
-          <div style={{ display: "flex", gap: "1rem", height: "40vh", flex: "2" }}>
+          {/* <div style={{ display: "flex", gap: "1rem", height: "40vh", flex: "2" }}>
             <CompetitorBenefits
               config={COMPETITOR_BENEFITS_CONFIG}
             />
-          </div>
+          </div> */}
         </div>
         <div style={{ display: "flex", gap: "1rem", overflow: "auto" }}>
-          <div style={{ display: "flex", gap: "1rem", height: "70vh", flex: "1" }}>
+          <div style={{ display: "flex", gap: "1rem", height: "55vh", flex: "1" }}>
             <TopCompetitorWidget
               data={TOP_COMPETITORS_DATA}
               config={TOP_COMPETITORS_CONFIG}
