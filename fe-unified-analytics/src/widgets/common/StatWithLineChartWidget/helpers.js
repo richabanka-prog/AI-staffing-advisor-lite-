@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { format } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
@@ -10,6 +11,7 @@ import {
   getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -370,11 +372,8 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
         tickLength: 0.8,
         labels: {
           formatter: function () {
-            const d = new Date(this.value);
-            const month = d.toLocaleDateString("en-US", {
-              month: "short",
-              timeZone: "UTC",
-            });
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const month = format(d, "MMM");
             if (config?.xAxisType === "month") {
               return month;
             } else {
@@ -388,11 +387,8 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const d = new Date(this.x);
-        const month = d.toLocaleDateString("en-US", {
-          month: "short",
-          timeZone: "UTC",
-        });
+        const d = parseDateToCurrentTimezone(this.x, "T");
+        const month = format(d, "MMM");
         const year = d.getUTCFullYear();
         const title = config?.xAxisType === "month" ? `${month} ${year}` : formatDate(this.x)
         const formattedValue = formatNumberThousandSeparatedWithoutCurrency(

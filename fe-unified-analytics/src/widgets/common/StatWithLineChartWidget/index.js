@@ -19,12 +19,12 @@ import {
 import Icon from "../../../components/common/Icon";
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Dropdown from "../../../components/common/Dropdown";
 
 import { constructChart, getScore } from "./helpers";
 import { formatNumberThousandSeparated, getCurrencySign, getDropdownOptionsStyles } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import Dropdown from "../../../components/common/Dropdown";
-import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 
@@ -34,7 +34,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
 
   const chartOptions = useMemo(() => {
     return constructChart(data, config, selectedMetric, currencySign, uiConfig);
-  }, [data, config, selectedMetric]);
+  }, [data, config, selectedMetric, currencySign, uiConfig]);
 
   const score = getScore(data, config, selectedMetric);
 
