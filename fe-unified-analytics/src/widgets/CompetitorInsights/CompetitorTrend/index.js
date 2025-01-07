@@ -92,6 +92,7 @@ const CompetitorTrendWidget = ({
                 <RecruitementSpend
                   data={data}
                   config={config?.salary}
+                  showDescription={false}
                   type={chartType}
                 />
               )

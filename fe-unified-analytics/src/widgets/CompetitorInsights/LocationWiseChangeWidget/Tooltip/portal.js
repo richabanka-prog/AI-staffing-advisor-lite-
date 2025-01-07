@@ -42,7 +42,8 @@ export const TooltipPortal = ({ chart, children }) => {
   useEffect(() => {
     if (context) {
       const tooltip = context.series.chart.tooltip;
-      const textEl = tooltip.label.text.element;
+      const textEl = tooltip?.label?.text?.element;
+      if (!textEl) return
       tooltip.label.box.attr({
         height: textEl.offsetHeight + 12,
         width: textEl.offsetWidth + 16

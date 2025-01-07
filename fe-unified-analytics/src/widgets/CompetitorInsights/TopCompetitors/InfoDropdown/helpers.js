@@ -9,7 +9,7 @@ export const parseData = ({ data, config }) => {
     return config?.descriptionText.replace(STRING_SEPARATOR, descValue)
   })()
 
-  const itemsList = JSON.parse(data?.[config?.dropdownContent?.itemsTargetKey]?.[config?.dropdownContent?.itemsValueKey] || "")
+  const itemsList = JSON.parse(data?.[config?.dropdownContent?.itemsTargetKey]?.[config?.dropdownContent?.itemsValueKey] || "").filter(Boolean)
   const itemsBadge = JSON.parse(data?.[config?.dropdownContent?.itemsBadgeTargetKey]?.[config?.dropdownContent?.itemsBadgeValueKey] || "[]")
 
   return {

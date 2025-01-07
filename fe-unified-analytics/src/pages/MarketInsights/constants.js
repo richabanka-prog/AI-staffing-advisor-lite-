@@ -10,6 +10,13 @@ export const CATEGORY_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_categ
 export const LOCATION_ID_COMPETITOR = "competitor_inbound_norm_jobs.job_country_code";
 export const LOCATION_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_country";
 
+const UNLOCK_TITLE = "Unlock premium access"
+const UNLOCK_TEXT_1 = "Elevate your recruitment strategy with our advanced Competitor Insights feature. Gain a comprehensive view of your competitors' performance and stay ahead."
+const UNLOCK_TEXT_2 = "Interested? Contact your account manager, and our team will reach out!"
+
+const LOCKED_TITLE = "Select a specific client to view insights"
+const LOCKED_TEXT = "This page provides insights tailored to specific clients, helping you understand their competitive landscape.."
+
 export const SEARCH_PARAMS_KEYS = {
   CATEGORY_ID: "categoryId",
   LOCATION_ID: "locationId",
@@ -52,6 +59,10 @@ export const TABS = [
     label: "Overview",
     icon: "chart-in-box",
     activeIcon: "chart-in-box-blue",
+    lockedTexts: {
+      title: LOCKED_TITLE,
+      texts: [LOCKED_TEXT]
+    }
   },
   {
     ...PROGRAMMATIC_IDENTIFIERS,
@@ -60,5 +71,13 @@ export const TABS = [
     title: "Market insights",
     icon: "badge-grey",
     activeIcon: "badge-blue",
+    lockedTexts: {
+      title: LOCKED_TITLE,
+      texts: [LOCKED_TEXT]
+    },
+    unlockTexts: {
+      title: UNLOCK_TITLE,
+      texts: [UNLOCK_TEXT_1, UNLOCK_TEXT_2]
+    }
   }
 ]

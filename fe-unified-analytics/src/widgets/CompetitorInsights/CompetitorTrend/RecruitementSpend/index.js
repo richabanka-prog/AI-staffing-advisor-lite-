@@ -12,16 +12,17 @@ import {
 } from './styles';
 
 import Chart from '../../../../components/common/Chart';
+import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
 import { constructChart, getLegends } from './helpers';
 
 const DESCRIPTION = "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
-const labels = ["Applies", "Hires"]
 
 const RecruitementSpend = ({
   data,
   config,
   type,
+  showDescription = true,
   uiConfig
 }) => {
   const chartOptions = useMemo(() => {
@@ -32,7 +33,11 @@ const RecruitementSpend = ({
 
   return (
     <RecruitementSpendContainer>
-      <Description>{DESCRIPTION}</Description>
+      {
+        (showDescription && !!chartOptions) && (
+          <Description>{DESCRIPTION}</Description>
+        )
+      }
       {
         (!!chartOptions) && (
           <>
@@ -54,6 +59,11 @@ const RecruitementSpend = ({
               )
             }
           </>
+        )
+      }
+      {
+        (!chartOptions) && (
+          <WidgetEmptyState />
         )
       }
     </RecruitementSpendContainer>

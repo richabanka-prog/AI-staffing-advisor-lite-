@@ -20,7 +20,7 @@ export const TextContainer = styled.div`
   align-items: center;
   flex-direction: column;
   gap: 0.8rem;
-  margin-top: -5%;
+  margin-top: -15%;
 `;
 
 export const ImageContainer = styled.div`

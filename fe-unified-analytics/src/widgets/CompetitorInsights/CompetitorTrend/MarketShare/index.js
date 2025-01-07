@@ -18,8 +18,6 @@ import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 import { constructChart, getLegends, processMarketShareData } from './helpers';
 import { CHART_TYPES } from '../helpers';
 
-const DESCRIPTION = "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
-
 const MarketShare = ({
   data,
   config,
@@ -49,7 +47,6 @@ const MarketShare = ({
 
   return (
     <MarketShareContainer>
-      <Description>{DESCRIPTION}</Description>
       {
         (!!chartOptions) && (
           <>
@@ -74,7 +71,7 @@ const MarketShare = ({
         )
       }
       {
-        !chartOptions?.length && (
+        !chartOptions && (
           <WidgetEmptyState />
         )
       }

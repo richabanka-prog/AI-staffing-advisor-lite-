@@ -37,7 +37,7 @@ const InfoDropdown = ({
       >
         <Value>{parsedData?.value}</Value>
         {
-          isHovering && (
+          (isHovering && !!parsedData?.dropdownContent?.items?.length) && (
             <>
               <DropdownContainer position={position}>
                 <DropdownContent {...parsedData?.dropdownContent} />

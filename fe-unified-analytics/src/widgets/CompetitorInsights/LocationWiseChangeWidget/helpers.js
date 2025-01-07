@@ -8,6 +8,16 @@ import { getChartHeight, formatNumberThousandSeparatedWithoutCurrency } from '..
 const POSITIVE_COLOR = "#525DC2"
 const NEGATIVE_COLOR = "#82B2F9"
 
+const isDataEmpty = (data, config) => {
+  if (!data?.length || !config) return true
+  return data.every(item => {
+    const y = config.yAxisType === "percentage" ?
+      (item?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0) * 100 :
+      item?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+    return y === 0
+  })
+}
+
 export const parseOptions = (optionsStr, config) => {
   const defaultOpt = config.defaultOption
   try {
@@ -29,13 +39,13 @@ export const parseOptions = (optionsStr, config) => {
 
 export const constructChartOptions = (data, config, uiConfig) => {
   if (!config || !data?.length) return null
+  if (isDataEmpty(data, config)) return null
 
   const {
     xAxisTargetKey,
     xAxisValueKey,
     yAxisTargetKey,
     yAxisValueKey,
-    xAxisKeyType
   } = config
 
   return {
@@ -105,7 +115,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
       {
         name: config.title,
         data: data.map((item) => {
-          const x = xAxisKeyType === "date" ? Date.parse(item[xAxisTargetKey]?.[xAxisValueKey]) : item[xAxisTargetKey]?.[xAxisValueKey]
+          const x = item[xAxisTargetKey]?.[xAxisValueKey]
           const y = config.yAxisType === "percentage" ?
             (item?.[yAxisTargetKey]?.[yAxisValueKey] || 0) * 100 :
             item?.[yAxisTargetKey]?.[yAxisValueKey] || 0

@@ -15,6 +15,11 @@ import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from '../../../.
 
 export const LABELS = ["Current month", "Previous month"]
 
+export const isDataEmpty = (data, config) => {
+  if (!data?.length || !config) return true
+  return data.every(item => !(item?.[config.yAxisTargetKey]?.[config.yAxisValueKey]))
+}
+
 const getCurrentData = (data, config) => {
   if (!data?.length || !config) return []
   return data
@@ -91,6 +96,7 @@ export const getLegends = (data, config, type) => {
 
 export const constructChart = ({ data, config, uiConfig, type }) => {
   if (!data?.length || !config) return null
+  if (isDataEmpty(data, config)) return null
 
   const chartData = parseChartData(data, config, type)
   const currency = getCurrencyKey(data)

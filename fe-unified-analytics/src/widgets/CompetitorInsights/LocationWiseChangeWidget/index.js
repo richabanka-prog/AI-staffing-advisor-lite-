@@ -10,6 +10,7 @@ import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
 import Tooltip from './Tooltip';
+import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 import { constructChartOptions, parseOptions } from './helpers';
 
@@ -100,11 +101,16 @@ const LocationWiseChangeWidget = ({
         }
       </Header>
       {
-        (!!data?.length && !!chartOptions) && (
+        (!!chartOptions) && (
           <ChartContainer>
             <Chart options={chartOptions} callback={callback} />
             <Tooltip data={data} config={config} chart={chart} />
           </ChartContainer>
+        )
+      }
+      {
+        (!chartOptions) && (
+          <WidgetEmptyState />
         )
       }
     </LocationWiseChangeWidgetContainer>

@@ -8,6 +8,11 @@ import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "..
 import { CHART_TYPES } from '../helpers';
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
 
+export const isDataEmpty = (data, config) => {
+  if (!data?.length || !config) return true
+  return data.every(item => !(item?.[config.valueTargetKey]?.[config.valueValueKey]))
+}
+
 const getLatestData = (data, config) => {
   if (!data?.length || !config) return []
   const latestMonth = data
@@ -58,6 +63,7 @@ const parseChartData = (data, config) => {
 
 export const constructChart = ({ data, config, uiConfig }) => {
   if (!data?.length || !config) return null
+  if (isDataEmpty(data, config)) return null
   const chartData = parseChartData(data, config)
 
   return {
