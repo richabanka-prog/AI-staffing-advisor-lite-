@@ -84,7 +84,7 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
       }
       {
         (!chartOptions && !progressBarStats?.length && !score) && (
-          <WidgetEmptyState/>
+          <WidgetEmptyState />
         )
       }
     </LineChartWithProgressStatsWidgetContainer>

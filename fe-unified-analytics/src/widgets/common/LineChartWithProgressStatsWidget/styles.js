@@ -8,7 +8,7 @@ export const LineChartWithProgressStatsWidgetContainer = styled.div`
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "1rem"};
   height: 100%;
-  overflow: hidden;
+  flex: 1;
 `;
 export const Header = styled.div`
   position: relative;
@@ -21,7 +21,7 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
-  height: 100%;
+  height: calc(100% - 1.2rem);
 `;
 export const LabelText = styled.p`
   color: #374151;
@@ -29,7 +29,6 @@ export const LabelText = styled.p`
   font-weight: 400;
 `;
 export const ChartContainer = styled.div`
-  height: 49%;
   border-radius: 0.5rem;
   border: 1px solid #EDF2F7;
 `
@@ -45,9 +44,9 @@ export const ScoreText = styled.h3`
   font-size: 1.5rem;
 `
 export const ProgressBarContainer = styled.div`
+  flex: 1;
+  overflow-y: auto;
   padding: 1rem 1rem 1rem 0;
-  height: 47%;
-  overflow-y: scroll;
 `
 export const IconContainer = styled.div`
   position: relative;
