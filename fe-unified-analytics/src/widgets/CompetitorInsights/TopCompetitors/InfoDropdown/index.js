@@ -23,10 +23,7 @@ const InfoDropdown = ({
 
   const parsedData = useMemo(() => parseData({ data, config }), [data, config])
 
-  const position = (() => {
-    if (![total - 1, total - 2].includes(index)) return "bottom"
-    return "top"
-  })()
+  const position = [total - 1, total - 2].includes(index) ? "top" : "bottom";
 
   return (
     <InfoDropdownContainer>
