@@ -250,21 +250,13 @@ function MainApp() {
             return true
           })
         if (!currentProduct) {
-          if (selected?.route === MARKET_INSIGHTS_ROUTE) {
-            if (location.pathname.includes(COMPETITOR_INSIGHTS_ROUTE)) {
-              setCurrentProduct({
-                ...selected,
-                ...COMPETITOR_INSIGHTS_IDENTIFIERS,
-              })
-            } else {
-              setCurrentProduct({
-                ...selected,
-                ...MARKET_INSIGHTS_IDENTIFIERS,
-              })
-            }
-          } else {
-            setCurrentProduct(selected)
-          }
+          setCurrentProduct(
+            selected?.route === MARKET_INSIGHTS_ROUTE
+              ? location.pathname.includes(COMPETITOR_INSIGHTS_ROUTE)
+                ? { ...selected, ...COMPETITOR_INSIGHTS_IDENTIFIERS }
+                : { ...selected, ...MARKET_INSIGHTS_IDENTIFIERS }
+              : selected
+          )
         } else if (selected?.title !== currentProduct?.title) {
           setCurrentProduct(selected)
         }

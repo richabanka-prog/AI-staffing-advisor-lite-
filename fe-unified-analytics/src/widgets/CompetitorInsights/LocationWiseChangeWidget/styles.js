@@ -5,10 +5,11 @@ export const LocationWiseChangeWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  padding: 1.5rem;
+  padding: 0.8rem 1rem;
   background: #FFFFFF;
   border-radius: 0.5rem;
   flex: 1;
+  height: 100%;
 `
 export const Header = styled.div`
   display: flex;
