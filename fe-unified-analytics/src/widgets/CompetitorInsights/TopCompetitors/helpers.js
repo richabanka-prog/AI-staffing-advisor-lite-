@@ -39,7 +39,7 @@ const COLUMNS_CONFIG = [
 
   },
   {
-    "title": "Recruitment spent",
+    "title": "Recruitment spend",
     "dataTargetKey": "top_competitors.recruitment_spent",
     "dataValueKey": "value",
     "type": "currency",
@@ -49,11 +49,11 @@ const COLUMNS_CONFIG = [
 
   },
   {
-    "title": "Location",
+    "title": "Locations",
     "dataTargetKey": "top_competitors.locations",
     "dataValueKey": "value",
     "withInfoDropdown": true,
-    "descriptionText": "Recruiting in $$$ new locations",
+    "descriptionText": "Recruiting in $$$ locations",
     "descriptionDefaultText": "No new location",
     "descriptionTargetKey": "top_competitors.locations",
     "descriptionValueKey": "value",

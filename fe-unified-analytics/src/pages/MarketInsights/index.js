@@ -48,10 +48,10 @@ import {
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
-import { useFetchCategoriesAndLocationsData, useFetchCompetitors, useFetchCompetitorsLocationsData } from "../../api/marketingInsights";
+import { useFetchCategories, useFetchCompetitors, useFetchCompetitorsLocations, useFetchMarketLocations } from "../../api/marketingInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import CompetitorInsights from "../CompetitorInsights";
-import { buildCompetitorsLocationsPayload, buildCompetitorsPayload } from "./apiHelpers";
+import { buildCategoriesPayload, buildCompetitorsLocationsPayload, buildCompetitorsPayload, buildLocationsPayload, buildMILocationsPayload } from "./apiHelpers";
 import { COMPETITOR_INSIGHTS_ROUTE, COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 
 const MarketInsights = () => {
@@ -77,11 +77,13 @@ const MarketInsights = () => {
   const {
     globalFilters,
     embedUrl,
+    setEmbedUrl,
     setCurrentProduct
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
       embedUrl: state.embedUrl,
+      setEmbedUrl: state.setEmbedUrl,
       setCurrentProduct: state.setCurrentProduct
     }))
   );
@@ -92,35 +94,55 @@ const MarketInsights = () => {
 
   const agencyId = getAgencyId({ hierarchy, filters: globalFilters })
 
-  const [
-    {
-      data: { data: categoriesList = [] } = {},
-      isLoading: isCategoriesListLoading,
-    },
-    {
-      data: { data: locationsList = [] } = {},
-      isLoading: isLocationsListLoading,
-    },
-  ] = useFetchCategoriesAndLocationsData(
-    globalFilters,
-    category,
-    models,
-    selectedTab === TABS[0].label
-  );
+  // const [
+  //   {
+  //     data: { data: categoriesList = [] } = {},
+  //     isLoading: isCategoriesListLoading,
+  //   },
+  //   {
+  //     data: { data: locationsList = [] } = {},
+  //     isLoading: isLocationsListLoading,
+  //   },
+  // ] = useFetchCategoriesAndLocationsData(
+  //   globalFilters,
+  //   category,
+  //   models,
+  //   selectedTab === TABS[0].label
+  // );
+
+  const { data: { data: categoryList = [] } = [], isLoading: isCategoriesLoading } =
+    useFetchCategories(
+      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
+      buildCategoriesPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+    );
+
+  const { data: { data: miLocationList = [] } = [], isLoading: isMiLocationsLoading } =
+    useFetchMarketLocations(
+      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
+      buildMILocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      selectedTab === TABS[0].label
+    );
 
   const { data: { data: competitors = [] } = [], isLoading: isCompetitorsLoading } =
     useFetchCompetitors(
-      globalFilters,
+      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
       buildCompetitorsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
       selectedTab === TABS[1].label
     );
 
   const { data: { data: competitorsLocations = [] } = [], isLoading: isCompetitorsLocationsLoading } =
-    useFetchCompetitorsLocationsData(
-      globalFilters,
+    useFetchCompetitorsLocations(
+      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
       buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
       selectedTab === TABS[1].label
     );
+
+  const locationsList = useMemo(() => {
+    if (selectedTab === TABS[0].label) {
+      return miLocationList.slice(0, 50)
+    }
+    return competitorsLocations
+  }, [miLocationList, competitorsLocations, selectedTab])
 
   const combinedFilters = useMemo(() => {
     return {
@@ -129,17 +151,7 @@ const MarketInsights = () => {
       ...(location && { location }),
       ...(!!competitors?.length && selectedTab === TABS[1].label && { location_wise_competitors: JSON.stringify(competitors) }),
     };
-  }, [globalFilters, category, location, competitors]);
-
-  const categories = useMemo(() => {
-    if (!categoriesList?.length) return []
-    return categoriesList
-      .map((item) => ({
-        id: `${item[CATEGORY_ID]}`,
-        value: `${item[CATEGORY_LABEL]}`,
-      }))
-      ?.filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
-  }, [categoriesList])
+  }, [globalFilters, category, location, competitors, selectedTab]);
 
   const locations = useMemo(() => {
     if (selectedTab === TABS[0].label) {
@@ -148,6 +160,7 @@ const MarketInsights = () => {
         .map((item) => ({
           id: `${item[LOCATION_ID]}`,
           value: `${item[LOCATION_LABEL]}`,
+          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID]}`,
         }))
         .filter((item) => !!item.id && !!item.value)
     }
@@ -159,10 +172,30 @@ const MarketInsights = () => {
         .map((item) => ({
           id: `${item[LOCATION_ID_COMPETITOR]}`,
           value: `${item[LOCATION_LABEL_COMPETITOR]}`,
+          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID_COMPETITOR]}`,
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
-  }, [locationsList, competitorsLocations, selectedTab, categories, globalFilters])
+  }, [locationsList, competitorsLocations, selectedTab, globalFilters])
+
+  const categories = useMemo(() => {
+    if (!categoryList?.length) return []
+    const categoryIdKey = selectedTab === TABS[0].label ? CATEGORY_ID : CATEGORY_ID_COMPETITOR
+
+    const filteredCategories = categoryList
+      .map((item) => ({
+        id: `${item[CATEGORY_ID]}`,
+        value: `${item[CATEGORY_LABEL]}`,
+      }))
+      .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
+
+    const categoriesWithLocation = filteredCategories.filter(item => {
+      const loc = locationsList?.find(loc => loc[categoryIdKey] === item.id)
+      return !!loc
+    })
+
+    return categoriesWithLocation
+  }, [categoryList, selectedTab, locationsList, competitorsLocations])
 
   const handleTabChange = (opt) => {
     setSelectedTab(opt?.title)
@@ -194,7 +227,7 @@ const MarketInsights = () => {
         });
       }
     }
-  }, [categories, searchParams]);
+  }, [categories, searchParams, setSearchParams]);
 
   useEffect(() => {
     if (!!locations?.length) {
@@ -213,7 +246,7 @@ const MarketInsights = () => {
         }
       }
     }
-  }, [locations, searchParams]);
+  }, [locations, searchParams, setSearchParams]);
 
   useEffect(() => {
     if (locationGlobal?.pathname === COMPETITOR_INSIGHTS_ROUTE) {
@@ -222,6 +255,12 @@ const MarketInsights = () => {
       setSelectedTab(TABS[0].label)
     }
   }, [locationGlobal])
+
+  useEffect(() => {
+    if (!searchParams.get(LOOKER_FILTER_KEYS.CLIENT_ID)) {
+      setEmbedUrl("")
+    }
+  }, [searchParams])
 
   useEffect(() => {
     Mixpanel.trackEvent("Market Insights Opened", {});
@@ -257,12 +296,10 @@ const MarketInsights = () => {
     });
   };
 
-  const canShowMarketInsights = (selectedTab === TABS[0].label && globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
-
   const canShowCompetitorInsights = (selectedTab === TABS[1].label && globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] && !!showCompetitorInsights)
   const lockType = !showCompetitorInsights ? "unlock" : "locked"
 
-  const isLoading = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesListLoading || isLocationsListLoading || !embedUrl
+  const isLoading = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !embedUrl
 
   return (
     <MarketInsightsContainer>
@@ -355,21 +392,11 @@ const MarketInsights = () => {
             // <CompetitorInsights />
           } />
           <Route path={"/"} element={
-            canShowMarketInsights ? (
-              <EmbeddedDashboard
-                embedURL={embedUrl}
-                lookerFilter={globalFilters}
-                localWidgetFilters={combinedFilters}
-              />
-            ) : (
-              <>
-                {
-                  (!isLoading) && (
-                    <Locked {...TABS[0].lockedTexts} />
-                  )
-                }
-              </>
-            )
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={combinedFilters}
+            />
           } />
         </Routes>
         {

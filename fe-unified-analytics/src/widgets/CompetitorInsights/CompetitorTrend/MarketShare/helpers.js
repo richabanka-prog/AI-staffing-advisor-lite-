@@ -1,12 +1,12 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
-import { isSameMonth } from 'date-fns';
+import { format, isSameMonth } from 'date-fns';
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../../utils/helpers";
 import { CHART_TYPES } from '../helpers';
-import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
+import { parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
 
 export const isDataEmpty = (data, config) => {
   if (!data?.length || !config) return true
@@ -84,10 +84,7 @@ export const constructChart = ({ data, config, uiConfig }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const date = parseDateToCurrentTimezone(this.x, "T");
-        const formattedDate = date.toLocaleString("default", {
-          month: "long",
-          timeZone: "UTC",
-        })
+        const formattedDate = format(date, "MMMM yyyy");
         const name = this.series.name
         const value = `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
 
@@ -113,7 +110,8 @@ export const constructChart = ({ data, config, uiConfig }) => {
       labels: {
         useHTML: true,
         formatter: function () {
-          return formatDateWithTimeFilter({ value: this.value, timeFilter: { display: "Monthly" } });
+          const date = parseDateToCurrentTimezone(this.value, "T");
+          return format(date, "MMM yyyy");
         },
       },
       tickLength: 0,

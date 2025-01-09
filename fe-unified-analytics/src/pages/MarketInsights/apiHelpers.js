@@ -2,7 +2,7 @@ import { COMPETITOR_INSIGHTS_IDENTIFIERS, LOOKER_FILTER_KEYS, MARKET_INSIGHTS_ID
 import { getModel } from "../../utils/helpers";
 
 export const buildCategoriesPayload = (lookerFilter, models) => {
-  if (!Object.entries(lookerFilter || {})?.length) return null;
+  if (!Object.entries(lookerFilter || {})?.length || !models) return null;
   let accountId, subAccountId, clientId, agencyId;
 
   accountId = lookerFilter?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
@@ -32,15 +32,20 @@ export const buildCategoriesPayload = (lookerFilter, models) => {
   return payload;
 };
 
-export const buildLocationsPayload = (lookerFilter, category, models) => {
-  if (!Object.entries(lookerFilter || {})?.length) return null;
+export const buildMILocationsPayload = (lookerFilter, models) => {
+  if (!Object.entries(lookerFilter || {})?.length || !models) return null;
 
   const payload = {
     model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
     view: "location_mapping",
-    fields: ["location_mapping.location_id", "location_mapping.location_label"],
+    fields: [
+      "location_mapping.location_id",
+      "location_mapping.location_label",
+      "location_mapping.talent_profile_id",
+    ],
     filters: {
-      "location_mapping.talent_profile_id": category,
+      // "location_mapping.main_agency_id": lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+      // "location_mapping.main_client_id": lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
     },
     sorts: ["location_mapping.location_label"],
     limit: -1,
@@ -61,7 +66,10 @@ export const buildCompetitorsLocationsPayload = (filters, models) => {
       "competitor_inbound_norm_jobs.job_country_code",
       "competitor_inbound_norm_jobs.job_country"
     ],
-    filters: {},
+    filters: {
+      "category_location.main_agency_id": filters[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+      "category_location.main_client_id": filters[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
+    },
     sorts: ["competitor_inbound_norm_jobs.category_label"],
     limit: -1,
     cache: true,

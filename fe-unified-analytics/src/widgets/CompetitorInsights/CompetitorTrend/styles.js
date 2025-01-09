@@ -19,6 +19,7 @@ export const Header = styled.div`
   justify-content: space-between;
   gap: 1rem;
   border-bottom: 1px solid #E2E8F0;
+  padding-right: 1rem;
 
   ${Option} {
     padding: 0.5rem 0.8rem;

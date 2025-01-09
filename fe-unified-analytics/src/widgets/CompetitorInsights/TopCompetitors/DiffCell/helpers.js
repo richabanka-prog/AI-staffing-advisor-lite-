@@ -21,7 +21,7 @@ const getDiffIcon = (value) => {
 export const parseData = (data, config) => {
   const value = data[config.dataTargetKey][config.dataValueKey]
   const diffValue = data[config.diffTargetKey][config.diffValueKey]
-  const currency = getCurrencyKey(data)
+  const currency = getCurrencyKey([data])
   let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
     value
   )}`;

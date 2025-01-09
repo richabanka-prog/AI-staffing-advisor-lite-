@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
-import { differenceInMonths, isThisMonth } from 'date-fns';
+import { differenceInMonths, format, isThisMonth } from 'date-fns';
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
@@ -11,7 +11,7 @@ import {
   getCurrencyKey
 } from "../../../../utils/helpers";
 import { CHART_TYPES } from '../helpers';
-import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
+import { parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
 
 export const LABELS = ["Current month", "Previous month"]
 
@@ -186,10 +186,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const date = parseDateToCurrentTimezone(this.x, "T");
-        const formattedDate = date.toLocaleString("default", {
-          month: "long",
-          timeZone: "UTC",
-        })
+        const formattedDate = format(date, "MMMM yyyy");
         const name = this.series.name
         const value = config.yAxisValueType === "currency" ? formatNumberThousandSeparated(this.y, currency) : formatNumberThousandSeparatedWithoutCurrency(this.y)
 
@@ -215,7 +212,8 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
       labels: {
         useHTML: true,
         formatter: function () {
-          return formatDateWithTimeFilter({ value: this.value, timeFilter: { display: "Monthly" } });
+          const date = parseDateToCurrentTimezone(this.value, "T");
+          return format(date, "MMM yyyy");
         },
       },
       tickLength: 0,

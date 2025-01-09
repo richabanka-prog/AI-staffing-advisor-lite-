@@ -22,8 +22,8 @@ export const TOP_COMPETITORS_CONFIG = {
       "display": "High salary"
     },
     {
-      "key": "High recruitement speed",
-      "display": "High recruitement speed"
+      "key": "High recruitement spend",
+      "display": "High recruitement spend"
     }
   ],
   "filterTargets": [
@@ -38,14 +38,14 @@ export const TOP_COMPETITORS_CONFIG = {
 export const TOP_COMPETITORS_DATA = [
   {
     "top_competitors.client_name": {
-      "value": "Vitalia UK"
+      "value": "Comcast"
     },
     "top_competitors.job_posting_count": {
       "value": 1
     },
     "top_competitors.job_posting_count_diff": {
-      "value": null,
-      "filterable_value": "NULL"
+      "value": 0,
+      "rendered": "0.00%"
     },
     "top_competitors.market_share": {
       "value": null,
@@ -61,26 +61,27 @@ export const TOP_COMPETITORS_DATA = [
       "filterable_value": "NULL"
     },
     "top_competitors.recruitment_spent": {
-      "value": null,
-      "filterable_value": "NULL"
+      "value": 0,
+      "rendered": "0.00",
+      "filterable_value": "0.0"
     },
     "top_competitors.recruitment_spent_diff": {
       "value": null,
       "filterable_value": "NULL"
     },
     "top_competitors.states": {
-      "value": "[\n  \"\"\n]",
-      "filterable_value": "\"[\n  \\\"\\\"\n]\""
+      "value": "[\n  \"Tamil Nadu\"\n]",
+      "filterable_value": "\"[\n  \\\"Tamil Nadu\\\"\n]\""
     },
     "top_competitors.locations": {
       "value": 1
     },
     "top_competitors.locations_diff": {
-      "value": null,
-      "filterable_value": "NULL"
+      "value": "[]"
     },
     "top_competitors.currency": {
-      "value": "£"
+      "value": "$"
     }
-  }
+  },
+
 ]

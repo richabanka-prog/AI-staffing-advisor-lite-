@@ -67,7 +67,7 @@ export const TABS = [
   {
     ...PROGRAMMATIC_IDENTIFIERS,
     ...COMPETITOR_INSIGHTS_IDENTIFIERS,
-    label: "Competitor insights",
+    label: "Competitor Insights",
     title: "Market insights",
     icon: "badge-grey",
     activeIcon: "badge-blue",

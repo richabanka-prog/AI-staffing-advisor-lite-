@@ -25,17 +25,20 @@ export const TooltipPortal = ({ chart, children }) => {
 
         return `<div id="${generateTooltipId(chart.index)}"></div>`;
       };
-      chart.update({
-        tooltip: {
-          formatter,
-          useHTML: true,
-          style: {
-            "vertical-align": "top",
-            top: "0px",
-            height: "40px"
+      console.log("chart", chart)
+      if (!!chart?.options?.tooltip) {
+        chart.update({
+          tooltip: {
+            formatter,
+            useHTML: true,
+            style: {
+              "vertical-align": "top",
+              top: "0px",
+              height: "40px"
+            }
           }
-        }
-      });
+        });
+      }
     }
   }, [chart]);
 
