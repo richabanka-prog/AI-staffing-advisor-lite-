@@ -25,10 +25,10 @@ export const TooltipPortal = ({ chart, children }) => {
           }
           console.log("setting context", this.points[0])
           setContext(this.points[0]);
+          console.log("In formatter", chart.index)
+          return `<div id="${generateTooltipId(chart.index)}"></div>`;
         }
 
-        console.log("In formatter", chart.index)
-        return `<div id="${generateTooltipId(chart.index)}"></div>`;
       };
       console.log("chart", chart)
       if (!!chart?.options?.tooltip) {
@@ -56,7 +56,8 @@ export const TooltipPortal = ({ chart, children }) => {
       console.log("textEl", textEl)
       if (!textEl) return
 
-      console.log("updating tooltip", tooltip)
+      console.log("updating tooltip", textEl.offsetHeight, textEl.offsetWidth)
+      console.log("tooltip attrs", tooltip.label.box.attr, tooltip.label.attr, tooltip.label.text.css)
       tooltip.label.box.attr({
         height: textEl.offsetHeight + 12,
         width: textEl.offsetWidth + 16
