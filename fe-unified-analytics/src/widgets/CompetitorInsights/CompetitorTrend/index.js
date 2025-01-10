@@ -84,6 +84,7 @@ const CompetitorTrendWidget = ({
                   data={data}
                   config={config?.marketShare}
                   type={chartType}
+                  uiConfig={uiConfig}
                 />
               )
             }

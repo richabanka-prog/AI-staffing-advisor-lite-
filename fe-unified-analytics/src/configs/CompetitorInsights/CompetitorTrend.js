@@ -77,77 +77,18 @@ export const COMPETITOR_TREND_CONFIG = {
 export const COMPETITOR_TREND_DATA = [
   {
     "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
-    },
-    "trend_view.month_name": {
-      "value": "Dec"
-    },
-    "trend_view.month": {
-      "value": "2024-12-01",
-      "filterable_value": "\"2024-12-01\""
-    },
-    "trend_view.metric": {
-      "value": 9844.92,
-      "rendered": "9,844.92"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
-    },
-    "trend_view.month_name": {
-      "value": "Jan"
-    },
-    "trend_view.month": {
-      "value": "2025-01-01",
-      "filterable_value": "\"2025-01-01\""
-    },
-    "trend_view.metric": {
-      "value": 5297.55,
-      "rendered": "5,297.55"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
       "value": "Comcast"
     },
     "trend_view.month_name": {
-      "value": "Dec"
+      "value": "Jun"
     },
     "trend_view.month": {
-      "value": "2024-12-01",
-      "filterable_value": "\"2024-12-01\""
+      "value": "2024-06-01",
+      "filterable_value": "\"2024-06-01\""
     },
     "trend_view.metric": {
-      "value": 3597.18,
-      "rendered": "3,597.18"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.month_name": {
-      "value": "Jan"
-    },
-    "trend_view.month": {
-      "value": "2025-01-01",
-      "filterable_value": "\"2025-01-01\""
-    },
-    "trend_view.metric": {
-      "value": 696.73,
-      "rendered": "696.73"
+      "value": 3.901078,
+      "rendered": "3.90"
     },
     "trend_view.currency": {
       "value": "$"
@@ -158,15 +99,34 @@ export const COMPETITOR_TREND_DATA = [
       "value": "Spectrum"
     },
     "trend_view.month_name": {
-      "value": "Dec"
+      "value": "Jun"
     },
     "trend_view.month": {
-      "value": "2024-12-01",
-      "filterable_value": "\"2024-12-01\""
+      "value": "2024-06-01",
+      "filterable_value": "\"2024-06-01\""
     },
     "trend_view.metric": {
-      "value": 8393.43,
-      "rendered": "8,393.43"
+      "value": 0.525769,
+      "rendered": "0.53"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
+    },
+    "trend_view.month_name": {
+      "value": "Jul"
+    },
+    "trend_view.month": {
+      "value": "2024-07-01",
+      "filterable_value": "\"2024-07-01\""
+    },
+    "trend_view.metric": {
+      "value": 2.257157,
+      "rendered": "2.26"
     },
     "trend_view.currency": {
       "value": "$"
@@ -177,15 +137,72 @@ export const COMPETITOR_TREND_DATA = [
       "value": "Spectrum"
     },
     "trend_view.month_name": {
-      "value": "Jan"
+      "value": "Jul"
     },
     "trend_view.month": {
-      "value": "2025-01-01",
-      "filterable_value": "\"2025-01-01\""
+      "value": "2024-07-01",
+      "filterable_value": "\"2024-07-01\""
     },
     "trend_view.metric": {
-      "value": 4612.83,
-      "rendered": "4,612.83"
+      "value": 0.742771,
+      "rendered": "0.74"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
+    },
+    "trend_view.month_name": {
+      "value": "Aug"
+    },
+    "trend_view.month": {
+      "value": "2024-08-01",
+      "filterable_value": "\"2024-08-01\""
+    },
+    "trend_view.metric": {
+      "value": 1.033818,
+      "rendered": "1.03"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Spectrum"
+    },
+    "trend_view.month_name": {
+      "value": "Aug"
+    },
+    "trend_view.month": {
+      "value": "2024-08-01",
+      "filterable_value": "\"2024-08-01\""
+    },
+    "trend_view.metric": {
+      "value": 0.52567,
+      "rendered": "0.53"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
+    },
+    "trend_view.month_name": {
+      "value": "Sep"
+    },
+    "trend_view.month": {
+      "value": "2024-09-01",
+      "filterable_value": "\"2024-09-01\""
+    },
+    "trend_view.metric": {
+      "value": 1.517024,
+      "rendered": "1.52"
     },
     "trend_view.currency": {
       "value": "$"
@@ -197,15 +214,150 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"T-Mobile\""
     },
     "trend_view.month_name": {
-      "value": "Dec"
+      "value": "Sep"
     },
     "trend_view.month": {
-      "value": "2024-12-01",
-      "filterable_value": "\"2024-12-01\""
+      "value": "2024-09-01",
+      "filterable_value": "\"2024-09-01\""
     },
     "trend_view.metric": {
-      "value": 3139.65,
-      "rendered": "3,139.65"
+      "value": 0.823723,
+      "rendered": "0.82"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Spectrum"
+    },
+    "trend_view.month_name": {
+      "value": "Sep"
+    },
+    "trend_view.month": {
+      "value": "2024-09-01",
+      "filterable_value": "\"2024-09-01\""
+    },
+    "trend_view.metric": {
+      "value": 0.665843,
+      "rendered": "0.67"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Spectrum"
+    },
+    "trend_view.month_name": {
+      "value": "Oct"
+    },
+    "trend_view.month": {
+      "value": "2024-10-01",
+      "filterable_value": "\"2024-10-01\""
+    },
+    "trend_view.metric": {
+      "value": 1.749356,
+      "rendered": "1.75"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
+    },
+    "trend_view.month_name": {
+      "value": "Oct"
+    },
+    "trend_view.month": {
+      "value": "2024-10-01",
+      "filterable_value": "\"2024-10-01\""
+    },
+    "trend_view.metric": {
+      "value": 0.901006,
+      "rendered": "0.90"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
+    },
+    "trend_view.month_name": {
+      "value": "Nov"
+    },
+    "trend_view.month": {
+      "value": "2024-11-01",
+      "filterable_value": "\"2024-11-01\""
+    },
+    "trend_view.metric": {
+      "value": 2.967607,
+      "rendered": "2.97"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Spectrum"
+    },
+    "trend_view.month_name": {
+      "value": "Nov"
+    },
+    "trend_view.month": {
+      "value": "2024-11-01",
+      "filterable_value": "\"2024-11-01\""
+    },
+    "trend_view.metric": {
+      "value": 2.688959,
+      "rendered": "2.69"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "AT&T",
+      "filterable_value": "\"AT&T\""
+    },
+    "trend_view.month_name": {
+      "value": "Nov"
+    },
+    "trend_view.month": {
+      "value": "2024-11-01",
+      "filterable_value": "\"2024-11-01\""
+    },
+    "trend_view.metric": {
+      "value": 1.253918,
+      "rendered": "1.25"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "T-Mobile",
+      "filterable_value": "\"T-Mobile\""
+    },
+    "trend_view.month_name": {
+      "value": "Nov"
+    },
+    "trend_view.month": {
+      "value": "2024-11-01",
+      "filterable_value": "\"2024-11-01\""
+    },
+    "trend_view.metric": {
+      "value": 1.226054,
+      "rendered": "1.23"
     },
     "trend_view.currency": {
       "value": "$"
