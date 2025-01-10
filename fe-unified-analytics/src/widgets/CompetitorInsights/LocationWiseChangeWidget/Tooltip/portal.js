@@ -12,6 +12,7 @@ export const TooltipPortal = ({ chart, children }) => {
   );
 
   useEffect(() => {
+    console.log("in portal")
     if (chart) {
       const formatter = function () {
         if (this.points && this.points[0]) {
@@ -23,10 +24,12 @@ export const TooltipPortal = ({ chart, children }) => {
           setContext(this.points[0]);
         }
 
+        console.log("points", this.points)
         return `<div id="${generateTooltipId(chart.index)}"></div>`;
       };
       console.log("chart", chart)
       if (!!chart?.options?.tooltip) {
+        console.log("updating tooltip")
         chart.update({
           tooltip: {
             formatter,

@@ -11,6 +11,7 @@ const Tooltip = ({
   return <Portal chart={chart}>
     {
       (formatterContext) => {
+        console.log({ formatterContext })
         const { x, y } = formatterContext;
         const { xAxisTargetKey, xAxisValueKey, tooltipTargetKey, tooltipValueKey } = config
         const entry = data?.find(item => item[xAxisTargetKey]?.[xAxisValueKey] === x)

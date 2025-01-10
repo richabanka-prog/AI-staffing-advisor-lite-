@@ -33,4 +33,5 @@ export const Item = styled.div`
   align-items: center;
   gap: 2rem;
   flex: 1;
+  justify-content: space-between;
 `
