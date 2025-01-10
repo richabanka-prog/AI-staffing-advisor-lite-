@@ -39,7 +39,7 @@ const MarketShare = ({
     return (
       <PieChartWithLegendsWidget
         data={processedData}
-        config={{ ...config, showTitle: false }}
+        config={{ config, chartHeight: config?.chartHeight?.comparison }}
         uiConfig={uiConfig}
       />
     )
@@ -53,7 +53,7 @@ const MarketShare = ({
             <ChartContainer>
               <Chart options={chartOptions} />
             </ChartContainer>
-            {
+            {/* {
               !!legends?.length && (
                 <LegendsContainer>
                   {
@@ -66,7 +66,7 @@ const MarketShare = ({
                   }
                 </LegendsContainer>
               )
-            }
+            } */}
           </>
         )
       }

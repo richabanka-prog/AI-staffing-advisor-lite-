@@ -69,6 +69,22 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
   "chartHeight": 300
 }
 
+// export const LOCATION_WISE_CHANGE_DATA = [
+//   {
+//     "location_wise_change.location": {
+//       "value": "South Moravian"
+//     },
+//     "location_wise_change.metric_diff": {
+//       "value": -0.5,
+//       "rendered": "-50.00%"
+//     },
+//     "location_wise_change.client_wise_changes": {
+//       "value": "{\"AT&T\" : \"-50.00%\"}",
+//       "filterable_value": "\"{\\\"AT&T\\\" : \\\"-50.00%\\\"}\""
+//     }
+//   }
+// ]
+
 export const LOCATION_WISE_CHANGE_DATA = [
   {
     "location_wise_change.location": {

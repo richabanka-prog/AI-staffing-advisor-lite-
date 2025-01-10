@@ -44,7 +44,7 @@ const RecruitementSpend = ({
             <ChartContainer>
               <Chart options={chartOptions} />
             </ChartContainer>
-            {
+            {/* {
               !!legends?.length && (
                 <LegendsContainer>
                   {
@@ -57,7 +57,7 @@ const RecruitementSpend = ({
                   }
                 </LegendsContainer>
               )
-            }
+            } */}
           </>
         )
       }

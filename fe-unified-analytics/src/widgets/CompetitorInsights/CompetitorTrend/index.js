@@ -42,7 +42,6 @@ const CompetitorTrendWidget = ({
     if (!!filters?.tab) {
       const tab = TAB_OPTIONS.find(item => item.name.toLocaleLowerCase() === filters.tab.toLocaleLowerCase())
       setSelectedTab(tab.name)
-      setChartType(CHART_TYPES[0])
     }
   }, [filters])
 
@@ -75,6 +74,7 @@ const CompetitorTrendWidget = ({
                   data={data}
                   config={config?.recruitmentSpend}
                   type={chartType}
+                  uiConfig={uiConfig}
                 />
               )
             }
@@ -94,6 +94,7 @@ const CompetitorTrendWidget = ({
                   config={config?.salary}
                   showDescription={false}
                   type={chartType}
+                  uiConfig={uiConfig}
                 />
               )
             }

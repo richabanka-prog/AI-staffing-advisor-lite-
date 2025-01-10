@@ -68,7 +68,7 @@ export const constructChart = ({ data, config, uiConfig }) => {
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 200, 280, 250),
+      height: getChartHeight(uiConfig?.width, { chartHeight: config?.chartHeight?.trend }, 200, 280, 250),
     },
     title: {
       text: '',
@@ -109,6 +109,9 @@ export const constructChart = ({ data, config, uiConfig }) => {
       type: "datetime",
       labels: {
         useHTML: true,
+        style: {
+          fontFamily: "San Francisco"
+        },
         formatter: function () {
           const date = parseDateToCurrentTimezone(this.value, "T");
           return format(date, "MMM yyyy");
@@ -117,7 +120,17 @@ export const constructChart = ({ data, config, uiConfig }) => {
       tickLength: 0,
     },
     legend: {
-      enabled: false
+      symbolHeight: 25,
+      symbolWidth: 25,
+      symbolRadius: 20,
+      itemStyle: {
+        color: "#718096",
+        fontSize: "14px",
+        fontWeight: "normal",
+        textOverflow: "ellipsis",
+        fontFamily: "San Francisco",
+      },
+      lineHeight: 25
     },
     plotOptions: {
       line: {

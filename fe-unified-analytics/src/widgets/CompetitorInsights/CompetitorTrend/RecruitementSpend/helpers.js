@@ -106,7 +106,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
     return {
       chart: {
         type: 'column',
-        height: getChartHeight(uiConfig?.width, config, 200, 280, 280),
+        height: getChartHeight(uiConfig?.width, { chartHeight: config?.chartHeight?.comparison }, 200, 280, 280),
       },
       credits: {
         enabled: false
@@ -128,7 +128,16 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
         }
       },
       legend: {
-        enabled: false
+        symbolHeight: 8,
+        symbolWidth: 25,
+        symbolRadius: 2,
+        itemStyle: {
+          color: "#718096",
+          fontSize: "14px",
+          fontWeight: "normal",
+          textOverflow: "ellipsis",
+          fontFamily: "San Francisco",
+        },
       },
       tooltip: {
         useHTML: true,
@@ -170,7 +179,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 200, 280, 250),
+      height: getChartHeight(uiConfig?.width, { chartHeight: config?.chartHeight?.trend }, 200, 280, 250),
     },
     title: {
       text: '',
@@ -211,6 +220,9 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
       type: "datetime",
       labels: {
         useHTML: true,
+        style: {
+          fontFamily: "San Francisco"
+        },
         formatter: function () {
           const date = parseDateToCurrentTimezone(this.value, "T");
           return format(date, "MMM yyyy");
@@ -219,7 +231,17 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
       tickLength: 0,
     },
     legend: {
-      enabled: false
+      symbolHeight: 20,
+      symbolWidth: 25,
+      symbolRadius: 20,
+      itemStyle: {
+        color: "#718096",
+        fontSize: "14px",
+        fontWeight: "normal",
+        textOverflow: "ellipsis",
+        fontFamily: "San Francisco",
+      },
+      lineHeight: 25
     },
     plotOptions: {
       line: {

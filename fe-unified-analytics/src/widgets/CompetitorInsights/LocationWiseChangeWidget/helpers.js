@@ -41,6 +41,8 @@ export const constructChartOptions = (data, config, uiConfig) => {
   if (!config || !data?.length) return null
   if (isDataEmpty(data, config)) return null
 
+  const isScrollable = data?.length > 10
+
   const {
     xAxisTargetKey,
     xAxisValueKey,
@@ -52,9 +54,11 @@ export const constructChartOptions = (data, config, uiConfig) => {
     chart: {
       type: "bar",
       height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
-      scrollablePlotArea: {
-        minHeight: 1000,
-      },
+      ...(isScrollable && {
+        scrollablePlotArea: {
+          minHeight: 1000,
+        },
+      }),
     },
     credits: {
       enabled: false,
@@ -72,6 +76,8 @@ export const constructChartOptions = (data, config, uiConfig) => {
       zIndex: 1,
       gridLineWidth: 1,
       opposite: true,
+      lineWidth: 1,
+      lineColor: "#CBD5E0",
       // min: 0,
     },
     xAxis: {
@@ -81,7 +87,8 @@ export const constructChartOptions = (data, config, uiConfig) => {
       type: "category",
       categories: data.map(item => item[xAxisTargetKey]?.[xAxisValueKey]),
       gridLineWidth: 0,
-      lineWidth: 0,
+      lineWidth: 1,
+      lineColor: "#CBD5E0",
       tickLength: 0,
     },
     tooltip: {
@@ -95,9 +102,9 @@ export const constructChartOptions = (data, config, uiConfig) => {
           enabled: !!config.showDataLabels,
           useHTML: true,
           formatter: function () {
-            const value = `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
+            const value = `${this.y > 0 ? "+" : ""}${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
             return renderToStaticMarkup(
-              <LabelText value={this.y}>{value}</LabelText>
+              <LabelText value={this.y}>{this.y === 0 ? "No change" : value}</LabelText>
             );
           },
         },

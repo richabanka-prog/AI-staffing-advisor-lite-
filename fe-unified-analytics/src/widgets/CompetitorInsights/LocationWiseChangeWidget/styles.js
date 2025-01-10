@@ -29,4 +29,5 @@ export const LabelText = styled.p`
   color: ${props => props.value > 0 ? "#388E3C" : (props.value < 0 ? "#D32F2F" : "#718096")};
   font-size: 0.8rem;
   font-weight: 400;
+  margin-left: ${props => props.value === 0 ? "-2.5rem" : "0"};
 `
