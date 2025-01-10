@@ -8,6 +8,7 @@ const Tooltip = ({
   config,
   chart
 }) => {
+  console.log("in tooltip")
   return <Portal chart={chart}>
     {
       (formatterContext) => {
