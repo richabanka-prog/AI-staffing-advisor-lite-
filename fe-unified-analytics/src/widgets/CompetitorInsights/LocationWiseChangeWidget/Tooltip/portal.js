@@ -54,7 +54,7 @@ export const TooltipPortal = ({ chart, children }) => {
       const tooltip = context.series.chart.tooltip;
       const textEl = tooltip?.label?.text?.element;
       console.log("textEl", textEl)
-      if (!textEl) return
+      if (!textEl || !textEl.offsetHeight || !textEl.offsetWidth) return
 
       console.log("updating tooltip", textEl.offsetHeight, textEl.offsetWidth)
       console.log("tooltip attrs", tooltip.label.box.attr, tooltip.label.attr, tooltip.label.text.css)
@@ -78,9 +78,9 @@ export const TooltipPortal = ({ chart, children }) => {
 
   const node = chart && document.getElementById(generateTooltipId(chart.index));
 
-  console.log("node context", node, context)
+  console.log("node context", node, context, chart, children)
 
-  return node && context
+  return (node && context)
     ? ReactDOM.createPortal(children(context), node)
     : null;
 };
