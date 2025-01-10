@@ -58,9 +58,11 @@ export const TooltipPortal = ({ chart, children }) => {
 
       console.log("updating tooltip", textEl.offsetHeight, textEl.offsetWidth)
       console.log("tooltip attrs", tooltip.label.box.attr, tooltip.label.attr, tooltip.label.text.css)
+      const height = (textEl.offsetHeight || 50) + 12
+      const width = (textEl.offsetWidth || 50) + 16
       tooltip.label.box.attr({
-        height: textEl.offsetHeight + 12,
-        width: textEl.offsetWidth + 16
+        height,
+        width
       });
 
       tooltip.label.attr({
