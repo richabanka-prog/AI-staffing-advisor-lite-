@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { css } from "styled-components";
 import { useShallow } from "zustand/react/shallow";
 
@@ -12,14 +12,13 @@ import {
 } from "./styles";
 
 import Loader from "../../components/common/Loader";
-import Tab from "../../components/common/RouterTab";
+import Tab from "../../components/common/Tab";
 import Subheader from "../../components/common/Subheader";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import Upgrade from "../Upgrade";
 
 import {
   CAREER_SITE_IDENTIFIERS,
-  DATE_OPTIONS,
   JOB_SITE_IDENTIFIERS,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
@@ -33,7 +32,6 @@ import {
 } from "../../utils/searchHelpers";
 import { buildPayload, getFiltersForDashboard, isProductLocked } from "./helpers";
 import { useFetchCampaigns, useFetchSources } from "../../api/careerSite";
-import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
 export const TAB_OPTIONS = [
   {
@@ -62,8 +60,9 @@ const TAB_CUSTOM_STYLES = (props) => css`
   `;
 
 const CareerAndJobSite = ({ localWidgetFilters }) => {
-  let [searchParams, setSearchParams] = useSearchParams();
+  let [searchParams] = useSearchParams();
   let location = useLocation();
+  let navigate = useNavigate();
 
   const [isDbLoading, toggleDbLoading] = useState(false);
   const [selectedTab, setSelectedTab] = useState("");
@@ -120,33 +119,29 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
     return combined;
   }, [localWidgetFilters, selectedTab, campaigns, sources]);
 
+  const handleTabChange = (tab) => {
+    setEmbedUrl("");
+    setSelectedTab(tab?.title)
+    setTabIdentifiers(tab?.redirect);
+    const params = Object.fromEntries([...searchParams]);
+    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+    }
+    const dashboardId = dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id
+    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId
+    const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    navigate({
+      pathname: tab?.route,
+      search: urlSearchParams,
+    });
+  }
+
   useEffect(() => {
     const tab = TAB_OPTIONS.find((item) => item.route === location.pathname);
     const toSet = tab?.title;
     setSelectedTab(toSet);
     setTabIdentifiers(tab?.redirect);
-    if (toSet === "Career site" || toSet === "Job site") {
-      const params = Object.fromEntries([...searchParams]);
-      const dashboardId = !!tab?.redirect?.dashboardMapIdentifierKey
-        ? dashboards?.[tab?.redirect?.dashboardMapIdentifierKey]?.id
-        : "";
-      if (!!dashboardId) {
-        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
-          dashboards[tab?.redirect?.dashboardMapIdentifierKey]?.id;
-      }
-      const urlSearchParams = "?" + new URLSearchParams(params).toString();
-      setSearchParams(urlSearchParams);
-    }
-  }, [location.pathname, searchParams]);
-
-  useEffect(() => {
-    setEmbedUrl("");
-    const params = Object.fromEntries([...searchParams]);
-    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-      delete params[LOOKER_FILTER_KEYS.FILTER_ID]
-      setSearchParams(params);
-    }
-  }, [selectedTab])
+  }, [location.pathname]);
 
   useEffect(() => {
     Mixpanel.trackEvent("Career and Job Site Analytics Opened", {});
@@ -178,7 +173,7 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
               <Tab
                 options={TAB_OPTIONS}
                 selected={selectedTab}
-                onTabChange={setSelectedTab}
+                onTabChange={handleTabChange}
                 linkKey="route"
                 tabOptionStyle={TAB_CUSTOM_STYLES}
               />
