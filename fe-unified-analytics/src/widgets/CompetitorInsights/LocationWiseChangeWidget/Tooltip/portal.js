@@ -12,7 +12,7 @@ export const TooltipPortal = ({ chart, children }) => {
   );
 
   useEffect(() => {
-    console.log("in portal")
+    console.log("in portal", isInit)
     if (chart) {
       const formatter = function () {
         if (this.points && this.points[0]) {
@@ -46,9 +46,11 @@ export const TooltipPortal = ({ chart, children }) => {
   }, [chart]);
 
   useEffect(() => {
+    console.log("context", context)
     if (context) {
       const tooltip = context.series.chart.tooltip;
       const textEl = tooltip?.label?.text?.element;
+      console.log("textEl", textEl)
       if (!textEl) return
       tooltip.label.box.attr({
         height: textEl.offsetHeight + 12,
@@ -67,6 +69,8 @@ export const TooltipPortal = ({ chart, children }) => {
   }, [context]);
 
   const node = chart && document.getElementById(generateTooltipId(chart.index));
+
+  console.log("node", node, context)
 
   return node && context
     ? ReactDOM.createPortal(children(context), node)
