@@ -20,18 +20,19 @@ export const TooltipPortal = ({ chart, children }) => {
         if (this.points && this.points[0]) {
           if (!isInit.current) {
             isInit.current = true;
+            console.log("refreshing tooltip", this.points[0].point)
             chart.tooltip.refresh([this.points[0].point]);
           }
-
+          console.log("setting context", this.points[0])
           setContext(this.points[0]);
         }
 
-        console.log("points", this.points)
+        console.log("In formatter", chart.index)
         return `<div id="${generateTooltipId(chart.index)}"></div>`;
       };
       console.log("chart", chart)
       if (!!chart?.options?.tooltip) {
-        console.log("updating tooltip")
+        console.log("updating tooltip in chart")
         chart.update({
           tooltip: {
             formatter,
