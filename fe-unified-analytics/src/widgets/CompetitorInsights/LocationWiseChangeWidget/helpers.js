@@ -92,8 +92,8 @@ export const constructChartOptions = (data, config, uiConfig) => {
       tickLength: 0,
     },
     tooltip: {
-      useHTML: true,
-      shared: true,
+      // useHTML: true,
+      // shared: true,
       backgroundColor: "#FFFFFF",
     },
     plotOptions: {

@@ -33,7 +33,12 @@ export const TooltipPortal = ({ chart, children }) => {
       chart.update({
         tooltip: {
           formatter,
-          useHTML: true
+          useHTML: true,
+          style: {
+            "vertical-align": "top",
+            top: "0px",
+            height: "40px"
+          }
         }
       });
     }
@@ -75,32 +80,32 @@ export const TooltipPortal = ({ chart, children }) => {
   //   }
   // }, [chart]);
 
-  // useEffect(() => {
-  //   console.log("context", context)
-  //   if (context) {
-  //     const tooltip = context.series.chart.tooltip;
-  //     const textEl = tooltip?.label?.text?.element;
-  //     console.log("textEl", textEl)
-  //     if (!textEl || !textEl.offsetHeight || !textEl.offsetWidth) return
+  useEffect(() => {
+    console.log("context", context)
+    if (context) {
+      const tooltip = context.series.chart.tooltip;
+      const textEl = tooltip?.label?.text?.element;
+      console.log("textEl", textEl)
+      if (!textEl || !textEl.offsetHeight || !textEl.offsetWidth) return
 
-  //     console.log("updating tooltip", textEl.offsetHeight, textEl.offsetWidth)
-  //     const height = (textEl.offsetHeight || 50) + 12
-  //     const width = (textEl.offsetWidth || 50) + 16
-  //     tooltip.label.box.attr({
-  //       height,
-  //       width
-  //     });
+      console.log("updating tooltip", textEl.offsetHeight, textEl.offsetWidth)
+      const height = (textEl.offsetHeight || 50) + 12
+      const width = (textEl.offsetWidth || 50) + 16
+      tooltip.label.box.attr({
+        height,
+        width
+      });
 
-  //     tooltip.label.attr({
-  //       minHeight: 120,
-  //       minWidth: 100
-  //     });
+      tooltip.label.attr({
+        minHeight: 120,
+        minWidth: 100
+      });
 
-  //     tooltip.label.text.css({
-  //       top: "8px"
-  //     });
-  //   }
-  // }, [context]);
+      tooltip.label.text.css({
+        top: "8px"
+      });
+    }
+  }, [context]);
 
   const node = chart && document.getElementById(generateTooltipId(chart.index));
 
