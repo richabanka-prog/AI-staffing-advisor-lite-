@@ -7,6 +7,7 @@ export const TooltipContainer = styled.div`
   min-width: 60px;
   background-color: #ffffff;
   font-family: 'San Francisco';
+  padding: 0.5rem;
 `
 export const ItemsContainer = styled.div`
   display: flex;

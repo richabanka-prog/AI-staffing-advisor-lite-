@@ -1,25 +1,32 @@
 import React from 'react';
 
-import Portal from './portal';
-import UI from './UI';
+import {
+  TooltipContainer,
+  Title,
+  Item,
+  Text,
+  ItemsContainer
+} from './styles';
 
 const Tooltip = ({
-  data,
-  config,
-  chart
+  title = "",
+  items = []
 }) => {
-  return <Portal chart={chart}>
-    {
-      (formatterContext) => {
-        const { x } = formatterContext;
-        const { xAxisTargetKey, xAxisValueKey, tooltipTargetKey, tooltipValueKey } = config
-        const entry = data?.find(item => item[xAxisTargetKey]?.[xAxisValueKey] === x)
-        const parsed = JSON.parse(entry?.[tooltipTargetKey]?.[tooltipValueKey] || "{}")
-        const items = Object.entries(parsed).map(([label, value]) => ({ label, value }))
-        return <UI title={x} items={items} />
-      }
-    }
-  </Portal>
+  return (
+    <TooltipContainer>
+      <Title>{title}</Title>
+      <ItemsContainer>
+        {
+          items?.map((item) => (
+            <Item key={item.label}>
+              <Text>{item.label}</Text>
+              <Text>{item.value}</Text>
+            </Item>
+          ))
+        }
+      </ItemsContainer>
+    </TooltipContainer>
+  );
 }
 
 export default Tooltip;

@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { LabelText } from './styles';
 
+import Tooltip from './Tooltip';
+
 import { getChartHeight, formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
 const POSITIVE_COLOR = "#525DC2"
@@ -48,6 +50,8 @@ export const constructChartOptions = (data, config, uiConfig) => {
     xAxisValueKey,
     yAxisTargetKey,
     yAxisValueKey,
+    tooltipTargetKey,
+    tooltipValueKey
   } = config
 
   return {
@@ -92,12 +96,17 @@ export const constructChartOptions = (data, config, uiConfig) => {
       tickLength: 0,
     },
     tooltip: {
-      // useHTML: true,
-      // shared: true,
-      // backgroundColor: "#FFFFFF",
-      style: {
-        pointerEvents: "auto"
-      }
+      useHTML: true,
+      backgroundColor: "rgba(256, 256, 256, 0.9)",
+      shared: true,
+      formatter: function () {
+        const entry = data?.find(item => item[xAxisTargetKey]?.[xAxisValueKey] === this.x)
+        const parsed = JSON.parse(entry?.[tooltipTargetKey]?.[tooltipValueKey] || "{}")
+        const items = Object.entries(parsed).map(([label, value]) => ({ label, value }))
+        return renderToStaticMarkup(
+          <Tooltip title={this.x} items={items} />
+        );
+      },
     },
     plotOptions: {
       bar: {
