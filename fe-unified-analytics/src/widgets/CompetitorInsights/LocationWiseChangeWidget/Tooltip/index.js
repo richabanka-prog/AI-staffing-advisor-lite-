@@ -8,12 +8,10 @@ const Tooltip = ({
   config,
   chart
 }) => {
-  console.log("in tooltip")
   return <Portal chart={chart}>
     {
       (formatterContext) => {
-        console.log({ formatterContext })
-        const { x, y } = formatterContext;
+        const { x } = formatterContext;
         const { xAxisTargetKey, xAxisValueKey, tooltipTargetKey, tooltipValueKey } = config
         const entry = data?.find(item => item[xAxisTargetKey]?.[xAxisValueKey] === x)
         const parsed = JSON.parse(entry?.[tooltipTargetKey]?.[tooltipValueKey] || "{}")
