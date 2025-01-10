@@ -13,6 +13,8 @@ import Tooltip from './Tooltip';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 import { constructChartOptions, parseOptions } from './helpers';
+import { HighchartsReact } from 'highcharts-react-official';
+import Highcharts from "highcharts";
 
 const LocationWiseChangeWidget = ({
   config,
@@ -103,7 +105,8 @@ const LocationWiseChangeWidget = ({
       {
         (!!chartOptions) && (
           <ChartContainer>
-            <Chart options={chartOptions} callback={callback} />
+            {/* <Chart options={chartOptions} callback={callback} /> */}
+            <HighchartsReact highcharts={Highcharts} options={chartOptions} callback={callback} />
             <Tooltip data={data} config={config} chart={chart} />
           </ChartContainer>
         )

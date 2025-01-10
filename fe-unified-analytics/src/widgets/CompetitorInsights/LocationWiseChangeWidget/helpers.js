@@ -94,7 +94,10 @@ export const constructChartOptions = (data, config, uiConfig) => {
     tooltip: {
       // useHTML: true,
       // shared: true,
-      backgroundColor: "#FFFFFF",
+      // backgroundColor: "#FFFFFF",
+      style: {
+        pointerEvents: "auto"
+      }
     },
     plotOptions: {
       bar: {

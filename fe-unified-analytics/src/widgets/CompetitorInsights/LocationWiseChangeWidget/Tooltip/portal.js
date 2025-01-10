@@ -20,9 +20,10 @@ export const TooltipPortal = ({ chart, children }) => {
 
           // TODO: Is there a better way to create tooltip DOM container?
           setTimeout(() => {
+            console.log("refreshing tooltip", this.point)
             chart.tooltip.refresh.apply(chart.tooltip, [this.point]);
             chart.tooltip.hide(0);
-          });
+          }, 50);
         }
 
         setContext(this);
