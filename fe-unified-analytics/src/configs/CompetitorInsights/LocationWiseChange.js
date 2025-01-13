@@ -66,7 +66,7 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
     "#C5E08C",
     "#9FA6B2"
   ],
-  "chartHeight": 300
+  "chartHeight": 350
 }
 
 // export const LOCATION_WISE_CHANGE_DATA = [

@@ -8,7 +8,6 @@ export const CompetitorTrendWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  padding: 0 1rem;
   gap: ${props => props.isEmpty ? "0" : "1rem"};
   flex: 1;
   height: 100%;
@@ -19,10 +18,10 @@ export const Header = styled.div`
   justify-content: space-between;
   gap: 1rem;
   border-bottom: 1px solid #E2E8F0;
-  padding-right: 1rem;
+  padding-right: 1.5rem;
 
   ${Option} {
-    padding: 0.5rem 0.8rem;
+    padding: 0.8rem 1rem;
   }
 
   ${(props) =>

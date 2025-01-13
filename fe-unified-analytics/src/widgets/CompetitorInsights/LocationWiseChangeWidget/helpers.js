@@ -120,14 +120,14 @@ export const constructChartOptions = (data, config, uiConfig) => {
             );
           },
         },
-        borderRadius: '3px',
-        pointWidth: 20,
-        pointPadding: 0.6
+        borderRadius: '6px',
+        pointWidth: 18,
+        pointPadding: 1
       },
       series: {
-        groupPadding: 0,
-        pointWidth: 25,
-        pointPadding: 0.5
+        // groupPadding: 0,
+        // pointWidth: 25,
+        // pointPadding: 0.9
       }
     },
     series: [

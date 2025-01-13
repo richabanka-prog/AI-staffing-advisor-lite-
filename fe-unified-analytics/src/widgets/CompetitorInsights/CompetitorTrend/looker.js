@@ -28,6 +28,9 @@ looker.plugins.visualizations.add({
       </style>
     `;
 
+    element.style.width = "100%"
+    element.style.margin = "0"
+
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";

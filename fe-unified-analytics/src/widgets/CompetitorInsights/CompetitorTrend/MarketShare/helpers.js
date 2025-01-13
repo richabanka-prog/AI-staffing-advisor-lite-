@@ -49,16 +49,26 @@ const parseChartData = (data, config) => {
   if (!data?.length || !config) return []
 
   const categories = getCategories(data, config)
-  return categories.map((category, index) => ({
+  const categoryData = categories.map((category, index) => ({
     name: category,
     color: config?.colors[index],
-    data: data
-      .filter(item => item?.[config.labelTargetKey]?.[config.labelValueKey] === category)
-      .map(item => ({
-        x: Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]),
-        y: item[config.valueTargetKey]?.[config.valueValueKey]
-      }))
+    data: (() => {
+      const allDates = [...new Set(data.map(item =>
+        Date.parse(item[config.dateTargetKey]?.[config.dateValueKey])
+      ))].sort();
+      return allDates.map(date => {
+        const matchingPoint = data.find(item =>
+          item?.[config.labelTargetKey]?.[config.labelValueKey] === category &&
+          Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]) === date
+        );
+        return {
+          x: date,
+          y: matchingPoint ? matchingPoint[config.valueTargetKey]?.[config.valueValueKey] : 0
+        };
+      });
+    })()
   }))
+  return categoryData
 }
 
 export const constructChart = ({ data, config, uiConfig }) => {

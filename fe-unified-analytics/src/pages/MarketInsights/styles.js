@@ -52,7 +52,7 @@ export const TabsContainer = styled.div`
 
   ${TabContainer} {
     background-color: inherit;
-    gap: 0.5rem;
+    gap: 1.5rem;
   }
 
   ${Option} {

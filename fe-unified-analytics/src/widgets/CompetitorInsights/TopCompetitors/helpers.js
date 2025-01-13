@@ -4,7 +4,7 @@ import { RightAlign } from "./styles";
 
 import DiffCell from "./DiffCell";
 import InfoDropdown from "./InfoDropdown";
-
+import InfoHeader from "./InfoHeader";
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
 
 const COLUMNS_CONFIG = [
@@ -45,8 +45,8 @@ const COLUMNS_CONFIG = [
     "type": "currency",
     "shouldShowDiff": true,
     "diffTargetKey": "top_competitors.recruitment_spent_diff",
-    "diffValueKey": "rendered"
-
+    "diffValueKey": "rendered",
+    "infoText": "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
   },
   {
     "title": "Locations",
@@ -87,11 +87,13 @@ export const getColumns = (config, data) => {
   const currency = getCurrencyKey(data)
 
   return COLUMNS_CONFIG.map((col) => ({
-    header: (NUMBER_TYPES.includes(col.type) && !col?.shouldShowDiff) ? (
-      <RightAlign>{col.title}</RightAlign>
-    ) : (
-      col.title
-    ),
+    header: () => {
+      if (NUMBER_TYPES.includes(col.type) && !col?.shouldShowDiff) {
+        return <RightAlign>{col.title}</RightAlign>
+      }
+      if (!!col.infoText) return <InfoHeader title={col.title} infoText={col.infoText} />
+      return col.title
+    },
     accessorFn: (row) => row[col.dataTargetKey][col.dataValueKey],
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",

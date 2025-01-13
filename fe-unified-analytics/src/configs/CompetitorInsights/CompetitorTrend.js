@@ -40,10 +40,10 @@ export const COMPETITOR_TREND_CONFIG = {
     "valueType": "percentage",
     "colors": [
       "#525DC2",
-      "#649EF5",
-      "#59CEE0",
-      "#ED8C8C",
-      "#A7A7A7"
+      "#7CE0F0",
+      "#82B2F9",
+      "#7681E8",
+      "#649EF5"
     ],
     "isTriggerLocalFilterRequired": false,
     "chartHeight": {

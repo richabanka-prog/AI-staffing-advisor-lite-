@@ -51,6 +51,10 @@ export const UpdateItem = styled.div`
   padding: 1rem 0;
   border-bottom: 1px solid #E2E8F0;
 
+  img {
+    margin-top: 0.2rem;
+  }
+
   &:last-child {
     border-bottom: none;
   }
@@ -63,11 +67,11 @@ export const UpdateContent = styled.div`
 `
 export const UpdateTitle = styled.div`
   color: #3D4759;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 500;
 `
 export const UpdateDescription = styled.div`
   color: #3D4759;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 400;
 `
