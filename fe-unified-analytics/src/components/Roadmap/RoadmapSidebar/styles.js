@@ -20,11 +20,14 @@ export const RoadmapSidebarOption = styled.div`
   border-radius:8px;
   width: 100%;
   padding: 0px 16px;
+  background: ${props => props.isSelected ? "#E4E8FF" : "inherit"};
   &:hover {
-    background: #e4e8ff;
+    background-color: ${props => !props.isSelected ? "#E2E8F0" : "#E4E8FF"};
+    color: ${props => !props.isSelected ? "#3D4759" : "#303F9F"};
   }
+  
   // text styles
-  color: #303f9f;
+  color: ${props => props.isSelected ? "#303F9F" : "#3D4759"};
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;

@@ -622,6 +622,10 @@ function MainApp() {
           setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
           isHamburgerMenuOpen={isHamburgerMenuOpen}
           isNavbarFilterVisible={isNavbarFilterVisible}
+          roadmapIframe={roadmapIframe}
+          setRoadmapIframe={setRoadmapIframe}
+          showRoadmapFeature={showRoadmapFeature}
+          unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
         />
         {
           !isRoadmapRoute && (
@@ -643,7 +647,7 @@ function MainApp() {
             />
           )
         }
-        <ContentContainer isSidebarExpanded={isSidebarExpanded} doesHaveFilters={!!(location?.pathname === PROGRAMMATIC_ROUTE)}>
+        <ContentContainer isSidebarExpanded={isSidebarExpanded} doesHaveFilters={!!(location?.pathname === PROGRAMMATIC_ROUTE)} isRoadmapRoute={!!isRoadmapRoute}>
           <Routes>
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
             <Route path={MARKET_INSIGHTS_ROUTE} element={<MarketInsights />} />

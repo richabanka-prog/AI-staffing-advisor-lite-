@@ -9,11 +9,7 @@ const RoadmapSidebar = ({selectedOption, handleOptionChange, RoadmapSidebarOptio
       {RoadmapSidebarOptions.map((option, index) => (
         <RoadmapSidebarOption
           key={index}
-          style={{
-            background:
-              selectedOption === option.value ? "#e4e8ff" : "transparent",
-            color: selectedOption === option.value ? "#303F9F" : "#3D4759",
-          }}
+          isSelected={selectedOption === option.value}
           onClick={() => handleOptionChange(option?.value)}
         >
           <Icon

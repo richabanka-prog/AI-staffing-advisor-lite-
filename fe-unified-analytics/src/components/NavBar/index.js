@@ -28,6 +28,7 @@ import { useGlobalDataStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
 import { ROADMAP_ROUTE } from "../../constants/AppRoutes";
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
+import Tooltip from "../common/Tooltip";
 
 const NavBar = ({
   saveViewEnabled = true,
@@ -150,7 +151,6 @@ const NavBar = ({
         <RoadmapNavBar
           isRoadmapIframeNavbar={isRoadmapIframeNavbar}
           handleRoadmapIframeBackClick={handleRoadmapIframeBackClick}
-          searchParams={searchParams}
         />
       )}
       {/* <AppSwitcher id="app-switch"/> */}
@@ -158,11 +158,12 @@ const NavBar = ({
         {!roadmapIframe && (
           <>
             {showRoadmapFeature && (
-              <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`}>
+              <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`} state={{ prevLocation: location.pathname, prevSearchParams: searchParams.toString() }}>
                 <RoadmapLogo>
-                  <Icon
-                    name="giftbox"
-                    alt="roadmap-logo"
+                  <Tooltip text="Roadmap" position="bottom">
+                    <Icon
+                      name="giftbox"
+                      alt="roadmap-logo"
                     style={{
                       cursor: "pointer",
                       display: "flex",
@@ -177,6 +178,7 @@ const NavBar = ({
                         {unseenRoadmapFeaturesCount}
                       </NotificationIcon>
                     )}
+                  </Tooltip>
                 </RoadmapLogo>
               </Link>
             )}
