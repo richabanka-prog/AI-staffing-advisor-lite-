@@ -68,12 +68,21 @@ const parseChartData = (data, config, type) => {
   return categories.map((category, index) => ({
     name: category,
     color: config?.colors[index],
-    data: data
-      .filter(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
-      .map(item => ({
-        x: Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]),
-        y: item[config.yAxisTargetKey]?.[config.yAxisValueKey]
-      }))
+    data: (() => {
+      const allDates = [...new Set(data.map(item =>
+        Date.parse(item[config.dateTargetKey]?.[config.dateValueKey])
+      ))].sort();
+      return allDates.map(date => {
+        const matchingPoint = data.find(item =>
+          item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category &&
+          Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]) === date
+        );
+        return {
+          x: date,
+          y: matchingPoint ? matchingPoint[config.yAxisTargetKey]?.[config.yAxisValueKey] : 0
+        };
+      });
+    })()
   }))
 }
 

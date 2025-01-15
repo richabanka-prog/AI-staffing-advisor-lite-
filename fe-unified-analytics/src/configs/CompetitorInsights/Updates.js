@@ -26,7 +26,7 @@ export const UPDATES_DATA = [
       "filterable_value": "\"AT&T has increased salaries  in Texas by 16.32%.\""
     },
     "competitor_updates.value": {
-      "value": "16.32%",
+      "value": "16.82%",
       "filterable_value": "\"16.32%\""
     },
     "competitor_updates.location": {

@@ -5,6 +5,7 @@ import { UpdateDescription } from './styles';
 import InfoDropdown from './InfoDropdown';
 
 import { STRING_SEPARATOR } from '../../../constants/AppConstants';
+import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
 const UPDATE_TYPES = [
   {
@@ -29,7 +30,7 @@ const UPDATE_TYPES = [
     description: "$$1 has $$2 their hiring volume by $$3 in the last month",
     getDescription: (item, config) => {
       const clientName = item[config.clientTargetKey][config.clientValueKey]
-      const diff = parseInt(item[config.updateTargetKey][config.updateValueKey].replace("%", ""))
+      const diff = formatNumberThousandSeparatedWithoutCurrency(parseFloat(item[config.updateTargetKey][config.updateValueKey].replace("%", "")), "standard", 0, 0)
       const diffString = diff > 0 ? "increased" : "decreased"
       const descStr = `${clientName} has ${diffString} their hiring volume by ${diff}% in the current month`
       return <UpdateDescription>{descStr}</UpdateDescription>
@@ -41,7 +42,7 @@ const UPDATE_TYPES = [
     description: "$$1 has $$2 salaries for $$3 in $$4 by $$5",
     getDescription: (item, config) => {
       const clientName = item[config.clientTargetKey][config.clientValueKey]
-      const diff = parseInt(item[config.updateTargetKey][config.updateValueKey].replace("%", ""))
+      const diff = formatNumberThousandSeparatedWithoutCurrency(parseFloat(item[config.updateTargetKey][config.updateValueKey].replace("%", "")), "standard", 0, 0)
       const diffString = diff > 0 ? "increased" : "decreased"
       const location = item[config.locationTargetKey][config.locationValueKey]
       const descStr = `${clientName} has ${diffString} salaries by ${diff}% in ${location}`

@@ -99,7 +99,7 @@ export const getColumns = (config, data) => {
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
       if (!cell.getValue() && cell.getValue() !== 0) {
-        if (NUMBER_TYPES.includes(col?.type)) {
+        if (NUMBER_TYPES.includes(col?.type) && !col?.shouldShowDiff) {
           return <RightAlign>-</RightAlign>;
         }
         return "-";
