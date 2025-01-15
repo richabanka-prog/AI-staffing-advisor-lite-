@@ -6,7 +6,17 @@ import { LabelText } from './styles';
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
-import { LabelText } from './styles';
+
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
+}
+
+const parseSecondsForLabel = (secondsValue) => {
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+  return parseSeconds(secondsValue)
+}
 
 export const parseOptions = (optionsStr, config) => {
   const defaultOpt = config.defaultOption
@@ -25,17 +35,6 @@ export const parseOptions = (optionsStr, config) => {
   } catch (e) {
     return [defaultOpt]
   }
-}
-
-const parseSeconds = (secondsValue) => {
-  const date = new Date(secondsValue * 1000);
-  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
-}
-
-const parseSecondsForLabel = (secondsValue) => {
-  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
-  return parseSeconds(secondsValue)
 }
 
 export const constructChartOptions = ({ data, config, uiConfig, selections }) => {
