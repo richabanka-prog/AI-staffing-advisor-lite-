@@ -1,5 +1,10 @@
 import { COMPETITOR_INSIGHTS_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 
+export const DEFAULT_CATEGORY_ID = "132054"
+export const DEFAULT_CATEGORY_LABEL = "Account Manager"
+export const DEFAULT_LOCATION_ID = "268"
+export const DEFAULT_LOCATION_LABEL = "New York-Newark-Jersey City MSA, NY"
+
 export const CATEGORY_ID = "category_mapping.talent_profile_id";
 export const CATEGORY_LABEL = "category_mapping.talent_profile_label";
 export const LOCATION_ID = "location_mapping.location_id";
@@ -10,12 +15,17 @@ export const CATEGORY_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_categ
 export const LOCATION_ID_COMPETITOR = "competitor_inbound_norm_jobs.job_country_code";
 export const LOCATION_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_country";
 
+export const CATEGORY_ID_IN_LOCATION_MAPPING = "location_mapping.talent_profile_id";
+
 const UNLOCK_TITLE = "Unlock premium access"
 const UNLOCK_TEXT_1 = "Elevate your recruitment strategy with our advanced Competitor Insights feature. Gain a comprehensive view of your competitors' performance and stay ahead."
 const UNLOCK_TEXT_2 = "Interested? Contact your account manager, and our team will reach out!"
 
-const LOCKED_TITLE = "Select a specific client to view insights"
-const LOCKED_TEXT = "This page provides insights tailored to specific clients, helping you understand their competitive landscape.."
+const LOCKED_TITLE_CLIENT = "Select a specific client to view insights"
+const LOCKED_TEXT_CLIENT = "This page provides insights tailored to specific clients, helping you understand their competitive landscape.."
+
+const LOCKED_TITLE_CATEGORY = "Select a specific category and location to view insights"
+const LOCKED_TEXT_CATEGORY = "This page provides insights tailored to specific categories, helping you understand their competitive landscape.."
 
 export const SEARCH_PARAMS_KEYS = {
   CATEGORY_ID: "categoryId",
@@ -59,10 +69,6 @@ export const TABS = [
     label: "Overview",
     icon: "chart-in-box",
     activeIcon: "chart-in-box-blue",
-    lockedTexts: {
-      title: LOCKED_TITLE,
-      texts: [LOCKED_TEXT]
-    }
   },
   {
     ...PROGRAMMATIC_IDENTIFIERS,
@@ -72,8 +78,14 @@ export const TABS = [
     icon: "badge-grey",
     activeIcon: "badge-blue",
     lockedTexts: {
-      title: LOCKED_TITLE,
-      texts: [LOCKED_TEXT]
+      client: {
+        title: LOCKED_TITLE_CLIENT,
+        texts: [LOCKED_TEXT_CLIENT]
+      },
+      category: {
+        title: LOCKED_TITLE_CATEGORY,
+        texts: [LOCKED_TEXT_CATEGORY]
+      }
     },
     unlockTexts: {
       title: UNLOCK_TITLE,

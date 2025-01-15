@@ -28,6 +28,7 @@ import PremiumFeature from "../../components/common/PremiumFeature";
 import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
 import Locked from "./Locked";
+import CompetitorInsights from "../CompetitorInsights";
 
 import {
   CATEGORY_ID,
@@ -43,6 +44,11 @@ import {
   LOCATION_ID_COMPETITOR,
   LOCATION_LABEL_COMPETITOR,
   CATEGORY_ID_COMPETITOR,
+  CATEGORY_ID_IN_LOCATION_MAPPING,
+  DEFAULT_CATEGORY_ID,
+  DEFAULT_CATEGORY_LABEL,
+  DEFAULT_LOCATION_ID,
+  DEFAULT_LOCATION_LABEL,
 } from "./constants";
 import { getAgencyId, dropdownFormatter, UPDATED_AT_KEY } from "./helpers";
 
@@ -51,10 +57,15 @@ import {
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
-import { useFetchCategories, useFetchCompetitors, useFetchCompetitorsLocations, useFetchLastUpdatedAt, useFetchMarketLocations } from "../../api/marketingInsights";
+import {
+  useFetchCategories,
+  useFetchCompetitors,
+  useFetchCompetitorsLocations,
+  useFetchLastUpdatedAt,
+  useFetchMarketLocations
+} from "../../api/marketingInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import CompetitorInsights from "../CompetitorInsights";
-import { buildCategoriesPayload, buildCompetitorsLocationsPayload, buildCompetitorsPayload, buildLastUpdatedAtPayload, buildLocationsPayload, buildMILocationsPayload } from "./apiHelpers";
+import { buildCategoriesPayload, buildCompetitorsLocationsPayload, buildCompetitorsPayload, buildLastUpdatedAtPayload, buildMILocationsPayload } from "./apiHelpers";
 import { COMPETITOR_INSIGHTS_ROUTE, COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 
 const MarketInsights = () => {
@@ -93,62 +104,41 @@ const MarketInsights = () => {
 
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
-  const [selectedTab, setSelectedTab] = useState(TABS[0].label);
+  const [selectedTab, setSelectedTab] = useState("");
 
   const agencyId = getAgencyId({ hierarchy, filters: globalFilters })
 
-  // const [
-  //   {
-  //     data: { data: categoriesList = [] } = {},
-  //     isLoading: isCategoriesListLoading,
-  //   },
-  //   {
-  //     data: { data: locationsList = [] } = {},
-  //     isLoading: isLocationsListLoading,
-  //   },
-  // ] = useFetchCategoriesAndLocationsData(
-  //   globalFilters,
-  //   category,
-  //   models,
-  //   selectedTab === TABS[0].label
-  // );
-
   const { data: { data: categoryList = [] } = [], isLoading: isCategoriesLoading } =
     useFetchCategories(
-      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
       buildCategoriesPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
     );
 
   const { data: { data: miLocationList = [] } = [], isLoading: isMiLocationsLoading } =
     useFetchMarketLocations(
-      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
-      buildMILocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildMILocationsPayload(category, { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
       selectedTab === TABS[0].label
     );
 
   const { data: { data: competitors = [] } = [], isLoading: isCompetitorsLoading } =
     useFetchCompetitors(
-      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
       buildCompetitorsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
       selectedTab === TABS[1].label
     );
 
   const { data: { data: competitorsLocations = [] } = [], isLoading: isCompetitorsLocationsLoading } =
     useFetchCompetitorsLocations(
-      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
       buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
       selectedTab === TABS[1].label
     );
 
   const { data: { data: lastUpdatedAt = [] } = [] } =
     useFetchLastUpdatedAt(
-      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
       buildLastUpdatedAtPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
     );
 
   const locationsList = useMemo(() => {
     if (selectedTab === TABS[0].label) {
-      return miLocationList.slice(0, 50)
+      return miLocationList
     }
     return competitorsLocations
   }, [miLocationList, competitorsLocations, selectedTab])
@@ -164,14 +154,14 @@ const MarketInsights = () => {
 
   const locations = useMemo(() => {
     if (selectedTab === TABS[0].label) {
-      if (!locationsList?.length) return []
+      if (!locationsList?.length) return [{ id: DEFAULT_LOCATION_ID, value: DEFAULT_LOCATION_LABEL }]
       return locationsList
         .map((item) => ({
           id: `${item[LOCATION_ID]}`,
           value: `${item[LOCATION_LABEL]}`,
           [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID]}`,
         }))
-        .filter((item) => !!item.id && !!item.value)
+        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
     if (selectedTab === TABS[1].label) {
       if (!competitorsLocations?.length) return []
@@ -188,22 +178,33 @@ const MarketInsights = () => {
   }, [locationsList, competitorsLocations, selectedTab, globalFilters])
 
   const categories = useMemo(() => {
-    if (!categoryList?.length) return []
-    const categoryIdKey = selectedTab === TABS[0].label ? CATEGORY_ID : CATEGORY_ID_COMPETITOR
+    if (selectedTab === TABS[0].label) {
+      if (!categoryList?.length) return [{ id: DEFAULT_CATEGORY_ID, value: DEFAULT_CATEGORY_LABEL }]
+      return categoryList
+        .map((item) => ({
+          id: `${item[CATEGORY_ID]}`,
+          value: `${item[CATEGORY_LABEL]}`,
+        }))
+        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
+    }
+    if (selectedTab === TABS[1].label) {
+      if (!categoryList?.length) return []
+      const categoryIdKey = selectedTab === TABS[0].label ? CATEGORY_ID_IN_LOCATION_MAPPING : CATEGORY_ID_COMPETITOR
 
-    const filteredCategories = categoryList
-      .map((item) => ({
-        id: `${item[CATEGORY_ID]}`,
-        value: `${item[CATEGORY_LABEL]}`,
-      }))
-      .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
+      const filteredCategories = categoryList
+        .map((item) => ({
+          id: `${item[CATEGORY_ID]}`,
+          value: `${item[CATEGORY_LABEL]}`,
+        }))
+        .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
 
-    const categoriesWithLocation = filteredCategories.filter(item => {
-      const loc = locationsList?.find(loc => loc[categoryIdKey] === item.id)
-      return !!loc
-    })
+      const categoriesWithLocation = filteredCategories.filter(item => {
+        const loc = locationsList?.find(loc => loc[categoryIdKey] === item.id)
+        return !!loc
+      })
 
-    return categoriesWithLocation
+      return categoriesWithLocation
+    }
   }, [categoryList, selectedTab, locationsList, competitorsLocations])
 
   const handleTabChange = (opt) => {
@@ -305,10 +306,24 @@ const MarketInsights = () => {
     });
   };
 
-  const canShowCompetitorInsights = (selectedTab === TABS[1].label && globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] && !!showCompetitorInsights)
-  const lockType = !showCompetitorInsights ? "unlock" : "locked"
+  const canShowCompetitorInsights = (() => {
+    if (selectedTab === TABS[1].label && !!showCompetitorInsights) {
+      const isClientSelected = !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+      const isCategorySelected = !!categories?.length && !!category
+      const isLocationSelected = !!locations?.length && !!location
+      return isClientSelected && isCategorySelected && isLocationSelected
+    }
+    return false
+  })()
+  const lockTexts = (() => {
+    if (selectedTab === TABS[1].label) {
+      if (!showCompetitorInsights) return TABS[1].unlockTexts
+      if (!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
+      if (!category || !categories?.length) return TABS[1].lockedTexts.category
+    }
+  })()
 
-  const isLoading = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !embedUrl
+  const isLoading = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !embedUrl || !hierarchy
 
   const updatedAtDate = lastUpdatedAt?.[0]?.[UPDATED_AT_KEY] ? format(parse(lastUpdatedAt?.[0]?.[UPDATED_AT_KEY], "yyyy-MM-dd", new Date()), "MMM dd, yyyy") : ""
 
@@ -404,7 +419,7 @@ const MarketInsights = () => {
               <>
                 {
                   (!isLoading) && (
-                    <Locked {...(lockType === "unlock" ? TABS[1].unlockTexts : TABS[1].lockedTexts)} />
+                    <Locked {...lockTexts} />
                   )
                 }
               </>

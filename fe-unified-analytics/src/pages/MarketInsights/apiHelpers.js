@@ -11,6 +11,8 @@ export const buildCategoriesPayload = (lookerFilter, models) => {
   agencyId = lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
   clientId = lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
 
+  if (!clientId || !agencyId) return null;
+
   const payload = {
     model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
     view: "category_mapping",
@@ -33,8 +35,8 @@ export const buildCategoriesPayload = (lookerFilter, models) => {
   return payload;
 };
 
-export const buildMILocationsPayload = (lookerFilter, models) => {
-  if (!Object.entries(lookerFilter || {})?.length || !models) return null;
+export const buildMILocationsPayload = (categoryId, lookerFilter, models) => {
+  if (!Object.entries(lookerFilter || {})?.length || !models || !categoryId) return null;
 
   const payload = {
     model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
@@ -45,6 +47,7 @@ export const buildMILocationsPayload = (lookerFilter, models) => {
       "location_mapping.talent_profile_id",
     ],
     filters: {
+      "location_mapping.talent_profile_id": categoryId,
       // "location_mapping.main_agency_id": lookerFilter[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
       // "location_mapping.main_client_id": lookerFilter[LOOKER_FILTER_KEYS.CLIENT_ID] || ""
     },
@@ -56,7 +59,7 @@ export const buildMILocationsPayload = (lookerFilter, models) => {
 };
 
 export const buildCompetitorsLocationsPayload = (filters, models) => {
-  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
+  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || !filters?.[LOOKER_FILTER_KEYS.AGENCY_ID]) return null;
 
   const payload = {
     model: getModel(models, COMPETITOR_INSIGHTS_IDENTIFIERS.modelKey),
@@ -79,7 +82,7 @@ export const buildCompetitorsLocationsPayload = (filters, models) => {
 };
 
 export const buildCompetitorsPayload = (filters, models) => {
-  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
+  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || !filters?.[LOOKER_FILTER_KEYS.AGENCY_ID]) return null;
 
   const payload = {
     model: getModel(models, COMPETITOR_INSIGHTS_IDENTIFIERS.modelKey),
@@ -108,7 +111,7 @@ export const buildCompetitorsPayload = (filters, models) => {
 }
 
 export const buildLastUpdatedAtPayload = (filters, models) => {
-  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
+  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || !filters?.[LOOKER_FILTER_KEYS.AGENCY_ID]) return null;
 
   const payload = {
     model: getModel(models, COMPETITOR_INSIGHTS_IDENTIFIERS.modelKey),

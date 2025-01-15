@@ -6,6 +6,7 @@ export const COMPETITORS_JOB_QUALITY_CONFIG = {
   "yAxisTargetKey": "job_quality.original_job_overall_score",
   "yAxisValueKey": "value",
   "yAxisType": "percentage",
+  "yAxisTitle": "Job quality",
   "convertToPercentage": true,
   "showDataLabels": false,
   "colors": [

@@ -26,7 +26,7 @@ export const COMPETITOR_TREND_CONFIG = {
     ],
     "chartHeight": {
       "comparison": 300,
-      "trend": 250
+      "trend": 300
     }
   },
   "marketShare": {
@@ -49,7 +49,7 @@ export const COMPETITOR_TREND_CONFIG = {
     ],
     "chartHeight": {
       "comparison": 350,
-      "trend": 250
+      "trend": 300
     }
   },
   "salary": {
@@ -70,7 +70,7 @@ export const COMPETITOR_TREND_CONFIG = {
     ],
     "chartHeight": {
       "comparison": 350,
-      "trend": 250
+      "trend": 300
     }
   },
 }
@@ -377,6 +377,52 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.metric_report": {
       "value": "1.23",
       "rendered": "1.23"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
+    },
+    "trend_view.month_name": {
+      "value": "Dec"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    },
+    "trend_view.month": {
+      "value": "2024-12-01",
+      "filterable_value": "\"2024-12-01\""
+    },
+    "trend_view.metric": {
+      "value": 2.044378,
+      "rendered": "2.04"
+    },
+    "trend_view.metric_report": {
+      "value": "2.04",
+      "rendered": "2.04"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Spectrum"
+    },
+    "trend_view.month_name": {
+      "value": "Dec"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    },
+    "trend_view.month": {
+      "value": "2024-12-01",
+      "filterable_value": "\"2024-12-01\""
+    },
+    "trend_view.metric": {
+      "value": 0.972326,
+      "rendered": "0.97"
+    },
+    "trend_view.metric_report": {
+      "value": "0.97",
+      "rendered": "0.97"
     }
   }
 ]

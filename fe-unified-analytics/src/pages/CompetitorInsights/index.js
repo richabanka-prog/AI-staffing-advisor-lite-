@@ -32,23 +32,16 @@ const CompetitorInsights = () => {
               config={COMPETITOR_TREND_CONFIG}
               data={COMPETITOR_TREND_DATA}
               filters={{
-                tab: "Salary"
+                tab: "Market Share"
               }}
               onTriggerLocalFilter={(val) => {
                 console.log("trigger change", val)
               }}
             />
           </div>
-          <div style={{ display: "flex", gap: "1rem", height: "50vh", flex: "1" }}>
-            <BarChartWidget
-              data={COMPETITORS_JOB_QUALITY_DATA}
-              config={COMPETITORS_JOB_QUALITY_CONFIG}
-              uiConfig={{ width: 1378 }}
-            />
-          </div>
         </div>
         <div style={{ display: "flex", gap: "1rem", overflow: "auto" }}>
-          <div style={{ display: "flex", gap: "1rem", height: "40vh", flex: "1" }}>
+          <div style={{ display: "flex", gap: "1rem", height: "50vh", flex: "1" }}>
             <LocationWiseChangeWidget
               config={LOCATION_WISE_CHANGE_CONFIG}
               data={LOCATION_WISE_CHANGE_DATA}
@@ -60,13 +53,16 @@ const CompetitorInsights = () => {
               onTriggerLocalFilter={(val) => {
                 console.log("trigger change location", val)
               }}
+              uiConfig={{ height: 1486 }}
             />
           </div>
-          {/* <div style={{ display: "flex", gap: "1rem", height: "40vh", flex: "2" }}>
-            <CompetitorBenefits
-              config={COMPETITOR_BENEFITS_CONFIG}
+          <div style={{ display: "flex", gap: "1rem", height: "50vh", width: "400px" }}>
+            <BarChartWidget
+              data={COMPETITORS_JOB_QUALITY_DATA}
+              config={COMPETITORS_JOB_QUALITY_CONFIG}
+              uiConfig={{ width: 1378 }}
             />
-          </div> */}
+          </div>
         </div>
         <div style={{ display: "flex", gap: "1rem", overflow: "auto" }}>
           <div style={{ display: "flex", gap: "1rem", height: "55vh", flex: "1" }}>
