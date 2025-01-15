@@ -4,17 +4,13 @@ import React, { useMemo } from 'react';
 import {
   ChartContainer,
   Description,
-  Legend,
-  LegendBullet,
-  LegendsContainer,
-  LegendText,
   RecruitementSpendContainer
 } from './styles';
 
 import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
-import { constructChart, getLegends } from './helpers';
+import { constructChart } from './helpers';
 
 const DESCRIPTION = "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
 
@@ -29,8 +25,6 @@ const RecruitementSpend = ({
     return constructChart({ data, config, uiConfig, type });
   }, [data, config, uiConfig, type]);
 
-  const legends = getLegends(data, config, type)
-
   return (
     <RecruitementSpendContainer>
       {
@@ -40,25 +34,9 @@ const RecruitementSpend = ({
       }
       {
         (!!chartOptions) && (
-          <>
-            <ChartContainer>
-              <Chart options={chartOptions} />
-            </ChartContainer>
-            {/* {
-              !!legends?.length && (
-                <LegendsContainer>
-                  {
-                    legends.map(legend => (
-                      <Legend key={legend.name}>
-                        <LegendBullet color={legend.color} />
-                        <LegendText>{legend.name}</LegendText>
-                      </Legend>
-                    ))
-                  }
-                </LegendsContainer>
-              )
-            } */}
-          </>
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
         )
       }
       {

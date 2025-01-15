@@ -23,10 +23,26 @@ export const FiltersContainer = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
+  justify-content: space-between;
 
   @media screen and ${devices.mobile} {
     flex-direction: column;
   }
+`;
+
+export const Filters = styled.div`
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+`;
+
+export const Label = styled.span`
+  color: #3D4759;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: #E2E8F0;
+  padding: 0.5rem 1rem;
+  border-radius: 0.8rem;
 `;
 
 export const EmptyContainer = styled.div`

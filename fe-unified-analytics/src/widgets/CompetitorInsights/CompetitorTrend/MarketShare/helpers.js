@@ -36,15 +36,6 @@ export const processMarketShareData = (data, config, type) => {
   return getLatestData(data, config)
 }
 
-export const getLegends = (data, config) => {
-  const categories = getCategories(data, config)
-
-  return categories.map((item, index) => ({
-    name: item,
-    color: config?.colors[index]
-  }))
-}
-
 export const getDescription = (data, config) => {
   if (!data?.length || !config) return ""
   const latestMonth = data

@@ -1,5 +1,6 @@
 import { COMPETITOR_INSIGHTS_IDENTIFIERS, LOOKER_FILTER_KEYS, MARKET_INSIGHTS_IDENTIFIERS } from "../../constants/AppConstants";
 import { getModel } from "../../utils/helpers";
+import { UPDATED_AT_KEY } from "./helpers";
 
 export const buildCategoriesPayload = (lookerFilter, models) => {
   if (!Object.entries(lookerFilter || {})?.length || !models) return null;
@@ -104,4 +105,23 @@ export const buildCompetitorsPayload = (filters, models) => {
     "cache": true
   };
   return payload;
-} 
+}
+
+export const buildLastUpdatedAtPayload = (filters, models) => {
+  if (!models || !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
+
+  const payload = {
+    model: getModel(models, COMPETITOR_INSIGHTS_IDENTIFIERS.modelKey),
+    "view": "updated_date",
+    "fields": [
+      UPDATED_AT_KEY
+    ],
+    "filters": {
+      "updated_date.client_id": filters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+      "updated_date.agency_id": filters[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
+    },
+    "limit": 1,
+    "cache": true
+  }
+  return payload;
+}

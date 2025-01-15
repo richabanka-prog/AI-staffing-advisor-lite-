@@ -97,7 +97,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
     },
     tooltip: {
       useHTML: true,
-      backgroundColor: "rgba(256, 256, 256, 0.9)",
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
         const entry = data?.find(item => item[xAxisTargetKey]?.[xAxisValueKey] === this.x)
@@ -113,6 +113,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
         dataLabels: {
           enabled: !!config.showDataLabels,
           useHTML: true,
+          inside: false,
           formatter: function () {
             const value = `${this.y > 0 ? "+" : ""}${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
             return renderToStaticMarkup(

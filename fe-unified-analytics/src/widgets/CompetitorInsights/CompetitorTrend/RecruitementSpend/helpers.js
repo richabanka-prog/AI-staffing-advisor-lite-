@@ -77,23 +77,6 @@ const parseChartData = (data, config, type) => {
   }))
 }
 
-export const getLegends = (data, config, type) => {
-  if (type === CHART_TYPES[0]) {
-    if (!LABELS?.length || !config) return []
-
-    return LABELS.map((item, index) => ({
-      name: item,
-      color: config?.colors[index]
-    }))
-  }
-  const categories = getCategories(data, config)
-
-  return categories.map((item, index) => ({
-    name: item,
-    color: config?.colors[index]
-  }))
-}
-
 export const constructChart = ({ data, config, uiConfig, type }) => {
   if (!data?.length || !config) return null
   if (isDataEmpty(data, config)) return null

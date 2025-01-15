@@ -4,21 +4,16 @@ import React, { useMemo } from 'react';
 import {
   ChartContainer,
   Description,
-  Legend,
-  LegendBullet,
-  LegendsContainer,
-  LegendText,
   MarketShareContainer,
   BarChartContainer
 } from './styles';
 
 import Chart from '../../../../components/common/Chart';
-import PieChartWithLegendsWidget from '../../../common/PiechartWithLegendsWidget';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
-
-import { constructChart, getDescription, getLegends, processMarketShareData } from './helpers';
-import { CHART_TYPES } from '../helpers';
 import BarChartWidget from '../../../common/BarChartWidget';
+
+import { constructChart, getDescription, processMarketShareData } from './helpers';
+import { CHART_TYPES } from '../helpers';
 
 const MarketShare = ({
   data,
@@ -35,8 +30,6 @@ const MarketShare = ({
     return constructChart({ data: processedData, config, uiConfig, type });
   }, [processedData, config, uiConfig, type]);
 
-  const legends = getLegends(data, config)
-
   if (type === CHART_TYPES[0]) {
     return (
       <BarChartContainer>
@@ -52,32 +45,11 @@ const MarketShare = ({
 
   return (
     <MarketShareContainer>
-      {/* {
-        (!!chartOptions) && (
-          <Description>{DESCRIPTION}</Description>
-        )
-      } */}
       {
         (!!chartOptions) && (
-          <>
-            <ChartContainer>
-              <Chart options={chartOptions} />
-            </ChartContainer>
-            {/* {
-              !!legends?.length && (
-                <LegendsContainer>
-                  {
-                    legends.map(legend => (
-                      <Legend key={legend.name}>
-                        <LegendBullet color={legend.color} />
-                        <LegendText>{legend.name}</LegendText>
-                      </Legend>
-                    ))
-                  }
-                </LegendsContainer>
-              )
-            } */}
-          </>
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
         )
       }
       {

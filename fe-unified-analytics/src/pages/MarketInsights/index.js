@@ -8,6 +8,7 @@ import {
   useNavigate
 } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
+import { format, parse } from "date-fns";
 
 import {
   MarketInsightsContainer,
@@ -16,7 +17,9 @@ import {
   EmptyContainer,
   HeaderContainer,
   TabsContainer,
-  ContentContainer
+  ContentContainer,
+  Filters,
+  Label
 } from "./styles";
 
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
@@ -41,17 +44,17 @@ import {
   LOCATION_LABEL_COMPETITOR,
   CATEGORY_ID_COMPETITOR,
 } from "./constants";
-import { getAgencyId, dropdownFormatter } from "./helpers";
+import { getAgencyId, dropdownFormatter, UPDATED_AT_KEY } from "./helpers";
 
 import {
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
-import { useFetchCategories, useFetchCompetitors, useFetchCompetitorsLocations, useFetchMarketLocations } from "../../api/marketingInsights";
+import { useFetchCategories, useFetchCompetitors, useFetchCompetitorsLocations, useFetchLastUpdatedAt, useFetchMarketLocations } from "../../api/marketingInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import CompetitorInsights from "../CompetitorInsights";
-import { buildCategoriesPayload, buildCompetitorsLocationsPayload, buildCompetitorsPayload, buildLocationsPayload, buildMILocationsPayload } from "./apiHelpers";
+import { buildCategoriesPayload, buildCompetitorsLocationsPayload, buildCompetitorsPayload, buildLastUpdatedAtPayload, buildLocationsPayload, buildMILocationsPayload } from "./apiHelpers";
 import { COMPETITOR_INSIGHTS_ROUTE, COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 
 const MarketInsights = () => {
@@ -135,6 +138,12 @@ const MarketInsights = () => {
       { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
       buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
       selectedTab === TABS[1].label
+    );
+
+  const { data: { data: lastUpdatedAt = [] } = [] } =
+    useFetchLastUpdatedAt(
+      { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId },
+      buildLastUpdatedAtPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
     );
 
   const locationsList = useMemo(() => {
@@ -301,6 +310,8 @@ const MarketInsights = () => {
 
   const isLoading = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !embedUrl
 
+  const updatedAtDate = lastUpdatedAt?.[0]?.[UPDATED_AT_KEY] ? format(parse(lastUpdatedAt?.[0]?.[UPDATED_AT_KEY], "yyyy-MM-dd", new Date()), "MMM dd, yyyy") : ""
+
   return (
     <MarketInsightsContainer>
       <HeaderContainer>
@@ -308,60 +319,69 @@ const MarketInsights = () => {
         <PremiumFeature />
       </HeaderContainer>
       <FiltersContainer>
-        <MultiSelectDropdown
-          options={categories}
-          selected={category}
-          onChange={handleUpdateCategory}
-          title="Category"
-          displayFormatterHtml={
-            (selectedOption) => dropdownFormatter("Category", selectedOption?.value)
-          }
-          dropdownButtonStyle={
-            window.innerWidth > DEVICE_SIZES_PX.MOBILE
-              ? MULTISELECT_DROPDOWN_BUTTON_STYLE
-              : {
-                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                maxWidth: "100%",
-                width: "100%",
-              }
-          }
-          dropdownMenuStyle={
-            window.innerWidth > DEVICE_SIZES_PX.MOBILE
-              ? MULTISELECT_DROPDOWN_MENU_STYLE
-              : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
-          }
-          customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-          style={
-            window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
-          }
-        />
-        <MultiSelectDropdown
-          options={locations}
-          selected={location}
-          onChange={handleUpdateLocation}
-          title="Location"
-          displayFormatterHtml={
-            (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
-          }
-          dropdownButtonStyle={
-            window.innerWidth > DEVICE_SIZES_PX.MOBILE
-              ? MULTISELECT_DROPDOWN_BUTTON_STYLE
-              : {
-                ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                maxWidth: "100%",
-                width: "100%",
-              }
-          }
-          dropdownMenuStyle={
-            window.innerWidth > DEVICE_SIZES_PX.MOBILE
-              ? MULTISELECT_DROPDOWN_MENU_STYLE
-              : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
-          }
-          customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-          style={
-            window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
-          }
-        />
+        <Filters>
+          <MultiSelectDropdown
+            options={categories}
+            selected={category}
+            onChange={handleUpdateCategory}
+            title="Category"
+            displayFormatterHtml={
+              (selectedOption) => dropdownFormatter("Category", selectedOption?.value)
+            }
+            dropdownButtonStyle={
+              window.innerWidth > DEVICE_SIZES_PX.MOBILE
+                ? MULTISELECT_DROPDOWN_BUTTON_STYLE
+                : {
+                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                  maxWidth: "100%",
+                  width: "100%",
+                }
+            }
+            dropdownMenuStyle={
+              window.innerWidth > DEVICE_SIZES_PX.MOBILE
+                ? MULTISELECT_DROPDOWN_MENU_STYLE
+                : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
+            }
+            customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+            style={
+              window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
+            }
+          />
+          <MultiSelectDropdown
+            options={locations}
+            selected={location}
+            onChange={handleUpdateLocation}
+            title="Location"
+            displayFormatterHtml={
+              (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
+            }
+            dropdownButtonStyle={
+              window.innerWidth > DEVICE_SIZES_PX.MOBILE
+                ? MULTISELECT_DROPDOWN_BUTTON_STYLE
+                : {
+                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                  maxWidth: "100%",
+                  width: "100%",
+                }
+            }
+            dropdownMenuStyle={
+              window.innerWidth > DEVICE_SIZES_PX.MOBILE
+                ? MULTISELECT_DROPDOWN_MENU_STYLE
+                : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
+            }
+            customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+            style={
+              window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
+            }
+          />
+        </Filters>
+        {
+          (!!updatedAtDate && selectedTab === TABS[1].label) && (
+            <Label>
+              Last updated on {updatedAtDate || ""}
+            </Label>
+          )
+        }
       </FiltersContainer>
       <TabsContainer>
         <Tab

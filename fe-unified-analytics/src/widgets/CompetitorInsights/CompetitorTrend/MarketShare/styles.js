@@ -29,25 +29,3 @@ export const ChartContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
 `
-export const LegendsContainer = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-`
-export const Legend = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-`
-export const LegendBullet = styled.div`
-  height: 0.5rem;
-  width: 1rem;
-  border-radius: 0.5rem;
-  background-color: ${props => props.color};
-`
-export const LegendText = styled.p`
-  color: #718096;
-  font-size: 0.9rem;
-  font-weight: 400;
-`

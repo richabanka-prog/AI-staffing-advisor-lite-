@@ -5,7 +5,7 @@ export const TooltipContainer = styled.div`
   flex-direction: column;
   gap: 0.5rem;
   min-width: 60px;
-  background-color: #ffffff;
+  background-color: rgba(31, 31, 31, 0.9);
   font-family: 'San Francisco';
   padding: 0.5rem;
 `
@@ -22,12 +22,12 @@ export const ItemsContainer = styled.div`
 export const Title = styled.p`
   font-size: 0.8rem;
   font-weight: 500;
-  color: #3D4759;
+  color: #ffffff;
 `
 export const Text = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: #718096;
+  color: #ffffff;
 `
 export const Item = styled.div`
   display: flex;

@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect, useCallback } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 
 import {
   LocationWiseChangeWidgetContainer,
@@ -9,12 +9,9 @@ import {
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
-import Tooltip from './Tooltip';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 import { constructChartOptions, parseOptions } from './helpers';
-import { HighchartsReact } from 'highcharts-react-official';
-import Highcharts from "highcharts";
 
 const LocationWiseChangeWidget = ({
   config,
@@ -24,11 +21,6 @@ const LocationWiseChangeWidget = ({
   onTriggerLocalFilter
 }) => {
   const [selections, setSelections] = useState(null);
-  const [chart, setChart] = useState(null);
-
-  const callback = useCallback((chart) => {
-    setChart(chart);
-  }, []);
 
   const filterOptions = useMemo(() => {
     if (!!config?.filters?.length && !!filters) {
@@ -105,9 +97,7 @@ const LocationWiseChangeWidget = ({
       {
         (!!chartOptions) && (
           <ChartContainer>
-            {/* <Chart options={chartOptions} callback={callback} /> */}
-            <HighchartsReact highcharts={Highcharts} options={chartOptions} callback={callback} />
-            <Tooltip data={data} config={config} chart={chart} />
+            <Chart options={chartOptions} />
           </ChartContainer>
         )
       }

@@ -88,457 +88,15 @@ export const LOCATION_WISE_CHANGE_CONFIG = {
 export const LOCATION_WISE_CHANGE_DATA = [
   {
     "location_wise_change.location": {
-      "value": "Alabama"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.261029333333,
-      "rendered": "-26.10%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-47.06%\", \"Comcast\" : \"-50.00%\", \"Spectrum\" : \"18.75%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-47.06%\\\", \\\"Comcast\\\" : \\\"-50.00%\\\", \\\"Spectrum\\\" : \\\"18.75%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Arizona"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.666667,
-      "rendered": "-66.67%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-66.67%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-66.67%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Arkansas"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.8,
-      "rendered": "-80.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-80.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-80.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "California"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.505977666667,
-      "rendered": "-50.60%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-32.39%\", \"Comcast\" : \"-83.33%\", \"Spectrum\" : \"-36.07%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-32.39%\\\", \\\"Comcast\\\" : \\\"-83.33%\\\", \\\"Spectrum\\\" : \\\"-36.07%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Colorado"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.4666665,
-      "rendered": "-46.67%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-60.00%\", \"Spectrum\" : \"-33.33%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-60.00%\\\", \\\"Spectrum\\\" : \\\"-33.33%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Connecticut"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.388888666667,
-      "rendered": "-38.89%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-50.00%\", \"Comcast\" : \"-33.33%\", \"Spectrum\" : \"-33.33%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-50.00%\\\", \\\"Comcast\\\" : \\\"-33.33%\\\", \\\"Spectrum\\\" : \\\"-33.33%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Delaware"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0,
-      "rendered": "0.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Comcast\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"Comcast\\\" : \\\"0.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Florida"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.584599,
-      "rendered": "-58.46%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-33.90%\", \"Comcast\" : \"-93.33%\", \"Spectrum\" : \"-48.15%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-33.90%\\\", \\\"Comcast\\\" : \\\"-93.33%\\\", \\\"Spectrum\\\" : \\\"-48.15%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Georgia"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.318274333333,
-      "rendered": "-31.83%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-14.29%\", \"Comcast\" : \"-88.89%\", \"Spectrum\" : \"7.69%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-14.29%\\\", \\\"Comcast\\\" : \\\"-88.89%\\\", \\\"Spectrum\\\" : \\\"7.69%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Hawaii"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.3,
-      "rendered": "-30.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"0.00%\", \"Spectrum\" : \"-60.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"0.00%\\\", \\\"Spectrum\\\" : \\\"-60.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Idaho"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.75,
-      "rendered": "-75.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : \"-75.00%\"}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"-75.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Illinois"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.223601,
-      "rendered": "-22.36%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-31.18%\", \"Comcast\" : \"-69.23%\", \"Spectrum\" : \"33.33%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-31.18%\\\", \\\"Comcast\\\" : \\\"-69.23%\\\", \\\"Spectrum\\\" : \\\"33.33%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Indiana"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.233333333333,
-      "rendered": "23.33%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"150.00%\", \"Comcast\" : \"-80.00%\", \"Spectrum\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"150.00%\\\", \\\"Comcast\\\" : \\\"-80.00%\\\", \\\"Spectrum\\\" : \\\"0.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Iowa"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.333333,
-      "rendered": "-33.33%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-33.33%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-33.33%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Kansas"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.333333,
-      "rendered": "-33.33%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : \"-33.33%\"}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"-33.33%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Kentucky"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.453297,
-      "rendered": "-45.33%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-69.23%\", \"Spectrum\" : \"-21.43%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-69.23%\\\", \\\"Spectrum\\\" : \\\"-21.43%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Louisiana"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.359375,
-      "rendered": "-35.94%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-21.88%\", \"Spectrum\" : \"-50.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-21.88%\\\", \\\"Spectrum\\\" : \\\"-50.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Maine"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.333333,
-      "rendered": "-33.33%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : \"-33.33%\"}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"-33.33%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Maryland"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.742353,
-      "rendered": "-74.24%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-72.00%\", \"Comcast\" : \"-76.47%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-72.00%\\\", \\\"Comcast\\\" : \\\"-76.47%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Massachusetts"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.642857,
-      "rendered": "64.29%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-50.00%\", \"Comcast\" : \"-57.14%\", \"Spectrum\" : \"300.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-50.00%\\\", \\\"Comcast\\\" : \\\"-57.14%\\\", \\\"Spectrum\\\" : \\\"300.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Michigan"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.3653845,
-      "rendered": "-36.54%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-23.08%\", \"Spectrum\" : \"-50.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-23.08%\\\", \\\"Spectrum\\\" : \\\"-50.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Minnesota"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.123809666667,
-      "rendered": "-12.38%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"50.00%\", \"Comcast\" : \"-80.00%\", \"Spectrum\" : \"-7.14%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"50.00%\\\", \\\"Comcast\\\" : \\\"-80.00%\\\", \\\"Spectrum\\\" : \\\"-7.14%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Mississippi"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0.4,
-      "rendered": "40.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"40.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"40.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Missouri"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.255639,
-      "rendered": "-25.56%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-14.29%\", \"Spectrum\" : \"-36.84%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-14.29%\\\", \\\"Spectrum\\\" : \\\"-36.84%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Montana"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.1666665,
-      "rendered": "-16.67%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"0.00%\", \"Spectrum\" : \"-33.33%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"0.00%\\\", \\\"Spectrum\\\" : \\\"-33.33%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Nebraska"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0,
-      "rendered": "0.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"0.00%\", \"Spectrum\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"0.00%\\\", \\\"Spectrum\\\" : \\\"0.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Nevada"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.666667,
-      "rendered": "-66.67%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : \"-66.67%\"}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"-66.67%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "New Hampshire"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0,
-      "rendered": "0.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"0.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
       "value": "New Jersey"
     },
     "location_wise_change.metric_diff": {
-      "value": -0.088889,
-      "rendered": "-8.89%"
+      "value": 2.333333,
+      "rendered": "233.33%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-66.67%\", \"Comcast\" : \"-60.00%\", \"Spectrum\" : \"100.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-66.67%\\\", \\\"Comcast\\\" : \\\"-60.00%\\\", \\\"Spectrum\\\" : \\\"100.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "New Mexico"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.5,
-      "rendered": "-50.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"Comcast\" : \"-50.00%\"}",
-      "filterable_value": "\"{\\\"Comcast\\\" : \\\"-50.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "New York"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.3846155,
-      "rendered": "-38.46%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-40.00%\", \"Spectrum\" : \"-36.92%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-40.00%\\\", \\\"Spectrum\\\" : \\\"-36.92%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "North Carolina"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.244737,
-      "rendered": "-24.47%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-28.95%\", \"Spectrum\" : \"-20.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-28.95%\\\", \\\"Spectrum\\\" : \\\"-20.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Ohio"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.1190475,
-      "rendered": "-11.90%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-23.81%\", \"Spectrum\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-23.81%\\\", \\\"Spectrum\\\" : \\\"0.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Oklahoma"
-    },
-    "location_wise_change.metric_diff": {
-      "value": 0,
-      "rendered": "0.00%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"0.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Oregon"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.266666666667,
-      "rendered": "-26.67%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"0.00%\", \"Comcast\" : \"-20.00%\", \"Spectrum\" : \"-60.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"0.00%\\\", \\\"Comcast\\\" : \\\"-20.00%\\\", \\\"Spectrum\\\" : \\\"-60.00%\\\"}\""
+      "value": "{\"AT&T\" : \"233.33%\"}",
+      "filterable_value": "\"{\\\"AT&T\\\" : \\\"233.33%\\\"}\""
     }
   },
   {
@@ -546,25 +104,12 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Pennsylvania"
     },
     "location_wise_change.metric_diff": {
-      "value": -0.1985295,
-      "rendered": "-19.85%"
+      "value": 1.9545455,
+      "rendered": "195.45%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"25.00%\", \"Comcast\" : \"-64.71%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"25.00%\\\", \\\"Comcast\\\" : \\\"-64.71%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "South Carolina"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.3879595,
-      "rendered": "-38.80%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-39.13%\", \"Spectrum\" : \"-38.46%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-39.13%\\\", \\\"Spectrum\\\" : \\\"-38.46%\\\"}\""
+      "value": "{\"AT&T\" : \"100.00%\", \"Comcast\" : \"290.91%\"}",
+      "filterable_value": "\"{\\\"AT&T\\\" : \\\"100.00%\\\", \\\"Comcast\\\" : \\\"290.91%\\\"}\""
     }
   },
   {
@@ -572,52 +117,26 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Tennessee"
     },
     "location_wise_change.metric_diff": {
-      "value": -0.210227333333,
-      "rendered": "-21.02%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"18.75%\", \"Comcast\" : \"-81.82%\", \"Spectrum\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"18.75%\\\", \\\"Comcast\\\" : \\\"-81.82%\\\", \\\"Spectrum\\\" : \\\"0.00%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Texas"
-    },
-    "location_wise_change.metric_diff": {
-      "value": -0.506453666667,
-      "rendered": "-50.65%"
-    },
-    "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-44.93%\", \"Comcast\" : \"-77.78%\", \"Spectrum\" : \"-29.23%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-44.93%\\\", \\\"Comcast\\\" : \\\"-77.78%\\\", \\\"Spectrum\\\" : \\\"-29.23%\\\"}\""
-    }
-  },
-  {
-    "location_wise_change.location": {
-      "value": "Utah"
-    },
-    "location_wise_change.metric_diff": {
       "value": 1,
       "rendered": "100.00%",
       "filterable_value": "1.0"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"100.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"100.00%\\\"}\""
+      "value": "{\"Comcast\" : \"100.00%\"}",
+      "filterable_value": "\"{\\\"Comcast\\\" : \\\"100.00%\\\"}\""
     }
   },
   {
     "location_wise_change.location": {
-      "value": "Virginia"
+      "value": "Illinois"
     },
     "location_wise_change.metric_diff": {
-      "value": -0.542424333333,
-      "rendered": "-54.24%"
+      "value": 0.5,
+      "rendered": "50.00%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-72.73%\", \"Comcast\" : \"-40.00%\", \"Spectrum\" : \"-50.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-72.73%\\\", \\\"Comcast\\\" : \\\"-40.00%\\\", \\\"Spectrum\\\" : \\\"-50.00%\\\"}\""
+      "value": "{\"AT&T\" : \"50.00%\"}",
+      "filterable_value": "\"{\\\"AT&T\\\" : \\\"50.00%\\\"}\""
     }
   },
   {
@@ -625,52 +144,142 @@ export const LOCATION_WISE_CHANGE_DATA = [
       "value": "Washington"
     },
     "location_wise_change.metric_diff": {
-      "value": -0.390476333333,
-      "rendered": "-39.05%"
+      "value": 0.367647,
+      "rendered": "36.76%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"0.00%\", \"Comcast\" : \"-60.00%\", \"Spectrum\" : \"-57.14%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"0.00%\\\", \\\"Comcast\\\" : \\\"-60.00%\\\", \\\"Spectrum\\\" : \\\"-57.14%\\\"}\""
+      "value": "{\"T-Mobile\" : \"123.53%\", \"AT&T\" : \"-50.00%\"}",
+      "filterable_value": "\"{\\\"T-Mobile\\\" : \\\"123.53%\\\", \\\"AT&T\\\" : \\\"-50.00%\\\"}\""
     }
   },
   {
     "location_wise_change.location": {
-      "value": "Washington, D.C.",
-      "filterable_value": "\"Washington, D.C.\""
+      "value": "Georgia"
     },
     "location_wise_change.metric_diff": {
-      "value": 0,
-      "rendered": "0.00%"
+      "value": -0.35,
+      "rendered": "-35.00%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"0.00%\\\"}\""
+      "value": "{\"AT&T\" : \"-35.00%\"}",
+      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-35.00%\\\"}\""
     }
   },
   {
     "location_wise_change.location": {
-      "value": "Wisconsin"
+      "value": "Colorado"
     },
     "location_wise_change.metric_diff": {
-      "value": -0.3205125,
-      "rendered": "-32.05%"
+      "value": -0.3357145,
+      "rendered": "-33.57%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"AT&T\" : \"-15.38%\", \"Spectrum\" : \"-48.72%\"}",
-      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-15.38%\\\", \\\"Spectrum\\\" : \\\"-48.72%\\\"}\""
+      "value": "{\"Comcast\" : \"-60.00%\", \"Spectrum\" : \"-7.14%\"}",
+      "filterable_value": "\"{\\\"Comcast\\\" : \\\"-60.00%\\\", \\\"Spectrum\\\" : \\\"-7.14%\\\"}\""
     }
   },
   {
     "location_wise_change.location": {
-      "value": "Wyoming"
+      "value": "Connecticut"
     },
     "location_wise_change.metric_diff": {
-      "value": 0,
-      "rendered": "0.00%"
+      "value": -0.333333,
+      "rendered": "-33.33%"
     },
     "location_wise_change.client_wise_changes": {
-      "value": "{\"Spectrum\" : \"0.00%\"}",
-      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"0.00%\\\"}\""
+      "value": "{\"Spectrum\" : \"-33.33%\"}",
+      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"-33.33%\\\"}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "Ohio"
+    },
+    "location_wise_change.metric_diff": {
+      "value": 0.333333,
+      "rendered": "33.33%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"Spectrum\" : \"33.33%\"}",
+      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"33.33%\\\"}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "Missouri"
+    },
+    "location_wise_change.metric_diff": {
+      "value": -0.294118,
+      "rendered": "-29.41%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"Spectrum\" : \"-29.41%\"}",
+      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"-29.41%\\\"}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "New York"
+    },
+    "location_wise_change.metric_diff": {
+      "value": -0.28273825,
+      "rendered": "-28.27%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"Spectrum\" : \"-25.00%\", \"T-Mobile\" : \"33.33%\", \"AT&T\" : \"-50.00%\", \"Comcast\" : \"-71.43%\"}",
+      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"-25.00%\\\", \\\"T-Mobile\\\" : \\\"33.33%\\\", \\\"AT&T\\\" : \\\"-50.00%\\\", \\\"Comcast\\\" : \\\"-71.43%\\\"}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "Texas"
+    },
+    "location_wise_change.metric_diff": {
+      "value": 0.192129666667,
+      "rendered": "19.21%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"AT&T\" : \"-31.25%\", \"Spectrum\" : \"100.00%\", \"T-Mobile\" : \"-11.11%\"}",
+      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-31.25%\\\", \\\"Spectrum\\\" : \\\"100.00%\\\", \\\"T-Mobile\\\" : \\\"-11.11%\\\"}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "Virginia"
+    },
+    "location_wise_change.metric_diff": {
+      "value": -0.1875,
+      "rendered": "-18.75%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"AT&T\" : \"-62.50%\", \"T-Mobile\" : \"25.00%\"}",
+      "filterable_value": "\"{\\\"AT&T\\\" : \\\"-62.50%\\\", \\\"T-Mobile\\\" : \\\"25.00%\\\"}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "North Carolina"
+    },
+    "location_wise_change.metric_diff": {
+      "value": -0.142857,
+      "rendered": "-14.29%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"Spectrum\" : \"-14.29%\"}",
+      "filterable_value": "\"{\\\"Spectrum\\\" : \\\"-14.29%\\\"}\""
+    }
+  },
+  {
+    "location_wise_change.location": {
+      "value": "California"
+    },
+    "location_wise_change.metric_diff": {
+      "value": -0.133333333333,
+      "rendered": "-13.33%"
+    },
+    "location_wise_change.client_wise_changes": {
+      "value": "{\"T-Mobile\" : \"50.00%\", \"AT&T\" : \"-40.00%\", \"Comcast\" : \"-50.00%\"}",
+      "filterable_value": "\"{\\\"T-Mobile\\\" : \\\"50.00%\\\", \\\"AT&T\\\" : \\\"-40.00%\\\", \\\"Comcast\\\" : \\\"-50.00%\\\"}\""
     }
   }
 ]

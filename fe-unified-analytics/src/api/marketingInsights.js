@@ -102,3 +102,17 @@ export const useFetchCompetitors = (filters, payload, apiEnabled) => {
   );
 }
 
+export const useFetchLastUpdatedAt = (filters, payload) => {
+  return useQuery(
+    ["lastUpdatedAt", { ...filters }],
+    () => (
+      getLookerData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+    },
+  );
+}
+
