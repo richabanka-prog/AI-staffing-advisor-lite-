@@ -21,8 +21,8 @@ export const Wrapper = styled.div`
 `;
 
 export const ContentContainer = styled.div`
-  margin-left: ${props => props.isSidebarExpanded ? "14rem" : "5rem"};
-  transition: margin-left 0.3s ease-out;
+  margin-left: ${props => props.isSidebarExpanded ? "14rem" : props.isRoadmapRoute ? "0" : "5rem"};
+  transition: ${props => props.isRoadmapRoute ? "none" : "margin-left 0.3s ease-out"};
   /* padding: 0 8rem; */
 
   .embeddedDashboard {
