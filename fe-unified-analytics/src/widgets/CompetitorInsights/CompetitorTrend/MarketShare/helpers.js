@@ -45,6 +45,15 @@ export const getLegends = (data, config) => {
   }))
 }
 
+export const getDescription = (data, config) => {
+  if (!data?.length || !config) return ""
+  const latestMonth = data
+    .map(item => parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey]))
+    .sort((a, b) => b - a)[0]
+
+  return `Market share data is shown till ${format(latestMonth, "MMMM yyyy")}`
+}
+
 const parseChartData = (data, config) => {
   if (!data?.length || !config) return []
 

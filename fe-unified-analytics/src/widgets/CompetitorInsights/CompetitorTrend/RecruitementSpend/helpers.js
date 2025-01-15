@@ -143,7 +143,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
         useHTML: true,
         backgroundColor: "rgba(31, 31, 31, 0.9)",
         formatter: function () {
-          const name = config?.title
+          const name = this.series.name
           const value = config.yAxisValueType === "currency" ? formatNumberThousandSeparated(this.y, currency) : formatNumberThousandSeparatedWithoutCurrency(this.y)
           const xAxisLabel = this.x
 

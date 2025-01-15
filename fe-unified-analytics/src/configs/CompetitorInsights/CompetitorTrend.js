@@ -31,21 +31,21 @@ export const COMPETITOR_TREND_CONFIG = {
   },
   "marketShare": {
     "showTitle": false,
-    "labelTargetKey": "trend_view.client_name",
-    "labelValueKey": "value",
-    "valueTargetKey": "trend_view.metric",
-    "valueValueKey": "value",
-    "dateTargetKey": "trend_view.month",
-    "dateValueKey": "value",
-    "valueType": "percentage",
-    "colors": [
+    "xAxisTargetKey": "trend_view.client_name",
+    xAxisValueKey: "value",
+    yAxisTargetKey: "trend_view.metric",
+    yAxisValueKey: "value",
+    dateTargetKey: "trend_view.month",
+    dateValueKey: "value",
+    yAxisType: "percentage",
+    showDataLabels: false,
+    colors: [
       "#525DC2",
       "#7CE0F0",
       "#82B2F9",
       "#7681E8",
       "#649EF5"
     ],
-    "isTriggerLocalFilterRequired": false,
     "chartHeight": {
       "comparison": 350,
       "trend": 250
@@ -82,6 +82,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Jun"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-06-01",
       "filterable_value": "\"2024-06-01\""
@@ -90,8 +93,10 @@ export const COMPETITOR_TREND_DATA = [
       "value": 3.901078,
       "rendered": "3.90"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "3.90",
+      "rendered": "3.90",
+      "filterable_value": "3.9"
     }
   },
   {
@@ -101,6 +106,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Jun"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-06-01",
       "filterable_value": "\"2024-06-01\""
@@ -109,8 +117,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 0.525769,
       "rendered": "0.53"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "0.53",
+      "rendered": "0.53"
     }
   },
   {
@@ -119,6 +128,9 @@ export const COMPETITOR_TREND_DATA = [
     },
     "trend_view.month_name": {
       "value": "Jul"
+    },
+    "trend_view.currency": {
+      "value": "$"
     },
     "trend_view.month": {
       "value": "2024-07-01",
@@ -128,8 +140,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 2.257157,
       "rendered": "2.26"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "2.26",
+      "rendered": "2.26"
     }
   },
   {
@@ -139,6 +152,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Jul"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-07-01",
       "filterable_value": "\"2024-07-01\""
@@ -147,8 +163,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 0.742771,
       "rendered": "0.74"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "0.74",
+      "rendered": "0.74"
     }
   },
   {
@@ -157,6 +174,9 @@ export const COMPETITOR_TREND_DATA = [
     },
     "trend_view.month_name": {
       "value": "Aug"
+    },
+    "trend_view.currency": {
+      "value": "$"
     },
     "trend_view.month": {
       "value": "2024-08-01",
@@ -166,8 +186,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 1.033818,
       "rendered": "1.03"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "1.03",
+      "rendered": "1.03"
     }
   },
   {
@@ -177,6 +198,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Aug"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-08-01",
       "filterable_value": "\"2024-08-01\""
@@ -185,8 +209,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 0.52567,
       "rendered": "0.53"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "0.53",
+      "rendered": "0.53"
     }
   },
   {
@@ -196,6 +221,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Sep"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-09-01",
       "filterable_value": "\"2024-09-01\""
@@ -204,8 +232,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 1.517024,
       "rendered": "1.52"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "1.52",
+      "rendered": "1.52"
     }
   },
   {
@@ -216,6 +245,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Sep"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-09-01",
       "filterable_value": "\"2024-09-01\""
@@ -224,8 +256,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 0.823723,
       "rendered": "0.82"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "0.82",
+      "rendered": "0.82"
     }
   },
   {
@@ -235,6 +268,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Sep"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-09-01",
       "filterable_value": "\"2024-09-01\""
@@ -243,8 +279,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 0.665843,
       "rendered": "0.67"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "0.67",
+      "rendered": "0.67"
     }
   },
   {
@@ -253,6 +290,9 @@ export const COMPETITOR_TREND_DATA = [
     },
     "trend_view.month_name": {
       "value": "Oct"
+    },
+    "trend_view.currency": {
+      "value": "$"
     },
     "trend_view.month": {
       "value": "2024-10-01",
@@ -262,8 +302,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 1.749356,
       "rendered": "1.75"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "1.75",
+      "rendered": "1.75"
     }
   },
   {
@@ -273,6 +314,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Oct"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-10-01",
       "filterable_value": "\"2024-10-01\""
@@ -281,8 +325,10 @@ export const COMPETITOR_TREND_DATA = [
       "value": 0.901006,
       "rendered": "0.90"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "0.90",
+      "rendered": "0.90",
+      "filterable_value": "0.9"
     }
   },
   {
@@ -292,6 +338,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Nov"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-11-01",
       "filterable_value": "\"2024-11-01\""
@@ -300,8 +349,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 2.967607,
       "rendered": "2.97"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "2.97",
+      "rendered": "2.97"
     }
   },
   {
@@ -311,6 +361,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Nov"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-11-01",
       "filterable_value": "\"2024-11-01\""
@@ -319,8 +372,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 2.688959,
       "rendered": "2.69"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "2.69",
+      "rendered": "2.69"
     }
   },
   {
@@ -331,6 +385,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Nov"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-11-01",
       "filterable_value": "\"2024-11-01\""
@@ -339,8 +396,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 1.253918,
       "rendered": "1.25"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "1.25",
+      "rendered": "1.25"
     }
   },
   {
@@ -351,6 +409,9 @@ export const COMPETITOR_TREND_DATA = [
     "trend_view.month_name": {
       "value": "Nov"
     },
+    "trend_view.currency": {
+      "value": "$"
+    },
     "trend_view.month": {
       "value": "2024-11-01",
       "filterable_value": "\"2024-11-01\""
@@ -359,8 +420,9 @@ export const COMPETITOR_TREND_DATA = [
       "value": 1.226054,
       "rendered": "1.23"
     },
-    "trend_view.currency": {
-      "value": "$"
+    "trend_view.metric_report": {
+      "value": "1.23",
+      "rendered": "1.23"
     }
   }
 ]

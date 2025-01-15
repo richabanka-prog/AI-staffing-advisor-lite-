@@ -10,6 +10,7 @@ export const ValueContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 1.5rem;
 `
 export const Value = styled.p`
   font-size: 0.9rem;
@@ -20,7 +21,7 @@ export const Value = styled.p`
 `
 export const Arrow = styled.div`
   position: absolute;
-  top: ${({ position }) => position === "top" ? "-0.5rem" : "1rem"};
+  top: ${({ position }) => position === "top" ? "-0.3rem" : "1.1rem"};
   left: -5px;
   width: 0;
   height: 0;
@@ -38,7 +39,7 @@ export const DropdownContainer = styled.div`
   font-size: 0.8rem;
   line-height: 1.5rem;
   position: absolute;
-  top: ${({ position }) => position === "top" ? "-14.5rem" : "1.6rem"};
+  top: ${({ position }) => position === "top" ? "-14.1rem" : "1.6rem"};
   left: -1.1rem;
   width: 12.1rem;
   padding: 1rem 1.2rem;
@@ -52,4 +53,5 @@ export const Description = styled.p`
   font-size: 0.7rem;
   font-weight: 400;
   color: #718096;
+  margin-top: -0.2rem;
 `

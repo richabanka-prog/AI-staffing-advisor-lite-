@@ -61,11 +61,7 @@ const Updates = ({
                   <Icon name="ai-small" />
                   <UpdateContent>
                     <UpdateTitle>{update.title}</UpdateTitle>
-                    {
-                      update.description && (
-                        <UpdateDescription>{update.description}</UpdateDescription>
-                      )
-                    }
+                    {update.type.getDescription(update.data, config, update.index)}
                   </UpdateContent>
                 </UpdateItem>
               ))

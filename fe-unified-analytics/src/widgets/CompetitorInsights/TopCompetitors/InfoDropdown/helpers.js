@@ -17,7 +17,7 @@ export const parseData = ({ data, config }) => {
     description,
     dropdownContent: {
       title: data?.[config?.dropdownContent?.titleTargetKey]?.[config?.dropdownContent?.titleValueKey] || "",
-      items: itemsList.map(item => ({ label: item, badge: !!itemsBadge?.includes(item) ? "New" : "" }))
+      items: itemsList.map(item => ({ label: item, badge: !!itemsBadge?.includes(item) ? "New" : "" })).sort((a, b) => b.badge.localeCompare(a.badge))
     }
   }
 }

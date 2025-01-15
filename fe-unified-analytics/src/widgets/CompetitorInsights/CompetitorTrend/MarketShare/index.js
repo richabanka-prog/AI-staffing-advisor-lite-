@@ -8,15 +8,17 @@ import {
   LegendBullet,
   LegendsContainer,
   LegendText,
-  MarketShareContainer
+  MarketShareContainer,
+  BarChartContainer
 } from './styles';
 
 import Chart from '../../../../components/common/Chart';
 import PieChartWithLegendsWidget from '../../../common/PiechartWithLegendsWidget';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
-import { constructChart, getLegends, processMarketShareData } from './helpers';
+import { constructChart, getDescription, getLegends, processMarketShareData } from './helpers';
 import { CHART_TYPES } from '../helpers';
+import BarChartWidget from '../../../common/BarChartWidget';
 
 const MarketShare = ({
   data,
@@ -37,16 +39,24 @@ const MarketShare = ({
 
   if (type === CHART_TYPES[0]) {
     return (
-      <PieChartWithLegendsWidget
-        data={processedData}
-        config={{ ...config, chartHeight: config?.chartHeight?.comparison }}
-        uiConfig={uiConfig}
-      />
+      <BarChartContainer>
+        <Description>{getDescription(data, config)}</Description>
+        <BarChartWidget
+          data={processedData}
+          config={{ ...config, chartHeight: config?.chartHeight?.comparison }}
+          uiConfig={uiConfig}
+        />
+      </BarChartContainer>
     )
   }
 
   return (
     <MarketShareContainer>
+      {/* {
+        (!!chartOptions) && (
+          <Description>{DESCRIPTION}</Description>
+        )
+      } */}
       {
         (!!chartOptions) && (
           <>

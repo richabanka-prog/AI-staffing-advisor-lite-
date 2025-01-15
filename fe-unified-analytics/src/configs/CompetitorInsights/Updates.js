@@ -7,6 +7,8 @@ export const UPDATES_CONFIG = {
   metricValueKey: "value",
   updateTargetKey: "competitor_updates.value",
   updateValueKey: "value",
+  locationTargetKey: "competitor_updates.location",
+  locationValueKey: "value"
 }
 
 export const UPDATES_DATA = [
@@ -16,37 +18,18 @@ export const UPDATES_DATA = [
       "filterable_value": "\"AT&T\""
     },
     "competitor_updates.metric": {
-      "value": "JOB_LOCATION",
-      "filterable_value": "\"JOB_LOCATION\""
+      "value": "JOB_SALARY",
+      "filterable_value": "\"JOB_SALARY\""
+    },
+    "competitor_updates.updates": {
+      "value": "AT&T has increased salaries  in Texas by 16.32%.",
+      "filterable_value": "\"AT&T has increased salaries  in Texas by 16.32%.\""
     },
     "competitor_updates.value": {
-      "value": "New Mexico, Tennessee, Arkansas, Pennsylvania, Ohio",
-      "filterable_value": "\"New Mexico, Tennessee, Arkansas, Pennsylvania, Ohio\""
-    }
-  },
-  {
-    "clients.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "16.32%",
+      "filterable_value": "\"16.32%\""
     },
-    "competitor_updates.metric": {
-      "value": "JOB_POSTING",
-      "filterable_value": "\"JOB_POSTING\""
-    },
-    "competitor_updates.value": {
-      "value": "85.71%",
-      "filterable_value": "\"85.71%\""
-    }
-  },
-  {
-    "clients.client_name": {
-      "value": "Comcast"
-    },
-    "competitor_updates.metric": {
-      "value": "JOB_LOCATION",
-      "filterable_value": "\"JOB_LOCATION\""
-    },
-    "competitor_updates.value": {
+    "competitor_updates.location": {
       "value": "Texas"
     }
   },
@@ -58,47 +41,37 @@ export const UPDATES_DATA = [
       "value": "JOB_LOCATION",
       "filterable_value": "\"JOB_LOCATION\""
     },
+    "competitor_updates.updates": {
+      "value": "Spectrum has started posting jobs in Texas."
+    },
     "competitor_updates.value": {
-      "value": "Wisconsin"
+      "value": "Texas,New York"
+    },
+    "competitor_updates.location": {
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
     "clients.client_name": {
-      "value": "Vitalia UK"
+      "value": "T-Mobile",
+      "filterable_value": "\"T-Mobile\""
     },
     "competitor_updates.metric": {
       "value": "JOB_POSTING",
       "filterable_value": "\"JOB_POSTING\""
     },
-    "competitor_updates.value": {
-      "value": "76.47%",
-      "filterable_value": "\"76.47%\""
-    }
-  },
-  {
-    "clients.client_name": {
-      "value": "Vitalia UK"
-    },
-    "competitor_updates.metric": {
-      "value": "JOB_LOCATION",
-      "filterable_value": "\"JOB_LOCATION\""
+    "competitor_updates.updates": {
+      "value": "T-Mobile has increased their hiring volume by 42.86%.",
+      "filterable_value": "\"T-Mobile has increased their hiring volume by 42.86%.\""
     },
     "competitor_updates.value": {
-      "value": "Georgia, California",
-      "filterable_value": "\"Georgia, California\""
-    }
-  },
-  {
-    "clients.client_name": {
-      "value": "Vitalia UK"
+      "value": "42.86%",
+      "filterable_value": "\"42.86%\""
     },
-    "competitor_updates.metric": {
-      "value": "SALARY",
-      "filterable_value": "\"JOB_LOCATION\""
-    },
-    "competitor_updates.value": {
-      "value": "45.16%",
-      "filterable_value": "\"Georgia, California\""
+    "competitor_updates.location": {
+      "value": null,
+      "filterable_value": "NULL"
     }
-  },
+  }
 ]

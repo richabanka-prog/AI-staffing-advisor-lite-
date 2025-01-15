@@ -25,8 +25,8 @@ const COLUMNS_CONFIG = [
   {
     "title": "Market share",
     "dataTargetKey": "top_competitors.market_share",
-    "dataValueKey": "value",
-    "type": "percentage",
+    "dataValueKey": "rendered",
+    // "type": "percentage",
   },
   {
     "title": "Salary",
