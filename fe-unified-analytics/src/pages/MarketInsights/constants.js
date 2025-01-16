@@ -22,10 +22,10 @@ const UNLOCK_TEXT_1 = "Elevate your recruitment strategy with our advanced Compe
 const UNLOCK_TEXT_2 = "Interested? Contact your account manager, and our team will reach out!"
 
 const LOCKED_TITLE_CLIENT = "Select a specific client to view insights"
-const LOCKED_TEXT_CLIENT = "This page provides insights tailored to specific clients, helping you understand their competitive landscape.."
+const LOCKED_TEXT_CLIENT = "This page provides insights tailored to specific clients, helping you understand their competitive landscape."
 
 const LOCKED_TITLE_CATEGORY = "Select a specific category and location to view insights"
-const LOCKED_TEXT_CATEGORY = "This page provides insights tailored to specific categories, helping you understand their competitive landscape.."
+const LOCKED_TEXT_CATEGORY = "This page provides insights tailored to specific categories, helping you understand their competitive landscape."
 
 export const SEARCH_PARAMS_KEYS = {
   CATEGORY_ID: "categoryId",

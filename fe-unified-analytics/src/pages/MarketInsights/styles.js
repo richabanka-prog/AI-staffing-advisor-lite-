@@ -4,13 +4,17 @@ import { Option, TabContainer } from "../../components/common/Tab/styles";
 
 export const MarketInsightsContainer = styled.div`
   width: 100%;
-  height: 100vh;
+  height: 100%;
   overflow-y: scroll;
   padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   overflow-x: hidden;
+
+  @media screen and ${devices.mobile} {
+    padding: 0;
+  }
 `;
 
 export const Title = styled.h3`
@@ -27,6 +31,7 @@ export const FiltersContainer = styled.div`
 
   @media screen and ${devices.mobile} {
     flex-direction: column;
+    align-items: stretch;
   }
 `;
 
@@ -34,6 +39,11 @@ export const Filters = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
+
+  @media screen and ${devices.mobile} {
+    flex-direction: column;
+    align-items: stretch;
+  }
 `;
 
 export const Label = styled.span`
@@ -43,6 +53,10 @@ export const Label = styled.span`
   background-color: #E2E8F0;
   padding: 0.5rem 1rem;
   border-radius: 0.8rem;
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
 `;
 
 export const EmptyContainer = styled.div`
@@ -82,4 +96,19 @@ export const TabsContainer = styled.div`
 `;
 export const ContentContainer = styled.div`
   flex: 1;
+`
+export const ContentWrapper = styled.div`
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  position: relative;
+`
+export const LockedContainer = styled.div`
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: rgba(256, 256, 256, 0.9);
 `

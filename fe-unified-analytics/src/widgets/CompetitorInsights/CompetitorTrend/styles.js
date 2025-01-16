@@ -1,8 +1,9 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { TabContainer, Option } from "../../../components/common/Tab/styles";
-import { Text } from "../../../components/common/Title/styles";
 import { LegendsContainer } from "../../common/PiechartWithLegendsWidget/styles";
+import { Text } from "../../../components/common/Title/styles";
+import { DropdownContainer, Button } from "../../../components/common/Dropdown/styles";
 
 export const CompetitorTrendWidgetContainer = styled.div`
   background: #FFFFFF;
@@ -11,6 +12,13 @@ export const CompetitorTrendWidgetContainer = styled.div`
   gap: ${props => props.isEmpty ? "0" : "1rem"};
   flex: 1;
   height: 100%;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding: 0.8rem 1rem;
+    `}
 `
 export const Header = styled.div`
   display: flex;
@@ -24,26 +32,23 @@ export const Header = styled.div`
     padding: 0.8rem 1rem;
   }
 
+  ${Text} {
+    display: none;
+  }
+
   ${(props) =>
     !!props.screenWidth &&
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
-      display: block;
+      border: none;
+      padding-right: 0;
 
-      ${Text} {
+      ${TabContainer} {
         display: none;
       }
 
-      ${TabContainer} {
-        display: flex;
-      }
-
-      ${Option} {
-        padding: 0.5rem 1rem;
-
-        &:hover {
-          background-color: initial;
-        }
+      ${Text} {
+        display: block;
       }
     `}
 `
@@ -76,4 +81,23 @@ export const ContentContainer = styled.div`
   ${LegendsContainer} {
     flex: 0 1 auto;
   }
+
+  ${DropdownContainer} {
+    display: none;
+  }
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding: 0;
+
+      ${DropdownContainer} {
+        width: 100%;
+        display: block;
+      }
+      ${Button} {
+        width: 100%;
+      }
+    `}
 `

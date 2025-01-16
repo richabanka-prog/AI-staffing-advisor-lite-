@@ -19,7 +19,9 @@ import {
   TabsContainer,
   ContentContainer,
   Filters,
-  Label
+  Label,
+  ContentWrapper,
+  LockedContainer
 } from "./styles";
 
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
@@ -409,21 +411,20 @@ const MarketInsights = () => {
       <ContentContainer>
         <Routes>
           <Route path={`/${COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER}`} element={
-            canShowCompetitorInsights ? (
+            <ContentWrapper>
               <EmbeddedDashboard
                 embedURL={embedUrl}
                 lookerFilter={globalFilters}
                 localWidgetFilters={{ ...combinedFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }}
               />
-            ) : (
-              <>
-                {
-                  (!isLoading) && (
+              {
+                (!canShowCompetitorInsights && !isLoading) && (
+                  <LockedContainer>
                     <Locked {...lockTexts} />
-                  )
-                }
-              </>
-            )
+                  </LockedContainer>
+                )
+              }
+            </ContentWrapper>
             // <CompetitorInsights />
           } />
           <Route path={"/"} element={

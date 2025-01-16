@@ -1,5 +1,6 @@
 export const COMPETITOR_TREND_CONFIG = {
   "showTitle": false,
+  "title": "Comparison by",
   "filterTargets": [
     {
       "name": "tab",

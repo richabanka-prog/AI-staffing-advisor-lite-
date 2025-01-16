@@ -4,6 +4,7 @@ import {
   LocationWiseChangeWidgetContainer,
   Header,
   ChartContainer,
+  Dropdowns,
 } from './styles';
 
 import Title from '../../../components/common/Title';
@@ -73,24 +74,28 @@ const LocationWiseChangeWidget = ({
   }, [config, filters, filterOptions]);
 
   return (
-    <LocationWiseChangeWidgetContainer>
-      <Header>
+    <LocationWiseChangeWidgetContainer screenWidth={uiConfig?.width}>
+      <Header screenWidth={uiConfig?.width}>
         {
           !!config?.showTitle && <Title text={config?.title || ""} />
         }
         {
           !!config?.optionSelection && (
-            !!config?.filters?.length && config.filters.map(item => (
-              <Dropdown
-                key={item.name}
-                options={filterOptions?.[item.name] || []}
-                idKey={item?.optionIdKey || "name"}
-                valueKey={item?.optionValueKey || "name"}
-                selected={selections?.[item?.name]}
-                onChange={(opt) => handleFilterChange(opt, item)}
-                customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
-              />
-            ))
+            <Dropdowns screenWidth={uiConfig?.width}>
+              {
+                !!config?.filters?.length && config.filters.map(item => (
+                  <Dropdown
+                    key={item.name}
+                    options={filterOptions?.[item.name] || []}
+                    idKey={item?.optionIdKey || "name"}
+                    valueKey={item?.optionValueKey || "name"}
+                    selected={selections?.[item?.name]}
+                    onChange={(opt) => handleFilterChange(opt, item)}
+                    customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
+                  />
+                ))
+              }
+            </Dropdowns>
           )
         }
       </Header>

@@ -1,5 +1,6 @@
-import styled from "styled-components";
-import { DropdownContainer } from "../../../components/common/Dropdown/styles";
+import styled, { css } from "styled-components";
+import { DropdownContainer, Button } from "../../../components/common/Dropdown/styles";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const LocationWiseChangeWidgetContainer = styled.div`
   display: flex;
@@ -16,9 +17,44 @@ export const Header = styled.div`
   align-items: center;
   gap: 1rem;
 
-  ${DropdownContainer} {
-    z-index: 4;
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      flex-direction: column;
+      align-items: flex-start;
+
+      ${Dropdowns} {
+        flex-direction: column;
+        align-self: stretch;
+      }
+    `
   }
+`
+export const Dropdowns = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  ${DropdownContainer} {
+    z-index: 5;
+  }
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      padding: 0;
+      gap: 1rem;
+      flex-direction: column;
+
+      ${DropdownContainer} {
+        width: 100%;
+      }
+      ${Button} {
+        width: 100%;
+      }
+  `}
 `
 export const ChartContainer = styled.div`
   .highcharts-axis-labels, .highcharts-yaxis-labels {

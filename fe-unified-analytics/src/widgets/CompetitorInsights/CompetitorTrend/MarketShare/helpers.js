@@ -42,7 +42,7 @@ export const getDescription = (data, config) => {
     .map(item => parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey]))
     .sort((a, b) => b - a)[0]
 
-  return `Market share data is shown till ${format(latestMonth, "MMMM yyyy")}`
+  return `Market share data reflects up to ${format(latestMonth, "MMMM yyyy")}`
 }
 
 const parseChartData = (data, config) => {
