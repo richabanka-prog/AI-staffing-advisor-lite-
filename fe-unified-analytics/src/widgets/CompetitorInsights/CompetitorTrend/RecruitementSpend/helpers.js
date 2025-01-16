@@ -38,7 +38,13 @@ const getPreviousData = (data, config) => {
     })
 }
 
-const getCategories = (data, config) => {
+const getCategories = (data, config, type) => {
+  if (type === CHART_TYPES[0]) {
+    const currentData = getCurrentData(data, config)
+    const uniqueData = [...new Set(currentData.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
+    return uniqueData
+  }
+
   const uniqueData = [...new Set(data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
   return uniqueData
 }
@@ -53,6 +59,8 @@ const parseChartData = (data, config, type) => {
   const filteredPreviousData = previousData.filter(item =>
     currentClients.has(item?.[config.xAxisTargetKey]?.[config.xAxisValueKey])
   )
+
+  console.log({ currentData, previousData, filteredPreviousData })
 
   if (type === CHART_TYPES[0]) {
     return [
@@ -97,7 +105,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
 
   const chartData = parseChartData(data, config, type)
   const currency = getCurrencyKey(data)
-  const categories = getCategories(data, config)
+  const categories = getCategories(data, config, type)
 
   if (type === CHART_TYPES[0]) {
     return {

@@ -20,7 +20,7 @@ const CompetitorInsights = () => {
   return (
     <UnifiedViewContainer>
       <ContentContainer>
-        <div style={{ display: "flex", gap: "1rem", overflow: "auto" }}>
+        <div style={{ display: "flex", gap: "1rem", overflow: "auto", flexDirection: "column" }}>
           <div style={{ display: "flex", gap: "1rem", height: "50vh", flex: "1" }}>
             <Updates
               config={UPDATES_CONFIG}
@@ -32,15 +32,16 @@ const CompetitorInsights = () => {
               config={COMPETITOR_TREND_CONFIG}
               data={COMPETITOR_TREND_DATA}
               filters={{
-                tab: "Market Share"
+                tab: "Recruitment spend"
               }}
               onTriggerLocalFilter={(val) => {
                 console.log("trigger change", val)
               }}
+            // uiConfig={{ width: 486 }}
             />
           </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem", overflow: "auto" }}>
+        <div style={{ display: "flex", gap: "1rem", overflow: "auto", flexDirection: "column" }}>
           <div style={{ display: "flex", gap: "1rem", height: "50vh", flex: "1" }}>
             <LocationWiseChangeWidget
               config={LOCATION_WISE_CHANGE_CONFIG}
@@ -53,7 +54,7 @@ const CompetitorInsights = () => {
               onTriggerLocalFilter={(val) => {
                 console.log("trigger change location", val)
               }}
-              uiConfig={{ height: 1486 }}
+              uiConfig={{ width: 486 }}
             />
           </div>
           <div style={{ display: "flex", gap: "1rem", height: "50vh", width: "400px" }}>

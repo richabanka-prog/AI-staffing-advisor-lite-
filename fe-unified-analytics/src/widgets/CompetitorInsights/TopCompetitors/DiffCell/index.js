@@ -21,10 +21,16 @@ const DiffCell = ({
     <DiffCellContainer>
       <Value>{parsedData.value}</Value>
       <DiffContainer>
-        <Icon name={parsedData.diffIcon} />
-        <DiffValue isPositive={parsedData.diffIcon === "greenUp"}>
-          {parsedData.diffValue}
-        </DiffValue>
+        {
+          parsedData.diffIcon && (
+            <>
+              <Icon name={parsedData.diffIcon} />
+              <DiffValue isPositive={parsedData.diffIcon === "greenUp"}>
+                {parsedData.diffValue}
+              </DiffValue>
+            </>
+          )
+        }
       </DiffContainer>
     </DiffCellContainer>
   );

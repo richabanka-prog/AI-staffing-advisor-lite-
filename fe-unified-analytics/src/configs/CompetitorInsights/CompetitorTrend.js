@@ -93,35 +93,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-07-01\""
     },
     "trend_view.metric": {
-      "value": 8.62,
-      "rendered": "8.62"
+      "value": 21.43,
+      "rendered": "21.43"
     },
     "trend_view.metric_report": {
-      "value": "$ 8.62",
-      "rendered": "$ 8.62"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.month_name": {
-      "value": "Jul"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    },
-    "trend_view.month": {
-      "value": "2024-07-01",
-      "filterable_value": "\"2024-07-01\""
-    },
-    "trend_view.metric": {
-      "value": 8.62,
-      "rendered": "8.62"
-    },
-    "trend_view.metric_report": {
-      "value": "$ 8.62",
-      "rendered": "$ 8.62"
+      "value": "$ 21.43",
+      "rendered": "$ 21.43"
     }
   },
   {
@@ -140,12 +117,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-07-01\""
     },
     "trend_view.metric": {
-      "value": 43.09,
-      "rendered": "43.09"
+      "value": 299.96,
+      "rendered": "299.96"
     },
     "trend_view.metric_report": {
-      "value": "$ 43.09",
-      "rendered": "$ 43.09"
+      "value": "$ 299.96",
+      "rendered": "$ 299.96"
     }
   },
   {
@@ -164,35 +141,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-08-01\""
     },
     "trend_view.metric": {
-      "value": 8.66,
-      "rendered": "8.66"
+      "value": 41.96,
+      "rendered": "41.96"
     },
     "trend_view.metric_report": {
-      "value": "$ 8.66",
-      "rendered": "$ 8.66"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.month_name": {
-      "value": "Aug"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    },
-    "trend_view.month": {
-      "value": "2024-08-01",
-      "filterable_value": "\"2024-08-01\""
-    },
-    "trend_view.metric": {
-      "value": 8.66,
-      "rendered": "8.66"
-    },
-    "trend_view.metric_report": {
-      "value": "$ 8.66",
-      "rendered": "$ 8.66"
+      "value": "$ 41.96",
+      "rendered": "$ 41.96"
     }
   },
   {
@@ -211,12 +165,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-08-01\""
     },
     "trend_view.metric": {
-      "value": 43.32,
-      "rendered": "43.32"
+      "value": 587.47,
+      "rendered": "587.47"
     },
     "trend_view.metric_report": {
-      "value": "$ 43.32",
-      "rendered": "$ 43.32"
+      "value": "$ 587.47",
+      "rendered": "$ 587.47"
     }
   },
   {
@@ -235,35 +189,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-09-01\""
     },
     "trend_view.metric": {
-      "value": 3.91,
-      "rendered": "3.91"
+      "value": 18.39,
+      "rendered": "18.39"
     },
     "trend_view.metric_report": {
-      "value": "$ 3.91",
-      "rendered": "$ 3.91"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.month_name": {
-      "value": "Sep"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    },
-    "trend_view.month": {
-      "value": "2024-09-01",
-      "filterable_value": "\"2024-09-01\""
-    },
-    "trend_view.metric": {
-      "value": 3.91,
-      "rendered": "3.91"
-    },
-    "trend_view.metric_report": {
-      "value": "$ 3.91",
-      "rendered": "$ 3.91"
+      "value": "$ 18.39",
+      "rendered": "$ 18.39"
     }
   },
   {
@@ -282,12 +213,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-09-01\""
     },
     "trend_view.metric": {
-      "value": 19.55,
-      "rendered": "19.55"
+      "value": 257.52,
+      "rendered": "257.52"
     },
     "trend_view.metric_report": {
-      "value": "$ 19.55",
-      "rendered": "$ 19.55"
+      "value": "$ 257.52",
+      "rendered": "$ 257.52"
     }
   },
   {
@@ -306,35 +237,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-10-01\""
     },
     "trend_view.metric": {
-      "value": 3.27,
-      "rendered": "3.27"
+      "value": 17.28,
+      "rendered": "17.28"
     },
     "trend_view.metric_report": {
-      "value": "$ 3.27",
-      "rendered": "$ 3.27"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.month_name": {
-      "value": "Oct"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    },
-    "trend_view.month": {
-      "value": "2024-10-01",
-      "filterable_value": "\"2024-10-01\""
-    },
-    "trend_view.metric": {
-      "value": 3.27,
-      "rendered": "3.27"
-    },
-    "trend_view.metric_report": {
-      "value": "$ 3.27",
-      "rendered": "$ 3.27"
+      "value": "$ 17.28",
+      "rendered": "$ 17.28"
     }
   },
   {
@@ -353,12 +261,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-10-01\""
     },
     "trend_view.metric": {
-      "value": 16.35,
-      "rendered": "16.35"
+      "value": 241.9,
+      "rendered": "241.90"
     },
     "trend_view.metric_report": {
-      "value": "$ 16.35",
-      "rendered": "$ 16.35"
+      "value": "$ 241.9",
+      "rendered": "$ 241.9"
     }
   },
   {
@@ -377,35 +285,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-11-01\""
     },
     "trend_view.metric": {
-      "value": 4.39,
-      "rendered": "4.39"
+      "value": 115.61,
+      "rendered": "115.61"
     },
     "trend_view.metric_report": {
-      "value": "$ 4.39",
-      "rendered": "$ 4.39"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.month_name": {
-      "value": "Nov"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    },
-    "trend_view.month": {
-      "value": "2024-11-01",
-      "filterable_value": "\"2024-11-01\""
-    },
-    "trend_view.metric": {
-      "value": 4.39,
-      "rendered": "4.39"
-    },
-    "trend_view.metric_report": {
-      "value": "$ 4.39",
-      "rendered": "$ 4.39"
+      "value": "$ 115.61",
+      "rendered": "$ 115.61"
     }
   },
   {
@@ -424,17 +309,41 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-11-01\""
     },
     "trend_view.metric": {
-      "value": 21.97,
-      "rendered": "21.97"
+      "value": 1618.6,
+      "rendered": "1,618.60"
     },
     "trend_view.metric_report": {
-      "value": "$ 21.97",
-      "rendered": "$ 21.97"
+      "value": "$ 1618.6",
+      "rendered": "$ 1618.6"
     }
   },
   {
     "trend_view.client_name": {
       "value": "AT&T",
+      "filterable_value": "\"AT&T\""
+    },
+    "trend_view.month_name": {
+      "value": "Dec"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    },
+    "trend_view.month": {
+      "value": "2024-12-01",
+      "filterable_value": "\"2024-12-01\""
+    },
+    "trend_view.metric": {
+      "value": 215.81,
+      "rendered": "215.81"
+    },
+    "trend_view.metric_report": {
+      "value": "$ 215.81",
+      "rendered": "$ 215.81"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Verizon - Exchange",
       "filterable_value": "\"Verizon - Exchange\""
     },
     "trend_view.month_name": {
@@ -448,18 +357,18 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-12-01\""
     },
     "trend_view.metric": {
-      "value": 4.87,
-      "rendered": "4.87"
+      "value": 431.62,
+      "rendered": "431.62"
     },
     "trend_view.metric_report": {
-      "value": "$ 4.87",
-      "rendered": "$ 4.87"
+      "value": "$ 431.62",
+      "rendered": "$ 431.62"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "Verizon - Exchange",
+      "filterable_value": "\"Verizon - Exchange\""
     },
     "trend_view.month_name": {
       "value": "Jan"
@@ -472,35 +381,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2025-01-01\""
     },
     "trend_view.metric": {
-      "value": 0.32,
-      "rendered": "0.32"
+      "value": 1648.17,
+      "rendered": "1,648.17"
     },
     "trend_view.metric_report": {
-      "value": "$ 0.32",
-      "rendered": "$ 0.32"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Comcast"
-    },
-    "trend_view.month_name": {
-      "value": "Jan"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    },
-    "trend_view.month": {
-      "value": "2025-01-01",
-      "filterable_value": "\"2025-01-01\""
-    },
-    "trend_view.metric": {
-      "value": 0.32,
-      "rendered": "0.32"
-    },
-    "trend_view.metric_report": {
-      "value": "$ 0.32",
-      "rendered": "$ 0.32"
+      "value": "$ 1648.17",
+      "rendered": "$ 1648.17"
     }
   }
 ]
