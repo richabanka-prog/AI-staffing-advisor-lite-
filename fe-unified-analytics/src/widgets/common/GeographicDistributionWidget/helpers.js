@@ -16,6 +16,20 @@ const CUSTOM_MAPS = {
     "https://code.highcharts.com/mapdata/countries/gb/custom/gb-countries.topo.json",
 };
 
+export const getBannerText = (data, config, metricFilter, countryFilter) => {
+  if (!data?.length || !config || !metricFilter || !countryFilter) return [];
+  const countryData = data.filter(
+    (item) => item[config.countryTargetKey].value === countryFilter.display
+  );
+  const current = countryData.filter(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current")
+  if (!current?.length) return ""
+  const noLocationData = current.filter(item => !item?.[config.hcTargetKey]?.[config.hcValueKey]);
+  console.log("noLocationData", noLocationData);
+  const noLocationDataCount = noLocationData.reduce((acc, item) => acc + item?.[metricFilter?.targetKey]?.[metricFilter?.valueKey] || 0, 0);
+  if(noLocationDataCount === 0) return "";
+  return `There are ${noLocationDataCount} visitors with no location data mapped to them.`
+}
+
 const getCountryTopoJsonLink = (country) => {
   const countryData = JOVEO_COUNTRIES_LIST.find(
     (countryData) => countryData.name === country
@@ -38,10 +52,12 @@ const parseDataForCountry = (
   countryKey,
   stateKey,
   hcTargetKey,
-  hcValueKey
+  hcValueKey,
+  config  
 ) => {
   const geometries = mapData.objects.default.geometries;
-  return data
+  const currentData = config?.prevCurrentTargetKey ? data.filter(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current") : data;
+  return currentData
     .filter((item) => item?.[countryKey]?.value === country)
     .map((item) => {
       const stateObj = geometries.find(
@@ -111,13 +127,13 @@ export const constructDemographicChart = async (
     countryKey,
     stateKey,
     hcTargetKey,
-    hcValueKey
+    hcValueKey,
+    config
   );
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
 
   const currencyKey = getCurrencyKey(data);
-
   return {
     chart: {
       map: mapData,
