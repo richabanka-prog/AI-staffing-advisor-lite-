@@ -5,7 +5,7 @@ export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
   min-height: 10rem;
-  max-height: 18rem;
+  max-height: 16rem;
   overflow-y: auto;
   padding-right: 0.6rem;
 `
