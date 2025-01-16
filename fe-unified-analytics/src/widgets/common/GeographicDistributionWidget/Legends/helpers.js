@@ -120,13 +120,14 @@ export const getTotalData = (data , config , metricFilter, countryFilter) => {
       const countryData = data.filter(item => item?.[config.countryTargetKey][config.countryValueKey] === countryFilter.display);
       const currentData = countryData.filter(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current");
       const previousData = countryData.filter(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Previous");
+      const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);
       const current = currentData.reduce((acc, item) => {
-        return acc + getDataValue(item, column, metricFilter) || 0;
+        return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
       }, 0);
       const previous = previousData.reduce((acc, item) => {
-        return acc + getDataValue(item, column, metricFilter) || 0;
+        return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
       }, 0);
-      const diffValue = previous !== 0 ? (previous - current) / previous : null;
+      const diffValue = previous !== 0 ? (current - previous) / previous : null;
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,

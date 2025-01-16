@@ -24,7 +24,6 @@ export const getBannerText = (data, config, metricFilter, countryFilter) => {
   const current = countryData.filter(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current")
   if (!current?.length) return ""
   const noLocationData = current.filter(item => !item?.[config.hcTargetKey]?.[config.hcValueKey]);
-  console.log("noLocationData", noLocationData);
   const noLocationDataCount = noLocationData.reduce((acc, item) => acc + item?.[metricFilter?.targetKey]?.[metricFilter?.valueKey] || 0, 0);
   if(noLocationDataCount === 0) return "";
   return `There are ${noLocationDataCount} visitors with no location data mapped to them.`
@@ -133,13 +132,27 @@ export const constructDemographicChart = async (
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
 
+  const getChartWidth = (screenWidth, config, defaultWidthMobile, defaultWidthTablet, defaultWidth) => {
+    if (screenWidth) {
+      if (screenWidth < DEVICE_SIZES_PX.MOBILE)
+        return config?.chartWidthMobile || defaultWidthMobile;
+      if (screenWidth < DEVICE_SIZES_PX.TABLET)
+        return config?.chartWidth || defaultWidthTablet;
+      if(screenWidth < 1600){
+        return 500;
+      }
+      return config?.chartWidth || defaultWidth;
+    }
+    return defaultWidth;  
+  }
+
   const currencyKey = getCurrencyKey(data);
   return {
     chart: {
       map: mapData,
       // height: uiConfig?.width < DEVICE_SIZES_PX.DESKTOP ? (12 / 16 * 100) + '%' : (9 / 16 * 100) + '%',
       height: getChartHeight (uiConfig?.width, config, 220, 240, 320),
-      // width: "100%",
+      width: getChartWidth(uiConfig?.width, config, 300, 300, 600),
       // height: getChartHeight(uiConfig?.width, config, 220, 240, 320),
       spacing:
         !!uiConfig &&
