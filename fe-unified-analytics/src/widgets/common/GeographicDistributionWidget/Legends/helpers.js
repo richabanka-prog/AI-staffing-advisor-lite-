@@ -115,7 +115,25 @@ export const getTotalData = (data , config , metricFilter, countryFilter) => {
         width: column.columnWidth,
         textAlign: column.textAlign,
       };
-    } else {
+    } 
+    if(column.type === "diff"){
+      const countryData = data.filter(item => item?.[config.countryTargetKey][config.countryValueKey] === countryFilter.display);
+      const currentData = countryData.filter(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current");
+      const previousData = countryData.filter(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Previous");
+      const current = currentData.reduce((acc, item) => {
+        return acc + getDataValue(item, column, metricFilter) || 0;
+      }, 0);
+      const previous = previousData.reduce((acc, item) => {
+        return acc + getDataValue(item, column, metricFilter) || 0;
+      }, 0);
+      const diffValue = previous !== 0 ? (previous - current) / previous : null;
+      return {
+        width: column.columnWidth,
+        textAlign: column.textAlign,
+        ...getDescription(diffValue, column),
+      };
+    }
+    else {
       // For number columns
       const totalValue = filteredData.reduce((acc, item) => {
         return acc + getDataValue(item, column, metricFilter);
@@ -154,7 +172,6 @@ export const parseLegendData = ({
     });
     const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);
     const progressValue = getDataValue(item , progressValueColumn, metricFilter) / totalProgressValue * 100;
-    console.log({"dataValue": getDataValue(item , progressValueColumn, metricFilter), "totalProgressValue": totalProgressValue, "progressValue": progressValue})
     return {
       rowData,
       progressValue,
