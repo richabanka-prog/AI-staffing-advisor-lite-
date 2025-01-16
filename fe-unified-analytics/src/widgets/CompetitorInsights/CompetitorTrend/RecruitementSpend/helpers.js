@@ -38,13 +38,7 @@ const getPreviousData = (data, config) => {
     })
 }
 
-const getCategories = (data, config, type) => {
-  if (type === CHART_TYPES[0]) {
-    const currentData = getCurrentData(data, config)
-    const uniqueData = [...new Set(currentData.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
-    return uniqueData
-  }
-
+const getCategories = (data, config) => {
   const uniqueData = [...new Set(data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
   return uniqueData
 }
@@ -54,30 +48,29 @@ const parseChartData = (data, config, type) => {
 
   const currentData = getCurrentData(data, config)
   const previousData = getPreviousData(data, config)
-
-  const currentClients = new Set(currentData.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))
-  const filteredPreviousData = previousData.filter(item =>
-    currentClients.has(item?.[config.xAxisTargetKey]?.[config.xAxisValueKey])
-  )
-
-  console.log({ currentData, previousData, filteredPreviousData })
+  const categories = getCategories(data, config)
 
   if (type === CHART_TYPES[0]) {
     return [
       {
         name: LABELS[0],
         color: config.colors[0],
-        data: currentData.map(item => item?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
+        data: categories.map(category => {
+          const currentItem = currentData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
+          return currentItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+        })
       },
       {
         name: LABELS[1],
         color: config.colors[1],
-        data: filteredPreviousData.map(item => item?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
+        data: categories.map(category => {
+          const prevItem = previousData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
+          return prevItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+        })
       },
     ]
   }
 
-  const categories = getCategories(data, config)
   return categories.map((category, index) => ({
     name: category,
     color: config?.colors[index],
@@ -105,7 +98,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
 
   const chartData = parseChartData(data, config, type)
   const currency = getCurrencyKey(data)
-  const categories = getCategories(data, config, type)
+  const categories = getCategories(data, config)
 
   if (type === CHART_TYPES[0]) {
     return {
@@ -176,6 +169,15 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
           maxPointWidth: 32,
           pointPadding: 0.2,
           groupPadding: 0.3,
+          dataLabels: {
+            enabled: true,
+            formatter: function () {
+              if (this.y === 0) {
+                return "N/A";
+              }
+              return null;
+            }
+          }
         }
       },
       series: chartData
