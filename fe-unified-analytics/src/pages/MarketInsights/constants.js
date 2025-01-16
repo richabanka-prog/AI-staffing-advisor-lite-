@@ -24,8 +24,8 @@ const UNLOCK_TEXT_2 = "Interested? Contact your account manager, and our team wi
 const LOCKED_TITLE_CLIENT = "Select a specific client to view insights"
 const LOCKED_TEXT_CLIENT = "This page provides insights tailored to specific clients, helping you understand their competitive landscape."
 
-const LOCKED_TITLE_CATEGORY = "Select a specific category and location to view insights"
-const LOCKED_TEXT_CATEGORY = "This page provides insights tailored to specific categories, helping you understand their competitive landscape."
+const UNLOCK_TITLE_CATEGORY = "Unlock premium access"
+const UNLOCK_TEXT_CATEGORY_1 = "Competitor insights are not enabled for the selected client. To gain a comprehensive view of your competitors' performance and stay ahead, please contact our team."
 
 export const SEARCH_PARAMS_KEYS = {
   CATEGORY_ID: "categoryId",
@@ -82,14 +82,16 @@ export const TABS = [
         title: LOCKED_TITLE_CLIENT,
         texts: [LOCKED_TEXT_CLIENT]
       },
-      category: {
-        title: LOCKED_TITLE_CATEGORY,
-        texts: [LOCKED_TEXT_CATEGORY]
-      }
     },
     unlockTexts: {
-      title: UNLOCK_TITLE,
-      texts: [UNLOCK_TEXT_1, UNLOCK_TEXT_2]
+      client: {
+        title: UNLOCK_TITLE,
+        texts: [UNLOCK_TEXT_1, UNLOCK_TEXT_2]
+      },
+      category: {
+        title: UNLOCK_TITLE_CATEGORY,
+        texts: [UNLOCK_TEXT_CATEGORY_1]
+      }
     }
   }
 ]

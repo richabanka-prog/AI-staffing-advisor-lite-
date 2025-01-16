@@ -319,9 +319,9 @@ const MarketInsights = () => {
   })()
   const lockTexts = (() => {
     if (selectedTab === TABS[1].label) {
-      if (!showCompetitorInsights) return TABS[1].unlockTexts
+      if (!showCompetitorInsights) return TABS[1].unlockTexts.client
       if (!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
-      if (!category || !categories?.length) return TABS[1].lockedTexts.category
+      if (!category || !categories?.length) return TABS[1].unlockTexts.category
     }
   })()
 
@@ -412,31 +412,43 @@ const MarketInsights = () => {
         <Routes>
           <Route path={`/${COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER}`} element={
             <ContentWrapper>
-              <EmbeddedDashboard
-                embedURL={embedUrl}
-                lookerFilter={globalFilters}
-                localWidgetFilters={{ ...combinedFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }}
-              />
               {
-                (!canShowCompetitorInsights && !isLoading) && (
-                  <LockedContainer>
-                    <Locked {...lockTexts} />
-                  </LockedContainer>
+                (!!embedUrl && !!hierarchy) && (
+                  <>
+                    <EmbeddedDashboard
+                      embedURL={embedUrl}
+                      lookerFilter={globalFilters}
+                      localWidgetFilters={{ ...combinedFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }}
+                    />
+                    {
+                      (!canShowCompetitorInsights && !isLoading) && (
+                        <LockedContainer>
+                          <Locked {...lockTexts} />
+                        </LockedContainer>
+                      )
+                    }
+                  </>
                 )
               }
             </ContentWrapper>
             // <CompetitorInsights />
           } />
           <Route path={"/"} element={
-            <EmbeddedDashboard
-              embedURL={embedUrl}
-              lookerFilter={globalFilters}
-              localWidgetFilters={combinedFilters}
-            />
+            <>
+              {
+                !!embedUrl && (
+                  <EmbeddedDashboard
+                    embedURL={embedUrl}
+                    lookerFilter={globalFilters}
+                    localWidgetFilters={combinedFilters}
+                  />
+                )
+              }
+            </>
           } />
         </Routes>
         {
-          (!!embedUrl && !!categories?.length && !!locations?.length) && (
+          (!!embedUrl && !isLoading && !!hierarchy) && (
             <Outlet />
           )
         }

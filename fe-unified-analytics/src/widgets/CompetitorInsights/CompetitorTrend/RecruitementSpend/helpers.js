@@ -49,6 +49,11 @@ const parseChartData = (data, config, type) => {
   const currentData = getCurrentData(data, config)
   const previousData = getPreviousData(data, config)
 
+  const currentClients = new Set(currentData.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))
+  const filteredPreviousData = previousData.filter(item =>
+    currentClients.has(item?.[config.xAxisTargetKey]?.[config.xAxisValueKey])
+  )
+
   if (type === CHART_TYPES[0]) {
     return [
       {
@@ -59,7 +64,7 @@ const parseChartData = (data, config, type) => {
       {
         name: LABELS[1],
         color: config.colors[1],
-        data: previousData.map(item => item?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
+        data: filteredPreviousData.map(item => item?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
       },
     ]
   }
