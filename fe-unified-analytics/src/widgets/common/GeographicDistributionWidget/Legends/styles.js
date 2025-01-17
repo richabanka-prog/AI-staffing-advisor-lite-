@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const LegendsContainer = styled.div`
-  min-width: 20rem;
+  flex: 1;
   display: flex;
   flex-direction: column;
   min-height: 10rem;
