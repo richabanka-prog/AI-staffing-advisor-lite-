@@ -5,6 +5,7 @@ export const TIME_DISTRIBUTION_CONFIG = {
   "viewMore": false,
   "timeSlotTargetKey": "career_site_events.time_split",
   "timeSlotValueKey": "value",
+  "showUTCInfo": true,
   "options": [
     {
       "targetKey": "career_site_events.unique_users",

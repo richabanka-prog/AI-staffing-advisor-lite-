@@ -12,9 +12,8 @@ const parseSeconds = (secondsValue, config) => {
 
 export const getColumns = (config) => {
   if (!config || !config?.columns) return [];
-
   return config.columns.map((col) => ({
-    header: NUMBER_TYPES.includes(col.type) ? (
+    header: (NUMBER_TYPES.includes(col.type) || col.alignRight) ? (
       <RightAlign>{col.title}</RightAlign>
     ) : (
       col.title
@@ -24,15 +23,18 @@ export const getColumns = (config) => {
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
       if (!cell.getValue() && cell.getValue() !== 0) {
-        if (NUMBER_TYPES.includes(col?.type)) {
+        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
           return <RightAlign>-</RightAlign>;
         }
         return "-";
       }
       if (col.type === "time") {
-        return parseSeconds(cell.getValue(), col);
+        const parsedValue = parseSeconds(cell.getValue(), col);
+        return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
       }
-      if (!NUMBER_TYPES.includes(col?.type)) return cell.getValue();
+      if (!NUMBER_TYPES.includes(col?.type)) {
+        return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
+      }
       let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
         cell.getValue()
       )}`;

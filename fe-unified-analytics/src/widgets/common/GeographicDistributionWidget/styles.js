@@ -111,9 +111,25 @@ export const CountryFilterContainer = styled.div`
 `;
 
 export const ContentContainer = styled.div`
-    /* display : flex;
-    flex : 1;
-    align-items: center;
-    justify-content: center; */
+  display: flex;
+  /* flex: 1; */
+  align-items: center;
+  /* justify-content: center; */
 `;
-export const ChartContainer = styled.div``;
+
+export const ChartContainer = styled.div`
+`;
+
+export const Banner = styled.div`
+  background: #E8EAF6;
+  border-radius: 0.5rem;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: stretch;
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 30px;
+`

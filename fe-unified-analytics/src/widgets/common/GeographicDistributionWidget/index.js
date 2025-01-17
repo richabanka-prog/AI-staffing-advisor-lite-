@@ -9,9 +9,11 @@ import {
   HeaderRight,
   ContentContainer,
   ChartContainer,
+  Banner,
 } from "./styles";
 import {
   constructDemographicChart,
+  getBannerText,
   getCountriesList,
   getDefaultCountry,
 } from "./helpers";
@@ -26,13 +28,15 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import Legends from "./Legends";
+import Icon from "../../../components/common/Icon";
 
 const GeographicDistributionWidget = ({
   data,
   config,
   onViewMore,
   uiConfig,
-  filters = null
+  filters = null,
 }) => {
   const [metricFilter, setMetricFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
@@ -47,14 +51,11 @@ const GeographicDistributionWidget = ({
   const onFilterChange = (option) => {
     setMetricFilter(option);
     setChartOptions(null);
-    onTrackMixPanelEvent(
-      "Geographic Distribution Option Selected",
-      {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-        "Screen name": config?.screenName || "Detailed Insights Page",
-        "Option Selected": option?.display
-      }
-    );
+    onTrackMixPanelEvent("Geographic Distribution Option Selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+      "Screen name": config?.screenName || "Detailed Insights Page",
+      "Option Selected": option?.display,
+    });
   };
 
   const onCountryChange = (option) => {
@@ -74,7 +75,7 @@ const GeographicDistributionWidget = ({
 
   useEffect(() => {
     if (config?.options?.length) {
-      setMetricFilter(mf => mf || config?.options[0]);
+      setMetricFilter((mf) => mf || config?.options[0]);
     }
   }, [config?.options]);
 
@@ -85,7 +86,7 @@ const GeographicDistributionWidget = ({
   useEffect(() => {
     if (!!countriesList?.length && !!config) {
       const defaultCountry = getDefaultCountry(countriesList);
-      setSelectedCountry(sc => sc || defaultCountry);
+      setSelectedCountry((sc) => sc || defaultCountry);
     }
   }, [countriesList, config]);
 
@@ -151,31 +152,31 @@ const GeographicDistributionWidget = ({
     uiConfig,
   ]);
 
+  const bannerText = getBannerText(data, config, metricFilter, selectedCountry);
+
   return (
-    <GeographicDistributionContainer isEmpty={(!data?.length || (!isLoading && !chartOptions))}>
+    <GeographicDistributionContainer
+      isEmpty={!data?.length || (!isLoading && !chartOptions)}
+    >
       <HeaderContainer screenWidth={uiConfig?.width}>
         <TitleContainer screenWidth={uiConfig?.width}>
-          {
-            !!config?.showTitle && <Title text={config?.title || ""} />
-          }
-          {
-            (!!config?.optionSelection && !!config?.options?.length) && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.options}
-                selected={metricFilter}
-                onChange={onFilterChange}
-                {...getDropdownOptionsStyles(uiConfig)}
-                style={{ zIndex: 2 }}
-              />
-            )
-          }
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {!!config?.optionSelection && !!config?.options?.length && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.options}
+              selected={metricFilter}
+              onChange={onFilterChange}
+              {...getDropdownOptionsStyles(uiConfig)}
+              style={{ zIndex: 2 }}
+            />
+          )}
         </TitleContainer>
         <HeaderRight screenWidth={uiConfig?.width}>
-          {
-            (!!config?.countrySelection && !!data?.length) &&
-            (!!countriesList?.length && (
+          {!!config?.countrySelection &&
+            !!data?.length &&
+            !!countriesList?.length && (
               <Dropdown
                 idKey="display"
                 valueKey="display"
@@ -184,9 +185,8 @@ const GeographicDistributionWidget = ({
                 onChange={onCountryChange}
                 {...getDropdownOptionsStyles(uiConfig)}
               />
-            ))}
-          {
-            config?.viewMore &&
+            )}
+          {config?.viewMore &&
             !!chartOptions &&
             !isLoading &&
             !!data?.length && (
@@ -196,33 +196,47 @@ const GeographicDistributionWidget = ({
               >
                 <DetailedInsights />
               </Link>
-            )
-          }
+            )}
         </HeaderRight>
       </HeaderContainer>
-      {
-        isLoading && (
-          <EmptyContainer>
-            <Loader />
-          </EmptyContainer>
-        )
-      }
-      {(!data?.length || (!isLoading && !chartOptions)) && (
-        <WidgetEmptyState />
+      {isLoading && (
+        <EmptyContainer>
+          <Loader />
+        </EmptyContainer>
       )}
-      {
-        !!chartOptions && !isLoading && !!data?.length && (
+      {(!data?.length || (!isLoading && !chartOptions)) && <WidgetEmptyState />}
+      {!!chartOptions && !isLoading && !!data?.length ? (
+        !!config?.showLegends ? (
           <ContentContainer>
-            {/* <ChartContainer> */}
-            <Chart
-              options={chartOptions}
-              constructorType={"mapChart"}
-              key="mapChart"
+            <ChartContainer>
+              <Chart
+                options={chartOptions}
+                constructorType={"mapChart"}
+                key="mapChart"
+                style={{
+                  flex: 1,
+                }}
+              />
+            </ChartContainer>
+            <Legends
+              data={data}
+              config={config}
+              countryFilter={selectedCountry}
+              metricFilter={metricFilter}
             />
-            {/* </ChartContainer> */}
           </ContentContainer>
+        ) : (
+          <Chart
+            options={chartOptions}
+            constructorType={"mapChart"}
+            key="mapChart"
+          />
         )
-      }
+      ) : null}
+      {!!config?.showBanner && bannerText && <Banner>
+        <Icon name="info" alt="info" />
+        {bannerText}
+      </Banner>}
     </GeographicDistributionContainer>
   );
 };
