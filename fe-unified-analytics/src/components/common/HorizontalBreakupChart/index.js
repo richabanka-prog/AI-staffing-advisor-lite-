@@ -54,10 +54,9 @@ const HorizontalBreakupChart = ({
         ))}
       {
         !!showCard && (
-          <CardContainer left={parseInt(cardData?.value)}>
+          <CardContainer value={parseInt(cardData?.value)} left={parseInt(cardData?.value)}>
             <CardWithDownArrow
               data={cardData}
-            // textColor={!!textColors?.length && textColors[index]}
             />
           </CardContainer>
         )

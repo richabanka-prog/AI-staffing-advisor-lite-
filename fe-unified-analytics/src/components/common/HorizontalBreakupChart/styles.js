@@ -91,5 +91,5 @@ export const ScaleText = styled.p`
 export const CardContainer = styled.div`
   position: absolute;
   bottom: 40px;
-  left: ${props => props.left <= 18 ? `calc(18% - 37px)` : props.left >= 80 ? `calc(80% - 37px)` : `calc(${props.left}% - 37px)`}
+  left: ${props => props.value <= 5 ? `calc(-20px + ${props.value * 3}px)` : props.value <= 15 ? "0" : props.value >= 95 ? "calc(100% - 4rem)" : props.value >= 85 ? "calc(100% - 5rem)" : `calc(${props.left}% - 2.5rem)`}
 `;
