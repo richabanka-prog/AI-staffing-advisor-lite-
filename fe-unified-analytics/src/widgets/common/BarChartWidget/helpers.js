@@ -1,18 +1,69 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { LabelText } from './styles';
+
 import ChartTooltip from '../../../components/common/ChartTooltip';
+
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 
-export const constructChartOptions = (data, config, uiConfig) => {
-  if (!config) return null
+const parseSeconds = (secondsValue) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
+}
 
-  const {
-    xAxisTargetKey,
-    xAxisValueKey,
-    yAxisTargetKey,
-    yAxisValueKey,
-  } = config
+const parseSecondsForLabel = (secondsValue) => {
+  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+  return parseSeconds(secondsValue)
+}
+
+export const parseOptions = (optionsStr, config) => {
+  const defaultOpt = config.defaultOption
+  try {
+    const optArr = JSON.parse(optionsStr)
+    if (!optArr || !optArr?.length === 0) return [defaultOpt]
+    return [
+      defaultOpt,
+      ...optArr
+        .filter(item => !!Object.values(item)[0])
+        .map(item => ({
+          display: Object.values(item)[0],
+          key: Object.values(item)[0]
+        }))
+    ]
+  } catch (e) {
+    return [defaultOpt]
+  }
+}
+
+export const constructChartOptions = ({ data, config, uiConfig, selections }) => {
+  if (!config || !data?.length) return null
+  const filters = config.filters
+  if (!!filters?.length && !Object.keys(selections)?.length) return null
+
+  const filter = filters?.find(item => !item.isTrigger)
+  const selection = selections?.[filter?.name]
+
+  const { xAxisTargetKey, xAxisValueKey } = config
+  let yAxisTargetKey, yAxisValueKey, xAxisKeyType, type, title, convertToPercentage
+
+  if (!filters?.length) {
+    ({
+      yAxisTargetKey,
+      yAxisValueKey,
+      xAxisKeyType,
+      convertToPercentage
+    } = config)
+    type = config.yAxisType
+    title = config.yAxisTitle
+  } else {
+    yAxisTargetKey = selection.targetKey
+    yAxisValueKey = selection.valueKey
+    type = selection.type
+    title = selection.display
+    convertToPercentage = selection.convertToPercentage
+  }
 
   return {
     chart: {
@@ -32,64 +83,90 @@ export const constructChartOptions = (data, config, uiConfig) => {
       title: {
         enabled: false,
       },
+      lineWidth: 1,
+      lineColor: "#CBD5E0",
+      opposite: true,
       min: 0,
+      labels: {
+        style: {
+          textOverflow: 'none',
+          whiteSpace: 'nowrap',
+          color: '#718096',
+          fontSize: '12px',
+        },
+        formatter: function () {
+          if (type === "time") return parseSecondsForLabel(this.value);
+          if (type === "percentage") return `${this.value}%`
+          return formatNumberThousandSeparatedWithoutCurrency(this.value);
+        },
+      },
     },
     xAxis: {
       title: {
         enabled: false,
       },
+      type: "category",
+      categories: data.map(item => item[xAxisTargetKey]?.[xAxisValueKey]),
+      gridLineWidth: 0,
+      lineWidth: 1,
+      lineColor: "#CBD5E0",
     },
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(
-          this.y,
-          "standard",
-          0,
-          0
-        );
+        const value = (() => {
+          if (type === "time") return parseSeconds(this.y);
+          if (type === "percentage") {
+            return `${Number(this.y).toFixed(2)}%`;
+          }
+          return formatNumberThousandSeparatedWithoutCurrency(this.y);
+        })();
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title="Session"
-            label="Session duration"
+            title={this.x}
+            label={title}
             value={value}
           />
         );
       },
     },
     plotOptions: {
-      series: {
-        groupPadding: 0.2,
-        // pointWidth: 30,
-        pointPadding: 0,
-        shadow: {
-          // color: "blue",
-          offsetX: 0,
-          offsetY: 0,
-          opacity: 0.9,
-          // width: 50
+      bar: {
+        dataLabels: {
+          enabled: !!config.showDataLabels,
+          useHTML: true,
+          formatter: function () {
+            return renderToStaticMarkup(
+              <LabelText>{this.name}</LabelText>
+            );
+          },
         },
-        borderWidth: 0,
-        maxPointWidth: 40,
+        borderRadius: '3px',
+        pointWidth: 20,
+        pointPadding: 0.6
       },
+      series: {
+        groupPadding: 0,
+        pointWidth: 25,
+        pointPadding: 0.5
+      }
     },
     series: [
       {
-        name: "Year 1800",
-        data: [10],
-        color: config.colors[0],
-      },
-      {
-        name: "Year 1900",
-        data: [5],
-        color: config.colors[1],
-      },
-      {
-        name: "Year 2000",
-        data: [21],
-        color: config.colors[2],
+        name: config.title,
+        data: data.map((item, index) => {
+          const x = xAxisKeyType === "date" ? Date.parse(item[xAxisTargetKey]?.[xAxisValueKey]) : item[xAxisTargetKey]?.[xAxisValueKey]
+          const y = convertToPercentage ?
+            (item?.[yAxisTargetKey]?.[yAxisValueKey] || 0) * 100 :
+            item?.[yAxisTargetKey]?.[yAxisValueKey] || 0
+          return {
+            name: x,
+            y,
+            color: config.colors[index % config.colors.length],
+          }
+        })
       },
     ],
   };
