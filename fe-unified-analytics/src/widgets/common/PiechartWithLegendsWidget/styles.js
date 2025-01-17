@@ -39,7 +39,6 @@ export const ContentContainer = styled.div`
   justify-content: center;
   flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
   height: 100%;
-  padding-bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&

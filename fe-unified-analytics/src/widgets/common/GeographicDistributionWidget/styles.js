@@ -132,5 +132,4 @@ export const Banner = styled.div`
   font-size: 0.8rem;
   font-weight: 400;
   line-height: 30px;
-  margin-top: 0.5rem;
 `
