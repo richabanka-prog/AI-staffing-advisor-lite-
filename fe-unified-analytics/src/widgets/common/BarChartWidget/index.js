@@ -1,36 +1,82 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 
 import {
   BarChartWidgetContainer,
   Header,
   ChartContainer,
+  ContentContainer
 } from './styles';
 
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
-
-import { constructChartOptions } from './helpers';
 import Dropdown from '../../../components/common/Dropdown';
+import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
-const LOCATIONS = [
-  {
-    name: "Unique visitors"
-  },
-  {
-    name: "Mumbai"
-  }
-]
+import { constructChartOptions, parseOptions } from './helpers';
 
 const BarChartWidget = ({
   config,
   data,
   uiConfig,
+  filters,
+  onTriggerLocalFilter
 }) => {
-  const [selection, setSelection] = useState(null)
+  const [selections, setSelections] = useState({});
+
+  const filterOptions = useMemo(() => {
+    if (!!config?.filters?.length && !!filters) {
+      const options = config.filters.reduce((acc, item) => {
+        let opt = []
+        if (!!item?.getOptionsFromFilters) {
+          opt = parseOptions(filters[item.optionsTargetKey], item)
+        } else if (item?.options?.length) {
+          opt = item.options
+        }
+        return {
+          ...acc,
+          [item.name]: opt
+        }
+      }, {})
+      return options
+    }
+    return {}
+  }, [config, filters])
 
   const chartOptions = useMemo(() => {
-    return constructChartOptions(data, config, uiConfig)
-  }, [data, config, uiConfig])
+    return constructChartOptions({ data, config, selections, uiConfig })
+  }, [data, config, selections, uiConfig])
+
+  const handleFilterChange = (opt, filter) => {
+    if (!filter?.isTrigger) {
+      setSelections({ ...selections, [filter?.name]: opt });
+    } else if (!!onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: filter?.updateKey,
+        value: opt[filter.optionIdKey],
+      });
+    }
+  }
+
+  useEffect(() => {
+    if (!!config) {
+      if (!!config?.filters?.length && !!Object.keys(filterOptions)?.length) {
+        setSelections(prevSelections => {
+          const selections = config.filters.reduce((acc, item) => {
+            if (!!item?.isTrigger) {
+              acc[item.name] = filterOptions[item.name]?.find(opt => opt.key === filters?.[item.name]) || filterOptions[item.name][0]
+            } else if (!prevSelections?.[item.name]) {
+              acc[item.name] = filterOptions[item.name][0]
+            }
+            return acc
+          }, {})
+          return {
+            ...prevSelections,
+            ...selections
+          }
+        })
+      }
+    }
+  }, [config, filters, filterOptions]);
 
   return (
     <BarChartWidgetContainer>
@@ -40,20 +86,34 @@ const BarChartWidget = ({
         }
         {
           !!config?.optionSelection && (
-            <Dropdown
-              options={LOCATIONS}
-              idKey="name"
-              valueKey="name"
-              selected={selection}
-              onChange={setSelection}
-              customOptionsContainerStyle={{ width: "100%" }}
-            />
+            !!config?.filters?.length && config.filters.map(item => (
+              <Dropdown
+                key={item.name}
+                options={filterOptions?.[item.name] || []}
+                idKey={item?.optionIdKey || "display"}
+                valueKey={item?.optionValueKey || "display"}
+                selected={selections?.[item?.name]}
+                onChange={(opt) => handleFilterChange(opt, item)}
+                customOptionsContainerStyle={{ width: "100%" }}
+              />
+            ))
           )
         }
       </Header>
-      <ChartContainer>
-        <Chart options={chartOptions} />
-      </ChartContainer>
+      <ContentContainer>
+        {
+          (!!data?.length && !!chartOptions) && (
+            <ChartContainer>
+              <Chart options={chartOptions} />
+            </ChartContainer>
+          )
+        }
+        {
+          (!data?.length || !chartOptions) && (
+            <WidgetEmptyState />
+          )
+        }
+      </ContentContainer>
     </BarChartWidgetContainer>
   );
 }

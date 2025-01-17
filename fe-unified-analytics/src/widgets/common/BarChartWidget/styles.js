@@ -3,10 +3,10 @@ import styled from "styled-components";
 export const BarChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  padding: 1.5rem;
-  background: #FFFFFF;
-  border-radius: 0.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  padding: 0.8rem 1rem;
+  background: #ffffff;
+  height: 100%;
   flex: 1;
 `
 export const Header = styled.div`
@@ -14,6 +14,15 @@ export const Header = styled.div`
   align-items: center;
   gap: 1rem;
 `
+export const ContentContainer = styled.div`
+  height: 100%;
+  flex: 1;
+`
 export const ChartContainer = styled.div`
 
+`
+export const LabelText = styled.p`
+  color: #718096;
+  font-size: 0.8rem;
+  font-weight: 400;
 `
