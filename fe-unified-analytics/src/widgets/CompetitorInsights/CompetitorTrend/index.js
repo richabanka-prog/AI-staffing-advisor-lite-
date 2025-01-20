@@ -77,7 +77,7 @@ const CompetitorTrendWidget = ({
               idKey={"name"}
               valueKey={"name"}
               selected={{ name: selectedTab }}
-              onChange={(opt) => setSelectedTab(opt.name)}
+              onChange={onTabChange}
               customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
             />
             {

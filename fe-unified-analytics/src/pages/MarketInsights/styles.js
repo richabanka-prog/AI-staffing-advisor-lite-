@@ -96,6 +96,15 @@ export const TabsContainer = styled.div`
 `;
 export const ContentContainer = styled.div`
   flex: 1;
+
+  @media screen and ${devices.mobile} {
+
+    .embeddedDashboard {
+      width: 100%;
+      height: calc(100vh - 20rem);
+      margin: 0;
+    }
+  }
 `
 export const ContentWrapper = styled.div`
   flex: 1;

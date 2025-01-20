@@ -54,6 +54,9 @@ export const Dropdowns = styled.div`
       ${Button} {
         width: 100%;
       }
+      ${DropdownContainer}:last-child {
+        z-index: initial;
+      }
   `}
 `
 export const ChartContainer = styled.div`

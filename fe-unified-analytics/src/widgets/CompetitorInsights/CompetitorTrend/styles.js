@@ -41,7 +41,7 @@ export const Header = styled.div`
     props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
     css`
       border: none;
-      padding-right: 0;
+      padding-right: 1.5rem;
 
       ${TabContainer} {
         display: none;
