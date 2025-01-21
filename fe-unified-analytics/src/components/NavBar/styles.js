@@ -96,7 +96,7 @@ export const NotificationIcon = styled.div`
 export const RoadmapLogo = styled.div`
   position: relative;
   top: 3px;
-
+  margin-right: 10px;
   @media screen and ${devices.mobile} {
       display: none;
   }
