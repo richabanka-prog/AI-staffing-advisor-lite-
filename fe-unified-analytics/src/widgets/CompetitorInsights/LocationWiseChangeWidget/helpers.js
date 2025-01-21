@@ -61,6 +61,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
       ...(isScrollable && {
         scrollablePlotArea: {
           minHeight: 1000,
+          opacity: 1
         },
       }),
     },
