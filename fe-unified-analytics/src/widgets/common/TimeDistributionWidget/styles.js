@@ -9,6 +9,7 @@ export const TimeDistributionContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "1rem"};
+  position: relative;
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -76,11 +77,15 @@ export const TitleContainer = styled.div`
   }
 `;
 export const ChartContainer = styled.div``;
+export const UTCInfoContainer = styled.div`
+  position: absolute;
+  top: 0.2rem;
+  right: 2rem;
+`;
 
 export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
-  margin-right: 2.5rem;
 
   .GlobeIcon {
     height: 1rem;
