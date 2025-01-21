@@ -1,11 +1,26 @@
 import React from 'react';
+import { format } from 'date-fns';
 
 import { RightAlign } from "./styles";
 
 import DiffCell from "./DiffCell";
 import InfoDropdown from "./InfoDropdown";
 import InfoHeader from "./InfoHeader";
+
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
+import { parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
+
+export const getDescription = (data, config, col) => {
+  if (!col.infoText) return ""
+  if (!col.infoText.includes("$$1")) return col.infoText
+  const latestMonth = data
+    .filter(item => !!item?.[config.dateTargetKey]?.[config.dateValueKey])
+    .map(item => parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey]))
+    .sort((a, b) => b - a)[0]
+
+  const month = format(latestMonth, "MMMM yyyy")
+  return col.infoText.replace("$$1", month)
+}
 
 const COLUMNS_CONFIG = [
   {
@@ -27,6 +42,7 @@ const COLUMNS_CONFIG = [
     "dataTargetKey": "top_competitors.market_share",
     "dataValueKey": "rendered",
     // "type": "percentage",
+    "infoText": "Market share data reflects up to $$1"
   },
   {
     "title": "Salary",
@@ -66,11 +82,6 @@ const COLUMNS_CONFIG = [
       "itemsBadgeValueKey": "value"
     }
   },
-  // {
-  //   "title": "Benefits",
-  //   "dataTargetKey": "career_site_events.page_name",
-  //   "dataValueKey": "value"
-  // },
 ]
 
 const NUMBER_TYPES = ["number", "percentage", "currency"];
@@ -91,7 +102,7 @@ export const getColumns = (config, data) => {
       if (NUMBER_TYPES.includes(col.type) && !col?.shouldShowDiff) {
         return <RightAlign>{col.title}</RightAlign>
       }
-      if (!!col.infoText) return <InfoHeader title={col.title} infoText={col.infoText} />
+      if (!!col.infoText) return <InfoHeader title={col.title} infoText={getDescription(data, config, col)} />
       return col.title
     },
     accessorFn: (row) => row[col.dataTargetKey][col.dataValueKey],

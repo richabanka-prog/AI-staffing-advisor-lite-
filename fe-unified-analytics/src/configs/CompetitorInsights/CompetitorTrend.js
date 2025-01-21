@@ -388,5 +388,29 @@ export const COMPETITOR_TREND_DATA = [
       "value": "$ 1648.17",
       "rendered": "$ 1648.17"
     }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Verizon",
+      "filterable_value": "\"Verizon - Exchange\""
+    },
+    "trend_view.month_name": {
+      "value": "Jan"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    },
+    "trend_view.month": {
+      "value": "2024-01-01",
+      "filterable_value": "\"2025-01-01\""
+    },
+    "trend_view.metric": {
+      "value": 1648.17,
+      "rendered": "1,648.17"
+    },
+    "trend_view.metric_report": {
+      "value": "$ 1648.17",
+      "rendered": "$ 1648.17"
+    }
   }
 ]

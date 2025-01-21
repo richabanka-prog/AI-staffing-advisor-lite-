@@ -51,7 +51,6 @@ const InfoDropdown = ({
             }
           </Value>
           {descriptionTexts[1]}
-
         </Description>
       </ValueContainer>
     </InfoDropdownContainer >

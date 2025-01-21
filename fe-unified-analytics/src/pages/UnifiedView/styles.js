@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const UnifiedViewContainer = styled.div`
   width: 100%;
@@ -9,6 +10,10 @@ export const UnifiedViewContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   overflow-x: hidden;
+
+  @media screen and ${devices.mobile} {
+    padding: 0;
+  }
 `
 export const HeaderContainer = styled.div`
   display: flex;

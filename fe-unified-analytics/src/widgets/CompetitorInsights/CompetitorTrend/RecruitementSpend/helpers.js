@@ -57,7 +57,22 @@ const parseChartData = (data, config, type) => {
         color: config.colors[0],
         data: categories.map(category => {
           const currentItem = currentData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
-          return currentItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+          const y = currentItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+          if (y === 0) {
+            const prevItem = previousData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
+            const prev = prevItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+            if (prev === 0) {
+              return {
+                y: 0,
+                name: "N/A",
+                color: "#A0AEC0"
+              }
+            }
+          }
+          return {
+            y,
+            color: y === 0 ? "#A0AEC0" : config.colors[0]
+          }
         })
       },
       {
@@ -65,7 +80,16 @@ const parseChartData = (data, config, type) => {
         color: config.colors[1],
         data: categories.map(category => {
           const prevItem = previousData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
-          return prevItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+          const y = prevItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+          if (y === 0) {
+            const currentItem = currentData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
+            const current = currentItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+            if (current === 0) return null
+          }
+          return {
+            y,
+            color: y === 0 ? "#A0AEC0" : config.colors[1]
+          }
         })
       },
     ]
@@ -144,6 +168,14 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
           const name = this.series.name
           const value = config.yAxisValueType === "currency" ? formatNumberThousandSeparated(this.y, currency) : formatNumberThousandSeparatedWithoutCurrency(this.y)
           const xAxisLabel = this.x
+          if (this.y === 0) {
+            return renderToStaticMarkup(
+              <ChartTooltip
+                title={xAxisLabel}
+                label={`${this.key === "N/A" ? "" : `${name}: `} No data available`}
+              />
+            );
+          }
 
           return renderToStaticMarkup(
             <ChartTooltip
@@ -159,6 +191,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
           lineWidth: 2,
           borderRadiusTopLeft: "5px",
           borderRadiusTopRight: "5px",
+          minPointLength: 5,
           states: {
             inactive: {
               opacity: 1,
@@ -169,15 +202,16 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
           maxPointWidth: 32,
           pointPadding: 0.2,
           groupPadding: 0.3,
-          dataLabels: {
-            enabled: true,
-            formatter: function () {
-              if (this.y === 0) {
-                return "N/A";
-              }
-              return null;
-            }
-          }
+          color: "#000",
+          // dataLabels: {
+          //   enabled: true,
+          //   formatter: function () {
+          //     if (this.y === 0) {
+          //       return "N/A";
+          //     }
+          //     return null;
+          //   }
+          // }
         }
       },
       series: chartData

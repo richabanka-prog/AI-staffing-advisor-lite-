@@ -11,6 +11,10 @@ export const CareerAndJobSiteContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   overflow-x: hidden;
+
+  @media screen and ${devices.mobile}{
+    padding: 1rem 0;
+  }
 `
 export const ContentContainer = styled.div`
   display: flex;

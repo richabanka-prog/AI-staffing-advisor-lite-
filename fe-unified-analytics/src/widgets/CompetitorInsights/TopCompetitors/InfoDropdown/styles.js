@@ -39,7 +39,8 @@ export const DropdownContainer = styled.div`
   font-size: 0.8rem;
   line-height: 1.5rem;
   position: absolute;
-  top: ${({ position }) => position === "top" ? "-14.1rem" : "1.6rem"};
+  top: ${({ position }) => position === "top" ? "initial" : "1.6rem"};
+  bottom: ${({ position }) => position === "bottom" ? "initial" : "3.4rem"};
   left: -1.1rem;
   width: 12.1rem;
   padding: 1rem 1.2rem;
