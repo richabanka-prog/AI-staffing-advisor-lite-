@@ -18,7 +18,7 @@ import Icon from "../../common/Icon";
 import { getItemFromLocalStorage } from "../../../helpers/commonHelper";
 import { EMAIL_LS_KEY, SEEN_ROADMAP_FEATURES_LS_KEY } from "../../../constants/AppConstants";
 
-const RoadmapCard = ({ data , onVoteRoadmapFeature , setRoadmapIframe, setSeenRoadmapFeatures }) => {
+const RoadmapCard = ({ data , onVoteRoadmapFeature , setRoadmapIframeDetails, setSeenRoadmapFeatures }) => {
   const { title, description, status, id, detailUrls, imageUrls, updatedAt } = data;
   const imageUrl = imageUrls?.[0];
 
@@ -57,7 +57,7 @@ const RoadmapCard = ({ data , onVoteRoadmapFeature , setRoadmapIframe, setSeenRo
       navigateUrl = detailUrls?.["ReleaseNotes"];
     }
     if(!!navigateUrl){
-      setRoadmapIframe({navigateUrl , status});
+      setRoadmapIframeDetails({navigateUrl , status});
     }
   };
 

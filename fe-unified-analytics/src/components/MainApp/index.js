@@ -156,12 +156,12 @@ function MainApp() {
   const [dbDetails, setDbDetails] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
-  const [roadmapIframe, setRoadmapIframe] = useState(null);
+  const [roadmapIframeDetails, setRoadmapIframeDetails] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false)
   const prevFilters = useRef(null);
-  const [isInsightsOpen, setIsInsightsOpen] = useState(false);
+  const [showInsightSidebar, setShowInsightSidebar] = useState(false);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -636,11 +636,11 @@ function MainApp() {
           setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
           isHamburgerMenuOpen={isHamburgerMenuOpen}
           isNavbarFilterVisible={isNavbarFilterVisible}
-          roadmapIframe={roadmapIframe}
-          setRoadmapIframe={setRoadmapIframe}
+          roadmapIframeDetails={roadmapIframeDetails}
+          setRoadmapIframeDetails={setRoadmapIframeDetails}
           showRoadmapFeature={showRoadmapFeature}
           unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
-          setIsInsightsOpen={setIsInsightsOpen}
+          setShowInsightSidebar={setShowInsightSidebar}
         />
         {
           !isRoadmapRoute && (
@@ -706,8 +706,8 @@ function MainApp() {
             <Route path={ROADMAP_ROUTE} element={
               <Roadmap
                 roadmapFeatures={roadmapFeatures}
-                roadmapIframe={roadmapIframe}
-                setRoadmapIframe={setRoadmapIframe}
+                roadmapIframeDetails={roadmapIframeDetails}
+                setRoadmapIframeDetails={setRoadmapIframeDetails}
                 setSeenRoadmapFeatures={setSeenRoadmapFeatures}
               />
             }
@@ -760,8 +760,8 @@ function MainApp() {
           )
         }
         {
-          !!isInsightsOpen && (
-            <InsightSidebar onClose={() => setIsInsightsOpen(false)} params={searchParams} />
+          !!showInsightSidebar && (
+            <InsightSidebar onClose={() => setShowInsightSidebar(false)} params={searchParams} />
           )
         }
       </Wrapper>

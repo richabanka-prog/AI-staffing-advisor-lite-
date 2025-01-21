@@ -48,9 +48,6 @@ const InsightSidebar = ({ onClose, params }) => {
     refetch: refetchInsights,
   } = useFetchInsights(buildInsightPayload());
 
-  useEffect(() => {
-    refetchInsights();
-  }, [params, refetchInsights]);
 
   return (
     <InsightOverlay>
@@ -93,12 +90,7 @@ const InsightSidebar = ({ onClose, params }) => {
                       return (
                         <InsightContentCard
                           key={content.id}
-                          name={content.insightName}
-                          description={content.insightDescription}
-                          insightId={content.id}
-                          likedBy={content.likedBy}
-                          dislikedBy={content.dislikedBy}
-                          onVote={refetchInsights}
+                          content={content}
                         />
                       );
                     })}

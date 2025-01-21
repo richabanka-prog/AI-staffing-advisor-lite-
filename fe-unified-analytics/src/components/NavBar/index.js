@@ -37,11 +37,11 @@ const NavBar = ({
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
-  roadmapIframe,
-  setRoadmapIframe,
+  roadmapIframeDetails,
+  setRoadmapIframeDetails,
   showRoadmapFeature,
   unseenRoadmapFeaturesCount,
-  setIsInsightsOpen,
+  setShowInsightSidebar,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -107,10 +107,11 @@ const NavBar = ({
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
   const isDefaultNavbar = !isRoadmapRoute;
-  const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframe;
+  const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
+  const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
 
   const handleRoadmapIframeBackClick = () => {
-    setRoadmapIframe(null);
+    setRoadmapIframeDetails(null);
   }
 
   return (
@@ -158,10 +159,10 @@ const NavBar = ({
       )}
       {/* <AppSwitcher id="app-switch"/> */}
       <ProfileContainer>
-        {!roadmapIframe && (
+        {!showRoadmapIframe && (
           <>
             {!!location.pathname.includes("programmatic") && (
-              <InsightIconContainer onClick={() => setIsInsightsOpen(true)}>
+              <InsightIconContainer onClick={() =>  setShowInsightSidebar(true)}>
                 <Icon
                   name="insightsIcon"
                   className="insights-icon"

@@ -14,8 +14,10 @@ import {
 } from "./styles";
 import Icon from "../../common/Icon";
 import { postFeedback } from "../../../services/apis";
+import { usePostFeedback } from "../../../api/insights";
 
-const InsightContentCard = ({ name, description, insightId, likedBy, dislikedBy, onVote }) => {
+const InsightContentCard = ({ content }) => {
+  const { insightName, insightDescription, insightId, likedBy, dislikedBy } = content;
   const [displayAnswer, setDisplayAnswer] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -29,6 +31,8 @@ const InsightContentCard = ({ name, description, insightId, likedBy, dislikedBy,
 
   const [isFeedbackLiked, setIsFeedbackLiked] = useState(isLiked);
   const [isFeedbackDisliked, setIsFeedbackDisliked] = useState(isDisliked);
+
+  const { mutateAsync: postFeedback } = usePostFeedback();
 
   const handleFeedback = async (type) => {
     if (type === "like") {
@@ -44,7 +48,6 @@ const InsightContentCard = ({ name, description, insightId, likedBy, dislikedBy,
         setIsFeedbackDisliked(false);
         setIsFeedbackOpen(false);
         await postFeedback(payload);
-        onVote();
       } catch (error) {
         console.log(error);
       }
@@ -69,7 +72,6 @@ const InsightContentCard = ({ name, description, insightId, likedBy, dislikedBy,
     try {
       await postFeedback(payload);
       setFeedback("");
-      onVote();
     } catch (error) {
       console.log(error);
     }
@@ -78,7 +80,7 @@ const InsightContentCard = ({ name, description, insightId, likedBy, dislikedBy,
   return (
     <InsightContentCardContainer>
       <InsightContentQuestion>
-        {name}
+        {insightName}
         <Icon
           name="chevron-down"
           className="chevron-down"
@@ -94,7 +96,7 @@ const InsightContentCard = ({ name, description, insightId, likedBy, dislikedBy,
       </InsightContentQuestion>
       {displayAnswer && (
         <InsightContentAnswerContainer>
-          <InsightContentAnswer>{description}</InsightContentAnswer>
+          <InsightContentAnswer>{insightDescription}</InsightContentAnswer>
           <InsightVoteContainer>
             <Icon
               name= {isFeedbackLiked ? "thumbUp-blue" : "thumbUp"}
