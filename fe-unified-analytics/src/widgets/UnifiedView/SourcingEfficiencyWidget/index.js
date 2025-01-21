@@ -60,7 +60,7 @@ const SourcingEfficiencyWidget = ({
               diffIcon={stats?.[0].descriptionImgSrc}
             />
             <StatsCard
-              title="Overspend"
+              title="Opportunity to save"
               value={stats?.[1].value || "N/A"}
               description={stats?.[1].description}
               diffIcon={stats?.[1].descriptionImgSrc}
