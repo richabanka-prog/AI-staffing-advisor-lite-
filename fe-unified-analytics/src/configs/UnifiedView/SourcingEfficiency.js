@@ -14,7 +14,8 @@ export const SOURCING_EFFICIENCY_CONFIG = {
   "colors": [
     "#525DC2",
     "#64B5F6"
-  ]
+  ],
+  "labels": ["Oversourced applications", "Opportunity to save"]
 }
 
 export const SOURCING_EFFICIENCY_DATA = [

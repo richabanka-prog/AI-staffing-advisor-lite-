@@ -28,7 +28,7 @@ const getDesciptionFields = (item) => {
       description: "No change from previous period"
     }
   } else if (!!item.diffValue) {
-    const isSpend = item.title.toLocaleLowerCase().includes("spend")
+    const isSpend = ["overspend", "opportunity to save"].includes(item.title.toLocaleLowerCase())
     const img = item.diffValue >= 0 ? isSpend ? "redUp" : "greenUp" : isSpend ? "redDown" : "greenDown"
     return {
       descriptionImgSrc: img,
@@ -62,9 +62,10 @@ export const getStats = (data, config) => {
   const current = data.find(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current")
   if (!current) return null
   const currencyKey = getCurrencyKey(data);
+  const labels = config?.labels || ["Oversourced applications", "Overspend"]
   return [
-    { metricTargetKey: config.oversourcedApplicationsTargetKey, metricValueKey: config.oversourcedApplicationsValueKey, title: "Oversourced applications" },
-    { metricTargetKey: config.overspendTargetKey, metricValueKey: config.overspendValueKey, currencyKey, title: "Overspend" },
+    { metricTargetKey: config.oversourcedApplicationsTargetKey, metricValueKey: config.oversourcedApplicationsValueKey, title: labels[0] },
+    { metricTargetKey: config.overspendTargetKey, metricValueKey: config.overspendValueKey, currencyKey, title: labels[1] },
   ].map(item => {
     const fields = {
       title: item.title,

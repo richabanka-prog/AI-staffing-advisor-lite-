@@ -7,6 +7,7 @@ import {
   Filters,
   TitleContainer,
   ChartContainer,
+  UTCInfoContainer,
   GlobeIconContainer,
   GlobeIconTextContainer,
   GlobeIconArrow,
@@ -99,8 +100,22 @@ const TimeDistributionWidget = ({
             </Link>
           )
         }
-        {
-          !!config?.showUTCInfo && (
+      </HeaderContainer>
+      {
+        !timeChartOptions && (
+          <WidgetEmptyState />
+        )
+      }
+      {
+        !!timeChartOptions && (
+          <ChartContainer>
+            <Chart options={timeChartOptions} />
+          </ChartContainer>
+        )
+      }
+      {
+        !!config?.showUTCInfo && (
+          <UTCInfoContainer>
             <GlobeIconContainer inViewMore={config?.viewMore}>
               <Icon
                 className="GlobeIcon"
@@ -117,19 +132,7 @@ const TimeDistributionWidget = ({
                 </>
               )}
             </GlobeIconContainer>
-          )
-        }
-      </HeaderContainer>
-      {
-        !timeChartOptions && (
-          <WidgetEmptyState />
-        )
-      }
-      {
-        !!timeChartOptions && (
-          <ChartContainer>
-            <Chart options={timeChartOptions} />
-          </ChartContainer>
+          </UTCInfoContainer>
         )
       }
     </TimeDistributionContainer>
