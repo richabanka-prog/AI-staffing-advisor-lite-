@@ -11,7 +11,7 @@ import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurr
 import { parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 export const getDescription = (data, config, col) => {
-  if (!col.infoText) return ""
+  if (!col.infoText || !data?.length || !config) return ""
   if (!col.infoText.includes("$$1")) return col.infoText
   const latestMonth = data
     .filter(item => !!item?.[config.dateTargetKey]?.[config.dateValueKey])
