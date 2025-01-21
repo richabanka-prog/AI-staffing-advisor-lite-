@@ -41,7 +41,7 @@ const NavBar = ({
   setRoadmapIframeDetails,
   showRoadmapFeature,
   unseenRoadmapFeaturesCount,
-  setShowInsightSidebar,
+  openInsightSidebar,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -162,7 +162,7 @@ const NavBar = ({
         {!showRoadmapIframe && (
           <>
             {!!location.pathname.includes("programmatic") && (
-              <InsightIconContainer onClick={() =>  setShowInsightSidebar(true)}>
+              <InsightIconContainer onClick={openInsightSidebar}>
                 <Icon
                   name="insightsIcon"
                   className="insights-icon"

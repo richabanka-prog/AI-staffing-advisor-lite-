@@ -16,12 +16,14 @@ import {
 } from "./styles";
 import Icon from "../common/Icon";
 import InsightContentCard from "./InsightContentCard";
-import { useFetchInsights } from "../../api/insights";
+import { useFetchInsights, usePostFeedback } from "../../api/insights";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 
 const InsightSidebar = ({ onClose, params }) => {
   const ref = useRef(null);
   useOnClickOutside(ref, onClose);
+
+  const { mutateAsync: postFeedback } = usePostFeedback();
 
   const buildInsightPayload = () => {
     const entities = [
@@ -91,6 +93,7 @@ const InsightSidebar = ({ onClose, params }) => {
                         <InsightContentCard
                           key={content.id}
                           content={content}
+                          submitFeedback={postFeedback}
                         />
                       );
                     })}

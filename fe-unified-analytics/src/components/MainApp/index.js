@@ -208,6 +208,10 @@ function MainApp() {
     disable: !showRoadmapFeature
   });
 
+  const openInsightSidebar = () => {
+    setShowInsightSidebar(true);
+  }
+
   useEffect(() => {
     const roadmapFeatureIds = roadmapFeatures?.data?.content?.map((item) => item.id);
     const seenRoadmapFeatures = JSON.parse(getItemFromLocalStorage(SEEN_ROADMAP_FEATURES_LS_KEY)) || [];
@@ -640,7 +644,7 @@ function MainApp() {
           setRoadmapIframeDetails={setRoadmapIframeDetails}
           showRoadmapFeature={showRoadmapFeature}
           unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
-          setShowInsightSidebar={setShowInsightSidebar}
+          openInsightSidebar={openInsightSidebar}
         />
         {
           !isRoadmapRoute && (

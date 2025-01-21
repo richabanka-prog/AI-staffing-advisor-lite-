@@ -13,10 +13,8 @@ import {
   InsightVoteContainer,
 } from "./styles";
 import Icon from "../../common/Icon";
-import { postFeedback } from "../../../services/apis";
-import { usePostFeedback } from "../../../api/insights";
 
-const InsightContentCard = ({ content }) => {
+const InsightContentCard = ({ content , submitFeedback }) => {
   const { insightName, insightDescription, insightId, likedBy, dislikedBy } = content;
   const [displayAnswer, setDisplayAnswer] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
@@ -32,8 +30,6 @@ const InsightContentCard = ({ content }) => {
   const [isFeedbackLiked, setIsFeedbackLiked] = useState(isLiked);
   const [isFeedbackDisliked, setIsFeedbackDisliked] = useState(isDisliked);
 
-  const { mutateAsync: postFeedback } = usePostFeedback();
-
   const handleFeedback = async (type) => {
     if (type === "like") {
       const payload = {
@@ -47,7 +43,7 @@ const InsightContentCard = ({ content }) => {
         setIsFeedbackLiked(true);
         setIsFeedbackDisliked(false);
         setIsFeedbackOpen(false);
-        await postFeedback(payload);
+        await submitFeedback(payload);
       } catch (error) {
         console.log(error);
       }
@@ -70,7 +66,7 @@ const InsightContentCard = ({ content }) => {
       "comments": feedback
     }
     try {
-      await postFeedback(payload);
+      await submitFeedback(payload);
       setFeedback("");
     } catch (error) {
       console.log(error);
@@ -104,7 +100,7 @@ const InsightContentCard = ({ content }) => {
               alt="thumb-up"
               height={16}
               width={16}
-              onClick={() => handleFeedback("like" , )}
+              onClick={() => handleFeedback("like")}
               style={{ cursor: "pointer" }}
             />
             <Icon

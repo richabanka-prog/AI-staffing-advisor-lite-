@@ -33,7 +33,6 @@ export const usePostFeedback = () => {
 
   return useMutation((payload) => postFeedback(payload), {
     onSuccess: () => {
-      queryClient.invalidateQueries(['feedback']);
       queryClient.invalidateQueries(['insights']);
     }
   });
