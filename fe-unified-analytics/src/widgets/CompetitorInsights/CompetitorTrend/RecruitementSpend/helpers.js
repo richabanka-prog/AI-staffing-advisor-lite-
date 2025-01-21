@@ -128,7 +128,10 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
     return {
       chart: {
         type: 'column',
-        height: getChartHeight(uiConfig?.width, { chartHeight: config?.chartHeight?.comparison }, 200, 280, 280),
+        height: getChartHeight(
+          uiConfig?.width,
+          { chartHeight: config?.chartHeight?.comparison, chartHeightMobile: config?.chartHeightMobile?.comparison },
+          200, 280, 280),
       },
       credits: {
         enabled: false
@@ -220,7 +223,11 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, { chartHeight: config?.chartHeight?.trend }, 200, 280, 250),
+      height: getChartHeight(
+        uiConfig?.width,
+        { chartHeight: config?.chartHeight?.trend, chartHeightMobile: config?.chartHeightMobile?.trend },
+        200, 280, 250
+      ),
     },
     title: {
       text: '',

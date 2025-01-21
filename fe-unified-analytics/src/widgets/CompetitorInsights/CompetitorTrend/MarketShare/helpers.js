@@ -78,7 +78,11 @@ export const constructChart = ({ data, config, uiConfig }) => {
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, { chartHeight: config?.chartHeight?.trend }, 200, 280, 250),
+      height: getChartHeight(
+        uiConfig?.width,
+        { chartHeight: config?.chartHeight?.trend, chartHeightMobile: config?.chartHeightMobile?.trend },
+        200, 280, 250
+      ),
     },
     title: {
       text: '',

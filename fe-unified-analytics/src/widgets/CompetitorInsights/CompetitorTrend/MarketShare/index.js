@@ -36,7 +36,7 @@ const MarketShare = ({
         <Description>{getDescription(data, config)}</Description>
         <BarChartWidget
           data={processedData}
-          config={{ ...config, chartHeight: config?.chartHeight?.comparison }}
+          config={{ ...config, chartHeight: config?.chartHeight?.comparison, chartHeightMobile: config?.chartHeightMobile?.comparison }}
           uiConfig={uiConfig}
         />
       </BarChartContainer>

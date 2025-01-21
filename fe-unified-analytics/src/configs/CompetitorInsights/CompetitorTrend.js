@@ -28,6 +28,10 @@ export const COMPETITOR_TREND_CONFIG = {
     "chartHeight": {
       "comparison": 300,
       "trend": 300
+    },
+    "chartHeightMobile": {
+      "comparison": 300,
+      "trend": 300
     }
   },
   "marketShare": {
@@ -51,6 +55,10 @@ export const COMPETITOR_TREND_CONFIG = {
     "chartHeight": {
       "comparison": 350,
       "trend": 300
+    },
+    "chartHeightMobile": {
+      "comparison": 300,
+      "trend": 300
     }
   },
   "salary": {
@@ -72,6 +80,10 @@ export const COMPETITOR_TREND_CONFIG = {
     "chartHeight": {
       "comparison": 350,
       "trend": 300
+    },
+    "chartHeightMobile": {
+      "comparison": 350,
+      "trend": 350
     }
   },
 }
@@ -79,8 +91,7 @@ export const COMPETITOR_TREND_CONFIG = {
 export const COMPETITOR_TREND_DATA = [
   {
     "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "Comcast"
     },
     "trend_view.month_name": {
       "value": "Jul"
@@ -93,18 +104,17 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-07-01\""
     },
     "trend_view.metric": {
-      "value": 21.43,
-      "rendered": "21.43"
+      "value": 2.257157,
+      "rendered": "2.26"
     },
     "trend_view.metric_report": {
-      "value": "$ 21.43",
-      "rendered": "$ 21.43"
+      "value": "2.26",
+      "rendered": "2.26"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "Verizon - Exchange",
-      "filterable_value": "\"Verizon - Exchange\""
+      "value": "Spectrum"
     },
     "trend_view.month_name": {
       "value": "Jul"
@@ -117,18 +127,17 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-07-01\""
     },
     "trend_view.metric": {
-      "value": 299.96,
-      "rendered": "299.96"
+      "value": 0.742771,
+      "rendered": "0.74"
     },
     "trend_view.metric_report": {
-      "value": "$ 299.96",
-      "rendered": "$ 299.96"
+      "value": "0.74",
+      "rendered": "0.74"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "Comcast"
     },
     "trend_view.month_name": {
       "value": "Aug"
@@ -141,18 +150,17 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-08-01\""
     },
     "trend_view.metric": {
-      "value": 41.96,
-      "rendered": "41.96"
+      "value": 1.033818,
+      "rendered": "1.03"
     },
     "trend_view.metric_report": {
-      "value": "$ 41.96",
-      "rendered": "$ 41.96"
+      "value": "1.03",
+      "rendered": "1.03"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "Verizon - Exchange",
-      "filterable_value": "\"Verizon - Exchange\""
+      "value": "Spectrum"
     },
     "trend_view.month_name": {
       "value": "Aug"
@@ -165,18 +173,17 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-08-01\""
     },
     "trend_view.metric": {
-      "value": 587.47,
-      "rendered": "587.47"
+      "value": 0.52567,
+      "rendered": "0.53"
     },
     "trend_view.metric_report": {
-      "value": "$ 587.47",
-      "rendered": "$ 587.47"
+      "value": "0.53",
+      "rendered": "0.53"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "Comcast"
     },
     "trend_view.month_name": {
       "value": "Sep"
@@ -189,18 +196,17 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-09-01\""
     },
     "trend_view.metric": {
-      "value": 18.39,
-      "rendered": "18.39"
+      "value": 1.517024,
+      "rendered": "1.52"
     },
     "trend_view.metric_report": {
-      "value": "$ 18.39",
-      "rendered": "$ 18.39"
+      "value": "1.52",
+      "rendered": "1.52"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "Verizon - Exchange",
-      "filterable_value": "\"Verizon - Exchange\""
+      "value": "Spectrum"
     },
     "trend_view.month_name": {
       "value": "Sep"
@@ -213,18 +219,41 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-09-01\""
     },
     "trend_view.metric": {
-      "value": 257.52,
-      "rendered": "257.52"
+      "value": 0.665843,
+      "rendered": "0.67"
     },
     "trend_view.metric_report": {
-      "value": "$ 257.52",
-      "rendered": "$ 257.52"
+      "value": "0.67",
+      "rendered": "0.67"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "T-Mobile",
+      "filterable_value": "\"T-Mobile\""
+    },
+    "trend_view.month_name": {
+      "value": "Sep"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    },
+    "trend_view.month": {
+      "value": "2024-09-01",
+      "filterable_value": "\"2024-09-01\""
+    },
+    "trend_view.metric": {
+      "value": 0.823723,
+      "rendered": "0.82"
+    },
+    "trend_view.metric_report": {
+      "value": "0.82",
+      "rendered": "0.82"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
     },
     "trend_view.month_name": {
       "value": "Oct"
@@ -237,18 +266,18 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-10-01\""
     },
     "trend_view.metric": {
-      "value": 17.28,
-      "rendered": "17.28"
+      "value": 0.901006,
+      "rendered": "0.90"
     },
     "trend_view.metric_report": {
-      "value": "$ 17.28",
-      "rendered": "$ 17.28"
+      "value": "0.90",
+      "rendered": "0.90",
+      "filterable_value": "0.9"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "Verizon - Exchange",
-      "filterable_value": "\"Verizon - Exchange\""
+      "value": "Spectrum"
     },
     "trend_view.month_name": {
       "value": "Oct"
@@ -261,12 +290,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-10-01\""
     },
     "trend_view.metric": {
-      "value": 241.9,
-      "rendered": "241.90"
+      "value": 1.749356,
+      "rendered": "1.75"
     },
     "trend_view.metric_report": {
-      "value": "$ 241.9",
-      "rendered": "$ 241.9"
+      "value": "1.75",
+      "rendered": "1.75"
     }
   },
   {
@@ -285,18 +314,17 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-11-01\""
     },
     "trend_view.metric": {
-      "value": 115.61,
-      "rendered": "115.61"
+      "value": 1.253918,
+      "rendered": "1.25"
     },
     "trend_view.metric_report": {
-      "value": "$ 115.61",
-      "rendered": "$ 115.61"
+      "value": "1.25",
+      "rendered": "1.25"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "Verizon - Exchange",
-      "filterable_value": "\"Verizon - Exchange\""
+      "value": "Comcast"
     },
     "trend_view.month_name": {
       "value": "Nov"
@@ -309,18 +337,64 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-11-01\""
     },
     "trend_view.metric": {
-      "value": 1618.6,
-      "rendered": "1,618.60"
+      "value": 2.967607,
+      "rendered": "2.97"
     },
     "trend_view.metric_report": {
-      "value": "$ 1618.6",
-      "rendered": "$ 1618.6"
+      "value": "2.97",
+      "rendered": "2.97"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "Spectrum"
+    },
+    "trend_view.month_name": {
+      "value": "Nov"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    },
+    "trend_view.month": {
+      "value": "2024-11-01",
+      "filterable_value": "\"2024-11-01\""
+    },
+    "trend_view.metric": {
+      "value": 2.688959,
+      "rendered": "2.69"
+    },
+    "trend_view.metric_report": {
+      "value": "2.69",
+      "rendered": "2.69"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "T-Mobile",
+      "filterable_value": "\"T-Mobile\""
+    },
+    "trend_view.month_name": {
+      "value": "Nov"
+    },
+    "trend_view.currency": {
+      "value": "$"
+    },
+    "trend_view.month": {
+      "value": "2024-11-01",
+      "filterable_value": "\"2024-11-01\""
+    },
+    "trend_view.metric": {
+      "value": 1.226054,
+      "rendered": "1.23"
+    },
+    "trend_view.metric_report": {
+      "value": "1.23",
+      "rendered": "1.23"
+    }
+  },
+  {
+    "trend_view.client_name": {
+      "value": "Comcast"
     },
     "trend_view.month_name": {
       "value": "Dec"
@@ -333,18 +407,17 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-12-01\""
     },
     "trend_view.metric": {
-      "value": 215.81,
-      "rendered": "215.81"
+      "value": 2.044378,
+      "rendered": "2.04"
     },
     "trend_view.metric_report": {
-      "value": "$ 215.81",
-      "rendered": "$ 215.81"
+      "value": "2.04",
+      "rendered": "2.04"
     }
   },
   {
     "trend_view.client_name": {
-      "value": "Verizon - Exchange",
-      "filterable_value": "\"Verizon - Exchange\""
+      "value": "Spectrum"
     },
     "trend_view.month_name": {
       "value": "Dec"
@@ -357,60 +430,12 @@ export const COMPETITOR_TREND_DATA = [
       "filterable_value": "\"2024-12-01\""
     },
     "trend_view.metric": {
-      "value": 431.62,
-      "rendered": "431.62"
+      "value": 0.972326,
+      "rendered": "0.97"
     },
     "trend_view.metric_report": {
-      "value": "$ 431.62",
-      "rendered": "$ 431.62"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Verizon - Exchange",
-      "filterable_value": "\"Verizon - Exchange\""
-    },
-    "trend_view.month_name": {
-      "value": "Jan"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    },
-    "trend_view.month": {
-      "value": "2025-01-01",
-      "filterable_value": "\"2025-01-01\""
-    },
-    "trend_view.metric": {
-      "value": 1648.17,
-      "rendered": "1,648.17"
-    },
-    "trend_view.metric_report": {
-      "value": "$ 1648.17",
-      "rendered": "$ 1648.17"
-    }
-  },
-  {
-    "trend_view.client_name": {
-      "value": "Verizon",
-      "filterable_value": "\"Verizon - Exchange\""
-    },
-    "trend_view.month_name": {
-      "value": "Jan"
-    },
-    "trend_view.currency": {
-      "value": "$"
-    },
-    "trend_view.month": {
-      "value": "2024-01-01",
-      "filterable_value": "\"2025-01-01\""
-    },
-    "trend_view.metric": {
-      "value": 1648.17,
-      "rendered": "1,648.17"
-    },
-    "trend_view.metric_report": {
-      "value": "$ 1648.17",
-      "rendered": "$ 1648.17"
+      "value": "0.97",
+      "rendered": "0.97"
     }
   }
 ]
