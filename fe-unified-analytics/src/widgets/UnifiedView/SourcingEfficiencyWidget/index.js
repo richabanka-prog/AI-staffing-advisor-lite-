@@ -54,13 +54,13 @@ const SourcingEfficiencyWidget = ({
         <ContentContainer screenWidth={uiConfig?.width}>
           <StatsContainer>
             <StatsCard
-              title="Oversourced applications"
+              title={stats?.[0].title}
               value={stats?.[0].value || "N/A"}
               description={stats?.[0].description}
               diffIcon={stats?.[0].descriptionImgSrc}
             />
             <StatsCard
-              title="Opportunity to save"
+              title={stats?.[1].title}
               value={stats?.[1].value || "N/A"}
               description={stats?.[1].description}
               diffIcon={stats?.[1].descriptionImgSrc}
