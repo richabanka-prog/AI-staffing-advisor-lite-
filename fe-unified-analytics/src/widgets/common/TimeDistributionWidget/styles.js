@@ -79,7 +79,7 @@ export const TitleContainer = styled.div`
 export const ChartContainer = styled.div``;
 export const UTCInfoContainer = styled.div`
   position: absolute;
-  top: 0.5rem;
+  top: 0.2rem;
   right: 2rem;
 `;
 
