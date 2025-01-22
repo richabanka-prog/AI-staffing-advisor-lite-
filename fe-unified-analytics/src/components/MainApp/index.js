@@ -202,14 +202,17 @@ function MainApp() {
   useFetchCIFFields(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
-  const showRoadmapFeature = !!userMetadata?.showRoadmapFeature;
+  const isRoadmapFeatureEnabled = !!userMetadata?.showRoadmapFeature;
 
   const { data: roadmapFeatures } = useFetchRoadmapFeatures({
-    disable: !showRoadmapFeature
+    disable: !isRoadmapFeatureEnabled
   });
 
+  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
   const openInsightSidebar = () => {
-    setShowInsightSidebar(true);
+    if(isInsightsFeatureEnabled) {
+      setShowInsightSidebar(true);
+    }
   }
 
   useEffect(() => {
@@ -642,8 +645,9 @@ function MainApp() {
           isNavbarFilterVisible={isNavbarFilterVisible}
           roadmapIframeDetails={roadmapIframeDetails}
           setRoadmapIframeDetails={setRoadmapIframeDetails}
-          showRoadmapFeature={showRoadmapFeature}
+          isRoadmapFeatureEnabled={isRoadmapFeatureEnabled}
           unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
+          isInsightsFeatureEnabled={isInsightsFeatureEnabled}
           openInsightSidebar={openInsightSidebar}
         />
         {

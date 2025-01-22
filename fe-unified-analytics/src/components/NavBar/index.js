@@ -28,7 +28,7 @@ import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
-import { ROADMAP_ROUTE } from "../../constants/AppRoutes";
+import { PROGRAMMATIC_ROUTE, ROADMAP_ROUTE } from "../../constants/AppRoutes";
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 import Tooltip from "../common/Tooltip";
 
@@ -39,8 +39,9 @@ const NavBar = ({
   isNavbarFilterVisible,
   roadmapIframeDetails,
   setRoadmapIframeDetails,
-  showRoadmapFeature,
+  isRoadmapFeatureEnabled,
   unseenRoadmapFeaturesCount,
+  isInsightsFeatureEnabled,
   openInsightSidebar,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -109,6 +110,7 @@ const NavBar = ({
   const isDefaultNavbar = !isRoadmapRoute;
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
+  const isInsightsIconVisible = location.pathname === PROGRAMMATIC_ROUTE;
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
@@ -161,7 +163,7 @@ const NavBar = ({
       <ProfileContainer>
         {!showRoadmapIframe && (
           <>
-            {!!location.pathname.includes("programmatic") && (
+            {isInsightsFeatureEnabled && (
               <InsightIconContainer onClick={openInsightSidebar}>
                 <Icon
                   name="insightsIcon"
@@ -171,7 +173,7 @@ const NavBar = ({
                 <InsightText>Insights</InsightText>
               </InsightIconContainer>
             )}
-            {showRoadmapFeature && (
+            {isRoadmapFeatureEnabled && (
               <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`} state={{ prevLocation: location.pathname, prevSearchParams: searchParams.toString() }}>
                 <RoadmapLogo>
                   <Tooltip text="What's new" position="bottom">
@@ -185,7 +187,7 @@ const NavBar = ({
                       justifyContent: "center",
                     }}
                   />
-                  {showRoadmapFeature &&
+                  {isRoadmapFeatureEnabled &&
                     !!unseenRoadmapFeaturesCount &&
                     unseenRoadmapFeaturesCount > 0 && (
                       <NotificationIcon>
