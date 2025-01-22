@@ -107,9 +107,10 @@ const parseChartData = (data, config, type) => {
           item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category &&
           Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]) === date
         );
+        const y = (matchingPoint && matchingPoint[config.yAxisTargetKey]?.[config.yAxisValueKey]) || 0
         return {
           x: date,
-          y: matchingPoint ? matchingPoint[config.yAxisTargetKey]?.[config.yAxisValueKey] : 0
+          y
         };
       });
     })()

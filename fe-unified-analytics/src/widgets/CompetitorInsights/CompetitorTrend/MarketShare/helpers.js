@@ -10,7 +10,7 @@ import { parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
 
 export const isDataEmpty = (data, config) => {
   if (!data?.length || !config) return true
-  return data.every(item => !(item?.[config.valueTargetKey]?.[config.valueValueKey]))
+  return data.every(item => !(item?.[config.yAxisTargetKey]?.[config.yAxisValueKey]))
 }
 
 const getLatestData = (data, config) => {
@@ -27,7 +27,7 @@ const getLatestData = (data, config) => {
 }
 
 const getCategories = (data, config) => {
-  const uniqueData = [...new Set(data.map(item => item?.[config.labelTargetKey]?.[config.labelValueKey]))]
+  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
   return uniqueData
 }
 
@@ -58,12 +58,13 @@ const parseChartData = (data, config) => {
       ))].sort();
       return allDates.map(date => {
         const matchingPoint = data.find(item =>
-          item?.[config.labelTargetKey]?.[config.labelValueKey] === category &&
+          item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category &&
           Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]) === date
         );
+        const y = (matchingPoint && matchingPoint[config.yAxisTargetKey]?.[config.yAxisValueKey]) || 0
         return {
           x: date,
-          y: matchingPoint ? matchingPoint[config.valueTargetKey]?.[config.valueValueKey] : 0
+          y
         };
       });
     })()
