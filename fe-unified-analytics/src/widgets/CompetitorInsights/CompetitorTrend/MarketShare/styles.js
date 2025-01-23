@@ -1,5 +1,4 @@
 import styled from "styled-components"
-import { BarChartWidgetContainer } from "../../../common/BarChartWidget/styles"
 
 export const MarketShareContainer = styled.div`
   display: flex;
@@ -17,6 +16,8 @@ export const Description = styled.p`
 export const ChartContainer = styled.div`
   flex: 1;
   display: flex;
+  flex-direction: column;
+  gap: 1rem;
 `
 export const LabelText = styled.p`
   color: #718096;
