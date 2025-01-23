@@ -240,6 +240,7 @@ const ScheduleReportForm = ({
             <TextInput
               value={formState.name}
               onChange={(e) => setFormState(fs => ({ ...fs, name: e.target.value }))}
+              autoFocus
             />
             {
               isNameNotUnique && (

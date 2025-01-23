@@ -59,8 +59,8 @@ export const Option = styled.div`
   border-radius: ${props => !!props.active ? "0.2rem" : "0"};
 
   &:hover {
-    background-color: #E8EAF6;
-    color: #303F9F;
+    background-color: ${props => !props.active ? "#EDF2F7" : "#E4E8FF"};
+    color: ${props => !props.active ? "#374151" : "#303F9F"};
     border-radius: 0.2rem;
   }
 `

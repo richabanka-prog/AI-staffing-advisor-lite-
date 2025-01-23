@@ -15,6 +15,7 @@ export const Header = styled.div`
 export const ViewsContainer = styled.div`
   max-height: 40vh;
   overflow: auto;
+  min-height: ${props => props.containViews ? "5.5rem" : "0"};
 
   @media screen and ${devices.mobile} {
    max-height: 50vh;

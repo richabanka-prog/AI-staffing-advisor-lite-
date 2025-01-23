@@ -1,6 +1,7 @@
 import React from "react";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { RightAlign } from "./styles";
+import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
 
 const NUMBER_TYPES = ["number", "percentage"];
 
@@ -44,5 +45,6 @@ export const getColumns = (config) => {
       return <RightAlign>{formatted}</RightAlign>;
     },
     sortingFn: "alphanumeric",
+    size: col.type === "number" ? col.size || SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : "auto",
   }));
 };
