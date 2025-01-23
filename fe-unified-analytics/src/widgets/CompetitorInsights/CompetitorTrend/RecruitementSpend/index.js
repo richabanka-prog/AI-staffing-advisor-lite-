@@ -12,13 +12,11 @@ import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
 import { constructChart } from './helpers';
 
-const DESCRIPTION = "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
-
 const RecruitementSpend = ({
   data,
   config,
   type,
-  showDescription = true,
+  description,
   uiConfig
 }) => {
   const chartOptions = useMemo(() => {
@@ -28,8 +26,8 @@ const RecruitementSpend = ({
   return (
     <RecruitementSpendContainer>
       {
-        (showDescription && !!chartOptions) && (
-          <Description>{DESCRIPTION}</Description>
+        (!!description && !!chartOptions) && (
+          <Description>{description}</Description>
         )
       }
       {

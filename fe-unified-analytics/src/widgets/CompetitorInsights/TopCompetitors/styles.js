@@ -47,9 +47,19 @@ export const RightAlign = styled.div`
   text-align: right;
   flex: 1;
 `;
+export const Footer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.6rem;
+`;
+export const Note = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #3D4759;
+`;
 export const PaginationContainer = styled.div`
   display: flex;
-  justify-content: flex-end;
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;

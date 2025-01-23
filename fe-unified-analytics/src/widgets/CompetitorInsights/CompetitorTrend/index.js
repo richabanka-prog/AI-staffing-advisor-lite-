@@ -16,9 +16,7 @@ import MarketShare from "./MarketShare";
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 
-import { CHART_TYPES } from "./helpers.js";
-
-const TAB_OPTIONS = [{ name: "Recruitment spend" }, { name: "Market Share" }, { name: "Salary" }];
+import { CHART_TYPES, TAB_OPTIONS } from "./helpers.js";
 
 const CompetitorTrendWidget = ({
   data,
@@ -85,6 +83,7 @@ const CompetitorTrendWidget = ({
                 <RecruitementSpend
                   data={data}
                   config={config?.recruitmentSpend}
+                  description={TAB_OPTIONS[0].description}
                   type={chartType}
                   uiConfig={uiConfig}
                 />
@@ -105,7 +104,7 @@ const CompetitorTrendWidget = ({
                 <RecruitementSpend
                   data={data}
                   config={config?.salary}
-                  showDescription={false}
+                  description={TAB_OPTIONS[2].description}
                   type={chartType}
                   uiConfig={uiConfig}
                 />

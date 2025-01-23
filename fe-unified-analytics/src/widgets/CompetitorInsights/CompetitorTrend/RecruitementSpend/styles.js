@@ -5,12 +5,13 @@ export const RecruitementSpendContainer = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   height: 100%;
-  padding: 1.5rem 0;
+  padding: 1rem 0;
 `
 export const Description = styled.p`
   color: #3D4759;
   font-size: 0.8rem;
   font-weight: 400;
+  padding-left: 0.5rem;
 `
 export const ChartContainer = styled.div`
   flex: 1;

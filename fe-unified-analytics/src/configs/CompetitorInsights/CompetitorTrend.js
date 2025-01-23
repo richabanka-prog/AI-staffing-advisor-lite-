@@ -45,6 +45,8 @@ export const COMPETITOR_TREND_CONFIG = {
     "dateValueKey": "value",
     "yAxisType": "percentage",
     "showDataLabels": false,
+    "showEntryForEmptyValues": true,
+    "emptyValueTooltipText": "No data available",
     colors: [
       "#525DC2",
       "#7CE0F0",

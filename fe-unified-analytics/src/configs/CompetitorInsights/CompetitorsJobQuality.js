@@ -8,6 +8,8 @@ export const COMPETITORS_JOB_QUALITY_CONFIG = {
   "yAxisType": "percentage",
   "yAxisTitle": "Job quality",
   "convertToPercentage": true,
+  "showEntryForEmptyValues": true,
+  "emptyValueTooltipText": "No data available",
   "showDataLabels": false,
   "colors": [
     "#4FAD53",
@@ -22,12 +24,12 @@ export const COMPETITORS_JOB_QUALITY_CONFIG = {
 export const COMPETITORS_JOB_QUALITY_DATA = [
   {
     "job_quality_score.client_name": {
-      "value": "AT&T",
-      "filterable_value": "\"AT&T\""
+      "value": "T-Mobile",
+      "filterable_value": "\"T-Mobile\""
     },
     "job_quality.original_job_overall_score": {
-      "value": 0.77,
-      "rendered": "77%"
+      "value": null,
+      "filterable_value": "NULL"
     }
   },
   {
@@ -35,8 +37,37 @@ export const COMPETITORS_JOB_QUALITY_DATA = [
       "value": "Spectrum"
     },
     "job_quality.original_job_overall_score": {
-      "value": 0.68,
-      "rendered": "68%"
+      "value": 0.7,
+      "rendered": "70%"
+    }
+  },
+  {
+    "job_quality_score.client_name": {
+      "value": "Comcast"
+    },
+    "job_quality.original_job_overall_score": {
+      "value": 0.67,
+      "rendered": "67%"
+    }
+  },
+  {
+    "job_quality_score.client_name": {
+      "value": "AT&T",
+      "filterable_value": "\"AT&T\""
+    },
+    "job_quality.original_job_overall_score": {
+      "value": 0.64,
+      "rendered": "64%"
+    }
+  },
+  {
+    "job_quality_score.client_name": {
+      "value": "Verizon - Exchange",
+      "filterable_value": "\"Verizon - Exchange\""
+    },
+    "job_quality.original_job_overall_score": {
+      "value": 0.61,
+      "rendered": "61%"
     }
   }
 ]

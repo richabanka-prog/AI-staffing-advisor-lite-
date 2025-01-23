@@ -10,6 +10,8 @@ import InfoHeader from "./InfoHeader";
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
 import { parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
+export const NOTE = "Values in red/green indicate percentage change from last month"
+
 export const getDescription = (data, config, col) => {
   if (!col.infoText || !data?.length || !config) return ""
   if (!col.infoText.includes("$$1")) return col.infoText
@@ -69,7 +71,7 @@ const COLUMNS_CONFIG = [
     "dataTargetKey": "top_competitors.locations",
     "dataValueKey": "value",
     "withInfoDropdown": true,
-    "descriptionText": "Recruiting in $$$ locations",
+    "descriptionText": "Recruiting in $$$ location(s)",
     "descriptionDefaultText": "No new location",
     "descriptionTargetKey": "top_competitors.locations",
     "descriptionValueKey": "value",

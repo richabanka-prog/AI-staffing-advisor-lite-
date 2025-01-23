@@ -4,7 +4,9 @@ import {
   TopCompetitorWidgetContainer,
   Header,
   TableContainer,
-  PaginationContainer
+  PaginationContainer,
+  Footer,
+  Note
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -12,7 +14,7 @@ import DataTable from "../../../components/common/DataTable";
 import Pagination from "../../../components/common/Pagination";
 import PerformanceFilters from "../../common/SimpleTableWidget/PerformanceFilters";
 
-import { getColumns } from "./helpers";
+import { getColumns, NOTE } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
@@ -83,17 +85,20 @@ const TopCompetitorWidget = ({
           </TableContainer>
         )
       }
-      {
-        (pageCount > 1 && !!data?.length) && (
-          <PaginationContainer>
-            <Pagination
-              pageCount={pageCount}
-              currentPage={page}
-              onPageChange={setPage}
-            />
-          </PaginationContainer>
-        )
-      }
+      <Footer>
+        <Note><strong>Note: </strong>{NOTE}</Note>
+        {
+          (pageCount > 1 && !!data?.length) && (
+            <PaginationContainer>
+              <Pagination
+                pageCount={pageCount}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            </PaginationContainer>
+          )
+        }
+      </Footer>
     </TopCompetitorWidgetContainer>
   );
 };

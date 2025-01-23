@@ -64,6 +64,19 @@ export const constructChartOptions = (data, config, uiConfig) => {
           opacity: 1
         },
       }),
+      events: {
+        load: function () {
+          const interval = this.yAxis[0].tickInterval
+          const currentMax = this.yAxis[0].max
+          const currentMin = this.yAxis[0].min
+          const newMax = currentMax + interval
+          const newMin = currentMin - interval
+          this.yAxis[0].update({
+            max: newMax,
+            min: newMin
+          })
+        }
+      }
     },
     credits: {
       enabled: false,
@@ -114,7 +127,6 @@ export const constructChartOptions = (data, config, uiConfig) => {
         dataLabels: {
           enabled: !!config.showDataLabels,
           useHTML: true,
-          inside: false,
           formatter: function () {
             const value = `${this.y > 0 ? "+" : ""}${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
             return renderToStaticMarkup(
