@@ -81,7 +81,7 @@ const BarChartWidget = ({
   return (
     <BarChartWidgetContainer>
       {
-        (!!config?.showTitle && !!config?.optionSelection) && (
+        (!!config?.showTitle || !!config?.optionSelection) && (
           <Header>
             {
               !!config?.showTitle && <Title text={config?.title || ""} />
@@ -104,7 +104,6 @@ const BarChartWidget = ({
           </Header>
         )
       }
-
       <ContentContainer>
         {
           (!!data?.length && !!chartOptions) && (
