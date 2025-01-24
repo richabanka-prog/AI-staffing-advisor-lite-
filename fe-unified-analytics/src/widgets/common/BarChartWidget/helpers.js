@@ -178,20 +178,23 @@ export const constructChartOptions = ({ data, config, uiConfig, selections }) =>
       {
         name: config.title,
         data: (() => {
-          const dataArr = data.map((item, index) => {
+          const dataArr = data.map((item) => {
             const x = xAxisKeyType === "date" ? Date.parse(item[xAxisTargetKey]?.[xAxisValueKey]) : item[xAxisTargetKey]?.[xAxisValueKey]
             const y = convertToPercentage ?
               (item?.[yAxisTargetKey]?.[yAxisValueKey] || 0) * 100 :
               item?.[yAxisTargetKey]?.[yAxisValueKey] || 0
-            const color = y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length]
             return {
               name: x,
               y,
-              color
             }
           })
-          if (config.showEntryForEmptyValues) return dataArr.sort((a, b) => b.y - a.y)
-          return dataArr
+          if (config.showEntryForEmptyValues) {
+            dataArr.sort((a, b) => b.y - a.y)
+          }
+          return dataArr.map((item, index) => ({
+            ...item,
+            color: item.y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length]
+          }))
         })()
       },
     ],
