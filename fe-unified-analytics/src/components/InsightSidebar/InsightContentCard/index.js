@@ -13,9 +13,10 @@ import {
   InsightVoteContainer,
 } from "./styles";
 import Icon from "../../common/Icon";
+import { alert } from "../../common/Toast";
 
 const InsightContentCard = ({ content , submitFeedback }) => {
-  const { insightName, insightDescription, insightId, likedBy, dislikedBy } = content;
+  const { insightName, insightDescription, likedBy, dislikedBy , id } = content;
   const [displayAnswer, setDisplayAnswer] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -33,7 +34,7 @@ const InsightContentCard = ({ content , submitFeedback }) => {
   const handleFeedback = async (type) => {
     if (type === "like") {
       const payload = {
-        "eventId": insightId,
+        "eventId": id,
         "featureType": "INSIGHTS",
         "userId": email,
         "liked": true,
@@ -59,7 +60,7 @@ const InsightContentCard = ({ content , submitFeedback }) => {
     // feedback is only when the insight is disliked
     setIsFeedbackOpen(false);
     const payload = {
-      "eventId": insightId,
+      "eventId": id,
       "featureType": "INSIGHTS",
       "userId": email,
       "liked": false,
@@ -67,15 +68,17 @@ const InsightContentCard = ({ content , submitFeedback }) => {
     }
     try {
       await submitFeedback(payload);
+      alert("Feedback submitted successfully");
       setFeedback("");
     } catch (error) {
       console.log(error);
+      alert("Error in submitting feedback", "error");
     }
   };
 
   return (
     <InsightContentCardContainer>
-      <InsightContentQuestion>
+      <InsightContentQuestion onClick={() => setDisplayAnswer(!displayAnswer)}>
         {insightName}
         <Icon
           name="chevron-down"
@@ -87,7 +90,6 @@ const InsightContentCard = ({ content , submitFeedback }) => {
             height: 24,
             width: 24,
           }}
-          onClick={() => setDisplayAnswer(!displayAnswer)}
         />
       </InsightContentQuestion>
       {displayAnswer && (

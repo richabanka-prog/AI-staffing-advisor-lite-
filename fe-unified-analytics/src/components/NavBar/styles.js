@@ -112,6 +112,10 @@ export const InsightIconContainer = styled.div`
   background: #EDF2F7;
   gap: 8px;
   margin-right: 20px;
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
 `;
 
 export const InsightText = styled.span`
