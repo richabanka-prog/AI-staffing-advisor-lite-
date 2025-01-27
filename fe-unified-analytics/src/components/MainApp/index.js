@@ -136,6 +136,8 @@ function MainApp() {
     setWeekStart,
     setAccountCount,
     setWeekStartForAccounts,
+    setIsDemoDashboard,
+    setDetailedInsightsFigmaLinks
   } = useGlobalDataStore();
 
   const {
@@ -297,6 +299,12 @@ function MainApp() {
       setShowCompetitorInsights(userMetadata?.showCompetitorInsights)
       setAccountCount(userMetadata?.accountCount || 0)
       setWeekStartForAccounts(userMetadata?.weekStartDays)
+      setIsDemoDashboard(!!userMetadata?.isDemoDashboard)
+      setDetailedInsightsFigmaLinks(userMetadata?.detailedInsightsFigmaLinks)
+      // {
+      //   "publisherAnalysis": "https://embed.figma.com/proto/bd9yhOU1YXyfQvN4mwOFa0/Release-Section?node-id=1401-9121&scaling=scale-down-width&content-scaling=responsive&page-id=1400%3A988&hotspot-hints=0&embed-host=share&hide-ui=1",
+      //   "hiringFunnel": "https://embed.figma.com/proto/bd9yhOU1YXyfQvN4mwOFa0/Release-Section?node-id=1400-2364&scaling=scale-down-width&content-scaling=responsive&page-id=1400%3A988&hotspot-hints=0&embed-host=share&hide-ui=1"
+      // }
     }
     if (
       !!userMetadata &&
