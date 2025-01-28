@@ -17,9 +17,8 @@ import {
 import Icon from "../../common/Icon";
 import { getItemFromLocalStorage } from "../../../helpers/commonHelper";
 import { EMAIL_LS_KEY, SEEN_ROADMAP_FEATURES_LS_KEY } from "../../../constants/AppConstants";
-import { voteRoadmapFeature } from "../../../services/apis";
 
-const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFeatures }) => {
+const RoadmapCard = ({ data , onVoteRoadmapFeature , setRoadmapIframe, setSeenRoadmapFeatures }) => {
   const { title, description, status, id, detailUrls, imageUrls, updatedAt } = data;
   const imageUrl = imageUrls?.[0];
 
@@ -37,8 +36,7 @@ const RoadmapCard = ({ data , onVoteAction , setRoadmapIframe, setSeenRoadmapFea
     try {
       setLocalLikedState(isLike);
       setLocalDislikedState(!isLike);
-      await voteRoadmapFeature(id, isLike);
-      onVoteAction();
+      await onVoteRoadmapFeature({featureId: id, isLike});
     } catch (error) {
       console.log(`error in ${isLike ? 'like' : 'dislike'}`, error);
     }
