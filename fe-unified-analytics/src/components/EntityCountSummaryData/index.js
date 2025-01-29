@@ -6,6 +6,7 @@ import {
   EntityCountSummaryLabel,
   EntityCountSummaryValue,
   EntityCountSummaryContainerDiv,
+  VerticalSeperator,
 } from "./styles";
 
 import { getStats } from "./helper";
@@ -36,6 +37,7 @@ const EntityCountSummary = ({ entityCountData }) => {
                 </EntityCountSummaryValue>
               </EntityCountSummaryDiv>
             ))}
+            {index1 < stats?.length - 1 && <VerticalSeperator />}
           </EntityCountSummaryContainerDiv>
         ))
       }

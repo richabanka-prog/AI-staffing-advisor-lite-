@@ -66,7 +66,7 @@ export const parseFunnelData = (data, config) => {
   };
 };
 
-const getSeriesData = (data) => {
+const getSeriesData = (data, config) => {
   if (!data) {
     return null;
   }
@@ -75,8 +75,24 @@ const getSeriesData = (data) => {
     {
       type: "areaspline",
       data: [
-        ...data.map((item) => ({ y: item.value, name: item.name })),
-        { y: data[data.length - 1].value, name: data[data.length - 1].name },
+        ...data.map((item) => ({
+          y:
+            item.value === 0
+              ? config?.showLogScale
+                ? 0.02
+                : item.value
+              : item.value,
+          name: item.name,
+        })),
+        {
+          y:
+            data[data.length - 1].value === 0
+              ? config?.showLogScale
+                ? 0.02
+                : data[data.length - 1].value
+              : data[data.length - 1].value,
+          name: data[data.length - 1].name,
+        },
       ],
       zoneAxis: "x",
       zones: data.map((_, index) => ({
@@ -153,10 +169,11 @@ export const constructFunnelChart = (data, uiConfig, config) => {
     },
     yAxis: {
       visible: false,
-      min: 0 - seriesMaxValue / 20,
+      min: !!config?.showLogScale ? 0.01 : 0 - seriesMaxValue / 20,
       legend: {
         enabled: false,
       },
+      type: !!config?.showLogScale ? "logarithmic" : "linear",
     },
     legend: {
       enabled: false,
@@ -169,7 +186,7 @@ export const constructFunnelChart = (data, uiConfig, config) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+            label={formatNumberThousandSeparatedWithoutCurrency(config?.showLogScale ? this.y === 0.02 ? 0 : this.y : this.y)}
           />
         );
       },
@@ -184,7 +201,7 @@ export const constructFunnelChart = (data, uiConfig, config) => {
         },
       },
     },
-    series: getSeriesData(data),
+    series: getSeriesData(data, config),
   };
 };
 

@@ -63,7 +63,7 @@ export const Option = styled.div`
   min-width: 13rem;
 
   &:hover {
-    background-color: rgba(170, 178, 232, 0.50);
+    background-color: ${props => props.isCurrentLevel && props.isSelected ? "rgba(170, 178, 232, 0.50)" : "#EDF2F7"};
     border-radius: 0.25rem;
   }
 `

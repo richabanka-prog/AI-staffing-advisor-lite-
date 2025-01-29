@@ -22,7 +22,7 @@ export const ThContainer = styled.div`
   color: #374151;
   padding: 0.6rem 0.5rem;
   position: ${props => props.isPinned ? "sticky" : "relative"};
-  white-space: nowrap;
+  white-space: wrap;
   min-height: 3rem;
 
   &:hover ${OptionsContainer} {

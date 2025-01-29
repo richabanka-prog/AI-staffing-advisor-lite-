@@ -242,10 +242,13 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       }
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
-      if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
-      return DROPDOWN_ENTITY.ACCOUNTS
+      return {
+        ...navFilters,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+      }
     case JOB_SITE_IDENTIFIERS.productKey:
       return {
         ...navFilters,

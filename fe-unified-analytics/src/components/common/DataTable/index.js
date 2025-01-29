@@ -191,7 +191,7 @@ const DataTable = ({
                     key: header.id,
                     colSpan: header.colSpan,
                     style: {
-                      border: "1px solid #CBD5E0",
+                      border: "1px solid #EDF2F7",
                       background: columns[index].backgroundColor,
                       // left: getLeftStickyPos(index, headerGroup, "header"),
                       position: columns.find(col => col.id === header.id).isPinned ? "sticky" : "static",
