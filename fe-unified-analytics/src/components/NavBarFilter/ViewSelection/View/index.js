@@ -179,7 +179,10 @@ const View = ({
                         icon="tick"
                         className="View__edit_button"
                         disabled={disabled}
-                        onClick={() => onOptionChange("edit", { ...view, name: textInput })}
+                        onClick={() => {
+                          onOptionChange("edit", { ...view, name: textInput })
+                          toggleEditing(false)
+                        }}
                       />
                     </Tooltip>
                     <Tooltip text="Cancel">

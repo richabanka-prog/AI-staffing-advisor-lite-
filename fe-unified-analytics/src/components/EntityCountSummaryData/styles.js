@@ -86,3 +86,10 @@ export const EntityCountSummaryValue = styled.span`
 export const EntityCountSummaryContainerDiv = styled.div`
   display: contents;
 `;
+
+export const VerticalSeperator = styled.div`
+  height: 16px;
+  background-color: #CBD5E0;
+  margin: 4px 0;
+  width: 1px;
+`;

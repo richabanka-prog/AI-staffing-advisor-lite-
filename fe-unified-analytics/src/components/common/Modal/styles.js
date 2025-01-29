@@ -7,7 +7,7 @@ export const ModalContainer = styled.div`
   bottom: 0;
   right: 0;
   z-index: 1000;
-  background-color: ${props => props.transparent ? "transparent" : "rgba(169, 175, 193, 0.7)"};
+  background-color: ${props => props.transparent ? "transparent" : "rgba(0,0,0,0.4)"};
   width: 100vw;
   overflow: hidden;
 `

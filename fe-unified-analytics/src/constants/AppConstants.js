@@ -686,6 +686,10 @@ export const SIZES = {
   DESKTOP: '2560px',
 };
 
+export const SIMPLE_TABLE_WIDGET_COLUMN_SIZE = {
+  NUMBER: 100,
+}
+
 export const devices = {
   mobileSmall: `(max-width: ${SIZES.MOBILE_SMALL})`,
   mobile: `(max-width: ${SIZES.MOBILE})`,

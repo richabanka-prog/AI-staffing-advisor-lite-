@@ -27,7 +27,7 @@ const ViewSelection = ({
 
   return (
     <ViewSelectionContainer>
-      <ViewsContainer>
+      <ViewsContainer containViews={!!views?.length}>
         {
           (!loadingStates?.get && !!views?.length) && (
             views.map((view) => (
