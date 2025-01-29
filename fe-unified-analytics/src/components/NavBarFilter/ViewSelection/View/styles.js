@@ -11,7 +11,7 @@ export const ViewContainer = styled.div`
   background-color: ${props => props.selected ? "#DFE4FF" : "inherit"};
 
   &:hover {
-    background-color: #DFE4FF;
+    background-color: ${props => !props.selected ? "#EDF2F7" : "#DFE4FF"};
   }
 
   &:last-child {
