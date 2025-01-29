@@ -687,7 +687,7 @@ export const SIZES = {
 };
 
 export const SIMPLE_TABLE_WIDGET_COLUMN_SIZE = {
-  NUMBER: 150,
+  NUMBER: 100,
 }
 
 export const devices = {
