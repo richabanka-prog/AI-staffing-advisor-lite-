@@ -274,8 +274,9 @@ export const getRoadmapFeature = (featureId) => {
   });
 };
 
-export const voteRoadmapFeature = (featureId, isLike) => {
-  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`, {
+export const voteRoadmapFeature = (payload) => {
+  const { featureId, isLike } = payload;
+  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`,{}, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },

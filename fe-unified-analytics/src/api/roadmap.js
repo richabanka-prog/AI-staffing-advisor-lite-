@@ -1,15 +1,9 @@
-import { useQuery } from "react-query";
-import { getRoadmapFeature, getRoadmapFeatures } from "../services/apis";
+import { useMutation, useQuery, useQueryClient } from "react-query";
+import { getRoadmapFeature, getRoadmapFeatures, voteRoadmapFeature } from "../services/apis";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
-import { useFetchUserMetadata } from "./common";
 
 export const useFetchRoadmapFeatures = ({status, page = 0, size = 10, disable = false}) => {
-  const {
-    data: { data: userMetadata = null } = {},
-    isLoading: isUserMetadataLoading,
-  } = useFetchUserMetadata();
-
   return useQuery(
     ["roadmap-features", status, page, size],
     () => getRoadmapFeatures(status, page, size),
@@ -31,4 +25,15 @@ export const useFetchRoadmapFeature = (featureId) => {
       enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
+}
+
+export const usePostRoadmapFeedback = () => {
+  const queryClient = useQueryClient();
+  return useMutation((payload) => {
+    return voteRoadmapFeature(payload);
+  }, {
+    onSuccess: () => {
+      queryClient.invalidateQueries(["roadmap-features"]);
+    },
+  });
 }

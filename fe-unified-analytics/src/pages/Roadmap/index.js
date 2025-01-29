@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 import {
   ContentContainer,
   EmptyStateContainer,
@@ -15,6 +15,7 @@ import {
 import RoadmapCard from "../../components/Roadmap/RoadmapCard";
 import RoadmapSidebar from "../../components/Roadmap/RoadmapSidebar";
 import Icon from "../../components/common/Icon";
+import { usePostRoadmapFeedback } from "../../api/roadmap";
 
 const RoadmapSidebarOptions = [
   {
@@ -42,19 +43,12 @@ const RoadmapSidebarOptions = [
   },
 ];
 
-const Roadmap = ({ roadmapFeatures , refetch , roadmapIframe, setRoadmapIframe, setSeenRoadmapFeatures }) => {
+const Roadmap = ({ roadmapFeatures , roadmapIframe, setRoadmapIframe, setSeenRoadmapFeatures }) => {
   const [selectedOption, setSelectedOption] = useState(
     RoadmapSidebarOptions[0].value
   );
-  const [shouldRefetch, setShouldRefetch] = useState(false);
   const roadmapIframeUrl = roadmapIframe?.navigateUrl;
-
-  useEffect(() => {
-    if (shouldRefetch) {
-      refetch();
-      setShouldRefetch(false);
-    }
-  }, [shouldRefetch, refetch]);
+  const { mutateAsync: voteRoadmapFeature } = usePostRoadmapFeedback();
 
   const features = useMemo(() => {
     const allFeatures = roadmapFeatures?.data?.content || [];
@@ -66,10 +60,6 @@ const Roadmap = ({ roadmapFeatures , refetch , roadmapIframe, setRoadmapIframe, 
 
   const handleOptionChange = (option) => {
     setSelectedOption(option);
-  };
-
-  const handleVoteAction = () => {
-    setShouldRefetch(true);
   };
 
   return (
@@ -96,7 +86,7 @@ const Roadmap = ({ roadmapFeatures , refetch , roadmapIframe, setRoadmapIframe, 
                     <RoadmapCard
                       data={roadmapItem}
                       key={roadmapItem?.id}
-                      onVoteAction={handleVoteAction}
+                      onVoteRoadmapFeature={voteRoadmapFeature}
                       setRoadmapIframe={setRoadmapIframe}
                       setSeenRoadmapFeatures={setSeenRoadmapFeatures}
                     />
