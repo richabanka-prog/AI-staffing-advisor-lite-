@@ -62,8 +62,7 @@ export const RoadmapContentText = styled.div`
 `;
 
 export const ContentImage = styled.img`
-  width: 560px;
-  height: 360px;
+  max-width: 540px;
   border-radius: 4px;
 `;
 

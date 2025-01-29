@@ -160,7 +160,7 @@ const NavBar = ({
             {showRoadmapFeature && (
               <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`} state={{ prevLocation: location.pathname, prevSearchParams: searchParams.toString() }}>
                 <RoadmapLogo>
-                  <Tooltip text="Roadmap" position="bottom">
+                  <Tooltip text="What's new" position="bottom">
                     <Icon
                       name="giftbox"
                       alt="roadmap-logo"
