@@ -53,6 +53,7 @@ export const ContentInfoContainer = styled.div`
   align-items: flex-start;
   justify-content: space-between;
   height: 100%;
+  flex: 1;
 `;
 
 export const RoadmapContentText = styled.div`
