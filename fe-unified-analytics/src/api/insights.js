@@ -16,18 +16,6 @@ export const useFetchInsights = (params) => {
    );
  }
 
-export const useFetchFeedback = (params) => {
-  return useQuery(
-    ["feedback", params],
-    () => getFeedback(params),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-    },
-  );
-}
-
 export const usePostFeedback = () => {
   const queryClient = useQueryClient();
 
