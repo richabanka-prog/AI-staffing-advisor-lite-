@@ -64,7 +64,7 @@ const COLUMNS_CONFIG = [
     "shouldShowDiff": true,
     "diffTargetKey": "top_competitors.recruitment_spent_diff",
     "diffValueKey": "rendered",
-    "infoText": "This is an estimated recruitment spend calculated using: Number of Job Postings × Number of Clicks × Avg CPC."
+    "infoText": "This is an estimated recruitment spend calculated using number of Job Postings, estimated number of Clicks and Estimated Avg CPC."
   },
   {
     "title": "Locations",
