@@ -30,6 +30,7 @@ export const InsightContentQuestion = styled.div`
    font-weight: 500;
    line-height: 20px;
    cursor: pointer;
+   word-break: break-word;
 `;
 
 export const InsightContentAnswerContainer = styled.div`
@@ -42,7 +43,8 @@ export const InsightContentAnswer = styled.div`
    color: #3D4759;
    font-size: 14px;
    font-weight: 400;
-   line-height: 20px;   
+   line-height: 20px; 
+   word-break: break-word;
 `;
 
 export const InsightVoteContainer = styled.div`

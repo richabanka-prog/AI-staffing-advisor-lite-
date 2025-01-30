@@ -6,7 +6,7 @@ export const InsightOverlay = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background:rgba(169, 175, 193, 0.7);
+  background:rgba(0, 0, 0, 0.4);
   z-index: 1000;
 `;
 
