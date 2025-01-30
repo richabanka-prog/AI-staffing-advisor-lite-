@@ -20,6 +20,7 @@ import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 import Loader from "../../components/common/Loader";
 import Upgrade from "../Upgrade";
 import DetailedInsights from "../../components/SalesDemo/DetailedInsights";
+import DetailedInsightsAPI from "../../components/common/DetailedInsightsAPI";
 
 import {
   DEVICE_SIZES_PX,
@@ -348,7 +349,7 @@ export const Programmatic = ({
           )
         }
       </ContentContainer>
-      {
+      {/* {
         !isSalesDemo && (
           <>
             {
@@ -381,7 +382,23 @@ export const Programmatic = ({
             }
           </>
         )
-      }
+      } */}
+      {isDialogOpen && (
+        <Modal onClose={() => toggleDialog(false)}>
+          <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+            {/* <ViewMore
+              dbDetails={viewMoreDb}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+            /> */}
+            <DetailedInsightsAPI
+              dbDetails={viewMoreDb}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+            />
+          </Dialog>
+        </Modal>
+      )}
       {isJobDialogOpen && (
         <Modal onClose={() => toggleJobDialog(false)}>
           <Dialog

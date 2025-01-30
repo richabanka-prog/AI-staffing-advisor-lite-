@@ -1,0 +1,34 @@
+import styled from "styled-components";
+import { HiringFunnelContainer } from "../../../widgets/Programmatic/HiringFunnelWidget/styles";
+
+export const DetailedInsightsAPIContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+`;
+export const FilterContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+`;
+export const WidgetsContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 3;
+
+  ${HiringFunnelContainer} {
+    border-radius: 1rem;
+  }
+`;
+export const LoaderContainer = styled.div`
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
