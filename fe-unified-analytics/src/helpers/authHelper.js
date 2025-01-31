@@ -122,6 +122,13 @@ export const logoutAndInvalidate = () => {
   window.location.href = url;
 };
 
+export const logoutAndValidate = () => {
+  cleanUp();
+  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
+    }&productId=${UA_PRODUCT_ID}&logoutAndValidate=true`;
+  window.location.href = url;
+};
+
 export const refreshAndRefetchAccessToken = () => {
   removeItemFromLocalStorage("accessToken");
   removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
