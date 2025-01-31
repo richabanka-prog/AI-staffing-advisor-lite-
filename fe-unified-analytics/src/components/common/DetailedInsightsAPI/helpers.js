@@ -1,4 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { PAYLOAD_MAP } from "../../../constants/detailedInsights/HiringFunnel";
 import { getModel } from "../../../utils/helpers";
 
 export const getLookerFilterWithoutDashboardId = (lookerFilter) => {
@@ -9,10 +10,11 @@ export const getLookerFilterWithoutDashboardId = (lookerFilter) => {
 };
 
 export const buildFilterPayload = ({
-  filters
+  filters,
+  models
 }) => {
   const payload = {
-    "model": "ui_client_dashboard_pre_prod",
+    "model": getModel(models),
     "view": "filter_data",
     "fields": [
       "filter_data.attributes",
@@ -44,104 +46,49 @@ export const buildFilterPayload = ({
   return payload
 }
 
+const parseFilters = (filters, config) => {
+  const finalFilters = {}
+  const view = config.view
+  Object.keys(filters).forEach(key => {
+    if (config.filterMap.global[key]) {
+      finalFilters[config.filterMap.global[key]] = String(filters[key])
+    } else if (config.filterMap.advanced[key]) {
+      finalFilters[config.filterMap.advanced[key]] = String(filters[key])
+    } else if (config.filterMap.local[key]) {
+      finalFilters[config.filterMap.local[key]] = String(filters[key])
+    } else {
+      const isJob = config.filterMap.job.find(item => key.startsWith(item))
+      if (isJob) {
+        finalFilters[`${view}.${key}`] = String(filters[key])
+      }
+    }
+  })
+  return finalFilters
+}
+
 export const buildPayload = ({
   filters,
   models,
   config
 }) => {
-  console.log({ filters })
   if (!config || !models || !filters) return null
+
+  const payloadMap = PAYLOAD_MAP
+
+  const parsedFilters = parseFilters(filters, payloadMap)
+  console.log({ parsedFilters })
 
   return {
     "model": getModel(models),
-    "fields": [
-      "view_more_hiring_funnel.attribute",
-      "view_more_hiring_funnel.attribute_values",
-      "view_more_hiring_funnel.drop_from_previous",
-      "view_more_hiring_funnel.conversion_from_prev",
-      // "view_more_hiring_funnel.cost_per_event",
-      "view_more_hiring_funnel.spend",
-      "view_more_hiring_funnel.currency"
-    ],
-    "dynamic_fields": "[{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.spend}/${view_more_hiring_funnel.attribute_values}\",\"label\":\"Cost Per Event\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"cost_per_event\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.attribute_values}/offset(${view_more_hiring_funnel.attribute_values},-1)\",\"label\":\"Conversion from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"conversion_from_prev\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"if(offset(${view_more_hiring_funnel.attribute_values}, -1) < ${view_more_hiring_funnel.attribute_values}, null, abs((offset(${view_more_hiring_funnel.attribute_values},-1)-${view_more_hiring_funnel.attribute_values})/offset(${view_more_hiring_funnel.attribute_values},-1)))\",\"label\":\"Drop from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"drop_from_previous\",\"_type_hint\":\"number\"}]",
-    "filters": {
-      "view_more_hiring_funnel.account_id": filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-      "view_more_hiring_funnel.sub_account_id": filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-      "view_more_hiring_funnel.agency_id": filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-      "view_more_hiring_funnel.client_id": filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-      "view_more_hiring_funnel.client_name": "",
-      "view_more_hiring_funnel.campaign_id": "",
-      "view_more_hiring_funnel.campaign_name": "",
-      "view_more_hiring_funnel.job_group_id": filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-      "view_more_hiring_funnel.job_group_name": "",
-      "view_more_hiring_funnel.publisher_id": "",
-      "view_more_hiring_funnel.publisher_name": "",
-      "view_more_hiring_funnel.publisher_type": "",
-      "view_more_hiring_funnel.date_filter": filters?.[LOOKER_FILTER_KEYS.DATE] || "this month to day",
-      "view_more_hiring_funnel.attribute": filters?.[config.filtersToUpdate[0].name] || "Clicks,Applies,Hires,COE,D1S",
-      "view_more_hiring_funnel.currency_rate": filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "usd",
-      "view_more_hiring_funnel.job_category": "",
-      "view_more_hiring_funnel.job_company": "",
-      "view_more_hiring_funnel.job_city": "",
-      "view_more_hiring_funnel.job_country": "",
-      "view_more_hiring_funnel.job_state": "",
-      "view_more_hiring_funnel.joveo_city": "",
-      "view_more_hiring_funnel.joveo_country": "",
-      "view_more_hiring_funnel.joveo_state": "",
-      "view_more_hiring_funnel.job_title": "",
-      "view_more_hiring_funnel.job_zip": "",
-      "view_more_hiring_funnel.job_ref_number": "",
-      "view_more_hiring_funnel.cif1": "",
-      "view_more_hiring_funnel.cif2": "",
-      "view_more_hiring_funnel.cif3": "",
-      "view_more_hiring_funnel.cif4": "",
-      "view_more_hiring_funnel.cif5": "",
-      "view_more_hiring_funnel.cif6": "",
-      "view_more_hiring_funnel.cif7": "",
-      "view_more_hiring_funnel.cif8": "",
-      "view_more_hiring_funnel.cif9": "",
-      "view_more_hiring_funnel.cif10": "",
-      "view_more_hiring_funnel.cif11": "",
-      "view_more_hiring_funnel.cif12": "",
-      "view_more_hiring_funnel.cif13": "",
-      "view_more_hiring_funnel.cif14": "",
-      "view_more_hiring_funnel.cif15": "",
-      "view_more_hiring_funnel.cif16": "",
-      "view_more_hiring_funnel.cif17": "",
-      "view_more_hiring_funnel.cif18": "",
-      "view_more_hiring_funnel.cif19": "",
-      "view_more_hiring_funnel.cif20": "",
-      "view_more_hiring_funnel.cif21": "",
-      "view_more_hiring_funnel.cif22": "",
-      "view_more_hiring_funnel.cif23": "",
-      "view_more_hiring_funnel.cif24": "",
-      "view_more_hiring_funnel.cif25": "",
-      "view_more_hiring_funnel.cif26": "",
-      "view_more_hiring_funnel.cif27": "",
-      "view_more_hiring_funnel.cif28": "",
-      "view_more_hiring_funnel.cif29": "",
-      "view_more_hiring_funnel.cif30": "",
-      "view_more_hiring_funnel.row1": filters?.["row1"] || "",
-      "view_more_hiring_funnel.row2": filters?.["row2"] || "",
-      "view_more_hiring_funnel.row3": filters?.["row3"] || "",
-      "view_more_hiring_funnel.row4": filters?.["row4"] || "",
-      "view_more_hiring_funnel.row5": filters?.["row5"] || "",
-      "view_more_hiring_funnel.row6": filters?.["row6"] || "",
-      "view_more_hiring_funnel.row7": filters?.["row7"] || "",
-      "view_more_hiring_funnel.row8": filters?.["row8"] || "",
-      "view_more_hiring_funnel.pixel_config": "",
-      "view_more_hiring_funnel.exchange_visibility": filters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] || "CLOSE",
-      "view_more_hiring_funnel.rename_to": ""
-    },
+    "fields": payloadMap.fields,
+    "dynamic_fields": payloadMap.dynamicFields,
+    filters: parsedFilters,
     "limit": "3000",
     "pivots": [],
-    "sorts": [
-      "view_more_hiring_funnel.sortBy",
-      "view_more_hiring_funnel.attribute_values desc"
-    ],
+    "sorts": payloadMap.sorts,
     "subtotals": [],
     "total": null,
-    "view": "view_more_hiring_funnel",
+    "view": payloadMap.view,
     "cache": true
   }
 };
