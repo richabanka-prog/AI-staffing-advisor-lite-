@@ -3,6 +3,7 @@ import axios from "axios";
 import {
   cleanupAllCookies,
   logoutAndInvalidate,
+  logoutAndValidate,
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
 } from "./authHelper";
@@ -80,7 +81,7 @@ userClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status) {
-      logoutAndInvalidate();
+      logoutAndValidate();
     }
     return Promise.reject(error);
   }
