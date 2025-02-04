@@ -80,6 +80,7 @@ export const InsightContentTitle = styled.div`
   gap: 4px;
   justify-content: space-between;
   padding: 4px;
+  text-transform: uppercase;
 
   .vertical-line {
     flex: 1;

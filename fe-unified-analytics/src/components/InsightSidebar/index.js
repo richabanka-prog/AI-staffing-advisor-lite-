@@ -82,10 +82,11 @@ const InsightSidebar = ({ onClose, params }) => {
               </InsightSidebarContentHeader>
               {Object.keys(insights?.data).map((item) => {
                 const insightData = insights?.data[item];
+                const insightGroupName = insightData?.length > 0 && insightData[0]?.insightGroup;
                 return (
                   <InsightContentContainer>
                     <InsightContentTitle>
-                      {item}
+                      {insightGroupName}
                       <span className="vertical-line"></span>
                     </InsightContentTitle>
                     {insightData.map((content) => {
