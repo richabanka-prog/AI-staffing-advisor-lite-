@@ -29,6 +29,8 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
   PROGRAMMATIC_IDENTIFIERS,
+  EMAIL_LS_KEY,
+  DEFAULT_COUNTRY_MAP_AMAZON,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
@@ -39,6 +41,7 @@ import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 
 export const Programmatic = ({
   viewMoreDb,
@@ -105,10 +108,13 @@ export const Programmatic = ({
         }),
         {}
       );
+    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    const defaultCountry = email === DEFAULT_COUNTRY_MAP_AMAZON.email ? DEFAULT_COUNTRY_MAP_AMAZON.defaultCountry : ""
     return {
       ...globalFilters,
       ...combined,
-      weekStartDay: String(weekStart)
+      weekStartDay: String(weekStart),
+      defaultCountry
     };
   }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
 

@@ -21,6 +21,8 @@ import {
   CAREER_SITE_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
   LOOKER_FILTER_KEYS,
+  EMAIL_LS_KEY,
+  DEFAULT_COUNTRY_MAP_AMAZON,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 
@@ -32,6 +34,7 @@ import {
 } from "../../utils/searchHelpers";
 import { buildPayload, getFiltersForDashboard, isProductLocked } from "./helpers";
 import { useFetchCampaigns, useFetchSources } from "../../api/careerSite";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 
 export const TAB_OPTIONS = [
   {
@@ -111,11 +114,13 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
     );
 
   const combinedFilters = useMemo(() => {
+    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    const defaultCountry = email === DEFAULT_COUNTRY_MAP_AMAZON.email ? DEFAULT_COUNTRY_MAP_AMAZON.defaultCountry : ""
     const combined = {
       ...getFiltersForDashboard(localWidgetFilters),
       ...(!!campaigns?.length && selectedTab === "Career site" && { campaigns: JSON.stringify(campaigns) }),
       ...(!!sources?.length && selectedTab === "Career site" && { sources: JSON.stringify(sources) }),
-      ...(selectedTab === "Career site" && { defaultCountry: "Mexico" }),
+      ...(selectedTab === "Career site" && { defaultCountry }),
     };
     return combined;
   }, [localWidgetFilters, selectedTab, campaigns, sources]);
