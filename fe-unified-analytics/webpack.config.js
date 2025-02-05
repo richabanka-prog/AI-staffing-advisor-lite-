@@ -53,7 +53,11 @@ var webpackConfig = {
     current_hiring_pipeline_widget: './src/widgets/UnifiedView/CurrentHiringPipelineWidget/looker.js',
     stat_list_with_breakup_chart_widget: './src/widgets/common/StatListWithBreakupChartWidget/looker.js',
     multiple_column_chart_widget: './src/widgets/common/MultipleColumnChartWidget/looker.js',
-    bar_chart_widget: './src/widgets/common/BarChartWidget/looker.js'
+    competitor_trend_widget: './src/widgets/CompetitorInsights/CompetitorTrend/looker.js',
+    bar_chart_widget: './src/widgets/common/BarChartWidget/looker.js',
+    location_wise_changes_widget: './src/widgets/CompetitorInsights/LocationWiseChangeWidget/looker.js',
+    top_competitors_widget: './src/widgets/CompetitorInsights/TopCompetitors/looker.js',
+    competitor_updates_widget: './src/widgets/CompetitorInsights/Updates/looker.js'
   },
   output: {
     filename: "[name].js",

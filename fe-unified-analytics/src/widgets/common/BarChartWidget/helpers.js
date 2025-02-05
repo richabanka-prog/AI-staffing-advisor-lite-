@@ -7,6 +7,13 @@ import ChartTooltip from '../../../components/common/ChartTooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 
+const getCategories = (data, config) => {
+  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
+  if (!config?.showEntryForEmptyValues) return uniqueData
+  const sorted = [...data].sort((a, b) => b?.[config.yAxisTargetKey]?.[config.yAxisValueKey] - a?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
+  return [...new Set(sorted.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
+}
+
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
@@ -65,6 +72,8 @@ export const constructChartOptions = ({ data, config, uiConfig, selections }) =>
     convertToPercentage = selection.convertToPercentage
   }
 
+  const categories = getCategories(data, config)
+
   return {
     chart: {
       type: "bar",
@@ -106,7 +115,7 @@ export const constructChartOptions = ({ data, config, uiConfig, selections }) =>
         enabled: false,
       },
       type: "category",
-      categories: data.map(item => item[xAxisTargetKey]?.[xAxisValueKey]),
+      categories,
       gridLineWidth: 0,
       lineWidth: 1,
       lineColor: "#CBD5E0",
@@ -122,6 +131,15 @@ export const constructChartOptions = ({ data, config, uiConfig, selections }) =>
           }
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
+
+        if (this.y === 0 && !!config.showEntryForEmptyValues) {
+          return renderToStaticMarkup(
+            <ChartTooltip
+              title={this.x}
+              label={config.emptyValueTooltipText}
+            />
+          );
+        }
 
         return renderToStaticMarkup(
           <ChartTooltip
@@ -150,23 +168,34 @@ export const constructChartOptions = ({ data, config, uiConfig, selections }) =>
       series: {
         groupPadding: 0,
         pointWidth: 25,
-        pointPadding: 0.5
+        pointPadding: 0.5,
+        ...(config?.showEntryForEmptyValues && {
+          minPointLength: 5,
+        })
       }
     },
     series: [
       {
         name: config.title,
-        data: data.map((item, index) => {
-          const x = xAxisKeyType === "date" ? Date.parse(item[xAxisTargetKey]?.[xAxisValueKey]) : item[xAxisTargetKey]?.[xAxisValueKey]
-          const y = convertToPercentage ?
-            (item?.[yAxisTargetKey]?.[yAxisValueKey] || 0) * 100 :
-            item?.[yAxisTargetKey]?.[yAxisValueKey] || 0
-          return {
-            name: x,
-            y,
-            color: config.colors[index % config.colors.length],
+        data: (() => {
+          const dataArr = data.map((item) => {
+            const x = xAxisKeyType === "date" ? Date.parse(item[xAxisTargetKey]?.[xAxisValueKey]) : item[xAxisTargetKey]?.[xAxisValueKey]
+            const y = convertToPercentage ?
+              (item?.[yAxisTargetKey]?.[yAxisValueKey] || 0) * 100 :
+              item?.[yAxisTargetKey]?.[yAxisValueKey] || 0
+            return {
+              name: x,
+              y,
+            }
+          })
+          if (config.showEntryForEmptyValues) {
+            dataArr.sort((a, b) => b.y - a.y)
           }
-        })
+          return dataArr.map((item, index) => ({
+            ...item,
+            color: item.y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length]
+          }))
+        })()
       },
     ],
   };

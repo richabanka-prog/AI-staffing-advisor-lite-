@@ -318,7 +318,9 @@ const NavBarFilter = ({
     hierarchyData: hierarchy,
     filters: navFilters,
     product: currentProduct,
-    selectedAccountOption,
+    selectedAccountOption: accountOptions?.find(
+      (accountOption) => accountOption.id === navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    ),
     currentEntity,
     clientOptions,
     campaignOptions,

@@ -142,7 +142,7 @@ export const Content = styled.div`
   overflow: auto;
 
   @media screen and ${devices.mobile} {
-    padding: 2rem;
+    padding: 2rem 1rem;
   }
 `;
 export const WidgetContainer = styled.div`

@@ -36,10 +36,7 @@ export const ContentContainer = styled.div`
 
     .embeddedDashboard {
       width: 100%;
-      height: ${(props) =>
-    props.isCurrentDashboardUADashboard
-      ? "calc(100vh - 19rem)"
-      : "calc(100vh - 3.5rem)"};
+      height: calc(100vh - 19rem);
       margin: 0;
     }
   }

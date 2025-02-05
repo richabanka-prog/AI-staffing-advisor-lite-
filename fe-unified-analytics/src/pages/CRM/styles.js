@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { devices } from "../../constants/AppConstants";
 
 export const CRMContainer = styled.div`
   width: 100%;
@@ -9,6 +10,10 @@ export const CRMContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   overflow-x: hidden;
+
+  @media screen and ${devices.mobile}{
+    padding: 1rem 0;
+  }
 `;
 export const ContentContainer = styled.div`
   display: flex;

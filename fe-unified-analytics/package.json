@@ -16,7 +16,7 @@
     "cronstrue": "^2.48.0",
     "date-fns": "^2.29.3",
     "dotenv": "^16.0.3",
-    "highcharts": "^10.3.3",
+    "highcharts": "^11.3.0",
     "highcharts-react-official": "^3.2.0",
     "highcharts-rounded-corners": "^1.0.6",
     "http-proxy-middleware": "^2.0.6",
