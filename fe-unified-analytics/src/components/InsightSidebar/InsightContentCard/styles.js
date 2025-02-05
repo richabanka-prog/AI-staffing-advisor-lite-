@@ -81,7 +81,7 @@ export const FeedbackInput = styled.input`
 
 export const FeedbackButtonContainer = styled.div`
    display: flex;
-   gap: 8px;
+   gap: 12px;
    justify-content: flex-end;
    margin-top: 8px;
 `;

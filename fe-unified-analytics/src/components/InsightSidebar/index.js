@@ -7,6 +7,7 @@ import {
   InsightContentContainer,
   InsightContentTitle,
   InsightOverlay,
+  InsightsContainer,
   InsightSidebarContainer,
   InsightSidebarContent,
   InsightSidebarContentHeader,
@@ -50,7 +51,6 @@ const InsightSidebar = ({ onClose, params }) => {
     refetch: refetchInsights,
   } = useFetchInsights(buildInsightPayload());
 
-
   return (
     <InsightOverlay>
       <InsightSidebarContainer ref={ref}>
@@ -77,27 +77,29 @@ const InsightSidebar = ({ onClose, params }) => {
           !isInsightsLoading && (
             <InsightSidebarContent>
               <InsightSidebarContentHeader>
-                Here are the <TextBold>Insights</TextBold> to improve your
-                overall performance.
+                Here are the Insights to improve your overall performance.
               </InsightSidebarContentHeader>
               {Object.keys(insights?.data).map((item) => {
                 const insightData = insights?.data[item];
-                const insightGroupName = insightData?.length > 0 && insightData[0]?.insightGroup;
+                const insightGroupName =
+                  insightData?.length > 0 && insightData[0]?.insightGroup;
                 return (
                   <InsightContentContainer>
                     <InsightContentTitle>
                       {insightGroupName}
                       <span className="vertical-line"></span>
                     </InsightContentTitle>
-                    {insightData.map((content) => {
-                      return (
-                        <InsightContentCard
-                          key={content.id}
-                          content={content}
-                          submitFeedback={postFeedback}
-                        />
-                      );
-                    })}
+                    <InsightsContainer>
+                      {insightData.map((content) => {
+                        return (
+                          <InsightContentCard
+                            key={content.id}
+                            content={content}
+                            submitFeedback={postFeedback}
+                          />
+                        );
+                      })}
+                    </InsightsContainer>
                   </InsightContentContainer>
                 );
               })}

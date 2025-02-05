@@ -66,6 +66,12 @@ export const TextBold = styled.span`
 export const InsightContentContainer = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 8px;
+`;
+
+export const InsightsContainer = styled.div`
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 `;
 
@@ -80,7 +86,6 @@ export const InsightContentTitle = styled.div`
   gap: 4px;
   justify-content: space-between;
   padding: 4px;
-  text-transform: uppercase;
 
   .vertical-line {
     flex: 1;
