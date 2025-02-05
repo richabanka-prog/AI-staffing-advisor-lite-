@@ -26,7 +26,7 @@ export const ContentContainer = styled.div`
   gap: 1rem;
 
   @media screen and ${devices.mobile} {
-    padding: 2rem 1rem;
+    padding: 1rem 0;
   }
 `
 export const FiltersContainer = styled.div`

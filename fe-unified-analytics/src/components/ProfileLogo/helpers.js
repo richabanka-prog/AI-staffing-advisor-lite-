@@ -4,6 +4,7 @@ import Switch from "../common/Switch";
 import { JAXItemContainer, JAXItemText } from "./styles";
 
 import {
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
   CURRENCY_KEYS,
   CURRENCY_KEY_TO_SIGN_MAP,
   EXCHANGE_VISIBILITY,
@@ -188,6 +189,7 @@ export const getMenuItems = ({
     },
     ...((currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
       && currentProduct?.apiIdentifierKey !== MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey
+      && currentProduct?.apiIdentifierKey !== COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey
       && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN
     ) ? [{
       text: "Exchange visibility",

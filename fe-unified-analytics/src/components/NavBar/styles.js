@@ -25,6 +25,10 @@ export const TitleContainer = styled.div`
   gap: 1rem;
   padding-left: 2rem;
   width: 14rem;
+
+  @media screen and ${devices.mobile} {
+    display: none;
+  }
 `
 export const LogoContainer = styled.div`
   display: flex;

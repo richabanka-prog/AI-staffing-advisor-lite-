@@ -124,10 +124,13 @@ export const constructChartDataAndLegends = (data, uiConfig, config) => {
         useHTML: true,
         backgroundColor: "rgba(31, 31, 31, 0.9)",
         formatter: function () {
+          const value = config?.valueType === "percentage" ?
+            `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
+            : formatNumberThousandSeparatedWithoutCurrency(this.y)
           return renderToStaticMarkup(
             <ChartTooltip
               title={this.key}
-              label={formatNumberThousandSeparatedWithoutCurrency(this.y)}
+              label={value}
             />
           );
         },

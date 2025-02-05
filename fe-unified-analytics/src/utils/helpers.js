@@ -499,7 +499,7 @@ export const getScreenName = () => {
   if (window.location.pathname === REPORTS_ROUTE) {
     return "Reports";
   }
-  if (window.location.pathname === MARKET_INSIGHTS_ROUTE) {
+  if (window.location.pathname.includes(MARKET_INSIGHTS_ROUTE)) {
     return "Market Insights";
   }
   if (window.location.pathname === CRM_ROUTE) {

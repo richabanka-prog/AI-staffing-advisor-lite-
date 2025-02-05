@@ -86,11 +86,15 @@ export const filterApiUtil = async ({
   switch (option) {
     case "select":
       const params = getFiltersForView(payload, searchParams)
-      const pathname = getRoute(payload, dashboards)
-      navigate({
-        pathname,
-        search: new URLSearchParams(params).toString()
-      });
+      if (!!payload?.dashboardId) {
+        const pathname = getRoute(payload, dashboards)
+        navigate({
+          pathname,
+          search: new URLSearchParams(params).toString()
+        });
+      } else {
+        setSearchParams(params)
+      }
       break
 
     case "edit":

@@ -23,6 +23,7 @@ const DataTable = ({
   pinnedColumns = [],
   className,
   headerOptionsEnabled = false,
+  sortingEnabled = true,
   onPageCountChange,
   onPinnedColumnsChange,
   tableContainerStyle = {}
@@ -204,6 +205,7 @@ const DataTable = ({
                     isLastHeaderColumn={index === headers.length - 1}
                     render={flexRender}
                     optionsEnabled={headerOptionsEnabled}
+                    sortingEnabled={sortingEnabled}
                     onOptionSelect={(opt) => handleOptionSelect(header.id, opt)}
                     isPinned={columns.find(col => col.id === header.id).isPinned}
                   />

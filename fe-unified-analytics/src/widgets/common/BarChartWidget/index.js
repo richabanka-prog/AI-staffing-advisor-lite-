@@ -80,26 +80,30 @@ const BarChartWidget = ({
 
   return (
     <BarChartWidgetContainer>
-      <Header>
-        {
-          !!config?.showTitle && <Title text={config?.title || ""} />
-        }
-        {
-          !!config?.optionSelection && (
-            !!config?.filters?.length && config.filters.map(item => (
-              <Dropdown
-                key={item.name}
-                options={filterOptions?.[item.name] || []}
-                idKey={item?.optionIdKey || "display"}
-                valueKey={item?.optionValueKey || "display"}
-                selected={selections?.[item?.name]}
-                onChange={(opt) => handleFilterChange(opt, item)}
-                customOptionsContainerStyle={{ width: "100%" }}
-              />
-            ))
-          )
-        }
-      </Header>
+      {
+        (!!config?.showTitle || !!config?.optionSelection) && (
+          <Header>
+            {
+              !!config?.showTitle && <Title text={config?.title || ""} />
+            }
+            {
+              !!config?.optionSelection && (
+                !!config?.filters?.length && config.filters.map(item => (
+                  <Dropdown
+                    key={item.name}
+                    options={filterOptions?.[item.name] || []}
+                    idKey={item?.optionIdKey || "display"}
+                    valueKey={item?.optionValueKey || "display"}
+                    selected={selections?.[item?.name]}
+                    onChange={(opt) => handleFilterChange(opt, item)}
+                    customOptionsContainerStyle={{ width: "100%" }}
+                  />
+                ))
+              )
+            }
+          </Header>
+        )
+      }
       <ContentContainer>
         {
           (!!data?.length && !!chartOptions) && (

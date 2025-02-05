@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
+import { ButtonContainer } from "../Button/styles";
 
 export const SubheaderContainer = styled.div`
   display: flex;
@@ -54,6 +55,11 @@ export const SaveScheduleContainer = styled.div`
   @media screen and ${devices.mobile} {
     justify-content: center;
     width: 100%;
+    flex-direction: column;
+
+    ${ButtonContainer} {
+      width: 100%;
+    }
 
     .Subheader__button {
       width: 100%;
