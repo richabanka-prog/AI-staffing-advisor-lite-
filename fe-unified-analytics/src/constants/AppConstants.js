@@ -25,7 +25,7 @@ export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
 
 export const DEFAULT_COUNTRY_MAP_AMAZON = {
-  email: "vargaspg@amazon.com",
+  email: "rohansharma@joveo.com",
   defaultCountry: "Mexico"
 }
 
