@@ -24,12 +24,12 @@ import Loader from "../../../components/common/Loader";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Icon from "../../../components/common/Icon";
+import Legends from "./Legends";
 
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
-import Legends from "./Legends";
-import Icon from "../../../components/common/Icon";
 
 const GeographicDistributionWidget = ({
   data,
@@ -62,7 +62,7 @@ const GeographicDistributionWidget = ({
     setSelectedCountry(option);
     onTrackMixPanelEvent(
       config?.mixPanelCountryDropdownEventName ||
-        "Geographic Distribution Country Option Selected",
+      "Geographic Distribution Country Option Selected",
       {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
         "Option Selected": metricFilter?.display,
@@ -85,10 +85,10 @@ const GeographicDistributionWidget = ({
 
   useEffect(() => {
     if (!!countriesList?.length && !!config) {
-      const defaultCountry = getDefaultCountry(countriesList);
+      const defaultCountry = getDefaultCountry(countriesList, filters);
       setSelectedCountry((sc) => sc || defaultCountry);
     }
-  }, [countriesList, config]);
+  }, [countriesList, config, filters]);
 
   useEffect(() => {
     let res = null;
@@ -147,7 +147,6 @@ const GeographicDistributionWidget = ({
     metricFilter,
     config,
     selectedCountry,
-    filters,
     chartOptions,
     uiConfig,
   ]);

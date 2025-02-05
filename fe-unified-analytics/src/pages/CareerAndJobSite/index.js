@@ -115,6 +115,7 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
       ...getFiltersForDashboard(localWidgetFilters),
       ...(!!campaigns?.length && selectedTab === "Career site" && { campaigns: JSON.stringify(campaigns) }),
       ...(!!sources?.length && selectedTab === "Career site" && { sources: JSON.stringify(sources) }),
+      ...(selectedTab === "Career site" && { defaultCountry: "Mexico" }),
     };
     return combined;
   }, [localWidgetFilters, selectedTab, campaigns, sources]);
