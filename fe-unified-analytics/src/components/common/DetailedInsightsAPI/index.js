@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import {
@@ -9,15 +9,20 @@ import {
 } from './styles';
 
 import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
-import HiringFunnelWidget from '../../../widgets/Programmatic/HiringFunnelWidget';
 import TableWidget from '../../../widgets/Programmatic/TableWidget';
 import Loader from '../Loader';
 
-import { useFetchHiringFunnelData } from '../../../api/detailedInsights';
+import { useFetchWidgetData } from '../../../api/detailedInsights';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
-import { buildFilterPayload, buildHiringFunnelTableData, buildPayload, getLookerFilterWithoutDashboardId, processHiringFunnelData } from './helpers';
+import {
+  buildFilterPayload,
+  buildPayload,
+  getLookerFilterWithoutDashboardId,
+  processWidgetData,
+  processTableData,
+  CONFIG_MAP
+} from './helpers';
 import { useFetchFilterDataViewMore } from '../../../api/common';
-import { HIRING_FUNNEL_CONFIG_VIEW_MORE, HIRING_FUNNEL_TABLE_CONFIG } from '../../../configs/Programmatic/HiringFunnel';
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 import { parseFilterExpressions } from '../../../utils/helpers';
 
@@ -47,7 +52,7 @@ const DetailedInsightsAPI = ({
   );
 
   const combinedFilters = useMemo(() => {
-    if (!Object.keys(selectedFilters).length) return null
+    // if (!Object.keys(selectedFilters).length) return null
     const dashboardId = dashboards?.[dbDetails?.dashboardKey]?.id
     const advFilters = advancedFilters?.reduce(
       (acc, item) => ({
@@ -76,16 +81,15 @@ const DetailedInsightsAPI = ({
     data: { data: filterDataRes = [] } = {},
     isLoading: isFilterDataLoading
   } = useFetchFilterDataViewMore(
-    buildFilterPayload({ filters: globalFilters, models }),
-    { ...globalFilters }
+    buildFilterPayload({ filters: globalFilters, models, dbDetails }),
+    { ...globalFilters, dashboardKey: dbDetails?.dashboardKey }
   )
 
   const {
-    data: { data: hiringFunnelRes = [] } = {},
-    isLoading: isHiringFunnelLoading,
-    status: hiringFunnelStatus
-  } = useFetchHiringFunnelData(
-    buildPayload({ filters: combinedFilters, models, config: dbDetails?.filtersConfig }),
+    data: { data: widgetDataRes = [] } = {},
+    status: widgetResponseStatus
+  } = useFetchWidgetData(
+    buildPayload({ filters: combinedFilters, models, dbDetails }),
     combinedFilters
   );
 
@@ -99,27 +103,61 @@ const DetailedInsightsAPI = ({
     return []
   }, [filterDataRes])
 
-  const hiringFunnelData = useMemo(() => {
-    if (!!hiringFunnelRes && Array.isArray(hiringFunnelRes)) {
-      return processHiringFunnelData(hiringFunnelRes, HIRING_FUNNEL_CONFIG_VIEW_MORE);
+  const widgetData = useMemo(() => {
+    if (!!widgetDataRes && Array.isArray(widgetDataRes)) {
+      return processWidgetData({ data: widgetDataRes, dbDetails });
     }
     return []
-  }, [hiringFunnelRes])
+  }, [widgetDataRes, dbDetails])
 
-  const hiringFunnelTableData = useMemo(() => {
-    if (!!hiringFunnelRes && Array.isArray(hiringFunnelRes)) {
-      return buildHiringFunnelTableData(hiringFunnelRes, HIRING_FUNNEL_TABLE_CONFIG);
+  const tableData = useMemo(() => {
+    if (!!widgetDataRes && Array.isArray(widgetDataRes)) {
+      return processTableData({ data: widgetDataRes, dbDetails });
     }
     return []
-  }, [hiringFunnelRes])
+  }, [widgetDataRes, dbDetails])
+
+  const filterWidgetFilters = useMemo(() => {
+    let filters = null;
+    if (!!dbDetails?.filtersConfig?.defaultFilters) {
+      filters = dbDetails?.filtersConfig.defaultFilters.map(
+        (item) => item.name
+      );
+    }
+    return filters;
+  }, [dbDetails?.filtersConfig]);
+
+  const WidgetComponent = useMemo(() => {
+    return CONFIG_MAP[dbDetails?.dashboardKey]?.component || null
+  }, [dbDetails])
+
+  const widgetAndTableFilters = useMemo(() => {
+    if (!dbDetails) return null
+    const config = CONFIG_MAP[dbDetails?.dashboardKey].widgetConfig
+    if (!config?.filters?.length) return null
+    return Object.values(selectedFilters || {})
+  }, [dbDetails, selectedFilters])
 
   const onFilterChange = (filters) => {
-    console.log("on filter change", filters)
     setSelectedFilters((sf) => ({
       ...sf,
       ...filters,
     }));
   };
+
+  useEffect(() => {
+    if (!!dbDetails?.filtersConfig?.defaultFilters) {
+      const filterKeys = dbDetails.filtersConfig?.filtersToUpdate.map(item => item.name)
+      const defaults = dbDetails?.filtersConfig.defaultFilters.map(
+        (item) => item.name
+      );
+      const initFilters = filterKeys.reduce((acc, item, index) => ({
+        ...acc,
+        [item]: defaults[index]
+      }), {})
+      setSelectedFilters(initFilters)
+    }
+  }, [dbDetails])
 
   return (
     <DetailedInsightsAPIContainer>
@@ -131,6 +169,7 @@ const DetailedInsightsAPI = ({
           <FilterWidget
             data={filterData}
             config={dbDetails?.filtersConfig}
+            filters={filterWidgetFilters}
             onFilterChange={onFilterChange}
             dashboardKey={dbDetails?.dashboardKey}
             widgetTitle={dbDetails?.title}
@@ -148,25 +187,28 @@ const DetailedInsightsAPI = ({
         screenWidth={window.innerWidth}
       >
         {
-          (hiringFunnelStatus !== "success") && (
+          (widgetResponseStatus !== "success") && (
             <LoaderContainer>
               <Loader size="medium" />
             </LoaderContainer>
           )
         }
         {
-          (hiringFunnelStatus === "success" && !!hiringFunnelData) && (
-            <HiringFunnelWidget
-              data={hiringFunnelData}
-              config={HIRING_FUNNEL_CONFIG_VIEW_MORE}
+          (widgetResponseStatus === "success" && !!widgetData) && (
+            <WidgetComponent
+              data={widgetData}
+              config={CONFIG_MAP[dbDetails?.dashboardKey]?.widgetConfig}
+              filters={widgetAndTableFilters}
+              uiConfig={{ width: window.innerWidth }}
             />
           )
         }
         {
-          (hiringFunnelStatus === "success" && !!hiringFunnelTableData) && (
+          (widgetResponseStatus === "success" && !!tableData) && (
             <TableWidget
-              data={hiringFunnelTableData}
-              config={HIRING_FUNNEL_TABLE_CONFIG}
+              data={tableData}
+              config={CONFIG_MAP[dbDetails?.dashboardKey]?.tableConfig}
+              filters={widgetAndTableFilters}
             />
           )
         }

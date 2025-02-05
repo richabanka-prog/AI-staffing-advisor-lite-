@@ -1,4 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../AppConstants";
+import HiringFunnelWidget from "../../widgets/Programmatic/HiringFunnelWidget";
 
 export const DETAILED_INSIGHT_VIEW = "view_more_hiring_funnel";
 
@@ -83,7 +84,70 @@ export const TABLE_CONFIG = {
   ],
 };
 
-export const PAYLOAD_MAP = {
+export const processWidgetData = (data, config) => {
+  if (!data?.length || !config) return []
+
+  const processedData = data.map(item => {
+    const title = item[config.dataConfig.titleTargetKey]
+    const value = item[config.dataConfig.statTargetKey]
+    let dropFromPrevious = item[config.dataConfig.dropTargetKey]
+    let conversionFromPrevious = item[config.dataConfig.conversionTargetKey]
+    if (config.dataConfig.convertDropToPercentage) {
+      dropFromPrevious = (dropFromPrevious * 100).toFixed(2)
+    }
+    if (config.dataConfig.convertConversionToPercentage) {
+      conversionFromPrevious = (conversionFromPrevious * 100).toFixed(2)
+    }
+    return {
+      ...item,
+      [config.dataConfig.titleTargetKey]: {
+        [config.dataConfig.titleValueKey]: title,
+      },
+      [config.dataConfig.statTargetKey]: {
+        [config.dataConfig.statValueKey]: value,
+      },
+      [config.dataConfig.dropTargetKey]: {
+        [config.dataConfig.dropValueKey]: dropFromPrevious,
+      },
+      [config.dataConfig.conversionTargetKey]: {
+        [config.dataConfig.conversionValueKey]: conversionFromPrevious,
+      }
+    }
+  })
+
+  return processedData
+}
+
+export const processTableData = (data, config) => {
+  if (!data?.length || !config) return []
+  const currency = data.find(item => !!item[config.currencyTargetKey])
+  const currencyEntry = {
+    [config.currencyTargetKey]: {
+      [config.currencyValueKey]: currency
+    }
+  }
+
+  const processedData = data.map(item => {
+    const cols = config.columns.reduce((acc, col) => {
+      const value = item[col.dataTargetKey]
+      return {
+        ...acc,
+        [col.dataTargetKey]: {
+          [col.dataValueKey]: col.convertToPercentage ? (!!value ? (value * 100).toFixed(2) : value) : value
+        }
+      }
+    }, {})
+    return {
+      ...item,
+      ...cols,
+      ...currencyEntry
+    }
+  })
+
+  return processedData
+}
+
+export const HIRING_FUNNEL_CONFIG_MAP = {
   view: DETAILED_INSIGHT_VIEW,
   sorts: [
     `${DETAILED_INSIGHT_VIEW}.sortBy`,
@@ -95,7 +159,8 @@ export const PAYLOAD_MAP = {
     `${DETAILED_INSIGHT_VIEW}.drop_from_previous`,
     `${DETAILED_INSIGHT_VIEW}.conversion_from_prev`,
     `${DETAILED_INSIGHT_VIEW}.spend`,
-    `${DETAILED_INSIGHT_VIEW}.currency`
+    `${DETAILED_INSIGHT_VIEW}.currency`,
+    `${DETAILED_INSIGHT_VIEW}.sortBy`
   ],
   dynamicFields: "[{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.spend}/${view_more_hiring_funnel.attribute_values}\",\"label\":\"Cost Per Event\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"cost_per_event\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.attribute_values}/offset(${view_more_hiring_funnel.attribute_values},-1)\",\"label\":\"Conversion from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"conversion_from_prev\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"if(offset(${view_more_hiring_funnel.attribute_values}, -1) < ${view_more_hiring_funnel.attribute_values}, null, abs((offset(${view_more_hiring_funnel.attribute_values},-1)-${view_more_hiring_funnel.attribute_values})/offset(${view_more_hiring_funnel.attribute_values},-1)))\",\"label\":\"Drop from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"drop_from_previous\",\"_type_hint\":\"number\"}]",
   filterMap: {
@@ -128,5 +193,15 @@ export const PAYLOAD_MAP = {
       [FILTER_CONFIG.filtersToUpdate[0].name]: `${DETAILED_INSIGHT_VIEW}.attribute`,
     },
     job: ["cif", "row"]
-  }
+  },
+  filterPayload: {
+    "sorts": [
+      "filter_data.value desc"
+    ],
+  },
+  widgetConfig: WIDGET_CONFIG,
+  widgetDataProcessor: processWidgetData,
+  tableConfig: TABLE_CONFIG,
+  tableDataProcessor: processTableData,
+  component: HiringFunnelWidget
 }

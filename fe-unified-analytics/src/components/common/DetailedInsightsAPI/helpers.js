@@ -1,6 +1,14 @@
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
-import { PAYLOAD_MAP } from "../../../constants/detailedInsights/HiringFunnel";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { COMPARE_CONFIG_MAP } from "../../../constants/detailedInsights/Comparison";
+import { HIRING_FUNNEL_CONFIG_MAP } from "../../../constants/detailedInsights/HiringFunnel";
+import { PUBLISHER_ANALYSIS_CONFIG_MAP } from "../../../constants/detailedInsights/Publisher";
 import { getModel } from "../../../utils/helpers";
+
+export const CONFIG_MAP = {
+  [DASHBOARD_MAP.hiringFunnel.dashboardKey]: HIRING_FUNNEL_CONFIG_MAP,
+  [DASHBOARD_MAP.publisherAnalysis.dashboardKey]: PUBLISHER_ANALYSIS_CONFIG_MAP,
+  [DASHBOARD_MAP.compareWidget.dashboardKey]: COMPARE_CONFIG_MAP,
+}
 
 export const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   if (!lookerFilter) return {};
@@ -11,8 +19,13 @@ export const getLookerFilterWithoutDashboardId = (lookerFilter) => {
 
 export const buildFilterPayload = ({
   filters,
-  models
+  models,
+  dbDetails
 }) => {
+  if (!dbDetails || !models || !filters) return null
+
+  const config = CONFIG_MAP[dbDetails?.dashboardKey]
+
   const payload = {
     "model": getModel(models),
     "view": "filter_data",
@@ -31,17 +44,16 @@ export const buildFilterPayload = ({
       "filter_data.client_id": filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
       "filter_data.campaign_id": filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
       "filter_data.job_group_id": filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-      "filter_data.event_publisher_date": filters?.[LOOKER_FILTER_KEYS.DATE_FILTER] || "2025-01-01 00:00:00 to 2025-01-29 23:59:59",
-      "filter_data.view_more_filter": "hiringfunnel"
+      "filter_data.event_publisher_date": filters?.[LOOKER_FILTER_KEYS.DATE_FILTER] || "this month to day",
+      "filter_data.view_more_filter": dbDetails?.filterConfigKey || ""
     },
-    "sorts": [
-      "filter_data.value desc"
-    ],
     "limit": "100",
     "column_limit": "100",
     "total": false,
     "row_total": null,
-    "subtotals": null
+    "subtotals": null,
+    "cache": true,
+    ...config.filterPayload
   }
   return payload
 }
@@ -69,14 +81,13 @@ const parseFilters = (filters, config) => {
 export const buildPayload = ({
   filters,
   models,
-  config
+  dbDetails
 }) => {
-  if (!config || !models || !filters) return null
+  if (!dbDetails || !models || !filters) return null
 
-  const payloadMap = PAYLOAD_MAP
+  const payloadMap = CONFIG_MAP[dbDetails?.dashboardKey]
 
   const parsedFilters = parseFilters(filters, payloadMap)
-  console.log({ parsedFilters })
 
   return {
     "model": getModel(models),
@@ -93,65 +104,14 @@ export const buildPayload = ({
   }
 };
 
-export const processHiringFunnelData = (data, config) => {
-  if (!data?.length || !config) return []
+export const processWidgetData = ({ data, dbDetails }) => {
+  const config = CONFIG_MAP[dbDetails?.dashboardKey]
+  const widgetData = config.widgetDataProcessor(data, config.widgetConfig)
+  return widgetData;
+};
 
-  const processedData = data.map(item => {
-    const title = item[config.dataConfig.titleTargetKey]
-    const value = item[config.dataConfig.statTargetKey]
-    let dropFromPrevious = item[config.dataConfig.dropTargetKey]
-    let conversionFromPrevious = item[config.dataConfig.conversionTargetKey]
-    if (config.dataConfig.convertDropToPercentage) {
-      dropFromPrevious = (dropFromPrevious * 100).toFixed(2)
-    }
-    if (config.dataConfig.convertConversionToPercentage) {
-      conversionFromPrevious = (conversionFromPrevious * 100).toFixed(2)
-    }
-    return {
-      ...item,
-      [config.dataConfig.titleTargetKey]: {
-        [config.dataConfig.titleValueKey]: title,
-      },
-      [config.dataConfig.statTargetKey]: {
-        [config.dataConfig.statValueKey]: value,
-      },
-      [config.dataConfig.dropTargetKey]: {
-        [config.dataConfig.dropValueKey]: dropFromPrevious,
-      },
-      [config.dataConfig.conversionTargetKey]: {
-        [config.dataConfig.conversionValueKey]: conversionFromPrevious,
-      }
-    }
-  })
-
-  return processedData
-}
-
-export const buildHiringFunnelTableData = (data, config) => {
-  if (!data?.length || !config) return []
-  const currency = data.find(item => !!item[config.currencyTargetKey])
-  const currencyEntry = {
-    [config.currencyTargetKey]: {
-      [config.currencyValueKey]: currency
-    }
-  }
-
-  const processedData = data.map(item => {
-    const cols = config.columns.reduce((acc, col) => {
-      const value = item[col.dataTargetKey]
-      return {
-        ...acc,
-        [col.dataTargetKey]: {
-          [col.dataValueKey]: col.convertToPercentage ? (!!value ? (value * 100).toFixed(2) : value) : value
-        }
-      }
-    }, {})
-    return {
-      ...item,
-      ...cols,
-      ...currencyEntry
-    }
-  })
-
-  return processedData
-}
+export const processTableData = ({ data, dbDetails }) => {
+  const config = CONFIG_MAP[dbDetails?.dashboardKey]
+  const tableData = config.tableDataProcessor(data, config.tableConfig)
+  return tableData;
+};

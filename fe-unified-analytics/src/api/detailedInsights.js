@@ -5,9 +5,9 @@ import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/Ap
 import { withTracing } from '../utils/helpers';
 import { getItemFromLocalStorage } from '../helpers/commonHelper';
 
-export const useFetchHiringFunnelData = (payload, filters) => {
+export const useFetchWidgetData = (payload, filters) => {
   return useQuery(
-    ['hiringFunnel', { ...filters }],
+    ['detailedInsights', { ...filters }],
     () => (
       withTracing(getLookerData, payload)
     ),
