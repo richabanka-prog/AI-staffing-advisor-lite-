@@ -20,6 +20,7 @@ export const getDescription = (data, config, col) => {
     .map(item => parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey]))
     .sort((a, b) => b - a)[0]
 
+  if (!latestMonth) return ""
   const month = format(latestMonth, "MMMM yyyy")
   return col.infoText.replace("$$1", month)
 }
