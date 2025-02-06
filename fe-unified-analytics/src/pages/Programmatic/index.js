@@ -95,7 +95,9 @@ export const Programmatic = ({
   } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
 
   const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart) };
+    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    const defaultCountry = email === DEFAULT_COUNTRY_MAP_AMAZON.email ? DEFAULT_COUNTRY_MAP_AMAZON.defaultCountry : ""
+    if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart), defaultCountry };
     const combined = advancedFilters
       .map((item) => ({
         ...item,
@@ -108,8 +110,6 @@ export const Programmatic = ({
         }),
         {}
       );
-    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
-    const defaultCountry = email === DEFAULT_COUNTRY_MAP_AMAZON.email ? DEFAULT_COUNTRY_MAP_AMAZON.defaultCountry : ""
     return {
       ...globalFilters,
       ...combined,
