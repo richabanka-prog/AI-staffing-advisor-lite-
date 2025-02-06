@@ -86,7 +86,10 @@ const GeographicDistributionWidget = ({
   useEffect(() => {
     if (!!countriesList?.length && !!config) {
       const defaultCountry = getDefaultCountry(countriesList, filters);
-      setSelectedCountry((sc) => sc || defaultCountry);
+      setSelectedCountry((sc) => {
+        console.log("setting default country", { sc, defaultCountry })
+        return sc || defaultCountry
+      });
     }
   }, [countriesList, config, filters]);
 
