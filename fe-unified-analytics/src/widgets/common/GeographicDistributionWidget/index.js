@@ -88,7 +88,7 @@ const GeographicDistributionWidget = ({
       const defaultCountry = getDefaultCountry(countriesList, filters);
       setSelectedCountry((sc) => {
         console.log("setting default country", { sc, defaultCountry })
-        return sc || defaultCountry
+        return defaultCountry
       });
     }
   }, [countriesList, config, filters]);
