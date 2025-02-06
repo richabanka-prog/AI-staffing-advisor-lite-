@@ -25,7 +25,7 @@ export const getBannerText = (data, config, metricFilter, countryFilter) => {
   if (!current?.length) return ""
   const noLocationData = current.filter(item => !item?.[config.hcTargetKey]?.[config.hcValueKey]);
   const noLocationDataCount = noLocationData.reduce((acc, item) => acc + item?.[metricFilter?.targetKey]?.[metricFilter?.valueKey] || 0, 0);
-  if(noLocationDataCount === 0) return "";
+  if (noLocationDataCount === 0) return "";
   return `There are ${noLocationDataCount} visitors with no location data mapped to them.`
 }
 
@@ -52,7 +52,7 @@ const parseDataForCountry = (
   stateKey,
   hcTargetKey,
   hcValueKey,
-  config  
+  config
 ) => {
   const geometries = mapData.objects.default.geometries;
   const currentData = config?.prevCurrentTargetKey ? data.filter(item => item?.[config.prevCurrentTargetKey][config.prevCurrentValueKey] === "Current") : data;
@@ -138,12 +138,12 @@ export const constructDemographicChart = async (
         return config?.chartWidthMobile || defaultWidthMobile;
       if (screenWidth < DEVICE_SIZES_PX.TABLET)
         return config?.chartWidth || defaultWidthTablet;
-      if(screenWidth < 1600){
+      if (screenWidth < 1600) {
         return 500;
       }
       return config?.chartWidth || defaultWidth;
     }
-    return defaultWidth;  
+    return defaultWidth;
   }
 
   const currencyKey = getCurrencyKey(data);
@@ -151,7 +151,7 @@ export const constructDemographicChart = async (
     chart: {
       map: mapData,
       // height: uiConfig?.width < DEVICE_SIZES_PX.DESKTOP ? (12 / 16 * 100) + '%' : (9 / 16 * 100) + '%',
-      height: getChartHeight (uiConfig?.width, config, 220, 240, 320),
+      height: getChartHeight(uiConfig?.width, config, 220, 240, 320),
       width: getChartWidth(uiConfig?.width, config, 300, 300, 600),
       // height: getChartHeight(uiConfig?.width, config, 220, 240, 320),
       spacing:
@@ -292,9 +292,14 @@ export const getCountriesList = (data, countryKey) => {
   return countriesList;
 };
 
-export const getDefaultCountry = (countriesList) => {
+export const getDefaultCountry = (countriesList, filters) => {
   if (!countriesList || countriesList.length === 0) {
     return "";
+  }
+
+  if (!!filters?.defaultCountry) {
+    const country = countriesList.find(country => country.display === filters.defaultCountry)
+    if (!!country) return country
   }
 
   const usOption = countriesList.find(

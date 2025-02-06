@@ -314,9 +314,14 @@ export const getCountriesList = (data, countryKey) => {
   return countriesList;
 };
 
-export const getDefaultCountry = (countriesList) => {
+export const getDefaultCountry = (countriesList, filters) => {
   if (!countriesList || countriesList.length === 0) {
     return "";
+  }
+
+  if (!!filters?.defaultCountry) {
+    const country = countriesList.find(country => country.display === filters.defaultCountry)
+    if (!!country) return country
   }
 
   const usOption = countriesList.find(
