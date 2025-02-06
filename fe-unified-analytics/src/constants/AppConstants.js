@@ -24,6 +24,11 @@ import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, J
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
 
+export const DEFAULT_COUNTRY_MAP_AMAZON = {
+  email: "vargaspg@amazon.com",
+  defaultCountry: "Mexico"
+}
+
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
 export const STRING_SEPARATOR = "$$$"
