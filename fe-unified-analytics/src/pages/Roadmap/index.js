@@ -43,11 +43,11 @@ const RoadmapSidebarOptions = [
   },
 ];
 
-const Roadmap = ({ roadmapFeatures , roadmapIframe, setRoadmapIframe, setSeenRoadmapFeatures }) => {
+const Roadmap = ({ roadmapFeatures , roadmapIframeDetails, setRoadmapIframeDetails, setSeenRoadmapFeatures }) => {
   const [selectedOption, setSelectedOption] = useState(
     RoadmapSidebarOptions[0].value
   );
-  const roadmapIframeUrl = roadmapIframe?.navigateUrl;
+  const roadmapIframeUrl = roadmapIframeDetails?.navigateUrl;
   const { mutateAsync: voteRoadmapFeature } = usePostRoadmapFeedback();
 
   const features = useMemo(() => {
@@ -87,7 +87,7 @@ const Roadmap = ({ roadmapFeatures , roadmapIframe, setRoadmapIframe, setSeenRoa
                       data={roadmapItem}
                       key={roadmapItem?.id}
                       onVoteRoadmapFeature={voteRoadmapFeature}
-                      setRoadmapIframe={setRoadmapIframe}
+                      setRoadmapIframeDetails={setRoadmapIframeDetails}
                       setSeenRoadmapFeatures={setSeenRoadmapFeatures}
                     />
                   );
@@ -118,7 +118,7 @@ const Roadmap = ({ roadmapFeatures , roadmapIframe, setRoadmapIframe, setSeenRoa
             title="Roadmap"
             style={{ 
               width: '100%',
-              height: roadmapIframe?.status === "UPCOMING" ? '100%' : 'calc(100vh - 3.5rem)',
+              height: roadmapIframeDetails?.status === "UPCOMING" ? '100%' : 'calc(100vh - 3.5rem)',
               border: 'none',
             }}
           />

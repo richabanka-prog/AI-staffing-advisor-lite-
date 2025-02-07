@@ -13,6 +13,8 @@ import {
   AppSwitcher,
   NotificationIcon,
   RoadmapLogo,
+  InsightIconContainer,
+  InsightText,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -26,7 +28,7 @@ import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
-import { ROADMAP_ROUTE } from "../../constants/AppRoutes";
+import { PROGRAMMATIC_ROUTE, ROADMAP_ROUTE } from "../../constants/AppRoutes";
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 import Tooltip from "../common/Tooltip";
 
@@ -35,10 +37,12 @@ const NavBar = ({
   setIsHamburgerMenuOpen,
   isHamburgerMenuOpen,
   isNavbarFilterVisible,
-  roadmapIframe,
-  setRoadmapIframe,
-  showRoadmapFeature,
+  roadmapIframeDetails,
+  setRoadmapIframeDetails,
+  isRoadmapFeatureEnabled,
   unseenRoadmapFeaturesCount,
+  isInsightsFeatureEnabled,
+  openInsightSidebar,
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -104,10 +108,12 @@ const NavBar = ({
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
   const isDefaultNavbar = !isRoadmapRoute;
-  const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframe;
+  const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
+  const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
+  const isInsightsIconVisible = location.pathname === PROGRAMMATIC_ROUTE;
 
   const handleRoadmapIframeBackClick = () => {
-    setRoadmapIframe(null);
+    setRoadmapIframeDetails(null);
   }
 
   return (
@@ -155,9 +161,19 @@ const NavBar = ({
       )}
       {/* <AppSwitcher id="app-switch"/> */}
       <ProfileContainer>
-        {!roadmapIframe && (
+        {!showRoadmapIframe && (
           <>
-            {showRoadmapFeature && (
+            {isInsightsFeatureEnabled && (
+              <InsightIconContainer onClick={openInsightSidebar}>
+                <Icon
+                  name="insightsIcon"
+                  className="insights-icon"
+                  style={{ height: 20, width: 20, filter: "brightness(2)" }}
+                />
+                <InsightText>Insights</InsightText>
+              </InsightIconContainer>
+            )}
+            {isRoadmapFeatureEnabled && (
               <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`} state={{ prevLocation: location.pathname, prevSearchParams: searchParams.toString() }}>
                 <RoadmapLogo>
                   <Tooltip text="What's new" position="bottom">
@@ -171,7 +187,7 @@ const NavBar = ({
                       justifyContent: "center",
                     }}
                   />
-                  {showRoadmapFeature &&
+                  {isRoadmapFeatureEnabled &&
                     !!unseenRoadmapFeaturesCount &&
                     unseenRoadmapFeaturesCount > 0 && (
                       <NotificationIcon>

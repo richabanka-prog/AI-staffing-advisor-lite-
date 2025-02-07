@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Icon from "../../common/Icon";
 import { RoadmapNavBarContainer, RoadmapIframeBackButton, RoadmapNavBarHeader } from "./styles";
 
-const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick, searchParams }) => {
+const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) => {
   const navigate = useNavigate();
   const location = useLocation();
   

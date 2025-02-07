@@ -266,6 +266,15 @@ export const getRoadmapFeatures = (status, page = 0, size = 10) => {
   });
 };
 
+export const voteRoadmapFeature = (payload) => {
+  const { featureId, isLike } = payload;
+  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`,{}, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
 export const getRoadmapFeature = (featureId) => {
   return unifiedServiceClient.get(`/roadmap/${featureId}`, {
     headers: {
@@ -274,9 +283,19 @@ export const getRoadmapFeature = (featureId) => {
   });
 };
 
-export const voteRoadmapFeature = (payload) => {
-  const { featureId, isLike } = payload;
-  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`,{}, {
+// Insights APIs
+
+export const getInsights = (params) => {
+  return unifiedServiceClient.get("/insights", {
+    params,
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const postFeedback = (payload) => {
+  return unifiedServiceClient.post("/feedback", payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
