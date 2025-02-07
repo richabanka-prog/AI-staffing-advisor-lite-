@@ -94,6 +94,7 @@ import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
 import Roadmap from "../../pages/Roadmap";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
+import InsightSidebar from "../InsightSidebar";
 
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location);
@@ -155,11 +156,12 @@ function MainApp() {
   const [dbDetails, setDbDetails] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
-  const [roadmapIframe, setRoadmapIframe] = useState(null);
+  const [roadmapIframeDetails, setRoadmapIframeDetails] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false)
   const prevFilters = useRef(null);
+  const [showInsightSidebar, setShowInsightSidebar] = useState(false);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -200,11 +202,18 @@ function MainApp() {
   useFetchCIFFields(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
-  const showRoadmapFeature = !!userMetadata?.showRoadmapFeature;
+  const isRoadmapFeatureEnabled = !!userMetadata?.showRoadmapFeature;
 
   const { data: roadmapFeatures } = useFetchRoadmapFeatures({
-    disable: !showRoadmapFeature
+    disable: !isRoadmapFeatureEnabled
   });
+
+  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
+  const openInsightSidebar = () => {
+    if(isInsightsFeatureEnabled) {
+      setShowInsightSidebar(true);
+    }
+  }
 
   useEffect(() => {
     const roadmapFeatureIds = roadmapFeatures?.data?.content?.map((item) => item.id);
@@ -634,10 +643,12 @@ function MainApp() {
           setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
           isHamburgerMenuOpen={isHamburgerMenuOpen}
           isNavbarFilterVisible={isNavbarFilterVisible}
-          roadmapIframe={roadmapIframe}
-          setRoadmapIframe={setRoadmapIframe}
-          showRoadmapFeature={showRoadmapFeature}
+          roadmapIframeDetails={roadmapIframeDetails}
+          setRoadmapIframeDetails={setRoadmapIframeDetails}
+          isRoadmapFeatureEnabled={isRoadmapFeatureEnabled}
           unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
+          isInsightsFeatureEnabled={isInsightsFeatureEnabled}
+          openInsightSidebar={openInsightSidebar}
         />
         {
           !isRoadmapRoute && (
@@ -703,8 +714,8 @@ function MainApp() {
             <Route path={ROADMAP_ROUTE} element={
               <Roadmap
                 roadmapFeatures={roadmapFeatures}
-                roadmapIframe={roadmapIframe}
-                setRoadmapIframe={setRoadmapIframe}
+                roadmapIframeDetails={roadmapIframeDetails}
+                setRoadmapIframeDetails={setRoadmapIframeDetails}
                 setSeenRoadmapFeatures={setSeenRoadmapFeatures}
               />
             }
@@ -742,20 +753,27 @@ function MainApp() {
               <Outlet />
             )
           }
-        </ContentContainer >
-        {(isHamburgerMenuOpen && !isRoadmapRoute) && (
-          <HamburgerMenu
-            setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
-            updateDashboard={handleUpdateDashboard}
-            dashboardList={getMobileViewDashboardList({
-              currentDashboardId,
-              currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
-              additionalDashboards,
-            })}
-          />
-        )}
-      </Wrapper >
-    </MainAppContainer >
+        </ContentContainer>
+        {
+          isHamburgerMenuOpen && (
+            <HamburgerMenu
+              setIsHamburgerMenuOpen={setIsHamburgerMenuOpen}
+              updateDashboard={handleUpdateDashboard}
+              dashboardList={getMobileViewDashboardList({
+                currentDashboardId,
+                currentUADashboardId: dashboards?.[DASHBOARD_MAP.client]?.id,
+                additionalDashboards
+              })}
+            />
+          )
+        }
+        {
+          !!showInsightSidebar && (
+            <InsightSidebar onClose={() => setShowInsightSidebar(false)} params={searchParams} />
+          )
+        }
+      </Wrapper>
+    </MainAppContainer>
   );
 }
 export default MainApp;
