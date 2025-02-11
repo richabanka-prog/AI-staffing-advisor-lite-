@@ -38,7 +38,10 @@
     "styled-components": "^5.3.6",
     "web-vitals": "^1.0.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.2/xlsx-0.20.2.tgz",
-    "zustand": "^4.5.2"
+    "zustand": "^4.5.2",
+    "@joveo/react-iris": "0.6.91",
+    "@mui/material": "^5.14.16",
+    "@mui/icons-material": "^5.14.16"
   },
   "devDependencies": {
     "file-loader": "^6.2.0",
