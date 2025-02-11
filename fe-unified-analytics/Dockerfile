@@ -1,7 +1,7 @@
 ### STAGE 1: Build ###
 FROM node:14.21.0 as build
 WORKDIR /usr/src/app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 
 RUN apt-get update \
     && apt-get install -y \
