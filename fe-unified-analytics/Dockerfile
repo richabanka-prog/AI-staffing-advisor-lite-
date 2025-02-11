@@ -11,6 +11,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && pip3 install awscli
     
+ARG CMS_NPM_TOKEN
+ENV CMS_NPM_TOKEN=${CMS_NPM_TOKEN}
+RUN echo $CMS_NPM_TOKEN    
 RUN npm ci --no-cache
 COPY ./ /usr/src/app
 ARG AWS_PROFILE
