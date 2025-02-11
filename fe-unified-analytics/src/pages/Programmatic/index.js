@@ -96,7 +96,10 @@ export const Programmatic = ({
 
   const localFilters = useMemo(() => {
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
-    const defaultCountry = email === DEFAULT_COUNTRY_MAP_AMAZON.email ? DEFAULT_COUNTRY_MAP_AMAZON.defaultCountry : ""
+    const defaultCountry = (() => {
+      const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
+      return country?.defaultCountry || ""
+    })()
     if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart), defaultCountry };
     const combined = advancedFilters
       .map((item) => ({

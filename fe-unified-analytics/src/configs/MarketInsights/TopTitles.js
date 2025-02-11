@@ -1,163 +1,110 @@
 export const TOP_TITLES_CONFIG = {
-  showTitle: true,
-  title: "Top titles",
-  columns: [
+  "showTitle": true,
+  "title": "Top titles",
+  "columns": [
     {
-      title: "Title",
-      dataTargetKey: "talent_neuron_title_ranking.title_label",
-      dataValueKey: "value",
+      "title": "Title",
+      "dataTargetKey": "talent_neuron_title_ranking.title_label",
+      "dataValueKey": "value"
     },
     {
-      title: "# of job postings",
-      dataTargetKey: "talent_neuron_title_ranking.total_demand",
-      dataValueKey: "rendered",
-    },
-  ],
-};
+      "title": "# of job postings",
+      "dataTargetKey": "talent_neuron_title_ranking.title_demand",
+      "dataValueKey": "value",
+      "type": "number"
+    }
+  ]
+}
 
 export const TOP_TITLES_DATA = [
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Junior Accountant",
+      "value": "Account Executive"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 31,
+      "rendered": "31"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Staff Accountant",
+      "value": "Enterprise Account Executive"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 22,
+      "rendered": "22"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Assistant Controller",
+      "value": "Sales Representative"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 14,
+      "rendered": "14"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Senior Accountant",
+      "value": "Cardiovascular Health Science Professional HSP"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 7,
+      "rendered": "7"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Individual Taxpayer Advisory Specialist Roster I",
+      "value": "Specialty Account Specialist"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 7,
+      "rendered": "7"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Accountant",
+      "value": "Strategic Account Executive"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 5,
+      "rendered": "5"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Controller",
+      "value": "Account Executive Business Development Artificial Intelligence"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 5,
+      "rendered": "5"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Tax Professional",
+      "value": "Sales Account Executive"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 5,
+      "rendered": "5"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Junior Accountant",
+      "value": "Account Manager"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 5,
+      "rendered": "5"
+    }
   },
   {
     "talent_neuron_title_ranking.title_label": {
-      value: "Staff Accountant",
+      "value": "Pharma Field Sales Diabetes Care Specialist"
     },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
-  },
-  {
-    "talent_neuron_title_ranking.title_label": {
-      value: "Assistant Controller",
-    },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
-  },
-  {
-    "talent_neuron_title_ranking.title_label": {
-      value: "Senior Accountant",
-    },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
-  },
-  {
-    "talent_neuron_title_ranking.title_label": {
-      value: "Individual Taxpayer Advisory Specialist Roster I",
-    },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
-  },
-  {
-    "talent_neuron_title_ranking.title_label": {
-      value: "Accountant",
-    },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
-  },
-  {
-    "talent_neuron_title_ranking.title_label": {
-      value: "Controller",
-    },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
-  },
-  {
-    "talent_neuron_title_ranking.title_label": {
-      value: "Tax Professional",
-    },
-    "talent_neuron_title_ranking.total_demand": {
-      value: 5220,
-      rendered: "5,220",
-    },
-  },
-];
+    "talent_neuron_title_ranking.title_demand": {
+      "value": 5,
+      "rendered": "5"
+    }
+  }
+]
