@@ -300,13 +300,16 @@ function MainApp() {
     }
     if (
       !!userMetadata &&
-      userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR
+      (
+        (userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR) ||
+        (userMetadata.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
+      )
     ) {
       setSearchParams((prev) => {
         const params = Object.fromEntries([...prev]);
         const jaxValue = getItemFromLocalStorage(EXCHANGE_VISIBILITY_LS_KEY)
         const jaxValueFromParams = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]
-        if (!jaxValueFromParams) {
+        if (!jaxValueFromParams && userMetadata.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN) {
           params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] = jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE
         }
         return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
