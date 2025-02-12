@@ -176,7 +176,7 @@ const DetailedInsightsAPI = ({
           />
         )}
         {
-          isFilterDataLoading && (
+          (isFilterDataLoading && widgetResponseStatus === "success") && (
             <LoaderContainer>
               <Loader size="small" />
             </LoaderContainer>
@@ -187,7 +187,7 @@ const DetailedInsightsAPI = ({
         screenWidth={window.innerWidth}
       >
         {
-          (widgetResponseStatus !== "success") && (
+          (widgetResponseStatus !== "success" && !isFilterDataLoading) && (
             <LoaderContainer>
               <Loader size="medium" />
             </LoaderContainer>
@@ -213,6 +213,13 @@ const DetailedInsightsAPI = ({
           )
         }
       </WidgetsContainer>
+      {
+        (widgetResponseStatus !== "success" && isFilterDataLoading) && (
+          <LoaderContainer>
+            <Loader size="medium" />
+          </LoaderContainer>
+        )
+      }
     </DetailedInsightsAPIContainer>
   );
 }

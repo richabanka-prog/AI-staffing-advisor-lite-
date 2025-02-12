@@ -122,7 +122,7 @@ export const processWidgetData = (data, config) => {
     const currency = data.find(item => !!item[config.currencyTargetKey])
     const currencyEntry = {
       [config.currencyTargetKey]: {
-        [config.currencyValueKey]: currency
+        [config.currencyValueKey]: currency[config.currencyTargetKey]
       }
     }
     const dataColumns = config.dataColumns.reduce((acc, col) => {
