@@ -260,7 +260,7 @@ export const Programmatic = ({
   })()
 
   const salesDemoModalClasses = (() => {
-    if (!isDemoDashboard || !detailedInsightsFigmaLinks) return {}
+    if (!isDemoDashboard || !Object.keys(detailedInsightsFigmaLinks || {})?.length) return {}
     const keys = Object.keys(detailedInsightsFigmaLinks)
     const classMap = keys.reduce((acc, key) => {
       acc[key] = "close"
