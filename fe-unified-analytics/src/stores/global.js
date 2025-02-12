@@ -25,6 +25,8 @@ export const useGlobalDataStore = create((set) => ({
   accountCount: 0,
   weekStartForAccounts: null,
   weekStart: 0,
+  isDemoDashboard: false,
+  detailedInsightsFigmaLinks: null,
 
   setProducts: (products) => set({ products }),
   setModels: (models) => set({ models }),
@@ -42,6 +44,8 @@ export const useGlobalDataStore = create((set) => ({
   setAccountCount: (accountCount) => set({ accountCount }),
   setWeekStartForAccounts: (weekStartForAccounts) => set({ weekStartForAccounts }),
   setWeekStart: (weekStart) => set({ weekStart }),
+  setIsDemoDashboard: (isDemoDashboard) => set({ isDemoDashboard }),
+  setDetailedInsightsFigmaLinks: (detailedInsightsFigmaLinks) => set({ detailedInsightsFigmaLinks }),
 }))
 
 

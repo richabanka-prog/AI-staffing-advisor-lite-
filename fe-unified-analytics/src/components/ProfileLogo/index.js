@@ -18,6 +18,7 @@ import {
   CURRENCY_KEYS,
   EMAIL_LS_KEY,
   EXCHANGE_VISIBILITY,
+  EXCHANGE_VISIBILITY_LS_KEY,
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
@@ -28,7 +29,7 @@ import {
 } from "./helpers";
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
@@ -84,6 +85,7 @@ const ProfileLogo = () => {
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
     });
+    setItemInLocalStorage(EXCHANGE_VISIBILITY_LS_KEY, jaxValue)
     setIsOpen(false)
   }
 
