@@ -35,7 +35,7 @@ import {
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import Mixpanel from "../../services/MixPanel";
-import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
+import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
@@ -275,6 +275,12 @@ export const Programmatic = ({
     return classMap
   })()
 
+  const isDetailedInsightsAPIEnabled = useMemo(() => {
+    if (!viewMoreDb) return false
+    const isDetailedInsightsAPIEnabled = DETAILED_INSIGHTS_API_DASHBOARDS.includes(viewMoreDb?.dashboardKey)
+    return isDetailedInsightsAPIEnabled
+  }, [viewMoreDb])
+
   const isLoading = !products?.length || !hierarchy || !embedUrl;
 
   const isLocked = !products?.length ||
@@ -386,16 +392,20 @@ export const Programmatic = ({
       {isDialogOpen && (
         <Modal onClose={() => toggleDialog(false)}>
           <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-            {/* <ViewMore
-              dbDetails={viewMoreDb}
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-            /> */}
-            <DetailedInsightsAPI
-              dbDetails={viewMoreDb}
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-            />
+            {
+              isDetailedInsightsAPIEnabled ?
+                <DetailedInsightsAPI
+                  dbDetails={viewMoreDb}
+                  advancedFilters={advancedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                />
+                :
+                <ViewMore
+                  dbDetails={viewMoreDb}
+                  advancedFilters={advancedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                />
+            }
           </Dialog>
         </Modal>
       )}
