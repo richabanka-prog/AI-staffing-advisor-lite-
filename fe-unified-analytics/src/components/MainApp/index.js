@@ -136,6 +136,8 @@ function MainApp() {
     setWeekStart,
     setAccountCount,
     setWeekStartForAccounts,
+    setIsDemoDashboard,
+    setDetailedInsightsFigmaLinks
   } = useGlobalDataStore();
 
   const {
@@ -297,6 +299,8 @@ function MainApp() {
       setShowCompetitorInsights(userMetadata?.showCompetitorInsights)
       setAccountCount(userMetadata?.accountCount || 0)
       setWeekStartForAccounts(userMetadata?.weekStartDays)
+      setIsDemoDashboard(!!userMetadata?.isDemoDashboard)
+      setDetailedInsightsFigmaLinks(userMetadata?.detailedInsightsFigmaLinks || {})
     }
     if (
       !!userMetadata &&
@@ -307,14 +311,11 @@ function MainApp() {
     ) {
       setSearchParams((prev) => {
         const params = Object.fromEntries([...prev]);
-        console.log("in set search params", prev)
         const jaxValue = getItemFromLocalStorage(EXCHANGE_VISIBILITY_LS_KEY)
         const jaxValueFromParams = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]
-        console.log({ jaxValue, jaxValueFromParams })
         if (!jaxValueFromParams) {
           params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] = jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE
         }
-        console.log({ params })
         return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
           ? params
           : {

@@ -1,5 +1,7 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { devices } from "../../constants/AppConstants";
+import { DialogContainer } from "../../components/common/Dialog/styles";
+import { ModalContainer } from "../../components/common/Modal/styles";
 
 export const ProgrammaticContainer = styled.div`
   display: flex;
@@ -18,6 +20,23 @@ export const ProgrammaticContainer = styled.div`
   .Multiselect {
     top: 2.5rem !important;
   }
+
+  .open {
+    display: initial;
+  }
+
+  .close {
+    display: none;
+  }
+
+  ${(props) =>
+    !!props.isSalesDemo &&
+    css`
+      ${DialogContainer} {
+        width: 1276px;
+        min-width: fit-content;
+      }
+    `}
 `;
 export const ContentContainer = styled.div`
   padding: 2rem;
