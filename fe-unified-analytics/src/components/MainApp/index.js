@@ -59,6 +59,8 @@ import {
   SIDEBAR_EXPANSION_LS_KEY,
   COMPETITOR_INSIGHTS_IDENTIFIERS,
   MARKET_INSIGHTS_IDENTIFIERS,
+  EXCHANGE_VISIBILITY_LS_KEY,
+  EXCHANGE_VISIBILITY_VALUES,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -210,7 +212,7 @@ function MainApp() {
 
   const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
   const openInsightSidebar = () => {
-    if(isInsightsFeatureEnabled) {
+    if (isInsightsFeatureEnabled) {
       setShowInsightSidebar(true);
     }
   }
@@ -298,10 +300,21 @@ function MainApp() {
     }
     if (
       !!userMetadata &&
-      userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR
+      (
+        (userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR) ||
+        (userMetadata.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
+      )
     ) {
       setSearchParams((prev) => {
         const params = Object.fromEntries([...prev]);
+        console.log("in set search params", prev)
+        const jaxValue = getItemFromLocalStorage(EXCHANGE_VISIBILITY_LS_KEY)
+        const jaxValueFromParams = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]
+        console.log({ jaxValue, jaxValueFromParams })
+        if (!jaxValueFromParams) {
+          params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] = jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE
+        }
+        console.log({ params })
         return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
           ? params
           : {
