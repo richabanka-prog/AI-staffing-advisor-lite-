@@ -24,10 +24,16 @@ import { CAREER_SITE_ROUTE, CRM_ROUTE, PROGRAMMATIC_ROUTE, UNIFIED_VIEW_ROUTE, J
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
 export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
 
-export const DEFAULT_COUNTRY_MAP_AMAZON = {
-  email: "vargaspg@amazon.com",
-  defaultCountry: "Mexico"
-}
+export const DEFAULT_COUNTRY_MAP_AMAZON = [
+  {
+    email: "vargaspg@amazon.com",
+    defaultCountry: "Mexico"
+  },
+  {
+    email: "cmoravia@amazon.com",
+    defaultCountry: "Brazil"
+  }
+]
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
@@ -52,6 +58,7 @@ export const LOOKER_USER_ID_LS_KEY = "lookerUserId"
 export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
 export const SEEN_ROADMAP_FEATURES_LS_KEY = "seenRoadmapFeatures"
 export const SIDEBAR_EXPANSION_LS_KEY = "isSidebarExpanded"
+export const EXCHANGE_VISIBILITY_LS_KEY = "exchangeVisibility"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
@@ -708,7 +715,7 @@ export const SIZES = {
 };
 
 export const SIMPLE_TABLE_WIDGET_COLUMN_SIZE = {
-  NUMBER: 100,
+  NUMBER: 120,
 }
 
 export const devices = {

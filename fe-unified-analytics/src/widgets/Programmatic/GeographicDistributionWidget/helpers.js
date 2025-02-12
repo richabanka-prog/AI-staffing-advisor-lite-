@@ -20,7 +20,6 @@ const CUSTOM_MAPS = {
 };
 
 const getCountryTopoJsonLink = (country) => {
-  console.log({ country });
   const countryData = JOVEO_COUNTRIES_LIST.find(
     (countryData) => countryData.name === country
   );
