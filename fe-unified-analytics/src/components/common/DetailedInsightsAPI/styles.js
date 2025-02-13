@@ -7,6 +7,12 @@ export const DetailedInsightsAPIContainer = styled.div`
   display: flex;
   gap: 1rem;
   padding: 1.5rem;
+
+  .DownloadModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `;
 export const FilterContainer = styled.div`
   width: 100%;

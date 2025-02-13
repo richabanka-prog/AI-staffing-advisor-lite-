@@ -36,7 +36,7 @@ function App() {
           </SentryRoutes>
         </Router>
       </AuthenticatedRoute>
-      <ToastContainer />
+      <ToastContainer style={{ zIndex: 1001 }} />
     </QueryClientProvider>
   );
 }

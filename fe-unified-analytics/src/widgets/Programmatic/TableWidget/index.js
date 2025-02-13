@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from "react";
 
-import { TableWidgetContainer, PaginationContainer } from "./styles";
+import { TableWidgetContainer, PaginationContainer, DownloadContainer } from "./styles";
 
 import Table from "../../../components/common/Table";
 import Pagination from "../../../components/common/Pagination";
 import Icon from "../../../components/common/Icon";
+import Download from "../../../components/common/WidgetDownload";
 
 import {
   formatUAData,
@@ -141,6 +142,7 @@ const TableWidget = ({
   filters,
   sortOrder,
   onClickJobCompareLink,
+  onDownload
 }) => {
   const [page, setPage] = useState(1);
 
@@ -410,6 +412,13 @@ const TableWidget = ({
           />
         </PaginationContainer>
       )}
+      {
+        !!onDownload && (
+          <DownloadContainer>
+            <Download onDownload={onDownload} />
+          </DownloadContainer>
+        )
+      }
     </TableWidgetContainer>
   );
 };

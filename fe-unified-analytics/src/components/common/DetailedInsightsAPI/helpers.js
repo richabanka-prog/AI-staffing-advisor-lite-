@@ -2,7 +2,15 @@ import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../../constants/AppConstan
 import { COMPARE_CONFIG_MAP } from "../../../constants/detailedInsights/Comparison";
 import { HIRING_FUNNEL_CONFIG_MAP } from "../../../constants/detailedInsights/HiringFunnel";
 import { PUBLISHER_ANALYSIS_CONFIG_MAP } from "../../../constants/detailedInsights/Publisher";
+import { getCurrentFormattedDate } from "../../../pages/Reports/helpers";
 import { getModel } from "../../../utils/helpers";
+
+export const DOWNLOAD_FORMAT_OPTIONS = [
+  {
+    name: "XLS",
+    value: "xlsx"
+  }
+]
 
 export const CONFIG_MAP = {
   [DASHBOARD_MAP.hiringFunnel.dashboardKey]: HIRING_FUNNEL_CONFIG_MAP,
@@ -117,4 +125,14 @@ export const processTableData = ({ data, dbDetails }) => {
   const config = CONFIG_MAP[dbDetails?.dashboardKey]
   const tableData = config.tableDataProcessor(data, config.tableConfig)
   return tableData;
+};
+
+export const downloadCSV = async (csvData, title, format) => {
+  const href = window.URL.createObjectURL(csvData.data);
+  const link = document.createElement('a');
+  link.href = href;
+  link.setAttribute('download', `${title} ${getCurrentFormattedDate()}.${format}`)
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 };

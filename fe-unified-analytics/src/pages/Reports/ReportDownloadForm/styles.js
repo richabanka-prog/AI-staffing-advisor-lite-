@@ -59,4 +59,19 @@ export const Footer = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loading-svg {
+    img {
+      animation: rotate 3s linear infinite;
+    }
+  }
 `

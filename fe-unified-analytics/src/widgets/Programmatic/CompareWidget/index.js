@@ -18,6 +18,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
+import Download from "../../../components/common/WidgetDownload";
 
 import {
   DEVICE_SIZES_PX,
@@ -69,7 +70,8 @@ const CompareWidget = ({
   uiConfig,
   triggerFilters,
   onViewMore,
-  onTriggerLocalFilter
+  onTriggerLocalFilter,
+  onDownload
 }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
@@ -267,6 +269,11 @@ const CompareWidget = ({
               {getLegend(filters?.[0], filters?.[1])}
             </LegendContainer>
           )}
+          {
+            !!onDownload && (
+              <Download onDownload={onDownload} />
+            )
+          }
         </HeaderContainer>
       </TextContainer>
       {!!chartOptions && (

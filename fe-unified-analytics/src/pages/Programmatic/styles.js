@@ -39,7 +39,7 @@ export const ProgrammaticContainer = styled.div`
     `}
 
   ${DialogContainer} {
-    width: 80vw;
+    width: 85vw;
   }
 `;
 export const ContentContainer = styled.div`

@@ -11,6 +11,9 @@ import {
 import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
 import TableWidget from '../../../widgets/Programmatic/TableWidget';
 import Loader from '../Loader';
+import Modal from '../Modal';
+import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
+import { alert } from '../Toast';
 
 import { useFetchWidgetData } from '../../../api/detailedInsights';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
@@ -20,11 +23,14 @@ import {
   getLookerFilterWithoutDashboardId,
   processWidgetData,
   processTableData,
-  CONFIG_MAP
+  CONFIG_MAP,
+  downloadCSV,
+  DOWNLOAD_FORMAT_OPTIONS
 } from './helpers';
 import { useFetchFilterDataViewMore } from '../../../api/common';
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 import { parseFilterExpressions } from '../../../utils/helpers';
+import { getReportsDownloadUsingRunInlineQuery } from '../../../services/apis';
 
 const DetailedInsightsAPI = ({
   dbDetails,
@@ -32,6 +38,8 @@ const DetailedInsightsAPI = ({
   advancedFilterOptions
 }) => {
   const [selectedFilters, setSelectedFilters] = useState({})
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false)
+  const [isDownloading, toggleDownloading] = useState(false)
 
   const {
     models,
@@ -77,6 +85,10 @@ const DetailedInsightsAPI = ({
     selectedFilters
   ])
 
+  const widgetPayload = useMemo(() => {
+    return buildPayload({ filters: combinedFilters, models, dbDetails })
+  }, [combinedFilters, models, dbDetails])
+
   const {
     data: { data: filterDataRes = [] } = {},
     isLoading: isFilterDataLoading
@@ -89,7 +101,7 @@ const DetailedInsightsAPI = ({
     data: { data: widgetDataRes = [] } = {},
     status: widgetResponseStatus
   } = useFetchWidgetData(
-    buildPayload({ filters: combinedFilters, models, dbDetails }),
+    widgetPayload,
     combinedFilters
   );
 
@@ -138,12 +150,28 @@ const DetailedInsightsAPI = ({
     return Object.values(selectedFilters || {})
   }, [dbDetails, selectedFilters])
 
-  const onFilterChange = (filters) => {
+  const onFilterChange = async (filters) => {
     setSelectedFilters((sf) => ({
       ...sf,
       ...filters,
     }));
   };
+
+  const handleDownload = async (format) => {
+    if (!!widgetPayload) {
+      toggleDownloading(true)
+      try {
+        const response = await getReportsDownloadUsingRunInlineQuery(widgetPayload, format);
+        downloadCSV(response, dbDetails?.title, format);
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  }
 
   useEffect(() => {
     if (!!dbDetails?.filtersConfig?.defaultFilters) {
@@ -200,6 +228,9 @@ const DetailedInsightsAPI = ({
               config={CONFIG_MAP[dbDetails?.dashboardKey]?.widgetConfig}
               filters={widgetAndTableFilters}
               uiConfig={{ width: window.innerWidth }}
+              onDownload={() => {
+                toggleDownloadPopup(true)
+              }}
             />
           )
         }
@@ -209,6 +240,9 @@ const DetailedInsightsAPI = ({
               data={tableData}
               config={CONFIG_MAP[dbDetails?.dashboardKey]?.tableConfig}
               filters={widgetAndTableFilters}
+              onDownload={() => {
+                toggleDownloadPopup(true)
+              }}
             />
           )
         }
@@ -218,6 +252,20 @@ const DetailedInsightsAPI = ({
           <LoaderContainer>
             <Loader size="medium" />
           </LoaderContainer>
+        )
+      }
+      {
+        isDownloadPopupOpen && (
+          <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
+            <ReportDownloadForm
+              options={DOWNLOAD_FORMAT_OPTIONS}
+              showLoadingIcon
+              isLoading={isDownloading}
+              onSubmit={handleDownload}
+              onClose={() => {
+                toggleDownloadPopup(false)
+              }} />
+          </Modal>
         )
       }
     </DetailedInsightsAPIContainer>

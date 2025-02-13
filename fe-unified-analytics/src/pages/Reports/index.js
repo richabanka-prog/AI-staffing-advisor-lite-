@@ -714,6 +714,7 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
+      toggleReportDownloadForm(false)
       if (!hasMetricsLoaded) {
         toggleDownloadInQueue(true)
         setDownloadFormat(format)
