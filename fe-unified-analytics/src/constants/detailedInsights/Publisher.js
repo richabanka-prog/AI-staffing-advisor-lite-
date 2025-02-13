@@ -42,6 +42,8 @@ export const WIDGET_CONFIG = {
   "xAxisValueKey": "value",
   "xAxisKeyType": "string",
   "multiColor": true,
+  "currencyTargetKey": "entity_performance.currency",
+  "currencyValueKey": "value",
   "dataColumns": [
     {
       "dataTargetKey": "entity_performance.dimension_1",
@@ -110,34 +112,36 @@ export const TABLE_CONFIG = {
 export const processWidgetData = (data, config) => {
   if (!data?.length || !config) return []
 
-  const processedData = data.map(item => {
-    const xAxisValue = item[config.xAxisKey]
-    const currency = data.find(item => !!item[config.currencyTargetKey])
-    const currencyEntry = {
-      [config.currencyTargetKey]: {
-        [config.currencyValueKey]: currency
-      }
-    }
-    const dataColumns = config.dataColumns.reduce((acc, col) => {
-      const value = item[col.dataTargetKey]
-      return {
-        ...acc,
-        [col.dataTargetKey]: {
-          [col.dataValueKey]: value
+  const processedData = data
+    .filter(item => Boolean(item[config.xAxisKey]))
+    .map(item => {
+      const xAxisValue = item[config.xAxisKey]
+      const currency = data.find(item => !!item[config.currencyTargetKey])
+      const currencyEntry = {
+        [config.currencyTargetKey]: {
+          [config.currencyValueKey]: currency[config.currencyTargetKey]
         }
       }
-    }, {})
+      const dataColumns = config.dataColumns.reduce((acc, col) => {
+        const value = item[col.dataTargetKey]
+        return {
+          ...acc,
+          [col.dataTargetKey]: {
+            [col.dataValueKey]: value
+          }
+        }
+      }, {})
 
-    return {
-      ...item,
-      ...dataColumns,
-      ...currencyEntry,
-      [config.xAxisKey]: {
-        [config.xAxisValueKey]: xAxisValue,
-      },
+      return {
+        ...item,
+        ...dataColumns,
+        ...currencyEntry,
+        [config.xAxisKey]: {
+          [config.xAxisValueKey]: xAxisValue,
+        },
 
-    }
-  })
+      }
+    })
 
   return processedData
 }
@@ -147,7 +151,7 @@ export const processTableData = (data, config) => {
   const currency = data.find(item => !!item[config.currencyTargetKey])
   const currencyEntry = {
     [config.currencyTargetKey]: {
-      [config.currencyValueKey]: currency
+      [config.currencyValueKey]: currency[config.currencyTargetKey]
     }
   }
 
@@ -213,7 +217,10 @@ export const PUBLISHER_ANALYSIS_CONFIG_MAP = {
       [FILTER_CONFIG.filtersToUpdate[0].name]: `${DETAILED_INSIGHT_VIEW}.parameter_1` || "Clicks",
       [FILTER_CONFIG.filtersToUpdate[1].name]: `${DETAILED_INSIGHT_VIEW}.parameter_2` || "CPA",
     },
-    job: ["cif"]
+    job: ["cif"],
+    additional: {
+      [`${DETAILED_INSIGHT_VIEW}.publisher_name`]: "-NULL"
+    }
   },
   filterPayload: {
     "sorts": [

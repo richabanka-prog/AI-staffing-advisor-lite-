@@ -27,6 +27,8 @@ export const WIDGET_CONFIG = {
   title: "Hiring funnel",
   viewMore: false,
   showLogScale: true,
+  "currencyTargetKey": "view_more_hiring_funnel.currency",
+  "currencyValueKey": "value",
   dataConfig: {
     titleTargetKey: "view_more_hiring_funnel.attribute",
     titleValueKey: "value",
@@ -93,10 +95,10 @@ export const processWidgetData = (data, config) => {
     let dropFromPrevious = item[config.dataConfig.dropTargetKey]
     let conversionFromPrevious = item[config.dataConfig.conversionTargetKey]
     if (config.dataConfig.convertDropToPercentage) {
-      dropFromPrevious = (dropFromPrevious * 100).toFixed(2)
+      dropFromPrevious = `${(dropFromPrevious * 100).toFixed(2)}%`
     }
     if (config.dataConfig.convertConversionToPercentage) {
-      conversionFromPrevious = (conversionFromPrevious * 100).toFixed(2)
+      conversionFromPrevious = `${(conversionFromPrevious * 100).toFixed(2)}%`
     }
     return {
       ...item,
@@ -123,7 +125,7 @@ export const processTableData = (data, config) => {
   const currency = data.find(item => !!item[config.currencyTargetKey])
   const currencyEntry = {
     [config.currencyTargetKey]: {
-      [config.currencyValueKey]: currency
+      [config.currencyValueKey]: currency[config.currencyTargetKey]
     }
   }
 
@@ -133,7 +135,7 @@ export const processTableData = (data, config) => {
       return {
         ...acc,
         [col.dataTargetKey]: {
-          [col.dataValueKey]: col.convertToPercentage ? (!!value ? (value * 100).toFixed(2) : value) : value
+          [col.dataValueKey]: col.convertToPercentage ? (!!value ? `${(value * 100).toFixed(2)}%` : value) : value
         }
       }
     }, {})

@@ -75,6 +75,9 @@ const parseFilters = (filters, config) => {
       }
     }
   })
+  Object.keys(config.filterMap.additional || {})?.forEach(key => {
+    finalFilters[key] = config.filterMap.additional[key]
+  })
   return finalFilters
 }
 

@@ -117,34 +117,36 @@ export const TABLE_CONFIG = {
 export const processWidgetData = (data, config) => {
   if (!data?.length || !config) return []
 
-  const processedData = data.map(item => {
-    const xAxisValue = item[config.xAxisKey]
-    const currency = data.find(item => !!item[config.currencyTargetKey])
-    const currencyEntry = {
-      [config.currencyTargetKey]: {
-        [config.currencyValueKey]: currency[config.currencyTargetKey]
-      }
-    }
-    const dataColumns = config.dataColumns.reduce((acc, col) => {
-      const value = item[col.dataTargetKey]
-      return {
-        ...acc,
-        [col.dataTargetKey]: {
-          [col.dataValueKey]: value
+  const processedData = data
+    .filter(item => Boolean(item[config.xAxisKey]))
+    .map(item => {
+      const xAxisValue = item[config.xAxisKey]
+      const currency = data.find(item => !!item[config.currencyTargetKey])
+      const currencyEntry = {
+        [config.currencyTargetKey]: {
+          [config.currencyValueKey]: currency[config.currencyTargetKey]
         }
       }
-    }, {})
+      const dataColumns = config.dataColumns.reduce((acc, col) => {
+        const value = item[col.dataTargetKey]
+        return {
+          ...acc,
+          [col.dataTargetKey]: {
+            [col.dataValueKey]: value
+          }
+        }
+      }, {})
 
-    return {
-      ...item,
-      ...dataColumns,
-      ...currencyEntry,
-      [config.xAxisKey]: {
-        [config.xAxisValueKey]: xAxisValue,
-      },
+      return {
+        ...item,
+        ...dataColumns,
+        ...currencyEntry,
+        [config.xAxisKey]: {
+          [config.xAxisValueKey]: xAxisValue,
+        },
 
-    }
-  })
+      }
+    })
 
   return processedData
 }
@@ -154,7 +156,7 @@ export const processTableData = (data, config) => {
   const currency = data.find(item => !!item[config.currencyTargetKey])
   const currencyEntry = {
     [config.currencyTargetKey]: {
-      [config.currencyValueKey]: currency
+      [config.currencyValueKey]: currency[config.currencyTargetKey]
     }
   }
 
