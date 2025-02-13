@@ -17,12 +17,11 @@ import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
-import Datepicker from "../../components/common/Datepicker";
 import Loader from "../../components/common/Loader";
 import Upgrade from "../Upgrade";
+import DetailedInsights from "../../components/SalesDemo/DetailedInsights";
 
 import {
-  DATE_OPTIONS,
   DEVICE_SIZES_PX,
   HOME_DASHBOARD_VIEW,
   LOOKER_FILTER_KEYS,
@@ -34,7 +33,6 @@ import {
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
-import { formatDate } from "../../utils/dateHelpers"
 import Mixpanel from "../../services/MixPanel";
 import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
@@ -62,7 +60,9 @@ export const Programmatic = ({
     exchangeVisibility,
     views,
     products,
-    weekStart
+    weekStart,
+    isDemoDashboard,
+    detailedInsightsFigmaLinks
   } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
@@ -71,7 +71,9 @@ export const Programmatic = ({
       publisherFilter: state.publisherFilter,
       exchangeVisibility: state.exchangeVisibility,
       products: state.products,
-      weekStart: state.weekStart
+      weekStart: state.weekStart,
+      isDemoDashboard: state.isDemoDashboard,
+      detailedInsightsFigmaLinks: state.detailedInsightsFigmaLinks
     }))
   );
 
@@ -96,7 +98,10 @@ export const Programmatic = ({
 
   const localFilters = useMemo(() => {
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
-    const defaultCountry = email === DEFAULT_COUNTRY_MAP_AMAZON.email ? DEFAULT_COUNTRY_MAP_AMAZON.defaultCountry : ""
+    const defaultCountry = (() => {
+      const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
+      return country?.defaultCountry || ""
+    })()
     if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart), defaultCountry };
     const combined = advancedFilters
       .map((item) => ({
@@ -117,6 +122,15 @@ export const Programmatic = ({
       defaultCountry
     };
   }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
+
+  const salesDemoDashboards = useMemo(() => {
+    if (!isDemoDashboard) return []
+    const dbs = Object.entries(detailedInsightsFigmaLinks).map(([key, value]) => ({
+      title: key,
+      iframeSrc: value
+    }))
+    return dbs
+  }, [detailedInsightsFigmaLinks, isDemoDashboard])
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
@@ -238,6 +252,27 @@ export const Programmatic = ({
     }
   }, [searchParams, views, advancedFilterOptions])
 
+  const isSalesDemo = (() => {
+    if (!isDemoDashboard) return false
+    const key = viewMoreDb?.dashboardKey
+    if (Object.keys(detailedInsightsFigmaLinks).includes(key)) return true
+    return false
+  })()
+
+  const salesDemoModalClasses = (() => {
+    if (!isDemoDashboard || !Object.keys(detailedInsightsFigmaLinks || {})?.length) return {}
+    const keys = Object.keys(detailedInsightsFigmaLinks)
+    const classMap = keys.reduce((acc, key) => {
+      acc[key] = "close"
+      return acc
+    }, {})
+    if (!!isDialogOpen) {
+      if (keys.includes(viewMoreDb?.dashboardKey)) {
+        classMap[viewMoreDb?.dashboardKey] = "open"
+      }
+    }
+    return classMap
+  })()
 
   const isLoading = !products?.length || !hierarchy || !embedUrl;
 
@@ -260,6 +295,7 @@ export const Programmatic = ({
 
   return (
     <ProgrammaticContainer
+      isSalesDemo={isSalesDemo}
       className="ProgrammaticContainer"
       isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
     >
@@ -312,17 +348,40 @@ export const Programmatic = ({
           )
         }
       </ContentContainer>
-      {isDialogOpen && (
-        <Modal onClose={() => toggleDialog(false)}>
-          <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-            <ViewMore
-              dbDetails={viewMoreDb}
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-            />
-          </Dialog>
-        </Modal>
-      )}
+      {
+        !isSalesDemo && (
+          <>
+            {
+              isDialogOpen && (
+                <Modal onClose={() => toggleDialog(false)}>
+                  <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+                    <ViewMore
+                      dbDetails={viewMoreDb}
+                      advancedFilters={advancedFilters}
+                      advancedFilterOptions={advancedFilterOptions}
+                    />
+                  </Dialog>
+                </Modal>
+              )
+            }
+          </>
+        )
+      }
+      {
+        (!!isDemoDashboard) && (
+          <>
+            {
+              salesDemoDashboards?.map((item) => (
+                <Modal onClose={() => toggleDialog(false)} className={salesDemoModalClasses[item.title]}>
+                  <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+                    <DetailedInsights iframeSrc={item.iframeSrc} />
+                  </Dialog>
+                </Modal>
+              ))
+            }
+          </>
+        )
+      }
       {isJobDialogOpen && (
         <Modal onClose={() => toggleJobDialog(false)}>
           <Dialog

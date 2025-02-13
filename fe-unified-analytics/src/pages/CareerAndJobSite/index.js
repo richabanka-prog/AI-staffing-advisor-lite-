@@ -115,7 +115,10 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
 
   const combinedFilters = useMemo(() => {
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
-    const defaultCountry = email === DEFAULT_COUNTRY_MAP_AMAZON.email ? DEFAULT_COUNTRY_MAP_AMAZON.defaultCountry : ""
+    const defaultCountry = (() => {
+      const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
+      return country?.defaultCountry || ""
+    })()
     const combined = {
       ...getFiltersForDashboard(localWidgetFilters),
       ...(!!campaigns?.length && selectedTab === "Career site" && { campaigns: JSON.stringify(campaigns) }),
