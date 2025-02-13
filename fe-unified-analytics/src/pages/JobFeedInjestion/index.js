@@ -5,6 +5,8 @@ import {
   Button,
   InputAdornment,
   CircularProgress,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { IrisTable, IrisTextField, IrisTheme } from "@joveo/react-iris";
@@ -21,13 +23,16 @@ const MpEditIcon = () => <EditIcon sx={{ color: "icon.dark" }} />;
 const JobFeedInjestion = () => {
   const [isAddEditMode, setIsAddEditMode] = useState(false);
   const [clientList, setClientList] = useState([]);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [pageSize, setPageSize] = useState(10);
   const [isLoading, setIsLoading] = useState(false);
   const [isFormDetailsLoading, setIsFormDetailsLoading] = useState(false);
   const [formState, setFormState] = useState({
     customerName: "",
     jobUrl: "",
     jobCategory: [],
-    country: "",
+    brandName: "",
+    country: [{ display: "United States", value: "United States" }],
     atsName: "",
     schemaMappings: {},
     applicationFormComplexity: {
@@ -35,6 +40,11 @@ const JobFeedInjestion = () => {
       numberOfPagesInApplicationForm: 0,
       numberOfDocumentsToUpload: 0,
     },
+  });
+  const [snackBarstate, setSnackBarState] = useState({
+    open: false,
+    message: "",
+    type: "",
   });
   const [selectedClient, setSelectedClient] = useState(null);
 
@@ -91,19 +101,23 @@ const JobFeedInjestion = () => {
         setIsLoading(false);
       }
     } catch (error) {
-      console.log(error);
+      setSnackBarState({
+        open: true,
+        message: "Error fetching customer list",
+        type: "error",
+      });
     }
   };
   const generateTableRows = () => {
-    return clientList?.map((client) => {
-      return {
-        ...client,
-        action: "edit",
-      };
-    });
+    const startIndex = currentPage * pageSize;
+    const paginatedData = clientList.slice(startIndex, startIndex + pageSize);
+
+    return paginatedData.map((client) => ({
+      ...client,
+      action: "edit",
+    }));
   };
   const handleEdit = (clientId) => {
-    console.log(clientId, "editCall");
     setIsAddEditMode(true);
     setSelectedClient(clientId);
     getClientDetails(clientId);
@@ -112,20 +126,27 @@ const JobFeedInjestion = () => {
     setIsFormDetailsLoading(true);
     try {
       const response = await mediaPlannerClient.get(
-        `/client/${clientId}?clientId=${clientId}`
+        `/client?clientId=${clientId}`
       );
       if (response.status === 200 && response?.data) {
         setFormState((prevState) => ({
           ...prevState,
           customerName: response.data?.customerName,
+          brandName: response.data?.brandName,
           jobUrl: response.data?.feed.xmlFeedUrl,
           jobCategory: response.data?.jobCategories?.map((category) => ({
             display: category,
             value: category,
           })),
-          country: [
-            { label: response.data?.country, value: response.data?.country },
-          ],
+          country:
+            response.data?.country === "United States"
+              ? [
+                  {
+                    display: response.data?.country,
+                    value: response.data?.country,
+                  },
+                ]
+              : [{ display: "United States", value: "United States" }],
           atsName: response.data?.ats,
           schemaMappings: response.data?.feed?.schemaMappings,
           applicationFormComplexity: response.data?.applicationFormComplexity,
@@ -133,13 +154,20 @@ const JobFeedInjestion = () => {
         setIsFormDetailsLoading(false);
       }
     } catch (error) {
-      console.log(error);
+      setSnackBarState({
+        open: true,
+        message: "Error fetching customer details",
+        type: "error",
+      });
+      setIsAddEditMode(false);
+      setSelectedClient(null);
     }
   };
 
   useEffect(() => {
+    if (isAddEditMode) return;
     getClientList();
-  }, []);
+  }, [isAddEditMode]);
   return (
     <ThemeProvider theme={IrisTheme}>
       <CssBaseline></CssBaseline>
@@ -151,6 +179,28 @@ const JobFeedInjestion = () => {
           ...IrisTableStyles,
         }}
       >
+        {snackBarstate.open && (
+          <Snackbar
+            open={snackBarstate.open}
+            autoHideDuration={6000}
+            onClose={() => setSnackBarState({ open: false })}
+            anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+            sx={{
+              width: "500px",
+              transform: `translateX(calc((100vw - 500px)/2 ))`,
+            }}
+            key={"bottom" + "center"}
+          >
+            <Alert
+              severity={snackBarstate.type}
+              variant="filled"
+              sx={{ width: "100%" }}
+              onClose={() => setSnackBarState({ open: false })}
+            >
+              {snackBarstate.message}
+            </Alert>
+          </Snackbar>
+        )}
         {isAddEditMode && !isFormDetailsLoading ? (
           <AddOrEditCustomer
             formState={formState}
@@ -159,6 +209,7 @@ const JobFeedInjestion = () => {
             selectedClient={selectedClient}
             setIsAddEditMode={setIsAddEditMode}
             setSelectedClient={setSelectedClient}
+            setSnackBarState={setSnackBarState}
           />
         ) : (
           <Box
@@ -225,34 +276,20 @@ const JobFeedInjestion = () => {
               <IrisTable
                 className="customerListtable"
                 multiSelect={false}
-                // hideSelectAll={true}
-                // applyTableCellBorder={true}
                 columns={defaultColummns}
                 rows={generateTableRows()}
                 isTableLoading={isLoading}
-                // subHeaderData={subHeaderData}
-                totalRecords={5}
+                totalRecords={clientList.length}
                 isPagination={true}
-                pageIndex={0}
-                //   sortField={sortBy}
-                //   sortOrder={sortOrder}
-                //   onSort={(hey) => {
-                //     const field = hey.sortField;
-                //     const order = hey.sortOrder;
-                //     setSortOrder(field);
-                //     setSortBy(order);
-                //   }}
-                pageSize={5}
-                //   selectedRows={selectedCandidate}
-                //   onSelectionChange={(data) => {
-                //     setSelectedCandidate([...data]);
-                //   }}
+                pageIndex={currentPage}
+                pageSize={pageSize}
                 pageSizeOptions={[5, 10, 25]}
                 onPageChange={(newPage) => {
-                  console.log(newPage);
+                  setCurrentPage(newPage);
                 }}
-                onPageSizeChange={(pageSize) => {
-                  console.log(pageSize);
+                onPageSizeChange={(newPageSize) => {
+                  setPageSize(newPageSize);
+                  setCurrentPage(0); // Reset to first page when changing page size
                 }}
                 noResultComponent={
                   <Typography variant="subtitle2Medium" color="coolGray.700">

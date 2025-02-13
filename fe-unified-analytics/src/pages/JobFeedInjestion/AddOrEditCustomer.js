@@ -6,7 +6,6 @@ import {
   CircularProgress,
   InputAdornment,
   Skeleton,
-  Snackbar,
   Typography,
 } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -14,11 +13,10 @@ import InfoIcon from "@mui/icons-material/Info";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import UploadIcon from "./UploadIcon";
 import {
-  dsLocationClient,
   jobFeedMappingClient,
   mediaPlannerClient,
 } from "../../helpers/axiosClient";
-import { FEED_MAPPING_FIELDS } from "./contants";
+import { DATE_FORMATS, FEED_MAPPING_FIELDS } from "./contants";
 import CloseIcon from "@mui/icons-material/Close";
 
 const AddOrEditCustomer = (props) => {
@@ -29,45 +27,40 @@ const AddOrEditCustomer = (props) => {
     selectedClient,
     setSelectedClient,
     setIsAddEditMode,
+    setSnackBarState,
   } = props;
   const [feedSchemaMappingMetadata, setFeedSchemaMappingMetadata] =
     useState(FEED_MAPPING_FIELDS);
-  const [snackBarstate, setSnackBarState] = useState({
-    open: false,
-    message: "",
-    type: "",
-  });
+
   const [nodesState, setNodesState] = useState({
     allNodes: [],
     mappedNodes: [],
     unmappedNodes: [],
   });
-  const [isCountriesListLoading, setIsCountriesListLoading] = useState(false);
   const [isFeedMappingLoading, setIsFeedMappingLoading] = useState(false);
   const [showMapping, setShowMapping] = useState(false);
   const [jobFeedMapping, setJobFeedMapping] = useState([]);
-  const [CountriesList, setCountriesList] = useState([]);
   const [isenterManual, setIsEnterManual] = useState(false);
   const [isAddManualFeed, setIsAddManualFeed] = useState(false);
-  const getCountriesList = async () => {
-    setIsCountriesListLoading(true);
-    try {
-      const response = await dsLocationClient.get();
-      if (response.status === 200 && response.data) {
-        let countriesListTemp = [];
-        response.data?.forEach((country) => {
-          countriesListTemp.push({
-            display: country.country,
-            value: country.country,
-          });
-        });
-        setCountriesList(countriesListTemp);
-        setIsCountriesListLoading(false);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  // const getCountriesList = async () => {
+  //   setIsCountriesListLoading(true);
+  //   try {
+  //     const response = await dsLocationClient.get();
+  //     if (response.status === 200 && response.data) {
+  //       let countriesListTemp = [];
+  //       response.data?.forEach((country) => {
+  //         countriesListTemp.push({
+  //           display: country.country,
+  //           value: country.country,
+  //         });
+  //       });
+  //       setCountriesList(countriesListTemp);
+  //       setIsCountriesListLoading(false);
+  //     }
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
   const handleFeedMapping = async () => {
     setIsAddManualFeed(false);
     setIsEnterManual(false);
@@ -86,18 +79,17 @@ const AddOrEditCustomer = (props) => {
         setShowMapping(true);
       }
     } catch (error) {
-      if (Number(error.response.data.error_code) === 200) {
-        setIsEnterManual(true);
-        if (selectedClient && formState.schemaMappings) {
-          const updateSchemaMappingMetadata = feedSchemaMappingMetadata.map(
-            (field) => {
-              field.mappedKeyValue =
-                formState?.schemaMappings?.[field.fieldName];
-              return field;
-            }
-          );
-          setFeedSchemaMappingMetadata(updateSchemaMappingMetadata);
-        }
+      // if (Number(error.response.data.error_code) === 200) {
+      setIsEnterManual(true);
+      if (selectedClient && formState.schemaMappings) {
+        const updateSchemaMappingMetadata = feedSchemaMappingMetadata.map(
+          (field) => {
+            field.mappedKeyValue = formState?.schemaMappings?.[field.fieldName];
+            return field;
+          }
+        );
+        setFeedSchemaMappingMetadata(updateSchemaMappingMetadata);
+        // }
       }
     } finally {
       setIsFeedMappingLoading(false);
@@ -109,32 +101,33 @@ const AddOrEditCustomer = (props) => {
     Object.keys(feedData.expected_mapping).forEach((key) => {
       allNodes.push({ value: key, display: key });
     });
-    const unmappedKeys = Object.entries(feedData.expected_mapping)
-      .filter(([key, value]) => value === "")
-      .map(([key]) => ({ display: key, value: key }));
-    if (selectedClient && formState.schemaMappings) {
-      const updateSchemaMappingMetadata = feedSchemaMappingMetadata.map(
-        (field) => {
-          field.mappedKeyValue = formState?.schemaMappings?.[field.fieldName];
-          return field;
-        }
-      );
-      setFeedSchemaMappingMetadata(updateSchemaMappingMetadata);
-    } else {
-      const updateSchemaMappingMetadata = feedSchemaMappingMetadata.map(
-        (field) => {
-          const matchingEntry = Object.entries(feedData?.expected_mapping).find(
-            ([key, value]) => value === field.dbField
-          );
 
-          return {
-            ...field,
-            mappedKeyValue: matchingEntry ? matchingEntry[0] : null,
-          };
-        }
-      );
-      setFeedSchemaMappingMetadata(updateSchemaMappingMetadata);
+    let updatedSchemaMappingMetadata;
+    if (selectedClient && formState.schemaMappings) {
+      updatedSchemaMappingMetadata = feedSchemaMappingMetadata.map((field) => ({
+        ...field,
+        mappedKeyValue: formState?.schemaMappings?.[field.fieldName],
+      }));
+    } else {
+      updatedSchemaMappingMetadata = feedSchemaMappingMetadata.map((field) => {
+        const matchingEntry = Object.entries(feedData?.expected_mapping).find(
+          ([key, value]) => value === field.dbField
+        );
+        return {
+          ...field,
+          mappedKeyValue: matchingEntry ? matchingEntry[0] : null,
+        };
+      });
     }
+    setFeedSchemaMappingMetadata(updatedSchemaMappingMetadata);
+
+    const mappedValues = updatedSchemaMappingMetadata
+      .map((field) => field.mappedKeyValue)
+      .filter(Boolean);
+
+    const unmappedKeys = allNodes
+      .filter((node) => !mappedValues.includes(node.value))
+      .map((node) => ({ display: node.value, value: node.value }));
 
     setNodesState((prevState) => ({
       ...prevState,
@@ -143,6 +136,20 @@ const AddOrEditCustomer = (props) => {
     }));
   };
   const handleFeedMapChange = (option, field) => {
+    const currentMappedValue = feedSchemaMappingMetadata.find(
+      (metaField) => metaField.fieldName === field.fieldName
+    )?.mappedKeyValue;
+
+    if (currentMappedValue) {
+      setNodesState((prevState) => ({
+        ...prevState,
+        unmappedNodes: [
+          ...prevState.unmappedNodes,
+          { display: currentMappedValue, value: currentMappedValue },
+        ],
+      }));
+    }
+
     const feedMeetaTemp = [
       ...feedSchemaMappingMetadata.map((metaField) => {
         if (metaField.fieldName === field.fieldName) {
@@ -152,6 +159,13 @@ const AddOrEditCustomer = (props) => {
       }),
     ];
     setFeedSchemaMappingMetadata(feedMeetaTemp);
+
+    setNodesState((prevState) => ({
+      ...prevState,
+      unmappedNodes: prevState.unmappedNodes.filter(
+        (node) => node.value !== option[0].value
+      ),
+    }));
   };
   const hnadleFeedMapInputChange = (e, field) => {
     const feedMeetaTemp = feedSchemaMappingMetadata.map((metaField) => {
@@ -179,17 +193,35 @@ const AddOrEditCustomer = (props) => {
       },
     });
   };
+  const isDateFieldMapped = feedSchemaMappingMetadata.some(
+    (field) =>
+      (field.dbField === "date" ||
+        field.dbField === "endDate" ||
+        field.dbField === "lastmodifieddate" ||
+        field.dbField === "pubDate") &&
+      field.mappedKeyValue
+  );
   const checkForMandotoryFields = () => {
-    const mandatoryFields = ["customerName", "country", "atsName"];
+    const mandatoryFields = [
+      "customerName",
+      "country",
+      "atsName",
+      "jobCategory",
+    ];
     const missingFields = mandatoryFields.filter((field) => !formState[field]);
 
     const missingFieldsInFeedMap = feedSchemaMappingMetadata.filter(
-      (field) => field?.mandatory && !field.mappedKeyValue
+      (field) =>
+        (field?.mandatory ||
+          (isDateFieldMapped && field.dbField === "dateFormat")) &&
+        !field.mappedKeyValue
     );
+
     return missingFields.length === 0 && missingFieldsInFeedMap.length === 0;
   };
   const handleSubmit = async () => {
     const postData = {
+      clientId: selectedClient ? selectedClient : "",
       customerName: formState.customerName,
       jobCategories: formState.jobCategory.map((item) => item.value),
       brandName: formState.brandName,
@@ -234,10 +266,10 @@ const AddOrEditCustomer = (props) => {
     try {
       if (selectedClient) {
         const response = await mediaPlannerClient.put(
-          `/client/${selectedClient}`,
+          `/client?clientId=${selectedClient}`,
           postData
         );
-        if (response.status === 200) {
+        if (response.status === 200 && response.data) {
           setSnackBarState({
             open: true,
             message: "Customer updated successfully",
@@ -285,12 +317,13 @@ const AddOrEditCustomer = (props) => {
         }
       }
     } catch (error) {
-      console.log(error);
+      setSnackBarState({
+        open: true,
+        message: "Error creating/updating customer",
+        type: "error",
+      });
     }
   };
-  useEffect(() => {
-    getCountriesList();
-  }, []);
   useEffect(() => {
     if (!selectedClient) return;
     handleFeedMapping();
@@ -327,14 +360,7 @@ const AddOrEditCustomer = (props) => {
           onClick={handleEditModeClose}
         />
       </Box>
-      {snackBarstate.open && (
-        <Snackbar
-          open={snackBarstate.open}
-          autoHideDuration={6000}
-          onClose={() => setSnackBarState({ open: false })}
-          message={snackBarstate.message}
-        />
-      )}
+
       {isFormDetailsLoading ? (
         <Box>
           <CircularProgress color="inherit" />
@@ -399,9 +425,33 @@ const AddOrEditCustomer = (props) => {
             />
             <IrisSelect
               options={[
-                { display: "category1", value: "category1" },
-                { display: "category1", value: "category1" },
-                { display: "test", value: "test" },
+                {
+                  display: "Transportation & Logistics",
+                  value: "Transportation & Logistics",
+                },
+                {
+                  display: "Retail & Customer Service",
+                  value: "Retail & Customer Service",
+                },
+                { display: "Healthcare", value: "Healthcare" },
+                {
+                  display: "Warehousing & Material Handling",
+                  value: "Warehousing & Material Handling",
+                },
+                {
+                  display: "Software & Technology",
+                  value: "Software & Technology",
+                },
+                {
+                  display: "Administrative & Support",
+                  value: "Administrative & Support",
+                },
+                { display: "Sales", value: "Sales" },
+                { display: "Food Service", value: "Food Service" },
+                {
+                  display: "Automotive Mechanics & Repair",
+                  value: "Automotive Mechanics & Repair",
+                },
               ]}
               isMulti={true}
               selectedValues={formState.jobCategory}
@@ -419,6 +469,7 @@ const AddOrEditCustomer = (props) => {
               mergeHelperTextElement={false}
               sx={{ backgroundColor: "#ffffff" }}
               searchPlaceHolder="Search Job Categories"
+              required
             />
             <IrisTextField
               className="search-box"
@@ -431,8 +482,6 @@ const AddOrEditCustomer = (props) => {
                   brandName: e.target.value,
                 }))
               }
-              //   onChange={(e) => setSearchString(e.target.value)}
-              //   onKeyDown={(e) => handleUserSearchInput(e)}
               sx={{
                 width: "420px",
                 "& .MuiInputBase-root": {
@@ -449,29 +498,29 @@ const AddOrEditCustomer = (props) => {
               }}
               mergeHelperTextElement={false}
             />
-            {isCountriesListLoading ? (
-              <Skeleton variant="rectangular" width={"420px"} height={"48px"} />
-            ) : (
-              <IrisSelect
-                options={CountriesList}
-                selectedValues={formState.country}
-                showSearch={true}
-                onSelect={(opt) => {
-                  setFormState((prevState) => ({
-                    ...prevState,
-                    country: opt,
-                  }));
-                }}
-                width={"420px"}
-                fieldLabel="Country / Region"
-                placeholder="Select Country"
-                required
-                //@ts-ignore
-                mergeHelperTextElement={false}
-                sx={{ backgroundColor: "#ffffff" }}
-                searchPlaceHolder="Search Country"
-              />
-            )}
+
+            <IrisSelect
+              options={[{ display: "United States", value: "United States" }]}
+              selectedValues={formState.country}
+              //TO-DO:: Add Country form available coutnry list right now hardcoded to usa
+              // showSearch={true}
+              // onSelect={(opt) => {
+              //   setFormState((prevState) => ({
+              //     ...prevState,
+              //     country: opt,
+              //   }));
+              // }}
+              width={"420px"}
+              fieldLabel="Country / Region"
+              placeholder="Select Country"
+              disabled={true}
+              required
+              //@ts-ignore
+              mergeHelperTextElement={false}
+              sx={{ backgroundColor: "#ffffff" }}
+              searchPlaceHolder="Search Country"
+            />
+
             <IrisTextField
               className="search-box"
               placeholder="Enter ATS name"
@@ -483,8 +532,7 @@ const AddOrEditCustomer = (props) => {
                   atsName: e.target.value,
                 }))
               }
-              //   onChange={(e) => setSearchString(e.target.value)}
-              //   onKeyDown={(e) => handleUserSearchInput(e)}
+              required
               sx={{
                 width: "420px",
                 "& .MuiInputBase-root": {
@@ -501,25 +549,6 @@ const AddOrEditCustomer = (props) => {
               }}
               mergeHelperTextElement={false}
             />
-            {/* <IrisSelect
-            options={[
-              { display: "category1", id: "category1" },
-              { display: "category1", id: "category1" },
-            ]}
-            selectedValues={[]}
-            showSearch={true}
-            onSelect={(opt) => {
-              console.log(opt);
-            }}
-            width={"420px"}
-            fieldLabel="ATS name"
-            placeholder="Select ATS name"
-            required
-            //@ts-ignore
-            mergeHelperTextElement={false}
-            sx={{ backgroundColor: "#ffffff" }}
-            searchPlaceHolder="Search ATS name"
-          /> */}
           </Box>
           <Box
             className="uploadBoxContainer"
@@ -662,7 +691,7 @@ const AddOrEditCustomer = (props) => {
                 }}
               >
                 <Typography variant="subtitle2Regular" color="plainGray.700">
-                  We weren’t able to automap the feed.
+                  We weren't able to automap the feed.
                 </Typography>
                 <Typography variant="subtitle2Regular" color="plainGray.700">
                   Please make sure that the provided URL is correct or map
@@ -777,7 +806,10 @@ const AddOrEditCustomer = (props) => {
                             }}
                           >
                             {field.label}
-                            {field?.mandatory && "*"}
+                            {(field?.mandatory ||
+                              (isDateFieldMapped &&
+                                field.dbField === "dateFormat")) &&
+                              "*"}
                           </Typography>
                           <ArrowForwardIcon
                             sx={{
@@ -876,8 +908,6 @@ const AddOrEditCustomer = (props) => {
                       return (
                         <Box
                           sx={{
-                            // display: "flex",
-                            // justifyContent: "space-around",
                             p: 1,
                             alignItems: "center",
                             display: "grid",
@@ -894,13 +924,15 @@ const AddOrEditCustomer = (props) => {
                               borderRadius: "8px",
                               px: 1.25,
                               py: 1,
-                              // flex: 3,
                               gridColumnStart: 2,
                               gridColumnEnd: 6,
                             }}
                           >
                             {field.label}
-                            {field?.mandatory && "*"}
+                            {(field?.mandatory ||
+                              (isDateFieldMapped &&
+                                field.dbField === "dateFormat")) &&
+                              "*"}
                           </Typography>
                           <ArrowForwardIcon
                             sx={{
@@ -917,7 +949,11 @@ const AddOrEditCustomer = (props) => {
                             />
                           ) : (
                             <IrisSelect
-                              options={nodesState.allNodes}
+                              options={
+                                field.dbField === "dateFormat"
+                                  ? DATE_FORMATS
+                                  : nodesState.allNodes
+                              }
                               selectedValues={
                                 field.mappedKeyValue
                                   ? [
