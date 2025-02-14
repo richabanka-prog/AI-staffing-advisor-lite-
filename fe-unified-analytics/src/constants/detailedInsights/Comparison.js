@@ -24,10 +24,10 @@ export const FILTER_CONFIG = {
   ],
   defaultFilters: [
     {
-      name: "CPA",
+      name: "Clicks",
     },
     {
-      name: "Clicks",
+      name: "CPA",
     },
   ],
 }
@@ -233,6 +233,7 @@ export const COMPARE_CONFIG_MAP = {
       "filter_data.attributes"
     ]
   },
+  filterConfig: FILTER_CONFIG,
   widgetConfig: WIDGET_CONFIG,
   widgetDataProcessor: processWidgetData,
   tableConfig: TABLE_CONFIG,

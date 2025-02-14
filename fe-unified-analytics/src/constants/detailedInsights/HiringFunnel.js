@@ -201,6 +201,7 @@ export const HIRING_FUNNEL_CONFIG_MAP = {
       "filter_data.value desc"
     ],
   },
+  filterConfig: FILTER_CONFIG,
   widgetConfig: WIDGET_CONFIG,
   widgetDataProcessor: processWidgetData,
   tableConfig: TABLE_CONFIG,

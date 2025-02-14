@@ -85,6 +85,10 @@ const DetailedInsightsAPI = ({
     selectedFilters
   ])
 
+  const filterConfig = useMemo(() => {
+    return CONFIG_MAP[dbDetails?.dashboardKey]?.filterConfig || null
+  }, [dbDetails])
+
   const widgetPayload = useMemo(() => {
     return buildPayload({ filters: combinedFilters, models, dbDetails })
   }, [combinedFilters, models, dbDetails])
@@ -131,13 +135,13 @@ const DetailedInsightsAPI = ({
 
   const filterWidgetFilters = useMemo(() => {
     let filters = null;
-    if (!!dbDetails?.filtersConfig?.defaultFilters) {
-      filters = dbDetails?.filtersConfig.defaultFilters.map(
+    if (!!filterConfig?.defaultFilters) {
+      filters = filterConfig.defaultFilters.map(
         (item) => item.name
       );
     }
     return filters;
-  }, [dbDetails?.filtersConfig]);
+  }, [filterConfig]);
 
   const WidgetComponent = useMemo(() => {
     return CONFIG_MAP[dbDetails?.dashboardKey]?.component || null
@@ -174,9 +178,9 @@ const DetailedInsightsAPI = ({
   }
 
   useEffect(() => {
-    if (!!dbDetails?.filtersConfig?.defaultFilters) {
-      const filterKeys = dbDetails.filtersConfig?.filtersToUpdate.map(item => item.name)
-      const defaults = dbDetails?.filtersConfig.defaultFilters.map(
+    if (!!filterConfig?.defaultFilters) {
+      const filterKeys = filterConfig?.filtersToUpdate.map(item => item.name)
+      const defaults = filterConfig.defaultFilters.map(
         (item) => item.name
       );
       const initFilters = filterKeys.reduce((acc, item, index) => ({
@@ -185,7 +189,7 @@ const DetailedInsightsAPI = ({
       }), {})
       setSelectedFilters(initFilters)
     }
-  }, [dbDetails])
+  }, [filterConfig])
 
   return (
     <DetailedInsightsAPIContainer>
@@ -196,7 +200,7 @@ const DetailedInsightsAPI = ({
         {!!filterData && !isFilterDataLoading && (
           <FilterWidget
             data={filterData}
-            config={dbDetails?.filtersConfig}
+            config={filterConfig}
             filters={filterWidgetFilters}
             onFilterChange={onFilterChange}
             dashboardKey={dbDetails?.dashboardKey}
