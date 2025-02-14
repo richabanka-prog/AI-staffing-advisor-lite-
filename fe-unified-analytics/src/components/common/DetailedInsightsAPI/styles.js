@@ -4,7 +4,7 @@ import { HiringFunnelContainer } from "../../../widgets/Programmatic/HiringFunne
 export const DetailedInsightsAPIContainer = styled.div`
   width: 100%;
   height: calc(100vh - 3rem);
-  display: flex;
+  display: inline-flex;
   gap: 1rem;
   padding: 1.5rem;
 
@@ -15,12 +15,12 @@ export const DetailedInsightsAPIContainer = styled.div`
   }
 `;
 export const FilterContainer = styled.div`
-  width: 100%;
+  width: 25%;
   height: 100%;
-  flex: 1;
+  /* flex: 1; */
 `;
 export const WidgetsContainer = styled.div`
-  width: 100%;
+  width: 70%;
   height: 100%;
   display: flex;
   flex-direction: column;
