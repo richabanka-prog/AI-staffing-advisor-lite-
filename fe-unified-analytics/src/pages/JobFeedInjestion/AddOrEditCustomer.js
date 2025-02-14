@@ -79,7 +79,6 @@ const AddOrEditCustomer = (props) => {
         setShowMapping(true);
       }
     } catch (error) {
-      // if (Number(error.response.data.error_code) === 200) {
       setIsEnterManual(true);
       if (selectedClient && formState.schemaMappings) {
         const updateSchemaMappingMetadata = feedSchemaMappingMetadata.map(
@@ -89,7 +88,6 @@ const AddOrEditCustomer = (props) => {
           }
         );
         setFeedSchemaMappingMetadata(updateSchemaMappingMetadata);
-        // }
       }
     } finally {
       setIsFeedMappingLoading(false);
@@ -183,9 +181,10 @@ const AddOrEditCustomer = (props) => {
       customerName: "",
       jobCategory: [],
       brandName: "",
-      country: [],
+      country: [{ display: "United States", value: "United States" }],
       atsName: "",
       schemaMappings: {},
+      jobUrl: "",
       applicationFormComplexity: {
         loginRequired: false,
         numberOfPagesInApplicationForm: 0,
@@ -207,8 +206,14 @@ const AddOrEditCustomer = (props) => {
       "country",
       "atsName",
       "jobCategory",
+      "jobUrl",
     ];
-    const missingFields = mandatoryFields.filter((field) => !formState[field]);
+    const missingFields = mandatoryFields.filter((field) => {
+      if (field === "jobCatgory") {
+        return !formState[field] || formState[field].length === 0;
+      }
+      return !formState[field];
+    });
 
     const missingFieldsInFeedMap = feedSchemaMappingMetadata.filter(
       (field) =>
@@ -281,8 +286,9 @@ const AddOrEditCustomer = (props) => {
             customerName: "",
             jobCategory: [],
             brandName: "",
-            country: [],
+            country: [{ display: "United States", value: "United States" }],
             atsName: "",
+            jobUrl: "",
             schemaMappings: {},
             applicationFormComplexity: {
               loginRequired: false,
@@ -305,8 +311,9 @@ const AddOrEditCustomer = (props) => {
             customerName: "",
             jobCategory: [],
             brandName: "",
-            country: [],
+            country: [{ display: "United States", value: "United States" }],
             atsName: "",
+            jobUrl: "",
             schemaMappings: {},
             applicationFormComplexity: {
               loginRequired: false,
@@ -619,20 +626,36 @@ const AddOrEditCustomer = (props) => {
                   InputProps={{
                     endAdornment: (
                       <InputAdornment position="end">
-                        <Box
+                        <Button
                           sx={{
                             backgroundColor: "#E3F2FD",
-                            px: 2,
-                            py: 1,
-                            borderRadius: "4px",
-                            cursor: "pointer",
+                            "&:hover": {
+                              backgroundColor: "primary.main",
+                            },
+                            "&.Mui-disabled": {
+                              backgroundColor: "background.light",
+                              cursor: "not-allowed !important",
+                              pointerEvents: "auto",
+                            },
+                            m: 0,
+                            height: "40px",
                           }}
                           onClick={handleFeedMapping}
+                          disabled={formState.jobUrl === ""}
                         >
-                          <Typography variant="body1Medium" color="#1565C0">
-                            Map feeds
+                          <Typography
+                            variant="body1Medium"
+                            color="#1565C0"
+                            sx={{
+                              "&.Mui-disabled": { color: "#1565C0 !important" },
+                              ".MuiButton-root:not(.Mui-disabled):hover &": {
+                                color: "white",
+                              },
+                            }}
+                          >
+                            Map Feed
                           </Typography>
-                        </Box>
+                        </Button>
                       </InputAdornment>
                     ),
                   }}
@@ -722,7 +745,6 @@ const AddOrEditCustomer = (props) => {
                   display: "flex",
                   gap: 2,
                   flexDirection: "row",
-                  // height: "100%",
                   maxHeight: "900px",
                   transition: "max-height 0.3s ease-in-out",
                   overflow: "hidden",
@@ -1036,7 +1058,7 @@ const AddOrEditCustomer = (props) => {
           </Box>
           <Box sx={{ mt: 4 }}>
             <Typography variant="subtitle2SemiBold" color="plainGray.700">
-              Application Complexitiy score
+              Application Complexity score
             </Typography>
             <Box
               sx={{
@@ -1134,7 +1156,7 @@ const AddOrEditCustomer = (props) => {
                   }));
                 }}
                 width={"420px"}
-                fieldLabel="Number of documnets required to be uploaded"
+                fieldLabel="Number of documents required to be uploaded"
                 placeholder="Select Number of documents"
                 //@ts-ignore
                 mergeHelperTextElement={false}

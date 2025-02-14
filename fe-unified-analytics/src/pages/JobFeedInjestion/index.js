@@ -230,11 +230,15 @@ const JobFeedInjestion = () => {
               }}
             >
               <Typography variant="subtitle2SemiBold" color="plainGray.700">
-                Exisiting customer list
+                Existing customer list
               </Typography>
               <Button
                 sx={{
                   backgroundColor: "#2196F3",
+                  "&:hover": {
+                    backgroundColor: "primary.main",
+                    color: "white",
+                  },
                 }}
                 onClick={() => setIsAddEditMode(true)}
               >
