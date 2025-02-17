@@ -195,6 +195,7 @@ const Reports = ({
   const [hasMetricsLoaded, toggleMetricsLoaded] = useState(false)
   const [isDownloadInQueue, toggleDownloadInQueue] = useState(false)
   const [downloadFormat, setDownloadFormat] = useState("")
+  const [locationState, setLocationState] = useState(null)
   const prevFilters = useRef(null);
 
   const {
@@ -409,7 +410,6 @@ const Reports = ({
     expansionsMetricKeys,
     eventMetricKeys,
     totalStatsMetricKeys,
-    globalFilters
   ])
 
 
@@ -448,7 +448,7 @@ const Reports = ({
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, publisherFilter, cifFields, UTMTags, globalFilters])
+  }, [selectedTab, publisherFilter, cifFields, UTMTags])
 
   const columnsSelected = useMemo(() => {
     const metricKeys = getColumnMetrics()
@@ -475,7 +475,7 @@ const Reports = ({
       metrics: selectedMetrics,
       order: parseColumnOrder({ dimensions: selectedDimensions, metrics: selectedMetrics, order: columnSelections?.order })
     }
-  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter, globalFilters])
+  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter])
 
   const advancedFilterOptions = useMemo(() => {
     if (!selectedTab) return []
@@ -560,6 +560,7 @@ const Reports = ({
     )
     if (shouldClear) {
       setLookFilters(filters)
+      setAdvancedFilters([])
     } else {
       setLookFilters(lf => ({ ...lf, ...filters }))
     }
@@ -680,20 +681,27 @@ const Reports = ({
   ])
 
   useEffect(() => {
-    if (location?.state && !!advancedFilterOptions) {
-      const opt = advancedFilterOptions.find(item => item.name === location.state.key)
+    if (!!location.state) {
+      setLocationState(location.state)
+    }
+  }, [advancedFilterOptions, location.state])
+
+  useEffect(() => {
+    if (locationState && !!advancedFilterOptions) {
+      const opt = advancedFilterOptions.find(item => item.name === locationState.key)
       if (!!opt) {
         setLookFilters(lf => ({
           ...lf,
-          ...{ [opt.field]: location.state.value }
+          ...{ [opt.field]: locationState.value }
         }))
         setAdvancedFilters(af => [
           ...af,
-          ...[location.state]
+          ...[locationState]
         ])
       }
+      setLocationState(null)
     }
-  }, [location?.state, advancedFilterOptions])
+  }, [locationState, advancedFilterOptions, setLocationState])
 
   const getColumnNamesList = (columns) => {
     const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.name))

@@ -34,9 +34,9 @@ export const WIDGET_CONFIG = {
     titleValueKey: "value",
     statTargetKey: "view_more_hiring_funnel.attribute_values",
     statValueKey: "value",
-    dropTargetKey: "view_more_hiring_funnel.drop_from_previous",
+    dropTargetKey: "drop_from_previous",
     dropValueKey: "value",
-    conversionTargetKey: "view_more_hiring_funnel.conversion_from_prev",
+    conversionTargetKey: "conversion_from_prev",
     conversionValueKey: "value",
     convertDropToPercentage: true,
     convertConversionToPercentage: true,
@@ -71,14 +71,14 @@ export const TABLE_CONFIG = {
     },
     {
       title: "Drop from previous stage",
-      dataTargetKey: "view_more_hiring_funnel.drop_from_previous",
+      dataTargetKey: "drop_from_previous",
       dataValueKey: "rendered",
       type: "percentage",
       convertToPercentage: true
     },
     {
       title: "Conversion from previous stage",
-      dataTargetKey: "view_more_hiring_funnel.conversion_from_prev",
+      dataTargetKey: "conversion_from_prev",
       dataValueKey: "rendered",
       type: "percentage",
       convertToPercentage: true
@@ -158,13 +158,31 @@ export const HIRING_FUNNEL_CONFIG_MAP = {
   fields: [
     `${DETAILED_INSIGHT_VIEW}.attribute`,
     `${DETAILED_INSIGHT_VIEW}.attribute_values`,
-    `${DETAILED_INSIGHT_VIEW}.drop_from_previous`,
-    `${DETAILED_INSIGHT_VIEW}.conversion_from_prev`,
+    // `${DETAILED_INSIGHT_VIEW}.drop_from_previous`,
+    // `${DETAILED_INSIGHT_VIEW}.conversion_from_prev`,
     `${DETAILED_INSIGHT_VIEW}.spend`,
     `${DETAILED_INSIGHT_VIEW}.currency`,
     `${DETAILED_INSIGHT_VIEW}.sortBy`
   ],
   dynamicFields: "[{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.spend}/${view_more_hiring_funnel.attribute_values}\",\"label\":\"Cost Per Event\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"cost_per_event\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.attribute_values}/offset(${view_more_hiring_funnel.attribute_values},-1)\",\"label\":\"Conversion from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"conversion_from_prev\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"if(offset(${view_more_hiring_funnel.attribute_values}, -1) < ${view_more_hiring_funnel.attribute_values}, null, abs((offset(${view_more_hiring_funnel.attribute_values},-1)-${view_more_hiring_funnel.attribute_values})/offset(${view_more_hiring_funnel.attribute_values},-1)))\",\"label\":\"Drop from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"drop_from_previous\",\"_type_hint\":\"number\"}]",
+  vis_config: {
+    chart: {
+      "hidden_fields": [
+        `${DETAILED_INSIGHT_VIEW}.sortBy`,
+        `${DETAILED_INSIGHT_VIEW}.spend`
+      ],
+      "hidden_pivots": {},
+      "show_view_names": false
+    },
+    table: {
+      "hidden_fields": [
+        `${DETAILED_INSIGHT_VIEW}.sortBy`,
+        `${DETAILED_INSIGHT_VIEW}.spend`
+      ],
+      "hidden_pivots": {},
+      "show_view_names": false
+    }
+  },
   filterMap: {
     global: {
       [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `${DETAILED_INSIGHT_VIEW}.account_id`,

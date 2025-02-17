@@ -193,6 +193,24 @@ export const COMPARE_CONFIG_MAP = {
     `${DETAILED_INSIGHT_VIEW}.currency`
   ],
   dynamicFields: "[{\"category\":\"table_calculation\",\"expression\":\"${job_count_and_stats.dimension_1} / ${job_count_and_stats.dimension_2}\",\"label\":\"Ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
+  vis_config: {
+    chart: {
+      "hidden_fields": [
+        "ratio_temp",
+        `${DETAILED_INSIGHT_VIEW}.date_value`
+      ],
+      "hidden_pivots": {},
+      "show_view_names": false
+    },
+    table: {
+      "hidden_fields": [
+        "ratio_temp",
+        `${DETAILED_INSIGHT_VIEW}.date_value`
+      ],
+      "hidden_pivots": {},
+      "show_view_names": false
+    }
+  },
   filterMap: {
     global: {
       [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `${DETAILED_INSIGHT_VIEW}.account_id`,

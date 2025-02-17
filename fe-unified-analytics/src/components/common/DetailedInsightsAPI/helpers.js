@@ -136,3 +136,12 @@ export const downloadCSV = async (csvData, title, format) => {
   link.click();
   document.body.removeChild(link);
 };
+
+export const getDownloadPayload = (payload, config, type) => {
+  return {
+    ...payload,
+    vis_config: {
+      ...config.vis_config[type]
+    }
+  }
+}

@@ -25,7 +25,8 @@ import {
   processTableData,
   CONFIG_MAP,
   downloadCSV,
-  DOWNLOAD_FORMAT_OPTIONS
+  DOWNLOAD_FORMAT_OPTIONS,
+  getDownloadPayload
 } from './helpers';
 import { useFetchFilterDataViewMore } from '../../../api/common';
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
@@ -40,6 +41,7 @@ const DetailedInsightsAPI = ({
   const [selectedFilters, setSelectedFilters] = useState({})
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false)
   const [isDownloading, toggleDownloading] = useState(false)
+  const [downloadWidgetType, setDownloadWidgetType] = useState("")
 
   const {
     models,
@@ -106,7 +108,7 @@ const DetailedInsightsAPI = ({
     status: widgetResponseStatus
   } = useFetchWidgetData(
     widgetPayload,
-    combinedFilters
+    combinedFilters,
   );
 
   const filterData = useMemo(() => {
@@ -165,7 +167,15 @@ const DetailedInsightsAPI = ({
     if (!!widgetPayload) {
       toggleDownloading(true)
       try {
-        const response = await getReportsDownloadUsingRunInlineQuery(widgetPayload, format);
+        const params = {
+          apply_formatting: true,
+          apply_vis: true
+        }
+        const response = await getReportsDownloadUsingRunInlineQuery(
+          getDownloadPayload(widgetPayload, CONFIG_MAP[dbDetails?.dashboardKey], downloadWidgetType),
+          format,
+          params
+        );
         downloadCSV(response, dbDetails?.title, format);
         toggleDownloading(false)
         toggleDownloadPopup(false)
@@ -234,6 +244,7 @@ const DetailedInsightsAPI = ({
               uiConfig={{ width: window.innerWidth }}
               onDownload={() => {
                 toggleDownloadPopup(true)
+                setDownloadWidgetType("chart")
               }}
             />
           )
@@ -246,6 +257,7 @@ const DetailedInsightsAPI = ({
               filters={widgetAndTableFilters}
               onDownload={() => {
                 toggleDownloadPopup(true)
+                setDownloadWidgetType("table")
               }}
             />
           )

@@ -265,15 +265,16 @@ const CompareWidget = ({
             <LegendContainer
               screenWidth={uiConfig?.width}
               inViewMore={!config?.viewMore}
+              hasDownload={!!onDownload}
             >
               {getLegend(filters?.[0], filters?.[1])}
+              {
+                !!onDownload && (
+                  <Download onDownload={onDownload} />
+                )
+              }
             </LegendContainer>
           )}
-          {
-            !!onDownload && (
-              <Download onDownload={onDownload} />
-            )
-          }
         </HeaderContainer>
       </TextContainer>
       {!!chartOptions && (

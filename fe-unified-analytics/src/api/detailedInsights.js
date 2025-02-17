@@ -5,11 +5,11 @@ import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/Ap
 import { withTracing } from '../utils/helpers';
 import { getItemFromLocalStorage } from '../helpers/commonHelper';
 
-export const useFetchWidgetData = (payload, filters) => {
+export const useFetchWidgetData = (payload, filters, params) => {
   return useQuery(
     ['detailedInsights', { ...filters }],
     () => (
-      withTracing(getLookerData, payload)
+      withTracing(getLookerData, payload, params)
     ),
     {
       staleTime: Infinity,
