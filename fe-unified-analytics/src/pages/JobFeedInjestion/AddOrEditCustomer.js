@@ -18,6 +18,7 @@ import {
 } from "../../helpers/axiosClient";
 import { DATE_FORMATS, FEED_MAPPING_FIELDS } from "./contants";
 import CloseIcon from "@mui/icons-material/Close";
+import ManualMapping from "./ManualMapping";
 
 const AddOrEditCustomer = (props) => {
   const {
@@ -28,9 +29,9 @@ const AddOrEditCustomer = (props) => {
     setSelectedClient,
     setIsAddEditMode,
     setSnackBarState,
+    feedSchemaMappingMetadata,
+    setFeedSchemaMappingMetadata,
   } = props;
-  const [feedSchemaMappingMetadata, setFeedSchemaMappingMetadata] =
-    useState(FEED_MAPPING_FIELDS);
 
   const [nodesState, setNodesState] = useState({
     allNodes: [],
@@ -42,6 +43,7 @@ const AddOrEditCustomer = (props) => {
   const [jobFeedMapping, setJobFeedMapping] = useState([]);
   const [isenterManual, setIsEnterManual] = useState(false);
   const [isAddManualFeed, setIsAddManualFeed] = useState(false);
+
   // const getCountriesList = async () => {
   //   setIsCountriesListLoading(true);
   //   try {
@@ -79,7 +81,6 @@ const AddOrEditCustomer = (props) => {
         setShowMapping(true);
       }
     } catch (error) {
-      setIsEnterManual(true);
       if (selectedClient && formState.schemaMappings) {
         const updateSchemaMappingMetadata = feedSchemaMappingMetadata.map(
           (field) => {
@@ -88,6 +89,9 @@ const AddOrEditCustomer = (props) => {
           }
         );
         setFeedSchemaMappingMetadata(updateSchemaMappingMetadata);
+        setIsAddManualFeed(true);
+      } else {
+        setIsEnterManual(true);
       }
     } finally {
       setIsFeedMappingLoading(false);
@@ -165,7 +169,7 @@ const AddOrEditCustomer = (props) => {
       ),
     }));
   };
-  const hnadleFeedMapInputChange = (e, field) => {
+  const handleFeedMapInputChange = (e, field) => {
     const feedMeetaTemp = feedSchemaMappingMetadata.map((metaField) => {
       if (metaField.fieldName === field.fieldName) {
         metaField.mappedKeyValue = e.target.value;
@@ -175,6 +179,9 @@ const AddOrEditCustomer = (props) => {
     setFeedSchemaMappingMetadata(feedMeetaTemp);
   };
   const handleEditModeClose = () => {
+    setFeedSchemaMappingMetadata(
+      JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS))
+    );
     setIsAddEditMode(false);
     setSelectedClient(null);
     setFormState({
@@ -209,10 +216,11 @@ const AddOrEditCustomer = (props) => {
       "jobUrl",
     ];
     const missingFields = mandatoryFields.filter((field) => {
-      if (field === "jobCatgory") {
-        return !formState[field] || formState[field].length === 0;
+      const value = formState[field];
+      if (field === "country" || field === "jobCategory") {
+        return !Array.isArray(value) || value.length === 0;
       }
-      return !formState[field];
+      return !value;
     });
 
     const missingFieldsInFeedMap = feedSchemaMappingMetadata.filter(
@@ -296,6 +304,9 @@ const AddOrEditCustomer = (props) => {
               numberOfDocumentsToUpload: 0,
             },
           });
+          setFeedSchemaMappingMetadata(
+            JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS))
+          );
         }
       } else {
         const response = await mediaPlannerClient.post("/client", postData);
@@ -321,6 +332,9 @@ const AddOrEditCustomer = (props) => {
               numberOfDocumentsToUpload: 0,
             },
           });
+          setFeedSchemaMappingMetadata(
+            JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS))
+          );
         }
       }
     } catch (error) {
@@ -729,9 +743,6 @@ const AddOrEditCustomer = (props) => {
                   onClick={() => {
                     setIsAddManualFeed(true);
                     setIsEnterManual(false);
-                    if (!selectedClient && !formState.schemaMappings) {
-                      setFeedSchemaMappingMetadata(FEED_MAPPING_FIELDS);
-                    }
                   }}
                 >
                   Enter Manually
@@ -739,125 +750,11 @@ const AddOrEditCustomer = (props) => {
               </Box>
             )}
             {isAddManualFeed ? (
-              <Box
-                className="showMappedJobsContainer"
-                sx={{
-                  display: "flex",
-                  gap: 2,
-                  flexDirection: "row",
-                  maxHeight: "900px",
-                  transition: "max-height 0.3s ease-in-out",
-                  overflow: "hidden",
-                  border: "1px solid",
-                  borderColor: "border.main",
-                  borderRadius: "8px",
-                  p: 4,
-                }}
-              >
-                <Box
-                  className="MappedNodesContainer"
-                  sx={{
-                    flex: 5,
-                    border: "1px solid",
-                    borderColor: "border.main",
-                    borderRadius: "8px",
-                    overflowY: "scroll",
-                  }}
-                >
-                  <Box
-                    className="mappedNodeHeader"
-                    sx={{
-                      display: "grid",
-                      gridGap: "8px",
-                      gridTemplateColumns: "repeat(12, 1fr)",
-
-                      borderBottom: "1px solid",
-                      borderColor: "border.main",
-                      p: 1,
-                      backgroundColor: "background.light",
-                      borderRadius: "8px 8px 0 0",
-                      position: "sticky",
-                      top: 0,
-                      zIndex: 100,
-                    }}
-                  >
-                    <Typography
-                      variant="subtitle2Medium"
-                      color="plainGray.700"
-                      sx={{
-                        gridColumnStart: 2,
-                        gridColumnEnd: 7,
-                      }}
-                    >
-                      Joveo Fields
-                    </Typography>
-                    <Typography
-                      variant="subtitle2Medium"
-                      color="plainGray.700"
-                      sx={{
-                        gridColumnStart: 8,
-                        gridColumnEnd: 12,
-                      }}
-                    >
-                      Feed Nodes
-                    </Typography>
-                  </Box>
-                  <Box className="mappedNodeBody">
-                    {feedSchemaMappingMetadata.map((field, index) => {
-                      return (
-                        <Box
-                          sx={{
-                            p: 1,
-                            alignItems: "center",
-                            display: "grid",
-                            gridGap: "8px",
-                            gridTemplateColumns: "repeat(12, 1fr)",
-                          }}
-                          key={index}
-                        >
-                          <Typography
-                            variant="subtitle2Regular"
-                            color="plainGray.700"
-                            sx={{
-                              backgroundColor: "background.main",
-                              borderRadius: "8px",
-                              px: 1.25,
-                              py: 1,
-                              gridColumnStart: 2,
-                              gridColumnEnd: 6,
-                            }}
-                          >
-                            {field.label}
-                            {(field?.mandatory ||
-                              (isDateFieldMapped &&
-                                field.dbField === "dateFormat")) &&
-                              "*"}
-                          </Typography>
-                          <ArrowForwardIcon
-                            sx={{
-                              gridColumnStart: 6,
-                              gridColumnEnd: 8,
-                              justifySelf: "center",
-                            }}
-                          />
-
-                          <IrisTextField
-                            value={field.mappedKeyValue || ""}
-                            mergeHelperTextElement={false}
-                            sx={{
-                              gridColumnStart: 8,
-                              gridColumnEnd: 12,
-                              minWidth: "240px",
-                            }}
-                            onChange={(e) => hnadleFeedMapInputChange(e, field)}
-                            placeholder={`Enter ${field.label}`}
-                          />
-                        </Box>
-                      );
-                    })}
-                  </Box>
-                </Box>
-              </Box>
+              <ManualMapping
+                feedSchemaMappingMetadata={feedSchemaMappingMetadata}
+                handleFeedMapInputChange={handleFeedMapInputChange}
+                isDateFieldMapped={isDateFieldMapped}
+              />
             ) : (
               <Box
                 className="showMappedJobsContainer"

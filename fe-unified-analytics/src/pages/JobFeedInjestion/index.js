@@ -17,10 +17,14 @@ import { tableHeaderArr } from "./data";
 import { mediaPlannerClient } from "../../helpers/axiosClient";
 
 import AddOrEditCustomer from "./AddOrEditCustomer";
+import { FEED_MAPPING_FIELDS } from "./contants";
 
 const MpEditIcon = () => <EditIcon sx={{ color: "icon.dark" }} />;
 
 const JobFeedInjestion = () => {
+  const [feedSchemaMappingMetadata, setFeedSchemaMappingMetadata] = useState(
+    JSON.parse(JSON.stringify(FEED_MAPPING_FIELDS))
+  );
   const [isAddEditMode, setIsAddEditMode] = useState(false);
   const [clientList, setClientList] = useState([]);
   const [currentPage, setCurrentPage] = useState(0);
@@ -168,6 +172,7 @@ const JobFeedInjestion = () => {
     if (isAddEditMode) return;
     getClientList();
   }, [isAddEditMode]);
+
   return (
     <ThemeProvider theme={IrisTheme}>
       <CssBaseline></CssBaseline>
@@ -210,6 +215,8 @@ const JobFeedInjestion = () => {
             setIsAddEditMode={setIsAddEditMode}
             setSelectedClient={setSelectedClient}
             setSnackBarState={setSnackBarState}
+            feedSchemaMappingMetadata={feedSchemaMappingMetadata}
+            setFeedSchemaMappingMetadata={setFeedSchemaMappingMetadata}
           />
         ) : (
           <Box
