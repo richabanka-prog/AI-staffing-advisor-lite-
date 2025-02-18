@@ -684,7 +684,6 @@ const Reports = ({
     if (!!location.state) {
       setLocationState(location.state)
     }
-    return () => setLocationState(null);
   }, [advancedFilterOptions, location.state])
 
   useEffect(() => {
