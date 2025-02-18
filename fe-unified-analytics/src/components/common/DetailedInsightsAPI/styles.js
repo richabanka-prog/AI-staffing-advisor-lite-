@@ -15,11 +15,11 @@ export const DetailedInsightsAPIContainer = styled.div`
   }
 `;
 export const FilterContainer = styled.div`
-  width: ${props => props.isLoading ? "0%" : "25%"};
+  width: ${props => props.isLoading ? "0" : "20%"};
   height: 100%;
 `;
 export const WidgetsContainer = styled.div`
-  width: 70%;
+  width: 75%;
   height: 100%;
   display: flex;
   flex-direction: column;
