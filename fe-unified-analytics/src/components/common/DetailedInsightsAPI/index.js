@@ -203,10 +203,7 @@ const DetailedInsightsAPI = ({
 
   return (
     <DetailedInsightsAPIContainer>
-      <FilterContainer
-        screenWidth={window.innerWidth}
-        setupDone={!isFilterDataLoading}
-      >
+      <FilterContainer isLoading={isFilterDataLoading && widgetResponseStatus !== "success"}>
         {!!filterData && !isFilterDataLoading && (
           <FilterWidget
             data={filterData}
@@ -225,9 +222,7 @@ const DetailedInsightsAPI = ({
           )
         }
       </FilterContainer>
-      <WidgetsContainer
-        screenWidth={window.innerWidth}
-      >
+      <WidgetsContainer>
         {
           (widgetResponseStatus !== "success" && !isFilterDataLoading) && (
             <LoaderContainer>

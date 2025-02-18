@@ -92,7 +92,8 @@ const parseFilters = (filters, config) => {
 export const buildPayload = ({
   filters,
   models,
-  dbDetails
+  dbDetails,
+  downloadWidgetType = "chart"
 }) => {
   if (!dbDetails || !models || !filters) return null
 
@@ -103,7 +104,7 @@ export const buildPayload = ({
   return {
     "model": getModel(models),
     "fields": payloadMap.fields,
-    "dynamic_fields": payloadMap.dynamicFields,
+    "dynamic_fields": payloadMap.dynamicFields.ui[downloadWidgetType],
     filters: parsedFilters,
     "limit": "3000",
     "pivots": [],
@@ -142,6 +143,7 @@ export const getDownloadPayload = (payload, config, type) => {
     ...payload,
     vis_config: {
       ...config.vis_config[type]
-    }
+    },
+    "dynamic_fields": config.dynamicFields.download[type],
   }
 }

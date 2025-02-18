@@ -15,9 +15,8 @@ export const DetailedInsightsAPIContainer = styled.div`
   }
 `;
 export const FilterContainer = styled.div`
-  width: 25%;
+  width: ${props => props.isLoading ? "0%" : "25%"};
   height: 100%;
-  /* flex: 1; */
 `;
 export const WidgetsContainer = styled.div`
   width: 70%;
