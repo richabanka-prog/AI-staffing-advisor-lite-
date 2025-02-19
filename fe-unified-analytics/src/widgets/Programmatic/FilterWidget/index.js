@@ -187,13 +187,14 @@ const FilterWidget = ({
 
   useEffect(() => {
     if (!!filteredData?.length && !!config) {
-      const storedFilterGroup = JSON.parse(localStorage.getItem(globalFilters?.clientId));
+      const key = `${dashboardKey}-${globalFilters?.clientId || "order"}`
+      const storedFilterGroup = JSON.parse(localStorage.getItem(key));
       const updatedStoredFilterGroup = filterOptionsBasedOnFilteredData(storedFilterGroup, filteredData);
       const initialFilterGroups = updatedStoredFilterGroup || parseGroupData(filteredData, config);
       setFilterGroups(initialFilterGroups);
       setPreviousGroups(initialFilterGroups);
     }
-  }, [filteredData, config]);
+  }, [filteredData, config, dashboardKey, globalFilters]);
 
   useEffect(() => {
     let toSet = null;
@@ -296,8 +297,9 @@ const FilterWidget = ({
         });
       });
 
+      const key = `${dashboardKey}-${globalFilters?.clientId || "order"}`
       localStorage.setItem(
-        globalFilters?.clientId || "order",
+        key,
         JSON.stringify(filterGroupsCopy)
       );
       setSelected(final);
