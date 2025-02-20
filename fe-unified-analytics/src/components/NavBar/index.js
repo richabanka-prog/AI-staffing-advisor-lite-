@@ -174,7 +174,7 @@ const NavBar = ({
               </InsightIconContainer>
             )}
             {isRoadmapFeatureEnabled && (
-              <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`} state={{ prevLocation: location.pathname, prevSearchParams: searchParams.toString() }}>
+              <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`} state={{ prevLocation: location.pathname}}>
                 <RoadmapLogo>
                   <Tooltip text="What's new" position="bottom">
                     <Icon
