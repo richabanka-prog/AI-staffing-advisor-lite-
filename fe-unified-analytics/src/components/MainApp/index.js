@@ -4,6 +4,8 @@ import React, {
   useRef,
   useMemo,
   useCallback,
+  lazy,
+  Suspense,
 } from "react";
 import {
   useSearchParams,
@@ -81,7 +83,6 @@ import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
 import { toFilterExpression } from "../../utils/helpers";
-import JobFeedInjestion from "../../pages/JobFeedInjestion";
 import {
   UPGRADE_ROUTE,
   CAREER_SITE_ROUTE,
@@ -114,6 +115,7 @@ import Roadmap from "../../pages/Roadmap";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
 import InsightSidebar from "../InsightSidebar";
 
+const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location);
   useEffect(() => {
@@ -725,8 +727,27 @@ function MainApp() {
           <Routes>
             <Route
               path={SMP_JOB_INGESTION_ROUTE_IDENTIFIER}
-              element={<JobFeedInjestion />}
+              // element={<JobFeedInjestion />}
+              element={
+                <Suspense
+                  fallback={
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        height: "100%",
+                      }}
+                    >
+                      <Loader size="medium" />
+                    </div>
+                  }
+                >
+                  <JobFeedInjestion />
+                </Suspense>
+              }
             />
+
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
             <Route
               path={`${MARKET_INSIGHTS_ROUTE}/*`}

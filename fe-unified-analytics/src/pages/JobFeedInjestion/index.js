@@ -183,6 +183,7 @@ const JobFeedInjestion = () => {
           overflowY: "auto",
           ...IrisTableStyles,
         }}
+        className="jobFeedInjestionParentContainer"
       >
         {snackBarstate.open && (
           <Snackbar
