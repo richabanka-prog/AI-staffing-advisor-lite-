@@ -257,6 +257,7 @@ const NavBarFilter = ({
     }
   }, [
     hierarchy,
+    currentProduct,
     searchParams,
     setSearchParams,
   ]);
