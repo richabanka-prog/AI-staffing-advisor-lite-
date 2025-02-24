@@ -9,7 +9,7 @@ export const CardWithDownArrowContainer = styled.div`
   border: 1px solid #e2e8f0;
   border-radius: 0.25rem;
   margin-bottom: 0.75rem;
-  width: max-content;
+  /* width: max-content; */
 `;
 
 export const TooltipArrow = styled.div`
@@ -17,7 +17,7 @@ export const TooltipArrow = styled.div`
   height: 25px;
   position: absolute;
   top: 100%;
-  left: ${props => props.value <= 5 ? `calc(0px + ${props.value * 3}px)` : props.value <= 15 ? `calc(${props.value}%)` : (props.value >= 85 && props.value <= 95) ? `calc(50% - 4px + ${props.value - 85}%)` : props.value >= 95 ? `calc(${100 - (100 - props.value)}% - 2.2rem)` : "50%"};
+  left: ${props => props.left};
   transform: ${props => (props.value <= 15 || props.value >= 85) ? "none" : "translateX(-50%)"};
   overflow: hidden;
 

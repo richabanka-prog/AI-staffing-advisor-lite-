@@ -32,20 +32,25 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
   }, [data, config, isRatioChecked]);
 
   const currentMonthDemand =
-    data?.length &&
-    Math.floor(data.at(-1)[config?.demandTargetKey]?.[config?.demandValueKey]);
+    data?.length ?
+      Math.floor(data.at(-1)[config?.demandTargetKey]?.[config?.demandValueKey]) : 0;
   const currentMonthSupply =
-    data?.length &&
-    Math.floor(data.at(-1)[config?.supplyTargetKey]?.[config?.supplyValueKey]);
+    data?.length ?
+      Math.floor(data.at(-1)[config?.supplyTargetKey]?.[config?.supplyValueKey]) : 0;
 
   const previousMonthDemand =
-    data?.length > 1 &&
-    Math.floor(data.at(-2)[config?.demandTargetKey]?.[config?.demandValueKey]);
+    data?.length > 1 ?
+      Math.floor(data.at(-2)[config?.demandTargetKey]?.[config?.demandValueKey]) : 0;
   const previousMonthSupply =
-    data?.length > 1 &&
-    Math.floor(data.at(-2)[config?.supplyTargetKey]?.[config?.supplyValueKey]);
+    data?.length > 1 ?
+      Math.floor(data.at(-2)[config?.supplyTargetKey]?.[config?.supplyValueKey]) : 0;
+
 
   const getDescription = (previousMonthValue, currentMonthValue) => {
+    if (previousMonthValue === 0) {
+      return "No data available";
+    }
+
     const change =
       ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100;
 
@@ -63,6 +68,10 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
   };
 
   const getDiffIcon = (previousMonthValue, currentmonthValue) => {
+    if (previousMonthValue === 0) {
+      return null;
+    }
+
     if (currentmonthValue === previousMonthValue) {
       return null;
     }

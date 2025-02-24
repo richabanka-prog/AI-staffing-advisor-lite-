@@ -24,6 +24,14 @@ export const ContentContainer = styled.div`
   justify-content: center;
   flex: 1;
 `
+export const ChartWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${props => !props.hasDescription ? "1.5rem" : "4rem"};
+  justify-content: center;
+  flex: 1;
+  padding: ${props => props.hasDescription ? "0" : "5rem 1rem 0 1rem"};
+`
 export const Description = styled.p`
   color: #718096;
   font-weight: 400;
