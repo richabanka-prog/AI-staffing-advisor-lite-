@@ -9,6 +9,8 @@ export const CATEGORY_ID = "category_mapping.talent_profile_id";
 export const CATEGORY_LABEL = "category_mapping.talent_profile_label";
 export const LOCATION_ID = "location_mapping.location_id";
 export const LOCATION_LABEL = "location_mapping.location_label";
+export const CATEGORY_ID_LOCATION = "location_mapping.talent_profile_id";
+export const LOCATION_COUNTRY = "location_mapping.location_country";
 
 export const CATEGORY_ID_COMPETITOR = "competitor_inbound_norm_jobs.category_id";
 export const CATEGORY_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_category_label";

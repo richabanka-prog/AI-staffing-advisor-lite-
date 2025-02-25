@@ -31,6 +31,7 @@ import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
 import Locked from "./Locked";
 import CompetitorInsights from "../CompetitorInsights";
+import CountryFilter from "./CountryFilter";
 
 import {
   CATEGORY_ID,
@@ -51,6 +52,8 @@ import {
   DEFAULT_CATEGORY_LABEL,
   DEFAULT_LOCATION_ID,
   DEFAULT_LOCATION_LABEL,
+  CATEGORY_ID_LOCATION,
+  LOCATION_COUNTRY,
 } from "./constants";
 import { getAgencyId, dropdownFormatter, UPDATED_AT_KEY } from "./helpers";
 
@@ -161,7 +164,8 @@ const MarketInsights = () => {
         .map((item) => ({
           id: `${item[LOCATION_ID]}`,
           value: `${item[LOCATION_LABEL]}`,
-          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID]}`,
+          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID_LOCATION]}`,
+          country: item[LOCATION_COUNTRY] || "USA",
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
@@ -174,6 +178,7 @@ const MarketInsights = () => {
           id: `${item[LOCATION_ID_COMPETITOR]}`,
           value: `${item[LOCATION_LABEL_COMPETITOR]}`,
           [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID_COMPETITOR]}`,
+          country: item[LOCATION_COUNTRY] || "USA",
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
@@ -364,32 +369,10 @@ const MarketInsights = () => {
               window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
             }
           />
-          <MultiSelectDropdown
-            options={locations}
+          <CountryFilter
+            locations={locations}
             selected={location}
             onChange={handleUpdateLocation}
-            title="Location"
-            displayFormatterHtml={
-              (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
-            }
-            dropdownButtonStyle={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                ? MULTISELECT_DROPDOWN_BUTTON_STYLE
-                : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
-            }
-            dropdownMenuStyle={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                ? MULTISELECT_DROPDOWN_MENU_STYLE
-                : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
-            }
-            customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-            style={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
-            }
           />
         </Filters>
         {
