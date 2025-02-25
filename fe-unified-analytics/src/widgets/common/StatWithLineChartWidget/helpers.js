@@ -353,6 +353,34 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
     if (!data?.length) return null;
   }
 
+  const seriesData = getSeriesData(data, config, filter)
+
+  const xAxisMin = (() => {
+    if (seriesData?.length === 1) {
+      if (seriesData[0]?.data?.length === 1) {
+        return seriesData[0]?.data[0]?.x
+      }
+    }
+    return undefined
+  })()
+
+  if (seriesData?.length === 1) {
+    if (seriesData[0]?.data?.length === 1) {
+      const x = seriesData[0].data[0].x
+      const y = seriesData[0].data[0].y
+      seriesData[0].data = [
+        {
+          y: y,
+          x: 0,
+        },
+        {
+          y: y,
+          x,
+        }
+      ]
+    }
+  }
+
   return {
     chart: {
       type: "spline",
@@ -370,6 +398,9 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
       {
         type: "datetime",
         tickLength: 0.8,
+        startOnTick: true,
+        endOnTick: true,
+        min: xAxisMin,
         labels: {
           formatter: function () {
             const d = parseDateToCurrentTimezone(this.value, "T");
@@ -431,6 +462,6 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
         },
       },
     },
-    series: getSeriesData(data, config, filter),
+    series: seriesData,
   };
 };

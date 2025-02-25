@@ -10,51 +10,32 @@ export const ESTIMATED_SALARY_CONFIG = {
   "xAxisType": "month",
   "dateYearTargetKey": "estimated_salary.year",
   "dateYearValueKey": "value",
-  "currencyTargetKey": "estimated_salary.currency_symbol",
+  "currencyTargetKey": "estimated_salary.currency",
   "currencyValueKey": "value"
 }
 
 export const ESTIMATED_SALARY_DATA = [
   {
-    "estimated_salary.currency_symbol": {
+    "estimated_salary.currency": {
       "value": "₹"
     },
     "estimated_salary.month_name": {
-      "value": "Jun"
+      "value": "Jan"
     },
     "estimated_salary.month": {
-      "value": 6
+      "value": 1
     },
     "estimated_salary.year": {
-      "value": 2024,
-      "rendered": "2024"
+      "value": 2025,
+      "rendered": "2025"
     },
     "estimated_salary.salary_percentile50": {
-      "value": 9639837.59,
-      "rendered": "9,639,837.59"
+      "value": 10455683.52,
+      "rendered": "10,455,683.52"
     }
   },
   {
-    "estimated_salary.currency_symbol": {
-      "value": "₹"
-    },
-    "estimated_salary.month_name": {
-      "value": "Jul"
-    },
-    "estimated_salary.month": {
-      "value": 7
-    },
-    "estimated_salary.year": {
-      "value": 2024,
-      "rendered": "2024"
-    },
-    "estimated_salary.salary_percentile50": {
-      "value": 9817303.15,
-      "rendered": "9,817,303.15"
-    }
-  },
-  {
-    "estimated_salary.currency_symbol": {
+    "estimated_salary.currency": {
       "value": "₹"
     },
     "estimated_salary.month_name": {
@@ -73,7 +54,7 @@ export const ESTIMATED_SALARY_DATA = [
     }
   },
   {
-    "estimated_salary.currency_symbol": {
+    "estimated_salary.currency": {
       "value": "₹"
     },
     "estimated_salary.month_name": {
@@ -92,7 +73,7 @@ export const ESTIMATED_SALARY_DATA = [
     }
   },
   {
-    "estimated_salary.currency_symbol": {
+    "estimated_salary.currency": {
       "value": "₹"
     },
     "estimated_salary.month_name": {
@@ -111,7 +92,7 @@ export const ESTIMATED_SALARY_DATA = [
     }
   },
   {
-    "estimated_salary.currency_symbol": {
+    "estimated_salary.currency": {
       "value": "₹"
     },
     "estimated_salary.month_name": {
@@ -127,6 +108,25 @@ export const ESTIMATED_SALARY_DATA = [
     "estimated_salary.salary_percentile50": {
       "value": 10171674.01,
       "rendered": "10,171,674.01"
+    }
+  },
+  {
+    "estimated_salary.currency": {
+      "value": "₹"
+    },
+    "estimated_salary.month_name": {
+      "value": "Dec"
+    },
+    "estimated_salary.month": {
+      "value": 12
+    },
+    "estimated_salary.year": {
+      "value": 2024,
+      "rendered": "2024"
+    },
+    "estimated_salary.salary_percentile50": {
+      "value": 10252738.74,
+      "rendered": "10,252,738.74"
     }
   }
 ]
