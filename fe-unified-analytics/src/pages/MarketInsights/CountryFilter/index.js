@@ -48,7 +48,7 @@ const CountryFilter = ({
       }
     });
     return metadata;
-  }, [locations, setCurrentEntity, selections, onChange]);
+  }, [locations, setCurrentEntity, selections, onChange, setCurrentEntity, setSearchText, setSelections]);
 
   const searchResults = useMemo(() => {
     if (!searchText) return [];
