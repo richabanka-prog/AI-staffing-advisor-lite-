@@ -7,10 +7,35 @@ import { getModel } from "../../../utils/helpers";
 
 export const DOWNLOAD_FORMAT_OPTIONS = [
   {
-    name: "XLS",
+    name: "Excel spreadsheet",
     value: "xlsx"
-  }
+  },
+  {
+    name: "TXT (Tab Separated Values)",
+    value: "txt"
+  },
+  {
+    name: "CSV",
+    value: "csv"
+  },
+  {
+    name: "JSON",
+    value: "json"
+  },
+  {
+    name: "HTML",
+    value: "html"
+  },
+  {
+    name: "Markdown",
+    value: "md"
+  },
+  {
+    name: "PNG (Image of visualisation)",
+    value: "png"
+  },
 ]
+
 
 export const CONFIG_MAP = {
   [DASHBOARD_MAP.hiringFunnel.dashboardKey]: HIRING_FUNNEL_CONFIG_MAP,

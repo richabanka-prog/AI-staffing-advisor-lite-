@@ -11,6 +11,7 @@ export const ReportDownloadFormContainer = styled.div`
   max-width: 35vw;
   padding: 1.2rem;
   gap: 1rem;
+  overflow-y: visible;
 
   @media screen and ${devices.mobile} {
     max-width: 100%;
@@ -42,6 +43,7 @@ export const InputContainer = styled.div`
 
   .DownloadSchedule__dropdown {
     z-index: auto;
+    background-color: #FFFFFF;
   }
 `
 export const Selections = styled.div`

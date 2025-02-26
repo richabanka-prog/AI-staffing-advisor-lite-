@@ -68,7 +68,7 @@ const ReportDownloadForm = ({
                   format: opt
                 }))
               }}
-              customOptionsContainerStyle={{ maxHeight: "8vh", width: "100%" }}
+              customOptionsContainerStyle={{ width: "100%" }}
               dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
             />
           </InputContainer>
