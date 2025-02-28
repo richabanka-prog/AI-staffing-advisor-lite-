@@ -118,6 +118,7 @@ const MarketInsights = () => {
   const { data: { data: categoryList = [] } = [], isLoading: isCategoriesLoading } =
     useFetchCategories(
       buildCategoriesPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      selectedTab === TABS[0].label ? true : !!agencyId
     );
 
   const { data: { data: miLocationList = [] } = [], isLoading: isMiLocationsLoading } =
@@ -252,7 +253,7 @@ const MarketInsights = () => {
 
   useEffect(() => {
     const hasLocationsLoaded = !!locations?.length && (locations.length !== 1 && locations[0].id !== DEFAULT_LOCATION_ID)
-    if (hasLocationsLoaded) {
+    if (hasLocationsLoaded && !!selectedTab) {
       const params = Object.fromEntries([...searchParams]);
       const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
       if (!!categoryId) {
@@ -260,15 +261,16 @@ const MarketInsights = () => {
         if (!!locationId && !!locations.find((loc) => loc.id === locationId)) {
           setLocation(locationId);
         } else {
-          setLocation(locations?.[0]?.id || "");
+          const locationId = selectedTab === TABS[0].label ? DEFAULT_LOCATION_ID : locations?.[0]?.id || ""
+          setLocation(locationId);
           setSearchParams({
             ...params,
-            [SEARCH_PARAMS_KEYS.LOCATION_ID]: locations?.[0]?.id || "",
+            [SEARCH_PARAMS_KEYS.LOCATION_ID]: locationId,
           });
         }
       }
     }
-  }, [locations, searchParams, setSearchParams]);
+  }, [locations, searchParams, setSearchParams, selectedTab]);
 
   useEffect(() => {
     if (locationGlobal?.pathname === COMPETITOR_INSIGHTS_ROUTE) {

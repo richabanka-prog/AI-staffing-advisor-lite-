@@ -11,7 +11,7 @@ export const buildCategoriesPayload = (lookerFilter, models) => {
   agencyId = lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
   clientId = lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
 
-  if (!clientId || !agencyId) return null;
+  if (!accountId || !subAccountId) return null;
 
   const payload = {
     model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
