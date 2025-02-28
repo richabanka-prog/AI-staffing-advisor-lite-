@@ -1,12 +1,12 @@
 export const getCountries = (locations) => {
   if (!locations?.length) return [];
-  return [...new Set(locations.map((location) => location.country).filter((country) => !!country))].map(item => ({ id: item, value: item }));
+  return [...new Set(locations.map((location) => location.countryLabel).filter((country) => !!country))].map(item => ({ id: item, value: item }));
 }
 
 export const getMSAs = (locations, country) => {
   if (!locations?.length) return [];
   if (!country) return locations;
-  return locations.filter((location) => location.country === country)
+  return locations.filter((location) => location.countryLabel === country)
 }
 
 export const getCountryMSAMetadata = ({
@@ -29,7 +29,7 @@ export const getCountryMSAMetadata = ({
       onSelect: (opt) => {
         setSelections({
           country: opt,
-          msa: ""
+          msa: null
         })
         setSearchText("")
         if (!!opt) {
@@ -44,6 +44,10 @@ export const getCountryMSAMetadata = ({
       selected: selections.msa,
       onSelect: (opt) => {
         setSearchText("")
+        setSelections(selections => ({
+          ...selections,
+          msa: opt
+        }))
         onChange(opt.id)
       },
       onBack: () => {
@@ -51,7 +55,7 @@ export const getCountryMSAMetadata = ({
         setCurrentEntity("country")
         setSelections(selections => ({
           ...selections,
-          msa: ""
+          msa: null
         }))
       }
     },

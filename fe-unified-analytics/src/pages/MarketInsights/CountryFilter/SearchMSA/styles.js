@@ -31,3 +31,11 @@ export const Result = styled.span`
     border-radius: 0.3rem;
   }
 `;
+
+export const EmptyContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 20rem;
+`;

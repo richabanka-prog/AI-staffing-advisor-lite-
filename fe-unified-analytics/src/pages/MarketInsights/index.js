@@ -54,6 +54,8 @@ import {
   DEFAULT_LOCATION_LABEL,
   CATEGORY_ID_LOCATION,
   LOCATION_COUNTRY,
+  LOCATION_COUNTRY_LABEL,
+  LOCATION_COUNTRY_CODE,
 } from "./constants";
 import { getAgencyId, dropdownFormatter, UPDATED_AT_KEY } from "./helpers";
 
@@ -165,7 +167,8 @@ const MarketInsights = () => {
           id: `${item[LOCATION_ID]}`,
           value: `${item[LOCATION_LABEL]}`,
           [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID_LOCATION]}`,
-          country: item[LOCATION_COUNTRY] || "USA",
+          countryCode: item[LOCATION_COUNTRY_CODE],
+          countryLabel: item[LOCATION_COUNTRY_LABEL],
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
@@ -178,7 +181,8 @@ const MarketInsights = () => {
           id: `${item[LOCATION_ID_COMPETITOR]}`,
           value: `${item[LOCATION_LABEL_COMPETITOR]}`,
           [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID_COMPETITOR]}`,
-          country: item[LOCATION_COUNTRY] || "USA",
+          countryCode: item[LOCATION_COUNTRY_CODE],
+          countryLabel: item[LOCATION_COUNTRY_LABEL],
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
@@ -247,7 +251,8 @@ const MarketInsights = () => {
   }, [categories, searchParams, setSearchParams]);
 
   useEffect(() => {
-    if (!!locations?.length) {
+    const hasLocationsLoaded = !!locations?.length && (locations.length !== 1 && locations[0].id !== DEFAULT_LOCATION_ID)
+    if (hasLocationsLoaded) {
       const params = Object.fromEntries([...searchParams]);
       const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
       if (!!categoryId) {

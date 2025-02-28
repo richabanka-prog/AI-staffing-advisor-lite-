@@ -19,7 +19,7 @@ const MSASelection = ({
             title={item.title}
             count={item.count}
             options={item.options}
-            selected={item.selected.id}
+            selected={item.selected?.id || ""}
             currentLevel={currentEntity}
             setCurrentLevel={setCurrentEntity}
             expandable={index !== (metadata.length - 1)}

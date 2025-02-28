@@ -42,6 +42,8 @@ export const buildMILocationsPayload = (categoryId, lookerFilter, models) => {
     model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
     view: "location_mapping",
     fields: [
+      "location_mapping.country_code",
+      "location_mapping.country_label",
       "location_mapping.location_id",
       "location_mapping.location_label",
       "location_mapping.talent_profile_id",

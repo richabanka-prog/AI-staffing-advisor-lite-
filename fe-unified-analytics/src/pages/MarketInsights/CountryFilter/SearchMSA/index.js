@@ -1,9 +1,11 @@
 import {
   Result,
-  SearchMSAContainer
+  SearchMSAContainer,
+  EmptyContainer
 } from "./styles";
 
 import Icon from "../../../../components/common/Icon";
+import EmptyText from "../../../../components/common/EmptyText";
 
 const SearchMSA = ({
   results,
@@ -14,13 +16,20 @@ const SearchMSA = ({
   return (
     <SearchMSAContainer className={className}>
       {
+        !results?.length && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
         results?.map((result) => (
           <Result
             key={result.id}
             selected={result.id === selected}
             onClick={() => onSelect(result)}
           >
-            {`${result.country} > ${result.value}`}
+            {`${result.countryLabel} > ${result.value}`}
             {
               (result.id === selected) && (
                 <Icon

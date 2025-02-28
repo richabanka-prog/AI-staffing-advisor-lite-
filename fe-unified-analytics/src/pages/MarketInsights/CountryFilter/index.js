@@ -66,19 +66,14 @@ const CountryFilter = ({
   }, [locations, selections?.country?.id])
 
   useEffect(() => {
-    if (locations?.length > 1) {
+    if (locations?.length > 1 && !!countries?.length && !!msas?.length) {
       setSelections(sel => {
-        if (!!selected && !!countries?.length && !!msas?.length) {
+        if (!sel.country && !sel.msa && !!selected) {
           const msa = msas.find(item => item.id === selected)
-          const country = countries.find(item => item.id === msa?.country)
+          const country = countries.find(item => item.id === msa?.countryLabel)
           return {
             country,
             msa
-          }
-        } else if (!sel.country && !sel.msa) {
-          return {
-            country: countries[0],
-            msa: msas[0]
           }
         }
         return sel;
@@ -122,6 +117,13 @@ const CountryFilter = ({
                   results={searchResults}
                   selected={selections.msa?.id}
                   onSelect={(option) => {
+                    setSelections({
+                      country: {
+                        id: option.countryLabel,
+                        value: option.countryLabel
+                      },
+                      msa: option
+                    })
                     onChange(option.id)
                     toggleDropdown(false)
                   }}
