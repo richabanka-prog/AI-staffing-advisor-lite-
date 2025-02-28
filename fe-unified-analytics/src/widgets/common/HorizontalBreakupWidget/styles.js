@@ -28,7 +28,7 @@ export const ChartWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => !props.hasDescription ? "1.5rem" : "4rem"};
-  justify-content: center;
+  justify-content: flex-end;
   flex: 1;
   padding: ${props => props.hasDescription ? "0" : "5rem 1rem 0 1rem"};
 `
