@@ -51,20 +51,20 @@ export const HIRING_DIFFICULTY_CONFIG = {
 export const HIRING_DIFFICULTY_DATA = [
   {
     "talent_neuron_hiring_difficulty.hiring_difficulty_label": {
-      "value": "Very difficult"
+      "value": "Good"
     },
     "talent_neuron_hiring_difficulty.location_label": {
-      "value": "Cambridge MSA, Cambridgeshire",
-      "filterable_value": "\"Cambridge MSA, Cambridgeshire\""
+      "value": "Albany MSA, GA",
+      "filterable_value": "\"Albany MSA, GA\""
     },
     "talent_neuron_hiring_difficulty.hiring_difficulty_score": {
-      "value": "10"
+      "value": "3"
     },
     "talent_neuron_supply_demand_ratio.supply_demand_ratio": {
-      "value": 0.4
+      "value": 8.5
     },
     "talent_neuron_hiring_difficulty.date": {
-      "value": "2025-01-01"
+      "value": "2024-12-01"
     }
   }
 ]

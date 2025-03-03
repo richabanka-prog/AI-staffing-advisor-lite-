@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 export const CardWithDownArrowContainer = styled.div`
   height: 110px;
+  width: 100px;
   position: relative;
   background: white;
   box-shadow: 0px 2px 12px 0px rgba(0, 0, 0, 0.2);
@@ -9,7 +10,6 @@ export const CardWithDownArrowContainer = styled.div`
   border: 1px solid #e2e8f0;
   border-radius: 0.25rem;
   margin-bottom: 0.75rem;
-  /* width: max-content; */
 `;
 
 export const TooltipArrow = styled.div`
@@ -47,4 +47,9 @@ export const Label = styled.div`
   line-height: normal;
 `;
 
-export const CardContent = styled.div``;
+export const CardContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+`;
