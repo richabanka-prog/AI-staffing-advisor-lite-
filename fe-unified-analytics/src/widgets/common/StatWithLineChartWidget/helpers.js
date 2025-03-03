@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { format } from "date-fns";
+import { format, subMonths } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
@@ -330,7 +330,7 @@ const getYAxisData = (data, config, filter) => {
 export const constructChart = (data, config, filter, currencySign, uiConfig) => {
   if (!data?.length || !config) return null;
 
-  let yAxisTargetKey, yAxisValueKey, type;
+  let yAxisTargetKey, yAxisValueKey, type, hasDummyPoint;
 
   if (filter) {
     ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
@@ -368,10 +368,12 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
     if (seriesData[0]?.data?.length === 1) {
       const x = seriesData[0].data[0].x
       const y = seriesData[0].data[0].y
+      const subtractedDate = subMonths(new Date(x), 1)
+      hasDummyPoint = true
       seriesData[0].data = [
         {
           y: y,
-          x: 0,
+          x: Date.parse(subtractedDate),
         },
         {
           y: y,
@@ -403,6 +405,9 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
         min: xAxisMin,
         labels: {
           formatter: function () {
+            if (hasDummyPoint) {
+              if (!!this.isFirst) return ""
+            }
             const d = parseDateToCurrentTimezone(this.value, "T");
             const month = format(d, "MMM");
             if (config?.xAxisType === "month") {

@@ -48,7 +48,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
 
   const getDescription = (previousMonthValue, currentMonthValue) => {
     if (previousMonthValue === 0) {
-      return "No data available";
+      return "";
     }
 
     const change =
