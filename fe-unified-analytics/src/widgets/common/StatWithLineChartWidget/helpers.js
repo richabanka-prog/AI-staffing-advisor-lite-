@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { format, subMonths } from "date-fns";
+import { compareAsc, format, subMonths } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
@@ -269,6 +269,9 @@ function getSeriesData(data, config, filter) {
       },
     ];
   }
+  seriesData.forEach(series => {
+    series.data.sort((a, b) => compareAsc(new Date(a.x), new Date(b.x)));
+  });
   return seriesData;
 }
 
@@ -424,9 +427,8 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const d = parseDateToCurrentTimezone(this.x, "T");
-        const month = format(d, "MMM");
-        const year = d.getUTCFullYear();
-        const title = config?.xAxisType === "month" ? `${month} ${year}` : formatDate(this.x)
+        const formattedMonth = format(d, "MMM, yyyy");
+        const title = config?.xAxisType === "month" ? formattedMonth : formatDate(this.x)
         const formattedValue = formatNumberThousandSeparatedWithoutCurrency(
           this.y
         );

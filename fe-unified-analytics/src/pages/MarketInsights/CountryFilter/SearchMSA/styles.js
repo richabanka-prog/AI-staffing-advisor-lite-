@@ -38,4 +38,6 @@ export const EmptyContainer = styled.div`
   justify-content: center;
   height: 100%;
   min-height: 20rem;
+  min-width: 15rem;
+  flex: 1;
 `;

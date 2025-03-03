@@ -1,6 +1,8 @@
 export const getCountries = (locations) => {
   if (!locations?.length) return [];
-  return [...new Set(locations.map((location) => location.countryLabel).filter((country) => !!country))].map(item => ({ id: item, value: item }));
+  return [...new Set(locations.map((location) => location.countryLabel)
+    .filter((country) => !!country))].map(item => ({ id: item, value: item }))
+    .sort((a, b) => a.value.localeCompare(b.value));
 }
 
 export const getMSAs = (locations, country) => {

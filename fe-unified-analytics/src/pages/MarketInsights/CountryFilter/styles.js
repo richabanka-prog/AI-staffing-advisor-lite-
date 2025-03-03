@@ -61,7 +61,7 @@ export const Content = styled.div`
   }
 
   .search-msa {
-    min-width: 100%;
+    width: 100%;
     max-height: 20rem;
     overflow-y: auto;
   }

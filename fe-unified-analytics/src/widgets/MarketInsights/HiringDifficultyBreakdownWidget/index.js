@@ -10,7 +10,6 @@ import {
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 
-import EmptyText from "../../../components/common/EmptyText";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
@@ -21,42 +20,45 @@ const HiringDifficultyBreakdownWidget = ({ data, config, uiConfig }) => {
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {!!data?.length && (
-        <ContentContainer>
-          <StatsContainer
-            screenWidth={uiConfig?.width}
-            orientation={orientation}
-          >
-            {!!data?.length &&
-              data.map((item, index) => (
-                <StatsCard
-                  screenWidth={uiConfig?.width}
-                  icon={
-                    item[config.hiringDifficultyBreakdownIconTargetKey][
+      {
+        !!data?.length && (
+          <ContentContainer>
+            <StatsContainer
+              screenWidth={uiConfig?.width}
+              orientation={orientation}
+            >
+              {!!data?.length &&
+                data.map((item, index) => (
+                  <StatsCard
+                    screenWidth={uiConfig?.width}
+                    icon={
+                      item?.[config.hiringDifficultyBreakdownIconTargetKey]?.[
                       config.valueKey
-                    ]
-                  }
-                  title={
-                    item[config.hiringDifficultyBreakdownTitleTargetKey][
+                      ]
+                    }
+                    title={
+                      item?.[config.hiringDifficultyBreakdownTitleTargetKey]?.[
                       config.valueKey
-                    ]
-                  }
-                  value={
-                    item[config.hiringDifficultyBreakdownValueTargetKey][
+                      ]
+                    }
+                    value={
+                      item?.[config.hiringDifficultyBreakdownValueTargetKey]?.[
                       config.valueKey
-                    ]
-                  }
-                  description={
-                    item[config.hiringDifficultyBreakdownDescriptionTargetKey][
+                      ]
+                    }
+                    description={
+                      item?.[config.hiringDifficultyBreakdownDescriptionTargetKey]?.[
                       config.valueKey
-                    ]
-                  }
-                  key={index}
-                />
-              ))}
-          </StatsContainer>
-        </ContentContainer>
-      )}
+                      ]
+                    }
+                    titleAtTop
+                    key={index}
+                  />
+                ))}
+            </StatsContainer>
+          </ContentContainer>
+        )
+      }
       {!data?.length && <WidgetEmptyState />}
     </HiringDifficultyBreakdownWidgetContainer>
   );
