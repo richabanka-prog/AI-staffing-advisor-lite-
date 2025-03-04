@@ -4,8 +4,8 @@ import { getLookerData } from "../services/apis";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
-export const useFetchCategories = (payload) => {
-  const enabled = !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+export const useFetchCategories = (payload, apiEnabled) => {
+  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
 
   return useQuery(
     ["categories", { ...payload?.filters }],

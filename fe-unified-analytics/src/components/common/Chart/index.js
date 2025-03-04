@@ -1,11 +1,11 @@
 import React from 'react';
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import HC_rounded from "highcharts-rounded-corners";
+// import HC_rounded from "highcharts-rounded-corners";
 import Heat from "highcharts/modules/heatmap";
 import HSMap from "highcharts/modules/map";
 
-HC_rounded(Highcharts);
+// HC_rounded(Highcharts);
 Heat(Highcharts);
 HSMap(Highcharts);
 

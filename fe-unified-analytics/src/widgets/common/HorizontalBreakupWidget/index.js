@@ -7,7 +7,8 @@ import {
   ContentContainer,
   InfoContainer,
   Arrow,
-  IconContainer
+  IconContainer,
+  ChartWrapper
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -63,7 +64,7 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
       {
         !!data?.length && (
           <ContentContainer>
-            <div style={{ padding: !description ? "5rem 1rem 0 1rem" : "0" }}>
+            <ChartWrapper hasDescription={!!description}>
               <HorizontalBreakupChart
                 breakup={hiringDifficultyScoreBreakup}
                 colors={config.colors}
@@ -74,7 +75,7 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
               {
                 !!description && <Description>{description}</Description>
               }
-            </div>
+            </ChartWrapper>
           </ContentContainer>
         )
       }

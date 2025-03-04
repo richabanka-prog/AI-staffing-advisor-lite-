@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { format } from "date-fns";
+import { compareAsc, format, subMonths } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
@@ -269,6 +269,9 @@ function getSeriesData(data, config, filter) {
       },
     ];
   }
+  seriesData.forEach(series => {
+    series.data.sort((a, b) => compareAsc(new Date(a.x), new Date(b.x)));
+  });
   return seriesData;
 }
 
@@ -330,7 +333,7 @@ const getYAxisData = (data, config, filter) => {
 export const constructChart = (data, config, filter, currencySign, uiConfig) => {
   if (!data?.length || !config) return null;
 
-  let yAxisTargetKey, yAxisValueKey, type;
+  let yAxisTargetKey, yAxisValueKey, type, hasDummyPoint;
 
   if (filter) {
     ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
@@ -353,6 +356,36 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
     if (!data?.length) return null;
   }
 
+  const seriesData = getSeriesData(data, config, filter)
+
+  const xAxisMin = (() => {
+    if (seriesData?.length === 1) {
+      if (seriesData[0]?.data?.length === 1) {
+        return seriesData[0]?.data[0]?.x
+      }
+    }
+    return undefined
+  })()
+
+  if (seriesData?.length === 1) {
+    if (seriesData[0]?.data?.length === 1) {
+      const x = seriesData[0].data[0].x
+      const y = seriesData[0].data[0].y
+      const subtractedDate = subMonths(new Date(x), 1)
+      hasDummyPoint = true
+      seriesData[0].data = [
+        {
+          y: y,
+          x: Date.parse(subtractedDate),
+        },
+        {
+          y: y,
+          x,
+        }
+      ]
+    }
+  }
+
   return {
     chart: {
       type: "spline",
@@ -370,8 +403,14 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
       {
         type: "datetime",
         tickLength: 0.8,
+        startOnTick: true,
+        endOnTick: true,
+        min: xAxisMin,
         labels: {
           formatter: function () {
+            if (hasDummyPoint) {
+              if (!!this.isFirst) return ""
+            }
             const d = parseDateToCurrentTimezone(this.value, "T");
             const month = format(d, "MMM");
             if (config?.xAxisType === "month") {
@@ -388,9 +427,8 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const d = parseDateToCurrentTimezone(this.x, "T");
-        const month = format(d, "MMM");
-        const year = d.getUTCFullYear();
-        const title = config?.xAxisType === "month" ? `${month} ${year}` : formatDate(this.x)
+        const formattedMonth = format(d, "MMM, yyyy");
+        const title = config?.xAxisType === "month" ? formattedMonth : formatDate(this.x)
         const formattedValue = formatNumberThousandSeparatedWithoutCurrency(
           this.y
         );
@@ -431,6 +469,6 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
         },
       },
     },
-    series: getSeriesData(data, config, filter),
+    series: seriesData,
   };
 };

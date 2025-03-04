@@ -1,6 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Highcharts from "highcharts";
+import { compareAsc } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
@@ -60,6 +61,21 @@ export const constructChartOptions = (data, config, isRatio = false, uiConfig) =
       },
     ];
   } else {
+    const seriesData = data.map((item) => ({
+      x: Date.parse(
+        getDateStringFromMonthAndYear(
+          item[dateMonthTargetKey]?.[dateMonthValueKey],
+          item[dateYearTargetKey]?.[dateYearValueKey]
+        )
+      ),
+      y:
+        item[supplyTargetKey]?.[supplyValueKey] &&
+          item[demandTargetKey]?.[demandValueKey]
+          ? item[supplyTargetKey][supplyValueKey] /
+          item[demandTargetKey][demandValueKey]
+          : 0,
+    }))
+    seriesData.sort((a, b) => compareAsc(new Date(a.x), new Date(b.x)));
     series = [
       {
         name: "Supply demand ratio",
@@ -69,20 +85,7 @@ export const constructChartOptions = (data, config, isRatio = false, uiConfig) =
           enabled: !!data && data.length === 1,
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
-        data: data.map((item) => ({
-          x: Date.parse(
-            getDateStringFromMonthAndYear(
-              item[dateMonthTargetKey]?.[dateMonthValueKey],
-              item[dateYearTargetKey]?.[dateYearValueKey]
-            )
-          ),
-          y:
-            item[supplyTargetKey]?.[supplyValueKey] &&
-            item[demandTargetKey]?.[demandValueKey]
-              ? item[supplyTargetKey][supplyValueKey] /
-                item[demandTargetKey][demandValueKey]
-              : 0,
-        })),
+        data: seriesData,
       },
     ];
   }
