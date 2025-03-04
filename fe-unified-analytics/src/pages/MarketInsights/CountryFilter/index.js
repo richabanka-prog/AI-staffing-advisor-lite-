@@ -84,6 +84,14 @@ const CountryFilter = ({
   useOnClickOutside(contentRef, () => {
     setSearchText("")
     toggleDropdown(false)
+    if (!selections.country || !selections.msa) {
+      const msa = msas.find(item => item.id === selected)
+      const country = countries.find(item => item.id === msa?.countryLabel)
+      setSelections({
+        country,
+        msa
+      })
+    }
   })
 
   return (
