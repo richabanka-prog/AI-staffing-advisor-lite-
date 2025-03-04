@@ -66,17 +66,20 @@ module.exports = function (app) {
     })
   );
   app.use(
-    "/api/v1",
+    "/sales-media-planner",
     createProxyMiddleware({
       target: "http://sales-media-planner.staging.joveo.com", // the target server
-      changeOrigin: true, // enable/disable the host header
+      changeOrigin: true,
+      pathRewrite: { "^/sales-media-planner/": "" },
     })
   );
   app.use(
     "/get_countries_code",
     createProxyMiddleware({
       target: "http://ds-location-service.staging.joveo.com", // the target server
-      changeOrigin: true, // enable/disable the host header
+      changeOrigin: true,
+
+      // enable/disable the host header
     })
   );
 };

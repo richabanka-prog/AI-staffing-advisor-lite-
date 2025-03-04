@@ -1,0 +1,198 @@
+import React from "react";
+import { Box, Typography } from "@mui/material";
+import Diversity1Icon from "@mui/icons-material/Diversity1";
+import PersonSearchIcon from "@mui/icons-material/PersonSearch";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+const getDifficultyLabel = (score) => {
+  if (score <= 2) return "Very easy";
+  if (score <= 4) return "Easy";
+  if (score <= 6) return "Moderately difficult";
+  if (score <= 8) return "Difficult";
+  return "Very difficult";
+};
+
+const formatNumber = (num) => {
+  return new Intl.NumberFormat().format(num);
+};
+
+const HiringDifficulty = ({ data }) => {
+  const score = data?.hiringDifficulty || 0;
+
+  return (
+    <Box
+      className="HiringDifficultyContainer"
+      sx={{
+        background: "white",
+        border: "1px solid",
+        borderColor: "border.light",
+        borderRadius: "12px",
+        p: 3,
+        width: "fit-content",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+      <Box>
+        <Typography variant="subtitle2Medium" color="text.darker">
+          Hiring Difficulty
+        </Typography>
+        <Typography variant="body1Medium" color="text.main" sx={{ mb: 3 }}>
+          Calculations are done by analysing jobs for similar clients and
+          supply-demand numbers
+        </Typography>
+      </Box>
+
+      {/* Score Scale */}
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <Box
+          sx={{
+            width: "fit-content",
+            position: "relative",
+            left: `${(score * 462) / 10 + 57}px`,
+            transform: "translateX(-50%)",
+            textAlign: "center",
+            background: "white",
+            border: "1px solid",
+            borderColor: "border.light",
+            borderRadius: "12px",
+            px: 1.75,
+            py: 1.5,
+            "&::after": {
+              content: '""',
+              position: "absolute",
+              bottom: "-8px",
+              left: "50%",
+              transform: "translateX(-50%) rotate(45deg)",
+              width: "16px",
+              height: "16px",
+              background: "white",
+              border: "1px solid",
+              borderColor: "border.light",
+              borderTop: "none",
+              borderLeft: "none",
+            },
+          }}
+        >
+          <Typography
+            variant="h4"
+            color="primary.main"
+            sx={{ fontWeight: "bold" }}
+          >
+            {score.toFixed(1)}
+          </Typography>
+          <Typography variant="body1Regular" color="text.dark">
+            {getDifficultyLabel(score)}
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            height: "8px",
+            width: "462px",
+            borderRadius: "4px",
+            mx: "57px",
+            background:
+              "linear-gradient(90deg, #4FAD53 20%, #D3D57C 20% 40%, #FFCC69 40% 60%, #ED8C8C 60% 80%, #E74B4B 80%)",
+            mb: 1,
+          }}
+        />
+
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            width: "462px",
+            mx: "57px",
+          }}
+        >
+          <Typography variant="body2Regular" color="text.main">
+            0
+          </Typography>
+          <Typography variant="body2Regular" color="text.main">
+            10
+          </Typography>
+        </Box>
+      </Box>
+      {/* Score Tooltip */}
+
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          py: 2,
+          alignItems: "center",
+        }}
+      >
+        <Typography variant="body2Medium" color="text.main">
+          Why is this {getDifficultyLabel(score)}?
+        </Typography>
+      </Box>
+      {/* Metrics */}
+      <Box
+        sx={{
+          display: "flex",
+          gap: 4,
+          justifyContent: "space-between",
+          width: "100%",
+        }}
+      >
+        <Box sx={{ display: "flex", gap: 0.5, flexDirection: "row" }}>
+          <Box>
+            <Diversity1Icon
+              sx={{ color: "success.main", height: "26px", width: "22px" }}
+            />
+          </Box>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25 }}>
+            <Typography variant="body2Medium" color="text.dark">
+              Supply
+            </Typography>
+            <Typography variant="body1Semibold" color="text.darker">
+              {formatNumber(data?.supplyCount || 0)}
+            </Typography>
+            <Typography variant="captionRegular" color="text.dark">
+              {data?.supplyCount > 5000 ? "Very high" : "Very low"}
+            </Typography>
+          </Box>
+        </Box>
+        <Box sx={{ display: "flex", gap: 0.5, flexDirection: "row" }}>
+          <Box>
+            <PersonSearchIcon
+              sx={{ color: "primary.dark", height: "22px", width: "22px" }}
+            />
+          </Box>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25 }}>
+            <Typography variant="body2Medium" color="text.dark">
+              Demand
+            </Typography>
+            <Typography variant="body1Semibold" color="text.darker">
+              {formatNumber(data?.demandCount || 0)}
+            </Typography>
+            <Typography variant="captionRegular" color="text.dark">
+              {data?.demandCount > 2000 ? "High" : "Low"}
+            </Typography>
+          </Box>
+        </Box>
+        <Box sx={{ display: "flex", gap: 0.5, flexDirection: "row" }}>
+          <Box>
+            <CalendarMonthIcon
+              sx={{ color: "#EAD485", height: "24px", width: "22px" }}
+            />
+          </Box>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25 }}>
+            <Typography variant="body2Medium" color="text.dark">
+              Typical posting duration
+            </Typography>
+            <Typography variant="body1Semibold" color="text.darker">
+              {formatNumber(data?.typicalPostingDuration || 0)} days
+            </Typography>
+            <Typography variant="captionRegular" color="text.dark">
+              {data?.typicalPostingDuration > 60 ? "Above average" : "Average"}
+            </Typography>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+export default HiringDifficulty;

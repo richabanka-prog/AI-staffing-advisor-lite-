@@ -99,6 +99,8 @@ import {
   ROADMAP_ROUTE,
   COMPETITOR_INSIGHTS_ROUTE,
   SMP_JOB_INGESTION_ROUTE_IDENTIFIER,
+  MEDIA_PLANNER_ROUTE_IDENTIFIER,
+  MEDIA_PLANNER_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -116,6 +118,7 @@ import { useFetchRoadmapFeatures } from "../../api/roadmap";
 import InsightSidebar from "../InsightSidebar";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
+const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location);
   useEffect(() => {
@@ -129,7 +132,7 @@ function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation();
   let navigate = useNavigate();
-
+  console.log(location, "location");
   const {
     products,
     setProducts,
@@ -235,7 +238,9 @@ function MainApp() {
       setShowInsightSidebar(true);
     }
   };
-
+  const isMediaPlannerRoute = location.pathname.includes(
+    MEDIA_PLANNER_ROUTE_IDENTIFIER
+  );
   useEffect(() => {
     const roadmapFeatureIds = roadmapFeatures?.data?.content?.map(
       (item) => item.id
@@ -727,7 +732,6 @@ function MainApp() {
           <Routes>
             <Route
               path={SMP_JOB_INGESTION_ROUTE_IDENTIFIER}
-              // element={<JobFeedInjestion />}
               element={
                 <Suspense
                   fallback={
@@ -748,6 +752,27 @@ function MainApp() {
               }
             />
 
+            <Route
+              path={`${MEDIA_PLANNER_ROUTE}/*`}
+              element={
+                <Suspense
+                  fallback={
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        height: "100%",
+                      }}
+                    >
+                      <Loader size="medium" />
+                    </div>
+                  }
+                >
+                  <MediaPlanner />
+                </Suspense>
+              }
+            />
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
             <Route
               path={`${MARKET_INSIGHTS_ROUTE}/*`}
@@ -824,11 +849,12 @@ function MainApp() {
               <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
             )}
           </Routes>
-          {(isProductsLoading || isUserMetadataLoading) && (
-            <EmptyContainer>
-              <Loader size="medium" />
-            </EmptyContainer>
-          )}
+          {(isProductsLoading || isUserMetadataLoading) &&
+            !isMediaPlannerRoute && (
+              <EmptyContainer>
+                <Loader size="medium" />
+              </EmptyContainer>
+            )}
           {!isEmbedUrlLoading && !!embedUrl && status === "success" && (
             <Outlet />
           )}

@@ -1,0 +1,83 @@
+import React, { useEffect, useState } from "react";
+import {
+  useSearchParams,
+  Route,
+  Routes,
+  Outlet,
+  useLocation,
+  useNavigate,
+  Navigate,
+  useParams,
+} from "react-router-dom";
+import { mediaPlannerClient } from "../../helpers/axiosClient";
+import MarketInsightsSMP from "./pages/MarketInsights";
+import { CssBaseline, ThemeProvider } from "@mui/material";
+import { IrisTheme } from "@joveo/react-iris";
+import { useGlobalDataStore } from "../../stores/global";
+import { useShallow } from "zustand/react/shallow";
+
+const MediaPlanner = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [isLoading, setIsLoading] = useState(true);
+
+  const { setSelectedSMPCustomerId, selectedSMPCustomerId } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        setSelectedSMPCustomerId: state.setSelectedSMPCustomerId,
+        selectedSMPCustomerId: state.selectedSMPCustomerId,
+      }))
+    );
+
+  // Fetch first customer if we're at the base route
+  useEffect(() => {
+    const fetchFirstCustomer = async () => {
+      if (location.pathname === "/media-planner") {
+        try {
+          const response = await mediaPlannerClient.get("/clients");
+          if (response.status === 200 && response?.data?.data?.length > 0) {
+            const firstCustomerId = response.data.data[0].id;
+            navigate({
+              pathname: "/media-planner/market-mp-insights",
+              search: `?customerId=${firstCustomerId}`,
+            });
+          }
+        } catch (error) {
+          console.error("Error fetching clients:", error);
+        } finally {
+          setIsLoading(false);
+        }
+      } else {
+        setIsLoading(false);
+      }
+    };
+
+    fetchFirstCustomer();
+  }, [location.pathname, navigate]);
+
+  useEffect(() => {
+    const customerId = searchParams.get("customerId");
+    if (!customerId) return;
+
+    // Update selected customer ID if it's different
+    if (customerId !== selectedSMPCustomerId) {
+      setSelectedSMPCustomerId(customerId);
+    }
+  }, [searchParams, selectedSMPCustomerId]);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  return (
+    <ThemeProvider theme={IrisTheme}>
+      <CssBaseline />
+      <Routes>
+        <Route path={"/market-mp-insights"} element={<MarketInsightsSMP />} />
+      </Routes>
+    </ThemeProvider>
+  );
+};
+
+export default MediaPlanner;
