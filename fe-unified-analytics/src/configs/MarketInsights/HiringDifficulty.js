@@ -35,12 +35,14 @@ export const HIRING_DIFFICULTY_CONFIG = {
     "Very difficult"
   ],
   "scale": [
-    30,
     20,
     20,
-    30
+    20,
+    20,
+    20
   ],
   "scoreMap": [
+    2,
     4,
     6,
     8,
@@ -58,7 +60,7 @@ export const HIRING_DIFFICULTY_DATA = [
       "filterable_value": "\"Albany MSA, GA\""
     },
     "talent_neuron_hiring_difficulty.hiring_difficulty_score": {
-      "value": "3"
+      "value": "10"
     },
     "talent_neuron_supply_demand_ratio.supply_demand_ratio": {
       "value": 8.5

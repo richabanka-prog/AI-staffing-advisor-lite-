@@ -22,12 +22,11 @@ export const Result = styled.span`
   background-color: ${({ selected }) => selected ? "#E8EAF6" : "inherit"};
   border-radius: ${({ selected }) => selected ? "0.3rem" : "0"};
   color: ${({ selected }) => selected ? "#303F9F" : "#3D4759"};
-  font-weight: ${({ selected }) => selected ? 600 : 400};
+  font-weight: ${({ selected }) => selected ? 600 : 500};
+  font-size: 0.9rem;
 
   &:hover {
-    background-color: #E8EAF6;
-    color: #303F9F;
-    font-weight: 600;
+    background-color: #EDF2F7;
     border-radius: 0.3rem;
   }
 `;

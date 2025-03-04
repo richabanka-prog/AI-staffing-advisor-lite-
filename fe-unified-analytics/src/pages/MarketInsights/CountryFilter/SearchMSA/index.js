@@ -18,7 +18,7 @@ const SearchMSA = ({
       {
         !results?.length && (
           <EmptyContainer>
-            <EmptyText />
+            <EmptyText text="No results found" />
           </EmptyContainer>
         )
       }
