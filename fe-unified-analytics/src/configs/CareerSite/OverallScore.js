@@ -46,7 +46,7 @@ export const OVERALL_SCORE_DATA = [
       "value": "2025-01-16"
     },
     "engagement_conversion_scores.overall_score": {
-      "value": 84.05128,
+      "value": 99.05128,
       "rendered": "48.05"
     },
     "engagement_conversion_scores.overall_score_label": {

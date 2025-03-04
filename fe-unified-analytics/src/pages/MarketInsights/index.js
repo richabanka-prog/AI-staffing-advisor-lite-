@@ -31,6 +31,7 @@ import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
 import Locked from "./Locked";
 import CompetitorInsights from "../CompetitorInsights";
+import CountryFilter from "./CountryFilter";
 
 import {
   CATEGORY_ID,
@@ -51,6 +52,10 @@ import {
   DEFAULT_CATEGORY_LABEL,
   DEFAULT_LOCATION_ID,
   DEFAULT_LOCATION_LABEL,
+  CATEGORY_ID_LOCATION,
+  LOCATION_COUNTRY,
+  LOCATION_COUNTRY_LABEL,
+  LOCATION_COUNTRY_CODE,
 } from "./constants";
 import { getAgencyId, dropdownFormatter, UPDATED_AT_KEY } from "./helpers";
 
@@ -113,6 +118,7 @@ const MarketInsights = () => {
   const { data: { data: categoryList = [] } = [], isLoading: isCategoriesLoading } =
     useFetchCategories(
       buildCategoriesPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      selectedTab === TABS[0].label ? true : !!agencyId
     );
 
   const { data: { data: miLocationList = [] } = [], isLoading: isMiLocationsLoading } =
@@ -161,7 +167,9 @@ const MarketInsights = () => {
         .map((item) => ({
           id: `${item[LOCATION_ID]}`,
           value: `${item[LOCATION_LABEL]}`,
-          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID]}`,
+          [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID_LOCATION]}`,
+          countryCode: item[LOCATION_COUNTRY_CODE],
+          countryLabel: item[LOCATION_COUNTRY_LABEL],
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
@@ -174,6 +182,8 @@ const MarketInsights = () => {
           id: `${item[LOCATION_ID_COMPETITOR]}`,
           value: `${item[LOCATION_LABEL_COMPETITOR]}`,
           [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID_COMPETITOR]}`,
+          countryCode: item[LOCATION_COUNTRY_CODE],
+          countryLabel: item[LOCATION_COUNTRY_LABEL],
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
@@ -242,7 +252,8 @@ const MarketInsights = () => {
   }, [categories, searchParams, setSearchParams]);
 
   useEffect(() => {
-    if (!!locations?.length) {
+    const hasLocationsLoaded = !!locations?.length && (locations.length !== 1 && locations[0].id !== DEFAULT_LOCATION_ID)
+    if (hasLocationsLoaded && !!selectedTab) {
       const params = Object.fromEntries([...searchParams]);
       const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
       if (!!categoryId) {
@@ -250,15 +261,16 @@ const MarketInsights = () => {
         if (!!locationId && !!locations.find((loc) => loc.id === locationId)) {
           setLocation(locationId);
         } else {
-          setLocation(locations?.[0]?.id || "");
+          const locationId = selectedTab === TABS[0].label ? DEFAULT_LOCATION_ID : locations?.[0]?.id || ""
+          setLocation(locationId);
           setSearchParams({
             ...params,
-            [SEARCH_PARAMS_KEYS.LOCATION_ID]: locations?.[0]?.id || "",
+            [SEARCH_PARAMS_KEYS.LOCATION_ID]: locationId,
           });
         }
       }
     }
-  }, [locations, searchParams, setSearchParams]);
+  }, [locations, searchParams, setSearchParams, selectedTab]);
 
   useEffect(() => {
     if (locationGlobal?.pathname === COMPETITOR_INSIGHTS_ROUTE) {
@@ -364,32 +376,10 @@ const MarketInsights = () => {
               window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
             }
           />
-          <MultiSelectDropdown
-            options={locations}
+          <CountryFilter
+            locations={locations}
             selected={location}
             onChange={handleUpdateLocation}
-            title="Location"
-            displayFormatterHtml={
-              (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
-            }
-            dropdownButtonStyle={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                ? MULTISELECT_DROPDOWN_BUTTON_STYLE
-                : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
-            }
-            dropdownMenuStyle={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                ? MULTISELECT_DROPDOWN_MENU_STYLE
-                : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
-            }
-            customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-            style={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
-            }
           />
         </Filters>
         {
