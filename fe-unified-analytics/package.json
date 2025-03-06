@@ -37,7 +37,8 @@
     "react-transition-group": "^4.4.5",
     "styled-components": "^5.3.6",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.2/xlsx-0.20.2.tgz",
-    "zustand": "^4.5.2"
+    "zustand": "^4.5.2",
+    "fe-conversation-ai": "file:./fe-conv-ai-5.tgz"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",
