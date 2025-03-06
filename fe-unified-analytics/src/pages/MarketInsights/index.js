@@ -56,6 +56,8 @@ import {
   LOCATION_COUNTRY,
   LOCATION_COUNTRY_LABEL,
   LOCATION_COUNTRY_CODE,
+  LOCATION_COUNTRY_CODE_COMPETITOR,
+  LOCATION_COUNTRY_LABEL_COMPETITOR,
 } from "./constants";
 import { getAgencyId, dropdownFormatter, UPDATED_AT_KEY } from "./helpers";
 
@@ -182,8 +184,8 @@ const MarketInsights = () => {
           id: `${item[LOCATION_ID_COMPETITOR]}`,
           value: `${item[LOCATION_LABEL_COMPETITOR]}`,
           [SEARCH_PARAMS_KEYS.CATEGORY_ID]: `${item[CATEGORY_ID_COMPETITOR]}`,
-          countryCode: item[LOCATION_COUNTRY_CODE],
-          countryLabel: item[LOCATION_COUNTRY_LABEL],
+          countryCode: item[LOCATION_COUNTRY_CODE_COMPETITOR],
+          countryLabel: item[LOCATION_COUNTRY_LABEL_COMPETITOR],
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
@@ -201,7 +203,7 @@ const MarketInsights = () => {
     }
     if (selectedTab === TABS[1].label) {
       if (!categoryList?.length) return []
-      const categoryIdKey = selectedTab === TABS[0].label ? CATEGORY_ID_IN_LOCATION_MAPPING : CATEGORY_ID_COMPETITOR
+      const categoryIdKey = CATEGORY_ID_COMPETITOR
 
       const filteredCategories = categoryList
         .map((item) => ({
@@ -376,11 +378,43 @@ const MarketInsights = () => {
               window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
             }
           />
-          <CountryFilter
-            locations={locations}
-            selected={location}
-            onChange={handleUpdateLocation}
-          />
+          {
+            selectedTab === TABS[0].label ? (
+              <CountryFilter
+                locations={locations}
+                selected={location}
+                onChange={handleUpdateLocation}
+              />
+            ) : (
+              <MultiSelectDropdown
+                options={locations}
+                selected={location}
+                onChange={handleUpdateLocation}
+                title="Location"
+                displayFormatterHtml={
+                  (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
+                }
+                dropdownButtonStyle={
+                  window.innerWidth > DEVICE_SIZES_PX.MOBILE
+                    ? MULTISELECT_DROPDOWN_BUTTON_STYLE
+                    : {
+                      ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
+                      maxWidth: "100%",
+                      width: "100%",
+                    }
+                }
+                dropdownMenuStyle={
+                  window.innerWidth > DEVICE_SIZES_PX.MOBILE
+                    ? MULTISELECT_DROPDOWN_MENU_STYLE
+                    : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
+                }
+                customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+                style={
+                  window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
+                }
+              />
+            )
+          }
         </Filters>
         {
           (!!updatedAtDate && selectedTab === TABS[1].label) && (

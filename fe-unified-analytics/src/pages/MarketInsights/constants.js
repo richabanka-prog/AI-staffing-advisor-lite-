@@ -17,6 +17,8 @@ export const CATEGORY_ID_COMPETITOR = "competitor_inbound_norm_jobs.category_id"
 export const CATEGORY_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_category_label";
 export const LOCATION_ID_COMPETITOR = "competitor_inbound_norm_jobs.job_country_code";
 export const LOCATION_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_country";
+export const LOCATION_COUNTRY_CODE_COMPETITOR = "competitor_inbound_norm_jobs.job_country_code";
+export const LOCATION_COUNTRY_LABEL_COMPETITOR = "competitor_inbound_norm_jobs.job_country";
 
 export const CATEGORY_ID_IN_LOCATION_MAPPING = "location_mapping.talent_profile_id";
 
