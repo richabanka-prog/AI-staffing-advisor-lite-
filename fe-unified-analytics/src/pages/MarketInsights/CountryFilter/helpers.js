@@ -17,10 +17,10 @@ export const getCountryMSAMetadata = ({
   setSelections,
   setCurrentEntity,
   setSearchText,
-  onChange
+  onChange,
 }) => {
   const countries = getCountries(locations);
-  const msas = getMSAs(locations, selections.country.id);
+  const msas = getMSAs(locations, selections.country?.id);
 
   return {
     country: {
@@ -46,10 +46,6 @@ export const getCountryMSAMetadata = ({
       selected: selections.msa,
       onSelect: (opt) => {
         setSearchText("")
-        setSelections(selections => ({
-          ...selections,
-          msa: opt
-        }))
         onChange(opt.id)
       },
       onBack: () => {
