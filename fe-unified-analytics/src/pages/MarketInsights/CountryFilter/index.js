@@ -48,7 +48,15 @@ const CountryFilter = ({
       }
     });
     return metadata;
-  }, [locations, setCurrentEntity, selections, onChange, setCurrentEntity, setSearchText, setSelections]);
+  }, [
+    locations,
+    setCurrentEntity,
+    selections,
+    onChange,
+    setCurrentEntity,
+    setSearchText,
+    setSelections
+  ]);
 
   const searchResults = useMemo(() => {
     if (!searchText) return [];
@@ -62,13 +70,13 @@ const CountryFilter = ({
   }, [locations])
 
   const msas = useMemo(() => {
-    return getMSAs(locations, selections?.country?.id)
-  }, [locations, selections?.country?.id])
+    return getMSAs(locations)
+  }, [locations])
 
   useEffect(() => {
     if (locations?.length > 1 && !!countries?.length && !!msas?.length) {
       setSelections(sel => {
-        if (!sel.country && !sel.msa && !!selected) {
+        if (!!selected) {
           const msa = msas.find(item => item.id === selected)
           const country = countries.find(item => item.id === msa?.countryLabel)
           return {
