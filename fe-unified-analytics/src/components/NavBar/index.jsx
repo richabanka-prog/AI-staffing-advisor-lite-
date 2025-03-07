@@ -54,6 +54,7 @@ const NavBar = ({
   unseenRoadmapFeaturesCount,
   isInsightsFeatureEnabled,
   openInsightSidebar,
+  onCopilotSelect
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -180,6 +181,14 @@ const NavBar = ({
       <ProfileContainer>
         {!showRoadmapIframe && (
           <>
+            <InsightIconContainer onClick={onCopilotSelect}>
+              <Icon
+                name="copilot"
+                className="colpilot-icon"
+                style={{ height: 20, width: 20 }}
+              />
+              <InsightText>Copilot</InsightText>
+            </InsightIconContainer>
             {isInsightsFeatureEnabled && (
               <InsightIconContainer onClick={openInsightSidebar}>
                 <Icon

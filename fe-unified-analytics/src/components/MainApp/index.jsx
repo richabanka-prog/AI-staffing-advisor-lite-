@@ -17,6 +17,7 @@ import {
   Navigate,
   createSearchParams,
 } from "react-router-dom";
+import { ChatBot } from "fe-conversation-ai";
 
 import {
   Wrapper,
@@ -193,6 +194,7 @@ function MainApp() {
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false);
   const [showInsightSidebar, setShowInsightSidebar] = useState(false);
+  const [isChatbotOpen, toggleChatbot] = useState(false);
   const prevFilters = useRef(null);
   const apiTimer = useRef({
     embedUrl: null,
@@ -787,6 +789,16 @@ function MainApp() {
           unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
           isInsightsFeatureEnabled={isInsightsFeatureEnabled}
           openInsightSidebar={openInsightSidebar}
+          onCopilotSelect={() => toggleChatbot(!isChatbotOpen)}
+        />
+        <ChatBot
+          entityFilters={{
+            "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+            "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+            "CLIENT": globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+          }}
+          isOpen={isChatbotOpen}
+          onClose={() => toggleChatbot(false)}
         />
         {!isRoadmapRoute && (
           <Sidebar
