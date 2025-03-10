@@ -183,9 +183,9 @@ const NavBar = ({
           <>
             <InsightIconContainer onClick={onCopilotSelect}>
               <Icon
-                name="copilot"
+                name="insightsIcon"
                 className="colpilot-icon"
-                style={{ height: 20, width: 20 }}
+                style={{ height: 20, width: 20, filter: "brightness(2)" }}
               />
               <InsightText>Copilot</InsightText>
             </InsightIconContainer>
