@@ -181,14 +181,18 @@ const NavBar = ({
       <ProfileContainer>
         {!showRoadmapIframe && (
           <>
-            <InsightIconContainer onClick={onCopilotSelect}>
-              <Icon
-                name="insightsIcon"
-                className="colpilot-icon"
-                style={{ height: 20, width: 20, filter: "brightness(2)" }}
-              />
-              <InsightText>Copilot</InsightText>
-            </InsightIconContainer>
+            {
+              isInsightsIconVisible && (
+                <InsightIconContainer onClick={onCopilotSelect}>
+                  <Icon
+                    name="insightsIcon"
+                    className="colpilot-icon"
+                    style={{ height: 20, width: 20, filter: "brightness(2)" }}
+                  />
+                  <InsightText>Copilot</InsightText>
+                </InsightIconContainer>
+              )
+            }
             {isInsightsFeatureEnabled && (
               <InsightIconContainer onClick={openInsightSidebar}>
                 <Icon
