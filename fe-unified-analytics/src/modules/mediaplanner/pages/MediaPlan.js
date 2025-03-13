@@ -30,6 +30,7 @@ const MediaPlanSMP = () => {
       isSMPDataLoading: state.isSMPDataLoading,
     }))
   );
+  const [viewMode, setViewMode] = useState("CAMPAIGN");
   const [formState, setFormState] = useState({
     ctaPercentage: "7.9",
     athPercentage: "7",
@@ -105,6 +106,7 @@ const MediaPlanSMP = () => {
       <IrisTextField
         {...props}
         sx={{
+         
           "& .MuiInputBase-root": {
             paddingLeft: "12px",
             backgroundColor: "white",
@@ -883,30 +885,38 @@ const MediaPlanSMP = () => {
           <Box
             sx={{
               display: "flex",
-              borderBottom: "1px solid",
+              border: "1px solid",
               borderColor: "border.light",
             }}
           >
             <Button
               variant="text"
               sx={{
-                color: "primary.main",
-                borderBottom: "2px solid",
-                borderColor: "primary.main",
+                // color: viewMode === "CAMPAIGN" ? "text.dark" : "text.main",
+                borderRight: "1px solid",
+                borderColor: "border.light",
                 borderRadius: 0,
                 px: 2,
+                backgroundColor: viewMode === "CAMPAIGN" ? "background.light" : "white",
               }}
+              onClick={() => setViewMode("CAMPAIGN")}
             >
-              Campaign
+              <Typography variant={viewMode === "CAMPAIGN" ? "body1SemiBold" : "body1Medium"} color={viewMode === "CAMPAIGN" ? "text.dark" : "text.main"}>
+                Campaign
+              </Typography>
             </Button>
             <Button
               variant="text"
               sx={{
-                color: "text.light",
+                color: viewMode === "PUBLISHER" ? "text.dark" : "text.main",
                 px: 2,
+                backgroundColor: viewMode === "PUBLISHER" ? "background.light" : "white",
               }}
+              onClick={() => setViewMode("PUBLISHER")}
             >
-              Publisher
+              <Typography variant={viewMode === "PUBLISHER" ? "body1SemiBold" : "body1Medium"} color={viewMode === "PUBLISHER" ? "text.dark" : "text.main"}>
+                Publisher
+              </Typography>
             </Button>
           </Box>
         </Box>

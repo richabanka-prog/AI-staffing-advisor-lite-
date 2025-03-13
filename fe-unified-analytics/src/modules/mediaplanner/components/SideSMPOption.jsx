@@ -17,23 +17,25 @@ const SideSMPOption = ({ isExpanded }) => {
   };
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 56 }}>
+      <Box sx={{display: "flex", flexDirection: "column", gap: 1.5 , }}>
       <Option
-        icon="chart-in-box"
-        hoverIcon="programmatic-active"
+        icon="storefront-grey"
+        hoverIcon="storefront-blue"
         text="Market Insights"
         active={location.pathname.includes("/media-planner/market-mp-insights")}
         isExpanded={isExpanded}
         onClick={() => handleOptionClick("/media-planner/market-mp-insights")}
       />
       <Option
-        icon="chart-in-box"
-        hoverIcon="programmatic-active"
+        icon="newsmode-grey"
+        hoverIcon="newsmode-blue"
         text="Media Plan"
         active={location.pathname.includes("/media-planner/media-plan")}
         isExpanded={isExpanded}
         onClick={() => handleOptionClick("/media-planner/media-plan")}
       />
+      </Box>
       <Option
         icon="chart-in-box"
         hoverIcon="programmatic-active"

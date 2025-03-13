@@ -21,7 +21,7 @@ const CompetitorBarGraph = ({ data }) => {
     chart: {
       type: "column",
       height: 258,
-      width: 514,
+      width: 571,
     },
     title: {
       text: "",

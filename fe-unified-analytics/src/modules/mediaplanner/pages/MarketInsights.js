@@ -247,7 +247,7 @@ const MarketInsightsSMP = () => {
                     borderColor: "border.light",
                     justifyContent: "space-between",
                     width: "100%",
-                    mr: 4.75,
+                    maxWidth: "1280px"
                   }}
                 >
                   <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
@@ -260,6 +260,7 @@ const MarketInsightsSMP = () => {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
+                        
                       }}
                     >
                       <InsightsIcon
@@ -271,7 +272,7 @@ const MarketInsightsSMP = () => {
                       />
                     </Box>
                     <Box
-                      sx={{ display: "flex", flexDirection: "column", gap: 1 }}
+                      sx={{ display: "flex", flexDirection: "column", gap: 1 ,}}
                     >
                       <Typography variant="subtitle2Medium" color="text.darker">
                         More Market Insights

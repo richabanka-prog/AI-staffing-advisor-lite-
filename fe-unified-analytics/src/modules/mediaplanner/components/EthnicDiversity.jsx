@@ -27,7 +27,7 @@ const EthnicDiversity = ({ data }) => {
     chart: {
       type: "bar",
       height: 187,
-      width: 640,
+      width: 709,
     },
     title: {
       text: "",

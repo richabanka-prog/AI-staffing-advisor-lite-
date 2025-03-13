@@ -17,7 +17,7 @@ const formatNumber = (num) => {
 
 const HiringDifficulty = ({ data }) => {
   const score = data?.hiringDifficulty || 0;
-
+  // const score = 8;
   return (
     <Box
       className="HiringDifficultyContainer"
@@ -30,10 +30,9 @@ const HiringDifficulty = ({ data }) => {
         width: "fit-content",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
       }}
     >
-      <Box>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}> 
         <Typography variant="subtitle2Medium" color="text.darker">
           Hiring Difficulty
         </Typography>
@@ -49,7 +48,7 @@ const HiringDifficulty = ({ data }) => {
           sx={{
             width: "fit-content",
             position: "relative",
-            left: `${(score * 462) / 10 + 57}px`,
+            left: `${(score * 462) / 10 + 61.5}px`,
             transform: "translateX(-50%)",
             textAlign: "center",
             background: "white",
@@ -90,7 +89,7 @@ const HiringDifficulty = ({ data }) => {
             height: "8px",
             width: "462px",
             borderRadius: "4px",
-            mx: "57px",
+            mx: "61.5px",
             background:
               "linear-gradient(90deg, #4FAD53 20%, #D3D57C 20% 40%, #FFCC69 40% 60%, #ED8C8C 60% 80%, #E74B4B 80%)",
             mb: 1,
@@ -102,7 +101,7 @@ const HiringDifficulty = ({ data }) => {
             display: "flex",
             justifyContent: "space-between",
             width: "462px",
-            mx: "57px",
+            mx: "61.5px",
           }}
         >
           <Typography variant="body2Regular" color="text.main">

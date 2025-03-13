@@ -148,15 +148,15 @@ const Sidebar = ({
             {isSalesMediaPlannerRoute && <OverviewContainer>
                 <SideSMPOption isExpanded={shouldSidebarExpand} />
               </OverviewContainer>}
-             {!isSalesMediaPlannerRoute && <OverviewContainer>
+             {!isSalesMediaPlannerRoute &&
+              <div style={{marginTop:"324px"}}><OverviewContainer>
                   <Option
-                    icon={UNIFIED_VIEW_IDENTIFIERS.icon}
-                    hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
+                    icon={"fast-forward-blue"}
                     text="Media Planner"
                     isExpanded={shouldSidebarExpand}
                     onClick={() => navigate("/media-planner")}
                   />
-                </OverviewContainer>}
+                </OverviewContainer></div>}
           </ContentContainer>
         )
       }
