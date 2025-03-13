@@ -206,7 +206,7 @@ server {
         add_header "Access-Control-Allow-Credentials" "true";
 
         resolver ${RESOLVER};
-        rewrite ^/sales-media-planner/api/v1(.*) ${DOLLAR}1 break;
+        rewrite ^/sales-media-planner(.*) ${DOLLAR}1 break;
         proxy_pass        ${DOLLAR}media_planner_endpoint;
         proxy_set_header   Host             ${DOLLAR}media_planner_endpoint_host;
         proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
