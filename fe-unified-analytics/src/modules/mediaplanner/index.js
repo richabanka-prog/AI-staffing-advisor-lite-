@@ -15,6 +15,7 @@ import { CssBaseline, ThemeProvider } from "@mui/material";
 import { IrisTheme } from "@joveo/react-iris";
 import { useGlobalDataStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
+import MediaPlanSMP from "./pages/MediaPlan";
 
 const MediaPlanner = () => {
   const navigate = useNavigate();
@@ -75,6 +76,7 @@ const MediaPlanner = () => {
       <CssBaseline />
       <Routes>
         <Route path={"/market-mp-insights"} element={<MarketInsightsSMP />} />
+        <Route path={"/media-plan"} element={<MediaPlanSMP />} />
       </Routes>
     </ThemeProvider>
   );

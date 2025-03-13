@@ -22,6 +22,7 @@ import Tooltip from "../Tooltip"
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
 import { getSections } from "./helpers";
 import { JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS, COMMON_GLOBAL_FILTERS, CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS } from "../../../constants/AppConstants";
+import SideSMPOption from "../../../modules/mediaplanner/components/SideSMPOption";
 
 const Sidebar = ({
   dashboardList,
@@ -105,7 +106,7 @@ const Sidebar = ({
     const doesHaveAccess = !!products?.find(item => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
     return doesHaveAccess
   })()
-
+  const isSalesMediaPlannerRoute = location.pathname.includes("/media-planner")
   return (
     <SidebarContainer
       isExpanded={shouldSidebarExpand}
@@ -116,7 +117,7 @@ const Sidebar = ({
         !!products?.length && (
           <ContentContainer>
             {
-              shouldShowOverview && (
+             !isSalesMediaPlannerRoute&&shouldShowOverview && (
                 <OverviewContainer>
                   <Option
                     icon={UNIFIED_VIEW_IDENTIFIERS.icon}
@@ -132,7 +133,7 @@ const Sidebar = ({
               )
             }
             {
-              sections?.map(section => (
+              !isSalesMediaPlannerRoute&&sections?.map(section => (
                 <Section
                   key={section.title}
                   title={section.title}
@@ -144,6 +145,18 @@ const Sidebar = ({
                 />
               ))
             }
+            {isSalesMediaPlannerRoute && <OverviewContainer>
+                <SideSMPOption isExpanded={shouldSidebarExpand} />
+              </OverviewContainer>}
+             {!isSalesMediaPlannerRoute && <OverviewContainer>
+                  <Option
+                    icon={UNIFIED_VIEW_IDENTIFIERS.icon}
+                    hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
+                    text="Media Planner"
+                    isExpanded={shouldSidebarExpand}
+                    onClick={() => navigate("/media-planner")}
+                  />
+                </OverviewContainer>}
           </ContentContainer>
         )
       }
