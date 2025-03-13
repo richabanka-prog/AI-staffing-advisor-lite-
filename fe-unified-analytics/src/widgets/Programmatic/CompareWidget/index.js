@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import HC_rounded from "highcharts-rounded-corners";
+// import HC_rounded from "highcharts-rounded-corners";
 
 import {
   CompareContainer,
@@ -26,7 +26,7 @@ import {
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
-HC_rounded(Highcharts);
+// HC_rounded(Highcharts);
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -201,7 +201,7 @@ const CompareWidget = ({
                             value: option.key,
                           })
                         }
-                        if(!!option){
+                        if (!!option) {
                           onTrackMixPanelEvent("Compare Time Option Selected", {
                             [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
                             "Screen name": config?.screenName || "Programmatic Analytics",

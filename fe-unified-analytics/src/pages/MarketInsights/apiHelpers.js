@@ -11,7 +11,7 @@ export const buildCategoriesPayload = (lookerFilter, models) => {
   agencyId = lookerFilter?.[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
   clientId = lookerFilter?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
 
-  if (!clientId || !agencyId) return null;
+  if (!accountId || !subAccountId) return null;
 
   const payload = {
     model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
@@ -42,6 +42,8 @@ export const buildMILocationsPayload = (categoryId, lookerFilter, models) => {
     model: getModel(models, MARKET_INSIGHTS_IDENTIFIERS.modelKey),
     view: "location_mapping",
     fields: [
+      "location_mapping.country_code",
+      "location_mapping.country_label",
       "location_mapping.location_id",
       "location_mapping.location_label",
       "location_mapping.talent_profile_id",

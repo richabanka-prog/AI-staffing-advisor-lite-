@@ -55,19 +55,20 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data horizontal breakup widget >>>>>>", data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs horizontal breakup widget", configs);
 
-    console.log("queryResponse horizontal breakup widget", queryResponse);
+    console.log(`data ${config.title} horizontal breakup widget`, data);
+    console.log(`configs ${config.title} horizontal breakup widget`, configs);
+
+    console.log(`queryResponse ${config.title} horizontal breakup widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in horizontal breakup widget", uiConfig);
+    console.log(`uiConfig ${config.title} horizontal breakup widget`, uiConfig);
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(

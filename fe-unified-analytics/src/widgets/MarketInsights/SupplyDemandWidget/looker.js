@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import SupplyDemandWidget from ".";
-import { SUPPY_DEMAND_CONFIG } from "../../../configs/MarketInsights/SupplyDemand";
+import { SUPPLY_DEMAND_CONFIG } from "../../../configs/MarketInsights/SupplyDemand";
 
 import { FontStyles, GlobalStyle } from "../../../styles/GlobalStyles";
 import { getPixelConfig } from "../../../utils/helpers";
@@ -17,7 +17,7 @@ looker.plugins.visualizations.add({
       type: "string",
       label: "Filters",
       display: "text",
-      default: JSON.stringify(SUPPY_DEMAND_CONFIG),
+      default: JSON.stringify(SUPPLY_DEMAND_CONFIG),
     },
   },
   // Set up the initial state of the visualization
@@ -40,7 +40,7 @@ looker.plugins.visualizations.add({
 
     // Render to the target element
     this.chart = ReactDOM.render(
-      <SupplyDemandWidget config={SUPPY_DEMAND_CONFIG} />,
+      <SupplyDemandWidget config={SUPPLY_DEMAND_CONFIG} />,
       this._textElement
     );
   },
@@ -79,7 +79,7 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" ,height: "100%"}}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <SupplyDemandWidget
