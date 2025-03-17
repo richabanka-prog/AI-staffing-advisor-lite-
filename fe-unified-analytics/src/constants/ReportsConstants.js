@@ -35,6 +35,12 @@ const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enab
 
 export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
 
+export const DATE_SORT_TYPES = {
+  DAY: "day",
+  WEEK: "week",
+  MONTH: "month"
+}
+
 export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
   ACCOUNT_ID: `sub_accounts.account_id`,
   SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
@@ -181,9 +187,9 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "entity_performance.formated_date" },
-      { name: "Week wise", key: "entity_performance.week" },
-      { name: "Month wise", key: "entity_performance.month" },
+      { name: "Day wise", key: "entity_performance.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "entity_performance.week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "entity_performance.month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
@@ -251,9 +257,9 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "job_performance.formated_date" },
-      { name: "Week wise", key: "job_performance.week" },
-      { name: "Month wise", key: "job_performance.month" }
+      { name: "Day wise", key: "job_performance.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "job_performance.week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "job_performance.month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
@@ -309,9 +315,9 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "expansion_report.formated_date" },
-      { name: "Week wise", key: "expansion_report.week" },
-      { name: "Month wise", key: "expansion_report.month" }
+      { name: "Day wise", key: "expansion_report.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "expansion_report.week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "expansion_report.month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
@@ -493,9 +499,9 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "total_stats_report.formated_date" },
-      { name: "Week wise", key: "total_stats_report.week" },
-      { name: "Month wise", key: "total_stats_report.month" }
+      { name: "Day wise", key: "total_stats_report.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "total_stats_report.week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "total_stats_report.month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {

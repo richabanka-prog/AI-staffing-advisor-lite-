@@ -91,12 +91,13 @@ export const getLookerData = (payload) => {
   });
 };
 
-export const getReportsDownloadUsingRunInlineQuery = (payload, format) => {
+export const getReportsDownloadUsingRunInlineQuery = (payload, format, params) => {
   return lookerApiClient.post(`queries/run/${format}`, payload, {
     headers: {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
-    responseType: "blob"
+    responseType: "blob",
+    params,
   });
 };
 
@@ -268,7 +269,7 @@ export const getRoadmapFeatures = (status, page = 0, size = 10) => {
 
 export const voteRoadmapFeature = (payload) => {
   const { featureId, isLike } = payload;
-  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`,{}, {
+  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`, {}, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },

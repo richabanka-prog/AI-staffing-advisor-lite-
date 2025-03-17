@@ -42,8 +42,9 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
 }
 
 export const parseColumnsForFields = (columns, additionalFields) => {
-  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
-  const metrics = [...columns.metrics].flatMap(item => item.options.map(opt => opt.key))
+  if (!columns?.order?.length) return []
+  const dimensions = columns.order[0]?.options?.map(item => item.key)
+  const metrics = columns.order[1]?.options?.map(item => item.key)
   const combined = [...dimensions, ...metrics, ...additionalFields]
   return combined
 }
@@ -173,7 +174,14 @@ export const buildPayloadForDownload = (
     ...payload.fields,
     ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD,
   ];
-  payload = { ...payload, limit: -1, fields };
+  payload = {
+    ...payload,
+    limit: -1,
+    fields,
+    vis_config: {
+      show_view_names: false
+    }
+  };
   return payload;
 };
 
