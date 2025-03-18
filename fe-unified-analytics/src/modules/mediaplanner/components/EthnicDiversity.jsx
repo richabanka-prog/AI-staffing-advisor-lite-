@@ -70,6 +70,9 @@ const EthnicDiversity = ({ data }) => {
           style: {
             fontSize: "14px",
             fontWeight: "500",
+            fontFamily: "San Francisco",
+            color: "#1A202C",
+            lineHeight: "1.6",
           },
         },
       },

@@ -1,10 +1,9 @@
 import React from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, Tooltip } from "@mui/material";
 
 const CompetitorBarGraph = ({ data }) => {
-  console.log(data, "competiototo");
   const competitorCatgeories = Object.keys(data ?? {});
   const bargraphColors = [
     "#7681E8",
@@ -13,25 +12,42 @@ const CompetitorBarGraph = ({ data }) => {
     "#85CB8B",
     "#FFC296",
   ];
+
+  // Function to truncate long names
+  const truncateName = (name, maxLength = 20) => {
+    if (!name) return "";
+    if (name.length <= maxLength) return name;
+    return name.substring(0, maxLength) + "...";
+  };
+
+  // Create truncated categories for display
+  const truncatedCategories = competitorCatgeories.map((name) =>
+    truncateName(name)
+  );
+
   const plotSeriesData = competitorCatgeories?.map((key, index) => ({
     y: data[key],
     color: bargraphColors[index],
+    // Store original name for tooltip
+    originalName: key,
   }));
+
   const options = {
     chart: {
       type: "column",
       height: 258,
       width: 571,
+      marginBottom: 80, // Increase bottom margin to accommodate labels
     },
     title: {
       text: "",
     },
     xAxis: {
-      categories: competitorCatgeories,
+      categories: truncatedCategories,
       title: {
         text: "Competitors",
         style: {
-          color: "#3D4759", // Setting x-axis labels color
+          color: "#3D4759",
         },
         margin: 13,
         align: "middle",
@@ -39,10 +55,21 @@ const CompetitorBarGraph = ({ data }) => {
       },
       labels: {
         style: {
-          color: "#718096", // Setting x-axis labels color
+          color: "#718096",
+        },
+        // Limit label height and add ellipsis
+        overflow: "ellipsis",
+        rotation: 0,
+        y: 20,
+        // Ensure labels don't take too much space
+        useHTML: true,
+        formatter: function () {
+          const index = this.axis.categories.indexOf(this.value);
+          const originalName = competitorCatgeories[index];
+          return `<div style="max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${originalName}">${this.value}</div>`;
         },
       },
-      lineColor: "#CBD5E0", // Setting x-axis line color
+      lineColor: "#CBD5E0",
       tickColor: "#CBD5E0",
     },
     yAxis: {
@@ -76,16 +103,13 @@ const CompetitorBarGraph = ({ data }) => {
         pointWidth: 40,
         dataLabels: {
           enabled: false,
-          //   format: "{y} postings",
-          //   style: {
-          //     fontWeight: "normal",
-          //   },
         },
       },
     },
     tooltip: {
       formatter: function () {
-        return `${this.y} postings`;
+        // Use the original name in tooltip
+        return `<b>${this.point.originalName}</b><br/>${this.y} postings`;
       },
     },
     series: [
@@ -119,7 +143,7 @@ const CompetitorBarGraph = ({ data }) => {
           Competition
         </Typography>
         <Typography variant="body1Medium" color="text.main">
-          Discover top 5 competitors in your category and location to stay ahead
+          Discover top competitors in your category and location to stay ahead
         </Typography>
       </Box>
       <HighchartsReact highcharts={Highcharts} options={options} />

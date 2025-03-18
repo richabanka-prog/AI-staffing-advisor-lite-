@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { IrisSelect, IrisTheme } from "@joveo/react-iris";
-import { Box, CssBaseline, ThemeProvider } from "@mui/material";
+import {
+  Box,
+  CircularProgress,
+  CssBaseline,
+  Skeleton,
+  ThemeProvider,
+} from "@mui/material";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
@@ -121,7 +127,7 @@ const CustomerSelect = () => {
         }}
       >
         {isSMPDataLoading || isLoading ? (
-          <div>Loading...</div>
+          <Skeleton variant="text" width={180} height={48}  />
         ) : (
           <IrisSelect
             fieldLabel={"Client"}

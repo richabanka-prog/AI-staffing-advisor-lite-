@@ -305,7 +305,7 @@ const JobFeedInjestion = () => {
                 }}
                 noResultComponent={
                   <Typography variant="subtitle2Medium" color="coolGray.700">
-                    Hello
+                    No customers found
                   </Typography>
                 }
                 tableStyle={{

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
-import { Box, Typography, Divider, Skeleton } from "@mui/material";
+import { Box, Typography, Divider, Skeleton, CircularProgress } from "@mui/material";
 import { IrisSelect } from "@joveo/react-iris";
 import HiringDifficulty from "../components/HiringDifficulty";
 import CompetitorBarGraph from "../components/CompetitorBarGraph";
@@ -21,6 +21,7 @@ const MarketInsightsSMP = () => {
       isSMPDataLoading: state.isSMPDataLoading,
     }))
   );
+  const navigate = useNavigate();
   const [marketInsightsData, setMarketInsightsData] = useState(null);
   const [isCampaignLoading, setIsCampaignLoading] = useState(false);
   const [isMarketInsightsLoading, setIsMarketInsightsLoading] = useState(false);
@@ -88,7 +89,7 @@ const MarketInsightsSMP = () => {
   }, [customerId]);
 
   return isSMPDataLoading ? (
-    <div>Loading</div>
+   <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}> <CircularProgress size={40} /></Box>
   ) : (
     <Box
       className="MarketInsightsWrapper"
@@ -283,11 +284,11 @@ const MarketInsightsSMP = () => {
                       </Typography>
                     </Box>
                   </Box>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Typography variant="body1Medium" color="primary.main">
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1  }} onClick={() => navigate("/market-insights")}>
+                    <Typography variant="body1Medium" color="primary.main" sx={{cursor: "pointer"}}>
                       Detailed insights
                     </Typography>
-                    <ArrowForwardIcon sx={{ color: "primary.main" }} />
+                    <ArrowForwardIcon sx={{ color: "primary.main" ,cursor: "pointer"}} />
                   </Box>
                 </Box>
               </>

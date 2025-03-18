@@ -41,7 +41,7 @@
     "zustand": "^4.5.2",
     "@emotion/react": "^11.11.0",
     "@emotion/styled": "^11.11.0",
-    "@joveo/react-iris": "0.6.78",
+    "@joveo/react-iris": "0.6.92",
     "@mui/material": "^5.14.16",
     "@mui/icons-material": "^5.14.16"
   },

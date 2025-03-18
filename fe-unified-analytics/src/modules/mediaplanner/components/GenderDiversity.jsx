@@ -19,12 +19,15 @@ const GenderDiversity = ({ data }) => {
         borderColor: "border.light",
         borderRadius: "12px",
         padding: 3,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
       }}
     >
-      <Typography variant="subtitle2Medium" color="text.darker" mb={4.5}>
+      <Typography variant="subtitle2Medium" color="text.darker">
         Gender Diversity
       </Typography>
-      <Box
+      <Box><Box
         sx={{
           display: "flex",
           width: "100%",
@@ -35,6 +38,7 @@ const GenderDiversity = ({ data }) => {
           borderRightColor: "#5C6BC0",
           px: 1.5,
           mb: 0.5,
+          height: "128px",
         }}
       >
         <Box>
@@ -96,7 +100,7 @@ const GenderDiversity = ({ data }) => {
             }}
           />
         </Box>
-      </Box>
+      </Box></Box>
     </Box>
   );
 };

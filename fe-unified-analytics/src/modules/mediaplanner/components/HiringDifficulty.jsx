@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
-import Diversity1Icon from "@mui/icons-material/Diversity1";
-import PersonSearchIcon from "@mui/icons-material/PersonSearch";
+import Diversity1OutlinedIcon from '@mui/icons-material/Diversity1Outlined';
+import PersonSearchOutlinedIcon from '@mui/icons-material/PersonSearchOutlined';
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 const getDifficultyLabel = (score) => {
   if (score <= 2) return "Very easy";
@@ -137,7 +137,7 @@ const HiringDifficulty = ({ data }) => {
       >
         <Box sx={{ display: "flex", gap: 0.5, flexDirection: "row" }}>
           <Box>
-            <Diversity1Icon
+            <Diversity1OutlinedIcon
               sx={{ color: "success.main", height: "26px", width: "22px" }}
             />
           </Box>
@@ -155,7 +155,7 @@ const HiringDifficulty = ({ data }) => {
         </Box>
         <Box sx={{ display: "flex", gap: 0.5, flexDirection: "row" }}>
           <Box>
-            <PersonSearchIcon
+            <PersonSearchOutlinedIcon
               sx={{ color: "primary.dark", height: "22px", width: "22px" }}
             />
           </Box>

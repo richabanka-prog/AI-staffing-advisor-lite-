@@ -11,7 +11,7 @@ import {
 } from "react-router-dom";
 import { mediaPlannerClient } from "../../helpers/axiosClient";
 import MarketInsightsSMP from "./pages/MarketInsights";
-import { CssBaseline, ThemeProvider } from "@mui/material";
+import { CircularProgress, CssBaseline, ThemeProvider } from "@mui/material";
 import { IrisTheme } from "@joveo/react-iris";
 import { useGlobalDataStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
@@ -68,7 +68,7 @@ const MediaPlanner = () => {
   }, [searchParams, selectedSMPCustomerId]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <CircularProgress size={40} />;
   }
 
   return (

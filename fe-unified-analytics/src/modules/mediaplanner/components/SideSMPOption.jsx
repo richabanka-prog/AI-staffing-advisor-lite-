@@ -37,7 +37,7 @@ const SideSMPOption = ({ isExpanded }) => {
       />
       </Box>
       <Option
-        icon="chart-in-box"
+        icon="ua"
         hoverIcon="programmatic-active"
         text="UA Dashboard"
         isExpanded={isExpanded}
