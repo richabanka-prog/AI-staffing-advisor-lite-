@@ -47,7 +47,7 @@ const EventReport = ({
       ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
-        id: `${JSON.stringify(item)}`,
+        id: JSON.stringify(item),
         backgroundColor:
           "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
@@ -68,7 +68,7 @@ const EventReport = ({
             formatted
           );
         },
-        sortingFn: "alphanumeric",
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map((item, index) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,

@@ -43,7 +43,7 @@ const JobSponsorshipReport = ({
       ...dimensions.map((item) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
-        id: `${JSON.stringify(item)}`,
+        id: JSON.stringify(item),
         backgroundColor:
           "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
@@ -58,7 +58,7 @@ const JobSponsorshipReport = ({
           }
           return formatted;
         },
-        sortingFn: "alphanumeric",
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map((item) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
