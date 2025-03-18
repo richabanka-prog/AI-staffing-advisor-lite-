@@ -29,7 +29,7 @@ const AuthenticatedRoute = ({ children }) => {
 
     if (!getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY)) {
       console.log("RefreshToken not available");
-      logoutFromUAApp();
+      // logoutFromUAApp();
       return;
     }
     toggleLoggedIn(true);
