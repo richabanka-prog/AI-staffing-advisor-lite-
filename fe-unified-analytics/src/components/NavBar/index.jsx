@@ -193,7 +193,7 @@ const NavBar = ({
                 </InsightIconContainer>
               )
             }
-            {isInsightsFeatureEnabled && (
+            {/* {isInsightsFeatureEnabled && (
               <InsightIconContainer onClick={openInsightSidebar}>
                 <Icon
                   name="insightsIcon"
@@ -202,7 +202,7 @@ const NavBar = ({
                 />
                 <InsightText>Insights</InsightText>
               </InsightIconContainer>
-            )}
+            )} */}
             {isRoadmapFeatureEnabled && (
               <Link
                 to={`${ROADMAP_ROUTE}?${searchParams.toString()}`}
