@@ -1,5 +1,5 @@
 import mixpanel from "mixpanel-browser";
-import { EMAIL_LS_KEY } from "../constants/AppConstants";
+import { EMAIL_LS_KEY, UNIFIED_ANALYTICS_ORIGIN } from "../constants/AppConstants";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { getUserAndOtherAttributes } from "../utils/helpers";
 
@@ -9,6 +9,10 @@ mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
   secure_cookie: true,
   persistence: "localStorage",
 });
+if (window.location.origin !== UNIFIED_ANALYTICS_ORIGIN.PROD) {
+  console.log("Opting out of Mixpanel tracking");
+  mixpanel.opt_out_tracking()
+}
 
 // Actions for interacting with Mixpanel
 const Mixpanel = {

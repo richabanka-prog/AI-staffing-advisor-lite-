@@ -720,8 +720,12 @@ const Reports = ({
         return;
       }
       setIsDownloadingReport(true);
+      const params = {
+        apply_formatting: true,
+        apply_vis: true
+      }
       const payload = buildPayloadForDownload(lookFilters, columnsSelected, selectedTab, advancedFilterOptions, models)
-      const response = await getReportsDownloadUsingRunInlineQuery(payload, format);
+      const response = await getReportsDownloadUsingRunInlineQuery(payload, format, params);
       downloadCSV(response, selectedTab, format);
       setIsDownloadingReport(false);
       Mixpanel.trackEvent("Detailed Report Downloaded", {
