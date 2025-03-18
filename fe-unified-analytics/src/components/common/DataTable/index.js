@@ -66,25 +66,30 @@ const DataTable = ({
       dateSortingFn: (rowA, rowB, columnId) => {
         const { key, sortType } = JSON.parse(columnId)
         if (!sortType) return 0
-        switch (sortType) {
-          case DATE_SORT_TYPES.DAY: {
-            const valueA = parse(rowA.original[key], "MM/dd/yyyy", new Date());
-            const valueB = parse(rowB.original[key], "MM/dd/yyyy", new Date());
-            return compareAsc(valueA, valueB)
+        try {
+          switch (sortType) {
+            case DATE_SORT_TYPES.DAY: {
+              const valueA = parse(rowA.original[key], "MM/dd/yyyy", new Date());
+              const valueB = parse(rowB.original[key], "MM/dd/yyyy", new Date());
+              return compareAsc(valueA, valueB)
+            }
+            case DATE_SORT_TYPES.WEEK: {
+              const valueA = parse(rowA.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
+              const valueB = parse(rowB.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
+              return compareAsc(valueA, valueB);
+            }
+            case DATE_SORT_TYPES.MONTH: {
+              const valueA = parse(rowA.original[key], "MMM", new Date());
+              const valueB = parse(rowB.original[key], "MMM", new Date());
+              return compareAsc(valueA, valueB);
+            }
+            default: {
+              return 0;
+            }
           }
-          case DATE_SORT_TYPES.WEEK: {
-            const valueA = parse(rowA.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
-            const valueB = parse(rowB.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
-            return compareAsc(valueA, valueB);
-          }
-          case DATE_SORT_TYPES.MONTH: {
-            const valueA = parse(rowA.original[key], "MMM", new Date());
-            const valueB = parse(rowB.original[key], "MMM", new Date());
-            return compareAsc(valueA, valueB);
-          }
-          default: {
-            return 0;
-          }
+        } catch (error) {
+          console.error('Error parsing date:', error);
+          return 0;
         }
       }
     }
