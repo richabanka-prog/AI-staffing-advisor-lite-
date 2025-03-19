@@ -16,28 +16,19 @@ const EmptyTableResults = () => {
         display={"flex"}
         flexDirection={"column"}
         alignItems={"center"}
-        gap={2}
+        gap={1}
       >
         <EmptyTableSVG />
         <Typography
           variant="subtitle2SemiBold"
-          color={"black"}
-          children={"No results found"}
+          color={"text.dark"}
+          children={"Add performance goals to generate your media plan."}
         />
-        <Box display={"flex"} flexDirection={"column"} alignItems={"center"}>
-          <Typography
-            variant="body1Regular"
-            color={"#36474F"}
-            children={"We couldn't find any results matching your search."}
-          />
-          <Typography
-            variant="body1Regular"
-            color={"#36474F"}
-            children={
-              "Please try refining your search terms or changing the filters."
-            }
-          />
-        </Box>
+        <Typography
+          variant="subtitle2SemiBold"
+          color={"text.dark"}
+          children={" your media plan."}
+        />
       </Box>
     </Box>
   );

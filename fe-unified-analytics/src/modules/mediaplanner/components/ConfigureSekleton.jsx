@@ -2,7 +2,7 @@ import { Box, Divider, Skeleton, Typography } from "@mui/material";
 
 const ConfigureSekleton = () => {
   return (
-    <Box sx={{display:"flex",flexDirection:"column",gap:2}}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       <Box
         className="HeaderContainer"
         sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}
@@ -107,7 +107,6 @@ const ConfigureSekleton = () => {
             <Skeleton variant="text" width={180} height={40} />
             <Divider />
             <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
-              
               <Skeleton variant="text" width={180} height={40} />
             </Box>
           </Box>
@@ -175,7 +174,6 @@ const ConfigureSekleton = () => {
             }}
           >
             <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
-              
               <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                 <Skeleton variant="text" width={180} height={40} />
 
@@ -276,7 +274,9 @@ const ConfigureSekleton = () => {
       >
         <Skeleton variant="text" width={180} height={40} />
 
-        <Box sx={{ display: "flex", gap: 10 }}>
+        <Box
+          sx={{ display: "flex", gap: 10, overflowX: "scroll", width: "100%" }}
+        >
           {/* Expected clicks */}
           <Box
             sx={{
@@ -314,6 +314,40 @@ const ConfigureSekleton = () => {
             sx={{ height: "48px", alignSelf: "center" }}
           />
           {/* Expected CPA */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 1,
+            }}
+          >
+            <Skeleton variant="text" width={30} height={20} />
+            <Skeleton variant="text" width={64} height={20} />
+            <Skeleton variant="text" width={80} height={20} />
+          </Box>
+          <Divider
+            orientation="vertical"
+            flexItem
+            sx={{ height: "48px", alignSelf: "center" }}
+          />
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 1,
+            }}
+          >
+            <Skeleton variant="text" width={30} height={20} />
+            <Skeleton variant="text" width={64} height={20} />
+            <Skeleton variant="text" width={80} height={20} />
+          </Box>
+          <Divider
+            orientation="vertical"
+            flexItem
+            sx={{ height: "48px", alignSelf: "center" }}
+          />
           <Box
             sx={{
               display: "flex",

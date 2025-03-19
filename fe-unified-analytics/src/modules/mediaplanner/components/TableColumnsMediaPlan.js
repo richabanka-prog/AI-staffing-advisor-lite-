@@ -1,135 +1,280 @@
+import { IrisTooltip } from "@joveo/react-iris";
 import { Box, Typography } from "@mui/material";
 
 export const tableColumnsCampaign = [
   {
     field: "campaignName",
-    headerName: "Campaign name",
-    type: "string",
+    headerName: (
+      <Typography variant="body1Medium" color="text.darker">
+        Campaign name
+      </Typography>
+    ),
+    type: "custom",
     subHeaderField: "campaignName",
     emptyCellText: "N/A",
+    isSticky: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
-      padding: "16px",
     },
     headSXProps: {
       borderBottom: "1px solid",
-      borderColor: "coolGray.400",
+      borderColor: "red",
       padding: "16px",
-      borderRadius: "8px 0 0 0",
+      color: "text.darker",
+      // borderRadius: "8px 0 0 0",
     },
+
+    subHeaderType: "custom",
+    customSubHeaderComponent: (summary) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Medium" color="text.darker">
+          Total
+        </Typography>
+      </Box>
+    ),
+    customComponent: (row) => (
+      <Typography
+        variant="body1Medium"
+        color="text.darker"
+        sx={{
+          width: "380px",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {row.campaignName}
+      </Typography>
+    ),
   },
   {
     field: "budgetAllocated",
-    headerName: "Budget allocated",
-    type: "string",
+    headerName: (
+      <Typography variant="body1Medium" color="text.darker">
+        Budget allocated
+      </Typography>
+    ),
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.budgetAllocated}
+      </Typography>
+    ),
     emptyCellText: "N/A",
     subHeaderField: "budgetAllocated",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
-      padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      color: "text.darker",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (summary) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Regular" color="text.darker">
+          {summary.budgetAllocated ?? "NA"}
+        </Typography>
+      </Box>
+    ),
   },
   {
     field: "expectedCPA",
-    headerName: "Expected CPA",
-    type: "string",
+    headerName: (
+      <Typography variant="body1Medium" color="text.darker">
+        Expected CPA
+      </Typography>
+    ),
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.expectedCPA}
+      </Typography>
+    ),
     emptyCellText: "N/A",
-    subHeaderField: "budgetAllocated",
+    subHeaderField: "expectedCPA",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
-      padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (summary) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Regular" color="text.darker">
+          {summary.expectedCPA ?? "NA"}
+        </Typography>
+      </Box>
+    ),
   },
   {
     field: "expectedApplies",
-    headerName: "Expected applies",
-    type: "string",
+    headerName: (
+      <Typography variant="body1Medium" color="text.darker">
+        Expected applies
+      </Typography>
+    ),
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.expectedApplies}
+      </Typography>
+    ),
     emptyCellText: "N/A",
-    subHeaderField: "budgetAllocated",
+    subHeaderField: "expectedApplies",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
-      padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      color: "text.darker",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (summary) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Regular" color="text.darker">
+          {summary.expectedApplies ?? "NA"}
+        </Typography>
+      </Box>
+    ),
   },
   {
     field: "totalJobs",
-    headerName: "Total jobs",
-    type: "string",
+    headerName: (
+      <Typography variant="body1Medium" color="text.darker">
+        Total jobs
+      </Typography>
+    ),
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.totalJobs}
+      </Typography>
+    ),
     emptyCellText: "N/A",
     subHeaderField: "totalJobs",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      color: "text.darker",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (summary) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Regular" color="text.darker">
+          {summary.totalJobs ?? "NA"}
+        </Typography>
+      </Box>
+    ),
   },
   {
     field: "originalJobs",
     headerName: (
-      <Box>
-        <Typography variant="body1Medium" color="text.dark">
-          Original Jobs
-        </Typography>
-        <Typography variant="body2Regular" color="text.light">
+      <Box sx={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+        <IrisTooltip title="This is the original number of jobs for the campaign.">
+          <Typography
+            variant="body1Medium"
+            color="text.darker"
+            sx={{
+              textDecoration: "underline",
+              textUnderlineOffset: "4px",
+              textDecorationColor: "#A0AEC0",
+              textDecorationStyle: "dotted",
+            }}
+          >
+            Original Jobs
+          </Typography>
+        </IrisTooltip>
+        <Typography
+          variant="body2Regular"
+          color="text.dark"
+          sx={{
+            textDecoration: "underline",
+            textUnderlineOffset: "4px",
+            textDecorationColor: "#A0AEC0",
+            textDecorationStyle: "dotted",
+          }}
+        >
           Expanded Jobs
         </Typography>
       </Box>
     ),
     type: "custom",
     emptyCellText: "N/A",
-    subHeaderField: "budgetAllocated",
+    subHeaderField: "originalJobs",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
+      padding: "9px 12px 9px 12px !important",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
-      borderRadius: "0 8px 0 0",
+      textAlign: "right",
+
+      // borderRadius: "0 8px 0 0",
+    },
+    subHeadSXProps: {
+      textAlign: "right",
     },
     customComponent: (row) => (
       <Box>
-        <Typography variant="body1Medium" color="text.dark">
+        <Typography variant="body1Medium" color="text.darker">
           {row.originalJobs}
         </Typography>
-        <Typography variant="body2Regular" color="text.light">
+        <Typography variant="body2Regular" color="text.dark">
           {row.expandedJobs}
         </Typography>
       </Box>
     ),
-    customSubHeaderComponent: (row) => (
+    subHeaderType: "custom",
+    customSubHeaderComponent: (summary) => (
       <Box>
-        <Typography variant="body1Medium" color="text.dark">
-          {row.originalJobs}
+        <Typography variant="body1Medium" color="text.darker">
+          {summary.originalJobs}
         </Typography>
-        <Typography variant="body2Regular" color="text.light">
-          {row.expandedJobs}
+        <Typography variant="body2Regular" color="text.dark">
+          {summary.expandedJobs}
         </Typography>
       </Box>
     ),
@@ -146,24 +291,32 @@ export const tableColumnsPublisher = [
         </Typography>
       </Box>
     ),
-    type: "string",
+    type: "custom",
     subHeaderField: "publisherName",
     emptyCellText: "N/A",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
-      padding: "24px 20px 24px 20px",
+      padding: "16px",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "24px 20px 24px 20px",
-      borderRadius: "8px 0 0 0",
+      // borderRadius: "8px 0 0 0",
     },
+    subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
-      <Box>
-        <Typography variant="body1Regular" color="text.darker">
+      <Box sx={{ padding: "16px 8px 16px 8px" }}>
+        <Typography variant="body1Medium" color="text.darker">
           Total
+        </Typography>
+      </Box>
+    ),
+    customComponent: (row) => (
+      <Box>
+        <Typography variant="body1Medium" color="text.darker">
+          {row.publisherName}
         </Typography>
       </Box>
     ),
@@ -172,18 +325,20 @@ export const tableColumnsPublisher = [
     field: "pqs",
     headerName: (
       <Box>
-        <Typography
-          variant="body1Medium"
-          color="text.dark"
-          sx={{
-            textDecoration: "underline",
-            textUnderlineOffset: "4px",
-            textDecorationColor: "#A0AEC0",
-            textDecorationStyle:"dotted"
-          }}
-        >
-          PQS
-        </Typography>
+        <IrisTooltip title="Publisher Quality Score(PQS) is a score that measures the quality of the publisher's traffic.">
+          <Typography
+            variant="body1Medium"
+            color="text.dark"
+            sx={{
+              textDecoration: "underline",
+              textUnderlineOffset: "4px",
+              textDecorationColor: "#A0AEC0",
+              textDecorationStyle: "dotted",
+            }}
+          >
+            PQS
+          </Typography>
+        </IrisTooltip>
       </Box>
     ),
     type: "custom",
@@ -193,22 +348,28 @@ export const tableColumnsPublisher = [
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
-      borderRadius: "0 8px 0 0",
+      textAlign: "right",
+      // borderRadius: "0 8px 0 0",
+    },
+    subHeadSXProps: {
+      textAlign: "right",
     },
     customComponent: (row) => (
-      <Box sx={{ padding: "6px 4px" }}>
-        <Typography variant="body1Medium" color="text.dark">
+      <Box>
+        <Typography variant="body1Regular" color="text.darker">
           {row.pqs}/10
         </Typography>
       </Box>
     ),
+    subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
-      <Box>
+      <Box sx={{ px: 1.25, py: 1.5 }}>
         <Typography variant="body1Regular" color="text.darker">
           {row.pqs}/10
         </Typography>
@@ -218,23 +379,34 @@ export const tableColumnsPublisher = [
   {
     field: "budgetAllocated",
     headerName: "Budget allocated",
-    type: "string",
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.budgetAllocated}
+      </Typography>
+    ),
     emptyCellText: "N/A",
     subHeaderField: "budgetAllocated",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
-      <Box>
+      <Box sx={{ px: 1.25, py: 1.5 }}>
         <Typography variant="body1Regular" color="text.darker">
-          {row.budgetAllocated}
+          {row.budgetAllocated ?? "NA"}
         </Typography>
       </Box>
     ),
@@ -242,69 +414,141 @@ export const tableColumnsPublisher = [
   {
     field: "expectedCPA",
     headerName: "Expected CPA",
-    type: "string",
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.expectedCPA}
+      </Typography>
+    ),
     emptyCellText: "N/A",
-    subHeaderField: "budgetAllocated",
+    subHeaderField: "expectedCPA",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (row) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Regular" color="text.darker">
+          {row.expectedCPA ?? "NA"}
+        </Typography>
+      </Box>
+    ),
   },
   {
     field: "expectedApplies",
     headerName: "Expected applies",
-    type: "string",
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.expectedApplies}
+      </Typography>
+    ),
     emptyCellText: "N/A",
-    subHeaderField: "budgetAllocated",
+    subHeaderField: "expectedApplies",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (row) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Regular" color="text.darker">
+          {row.expectedApplies ?? "NA"}
+        </Typography>
+      </Box>
+    ),
   },
   {
     field: "expectedCPH",
     headerName: "Expected CPH",
-    type: "string",
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.expectedCPH}
+      </Typography>
+    ),
     emptyCellText: "N/A",
     subHeaderField: "expectedCPH",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (row) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Regular" color="text.darker">
+          {row.expectedCPH ?? "NA"}
+        </Typography>
+      </Box>
+    ),
   },
   {
     field: "expectedHires",
     headerName: "Expected hires",
-    type: "string",
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.expectedHires}
+      </Typography>
+    ),
     emptyCellText: "N/A",
     subHeaderField: "expectedHires",
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
+      textAlign: "right",
     },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (row) => (
+      <Box sx={{ px: 1.25, py: 1.5 }}>
+        <Typography variant="body1Regular" color="text.darker">
+          {row.expectedHires ?? "NA"}
+        </Typography>
+      </Box>
+    ),
   },
 ];

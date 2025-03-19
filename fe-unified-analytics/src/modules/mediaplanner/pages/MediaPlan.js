@@ -20,14 +20,10 @@ import {
   formatNumber,
   formatCurrency,
 } from "@joveo/react-iris";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import AssignmentIcon from "@mui/icons-material/Assignment";
-import PaymentsIcon from "@mui/icons-material/Payments";
+import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
+import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
 import AdsClickIcon from "@mui/icons-material/AdsClick";
-import { validateFormInputs } from "../components/MediaPlanValidation";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import EmptyTableResults from "../components/EmptyTableResults";
 import BooleanSelect from "../components/BooleanSelect";
 import PieChart from "../components/PieChart";
@@ -36,7 +32,10 @@ import {
   tableColumnsCampaign,
   tableColumnsPublisher,
 } from "../components/TableColumnsMediaPlan";
-
+import ConfigureMediaPlan from "../components/ConfigureMediaPlan";
+import ExpectedClickIcon from "../components/LeftClickIcon";
+import AdsClickOutlinedIcon from "@mui/icons-material/AdsClickOutlined";
+import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 const MediaPlanSMP = () => {
   const { isSMPDataLoading } = useGlobalDataStore(
     useShallow((state) => ({
@@ -45,8 +44,6 @@ const MediaPlanSMP = () => {
   );
   const [searchParams, setSearchParams] = useSearchParams();
   const customerId = searchParams.get("customerId");
-  const [anchorEl, setAnchorEl] = useState(null);
-  const openGoalMenu = Boolean(anchorEl);
   const [formState, setFormState] = useState({
     ctaPercentage: "",
     athPercentage: "",
@@ -59,8 +56,8 @@ const MediaPlanSMP = () => {
     tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
     campaignDuration: [
       {
-        value: "15",
-        label: "15 days",
+        value: "30",
+        label: "30 days",
       },
     ],
     mojoApply: false,
@@ -69,20 +66,42 @@ const MediaPlanSMP = () => {
     locationExpansion: false,
   });
   const [formErrors, setFormErrors] = useState({});
-  const [hoveredField, setHoveredField] = useState(null);
   const [overallNumbers, setOverallNumbers] = useState(null);
   const [mediaPlanData, setMediaPlanData] = useState(null);
-  const [showMoreSettings, setShowMoreSettings] = useState(false);
   const [isMediaPlanLoading, setIsMediaPlanLoading] = useState(false);
   const [tableViewMode, setTableViewMode] = useState({
     isGraphView: false,
     tableDataMode: "CAMPAIGN",
   });
+
+  const formatCurrencyNoDecimals = (
+    value,
+    currency = "USD",
+    locale = "en-US"
+  ) => {
+    // Round the value to 0 decimal places
+    const roundedValue = Math.round(value);
+    return formatCurrency(roundedValue, currency, locale);
+  };
+
   const handleInputChange = (e, field) => {
-    setFormState((prevState) => ({
-      ...prevState,
-      [field]: e.target.value,
-    }));
+    if (field.includes(".")) {
+      // Handle nested fields (like perfomanceGoalsinput.primaryGoalValue)
+      const [parent, child] = field.split(".");
+      setFormState((prevState) => ({
+        ...prevState,
+        [parent]: {
+          ...prevState[parent],
+          [child]: e.target.value,
+        },
+      }));
+    } else {
+      // Handle top-level fields
+      setFormState((prevState) => ({
+        ...prevState,
+        [field]: e.target.value,
+      }));
+    }
   };
   const [tableState, setTableState] = useState({
     pageIndex: 0,
@@ -117,7 +136,6 @@ const MediaPlanSMP = () => {
 
   const generateTableRows = (type = "row") => {
     let tableRowsData = [];
-    let summaryData = null;
 
     console.log("Generating table rows for mode:", tableViewMode.tableDataMode);
 
@@ -126,20 +144,23 @@ const MediaPlanSMP = () => {
       tableViewMode.tableDataMode === "CAMPAIGN"
     ) {
       tableRowsData = mediaPlanData?.campaignData?.campaignWiseData || [];
-      summaryData = mediaPlanData?.campaignData?.campaignDataSummary;
-
+      const summaryData = mediaPlanData?.campaignData?.campaignDataSummary;
       if (type === "row") {
         let rows = [];
         tableRowsData.forEach((row) => {
           rows.push({
             id: row.campaignId || `row-${Math.random()}`,
             campaignName: row.campaignName,
-            budgetAllocated: formatCurrency(
+            budgetAllocated: formatCurrencyNoDecimals(
               row.budgetAllocated,
               "USD",
               "en-US"
             ),
-            expectedCPA: formatCurrency(row.expectedCPA, "USD", "en-US"),
+            expectedCPA: formatCurrencyNoDecimals(
+              row.expectedCPA,
+              "USD",
+              "en-US"
+            ),
             expectedApplies: formatNumber(row.expectedApplies),
             totalJobs: formatNumber(row.totalJobs),
             expandedJobs: formatNumber(row.jobs?.expandedJobs),
@@ -166,16 +187,20 @@ const MediaPlanSMP = () => {
 
         return {
           campaignName: "Total",
-          budgetAllocated: formatCurrency(
+          budgetAllocated: formatCurrencyNoDecimals(
             summaryData.budgetAllocated,
             "USD",
             "en-US"
           ),
-          expectedCPA: formatCurrency(summaryData.expectedCPA, "USD", "en-US"),
+          expectedCPA: formatCurrencyNoDecimals(
+            summaryData.expectedCPA,
+            "USD",
+            "en-US"
+          ),
           expectedApplies: formatNumber(summaryData.expectedApplies),
           totalJobs: formatNumber(summaryData.totalJobs),
-          originalJobs: formatNumber(summaryData.originalJobs),
-          expandedJobs: formatNumber(summaryData.expandedJobs),
+          originalJobs: formatNumber(summaryData.jobs?.originalJobs),
+          expandedJobs: formatNumber(summaryData.jobs?.expandedJobs),
         };
       }
     } else if (
@@ -183,8 +208,7 @@ const MediaPlanSMP = () => {
       tableViewMode.tableDataMode === "PUBLISHER"
     ) {
       tableRowsData = mediaPlanData?.publisherData?.publisherWise || [];
-      summaryData = mediaPlanData?.publisherData?.publisherDataSummary;
-
+      const summaryData = mediaPlanData?.publisherData?.publisherDataSummary;
       if (type === "row") {
         let rows = [];
         tableRowsData.forEach((row) => {
@@ -192,14 +216,22 @@ const MediaPlanSMP = () => {
             id: row.publisherId || `row-${Math.random()}`,
             publisherName: row.publisherName,
             pqs: formatNumber(row.pqs),
-            budgetAllocated: formatCurrency(
+            budgetAllocated: formatCurrencyNoDecimals(
               row.budgetAllocated,
               "USD",
               "en-US"
             ),
-            expectedCPA: formatCurrency(row.expectedCPA, "USD", "en-US"),
+            expectedCPA: formatCurrencyNoDecimals(
+              row.expectedCPA,
+              "USD",
+              "en-US"
+            ),
             expectedApplies: formatNumber(row.expectedApplies),
-            expectedCPH: formatCurrency(row.expectedCPH, "USD", "en-US"),
+            expectedCPH: formatCurrencyNoDecimals(
+              row.expectedCPH,
+              "USD",
+              "en-US"
+            ),
             expectedHires: formatNumber(row.expectedHires),
           });
         });
@@ -224,14 +256,22 @@ const MediaPlanSMP = () => {
         return {
           publisherName: "Total",
           pqs: formatNumber(summaryData.pqs),
-          budgetAllocated: formatCurrency(
+          budgetAllocated: formatCurrencyNoDecimals(
             summaryData.budgetAllocated,
             "USD",
             "en-US"
           ),
-          expectedCPA: formatCurrency(summaryData.expectedCPA, "USD", "en-US"),
+          expectedCPA: formatCurrencyNoDecimals(
+            summaryData.expectedCPA,
+            "USD",
+            "en-US"
+          ),
           expectedApplies: formatNumber(summaryData.expectedApplies),
-          expectedCPH: formatCurrency(summaryData.expectedCPH, "USD", "en-US"),
+          expectedCPH: formatCurrencyNoDecimals(
+            summaryData.expectedCPH,
+            "USD",
+            "en-US"
+          ),
           expectedHires: formatNumber(summaryData.expectedHires),
         };
       }
@@ -240,69 +280,91 @@ const MediaPlanSMP = () => {
     return [];
   };
   console.log(mediaPlanData, "mediaPlanData");
-  const StyledDivider = (props) => {
-    return (
-      <Divider
-        {...props}
-        orientation="vertical"
-        flexItem
-        sx={{ height: "40px", alignSelf: "flex-end" }}
-      />
-    );
-  };
-  const handleGenerateMediaPlan = () => {
-    const validationResult = validateFormInputs(formState);
 
-    if (!validationResult.isValid) {
-      setFormErrors(validationResult.errors);
+  const handleGenerateMediaPlan = () => {
+    // Check if ATH% is required and provided
+    let errors = {};
+    const primaryGoalType = formState.perfomanceGoalsinput.primaryGoalType;
+    const secondaryGoalType = formState.perfomanceGoalsinput.secondaryGoalType;
+
+    // Find if CPH_Goal or HIRES is selected as either primary or secondary goal
+    const requiresATH =
+      primaryGoalType === "CPH_GOAL" ||
+      primaryGoalType === "HIRES" ||
+      secondaryGoalType === "CPH_GOAL" ||
+      secondaryGoalType === "HIRES";
+
+    // Check if ATH% is provided when required
+    if (
+      requiresATH &&
+      (!formState.athPercentage || formState.athPercentage === "")
+    ) {
+      errors.athPercentage = "This Field is Mandatory";
+    }
+
+    // If there are validation errors, set them and return
+    if (Object.keys(errors).length > 0) {
+      setFormErrors(errors);
       return;
     }
 
     // Clear any previous errors
     setFormErrors({});
 
-    // Proceed with generating the media plan
-    // Your existing code for generating the plan...
-    console.log("Generating media plan with:", formState);
-  };
-  const textFieldMPStyle = {
-    width: "180px",
-    "& .MuiInputBase-root": {
-      paddingLeft: "12px",
-      backgroundColor: "white",
-    },
-    "& .MuiOutlinedInput-notchedOutline": {
-      borderColor: "coolGray.200",
-      borderRadius: "4px",
-    },
-    "& .MuiInputBase-input": {
-      paddingLeft: "0px",
-    },
+    // Prepare data for API call
+    const postData = {
+      performanceInput: {
+        primaryGoalType: formState.perfomanceGoalsinput.primaryGoalType || null,
+        primaryGoalValue:
+          Number(formState.perfomanceGoalsinput.primaryGoalValue) || 0,
+        secondaryGoalType:
+          formState.perfomanceGoalsinput.secondaryGoalType || null,
+        secondaryGoalValue:
+          Number(formState.perfomanceGoalsinput.secondaryGoalValue) || 0,
+      },
+      conversionInput: {
+        ctaPercentage: Number(formState.ctaPercentage) || 0,
+        athPercentage: Number(formState.athPercentage) || 0,
+      },
+      tradingStrategy: formState.tradingStrategy[0]?.value || "Balanced",
+      additionalSettings: {
+        easyApply: formState.easyApply || false,
+        mojoApply: formState.mojoApply || false,
+        titleExpansions: formState.titleExpansion || false,
+        locationExpansions: formState.locationExpansion || false,
+      },
+    };
+
+    // Call API to generate media plan
+    generateMediaPlanAPI(postData);
   };
 
-  const handleAddGoal = (goalType) => {
-    // Create a copy of the current performance goals
-    const updatedGoals = { ...formState.perfomanceGoalsinput };
+  const generateMediaPlanAPI = async (postData) => {
+    setIsMediaPlanLoading(true);
+    try {
+      const response = await mediaPlannerClient.post(
+        `/generate-report/${customerId}`,
+        postData
+      );
 
-    // If there's no secondary goal yet, add it as secondary
-    if (!updatedGoals.secondaryGoalType) {
-      updatedGoals.secondaryGoalType = goalType;
-      updatedGoals.secondaryGoalValue = "";
+      if (response.status === 200) {
+        // Handle successful response
+        const apiResponse = response.data.data;
+        setMediaPlanData(apiResponse);
+        setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
+
+        // Update form state with the returned data if needed
+        // This is similar to what you do in getMediaPlanForCustomerId
+      } else {
+        console.log("Failed to generate media plan");
+      }
+    } catch (error) {
+      console.error("Error generating media plan:", error);
+    } finally {
+      setIsMediaPlanLoading(false);
     }
-    // If there's already a secondary goal, we could add a tertiary goal or replace one
-    // For simplicity, we'll just replace the secondary goal
-    else {
-      updatedGoals.secondaryGoalType = goalType;
-      updatedGoals.secondaryGoalValue = "";
-    }
-
-    setFormState({
-      ...formState,
-      perfomanceGoalsinput: updatedGoals,
-    });
-
-    setAnchorEl(null); // Close the menu
   };
+
   const IrisTableStyles = {
     "& .MuiTableContainer-root": {
       "& table": {
@@ -311,7 +373,7 @@ const MediaPlanSMP = () => {
         "& .MuiTableCell-root": {
           borderColor: "#EDF2F7 !important", // coolgray200
         },
-        "& tbody tr:nth-child(even) td": {
+        "& tbody tr td": {
           backgroundColor: "common.white",
         },
         "& th": {
@@ -329,8 +391,10 @@ const MediaPlanSMP = () => {
       },
     },
     "& .MuiTableCell-root": {
-      padding: "12px 16px",
+      padding: "18px 24px",
+      color: "text.darker",
     },
+
     "& .MuiTablePagination-root": {
       fontFamily: "San Francisco",
       fontWeight: "400 !important",
@@ -396,21 +460,35 @@ const MediaPlanSMP = () => {
         });
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
       } else {
-        console.log("No data found");
       }
     } catch (error) {
       console.log(error, "error");
+      setFormState({
+        ctaPercentage: "",
+        athPercentage: "",
+        perfomanceGoalsinput: {
+          primaryGoalType: "BUDGET",
+          primaryGoalValue: null,
+          secondaryGoalType: "APPLIES_GOAL",
+          secondaryGoalValue: "",
+        },
+        tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
+        campaignDuration: [
+          {
+            value: "30",
+            label: "30 days",
+          },
+        ],
+        mojoApply: false,
+        easyApply: false,
+        titleExpansion: false,
+        locationExpansion: false,
+      });
     } finally {
       setIsMediaPlanLoading(false);
     }
   };
-  const PerfomanceGoalMap = [
-    { display: "Budget", value: "BUDGET", isCurrency: true },
-    { display: "Applies", value: "APPLIES_GOAL", isCurrency: false },
-    { display: "CPA Goal", value: "CPA_GOAL", isCurrency: true },
-    { display: "Hires", value: "HIRES", isCurrency: false },
-    { display: "CPH Goal", value: "CPH_GOAL", isCurrency: true },
-  ];
+
   useEffect(() => {
     if (customerId) {
       getMediaPlanForCustomerId();
@@ -433,677 +511,13 @@ const MediaPlanSMP = () => {
       {isMediaPlanLoading || isSMPDataLoading ? (
         <ConfigureSekleton />
       ) : (
-        <>
-          <Box
-            className="HeaderContainer"
-            sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                width: "100%",
-                gap: 1,
-              }}
-            >
-              <Typography variant="subtitle1SemiBold" color="text.dark">
-                Media Plan
-              </Typography>
-              <Divider sx={{ flex: 1 }} />
-            </Box>
-            <Typography variant="body1Medium" color="text.main">
-              See how your budget is distributed across publishers and locations
-            </Typography>
-          </Box>
-          <Box>
-            <Box
-              sx={{
-                px: 3,
-                py: 2.5,
-                backgroundColor: "white",
-                borderTopLeftRadius: "12px",
-                borderTopRightRadius: "12px",
-                border: "1px solid",
-                borderColor: "border.light",
-                borderBottom: "none",
-              }}
-            >
-              <Typography variant="subtitle2SemiBold" color="text.darker">
-                Configure your media plan
-              </Typography>
-              <Typography variant="body1Medium" color="text.main">
-                Choose a performance goal to see real-time adjustments to your
-                media plan.
-              </Typography>
-            </Box>
-            <Box
-              className="ConversionmetricGoalsContainer"
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                border: "1px solid",
-                borderColor: "border.light",
-                backgroundColor: "background.light",
-                borderBottom: "none",
-              }}
-            >
-              <Typography
-                variant="body2SemiBold"
-                color="text.main"
-                sx={{
-                  flex: "40%",
-                  px: 3,
-                  py: 1,
-                  borderRight: "1px solid",
-                  borderColor: "border.light",
-                }}
-              >
-                CONVERSION METRICS
-              </Typography>
-
-              <Typography
-                variant="body2SemiBold"
-                color="text.main"
-                sx={{ flex: "60%", px: 3, py: 1 }}
-              >
-                PERFORMANCE GOALS
-              </Typography>
-            </Box>
-
-            {/* Conversion metrics inputs */}
-            <Box
-              className="ConversionmetricInputGoalsContainer"
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                border: "1px solid",
-                borderColor: "border.light",
-                backgroundColor: "white",
-                borderBottom: "none",
-              }}
-            >
-              <Box
-                sx={{
-                  flex: "40%",
-                  px: 3,
-                  py: 1,
-                  borderRight: "1px solid",
-                  borderColor: "border.light",
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "baseline",
-                  gap: 2,
-                }}
-              >
-                <IrisTextField
-                  key="ctaPercentage"
-                  className="CTA%_BOX"
-                  placeholder="CTA%"
-                  fieldLabel="CTA%"
-                  value={formState.ctaPercentage}
-                  onChange={(e) => handleInputChange(e, "ctaPercentage")}
-                  sx={textFieldMPStyle}
-                  mergeHelperTextElement={false}
-                  fieldLabelVariant="body2Medium"
-                  fieldLabelColor="text.dark"
-                />
-                <StyledDivider />
-                <Box
-                  sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}
-                >
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      justifyContent: "space-between",
-                    }}
-                  >
-                    <Typography variant="body2Medium" color="text.dark">
-                      ATH%
-                    </Typography>
-                    <Typography variant="body2Regular" color="primary.main">
-                      Clear
-                    </Typography>
-                  </Box>
-                  <IrisTextField
-                    key="athPercentage"
-                    className="ATH%_BOX"
-                    placeholder="Enter ATH%"
-                    value={formState.athPercentage}
-                    onChange={(e) => handleInputChange(e, "athPercentage")}
-                    sx={textFieldMPStyle}
-                    mergeHelperTextElement={false}
-                  />
-                </Box>
-              </Box>
-
-              {/* Performance goals inputs */}
-              <Box
-                sx={{
-                  flex: "60%",
-                  px: 3,
-                  py: 1,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 2,
-                }}
-              >
-                {formState.perfomanceGoalsinput.primaryGoalType && (
-                  <IrisTextField
-                    key={formState.perfomanceGoalsinput.primaryGoalType}
-                    fieldLabel={
-                      PerfomanceGoalMap.find(
-                        (goal) =>
-                          goal.value ===
-                          formState.perfomanceGoalsinput.primaryGoalType
-                      )?.display
-                    }
-                    placeholder={
-                      PerfomanceGoalMap.find(
-                        (goal) =>
-                          goal.value ===
-                          formState.perfomanceGoalsinput.primaryGoalType
-                      )?.isCurrency
-                        ? "Enter"
-                        : ""
-                    }
-                    value={formState.perfomanceGoalsinput.primaryGoalValue}
-                    onChange={(e) =>
-                      handleInputChange(
-                        e,
-                        "perfomanceGoalsinput.primaryGoalValue"
-                      )
-                    }
-                    onMouseEnter={() =>
-                      setHoveredField("perfomanceGoalsinput.primaryGoalValue")
-                    }
-                    onMouseLeave={() => setHoveredField(null)}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Typography variant="body1SemiBold" color="icon.main">
-                            $
-                          </Typography>
-                        </InputAdornment>
-                      ),
-                      endAdornment:
-                        hoveredField ===
-                        "perfomanceGoalsinput.primaryGoalValue" ? (
-                          <InputAdornment position="end">
-                            <DeleteOutlineOutlinedIcon
-                              sx={{
-                                color: "icon.dark",
-                                height: "20px",
-                                width: "20px",
-                              }}
-                            />
-                          </InputAdornment>
-                        ) : null,
-                    }}
-                    sx={textFieldMPStyle}
-                    mergeHelperTextElement={false}
-                    fieldLabelVariant="body2Medium"
-                    fieldLabelColor="text.dark"
-                  />
-                )}
-
-                {formState.perfomanceGoalsinput.secondaryGoalType && (
-                  <>
-                    <StyledDivider />
-                    <IrisTextField
-                      key={formState.perfomanceGoalsinput.secondaryGoalType}
-                      fieldLabel={
-                        PerfomanceGoalMap.find(
-                          (goal) =>
-                            goal.value ===
-                            formState.perfomanceGoalsinput.secondaryGoalType
-                        )?.display
-                      }
-                      placeholder={
-                        PerfomanceGoalMap.find(
-                          (goal) =>
-                            goal.value ===
-                            formState.perfomanceGoalsinput.secondaryGoalType
-                        )?.isCurrency
-                          ? "Enter"
-                          : ""
-                      }
-                      value={formState.perfomanceGoalsinput.secondaryGoalValue}
-                      onChange={(e) =>
-                        handleInputChange(
-                          e,
-                          "perfomanceGoalsinput.secondaryGoalValue"
-                        )
-                      }
-                      onMouseEnter={() =>
-                        setHoveredField(
-                          "perfomanceGoalsinput.secondaryGoalValue"
-                        )
-                      }
-                      onMouseLeave={() => setHoveredField(null)}
-                      InputProps={{
-                        endAdornment:
-                          hoveredField ===
-                          "perfomanceGoalsinput.secondaryGoalValue" ? (
-                            <InputAdornment position="end">
-                              <DeleteOutlineOutlinedIcon
-                                sx={{
-                                  color: "icon.dark",
-                                  height: "20px",
-                                  width: "20px",
-                                }}
-                              />
-                            </InputAdornment>
-                          ) : null,
-                      }}
-                      sx={textFieldMPStyle}
-                      mergeHelperTextElement={false}
-                      fieldLabelVariant="body2Medium"
-                      fieldLabelColor="text.dark"
-                    />
-                  </>
-                )}
-
-                <Button
-                  variant="text"
-                  size="small"
-                  sx={{ color: "primary.main" }}
-                  startIcon={<Typography variant="body2Medium">+</Typography>}
-                  onClick={(event) => setAnchorEl(event.currentTarget)}
-                >
-                  Add goal
-                </Button>
-              </Box>
-            </Box>
-            <Menu
-              anchorEl={anchorEl}
-              open={openGoalMenu}
-              onClose={() => setAnchorEl(null)}
-              PaperProps={{
-                sx: {
-                  mt: 1,
-                  width: 200,
-                  boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.15)",
-                },
-              }}
-            >
-              <Typography
-                variant="body2SemiBold"
-                sx={{ px: 2, py: 1, color: "text.main" }}
-              >
-                Add Performance Goal
-              </Typography>
-              <Divider />
-              {PerfomanceGoalMap.filter(
-                (goal) =>
-                  goal.value !==
-                    formState.perfomanceGoalsinput.primaryGoalType &&
-                  goal.value !==
-                    formState.perfomanceGoalsinput.secondaryGoalType
-              ).map((goal) => (
-                <MenuItem
-                  key={goal.value}
-                  onClick={() => handleAddGoal(goal.value)}
-                  sx={{ py: 1 }}
-                >
-                  <Typography variant="body1Medium">{goal.display}</Typography>
-                </MenuItem>
-              ))}
-            </Menu>
-
-            {/* Campaign Strategy */}
-            <Box
-              className="CampaignStrategyContainer"
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                border: "1px solid",
-                borderColor: "border.light",
-                backgroundColor: "background.light",
-                borderBottom: "none",
-              }}
-            >
-              <Typography
-                variant="body2SemiBold"
-                color="text.main"
-                sx={{
-                  px: 3,
-                  py: 1,
-                }}
-              >
-                CAMPAIGN STRATEGY
-              </Typography>
-            </Box>
-
-            {/* Trading Strategy */}
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                border: "1px solid",
-                borderColor: "border.light",
-                backgroundColor: "white",
-              }}
-            >
-              <Box
-                sx={{
-                  borderBottom: "1px solid",
-                  borderColor: "border.light",
-                  p: 3,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 3,
-                }}
-              >
-                <Box
-                  sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}
-                >
-                  <Typography variant="body2Medium" color="text.dark">
-                    Trading strategy
-                  </Typography>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                    <IrisSelect
-                      options={[
-                        { display: "Balanced", value: "Balanced" },
-                        { display: "Aggressive", value: "Aggressive" },
-                        { display: "Conservative", value: "Conservative" },
-                      ]}
-                      selectedValues={formState.tradingStrategy}
-                      onSelect={(opt) =>
-                        setFormState((prevState) => ({
-                          ...prevState,
-                          tradingStrategy: opt,
-                        }))
-                      }
-                      width={"180px"}
-                      placeholder="Select strategy"
-                      mergeHelperTextElement={false}
-                      sx={{ backgroundColor: "#ffffff" }}
-                    />
-
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                      <StyledDivider />
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 1,
-                          width: "180px",
-                        }}
-                      >
-                        <Typography variant="body2Medium" color="text.dark">
-                          Mojo Apply
-                        </Typography>
-                        <Box
-                          sx={{
-                            width: 40,
-                            height: 20,
-                            bgcolor: formState.mojoApply
-                              ? "primary.main"
-                              : "grey.300",
-                            borderRadius: 10,
-                            position: "relative",
-                            cursor: "pointer",
-                            transition: "background-color 0.3s",
-                          }}
-                          onClick={() =>
-                            setFormState((prev) => ({
-                              ...prev,
-                              mojoApply: !prev.mojoApply,
-                            }))
-                          }
-                        >
-                          <Box
-                            sx={{
-                              position: "absolute",
-                              width: 16,
-                              height: 16,
-                              bgcolor: "white",
-                              borderRadius: "50%",
-                              top: 2,
-                              left: formState.mojoApply ? 22 : 2,
-                              transition: "left 0.3s",
-                            }}
-                          />
-                        </Box>
-                      </Box>
-                      <StyledDivider />
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 1,
-                          width: "180px",
-                        }}
-                      >
-                        <Typography variant="body2Medium" color="text.dark">
-                          EasyApply
-                        </Typography>
-                        <Box
-                          sx={{
-                            width: 40,
-                            height: 20,
-                            bgcolor: formState.easyApply
-                              ? "primary.main"
-                              : "grey.300",
-                            borderRadius: 10,
-                            position: "relative",
-                            cursor: "pointer",
-                            transition: "background-color 0.3s",
-                          }}
-                          onClick={() =>
-                            setFormState((prev) => ({
-                              ...prev,
-                              easyApply: !prev.easyApply,
-                            }))
-                          }
-                        >
-                          <Box
-                            sx={{
-                              position: "absolute",
-                              width: 16,
-                              height: 16,
-                              bgcolor: "white",
-                              borderRadius: "50%",
-                              top: 2,
-                              left: formState.easyApply ? 22 : 2,
-                              transition: "left 0.3s",
-                            }}
-                          />
-                        </Box>
-                      </Box>
-                    </Box>
-                  </Box>
-                </Box>
-
-                <Button
-                  variant="text"
-                  size="small"
-                  sx={{
-                    color: "primary.main",
-                    alignSelf: "flex-start",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 0.5,
-                  }}
-                  onClick={() => setShowMoreSettings(!showMoreSettings)}
-                >
-                  <Typography variant="body2Medium">More settings</Typography>
-                  {!showMoreSettings ? (
-                    <ExpandMoreIcon />
-                  ) : (
-                    <ChevronRightIcon />
-                  )}
-                </Button>
-                {showMoreSettings && (
-                  <Box
-                    sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}
-                  >
-                    <Typography variant="body2Medium" color="text.dark">
-                      Campaign duration
-                    </Typography>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        gap: 2,
-                        alignItems: "center",
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: 1,
-                        }}
-                      >
-                        <IrisSelect
-                          options={[
-                            { display: "15 days", value: "15" },
-                            { display: "30 days", value: "30" },
-                            { display: "60 days", value: "60" },
-                          ]}
-                          selectedValues={formState.campaignDuration}
-                          onSelect={(opt) =>
-                            setFormState((prevState) => ({
-                              ...prevState,
-                              campaignDuration: opt,
-                            }))
-                          }
-                          width={"180px"}
-                          placeholder="Select duration"
-                          mergeHelperTextElement={false}
-                          sx={{ backgroundColor: "#ffffff" }}
-                        />
-                      </Box>
-                      <StyledDivider />
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 1,
-                          width: "180px",
-                        }}
-                      >
-                        <Typography variant="body2Medium" color="text.dark">
-                          Title expansion
-                        </Typography>
-                        <Box
-                          sx={{
-                            width: 40,
-                            height: 20,
-                            bgcolor: formState.titleExpansion
-                              ? "primary.main"
-                              : "grey.300",
-                            borderRadius: 10,
-                            position: "relative",
-                            cursor: "pointer",
-                            transition: "background-color 0.3s",
-                          }}
-                          onClick={() =>
-                            setFormState((prev) => ({
-                              ...prev,
-                              titleExpansion: !prev.titleExpansion,
-                            }))
-                          }
-                        >
-                          <Box
-                            sx={{
-                              position: "absolute",
-                              width: 16,
-                              height: 16,
-                              bgcolor: "white",
-                              borderRadius: "50%",
-                              top: 2,
-                              left: formState.titleExpansion ? 22 : 2,
-                              transition: "left 0.3s",
-                            }}
-                          />
-                        </Box>
-                      </Box>
-                      <StyledDivider />
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 1,
-                          width: "180px",
-                        }}
-                      >
-                        <Typography variant="body2Medium" color="text.dark">
-                          Location expansion
-                        </Typography>
-                        <Box
-                          sx={{
-                            width: 40,
-                            height: 20,
-                            bgcolor: formState.locationExpansion
-                              ? "primary.main"
-                              : "grey.300",
-                            borderRadius: 10,
-                            position: "relative",
-                            cursor: "pointer",
-                            transition: "background-color 0.3s",
-                          }}
-                          onClick={() =>
-                            setFormState((prev) => ({
-                              ...prev,
-                              locationExpansion: !prev.locationExpansion,
-                            }))
-                          }
-                        >
-                          <Box
-                            sx={{
-                              position: "absolute",
-                              width: 16,
-                              height: 16,
-                              bgcolor: "white",
-                              borderRadius: "50%",
-                              top: 2,
-                              left: formState.locationExpansion ? 22 : 2,
-                              transition: "left 0.3s",
-                            }}
-                          />
-                        </Box>
-                      </Box>
-                    </Box>
-                  </Box>
-                )}
-              </Box>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "flex-end",
-                  gap: 2,
-                  p: 2,
-                }}
-              >
-                <Button
-                  variant="outlined"
-                  sx={{
-                    minWidth: "100px",
-                    borderColor: "border.main",
-                    color: "text.main",
-                  }}
-                >
-                  Reset
-                </Button>
-                <Button
-                  variant="contained"
-                  sx={{
-                    minWidth: "100px",
-                    bgcolor: "primary.main",
-                    color: "white",
-                  }}
-                  onClick={handleGenerateMediaPlan}
-                >
-                  Generate
-                </Button>
-              </Box>
-            </Box>
-          </Box>
-        </>
+        <ConfigureMediaPlan
+          formState={formState}
+          setFormState={setFormState}
+          handleGenerateMediaPlan={handleGenerateMediaPlan}
+          handleInputChange={handleInputChange}
+          formErrors={formErrors}
+        />
       )}
 
       {/* Conversion metrics and Performance goals */}
@@ -1128,7 +542,14 @@ const MediaPlanSMP = () => {
               Overall numbers
             </Typography>
 
-            <Box sx={{ display: "flex", gap: 10 }}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: 10,
+                overflowX: "scroll",
+                width: "100%",
+              }}
+            >
               {/* Expected clicks */}
               <Box
                 sx={{
@@ -1138,8 +559,12 @@ const MediaPlanSMP = () => {
                   gap: 1,
                 }}
               >
-                <AdsClickIcon sx={{ color: "warning.main", fontSize: 24 }} />
-                <Typography variant="body2Medium" color="text.light">
+                <ExpectedClickIcon />
+                <Typography
+                  variant="body2Medium"
+                  color="text.light"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
                   Expected clicks
                 </Typography>
                 <Typography variant="h6" color="text.dark" fontWeight="bold">
@@ -1160,12 +585,43 @@ const MediaPlanSMP = () => {
                   gap: 1,
                 }}
               >
-                <AssignmentIcon sx={{ color: "success.main", fontSize: 24 }} />
-                <Typography variant="body2Medium" color="text.light">
+                <AssignmentOutlinedIcon
+                  sx={{ color: "success.main", fontSize: 24 }}
+                />
+                <Typography
+                  variant="body2Medium"
+                  color="text.light"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
                   Expected applies
                 </Typography>
                 <Typography variant="h6" color="text.dark" fontWeight="bold">
                   {formatNumber(overallNumbers?.expectedApplies)}
+                </Typography>
+              </Box>
+              <Divider
+                orientation="vertical"
+                flexItem
+                sx={{ height: "48px", alignSelf: "center" }}
+              />
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 1,
+                }}
+              >
+                <GroupOutlinedIcon sx={{ color: "#283593", fontSize: 24 }} />
+                <Typography
+                  variant="body2Medium"
+                  color="text.light"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
+                  Expected hires
+                </Typography>
+                <Typography variant="h6" color="text.dark" fontWeight="bold">
+                  {formatNumber(overallNumbers?.expectedHires)}
                 </Typography>
               </Box>
               <Divider
@@ -1182,12 +638,22 @@ const MediaPlanSMP = () => {
                   gap: 1,
                 }}
               >
-                <PaymentsIcon sx={{ color: "info.dark", fontSize: 24 }} />
-                <Typography variant="body2Medium" color="text.light">
+                <PaymentsOutlinedIcon
+                  sx={{ color: "info.dark", fontSize: 24 }}
+                />
+                <Typography
+                  variant="body2Medium"
+                  color="text.light"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
                   Expected CPA
                 </Typography>
                 <Typography variant="h6" color="text.dark" fontWeight="bold">
-                  {formatCurrency(overallNumbers?.expectedCPA, "USD", "en-US")}
+                  {formatCurrencyNoDecimals(
+                    overallNumbers?.expectedCPA,
+                    "USD",
+                    "en-US"
+                  )}
                 </Typography>
               </Box>
               <Divider
@@ -1204,11 +670,48 @@ const MediaPlanSMP = () => {
                 }}
               >
                 <AttachMoneyIcon sx={{ color: "error.main", fontSize: 24 }} />
-                <Typography variant="body2Medium" color="text.light">
+                <Typography
+                  variant="body2Medium"
+                  color="text.light"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
                   Expected CPH
                 </Typography>
                 <Typography variant="h6" color="text.dark" fontWeight="bold">
-                  {formatCurrency(overallNumbers?.expectedCPH, "USD", "en-US")}
+                  {formatCurrencyNoDecimals(
+                    overallNumbers?.expectedCPH,
+                    "USD",
+                    "en-US"
+                  )}
+                </Typography>
+              </Box>
+              <Divider
+                orientation="vertical"
+                flexItem
+                sx={{ height: "48px", alignSelf: "center" }}
+              />
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 1,
+                }}
+              >
+                <AdsClickOutlinedIcon sx={{ color: "#673AB7", fontSize: 24 }} />
+                <Typography
+                  variant="body2Medium"
+                  color="text.light"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
+                  Expected CPC
+                </Typography>
+                <Typography variant="h6" color="text.dark" fontWeight="bold">
+                  {formatCurrencyNoDecimals(
+                    overallNumbers?.expectedCPC ?? 0,
+                    "USD",
+                    "en-US"
+                  )}
                 </Typography>
               </Box>
             </Box>
@@ -1367,7 +870,9 @@ const MediaPlanSMP = () => {
             noResultComponent={<EmptyTableResults />}
             tableStyle={{
               tableBox: {
-                borderRadius: "12px",
+                border: "none",
+                borderTop: "1px solid",
+                borderColor: "border.light",
               },
               Typography: {},
               tablePagination: {

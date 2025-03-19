@@ -72,7 +72,7 @@ const MarketInsightsSMP = () => {
         setMarketInsightsData(response?.data?.data);
       }
     } catch (error) {
-      console.log(error, "error");
+     navigate("/error");
     } finally {
       setIsMarketInsightsLoading(false);
     }
