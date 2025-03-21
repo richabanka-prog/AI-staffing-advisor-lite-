@@ -30,7 +30,6 @@ import PremiumFeature from "../../components/common/PremiumFeature";
 import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
 import Locked from "./Locked";
-import CompetitorInsights from "../CompetitorInsights";
 import CountryFilter from "./CountryFilter";
 
 import {
@@ -455,7 +454,6 @@ const MarketInsights = () => {
                 )
               }
             </ContentWrapper>
-            // <CompetitorInsights />
           } />
           <Route path={"/"} element={
             <>

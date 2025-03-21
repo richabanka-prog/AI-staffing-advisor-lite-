@@ -57,7 +57,7 @@ const JobPerformanceReport = ({
       ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
-        id: `${JSON.stringify(item)}`,
+        id: JSON.stringify(item),
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`
@@ -66,7 +66,7 @@ const JobPerformanceReport = ({
           }
           return (index === 0 || index === 1) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
         },
-        sortingFn: "alphanumeric"
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map(item => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,

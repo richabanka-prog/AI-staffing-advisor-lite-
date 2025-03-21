@@ -53,6 +53,7 @@ const ColumnSelection = ({
 
   const handleDimensionSelection = (dimens) => {
     const currentDate = dimens?.find(item => item.title === "Date")
+    let newDimensions = dimens
     if (!currentDate) {
       setSelectedDimensions(dimens)
     } else if (currentDate.options.length === 1) {
@@ -61,39 +62,46 @@ const ColumnSelection = ({
       const prevDate = selectedDimensions.find(item => item.title === "Date")
       const options = currentDate.options.filter(item => item?.name !== prevDate.options[0]?.name)
       if (!!options) {
-        setSelectedDimensions([...dimens.filter(item => item.title !== "Date"), { ...prevDate, options }])
+        newDimensions = [...dimens.filter(item => item.title !== "Date"), { ...prevDate, options }]
+        setSelectedDimensions(newDimensions)
       }
     }
     setColumnOrder(colOrder => {
       const selected = [
-        ...dimens.flatMap(item => item.options),
+        ...newDimensions.flatMap(item => item.options),
         ...selectedMetrics.flatMap(item => item.options)
       ]
-      const newEntry = dimens
+      const newEntry = newDimensions
         .flatMap(item => item.options)
         .filter(item => !colOrder[1]?.options?.find(opt => opt.key === item.key))
         .find(item => !colOrder[0]?.options?.find(opt => opt.key === item.key))
-      let dimensions
-      if (!!newEntry) {
-        dimensions = [...colOrder[0]?.options || [], newEntry]
-        return [
-          {
-            title: COLUMN_ORDER[0].title, options: dimensions.slice(0, MAX_FREEZE_LENGTH)
-          },
-          {
-            ...colOrder[1],
-            options: [
-              ...dimensions.slice(MAX_FREEZE_LENGTH),
-              ...colOrder[1]?.options || []
-            ]
+      const removed = [...colOrder[0].options, ...colOrder[1].options].find(item => !selected.find(opt => opt.key === item.key))
+      let newOrder = [
+        {
+          title: COLUMN_ORDER[0].title,
+          options: colOrder[0]?.options || []
+        },
+        {
+          ...colOrder[1],
+          options: colOrder[1]?.options || []
+        }
+      ]
+      if (!!removed) {
+        const dimensions = [...newOrder.map(item => {
+          const filtered = [...item.options.filter(opt => opt.key !== removed.key)]
+          return {
+            ...item,
+            options: filtered
           }
-        ]
-      } else {
-        const combined = [...colOrder[0].options, ...colOrder[1].options]
-        const removed = combined.find(item => !selected.find(opt => opt.key === item.key))
-        dimensions = colOrder.map(item => ({ ...item, options: item.options.filter(opt => opt.key !== removed.key) }))
-        return dimensions
+        })]
+        newOrder = [...dimensions]
       }
+      if (!!newEntry) {
+        const dimensions = [...newOrder[0]?.options || [], newEntry]
+        newOrder[0].options = dimensions.slice(0, MAX_FREEZE_LENGTH)
+        newOrder[1].options = [...dimensions.slice(MAX_FREEZE_LENGTH), ...newOrder[1]?.options || []]
+      }
+      return newOrder
     })
   }
 
