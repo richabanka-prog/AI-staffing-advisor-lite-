@@ -95,7 +95,7 @@ const CustomerSelect = () => {
 
   const handleClientSelect = (options) => {
     if (!options || options.length === 0) return;
-
+    setIsSMPDataLoading(true);
     const selectedOption = options[0];
     setSelectedClient(options);
     setSelectedSMPCustomerId(selectedOption.value);
@@ -105,6 +105,7 @@ const CustomerSelect = () => {
     newSearchParams.set("customerId", selectedOption.value);
     newSearchParams.delete("campaignId");
     setSearchParams(newSearchParams);
+    setIsSMPDataLoading(false);
   };
 
   return (
@@ -127,7 +128,7 @@ const CustomerSelect = () => {
         }}
       >
         {isSMPDataLoading || isLoading ? (
-          <Skeleton variant="text" width={180} height={48}  />
+          <Skeleton variant="text" width={180} height={48} />
         ) : (
           <IrisSelect
             fieldLabel={"Client"}

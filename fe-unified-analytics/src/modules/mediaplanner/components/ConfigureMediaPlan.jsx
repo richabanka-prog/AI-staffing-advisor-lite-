@@ -14,6 +14,7 @@ import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import ErrorIcon from "@mui/icons-material/Error";
+import AIicon from "./AIicon";
 const StyledDivider = (props) => {
   return (
     <Divider
@@ -32,7 +33,9 @@ const ConfigureMediaPlan = (props) => {
     handleGenerateMediaPlan,
     handleInputChange,
     formErrors,
+    PerfomanceGoalMap,
   } = props;
+  console.log(props, "formState");
   const [anchorEl, setAnchorEl] = useState(null);
   const [hoveredField, setHoveredField] = useState(null);
   const [showMoreSettings, setShowMoreSettings] = useState(false);
@@ -52,38 +55,6 @@ const ConfigureMediaPlan = (props) => {
       paddingLeft: "0px",
     },
   };
-  const PerfomanceGoalMap = [
-    {
-      display: "Budget",
-      value: "BUDGET",
-      isCurrency: true,
-      isATHMandatory: false,
-    },
-    {
-      display: "Applies",
-      value: "APPLIES_GOAL",
-      isCurrency: false,
-      isATHMandatory: true,
-    },
-    {
-      display: "CPA Goal",
-      value: "CPA_GOAL",
-      isCurrency: true,
-      isATHMandatory: false,
-    },
-    {
-      display: "Hires",
-      value: "HIRES",
-      isCurrency: false,
-      isATHMandatory: true,
-    },
-    {
-      display: "CPH Goal",
-      value: "CPH_GOAL",
-      isCurrency: true,
-      isATHMandatory: true,
-    },
-  ];
 
   const getAvailableGoals = () => {
     const primaryGoalType = formState?.perfomanceGoalsinput?.primaryGoalType;
@@ -195,34 +166,32 @@ const ConfigureMediaPlan = (props) => {
       perfomanceGoalsinput: updatedGoals,
     });
   };
+  const handleClearAll = () => {
+    setFormState({
+      ctaPercentage: "",
+      athPercentage: "",
+      perfomanceGoalsinput: {
+        primaryGoalType: null,
+        primaryGoalValue: null,
+        secondaryGoalType: null,
+        secondaryGoalValue: null,
+      },
+      tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
+      campaignDuration: [
+        {
+          value: "30",
+          label: "30 days",
+        },
+      ],
+      mojoApply: false,
+      easyApply: false,
+      titleExpansion: false,
+      locationExpansion: false,
+    });
+  };
 
-  console.log(
-    formState?.perfomanceGoalsinput?.secondaryGoalValue,
-    "formState.configure"
-  );
   return (
     <Box>
-      <Box
-        className="HeaderContainer"
-        sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            width: "100%",
-            gap: 1,
-          }}
-        >
-          <Typography variant="subtitle1SemiBold" color="text.dark">
-            Media Plan
-          </Typography>
-          <Divider sx={{ flex: 1 }} />
-        </Box>
-        <Typography variant="body1Medium" color="text.main">
-          See how your budget is distributed across publishers and locations
-        </Typography>
-      </Box>
       <Box className="ConfigureMediaPlanContainer">
         <Box
           sx={{
@@ -324,8 +293,26 @@ const ConfigureMediaPlan = (props) => {
               mergeHelperTextElement={false}
               fieldLabelVariant="body2Medium"
               fieldLabelColor="text.dark"
+              error={!!formErrors?.ctaPercentage}
+              helperText={
+                formErrors?.ctaPercentage && (
+                  <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5 }}>
+                    <ErrorIcon
+                      sx={{
+                        color: "error.main",
+                        height: "16px",
+                        width: "16px",
+                      }}
+                    />
+                    <Typography variant="body2Regular" color="error.main">
+                      {formErrors?.ctaPercentage}
+                    </Typography>
+                  </Box>
+                )
+              }
+              helperTextColor="error.main"
             />
-            {formErrors?.athPercentage ? (
+            {formErrors?.athPercentage || formErrors?.ctaPercentage ? (
               <StyledDivider sx={{ alignSelf: "center" }} />
             ) : (
               <StyledDivider sx={{ alignSelf: "flex-end" }} />
@@ -399,6 +386,8 @@ const ConfigureMediaPlan = (props) => {
               display: "flex",
               alignItems: "center",
               gap: 2,
+              mb:
+                formErrors?.ctaPercentage || formErrors?.athPercentage ? 3 : 0,
             }}
           >
             {formState?.perfomanceGoalsinput?.primaryGoalType && (
@@ -473,7 +462,7 @@ const ConfigureMediaPlan = (props) => {
 
             {formState?.perfomanceGoalsinput?.secondaryGoalType && (
               <>
-                {formErrors?.athPercentage ? (
+                {formErrors?.ctaPercentage || formErrors?.athPercentage ? (
                   <StyledDivider sx={{ alignSelf: "center", mt: 3 }} />
                 ) : (
                   <StyledDivider sx={{ alignSelf: "flex-end" }} />
@@ -557,12 +546,23 @@ const ConfigureMediaPlan = (props) => {
             <Button
               variant="text"
               size="small"
-              sx={{ color: "primary.main", mt: "21px" }}
-              startIcon={<Typography variant="body2Medium">+</Typography>}
+              sx={{
+                color: "primary.main",
+                mt: "21px",
+              }}
               onClick={(event) => setAnchorEl(event.currentTarget)}
               disabled={getAvailableGoals().length === 0}
             >
-              Add goal
+              <Typography
+                variant="body2Medium"
+                color={
+                  getAvailableGoals().length === 0
+                    ? "primary.light"
+                    : "primary.main"
+                }
+              >
+                + Add goal
+              </Typography>
             </Button>
           </Box>
         </Box>
@@ -652,8 +652,9 @@ const ConfigureMediaPlan = (props) => {
                 <IrisSelect
                   options={[
                     { display: "Balanced", value: "Balanced" },
-                    { display: "Aggressive", value: "Aggressive" },
-                    { display: "Conservative", value: "Conservative" },
+                    { display: "Quality Focused", value: "Quality_Focused" },
+                    { display: "Aggresive", value: "Aggressive" },
+                    { display: "Cost Effective", value: "Cost_Effective" },
                   ]}
                   selectedValues={formState?.tradingStrategy}
                   onSelect={(opt) =>
@@ -938,20 +939,31 @@ const ConfigureMediaPlan = (props) => {
                 borderColor: "border.main",
                 color: "text.main",
               }}
+              onClick={handleClearAll}
             >
               <Typography variant="body1Medium" color="text.dark">
-                Reset
+                Clear all
               </Typography>
             </Button>
             <Button
               variant="contained"
               sx={{
-                bgcolor: "primary.main",
+                background:
+                  "linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%)",
+                mixBlendMode: "hard-light",
+                boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.25)",
+                "&:hover": {
+                  background:
+                    "linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%)",
+                  mixBlendMode: "hard-light",
+                  boxShadow: "0px 6px 15px rgba(0, 0, 0, 0.3)",
+                },
               }}
               onClick={handleGenerateMediaPlan}
+              startIcon={<AIicon />}
             >
               <Typography variant="body1Medium" color="white">
-                Generate
+                Generate media plan
               </Typography>
             </Button>
           </Box>

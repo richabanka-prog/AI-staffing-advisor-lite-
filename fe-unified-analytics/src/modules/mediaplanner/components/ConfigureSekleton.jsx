@@ -3,27 +3,6 @@ import { Box, Divider, Skeleton, Typography } from "@mui/material";
 const ConfigureSekleton = () => {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <Box
-        className="HeaderContainer"
-        sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            width: "100%",
-            gap: 1,
-          }}
-        >
-          <Typography variant="subtitle1SemiBold" color="text.dark">
-            Media Plan
-          </Typography>
-          <Divider sx={{ flex: 1 }} />
-        </Box>
-        <Typography variant="body1Medium" color="text.main">
-          See how your budget is distributed across publishers and locations
-        </Typography>
-      </Box>
       <Box>
         <Box
           sx={{
@@ -35,6 +14,9 @@ const ConfigureSekleton = () => {
             border: "1px solid",
             borderColor: "border.light",
             borderBottom: "none",
+            display: "flex",
+            flexDirection: "column",
+            gap: 0.5,
           }}
         >
           <Typography variant="subtitle2SemiBold" color="text.darker">
@@ -54,6 +36,7 @@ const ConfigureSekleton = () => {
             borderColor: "border.light",
             backgroundColor: "background.light",
             borderBottom: "none",
+            width: "100%",
           }}
         >
           <Typography
@@ -161,6 +144,10 @@ const ConfigureSekleton = () => {
             border: "1px solid",
             borderColor: "border.light",
             backgroundColor: "white",
+            borderBottomLeftRadius: "12px",
+            borderBottomRightRadius: "12px",
+            borderTopLeftRadius: "none",
+            borderTopRightRadius: "none",
           }}
         >
           <Box
@@ -258,12 +245,13 @@ const ConfigureSekleton = () => {
             sx={{ display: "flex", justifyContent: "flex-end", gap: 2, p: 2 }}
           >
             <Skeleton variant="text" width={60} height={40} />
+            <Skeleton variant="text" width={60} height={40} />
           </Box>
         </Box>
       </Box>
       <Box
         sx={{
-          mt: 4,
+          mt: 2,
           mb: 3,
           p: 3,
           backgroundColor: "white",

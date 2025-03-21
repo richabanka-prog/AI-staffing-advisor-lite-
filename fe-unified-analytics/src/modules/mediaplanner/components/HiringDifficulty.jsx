@@ -1,8 +1,8 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
-import Diversity1OutlinedIcon from '@mui/icons-material/Diversity1Outlined';
-import PersonSearchOutlinedIcon from '@mui/icons-material/PersonSearchOutlined';
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import Diversity1OutlinedIcon from "@mui/icons-material/Diversity1Outlined";
+import PersonSearchOutlinedIcon from "@mui/icons-material/PersonSearchOutlined";
+import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 const getDifficultyLabel = (score) => {
   if (score <= 2) return "Very easy";
   if (score <= 4) return "Easy";
@@ -14,10 +14,18 @@ const getDifficultyLabel = (score) => {
 const formatNumber = (num) => {
   return new Intl.NumberFormat().format(num);
 };
+const getDifficultyColor = (score) => {
+  if (!score) return "primary.main";
+  if (score <= 2) return "success.main";
+  if (score <= 4) return "#4FAD53";
+  if (score <= 6) return "#B78422";
+  if (score <= 8) return "#E74B4B";
+  return "error.main";
+};
 
 const HiringDifficulty = ({ data }) => {
   const score = data?.hiringDifficulty || 0;
-  // const score = 8;
+
   return (
     <Box
       className="HiringDifficultyContainer"
@@ -32,7 +40,7 @@ const HiringDifficulty = ({ data }) => {
         flexDirection: "column",
       }}
     >
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}> 
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
         <Typography variant="subtitle2Medium" color="text.darker">
           Hiring Difficulty
         </Typography>
@@ -75,10 +83,10 @@ const HiringDifficulty = ({ data }) => {
         >
           <Typography
             variant="h4"
-            color="primary.main"
+            color={getDifficultyColor(score)}
             sx={{ fontWeight: "bold" }}
           >
-            {score.toFixed(1)}
+            {String(score).padStart(2, "0")}
           </Typography>
           <Typography variant="body1Regular" color="text.dark">
             {getDifficultyLabel(score)}
@@ -173,7 +181,7 @@ const HiringDifficulty = ({ data }) => {
         </Box>
         <Box sx={{ display: "flex", gap: 0.5, flexDirection: "row" }}>
           <Box>
-            <CalendarMonthIcon
+            <CalendarMonthOutlinedIcon
               sx={{ color: "#EAD485", height: "24px", width: "22px" }}
             />
           </Box>
@@ -185,7 +193,7 @@ const HiringDifficulty = ({ data }) => {
               {formatNumber(data?.typicalPostingDuration || 0)} days
             </Typography>
             <Typography variant="captionRegular" color="text.dark">
-              {data?.typicalPostingDuration > 60 ? "Above average" : "Average"}
+              {data?.typicalPostingDurationInfo.value ?? "N/A"}
             </Typography>
           </Box>
         </Box>

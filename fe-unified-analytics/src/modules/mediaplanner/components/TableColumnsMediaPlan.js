@@ -16,15 +16,19 @@ export const tableColumnsCampaign = [
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
+      boxShadow: "5px 0 10px -5px  #0000001A",
     },
     headSXProps: {
       borderBottom: "1px solid",
-      borderColor: "red",
+      borderColor: "coolGray.400",
       padding: "16px",
       color: "text.darker",
+      boxShadow: "5px 0 10px -5px   #0000001A",
       // borderRadius: "8px 0 0 0",
     },
-
+    subHeadSXProps: {
+      boxShadow: "5px 0 10px -5px   #0000001A",
+    },
     subHeaderType: "custom",
     customSubHeaderComponent: (summary) => (
       <Box sx={{ px: 1.25, py: 1.5 }}>
@@ -67,6 +71,7 @@ export const tableColumnsCampaign = [
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
@@ -74,9 +79,11 @@ export const tableColumnsCampaign = [
       padding: "16px",
       color: "text.darker",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (summary) => (
@@ -106,15 +113,18 @@ export const tableColumnsCampaign = [
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (summary) => (
@@ -144,6 +154,7 @@ export const tableColumnsCampaign = [
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
@@ -151,9 +162,11 @@ export const tableColumnsCampaign = [
       padding: "16px",
       color: "text.darker",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (summary) => (
@@ -184,6 +197,7 @@ export const tableColumnsCampaign = [
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
@@ -191,9 +205,11 @@ export const tableColumnsCampaign = [
       padding: "16px",
       color: "text.darker",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (summary) => (
@@ -245,17 +261,19 @@ export const tableColumnsCampaign = [
       padding: "16px",
       textAlign: "right",
       padding: "9px 12px 9px 12px !important",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
-
+      boxShadow: "4px 0px 15px 0px #0000001A",
       // borderRadius: "0 8px 0 0",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     customComponent: (row) => (
       <Box>
@@ -298,11 +316,14 @@ export const tableColumnsPublisher = [
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
       padding: "16px",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "24px 20px 24px 20px",
+      color: "text.darker",
+      boxShadow: "4px 0px 15px 0px #0000001A",
       // borderRadius: "8px 0 0 0",
     },
     subHeaderType: "custom",
@@ -349,16 +370,19 @@ export const tableColumnsPublisher = [
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
       // borderRadius: "0 8px 0 0",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     customComponent: (row) => (
       <Box>
@@ -392,15 +416,18 @@ export const tableColumnsPublisher = [
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
@@ -427,15 +454,18 @@ export const tableColumnsPublisher = [
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
@@ -462,15 +492,18 @@ export const tableColumnsPublisher = [
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
@@ -497,15 +530,18 @@ export const tableColumnsPublisher = [
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
@@ -532,15 +568,18 @@ export const tableColumnsPublisher = [
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     headSXProps: {
       borderBottom: "1px solid",
       borderColor: "coolGray.400",
       padding: "16px",
       textAlign: "right",
+      boxShadow: "4px 0px 15px 0px #0000001A",
     },
     subHeadSXProps: {
       textAlign: "right",
+      boxShadow: "0px 4px 6px 0px #0000000D",
     },
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (

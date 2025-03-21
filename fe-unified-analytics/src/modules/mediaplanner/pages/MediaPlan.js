@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
@@ -36,22 +36,66 @@ import ConfigureMediaPlan from "../components/ConfigureMediaPlan";
 import ExpectedClickIcon from "../components/LeftClickIcon";
 import AdsClickOutlinedIcon from "@mui/icons-material/AdsClickOutlined";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
+import MediaPlanAnimation from "../components/MediaPlanAnimationTransition";
+const PerfomanceGoalMap = [
+  {
+    display: "Budget",
+    value: "BUDGET",
+    isCurrency: true,
+    isATHMandatory: false,
+    minValue: 0,
+    maxValue: 10000000,
+  },
+  {
+    display: "Applies",
+    value: "APPLIES_GOAL",
+    isCurrency: false,
+    isATHMandatory: true,
+    minValue: 0,
+    maxValue: 1000000,
+  },
+  {
+    display: "CPA Goal",
+    value: "CPA_GOAL",
+    isCurrency: true,
+    isATHMandatory: false,
+    minValue: 0,
+    maxValue: 1000,
+  },
+  {
+    display: "Hires",
+    value: "HIRES",
+    isCurrency: false,
+    isATHMandatory: true,
+    minValue: 0,
+    maxValue: 1000000,
+  },
+  {
+    display: "CPH Goal",
+    value: "CPH_GOAL",
+    isCurrency: true,
+    isATHMandatory: true,
+    minValue: 0,
+    maxValue: 10000,
+  },
+];
 const MediaPlanSMP = () => {
   const { isSMPDataLoading } = useGlobalDataStore(
     useShallow((state) => ({
       isSMPDataLoading: state.isSMPDataLoading,
     }))
   );
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const customerId = searchParams.get("customerId");
   const [formState, setFormState] = useState({
     ctaPercentage: "",
     athPercentage: "",
     perfomanceGoalsinput: {
-      primaryGoalType: "BUDGET",
+      primaryGoalType: null,
       primaryGoalValue: null,
-      secondaryGoalType: "APPLIES_GOAL",
-      secondaryGoalValue: "",
+      secondaryGoalType: null,
+      secondaryGoalValue: null,
     },
     tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
     campaignDuration: [
@@ -68,11 +112,13 @@ const MediaPlanSMP = () => {
   const [formErrors, setFormErrors] = useState({});
   const [overallNumbers, setOverallNumbers] = useState(null);
   const [mediaPlanData, setMediaPlanData] = useState(null);
-  const [isMediaPlanLoading, setIsMediaPlanLoading] = useState(false);
+  const [isMediaPlanLoading, setIsMediaPlanLoading] = useState(true);
   const [tableViewMode, setTableViewMode] = useState({
     isGraphView: false,
     tableDataMode: "CAMPAIGN",
   });
+  const [mediaAnimationLoading, setMediaAnimationLoading] = useState(false);
+  const [currentAnimationStep, setCurrentAnimationStep] = useState(-1);
 
   const formatCurrencyNoDecimals = (
     value,
@@ -85,6 +131,118 @@ const MediaPlanSMP = () => {
   };
 
   const handleInputChange = (e, field) => {
+    const { value } = e.target;
+
+    // Check if input is empty
+    if (value === "") {
+      // Allow empty values
+      updateFormState(field, value);
+      return;
+    }
+
+    // Handle percentage fields (ctaPercentage, athPercentage)
+    if (field === "ctaPercentage" || field === "athPercentage") {
+      const numValue = parseFloat(value);
+
+      // Validate if it's a number and within 0-100 range
+      if (!isNaN(numValue) && numValue >= 0 && numValue <= 100) {
+        updateFormState(field, value);
+      } else {
+        // Set error state for invalid percentage
+        setFormErrors((prev) => ({
+          ...prev,
+          [field]: "invalid value",
+        }));
+      }
+      return;
+    }
+
+    // Handle performance goal values
+    if (field.includes("perfomanceGoalsinput")) {
+      const numValue = parseFloat(value);
+
+      // If it's not a number, don't update
+      if (isNaN(numValue) && value !== "") {
+        return;
+      }
+
+      // For performance goals, get the goal type to check min/max values
+      if (field === "perfomanceGoalsinput.primaryGoalValue") {
+        const goalType = formState?.perfomanceGoalsinput?.primaryGoalType;
+        const goalConfig = PerfomanceGoalMap.find(
+          (goal) => goal.value === goalType
+        );
+
+        // Check if value is within min/max range
+        if (goalConfig) {
+          const minValue = goalConfig.minValue || 0; // Default min to 0 if not specified
+          const maxValue = goalConfig.maxValue;
+
+          // Validate within range (if maxValue is defined)
+          if (
+            (maxValue === undefined || numValue <= maxValue) &&
+            numValue >= minValue
+          ) {
+            updateFormState(field, value);
+          } else {
+            const [parent, child] = field.split(".");
+            setFormErrors((prev) => ({
+              ...prev,
+              [parent]: {
+                ...prev[parent],
+                [child]: "Invalid value",
+              },
+            }));
+          }
+          return;
+        }
+      }
+
+      // Similar check for secondary goal value
+      if (field === "perfomanceGoalsinput.secondaryGoalValue") {
+        const goalType = formState?.perfomanceGoalsinput?.secondaryGoalType;
+        const goalConfig = PerfomanceGoalMap.find(
+          (goal) => goal.value === goalType
+        );
+
+        if (goalConfig) {
+          const minValue = goalConfig.minValue || 0;
+          const maxValue = goalConfig.maxValue;
+
+          if (
+            (maxValue === undefined || numValue <= maxValue) &&
+            numValue >= minValue
+          ) {
+            updateFormState(field, value);
+          } else {
+            const [parent, child] = field.split(".");
+            setFormErrors((prev) => ({
+              ...prev,
+              [parent]: {
+                ...prev[parent],
+                [child]: "Invalid value",
+              },
+            }));
+          }
+          return;
+        }
+      }
+    }
+
+    // For all other fields or if validation passed
+    updateFormState(field, value);
+
+    // Clear error if it exists
+    if (formErrors?.[field]) {
+      setFormErrors((prev) => ({
+        ...prev,
+        [field]: null,
+      }));
+    }
+  };
+
+  // Helper function to update form state (handles nested and simple fields)
+  const updateFormState = (field, value) => {
     if (field.includes(".")) {
       // Handle nested fields (like perfomanceGoalsinput.primaryGoalValue)
       const [parent, child] = field.split(".");
@@ -92,17 +250,18 @@ const MediaPlanSMP = () => {
         ...prevState,
         [parent]: {
           ...prevState[parent],
-          [child]: e.target.value,
+          [child]: value,
         },
       }));
     } else {
       // Handle top-level fields
       setFormState((prevState) => ({
         ...prevState,
-        [field]: e.target.value,
+        [field]: value,
       }));
     }
   };
+
   const [tableState, setTableState] = useState({
     pageIndex: 0,
     totalRecords: 0,
@@ -294,6 +453,11 @@ const MediaPlanSMP = () => {
       secondaryGoalType === "CPH_GOAL" ||
       secondaryGoalType === "HIRES";
 
+    // check if CTA% is provided or not is is always mandatory
+
+    if (!formState.ctaPercentage || formState.ctaPercentage === "") {
+      errors.ctaPercentage = "This Field is Mandatory";
+    }
     // Check if ATH% is provided when required
     if (
       requiresATH &&
@@ -310,6 +474,21 @@ const MediaPlanSMP = () => {
 
     // Clear any previous errors
     setFormErrors({});
+    setMediaAnimationLoading(true);
+    setCurrentAnimationStep(-1);
+    // Start showing steps after a brief delay
+    // Then progress through remaining steps one by one
+    setTimeout(() => setCurrentAnimationStep(1), 2000);
+    setTimeout(() => setCurrentAnimationStep(2), 4000);
+    setTimeout(() => setCurrentAnimationStep(3), 6000);
+    setTimeout(() => setCurrentAnimationStep(4), 8000);
+
+    // Complete the animation and proceed with API call
+    setTimeout(() => {
+      setMediaAnimationLoading(false);
+      // Call API to generate media plan
+      generateMediaPlanAPI(postData);
+    }, 9000);
 
     // Prepare data for API call
     const postData = {
@@ -359,7 +538,7 @@ const MediaPlanSMP = () => {
         console.log("Failed to generate media plan");
       }
     } catch (error) {
-      console.error("Error generating media plan:", error);
+      navigate("/error");
     } finally {
       setIsMediaPlanLoading(false);
     }
@@ -432,45 +611,62 @@ const MediaPlanSMP = () => {
       );
       if (response.status === 200) {
         let apiResponse = response.data.data;
+        console.log(apiResponse, "apiResponse");
         setMediaPlanData(apiResponse);
         setFormState({
           ...formState,
           ctaPercentage:
-            apiResponse.generateReportInput.conversionInput.ctaPercentage,
+            apiResponse?.generateReportInput?.conversionInput?.ctaPercentage?.toFixed(
+              2
+            ),
           athPercentage:
-            apiResponse.generateReportInput.conversionInput.athPercentage,
-          perfomanceGoalsinput:
-            apiResponse.generateReportInput.performanceInput,
+            apiResponse?.generateReportInput?.conversionInput?.athPercentage?.toFixed(
+              2
+            ),
+          perfomanceGoalsinput: {
+            primaryGoalType:
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType,
+            primaryGoalValue:
+              apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
+                2
+              ),
+            secondaryGoalType:
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType,
+            secondaryGoalValue:
+              apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
+                2
+              ),
+          },
           tradingStrategy: [
             {
-              display: apiResponse.generateReportInput.tradingStrategy,
-              value: apiResponse.generateReportInput.tradingStrategy,
+              display: apiResponse?.generateReportInput?.tradingStrategy,
+              value: apiResponse?.generateReportInput?.tradingStrategy,
             },
           ],
           mojoApply:
-            apiResponse.generateReportInput?.additionalSettings?.mojoApply,
+            apiResponse?.generateReportInput?.additionalSettings?.mojoApply,
           easyApply:
-            apiResponse.generateReportInput?.additionalSettings?.easyApply,
+            apiResponse?.generateReportInput?.additionalSettings?.easyApply,
           titleExpansion:
             apiResponse.generateReportInput?.additionalSettings
               ?.titleExpansions,
           locationExpansion:
-            apiResponse.generateReportInput?.additionalSettings
+            apiResponse?.generateReportInput?.additionalSettings
               ?.locationExpansions,
         });
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
-      } else {
       }
     } catch (error) {
-      console.log(error, "error");
       setFormState({
         ctaPercentage: "",
         athPercentage: "",
         perfomanceGoalsinput: {
-          primaryGoalType: "BUDGET",
+          primaryGoalType: null,
           primaryGoalValue: null,
-          secondaryGoalType: "APPLIES_GOAL",
-          secondaryGoalValue: "",
+          secondaryGoalType: null,
+          secondaryGoalValue: null,
         },
         tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
         campaignDuration: [
@@ -484,6 +680,10 @@ const MediaPlanSMP = () => {
         titleExpansion: false,
         locationExpansion: false,
       });
+      setFormErrors({});
+      setOverallNumbers(null);
+      setMediaPlanData(null);
+      navigate("/error");
     } finally {
       setIsMediaPlanLoading(false);
     }
@@ -494,7 +694,28 @@ const MediaPlanSMP = () => {
       getMediaPlanForCustomerId();
     }
   }, [customerId]);
-
+  useEffect(() => {
+    setFormState({
+      ...formState,
+      ctaPercentage: "",
+      athPercentage: "",
+      perfomanceGoalsinput: {},
+      tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
+      campaignDuration: [
+        {
+          value: "30",
+          label: "30 days",
+        },
+      ],
+      mojoApply: false,
+      easyApply: false,
+      titleExpansion: false,
+      locationExpansion: false,
+    });
+    setFormErrors({});
+    setOverallNumbers(null);
+    setMediaPlanData(null);
+  }, [isSMPDataLoading]);
   return (
     <Box
       className="MarketInsightsWrapper"
@@ -508,6 +729,30 @@ const MediaPlanSMP = () => {
         overflow: "auto",
       }}
     >
+      {mediaAnimationLoading && (
+        <MediaPlanAnimation currentStep={currentAnimationStep} />
+      )}
+      <Box
+        className="HeaderContainer"
+        sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            width: "100%",
+            gap: 1,
+          }}
+        >
+          <Typography variant="subtitle1SemiBold" color="text.dark">
+            Media Plan
+          </Typography>
+          <Divider sx={{ flex: 1 }} />
+        </Box>
+        <Typography variant="body1Medium" color="text.main">
+          See how your budget is distributed across publishers and locations
+        </Typography>
+      </Box>
       {isMediaPlanLoading || isSMPDataLoading ? (
         <ConfigureSekleton />
       ) : (
@@ -517,6 +762,7 @@ const MediaPlanSMP = () => {
           handleGenerateMediaPlan={handleGenerateMediaPlan}
           handleInputChange={handleInputChange}
           formErrors={formErrors}
+          PerfomanceGoalMap={PerfomanceGoalMap}
         />
       )}
 
@@ -545,7 +791,7 @@ const MediaPlanSMP = () => {
             <Box
               sx={{
                 display: "flex",
-                gap: 10,
+                gap: overallNumbers?.expectedCPH ? 7.5 : 10,
                 overflowX: "scroll",
                 width: "100%",
               }}
@@ -559,16 +805,45 @@ const MediaPlanSMP = () => {
                   gap: 1,
                 }}
               >
-                <ExpectedClickIcon />
+                <ExpectedClickIcon color="#F57C00" />
                 <Typography
-                  variant="body2Medium"
-                  color="text.light"
+                  variant="body1Regular"
+                  color="text.main"
                   sx={{ whiteSpace: "nowrap" }}
                 >
                   Expected clicks
                 </Typography>
-                <Typography variant="h6" color="text.dark" fontWeight="bold">
+                <Typography variant="subtitle1Semibold" color="text.darker">
                   {formatNumber(overallNumbers?.clicks)}
+                </Typography>
+              </Box>
+              <Divider
+                orientation="vertical"
+                flexItem
+                sx={{ height: "48px", alignSelf: "center" }}
+              />
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 1,
+                }}
+              >
+                <AdsClickOutlinedIcon sx={{ color: "#673AB7", fontSize: 24 }} />
+                <Typography
+                  variant="body1Regular"
+                  color="text.main"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
+                  Expected CPC
+                </Typography>
+                <Typography variant="subtitle1Semibold" color="text.darker">
+                  {formatCurrencyNoDecimals(
+                    overallNumbers?.expectedCPC ?? 0,
+                    "USD",
+                    "en-US"
+                  )}
                 </Typography>
               </Box>
               <Divider
@@ -589,13 +864,13 @@ const MediaPlanSMP = () => {
                   sx={{ color: "success.main", fontSize: 24 }}
                 />
                 <Typography
-                  variant="body2Medium"
-                  color="text.light"
+                  variant="body1Regular"
+                  color="text.main"
                   sx={{ whiteSpace: "nowrap" }}
                 >
                   Expected applies
                 </Typography>
-                <Typography variant="h6" color="text.dark" fontWeight="bold">
+                <Typography variant="subtitle1Semibold" color="text.darker">
                   {formatNumber(overallNumbers?.expectedApplies)}
                 </Typography>
               </Box>
@@ -612,43 +887,17 @@ const MediaPlanSMP = () => {
                   gap: 1,
                 }}
               >
-                <GroupOutlinedIcon sx={{ color: "#283593", fontSize: 24 }} />
-                <Typography
-                  variant="body2Medium"
-                  color="text.light"
-                  sx={{ whiteSpace: "nowrap" }}
-                >
-                  Expected hires
-                </Typography>
-                <Typography variant="h6" color="text.dark" fontWeight="bold">
-                  {formatNumber(overallNumbers?.expectedHires)}
-                </Typography>
-              </Box>
-              <Divider
-                orientation="vertical"
-                flexItem
-                sx={{ height: "48px", alignSelf: "center" }}
-              />
-              {/* Expected CPA */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                  gap: 1,
-                }}
-              >
                 <PaymentsOutlinedIcon
                   sx={{ color: "info.dark", fontSize: 24 }}
                 />
                 <Typography
-                  variant="body2Medium"
-                  color="text.light"
+                  variant="body1Regular"
+                  color="text.main"
                   sx={{ whiteSpace: "nowrap" }}
                 >
                   Expected CPA
                 </Typography>
-                <Typography variant="h6" color="text.dark" fontWeight="bold">
+                <Typography variant="subtitle1Semibold" color="text.darker">
                   {formatCurrencyNoDecimals(
                     overallNumbers?.expectedCPA,
                     "USD",
@@ -656,64 +905,75 @@ const MediaPlanSMP = () => {
                   )}
                 </Typography>
               </Box>
-              <Divider
-                orientation="vertical"
-                flexItem
-                sx={{ height: "48px", alignSelf: "center" }}
-              />
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                  gap: 1,
-                }}
-              >
-                <AttachMoneyIcon sx={{ color: "error.main", fontSize: 24 }} />
-                <Typography
-                  variant="body2Medium"
-                  color="text.light"
-                  sx={{ whiteSpace: "nowrap" }}
-                >
-                  Expected CPH
-                </Typography>
-                <Typography variant="h6" color="text.dark" fontWeight="bold">
-                  {formatCurrencyNoDecimals(
-                    overallNumbers?.expectedCPH,
-                    "USD",
-                    "en-US"
-                  )}
-                </Typography>
-              </Box>
-              <Divider
-                orientation="vertical"
-                flexItem
-                sx={{ height: "48px", alignSelf: "center" }}
-              />
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                  gap: 1,
-                }}
-              >
-                <AdsClickOutlinedIcon sx={{ color: "#673AB7", fontSize: 24 }} />
-                <Typography
-                  variant="body2Medium"
-                  color="text.light"
-                  sx={{ whiteSpace: "nowrap" }}
-                >
-                  Expected CPC
-                </Typography>
-                <Typography variant="h6" color="text.dark" fontWeight="bold">
-                  {formatCurrencyNoDecimals(
-                    overallNumbers?.expectedCPC ?? 0,
-                    "USD",
-                    "en-US"
-                  )}
-                </Typography>
-              </Box>
+              {overallNumbers?.expectedHires && (
+                <>
+                  <Divider
+                    orientation="vertical"
+                    flexItem
+                    sx={{ height: "48px", alignSelf: "center" }}
+                  />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: 1,
+                    }}
+                  >
+                    <GroupOutlinedIcon
+                      sx={{ color: "#283593", fontSize: 24 }}
+                    />
+                    <Typography
+                      variant="body1Regular"
+                      color="text.main"
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      Expected hires
+                    </Typography>
+                    <Typography variant="subtitle1Semibold" color="text.darker">
+                      {formatNumber(overallNumbers?.expectedHires)}
+                    </Typography>
+                  </Box>
+                </>
+              )}
+
+              {/* Expected CPA */}
+
+              {overallNumbers?.expectedCPH && (
+                <>
+                  <Divider
+                    orientation="vertical"
+                    flexItem
+                    sx={{ height: "48px", alignSelf: "center" }}
+                  />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: 1,
+                    }}
+                  >
+                    <AttachMoneyIcon
+                      sx={{ color: "error.main", fontSize: 24 }}
+                    />
+                    <Typography
+                      variant="body1Regular"
+                      color="text.main"
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      Expected CPH
+                    </Typography>
+                    <Typography variant="subtitle1Semibold" color="text.darker">
+                      {formatCurrencyNoDecimals(
+                        overallNumbers?.expectedCPH,
+                        "USD",
+                        "en-US"
+                      )}
+                    </Typography>
+                  </Box>
+                </>
+              )}
             </Box>
           </Box>
         </>

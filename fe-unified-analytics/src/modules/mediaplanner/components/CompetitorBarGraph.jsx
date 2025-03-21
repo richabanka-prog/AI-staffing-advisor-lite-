@@ -83,7 +83,6 @@ const CompetitorBarGraph = ({ data }) => {
       gridLineWidth: 1,
       gridLineColor: "#E2E8F0",
       gridLineDashStyle: "Solid",
-      tickInterval: 500,
       labels: {
         style: {
           color: "#718096", // Setting x-axis labels color

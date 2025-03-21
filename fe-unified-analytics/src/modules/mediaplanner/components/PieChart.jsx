@@ -55,7 +55,7 @@ const PieChart = ({ mediaPlanData }) => {
   chartData.sort((a, b) => b.percentage - a.percentage);
 
   // Assign colors based on percentage rank
-  const colors = ["#707DF8", "#85CB8B", "#74E8FA"];
+  const colors = ["#7681E8", "#649EF5", "#7CE0F0", "#EAD485", "#C5E08C"];
   chartData.forEach((item, index) => {
     item.color = index < colors.length ? colors[index] : "#74E8FA"; // Default to light blue for any additional categories
   });
@@ -149,8 +149,8 @@ const PieChart = ({ mediaPlanData }) => {
         <Box
           sx={{
             position: "absolute",
-            top: "calc(50% - 28px)", // Adjust for the header height (56px/2)
-            left: "calc(50% - 8px)", // Adjust for the sidenav width (47px/2)
+            top: "calc(50% - 36px)", // Adjust for the header height (56px/2)
+            left: "50%", // Adjust for the sidenav width (47px/2)
             transform: "translate(-50%, -50%)",
             textAlign: "center",
             pointerEvents: "none",

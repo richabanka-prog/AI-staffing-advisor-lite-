@@ -61,6 +61,7 @@ const EthnicDiversity = ({ data }) => {
       gridLineWidth: 1,
       gridLineColor: "#E2E8F0",
       margin: 0,
+      endOnTick: false,
     },
     plotOptions: {
       bar: {

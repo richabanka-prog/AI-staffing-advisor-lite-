@@ -3,7 +3,13 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
-import { Box, Typography, Divider, Skeleton, CircularProgress } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Divider,
+  Skeleton,
+  CircularProgress,
+} from "@mui/material";
 import { IrisSelect } from "@joveo/react-iris";
 import HiringDifficulty from "../components/HiringDifficulty";
 import CompetitorBarGraph from "../components/CompetitorBarGraph";
@@ -72,7 +78,7 @@ const MarketInsightsSMP = () => {
         setMarketInsightsData(response?.data?.data);
       }
     } catch (error) {
-     navigate("/error");
+      navigate("/error");
     } finally {
       setIsMarketInsightsLoading(false);
     }
@@ -89,7 +95,17 @@ const MarketInsightsSMP = () => {
   }, [customerId]);
 
   return isSMPDataLoading ? (
-   <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}> <CircularProgress size={40} /></Box>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        height: "100vh",
+      }}
+    >
+      {" "}
+      <CircularProgress size={40} />
+    </Box>
   ) : (
     <Box
       className="MarketInsightsWrapper"
@@ -99,13 +115,13 @@ const MarketInsightsSMP = () => {
         height: "100vh",
         display: "flex",
         flexDirection: "column",
-        gap: 2,
+        gap: 3,
         overflow: "hidden",
       }}
     >
       <Box
         className="HeaderContainer"
-        sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}
+        sx={{ display: "flex", flexDirection: "column", gap: 1 }}
       >
         <Box
           sx={{
@@ -186,6 +202,12 @@ const MarketInsightsSMP = () => {
                     "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
                       border: "none", // Remove border when focused
                     },
+                    "& .MuiSelect-icon": {
+                      right: "4px",
+                    },
+                    "& .MuiInputBase-input": {
+                      pl: 0.5,
+                    },
                   }}
                   onSelect={(opt) => {
                     setSelectedCampaign(opt);
@@ -248,7 +270,7 @@ const MarketInsightsSMP = () => {
                     borderColor: "border.light",
                     justifyContent: "space-between",
                     width: "100%",
-                    maxWidth: "1280px"
+                    maxWidth: "1280px",
                   }}
                 >
                   <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
@@ -261,7 +283,6 @@ const MarketInsightsSMP = () => {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        
                       }}
                     >
                       <InsightsIcon
@@ -273,7 +294,7 @@ const MarketInsightsSMP = () => {
                       />
                     </Box>
                     <Box
-                      sx={{ display: "flex", flexDirection: "column", gap: 1 ,}}
+                      sx={{ display: "flex", flexDirection: "column", gap: 1 }}
                     >
                       <Typography variant="subtitle2Medium" color="text.darker">
                         More Market Insights
@@ -284,11 +305,23 @@ const MarketInsightsSMP = () => {
                       </Typography>
                     </Box>
                   </Box>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1  }} onClick={() => navigate("/market-insights")}>
-                    <Typography variant="body1Medium" color="primary.main" sx={{cursor: "pointer"}}>
+                  <Box
+                    sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.open("/market-insights", "_blank");
+                    }}
+                  >
+                    <Typography
+                      variant="body1Medium"
+                      color="primary.main"
+                      sx={{ cursor: "pointer" }}
+                    >
                       Detailed insights
                     </Typography>
-                    <ArrowForwardIcon sx={{ color: "primary.main" ,cursor: "pointer"}} />
+                    <ArrowForwardIcon
+                      sx={{ color: "primary.main", cursor: "pointer" }}
+                    />
                   </Box>
                 </Box>
               </>
