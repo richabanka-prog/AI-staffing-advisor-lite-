@@ -11,7 +11,9 @@ mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
 });
 if (window.location.origin !== UNIFIED_ANALYTICS_ORIGIN.PROD) {
   console.log("Opting out of Mixpanel tracking");
-  mixpanel.opt_out_tracking()
+  if (!!mixpanel && !!mixpanel?.opt_out_tracking && !!mixpanel?.opt_out_tracking_persistence_type) {
+    mixpanel.opt_out_tracking()
+  }
 }
 
 // Actions for interacting with Mixpanel
