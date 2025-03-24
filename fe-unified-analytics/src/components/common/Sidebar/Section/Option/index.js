@@ -5,7 +5,8 @@ import {
   DashboardDiv,
   DashboardName,
   OptionContainer,
-  Text
+  Text,
+  TextContainer
 } from "./styles";
 
 import Icon from "../../../Icon";
@@ -43,7 +44,9 @@ const Option = ({
         <Icon name={(active) ? hoverIcon : icon} alt={icon} height="18" width="18" />
         {
           isExpanded && (
-            <Text active={active}>{text}</Text>
+            <TextContainer>
+              <Text active={active}>{text}</Text>
+            </TextContainer>
           )
         }
         {
