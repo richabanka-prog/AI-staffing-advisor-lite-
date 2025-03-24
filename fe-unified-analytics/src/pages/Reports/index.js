@@ -134,6 +134,7 @@ import Mixpanel from '../../services/MixPanel';
 import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
+import useInterval from '../../utils/useInterval';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -191,6 +192,9 @@ const Reports = ({
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
   const [isReportDownloadFormOpen, toggleReportDownloadForm] = useState(false)
+  const [hasMetricsLoaded, toggleMetricsLoaded] = useState(false)
+  const [isDownloadInQueue, toggleDownloadInQueue] = useState(false)
+  const [downloadFormat, setDownloadFormat] = useState("")
   const prevFilters = useRef(null);
 
   const {
@@ -654,14 +658,6 @@ const Reports = ({
     if (!hasSelectedTabBeenUpdated) {
       return
     }
-    const hasMetricsLoaded = checkMetricsLoadState({
-      selectedTab,
-      campaignMetricsStatus,
-      jobPerformanceMetricsStatus,
-      expansionMetricsStatus,
-      totalStatsMetricsStatus,
-      eventMetricKeys
-    })
 
     if (!hasMetricsLoaded) return
 
@@ -678,11 +674,9 @@ const Reports = ({
     views,
     globalFilters,
     isInitialColumnsSet,
-    campaignMetricsStatus,
-    jobPerformanceMetricsStatus,
-    expansionMetricsStatus,
-    totalStatsMetricsStatus,
-    eventMetricKeys
+    dimensions,
+    hasMetricsLoaded,
+    getColumnMetrics
   ])
 
   useEffect(() => {
@@ -714,12 +708,17 @@ const Reports = ({
     return columnNamesList;
   }
 
-  const handleReportDownload = async (format) => {
+  const handleReportDownload = async (format, isDownloadInQueue = false) => {
     try {
       if (!selectedTab) {
         return;
       }
       setIsDownloadingReport(true);
+      if (!hasMetricsLoaded) {
+        toggleDownloadInQueue(true)
+        setDownloadFormat(format)
+        return
+      }
       const params = {
         apply_formatting: true,
         apply_vis: true
@@ -728,15 +727,44 @@ const Reports = ({
       const response = await getReportsDownloadUsingRunInlineQuery(payload, format, params);
       downloadCSV(response, selectedTab, format);
       setIsDownloadingReport(false);
+      toggleDownloadInQueue(false)
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         "Report Type": selectedTab,
         Filters: advancedFilters,
         Columns: getColumnNamesFromReport(columnsSelected, selectedTab),
-      });
+      })
     } catch (error) {
       setIsDownloadingReport(false);
+      toggleDownloadInQueue(false)
     }
   };
+
+  useEffect(() => {
+    const hasMetricsLoaded = checkMetricsLoadState({
+      selectedTab,
+      campaignMetricsStatus,
+      jobPerformanceMetricsStatus,
+      expansionMetricsStatus,
+      totalStatsMetricsStatus,
+      eventMetricKeys
+    })
+    toggleMetricsLoaded(hasMetricsLoaded)
+  }, [
+    selectedTab,
+    campaignMetricsStatus,
+    jobPerformanceMetricsStatus,
+    expansionMetricsStatus,
+    totalStatsMetricsStatus,
+    eventMetricKeys,
+    toggleMetricsLoaded,
+  ])
+
+  useInterval(() => {
+    if (hasMetricsLoaded && isDownloadInQueue && !!downloadFormat) {
+      toggleDownloadInQueue(false)
+      handleReportDownload(downloadFormat)
+    }
+  }, isDownloadInQueue ? 1000 : null);
 
   const isClientReportsDisabled = (() => {
     const params = Object.fromEntries([...searchParams]);
