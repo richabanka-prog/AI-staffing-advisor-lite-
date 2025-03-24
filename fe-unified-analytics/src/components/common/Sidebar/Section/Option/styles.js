@@ -15,12 +15,6 @@ export const OptionContainer = styled.div`
     background-color: ${props => !props.active ? "#EDF2F7" : "#E4E8FF"};
     border-radius: 0.4rem;
   }
-
-  /* img:last-child {
-    margin-bottom: 2px;
-    height: 15px;
-    width: 12px;
-  } */
 `;
 
 export const Text = styled.p`
@@ -28,6 +22,17 @@ export const Text = styled.p`
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
+`
+export const TextContainer = styled.div`
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  animation: 0.5s fadeIn;
 `
 export const DropdownDiv = styled.div`
   position: absolute;

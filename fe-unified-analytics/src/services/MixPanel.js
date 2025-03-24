@@ -8,11 +8,8 @@ mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
   cross_site_cookie: true,
   secure_cookie: true,
   persistence: "localStorage",
+  opt_out_tracking_by_default: window.location.origin !== UNIFIED_ANALYTICS_ORIGIN.PROD
 });
-if (window.location.origin !== UNIFIED_ANALYTICS_ORIGIN.PROD) {
-  console.log("Opting out of Mixpanel tracking");
-  mixpanel.opt_out_tracking()
-}
 
 // Actions for interacting with Mixpanel
 const Mixpanel = {
