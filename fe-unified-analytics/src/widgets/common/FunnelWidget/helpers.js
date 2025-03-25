@@ -74,6 +74,7 @@ const getSeriesData = (data, config) => {
   const seriesData = [
     {
       type: "areaspline",
+      zoneAxis: "x",
       data: [
         ...data.map((item) => ({
           y:
@@ -94,7 +95,6 @@ const getSeriesData = (data, config) => {
           name: data[data.length - 1].name,
         },
       ],
-      zoneAxis: "x",
       zones: data.map((_, index) => ({
         value: index + 1,
         color:

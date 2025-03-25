@@ -54,14 +54,30 @@ export const parseFunnelData = (data, config, sortOrder) => {
   };
 };
 
-const getSeriesData = (data) => {
+const getSeriesData = (data, config) => {
   if (!data) {
     return null;
   }
 
   const entries = [
-    ...data.map((item) => ({ y: item.value || 0.01, name: item.name })),
-    { y: data[data.length - 1].value || 0.01, name: data[data.length - 1].name },
+    ...data.map((item) => ({
+      y:
+        item.value === 0
+          ? config?.showLogScale
+            ? 0.02
+            : item.value
+          : item.value,
+      name: item.name,
+    })),
+    {
+      y:
+        data[data.length - 1].value === 0
+          ? config?.showLogScale
+            ? 0.02
+            : data[data.length - 1].value
+          : data[data.length - 1].value,
+      name: data[data.length - 1].name,
+    },
   ]
 
   const seriesData = [
@@ -157,7 +173,7 @@ export const constructFunnelChart = (data, config, uiConfig) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.key}
-            label={formatNumberThousandSeparatedWithoutCurrency(Math.floor(this.y))}
+            label={formatNumberThousandSeparatedWithoutCurrency(config?.showLogScale ? this.y === 0.02 ? 0 : this.y : this.y)}
           />
         );
       },
@@ -172,7 +188,7 @@ export const constructFunnelChart = (data, config, uiConfig) => {
         },
       },
     },
-    series: getSeriesData(data),
+    series: getSeriesData(data, config),
   };
 };
 
