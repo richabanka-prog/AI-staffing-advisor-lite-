@@ -4,6 +4,12 @@ import HighchartsReact from "highcharts-react-official";
 import { Box, Typography, Tooltip } from "@mui/material";
 
 const CompetitorBarGraph = ({ data }) => {
+  // Check if data is empty or undefined
+  const isDataEmpty = !data || Object.keys(data ?? {}).length === 0;
+
+  // If data is empty, show the "No data" message
+
+  // If data exists, proceed with the original component
   const competitorCatgeories = Object.keys(data ?? {});
   const bargraphColors = [
     "#7681E8",
@@ -145,7 +151,27 @@ const CompetitorBarGraph = ({ data }) => {
           Discover top competitors in your category and location to stay ahead
         </Typography>
       </Box>
-      <HighchartsReact highcharts={Highcharts} options={options} />
+      {isDataEmpty ? (
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "100%",
+            flexDirection: "column",
+            width: "571px",
+          }}
+        >
+          <Typography variant="body2Regular" color="text.main">
+            No competitor data available in
+          </Typography>
+          <Typography variant="body2Regular" color="text.main">
+            this location
+          </Typography>
+        </Box>
+      ) : (
+        <HighchartsReact highcharts={Highcharts} options={options} />
+      )}
     </Box>
   );
 };

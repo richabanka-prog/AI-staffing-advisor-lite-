@@ -18,10 +18,14 @@ import GenderDiversity from "../components/GenderDiversity";
 import WidgetLoader from "../components/WidgetLoader";
 import InsightsIcon from "@mui/icons-material/Insights";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import EmptyTableSVG from "../components/Nodata";
+
 const MarketInsightsSMP = () => {
   const [campaignList, setCampaignList] = useState([]);
   const [selectedCampaign, setSelectedCampaign] = useState([]);
   const [isEmptyCampaignError, setIsEmptyCampaignError] = useState(false);
+  const [isEmptyCampaignDataError, setIsEmptyCampaignDataError] =
+    useState(false);
   const { isSMPDataLoading } = useGlobalDataStore(
     useShallow((state) => ({
       isSMPDataLoading: state.isSMPDataLoading,
@@ -76,6 +80,10 @@ const MarketInsightsSMP = () => {
       );
       if (response.status === 200 && response?.data?.data) {
         setMarketInsightsData(response?.data?.data);
+        setIsEmptyCampaignDataError(false);
+      } else if (!response?.data?.data) {
+        setIsEmptyCampaignDataError(true);
+        setMarketInsightsData(null);
       }
     } catch (error) {
       navigate("/error");
@@ -145,22 +153,32 @@ const MarketInsightsSMP = () => {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: "100%",
+            height: "calc(100vh - 183px)",
             backgroundColor: "white",
             borderRadius: "12px",
             border: "1px solid",
             borderColor: "border.light",
             p: 3,
             flexDirection: "column",
-            gap: 1,
+            gap: 3,
           }}
         >
-          <Typography variant="body1Medium" color="text.main">
-            No campaigns found for this customer
-          </Typography>
-          <Typography variant="body1Medium" color="text.main">
-            Try switching customer from header section
-          </Typography>
+          <EmptyTableSVG />
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 0.5,
+              alignItems: "center",
+            }}
+          >
+            <Typography variant="subtitle2SemiBold" color="text.darker">
+              No campaigns available
+            </Typography>
+            <Typography variant="subtitle2SemiBold" color="text.darker">
+              for this client
+            </Typography>
+          </Box>
         </Box>
       ) : (
         <>
@@ -219,113 +237,155 @@ const MarketInsightsSMP = () => {
               </Box>
             )}
           </Box>
-          <Box
-            className="MarketInsightsWidgetsContainer"
-            sx={{
-              overflowY: "auto",
-              height: "100vh",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 3,
-              pb: 3,
-              mb: 3,
-            }}
-          >
-            {isMarketInsightsLoading ? (
-              <>
-                <WidgetLoader />
-                <WidgetLoader />
-                <WidgetLoader />
-                <WidgetLoader />
-                <Box
-                  sx={{
-                    display: "flex",
-                    gap: 3,
-                    width: `fit-content`,
-                    backgroundColor: "white",
-                    borderRadius: "12px",
-                    border: "1px solid",
-                    borderColor: "border.light",
-                    p: 3,
-                  }}
-                >
-                  <Skeleton variant="rectangular" height={40} />
-                  <Skeleton variant="rectangular" height={40} width={924} />
-                </Box>
-              </>
-            ) : (
-              <>
-                <HiringDifficulty data={marketInsightsData} />
-                <CompetitorBarGraph data={marketInsightsData?.competition} />
-                <EthnicDiversity data={marketInsightsData?.ethnicDiversity} />
-                <GenderDiversity data={marketInsightsData?.genderDiversity} />
-                <Box
-                  sx={{
-                    display: "flex",
-                    p: 3,
-                    backgroundColor: "white",
-                    borderRadius: "12px",
-                    border: "1px solid",
-                    borderColor: "border.light",
-                    justifyContent: "space-between",
-                    width: "100%",
-                    maxWidth: "1280px",
-                  }}
-                >
-                  <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
-                    <Box
-                      sx={{
-                        backgroundColor: "warning.lighter",
-                        height: "32px",
-                        width: "32px",
-                        borderRadius: "50%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <InsightsIcon
-                        sx={{
-                          color: "warning.dark",
-                          width: "20px",
-                          height: "20px",
-                        }}
-                      />
-                    </Box>
-                    <Box
-                      sx={{ display: "flex", flexDirection: "column", gap: 1 }}
-                    >
-                      <Typography variant="subtitle2Medium" color="text.darker">
-                        More Market Insights
-                      </Typography>
-                      <Typography variant="body2Regular" color="text.main">
-                        Salaries, gender reports and much more market insights
-                        in Unified Analytics
-                      </Typography>
-                    </Box>
-                  </Box>
+          {isEmptyCampaignDataError ? (
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                height: "calc(100vh - 183px)",
+                backgroundColor: "white",
+                borderRadius: "12px",
+                border: "1px solid",
+                borderColor: "border.light",
+                p: 3,
+                flexDirection: "column",
+                gap: 3,
+              }}
+            >
+              <EmptyTableSVG />
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 0.5,
+                  alignItems: "center",
+                }}
+              >
+                <Typography variant="subtitle2SemiBold" color="text.darker">
+                  No insights available. Please select
+                </Typography>
+                <Typography variant="subtitle2SemiBold" color="text.darker">
+                  a different campaign.
+                </Typography>
+              </Box>
+            </Box>
+          ) : (
+            <Box
+              className="MarketInsightsWidgetsContainer"
+              sx={{
+                overflowY: "auto",
+                height: "100vh",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 3,
+                pb: 3,
+                mb: 3,
+              }}
+            >
+              {isMarketInsightsLoading ? (
+                <>
+                  <WidgetLoader />
+                  <WidgetLoader />
+                  <WidgetLoader />
+                  <WidgetLoader />
                   <Box
-                    sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.open("/market-insights", "_blank");
+                    sx={{
+                      display: "flex",
+                      gap: 3,
+                      width: `fit-content`,
+                      backgroundColor: "white",
+                      borderRadius: "12px",
+                      border: "1px solid",
+                      borderColor: "border.light",
+                      p: 3,
                     }}
                   >
-                    <Typography
-                      variant="body1Medium"
-                      color="primary.main"
-                      sx={{ cursor: "pointer" }}
-                    >
-                      Detailed insights
-                    </Typography>
-                    <ArrowForwardIcon
-                      sx={{ color: "primary.main", cursor: "pointer" }}
-                    />
+                    <Skeleton variant="rectangular" height={40} />
+                    <Skeleton variant="rectangular" height={40} width={924} />
                   </Box>
-                </Box>
-              </>
-            )}
-          </Box>
+                </>
+              ) : (
+                <>
+                  <HiringDifficulty data={marketInsightsData} />
+                  <CompetitorBarGraph data={marketInsightsData?.competition} />
+                  <EthnicDiversity data={marketInsightsData?.ethnicDiversity} />
+                  <GenderDiversity data={marketInsightsData?.genderDiversity} />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      p: 3,
+                      backgroundColor: "white",
+                      borderRadius: "12px",
+                      border: "1px solid",
+                      borderColor: "border.light",
+                      justifyContent: "space-between",
+                      width: "100%",
+                      maxWidth: "1280px",
+                    }}
+                  >
+                    <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
+                      <Box
+                        sx={{
+                          backgroundColor: "warning.lighter",
+                          height: "32px",
+                          width: "32px",
+                          borderRadius: "50%",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <InsightsIcon
+                          sx={{
+                            color: "warning.dark",
+                            width: "20px",
+                            height: "20px",
+                          }}
+                        />
+                      </Box>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: 1,
+                        }}
+                      >
+                        <Typography
+                          variant="subtitle2Medium"
+                          color="text.darker"
+                        >
+                          More Market Insights
+                        </Typography>
+                        <Typography variant="body2Regular" color="text.main">
+                          Salaries, gender reports and much more market insights
+                          in Unified Analytics
+                        </Typography>
+                      </Box>
+                    </Box>
+                    <Box
+                      sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        window.open("/market-insights", "_blank");
+                      }}
+                    >
+                      <Typography
+                        variant="body1Medium"
+                        color="primary.main"
+                        sx={{ cursor: "pointer" }}
+                      >
+                        Detailed insights
+                      </Typography>
+                      <ArrowForwardIcon
+                        sx={{ color: "primary.main", cursor: "pointer" }}
+                      />
+                    </Box>
+                  </Box>
+                </>
+              )}
+            </Box>
+          )}
         </>
       )}
     </Box>
