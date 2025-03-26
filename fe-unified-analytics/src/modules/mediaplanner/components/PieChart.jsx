@@ -4,8 +4,10 @@ import HighchartsReact from "highcharts-react-official";
 import HelpIcon from "@mui/icons-material/Help";
 import { Box, CircularProgress, Typography } from "@mui/material";
 import { useContext } from "react";
+import { formatCurrency } from "@joveo/react-iris";
 
 // PieChart Component
+
 const PieChart = ({ mediaPlanData }) => {
   if (!mediaPlanData?.publisherData?.publisherCategoryWiseData) {
     return (
@@ -72,12 +74,13 @@ const PieChart = ({ mediaPlanData }) => {
       text: null,
     },
     tooltip: {
-      pointFormat:
-        "{series.name}: <b>{point.percentage:.1f}%</b><br/>Budget: <b>${point.value:,.2f}</b>",
-    },
-    accessibility: {
-      point: {
-        valueSuffix: "%",
+      formatter: function () {
+        return (
+          `${this.series.name}: <b>${this.point.percentage.toFixed(
+            1
+          )}%</b><br/>` +
+          `Budget: <b>${formatCurrency(this.point.value, "USD", "en-US")}</b>`
+        );
       },
     },
     plotOptions: {
@@ -113,7 +116,7 @@ const PieChart = ({ mediaPlanData }) => {
           connectorWidth: 1.5,
           dashStyle: "dot",
         },
-        showInLegend: false,
+        showInLegend: true,
         innerSize: "60%",
         borderWidth: 0,
         colors: chartData.map((item) => item.color),
@@ -122,6 +125,23 @@ const PieChart = ({ mediaPlanData }) => {
     },
     credits: {
       enabled: false,
+    },
+    legend: {
+      enabled: true,
+      layout: "vertical",
+      align: "right",
+      verticalAlign: "middle",
+      itemStyle: {
+        fontWeight: "500",
+        fontSize: "12px",
+        fontFamily: "San Francisco, Arial, sans-serif",
+        color: "#3D4759",
+      },
+      symbolHeight: 16,
+      symbolWidth: 16,
+      symbolRadius: 2.5,
+
+      itemDistance: 0,
     },
     series: [
       {
@@ -150,7 +170,7 @@ const PieChart = ({ mediaPlanData }) => {
           sx={{
             position: "absolute",
             top: "calc(50% - 36px)", // Adjust for the header height (56px/2)
-            left: "50%", // Adjust for the sidenav width (47px/2)
+            left: "calc(50% - 64px)", // Adjust for the sidenav width (47px/2)
             transform: "translate(-50%, -50%)",
             textAlign: "center",
             pointerEvents: "none",

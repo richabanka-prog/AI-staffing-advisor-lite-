@@ -22,12 +22,12 @@ const EmptyTableResults = () => {
         <Typography
           variant="subtitle2SemiBold"
           color={"text.dark"}
-          children={"Add performance goals to generate your media plan."}
+          children={"Sorry , no data found"}
         />
         <Typography
           variant="subtitle2SemiBold"
           color={"text.dark"}
-          children={" your media plan."}
+          children={"Please try again with different input values"}
         />
       </Box>
     </Box>

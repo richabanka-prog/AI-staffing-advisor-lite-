@@ -24,6 +24,7 @@ const SideSMPOption = ({ isExpanded }) => {
         flexDirection: "column",
         justifyContent: "space-between",
         height: "100%",
+        zIndex: 1000,
         "& p": {
           fontFamily: "San Francisco !important",
           fontWeight: "500 !important",
@@ -59,9 +60,10 @@ const SideSMPOption = ({ isExpanded }) => {
         sx={{
           border: "1px solid #E2E8F0",
           borderRadius: "8px",
+          padding: "0px",
 
           "& img": {
-            height: "18px",
+            height: "20px",
             width: "24px",
           },
         }}

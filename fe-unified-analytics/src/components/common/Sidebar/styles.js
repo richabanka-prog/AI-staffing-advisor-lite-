@@ -12,7 +12,7 @@ export const SidebarContainer = styled.div`
   gap: 1rem;
   position: absolute;
   height: calc(100vh - 56px);
-  z-index: 2;
+  z-index: 9;
 
   &:hover {
     .CollapseToggleContainer {

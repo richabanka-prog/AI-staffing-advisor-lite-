@@ -61,7 +61,7 @@ const MarketInsightsSMP = () => {
         setMarketInsightsData(null);
       }
     } catch (error) {
-      console.log(error, "error");
+      navigate("/error");
     } finally {
       setIsCampaignLoading(false);
       setIsMarketInsightsLoading(false);
@@ -103,8 +103,7 @@ const MarketInsightsSMP = () => {
         height: "100vh",
       }}
     >
-      {" "}
-      <CircularProgress size={40} />
+      <CircularProgress size={40} sx={{ color: "primary.main" }} />
     </Box>
   ) : (
     <Box

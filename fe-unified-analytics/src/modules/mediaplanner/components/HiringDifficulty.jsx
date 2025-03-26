@@ -3,6 +3,7 @@ import { Box, Typography } from "@mui/material";
 import Diversity1OutlinedIcon from "@mui/icons-material/Diversity1Outlined";
 import PersonSearchOutlinedIcon from "@mui/icons-material/PersonSearchOutlined";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
+import { IrisTooltip } from "@joveo/react-iris";
 const getDifficultyLabel = (score) => {
   if (score <= 2) return "Very easy";
   if (score <= 4) return "Easy";
@@ -192,9 +193,22 @@ const HiringDifficulty = ({ data }) => {
             <Typography variant="body1Semibold" color="text.darker">
               {formatNumber(data?.typicalPostingDuration || 0)} days
             </Typography>
-            <Typography variant="captionRegular" color="text.dark">
-              {data?.typicalPostingDurationInfo.value ?? "N/A"}
-            </Typography>
+            <IrisTooltip
+              title={data?.typicalPostingDurationInfo.description ?? "N/A"}
+            >
+              <Typography
+                variant="captionRegular"
+                color="text.dark"
+                sx={{
+                  textDecoration: "underline",
+                  textUnderlineOffset: "4px",
+                  textDecorationColor: "#A0AEC0",
+                  textDecorationStyle: "dotted",
+                }}
+              >
+                {data?.typicalPostingDurationInfo.value ?? "N/A"}
+              </Typography>
+            </IrisTooltip>
           </Box>
         </Box>
       </Box>

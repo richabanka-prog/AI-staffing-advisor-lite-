@@ -11,7 +11,12 @@ import {
 } from "react-router-dom";
 import { mediaPlannerClient } from "../../helpers/axiosClient";
 import MarketInsightsSMP from "./pages/MarketInsights";
-import { CircularProgress, CssBaseline, ThemeProvider } from "@mui/material";
+import {
+  Box,
+  CircularProgress,
+  CssBaseline,
+  ThemeProvider,
+} from "@mui/material";
 import { IrisTheme } from "@joveo/react-iris";
 import { useGlobalDataStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
@@ -68,7 +73,18 @@ const MediaPlanner = () => {
   }, [searchParams, selectedSMPCustomerId]);
 
   if (isLoading) {
-    return <CircularProgress size={40} />;
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+        }}
+      >
+        <CircularProgress size={40} sx={{ color: "primary.main" }} />
+      </Box>
+    );
   }
 
   return (
