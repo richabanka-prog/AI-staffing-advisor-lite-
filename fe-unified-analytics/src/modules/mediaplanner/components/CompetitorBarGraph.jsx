@@ -160,6 +160,7 @@ const CompetitorBarGraph = ({ data }) => {
             height: "100%",
             flexDirection: "column",
             width: "571px",
+            height: "258px",
           }}
         >
           <Typography variant="body2Regular" color="text.main">

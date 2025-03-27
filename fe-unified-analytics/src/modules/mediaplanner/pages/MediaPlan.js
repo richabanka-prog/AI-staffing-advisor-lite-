@@ -122,31 +122,45 @@ const MediaPlanSMP = () => {
     const primaryGoalValue = formState.perfomanceGoalsinput.primaryGoalValue;
     const secondaryGoalValue =
       formState.perfomanceGoalsinput.secondaryGoalValue;
-    // Check if any goal type requires ATH
-    const hasATHGoalType =
-      primaryGoalType === "CPH_GOAL" ||
-      primaryGoalType === "HIRES" ||
-      secondaryGoalType === "CPH_GOAL" ||
-      secondaryGoalType === "HIRES";
 
-    // Check if primary goal value is invalid
-    const isPrimaryValueInvalid =
-      primaryGoalType &&
-      (primaryGoalValue === "" || primaryGoalValue === 0 || !primaryGoalValue);
+    // Initialize variables to track if each goal requires ATH and if its value is missing
+    let primaryRequiresATH =
+      primaryGoalType === "CPH_GOAL" || primaryGoalType === "HIRES";
+    let secondaryRequiresATH =
+      secondaryGoalType === "CPH_GOAL" || secondaryGoalType === "HIRES";
 
-    // Check if secondary goal value is invalid (only if secondary goal exists)
-    const isSecondaryValueInvalid =
-      !secondaryGoalType &&
-      (secondaryGoalValue !== "" || secondaryGoalValue !== 0);
+    // Check if primary goal requires ATH and has missing/invalid value
+    const isPrimaryValueMissing =
+      primaryRequiresATH &&
+      (primaryGoalValue === "" ||
+        primaryGoalValue === 0 ||
+        primaryGoalValue === null ||
+        primaryGoalValue === undefined);
 
+    // Check if secondary goal requires ATH and has missing/invalid value
+    const isSecondaryValueMissing =
+      secondaryRequiresATH &&
+      (secondaryGoalValue === "" ||
+        secondaryGoalValue === 0 ||
+        secondaryGoalValue === null ||
+        secondaryGoalValue === undefined);
+    const doesRequireATh = primaryRequiresATH || secondaryRequiresATH;
     console.log(
-      hasATHGoalType,
-      isPrimaryValueInvalid,
-      isSecondaryValueInvalid,
+      "primaryRequiresATH:",
+      primaryRequiresATH,
+      "secondaryRequiresATH:",
+      secondaryRequiresATH,
+      "isPrimaryValueMissing:",
+      isPrimaryValueMissing,
+      "isSecondaryValueMissing:",
+      isSecondaryValueMissing,
+      doesRequireATh,
+      "doesRequireATh",
       "requiresATH"
     );
-    // Requires ATH if has ATH goal type AND any value is invalid
-    return hasATHGoalType && (isPrimaryValueInvalid || isSecondaryValueInvalid);
+
+    // Return true (show error) if any goal that requires ATH is missing its value
+    return doesRequireATh && !isPrimaryValueMissing && !isSecondaryValueMissing;
   };
 
   const handleInputChange = (e, field) => {
@@ -159,7 +173,7 @@ const MediaPlanSMP = () => {
       formState?.perfomanceGoalsinput?.secondaryGoalValue;
 
     // Check if input is empty
-
+    console.log(requiresATH, "requiresATHhandle");
     // Handle percentage fields (ctaPercentage, athPercentage)
     if (field === "ctaPercentage" || field === "athPercentage") {
       if (field === "athPercentage" && requiresATH() && value === "") {
@@ -387,13 +401,7 @@ const MediaPlanSMP = () => {
       // return tableColumnsPublisher;
       return [
         ...tableColumnsPublisher,
-        ...(["HIRES", "CPH_GOAL"].includes(
-          formState?.perfomanceGoalsinput?.primaryGoalType
-        ) ||
-        ["HIRES", "CPH_GOAL"].includes(
-          formState?.perfomanceGoalsinput?.secondaryGoalType
-        ) ||
-        formState?.athPercentage
+        ...(mediaPlanData?.publisherData?.publisherDataSummary?.expectedHires
           ? [
               {
                 field: "expectedHires",
@@ -478,13 +486,7 @@ const MediaPlanSMP = () => {
       // return tableColumnsCampaign;
       return [
         ...tableColumnsCampaign,
-        ...(["HIRES", "CPH_GOAL"].includes(
-          formState?.perfomanceGoalsinput?.primaryGoalType
-        ) ||
-        ["HIRES", "CPH_GOAL"].includes(
-          formState?.perfomanceGoalsinput?.secondaryGoalType
-        ) ||
-        formState?.athPercentage
+        ...(mediaPlanData?.publisherData?.publisherDataSummary?.expectedHires
           ? [
               {
                 field: "expectedHires",
@@ -790,27 +792,25 @@ const MediaPlanSMP = () => {
       performanceInput: {
         primaryGoalType: formState.perfomanceGoalsinput.primaryGoalType || null,
         primaryGoalValue:
-          Number(formState.perfomanceGoalsinput.primaryGoalValue) || null,
-        secondaryGoalType:
-          formState.perfomanceGoalsinput.secondaryGoalType || null,
+          Number(formState?.perfomanceGoalsinput?.primaryGoalValue) || null,
+        secondaryGoalType: formState?.perfomanceGoalsinput?.secondaryGoalValue
+          ? formState?.perfomanceGoalsinput?.secondaryGoalType
+          : null,
         secondaryGoalValue:
-          Number(formState.perfomanceGoalsinput.secondaryGoalValue) || null,
+          Number(formState?.perfomanceGoalsinput?.secondaryGoalValue) || null,
       },
       conversionInput: {
-        ctaPercentage: Number(formState.ctaPercentage) || null,
-        athPercentage: Number(formState.athPercentage) || null,
+        ctaPercentage: Number(formState?.ctaPercentage) || null,
+        athPercentage: Number(formState?.athPercentage) || null,
       },
-      tradingStrategy: formState.tradingStrategy[0]?.value || "Balanced",
+      tradingStrategy: formState?.tradingStrategy[0]?.value || "Balanced",
       additionalSettings: {
-        easyApply: formState.easyApply || false,
-        mojoApply: formState.mojoApply || false,
-        titleExpansions: formState.titleExpansion || false,
-        locationExpansions: formState.locationExpansion || false,
+        easyApply: formState?.easyApply || false,
+        mojoApply: formState?.mojoApply || false,
+        titleExpansions: formState?.titleExpansion || false,
+        locationExpansions: formState?.locationExpansion || false,
       },
     };
-
-    // Call API to generate media plan
-    generateMediaPlanAPI(postData);
   };
 
   const generateMediaPlanAPI = async (postData) => {
@@ -828,10 +828,73 @@ const MediaPlanSMP = () => {
           ...tableViewMode,
           tableDataMode: "CAMPAIGN",
         });
-        setFormErrors({});
         setMediaPlanData(apiResponse);
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
+        setFormState({
+          ...formState,
+          ctaPercentage:
+            apiResponse?.generateReportInput?.conversionInput?.ctaPercentage?.toFixed(
+              2
+            ),
+          athPercentage: apiResponse?.generateReportInput?.conversionInput
+            ?.athPercentage
+            ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(
+                2
+              )
+            : null,
+          perfomanceGoalsinput: {
+            primaryGoalType:
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType,
+            primaryGoalValue:
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType === "BUDGET" ||
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType === "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType === "HIRES"
+                ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
+                    0
+                  )
+                : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
+                    2
+                  ),
+            secondaryGoalType:
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType,
+            secondaryGoalValue:
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType === "BUDGET" ||
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType === "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType === "HIRES"
+                ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
+                    0
+                  )
+                : apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
+                    2
+                  ),
+          },
+          tradingStrategy: [
+            {
+              display: apiResponse?.generateReportInput?.tradingStrategy,
+              value: apiResponse?.generateReportInput?.tradingStrategy,
+            },
+          ],
+          mojoApply:
+            apiResponse?.generateReportInput?.additionalSettings?.mojoApply,
+          easyApply:
+            apiResponse?.generateReportInput?.additionalSettings?.easyApply,
+          titleExpansion:
+            apiResponse.generateReportInput?.additionalSettings
+              ?.titleExpansions,
+          locationExpansion:
+            apiResponse?.generateReportInput?.additionalSettings
+              ?.locationExpansions,
+        });
 
+        setFormErrors({});
         // Update form state with the returned data if needed
         // This is similar to what you do in getMediaPlanForCustomerId
       }

@@ -127,13 +127,14 @@ const PieChart = ({ mediaPlanData }) => {
     },
     legend: {
       enabled: true,
+      x: -100,
       layout: "vertical",
       align: "right",
       verticalAlign: "middle",
       useHTML: true, // Enable HTML in legend labels
       labelFormatter: function () {
         // This function returns HTML for each legend item
-        return `<div style="display: flex; align-items: center;gap: 2px;">
+        return `<div style="display: flex; align-items: center;gap: 2px;margin-bottom: 24px;margin-right: 24px;">
                   <div style="width: 16px; height: 16px; background-color: ${this.color}; 
                               border-radius: 2.5px; margin-right: 8px;"></div>
                   <span style="font-weight: 500; font-size: 12px; 
@@ -178,7 +179,7 @@ const PieChart = ({ mediaPlanData }) => {
           sx={{
             position: "absolute",
             top: "calc(50% - 36px)", // Adjust for the header height (56px/2)
-            left: "calc(50% - 60px)", // Adjust for the sidenav width (47px/2)
+            left: "calc(50% - 120px)", // Adjust for the sidenav width (47px/2)
             transform: "translate(-50%, -50%)",
             textAlign: "center",
             pointerEvents: "none",
