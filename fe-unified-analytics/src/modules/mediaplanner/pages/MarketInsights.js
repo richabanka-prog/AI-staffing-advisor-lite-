@@ -194,7 +194,7 @@ const MarketInsightsSMP = () => {
                   border: "1px solid #E0E0E0", // Add border to container
                   borderRadius: "8px", // Optional: rounded corners
                   backgroundColor: "white",
-                  width: "372px",
+                  width: "fit-content",
                   pl: 1.5,
                 }}
               >
@@ -206,7 +206,7 @@ const MarketInsightsSMP = () => {
                   selectedValues={selectedCampaign ?? []}
                   showSearch={true}
                   mergeHelperTextElement={false}
-                  width={"344px"}
+                  maxWidth={"344px"}
                   sx={{
                     minWidth: "120px",
                     backgroundColor: "transparent",

@@ -54,27 +54,22 @@ const CustomerSelect = () => {
           display: client.name,
         }));
         setClientListOptions(clientListOptions);
-
         // Get current customerId from query params or use first client
         const currentCustomerId = getCurrentCustomerId();
         const targetCustomerId =
           currentCustomerId || clientListOptions[0].value;
-
         // Find the selected client option
         const selectedClientOption = clientListOptions.find(
           (client) => client.value === targetCustomerId
         );
-
         // Update state and URL if needed
         setSelectedClient([selectedClientOption]);
         setSelectedSMPCustomerId(targetCustomerId);
-
         // Only update query params if needed
         if (!currentCustomerId || currentCustomerId !== targetCustomerId) {
           // Preserve existing query params while updating customerId
           const newSearchParams = new URLSearchParams(searchParams);
           newSearchParams.set("customerId", targetCustomerId);
-
           if (location.pathname === "/media-planner") {
             navigate({
               pathname: "/media-planner/market-mp-insights",
@@ -86,8 +81,15 @@ const CustomerSelect = () => {
         }
       }
     } catch (error) {
-      console.error("Error fetching clients:", error);
+      const newSearchParams = new URLSearchParams(searchParams);
+      newSearchParams.set("errorAPP", "SALES_MEDIA_PLANNER");
+      navigate({
+        pathname: "/error",
+        search: newSearchParams.toString(),
+      });
     } finally {
+      const newSearchParams = new URLSearchParams(searchParams);
+      newSearchParams.set("errorAPP", "SALES_MEDIA_PLANNER");
       setIsSMPDataLoading(false);
       setIsLoading(false);
     }

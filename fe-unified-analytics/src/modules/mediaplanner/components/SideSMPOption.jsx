@@ -60,8 +60,6 @@ const SideSMPOption = ({ isExpanded }) => {
         sx={{
           border: "1px solid #E2E8F0",
           borderRadius: "8px",
-          padding: "0px",
-
           "& img": {
             height: "20px",
             width: "24px",

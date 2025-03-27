@@ -3,7 +3,6 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HelpIcon from "@mui/icons-material/Help";
 import { Box, CircularProgress, Typography } from "@mui/material";
-import { useContext } from "react";
 import { formatCurrency } from "@joveo/react-iris";
 
 // PieChart Component
@@ -140,8 +139,6 @@ const PieChart = ({ mediaPlanData }) => {
       symbolHeight: 16,
       symbolWidth: 16,
       symbolRadius: 2.5,
-
-      itemDistance: 0,
     },
     series: [
       {
@@ -170,7 +167,7 @@ const PieChart = ({ mediaPlanData }) => {
           sx={{
             position: "absolute",
             top: "calc(50% - 36px)", // Adjust for the header height (56px/2)
-            left: "calc(50% - 64px)", // Adjust for the sidenav width (47px/2)
+            left: "calc(50% - 49.5px)", // Adjust for the sidenav width (47px/2)
             transform: "translate(-50%, -50%)",
             textAlign: "center",
             pointerEvents: "none",

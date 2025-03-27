@@ -1,10 +1,8 @@
 import { Box, CircularProgress, Typography } from "@mui/material";
-import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import { keyframes } from "@mui/system";
 import Lottie from "lottie-react";
 import { animationData } from "./AnimationTransition";
-import CircleOutlinedIcon from "@mui/icons-material/CircleOutlined";
-import { styled } from "@mui/material/styles";
+
 const slideUp = keyframes`
   from {
     opacity: 0;
@@ -30,22 +28,13 @@ const animationSteps = [
     text: "Omni-Channel Reach",
   },
 ];
-// const GradientCircularProgress = styled(CircularProgress)(({ theme }) => ({
-//   "&": {
-//     animation: "animation-c7515d 1.25s linear infinite",
-//   },
-//   "& .MuiCircularProgress-circle": {
-//     stroke: "url(#circularProgressGradient)",
-//     strokeLinecap: "round",
-//     transition: "stroke 0.5s ease",
-//   },
-// }));
+
 const MediaPlanAnimation = ({ currentStep }) => {
   return (
     <Box
       sx={{
         height: "calc(100vh - 56px)",
-        backgroundColor: "white",
+        backgroundColor: "#F4F5FB",
         p: 3,
         overflow: "auto",
       }}

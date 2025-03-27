@@ -3,11 +3,8 @@ import {
   useSearchParams,
   Route,
   Routes,
-  Outlet,
   useLocation,
   useNavigate,
-  Navigate,
-  useParams,
 } from "react-router-dom";
 import { mediaPlannerClient } from "../../helpers/axiosClient";
 import MarketInsightsSMP from "./pages/MarketInsights";

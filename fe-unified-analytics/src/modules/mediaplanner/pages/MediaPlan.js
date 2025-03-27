@@ -3,26 +3,10 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
-import {
-  Box,
-  Typography,
-  Divider,
-  Button,
-  InputAdornment,
-  CircularProgress,
-  Menu,
-  MenuItem,
-} from "@mui/material";
-import {
-  IrisSelect,
-  IrisTextField,
-  IrisTable,
-  formatNumber,
-  formatCurrency,
-} from "@joveo/react-iris";
+import { Box, Typography, Divider, Button } from "@mui/material";
+import { IrisTable, formatNumber, formatCurrency } from "@joveo/react-iris";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
-import AdsClickIcon from "@mui/icons-material/AdsClick";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import EmptyTableResults from "../components/EmptyTableResults";
 import BooleanSelect from "../components/BooleanSelect";
@@ -132,15 +116,69 @@ const MediaPlanSMP = () => {
     const roundedValue = Math.round(value);
     return formatCurrency(roundedValue, currency, locale);
   };
+  const requiresATH = () => {
+    const primaryGoalType = formState.perfomanceGoalsinput.primaryGoalType;
+    const secondaryGoalType = formState.perfomanceGoalsinput.secondaryGoalType;
+    const primaryGoalValue = formState.perfomanceGoalsinput.primaryGoalValue;
+    const secondaryGoalValue =
+      formState.perfomanceGoalsinput.secondaryGoalValue;
+    // Check if any goal type requires ATH
+    const hasATHGoalType =
+      primaryGoalType === "CPH_GOAL" ||
+      primaryGoalType === "HIRES" ||
+      secondaryGoalType === "CPH_GOAL" ||
+      secondaryGoalType === "HIRES";
+
+    // Check if primary goal value is invalid
+    const isPrimaryValueInvalid =
+      primaryGoalType &&
+      (primaryGoalValue === "" || primaryGoalValue === 0 || !primaryGoalValue);
+
+    // Check if secondary goal value is invalid (only if secondary goal exists)
+    const isSecondaryValueInvalid =
+      !secondaryGoalType &&
+      (secondaryGoalValue !== "" || secondaryGoalValue !== 0);
+
+    console.log(
+      hasATHGoalType,
+      isPrimaryValueInvalid,
+      isSecondaryValueInvalid,
+      "requiresATH"
+    );
+    // Requires ATH if has ATH goal type AND any value is invalid
+    return hasATHGoalType && (isPrimaryValueInvalid || isSecondaryValueInvalid);
+  };
 
   const handleInputChange = (e, field) => {
     const { value } = e.target;
+    const primaryGoalType = formState?.perfomanceGoalsinput?.primaryGoalType;
+    const secondaryGoalType =
+      formState?.perfomanceGoalsinput?.secondaryGoalType;
+    const primaryGoalValue = formState?.perfomanceGoalsinput?.primaryGoalValue;
+    const secondaryGoalValue =
+      formState?.perfomanceGoalsinput?.secondaryGoalValue;
 
     // Check if input is empty
 
     // Handle percentage fields (ctaPercentage, athPercentage)
     if (field === "ctaPercentage" || field === "athPercentage") {
-      if (value === "") {
+      if (field === "athPercentage" && requiresATH() && value === "") {
+        setFormErrors((prev) => ({
+          ...prev,
+          [field]: "This field is mandatory",
+        }));
+        updateFormState(field, value);
+        return;
+      } else if (field === "athPercentage" && value === "") {
+        updateFormState(field, value);
+        setFormErrors((prev) => ({
+          ...prev,
+          [field]: null,
+        }));
+        return;
+      }
+
+      if (field === "ctaPercentage" && value === "") {
         // Allow empty values
         updateFormState(field, value);
         setFormErrors((prev) => ({
@@ -156,7 +194,7 @@ const MediaPlanSMP = () => {
           updateFormState(field, value);
           setFormErrors((prev) => ({
             ...prev,
-            [field]: "Cannot be 0",
+            [field]: "This field cannot be 0",
           }));
           return;
         }
@@ -193,8 +231,19 @@ const MediaPlanSMP = () => {
         return;
       }
       if (/^\d*\.?\d{0,1}$/.test(value)) {
+        const [parent, child] = field.split(".");
         const numValue = parseFloat(value);
-
+        if (numValue === 0 || numValue === "0") {
+          updateFormState(field, value);
+          setFormErrors((prev) => ({
+            ...prev,
+            [parent]: {
+              ...prev[parent],
+              [child]: "This field cannot be 0",
+            },
+          }));
+          return;
+        }
         // If it's not a number, don't update
         if (isNaN(numValue) && value !== "") {
           return;
@@ -217,6 +266,14 @@ const MediaPlanSMP = () => {
               (maxValue === undefined || numValue <= maxValue) &&
               numValue >= minValue
             ) {
+              const [parent, child] = field.split(".");
+              setFormErrors((prev) => ({
+                ...prev,
+                [parent]: {
+                  ...prev[parent],
+                  [child]: null,
+                },
+              }));
               updateFormState(field, value);
             } else {
               const [parent, child] = field.split(".");
@@ -247,6 +304,14 @@ const MediaPlanSMP = () => {
               (maxValue === undefined || numValue <= maxValue) &&
               numValue >= minValue
             ) {
+              const [parent, child] = field.split(".");
+              setFormErrors((prev) => ({
+                ...prev,
+                [parent]: {
+                  ...prev[parent],
+                  [child]: null,
+                },
+              }));
               updateFormState(field, value);
             } else {
               const [parent, child] = field.split(".");
@@ -650,17 +715,6 @@ const MediaPlanSMP = () => {
   const handleGenerateMediaPlan = () => {
     // Check if ATH% is required and provided
     let errors = {};
-    const primaryGoalType = formState.perfomanceGoalsinput.primaryGoalType;
-    const secondaryGoalType = formState.perfomanceGoalsinput.secondaryGoalType;
-
-    // Find if CPH_Goal or HIRES is selected as either primary or secondary goal
-    const requiresATH =
-      primaryGoalType === "CPH_GOAL" ||
-      primaryGoalType === "HIRES" ||
-      secondaryGoalType === "CPH_GOAL" ||
-      secondaryGoalType === "HIRES";
-
-    // check if CTA% is provided or not is is always mandatory
 
     if (
       !formState.ctaPercentage ||
@@ -671,7 +725,7 @@ const MediaPlanSMP = () => {
     }
     // Check if ATH% is provided when required
     if (
-      requiresATH &&
+      requiresATH() &&
       (!formState.athPercentage ||
         formState.athPercentage === "" ||
         formState.athPercentage?.toString() === "0")
@@ -724,15 +778,15 @@ const MediaPlanSMP = () => {
       performanceInput: {
         primaryGoalType: formState.perfomanceGoalsinput.primaryGoalType || null,
         primaryGoalValue:
-          Number(formState.perfomanceGoalsinput.primaryGoalValue) || 0,
+          Number(formState.perfomanceGoalsinput.primaryGoalValue) || null,
         secondaryGoalType:
           formState.perfomanceGoalsinput.secondaryGoalType || null,
         secondaryGoalValue:
-          Number(formState.perfomanceGoalsinput.secondaryGoalValue) || 0,
+          Number(formState.perfomanceGoalsinput.secondaryGoalValue) || null,
       },
       conversionInput: {
-        ctaPercentage: Number(formState.ctaPercentage) || 0,
-        athPercentage: Number(formState.athPercentage) || 0,
+        ctaPercentage: Number(formState.ctaPercentage) || null,
+        athPercentage: Number(formState.athPercentage) || null,
       },
       tradingStrategy: formState.tradingStrategy[0]?.value || "Balanced",
       additionalSettings: {
@@ -758,6 +812,11 @@ const MediaPlanSMP = () => {
       if (response.status === 200) {
         // Handle successful response
         const apiResponse = response.data.data;
+        setTableViewMode({
+          ...tableViewMode,
+          tableDataMode: "CAMPAIGN",
+        });
+        setFormErrors({});
         setMediaPlanData(apiResponse);
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
 
@@ -868,10 +927,12 @@ const MediaPlanSMP = () => {
             apiResponse?.generateReportInput?.conversionInput?.ctaPercentage?.toFixed(
               2
             ),
-          athPercentage:
-            apiResponse?.generateReportInput?.conversionInput?.athPercentage?.toFixed(
-              2
-            ),
+          athPercentage: apiResponse?.generateReportInput?.conversionInput
+            ?.athPercentage
+            ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(
+                2
+              )
+            : null,
           perfomanceGoalsinput: {
             primaryGoalType:
               apiResponse?.generateReportInput?.performanceInput
@@ -923,6 +984,11 @@ const MediaPlanSMP = () => {
             apiResponse?.generateReportInput?.additionalSettings
               ?.locationExpansions,
         });
+        setTableViewMode({
+          ...tableViewMode,
+          tableDataMode: "CAMPAIGN",
+        });
+        setFormErrors({});
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
       }
     } catch (error) {
@@ -1030,6 +1096,7 @@ const MediaPlanSMP = () => {
           formErrors={formErrors}
           PerfomanceGoalMap={PerfomanceGoalMap}
           setFormErrors={setFormErrors}
+          setMediaPlanData={setMediaPlanData}
         />
       )}
 
@@ -1057,7 +1124,7 @@ const MediaPlanSMP = () => {
           <Box
             sx={{
               display: "flex",
-              gap: overallNumbers?.expectedCPH ? 7.5 : 10,
+              gap: overallNumbers?.expectedCPH ? 6 : 10,
               overflowX: "scroll",
               width: "100%",
             }}

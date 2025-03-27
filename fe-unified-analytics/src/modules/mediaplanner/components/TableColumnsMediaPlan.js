@@ -39,18 +39,20 @@ export const tableColumnsCampaign = [
       </Box>
     ),
     customComponent: (row) => (
-      <Typography
-        variant="body1Medium"
-        color="text.darker"
-        sx={{
-          width: "380px",
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          whiteSpace: "nowrap",
-        }}
-      >
-        {row.campaignName}
-      </Typography>
+      <IrisTooltip title={row.campaignName}>
+        <Typography
+          variant="body1Medium"
+          color="text.darker"
+          sx={{
+            width: "380px",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {row.campaignName}
+        </Typography>
+      </IrisTooltip>
     ),
   },
   {

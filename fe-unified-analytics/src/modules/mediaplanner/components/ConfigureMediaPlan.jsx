@@ -35,6 +35,7 @@ const ConfigureMediaPlan = (props) => {
     formErrors,
     PerfomanceGoalMap,
     setFormErrors,
+    setMediaPlanData,
   } = props;
   const [anchorEl, setAnchorEl] = useState(null);
   const [hoveredField, setHoveredField] = useState(null);
@@ -195,6 +196,7 @@ const ConfigureMediaPlan = (props) => {
       titleExpansion: false,
       locationExpansion: false,
     });
+    setMediaPlanData(null);
   };
 
   return (
@@ -285,68 +287,78 @@ const ConfigureMediaPlan = (props) => {
               width: "440px",
             }}
           >
-            <IrisTextField
-              key="ctaPercentage"
-              className="CTA%_BOX"
-              placeholder="Enter CTA%"
-              fieldLabel="CTA%"
-              value={
-                formState?.ctaPercentage !== undefined
-                  ? formState.ctaPercentage
-                  : ""
-              }
-              onChange={(e) => handleInputChange(e, "ctaPercentage")}
-              mergeHelperTextElement={false}
-              fieldLabelVariant="body2Medium"
-              fieldLabelColor="text.dark"
-              error={!!formErrors?.ctaPercentage}
-              helperText={
-                formErrors?.ctaPercentage && (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      gap: 0.5,
-                      alignItems: "center",
-                    }}
-                  >
-                    <ErrorIcon
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+              {" "}
+              <Typography variant="body2Medium" color="text.dark">
+                CTA%
+              </Typography>{" "}
+              <IrisTextField
+                key="ctaPercentage"
+                className="CTA%_BOX"
+                placeholder="Enter CTA%"
+                value={
+                  formState?.ctaPercentage !== undefined
+                    ? formState.ctaPercentage
+                    : ""
+                }
+                onChange={(e) => handleInputChange(e, "ctaPercentage")}
+                mergeHelperTextElement={false}
+                fieldLabelVariant="body2Medium"
+                fieldLabelColor="text.dark"
+                error={!!formErrors?.ctaPercentage}
+                helperText={
+                  formErrors?.ctaPercentage && (
+                    <Box
                       sx={{
-                        color: "error.main",
-                        height: "16px",
-                        width: "16px",
+                        display: "flex",
+                        flexDirection: "row",
+                        gap: 0.5,
+                        alignItems: "center",
                       }}
-                    />
-                    <Typography variant="body2Regular" color="error.main">
-                      {formErrors?.ctaPercentage}
-                    </Typography>
-                  </Box>
-                )
-              }
+                    >
+                      <ErrorIcon
+                        sx={{
+                          color: "error.main",
+                          height: "16px",
+                          width: "16px",
+                        }}
+                      />
+                      <Typography variant="body2Regular" color="error.main">
+                        {formErrors?.ctaPercentage}
+                      </Typography>
+                    </Box>
+                  )
+                }
+                sx={{
+                  ...textFieldMPStyle,
+
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: formErrors?.ctaPercentage
+                      ? "error.main"
+                      : "coolGray.200",
+                  },
+
+                  "& .Mui-focused fieldset": {
+                    borderColor: formErrors?.ctaPercentage
+                      ? "#E35141 !important"
+                      : "primary.main !important",
+                  },
+                }}
+                helperTextColor="error.main"
+              />
+            </Box>
+
+            <StyledDivider
               sx={{
-                ...textFieldMPStyle,
-
-                "& .MuiOutlinedInput-notchedOutline": {
-                  borderColor: formErrors?.ctaPercentage
-                    ? "error.main"
-                    : "coolGray.200",
-                },
-
-                "& .Mui-focused fieldset": {
-                  borderColor: formErrors?.ctaPercentage
-                    ? "#E35141 !important"
-                    : "primary.main !important",
-                },
+                alignSelf:
+                  formErrors?.ctaPercentage ||
+                  formErrors?.athPercentage ||
+                  formErrors?.perfomanceGoalsinput?.primaryGoalValue
+                    ? "center"
+                    : "flex-end",
               }}
-              helperTextColor="error.main"
             />
-            {formErrors?.athPercentage ||
-            formErrors?.ctaPercentage ||
-            formErrors?.perfomanceGoalsinput?.primaryGoalValue ? (
-              <StyledDivider sx={{ alignSelf: "center" }} />
-            ) : (
-              <StyledDivider sx={{ alignSelf: "flex-end" }} />
-            )}
+
             <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
               <Box
                 sx={{
@@ -384,11 +396,13 @@ const ConfigureMediaPlan = (props) => {
                 onChange={(e) => handleInputChange(e, "athPercentage")}
                 sx={{
                   ...textFieldMPStyle,
+
                   "& .MuiOutlinedInput-notchedOutline": {
                     borderColor: formErrors?.athPercentage
                       ? "error.main"
                       : "coolGray.200",
                   },
+
                   "& .Mui-focused fieldset": {
                     borderColor: formErrors?.athPercentage
                       ? "#E35141 !important"
@@ -434,126 +448,159 @@ const ConfigureMediaPlan = (props) => {
               alignItems: "center",
               gap: 2,
               mb:
-                formErrors?.ctaPercentage || formErrors?.athPercentage ? 3 : 0,
+                (formErrors?.ctaPercentage || formErrors?.athPercentage) &&
+                !formErrors?.perfomanceGoalsinput?.primaryGoalValue
+                  ? 3
+                  : 0,
             }}
           >
             {formState?.perfomanceGoalsinput?.primaryGoalType && (
-              <IrisTextField
-                key={formState?.perfomanceGoalsinput?.primaryGoalType}
-                fieldLabel={
-                  PerfomanceGoalMap.find(
-                    (goal) =>
-                      goal.value ===
-                      formState?.perfomanceGoalsinput?.primaryGoalType
-                  )?.display
-                }
-                placeholder={`Enter ${
-                  PerfomanceGoalMap.find(
-                    (goal) =>
-                      goal.value ===
-                      formState?.perfomanceGoalsinput?.primaryGoalType
-                  )?.display
-                }`}
-                value={
-                  formState?.perfomanceGoalsinput?.primaryGoalValue !==
-                  undefined
-                    ? formState.perfomanceGoalsinput.primaryGoalValue
-                    : ""
-                }
-                onChange={(e) =>
-                  handleInputChange(e, "perfomanceGoalsinput.primaryGoalValue")
-                }
-                onMouseEnter={() =>
-                  setHoveredField("perfomanceGoalsinput.primaryGoalValue")
-                }
-                onMouseLeave={() => setHoveredField(null)}
-                InputProps={{
-                  startAdornment: PerfomanceGoalMap.find(
-                    (goal) =>
-                      goal.value ===
-                      formState?.perfomanceGoalsinput?.primaryGoalType
-                  )?.isCurrency ? (
-                    <InputAdornment position="start">
-                      <Typography variant="body1SemiBold" color="icon.main">
-                        $
-                      </Typography>
-                    </InputAdornment>
-                  ) : null,
-                  endAdornment:
-                    hoveredField === "perfomanceGoalsinput.primaryGoalValue" ? (
-                      <InputAdornment position="end">
-                        <DeleteOutlineOutlinedIcon
-                          sx={{
-                            color: "icon.dark",
-                            height: "20px",
-                            width: "20px",
-                            cursor: "pointer",
-                          }}
-                          onClick={() =>
-                            handleDeleteGoal(
-                              "perfomanceGoalsinput.primaryGoalValue"
-                            )
-                          }
-                        />
+              <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+                <Typography variant="body2Medium" color="text.dark">
+                  {
+                    PerfomanceGoalMap.find(
+                      (goal) =>
+                        goal.value ===
+                        formState?.perfomanceGoalsinput?.primaryGoalType
+                    )?.display
+                  }
+                </Typography>
+                <IrisTextField
+                  key={formState?.perfomanceGoalsinput?.primaryGoalType}
+                  placeholder={`Enter ${
+                    PerfomanceGoalMap.find(
+                      (goal) =>
+                        goal.value ===
+                        formState?.perfomanceGoalsinput?.primaryGoalType
+                    )?.display
+                  }`}
+                  value={
+                    formState?.perfomanceGoalsinput?.primaryGoalValue !==
+                    undefined
+                      ? formState.perfomanceGoalsinput.primaryGoalValue
+                      : ""
+                  }
+                  onChange={(e) =>
+                    handleInputChange(
+                      e,
+                      "perfomanceGoalsinput.primaryGoalValue"
+                    )
+                  }
+                  onMouseEnter={() =>
+                    setHoveredField("perfomanceGoalsinput.primaryGoalValue")
+                  }
+                  onMouseLeave={() => setHoveredField(null)}
+                  InputProps={{
+                    startAdornment: PerfomanceGoalMap.find(
+                      (goal) =>
+                        goal.value ===
+                        formState?.perfomanceGoalsinput?.primaryGoalType
+                    )?.isCurrency ? (
+                      <InputAdornment position="start">
+                        <Typography variant="body1SemiBold" color="icon.main">
+                          $
+                        </Typography>
                       </InputAdornment>
                     ) : null,
-                }}
-                sx={textFieldMPStyle}
-                mergeHelperTextElement={false}
-                fieldLabelVariant="body2Medium"
-                fieldLabelColor="text.dark"
-                error={!!formErrors?.perfomanceGoalsinput?.primaryGoalValue}
-                helperText={
-                  formErrors?.perfomanceGoalsinput?.primaryGoalValue && (
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        gap: 0.5,
-                        alignItems: "center",
-                      }}
-                    >
-                      <ErrorIcon
+                    endAdornment:
+                      hoveredField ===
+                      "perfomanceGoalsinput.primaryGoalValue" ? (
+                        <InputAdornment position="end">
+                          <DeleteOutlineOutlinedIcon
+                            sx={{
+                              color: "icon.dark",
+                              height: "20px",
+                              width: "20px",
+                              cursor: "pointer",
+                            }}
+                            onClick={() =>
+                              handleDeleteGoal(
+                                "perfomanceGoalsinput.primaryGoalValue"
+                              )
+                            }
+                          />
+                        </InputAdornment>
+                      ) : null,
+                  }}
+                  sx={{
+                    ...textFieldMPStyle,
+
+                    "& .MuiOutlinedInput-notchedOutline": {
+                      borderColor: formErrors?.perfomanceGoalsinput
+                        ?.primaryGoalValue
+                        ? "error.main"
+                        : "coolGray.200",
+                    },
+
+                    "& .Mui-focused fieldset": {
+                      borderColor: formErrors?.perfomanceGoalsinput
+                        ?.primaryGoalValue
+                        ? "#E35141 !important"
+                        : "primary.main !important",
+                    },
+                  }}
+                  mergeHelperTextElement={false}
+                  fieldLabelVariant="body2Medium"
+                  fieldLabelColor="text.dark"
+                  error={!!formErrors?.perfomanceGoalsinput?.primaryGoalValue}
+                  helperText={
+                    formErrors?.perfomanceGoalsinput?.primaryGoalValue && (
+                      <Box
                         sx={{
-                          color: "error.main",
-                          height: "16px",
-                          width: "16px",
+                          display: "flex",
+                          flexDirection: "row",
+                          gap: 0.5,
+                          alignItems: "center",
                         }}
-                      />
-                      <Typography variant="body2Regular" color="error.main">
-                        {formErrors?.perfomanceGoalsinput?.primaryGoalValue}
-                      </Typography>
-                    </Box>
-                  )
-                }
-              />
+                      >
+                        <ErrorIcon
+                          sx={{
+                            color: "error.main",
+                            height: "16px",
+                            width: "16px",
+                          }}
+                        />
+                        <Typography variant="body2Regular" color="error.main">
+                          {formErrors?.perfomanceGoalsinput?.primaryGoalValue}
+                        </Typography>
+                      </Box>
+                    )
+                  }
+                />
+              </Box>
             )}
 
             {formState?.perfomanceGoalsinput?.secondaryGoalType && (
               <>
-                {formErrors?.ctaPercentage || formErrors?.athPercentage ? (
-                  <StyledDivider sx={{ alignSelf: "center", mt: 3 }} />
-                ) : formErrors?.perfomanceGoalsinput?.primaryGoalValue ? (
-                  <StyledDivider sx={{ alignSelf: "flex-end", mb: 3 }} />
-                ) : (
-                  <StyledDivider sx={{ alignSelf: "flex-end" }} />
-                )}
+                <StyledDivider
+                  sx={{
+                    alignSelf: formErrors?.perfomanceGoalsinput
+                      ?.primaryGoalValue
+                      ? "center"
+                      : "flex-end",
+                  }}
+                />
                 <Box
                   sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 0.5,
                     mb: formErrors?.perfomanceGoalsinput?.primaryGoalValue
                       ? 3
                       : 0,
                   }}
                 >
-                  <IrisTextField
-                    key={formState?.perfomanceGoalsinput?.secondaryGoalType}
-                    fieldLabel={
+                  <Typography variant="body2Medium" color="text.dark">
+                    {
                       PerfomanceGoalMap.find(
                         (goal) =>
                           goal.value ===
                           formState?.perfomanceGoalsinput?.secondaryGoalType
                       )?.display
                     }
+                  </Typography>
+                  <IrisTextField
+                    key={formState?.perfomanceGoalsinput?.secondaryGoalType}
                     placeholder={`Enter ${
                       PerfomanceGoalMap.find(
                         (goal) =>
@@ -1039,7 +1086,7 @@ const ConfigureMediaPlan = (props) => {
                 "&.Mui-disabled": {
                   cursor: "not-allowed",
                   pointerEvents: "auto",
-                  opacity: 0.6,
+                  opacity: 0.3,
                   background:
                     "linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%)",
                 },
