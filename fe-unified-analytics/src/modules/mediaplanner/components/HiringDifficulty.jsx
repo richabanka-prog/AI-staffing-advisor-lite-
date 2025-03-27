@@ -23,10 +23,23 @@ const getDifficultyColor = (score) => {
   if (score <= 8) return "#E74B4B";
   return "error.main";
 };
+const extractDays = (descriptionString) => {
+  if (!descriptionString) return null;
 
+  // This regex looks for numbers followed by the word "days"
+  const daysRegex = /(\d+)\s*days/i;
+  const match = descriptionString.match(daysRegex);
+
+  // If a match is found, return the number as an integer
+  if (match && match[1]) {
+    return parseInt(match[1], 10);
+  }
+
+  return null; // Return null if no match is found
+};
 const HiringDifficulty = ({ data }) => {
   const score = data?.hiringDifficulty || "N/A";
-
+  const daysPeriod = extractDays(data?.typicalPostingDurationInfo?.description);
   return (
     <Box
       className="HiringDifficultyContainer"
@@ -192,11 +205,14 @@ const HiringDifficulty = ({ data }) => {
                 <Typography variant="body2Medium" color="text.dark">
                   Typical posting duration
                 </Typography>
+                <Typography variant="body1Semibold" color="text.darker">
+                  {daysPeriod ? `${daysPeriod} days` : "N/A"}
+                </Typography>
                 <IrisTooltip
                   title={data?.typicalPostingDurationInfo?.description ?? "N/A"}
                 >
                   <Typography
-                    variant="body1Semibold"
+                    variant="captionRegular"
                     color="text.dark"
                     sx={{
                       textDecoration: "underline",
