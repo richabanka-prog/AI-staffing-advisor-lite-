@@ -25,7 +25,7 @@ const getDifficultyColor = (score) => {
 };
 
 const HiringDifficulty = ({ data }) => {
-  const score = data?.hiringDifficulty || 0;
+  const score = data?.hiringDifficulty || "N/A";
 
   return (
     <Box
@@ -155,7 +155,7 @@ const HiringDifficulty = ({ data }) => {
               Supply
             </Typography>
             <Typography variant="body1Semibold" color="text.darker">
-              {formatNumber(data?.supplyCount || 0)}
+              {formatNumber(data?.supplyCount ?? "N/A")}
             </Typography>
             <Typography variant="captionRegular" color="text.dark">
               {data?.supplyCount > 5000 ? "Very high" : "Very low"}
@@ -173,7 +173,7 @@ const HiringDifficulty = ({ data }) => {
               Demand
             </Typography>
             <Typography variant="body1Semibold" color="text.darker">
-              {formatNumber(data?.demandCount || 0)}
+              {formatNumber(data?.demandCount ?? "N/A")}
             </Typography>
             <Typography variant="captionRegular" color="text.dark">
               {data?.demandCount > 2000 ? "High" : "Low"}
@@ -191,10 +191,12 @@ const HiringDifficulty = ({ data }) => {
               Typical posting duration
             </Typography>
             <Typography variant="body1Semibold" color="text.darker">
-              {formatNumber(data?.typicalPostingDuration || 0)} days
+              {data?.typicalPostingDuration
+                ? `${formatNumber(data?.typicalPostingDuration)} days`
+                : "N/A"}
             </Typography>
             <IrisTooltip
-              title={data?.typicalPostingDurationInfo.description ?? "N/A"}
+              title={data?.typicalPostingDurationInfo?.description ?? "N/A"}
             >
               <Typography
                 variant="captionRegular"
@@ -206,7 +208,7 @@ const HiringDifficulty = ({ data }) => {
                   textDecorationStyle: "dotted",
                 }}
               >
-                {data?.typicalPostingDurationInfo.value ?? "N/A"}
+                {data?.typicalPostingDurationInfo?.value ?? "N/A"}
               </Typography>
             </IrisTooltip>
           </Box>

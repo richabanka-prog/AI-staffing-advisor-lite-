@@ -26,6 +26,7 @@ const MarketInsightsSMP = () => {
   const [isEmptyCampaignError, setIsEmptyCampaignError] = useState(false);
   const [isEmptyCampaignDataError, setIsEmptyCampaignDataError] =
     useState(false);
+  const [enableMarketInsights, setEnableMarketInsights] = useState(true);
   const { isSMPDataLoading } = useGlobalDataStore(
     useShallow((state) => ({
       isSMPDataLoading: state.isSMPDataLoading,
@@ -81,6 +82,7 @@ const MarketInsightsSMP = () => {
       if (response.status === 200 && response?.data?.data) {
         setMarketInsightsData(response?.data?.data);
         setIsEmptyCampaignDataError(false);
+        setEnableMarketInsights(response?.data?.data?.enableMarketInsights);
       } else if (!response?.data?.data) {
         setIsEmptyCampaignDataError(true);
         setMarketInsightsData(null);
@@ -305,7 +307,7 @@ const MarketInsightsSMP = () => {
                     <Skeleton variant="rectangular" height={40} width={924} />
                   </Box>
                 </>
-              ) : (
+              ) : enableMarketInsights ? (
                 <>
                   <HiringDifficulty data={marketInsightsData} />
                   <CompetitorBarGraph data={marketInsightsData?.competition} />
@@ -383,6 +385,33 @@ const MarketInsightsSMP = () => {
                     </Box>
                   </Box>
                 </>
+              ) : (
+                <Box
+                  className="MarketInsightsWrapper"
+                  sx={{
+                    px: 6,
+                    height: "calc(100vh - 251px)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 1,
+                    overflow: "hidden",
+                    backgroundColor: "white",
+                    borderRadius: "12px",
+                    border: "1px solid",
+                    borderColor: "border.light",
+                    p: 3,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: "100%",
+                  }}
+                >
+                  <Typography variant="body1SemiBold" color="text.darker">
+                    Market insights are not enabled for this campaign.
+                  </Typography>
+                  <Typography variant="body1Regular" color="text.dark">
+                    Change campaign to view market insights.
+                  </Typography>
+                </Box>
               )}
             </Box>
           )}

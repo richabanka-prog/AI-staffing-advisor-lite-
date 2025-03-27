@@ -597,6 +597,12 @@ const MediaPlanSMP = () => {
             totalJobs: formatNumber(row.totalJobs),
             expandedJobs: formatNumber(row.jobs?.expandedJobs),
             originalJobs: formatNumber(row.jobs?.originalJobs),
+            expectedHires: formatNumber(row?.expectedHires),
+            expectedCPH: formatCurrencyNoDecimals(
+              row?.expectedCPH,
+              "USD",
+              "en-US"
+            ),
           });
         });
 
@@ -633,6 +639,12 @@ const MediaPlanSMP = () => {
           totalJobs: formatNumber(summaryData.totalJobs),
           originalJobs: formatNumber(summaryData.jobs?.originalJobs),
           expandedJobs: formatNumber(summaryData.jobs?.expandedJobs),
+          expectedHires: formatNumber(summaryData?.expectedHires),
+          expectedCPH: formatCurrencyNoDecimals(
+            summaryData?.expectedCPH,
+            "USD",
+            "en-US"
+          ),
         };
       }
     } else if (
@@ -721,7 +733,7 @@ const MediaPlanSMP = () => {
       formState.ctaPercentage === "" ||
       formState.ctaPercentage?.toString() === "0"
     ) {
-      errors.ctaPercentage = "This Field is Mandatory";
+      errors.ctaPercentage = "This field is Mandatory";
     }
     // Check if ATH% is provided when required
     if (
@@ -730,7 +742,7 @@ const MediaPlanSMP = () => {
         formState.athPercentage === "" ||
         formState.athPercentage?.toString() === "0")
     ) {
-      errors.athPercentage = "This Field is Mandatory";
+      errors.athPercentage = "This field is Mandatory";
     }
     // Check if primary goal type is provided
     if (formState.perfomanceGoalsinput.primaryGoalType) {
@@ -743,7 +755,7 @@ const MediaPlanSMP = () => {
           ...errors,
           perfomanceGoalsinput: {
             ...errors.perfomanceGoalsinput,
-            primaryGoalValue: "This Field is Mandatory",
+            primaryGoalValue: "This field is Mandatory",
           },
         };
       }

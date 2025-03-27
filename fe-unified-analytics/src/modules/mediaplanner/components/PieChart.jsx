@@ -130,15 +130,26 @@ const PieChart = ({ mediaPlanData }) => {
       layout: "vertical",
       align: "right",
       verticalAlign: "middle",
+      useHTML: true, // Enable HTML in legend labels
+      labelFormatter: function () {
+        // This function returns HTML for each legend item
+        return `<div style="display: flex; align-items: center;gap: 2px;">
+                  <div style="width: 16px; height: 16px; background-color: ${this.color}; 
+                              border-radius: 2.5px; margin-right: 8px;"></div>
+                  <span style="font-weight: 500; font-size: 12px; 
+                             font-family: San Francisco, Arial, sans-serif; 
+                             color: #3D4759;">${this.name}</span>
+                </div>`;
+      },
+      // You can remove these as they'll be handled by the HTML
+      symbolHeight: 0,
+      symbolWidth: 0,
       itemStyle: {
         fontWeight: "500",
         fontSize: "12px",
         fontFamily: "San Francisco, Arial, sans-serif",
         color: "#3D4759",
       },
-      symbolHeight: 16,
-      symbolWidth: 16,
-      symbolRadius: 2.5,
     },
     series: [
       {
@@ -167,7 +178,7 @@ const PieChart = ({ mediaPlanData }) => {
           sx={{
             position: "absolute",
             top: "calc(50% - 36px)", // Adjust for the header height (56px/2)
-            left: "calc(50% - 49.5px)", // Adjust for the sidenav width (47px/2)
+            left: "calc(50% - 60px)", // Adjust for the sidenav width (47px/2)
             transform: "translate(-50%, -50%)",
             textAlign: "center",
             pointerEvents: "none",

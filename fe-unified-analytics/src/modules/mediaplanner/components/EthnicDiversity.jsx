@@ -5,6 +5,7 @@ import { Box, Typography } from "@mui/material";
 
 const EthnicDiversity = ({ data }) => {
   console.log(data, "data");
+  const isDataEmpty = !data || Object.keys(data ?? {}).length === 0;
   const ethnicCategories = Object.keys(data ?? {});
   const ethnicCategoriesColors = [
     "#525DC2",
@@ -115,7 +116,27 @@ const EthnicDiversity = ({ data }) => {
       <Typography variant="subtitle2Medium" color="text.darker">
         Ethnic Diversity
       </Typography>
-      <HighchartsReact highcharts={Highcharts} options={options} />
+      {isDataEmpty ? (
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "100%",
+            flexDirection: "column",
+            width: "571px",
+          }}
+        >
+          <Typography variant="body2Regular" color="text.main">
+            No Ethnic Diversity data available in
+          </Typography>
+          <Typography variant="body2Regular" color="text.main">
+            this location
+          </Typography>
+        </Box>
+      ) : (
+        <HighchartsReact highcharts={Highcharts} options={options} />
+      )}
     </Box>
   );
 };
