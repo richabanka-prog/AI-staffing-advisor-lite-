@@ -4,7 +4,7 @@ FROM node:14.18.0
 WORKDIR /usr/src/app
 
 # install and cache app dependencies
-COPY package.json yarn.lock .yarnrc ./
+COPY package.json yarn.lock .yarnrc .npmrc ./
 RUN yarn install --frozen-lockfile
 
 COPY ./ /usr/src/app
