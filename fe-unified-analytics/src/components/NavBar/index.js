@@ -125,7 +125,6 @@ const NavBar = ({
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
   const isInsightsIconVisible = location.pathname === PROGRAMMATIC_ROUTE;
-  console.log("isMediaPlannerRoute", isMediaPlannerRoute);
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
   };

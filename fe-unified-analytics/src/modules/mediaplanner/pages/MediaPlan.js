@@ -585,26 +585,28 @@ const MediaPlanSMP = () => {
           rows.push({
             id: row.campaignId || `row-${Math.random()}`,
             campaignName: row.campaignName,
-            budgetAllocated: formatCurrencyNoDecimals(
-              row.budgetAllocated,
-              "USD",
-              "en-US"
-            ),
-            expectedCPA: formatCurrencyNoDecimals(
-              row.expectedCPA,
-              "USD",
-              "en-US"
-            ),
-            expectedApplies: formatNumber(row.expectedApplies),
-            totalJobs: formatNumber(row.totalJobs),
-            expandedJobs: formatNumber(row.jobs?.expandedJobs),
-            originalJobs: formatNumber(row.jobs?.originalJobs),
-            expectedHires: formatNumber(row?.expectedHires),
-            expectedCPH: formatCurrencyNoDecimals(
-              row?.expectedCPH,
-              "USD",
-              "en-US"
-            ),
+            budgetAllocated: row?.budgetAllocated
+              ? formatCurrencyNoDecimals(row?.budgetAllocated, "USD", "en-US")
+              : "N/A",
+            expectedCPA: row?.expectedCPA
+              ? formatCurrencyNoDecimals(row?.expectedCPA, "USD", "en-US")
+              : "N/A",
+            expectedApplies: row?.expectedApplies
+              ? formatNumber(row?.expectedApplies)
+              : "N/A",
+            totalJobs: row?.totalJobs ? formatNumber(row?.totalJobs) : "N/A",
+            expandedJobs: row?.jobs?.expandedJobs
+              ? formatNumber(row?.jobs?.expandedJobs)
+              : "N/A",
+            originalJobs: row?.jobs?.originalJobs
+              ? formatNumber(row?.jobs?.originalJobs)
+              : "N/A",
+            expectedCPH: row?.expectedCPH
+              ? formatCurrencyNoDecimals(row?.expectedCPH, "USD", "en-US")
+              : "N/A",
+            expectedHires: row?.expectedHires
+              ? formatNumber(row?.expectedHires)
+              : "N/A",
           });
         });
 
@@ -627,26 +629,34 @@ const MediaPlanSMP = () => {
 
         return {
           campaignName: "Total",
-          budgetAllocated: formatCurrencyNoDecimals(
-            summaryData.budgetAllocated,
-            "USD",
-            "en-US"
-          ),
-          expectedCPA: formatCurrencyNoDecimals(
-            summaryData.expectedCPA,
-            "USD",
-            "en-US"
-          ),
-          expectedApplies: formatNumber(summaryData.expectedApplies),
-          totalJobs: formatNumber(summaryData.totalJobs),
-          originalJobs: formatNumber(summaryData.jobs?.originalJobs),
-          expandedJobs: formatNumber(summaryData.jobs?.expandedJobs),
-          expectedHires: formatNumber(summaryData?.expectedHires),
-          expectedCPH: formatCurrencyNoDecimals(
-            summaryData?.expectedCPH,
-            "USD",
-            "en-US"
-          ),
+          budgetAllocated: summaryData?.budgetAllocated
+            ? formatCurrencyNoDecimals(
+                summaryData?.budgetAllocated,
+                "USD",
+                "en-US"
+              )
+            : "N/A",
+          expectedCPA: summaryData?.expectedCPA
+            ? formatCurrencyNoDecimals(summaryData?.expectedCPA, "USD", "en-US")
+            : "N/A",
+          expectedApplies: summaryData?.expectedApplies
+            ? formatNumber(summaryData?.expectedApplies)
+            : "N/A",
+          totalJobs: summaryData?.totalJobs
+            ? formatNumber(summaryData?.totalJobs)
+            : "N/A",
+          originalJobs: summaryData?.jobs?.originalJobs
+            ? formatNumber(summaryData?.jobs?.originalJobs)
+            : "N/A",
+          expandedJobs: summaryData?.jobs?.expandedJobs
+            ? formatNumber(summaryData?.jobs?.expandedJobs)
+            : "N/A",
+          expectedHires: summaryData?.expectedHires
+            ? formatNumber(summaryData?.expectedHires)
+            : "N/A",
+          expectedCPH: summaryData?.expectedCPH
+            ? formatCurrencyNoDecimals(summaryData?.expectedCPH, "USD", "en-US")
+            : "N/A",
         };
       }
     } else if (
@@ -661,24 +671,22 @@ const MediaPlanSMP = () => {
           rows.push({
             id: row.publisherId || `row-${Math.random()}`,
             publisherName: row.publisherName,
-            pqs: formatNumber(row.pqs),
-            budgetAllocated: formatCurrencyNoDecimals(
-              row.budgetAllocated,
-              "USD",
-              "en-US"
-            ),
-            expectedCPA: formatCurrencyNoDecimals(
-              row.expectedCPA,
-              "USD",
-              "en-US"
-            ),
-            expectedApplies: formatNumber(row.expectedApplies),
-            expectedCPH: formatCurrencyNoDecimals(
-              row.expectedCPH,
-              "USD",
-              "en-US"
-            ),
-            expectedHires: formatNumber(row.expectedHires),
+            pqs: row?.pqs ? formatNumber(row?.pqs) : "N/A",
+            budgetAllocated: row?.budgetAllocated
+              ? formatCurrencyNoDecimals(row?.budgetAllocated, "USD", "en-US")
+              : "N/A",
+            expectedCPA: row?.expectedCPA
+              ? formatCurrencyNoDecimals(row?.expectedCPA, "USD", "en-US")
+              : "N/A",
+            expectedApplies: row?.expectedApplies
+              ? formatNumber(row?.expectedApplies)
+              : "N/A",
+            expectedCPH: row?.expectedCPH
+              ? formatCurrencyNoDecimals(row?.expectedCPH, "USD", "en-US")
+              : "N/A",
+            expectedHires: row?.expectedHires
+              ? formatNumber(row?.expectedHires)
+              : "N/A",
           });
         });
 
@@ -766,6 +774,19 @@ const MediaPlanSMP = () => {
     // If there are validation errors, set them and return
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
+      return;
+    }
+    if (
+      formState?.perfomanceGoalsinput?.primaryGoalType === "BUDGET" &&
+      Number(formState?.perfomanceGoalsinput?.primaryGoalValue) < 500
+    ) {
+      setFormErrors({
+        ...formErrors,
+        perfomanceGoalsinput: {
+          ...formErrors.perfomanceGoalsinput,
+          primaryGoalValue: "Value out of range",
+        },
+      });
       return;
     }
 
@@ -1281,7 +1302,7 @@ const MediaPlanSMP = () => {
                 Expected CPC
               </Typography>
               <Typography variant="subtitle1Semibold" color="text.darker">
-                {formatCurrencyNoDecimals(
+                {formatCurrency(
                   overallNumbers?.expectedCPC ?? 0,
                   "USD",
                   "en-US"

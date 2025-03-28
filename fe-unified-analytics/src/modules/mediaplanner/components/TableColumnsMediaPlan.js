@@ -65,7 +65,7 @@ export const tableColumnsCampaign = [
     type: "custom",
     customComponent: (row) => (
       <Typography variant="body1Regular" color="text.darker">
-        {row.budgetAllocated}
+        {row.budgetAllocated ?? "N/A"}
       </Typography>
     ),
     emptyCellText: "N/A",

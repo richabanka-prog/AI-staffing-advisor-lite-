@@ -136,6 +136,13 @@ const Sidebar = ({
     return doesHaveAccess;
   })();
   const isSalesMediaPlannerRoute = location.pathname.includes("/media-planner");
+  const checkJoveoUserfromEmail = () => {
+    const email = localStorage.getItem("email");
+    if (email?.toLocaleLowerCase().endsWith("joveo.com")) {
+      return true;
+    } else return false;
+  };
+  const isSMPViewUser = checkJoveoUserfromEmail();
   return (
     <SidebarContainer
       isExpanded={shouldSidebarExpand}
@@ -174,7 +181,7 @@ const Sidebar = ({
           {isSalesMediaPlannerRoute && (
             <SideSMPOption isExpanded={shouldSidebarExpand} />
           )}
-          {!isSalesMediaPlannerRoute && (
+          {!isSalesMediaPlannerRoute && isSMPViewUser ? (
             <MediaPlannerLOGOContainer>
               <Option
                 icon={"fast-forward-blue"}
@@ -183,7 +190,7 @@ const Sidebar = ({
                 onClick={() => navigate("/media-planner")}
               />
             </MediaPlannerLOGOContainer>
-          )}
+          ) : null}
         </ContentContainer>
       )}
       {!products?.length && (
