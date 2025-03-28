@@ -1,5 +1,10 @@
 import React from "react";
-import { useSearchParams, useNavigate, useLocation, Link } from "react-router-dom";
+import {
+  useSearchParams,
+  useNavigate,
+  useLocation,
+  Link,
+} from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -28,9 +33,15 @@ import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
-import { PROGRAMMATIC_ROUTE, ROADMAP_ROUTE } from "../../constants/AppRoutes";
+import {
+  MEDIA_PLANNER_ROUTE,
+  MEDIA_PLANNER_ROUTE_IDENTIFIER,
+  PROGRAMMATIC_ROUTE,
+  ROADMAP_ROUTE,
+} from "../../constants/AppRoutes";
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 import Tooltip from "../common/Tooltip";
+import CustomerSelect from "../../modules/mediaplanner/components/CustomerSelect";
 
 const NavBar = ({
   saveViewEnabled = true,
@@ -107,14 +118,16 @@ const NavBar = ({
   // };
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
+  const isMediaPlannerRoute = location.pathname.includes(
+    MEDIA_PLANNER_ROUTE_IDENTIFIER
+  );
   const isDefaultNavbar = !isRoadmapRoute;
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
   const isInsightsIconVisible = location.pathname === PROGRAMMATIC_ROUTE;
-
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
-  }
+  };
 
   return (
     <NavBarContainer>
@@ -141,14 +154,18 @@ const NavBar = ({
                 />
               )}
             </HamburgerMenuContainer>
-            <NavBarFilter
-              loadingStates={{
-                edit: isEditLoading,
-                delete: isDeleteLoading,
-              }}
-              onFilterChange={handleViewOptionChange}
-              isNavbarFilterVisible={isNavbarFilterVisible}
-            />
+            {isMediaPlannerRoute ? (
+              <CustomerSelect />
+            ) : (
+              <NavBarFilter
+                loadingStates={{
+                  edit: isEditLoading,
+                  delete: isDeleteLoading,
+                }}
+                onFilterChange={handleViewOptionChange}
+                isNavbarFilterVisible={isNavbarFilterVisible}
+              />
+            )}
           </LogoContainer>
         </TitleAndFilterContainer>
       )}
@@ -174,26 +191,29 @@ const NavBar = ({
               </InsightIconContainer>
             )}
             {isRoadmapFeatureEnabled && (
-              <Link to={`${ROADMAP_ROUTE}?${searchParams.toString()}`} state={{ prevLocation: location.pathname}}>
+              <Link
+                to={`${ROADMAP_ROUTE}?${searchParams.toString()}`}
+                state={{ prevLocation: location.pathname }}
+              >
                 <RoadmapLogo>
                   <Tooltip text="What's new" position="bottom">
                     <Icon
                       name="giftbox"
                       alt="roadmap-logo"
-                    style={{
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  />
-                  {isRoadmapFeatureEnabled &&
-                    !!unseenRoadmapFeaturesCount &&
-                    unseenRoadmapFeaturesCount > 0 && (
-                      <NotificationIcon>
-                        {unseenRoadmapFeaturesCount}
-                      </NotificationIcon>
-                    )}
+                      style={{
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    />
+                    {isRoadmapFeatureEnabled &&
+                      !!unseenRoadmapFeaturesCount &&
+                      unseenRoadmapFeaturesCount > 0 && (
+                        <NotificationIcon>
+                          {unseenRoadmapFeaturesCount}
+                        </NotificationIcon>
+                      )}
                   </Tooltip>
                 </RoadmapLogo>
               </Link>

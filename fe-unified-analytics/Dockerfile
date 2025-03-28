@@ -1,7 +1,7 @@
 ### STAGE 1: Build ###
 FROM node:14.21.0 as build
 WORKDIR /usr/src/app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 
 RUN apt-get update \
     && apt-get install -y \
@@ -11,6 +11,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && pip3 install awscli
     
+ARG CMS_NPM_TOKEN
+ENV CMS_NPM_TOKEN=${CMS_NPM_TOKEN}
+RUN echo $CMS_NPM_TOKEN    
 RUN npm ci --no-cache
 COPY ./ /usr/src/app
 ARG AWS_PROFILE
