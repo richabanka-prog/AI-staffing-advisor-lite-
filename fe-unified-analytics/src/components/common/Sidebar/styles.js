@@ -84,8 +84,8 @@ export const OverviewContainer = styled.div`
 export const MediaPlannerLOGOContainer = styled.div`
   margin-top: auto;
   img {
-    height: 40px;
-    width: 48px;
+    height: 20px;
+    width: 24px;
   }
 `;
 export const EmptyContainer = styled.div`

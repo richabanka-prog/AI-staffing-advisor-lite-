@@ -825,8 +825,8 @@ const MediaPlanSMP = () => {
         // Handle successful response
         const apiResponse = response.data.data;
         setTableViewMode({
-          ...tableViewMode,
           tableDataMode: "CAMPAIGN",
+          isGraphView: false,
         });
         setMediaPlanData(apiResponse);
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
@@ -1060,8 +1060,8 @@ const MediaPlanSMP = () => {
               ?.locationExpansions,
         });
         setTableViewMode({
-          ...tableViewMode,
           tableDataMode: "CAMPAIGN",
+          isGraphView: false,
         });
         setFormErrors({});
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);

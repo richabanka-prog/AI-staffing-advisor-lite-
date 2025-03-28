@@ -59,7 +59,7 @@ export const tableColumnsCampaign = [
     field: "budgetAllocated",
     headerName: (
       <Typography variant="body1SemiBold" color="text.darker">
-        Budget allocated
+        Spend
       </Typography>
     ),
     type: "custom",
@@ -361,7 +361,7 @@ export const tableColumnsPublisher = [
         >
           <Typography
             variant="body1SemiBold"
-            color="text.dark"
+            color="text.darker"
             sx={{
               textDecoration: "underline",
               textUnderlineOffset: "4px",
@@ -411,7 +411,7 @@ export const tableColumnsPublisher = [
     field: "budgetAllocated",
     headerName: (
       <Typography variant="body1SemiBold" color="text.darker">
-        Budget allocated
+        Spend
       </Typography>
     ),
     type: "custom",

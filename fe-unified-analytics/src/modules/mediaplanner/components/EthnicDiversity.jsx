@@ -4,7 +4,6 @@ import HighchartsReact from "highcharts-react-official";
 import { Box, Typography } from "@mui/material";
 
 const EthnicDiversity = ({ data }) => {
-  console.log(data, "data");
   const isDataEmpty = !data || Object.keys(data ?? {}).length === 0;
   const ethnicCategories = Object.keys(data ?? {});
   const ethnicCategoriesColors = [

@@ -30,7 +30,7 @@ const ErrorPage = () => {
             <p className="error-description">
               Media Planner has encountered an error. Please return to Media
               Planner. If the problem persists, please contact the system
-              administrator
+              administrator.
             </p>
             <div className="buttons-container">
               <button

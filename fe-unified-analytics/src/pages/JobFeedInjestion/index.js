@@ -19,7 +19,7 @@ import { mediaPlannerClient } from "../../helpers/axiosClient";
 import AddOrEditCustomer from "./AddOrEditCustomer";
 import { FEED_MAPPING_FIELDS } from "./contants";
 
-const MpEditIcon = () => <EditIcon sx={{ color: "icon.dark" }} />;
+const MpEditIcon = () => <EditIcon sx={{ color: "primary.main" }} />;
 
 const JobFeedInjestion = () => {
   const [feedSchemaMappingMetadata, setFeedSchemaMappingMetadata] = useState(
@@ -242,7 +242,7 @@ const JobFeedInjestion = () => {
               </Typography>
               <Button
                 sx={{
-                  backgroundColor: "#2196F3",
+                  backgroundColor: "primary.main",
                   "&:hover": {
                     backgroundColor: "primary.main",
                     color: "white",
@@ -256,7 +256,7 @@ const JobFeedInjestion = () => {
               </Button>
             </Box>
             <Box sx={{ display: "flex", flexDirection: "column" }}>
-              <IrisTextField
+              {/* <IrisTextField
                 className="search-box"
                 InputProps={{
                   startAdornment: (
@@ -284,7 +284,7 @@ const JobFeedInjestion = () => {
                   },
                 }}
                 mergeHelperTextElement={false}
-              />
+              /> */}
               <IrisTable
                 className="customerListtable"
                 multiSelect={false}

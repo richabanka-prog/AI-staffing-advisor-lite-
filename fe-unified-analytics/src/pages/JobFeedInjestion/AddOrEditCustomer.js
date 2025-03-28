@@ -13,12 +13,14 @@ import InfoIcon from "@mui/icons-material/Info";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import UploadIcon from "./UploadIcon";
 import {
+  dsLocationClient,
   jobFeedMappingClient,
   mediaPlannerClient,
 } from "../../helpers/axiosClient";
 import { DATE_FORMATS, FEED_MAPPING_FIELDS } from "./contants";
 import CloseIcon from "@mui/icons-material/Close";
 import ManualMapping from "./ManualMapping";
+import { useNavigate } from "react-router-dom";
 
 const AddOrEditCustomer = (props) => {
   const {
@@ -43,6 +45,9 @@ const AddOrEditCustomer = (props) => {
   const [jobFeedMapping, setJobFeedMapping] = useState([]);
   const [isenterManual, setIsEnterManual] = useState(false);
   const [isAddManualFeed, setIsAddManualFeed] = useState(false);
+  // const [isCountriesListLoading, setIsCountriesListLoading] = useState(false);
+  // const [countriesList, setCountriesList] = useState([]);
+  // const navigate = useNavigate();
 
   // const getCountriesList = async () => {
   //   setIsCountriesListLoading(true);
@@ -60,7 +65,7 @@ const AddOrEditCustomer = (props) => {
   //       setIsCountriesListLoading(false);
   //     }
   //   } catch (error) {
-  //     console.log(error);
+  //     navigate("/error");
   //   }
   // };
   const handleFeedMapping = async () => {
@@ -349,6 +354,7 @@ const AddOrEditCustomer = (props) => {
     if (!selectedClient) return;
     handleFeedMapping();
   }, [selectedClient]);
+
   return (
     <Box sx={{}}>
       <Box
@@ -357,13 +363,13 @@ const AddOrEditCustomer = (props) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          backgroundColor: "#2196F3",
+          backgroundColor: "primary.main",
           py: 2,
           pr: 2,
           pl: "40%",
           position: "sticky",
           top: 0,
-          zIndex: 99,
+          zIndex: 7,
           // width: "calc(100% - 5rem)",
         }}
       >
@@ -399,7 +405,11 @@ const AddOrEditCustomer = (props) => {
             // height: "100%",
           }}
         >
-          <Typography variant="subtitle2SemiBold" color="plainGray.700">
+          <Typography
+            variant="subtitle2SemiBold"
+            color="plainGray.700"
+            sx={{ mb: 3 }}
+          >
             Overview
           </Typography>
           <Box
@@ -433,7 +443,6 @@ const AddOrEditCustomer = (props) => {
                 },
                 "& .MuiOutlinedInput-notchedOutline": {
                   borderColor: "coolGray.200",
-                  borderRadius: "4px 4px 0 0",
                 },
                 "& .MuiInputBase-input": {
                   paddingLeft: "0px",
@@ -473,8 +482,12 @@ const AddOrEditCustomer = (props) => {
                   display: "Automotive Mechanics & Repair",
                   value: "Automotive Mechanics & Repair",
                 },
+                {
+                  display: "Others",
+                  value: "Others",
+                },
               ]}
-              isMulti={true}
+              // isMulti={true}
               selectedValues={formState.jobCategory}
               showSearch={true}
               onSelect={(opt) => {
@@ -511,7 +524,6 @@ const AddOrEditCustomer = (props) => {
                 },
                 "& .MuiOutlinedInput-notchedOutline": {
                   borderColor: "coolGray.200",
-                  borderRadius: "4px 4px 0 0",
                 },
                 "& .MuiInputBase-input": {
                   paddingLeft: "0px",
@@ -524,18 +536,18 @@ const AddOrEditCustomer = (props) => {
               options={[{ display: "United States", value: "United States" }]}
               selectedValues={formState.country}
               //TO-DO:: Add Country form available coutnry list right now hardcoded to usa
-              // showSearch={true}
-              // onSelect={(opt) => {
-              //   setFormState((prevState) => ({
-              //     ...prevState,
-              //     country: opt,
-              //   }));
-              // }}
+              showSearch={true}
+              onSelect={(opt) => {
+                setFormState((prevState) => ({
+                  ...prevState,
+                  country: opt,
+                }));
+              }}
               width={"420px"}
               fieldLabel="Country / Region"
               placeholder="Select Country"
-              disabled={true}
               required
+              disabled={true}
               //@ts-ignore
               mergeHelperTextElement={false}
               sx={{ backgroundColor: "#ffffff" }}
@@ -562,7 +574,6 @@ const AddOrEditCustomer = (props) => {
                 },
                 "& .MuiOutlinedInput-notchedOutline": {
                   borderColor: "coolGray.200",
-                  borderRadius: "4px 4px 0 0",
                 },
                 "& .MuiInputBase-input": {
                   paddingLeft: "0px",
@@ -571,12 +582,12 @@ const AddOrEditCustomer = (props) => {
               mergeHelperTextElement={false}
             />
           </Box>
-          <Box
+          {/* <Box
             className="uploadBoxContainer"
             sx={{ display: "flex", flexDirection: "column", gap: 3, my: 2 }}
           >
             <Typography variant="subtitle2SemiBold" color="plainGray.700">
-              Upload company logo( or Brand){" "}
+              Upload company logo (or Brand)
             </Typography>
             <Box
               sx={{
@@ -599,10 +610,10 @@ const AddOrEditCustomer = (props) => {
                 File type: .pdf, .jpeg, .png
               </Typography>
             </Box>
-          </Box>
+          </Box> */}
           <Box
             className="importJobInputContainer"
-            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+            sx={{ display: "flex", flexDirection: "column", gap: 2, mt: 3 }}
           >
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography variant="subtitle2SemiBold" color="plainGray.700">
@@ -642,7 +653,7 @@ const AddOrEditCustomer = (props) => {
                       <InputAdornment position="end">
                         <Button
                           sx={{
-                            backgroundColor: "#E3F2FD",
+                            backgroundColor: "primary.lighter",
                             "&:hover": {
                               backgroundColor: "primary.main",
                             },
@@ -659,7 +670,7 @@ const AddOrEditCustomer = (props) => {
                         >
                           <Typography
                             variant="body1Medium"
-                            color="#1565C0"
+                            color="primary.main"
                             sx={{
                               "&.Mui-disabled": { color: "#1565C0 !important" },
                               ".MuiButton-root:not(.Mui-disabled):hover &": {
@@ -1075,7 +1086,7 @@ const AddOrEditCustomer = (props) => {
           backgroundColor: "white",
           borderTop: "1px solid",
           borderColor: "border.main",
-          zIndex: 99,
+          zIndex: 7,
           gap: 2,
         }}
       >
@@ -1093,7 +1104,15 @@ const AddOrEditCustomer = (props) => {
         <Button
           variant="contained"
           onClick={handleSubmit}
-          sx={{ minWidth: "120px", backgroundColor: "#2196F3" }}
+          sx={{
+            minWidth: "120px",
+            backgroundColor: "primary.main",
+            "&.Mui-disabled": {
+              background: "#F7FAFC",
+              color: "#A0AEC0",
+              border: "1px solid #e2e8f0",
+            },
+          }}
           disabled={!checkForMandotoryFields()}
         >
           {selectedClient ? "Update" : "Submit"}

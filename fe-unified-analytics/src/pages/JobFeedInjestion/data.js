@@ -2,7 +2,7 @@ export const tableHeaderArr = [
   {
     field: "name",
     headerName: "Customer - brand name",
-    type: "link",
+    type: "text",
     isSortable: false,
     isSticky: true,
     emptyCellText: "NA",
