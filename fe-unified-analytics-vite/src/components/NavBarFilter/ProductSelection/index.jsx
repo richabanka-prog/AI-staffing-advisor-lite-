@@ -17,15 +17,21 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const ProductSelection = () => {
-  const { products, setEmbedUrl, dashboards } = useGlobalDataStore(useShallow((state) => ({
-    products: state.products,
-    setEmbedUrl: state.setEmbedUrl,
-    dashboards: state.dashboards
-  })))
+  const { products, dashboards } = useGlobalDataStore(
+    useShallow((state) => ({
+      products: state.products,
+      dashboards: state.dashboards,
+    }))
+  );
 
-  const {
-    currentProduct, setCurrentProduct
-  } = useGlobalFiltersStore()
+  const { currentProduct, setCurrentProduct, setEmbedUrl } =
+    useGlobalFiltersStore(
+      useShallow((state) => ({
+        currentProduct: state.currentProduct,
+        setCurrentProduct: state.setCurrentProduct,
+        setEmbedUrl: state.setEmbedUrl,
+      }))
+    );
 
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -60,6 +66,7 @@ const ProductSelection = () => {
         onClick={() => {
           toggleDropdown(!isDropdownOpen)
         }}
+        style={{ pointerEvents: isDropdownOpen ? "none" : "auto" }}
       >
         <Icon name={currentProduct.icon} alt={currentProduct?.display || ""} height="14" width="14" />
         <span>{currentProduct?.display || ""}</span>

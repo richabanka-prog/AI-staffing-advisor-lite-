@@ -17,33 +17,15 @@ export const DatepickerContainer = styled.div`
       padding-bottom: 4rem;
       display: flex;
       justify-content: flex-end;
+      position: relative;
+      min-width: 720px;
 
-      @media only screen and (max-width: 720px) {
-        min-width: 94vw;
-      }
-      @media only screen and (min-width: 720px) and (max-width: 800px) {
-        min-width: 89vw;
-      }
-      @media only screen and (min-width: 800px) and (max-width: 900px) {
-        min-width: 82vw;
-      }
-      @media only screen and (min-width: 900px) and (max-width: 1000px) {
-        min-width: 75vw;
-      }
-      @media only screen and (min-width: 1000px) and (max-width: 1150px) {
-        min-width: 65vw;
-      }
-      @media only screen and (min-width: 1150px) and (max-width: 1300px) {
-        min-width: 57vw;
-      }
-      @media only screen and (min-width: 1300px) and (max-width: 1450px) {
-        min-width: 50vw;
-      }
-      @media only screen and (min-width: 1450px) and (max-width: 1600px) {
-        min-width: 44vw;
-      }
-      @media only screen and (min-width: 1600px) {
-        min-width: 40vw;
+      .WeekSelection {
+        position: absolute;
+        top: 0.6rem;
+        left: 9rem;
+        z-index: 2;
+        max-width: fit-content;
       }
 
       @media screen and (min-width: 320px) and (max-width: 767px) {
@@ -327,7 +309,8 @@ export const DatepickerContainer = styled.div`
 
 export const Button = styled.button`
     background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
+    border: 1px solid #d0d5dd;
+    box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05);
     border-radius: 0.3rem;
     padding: 0.6rem 0.7rem;
     color: #374151;
@@ -337,6 +320,12 @@ export const Button = styled.button`
     align-items: center;
     gap: 0.9rem;
     cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+
+    &:hover {
+      box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+      transition: box-shadow 0.3s;
+      transform: scale(${(props) => (props.disabled ? "1" : "1.02")});
+  }
 
     @media screen and ${devices.mobile} {
         width: 100%

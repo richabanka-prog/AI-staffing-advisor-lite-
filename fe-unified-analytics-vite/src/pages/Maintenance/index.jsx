@@ -8,7 +8,7 @@ import {
   Title,
   SubTitle
 } from './styles';
-// import maintenance from "../../assets/icons/maintenance.svg"
+
 import Icon from '../../components/common/Icon';
 
 const ALERT_MESSSAGE = "woof!"
@@ -19,8 +19,7 @@ const Maintenance = () => {
   return (
     <MaintenanceContainer>
       <LeftPane>
-        {/* <img src={maintenance} alt="maintenance image" /> */}
-        <Icon name="cpa" />
+        <Icon name="maintenance" alt="maintenance" />
       </LeftPane>
       <RightPane>
         <AlertMessage>{ALERT_MESSSAGE}</AlertMessage>

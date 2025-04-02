@@ -32,10 +32,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(<TrendAnalysisWidget config={TREND_ANALYSIS_CONFIG} />, this._textElement);
@@ -62,14 +64,25 @@ looker.plugins.visualizations.add({
     }
     console.log("config in trend analysis widget", configs);
 
-    const dateFilter =
-      queryResponse.applied_filters[configs?.dateFilterTargetKey]?.[configs?.dateFilterValueKey];
-    const periodFilter = queryResponse.applied_filters[configs?.periodFilterTargetKey]?.[configs?.periodFilterValueKey]
-    const trendAnalysisFilters = {
-      date: dateFilter,
-      period: periodFilter
+    const targetKeys = configs?.filterTargets || []
+
+    const filters = {};
+    targetKeys?.forEach((item) => {
+      if (!!queryResponse.applied_filters[item.target]?.[item.value]) {
+        filters[item.name] = queryResponse.applied_filters[item.target]?.[item.value];
+      }
+    });
+
+    console.log("filters in trend analysis widget", filters);
+
+    let triggerFilters = null
+    if (!!configs?.timeFilter) {
+      triggerFilters = {
+        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
+      };
     }
-    console.log("filters in trend analysis widget", trendAnalysisFilters);
+
+    console.log("Trigger filters in trend analysis widget", triggerFilters)
 
     const uiConfig = getPixelConfig(queryResponse);
 
@@ -77,14 +90,15 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <TrendAnalysisWidget
           data={data}
           config={configs}
           uiConfig={uiConfig}
-          filters={trendAnalysisFilters}
+          filters={filters}
+          triggerFilters={triggerFilters}
           onTriggerLocalFilter={(option) => {
             onTriggerLocalFilter.call(this, option)
           }}

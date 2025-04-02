@@ -18,6 +18,7 @@ import {
   CURRENCY_KEYS,
   EMAIL_LS_KEY,
   EXCHANGE_VISIBILITY,
+  EXCHANGE_VISIBILITY_LS_KEY,
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
@@ -28,7 +29,7 @@ import {
 } from "./helpers";
 import { logoutAndInvalidate } from "../../helpers/authHelper";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
 
@@ -53,7 +54,6 @@ const ProfileLogo = () => {
   } = useGlobalFiltersStore()
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isInitCurrencySet, toggleInitCurrencySet] = useState(false);
   const [isExchangeSet, toggleExchange] = useState(false)
   const dropdownRef = useRef(null);
 
@@ -85,6 +85,7 @@ const ProfileLogo = () => {
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
     });
+    setItemInLocalStorage(EXCHANGE_VISIBILITY_LS_KEY, jaxValue)
     setIsOpen(false)
   }
 
@@ -110,21 +111,6 @@ const ProfileLogo = () => {
     setIsOpen,
     currentProduct
   })
-
-  useEffect(() => {
-    const params = Object.fromEntries([...searchParams]);
-    if (
-      !isInitCurrencySet &&
-      primaryCurrency !== CURRENCY_KEYS.DOLLAR &&
-      !params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
-    ) {
-      setSearchParams({
-        ...params,
-        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: primaryCurrency,
-      });
-      toggleInitCurrencySet(true);
-    }
-  }, [primaryCurrency, isInitCurrencySet, searchParams, setSearchParams]);
 
   useOnClickOutside(dropdownRef, () => {
     setIsOpen(false)

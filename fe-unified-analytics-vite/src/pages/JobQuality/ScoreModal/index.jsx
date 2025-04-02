@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   ScoreModalContainer,
@@ -35,6 +36,7 @@ import ScoreProgressBar from '../ScoreProgressBar';
 import Icon from '../../../components/common/Icon';
 import Loader from '../../../components/common/Loader';
 import Fade from './Fade';
+import { useGlobalFiltersStore } from '../../../stores/global';
 
 const STAGES = [
   { text: "Reading your job title", assets: ["jqstage1.1", "jqstage1.2", "jqstage1.3"] },
@@ -50,7 +52,7 @@ const ScoreModal = ({
   onExpand,
   onClose
 }) => {
-  let [searchParams] = useSearchParams();
+  const {globalFilters} = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })))
   const [currentStage, setCurrentStage] = useState(1)
   const [progressValue, setProgressValue] = useState(0)
   const [inProp, toggleInProp] = useState(false)
@@ -60,7 +62,7 @@ const ScoreModal = ({
     error: jobScoreError,
     isLoading: isJobsScoreLoading,
     isError: isError
-  } = useFetchJobScore(Object.fromEntries([...searchParams])?.[LOOKER_FILTER_KEYS.CLIENT_ID], job?.[JOBS_BREAKDOWN_JOB_ID_KEY]);
+  } = useFetchJobScore(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID], job?.[JOBS_BREAKDOWN_JOB_ID_KEY]);
 
   const getAssetName = () => {
     const stage = STAGES[currentStage - 1]

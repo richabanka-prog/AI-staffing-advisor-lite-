@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { TotalStatsContainer } from "./styles"
 
@@ -8,24 +9,31 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { TOTAL_STATS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchTotalStatsData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from "../apiHelpers"
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers"
 import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const TotalStatsReport = ({
   lookFilters,
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
   onDownload
 }) => {
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const {
     data: { data = [] } = {},
-    isLoading,
+    status,
   } = useFetchTotalStatsData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE),
+    buildPayload(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE)
   );
 
@@ -34,15 +42,15 @@ const TotalStatsReport = ({
 
     const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[TOTAL_STATS_REPORT_TITLE].CURRENCY_KEY)
 
-    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
 
-    if (!dimensions?.length || !metrics?.length) return []
+    if (!dimensions?.length && !metrics?.length) return []
 
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
-        id: `${JSON.stringify(item)}`,
+        id: JSON.stringify(item),
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`
@@ -51,7 +59,7 @@ const TotalStatsReport = ({
           }
           return (index === 0 || index === 1) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
         },
-        sortingFn: "alphanumeric"
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map((item, index) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
@@ -72,27 +80,29 @@ const TotalStatsReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading)
-  }, [isLoading, onLoad])
+    onLoad(status !== "success")
+  }, [status, onLoad])
 
   return (
     <TotalStatsContainer>
       {
-        (isLoading) && (
+        (status !== "success") && (
           <ReportsLoader
             isDownloading={isDownloading}
-            isLoading={isLoading}
             onDownload={onDownload}
           />
         )
       }
       {
-        (!isLoading && !!columns?.length) && (
+        (status === "success" && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}
-            pinnedColumns={pinnedColumns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
             className="TotalStatsTable"
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
             onPinnedColumnsChange={onPinnedColumnsChange}
           />
         )

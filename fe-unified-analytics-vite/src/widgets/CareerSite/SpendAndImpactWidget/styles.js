@@ -5,7 +5,7 @@ export const SpendAndImpactWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   padding: 0.8rem 1rem;
   background: #FFFFFF;
   flex: 1;
@@ -26,9 +26,15 @@ export const Header = styled.div`
       margin-bottom: 0.5rem;
     `}
 `
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+`
 export const IconContainer = styled.div`
   position: relative;
   overflow: visible;
+  display: flex;
 `
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;
@@ -107,11 +113,3 @@ export const ImpactValue = styled.h2`
   font-weight: 600;
   font-size: 1.5rem;
 `
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;

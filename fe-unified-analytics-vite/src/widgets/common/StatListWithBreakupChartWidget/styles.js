@@ -1,11 +1,11 @@
 import styled from "styled-components";
+import { ValueText } from "../../../components/common/HorizontalBreakupChart/styles";
 
 export const StatListBreakupChartWidgetContainer = styled.div`
   display: flex;
-  gap: 1.5rem;
-  padding: 0.75rem 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  padding: 0.8rem 1rem;
   background: #ffffff;
-  border-radius: 0.5rem;
   flex: 1;
   height: 100%;
   flex-direction: column;
@@ -15,12 +15,16 @@ export const Header = styled.div``;
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
 `;
 export const StatsContiner = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
+  ${ValueText} {
+    font-size: 1.4rem;
+  }
 `;
 export const StatTitle = styled.div`
   color: #3D4759;

@@ -4,6 +4,7 @@ import {
 } from "../../../utils/helpers";
 
 const getDiffIcon = (value) => {
+  if (!value) return "";
   const numValue = parseFloat(value.replace("%", ""))
   if (numValue > 0) {
     return "greenUp";
@@ -22,7 +23,7 @@ const getDescription = (data, config) => {
       ) || ""
         }${config?.descriptionSuffix || ""}`
     }
-    return `${config?.descriptionDefaultText || ""}`
+    return ``
   }
   return ""
 }
@@ -53,6 +54,16 @@ export const parseData = (data, config) => {
   }
   if (!dataObj) {
     return null;
+  }
+  if (config?.prevCurrentTargetKey) {
+    const currentData = data.find(
+      (item) =>
+        item[config?.prevCurrentTargetKey][config?.prevCurrentValueKey] ===
+        "Current"
+    );
+    if (!currentData) {
+      return null;
+    }
   }
   const parsedData = config?.dataConfig.map((item) => ({
     title: item?.title || "",

@@ -38,9 +38,9 @@ export const LabelText = styled.div`
   font-weight: 600;
 `;
 export const Value = styled.h2`
-  color: #252f3f;
+  color: #3D4759;
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 700;
   width: ${(props) =>
     !!props.screenWidth && props.screenWidth < DEVICE_SIZES_PX.MOBILE
       ? "max-content"

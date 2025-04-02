@@ -10,6 +10,10 @@ export const FilterSelectionContainer = styled.div`
   transition: width 0.2s linear;
   border-bottom: 1px solid #E2E6F1;
 
+  &:only-child {
+    width: 25vw;
+  }
+
   @media screen and (max-width: 1100px) {
     width: ${props => props.isCurrentLevel ? "30vw" : "15vw"};
   }
@@ -59,7 +63,7 @@ export const Option = styled.div`
   min-width: 13rem;
 
   &:hover {
-    background-color: rgba(170, 178, 232, 0.50);
+    background-color: ${props => props.isCurrentLevel && props.isSelected ? "rgba(170, 178, 232, 0.50)" : "#EDF2F7"};
     border-radius: 0.25rem;
   }
 `

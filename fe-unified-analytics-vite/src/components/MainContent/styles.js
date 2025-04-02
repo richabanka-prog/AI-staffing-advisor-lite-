@@ -4,6 +4,7 @@ export const MainContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
+  height: 100%;
   overflow-x: hidden;
 `;
 export const EmptyContainer = styled.div`

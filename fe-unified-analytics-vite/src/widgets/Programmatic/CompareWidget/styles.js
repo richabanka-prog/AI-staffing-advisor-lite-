@@ -7,27 +7,16 @@ export const CompareContainer = styled.div`
   position: relative;
   padding-left: 1rem;
   padding-right: 1rem;
-`;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 40vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  flex: 1;
 `;
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-bottom: ${(props) =>
-    props.inViewMore && props.screenWidth < DEVICE_SIZES_PX.MOBILE
-      ? "0"
-      : "1.5rem"};
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -70,9 +59,9 @@ export const Label = styled.label`
     z-index: 2;
 
     ${(props) =>
-      !!props.screenWidth &&
-      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-      css`
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
         position: static;
         margin-top: 1rem;
       `}
@@ -91,12 +80,12 @@ export const Legend = styled.span`
   .l1 {
     width: 0.8rem;
     height: 0.4rem;
-    background-color: #828deb;
+    background-color: #6E78D9;
   }
   .l2 {
     width: 0.8rem;
     height: 0.1rem;
-    background-color: #202e8c;
+    background-color: #30388D80;
   }
 `;
 export const Link = styled.a`

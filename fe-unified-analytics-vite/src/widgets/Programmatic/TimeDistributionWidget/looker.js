@@ -33,10 +33,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(<TimeDistributionWidget />, this._textElement);
@@ -51,7 +53,6 @@ looker.plugins.visualizations.add({
     if (queryResponse.fields.dimensions.length == 0) {
       // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
       // return;
-      console.log("dimensions error");
     }
 
     // Set the size to the user-selected size
@@ -84,7 +85,7 @@ looker.plugins.visualizations.add({
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }}>
+      <div style={{ width: "100%", height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <TimeDistributionWidget data={data} config={configs} filters={filters} uiConfig={uiConfig} onViewMore={onViewMoreFunc} />

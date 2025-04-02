@@ -32,9 +32,11 @@ export const Header = styled.div`
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;
+  border-top: none;
   flex: 1;
   height: 100%;
   overflow: auto;
+  border-top: none;
 `;
 export const RightAlign = styled.div`
   text-align: right;

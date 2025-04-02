@@ -10,15 +10,7 @@ export const FunnelWidgetContainer = styled.div`
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-`;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: ${props => props.isEmpty ? "0" : "2rem"};
 `;
 export const ContentContainer = styled.div`
   display: flex;
@@ -32,6 +24,12 @@ export const HeaderContainer = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
+
+  ${(props) =>
+    !!props.showFirstFunnelLevelCheckbox &&
+    css`
+      justify-content: space-between;
+    `}
 
   ${(props) =>
     !!props.screenWidth &&
@@ -55,6 +53,8 @@ export const StatsContainer = styled.div`
   justify-content: space-between;
   margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
+  overflow: auto;
+  padding-bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -76,13 +76,9 @@ export const Stats = styled.div`
   gap: 0.3rem;
   border-right: 1px solid rgb(226, 232, 240);
   text-align: left;
+
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
-    padding-right: 0;
-  }
-  &:first-child {
-    /* border-right: 0px solid rgb(226, 232, 240); */
-    padding-left: 0;
   }
 `;
 export const Value = styled.span`
@@ -98,4 +94,18 @@ export const Stat = styled.span`
   color: #7f7f7f;
   word-break: break-all;
   width: max-content;
+`;
+
+export const StatContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  -webkit-box-align: center;
+  flex: 1 1 0%;
+  gap: 0.3rem;
+  border-right: 1px solid rgb(226, 232, 240);
+  text-align: left;
+
+  &:last-child {
+    border-right: 0;
+  }
 `;

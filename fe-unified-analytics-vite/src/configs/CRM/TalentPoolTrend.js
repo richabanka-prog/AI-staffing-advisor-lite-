@@ -1,245 +1,317 @@
 export const TALENT_POOL_TREND_CONFIG = {
-  periodSelection: false,
-  showTitle: true,
-  title: "Talent pool trend",
-  dateTargetKey: "crm_talent_pool_data.created_date",
-  dateValueKey: "value",
-  candidateCountTargetKey: "crm_talent_pool_data.candidates",
-  candidateCountValueKey: "value",
-  locationUpdateFilter: "crm_talent_pool_data.country",
-  metricUpdateFilter: "crm_talent_pool_data.candidates_param",
-  isTriggerLocalFilterRequired: true,
-  optionSelection: true,
-  optionValueKey: "label",
-  optionIdKey: "key",
-  filterTargetKey1: "breakdownBy",
-  filterTargetKey2: "country",
-  filterTargets: [
+  "periodSelection": false,
+  "showTitle": true,
+  "title": "Talent pool trend",
+  "dateTargetKey": "talent_pool_trend.created_date",
+  "dateValueKey": "value",
+  "candidateCountTargetKey": "talent_pool_trend.candidates",
+  "candidateCountValueKey": "value",
+  "locationUpdateFilter": "talent_pool_trend.country",
+  "metricUpdateFilter": "talent_pool_trend.candidates_param_trend",
+  "isTriggerLocalFilterRequired": true,
+  "optionSelection": true,
+  "optionValueKey": "label",
+  "optionIdKey": "key",
+  "filterTargetKey1": "breakdownBy",
+  "filterTargetKey2": "country",
+  "filterTargets": [
     {
-      name: "date",
-      target: "crm_talent_pool_data.created_date",
-      value: "value",
+      "name": "date",
+      "target": "talent_pool_trend.created_date_filter",
+      "value": "value"
     },
     {
-      name: "locations",
-      target: "crm_talent_pool_data.locations",
-      value: "value",
+      "name": "locations",
+      "target": "talent_pool_trend.locations",
+      "value": "value"
     },
     {
-      name: "breakdownBy",
-      target: "crm_talent_pool_data.candidates_param",
-      value: "value",
+      "name": "breakdownBy",
+      "target": "talent_pool_trend.candidates_param_trend",
+      "value": "value"
     },
     {
-      name: "country",
-      target: "crm_talent_pool_data.country",
-      value: "value",
-    },
+      "name": "country",
+      "target": "talent_pool_trend.country",
+      "value": "value"
+    }
   ],
-  options: [
+  "options": [
     {
-      key: "total^_candidates",
-      label: "Total candidates",
+      "key": "total^_candidates",
+      "label": "Total candidates"
     },
     {
-      key: "active^_candidates",
-      label: "Active candidates",
+      "key": "new^_candidates",
+      "label": "New candidates"
     },
     {
-      key: "relevant^_candidates",
-      label: "Relevant candidates",
+      "key": "active^_candidates",
+      "label": "Active candidates"
     },
     {
-      key: "outreached^_candidates",
-      label: "Outreached candidates",
+      "key": "relevant^_candidates",
+      "label": "Relevant candidates"
     },
+    {
+      "key": "outreached^_candidates",
+      "label": "Outreached candidates"
+    }
   ],
-  dynamicDropdownOptions: true,
-};
+  "dynamicDropdownOptions": true
+}
 
 export const TALENT_POOL_TREND_DATA = [
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-01",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-01"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 133,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1615713,
+      "rendered": "1,615,713"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-02",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-02"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 117,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1616247,
+      "rendered": "1,616,247"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-03",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-03"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 119,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1616556,
+      "rendered": "1,616,556"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-04",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-04"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 90,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1616781,
+      "rendered": "1,616,781"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-05",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-05"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 102,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1616967,
+      "rendered": "1,616,967"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-06",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-06"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 92,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1617216,
+      "rendered": "1,617,216"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-07",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-07"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 135,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1617715,
+      "rendered": "1,617,715"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-08",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-08"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 121,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1618118,
+      "rendered": "1,618,118"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-09",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-09"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 63,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1618462,
+      "rendered": "1,618,462"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-10",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-10"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 20,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1618801,
+      "rendered": "1,618,801"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-11",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-11"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 17,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1618986,
+      "rendered": "1,618,986"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-12",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-12"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 15,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1619160,
+      "rendered": "1,619,160"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-13",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-13"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 21,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1619273,
+      "rendered": "1,619,273"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-14",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-14"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 372,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1619605,
+      "rendered": "1,619,605"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-15",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-15"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 418,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1619976,
+      "rendered": "1,619,976"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-16",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-16"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 346,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1620322,
+      "rendered": "1,620,322"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-17",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-17"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 263,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1620637,
+      "rendered": "1,620,637"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-18",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-18"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 218,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1620873,
+      "rendered": "1,620,873"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-19",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-19"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 216,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1621023,
+      "rendered": "1,621,023"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-20",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-20"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 430,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1621161,
+      "rendered": "1,621,161"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-21",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-21"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 499,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1621530,
+      "rendered": "1,621,530"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-22",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-22"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 169,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1621861,
+      "rendered": "1,621,861"
+    }
   },
   {
-    "crm_talent_pool_data.created_date": {
-      value: "2024-05-23",
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-23"
     },
-    "crm_talent_pool_data.candidates": {
-      value: 23,
-    },
+    "talent_pool_trend.candidates": {
+      "value": 1622218,
+      "rendered": "1,622,218"
+    }
   },
-];
+  {
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-24"
+    },
+    "talent_pool_trend.candidates": {
+      "value": 1622499,
+      "rendered": "1,622,499"
+    }
+  },
+  {
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-25"
+    },
+    "talent_pool_trend.candidates": {
+      "value": 1622796,
+      "rendered": "1,622,796"
+    }
+  },
+  {
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-26"
+    },
+    "talent_pool_trend.candidates": {
+      "value": 1623164,
+      "rendered": "1,623,164"
+    }
+  },
+  {
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-27"
+    },
+    "talent_pool_trend.candidates": {
+      "value": 1623310,
+      "rendered": "1,623,310"
+    }
+  },
+  {
+    "talent_pool_trend.created_date": {
+      "value": "2024-10-28"
+    },
+    "talent_pool_trend.candidates": {
+      "value": 1623408,
+      "rendered": "1,623,408"
+    }
+  }
+]

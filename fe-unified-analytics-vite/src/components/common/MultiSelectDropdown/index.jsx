@@ -62,16 +62,16 @@ const MultiSelectDropdown = ({
   const allOptionsRef = useRef(null);
 
   const isSomeOptionsSelected = useCallback(() => {
-    if (selectedOptions.length === options.length) {
+    if (selectedOptions?.length === options.length) {
       return false;
     }
 
-    if (selectedOptions.length === 0) {
+    if (selectedOptions?.length === 0) {
       return false;
     }
 
     return true;
-  }, [selectedOptions.length, options.length, searchValue]);
+  }, [selectedOptions?.length, options?.length, searchValue]);
 
   useEffect(() => {
     if (allOptionsRef.current) {
@@ -89,7 +89,7 @@ const MultiSelectDropdown = ({
       .split(",")
       .some((selectedOption) => selectedOption === "");
     if (allSelected) {
-      const allOptionsIdList = options.map((option) => option[idKey]);
+      const allOptionsIdList = options?.map((option) => option[idKey]);
       setSelectedOptions(allOptionsIdList);
     } else {
       setSelectedOptions(selected.split(","));
@@ -196,11 +196,10 @@ const MultiSelectDropdown = ({
     }
     return firstSelectedDropdownItem?.[valueKey]?.length > 25
       ? `${displayFormatter(firstSelectedDropdownItem).substring(0, 25)}...`
-      : `${displayFormatter(firstSelectedDropdownItem)} ${
-          selectedIdList.length > 1 && isDropdownSubTextVisible()
-            ? `+${selectedIdList.length - 1}`
-            : ""
-        }`;
+      : `${displayFormatter(firstSelectedDropdownItem)} ${selectedIdList.length > 1 && isDropdownSubTextVisible()
+        ? `+${selectedIdList.length - 1}`
+        : ""
+      }`;
   };
 
   const handleDropdownControlClick = () => {

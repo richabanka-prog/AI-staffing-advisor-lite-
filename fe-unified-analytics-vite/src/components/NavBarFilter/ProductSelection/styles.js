@@ -22,7 +22,7 @@ export const Button = styled.button`
   cursor: pointer;
 
   img {
-    /* filter: invert(100%); */
+    filter: invert(100%);
     margin-top: 2px;
   }
 
@@ -62,10 +62,11 @@ export const Option = styled.div`
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    white-space: nowrap;
   }
 
   img:last-child {
-    /* filter: invert(50%); */
+    filter: invert(50%);
   }
 
   &:hover {

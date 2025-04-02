@@ -1,14 +1,14 @@
 import styled from "styled-components";
 
 export const DropdownContainer = styled.div`
-  position: relative;
+  position: ${props => !!props.showSelected ? "relative" : "static"};
   z-index: 1;
   ${(props) => props.style};
 `;
 export const Button = styled.button`
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 1rem;
   background-color: #ffffff;
   padding: 0.5rem 1rem;
@@ -18,6 +18,7 @@ export const Button = styled.button`
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
+  min-width: 100px;
 
   img {
     transform: ${(props) => (props.active ? "rotateX(180deg)" : "initial")};
@@ -36,6 +37,7 @@ export const OptionsContainer = styled.div`
   max-height: 35vh;
   z-index: 2;
   width: 100%;
+  word-wrap: break-word;
 `;
 export const Option = styled.div`
   padding: 0.7rem;

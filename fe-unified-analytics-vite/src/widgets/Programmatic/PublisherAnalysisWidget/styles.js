@@ -2,23 +2,12 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const PublisherAnalysisContainer = styled.div`
-  flex: 0.35;
   background: #ffffff;
-  border-radius: 0.5rem;
-  grid-area: six;
   position: relative;
-`;
-export const EmptyContainer = styled.div`
-  flex: 0.2;
-  min-height: 40vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
+  flex-direction: column;
+  height: 100%;
+  flex: 1;
 `;
 export const TextContainer = styled.div`
   display: flex;
@@ -29,7 +18,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  padding: 0.5rem 1rem 1.6rem;
+  padding: 0.5rem 1.6rem 1.6rem 1rem;
 
   .Publisher__dropdown {
     z-index: 2;

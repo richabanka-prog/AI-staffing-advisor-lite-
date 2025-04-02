@@ -19,11 +19,11 @@ import {
 
 import DetailedInsights from '../../../components/common/DetailedInsights';
 import Title from "../../../components/common/Title";
-import EmptyText from "../../../components/common/EmptyText";
 import Icon from "../../../components/common/Icon";
 import { default as ScoreIndicator } from "../../../components/common/ScoreBanner"
 import GaugeChart from '../../../components/common/GaugeChart';
 import Loader from '../../../components/common/Loader';
+import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 import { getOptimisedScore, getJobCount, getOriginalScore } from './helpers';
 
@@ -49,6 +49,9 @@ const JobQualityWidget = ({
         )
       }
       {
+        (config?.showSubtitle && !isLoading) && <ScoreTitle>Overall score</ScoreTitle>
+      }
+      {
         isLoading && (
           <EmptyContainer>
             <Loader />
@@ -57,9 +60,7 @@ const JobQualityWidget = ({
       }
       {
         (!isLoading && !data?.[0]) && (
-          <EmptyContainer>
-            <EmptyText />
-          </EmptyContainer>
+          <WidgetEmptyState />
         )
       }
       {
@@ -74,9 +75,6 @@ const JobQualityWidget = ({
                   <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
                 </ScoreBanner>
               )
-            }
-            {
-              config?.showSubtitle && <ScoreTitle>Overall score</ScoreTitle>
             }
             {
               !uiConfig?.width && (

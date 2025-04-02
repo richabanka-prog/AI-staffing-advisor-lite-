@@ -1,6 +1,7 @@
 import {
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import {
   CAMPAIGN_REPORT_TITLE,
@@ -13,6 +14,8 @@ import { getModel } from "../../utils/helpers";
 const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy", "filter_data.attribute_label"];
 
 export const TOTAL_STATS_LOOKER_KEYS_CONVERSION = {
+  "sub_accounts.account_id": "account_id",
+  "sub_accounts.sub_account_id": "sub_account_id",
   "total_stats_report.agency_id": "agency_id",
   "total_stats_report.client_id": "client_id",
   "total_stats_report.campaign_id": "campaign_id",
@@ -38,14 +41,15 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
   return payload
 }
 
-const parseColumnsForFields = (columns, additionalFields) => {
-  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.key))
-  const metrics = [...columns.metrics].flatMap(item => item.options.map(opt => opt.key))
+export const parseColumnsForFields = (columns, additionalFields) => {
+  if (!columns?.order?.length) return []
+  const dimensions = columns.order[0]?.options?.map(item => item.key)
+  const metrics = columns.order[1]?.options?.map(item => item.key)
   const combined = [...dimensions, ...metrics, ...additionalFields]
   return combined
 }
 
-const parseColumnsForFilters = (columns) => {
+export const parseColumnsForFilters = (columns) => {
   const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => ({ key: opt.name, filterKey: opt.columnFilterKey }))).filter(item => !!item.filterKey)
   const metrics = [...columns.metrics].flatMap(item => item.options).filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
 
@@ -56,12 +60,14 @@ const parseColumnsForFilters = (columns) => {
   return filters
 }
 
-export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_REPORT_TITLE) => {
+export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_REPORT_TITLE, models) => {
   if (!Object.entries(filters || {})?.length) return null
   const config = REPORTS_CONFIG_MAP[type]
   const isRightView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
   if (!isRightView) return null
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
+  const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
+  if (!model) return null
 
   const advancedFiltersSelected = parseAdvancedFilters(filters, advancedFilters)
   const fields = parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API)
@@ -70,10 +76,12 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
   const filterMap = config.GLOBAL_FILTERS
 
   const payload = {
-    "model": getModel(),
+    model,
     "view": config.VIEW,
     "pivots": null,
     "filters": {
+      [filterMap.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
+      [filterMap.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
       [filterMap.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
       [filterMap.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
       [filterMap.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
@@ -85,7 +93,7 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
       ...customFilters,
     },
     "fill_fields": null,
-    "limit": "100",
+    "limit": "-1",
     "sorts": config.SORTS,
     "column_limit": "100",
     "total": false,
@@ -100,15 +108,20 @@ export const buildPayload = (filters, columns, advancedFilters, type = CAMPAIGN_
 export const buildMetricPayload = (
   filters,
   type = CAMPAIGN_REPORT_TITLE,
+  models
 ) => {
   if (!Object.entries(filters || {})?.length) return null
+  const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
+  if (!model) return null
   const config = REPORTS_CONFIG_MAP[type]
-  let agencyId, clientId, campaignId, jobGroupId, date, currency;
+  let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, date, currency;
   const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
   if (!isCorrectView) return null
 
   const view = config.VIEW
   const filterMap = config.GLOBAL_FILTERS
+  accountId = filters?.[filterMap.ACCOUNT_ID] || "";
+  subAccountId = filters?.[filterMap.SUB_ACCOUNT_ID] || "";
   agencyId = filters?.[filterMap.AGENCY_ID] || "";
   clientId = filters?.[filterMap.CLIENT_ID] || "";
   campaignId = filters?.[filterMap.CAMPAIGN_ID] || "";
@@ -117,7 +130,7 @@ export const buildMetricPayload = (
   currency = filters?.[filterMap.CURRENCY_RATE] || "";
 
   const payload = {
-    model: getModel(),
+    model,
     view: view,
     fields: [
       `${view}.conversion_type`,
@@ -126,6 +139,8 @@ export const buildMetricPayload = (
     pivots: null,
     fill_fields: null,
     filters: {
+      [filterMap.ACCOUNT_ID]: accountId,
+      [filterMap.SUB_ACCOUNT_ID]: subAccountId,
       [filterMap.AGENCY_ID]: agencyId,
       [filterMap.CLIENT_ID]: clientId,
       [filterMap.CAMPAIGN_ID]: campaignId,
@@ -149,16 +164,24 @@ export const buildPayloadForDownload = (
   filters,
   columns,
   type = CAMPAIGN_REPORT_TITLE,
-  advancedFilters
+  advancedFilters,
+  models
 ) => {
   const config = REPORTS_CONFIG_MAP[type]
 
-  let payload = buildPayload(filters, columns, advancedFilters, type)
+  let payload = buildPayload(filters, columns, advancedFilters, type, models)
   const fields = [
     ...payload.fields,
     ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD,
   ];
-  payload = { ...payload, limit: -1, fields };
+  payload = {
+    ...payload,
+    limit: -1,
+    fields,
+    vis_config: {
+      show_view_names: false
+    }
+  };
   return payload;
 };
 
@@ -172,6 +195,8 @@ export const parseLookerFilters = (filters, columns, advancedFilters, type = CAM
 
   const filterMap = config.GLOBAL_FILTERS
   const payload = {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
@@ -194,9 +219,11 @@ export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TIT
   const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
   if (!isCorrectView) return null
 
-  let agencyId, clientId, campaignId, jobGroupId, date, currency;
+  let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, date, currency;
   const filterMap = config.GLOBAL_FILTERS
 
+  accountId = filters?.[filterMap.ACCOUNT_ID] || "";
+  subAccountId = filters?.[filterMap.SUB_ACCOUNT_ID] || "";
   agencyId = filters?.[filterMap.AGENCY_ID] || "";
   clientId = filters?.[filterMap.CLIENT_ID] || "";
   campaignId = filters?.[filterMap.CAMPAIGN_ID] || "";
@@ -205,6 +232,8 @@ export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TIT
   currency = filters?.[filterMap.CURRENCY_RATE] || "";
 
   const payload = {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
     [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
@@ -217,12 +246,15 @@ export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TIT
   return payload
 };
 
-export const buildUTMPayload = (filters, type) => {
+export const buildUTMPayload = (filters, type, models) => {
   if (!Object.entries(filters || {})?.length) return null
   if (type !== TOTAL_STATS_REPORT_TITLE) return null
 
+  const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
+  if (!model) return null
+
   const payload = {
-    model: getModel(),
+    model,
     view: "filter_data",
     fields: UTM_FIELDS,
     pivots: null,
@@ -249,6 +281,8 @@ export const parseUTMLookerFilters = (filters, type) => {
   const config = REPORTS_CONFIG_MAP[type]
   const filterMap = config.GLOBAL_FILTERS
   const payload = {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
     [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
     [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
@@ -266,7 +300,14 @@ export const parseUTMLookerFilters = (filters, type) => {
 export const parseColumnsForTable = (columns) => {
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return []
   return {
-    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key }))),
-    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
+    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key }))),
+    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key })))
   }
+}
+
+export const parsePinnedColumns = (columns) => {
+  if (!columns?.order?.length) return []
+  return columns.order?.[0].options
+    .map(item => ({ ...item, label: item.name, dataTargetKey: item.key }))
+    .map(item => `${JSON.stringify(item)}`)
 }

@@ -30,7 +30,8 @@ export const parseOverviewData = (data, config) => {
         value: data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
         currency: currencyKey,
         minDecimalNo: 2,
-      })
+      }),
+      icon: item?.icon || item.title.toLowerCase()
     }
     return {
       ...fields,

@@ -21,7 +21,7 @@ import ViewSelection from '../ViewSelection';
 import FilterSelection from '../FilterSelection';
 import SearchBox from '../../common/SearchBox';
 import Icon from '../../common/Icon';
-import Tab from '../../common/RouterTab';
+import Tab from '../../common/Tab';
 import Title from '../../common/Title';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
@@ -30,7 +30,7 @@ import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PRODUCTS_MAP, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -49,6 +49,7 @@ const NavbarFilterDropdown = ({
   searchValue,
   onSearchTextChange,
   currentLevel,
+  setCurrentLevel,
   onFilterChange,
   onClose,
   onSubmit
@@ -80,8 +81,8 @@ const NavbarFilterDropdown = ({
   }, [views, selectedTab, globalFilters, currentProduct])
 
   useEffect(() => {
-    setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)
-  }, [])
+    setSelectedViewType(view => !view ? (!!metadata?.length ? VIEW_TYPES[0].name : VIEW_TYPES[1].name) : view)
+  }, [metadata])
 
   useEffect(() => {
     setSelectedTab(window.location.pathname?.includes("report") ? VIEW_TABS[1].name : VIEW_TABS[0].name)
@@ -101,10 +102,11 @@ const NavbarFilterDropdown = ({
 
   const dropdownType = (() => {
     switch (currentProduct?.productKey) {
-      case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
-      case CAREER_SITE_IDENTIFIERS.productKey: return "medium"
+      case PROGRAMMATIC_IDENTIFIERS.productKey: return "medium"
+      case CAREER_SITE_IDENTIFIERS.productKey: return "small"
       case CRM_IDENTIFIERS.productKey: return "small"
-      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "medium"
+      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "small"
+      case JOB_SITE_IDENTIFIERS.productKey: return "small"
       default: return "large"
     }
   })()
@@ -116,7 +118,7 @@ const NavbarFilterDropdown = ({
           (!isSearching && !isInTransiton) && (
             <HeaderFilterContainer>
               {
-                VIEW_TYPES.map(type => (
+                (!!metadata?.length ? VIEW_TYPES : VIEW_TYPES.slice(1)).map(type => (
                   <Button
                     key={type.name}
                     text={type.name}
@@ -160,6 +162,7 @@ const NavbarFilterDropdown = ({
               views={searchResults}
               loadingStates={loadingStates}
               onOptionChange={onFilterChange}
+              searchValue={searchValue}
             />
           )
         }
@@ -176,6 +179,7 @@ const NavbarFilterDropdown = ({
                       options={item.options}
                       selected={item.selected}
                       currentLevel={currentLevel}
+                      setCurrentLevel={setCurrentLevel}
                       expandable={index !== (metadata.length - 1)}
                       onSelect={item.onSelect}
                     />
@@ -200,7 +204,7 @@ const NavbarFilterDropdown = ({
                       displayKey="name"
                       selected={selectedTab}
                       link={false}
-                      onTabChange={setSelectedTab}
+                      onTabChange={(tab) => setSelectedTab(tab.name)}
                     />
                   </TabsContainer>
                 )

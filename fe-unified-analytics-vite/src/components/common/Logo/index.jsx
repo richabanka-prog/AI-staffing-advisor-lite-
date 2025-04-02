@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { CLOUDFRONT_URL } from '../../../constants/Environment';
+import { CLOUDFRONT_URL } from "../../../constants/Environment";
 
 const Logo = ({ name, ...props }) => {
   return (

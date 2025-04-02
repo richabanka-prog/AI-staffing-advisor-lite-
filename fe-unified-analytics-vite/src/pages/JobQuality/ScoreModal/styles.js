@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 import { CLOUDFRONT_URL } from "../../../constants/Environment";
+import { devices } from "../../../constants/AppConstants";
 
 export const ScoreModalContainer = styled.div`
   display: flex;

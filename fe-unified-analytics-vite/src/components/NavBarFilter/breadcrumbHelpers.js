@@ -1,5 +1,5 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
-import { searchHierarchyData } from "../../utils/searchHelpers"
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers"
 
 export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) => {
   const text = {
@@ -10,30 +10,119 @@ export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) =
 
   const selection = searchHierarchyData(hierarchyData, filters, product)
   text.selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-  switch (product.productKey) {
-    case PROGRAMMATIC_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.AGENCY_ID] || "All instances"
-      break
-    case CAREER_SITE_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    case CRM_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
-      break
-    default:
-      return text
-  }
-
+  text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
   return text
+}
+
+export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) => {
+  const results = searchHierarchyData(hierarchy, filters, product)
+  const selection = {
+    productFilterTitle: "",
+    productFilterSelection: ""
+  }
+  if (!product?.productKey || !results) return selection
+  switch (product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey: {
+      const resultsToShow = { ...results }
+      if (resultsToShow?.name) {
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+      }
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else if (!!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+        selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || resultsToShow?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+      } else {
+        selection.productFilterTitle = "Clients"
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+      }
+      break
+    }
+    case CAREER_SITE_IDENTIFIERS.productKey: {
+      const resultsToShow = { ...results }
+      if (resultsToShow?.name) {
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+      }
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else if (!!filters?.[LOOKER_FILTER_KEYS.SITE_ID]) {
+        selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID]
+      } else {
+        selection.productFilterTitle = "Sites"
+        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID] || "All sites"
+      }
+      break
+    }
+    case CRM_IDENTIFIERS.productKey: {
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else {
+        selection.productFilterTitle = "Saved views"
+        selection.productFilterSelection = "No view selected"
+      }
+      break
+    }
+    case UNIFIED_VIEW_IDENTIFIERS.productKey: {
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else {
+        selection.productFilterTitle = "Saved views"
+        selection.productFilterSelection = "No view selected"
+      }
+      break
+    }
+    case JOB_SITE_IDENTIFIERS.productKey: {
+      const resultsToShow = { ...results }
+      if (resultsToShow?.name) {
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+      }
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else if (!!filters?.[LOOKER_FILTER_KEYS.SITE_ID]) {
+        selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID]
+      } else {
+        selection.productFilterTitle = "Sites"
+        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID] || "All sites"
+      }
+      break
+    }
+    default: {
+      selection.productFilterTitle = "Saved views"
+      selection.productFilterSelection = "No view selected"
+    }
+  }
+  return selection
 }
 
 const getProgrammaticBreadcrumbText = ({
   selection,
   filters,
-  selectedAgencyOption,
+  selectedAccountOption,
   currentEntity,
   clientOptions,
   campaignOptions,
@@ -41,7 +130,7 @@ const getProgrammaticBreadcrumbText = ({
 }) => {
   if (!selection) return ""
 
-  const crumbs = [selectedAgencyOption?.value || ""]
+  const crumbs = [selectedAccountOption?.value || ""]
   if (selection[LOOKER_FILTER_KEYS.CLIENT_ID]) {
     crumbs.push(selection[LOOKER_FILTER_KEYS.CLIENT_ID])
   } else if (currentEntity === LOOKER_FILTER_KEYS.CLIENT_ID) {
@@ -141,11 +230,36 @@ const getUnifiedViewBreadcrumbText = ({
   return crumbs.filter(Boolean).join(" / ")
 }
 
+const getJobSiteBreadcrumbText = ({
+  selection,
+  filters,
+  selectedAccountOption,
+  currentEntity,
+  subAccountOptions,
+  siteOptions,
+}) => {
+  if (!selection) return ""
+
+  const crumbs = [selectedAccountOption?.value || ""]
+  if (selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    crumbs.push(selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
+  } else if (currentEntity === LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID) {
+    crumbs.push(subAccountOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
+  }
+
+  if (selection[LOOKER_FILTER_KEYS.SITE_ID]) {
+    crumbs.push(selection[LOOKER_FILTER_KEYS.SITE_ID])
+  } else if (currentEntity === LOOKER_FILTER_KEYS.SITE_ID) {
+    crumbs.push(siteOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SITE_ID])?.value || "")
+  }
+
+  return crumbs.filter(Boolean).join(" / ")
+}
+
 const getBreadCrumbText = ({
   product,
   filters,
   selection,
-  selectedAgencyOption,
   selectedAccountOption,
   currentEntity,
   clientOptions,
@@ -162,7 +276,7 @@ const getBreadCrumbText = ({
       return getProgrammaticBreadcrumbText({
         selection,
         filters,
-        selectedAgencyOption,
+        selectedAccountOption,
         currentEntity,
         clientOptions,
         campaignOptions,
@@ -192,7 +306,17 @@ const getBreadCrumbText = ({
       return getUnifiedViewBreadcrumbText({
         selection,
         filters,
-        selectedAgencyOption,
+        selectedAccountOption,
+        currentEntity,
+        accountOptions,
+        subAccountOptions,
+        siteOptions
+      })
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return getJobSiteBreadcrumbText({
+        selection,
+        filters,
+        selectedAccountOption,
         currentEntity,
         accountOptions,
         subAccountOptions,
@@ -207,7 +331,6 @@ export const getSelectionTextBreadcrumbMobile = ({
   hierarchyData,
   filters,
   product,
-  selectedAgencyOption,
   selectedAccountOption,
   currentEntity,
   clientOptions,
@@ -224,7 +347,6 @@ export const getSelectionTextBreadcrumbMobile = ({
     selection: selection?.name,
     filters,
     product,
-    selectedAgencyOption,
     selectedAccountOption,
     currentEntity,
     clientOptions,
@@ -235,4 +357,44 @@ export const getSelectionTextBreadcrumbMobile = ({
     siteOptions
   })
   return text
+}
+
+export const getSelectionText = (hierarchy, globalFilters, product) => {
+  let filterDetails = searchHierarchyData(hierarchy, globalFilters, product)
+  if (!filterDetails) {
+    filterDetails = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+  }
+  if (!filterDetails || !product) return ""
+
+
+  const accountSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || filterDetails?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  let productSelection
+
+  switch (product.productKey) {
+    case PROGRAMMATIC_IDENTIFIERS.productKey:
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+        filterDetails?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+        filterDetails?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+        "All clients"
+      break
+    case CAREER_SITE_IDENTIFIERS.productKey:
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SITE_ID] ||
+        "All sites"
+      break
+    case CRM_IDENTIFIERS.productKey:
+      productSelection = ""
+      break
+    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+      productSelection = ""
+      break
+    case JOB_SITE_IDENTIFIERS.productKey:
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SITE_ID] ||
+        "All sites"
+      break
+    default:
+      productSelection = ""
+  }
+  return {
+    accountSelection, productSelection
+  }
 }

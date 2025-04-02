@@ -4,7 +4,7 @@ import {
   JDScoreTableContainer
 } from "./styles"
 
-import ScoreIndicatorBar from "../ScoreIndicatorBar/index.jsx"
+import ScoreIndicatorBar from "../ScoreIndicatorBar"
 import Table from '../../../components/common/Table';
 
 const COLUMNS = [

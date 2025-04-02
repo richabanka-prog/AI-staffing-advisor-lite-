@@ -1,6 +1,6 @@
 export const CONVERSION_CONFIG = {
   "showTitle": true,
-  "title": "Conversion",
+  "title": "Unique Visitor Conversion",
   "singleRecord": true,
   "recordPosition": "last",
   "descriptionSuffix": " from previous period",
@@ -17,14 +17,14 @@ export const CONVERSION_CONFIG = {
       "descriptionValueKey": "rendered"
     },
     {
-      "title": "Visitors applied for job",
+      "title": "Visitors started the application",
       "countTargetKey": "visitors_applied_for_job",
       "countValueKey": "rendered",
       "descriptionTargetKey": "job_applied_diff",
       "descriptionValueKey": "rendered"
     },
     {
-      "title": "Completed the application",
+      "title": "Visitors completed the application",
       "countTargetKey": "completed_the_application",
       "countValueKey": "rendered",
       "descriptionTargetKey": "apply_completed_diff",
@@ -36,31 +36,28 @@ export const CONVERSION_CONFIG = {
 
 export const CONVERSION_DATA = [
   {
-    "engagement_conversion_events.prev_current": {
+    "conversion_events.prev_current": {
       "value": "Previous"
     },
-    "engagement_conversion_events.cs_visits": {
-      "value": 48079,
-      "rendered": "48,079"
+    "conversion_events.cs_visits": {
+      "value": 110
     },
-    "engagement_conversion_events.visited_jobsite": {
-      "value": 29725,
-      "rendered": "29,725"
+    "conversion_events.job_site_visits": {
+      "value": 84
     },
-    "engagement_conversion_events.applied_for_job": {
-      "value": 1189,
-      "rendered": "1,189"
+    "conversion_events.apply_started": {
+      "value": 0
     },
-    "engagement_conversion_events.completed_applications": {
+    "conversion_events.apply_completed": {
       "value": 0
     },
     "visited_job_page": {
-      "rendered": "61.83%",
-      "value": 0.618253291457809
+      "rendered": "76.36%",
+      "value": 0.7636363636363637
     },
     "visitors_applied_for_job": {
-      "rendered": "4.00%",
-      "value": 0.04
+      "rendered": "0.00%",
+      "value": 0
     },
     "completed_the_application": {
       "rendered": "0.00%",
@@ -80,42 +77,42 @@ export const CONVERSION_DATA = [
     }
   },
   {
-    "engagement_conversion_events.prev_current": {
+    "conversion_events.prev_current": {
       "value": "Current"
     },
-    "engagement_conversion_events.cs_visits": {
-      "value": 29116,
-      "rendered": "29,116"
+    "conversion_events.cs_visits": {
+      "value": 3036,
+      "rendered": "3,036"
     },
-    "engagement_conversion_events.visited_jobsite": {
-      "value": 17257,
-      "rendered": "17,257"
+    "conversion_events.job_site_visits": {
+      "value": 3027,
+      "rendered": "3,027"
     },
-    "engagement_conversion_events.applied_for_job": {
-      "value": 39
+    "conversion_events.apply_started": {
+      "value": 56
     },
-    "engagement_conversion_events.completed_applications": {
+    "conversion_events.apply_completed": {
       "value": 0
     },
     "visited_job_page": {
-      "rendered": "59.27%",
-      "value": 0.5926981728259376
+      "rendered": "99.70%",
+      "value": 0.9970355731225297
     },
     "visitors_applied_for_job": {
-      "rendered": "0.23%",
-      "value": 0.002259952483050356
+      "rendered": "1.84%",
+      "value": 0.01844532279314888
     },
     "completed_the_application": {
       "rendered": "0.00%",
       "value": 0
     },
     "jobsite_visit_diff": {
-      "rendered": "-41.94%",
-      "value": -0.4194449116904962
+      "rendered": "30.56%",
+      "value": 0.30564182194616973
     },
     "job_applied_diff": {
-      "rendered": "-96.72%",
-      "value": -0.9671993271656855
+      "rendered": "",
+      "value": null
     },
     "apply_completed_diff": {
       "rendered": "",

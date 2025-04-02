@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { useSearchParams } from 'react-router-dom';
 
 import {
   SchedulesContainer,
@@ -16,29 +15,27 @@ import {
 import Pagination from '../../components/common/Pagination';
 import DataTable from '../../components/common/DataTable';
 import Loader from '../../components/common/Loader';
-import ScheduleReport from '../../components/ScheduleReport';
 import { alert } from '../../components/common/Toast';
 import SearchBox from '../../components/common/SearchBox';
 import TabFilter from '../../components/common/TabFilter';
+import SaveOrSchedule from '../../components/common/SaveSchedule';
 
 import { ALL_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteLookerQueryMap, useDeleteScheduleReport, useFetchLookerQueryMap, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useGlobalDataStore } from '../../stores/global';
-import { useFetchEmbeddedUrl } from '../../api/common';
-import { buildEmbedUrlParams } from '../../components/MainApp/helpers';
 
 const Schedules = () => {
-  let [searchParams] = useSearchParams();
-
   const {
     hierarchy,
     products,
+    dashboards,
     setDashboards
   } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     products: state.products,
+    dashboards: state.dashboards,
     setDashboards: state.setDashboards
   })))
 
@@ -49,18 +46,6 @@ const Schedules = () => {
   const [scheduleToEdit, setScheduleToEdit] = useState(null)
   const [scheduleToDelete, setScheduleToDelete] = useState(null)
   const [productFilter, setProductFilter] = useState()
-
-  const {
-    data: { data: { dashboards } = {} } = {},
-    isLoading: isEmbedUrlLoading,
-  } = useFetchEmbeddedUrl(
-    PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
-    buildEmbedUrlParams(
-      PROGRAMMATIC_IDENTIFIERS,
-      Object.fromEntries([...searchParams])
-    ),
-    true
-  )
 
   useEffect(() => {
     if (!!Object.keys(dashboards || {})?.length) {
@@ -149,10 +134,6 @@ const Schedules = () => {
     })),
   ]
 
-  const checkScheduleUniqueness = (name) => {
-    return schedules?.some(item => item.name === name)
-  }
-
   useEffect(() => {
     if (!!searchText) {
       setProductFilter(ALL_PRODUCTS)
@@ -171,7 +152,7 @@ const Schedules = () => {
         </TitleContainer>
       </Header>
       {
-        (isSchedulesLoading || isEmbedUrlLoading || isLookerQueryMapLoading) && (
+        (isSchedulesLoading || isLookerQueryMapLoading) && (
           <LoaderContainer>
             <Loader size="medium" />
           </LoaderContainer>
@@ -219,10 +200,9 @@ const Schedules = () => {
       }
       {
         isEditing && (
-          <ScheduleReport
+          <SaveOrSchedule
             mode="edit"
             schedule={scheduleToEdit}
-            checkUniqueness={checkScheduleUniqueness}
             type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
             onClose={() => {
               setScheduleToEdit(null)

@@ -26,7 +26,7 @@ import BottomModal from '../../common/BottomModal';
 import Button from '../../common/Button';
 import SearchBox from '../../common/SearchBox';
 import Title from '../../common/Title';
-import Tab from '../../common/RouterTab';
+import Tab from '../../common/Tab';
 import ViewSelection from '../ViewSelection';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
@@ -82,8 +82,8 @@ const NavbarFilterMobile = ({
   }, [views, selectedTab, globalFilters, currentProduct])
 
   useEffect(() => {
-    setSelectedViewType(view => !view ? VIEW_TYPES[0].name : view)
-  }, [])
+    setSelectedViewType(Object.values(filtersMetadata || {}).length > 2 ? VIEW_TYPES[0].name : VIEW_TYPES[1].name)
+  }, [filtersMetadata])
 
   useEffect(() => {
     setSelectedTab(window.location.pathname?.includes("report") ? VIEW_TABS[1].name : VIEW_TABS[0].name)
@@ -108,7 +108,7 @@ const NavbarFilterMobile = ({
                   !isSearching && (
                     <HeaderFilterContainer>
                       {
-                        VIEW_TYPES.map(type => (
+                        ((Object.values(filtersMetadata || {}).length > 2) ? VIEW_TYPES : VIEW_TYPES.slice(1)).map(type => (
                           <Button
                             key={type.name}
                             text={type.name}
@@ -156,7 +156,7 @@ const NavbarFilterMobile = ({
                   <FilterContainer>
                     <DropdownOptionsContainer>
                       <BreadCrumbContainer>
-                        {currentEntity !== LOOKER_FILTER_KEYS.AGENCY_ID && (
+                        {currentEntity !== LOOKER_FILTER_KEYS.ACCOUNT_ID && (
                           <Icon
                             name="arrow-left"
                             onClick={filtersMetadata[currentEntity]?.onBack}
@@ -198,7 +198,7 @@ const NavbarFilterMobile = ({
                             options={VIEW_TABS}
                             displayKey="name"
                             selected={selectedTab}
-                            onTabChange={setSelectedTab}
+                            onTabChange={(tab) => setSelectedTab(tab.name)}
                           />
                         </TabsContainer>
                       )

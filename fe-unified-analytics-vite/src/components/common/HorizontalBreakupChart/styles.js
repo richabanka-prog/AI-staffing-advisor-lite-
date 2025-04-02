@@ -69,6 +69,7 @@ export const Label = styled.p`
   font-weight: 400;
   font-size: 0.9rem;
   text-align: ${(props) => (props.lastItem ? "right" : "left")};
+  white-space: nowrap;
 
   ${(props) =>
     !!props.lastItem &&
@@ -90,5 +91,5 @@ export const ScaleText = styled.p`
 export const CardContainer = styled.div`
   position: absolute;
   bottom: 40px;
-  left: ${props => props.left <= 18 ? `calc(18% - 37px)` : props.left >= 80 ? `calc(80% - 37px)` : `calc(${props.left}% - 37px)`}
+  left: ${props => props.value <= 15 ? `0%` : props.value >= 85 ? "calc(100% - 100px)" : `calc(${props.value}% - 50px)`}
 `;

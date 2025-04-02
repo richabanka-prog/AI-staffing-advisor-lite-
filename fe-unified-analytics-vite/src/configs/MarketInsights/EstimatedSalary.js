@@ -1,81 +1,132 @@
 export const ESTIMATED_SALARY_CONFIG = {
-  title: "Estimated Salary",
-  icon: "estimatedSalary",
-  currencyRequired: true,
-  additionalText: "Median Salary",
-  statTargetKey: "talent_neuron_compensation.salary_percentile50",
-  statValueKey: "value",
-  dateMonthTargetKey: "talent_neuron_compensation.month",
-  dateMonthValueKey: "value",
-  dateYearTargetKey: "talent_neuron_compensation.year",
-  dateYearValueKey: "value",
-  currencyTargetKey: "talent_neuron_compensation.currency_symbol",
-  currencyValueKey: "value",
-};
+  "title": "Estimated salary",
+  "icon": "estimatedSalary",
+  "currencyRequired": true,
+  "additionalText": "Median Salary",
+  "yAxisTargetKey": "estimated_salary.salary_percentile50",
+  "yAxisValueKey": "value",
+  "dateMonthTargetKey": "estimated_salary.month_name",
+  "dateMonthValueKey": "value",
+  "xAxisType": "month",
+  "dateYearTargetKey": "estimated_salary.year",
+  "dateYearValueKey": "value",
+  "currencyTargetKey": "estimated_salary.currency",
+  "currencyValueKey": "value"
+}
 
 export const ESTIMATED_SALARY_DATA = [
   {
-    "talent_neuron_compensation.currency_symbol": {
-      value: "$",
+    "estimated_salary.currency": {
+      "value": "₹"
     },
-    "talent_neuron_compensation.salary_percentile50": {
-      value: 108900,
-      rendered: "108,900",
+    "estimated_salary.month_name": {
+      "value": "Jan"
     },
-    "talent_neuron_compensation.month": {
-      value: 1,
+    "estimated_salary.month": {
+      "value": 1
     },
-    "talent_neuron_compensation.year": {
-      value: 2024,
-      rendered: "2024",
+    "estimated_salary.year": {
+      "value": 2025,
+      "rendered": "2025"
     },
+    "estimated_salary.salary_percentile50": {
+      "value": 10455683.52,
+      "rendered": "10,455,683.52"
+    }
   },
   {
-    "talent_neuron_compensation.currency_symbol": {
-      value: "$",
+    "estimated_salary.currency": {
+      "value": "₹"
     },
-    "talent_neuron_compensation.salary_percentile50": {
-      value: 56000,
-      rendered: "56,000",
+    "estimated_salary.month_name": {
+      "value": "Aug"
     },
-    "talent_neuron_compensation.month": {
-      value: 2,
+    "estimated_salary.month": {
+      "value": 8
     },
-    "talent_neuron_compensation.year": {
-      value: 2024,
-      rendered: "2024",
+    "estimated_salary.year": {
+      "value": 2024,
+      "rendered": "2024"
     },
+    "estimated_salary.salary_percentile50": {
+      "value": 9847231.6,
+      "rendered": "9,847,231.6"
+    }
   },
   {
-    "talent_neuron_compensation.currency_symbol": {
-      value: "$",
+    "estimated_salary.currency": {
+      "value": "₹"
     },
-    "talent_neuron_compensation.salary_percentile50": {
-      value: 188900,
-      rendered: "188,900",
+    "estimated_salary.month_name": {
+      "value": "Sep"
     },
-    "talent_neuron_compensation.month": {
-      value: 3,
+    "estimated_salary.month": {
+      "value": 9
     },
-    "talent_neuron_compensation.year": {
-      value: 2024,
-      rendered: "2024",
+    "estimated_salary.year": {
+      "value": 2024,
+      "rendered": "2024"
     },
+    "estimated_salary.salary_percentile50": {
+      "value": 9931376.61,
+      "rendered": "9,931,376.61"
+    }
   },
   {
-    "talent_neuron_compensation.currency_symbol": {
-      value: "$",
+    "estimated_salary.currency": {
+      "value": "₹"
     },
-    "talent_neuron_compensation.salary_percentile50": {
-      value: 80000,
-      rendered: "80,000",
+    "estimated_salary.month_name": {
+      "value": "Oct"
     },
-    "talent_neuron_compensation.month": {
-      value: 4,
+    "estimated_salary.month": {
+      "value": 10
     },
-    "talent_neuron_compensation.year": {
-      value: 2024,
-      rendered: "2024",
+    "estimated_salary.year": {
+      "value": 2024,
+      "rendered": "2024"
     },
+    "estimated_salary.salary_percentile50": {
+      "value": 10081430.4,
+      "rendered": "10,081,430.4"
+    }
   },
-];
+  {
+    "estimated_salary.currency": {
+      "value": "₹"
+    },
+    "estimated_salary.month_name": {
+      "value": "Nov"
+    },
+    "estimated_salary.month": {
+      "value": 11
+    },
+    "estimated_salary.year": {
+      "value": 2024,
+      "rendered": "2024"
+    },
+    "estimated_salary.salary_percentile50": {
+      "value": 10171674.01,
+      "rendered": "10,171,674.01"
+    }
+  },
+  {
+    "estimated_salary.currency": {
+      "value": "₹"
+    },
+    "estimated_salary.month_name": {
+      "value": "Dec"
+    },
+    "estimated_salary.month": {
+      "value": 12
+    },
+    "estimated_salary.year": {
+      "value": 2024,
+      "rendered": "2024"
+    },
+    "estimated_salary.salary_percentile50": {
+      "value": 10252738.74,
+      "rendered": "10,252,738.74"
+    }
+  }
+]

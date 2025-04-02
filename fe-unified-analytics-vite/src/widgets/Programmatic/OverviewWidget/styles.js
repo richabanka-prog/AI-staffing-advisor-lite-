@@ -4,12 +4,12 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const SummaryWidgetWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  max-width: ${(props) => (props.maxWidth ? props.maxWidth : "1096px")};
   border-radius: 0.8rem;
   background: #ffffff;
   overflow: auto;
+  height: 100%;
+  flex: 1;
 `;
-// Uncomment for react run
 export const Widget = styled.div`
   width: 100%;
   background: #ffffff;
@@ -37,7 +37,6 @@ export const Widget = styled.div`
 
 export const SummaryWidgetHeader = styled.div`
   display: flex;
-  flex: 1;
   justify-content: space-between;
   padding: 0.5rem 1rem 0.8rem 1rem;
   align-items: center;
@@ -113,21 +112,8 @@ export const Description = styled.span`
 
 export const OverwidgetDataContainer = styled.div`
   border-top: 1px solid #e2e8f0;
-  height: 290px;
+  height: 320px;
   overflow-y: scroll;
-`;
-
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 15rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
 `;
 
 export const LabelInfo = styled.div`

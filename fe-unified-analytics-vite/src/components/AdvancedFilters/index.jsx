@@ -35,7 +35,7 @@ const EXTENDED_FILTERS = [
   { title: "ends with" },
 ]
 
-const MULTISELECT_FILTERS = [
+export const MULTISELECT_FILTERS = [
   {
     name: "Publisher type",
     placeholder: "Search publishers",
@@ -55,7 +55,7 @@ const AdvancedFilters = ({
   value,
   onChange,
 }) => {
-  let [searchParams] = useSearchParams();
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
 
   const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
@@ -81,22 +81,22 @@ const AdvancedFilters = ({
   const {
     data: { data: { data: publishers = [] } = {} } = {},
   } = useFetchPublishers(
-    buildParams(searchParams),
-    buildParams(searchParams)
+    buildParams(globalFilters),
+    buildParams(globalFilters)
   );
 
   const {
     data: { data: { data: jobSuggestions = [] } = {} } = {},
     isLoading: isJobSuggestionsLoading
   } = useFetchJobsSuggestions(
-    buildJobFilterPayload(searchParams, currentFilter, jobSearchText)
+    buildJobFilterPayload(globalFilters, currentFilter, jobSearchText)
   );
 
   const handleFilterSelection = (option) => {
     setCurrentFilter(option)
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
-    scrollToBottomAutoComplete()
+    // scrollToBottomAutoComplete()
   }
 
   const handleExtendedFilterSelection = (payload) => {
@@ -144,7 +144,7 @@ const AdvancedFilters = ({
     setClickedLabel(item)
     setCurrentFilter(filterOptions.find(i => i.name === item.key))
     if (!isExtendedFiltersOpen) {
-      scrollToBottomAutoComplete()
+      // scrollToBottomAutoComplete()
     }
   }
 
@@ -197,7 +197,7 @@ const AdvancedFilters = ({
       setJobSearchText("")
       try {
         const suggestionsFromApi = await getSuggestions({
-          searchParams,
+          globalFilters,
           filters,
           currentFilter,
           search,
@@ -216,7 +216,7 @@ const AdvancedFilters = ({
     } else {
       setSuggestions([])
     }
-  }, [searchText, hierarchy, searchParams, filters, currentFilter, currentProduct]);
+  }, [searchText, hierarchy, globalFilters, filters, currentFilter, currentProduct]);
 
   const filterOptions = filters?.filter(
     (item) => !!item.enabled
@@ -296,7 +296,7 @@ const AdvancedFilters = ({
                 }}
                 onSubmit={handleExtendedFilterSelection}
                 onTextChange={(text) => setSearchText(text)}
-                onSelect={scrollToBottomAutoComplete}
+                onSelect={() => { }}
               />
               :
               <MultiSelect

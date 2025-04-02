@@ -3,9 +3,12 @@ import { devices, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const JobCompensationContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
-  grid-area: five;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  flex: 1;
 `;
 
 export const EmptyContainer = styled.div`

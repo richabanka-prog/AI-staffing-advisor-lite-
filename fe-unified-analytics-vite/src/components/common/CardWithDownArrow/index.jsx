@@ -7,6 +7,7 @@ import {
   CardContent,
   TooltipArrow,
 } from "./styles";
+import { calculateArrowLeft } from "./helpers";
 
 const CardWithDownArrow = ({ data, textColor, ...props }) => {
   const [cardWidth, setCardWidth] = useState(0);
@@ -19,6 +20,8 @@ const CardWithDownArrow = ({ data, textColor, ...props }) => {
     }
   }, []);
 
+  const left = calculateArrowLeft(data?.value, data?.label)
+
   return (
     <CardWithDownArrowContainer
       {...props}
@@ -26,14 +29,15 @@ const CardWithDownArrow = ({ data, textColor, ...props }) => {
       cardWidth={cardWidth}
       ref={myElementRef}
       width={data.width}
+      value={data.value}
     >
       <CardContent>
         <Score color={!!textColor ? textColor : data.color}>
-          {!!data && data.value}
+          {!!data && data.labelValue}
         </Score>
         <Label>{!!data && data.label}</Label>
       </CardContent>
-      <TooltipArrow value={parseInt(data.value)} />
+      <TooltipArrow value={parseInt(data.value)} left={left} />
     </CardWithDownArrowContainer>
   );
 };

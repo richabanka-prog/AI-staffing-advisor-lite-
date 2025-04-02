@@ -1,8 +1,8 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const TabContainer = styled.div`
   display: flex;
-  background-color: #ffffff;
+  background-color: #E2E8F0;
 
   a {
     text-decoration: none;
@@ -21,8 +21,8 @@ export const Option = styled.div`
     props.active
       ? "2px solid #283593"
       : props.disabled
-        ? "none"
-        : "2px solid #FFFFFF"};
+      ? "none"
+      : "2px solid #FFFFFF"};
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   display: flex;
   align-items: center;
@@ -32,9 +32,16 @@ export const Option = styled.div`
   &:hover {
     background-color: #edf2f7;
     border-bottom: ${(props) =>
-    props.active ? "2px solid #283593" : "2px solid #EDF2F7"};
+      props.active ? "2px solid #283593" : "2px solid #EDF2F7"};
   }
+  ${(props) =>
+    props.tabOptionStyle &&
+    typeof props.tabOptionStyle === "function" &&
+    css`
+      ${props.tabOptionStyle(props)}
+    `}
 `;
+
 export const Badge = styled.div`
   background-color: #64748b;
   display: flex;

@@ -1,9 +1,10 @@
 export const SPEND_OVERVIEW_CONFIG = {
   "showTitle": true,
   "title": "Spend overview",
-  "labelTargetKey": "career_site_events.event_source",
+  label: "Spend",
+  "labelTargetKey": "spend_overview.spend_source",
   "labelValueKey": "value",
-  "valueTargetKey": "career_site_events.total_users",
+  "valueTargetKey": "spend_overview.total_spend",
   "valueValueKey": "value",
   "colors": [
     "#649EF5",
@@ -12,47 +13,20 @@ export const SPEND_OVERVIEW_CONFIG = {
     "#ED8C8C",
     "#A7A7A7"
   ],
-  "isTriggerLocalFilterRequired": false,
   "orientation": "vertical"
 }
 
 export const SPEND_OVERVIEW_DATA = [
   {
-    "career_site_events.event_source": {
-      "value": "CRM"
+    "spend_overview.spend_source": {
+      "value": "Programmatic"
     },
-    "career_site_events.percent_total_visitors": {
-      "value": 0.5870755750273823,
-      "rendered": "1%"
+    "spend_overview.currency": {
+      "value": "£"
     },
-    "career_site_events.total_users": {
-      "value": 134
-    }
-  },
-  {
-    "career_site_events.event_source": {
-      "value": "ORGANIC"
-    },
-    "career_site_events.percent_total_visitors": {
-      "value": 85.6736035049288,
-      "rendered": "86%"
-    },
-    "career_site_events.total_users": {
-      "value": 19555,
-      "rendered": "19,555"
-    }
-  },
-  {
-    "career_site_events.event_source": {
-      "value": "Others"
-    },
-    "career_site_events.percent_total_visitors": {
-      "value": 13.739320920043813,
-      "rendered": "14%"
-    },
-    "career_site_events.total_users": {
-      "value": 3136,
-      "rendered": "3,136"
+    "spend_overview.total_spend": {
+      "value": 285791.57384817822,
+      "rendered": "285,791.57"
     }
   }
 ]

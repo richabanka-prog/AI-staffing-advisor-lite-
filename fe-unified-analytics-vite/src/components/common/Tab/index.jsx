@@ -8,10 +8,14 @@ import {
   Badge,
 } from "./styles";
 
+import Icon from "../Icon";
+
 const Tab = ({
   options,
   displayKey = "title",
   badgeKey = "badge",
+  iconKey = "icon",
+  activeIconKey = "activeIcon",
   selected,
   onTabChange,
   tabOptionStyle,
@@ -51,6 +55,7 @@ const Tab = ({
             }}
             tabOptionStyle={tabOptionStyle}
           >
+            {!!item?.[iconKey] && <Icon name={active === item[displayKey] ? (item?.[activeIconKey] || item[iconKey]) : item[iconKey]} alt={item[displayKey]} />}
             {!!item?.renderTitleText
               ? item.renderTitleText()
               : item[displayKey]}

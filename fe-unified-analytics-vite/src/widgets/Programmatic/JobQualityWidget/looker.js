@@ -29,10 +29,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -54,8 +56,11 @@ looker.plugins.visualizations.add({
     console.log("data in job quality widget", data);
 
     const viewMoreDisabled = (() => {
-      if (!queryResponse.applied_filters["job_quality.agency_id"]?.value) return true
-      if (!queryResponse.applied_filters["job_quality.client_id"]?.value) return true;
+      if (
+        !queryResponse.applied_filters["sub_accounts.account_id"]?.value ||
+        !queryResponse.applied_filters["sub_accounts.sub_account_id"]?.value ||
+        !queryResponse.applied_filters["job_quality.client_id"]?.value
+      ) return true
       return false
     })()
 
@@ -71,7 +76,7 @@ looker.plugins.visualizations.add({
     console.log("uiConfig in job quality widget", uiConfig);
 
     this.chart = ReactDOM.render(
-      <div style={{ width: '100%' }}>
+      <div style={{ width: '100%', height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <JobQualityWidget

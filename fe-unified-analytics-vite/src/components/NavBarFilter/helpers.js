@@ -5,7 +5,8 @@ import {
   STATUS_OPTIONS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS
+  UNIFIED_VIEW_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS
 } from "../../constants/AppConstants";
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }]
@@ -26,14 +27,13 @@ export const DROPDOWN_ENTITY = {
   ACCOUNTS: "Accounts",
   SUB_ACCOUNTS: "Subaccounts",
   SITES: "Sites",
-  AGENCY: "Instances",
   CLIENT: "Clients",
   CAMPAIGN: "Campaigns",
   JOB_GROUP: "Job Groups",
 };
 
 export const getAccounts = (hierarchyData = []) => {
-  return ACCOUNTS.concat(hierarchyData.map(item => ({ ...item, value: item.accountName, id: item.accountId })));
+  return ACCOUNTS.concat(hierarchyData.map(item => ({ ...item, value: item.name, id: item.id })));
 }
 
 export const getSubAccounts = (accountId, accounts) => {
@@ -43,7 +43,7 @@ export const getSubAccounts = (accountId, accounts) => {
 
   const account = accounts.find(acc => acc.id === accountId)
   if (!!account?.subAccounts?.length) {
-    return SUB_ACCOUNTS.concat(account.subAccounts.map(item => ({ ...item, value: item.subAccountName, id: item.subAccountId })))
+    return SUB_ACCOUNTS.concat(account.subAccounts.map(item => ({ ...item, value: item.name, id: item.id })))
   }
 
   return SUB_ACCOUNTS
@@ -51,7 +51,12 @@ export const getSubAccounts = (accountId, accounts) => {
 
 export const getSites = (subAccountId, subAccounts) => {
   if (!subAccountId || !subAccounts?.length) {
-    return SITES;
+    const allSubAccounts = subAccounts.filter(item => !!item.id)
+    const allSites = allSubAccounts.flatMap(item => item?.sites).filter(Boolean)
+    return [
+      ...SITES,
+      ...allSites?.map(item => ({ ...item, value: item.name, id: item.id }))
+    ]
   }
 
   const subAccount = subAccounts.find(acc => acc.id === subAccountId)
@@ -80,34 +85,29 @@ export const getAgencyOptions = (hierarchyData, exchangeVisibility) => {
   return AGENCIES.concat(activeAgencyOptions);
 };
 
-export const getClientOptions = (agencyFilter, agencyOptions) => {
-  if (!agencyFilter) {
-    return CLIENTS;
+export const getClientOptions = (subAccountId, subAccountOptions) => {
+  if (!subAccountId) {
+    const allSubAccounts = subAccountOptions.filter(item => !!item.id)
+    const allClients = allSubAccounts.flatMap(item => item.clients).filter(Boolean)
+    return [
+      ...CLIENTS,
+      ...allClients
+        .filter(client => client.status === STATUS_OPTIONS.ACTIVE || client.status === STATUS_OPTIONS.PAUSED)
+        .map(item => ({ ...item, value: item.name, id: item.id }))
+    ]
   }
 
-  const clientOptions = agencyFilter.split(",").reduce((acc, curr) => {
-    const currentAgency = agencyOptions.find((agency) => agency.id === curr);
-    if (currentAgency?.clients?.length > 0) {
-      acc = acc.concat(currentAgency?.clients);
-    }
-    return acc;
-  }, []);
+  const subAccount = subAccountOptions.find(acc => acc.id === subAccountId)
 
-  if (!clientOptions || clientOptions.length === 0) {
-    return CLIENTS;
+  if (!!subAccount?.clients?.length) {
+    return [
+      ...CLIENTS,
+      ...subAccount.clients
+        .filter(client => client.status === STATUS_OPTIONS.ACTIVE || client.status === STATUS_OPTIONS.PAUSED)
+        .map(item => ({ ...item, value: item.name, id: item.id }))
+    ]
   }
-
-  const activeClientOptions = clientOptions.filter(
-    (companyDataObj) =>
-      companyDataObj.status === STATUS_OPTIONS.ACTIVE ||
-      companyDataObj.status === STATUS_OPTIONS.PAUSED
-  );
-
-  const mappedClientOptions = activeClientOptions.map((companyDataObj) => ({
-    ...companyDataObj,
-    value: companyDataObj.name,
-  }));
-  return CLIENTS.concat(mappedClientOptions);
+  return CLIENTS
 };
 
 export const getCampaignOptions = (clientFilter, clientOptions) => {
@@ -178,6 +178,20 @@ export const getJobGroupOptions = (campaignFilter, campaignOptions) => {
   return JOB_GROUPS.concat(mappedJobGroupOptions);
 };
 
+export const getAccountSubAccountOptions = (hierarchy) => {
+  if (!hierarchy?.length) {
+    return [];
+  }
+  return hierarchy.map(account => ({
+    id: account.id,
+    title: account.name,
+    options: [
+      { id: SUB_ACCOUNTS[0].id, display: SUB_ACCOUNTS[0].value, accountId: account.id },
+      ...account.subAccounts.map(subAccount => ({ id: subAccount.id, display: subAccount.name, accountId: account.id })),
+    ]
+  }))
+}
+
 export const getCurrentLevel = (navFilters, product) => {
   if (!product) return ""
 
@@ -185,23 +199,17 @@ export const getCurrentLevel = (navFilters, product) => {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
       if (!!navFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) return DROPDOWN_ENTITY.JOB_GROUP
       if (!!navFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return DROPDOWN_ENTITY.CAMPAIGN
-      if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
-      return DROPDOWN_ENTITY.AGENCY
+      return DROPDOWN_ENTITY.CLIENT
     case CAREER_SITE_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
-      if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
-      return DROPDOWN_ENTITY.ACCOUNTS
+      return DROPDOWN_ENTITY.SITES
     case CRM_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
       if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
       if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return DROPDOWN_ENTITY.SITES
     default:
       return ""
   }
@@ -214,7 +222,8 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
       return {
         ...navFilters,
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: globalFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: globalFilters[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
@@ -233,10 +242,20 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       }
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      if (!!navFilters[LOOKER_FILTER_KEYS.SITE_ID]) return DROPDOWN_ENTITY.SITES
-      if (!!navFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return DROPDOWN_ENTITY.CLIENT
-      if (!!navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
-      return DROPDOWN_ENTITY.ACCOUNTS
+      return {
+        ...navFilters,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+      }
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return {
+        ...navFilters,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
+      };
     default:
       return ""
   }
@@ -247,7 +266,8 @@ export const getCurrentEntity = (globalFilters, product) => {
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
-      if (!globalFilters[LOOKER_FILTER_KEYS.AGENCY_ID]) return LOOKER_FILTER_KEYS.AGENCY_ID
+      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]) return LOOKER_FILTER_KEYS.CLIENT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) return LOOKER_FILTER_KEYS.CAMPAIGN_ID
       return LOOKER_FILTER_KEYS.JOB_GROUP_ID
@@ -262,7 +282,49 @@ export const getCurrentEntity = (globalFilters, product) => {
       if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
       return LOOKER_FILTER_KEYS.SITE_ID
+    case JOB_SITE_IDENTIFIERS.productKey:
+      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
+      return LOOKER_FILTER_KEYS.SITE_ID
     default:
       return ""
   }
+}
+
+export const isFiltersValid = (hierarchy, filters) => {
+  const {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+  } = filters;
+
+  const accountOptions = getAccounts(hierarchy)
+  const subAccountOptions = getSubAccounts(accountId, accountOptions)
+
+  if (accountId) {
+    const isAccountsValid = accountOptions.length > 1 || accountOptions?.[0]?.id !== ""
+    if (!isAccountsValid) return false
+    const account = accountOptions.find(item => item.id === accountId)
+    if (!account) return false
+  }
+  if (subAccountId) {
+    const isSubAccountsValid = subAccountOptions.length > 1 || subAccountOptions?.[0]?.id !== ""
+    if (!isSubAccountsValid) return false
+    const subAccount = subAccountOptions.find(item => item.id === subAccountId)
+    if (!subAccount) return false
+  }
+  return true
+}
+
+export const isProductAccessible = ({
+  products,
+  hierarchy,
+  globalFilters,
+  currentProduct
+}) => {
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item?.productKey === currentProduct?.productKey) ||
+    !hierarchy?.[currentProduct?.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+  return !isLocked
 }

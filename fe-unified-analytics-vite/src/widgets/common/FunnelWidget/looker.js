@@ -56,22 +56,21 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("data funnel widget >>>>>>", data);
+    console.log(`data in ${config?.title || ""} funnel widget`, data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig);
     }
-    console.log("configs funnel widget", configs);
+    console.log(`configs in ${config?.title || ""} funnel widget`, configs);
 
-    console.log("queryResponse funnel widget", queryResponse);
+    console.log(`queryResponse in ${config?.title || ""} funnel widget`, queryResponse);
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in funnel widget", uiConfig);
+    console.log(`uiConfig in ${config?.title || ""} funnel widget`, uiConfig);
 
     const targetKeys = configs?.filterTargets || []
-    console.log("filter targets in funnel widget", targetKeys)
 
     const filters = {};
     targetKeys?.forEach((item) => {

@@ -4,29 +4,17 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const TrendsAnalysisContainer = styled.div`
   padding: 0 1rem;
   background-color: white;
-  grid-area: seven;
-  max-height: 500px;
-  border-radius: 0.5rem;
-`;
-
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 40vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  flex: 1;
 `;
 
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-bottom: 2rem;
 `;
 
 export const HeaderContainer = styled.div`
@@ -101,9 +89,9 @@ export const Legend = styled.span`
     background-color: #249e97;
 
     ${(props) =>
-      !!props.screenWidth &&
-      props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-      css`
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
         margin-left: 0;
         width: 0.8rem;
       `}

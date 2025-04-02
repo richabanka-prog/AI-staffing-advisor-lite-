@@ -42,14 +42,13 @@ export const handleFetchAndSaveAccessToken = async () => {
   }
 };
 
-const getAccountAppUrl = () => {
+export const getAccountAppUrl = () => {
   if (window.location.origin.includes("localhost")) {
     return "http://localhost:4300";
   }
 
-  let runtimeConf = ACCOUNTS_APP_URL;
-  return runtimeConf || window.location.origin.replace("analytics", "accounts");
-};
+  return ACCOUNTS_APP_URL
+}
 
 const cleanUpUACookies = () => {
   // if (window["safari"] !== undefined) {
@@ -118,6 +117,13 @@ export const logoutAndInvalidate = () => {
   cleanUp();
   const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
     }&productId=${UA_PRODUCT_ID}&invalidate=true`;
+  window.location.href = url;
+};
+
+export const logoutAndValidate = () => {
+  cleanUp();
+  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
+    }&productId=${UA_PRODUCT_ID}&logoutAndValidate=true`;
   window.location.href = url;
 };
 

@@ -4,7 +4,7 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const PieChartWithLegendsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   padding: 0.8rem 1rem;
   background: #ffffff;
   height: 100%;
@@ -16,6 +16,7 @@ export const Header = styled.div`
   -webkit-box-pack: justify;
   gap: 1rem;
   align-items: center;
+  padding-right: 0.7rem;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -25,12 +26,19 @@ export const Header = styled.div`
       margin-bottom: 0.5rem;
     `}
 `;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+`
 export const ContentContainer = styled.div`
   display: flex;
+  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
   align-items: center;
   gap: 1rem;
   justify-content: center;
-  flex: 1;
+  flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
+  height: 100%;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -44,6 +52,12 @@ export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  flex: ${props => props.orientation === "horizontal" ? "initial" : "1 1 auto"};
+  height: 100%;
+  max-height: 10rem;
+  overflow-y: auto;
+  justify-content: ${props => props.orientation === "horizontal" ? "center" : "flex-start"};
+  align-items: flex-start;
 `;
 export const Legend = styled.div`
   display: flex;
@@ -62,18 +76,12 @@ export const Label = styled.div`
   font-weight: 400;
   white-space: nowrap;
 `;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
+
 export const IconContainer = styled.div`
   position: relative;
   overflow: visible;
-`
+  display: flex;
+`;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
@@ -107,4 +115,20 @@ export const Arrow = styled.div`
   border-right: 10px solid transparent;
   border-top: 10px solid #e2e8f0;
   transform: rotateZ(180deg);
+`;
+
+export const StatContainer = styled.div``;
+
+export const StatValue = styled.div`
+  color: var(--gray-text-04, #3d4759);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+`;
+
+export const StatLabel = styled.div`
+  color: var(--Plain-Gray-500, #6b7280);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: normal;
 `;

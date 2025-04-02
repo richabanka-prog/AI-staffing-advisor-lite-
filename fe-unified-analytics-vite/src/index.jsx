@@ -17,13 +17,11 @@ import { FontStyles, GlobalStyle } from "./styles/GlobalStyles";
 import {
   SENTRY_DSN,
   SENTRY_RELEASE,
-  SENTRY_ENVIRONMENT
+  SENTRY_ENVIRONMENT,
+  MAINTENANCE_MODE
 } from "./constants/Environment"
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
-
-
-const MANINTANENCE_MODE = import.meta.env.UA_MAINTAINENCE === "true"
 
 Sentry.init({
   dsn: SENTRY_DSN,
@@ -55,7 +53,7 @@ Sentry.init({
   replaysOnErrorSampleRate: 1.0,
 });
 
-const AppToRender = MANINTANENCE_MODE ? Maintenance : App
+const AppToRender = MAINTENANCE_MODE ? Maintenance : App
 
 root.render(
   <>

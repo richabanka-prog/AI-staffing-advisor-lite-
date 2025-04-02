@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 export const ColumnSelectionContainer = styled.div`
   background-color: #FFFFFF;
-  width: 50vw;
+  min-width: 50vw;
   height: 70vh;
   box-shadow: 0px 4px 6px 0px #0000000D;
   box-shadow: 0px 10px 15px 0px #0000001A;

@@ -1,40 +1,86 @@
-import { useQueries } from "react-query";
-import {
-  buildCategoriesPayload,
-  buildLocationsPayload,
-} from "../pages/MarketInsights/apiHelpers";
+import { useQuery } from "react-query";
 
 import { getLookerData } from "../services/apis";
-import { withTracing } from "../utils/helpers";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
-export const useFetchCategoriesAndLocationsData = (filters, category) => {
-  const categoryQueryEnabled =
-    !!category &&
-    !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
-    !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+export const useFetchCategories = (payload, apiEnabled) => {
+  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
 
-  return useQueries([
+  return useQuery(
+    ["categories", { ...payload?.filters }],
+    () => (
+      getLookerData(payload)
+    ),
     {
-      queryKey: ["categories", { ...filters }],
-      queryFn: () =>
-        withTracing(getLookerData, buildCategoriesPayload(filters)),
       staleTime: Infinity,
-      keepPreviousData: true,
       retry: 1,
-      enabled:
-        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) &&
-        !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      enabled
     },
+  );
+}
+
+export const useFetchMarketLocations = (payload, apiEnabled) => {
+  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+
+  return useQuery(
+    ["marketLocations", { ...payload?.filters }],
+    () => (
+      getLookerData(payload)
+    ),
     {
-      queryKey: ["locations", { ...filters, category }],
-      queryFn: () =>
-        withTracing(getLookerData, buildLocationsPayload(filters, category)),
       staleTime: Infinity,
-      keepPreviousData: true,
       retry: 1,
-      enabled: categoryQueryEnabled,
+      enabled
     },
-  ]);
-};
+  );
+}
+
+export const useFetchCompetitorsLocations = (payload, apiEnabled) => {
+  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
+
+  return useQuery(
+    ["competitorsLocations", { ...payload?.filters }],
+    () => (
+      getLookerData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled
+    },
+  );
+}
+
+export const useFetchCompetitors = (payload, apiEnabled) => {
+  const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+
+  return useQuery(
+    ["competitors", { ...payload?.filters }],
+    () => (
+      getLookerData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled
+    },
+  );
+}
+
+export const useFetchLastUpdatedAt = (payload) => {
+  const enabled = !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+
+  return useQuery(
+    ["lastUpdatedAt", { ...payload?.filters }],
+    () => (
+      getLookerData(payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled
+    },
+  );
+}
+

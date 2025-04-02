@@ -3,22 +3,14 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const TimeDistributionContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
   position: relative;
   padding-left: 1rem;
   padding-right: 1rem;
-`;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 40vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-    font-size: 1rem;
-  }
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  flex: 1;
 `;
 export const HeaderContainer = styled.div`
   width: 100%;
@@ -114,7 +106,8 @@ export const Arrow = styled.div`
 export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
-  margin-right: 3rem;
+  margin-right: 1rem;
+  margin-top: -0.2rem;
 
   .GlobeIcon {
     height: 1rem;

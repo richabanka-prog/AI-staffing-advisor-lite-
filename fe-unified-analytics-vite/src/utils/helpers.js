@@ -9,11 +9,12 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   DEVICE_SIZES_PX,
+  PROGRAMMATIC_IDENTIFIERS,
+  CURRENCY_KEY_TO_SIGN_MAP,
 } from "../constants/AppConstants";
-import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../constants/AppRoutes";
+import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { LOOKER_MODEL } from "../constants/Environment";
 
 const COMMA_ESCAPE = "^,";
 const SPACE_ESCAPE = "^ ^ ";
@@ -32,8 +33,10 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   width: "100%",
 };
 
-export const getModel = () => {
-  return LOOKER_MODEL;
+export const getModel = (models, key) => {
+  if (!models) return ""
+  if (!!key) return models[key]
+  return models[PROGRAMMATIC_IDENTIFIERS.modelKey]
 };
 
 export const formatNumberThousandSeparated = (
@@ -214,6 +217,7 @@ export const formatUAData = ({
   const unit = UNITS_CONFIG.find((item) =>
     column.toLocaleLowerCase().includes(item.name)
   )?.type;
+
 
   switch (unit) {
     case "currency": {
@@ -494,7 +498,7 @@ export const getScreenName = () => {
   if (window.location.pathname === REPORTS_ROUTE) {
     return "Reports";
   }
-  if (window.location.pathname === MARKET_INSIGHTS_ROUTE) {
+  if (window.location.pathname.includes(MARKET_INSIGHTS_ROUTE)) {
     return "Market Insights";
   }
   if (window.location.pathname === CRM_ROUTE) {
@@ -502,6 +506,9 @@ export const getScreenName = () => {
   }
   if (window.location.pathname === CAREER_SITE_ROUTE) {
     return "Career Analytics";
+  }
+  if (window.location.pathname === JOB_SITE_ROUTE) {
+    return "Job Site Analytics";
   }
   return "Programmatic Analytics";
 };
@@ -519,3 +526,27 @@ export const getDropdownOptionsStyles = (uiConfig) => ({
       : {},
   customOptionsContainerStyle: CUSTOM_OPTIONS_CONTAINER_STYLE,
 });
+
+export const getYAxisLabel = (displayKey, currency) => {
+  const type = UNITS_CONFIG.find(
+    (item) => item.name === displayKey.toLowerCase()
+  )?.type;
+  if (type === "currency") {
+    return `${displayKey} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`;
+  }
+  if (type === "percentage") {
+    return `${displayKey} (%)`;
+  }
+  return displayKey;
+};
+
+export const getChartHeight = (screenWidth, config, defaultHeightMobile, defaultHeightTablet, defaultHeight) => {
+  if (screenWidth) {
+    if (screenWidth < DEVICE_SIZES_PX.MOBILE)
+      return config?.chartHeightMobile || defaultHeightMobile;
+    if (screenWidth < DEVICE_SIZES_PX.TABLET)
+      return config?.chartHeight || defaultHeightTablet;
+    return config?.chartHeight || defaultHeight;
+  }
+  return defaultHeight;
+}

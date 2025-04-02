@@ -3,6 +3,7 @@ import axios from "axios";
 import {
   cleanupAllCookies,
   logoutAndInvalidate,
+  logoutAndValidate,
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
 } from "./authHelper";
@@ -10,8 +11,10 @@ import { getItemFromLocalStorage, setItemInLocalStorage } from "./commonHelper";
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, REFRESH_TOKEN_LS_KEY } from "../constants/AppConstants";
 import { LOOKER_URL as LOOKER_URL_ENV } from "../constants/Environment";
 
-let LOOKER_URL = LOOKER_URL_ENV || "";
-LOOKER_URL = LOOKER_URL.startsWith("https") ? LOOKER_URL : `https://${LOOKER_URL}`;
+let LOOKER_URL = LOOKER_URL_ENV
+LOOKER_URL = LOOKER_URL.startsWith("https")
+  ? LOOKER_URL
+  : `https://${LOOKER_URL}`;
 
 export const userClient = axios.create({
   baseURL: "/user/v1",
@@ -77,7 +80,7 @@ userClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status) {
-      logoutAndInvalidate();
+      logoutAndValidate();
     }
     return Promise.reject(error);
   }

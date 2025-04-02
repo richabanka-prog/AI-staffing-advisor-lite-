@@ -7,26 +7,27 @@ import {
   Options,
   Selection,
   Footer,
-  EmptyContainer,
   Body,
   BlankLine,
 } from "./styles";
 
 import Checkbox from "../../../components/common/Checkbox";
-import EmptyText from "../../../components/common/EmptyText";
 import Button from "../../../components/common/Button";
 import RadioButton from "../../../components/common/RadioButton";
 import Title from "../../../components/common/Title";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import FilterGroup from "./FilterGroup";
 
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
-import FilterGroup from "./FilterGroup";
 import Mixpanel from "../../../services/MixPanel";
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../../configs/Programmatic/HiringFunnel";
 import { SOURCE_WISE_CONFIG_HOME } from "../../../configs/Programmatic/SourceWise";
+import { useGlobalFiltersStore } from "../../../stores/global";
+import { useShallow } from "zustand/react/shallow";
 
 const FilterWidget = ({
   data,
@@ -51,12 +52,21 @@ const FilterWidget = ({
     }
   };
 
+  const { globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
+
   const onSubmit = () => {
     if (onFilterChange) {
       let payload = null;
+      const ordered = filterGroups
+        .flatMap(item => item.options.map(opt => opt.filterValue))
+        .filter(item => selected.includes(item))
       if (config?.combineFilterValues) {
         payload = {
-          [config?.filtersToUpdate[0].name]: selected.join(","),
+          [config?.filtersToUpdate[0].name]: ordered.join(","),
         };
       } else {
         payload = {
@@ -70,9 +80,9 @@ const FilterWidget = ({
         };
       }
       if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
-        payload["sortOrder"] = selected.join(",");
-        for (let index = 0; index < selected.length; index++) {
-          payload[`row${index + 1}`] = selected[index];
+        payload["sortOrder"] = ordered.join(",");
+        for (let index = 0; index < ordered.length; index++) {
+          payload[`row${index + 1}`] = ordered[index];
         }
       }
       setPreviousSelected(selected);
@@ -162,13 +172,29 @@ const FilterWidget = ({
     return [];
   }, [data, selected, filters, config, dashboardKey]);
 
+  const filterOptionsBasedOnFilteredData = (filterGroup, filteredData) => {
+    const allowedFilterOptions = new Set(
+      filteredData?.map((option) => option?.["filter_data.attributes"])
+    );
+    return filterGroup?.map((group) => {
+      const filteredOptions = group.options.filter((option) =>
+        allowedFilterOptions.has(option.filterValue)
+      );
+      return { ...group, options: filteredOptions };
+    });
+  }
+
+
   useEffect(() => {
     if (!!filteredData?.length && !!config) {
-      const initialFilterGroups = parseGroupData(filteredData, config);
+      const key = `${dashboardKey}-${globalFilters?.clientId || "order"}`
+      const storedFilterGroup = JSON.parse(localStorage.getItem(key));
+      const updatedStoredFilterGroup = filterOptionsBasedOnFilteredData(storedFilterGroup, filteredData);
+      const initialFilterGroups = updatedStoredFilterGroup || parseGroupData(filteredData, config);
       setFilterGroups(initialFilterGroups);
       setPreviousGroups(initialFilterGroups);
     }
-  }, [filteredData, config]);
+  }, [filteredData, config, dashboardKey, globalFilters]);
 
   useEffect(() => {
     let toSet = null;
@@ -270,6 +296,12 @@ const FilterWidget = ({
           }
         });
       });
+
+      const key = `${dashboardKey}-${globalFilters?.clientId || "order"}`
+      localStorage.setItem(
+        key,
+        JSON.stringify(filterGroupsCopy)
+      );
       setSelected(final);
       setFilterGroups(filterGroupsCopy);
     }
@@ -292,9 +324,7 @@ const FilterWidget = ({
         config.inputType === "radio" &&
         !!config?.title && <BlankLine />}
       {!filteredData?.length && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
+        <WidgetEmptyState />
       )}
       <Body>
         {!!filteredData?.length &&

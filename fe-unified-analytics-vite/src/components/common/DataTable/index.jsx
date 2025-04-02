@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   useReactTable,
   getCoreRowModel,
@@ -7,6 +7,8 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
 } from "@tanstack/react-table";
+import { compareAsc, parse } from 'date-fns';
+
 
 import { EmptyContainer, TableContainer, Thead } from './styles'
 
@@ -14,21 +16,34 @@ import Th from "../Th";
 import Td from "../Td";
 import EmptyText from '../EmptyText';
 
+import { DATE_SORT_TYPES } from '../../../constants/ReportsConstants';
+
 const DataTable = ({
   data,
   columns: cols,
   searchText = "",
   page,
+  pageSize = 10,
   pinnedColumns = [],
   className,
-  headerOptionsEnabled = true,
+  headerOptionsEnabled = false,
+  sortingEnabled = true,
   onPageCountChange,
   onPinnedColumnsChange,
   tableContainerStyle = {}
 }) => {
-  const [columns, setColumns] = useState([])
+  // const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
 
+  const columns = useMemo(() => {
+    if (!!pinnedColumns?.length) {
+      const newCols = cols.map((col) => ({ ...col, isPinned: pinnedColumns.includes(col.id) }))
+      newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
+      return [...newCols];
+    } else {
+      return cols
+    }
+  }, [cols, pinnedColumns])
 
   const table = useReactTable({
     data,
@@ -40,11 +55,45 @@ const DataTable = ({
     getSortedRowModel: getSortedRowModel(),
     state: {
       globalFilter: searchText,
-      sorting
+      sorting,
+      pagination: {
+        pageSize: pageSize,
+        pageIndex: page - 1
+      },
     },
     onSortingChange: setSorting,
+    sortingFns: {
+      dateSortingFn: (rowA, rowB, columnId) => {
+        const { key, sortType } = JSON.parse(columnId)
+        if (!sortType) return 0
+        try {
+          switch (sortType) {
+            case DATE_SORT_TYPES.DAY: {
+              const valueA = parse(rowA.original[key], "MM/dd/yyyy", new Date());
+              const valueB = parse(rowB.original[key], "MM/dd/yyyy", new Date());
+              return compareAsc(valueA, valueB)
+            }
+            case DATE_SORT_TYPES.WEEK: {
+              const valueA = parse(rowA.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
+              const valueB = parse(rowB.original[key].split(" - ")[0], "MM/dd/yyyy", new Date());
+              return compareAsc(valueA, valueB);
+            }
+            case DATE_SORT_TYPES.MONTH: {
+              const valueA = parse(rowA.original[key], "MMM", new Date());
+              const valueB = parse(rowB.original[key], "MMM", new Date());
+              return compareAsc(valueA, valueB);
+            }
+            default: {
+              return 0;
+            }
+          }
+        } catch (error) {
+          console.error('Error parsing date:', error);
+          return 0;
+        }
+      }
+    }
   });
-
 
   const handleOptionSelect = (id, opt) => {
     switch (opt.title) {
@@ -63,7 +112,7 @@ const DataTable = ({
   const onPinColumn = (id, isPinned = true) => {
     const newCols = columns.map((col) => ({ ...col, isPinned: col.id === id ? isPinned : !!col.isPinned }))
     newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
-    setColumns(newCols);
+    // setColumns(newCols);
     if (onPinnedColumnsChange) {
       onPinnedColumnsChange(newCols.filter(item => item.isPinned).map(item => item.id))
     }
@@ -90,17 +139,26 @@ const DataTable = ({
     } else if (type === "header") {
       let left = 0
       const cells = header.headers
+      // if (index === 3 || index === 2) {
+      //   console.log({ cells, columns, isPinned: columns[index].isPinned, size: cells.find(item => item.index === index).column.getSize() })
+      // }
       for (let i = 0; i < index; i++) {
         const isPinned = columns[index].isPinned
-        const size = cells[i].column.getSize()
-        if (isPinned) {
-          left += (size - (size * 0.11))
-        } else {
-          left += size
-        }
+        const size = cells.find(item => item.index === index).column.getSize()
+        // if (index === 4) {
+        //   console.log({ column: cells[i].column, isPinned, size, columns, index, i, cells })
+        // }
+        left += size
+        // if (isPinned) {
+        //   left += (size - (size * 0.11))
+        // } else {
+        //   left += size
+        // }
       }
       const ths = [...document.querySelectorAll("th")]
       let left2 = ths.slice(0, index).reduce((acc, item) => (acc += item.clientWidth), 0)
+      if (index < 4) {
+      }
       return left2
     }
     return 0;
@@ -112,16 +170,6 @@ const DataTable = ({
     }
   }, [page])
 
-  useEffect(() => {
-    if (!!pinnedColumns?.length) {
-      const newCols = cols.map((col) => ({ ...col, isPinned: pinnedColumns.includes(col.id) }))
-      newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
-      setColumns([...newCols]);
-    } else {
-      setColumns(cols)
-    }
-  }, [cols])
-
 
   useEffect(() => {
     const pageCount = table.getPageCount()
@@ -130,12 +178,43 @@ const DataTable = ({
     }
   }, [table.getPageCount()])
 
+  useEffect(() => {
+    const ths = [...document.querySelectorAll("th")]
+    ths.forEach((item, index) => {
+      if (index === 0) {
+        item.style.left = "0px"
+      } else {
+        let left = 0
+        for (let i = 0; i < index; i++) {
+          left += ths[i].clientWidth
+        }
+        item.style.left = `${left}px`
+      }
+    })
+    const trs = [...document.querySelectorAll("tr")]
+    trs.forEach((tr, index) => {
+      const tds = [...tr.querySelectorAll("td")]
+      tds.forEach((item, index) => {
+        if (index === 0) {
+          item.style.left = "0px"
+        } else {
+          let left = 0
+          for (let i = 0; i < index; i++) {
+            left += tds[i].clientWidth
+          }
+          item.style.left = `${left}px`
+        }
+      })
+    })
+  }, [columns, sorting])
+
   return (
     <TableContainer className={className || ""} style={tableContainerStyle}>
       <table
         {...{
           style: {
             width: table.getCenterTotalSize(),
+            border: "none",
           },
         }}
       >
@@ -148,9 +227,9 @@ const DataTable = ({
                     key: header.id,
                     colSpan: header.colSpan,
                     style: {
-                      border: "1px solid #CBD5E0",
+                      border: "1px solid #EDF2F7",
                       background: columns[index].backgroundColor,
-                      left: getLeftStickyPos(index, headerGroup, "header"),
+                      // left: getLeftStickyPos(index, headerGroup, "header"),
                       position: columns.find(col => col.id === header.id).isPinned ? "sticky" : "static",
                       zIndex: columns.find(col => col.id === header.id).isPinned ? "4" : "initial",
                     },
@@ -161,6 +240,7 @@ const DataTable = ({
                     isLastHeaderColumn={index === headers.length - 1}
                     render={flexRender}
                     optionsEnabled={headerOptionsEnabled}
+                    sortingEnabled={sortingEnabled}
                     onOptionSelect={(opt) => handleOptionSelect(header.id, opt)}
                     isPinned={columns.find(col => col.id === header.id).isPinned}
                   />
@@ -191,7 +271,7 @@ const DataTable = ({
                         key: cell.id,
                         style: {
                           width: cell.column.getSize(),
-                          left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
+                          // left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
                           position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static"
                         },
                         isPinned: columns.find(col => col.id === cell.column.id)?.isPinned,

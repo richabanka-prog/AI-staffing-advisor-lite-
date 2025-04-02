@@ -4,10 +4,12 @@ import Switch from "../common/Switch";
 import { JAXItemContainer, JAXItemText } from "./styles";
 
 import {
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
   CURRENCY_KEYS,
   CURRENCY_KEY_TO_SIGN_MAP,
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
+  MARKET_INSIGHTS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { SCHEDULES_ROUTE } from "../../constants/AppRoutes";
@@ -185,12 +187,16 @@ export const getMenuItems = ({
       isDisabled:
         !getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency) || getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency).length <= 1,
     },
-    ...(currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) ? [{
+    ...((currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
+      && currentProduct?.apiIdentifierKey !== MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey
+      && currentProduct?.apiIdentifierKey !== COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey
+      && exchangeVisibility === EXCHANGE_VISIBILITY.OPEN
+    ) ? [{
       text: "Exchange visibility",
       element: () => {
         return getExchangeVisibility(isJaxSet, handleJAXExchange)
       }
-    }] : [],
+    }] : []),
     {
       text: "Scheduled reports",
       prefixIconRequired: true,

@@ -35,10 +35,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -71,8 +73,10 @@ looker.plugins.visualizations.add({
 
     console.log("query response hiring funnel", queryResponse);
     const viewMoreDisabled = (() => {
-      if (!queryResponse.applied_filters["hiring_funnel.agency_id"]?.value) return true
-      if (!queryResponse.applied_filters["hiring_funnel.client_id"]?.value) return true;
+      if (!queryResponse.applied_filters["hiring_funnel.account_id"]?.value ||
+        !queryResponse.applied_filters["hiring_funnel.sub_account_id"]?.value ||
+        !queryResponse.applied_filters["hiring_funnel.client_id"]?.value
+      ) return true
       return false
     })()
     console.log("View more disabled hiring funnel", viewMoreDisabled)
@@ -100,7 +104,7 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: '100%' }}>
+      <div style={{ width: '100%', height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <HiringFunnelWidget data={data} config={configs} sortOrder={sortOrder} uiConfig={uiConfig} onViewMore={onViewMoreFunc} />

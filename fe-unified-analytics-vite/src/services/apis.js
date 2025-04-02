@@ -1,4 +1,4 @@
-import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants";
 import {
   userClient,
   unifiedAnalyticsClient,
@@ -28,6 +28,14 @@ export const getProductsForUser = () => {
   });
 };
 
+export const getUserMetadata = () => {
+  return unifiedServiceClient.get("/user/metadata", {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
 export const getLookerEmbeddedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {
@@ -47,7 +55,8 @@ export const getLookerAccessToken = () => {
 };
 
 export const getHierarchyData = (productId) => {
-  return unifiedServiceClient.get(`/${productId}/hierarchy`, {
+  const url = `/${productId}/hierarchy`
+  return unifiedServiceClient.get(url, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
@@ -55,8 +64,8 @@ export const getHierarchyData = (productId) => {
 }
 
 export const getEntityCount = (payload, pageType) => {
-  return fnaDashboardClient.post(
-    `/entity-count/summary?pageType=${pageType}`,
+  return unifiedServiceClient.post(
+    `/programmatic/entity-count/summary?pageType=${pageType}`,
     payload,
     {
       headers: {
@@ -82,11 +91,13 @@ export const getLookerData = (payload) => {
   });
 };
 
-export const getReportsDownloadUsingRunInlineQuery = (payload) => {
-  return lookerApiClient.post("queries/run/csv", payload, {
+export const getReportsDownloadUsingRunInlineQuery = (payload, format, params) => {
+  return lookerApiClient.post(`queries/run/${format}`, payload, {
     headers: {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
     },
+    responseType: "blob",
+    params,
   });
 };
 
@@ -236,6 +247,56 @@ export const createLookerQueryMap = (payload) => {
 
 export const deleteLookerQueryMap = (queryId) => {
   return unifiedServiceClient.delete(`/looker/queries/${queryId}`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+// Roadmap APIs
+export const getRoadmapFeatures = (status, page = 0, size = 10) => {
+  return unifiedServiceClient.get("/roadmap/features", {
+    params: {
+      status,
+      page,
+      size,
+    },
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const voteRoadmapFeature = (payload) => {
+  const { featureId, isLike } = payload;
+  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`, {}, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const getRoadmapFeature = (featureId) => {
+  return unifiedServiceClient.get(`/roadmap/${featureId}`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+// Insights APIs
+
+export const getInsights = (params) => {
+  return unifiedServiceClient.get("/insights", {
+    params,
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const postFeedback = (payload) => {
+  return unifiedServiceClient.post("/feedback", payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },

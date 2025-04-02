@@ -4,11 +4,12 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const HorizontalBreakupWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   justify-content: space-between;
   padding: 0.8rem 1rem;
   background: #ffffff;
   height: 100%;
+  flex: 1;
 `;
 export const Header = styled.div`
   position: relative;
@@ -23,6 +24,14 @@ export const ContentContainer = styled.div`
   justify-content: center;
   flex: 1;
 `
+export const ChartWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${props => !props.hasDescription ? "1.5rem" : "4rem"};
+  justify-content: flex-end;
+  flex: 1;
+  padding: ${props => props.hasDescription ? "0" : "5rem 1rem 0 1rem"};
+`
 export const Description = styled.p`
   color: #718096;
   font-weight: 400;
@@ -32,14 +41,7 @@ export const Description = styled.p`
   -webkit-box-orient: vertical;
   line-height: 1.25rem;
 `;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
+
 export const IconContainer = styled.div`
   position: relative;
   overflow: visible;

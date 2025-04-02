@@ -1,17 +1,15 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import {
-  parse,
-  startOfWeek,
-  startOfMonth,
-  endOfMonth,
-  endOfWeek,
-} from "date-fns";
 import { useShallow } from "zustand/react/shallow";
 
-import { ProgrammaticContainer } from "./styles";
+import {
+  ProgrammaticContainer,
+  ContentContainer,
+  FiltersContainer,
+  EmptyContainer
+} from "./styles";
 
-import Subheader from "../../components/Subheader";
+import Subheader from "../../components/common/Subheader";
 import EntityCountSummaryData from "../../components/EntityCountSummaryData";
 import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import AdvancedFilters from "../../components/AdvancedFilters";
@@ -19,23 +17,29 @@ import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
 import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
+import Loader from "../../components/common/Loader";
+import Upgrade from "../Upgrade";
+import DetailedInsights from "../../components/SalesDemo/DetailedInsights";
 
 import {
-  DATE_OPTIONS,
   DEVICE_SIZES_PX,
   HOME_DASHBOARD_VIEW,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
-  AMAZON_DEMO_EMAIL,
+  PROGRAMMATIC_IDENTIFIERS,
+  EMAIL_LS_KEY,
+  DEFAULT_COUNTRY_MAP_AMAZON,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
-import { formatDate } from "../../utils/dateHelpers"
 import Mixpanel from "../../services/MixPanel";
 import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters } from "./helpers";
-import { useFetchEntityCountSummary } from "../../api/common";
+import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
+import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 
 export const Programmatic = ({
   viewMoreDb,
@@ -46,25 +50,43 @@ export const Programmatic = ({
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
-  viewMode,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const {
-    dashboards, embedUrl,
-    hierarchy, publisherFilter,
-    exchangeVisibility, views
-  } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
-    embedUrl: state.embedUrl,
-    hierarchy: state.hierarchy,
-    views: state.views,
-    publisherFilter: state.publisherFilter,
-    exchangeVisibility: state.exchangeVisibility
-  })))
-  const globalFilters = useGlobalFiltersStore(state => state.globalFilters)
+    dashboards,
+    hierarchy,
+    publisherFilter,
+    exchangeVisibility,
+    views,
+    products,
+    weekStart,
+    isDemoDashboard,
+    detailedInsightsFigmaLinks
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+      hierarchy: state.hierarchy,
+      views: state.views,
+      publisherFilter: state.publisherFilter,
+      exchangeVisibility: state.exchangeVisibility,
+      products: state.products,
+      weekStart: state.weekStart,
+      isDemoDashboard: state.isDemoDashboard,
+      detailedInsightsFigmaLinks: state.detailedInsightsFigmaLinks
+    }))
+  );
 
-  const [selectedDate, setSelectedDate] = useState(null);
+  const {
+    globalFilters,
+    embedUrl,
+  } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+      embedUrl: state.embedUrl,
+    }))
+  );
+
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
@@ -75,7 +97,12 @@ export const Programmatic = ({
   } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
 
   const localFilters = useMemo(() => {
-    if (!advancedFilters.length) return globalFilters;
+    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    const defaultCountry = (() => {
+      const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
+      return country?.defaultCountry || ""
+    })()
+    if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart), defaultCountry };
     const combined = advancedFilters
       .map((item) => ({
         ...item,
@@ -88,66 +115,44 @@ export const Programmatic = ({
         }),
         {}
       );
-    console.log("localfilters", {
-      ...globalFilters,
-      ...combined,
-    });
     return {
       ...globalFilters,
       ...combined,
+      weekStartDay: String(weekStart),
+      defaultCountry
     };
-  }, [globalFilters, advancedFilters, advancedFilterOptions]);
+  }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
+
+  const salesDemoDashboards = useMemo(() => {
+    if (!isDemoDashboard) return []
+    const dbs = Object.entries(detailedInsightsFigmaLinks).map(([key, value]) => ({
+      title: key,
+      iframeSrc: value
+    }))
+    return dbs
+  }, [detailedInsightsFigmaLinks, isDemoDashboard])
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
-  };
-
-  const onDateChange = (date, option) => {
-    console.log("in date change", date);
-    let toEndDate = date;
-    const weekStartsOn = localStorage.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1
-    if (option.key === "this week" || option.key === "this month") {
-      const start =
-        option.key === "this week"
-          ? startOfWeek(new Date(), { weekStartsOn })
-          : startOfMonth(new Date());
-      const end =
-        option.key === "this week"
-          ? endOfWeek(new Date(), { weekStartsOn })
-          : endOfMonth(new Date());
-      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
-    }
-    if (option.key === "custom") {
-      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
-      if (date === dateOption.getDateFilterString()) {
-        toEndDate = dateOption.getDateFilterStringTillEnd();
+    onTrackMixPanelEvent(
+      "Advance filter change",
+      {
+        "Screen name": "Programmatic Analytics",
+        "Filters Selected": filters
       }
-    }
-    setSearchParams({
-      ...Object.fromEntries([...searchParams]),
-      Date: date,
-      dateProjectedSpend: toEndDate,
-    });
+    );
   };
 
   useEffect(() => {
     if (!!globalFilters) {
       const {
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
         [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
         [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
         [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
         [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
-        Date: date,
       } = globalFilters;
-      if (date) {
-        const [d1, d2] = date.split(" to ");
-        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
-        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
-        setSelectedDate([start, end]);
-      } else {
-        setSelectedDate(null);
-      }
       let doesFilterHaveAdvancedFilters = false
       if (!!filterId) {
         const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
@@ -157,7 +162,8 @@ export const Programmatic = ({
       }
       const prev = prevFilters.current;
       const shouldClear = (doesFilterHaveAdvancedFilters) ? false : (
-        agencyId !== prev?.agencyId ||
+        accountId !== prev?.accountId ||
+        subAccountId !== prev?.subAccountId ||
         clientId !== prev?.clientId ||
         campaignId !== prev?.campaignId ||
         jobGroupId !== prev?.jobgroupId
@@ -200,22 +206,24 @@ export const Programmatic = ({
         (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         hierarchy?.[0]?.clients?.length === 1 &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
+        globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
         globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.clients?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.SUB_ACCOUNT_NAME]: hierarchy?.[0]?.subAccounts?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.subAccounts?.[0]?.clients?.[0]?.name,
         });
 
         return;
       } else if (
         (hierarchy?.length === 1 ||
           exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        globalFilters?.[LOOKER_FILTER_KEYS.AGENCY_ID] === ""
+        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.INSTANCE_NAME]: hierarchy?.[0]?.name,
+          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: hierarchy?.[0]?.name,
         });
 
         return;
@@ -244,10 +252,50 @@ export const Programmatic = ({
     }
   }, [searchParams, views, advancedFilterOptions])
 
-  if (!embedUrl) return null;
+  const isSalesDemo = (() => {
+    if (!isDemoDashboard) return false
+    const key = viewMoreDb?.dashboardKey
+    if (Object.keys(detailedInsightsFigmaLinks).includes(key)) return true
+    return false
+  })()
+
+  const salesDemoModalClasses = (() => {
+    if (!isDemoDashboard || !Object.keys(detailedInsightsFigmaLinks || {})?.length) return {}
+    const keys = Object.keys(detailedInsightsFigmaLinks)
+    const classMap = keys.reduce((acc, key) => {
+      acc[key] = "close"
+      return acc
+    }, {})
+    if (!!isDialogOpen) {
+      if (keys.includes(viewMoreDb?.dashboardKey)) {
+        classMap[viewMoreDb?.dashboardKey] = "open"
+      }
+    }
+    return classMap
+  })()
+
+  const isLoading = !products?.length || !hierarchy || !embedUrl;
+
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) ||
+    !hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (isLocked && !isLoading) {
+    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    return (
+      <Upgrade
+        entity={entity}
+        {...PROGRAMMATIC_IDENTIFIERS.unlockDetails}
+      />
+    )
+  }
 
   return (
     <ProgrammaticContainer
+      isSalesDemo={isSalesDemo}
       className="ProgrammaticContainer"
       isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
     >
@@ -256,45 +304,84 @@ export const Programmatic = ({
           entityCountData={entityCountSummary}
         />
       )}
-      {isCurrentDashboardUADashboard && (
-        <Subheader
-          selectedDate={selectedDate}
-          viewMode={viewMode}
-          onDateChange={onDateChange}
-          datePickerDisabled={isDbLoading}
-          advancedFilters={advancedFilters}
-          advancedFilterOptions={advancedFilterOptions}
-        />
-      )}
-      {isCurrentDashboardUADashboard && (
-        <AdvancedFilters
-          filters={advancedFilterOptions}
-          view={HOME_DASHBOARD_VIEW}
-          onChange={handleFilterSelection}
-          value={advancedFilters}
-          showPublisherFilter={publisherFilter}
-          className="AdvancedFilters_Main"
-          disabled={isDbLoading}
-        />
-      )}
-      <EmbeddedDashboard
-        embedURL={embedUrl}
-        lookerFilter={globalFilters}
-        localWidgetFilters={localFilters}
-        onDbLoad={toggleDbLoad}
-        dashboards={dashboards}
-      />
-      {isDialogOpen && (
-        <Modal onClose={() => toggleDialog(false)}>
-          <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-            <ViewMore
-              dbDetails={viewMoreDb}
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
+      <ContentContainer>
+        {isCurrentDashboardUADashboard && (
+          <Subheader
+            title={PROGRAMMATIC_IDENTIFIERS.display}
+            entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).name}
+            entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
+            advancedFilters={advancedFilters}
+            advancedFilterOptions={advancedFilterOptions}
+            filtersDisabled={isDbLoading}
+            showAdvancedFiltersInForm={true}
+          />
+        )}
+        {isCurrentDashboardUADashboard && (
+          <FiltersContainer>
+            <AdvancedFilters
+              filters={advancedFilterOptions}
+              view={HOME_DASHBOARD_VIEW}
+              onChange={handleFilterSelection}
+              value={advancedFilters}
+              showPublisherFilter={publisherFilter}
+              className="AdvancedFilters_Main"
+              disabled={isDbLoading}
             />
-          </Dialog>
-        </Modal>
-      )}
+          </FiltersContainer>
+        )}
+        {
+          (!!embedUrl && !isLoading) && (
+            <EmbeddedDashboard
+              embedURL={embedUrl}
+              lookerFilter={globalFilters}
+              localWidgetFilters={localFilters}
+              onDbLoad={toggleDbLoad}
+              dashboards={dashboards}
+            />
+          )
+        }
+        {
+          isLoading && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
+      </ContentContainer>
+      {
+        !isSalesDemo && (
+          <>
+            {
+              isDialogOpen && (
+                <Modal onClose={() => toggleDialog(false)}>
+                  <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+                    <ViewMore
+                      dbDetails={viewMoreDb}
+                      advancedFilters={advancedFilters}
+                      advancedFilterOptions={advancedFilterOptions}
+                    />
+                  </Dialog>
+                </Modal>
+              )
+            }
+          </>
+        )
+      }
+      {
+        (!!isDemoDashboard) && (
+          <>
+            {
+              salesDemoDashboards?.map((item) => (
+                <Modal onClose={() => toggleDialog(false)} className={salesDemoModalClasses[item.title]}>
+                  <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+                    <DetailedInsights iframeSrc={item.iframeSrc} />
+                  </Dialog>
+                </Modal>
+              ))
+            }
+          </>
+        )
+      }
       {isJobDialogOpen && (
         <Modal onClose={() => toggleJobDialog(false)}>
           <Dialog

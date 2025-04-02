@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import { getModel } from "../../utils/helpers"
 import { JOB_INSIGHTS_JOB_NAME_KEY, JOB_INSIGHTS_JOB_SCORE_KEY, JOB_SCORE_WIDGET_CONFIG } from "./constants"
 
@@ -20,16 +20,18 @@ export const parseJobInsights = (data) => {
   return jobInsights
 }
 
-export const buildPayload = (filters, config) => {
-  if (!Object.entries(filters || {})?.length || !config) return null
+export const buildPayload = (filters, config, models) => {
+  if (!Object.entries(filters || {})?.length || !config || !models) return null
 
   const filterMap = config.FILTER_MAP
 
   const payload = {
-    "model": getModel(),
+    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
     "view": config.VIEW,
     "pivots": null,
     "filters": {
+      [filterMap.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+      [filterMap.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       [filterMap.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
       [filterMap.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
       [filterMap.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
@@ -51,15 +53,17 @@ export const buildPayload = (filters, config) => {
 export const parseFilters = (filters, fields = []) => {
   if (!Object.keys(filters || {})?.length) return null
 
-  let agencyId, clientId, campaignId, jobGroupId
+  let accountId, subAccountId, clientId, campaignId, jobGroupId
 
-  agencyId = filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "";
+  accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
+  subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
   clientId = filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
   campaignId = filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "";
   jobGroupId = filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "";
 
   const payload = {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,

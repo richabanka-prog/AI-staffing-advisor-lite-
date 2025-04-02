@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { ExpansionsReportContainer } from './styles';
 
@@ -8,24 +9,31 @@ import ReportsLoader from '../../../components/common/ReportsLoader';
 import { EXPANSIONS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
 import { useFetchExpansionsData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters } from '../apiHelpers';
+import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
 import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const ExpansionsReport = ({
   lookFilters,
   advancedFilters,
   columnSelections,
   pinnedColumns,
+  page,
+  onPageCountChange,
   isDownloading,
   onPinnedColumnsChange,
   onLoad,
   onDownload
 }) => {
+  const { models } = useGlobalDataStore(useShallow((state) => ({
+    models: state.models,
+  })))
+
   const {
     data: { data = [] } = {},
-    isLoading,
+    status,
   } = useFetchExpansionsData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE),
+    buildPayload(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE)
   );
 
@@ -34,24 +42,24 @@ const ExpansionsReport = ({
 
     const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[EXPANSIONS_REPORT_TITLE].CURRENCY_KEY)
 
-    const { dimensions, metrics } = parseColumnsForTable(columnSelections)
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
 
-    if (!dimensions?.length || !metrics?.length) return []
+    if (!dimensions?.length && !metrics?.length) return []
 
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
-        id: `${JSON.stringify(item)}`,
+        id: JSON.stringify(item),
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
-          return [0, 1, 2, 3].includes(index) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
+          return [0, 1, 2, 3].includes(index) ? <div style={{ minWidth: "10rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
         },
-        sortingFn: "alphanumeric"
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
       ...metrics.map(item => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
@@ -72,34 +80,34 @@ const ExpansionsReport = ({
     ]
   }, [data, columnSelections])
 
-
-
   useEffect(() => {
     // Push a page view event to the data layer
     window.dataLayer.push({ event: 'pageview', page: `reports/${EXPANSIONS_REPORT_ROUTE_IDENTIFIER}` });
   }, []);
 
   useEffect(() => {
-    onLoad(isLoading)
-  }, [isLoading, onLoad])
+    onLoad(status !== "success")
+  }, [onLoad, status])
 
   return (
     <ExpansionsReportContainer>
       {
-        (isLoading) && (
+        (status !== "success") && (
           <ReportsLoader
             isDownloading={isDownloading}
-            isLoading={isLoading}
             onDownload={onDownload}
           />
         )
       }
       {
-        (!isLoading && !!columns?.length) && (
+        (status === "success" && !!columns?.length) && (
           <DataTable
             data={data}
             columns={columns}
-            pinnedColumns={pinnedColumns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
             className="ExpansionsTable"
             onPinnedColumnsChange={onPinnedColumnsChange}
           />

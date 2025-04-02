@@ -9,7 +9,9 @@ export const COMMON_COLUMNS = [
   "CPC",
   "applies",
   "CPA",
+  "Target CPA",
   "CTA %",
+  "CTAS %",
   "hires",
   "CPH",
 ];
@@ -32,7 +34,6 @@ const parseColumnData = (value, currency, column) => {
   return formatUAData({ value, currency, column, placeholder: "-", type: "standard" })
 }
 
-
 export const parseMetricsData = (data, config, currencyKey) => {
   const METRICS_KEYS = {
     NAME: `${config?.view}.entity`,
@@ -43,6 +44,7 @@ export const parseMetricsData = (data, config, currencyKey) => {
     CPC: `${config?.view}.CPC`,
     APPLIES: `${config?.view}.applies`,
     CPA: `${config?.view}.CPA`,
+    TARGET_CPA: `${config?.view}.cpa_target`,
     CTA: `${config?.view}.CTA`,
     CPH: `${config?.view}.CPH`,
     HIRES: `${config?.view}.hires`,
@@ -51,7 +53,11 @@ export const parseMetricsData = (data, config, currencyKey) => {
     PACING: `${config?.view}.pacing`,
     CAMPAIGN_ID: `${config?.view}.campaignid`,
     JOB_GROUP_ID: `${config?.view}.jobgroupid`,
-    ENTITY_ID: `${config?.view}.entity_id`
+    ENTITY_ID: `${config?.view}.entity_id`,
+    FISCAL_WEEK: `${config?.view}.fiscal_week`,
+    APPLY_STARTS: `${config?.view}.apply_starts`,
+    CPAS: `${config?.view}.CPAS`,
+    CTAS: `${config?.view}.CTAS`,
   };
   return data.filter(
     (item) =>
@@ -67,6 +73,7 @@ export const parseMetricsData = (data, config, currencyKey) => {
       cpc: parseColumnData(d[METRICS_KEYS.CPC]?.value, currencyKey, "cpc"),
       applies: parseColumnData(d[METRICS_KEYS.APPLIES]?.value, currencyKey, "applies"),
       cpa: parseColumnData(d[METRICS_KEYS.CPA]?.value, currencyKey, "cpa"),
+      targetCpa: parseColumnData(d[METRICS_KEYS.TARGET_CPA]?.value, currencyKey, "cpa"),
       cta: d[METRICS_KEYS.CTA]?.rendered,
       cph: parseColumnData(d[METRICS_KEYS.CPH]?.value, currencyKey, "cph"),
       hires: parseColumnData(d[METRICS_KEYS.HIRES]?.value, currencyKey, "hires"),
@@ -76,5 +83,9 @@ export const parseMetricsData = (data, config, currencyKey) => {
       campaignId: d[METRICS_KEYS.CAMPAIGN_ID]?.value,
       jobGroupId: d[METRICS_KEYS.JOB_GROUP_ID]?.value,
       entityId: d[METRICS_KEYS.ENTITY_ID]?.value,
+      fiscalWeek: d[METRICS_KEYS.FISCAL_WEEK]?.value,
+      applyStarts: parseColumnData(d[METRICS_KEYS.APPLY_STARTS]?.value, currencyKey, "clicks"),
+      cpas: parseColumnData(d[METRICS_KEYS.CPAS]?.value, currencyKey, "cpa"),
+      ctas: d[METRICS_KEYS.CTAS]?.rendered,
     }));
 };

@@ -3,33 +3,33 @@ import { UNITS_CONFIG } from "../../constants/Units";
 export const COMPARE_OPTIONS = [
   {
     keys: [
-      "job_count_derived_table.Spend_converted",
-      "job_count_derived_table.sponsored_jobs_count",
+      "job_count_and_stats.spend",
+      "job_count_and_stats.sponsored_jobs_count",
     ],
     display: "Spend vs Job count",
   },
   {
     keys: [
-      "job_count_derived_table.Applies",
+      "job_count_derived_table.applies",
       "job_count_derived_table.sponsored_jobs_count",
     ],
     display: "Applies vs Job count",
   },
-  {
-    keys: [
-      "job_count_derived_table.Clicks",
-      "job_count_derived_table.sponsored_jobs_count",
-    ],
-    display: "Clicks vs Jobs",
-  },
-  {
-    keys: ["job_count_derived_table.Spend", "job_count_derived_table.CTA"],
-    display: "Spend vs CTA",
-  },
-  {
-    keys: ["job_count_derived_table.Applies", "job_count_derived_table.CTA"],
-    display: "Applies vs CTA",
-  },
+  // {
+  //   keys: [
+  //     "job_count_derived_table.Clicks",
+  //     "job_count_derived_table.sponsored_jobs_count",
+  //   ],
+  //   display: "Clicks vs Jobs",
+  // },
+  // {
+  //   keys: ["job_count_derived_table.Spend", "job_count_derived_table.CTA"],
+  //   display: "Spend vs CTA",
+  // },
+  // {
+  //   keys: ["job_count_derived_table.Applies", "job_count_derived_table.CTA"],
+  //   display: "Applies vs CTA",
+  // },
 ];
 
 export const COMPARE_CONFIG_HOME = {
@@ -41,8 +41,9 @@ export const COMPARE_CONFIG_HOME = {
   legends: false,
   viewMore: true,
   viewMoreDbKey: "comparisonAnalysis",
-  xAxisKey: "job_count_derived_table.event_publisher_date",
+  xAxisKey: "job_count_and_stats.date",
   xAxisKeyType: "date",
+  timeFilter: true,
   multiColor: false,
 };
 

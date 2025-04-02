@@ -3,16 +3,14 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
   padding: 0rem;
   position: relative;
-`;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 50vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 0.8rem;
+  height: 100%;
+  flex: 1;
+  /* overflow: auto; */
 `;
 export const TextContainer = styled.div`
   display: flex;
@@ -67,6 +65,8 @@ export const StatsContainer = styled.div`
   justify-content: space-between;
   margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
+  overflow: auto;
+  padding-bottom: 1rem;
 
   ${(props) =>
     !!props.screenWidth &&

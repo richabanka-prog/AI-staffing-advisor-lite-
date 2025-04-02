@@ -24,6 +24,7 @@ const StatsCard = ({
   diffIcon = null,
   iconHeight = 16,
   iconWidth = 16,
+  titleAtTop = false,
 }) => {
   return (
     <StatsCardContainer>
@@ -31,11 +32,15 @@ const StatsCard = ({
         <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
       )}
       <StatsContainer>
-        <Title screenWidth={screenWidth}>{title}</Title>
+        {
+          !!titleAtTop ? <Title screenWidth={screenWidth}>{title}</Title> : <Value screenWidth={screenWidth}>{value}</Value>
+        }
         {!!value || !!description ? (
           <>
             <ValueLabelContainer>
-              <Value screenWidth={screenWidth}>{value}</Value>
+              {
+                !!titleAtTop ? <Value screenWidth={screenWidth}>{value}</Value> : <Title screenWidth={screenWidth}>{title}</Title>
+              }
               {!!label && (
                 <LabelContainer>
                   <LabelText>{label}</LabelText>

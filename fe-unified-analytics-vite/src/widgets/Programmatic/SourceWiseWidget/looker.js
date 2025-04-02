@@ -34,10 +34,11 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
-
+    container.style.height = "100%"
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -63,35 +64,37 @@ looker.plugins.visualizations.add({
       this._textElement.className = "hello-world-text-large";
     }
 
-    console.log("query response source wise", queryResponse);
+    console.log("query response source wise widget", queryResponse);
 
-    console.log("data source wise >>>>>>", data);
+    console.log("data source wise widget", data);
 
     let configs = null;
     if (config.filtersConfig) {
       configs = JSON.parse(config.filtersConfig)
     }
-    console.log("config in source wise", configs);
+    console.log("config in source wise widget", configs);
 
-    let triggerFilters = null
-    if (!!configs?.timeFilter) {
-      triggerFilters = {
-        timeFilter: queryResponse.applied_filters[configs.timeFilterTargetKey]?.[configs.timeFilterValueKey]
-      };
-    }
+    const targetKeys = configs?.filterTargets || []
 
-    console.log("Trigger filters in compare widget", triggerFilters)
+    const triggerFilters = {};
+    targetKeys?.forEach((item) => {
+      if (!!queryResponse.applied_filters[item.target]?.[item.value]) {
+        triggerFilters[item.name] = queryResponse.applied_filters[item.target]?.[item.value];
+      }
+    });
+
+    console.log("Trigger filters in source wise widget", triggerFilters)
 
     const uiConfig = getPixelConfig(queryResponse);
 
-    console.log("uiConfig in source wisen", uiConfig);
+    console.log("uiConfig in source wise widget", uiConfig);
 
     const onViewMoreFunc =
       uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? onViewMoreLink : onViewMore;
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: '100%' }}>
+      <div style={{ width: '100%', height: "100%" }}>
         <FontStyles />
         <GlobalStyle />
         <SourceWiseWidget

@@ -8,6 +8,7 @@ export const FilterWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
+  flex: 1;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -74,13 +75,6 @@ export const Footer = styled.div`
   justify-content: center;
   gap: 0.8rem;
   border-top: 0.5px solid #e0e0e0;
-`;
-export const EmptyContainer = styled.div`
-  width: 100%;
-  min-height: 50vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 `;
 export const Body = styled.div`
   flex-grow: 1;

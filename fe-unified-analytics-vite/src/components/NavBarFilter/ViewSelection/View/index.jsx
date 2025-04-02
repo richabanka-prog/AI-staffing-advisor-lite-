@@ -23,6 +23,7 @@ import useOnClickOutside from '../../../../utils/useOnClickOutside';
 import { getFiltersFromQueryString } from '../../../../utils/helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { searchHierarchyData } from '../../../../utils/searchHelpers';
+import { getAdvancedFiltersFromFilters } from '../../../../pages/Programmatic/helpers';
 
 const OPTIONS = [
   { title: "Edit", icon: "edit" },
@@ -31,13 +32,15 @@ const OPTIONS = [
 
 const View = ({
   view = null,
-  isSeleted = false,
+  isSelected = false,
   loadingStates,
   checkUniqueness,
   onOptionChange,
+  searchValue,
 }) => {
-  const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
+  const { hierarchy, views } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
+    views: state.views,
   })))
 
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
@@ -101,17 +104,37 @@ const View = ({
   const selectionText = useMemo(() => {
     if (!!view?.value) {
       const filterMap = getFiltersFromQueryString(view.value)
+      const advancedFilters = getAdvancedFiltersFromFilters(view.filterId, views)
       const selection = searchHierarchyData(hierarchy, filterMap, currentProduct)
-      return Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+      const selText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+      return `${selText} ${!!advancedFilters?.length ? `\xa0\xa0\xa0\xa0|\xa0\xa0\xa0\xa0${advancedFilters?.length} filters applied` : ""}`
     }
     return ""
-  }, [view?.value, hierarchy, currentProduct])
+  }, [view?.value, hierarchy, currentProduct, views])
+
+  const escapeRegExp = (string) => {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  };
+
+  const renderHighlightedText = (searchText = "", titleText = "") => {
+    if (!searchText || searchText?.length <= 2) return titleText;
+    const escapedSearchText = escapeRegExp(searchText.toLowerCase());
+    const regex = new RegExp(`(${escapedSearchText})`, "gi");
+    const parts = titleText.split(regex);
+    return (
+      <span>
+        {parts.map((part, index) =>
+          part.toLowerCase() === escapedSearchText ? <b key={index}>{part}</b> : part
+        )}
+      </span>
+    );
+  };
 
   const disabled = !textInput || isNameNotUnique
 
   return (
     <ViewContainer
-      selected={isSeleted}
+      selected={isSelected}
       onClick={() => {
         if (!isEditing) {
           onOptionChange("select", view)
@@ -124,7 +147,7 @@ const View = ({
         </Selections>
         {
           !isEditing && (
-            <Title>{view?.name || ""}</Title>
+            <Title>{renderHighlightedText(searchValue, view?.name) || ""}</Title>
           )
         }
         {
@@ -156,7 +179,10 @@ const View = ({
                         icon="tick"
                         className="View__edit_button"
                         disabled={disabled}
-                        onClick={() => onOptionChange("edit", { ...view, name: textInput })}
+                        onClick={() => {
+                          onOptionChange("edit", { ...view, name: textInput })
+                          toggleEditing(false)
+                        }}
                       />
                     </Tooltip>
                     <Tooltip text="Cancel">
@@ -177,7 +203,7 @@ const View = ({
       {
         !!view?.filterId && (
           <OptionsContainer
-            selected={isSeleted}
+            selected={isSelected}
             onClick={(e) => {
               e.stopPropagation()
               toggleOptionsDropdown(!isOptionsDropdownOpen)

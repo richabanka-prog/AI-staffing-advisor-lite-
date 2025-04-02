@@ -54,7 +54,7 @@ export const DashboardItem = styled.div`
   display: flex;
   margin: 0.5rem 0;
   align-items: center;
-  padding-left: 1.75rem;
+  padding-left: ${props => props.padded ? "3.5rem" : "1.75rem"};
   padding-right: 1.75rem;
   cursor: pointer;
   border-radius: ${(props) => props.isActive && "10px"};
@@ -68,3 +68,9 @@ export const CustomLink = styled.div`
   align-items: center;
   cursor: pointer;
 `;
+
+export const DashboardEntry = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+`

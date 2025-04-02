@@ -34,10 +34,12 @@ looker.plugins.visualizations.add({
     // Create a container element to let us center the text.
     let container = element.appendChild(document.createElement("div"));
     container.className = "hello-world-vis";
+    container.style.height = "100%"
 
     // Create an element to contain the text.
     this._textElement = container.appendChild(document.createElement("div"));
     this._textElement.setAttribute("id", "chart");
+    this._textElement.style.height = "100%"
 
     // Render to the target element
     this.chart = ReactDOM.render(
@@ -54,7 +56,6 @@ looker.plugins.visualizations.add({
     if (queryResponse.fields.dimensions.length == 0) {
       // this.addError({ title: "No Dimensions", message: "This chart requires dimensions." });
       // return;
-      console.log("dimension error");
     }
 
     // Set the size to the user-selected size
@@ -68,20 +69,18 @@ looker.plugins.visualizations.add({
     // let firstRow = data[0];
     // const firstCell = firstRow[queryResponse.fields.dimensions[0].name].value;
     console.log("data publisher analysis >>>>>>", data);
-    let filters = null;
+    let configs = null;
     if (config.filtersConfig) {
-      filters = JSON.parse(config.filtersConfig);
+      configs = JSON.parse(config.filtersConfig);
     }
-    console.log("filters publisher analysis", filters);
-
-    console.log("config publisher analysis", config);
+    console.log("config publisher analysis", configs);
 
     console.log("queryResponse publisher analysis", queryResponse);
 
     let filter = null;
     if (queryResponse?.applied_filters) {
-      filter = queryResponse.applied_filters?.[filters.filterTargetKey]?.[
-        filters.filterValueKey
+      filter = queryResponse.applied_filters?.[configs.filterTargetKey]?.[
+        configs.filterValueKey
       ]
     }
 
@@ -89,11 +88,11 @@ looker.plugins.visualizations.add({
 
     let updatedData = [...data];
 
-    if (updatedData?.length > 0 && filters.addTotalRowInData) {
+    if (updatedData?.length > 0 && configs.addTotalRowInData) {
       updatedData.unshift({
         ...queryResponse.totals_data,
-        [filters.dimensionKey]: {
-          value: filters?.selectAllOptionNames?.[filter],
+        [configs.dimensionKey]: {
+          value: configs?.selectAllOptionNames?.[filter],
         },
       });
 
@@ -109,12 +108,12 @@ looker.plugins.visualizations.add({
 
     // Finally update the state with our new data
     this.chart = ReactDOM.render(
-      <div style={{ width: "100%" }} key={filter} >
+      <div style={{ width: "100%", height: "100%" }} key={filter} >
         <FontStyles />
         <GlobalStyle />
         <PublisherAnalysisWidget
           data={updatedData}
-          config={filters}
+          config={configs}
           onViewMore={onViewMoreFunc}
           filter={filter}
           uiConfig={uiConfig}

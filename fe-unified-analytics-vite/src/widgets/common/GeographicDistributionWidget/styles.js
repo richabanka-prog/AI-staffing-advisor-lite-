@@ -7,6 +7,9 @@ export const GeographicDistributionContainer = styled.div`
   padding: 0.8rem 1rem;
   flex: 1;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: ${props => props.isEmpty ? "0" : "1rem"};
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -106,3 +109,27 @@ export const CountryFilterContainer = styled.div`
   margin-right: 1rem;
   border-bottom: 1px solid #e2e8f0;
 `;
+
+export const ContentContainer = styled.div`
+  display: flex;
+  /* flex: 1; */
+  align-items: center;
+  /* justify-content: center; */
+`;
+
+export const ChartContainer = styled.div`
+`;
+
+export const Banner = styled.div`
+  background: #E8EAF6;
+  border-radius: 0.5rem;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: stretch;
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 30px;
+`

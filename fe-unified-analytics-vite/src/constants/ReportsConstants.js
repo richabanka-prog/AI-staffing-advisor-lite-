@@ -34,7 +34,15 @@ const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enab
 
 export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
 
+export const DATE_SORT_TYPES = {
+  DAY: "day",
+  WEEK: "week",
+  MONTH: "month"
+}
+
 export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.agency_id`,
   CLIENT_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.client_id`,
   CAMPAIGN_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.campaign_id`,
@@ -45,6 +53,8 @@ export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${JOB_PERFORMANCE_VIEW}.agency_id`,
   CLIENT_ID: `${JOB_PERFORMANCE_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_PERFORMANCE_VIEW}.campaign_id`,
@@ -56,6 +66,8 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${JOB_SPONSORSHIP_VIEW}.agency_id`,
   CLIENT_ID: `${JOB_SPONSORSHIP_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_SPONSORSHIP_VIEW}.campaign_id`,
@@ -64,6 +76,8 @@ export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {
 }
 
 export const EVENT_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${EVENT_VIEW}.agency_id`,
   CLIENT_ID: `${EVENT_VIEW}.client_id`,
   CAMPAIGN_ID: `${EVENT_VIEW}.campaign_id`,
@@ -74,6 +88,8 @@ export const EVENT_GLOBAL_FILTERS = {
 }
 
 export const EXPANSIONS_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${EXPANSIONS_VIEW}.agency_id`,
   CLIENT_ID: `${EXPANSIONS_VIEW}.client_id`,
   CAMPAIGN_ID: `${EXPANSIONS_VIEW}.campaign_id`,
@@ -83,6 +99,8 @@ export const EXPANSIONS_GLOBAL_FILTERS = {
 }
 
 export const TOTAL_STATS_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${TOTAL_STATS_VIEW}.agency_id`,
   CLIENT_ID: `${TOTAL_STATS_VIEW}.client_id`,
   CAMPAIGN_ID: `${TOTAL_STATS_VIEW}.campaign_id`,
@@ -168,9 +186,9 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "entity_performance.formated_date" },
-      { name: "Week wise", key: "entity_performance.week" },
-      { name: "Month wise", key: "entity_performance.month" },
+      { name: "Day wise", key: "entity_performance.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "entity_performance.week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "entity_performance.month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
@@ -238,9 +256,9 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "job_performance.formated_date" },
-      { name: "Week wise", key: "job_performance.week" },
-      { name: "Month wise", key: "job_performance.month" }
+      { name: "Day wise", key: "job_performance.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "job_performance.week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "job_performance.month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
@@ -296,9 +314,9 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "expansion_report.formated_date" },
-      { name: "Week wise", key: "expansion_report.week" },
-      { name: "Month wise", key: "expansion_report.month" }
+      { name: "Day wise", key: "expansion_report.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "expansion_report.week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "expansion_report.month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
@@ -480,9 +498,9 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "total_stats_report.formated_date" },
-      { name: "Week wise", key: "total_stats_report.week" },
-      { name: "Month wise", key: "total_stats_report.month" }
+      { name: "Day wise", key: "total_stats_report.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "total_stats_report.week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "total_stats_report.month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
@@ -538,9 +556,12 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "entity_performance.applies" },
       { name: "CPA", key: "entity_performance.CPA" },
+      { name: "Target CPA", key: "entity_performance.cpa_target" },
+      { name: "CPAS", key: "entity_performance.CPAS" },
       { name: "CTA", key: "entity_performance.CTA" },
       { name: "Apply starts", key: "entity_performance.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "entity_performance.avg_apply_duration" },
+      { name: "CTAS", key: "entity_performance.CTAS" },
     ],
   },
   {
@@ -592,9 +613,12 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "job_performance.applies" },
       { name: "CPA", key: "job_performance.CPA" },
+      { name: "Target CPA", key: "job_performance.cpa_target" },
+      { name: "CPAS", key: "job_performance.CPAS" },
       { name: "CTA", key: "job_performance.CTA" },
       { name: "Apply starts", key: "job_performance.apply_starts" },
       { name: "Average Apply Time (Minute)", key: "job_performance.avg_apply_duration" },
+      { name: "CTAS", key: "job_performance.CTAS" },
     ]
   },
   {
@@ -836,7 +860,7 @@ export const EXPANSIONS_COLUMN_DEFAULTS = {
       title: "Job location",
       options: [
         { name: "Original City", key: "inbound_jobs.job_city", mojoKey: "city" },
-        { name: "Expanded City", key: "expansion_report.job_city" },
+        { name: "Expanded Job City", key: "expansion_report.job_city" },
       ]
     }
   ],
@@ -1014,7 +1038,7 @@ export const REPORTS_CONFIG_MAP = {
     BASE_ADVANCED_FILTERS: JOB_PERFORMANCE_ADVANCED_FILTERS,
     DIMENSIONS: JOB_PERFORMANCE_DIMENSION_GROUPS,
     METRICS: JOB_PERFORMANCE_METRIC_GROUPS,
-    PREFIX: "job_performance.cif",
+    PREFIX: `${JOB_PERFORMANCE_VIEW}.cif`,
     JOB_NODES_LOCATION: 3,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${JOB_PERFORMANCE_VIEW}.currency`],
     ADDITIONAL_FIELDS_IN_API: [`${JOB_PERFORMANCE_VIEW}.currency`],
@@ -1042,7 +1066,7 @@ export const REPORTS_CONFIG_MAP = {
     BASE_ADVANCED_FILTERS: EXPANSIONS_ADVANCED_FILTERS,
     DIMENSIONS: EXPANSIONS_DIMENSION_GROUPS,
     METRICS: EXPANSIONS_METRIC_GROUPS,
-    PREFIX: "expansion_report.cif",
+    PREFIX: `${EXPANSIONS_VIEW}.cif`,
     JOB_NODES_LOCATION: 3,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${EXPANSIONS_VIEW}.currency`],
     ADDITIONAL_FIELDS_IN_API: [`${EXPANSIONS_VIEW}.currency`],
@@ -1058,7 +1082,7 @@ export const REPORTS_CONFIG_MAP = {
     BASE_ADVANCED_FILTERS: EVENT_ADVANCED_FILTERS,
     DIMENSIONS: EVENT_DIMENSION_GROUPS,
     METRICS: EVENT_METRIC_GROUPS,
-    PREFIX: "ip_report.cif",
+    PREFIX: `${EVENT_VIEW}.cif`,
     JOB_NODES_LOCATION: 1,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${EVENT_VIEW}.currency`],
     ADDITIONAL_FIELDS_IN_API: [`${EVENT_VIEW}.currency`],
@@ -1074,7 +1098,7 @@ export const REPORTS_CONFIG_MAP = {
     BASE_ADVANCED_FILTERS: TOTAL_STATS_ADVANCED_FILTERS,
     DIMENSIONS: TOTAL_STATS_DIMENSION_GROUPS,
     METRICS: TOTAL_STATS_METRIC_GROUPS,
-    PREFIX: `${TOTAL_STATS_VIEW}.`,
+    PREFIX: `${TOTAL_STATS_VIEW}.cif`,
     JOB_NODES_LOCATION: 3,
     ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${TOTAL_STATS_VIEW}.currency`],
     ADDITIONAL_FIELDS_IN_API: [`${TOTAL_STATS_VIEW}.currency`],

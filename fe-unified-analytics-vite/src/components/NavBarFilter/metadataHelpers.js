@@ -1,8 +1,16 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import {
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
+  LOOKER_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
+  UNIFIED_VIEW_IDENTIFIERS
+} from "../../constants/AppConstants"
 import { DROPDOWN_ENTITY } from "./helpers"
 
 const getProgrammaticMetadata = ({
-  agencyOptions,
+  accountOptions,
+  subAccountOptions,
   clientOptions,
   campaignOptions,
   jobGroupOptions,
@@ -12,22 +20,54 @@ const getProgrammaticMetadata = ({
   navFilters
 }) => {
   return {
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: {
-      title: DROPDOWN_ENTITY.AGENCY,
-      count: agencyOptions?.length || 0,
-      options: agencyOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.AGENCY_ID],
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.ACCOUNTS,
+      count: accountOptions?.length || 0,
+      options: accountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
       onSelect: (opt) => {
         setNavFilters({
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: opt,
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
           [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
           [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
         })
         setSearchValue("")
         if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
+        }
+      }
+    },
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
+      count: subAccountOptions?.length || 0,
+      options: subAccountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: LOOKER_FILTER_KEYS.ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
+        }))
+        setSearchValue("")
+        if (!!opt) {
           setCurrentEntity(LOOKER_FILTER_KEYS.CLIENT_ID)
         }
+      },
+      onBack: () => {
+        setSearchValue("")
+        setCurrentEntity(LOOKER_FILTER_KEYS.ACCOUNT_ID)
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
+          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
+          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
+        }))
       }
     },
     [LOOKER_FILTER_KEYS.CLIENT_ID]: {
@@ -35,7 +75,7 @@ const getProgrammaticMetadata = ({
       count: clientOptions?.length || 0,
       options: clientOptions,
       selected: navFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
-      back: LOOKER_FILTER_KEYS.AGENCY_ID,
+      back: LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
       onSelect: (opt) => {
         setNavFilters(nf => ({
           ...nf,
@@ -50,7 +90,7 @@ const getProgrammaticMetadata = ({
       },
       onBack: () => {
         setSearchValue("")
-        setCurrentEntity(LOOKER_FILTER_KEYS.AGENCY_ID)
+        setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
@@ -242,14 +282,140 @@ const getCRMMetadata = ({
     },
   }
 }
+const getJobSiteMetaData = ({
+  accountOptions,
+  subAccountOptions,
+  siteOptions,
+  setNavFilters,
+  setSearchValue,
+  setCurrentEntity,
+  navFilters
+}) => {
+  return {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.ACCOUNTS,
+      count: accountOptions?.length || 0,
+      options: accountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      onSelect: (opt) => {
+        setNavFilters({
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: "",
+        });
+        setSearchValue("");
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID);
+        }
+      },
+    },
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
+      count: subAccountOptions?.length || 0,
+      options: subAccountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: LOOKER_FILTER_KEYS.ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters((nf) => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SITE_ID]: "",
+        }));
+        setSearchValue("");
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SITE_ID);
+        }
+      },
+      onBack: () => {
+        setSearchValue("");
+        setCurrentEntity(LOOKER_FILTER_KEYS.ACCOUNT_ID);
+        setNavFilters((nf) => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [LOOKER_FILTER_KEYS.SITE_ID]: "",
+        }));
+      },
+    },
+    [LOOKER_FILTER_KEYS.SITE_ID]: {
+      title: DROPDOWN_ENTITY.SITES,
+      count: siteOptions?.length || 0,
+      options: siteOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SITE_ID],
+      back: LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters((nf) => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SITE_ID]: opt,
+        }));
+        setSearchValue("");
+      },
+      onBack: () => {
+        setSearchValue("");
+        setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID);
+        setNavFilters((nf) => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SITE_ID]: "",
+        }));
+      },
+    },
+  };
+}
 
-const getUnifiedViewMetadata = () => {
-
+const getUnifiedViewMetadata = ({
+  accountOptions,
+  subAccountOptions,
+  setNavFilters,
+  setSearchValue,
+  setCurrentEntity,
+  navFilters
+}) => {
+  return {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.ACCOUNTS,
+      count: accountOptions?.length || 0,
+      options: accountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      onSelect: (opt) => {
+        setNavFilters({
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+        })
+        setSearchValue("")
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
+        }
+      }
+    },
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+      title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
+      count: subAccountOptions?.length || 0,
+      options: subAccountOptions,
+      selected: navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: LOOKER_FILTER_KEYS.ACCOUNT_ID,
+      onSelect: (opt) => {
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+        }))
+        setSearchValue("")
+        if (!!opt) {
+          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
+        }
+      },
+      onBack: () => {
+        setSearchValue("")
+        setCurrentEntity(LOOKER_FILTER_KEYS.ACCOUNT_ID)
+        setNavFilters(nf => ({
+          ...nf,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+        }))
+      }
+    },
+  }
 }
 
 export const getProductMetadata = ({
   product,
-  agencyOptions,
   clientOptions,
   campaignOptions,
   jobGroupOptions,
@@ -266,7 +432,8 @@ export const getProductMetadata = ({
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
       return getProgrammaticMetadata({
-        agencyOptions,
+        accountOptions,
+        subAccountOptions,
         clientOptions,
         campaignOptions,
         jobGroupOptions,
@@ -295,7 +462,24 @@ export const getProductMetadata = ({
         navFilters
       })
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      return getUnifiedViewMetadata()
+      return getUnifiedViewMetadata({
+        accountOptions,
+        subAccountOptions,
+        setNavFilters,
+        setSearchValue,
+        setCurrentEntity,
+        navFilters,
+      });
+    case JOB_SITE_IDENTIFIERS.productKey:
+      return getJobSiteMetaData({
+        accountOptions,
+        subAccountOptions,
+        siteOptions,
+        setNavFilters,
+        setSearchValue,
+        setCurrentEntity,
+        navFilters
+      })
     default:
       return ""
   }
