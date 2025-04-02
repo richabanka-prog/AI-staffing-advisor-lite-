@@ -134,7 +134,7 @@ const ViewMore = ({
           width: window.innerWidth,
         }),
       };
-      let lookerUrl = LOOKER_URL;
+      let lookerUrl = LOOKER_URL || "";
       lookerUrl = lookerUrl.startsWith("https")
         ? lookerUrl
         : `https://${lookerUrl}`;

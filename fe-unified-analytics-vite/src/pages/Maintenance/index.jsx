@@ -8,7 +8,6 @@ import {
   Title,
   SubTitle
 } from './styles';
-
 import Icon from '../../components/common/Icon';
 
 const ALERT_MESSSAGE = "woof!"

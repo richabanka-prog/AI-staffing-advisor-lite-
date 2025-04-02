@@ -22,6 +22,7 @@ import Mixpanel from "../../services/MixPanel";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 
+
 const UnifiedView = ({
   localWidgetFilters,
 }) => {
@@ -55,7 +56,7 @@ const UnifiedView = ({
   }, [localWidgetFilters])
 
   useEffect(() => {
-    Mixpanel.trackEvent("Overview page Opened", {});
+    Mixpanel.trackEvent("Career Site Analytics Opened", {});
   }, []);
 
   const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];

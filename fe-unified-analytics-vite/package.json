@@ -10,7 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emotion/react": "^11.11.0",
+    "@emotion/styled": "^11.11.0",
+    "@joveo/react-iris": "0.6.92",
     "@looker/embed-sdk": "^1.8.0",
+    "@mui/icons-material": "^5.14.16",
+    "@mui/material": "^5.14.16",
     "@sentry/browser": "^7.60.1",
     "@sentry/react": "^7.91.0",
     "@sentry/tracing": "^7.5.0",
@@ -20,13 +25,14 @@
     "date-fns": "^2.29.3",
     "highcharts": "^11.3.0",
     "highcharts-react-official": "^3.2.0",
+    "lottie-react": "^2.4.1",
     "mixpanel-browser": "^2.49.0",
     "react": "^18.2.0",
     "react-beautiful-dnd": "^13.1.1",
     "react-datepicker": "^4.11.0",
     "react-dom": "^18.0.2",
     "react-query": "^3.39.3",
-    "react-router-dom": "^6.10.0",
+    "react-router-dom": "^6.30.0",
     "react-toastify": "^10.0.4",
     "react-transition-group": "^4.4.5",
     "styled-components": "^5.3.6",
@@ -34,9 +40,6 @@
     "zustand": "^4.5.2"
   },
   "devDependencies": {
-    "@rollup/plugin-multi-entry": "^6.0.1",
-    "@types/react": "^18.2.66",
-    "@types/react-dom": "^18.2.22",
     "@vitejs/plugin-react": "^4.2.1",
     "eslint": "^8.57.0",
     "eslint-plugin-react": "^7.34.1",

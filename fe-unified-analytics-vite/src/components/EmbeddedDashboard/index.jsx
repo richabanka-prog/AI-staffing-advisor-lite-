@@ -40,7 +40,7 @@ const EmbeddedDashboard = ({
   };
 
   useEffect(() => {
-    let lookerUrl = LOOKER_URL;
+    let lookerUrl = LOOKER_URL || "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
     if (!!embedURL && !inInit && !dashboard) {
       console.log("Initialising dashboard with embed url", embedURL, inInit, dashboard);
@@ -117,7 +117,7 @@ const EmbeddedDashboard = ({
   }, [embedURL, inInit, dashboard]);
 
   useEffect(() => {
-    let lookerUrl = LOOKER_URL;
+    let lookerUrl = LOOKER_URL || "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
 
     if (!previousDashboard.current) {

@@ -8,10 +8,14 @@ import {
   refreshAndRefetchAccessToken,
 } from "./authHelper";
 import { getItemFromLocalStorage, setItemInLocalStorage } from "./commonHelper";
-import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, REFRESH_TOKEN_LS_KEY } from "../constants/AppConstants";
+import {
+  ACCESS_TOKEN_LS_KEY,
+  LOOKER_ACCESS_TOKEN_LS_KEY,
+  REFRESH_TOKEN_LS_KEY,
+} from "../constants/AppConstants";
 import { LOOKER_URL as LOOKER_URL_ENV } from "../constants/Environment";
 
-let LOOKER_URL = LOOKER_URL_ENV
+let LOOKER_URL = LOOKER_URL_ENV || "https://looker.analytics.joveo.com";
 LOOKER_URL = LOOKER_URL.startsWith("https")
   ? LOOKER_URL
   : `https://${LOOKER_URL}`;
@@ -76,6 +80,18 @@ export const jobLocationServiceClient = axios.create({
   },
 });
 
+export const jobFeedMappingClient = axios.create({
+  baseURL: "https://api.staging.joveo.com/",
+});
+
+export const mediaPlannerClient = axios.create({
+  baseURL: "/sales-media-planner/api/v1",
+});
+
+export const dsLocationClient = axios.create({
+  baseURL: "/get_countries_code",
+});
+
 userClient.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -93,8 +109,8 @@ unifiedAnalyticsClient.interceptors.response.use(
       refreshAndRefetchAccessToken();
     }
     if (error.response && error.response.status === 413) {
-      cleanupAllCookies()
-      logoutFromUAApp()
+      cleanupAllCookies();
+      logoutFromUAApp();
     }
     return Promise.reject(error);
   }
@@ -107,8 +123,8 @@ unifiedServiceClient.interceptors.response.use(
       refreshAndRefetchAccessToken();
     }
     if (error.response && error.response.status === 413) {
-      cleanupAllCookies()
-      logoutFromUAApp()
+      cleanupAllCookies();
+      logoutFromUAApp();
     }
     return Promise.reject(error);
   }
@@ -121,8 +137,8 @@ campaignManagementClient.interceptors.response.use(
       refreshAndRefetchAccessToken();
     }
     if (error.response && error.response.status === 413) {
-      cleanupAllCookies()
-      logoutFromUAApp()
+      cleanupAllCookies();
+      logoutFromUAApp();
     }
     return Promise.reject(error);
   }
@@ -135,8 +151,8 @@ publisherManagementClient.interceptors.response.use(
       refreshAndRefetchAccessToken();
     }
     if (error.response && error.response.status === 413) {
-      cleanupAllCookies()
-      logoutFromUAApp()
+      cleanupAllCookies();
+      logoutFromUAApp();
     }
     return Promise.reject(error);
   }
@@ -149,8 +165,8 @@ fnaDashboardClient.interceptors.response.use(
       refreshAndRefetchAccessToken();
     }
     if (error.response && error.response.status === 413) {
-      cleanupAllCookies()
-      logoutFromUAApp()
+      cleanupAllCookies();
+      logoutFromUAApp();
     }
     return Promise.reject(error);
   }
@@ -163,8 +179,8 @@ jobsClient.interceptors.response.use(
       refreshAndRefetchAccessToken();
     }
     if (error.response && error.response.status === 413) {
-      cleanupAllCookies()
-      logoutFromUAApp()
+      cleanupAllCookies();
+      logoutFromUAApp();
     }
     return Promise.reject(error);
   }
@@ -177,10 +193,15 @@ lookerApiClient.interceptors.response.use(
     if (response.status === 401) {
       return axios
         .get("/unified-analytics/v1/user", {
-          headers: { accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) },
+          headers: {
+            accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+          },
         })
         .then((tokenRes) => {
-          setItemInLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY, tokenRes?.data?.authToken)
+          setItemInLocalStorage(
+            LOOKER_ACCESS_TOKEN_LS_KEY,
+            tokenRes?.data?.authToken
+          );
           config.headers["Authorization"] = tokenRes?.data?.authToken;
           return lookerApiClient(config);
         })

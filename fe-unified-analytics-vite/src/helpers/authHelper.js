@@ -47,8 +47,8 @@ export const getAccountAppUrl = () => {
     return "http://localhost:4300";
   }
 
-  return ACCOUNTS_APP_URL
-}
+  return ACCOUNTS_APP_URL || window.location.origin.replace("analytics", "accounts");
+};
 
 const cleanUpUACookies = () => {
   // if (window["safari"] !== undefined) {

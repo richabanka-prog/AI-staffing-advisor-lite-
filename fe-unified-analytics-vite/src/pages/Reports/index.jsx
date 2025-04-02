@@ -100,6 +100,7 @@ import {
   EVENT_REPORT_ROUTE_IDENTIFIER,
   TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE,
+  REPORTS_ROUTE,
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -135,6 +136,7 @@ import { getAdvancedFiltersFromFilters } from '../Programmatic/helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
 import useInterval from '../../utils/useInterval';
+import Nav from './Nav';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -577,6 +579,7 @@ const Reports = ({
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
+    const params = Object.fromEntries([...searchParams]);
     setSelectedTab(toSet)
     if (
       toSet === JOB_PERFORMANCE_REPORT_TITLE
@@ -584,7 +587,6 @@ const Reports = ({
       || toSet === EVENT_REPORT_TITLE
       || toSet === TOTAL_STATS_REPORT_TITLE
     ) {
-      const params = Object.fromEntries([...searchParams]);
       const {
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
@@ -1020,20 +1022,12 @@ const Reports = ({
               />
             } />
             <Route
-              path=""
+              path={""}
               element={
-                <Navigate
-                  to={{
-                    pathname: `${CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}`,
-                    search: new URLSearchParams(
-                      Object.fromEntries([...searchParams])
-                    ).toString(),
-                  }}
-                />
+                <Nav to={`${CAMPAIGN_PERFORMANCE_REPORT_ROUTE}?${createSearchParams(Object.fromEntries([...searchParams])).toString()}`} />
               }
             />
-            <Route path="*" element={<Navigate to="/404" />}
-            />
+            <Route path="*" element={<Navigate to="/404" />} />
           </Routes>
           {
             ((
