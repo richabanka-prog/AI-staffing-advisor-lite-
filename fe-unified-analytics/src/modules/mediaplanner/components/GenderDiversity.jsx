@@ -110,7 +110,6 @@ const GenderDiversity = ({ data }) => {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: "100%",
             flexDirection: "column",
             width: "447px",
             height: "176px",

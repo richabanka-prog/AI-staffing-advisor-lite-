@@ -90,7 +90,6 @@ const PieChart = ({ mediaPlanData }) => {
           enabled: true,
           distance: 30,
           connectorShape: "crookedLine",
-          connectorWidth: 1,
           connectorColor: "#cccccc",
           connectorPadding: 5,
           style: {
@@ -110,7 +109,6 @@ const PieChart = ({ mediaPlanData }) => {
             );
           },
           useHTML: true,
-          connectorShape: "crookedLine",
           softConnector: false,
           connectorWidth: 1.5,
           dashStyle: "dot",
