@@ -10,7 +10,7 @@ import { useFetchCampaigns } from '../../api/careerSite';
 import { buildPayload, getFiltersForDashboard } from '../CareerAndJobSite/helpers';
 import { LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 
-const EMPLOYER_BRANDING_ROI_DASHBOARD_ID = "ui_client_dashboard_pre_prod::employer_branding_roi";
+const EMPLOYER_BRANDING_ROI_DASHBOARD_ID = "employer_branding_roi";
 
 const CustomDashboards = () => {
   const { models } = useGlobalDataStore(
@@ -26,9 +26,9 @@ const CustomDashboards = () => {
     }))
   );
 
-  const shouldFetchCampaigns = globalFilters?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] === EMPLOYER_BRANDING_ROI_DASHBOARD_ID;
+  const shouldFetchCampaigns = globalFilters?.[LOOKER_FILTER_KEYS.DASHBOARD_ID]?.includes(EMPLOYER_BRANDING_ROI_DASHBOARD_ID);
 
-  const { data: { data: campaigns = [] } = [], isLoading: isCampaignsLoading } =
+  const { data: { data: campaigns = [] } = [], status: campaignStatus } =
     useFetchCampaigns(
       buildPayload(
         getFiltersForDashboard(globalFilters),
@@ -45,19 +45,32 @@ const CustomDashboards = () => {
     }
     if (!shouldFetchCampaigns) return defaultFilters;
 
+    if (campaignStatus !== "success") return null;
+
     return {
       ...defaultFilters,
       ...(!!campaigns?.length && { campaigns: JSON.stringify(campaigns) })
     };
-  }, [globalFilters, campaigns, shouldFetchCampaigns])
+  }, [globalFilters, campaigns, shouldFetchCampaigns, campaignStatus])
 
   return (
     <CustomDashboardsContainer>
-      <EmbeddedDashboard
-        embedURL={embedUrl}
-        lookerFilter={combinedFilters}
-        onDbLoad={() => { }}
-      />
+      {
+        shouldFetchCampaigns === false ? (
+          <EmbeddedDashboard
+            embedURL={embedUrl}
+            lookerFilter={combinedFilters}
+            onDbLoad={() => { }}
+          />
+        ) : !!combinedFilters ? (
+          <EmbeddedDashboard
+            embedURL={embedUrl}
+            lookerFilter={combinedFilters}
+            localWidgetFilters={combinedFilters}
+            onDbLoad={() => { }}
+          />
+        ) : null
+      }
     </CustomDashboardsContainer>
   );
 }
