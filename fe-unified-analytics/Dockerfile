@@ -32,7 +32,10 @@ RUN echo $UA_MAINTAINENCE
 RUN echo $UA_CONVERSATIONAL_BOT_ID
 
 WORKDIR /usr/src/app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
+ARG CMS_NPM_TOKEN
+ENV CMS_NPM_TOKEN=${CMS_NPM_TOKEN}
+RUN echo $CMS_NPM_TOKEN   
 RUN apt-get update
 RUN npm ci
 COPY ./ /usr/src/app
