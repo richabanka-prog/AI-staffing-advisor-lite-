@@ -4,7 +4,7 @@ import { getLookerData } from '../services/apis';
 import { getItemFromLocalStorage } from '../helpers/commonHelper';
 import { LOOKER_ACCESS_TOKEN_LS_KEY } from '../constants/AppConstants';
 
-export const useFetchCampaigns = (payload) => {
+export const useFetchCampaigns = (payload, enabled = true) => {
   return useQuery(
     ["campaigns", { ...payload?.filters }],
     () => (
@@ -13,7 +13,7 @@ export const useFetchCampaigns = (payload) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY) && !!payload?.["model"]
+      enabled: enabled && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY) && !!payload?.["model"]
     },
   );
 }
