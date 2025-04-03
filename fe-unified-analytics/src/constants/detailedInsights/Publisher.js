@@ -217,8 +217,8 @@ export const PUBLISHER_ANALYSIS_CONFIG_MAP = {
   },
   filterMap: {
     global: {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `sub_accounts.account_id`,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: `sub_accounts.sub_account_id`,
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `${DETAILED_INSIGHT_VIEW}.account_id`,
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: `${DETAILED_INSIGHT_VIEW}.sub_account_id`,
       [LOOKER_FILTER_KEYS.AGENCY_ID]: `${DETAILED_INSIGHT_VIEW}.agency_id`,
       [LOOKER_FILTER_KEYS.CLIENT_ID]: `${DETAILED_INSIGHT_VIEW}.client_id`,
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: `${DETAILED_INSIGHT_VIEW}.campaign_id`,
