@@ -1221,7 +1221,7 @@ const MediaPlanSMP = () => {
             sx={{
               display: "flex",
               gap: overallNumbers?.expectedCPH ? 6 : 10,
-              overflowX: "scroll",
+              overflowX: "auto",
               width: "100%",
             }}
           >

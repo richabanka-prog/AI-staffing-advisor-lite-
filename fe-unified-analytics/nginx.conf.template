@@ -227,6 +227,4 @@ server {
         add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
         add_header X-Content-Type-Options "nosniff";
     }
-
-    
 }
