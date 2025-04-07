@@ -132,7 +132,7 @@ function MainApp() {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation();
   let navigate = useNavigate();
-  console.log(location, "location");
+
   const {
     products,
     setProducts,
@@ -349,10 +349,10 @@ function MainApp() {
         return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
           ? params
           : {
-              ...params,
-              [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-                userMetadata.primaryCurrency.toLowerCase(),
-            };
+            ...params,
+            [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
+              userMetadata.primaryCurrency.toLowerCase(),
+          };
       });
     }
   }, [userMetadata, setSearchParams, models]);
