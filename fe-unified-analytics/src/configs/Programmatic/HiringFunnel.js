@@ -36,13 +36,18 @@ export const HIRING_FUNNEL_CONFIG_VIEW_MORE = {
   showTitle: true,
   title: "Hiring funnel",
   viewMore: false,
+  showLogScale: true,
   dataConfig: {
     titleTargetKey: "view_more_hiring_funnel.attribute",
     titleValueKey: "value",
     statTargetKey: "view_more_hiring_funnel.attribute_values",
     statValueKey: "value",
-    dropTargetKey: "drop_from_previous",
-    dropValueKey: "rendered",
+    dropTargetKey: "view_more_hiring_funnel.drop_from_previous",
+    dropValueKey: "value",
+    conversionTargetKey: "view_more_hiring_funnel.conversion_from_prev",
+    conversionValueKey: "value",
+    convertDropToPercentage: true,
+    convertConversionToPercentage: true,
   },
 };
 
@@ -52,17 +57,17 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
   maxRows: 8,
   dynamicRows: true,
   dynamicColumns: false,
-  currencyTargetKey: "hiring_funnel.currency",
+  currencyTargetKey: "view_more_hiring_funnel.currency",
   currencyValueKey: "value",
   columns: [
     {
       title: "Funnel metric",
-      dataTargetKey: "hiring_funnel.metric",
+      dataTargetKey: "view_more_hiring_funnel.attribute",
       dataValueKey: "value",
     },
     {
       title: "Number of events",
-      dataTargetKey: "hiring_funnel.value",
+      dataTargetKey: "view_more_hiring_funnel.attribute_values",
       dataValueKey: "value",
       type: "number"
     },
@@ -74,15 +79,17 @@ export const HIRING_FUNNEL_TABLE_CONFIG = {
     },
     {
       title: "Drop from previous stage",
-      dataTargetKey: "drop_from_previous",
+      dataTargetKey: "view_more_hiring_funnel.drop_from_previous",
       dataValueKey: "rendered",
-      type: "percentage"
+      type: "percentage",
+      convertToPercentage: true
     },
     {
       title: "Conversion from previous stage",
-      dataTargetKey: "conversion_from_prev",
+      dataTargetKey: "view_more_hiring_funnel.conversion_from_prev",
       dataValueKey: "rendered",
-      type: "percentage"
+      type: "percentage",
+      convertToPercentage: true
     },
   ],
 };

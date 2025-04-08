@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   ReportDownloadFormContainer,
@@ -26,6 +26,9 @@ export const REPORT_FORMAT_OPTIONS = [
 ]
 
 const ReportDownloadForm = ({
+  options = REPORT_FORMAT_OPTIONS,
+  showLoadingIcon = false,
+  isLoading = false,
   onClose,
   onSubmit
 }) => {
@@ -35,8 +38,14 @@ const ReportDownloadForm = ({
 
   const handleSubmit = () => {
     onSubmit(formState.format.value)
-    onClose()
   }
+
+  useEffect(() => {
+    setFormState(form => ({
+      ...form,
+      format: options[0]
+    }))
+  }, [options])
 
   return (
     <ReportDownloadFormContainer>
@@ -49,7 +58,7 @@ const ReportDownloadForm = ({
           <InputContainer>
             <Label>Format</Label>
             <Dropdown
-              options={REPORT_FORMAT_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
+              options={options.map(item => ({ ...item, id: JSON.stringify(item) }))}
               selected={formState.format}
               valueKey="name"
               className="DownloadSchedule__dropdown"
@@ -59,7 +68,7 @@ const ReportDownloadForm = ({
                   format: opt
                 }))
               }}
-              customOptionsContainerStyle={{ maxHeight: "8vh", width: "100%" }}
+              customOptionsContainerStyle={{ width: "100%" }}
               dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
             />
           </InputContainer>
@@ -72,7 +81,9 @@ const ReportDownloadForm = ({
         />
         <Button
           text="Download"
+          icon={showLoadingIcon ? (isLoading ? "loading" : "") : ""}
           type="submit"
+          className={isLoading ? "loading-svg" : ""}
           onClick={handleSubmit}
         />
       </Footer>

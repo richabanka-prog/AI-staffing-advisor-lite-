@@ -63,7 +63,6 @@ export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
   CURRENCY_RATE: `${JOB_PERFORMANCE_VIEW}.currency_rate`,
   DATE: `${JOB_PERFORMANCE_VIEW}.event_published_date`,
   EXCHANGE_VISIBILITY: `${JOB_PERFORMANCE_VIEW}.exchange_visibility`,
-
 }
 
 export const JOB_SPONSORSHIP_GLOBAL_FILTERS = {

@@ -1,4 +1,10 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+
+export const DETAILED_INSIGHTS_API_DASHBOARDS = [
+  DASHBOARD_MAP.hiringFunnel.dashboardKey,
+  DASHBOARD_MAP.publisherAnalysis.dashboardKey,
+  DASHBOARD_MAP.compareWidget.dashboardKey,
+]
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",

@@ -140,4 +140,11 @@ export const LegendContainer = styled.div`
     css`
       margin-top: 2rem;
     `}
+
+    ${(props) =>
+    !!props.hasDownload &&
+    css`
+      gap: 1rem;
+      margin-right: 0rem;
+    `}
 `;

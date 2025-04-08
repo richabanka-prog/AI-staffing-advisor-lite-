@@ -273,8 +273,9 @@ export const constructChart = ({
     plotOptions: {
       series: {
         lineWidth: 1,
-        borderRadiusTopLeft: "3px",
-        borderRadiusTopRight: "3px",
+        borderRadius: {
+          radius: 5
+        },
         states: {
           inactive: {
             opacity: 1,

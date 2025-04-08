@@ -37,6 +37,10 @@ export const ProgrammaticContainer = styled.div`
         min-width: fit-content;
       }
     `}
+
+  ${DialogContainer} {
+    width: 85vw;
+  }
 `;
 export const ContentContainer = styled.div`
   padding: 2rem;

@@ -191,7 +191,7 @@ const FilterWidget = ({
       const storedFilterGroup = JSON.parse(localStorage.getItem(key));
       const updatedStoredFilterGroup = filterOptionsBasedOnFilteredData(storedFilterGroup, filteredData);
       const initialFilterGroups = updatedStoredFilterGroup || parseGroupData(filteredData, config);
-      setFilterGroups(initialFilterGroups);
+      setFilterGroups(parseGroupData(filteredData, config));
       setPreviousGroups(initialFilterGroups);
     }
   }, [filteredData, config, dashboardKey, globalFilters]);
