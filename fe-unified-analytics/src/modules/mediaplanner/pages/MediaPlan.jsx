@@ -403,83 +403,83 @@ const MediaPlanSMP = () => {
         ...tableColumnsPublisher,
         ...(mediaPlanData?.publisherData?.publisherDataSummary?.expectedHires
           ? [
-              {
-                field: "expectedHires",
-                headerName: (
-                  <Typography variant="body1SemiBold" color="text.darker">
-                    Expected hires
-                  </Typography>
-                ),
-                type: "custom",
-                customComponent: (row) => (
-                  <Typography variant="body1Regular" color="text.darker">
-                    {row.expectedHires}
-                  </Typography>
-                ),
-                emptyCellText: "N/A",
-                subHeaderField: "expectedHires",
-                bodySXProps: {
-                  whiteSpace: "nowrap",
-                  borderColor: "coolGray.400",
-                  textAlign: "right",
-                },
-                headSXProps: {
-                  borderBottom: "1px solid",
-                  borderColor: "coolGray.400",
-                  textAlign: "right",
-                  whiteSpace: "nowrap",
-                },
-                subHeadSXProps: {
-                  textAlign: "right",
-                },
-                subHeaderType: "custom",
-                customSubHeaderComponent: (row) => (
-                  <Box>
-                    <Typography variant="body1Regular" color="text.darker">
-                      {row.expectedHires ?? "NA"}
-                    </Typography>
-                  </Box>
-                ),
+            {
+              field: "expectedHires",
+              headerName: (
+                <Typography variant="body1SemiBold" color="text.darker">
+                  Expected hires
+                </Typography>
+              ),
+              type: "custom",
+              customComponent: (row) => (
+                <Typography variant="body1Regular" color="text.darker">
+                  {row.expectedHires}
+                </Typography>
+              ),
+              emptyCellText: "N/A",
+              subHeaderField: "expectedHires",
+              bodySXProps: {
+                whiteSpace: "nowrap",
+                borderColor: "coolGray.400",
+                textAlign: "right",
               },
-              {
-                field: "expectedCPH",
-                headerName: (
-                  <Typography variant="body1SemiBold" color="text.darker">
-                    Expected CPH
-                  </Typography>
-                ),
-                type: "custom",
-                customComponent: (row) => (
-                  <Typography variant="body1Regular" color="text.darker">
-                    {row.expectedCPH}
-                  </Typography>
-                ),
-                emptyCellText: "N/A",
-                subHeaderField: "expectedCPH",
-                bodySXProps: {
-                  whiteSpace: "nowrap",
-                  borderColor: "coolGray.400",
-                  textAlign: "right",
-                },
-                headSXProps: {
-                  borderBottom: "1px solid",
-                  borderColor: "coolGray.400",
-                  textAlign: "right",
-                  whiteSpace: "nowrap",
-                },
-                subHeadSXProps: {
-                  textAlign: "right",
-                },
-                subHeaderType: "custom",
-                customSubHeaderComponent: (row) => (
-                  <Box>
-                    <Typography variant="body1Regular" color="text.darker">
-                      {row.expectedCPH ?? "NA"}
-                    </Typography>
-                  </Box>
-                ),
+              headSXProps: {
+                borderBottom: "1px solid",
+                borderColor: "coolGray.400",
+                textAlign: "right",
+                whiteSpace: "nowrap",
               },
-            ]
+              subHeadSXProps: {
+                textAlign: "right",
+              },
+              subHeaderType: "custom",
+              customSubHeaderComponent: (row) => (
+                <Box>
+                  <Typography variant="body1Regular" color="text.darker">
+                    {row.expectedHires ?? "NA"}
+                  </Typography>
+                </Box>
+              ),
+            },
+            {
+              field: "expectedCPH",
+              headerName: (
+                <Typography variant="body1SemiBold" color="text.darker">
+                  Expected CPH
+                </Typography>
+              ),
+              type: "custom",
+              customComponent: (row) => (
+                <Typography variant="body1Regular" color="text.darker">
+                  {row.expectedCPH}
+                </Typography>
+              ),
+              emptyCellText: "N/A",
+              subHeaderField: "expectedCPH",
+              bodySXProps: {
+                whiteSpace: "nowrap",
+                borderColor: "coolGray.400",
+                textAlign: "right",
+              },
+              headSXProps: {
+                borderBottom: "1px solid",
+                borderColor: "coolGray.400",
+                textAlign: "right",
+                whiteSpace: "nowrap",
+              },
+              subHeadSXProps: {
+                textAlign: "right",
+              },
+              subHeaderType: "custom",
+              customSubHeaderComponent: (row) => (
+                <Box>
+                  <Typography variant="body1Regular" color="text.darker">
+                    {row.expectedCPH ?? "NA"}
+                  </Typography>
+                </Box>
+              ),
+            },
+          ]
           : []),
       ];
     } else {
@@ -488,83 +488,83 @@ const MediaPlanSMP = () => {
         ...tableColumnsCampaign,
         ...(mediaPlanData?.publisherData?.publisherDataSummary?.expectedHires
           ? [
-              {
-                field: "expectedHires",
-                headerName: (
-                  <Typography variant="body1SemiBold" color="text.darker">
-                    Expected hires
-                  </Typography>
-                ),
-                type: "custom",
-                customComponent: (row) => (
-                  <Typography variant="body1Regular" color="text.darker">
-                    {row.expectedHires}
-                  </Typography>
-                ),
-                emptyCellText: "N/A",
-                subHeaderField: "expectedHires",
-                bodySXProps: {
-                  whiteSpace: "nowrap",
-                  borderColor: "coolGray.400",
-                  textAlign: "right",
-                },
-                headSXProps: {
-                  borderBottom: "1px solid",
-                  borderColor: "coolGray.400",
-                  textAlign: "right",
-                  whiteSpace: "nowrap",
-                },
-                subHeadSXProps: {
-                  textAlign: "right",
-                },
-                subHeaderType: "custom",
-                customSubHeaderComponent: (row) => (
-                  <Box>
-                    <Typography variant="body1Regular" color="text.darker">
-                      {row.expectedHires ?? "NA"}
-                    </Typography>
-                  </Box>
-                ),
+            {
+              field: "expectedHires",
+              headerName: (
+                <Typography variant="body1SemiBold" color="text.darker">
+                  Expected hires
+                </Typography>
+              ),
+              type: "custom",
+              customComponent: (row) => (
+                <Typography variant="body1Regular" color="text.darker">
+                  {row.expectedHires}
+                </Typography>
+              ),
+              emptyCellText: "N/A",
+              subHeaderField: "expectedHires",
+              bodySXProps: {
+                whiteSpace: "nowrap",
+                borderColor: "coolGray.400",
+                textAlign: "right",
               },
-              {
-                field: "expectedCPH",
-                headerName: (
-                  <Typography variant="body1SemiBold" color="text.darker">
-                    Expected CPH
-                  </Typography>
-                ),
-                type: "custom",
-                customComponent: (row) => (
-                  <Typography variant="body1Regular" color="text.darker">
-                    {row.expectedCPH}
-                  </Typography>
-                ),
-                emptyCellText: "N/A",
-                subHeaderField: "expectedCPH",
-                bodySXProps: {
-                  whiteSpace: "nowrap",
-                  borderColor: "coolGray.400",
-                  textAlign: "right",
-                },
-                headSXProps: {
-                  borderBottom: "1px solid",
-                  borderColor: "coolGray.400",
-                  textAlign: "right",
-                  whiteSpace: "nowrap",
-                },
-                subHeadSXProps: {
-                  textAlign: "right",
-                },
-                subHeaderType: "custom",
-                customSubHeaderComponent: (row) => (
-                  <Box>
-                    <Typography variant="body1Regular" color="text.darker">
-                      {row.expectedCPH ?? "NA"}
-                    </Typography>
-                  </Box>
-                ),
+              headSXProps: {
+                borderBottom: "1px solid",
+                borderColor: "coolGray.400",
+                textAlign: "right",
+                whiteSpace: "nowrap",
               },
-            ]
+              subHeadSXProps: {
+                textAlign: "right",
+              },
+              subHeaderType: "custom",
+              customSubHeaderComponent: (row) => (
+                <Box>
+                  <Typography variant="body1Regular" color="text.darker">
+                    {row.expectedHires ?? "NA"}
+                  </Typography>
+                </Box>
+              ),
+            },
+            {
+              field: "expectedCPH",
+              headerName: (
+                <Typography variant="body1SemiBold" color="text.darker">
+                  Expected CPH
+                </Typography>
+              ),
+              type: "custom",
+              customComponent: (row) => (
+                <Typography variant="body1Regular" color="text.darker">
+                  {row.expectedCPH}
+                </Typography>
+              ),
+              emptyCellText: "N/A",
+              subHeaderField: "expectedCPH",
+              bodySXProps: {
+                whiteSpace: "nowrap",
+                borderColor: "coolGray.400",
+                textAlign: "right",
+              },
+              headSXProps: {
+                borderBottom: "1px solid",
+                borderColor: "coolGray.400",
+                textAlign: "right",
+                whiteSpace: "nowrap",
+              },
+              subHeadSXProps: {
+                textAlign: "right",
+              },
+              subHeaderType: "custom",
+              customSubHeaderComponent: (row) => (
+                <Box>
+                  <Typography variant="body1Regular" color="text.darker">
+                    {row.expectedCPH ?? "NA"}
+                  </Typography>
+                </Box>
+              ),
+            },
+          ]
           : []),
       ];
     }
@@ -631,10 +631,10 @@ const MediaPlanSMP = () => {
           campaignName: "Total",
           budgetAllocated: summaryData?.budgetAllocated
             ? formatCurrencyNoDecimals(
-                summaryData?.budgetAllocated,
-                "USD",
-                "en-US"
-              )
+              summaryData?.budgetAllocated,
+              "USD",
+              "en-US"
+            )
             : "N/A",
           expectedCPA: summaryData?.expectedCPA
             ? formatCurrencyNoDecimals(summaryData?.expectedCPA, "USD", "en-US")
@@ -860,8 +860,8 @@ const MediaPlanSMP = () => {
           athPercentage: apiResponse?.generateReportInput?.conversionInput
             ?.athPercentage
             ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(
-                2
-              )
+              2
+            )
             : null,
           perfomanceGoalsinput: {
             primaryGoalType:
@@ -870,32 +870,32 @@ const MediaPlanSMP = () => {
             primaryGoalValue:
               apiResponse?.generateReportInput?.performanceInput
                 ?.primaryGoalType === "BUDGET" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "APPLIES_GOAL" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "HIRES"
+                apiResponse?.generateReportInput?.performanceInput
+                  ?.primaryGoalType === "APPLIES_GOAL" ||
+                apiResponse?.generateReportInput?.performanceInput
+                  ?.primaryGoalType === "HIRES"
                 ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                    0
-                  )
+                  0
+                )
                 : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                    2
-                  ),
+                  2
+                ),
             secondaryGoalType:
               apiResponse?.generateReportInput?.performanceInput
                 ?.secondaryGoalType,
             secondaryGoalValue:
               apiResponse?.generateReportInput?.performanceInput
                 ?.secondaryGoalType === "BUDGET" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "APPLIES_GOAL" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "HIRES"
+                apiResponse?.generateReportInput?.performanceInput
+                  ?.secondaryGoalType === "APPLIES_GOAL" ||
+                apiResponse?.generateReportInput?.performanceInput
+                  ?.secondaryGoalType === "HIRES"
                 ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                    0
-                  )
+                  0
+                )
                 : apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                    2
-                  ),
+                  2
+                ),
           },
           tradingStrategy: [
             {
@@ -1026,8 +1026,8 @@ const MediaPlanSMP = () => {
           athPercentage: apiResponse?.generateReportInput?.conversionInput
             ?.athPercentage
             ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(
-                2
-              )
+              2
+            )
             : null,
           perfomanceGoalsinput: {
             primaryGoalType:
@@ -1036,32 +1036,32 @@ const MediaPlanSMP = () => {
             primaryGoalValue:
               apiResponse?.generateReportInput?.performanceInput
                 ?.primaryGoalType === "BUDGET" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "APPLIES_GOAL" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.primaryGoalType === "HIRES"
+                apiResponse?.generateReportInput?.performanceInput
+                  ?.primaryGoalType === "APPLIES_GOAL" ||
+                apiResponse?.generateReportInput?.performanceInput
+                  ?.primaryGoalType === "HIRES"
                 ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                    0
-                  )
+                  0
+                )
                 : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                    2
-                  ),
+                  2
+                ),
             secondaryGoalType:
               apiResponse?.generateReportInput?.performanceInput
                 ?.secondaryGoalType,
             secondaryGoalValue:
               apiResponse?.generateReportInput?.performanceInput
                 ?.secondaryGoalType === "BUDGET" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "APPLIES_GOAL" ||
-              apiResponse?.generateReportInput?.performanceInput
-                ?.secondaryGoalType === "HIRES"
+                apiResponse?.generateReportInput?.performanceInput
+                  ?.secondaryGoalType === "APPLIES_GOAL" ||
+                apiResponse?.generateReportInput?.performanceInput
+                  ?.secondaryGoalType === "HIRES"
                 ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                    0
-                  )
+                  0
+                )
                 : apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                    2
-                  ),
+                  2
+                ),
           },
           tradingStrategy: [
             {
@@ -1221,7 +1221,7 @@ const MediaPlanSMP = () => {
             sx={{
               display: "flex",
               gap: overallNumbers?.expectedCPH ? 6 : 10,
-              overflowX: "scroll",
+              overflowX: "auto",
               width: "100%",
             }}
           >
