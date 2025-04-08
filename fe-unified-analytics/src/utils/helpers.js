@@ -378,14 +378,14 @@ export const toFilterExpression = (
   return null;
 };
 
-export const withTracing = (operation, payload) => {
+export const withTracing = (operation, payload, params) => {
   const apiCallSpan = Sentry.startInactiveSpan({
     name: "Looker API call",
     op: "http",
     description: "API call to fetch data from Looker",
   });
   return new Promise((resolve, reject) => {
-    operation(payload)
+    operation(payload, params)
       .then((res) => {
         apiCallSpan?.finish();
         resolve(res);

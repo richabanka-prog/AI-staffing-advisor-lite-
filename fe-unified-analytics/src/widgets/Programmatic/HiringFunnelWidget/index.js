@@ -27,6 +27,7 @@ import { DASHBOARD_MAP } from "../../../constants/AppConstants";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Tooltip from "../../../components/common/Tooltip";
+import Download from "../../../components/common/WidgetDownload";
 
 const getTitleStyles = (count) => {
   if (count <= 4) return {}
@@ -48,6 +49,7 @@ const HiringFunnelWidget = ({
   onViewMore,
   sortOrder,
   uiConfig,
+  onDownload
 }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
 
@@ -76,6 +78,11 @@ const HiringFunnelWidget = ({
       <TextContainer>
         <HeaderContainer screenWidth={uiConfig?.width}>
           {!!config?.showTitle && <Title text={config.title} />}
+          {
+            !!onDownload && (
+              <Download onDownload={onDownload} />
+            )
+          }
         </HeaderContainer>
         {
           !!chartData?.stats?.length && (

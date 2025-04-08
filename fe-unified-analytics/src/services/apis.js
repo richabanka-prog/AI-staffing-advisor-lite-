@@ -83,11 +83,12 @@ export const getQueryDetails = (queryId) => {
   });
 };
 
-export const getLookerData = (payload) => {
+export const getLookerData = (payload, params) => {
   return lookerApiClient.post("queries/run/json", payload, {
     headers: {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
     },
+    params
   });
 };
 

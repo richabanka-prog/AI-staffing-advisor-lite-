@@ -1,7 +1,4 @@
 import React, { useEffect, useMemo, useState } from "react";
-import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
-// import HC_rounded from "highcharts-rounded-corners";
 
 import {
   CompareContainer,
@@ -20,13 +17,14 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Chart from "../../../components/common/Chart";
+import Download from "../../../components/common/WidgetDownload";
+
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-
-// HC_rounded(Highcharts);
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -72,7 +70,8 @@ const CompareWidget = ({
   uiConfig,
   triggerFilters,
   onViewMore,
-  onTriggerLocalFilter
+  onTriggerLocalFilter,
+  onDownload
 }) => {
   const [compareOption, setCompareOption] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
@@ -266,18 +265,20 @@ const CompareWidget = ({
             <LegendContainer
               screenWidth={uiConfig?.width}
               inViewMore={!config?.viewMore}
+              hasDownload={!!onDownload}
             >
               {getLegend(filters?.[0], filters?.[1])}
+              {
+                !!onDownload && (
+                  <Download onDownload={onDownload} />
+                )
+              }
             </LegendContainer>
           )}
         </HeaderContainer>
       </TextContainer>
       {!!chartOptions && (
-        <HighchartsReact
-          highcharts={Highcharts}
-          options={chartOptions}
-          immutable
-        />
+        <Chart options={chartOptions} />
       )}
       {!chartOptions || !data || data.length === 0 ? (
         <WidgetEmptyState />
