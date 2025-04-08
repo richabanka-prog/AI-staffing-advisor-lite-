@@ -42,8 +42,8 @@ export const DATE_SORT_TYPES = {
 }
 
 export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
-  ACCOUNT_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.account_id`,
-  SUB_ACCOUNT_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.sub_account_id`,
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.agency_id`,
   CLIENT_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.client_id`,
   CAMPAIGN_ID: `${CAMPAIGN_PERFORMANCE_VIEW}.campaign_id`,
@@ -54,8 +54,8 @@ export const CAMPAIGN_PERFORMANCE_GLOBAL_FILTERS = {
 }
 
 export const JOB_PERFORMANCE_GLOBAL_FILTERS = {
-  ACCOUNT_ID: `${JOB_PERFORMANCE_VIEW}.account_id`,
-  SUB_ACCOUNT_ID: `${JOB_PERFORMANCE_VIEW}.sub_account_id`,
+  ACCOUNT_ID: `sub_accounts.account_id`,
+  SUB_ACCOUNT_ID: `sub_accounts.sub_account_id`,
   AGENCY_ID: `${JOB_PERFORMANCE_VIEW}.agency_id`,
   CLIENT_ID: `${JOB_PERFORMANCE_VIEW}.client_id`,
   CAMPAIGN_ID: `${JOB_PERFORMANCE_VIEW}.campaign_id`,

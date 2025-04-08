@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import {
@@ -32,6 +32,7 @@ import { useFetchFilterDataViewMore } from '../../../api/common';
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 import { parseFilterExpressions } from '../../../utils/helpers';
 import { getReportsDownloadUsingRunInlineQuery } from '../../../services/apis';
+import Mixpanel from '../../../services/MixPanel';
 
 const DetailedInsightsAPI = ({
   dbDetails,
@@ -42,6 +43,8 @@ const DetailedInsightsAPI = ({
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false)
   const [isDownloading, toggleDownloading] = useState(false)
   const [downloadWidgetType, setDownloadWidgetType] = useState("")
+
+  const apiDurationTimer = useRef(null)
 
   const {
     models,
@@ -200,6 +203,23 @@ const DetailedInsightsAPI = ({
       setSelectedFilters(initFilters)
     }
   }, [filterConfig])
+
+  useEffect(() => {
+    if (widgetResponseStatus === "loading") {
+      apiDurationTimer.current = performance.now();
+    } else if (widgetResponseStatus === "success" && !!apiDurationTimer.current) {
+      const duration = performance.now() - apiDurationTimer.current;
+      apiDurationTimer.current = null;
+      console.log("Detailed insights API performance Metrics:", {
+        runDuration: `${(duration / 1000).toFixed(2)}s`,
+        dashboardId: dbDetails?.dashboardKey,
+      });
+      Mixpanel.trackEvent('Detailed insights API performance Metrics', {
+        dashboardId: dbDetails?.dashboardKey,
+        runDuration: `${duration.toFixed(2)}ms`,
+      });
+    }
+  }, [widgetResponseStatus, dbDetails])
 
   return (
     <DetailedInsightsAPIContainer>
