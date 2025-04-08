@@ -16,13 +16,13 @@ import Button from "../../../components/common/Button";
 import RadioButton from "../../../components/common/RadioButton";
 import Title from "../../../components/common/Title";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
-import FilterGroup from "./FilterGroup";
 
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
+import FilterGroup from "./FilterGroup";
 import Mixpanel from "../../../services/MixPanel";
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../../configs/Programmatic/HiringFunnel";
 import { SOURCE_WISE_CONFIG_HOME } from "../../../configs/Programmatic/SourceWise";
@@ -191,7 +191,7 @@ const FilterWidget = ({
       const storedFilterGroup = JSON.parse(localStorage.getItem(key));
       const updatedStoredFilterGroup = filterOptionsBasedOnFilteredData(storedFilterGroup, filteredData);
       const initialFilterGroups = updatedStoredFilterGroup || parseGroupData(filteredData, config);
-      setFilterGroups(initialFilterGroups);
+      setFilterGroups(parseGroupData(filteredData, config));
       setPreviousGroups(initialFilterGroups);
     }
   }, [filteredData, config, dashboardKey, globalFilters]);

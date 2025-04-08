@@ -142,7 +142,15 @@ const Sidebar = ({
       return true;
     } else return false;
   };
-  const isSMPViewUser = checkJoveoUserfromEmail();
+  const checkJoveoDemoUserFromEmail = () => {
+    const email = localStorage.getItem("email");
+    if (email?.toLocaleLowerCase().endsWith("joveodemo.com")) {
+      return true;
+    } else return false;
+  };
+  const isSMPViewUser =
+    checkJoveoUserfromEmail() || checkJoveoDemoUserFromEmail();
+
   return (
     <SidebarContainer
       isExpanded={shouldSidebarExpand}

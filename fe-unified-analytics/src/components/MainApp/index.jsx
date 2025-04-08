@@ -98,9 +98,9 @@ import {
   JOB_SITE_ROUTE,
   ROADMAP_ROUTE,
   COMPETITOR_INSIGHTS_ROUTE,
+  SMP_JOB_INGESTION_ROUTE_IDENTIFIER,
   MEDIA_PLANNER_ROUTE_IDENTIFIER,
   MEDIA_PLANNER_ROUTE,
-  SMP_JOB_INGESTION_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -731,7 +731,7 @@ function MainApp() {
         >
           <Routes>
             <Route
-              path={SMP_JOB_INGESTION_ROUTE}
+              path={SMP_JOB_INGESTION_ROUTE_IDENTIFIER}
               element={
                 <Suspense
                   fallback={
