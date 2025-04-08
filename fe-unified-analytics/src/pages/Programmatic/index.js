@@ -355,18 +355,27 @@ export const Programmatic = ({
           )
         }
       </ContentContainer>
-      {/* {
+      {
         !isSalesDemo && (
           <>
             {
               isDialogOpen && (
                 <Modal onClose={() => toggleDialog(false)}>
                   <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                    <ViewMore
-                      dbDetails={viewMoreDb}
-                      advancedFilters={advancedFilters}
-                      advancedFilterOptions={advancedFilterOptions}
-                    />
+                    {
+                      isDetailedInsightsAPIEnabled ?
+                        <DetailedInsightsAPI
+                          dbDetails={viewMoreDb}
+                          advancedFilters={advancedFilters}
+                          advancedFilterOptions={advancedFilterOptions}
+                        />
+                        :
+                        <ViewMore
+                          dbDetails={viewMoreDb}
+                          advancedFilters={advancedFilters}
+                          advancedFilterOptions={advancedFilterOptions}
+                        />
+                    }
                   </Dialog>
                 </Modal>
               )
@@ -388,27 +397,7 @@ export const Programmatic = ({
             }
           </>
         )
-      } */}
-      {isDialogOpen && (
-        <Modal onClose={() => toggleDialog(false)}>
-          <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-            {
-              isDetailedInsightsAPIEnabled ?
-                <DetailedInsightsAPI
-                  dbDetails={viewMoreDb}
-                  advancedFilters={advancedFilters}
-                  advancedFilterOptions={advancedFilterOptions}
-                />
-                :
-                <ViewMore
-                  dbDetails={viewMoreDb}
-                  advancedFilters={advancedFilters}
-                  advancedFilterOptions={advancedFilterOptions}
-                />
-            }
-          </Dialog>
-        </Modal>
-      )}
+      }
       {isJobDialogOpen && (
         <Modal onClose={() => toggleJobDialog(false)}>
           <Dialog
