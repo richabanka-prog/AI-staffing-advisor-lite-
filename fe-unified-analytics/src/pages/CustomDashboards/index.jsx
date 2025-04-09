@@ -55,7 +55,7 @@ const CustomDashboards = () => {
 
   return (
     <CustomDashboardsContainer>
-      {
+      {/* {
         shouldFetchCampaigns === false ? (
           <EmbeddedDashboard
             embedURL={embedUrl}
@@ -70,7 +70,15 @@ const CustomDashboards = () => {
             onDbLoad={() => { }}
           />
         ) : null
-      }
+      } */}
+      <EmbeddedDashboard
+        embedURL={embedUrl}
+        lookerFilter={{
+          ...globalFilters,
+          theme: "custom_dashboard_theme"
+        }}
+        onDbLoad={() => { }}
+      />
     </CustomDashboardsContainer>
   );
 }
