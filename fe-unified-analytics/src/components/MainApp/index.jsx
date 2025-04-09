@@ -35,6 +35,9 @@ import CRM from "../../pages/CRM";
 import UnifiedView from "../../pages/UnifiedView";
 import Schedules from "../../pages/Schedules";
 import CareerAndJobSite from "../../pages/CareerAndJobSite";
+import InsightSidebar from "../InsightSidebar";
+import Roadmap from "../../pages/Roadmap";
+
 
 import {
   getItemFromLocalStorage,
@@ -113,12 +116,11 @@ import {
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
-import Roadmap from "../../pages/Roadmap";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
-import InsightSidebar from "../InsightSidebar";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
+
 const usePrevLocation = (location) => {
   const prevLocRef = useRef(location);
   useEffect(() => {
