@@ -238,7 +238,7 @@ export const checkMetricsLoadState = ({
     case TOTAL_STATS_REPORT_TITLE:
       return totalStatsMetricsStatus === "success"
     default:
-      return false
+      return true
   }
 }
 
