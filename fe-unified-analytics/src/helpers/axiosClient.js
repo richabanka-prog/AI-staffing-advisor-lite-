@@ -13,10 +13,9 @@ import {
   LOOKER_ACCESS_TOKEN_LS_KEY,
   REFRESH_TOKEN_LS_KEY,
 } from "../constants/AppConstants";
+import { LOOKER_URL as LOOKER_URL_ENV } from "../constants/Environment";
 
-let LOOKER_URL = window.__RUNTIME_CONFIG__
-  ? window.__RUNTIME_CONFIG__.LOOKER_URL
-  : "https://looker.analytics.joveo.com";
+let LOOKER_URL = LOOKER_URL_ENV || "https://looker.analytics.joveo.com";
 LOOKER_URL = LOOKER_URL.startsWith("https")
   ? LOOKER_URL
   : `https://${LOOKER_URL}`;

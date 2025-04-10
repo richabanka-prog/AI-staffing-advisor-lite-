@@ -2,8 +2,9 @@ import mixpanel from "mixpanel-browser";
 import { EMAIL_LS_KEY, UNIFIED_ANALYTICS_ORIGIN } from "../constants/AppConstants";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { getUserAndOtherAttributes } from "../utils/helpers";
+import { MIXPANEL_TOKEN } from "../constants/Environment";
 
-mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
+mixpanel.init(MIXPANEL_TOKEN, {
   cross_subdomain_cookie: true,
   cross_site_cookie: true,
   secure_cookie: true,
@@ -15,8 +16,8 @@ mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
 const Mixpanel = {
   identifyUser: (userId) => {
     try {
-      if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
-        mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
+      if (MIXPANEL_TOKEN) {
+        mixpanel.init(MIXPANEL_TOKEN, {
           cross_subdomain_cookie: true,
           cross_site_cookie: true,
           secure_cookie: true,
@@ -32,7 +33,7 @@ const Mixpanel = {
   },
   trackEvent: (eventName, eventProps = {}) => {
     try {
-      if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
+      if (MIXPANEL_TOKEN) {
         mixpanel.track(eventName, {
           ...getUserAndOtherAttributes(),
           ...eventProps,
@@ -40,8 +41,8 @@ const Mixpanel = {
       }
     } catch (e) {
       console.error("Mixpanel track error", e);
-      if (window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN) {
-        mixpanel.init(window.__RUNTIME_CONFIG__?.MIXPANEL_TOKEN, {
+      if (MIXPANEL_TOKEN) {
+        mixpanel.init(MIXPANEL_TOKEN, {
           cross_subdomain_cookie: true,
           cross_site_cookie: true,
           secure_cookie: true,

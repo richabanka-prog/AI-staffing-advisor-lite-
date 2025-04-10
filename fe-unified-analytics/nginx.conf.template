@@ -201,6 +201,7 @@ server {
         add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
         add_header X-Content-Type-Options "nosniff";
     }
+    
     location /sales-media-planner/api/v1 {
       add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
        add_header "Access-Control-Allow-Credentials" "true";
