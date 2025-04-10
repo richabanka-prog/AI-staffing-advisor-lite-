@@ -1,7 +1,5 @@
 import { createGlobalStyle } from "styled-components";
 
-import { UNIFIED_ANALYTICS_CLOUDFRONT_URL } from "../constants/ApiRoutes"
-
 // const Regular = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_regular.woff`;
 // const Medium = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_medium.woff`;
 // const SemiBold = `${UNIFIED_ANALYTICS_CLOUDFRONT_URL}/fonts/SF_semibold.woff`;

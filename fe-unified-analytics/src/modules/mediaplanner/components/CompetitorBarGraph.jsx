@@ -157,7 +157,6 @@ const CompetitorBarGraph = ({ data }) => {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: "100%",
             flexDirection: "column",
             width: "571px",
             height: "258px",
