@@ -30,17 +30,18 @@ export const ProgrammaticContainer = styled.div`
   }
 
   ${(props) =>
-    !!props.isSalesDemo &&
-    css`
+    !!props.isSalesDemo ?
+      css`
       ${DialogContainer} {
         width: 1276px;
         min-width: fit-content;
       }
+    ` :
+      css`
+      ${DialogContainer} {
+        width: 85vw;
+      }
     `}
-
-  ${DialogContainer} {
-    width: 85vw;
-  }
 `;
 export const ContentContainer = styled.div`
   padding: 2rem;
