@@ -222,7 +222,9 @@ const MarketInsights = () => {
   const handleTabChange = (opt) => {
     setSelectedTab(opt?.title)
     const params = Object.fromEntries([...searchParams]);
-    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards[opt?.dashboardMapIdentifierKey].id
+    const oldDashboardId = params[LOOKER_FILTER_KEYS.DASHBOARD_ID]
+    const newDashboardId = dashboards[opt?.dashboardMapIdentifierKey]?.id || oldDashboardId
+    params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = newDashboardId
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     setCurrentProduct(opt)
     navigate({
