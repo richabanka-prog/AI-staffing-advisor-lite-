@@ -216,7 +216,7 @@ const DetailedInsightsAPI = ({
       });
       Mixpanel.trackEvent('Detailed insights API performance Metrics', {
         dashboardId: dbDetails?.dashboardKey,
-        runDuration: `${duration.toFixed(2)}ms`,
+        runDuration: duration,
       });
     }
   }, [widgetResponseStatus, dbDetails])
