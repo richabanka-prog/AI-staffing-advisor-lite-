@@ -111,6 +111,7 @@ export const ContentWrapper = styled.div`
   height: 100%;
   width: 100%;
   position: relative;
+  min-height: 70vh;
 `
 export const LockedContainer = styled.div`
   flex: 1;
