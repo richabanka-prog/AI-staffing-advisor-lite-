@@ -38,7 +38,7 @@
     "styled-components": "^5.3.6",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.2/xlsx-0.20.2.tgz",
     "zustand": "^4.5.2",
-    "fe-conversation-ai": "https://d34wpv1y8x10o9.cloudfront.net/packages/fe-conv-ai-006.tgz"
+    "fe-conversation-ai": "https://d34wpv1y8x10o9.cloudfront.net/packages/fe-conv-ai--008.tgz"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",
