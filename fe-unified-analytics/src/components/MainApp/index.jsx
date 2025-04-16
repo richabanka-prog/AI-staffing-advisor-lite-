@@ -372,7 +372,9 @@ function MainApp() {
                 currentProduct.productKey ===
                 PROGRAMMATIC_IDENTIFIERS.productKey
               ) {
-                refetchEmbedUrl({ throwOnError: true, cancelRefetch: true });
+                if (dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id) {
+                  refetchEmbedUrl({ throwOnError: true, cancelRefetch: true });
+                }
               } else if (
                 dashboards?.[currentProduct.dashboardMapIdentifierKey]?.id ===
                 dashboardId

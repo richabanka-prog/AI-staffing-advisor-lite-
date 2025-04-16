@@ -98,6 +98,7 @@ const MarketInsights = () => {
   const {
     globalFilters,
     embedUrl,
+    currentProduct,
     setEmbedUrl,
     setCurrentProduct
   } = useGlobalFiltersStore(
@@ -105,7 +106,8 @@ const MarketInsights = () => {
       globalFilters: state.globalFilters,
       embedUrl: state.embedUrl,
       setEmbedUrl: state.setEmbedUrl,
-      setCurrentProduct: state.setCurrentProduct
+      setCurrentProduct: state.setCurrentProduct,
+      currentProduct: state.currentProduct
     }))
   );
 
@@ -339,7 +341,12 @@ const MarketInsights = () => {
     }
   })()
 
-  const isLoading = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !embedUrl || !hierarchy
+  const isLoading = (() => {
+    const apiLoaders = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !hierarchy
+    if (!!embedUrl) return apiLoaders
+    if (!dashboards?.[currentProduct?.dashboardMapIdentifierKey]?.id) return false
+    return true
+  })()
 
   const updatedAtDate = lastUpdatedAt?.[0]?.[UPDATED_AT_KEY] ? format(parse(lastUpdatedAt?.[0]?.[UPDATED_AT_KEY], "yyyy-MM-dd", new Date()), "MMM dd, yyyy") : ""
 
@@ -438,20 +445,18 @@ const MarketInsights = () => {
             <ContentWrapper>
               {
                 (!!embedUrl && !!hierarchy) && (
-                  <>
-                    <EmbeddedDashboard
-                      embedURL={embedUrl}
-                      lookerFilter={globalFilters}
-                      localWidgetFilters={{ ...combinedFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }}
-                    />
-                    {
-                      (!canShowCompetitorInsights && !isLoading) && (
-                        <LockedContainer>
-                          <Locked {...lockTexts} />
-                        </LockedContainer>
-                      )
-                    }
-                  </>
+                  <EmbeddedDashboard
+                    embedURL={embedUrl}
+                    lookerFilter={globalFilters}
+                    localWidgetFilters={{ ...combinedFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }}
+                  />
+                )
+              }
+              {
+                (!canShowCompetitorInsights && !isLoading) && (
+                  <LockedContainer>
+                    <Locked {...lockTexts} />
+                  </LockedContainer>
                 )
               }
             </ContentWrapper>
