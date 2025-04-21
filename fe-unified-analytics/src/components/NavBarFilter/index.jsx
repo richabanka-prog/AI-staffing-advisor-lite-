@@ -136,7 +136,7 @@ const NavBarFilter = ({
 
   const accountSubAccountOptions = useMemo(() => {
     if (!hierarchy || !currentProduct) return []
-    const accounts = hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey]?.length ? hierarchy[UNIFIED_VIEW_IDENTIFIERS.productKey] : hierarchy[currentProduct?.productKey]
+    const accounts = hierarchy[currentProduct?.productKey]
     return getAccountSubAccountOptions(accounts)
   }, [hierarchy, currentProduct])
 
@@ -144,6 +144,7 @@ const NavBarFilter = ({
     const params = Object.fromEntries([...searchParams])
     params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = option.accountId
     params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = option.id
+    params[LOOKER_FILTER_KEYS.AGENCY_ID] = option.agencyId
     params[LOOKER_FILTER_KEYS.SITE_ID] = ""
     params[LOOKER_FILTER_KEYS.CLIENT_ID] = ""
     params[LOOKER_FILTER_KEYS.CAMPAIGN_ID] = ""
@@ -243,13 +244,14 @@ const NavBarFilter = ({
 
   useEffect(() => {
     if (!!hierarchy && !!currentProduct) {
-      const productHierarchy = hierarchy[currentProduct?.productKey]
+      const productHierarchy = hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]?.length ? hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey] : hierarchy[currentProduct?.productKey]
       const queryParams = Object.fromEntries([...searchParams])
       if (!!productHierarchy?.length && (!queryParams?.[LOOKER_FILTER_KEYS.ACCOUNT_ID])) {
         const params = {
           ...queryParams,
           [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
+          [LOOKER_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
         }
         setSearchParams(params)
         return
