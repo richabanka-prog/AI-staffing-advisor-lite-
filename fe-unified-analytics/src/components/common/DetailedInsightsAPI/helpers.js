@@ -77,7 +77,7 @@ export const buildFilterPayload = ({
       "filter_data.client_id": filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
       "filter_data.campaign_id": filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
       "filter_data.job_group_id": filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-      "filter_data.event_publisher_date": filters?.[LOOKER_FILTER_KEYS.DATE_FILTER] || "this month to day",
+      "filter_data.event_publisher_date": filters?.[LOOKER_FILTER_KEYS.DATE] || "this month to day",
       "filter_data.view_more_filter": dbDetails?.filterConfigKey || ""
     },
     "limit": "100",
@@ -88,6 +88,7 @@ export const buildFilterPayload = ({
     "cache": true,
     ...config.filterPayload
   }
+
   return payload
 }
 
