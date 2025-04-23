@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
+import { isThisMonth } from "date-fns";
 
 import {
   ProgrammaticContainer,
@@ -41,6 +42,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 export const Programmatic = ({
   viewMoreDb,
@@ -103,7 +105,16 @@ export const Programmatic = ({
       const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
       return country?.defaultCountry || ""
     })()
-    if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart), defaultCountry };
+    let useOldNewTable = "OLD"
+    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    if (!!startDate) {
+      if (isThisMonth(startDate)) {
+        useOldNewTable = "NEW"
+      }
+    }
+
+    if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart), defaultCountry, useOldNewTable };
     const combined = advancedFilters
       .map((item) => ({
         ...item,
@@ -120,7 +131,8 @@ export const Programmatic = ({
       ...globalFilters,
       ...combined,
       weekStartDay: String(weekStart),
-      defaultCountry
+      defaultCountry,
+      useOldNewTable
     };
   }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
 
