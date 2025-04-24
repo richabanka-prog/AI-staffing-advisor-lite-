@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LookerEmbedSDK } from "@looker/embed-sdk";
 import * as Sentry from "@sentry/react";
-import { useShallow } from 'zustand/react/shallow';
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { LOOKER_URL } from "../../constants/Environment";
-import { useGlobalDataStore } from "../../stores/global";
 
 const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   const lookerFilterCopy = { ...lookerFilter };
@@ -25,18 +23,6 @@ const EmbeddedDashboard = ({
   localWidgetFilters,
   onDbLoad = () => { },
 }) => {
-  const {
-    apiDurationTimer,
-    setApiDurationTimer,
-    isFirstLoad,
-    setIsFirstLoad
-  } = useGlobalDataStore(useShallow((state) => ({
-    apiDurationTimer: state.apiDurationTimer,
-    setApiDurationTimer: state.setApiDurationTimer,
-    isFirstLoad: state.isFirstLoad,
-    setIsFirstLoad: state.setIsFirstLoad,
-  })))
-
   const [dashboard, setDashboard] = useState(null);
   const [inInit, toggleInInit] = useState(false)
   const previousLocalFilters = useRef(null)
@@ -46,14 +32,6 @@ const EmbeddedDashboard = ({
   let initializationDuration = null;
   let runDuration = null;
 
-
-
-  const [initStartTimer, setInitStartTimer] = useState(false);
-  const [initDbFinishTimer, setInitDbFinishTimer] = useState(false);
-  const loadTimer = useRef(null);
-  const [loadFinishTimer, setLoadFinishTimer] = useState(false);
-  const [queryEndTimer, setQueryEndTimer] = useState(false);
-  const queryRunCount = useRef(0)
 
   const setupDashboard = (d) => {
     console.log("dashboard setup done");
@@ -66,7 +44,6 @@ const EmbeddedDashboard = ({
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`
     if (!!embedURL && !inInit && !dashboard) {
       console.log("Initialising dashboard with embed url", embedURL, inInit, dashboard);
-      setInitStartTimer(true)
       toggleInInit(true)
       let dbLoadSpan
 
@@ -79,14 +56,11 @@ const EmbeddedDashboard = ({
         .withClassName("embeddedDashboard")
         .on("dashboard:loaded", () => {
           // Calculate initialization time
-          setLoadFinishTimer(true)
           initializationDuration = performance.now() - initializationTimer.current;
           console.log("Dashboard loaded, initialization time:", initializationDuration);
         })
         .on("dashboard:run:start", () => {
           // Start run timer
-          setQueryEndTimer(false)
-          queryRunCount.current = queryRunCount.current + 1
           runTimer.current = performance.now();
           console.log("Dashboard run started");
           onDbLoad(true)
@@ -99,9 +73,6 @@ const EmbeddedDashboard = ({
         })
         .on("dashboard:run:complete", () => {
           // Calculate all timing metrics
-          if (queryRunCount.current === 2) {
-            setQueryEndTimer(true)
-          }
           runDuration = performance.now() - runTimer.current;
           const totalTime = initializationDuration + runDuration;
 
@@ -113,12 +84,11 @@ const EmbeddedDashboard = ({
             runDuration,
           });
 
-          console.log("Dashboard load Performance Metrics:", {
+          console.log("Dashboard Performance Metrics:", {
             dashboardId: lookerFilter?.dashboardId,
             totalTime: `${totalTime.toFixed(2)}ms`,
             initializationTime: `${initializationDuration.toFixed(2)}ms`,
-            runDuration: `${runDuration.toFixed(2)}ms`,
-            description: "Time taken to run queries"
+            runTime: `${runDuration.toFixed(2)}ms`
           });
           onDbLoad(false)
           dbLoadSpan?.finish()
@@ -138,9 +108,7 @@ const EmbeddedDashboard = ({
         .build()
         .connect()
         .then((d) => {
-          setInitDbFinishTimer(true)
           setupDashboard(d)
-          loadTimer.current = performance.now();
         })
         .catch((error) => {
           console.error("An unexpected error occurred", error);
@@ -248,61 +216,6 @@ const EmbeddedDashboard = ({
       previousLocalFilters.current = { ...combined }
     }
   }, [localWidgetFilters, dashboard, inInit]);
-
-  useEffect(() => {
-    if (initStartTimer) {
-      const duration = performance.now() - apiDurationTimer.embeddedDashboard;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        embeddedDashboardInitStartTime: duration,
-      }))
-    }
-  }, [initStartTimer, setApiDurationTimer])
-
-  useEffect(() => {
-    if (initDbFinishTimer) {
-      const duration = performance.now() - initializationTimer.current;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        embeddedDashboardInitTime: duration,
-      }))
-    }
-  }, [initDbFinishTimer, setApiDurationTimer])
-
-  useEffect(() => {
-    if (loadFinishTimer) {
-      const duration = performance.now() - loadTimer.current;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        embeddedDashboardLoadTime: duration,
-      }))
-    }
-  }, [loadFinishTimer, setApiDurationTimer])
-
-  useEffect(() => {
-    if (isFirstLoad) {
-      if (queryEndTimer) {
-        const duration = performance.now() - runTimer.current;
-        setApiDurationTimer(apiDuration => {
-          const totalTime = performance.now() - apiDurationTimer.total;
-          const { embeddedDashboard, ...metrics } = apiDuration;
-          const perfMetrics = {
-            ...metrics,
-            embeddedDashboardQueryTime: duration,
-            total: totalTime,
-            dashboardId: lookerFilter?.dashboardId,
-          }
-          console.log("Embedded Dashboard load performance Metrics:", perfMetrics);
-          Mixpanel.trackEvent('Complete dashboard load profile', perfMetrics);
-          return {
-            ...apiDuration,
-            ...perfMetrics,
-          }
-        })
-        setIsFirstLoad(false)
-      }
-    }
-  }, [queryEndTimer, setApiDurationTimer, isFirstLoad, setIsFirstLoad, lookerFilter])
 
   return <div id={id} />;
 };

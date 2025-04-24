@@ -28,18 +28,6 @@ export const useGlobalDataStore = create((set) => ({
   detailedInsightsFigmaLinks: null,
   isSMPDataLoading: false,
   selectedSMPCustomerId: null,
-  apiDurationTimer: {
-    userMetadataAPI: null,
-    productsAPI: null,
-    hierarchy: null,
-    embeddedDashboard: null,
-    embeddedDashboardInitStartTime: null,
-    embeddedDashboardInitTime: null,
-    embeddedDashboardLoadTime: null,
-    embeddedDashboardQueryTime: null,
-    total: null,
-  },
-  isFirstLoad: false,
 
   setProducts: (products) => set({ products }),
   setModels: (models) => set({ models }),
@@ -66,8 +54,6 @@ export const useGlobalDataStore = create((set) => ({
   setIsSMPDataLoading: (isSMPDataLoading) => set({ isSMPDataLoading }),
   setSelectedSMPCustomerId: (selectedSMPCustomerId) =>
     set({ selectedSMPCustomerId }),
-  setApiDurationTimer: (updater) => set((state) => ({ apiDurationTimer: updater(state.apiDurationTimer) })),
-  setIsFirstLoad: (isFirstLoad) => set({ isFirstLoad }),
 }));
 
 export const useGlobalFiltersStore = create((set) => ({

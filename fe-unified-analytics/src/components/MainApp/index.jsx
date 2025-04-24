@@ -5,7 +5,6 @@ import React, {
   useMemo,
   useCallback,
   lazy,
-  Navigate,
   Suspense,
 } from "react";
 import {
@@ -15,7 +14,7 @@ import {
   Outlet,
   useLocation,
   useNavigate,
-  createSearchParams,
+  Navigate,
 } from "react-router-dom";
 
 import {
@@ -38,7 +37,7 @@ import Schedules from "../../pages/Schedules";
 import CareerAndJobSite from "../../pages/CareerAndJobSite";
 import InsightSidebar from "../InsightSidebar";
 import Roadmap from "../../pages/Roadmap";
-import Nav from "../../pages/Reports/Nav";
+
 
 import {
   getItemFromLocalStorage,
@@ -148,8 +147,6 @@ function MainApp() {
     hierarchy,
     views,
     weekStartForAccounts,
-    setApiDurationTimer,
-    setIsFirstLoad,
     setHierarchy,
     setViews,
     setTimezone,
@@ -188,16 +185,11 @@ function MainApp() {
   const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
   const [roadmapIframeDetails, setRoadmapIframeDetails] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
-  const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
+  const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] =
+    useState(0);
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false);
-  const [showInsightSidebar, setShowInsightSidebar] = useState(false);
   const prevFilters = useRef(null);
-  const apiTimer = useRef({
-    embedUrl: null,
-    userMetadata: null,
-    hierarchy: null,
-    embeddedDashboard: null
-  })
+  const [showInsightSidebar, setShowInsightSidebar] = useState(false);
 
   useFetchAccessToken(buildAccessTokenPayload());
 
@@ -214,7 +206,6 @@ function MainApp() {
   const {
     data: { data: userMetadata = null } = {},
     isLoading: isUserMetadataLoading,
-    status: userMetadataStatus,
   } = useFetchUserMetadata();
 
   const {
@@ -222,7 +213,7 @@ function MainApp() {
     isFetching: isEmbedUrlLoading,
     isError: isEmbedUrlError,
     refetch: refetchEmbedUrl,
-    status: embedUrlStatus,
+    status,
   } = useFetchEmbeddedUrl(
     getApiIdentifierKey(currentProduct),
     buildEmbedUrlParams(currentProduct, Object.fromEntries([...searchParams]))
@@ -594,68 +585,6 @@ function MainApp() {
     toggleSidebarExpanded(sidebarExpansion === "true");
   }, []);
 
-  useEffect(() => {
-    if (embedUrlStatus === "loading") {
-      apiTimer.current.embedUrl = performance.now();
-    } else if (embedUrlStatus === "success" && !!apiTimer.current.embedUrl) {
-      const duration = performance.now() - apiTimer.current.embedUrl;
-      apiTimer.current.embedUrl = null;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        embedUrl: duration,
-      }))
-    }
-  }, [embedUrlStatus, setApiDurationTimer])
-
-  useEffect(() => {
-    if (productsStatus === "loading") {
-      apiTimer.current.productsAPI = performance.now();
-    } else if (productsStatus === "success" && !!apiTimer.current.productsAPI) {
-      const duration = performance.now() - apiTimer.current.productsAPI;
-      apiTimer.current.productsAPI = null;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        productsAPI: duration,
-      }))
-    }
-  }, [productsStatus, setApiDurationTimer])
-
-  useEffect(() => {
-    if (userMetadataStatus === "loading") {
-      apiTimer.current.userMetadataAPI = performance.now();
-    } else if (userMetadataStatus === "success" && !!apiTimer.current.userMetadataAPI) {
-      const duration = performance.now() - apiTimer.current.userMetadataAPI;
-      apiTimer.current.userMetadataAPI = null;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        userMetadataAPI: duration,
-      }))
-    }
-  }, [userMetadataStatus, setApiDurationTimer])
-
-  useEffect(() => {
-    const isLoading = hierarchyRes.some((item) => item.status === "loading");
-    if (isLoading) {
-      apiTimer.current.hierarchy = performance.now();
-    } else if (!!hierarchyRes?.every(item => item.status === "success") && !!apiTimer.current.hierarchy) {
-      const duration = performance.now() - apiTimer.current.hierarchy;
-      apiTimer.current.hierarchy = null;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        hierarchy: duration,
-        embeddedDashboard: performance.now(),
-      }))
-    }
-  }, [hierarchyRes, setApiDurationTimer])
-
-  useEffect(() => {
-    setApiDurationTimer(apiDuration => ({
-      ...apiDuration,
-      total: performance.now(),
-    }))
-    setIsFirstLoad(true)
-  }, [setApiDurationTimer, setIsFirstLoad])
-
   const isCurrentDashboardUADashboard = useMemo(() => {
     if (!dashboards) {
       return true;
@@ -930,7 +859,7 @@ function MainApp() {
                 <Loader size="medium" />
               </EmptyContainer>
             )}
-          {!isEmbedUrlLoading && !!embedUrl && embedUrlStatus === "success" && (
+          {!isEmbedUrlLoading && !!embedUrl && status === "success" && (
             <Outlet />
           )}
         </ContentContainer>

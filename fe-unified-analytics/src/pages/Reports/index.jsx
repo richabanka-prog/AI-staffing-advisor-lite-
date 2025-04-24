@@ -65,7 +65,6 @@ import Button from '../../components/common/Button';
 import Pagination from '../../components/common/Pagination';
 import ReportDownloadForm from './ReportDownloadForm';
 import SaveOrSchedule from '../../components/common/SaveSchedule';
-import Nav from './Nav';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -136,6 +135,7 @@ import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers'
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
 import useInterval from '../../utils/useInterval';
+import Nav from './Nav';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
