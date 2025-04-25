@@ -116,7 +116,7 @@ export const Programmatic = ({
     const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
-      const twoMonthsAgo = subMonths(new Date(), 2)
+      const twoMonthsAgo = startOfMonth(subMonths(new Date(), 2))
       if (isSameDay(startDate, twoMonthsAgo) || isAfter(startDate, twoMonthsAgo)) {
         useOldNewTable = "NEW"
       }
@@ -127,6 +127,7 @@ export const Programmatic = ({
       const overviewStartDate = subDays(startDate, diff)
       if (isSameDay(overviewStartDate, dataStartMonth) || isAfter(overviewStartDate, dataStartMonth)) {
         overviewUseOldNewTable = "NEW"
+        periodOverPeriodUseOldNewTable = "NEW"
       }
     }
 
