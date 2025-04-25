@@ -1,7 +1,14 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
-import { isThisMonth } from "date-fns";
+import {
+  differenceInDays,
+  isAfter,
+  isSameDay,
+  startOfMonth,
+  subDays,
+  subMonths
+} from "date-fns";
 
 import {
   ProgrammaticContainer,
@@ -105,16 +112,32 @@ export const Programmatic = ({
       const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
       return country?.defaultCountry || ""
     })()
-    let useOldNewTable = "OLD"
+    let [useOldNewTable, overviewUseOldNewTable, periodOverPeriodUseOldNewTable] = ["OLD", "OLD", "OLD"]
     const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
-      if (isThisMonth(startDate)) {
+      const twoMonthsAgo = subMonths(new Date(), 2)
+      if (isSameDay(startDate, twoMonthsAgo) || isAfter(startDate, twoMonthsAgo)) {
         useOldNewTable = "NEW"
+      }
+      const dataStartMonth = startOfMonth(twoMonthsAgo)
+      const endDateStr = date.split(" to ")[1].split(" ")?.[0] || ""
+      const endDate = parseDateToCurrentTimezone(endDateStr)
+      const diff = differenceInDays(endDate, startDate)
+      const overviewStartDate = subDays(startDate, diff)
+      if (isSameDay(overviewStartDate, dataStartMonth) || isAfter(overviewStartDate, dataStartMonth)) {
+        overviewUseOldNewTable = "NEW"
       }
     }
 
-    if (!advancedFilters.length) return { ...globalFilters, weekStartDay: String(weekStart), defaultCountry, useOldNewTable };
+    if (!advancedFilters.length) return {
+      ...globalFilters,
+      weekStartDay: String(weekStart),
+      defaultCountry,
+      useOldNewTable,
+      overviewUseOldNewTable,
+      periodOverPeriodUseOldNewTable
+    };
     const combined = advancedFilters
       .map((item) => ({
         ...item,
@@ -132,7 +155,9 @@ export const Programmatic = ({
       ...combined,
       weekStartDay: String(weekStart),
       defaultCountry,
-      useOldNewTable
+      useOldNewTable,
+      overviewUseOldNewTable,
+      periodOverPeriodUseOldNewTable
     };
   }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
 
