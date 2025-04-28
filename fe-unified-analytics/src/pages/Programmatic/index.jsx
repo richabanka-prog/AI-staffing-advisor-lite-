@@ -137,7 +137,8 @@ export const Programmatic = ({
       defaultCountry,
       useOldNewTable,
       overviewUseOldNewTable,
-      periodOverPeriodUseOldNewTable
+      periodOverPeriodUseOldNewTable,
+      periodSelection: "pp"
     };
     const combined = advancedFilters
       .map((item) => ({
@@ -158,7 +159,8 @@ export const Programmatic = ({
       defaultCountry,
       useOldNewTable,
       overviewUseOldNewTable,
-      periodOverPeriodUseOldNewTable
+      periodOverPeriodUseOldNewTable,
+      periodSelection: "pp"
     };
   }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
 
