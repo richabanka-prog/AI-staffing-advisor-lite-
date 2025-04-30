@@ -925,7 +925,7 @@ function MainApp() {
               }
             />
             {!!products?.length && (
-              <Route path="/" exact element={<Nav to={`${defaultRoute}?${createSearchParams(Object.fromEntries([...searchParams])).toString()}`} />} />
+              <Route path="/" exact element={<Nav to={`${defaultRoute}?${searchParams.toString()}`} />} />
             )}
             {!isProductsLoading && !!products?.length && (
               <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
