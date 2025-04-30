@@ -10,9 +10,11 @@ const SideSMPOption = ({ isExpanded }) => {
 
   const handleOptionClick = (route) => {
     // Preserve existing query params
+    const { campaignId, ...params } = Object.fromEntries([...searchParams]);
+    const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
       pathname: route,
-      search: searchParams.toString(),
+      search: urlSearchParams,
     });
   };
 
