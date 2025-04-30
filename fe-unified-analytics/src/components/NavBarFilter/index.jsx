@@ -136,7 +136,8 @@ const NavBarFilter = ({
 
   const accountSubAccountOptions = useMemo(() => {
     if (!hierarchy || !currentProduct) return []
-    const accounts = hierarchy[currentProduct?.productKey]
+    const productHierarchy = hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]?.length ? hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey] : hierarchy[currentProduct?.productKey]
+    const accounts = productHierarchy || []
     return getAccountSubAccountOptions(accounts)
   }, [hierarchy, currentProduct])
 
