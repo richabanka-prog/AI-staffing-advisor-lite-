@@ -202,12 +202,12 @@ server {
         add_header X-Content-Type-Options "nosniff";
     }
     
-    location /sales-media-planner/api/v1 {
+    location /smp/api/v1 {
       add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
        add_header "Access-Control-Allow-Credentials" "true";
 
        resolver ${RESOLVER};
-       rewrite ^/sales-media-planner(.*) ${DOLLAR}1 break;
+       rewrite ^/smp(.*) ${DOLLAR}1 break;
        proxy_pass        ${DOLLAR}media_planner_endpoint;
        proxy_set_header   Host             ${DOLLAR}media_planner_endpoint_host;
        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
