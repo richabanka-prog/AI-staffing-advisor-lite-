@@ -15,6 +15,7 @@ import {
   useLocation,
   useNavigate,
   Navigate,
+  createSearchParams,
 } from "react-router-dom";
 
 import {
@@ -467,6 +468,13 @@ function MainApp() {
           return dashboards?.[DASHBOARD_MAP.marketInsights].id;
         if (location.pathname.includes(COMPETITOR_INSIGHTS_ROUTE))
           return dashboards?.[DASHBOARD_MAP.competitorInsights].id;
+        if (location.pathname.includes(MEDIA_PLANNER_ROUTE)) {
+          const product = Object.entries(PRODUCTS_MAP).find(([key, value]) => value.route === defaultRoute);
+          if (!!product?.[1]) {
+            return dashboards?.[product?.[1]?.dashboardMapIdentifierKey].id;
+          }
+          return dashboards?.[DASHBOARD_MAP?.unifiedView.dashboardKey].id;
+        }
         return dashboards?.[DASHBOARD_MAP.client].id;
       })();
       setSearchParams({
@@ -917,7 +925,7 @@ function MainApp() {
               }
             />
             {!!products?.length && (
-              <Route path="/" exact element={<Navigate to={defaultRoute} />} />
+              <Route path="/" exact element={<Nav to={`${defaultRoute}?${createSearchParams(Object.fromEntries([...searchParams])).toString()}`} />} />
             )}
             {!isProductsLoading && !!products?.length && (
               <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
