@@ -195,7 +195,14 @@ const Sidebar = ({
                 icon={"fast-forward-blue"}
                 text="Media Planner"
                 isExpanded={shouldSidebarExpand}
-                onClick={() => navigate("/media-planner")}
+                onClick={() => {
+                  const { dashboardId, ...params } = Object.fromEntries([...searchParams]);
+                  const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                  navigate({
+                    pathname: "/media-planner",
+                    search: urlSearchParams,
+                  })
+                }}
               />
             </MediaPlannerLOGOContainer>
           ) : null}
