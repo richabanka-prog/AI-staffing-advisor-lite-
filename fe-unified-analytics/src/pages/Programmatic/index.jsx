@@ -116,11 +116,11 @@ export const Programmatic = ({
     const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
-      const twoMonthsAgo = startOfMonth(subMonths(new Date(), 3))
-      if (isSameDay(startDate, twoMonthsAgo) || isAfter(startDate, twoMonthsAgo)) {
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
         useOldNewTable = "NEW"
       }
-      const dataStartMonth = startOfMonth(twoMonthsAgo)
+      const dataStartMonth = startOfMonth(threeMonthsAgo)
       const endDateStr = date.split(" to ")[1].split(" ")?.[0] || ""
       const endDate = parseDateToCurrentTimezone(endDateStr)
       const diff = differenceInDays(endDate, startDate)
