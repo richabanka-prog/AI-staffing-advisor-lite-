@@ -56,6 +56,11 @@ export default defineConfig({
         target: "http://fna-location-service.prod.joveo.com:8070",
         changeOrigin: true,
         secure: false
+      },
+      "/smp/api/v1": {
+        target: "https://sales-media-planner.prod.joveo.com",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/smp/, ""),
       }
     },
   },

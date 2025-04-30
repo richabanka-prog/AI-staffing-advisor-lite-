@@ -85,7 +85,7 @@ export const jobFeedMappingClient = axios.create({
 });
 
 export const mediaPlannerClient = axios.create({
-  baseURL: "/sales-media-planner/api/v1",
+  baseURL: "/smp/api/v1",
 });
 
 export const dsLocationClient = axios.create({
