@@ -594,7 +594,7 @@ function MainApp() {
   }, []);
 
   useEffect(() => {
-    if (embedUrlStatus === "loading") {
+    if (embedUrlStatus === "loading" && !apiTimer.current.embedUrl) {
       apiTimer.current.embedUrl = performance.now();
     } else if (embedUrlStatus === "success" && !!apiTimer.current.embedUrl) {
       const duration = performance.now() - apiTimer.current.embedUrl;
@@ -607,7 +607,7 @@ function MainApp() {
   }, [embedUrlStatus, setApiDurationTimer])
 
   useEffect(() => {
-    if (productsStatus === "loading") {
+    if (productsStatus === "loading" && !apiTimer.current.productsAPI) {
       apiTimer.current.productsAPI = performance.now();
     } else if (productsStatus === "success" && !!apiTimer.current.productsAPI) {
       const duration = performance.now() - apiTimer.current.productsAPI;
@@ -620,7 +620,7 @@ function MainApp() {
   }, [productsStatus, setApiDurationTimer])
 
   useEffect(() => {
-    if (userMetadataStatus === "loading") {
+    if (userMetadataStatus === "loading" && !apiTimer.current.userMetadataAPI) {
       apiTimer.current.userMetadataAPI = performance.now();
     } else if (userMetadataStatus === "success" && !!apiTimer.current.userMetadataAPI) {
       const duration = performance.now() - apiTimer.current.userMetadataAPI;
@@ -634,7 +634,7 @@ function MainApp() {
 
   useEffect(() => {
     const isLoading = hierarchyRes.some((item) => item.status === "loading");
-    if (isLoading) {
+    if (isLoading && !apiTimer.current.hierarchy) {
       apiTimer.current.hierarchy = performance.now();
     } else if (!!hierarchyRes?.every(item => item.status === "success") && !!apiTimer.current.hierarchy) {
       const duration = performance.now() - apiTimer.current.hierarchy;

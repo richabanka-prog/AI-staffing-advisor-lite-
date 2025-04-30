@@ -285,7 +285,7 @@ const EmbeddedDashboard = ({
         const duration = performance.now() - runTimer.current;
         setApiDurationTimer(apiDuration => {
           const totalTime = performance.now() - apiDurationTimer.total;
-          const { embeddedDashboard, ...metrics } = apiDuration;
+          const { embeddedDashboard, embeddedDashboardInitStartTime, ...metrics } = apiDuration;
           const perfMetrics = {
             ...metrics,
             embeddedDashboardQueryTime: duration,
