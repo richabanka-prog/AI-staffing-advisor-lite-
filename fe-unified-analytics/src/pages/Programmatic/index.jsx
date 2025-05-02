@@ -29,6 +29,7 @@ import Loader from "../../components/common/Loader";
 import Upgrade from "../Upgrade";
 import DetailedInsights from "../../components/SalesDemo/DetailedInsights";
 import DetailedInsightsAPI from "../../components/common/DetailedInsightsAPI";
+import ProgrammaticAPI from "../ProgrammaticAPI";
 
 import {
   DEVICE_SIZES_PX,
@@ -378,13 +379,14 @@ export const Programmatic = ({
         )}
         {
           (!!embedUrl && !isLoading) && (
-            <EmbeddedDashboard
-              embedURL={embedUrl}
-              lookerFilter={globalFilters}
-              localWidgetFilters={localFilters}
-              onDbLoad={toggleDbLoad}
-              dashboards={dashboards}
-            />
+            // <EmbeddedDashboard
+            //   embedURL={embedUrl}
+            //   lookerFilter={globalFilters}
+            //   localWidgetFilters={localFilters}
+            //   onDbLoad={toggleDbLoad}
+            //   dashboards={dashboards}
+            // />
+            <ProgrammaticAPI />
           )
         }
         {

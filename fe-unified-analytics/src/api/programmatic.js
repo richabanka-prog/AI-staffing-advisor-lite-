@@ -1,8 +1,9 @@
-import { useQuery } from "react-query";
+import { useQuery, useQueries } from "react-query";
 
-import { getEntityCount } from "../services/apis";
+import { getEntityCount, getLookerData } from "../services/apis";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
 import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+
 
 export const useFetchEntityCountSummary = ({ payload, pageType }) => {
   return useQuery(
@@ -16,4 +17,13 @@ export const useFetchEntityCountSummary = ({ payload, pageType }) => {
       enabled: !!payload && !!pageType && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY))
     },
   );
+}
+
+export const useFetchProgrammaticWidgetsData = (apis) => {
+  return useQueries(apis.map(api => ({
+    queryKey: [api.id],
+    queryFn: () => getLookerData(api.payload),
+    staleTime: Infinity,
+    retry: 1,
+  })))
 }

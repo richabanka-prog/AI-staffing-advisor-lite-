@@ -54,8 +54,7 @@ export const Label = styled.label`
   gap: 0.5rem;
 
   &.normalWidget {
-    position: fixed;
-    bottom: 1rem;
+    align-self: flex-end;
     z-index: 2;
 
     ${(props) =>
@@ -94,9 +93,7 @@ export const Link = styled.a`
   font-weight: 500;
   cursor: pointer;
   line-height: 28px;
-  bottom: 0.5rem;
-  position: fixed;
-  right: 1rem;
+  align-self: flex-end;
   z-index: 2;
 
   ${(props) =>
@@ -141,7 +138,7 @@ export const LegendContainer = styled.div`
       margin-top: 2rem;
     `}
 
-    ${(props) =>
+  ${(props) =>
     !!props.hasDownload &&
     css`
       gap: 1rem;

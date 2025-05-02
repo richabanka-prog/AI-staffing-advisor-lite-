@@ -11,3 +11,15 @@ export const getOriginalScore = (data, config) => {
 export const getOptimisedScore = (data, config) => {
   return data?.[config.optimisedScoreTargetKey]?.[config.optimisedScoreValueKey] || "0"
 }
+
+export const isDataNull = (data, config) => {
+  if (!data?.length || !data?.[0] || !config) return true
+
+  const first = data?.[0]
+
+  const jobCount = getJobCount(first, config)
+  const originalScore = getOriginalScore(first, config)
+  const optimisedScore = getOptimisedScore(first, config)
+
+  return !(+jobCount) && !(+originalScore) && !(+optimisedScore)
+}

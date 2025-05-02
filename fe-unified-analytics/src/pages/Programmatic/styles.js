@@ -8,7 +8,10 @@ export const ProgrammaticContainer = styled.div`
   flex-direction: column;
   flex: 1;
   overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
 
+  
   .SearchFilter {
     top: 2.5rem !important;
   }
@@ -48,6 +51,9 @@ export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
 
   @media screen and ${devices.mobile} {
     padding: 1rem 0;
