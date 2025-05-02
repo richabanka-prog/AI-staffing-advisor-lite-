@@ -473,7 +473,7 @@ function MainApp() {
           if (!!product?.[1]) {
             return dashboards?.[product?.[1]?.dashboardMapIdentifierKey].id;
           }
-          return dashboards?.[DASHBOARD_MAP?.unifiedView.dashboardKey].id;
+          return dashboards?.[DASHBOARD_MAP?.client].id;
         }
         return dashboards?.[DASHBOARD_MAP.client].id;
       })();
@@ -762,10 +762,14 @@ function MainApp() {
 
   const defaultRoute = (() => {
     if (!products?.length) return "";
-    const unified = products.find(
+    const programmatic = products.find(
+      (item) => item?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
+    );
+    const overview = products.find(
       (item) => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey
     );
-    if (!!unified) return unified.route;
+    if (!!programmatic) return programmatic.route;
+    if (!!overview) return overview.route;
     return products[0].route;
   })();
 
