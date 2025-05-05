@@ -1,4 +1,9 @@
-import { CAREER_SITE_IDENTIFIERS, COMMON_GLOBAL_FILTERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import {
+  CAREER_SITE_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
+  COMMON_GLOBAL_FILTERS,
+  LOOKER_FILTER_KEYS
+} from "../../constants/AppConstants"
 import { getModel } from "../../utils/helpers"
 
 export const getFiltersForDashboard = (filters) => {
@@ -50,9 +55,13 @@ export const isProductLocked = ({
     !hierarchy ||
     !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(
-      (item) => item.productKey === currentProduct?.productKey
+      (item) => [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(item.productKey)
     ) ||
-    !hierarchy?.[currentProduct?.productKey]?.find(
+    !hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.find(
       (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-    );
+    ) ||
+    !hierarchy?.[JOB_SITE_IDENTIFIERS.productKey]?.find(
+      (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    )
+    ;
 }
