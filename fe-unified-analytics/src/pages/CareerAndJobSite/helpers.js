@@ -57,11 +57,16 @@ export const isProductLocked = ({
     !products.find(
       (item) => [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(item.productKey)
     ) ||
-    !hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.find(
-      (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    (
+      !!hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.length &&
+      !hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.find(
+        (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+      )
     ) ||
-    !hierarchy?.[JOB_SITE_IDENTIFIERS.productKey]?.find(
-      (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    (
+      !!hierarchy?.[JOB_SITE_IDENTIFIERS.productKey]?.length &&
+      !hierarchy?.[JOB_SITE_IDENTIFIERS.productKey]?.find(
+        (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+      )
     )
-    ;
 }
