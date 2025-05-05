@@ -53,11 +53,10 @@ const Sidebar = ({
     }))
   );
 
-  const { currentProduct, setCurrentProduct, setEmbedUrl } =
+  const { currentProduct, setEmbedUrl } =
     useGlobalFiltersStore(
       useShallow((state) => ({
         currentProduct: state.currentProduct,
-        setCurrentProduct: state.setCurrentProduct,
         setEmbedUrl: state.setEmbedUrl,
       }))
     );
