@@ -354,9 +354,6 @@ export const OptionsContainer = styled.div`
   flex-direction: column;
   gap: 1.2rem;
   padding: 1rem;
-  position: absolute;
-  top: 0.6rem;
-  left: 1rem;
 
   span {
     cursor: pointer;
@@ -381,6 +378,10 @@ export const OptionsContainer = styled.div`
       right: 0;
       background-color: #E5E7EB;
     }
+  }
+
+  @media screen and (min-width: 768px) {
+    min-width: 10rem;
   }
 `;
 
@@ -417,9 +418,7 @@ export const Option = styled.span`
 export const ButtonsContainer = styled.div`
   display: flex;
   gap: 1rem;
-  position: absolute;
-  bottom: 1rem;
-  right: 3rem;
+  justify-content: flex-end;
 
   @media screen and (min-width: 320px) and (max-width: 767px) {
     width: calc(100vw - 2rem);
@@ -428,6 +427,17 @@ export const ButtonsContainer = styled.div`
     justify-content: center;
     right: 0;
     left: 0;
+    position: absolute;
+    bottom: 1rem;
+    right: 3rem;
+  }
+
+  @media screen and (min-width: 768px) {
+    width: 95%;
+    height: 3.5rem;
+    background-color: #fff;
+    align-items: center;
+    justify-content: flex-end;
   }
 `;
 
@@ -462,4 +472,11 @@ export const Banner = styled.div`
   left: 12rem;
   max-width: 30rem;
   white-space: normal;
+`;
+
+export const DateRangeContainer = styled.div`
+`;
+
+export const InputContainer = styled.div`
+  position: relative;
 `;
