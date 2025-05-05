@@ -1,23 +1,19 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const PerformanceMetricsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 1rem;
   width: 100%;
-  border-radius: 12px;
+  /* height: 100%; */
+  flex: 1;
   background: #ffffff;
+  padding: 1rem;
 `;
-export const HeaderContainer = styled.div`
+export const Header = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-left: 0.4rem;
-
-  @media screen and ${devices.mobile} {
-    display: block;
-  }
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -29,10 +25,13 @@ export const TitleContainer = styled.div`
     z-index: 4;
   }
 `;
-export const Title = styled.span`
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #252f3f;
+export const Body = styled.div`
+  border: 1px solid #edf2f7;
+  
+  .Table__right-align {
+    text-align: right;
+    padding-right: 1rem;
+  }
 `;
 export const PaginationContainer = styled.div`
   display: flex;
@@ -40,14 +39,6 @@ export const PaginationContainer = styled.div`
   justify-content: space-between;
   padding: 1rem;
   border: 1px solid #edf2f7;
-`;
-export const Body = styled.div`
-  border: 1px solid #edf2f7;
-
-  .Table__right-align {
-    text-align: right;
-    padding-right: 1rem;
-  }
 `;
 export const ProjectedSpend = styled.div`
   color: #374151;

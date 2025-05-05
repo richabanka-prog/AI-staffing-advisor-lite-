@@ -23,6 +23,9 @@ export const Filter = styled.div`
   cursor: pointer;
   border-right: 1px solid #cbd5e0;
   background-color: ${(props) => (props.active ? "#EDF2F7" : "initial")};
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   &:hover {
     background-color: #edf2f7;

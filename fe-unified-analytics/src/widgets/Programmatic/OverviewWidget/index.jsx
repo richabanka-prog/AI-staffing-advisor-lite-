@@ -1,23 +1,24 @@
 import React, { useMemo } from "react";
 
 import {
-  SummaryWidgetWrapper,
-  SummaryWidgetHeader,
-  Title,
-  Widget,
+  OverviewWidgetContainer,
+  Header,
+  Body,
+  StatsContainer,
+  Stat,
+  StatDescription,
+  StatTitle,
+  StatValue,
   Label,
-  Span,
-  ValueH7Med,
   EmptyData,
-  WidgetRight,
-  LabelInfo,
   CalulatedInfo,
   DescriptionIcon,
   Description,
-  OverwidgetDataContainer,
 } from "./styles";
+
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Title from "../../../components/common/Title";
 
 import { parseOverviewData, getStats } from "./helpers";
 
@@ -30,57 +31,97 @@ const OverviewWidget = ({ data, config, uiConfig }) => {
   }, [data, config]);
 
   return (
-    <SummaryWidgetWrapper>
-      <SummaryWidgetHeader>
+    <OverviewWidgetContainer>
+      <Header>
         {
-          config?.showTitle && <Title>{config?.title}</Title>
+          config?.showTitle && <Title text={config?.title} />
         }
-      </SummaryWidgetHeader>
-      {
-        !overviewData?.length && (
-          <WidgetEmptyState />
-        )
-      }
-      {
-        overviewData?.length > 0 && (
-          <OverwidgetDataContainer>
-            {
-              overviewData.map((item) => (
-                <Widget screenWidth={uiConfig?.width} key={item.title}>
-                  <Span>
-                    <Icon name={item.icon} />
-                    <WidgetRight>
-                      <LabelInfo>
+      </Header>
+      <Body>
+        {
+          !overviewData?.length && <WidgetEmptyState />
+        }
+        {
+          !!overviewData?.length && (
+            <StatsContainer>
+              {
+                overviewData.map((item) => (
+                  <Stat key={item.title}>
+                    <StatDescription>
+                      <Icon name={item.icon} />
+                      <StatTitle>
                         <Label>{item.title}</Label>
-                        <ValueH7Med>
-                          {
-                            item?.value || <EmptyData>No data</EmptyData>
-                          }
-                        </ValueH7Med>
-                      </LabelInfo>
+                        {
+                          item?.description && (
+                            <CalulatedInfo>
+                              {
+                                item?.descriptionImgSrc && (
+                                  <DescriptionIcon
+                                    src={item.descriptionImgSrc}
+                                    alt={item.title}
+                                  />
+                                )
+                              }
+                              <Description>{item.description}</Description>
+                            </CalulatedInfo>
+                          )
+                        }
+                      </StatTitle>
+                    </StatDescription>
+                    <StatValue>
                       {
-                        item?.description && (
-                          <CalulatedInfo>
-                            {
-                              item?.descriptionImgSrc && (
-                                <DescriptionIcon
-                                  src={item.descriptionImgSrc}
-                                  alt={item.title}
-                                />
-                              )
-                            }
-                            <Description>{item.description}</Description>
-                          </CalulatedInfo>
-                        )
+                        item?.value || <EmptyData>No data</EmptyData>
                       }
-                    </WidgetRight>
-                  </Span>
-                </Widget>
-              ))}
-          </OverwidgetDataContainer>
-        )
-      }
-    </SummaryWidgetWrapper>
+                    </StatValue>
+                  </Stat>
+                ))
+              }
+            </StatsContainer>
+
+
+
+
+
+
+
+            // {
+            //   overviewData.map((item) => (
+            //     <Widget screenWidth={uiConfig?.width} key={item.title}>
+            //       <Span>
+            //         <Icon name={item.icon} />
+            //         <WidgetRight>
+            //           <LabelInfo>
+            //             <Label>{item.title}</Label>
+            //             <ValueH7Med>
+            //               {
+            //                 item?.value || <EmptyData>No data</EmptyData>
+            //               }
+            //             </ValueH7Med>
+            //           </LabelInfo>
+            //           {
+            //             item?.description && (
+            //               <CalulatedInfo>
+            //                 {
+            //                   item?.descriptionImgSrc && (
+            //                     <DescriptionIcon
+            //                       src={item.descriptionImgSrc}
+            //                       alt={item.title}
+            //                     />
+            //                   )
+            //                 }
+            //                 <Description>{item.description}</Description>
+            //               </CalulatedInfo>
+            //             )
+            //           }
+            //         </WidgetRight>
+            //       </Span>
+            //     </Widget>
+            //   ))}
+            // </StatsContainer>
+          )
+        }
+      </Body>
+    </OverviewWidgetContainer>
   );
 };
 

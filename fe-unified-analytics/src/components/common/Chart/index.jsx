@@ -3,9 +3,13 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import Heat from "highcharts/modules/heatmap";
 import HSMap from "highcharts/modules/map";
+import HighchartsSankey from "highcharts/modules/sankey";
+import variablePie from "highcharts/modules/variable-pie";
 
 Heat(Highcharts);
 HSMap(Highcharts);
+HighchartsSankey(Highcharts);
+variablePie(Highcharts);
 
 const Chart = ({
   options,

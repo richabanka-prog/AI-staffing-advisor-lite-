@@ -1,11 +1,17 @@
 import React, { useEffect, useMemo, useState } from "react";
-import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
+
+import {
+  PeriodOverPeriodWidgetContainer,
+  Header,
+  TitleContainer,
+  LegendsContainer,
+  Body,
+} from "./styles";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import { Text } from "../../../components/common/Title/styles";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Chart from "../../../components/common/Chart";
 
 import {
   constructChart,
@@ -15,14 +21,6 @@ import {
   TIME_OPTIONS,
   getCacheTableValue,
 } from "./helpers";
-import {
-  TrendsAnalysisContainer,
-  HeaderLeft,
-  HeaderRight,
-  HeaderContainer,
-  TextContainer,
-  LegendParentContainer,
-} from "./styles";
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
@@ -43,7 +41,7 @@ const getCustomOptionStyle = (uiConfig) => {
   };
 };
 
-const TrendAnalysis = ({
+const PeriodOverPeriodWidget = ({
   data,
   config,
   filters,
@@ -130,110 +128,112 @@ const TrendAnalysis = ({
   }, [config?.timeFilter, triggerFilters?.timeFilter])
 
   return (
-    <TrendsAnalysisContainer>
-      <TextContainer>
-        <HeaderContainer screenWidth={uiConfig?.width}>
-          <HeaderLeft screenWidth={uiConfig?.width}>
-            {config?.showTitle && <Title text={config?.title} />}
-            {
-              config?.optionSelection && (
-                <Dropdown
-                  options={config?.options?.metrics}
-                  idKey="key"
-                  valueKey="display"
-                  selected={trendAnalysisOption}
-                  onChange={onMetricChange}
-                  dropdownButtonStyle={
-                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                      ? DROPDOWN_BUTTON_STYLE
-                      : {}
+    <PeriodOverPeriodWidgetContainer>
+      <Header>
+        <TitleContainer>
+          {
+            config?.showTitle && <Title text={config?.title} />
+          }
+          {
+            config?.optionSelection && (
+              <Dropdown
+                options={config?.options?.metrics}
+                idKey="key"
+                valueKey="display"
+                selected={trendAnalysisOption}
+                onChange={onMetricChange}
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+                style={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+                }
+                uiConfig={uiConfig}
+              />
+            )
+          }
+          {
+            !!config?.timeFilter && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={TIME_OPTIONS}
+                selected={timeFilter}
+                onChange={(option) => {
+                  if (!!onTriggerLocalFilter) {
+                    onTriggerLocalFilter({
+                      field: config?.timeFilterUpdateKey,
+                      value: option.key,
+                    })
                   }
-                  style={
-                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
+                  if (!!option) {
+                    onTrackMixPanelEvent("Period over period widget time Option Selected", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                      "Screen name": config?.screenName || "Programmatic Analytics",
+                      "Selection Made": option?.key,
+                    });
                   }
-                  uiConfig={uiConfig}
-                />
-              )
-            }
-            {
-              !!config?.timeFilter && (
-                <Dropdown
-                  idKey="display"
-                  valueKey="display"
-                  options={TIME_OPTIONS}
-                  selected={timeFilter}
-                  onChange={(option) => {
-                    if (!!onTriggerLocalFilter) {
-                      onTriggerLocalFilter({
-                        field: config?.timeFilterUpdateKey,
-                        value: option.key,
-                      })
+                }}
+                customOptionsContainerStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? {
+                      right: 0,
                     }
-                    if (!!option) {
-                      onTrackMixPanelEvent("Period over period widget time Option Selected", {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                        "Screen name": config?.screenName || "Programmatic Analytics",
-                        "Selection Made": option?.key,
-                      });
-                    }
-                  }}
-                  customOptionsContainerStyle={
-                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                      ? {
-                        right: 0,
-                      }
-                      : {}
-                  }
-                  dropdownButtonStyle={
-                    uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                      ? DROPDOWN_BUTTON_STYLE
-                      : {}
-                  }
-                />
-              )
-            }
-          </HeaderLeft>
-          <HeaderRight screenWidth={uiConfig?.width}>
-            <Text style={{ display: "block" }}>
-              <LegendParentContainer screenWidth={uiConfig?.width}>
-                {getCurrentDateLegend(filters, uiConfig)}
-                {!!config?.periodSelection && (
-                  <Dropdown
-                    options={config?.options?.period}
-                    idKey="value"
-                    valueKey="display"
-                    displayFormatter={(periodFilter) =>
-                      getPeriodCompareLegend(periodFilter, uiConfig)
-                    }
-                    selected={periodOption}
-                    onChange={onPeriodChange}
-                    dropdownButtonStyle={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? DROPDOWN_BUTTON_STYLE
-                        : {}
-                    }
-                    customOptionStyle={getCustomOptionStyle(uiConfig)}
-                    style={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? { zIndex: 2 }
-                        : {}
-                    }
-                    uiConfig={uiConfig}
-                  />
-                )}
-              </LegendParentContainer>
-            </Text>
-          </HeaderRight>
-        </HeaderContainer>
-      </TextContainer>
-      {!chartOptions && (
-        <WidgetEmptyState />
-      )}
-      {!!chartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-      )}
-    </TrendsAnalysisContainer>
+                    : {}
+                }
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+              />
+            )
+          }
+        </TitleContainer>
+        <LegendsContainer>
+          {
+            getCurrentDateLegend(filters, uiConfig)
+          }
+          {
+            !!config?.periodSelection && (
+              <Dropdown
+                options={config?.options?.period}
+                idKey="value"
+                valueKey="display"
+                displayFormatter={(periodFilter) =>
+                  getPeriodCompareLegend(periodFilter, uiConfig)
+                }
+                selected={periodOption}
+                onChange={onPeriodChange}
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+                customOptionStyle={getCustomOptionStyle(uiConfig)}
+                style={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? { zIndex: 2 }
+                    : {}
+                }
+                uiConfig={uiConfig}
+              />
+            )
+          }
+        </LegendsContainer>
+      </Header>
+      <Body>
+        {
+          !chartOptions && <WidgetEmptyState />
+        }
+        {
+          !!chartOptions && <Chart options={chartOptions} />
+        }
+      </Body>
+    </PeriodOverPeriodWidgetContainer>
   );
 };
 
-export default TrendAnalysis;
+export default PeriodOverPeriodWidget;

@@ -194,6 +194,20 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
       events: {
         load: function () {
           this.yAxis[0].setExtremes(extremes.min, extremes.max);
+          const spendSeries = this.series.find(
+            (series) => series.name === "Predicted Spend"
+          );
+          const pointIndexToChange = 0;
+          const newMarkerOptions = {
+            fillColor: "#6D78D8",
+            symbol: "circle",
+          };
+
+          if (spendSeries?.data?.length) {
+            spendSeries.data[pointIndexToChange].update({
+              marker: newMarkerOptions,
+            });
+          }
         },
       },
     },

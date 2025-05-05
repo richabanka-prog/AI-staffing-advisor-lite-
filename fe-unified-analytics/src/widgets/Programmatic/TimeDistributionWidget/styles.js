@@ -4,56 +4,38 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const TimeDistributionContainer = styled.div`
   background: #ffffff;
   position: relative;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 1rem;
   height: 100%;
   flex: 1;
 `;
-export const HeaderContainer = styled.div`
-  width: 100%;
+export const Header = styled.div`
   display: flex;
   justify-content: space-between;
+  align-items: center;
+`;
+export const Body = styled.div`
+  flex: 1;
+`;
+export const Footer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+`;
+export const TextContainer = styled.div`
+  display: flex;
   gap: 1rem;
-  padding-top: 0.4rem;
+  align-items: center;
 `;
-export const Text = styled.span`
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: #7f7f7f;
-`;
-export const Link = styled.a`
+export const DetailedInsightsContainer = styled.a`
   color: #283593;
   font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
   align-self: flex-end;
   z-index: 2;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: 0.5rem;
-    `}
-`;
-export const Filters = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
 `;
 export const TitleContainer = styled.div`
   display: flex;

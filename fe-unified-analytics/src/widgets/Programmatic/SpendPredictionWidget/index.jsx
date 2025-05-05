@@ -1,18 +1,18 @@
 import React, { useEffect, useMemo, useState } from "react";
-import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
 
 import {
-  SpendTrendsWidgetContainer,
-  SpendTrendsHeaderTitle,
-  SpendTrendsHeaderContainer,
-  SpendTrendsHeaderLegend,
+  SpendPredictionWidgetContainer,
+  TitleContainer,
+  Body,
+  Legend,
   LegendsContainer,
   Header
 } from "./styles";
 
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Title from "../../../components/common/Title";
+import Chart from "../../../components/common/Chart";
 
 import { constructChart, getMaxValue, getBudgetCap, getLegends, TIME_OPTIONS } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
@@ -72,40 +72,18 @@ const SpendPredictionWidget = ({
   }, [data, config, selectedFilter]);
 
   useEffect(() => {
-    if (chartOptions) {
-      const chart = Highcharts.charts[0];
-      if (!!chart) {
-        const spendSeries = chart.series.find(
-          (series) => series.name === "Predicted Spend"
-        );
-        const pointIndexToChange = 0;
-        const newMarkerOptions = {
-          fillColor: "#6D78D8",
-          symbol: "circle",
-        };
-
-        if (spendSeries?.data?.length) {
-          spendSeries.data[pointIndexToChange].update({
-            marker: newMarkerOptions,
-          });
-        }
-      }
-    }
-  }, [chartOptions]);
-
-  useEffect(() => {
     if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
       setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
     }
   }, [config?.timeFilter, triggerFilters?.timeFilter])
 
   return (
-    <SpendTrendsWidgetContainer>
-      <SpendTrendsHeaderContainer screenWidth={uiConfig?.width} isEmpty={!chartOptions}>
-        <Header>
-          {config?.showTitle && (
-            <SpendTrendsHeaderTitle>{config?.title}</SpendTrendsHeaderTitle>
-          )}
+    <SpendPredictionWidgetContainer>
+      <Header>
+        <TitleContainer>
+          {
+            config?.showTitle && <Title text={config?.title} />
+          }
           {
             !!config?.optionSelection && (
               <Dropdown
@@ -168,34 +146,32 @@ const SpendPredictionWidget = ({
               />
             )
           }
-        </Header>
-        <LegendsContainer screenWidth={uiConfig?.width}>
-          {getLegends(selectedFilter).map((legend) => (
-            <div key={legend.title}>
-              <SpendTrendsHeaderLegend>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                {legend.element}
-                &nbsp;&nbsp; <span>{legend.title}</span>
-              </SpendTrendsHeaderLegend>
-            </div>
-          ))}
+        </TitleContainer>
+        <LegendsContainer >
+          {
+            getLegends(selectedFilter).map((legend) => (
+              <div key={legend.title}>
+                <Legend>
+                  &nbsp;&nbsp;&nbsp;&nbsp;
+                  {legend.element}
+                  &nbsp;&nbsp; <span>{legend.title}</span>
+                </Legend>
+              </div>
+            ))
+          }
         </LegendsContainer>
-      </SpendTrendsHeaderContainer>
-      {
-        !!chartOptions && (
-          <HighchartsReact
-            highcharts={Highcharts}
-            options={chartOptions}
-            immutable
-          />
-        )
-      }
-      {
-        !chartOptions && (
-          <WidgetEmptyState />
-        )
-      }
-    </SpendTrendsWidgetContainer >
+      </Header>
+      <Body>
+        {
+          !!chartOptions && <Chart options={chartOptions} />
+        }
+        {
+          !chartOptions && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
+    </SpendPredictionWidgetContainer >
   );
 };
 

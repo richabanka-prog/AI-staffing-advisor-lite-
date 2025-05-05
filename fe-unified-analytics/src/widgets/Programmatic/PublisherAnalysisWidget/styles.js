@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const PublisherAnalysisContainer = styled.div`
   background: #ffffff;
@@ -8,84 +7,29 @@ export const PublisherAnalysisContainer = styled.div`
   flex-direction: column;
   height: 100%;
   flex: 1;
+  padding: 1rem;
 `;
-export const TextContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
-export const HeaderContainer = styled.div`
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  padding: 0.5rem 1.6rem 1.6rem 1rem;
-
-  .Publisher__dropdown {
-    z-index: 2;
-  }
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
-`;
-export const Filters = styled.div`
+export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
 `;
-export const ChartContainer = styled.div`
+export const Body = styled.div`
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 300px;
 
   .chart-container {
     position: relative;
     z-index: 0;
   }
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
-    css`
-      margin-top: 1rem;
-    `}
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
-    css`
-      height: auto;
-    `}
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
-    css`
-      height: auto;
-    `}
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth <= DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
-    css`
-      height: auto;
-    `}
 `;
-
+export const Footer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+`;
 export const Circle = styled.div`
   position: absolute;
   left: 0;
@@ -95,10 +39,8 @@ export const Circle = styled.div`
   margin: auto;
   border-radius: 50%;
   background: transparent;
-  /* mix-blend-mode: difference; */
   border: 2px solid rgba(0, 0, 0, 0.1);
   pointer-events: none;
-  /* border: 1px solid #A4A4A4; */
 
   &:before {
     content: ${(props) => `"${props.text}"`};
@@ -119,22 +61,6 @@ export const LegendsContainer = styled.div`
   flex-direction: column;
   gap: 0.9rem;
   margin-left: 1.2rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      flex-direction: column;
-      margin-left: 0;
-    `}
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    props.isViewMore &&
-    css`
-      gap: 0;
-    `}
 `;
 export const LegendContainer = styled.div`
   display: flex;
@@ -149,40 +75,11 @@ export const Legend = styled.div`
   min-width: 1rem;
   max-width: 1rem;
 `;
-export const Text = styled.span`
+export const LegendText = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #6b7280;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      word-break: break-all;
-    `}
 `;
-export const Link = styled.a`
-  color: #283593;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  line-height: 28px;
+export const DetailedInsightsContainer = styled.a`
   z-index: 2;
-  align-self: flex-end;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: -0.6rem;
-    `}
 `;

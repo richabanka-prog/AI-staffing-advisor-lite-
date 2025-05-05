@@ -1,15 +1,15 @@
 import React, { useMemo, useCallback, useState, useEffect } from "react";
-import Highcharts, { time } from "highcharts";
-import HighchartsReact from "highcharts-react-official";
 
 import {
   SourceWiseContainer,
-  HeaderContainer,
+  Header,
+  Body,
+  Footer,
   LegendsContainer,
   LegendContainer,
   Legend,
   Text,
-  Link,
+  DetailedInsightsContainer,
   InfoContainer,
   Arrow,
 } from "./styles";
@@ -18,6 +18,8 @@ import Title from "../../../components/common/Title";
 import Tooltip from "../../../components/common/Tooltip";
 import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
+import Chart from "../../../components/common/Chart";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import {
   parseMetrics,
@@ -32,7 +34,6 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -135,73 +136,92 @@ const SourceWiseWidget = ({
 
   return (
     <SourceWiseContainer>
-      <HeaderContainer screenWidth={uiConfig?.width}>
-        {config?.showTitle && <Title text={config.title} />}
-        {!!config?.optionSelection && (
-          <Dropdown
-            idKey="display"
-            valueKey="display"
-            options={config?.options}
-            selected={filter}
-            onChange={onFilterChange}
-            customOptionsContainerStyle={
-              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                : { ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }
-            }
-            dropdownButtonStyle={
-              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                ? DROPDOWN_BUTTON_STYLE
-                : {}
-            }
-          />
-        )}
-        {!!config?.timeFilter && (
-          <Dropdown
-            idKey="display"
-            valueKey="display"
-            options={TIME_OPTIONS}
-            selected={timeFilter}
-            onChange={(option) => {
-              if (!!onTriggerLocalFilter) {
-                onTriggerLocalFilter({
-                  field: config?.timeFilterUpdateKey,
-                  value: option.key,
-                });
+      <Header>
+        {
+          config?.showTitle && <Title text={config.title} />
+        }
+        {
+          !!config?.optionSelection && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.options}
+              selected={filter}
+              onChange={onFilterChange}
+              customOptionsContainerStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                  ? CUSTOM_OPTIONS_CONTAINER_STYLE
+                  : { ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }
               }
-              if(!!option){
-                onTrackMixPanelEvent("Source wise widget Time Option Selected", {
-                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                  "Screen name": config?.screenName || "Programmatic Analytics",
-                  "Selection Made": option?.key,
-                });
+              dropdownButtonStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                  ? DROPDOWN_BUTTON_STYLE
+                  : {}
               }
-            }}
-            customOptionsContainerStyle={
-              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                ? {
-                  right: 0,
+            />
+          )}
+        {
+          !!config?.timeFilter && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={TIME_OPTIONS}
+              selected={timeFilter}
+              onChange={(option) => {
+                if (!!onTriggerLocalFilter) {
+                  onTriggerLocalFilter({
+                    field: config?.timeFilterUpdateKey,
+                    value: option.key,
+                  });
                 }
-                : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
-            }
-            dropdownButtonStyle={
-              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                ? DROPDOWN_BUTTON_STYLE
-                : {}
-            }
-          />
-        )}
+                if (!!option) {
+                  onTrackMixPanelEvent("Source wise widget Time Option Selected", {
+                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                    "Screen name": config?.screenName || "Programmatic Analytics",
+                    "Selection Made": option?.key,
+                  });
+                }
+              }}
+              customOptionsContainerStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                  ? {
+                    right: 0,
+                  }
+                  : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+              }
+              dropdownButtonStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                  ? DROPDOWN_BUTTON_STYLE
+                  : {}
+              }
+            />
+          )
+        }
+      </Header>
+      <Body>
+        {
+          !chartData && <WidgetEmptyState />
+        }
+        {
+          !!chartData?.options && <Chart options={chartData.options} />
+        }
+      </Body>
+      <Footer>
         <LegendsContainer screenWidth={uiConfig?.width}>
-          {chartData?.legends?.map((legend) => (
-            <LegendContainer key={legend.name}>
-              <Legend legend={legend.color} />
-              <Tooltip text={legend.name}>
-                <Text>{getTrimmedText(legend.name)}</Text>
-              </Tooltip>
-            </LegendContainer>
-          ))}
-          {config?.viewMore && !!chartData && !!data?.length && (
-            <Link
+          {
+            chartData?.legends?.map((legend) => (
+              <LegendContainer key={legend.name}>
+                <Legend legend={legend.color} />
+                <Tooltip text={legend.name}>
+                  <Text>{getTrimmedText(legend.name)}</Text>
+                </Tooltip>
+              </LegendContainer>
+            ))
+          }
+        </LegendsContainer>
+        {
+          config?.viewMore && !!chartData && !!data?.length && (
+            <DetailedInsightsContainer
               screenWidth={uiConfig?.width}
               onMouseEnter={() => {
                 if (isViewMoreDisabled) {
@@ -230,16 +250,10 @@ const SourceWiseWidget = ({
                 </>
               )}
               <DetailedInsights disabled={isViewMoreDisabled} />
-            </Link>
-          )}
-        </LegendsContainer>
-      </HeaderContainer>
-      {!chartData && (
-        <WidgetEmptyState />
-      )}
-      {!!chartData?.options && (
-        <HighchartsReact highcharts={Highcharts} options={chartData.options} />
-      )}
+            </DetailedInsightsContainer>
+          )
+        }
+      </Footer>
     </SourceWiseContainer>
   );
 };

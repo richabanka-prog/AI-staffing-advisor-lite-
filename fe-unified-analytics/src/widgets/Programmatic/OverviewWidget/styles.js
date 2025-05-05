@@ -1,23 +1,40 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
-export const SummaryWidgetWrapper = styled.div`
+export const OverviewWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  border-radius: 0.8rem;
   background: #ffffff;
   overflow: auto;
   height: 100%;
   flex: 1;
+  gap: 1rem;
+  padding: 1rem 0;
 `;
-export const Widget = styled.div`
-  width: 100%;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+export const Header = styled.div`
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  align-items: center;
+`;
+
+export const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`;
+
+export const StatsContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const Stat = styled.div`
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
   padding: 1rem;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
 
   &:nth-child(odd) {
     background-color: #f7fafc;
@@ -26,23 +43,24 @@ export const Widget = styled.div`
   &:last-child {
     border-bottom: none;
   }
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      padding: 0.9rem 1rem;
-    `}
 `;
 
-export const SummaryWidgetHeader = styled.div`
+export const StatDescription = styled.div`
   display: flex;
-  justify-content: space-between;
-  padding: 0.5rem 1rem 0.8rem 1rem;
   align-items: center;
-  padding-top: 0.5rem;
+  gap: 1rem;
+`;
+export const StatTitle = styled.div`
+  display: flex;
+  flex-direction: column;
 `;
 
+export const StatValue = styled.div`
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: #252f3f;
+`;
 export const Label = styled.div`
   font-style: normal;
   font-weight: 600;
@@ -50,33 +68,6 @@ export const Label = styled.div`
   line-height: 24px;
   color: #374151;
 `;
-export const Title = styled.div`
-  font-style: normal;
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 24px;
-  color: #374151;
-`;
-
-export const ValueH6 = styled.div`
-  font-style: normal;
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 14px;
-  color: #6b7280;
-`;
-
-export const ValueH7Med = styled.div`
-  font-weight: 600;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  color: #252f3f;
-`;
-
-export const Span = styled.div`
-  display: flex;
-`;
-
 export const EmptyData = styled.p`
   font-weight: 500;
   font-size: 0.9rem;
@@ -86,11 +77,6 @@ export const EmptyData = styled.p`
   align-items: center;
   text-align: right;
   color: #9fa6b2;
-`;
-
-export const WidgetRight = styled.div`
-  margin-left: 1.2rem;
-  width: calc(100% - 20px);
 `;
 
 export const CalulatedInfo = styled.div`
@@ -108,16 +94,4 @@ export const Description = styled.span`
   font-weight: 400;
   font-size: 0.75rem;
   line-height: 0.9rem;
-`;
-
-export const OverwidgetDataContainer = styled.div`
-  border-top: 1px solid #e2e8f0;
-  height: 320px;
-  overflow-y: scroll;
-`;
-
-export const LabelInfo = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 `;

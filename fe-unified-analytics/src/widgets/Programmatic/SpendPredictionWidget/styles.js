@@ -1,8 +1,8 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-export const SpendTrendsWidgetContainer = styled.div`
-  padding: 0rem 1.5rem 0.4rem 0.4rem;
+export const SpendPredictionWidgetContainer = styled.div`
+  padding: 1rem;
   background-color: white;
   display: flex;
   flex-direction: column;
@@ -10,37 +10,20 @@ export const SpendTrendsWidgetContainer = styled.div`
   flex: 1;
   height: 100%;
 `;
-export const SpendTrendsHeaderTitle = styled.p`
-  font-style: normal;
-  font-weight: 500;
-  font-size: 1rem;
-  line-height: 2rem;
-  color: #374151;
-  padding-left: 0.6rem;
-`;
-
-export const SpendTrendsHeaderContainer = styled.div`
-  padding-top: 4px;
-  padding-bottom: 8px;
+export const Header = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-      margin-bottom: 0rem;
-    `}
-`;
-export const Header = styled.div`
+`
+export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
 `
-
-export const SpendTrendsHeaderLegend = styled.div`
+export const Body = styled.div`
+  flex: 1;
+`
+export const Legend = styled.div`
   color: #475467;
   font-style: normal;
   font-weight: 400;
@@ -60,20 +43,6 @@ export const LegendsContainer = styled.div`
     display: flex;
     align-items: center;
   }
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      margin-right: 0;
-      width: 100%;
-      overflow: scroll;
-    `}
-`;
-
-export const SpendTrendsHeaderLegendTitle = styled.span`
-  word-break: break-all;
-  width: max-content;
 `;
 
 export const SpendLegend = styled.div`

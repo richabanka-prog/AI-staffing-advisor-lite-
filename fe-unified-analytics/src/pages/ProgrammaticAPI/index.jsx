@@ -3,7 +3,7 @@ import {
   ProgrammaticAPIContainer,
   SkeletonContainer,
   Row,
-  LoadingContainer
+  LoadingContainer,
 } from "./styles";
 
 import Loader from "../../components/common/Loader";
@@ -26,10 +26,10 @@ import OverviewWidget from "../../widgets/Programmatic/OverviewWidget"
 import SpendAnalysisWidget from "../../widgets/Programmatic/SpendPredictionWidget"
 import FunnelWidget from "../../widgets/Programmatic/HiringFunnelWidget"
 import CompareWidget from "../../widgets/Programmatic/CompareWidget"
-import TimeWidget from "../../widgets/Programmatic/TimeDistributionWidget"
-import GeographicWidget from "../../widgets/Programmatic/GeographicDistributionWidget"
+import TimeDistributionWidget from "../../widgets/Programmatic/TimeDistributionWidget"
+import GeographicDistributionWidget from "../../widgets/Programmatic/GeographicDistributionWidget"
 import SourceWiseWidget from "../../widgets/Programmatic/SourceWiseWidget"
-import PublisherWidget from "../../widgets/Programmatic/PublisherAnalysisWidget"
+import PublisherAnalysisWidget from "../../widgets/Programmatic/PublisherAnalysisWidget"
 import PeriodOverPeriodWidget from "../../widgets/Programmatic/PeriodOverPeriodWidget"
 import JobQualityWidget from "../../widgets/Programmatic/JobQualityWidget"
 import CompensationWidget from "../../widgets/Programmatic/JobCompensationWidget"
@@ -100,14 +100,14 @@ const ProgrammaticAPI = ({
         {
           isTimeLoading ? Load(2) : (
             <SkeletonContainer style={{ flex: "2" }}>
-              <TimeWidget data={TIME_DISTRIBUTION_DATA} config={TIME_DISTRIBUTION_CONFIG} />
+              <TimeDistributionWidget data={TIME_DISTRIBUTION_DATA} config={TIME_DISTRIBUTION_CONFIG} />
             </SkeletonContainer>
           )
         }
         {
           isGeographicLoading ? Load(3) : (
             <SkeletonContainer style={{ flex: "3" }}>
-              <GeographicWidget data={GEOGRAPHIC_DISTRIBUTION_DATA} config={GEOGRAPHIC_DISTRIBUTION_CONFIG} />
+              <GeographicDistributionWidget data={GEOGRAPHIC_DISTRIBUTION_DATA} config={GEOGRAPHIC_DISTRIBUTION_CONFIG} />
             </SkeletonContainer>
           )
         }
@@ -123,7 +123,7 @@ const ProgrammaticAPI = ({
         {
           isPublisherLoading ? Load(2) : (
             <SkeletonContainer style={{ flex: "2" }}>
-              <PublisherWidget data={PUBLISHER_DATA} config={PUBLISHER_CONFIG} />
+              <PublisherAnalysisWidget data={PUBLISHER_DATA} config={PUBLISHER_CONFIG} />
             </SkeletonContainer>
           )
         }
@@ -162,8 +162,10 @@ const ProgrammaticAPI = ({
       <Row>
         {
           isPerformanceLoading ? Load(1) : (
-            <SkeletonContainer style={{ flex: "1" }}>
-              <PerformanceMetricsWidget data={PERFORMANCE_METRICS_DATA} config={PERFORMANCE_METRICS_CONFIG} filters={{
+            <PerformanceMetricsWidget
+              data={PERFORMANCE_METRICS_DATA}
+              config={PERFORMANCE_METRICS_CONFIG}
+              filters={{
                 "sort": "Less clicks",
                 "date": "2025-04-01 00:00:00 to 2025-04-30 23:59:59",
                 "level": "Clients",
@@ -171,8 +173,8 @@ const ProgrammaticAPI = ({
                 "clientId": "",
                 "campaignId": "",
                 "jobgroupId": ""
-              }} />
-            </SkeletonContainer>
+              }}
+            />
           )
         }
       </Row>

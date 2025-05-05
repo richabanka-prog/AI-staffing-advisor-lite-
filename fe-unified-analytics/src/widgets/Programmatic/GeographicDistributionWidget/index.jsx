@@ -4,17 +4,18 @@ import HighchartsReact from "highcharts-react-official";
 
 import {
   GeographicDistributionContainer,
-  HeaderContainer,
-  TitleContainer,
+  Header,
+  Body,
+  Footer,
   EmptyContainer,
-  Link,
-  HeaderRight,
   CountryFilterContainer,
   CheckNoLocationTextContainer,
   CheckNoLocationText,
   ContentContainer,
-  ChartContainer
+  ChartContainer,
+  DetailedInsightsContainer
 } from "./styles";
+
 import {
   constructDemographicChart,
   getCountriesList,
@@ -264,62 +265,12 @@ const GeographicDistributionWidget = ({
 
   return (
     <GeographicDistributionContainer>
-      {!!config?.countryFilter &&
-        !!countryOptions.length &&
-        !!selectedCountry && (
-          <CountryFilterContainer>
-            <TabFilter
-              options={countryOptions}
-              selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry}
-              onChange={(option) => {
-                onCountryFilterChange(option);
-                onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
-                  "Screen name": "Detailed Insights Page",
-                  "Country Selected": option?.display
-                });
-              }}
-              uiConfig={uiConfig}
-            />
-            {isCountryDropdownOpen && (
-              <Dropdown
-                idKey="key"
-                valueKey="display"
-                showSelected={false}
-                isOpen
-                options={dropdownOptions}
-                onChange={(option) => {
-                  onCountryFilterChange(option);
-                  onTrackMixPanelEvent(
-                    "Geographic Distribution Option Selected",
-                    {
-                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
-                      "Screen name": "Detailed Insights Page",
-                      "Country Selected": option?.display
-                    }
-                  );
-                }}
-                onClose={() => toggleCountryDropdown(false)}
-                customOptionsContainerStyle={{
-                  ...CUSTOM_OPTIONS_CONTAINER_STYLE,
-                  minWidth: "14rem",
-                }}
-                customOptionStyle={{
-                  padding: "1rem 0.8rem",
-                }}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
-              />
-            )}
-          </CountryFilterContainer>
-        )}
-      <HeaderContainer screenWidth={uiConfig?.width}>
-        <TitleContainer screenWidth={uiConfig?.width}>
-          {!!config?.showTitle && <Title text={config?.title || ""} />}
-          {!!config?.optionSelection && (
+      <Header>
+        {
+          !!config?.showTitle && <Title text={config?.title || ""} />
+        }
+        {
+          !!config?.optionSelection && (
             <Dropdown
               idKey="display"
               valueKey="display"
@@ -334,93 +285,151 @@ const GeographicDistributionWidget = ({
               }
               style={{ zIndex: 2 }}
             />
-          )}
-        </TitleContainer>
-        <HeaderRight screenWidth={uiConfig?.width}>
-          {!!config?.countrySelection &&
-            (countriesList && countriesList.length > 1 ? (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={countriesList}
-                selected={selectedCountry}
-                onChange={onCountryChangeLocal}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
-              />
-            ) : selectedCountry && !!selectedCountry.display ? (
-              <span className="Demographic__label">
-                {selectedCountry.display}
-              </span>
-            ) : null)}
-          {config?.viewMore &&
-            !!chartOptions &&
-            !isLoading &&
-            !!data?.length && (
-              <Link
-                screenWidth={uiConfig?.width}
-                onClick={() => onViewMore("geographicDistribution", uiConfig)}
-              >
-                <DetailedInsights />
-              </Link>
-            )}
-        </HeaderRight>
-      </HeaderContainer>
-      {config?.checkNoLocation && noLocationCount > 0 && (
-        <CheckNoLocationTextContainer>
-          <Icon
-            name="CRM__errorInfo"
-            alt="CRM__errorInfo"
-            height="16px"
-            width="16px"
-          />
-          <CheckNoLocationText>
-            {formatNumberThousandSeparatedWithoutCurrency(noLocationCount)}
-            {config?.checkNoLocationSuffixText}
-          </CheckNoLocationText>
-        </CheckNoLocationTextContainer>
-      )}
-      {isLoading && (
-        <EmptyContainer>
-          <Loader />
-        </EmptyContainer>
-      )}
-      {!data?.length || (!isLoading && !chartOptions) ? (
-        <WidgetEmptyState />
-      ) : null}
-      {
-        (!!chartOptions && !isLoading && !!data?.length) ? (
-          !!config?.showLegends ? (
-            <ContentContainer>
-              <ChartContainer>
-                <HighchartsReact
-                  highcharts={Highcharts}
-                  options={chartOptions}
-                  constructorType={"mapChart"}
-                  key="mapChart"
-                />
-              </ChartContainer>
-              <Legends
-                data={data}
-                config={config}
-                countryFilter={selectedCountry}
-                metricFilter={filter}
-              />
-            </ContentContainer>
-          ) : (
-            <HighchartsReact
-              highcharts={Highcharts}
-              options={chartOptions}
-              constructorType={"mapChart"}
-              key="mapChart"
-            />
           )
-        ) : null
-      }
+        }
+        {
+          !!config?.countrySelection &&
+          (countriesList && countriesList.length > 1 ? (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={countriesList}
+              selected={selectedCountry}
+              onChange={onCountryChangeLocal}
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+              dropdownButtonStyle={
+                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                  ? DROPDOWN_BUTTON_STYLE
+                  : {}
+              }
+            />
+          ) : selectedCountry && !!selectedCountry.display ? (
+            <span className="Demographic__label">
+              {selectedCountry.display}
+            </span>
+          ) : null)
+        }
+        {
+          (!!config?.countryFilter && !!countryOptions.length && !!selectedCountry) && (
+            <CountryFilterContainer>
+              <TabFilter
+                options={countryOptions}
+                selected={isCountryDropdownOpen ? MORE_OPTION : selectedCountry}
+                onChange={(option) => {
+                  onCountryFilterChange(option);
+                  onTrackMixPanelEvent("Geographic Distribution Option Selected", {
+                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+                    "Screen name": "Detailed Insights Page",
+                    "Country Selected": option?.display
+                  });
+                }}
+                uiConfig={uiConfig}
+              />
+              {
+                isCountryDropdownOpen && (
+                  <Dropdown
+                    idKey="key"
+                    valueKey="display"
+                    showSelected={false}
+                    isOpen
+                    options={dropdownOptions}
+                    onChange={(option) => {
+                      onCountryFilterChange(option);
+                      onTrackMixPanelEvent(
+                        "Geographic Distribution Option Selected",
+                        {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+                          "Screen name": "Detailed Insights Page",
+                          "Country Selected": option?.display
+                        }
+                      );
+                    }}
+                    onClose={() => toggleCountryDropdown(false)}
+                    customOptionsContainerStyle={{
+                      ...CUSTOM_OPTIONS_CONTAINER_STYLE,
+                      minWidth: "14rem",
+                    }}
+                    customOptionStyle={{
+                      padding: "1rem 0.8rem",
+                    }}
+                    dropdownButtonStyle={
+                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                        ? DROPDOWN_BUTTON_STYLE
+                        : {}
+                    }
+                  />
+                )
+              }
+            </CountryFilterContainer>
+          )}
+      </Header>
+      <Body>
+        {
+          (config?.checkNoLocation && !!noLocationCount) && (
+            <CheckNoLocationTextContainer>
+              <Icon
+                name="CRM__errorInfo"
+                alt="CRM__errorInfo"
+                height="16px"
+                width="16px"
+              />
+              <CheckNoLocationText>
+                {formatNumberThousandSeparatedWithoutCurrency(noLocationCount)}
+                {config?.checkNoLocationSuffixText}
+              </CheckNoLocationText>
+            </CheckNoLocationTextContainer>
+          )}
+        {
+          isLoading && (
+            <EmptyContainer>
+              <Loader />
+            </EmptyContainer>
+          )
+        }
+        {
+          (!data?.length || (!isLoading && !chartOptions)) && <WidgetEmptyState />
+        }
+        {
+          (!!chartOptions && !isLoading && !!data?.length) && (
+            !!config?.showLegends ? (
+              <ContentContainer>
+                <ChartContainer>
+                  <HighchartsReact
+                    highcharts={Highcharts}
+                    options={chartOptions}
+                    constructorType={"mapChart"}
+                    key="mapChart"
+                  />
+                </ChartContainer>
+                <Legends
+                  data={data}
+                  config={config}
+                  countryFilter={selectedCountry}
+                  metricFilter={filter}
+                />
+              </ContentContainer>
+            ) : (
+              <HighchartsReact
+                highcharts={Highcharts}
+                options={chartOptions}
+                constructorType={"mapChart"}
+                key="mapChart"
+              />
+            )
+          )
+        }
+      </Body>
+      <Footer>
+        {
+          (config?.viewMore && !!chartOptions && !isLoading && !!data?.length) && (
+            <DetailedInsightsContainer
+              screenWidth={uiConfig?.width}
+              onClick={() => onViewMore("geographicDistribution", uiConfig)}
+            >
+              <DetailedInsights />
+            </DetailedInsightsContainer>
+          )}
+      </Footer>
     </GeographicDistributionContainer>
   );
 };

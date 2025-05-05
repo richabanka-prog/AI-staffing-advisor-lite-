@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useState } from "react";
-import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
 
 import {
   TimeDistributionContainer,
-  HeaderContainer,
-  Link,
-  Filters,
+  DetailedInsightsContainer,
   InfoContainer,
   Arrow,
+  Header,
+  TextContainer,
+  Body,
+  Footer,
   TitleContainer,
   GlobeIconContainer,
   GlobeIconArrow,
@@ -20,6 +20,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Chart from "../../../components/common/Chart";
 
 import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -96,52 +97,56 @@ const TimeDistributionWidget = ({
 
   return (
     <TimeDistributionContainer>
-      <HeaderContainer>
-        <Filters screenWidth={uiConfig?.width}>
-          {!!config?.showTitle && (
-            <TitleContainer>
-              <Title text={config?.title || ""} />
-              <Icon
-                name="info"
-                onMouseEnter={() => toggleHovering(true)}
-                onMouseLeave={() => toggleHovering(false)}
+      <Header>
+        <TextContainer>
+          {
+            !!config?.showTitle && (
+              <TitleContainer>
+                <Title text={config?.title || ""} />
+                <Icon
+                  name="info"
+                  onMouseEnter={() => toggleHovering(true)}
+                  onMouseLeave={() => toggleHovering(false)}
+                />
+                {isInfoHovering && (
+                  <>
+                    <InfoContainer screenWidth={uiConfig?.width}>
+                      {INDEED_CALLOUT_TEXT[0]}
+                      <strong>{INDEED_CALLOUT_TEXT[1]}</strong>
+                      {INDEED_CALLOUT_TEXT[2]}
+                    </InfoContainer>
+                    <Arrow />
+                  </>
+                )}
+              </TitleContainer>
+            )
+          }
+          {
+            !!config?.optionSelection && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={config?.options}
+                selected={timeFilter}
+                onChange={onFilterChange}
+                dropdownButtonStyle={
+                  !!uiConfig &&
+                    !!uiConfig.width &&
+                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+                customOptionsContainerStyle={
+                  !!uiConfig &&
+                    !!uiConfig.width &&
+                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
+                    ? CUSTOM_OPTIONS_CONTAINER_STYLE
+                    : {}
+                }
               />
-              {isInfoHovering && (
-                <>
-                  <InfoContainer screenWidth={uiConfig?.width}>
-                    {INDEED_CALLOUT_TEXT[0]}
-                    <strong>{INDEED_CALLOUT_TEXT[1]}</strong>
-                    {INDEED_CALLOUT_TEXT[2]}
-                  </InfoContainer>
-                  <Arrow />
-                </>
-              )}
-            </TitleContainer>
-          )}
-          {!!config?.optionSelection && (
-            <Dropdown
-              idKey="display"
-              valueKey="display"
-              options={config?.options}
-              selected={timeFilter}
-              onChange={onFilterChange}
-              dropdownButtonStyle={
-                !!uiConfig &&
-                  !!uiConfig.width &&
-                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-              customOptionsContainerStyle={
-                !!uiConfig &&
-                  !!uiConfig.width &&
-                  uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                  ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                  : {}
-              }
-            />
-          )}
-        </Filters>
+            )
+          }
+        </TextContainer>
         <GlobeIconContainer inViewMore={config?.viewMore}>
           <Icon
             className="GlobeIcon"
@@ -149,30 +154,37 @@ const TimeDistributionWidget = ({
             onMouseEnter={() => toggleGlobeHovering(true)}
             onMouseLeave={() => toggleGlobeHovering(false)}
           />
-          {isGlobeHovering && (
-            <>
-              <GlobeIconTextContainer>
-                Results are in UTC timezone
-              </GlobeIconTextContainer>
-              <GlobeIconArrow />
-            </>
-          )}
+          {
+            isGlobeHovering && (
+              <>
+                <GlobeIconTextContainer>
+                  Results are in UTC timezone
+                </GlobeIconTextContainer>
+                <GlobeIconArrow />
+              </>
+            )
+          }
         </GlobeIconContainer>
-        {config?.viewMore && !!timeChartOptions && (
-          <Link
-            screenWidth={uiConfig?.width}
-            onClick={() => onViewMore("timeDistribution", uiConfig)}
-          >
-            <DetailedInsights />
-          </Link>
-        )}
-      </HeaderContainer>
-      {!timeChartOptions && (
-        <WidgetEmptyState/>
-      )}
-      {!!timeChartOptions && (
-        <HighchartsReact highcharts={Highcharts} options={timeChartOptions} />
-      )}
+      </Header>
+      <Body>
+        {
+          !timeChartOptions && <WidgetEmptyState />
+        }
+        {
+          !!timeChartOptions && <Chart options={timeChartOptions} />
+        }
+      </Body>
+      <Footer>
+        {
+          config?.viewMore && !!timeChartOptions && (
+            <DetailedInsightsContainer
+              onClick={() => onViewMore("timeDistribution", uiConfig)}
+            >
+              <DetailedInsights />
+            </DetailedInsightsContainer>
+          )
+        }
+      </Footer>
     </TimeDistributionContainer>
   );
 };

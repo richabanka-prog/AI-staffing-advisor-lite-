@@ -3,49 +3,30 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const SourceWiseContainer = styled.div`
   background: #ffffff;
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 1rem;
   height: 100%;
   flex: 1;
+  padding: 1rem;
 `;
-export const HeaderContainer = styled.div`
-  width: 100%;
+export const Header = styled.div`
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 1rem;
-  padding: 0.9rem 1rem 1rem;
-  box-sizing: border-box;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
 `;
-
+export const Body = styled.div`
+  flex: 1;
+`;
+export const Footer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
 export const LegendsContainer = styled.div`
   display: flex;
   gap: 0.7rem;
-  flex-wrap: wrap;
-  align-self: flex-end;
-  z-index: 2;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: 1.5rem;
-    `}
 `;
-
 export const LegendContainer = styled.div`
   display: flex;
   align-items: center;
@@ -53,36 +34,19 @@ export const LegendContainer = styled.div`
   height: 17px;
   box-sizing: border-box;
 `;
-
 export const Legend = styled.div`
   height: 5px;
   width: 10px;
   background: ${(props) => props.legend};
 `;
-
 export const Text = styled.span`
   font-size: 0.9rem;
   font-weight: 400;
   color: #475467;
 `;
-export const Link = styled.a`
-  color: #283593;
-  font-weight: 500;
-  font-size: 0.9rem;
-  cursor: pointer;
-  align-self: flex-end;
+export const DetailedInsightsContainer = styled.a`
   z-index: 2;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: -2rem;
-    `}
+  position: relative;
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;

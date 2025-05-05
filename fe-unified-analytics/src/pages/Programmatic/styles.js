@@ -11,7 +11,6 @@ export const ProgrammaticContainer = styled.div`
   overflow-y: auto;
   height: 100%;
 
-  
   .SearchFilter {
     top: 2.5rem !important;
   }
@@ -48,6 +47,7 @@ export const ProgrammaticContainer = styled.div`
 `;
 export const ContentContainer = styled.div`
   padding: 2rem;
+  padding-bottom: 0;
   display: flex;
   flex-direction: column;
   gap: 1rem;

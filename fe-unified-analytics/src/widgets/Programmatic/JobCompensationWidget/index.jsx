@@ -1,35 +1,33 @@
 import React, { useMemo } from "react";
-import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
-import HighchartsAccessibility from "highcharts/modules/accessibility";
-import HighchartsSankey from "highcharts/modules/sankey";
 
 import {
   JobCompensationContainer,
-  HeaderContainer,
-  EmptyContainer,
-  Link,
+  Header,
+  Body,
+  Footer,
+  DetailedInsightsContainer,
   Text,
 } from "./styles";
 import {
   constructChartOptions,
   getCompensationData,
-  JOBS,
-  NO_SALARY_DATA,
-  SALARY,
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import DetailedInsights from "../../../components/common/DetailedInsights";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Chart from "../../../components/common/Chart";
+
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { DASHBOARD_MAP } from "../../../constants/AppConstants";
-import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
-HighchartsAccessibility(Highcharts);
-HighchartsSankey(Highcharts);
-
-const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
-  const totalJobsData = getCompensationData(data?.[0], JOBS);
+const JobCompensation = ({
+  data,
+  config,
+  onViewMore,
+  uiConfig
+}) => {
+  const totalJobsData = getCompensationData(data?.[0], config?.jobCountTargetKey, config?.jobCountValueKey);
 
   const isSalaryDataAvailable = useMemo(() => {
     if (!data || data.length === 0) {
@@ -37,7 +35,7 @@ const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
     }
 
     const jobCompensationData = data?.[0];
-    const jobsWithSalaryData = getCompensationData(jobCompensationData, SALARY);
+    const jobsWithSalaryData = getCompensationData(jobCompensationData, config?.jobWithSalaryTargetKey, config?.jobWithSalaryValueKey);
 
     if (jobsWithSalaryData === 0) {
       return false;
@@ -45,7 +43,8 @@ const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
 
     const jobsWithNoSalaryData = getCompensationData(
       jobCompensationData,
-      NO_SALARY_DATA
+      config?.jobWithoutSalaryTargetKey,
+      config?.jobWithoutSalaryValueKey
     );
     return totalJobsData !== jobsWithNoSalaryData;
   }, [data, totalJobsData]);
@@ -56,7 +55,7 @@ const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
         return null;
       }
       const jobCompensationData = data?.[0];
-      const options = constructChartOptions(jobCompensationData);
+      const options = constructChartOptions(jobCompensationData, config, uiConfig);
       return options;
     }
     return null;
@@ -64,38 +63,50 @@ const JobCompensation = ({ data, config, onViewMore, uiConfig }) => {
 
   return (
     <JobCompensationContainer>
-      <HeaderContainer>
-        {!!config?.showTitle && <Title text={config.title} />}
-        {!!config?.viewMore && !!chartOptions && !!data?.length && (
-          <Link
-            screenWidth={uiConfig?.width}
-            onClick={() =>
-              onViewMore(DASHBOARD_MAP?.jobCompensation?.dashboardKey, uiConfig)
-            }
-          >
-            <DetailedInsights />
-          </Link>
-        )}
-      </HeaderContainer>
-      {!totalJobsData && (
-        <WidgetEmptyState />
-      )}
-      {!isSalaryDataAvailable && totalJobsData > 0 && (
-        <EmptyContainer>
-          <Text>
-            Salary details are unavailable for all{" "}
-            <span className="span">
-              {formatNumberThousandSeparatedWithoutCurrency(
-                getCompensationData(data[0], JOBS, "value")
-              )}{" "}
-              jobs
-            </span>
-          </Text>
-        </EmptyContainer>
-      )}
-      {!!chartOptions && isSalaryDataAvailable && !!data?.length && (
-        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-      )}
+      <Header>
+        {
+          !!config?.showTitle && <Title text={config.title} />
+        }
+
+      </Header>
+      <Body>
+        {
+          !totalJobsData && <WidgetEmptyState />
+        }
+        {
+          (!isSalaryDataAvailable && totalJobsData > 0) && (
+            <Text>
+              Salary details are unavailable for all{" "}
+              <span className="span">
+                {
+                  formatNumberThousandSeparatedWithoutCurrency(
+                    getCompensationData(data[0], config?.jobCountTargetKey, config?.jobCountValueKey)
+                  )
+                }
+                {" "}jobs
+              </span>
+            </Text>
+          )}
+        {
+          !!chartOptions && isSalaryDataAvailable && !!data?.length && (
+            <Chart options={chartOptions} />
+          )
+        }
+      </Body>
+      <Footer>
+        {
+          (!!config?.viewMore && !!chartOptions && !!data?.length) && (
+            <DetailedInsightsContainer
+              screenWidth={uiConfig?.width}
+              onClick={() =>
+                onViewMore(DASHBOARD_MAP?.jobCompensation?.dashboardKey, uiConfig)
+              }
+            >
+              <DetailedInsights />
+            </DetailedInsightsContainer>
+          )
+        }
+      </Footer>
     </JobCompensationContainer>
   );
 };

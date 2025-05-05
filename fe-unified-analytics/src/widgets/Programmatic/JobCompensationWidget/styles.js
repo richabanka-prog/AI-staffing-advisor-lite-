@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { devices, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const JobCompensationContainer = styled.div`
   background: #ffffff;
@@ -9,48 +8,26 @@ export const JobCompensationContainer = styled.div`
   gap: 0.8rem;
   height: 100%;
   flex: 1;
+  padding: 1rem;
 `;
 
-export const EmptyContainer = styled.div`
-  min-height: 30vh;
+export const Header = styled.div`
   display: flex;
   align-items: center;
-  justify-content: center;
-
-  span {
-    color: #9fa6b2;
-  }
 `;
 
-export const HeaderContainer = styled.div`
-  width: 100%;
+export const Body = styled.div`
+  height: 100%;
+  flex: 1;
+`;
+
+export const Footer = styled.div`
   display: flex;
-  justify-content: space-between;
-  padding: 0.9rem 1rem 0rem;
-  box-sizing: border-box;
+  justify-content: flex-end;
 `;
 
-export const Link = styled.a`
-  color: #283593;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  line-height: 28px;
-  bottom: 0.5rem;
-  position: fixed;
-  right: 1rem;
+export const DetailedInsightsContainer = styled.div`
   z-index: 2;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: 0;
-    `}
 `;
 
 export const Text = styled.div`

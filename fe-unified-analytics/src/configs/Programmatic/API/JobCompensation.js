@@ -25,19 +25,19 @@ export const JOB_COMPENSATION_DATA = [
       "rendered": "651,106"
     },
     "job_compensation_widget.paying_in_range_of_market": {
-      "value": 0
+      "value": 200
     },
     "job_compensation_widget.paying_less_than_market": {
-      "value": 0
+      "value": 3000
     },
     "job_compensation_widget.paying_more_than_market": {
-      "value": 0
+      "value": 1000
     },
     "job_compensation_widget.jobs_with_salary_data": {
-      "value": 0
+      "value": 10000
     },
     "job_compensation_widget.jobs_without_salary_data": {
-      "value": 651106,
+      "value": 621106,
       "rendered": "651,106"
     }
   }

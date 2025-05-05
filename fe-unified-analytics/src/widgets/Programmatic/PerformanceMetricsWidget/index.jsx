@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
-  HeaderContainer,
   PerformanceMetricsContainer,
+  Header,
   TitleContainer,
   PaginationContainer,
   Body,
@@ -347,7 +347,7 @@ const PerformanceMetrics = ({
 
   return (
     <PerformanceMetricsContainer>
-      <HeaderContainer>
+      <Header>
         <TitleContainer>
           <Title text="Performance breakdown" />
           <Dropdown
@@ -366,26 +366,28 @@ const PerformanceMetrics = ({
           selected={filters?.sort}
           onChange={onSortFilterChange}
         />
-      </HeaderContainer>
+      </Header>
       <Body>
         <Table columns={columns} data={tableData} />
-        {pageCount > 0 && (
-          <PaginationContainer>
-            <Note>
-              <strong>Note : </strong>
-              {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
-            </Note>
-            {
-              pageCount > 1 && (
-                <Pagination
-                  pageCount={pageCount}
-                  currentPage={page}
-                  onPageChange={setPage}
-                />
-              )
-            }
-          </PaginationContainer>
-        )}
+        {
+          pageCount > 0 && (
+            <PaginationContainer>
+              <Note>
+                <strong>Note : </strong>
+                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
+              </Note>
+              {
+                pageCount > 1 && (
+                  <Pagination
+                    pageCount={pageCount}
+                    currentPage={page}
+                    onPageChange={setPage}
+                  />
+                )
+              }
+            </PaginationContainer>
+          )
+        }
       </Body>
     </PerformanceMetricsContainer>
   );

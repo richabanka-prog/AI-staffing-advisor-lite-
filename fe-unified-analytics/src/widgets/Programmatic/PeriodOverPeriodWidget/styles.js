@@ -1,73 +1,35 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
-export const TrendsAnalysisContainer = styled.div`
-  padding: 0 1rem;
+export const PeriodOverPeriodWidgetContainer = styled.div`
   background-color: white;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   height: 100%;
+  padding: 1rem;
   flex: 1;
 `;
 
-export const TextContainer = styled.div`
+export const Header = styled.div`
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
   gap: 1rem;
 `;
 
-export const HeaderContainer = styled.div`
-  width: 100%;
-  display: flex;
-  padding: 0.4rem 1rem 1rem 0;
-  justify-content: space-between;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
-`;
-
-export const HeaderLeft = styled.div`
+export const LegendsContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 1.2rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
+  gap: 1rem;
 `;
 
-export const HeaderRight = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  margin-left: 1.25rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-      margin-left: 0;
-      margin-top: 1rem;
-      width: 100%;
-    `}
-`;
-
-export const Label = styled.label`
-  display: flex;
-  align-items: center;
-  color: #4b5563;
-  font-weight: 400;
-  font-size: 1rem;
-  gap: 0.5rem;
+export const Body = styled.div`
+  flex: 1;
 `;
 
 export const Legend = styled.span`
@@ -87,14 +49,6 @@ export const Legend = styled.span`
     height: 0.8rem;
     border-radius: 50%;
     background-color: #249e97;
-
-    ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-        margin-left: 0;
-        width: 0.8rem;
-      `}
   }
 
   .l2 {
@@ -103,52 +57,11 @@ export const Legend = styled.span`
     border-radius: 50%;
     background-color: #3e5193;
   }
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-
-      div {
-        gap: 0.5rem;
-      }
-    `}
 `;
-
-export const LegendParentContainer = styled.span`
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-
-      & > *:nth-child(2) {
-        margin-top: 1rem;
-      }
-    `}
-`;
-
 export const LegendContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
-`;
-
-export const Link = styled.a`
-  color: #283593;
-  font-size: 1.2rem;
-  cursor: pointer;
-`;
-
-export const Text = styled.span`
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: #252f3f;
 `;
 
 export const DateRangeString = styled.span`
@@ -170,11 +83,4 @@ export const PeriodFilterString = styled.span`
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   word-break: break-all;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: fit-content;
-    `}
 `;

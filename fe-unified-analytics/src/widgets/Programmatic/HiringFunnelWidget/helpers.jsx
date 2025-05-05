@@ -2,7 +2,11 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
+
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+
+export const VIEW_MORE_DISABLED_TEXT =
+  "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
 
 const PARTIAL_DATA_COLORS = ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"];
 const COMPLETE_DATA_COLORS = [
@@ -15,6 +19,17 @@ const COMPLETE_DATA_COLORS = [
   "#85CB8B",
   "#C5E08C",
 ];
+
+export const getTitleStyles = (count) => {
+  if (count <= 4) return {}
+  return {
+    overflow: "hidden",
+    wordBreak: "break-all",
+    width: "110px",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  };
+}
 
 export const getDrop = (value) => {
   if (!value || value === "null") {

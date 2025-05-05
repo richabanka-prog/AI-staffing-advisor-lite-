@@ -42,7 +42,7 @@ export const FooterContainer = styled.div`
   width: 100%;
   align-self: flex-end;
   padding: 0 1rem;
-  padding-right: 2rem;
+  /* padding-right: 2rem; */
     
 
   ${(props) =>
