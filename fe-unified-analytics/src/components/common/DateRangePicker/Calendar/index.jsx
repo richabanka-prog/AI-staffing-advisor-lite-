@@ -4,7 +4,7 @@ import { rangeShape } from '../DayCell';
 import Month from '../Month';
 import DateInput from '../DateInput';
 import { calcFocusDate, generateStyles, getMonthDisplayRange } from '../utils';
-import classnames from 'classname';
+import classnames from 'classnames';
 import ReactList from 'react-list';
 import { shallowEqualObjects } from 'shallow-equal';
 import {
