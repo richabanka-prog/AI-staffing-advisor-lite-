@@ -36,8 +36,8 @@ export const Legend = styled.div`
 
 export const LegendsContainer = styled.div`
   display: flex;
-  margin-right: 0.7rem;
   align-items: center;
+  gap: 1rem;
 
   div {
     display: flex;

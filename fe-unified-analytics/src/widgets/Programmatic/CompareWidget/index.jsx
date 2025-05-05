@@ -9,7 +9,8 @@ import {
   LegendContainer,
   Filters,
   Label,
-  DetailedInsightsContainer
+  DetailedInsightsContainer,
+  DownloadContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -223,6 +224,13 @@ const CompareWidget = ({
                 )
               }
             </Filters>
+          )
+        }
+        {
+          (!!onDownload && !!config?.viewMore) && (
+            <DownloadContainer>
+              <Download onDownload={onDownload} />
+            </DownloadContainer>
           )
         }
         {

@@ -12,6 +12,7 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import {
   constructChart,
@@ -48,6 +49,7 @@ const PeriodOverPeriodWidget = ({
   triggerFilters,
   uiConfig,
   onTriggerLocalFilter,
+  onDownload
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
   const [periodOption, setPeriodOption] = useState(null);
@@ -220,6 +222,11 @@ const PeriodOverPeriodWidget = ({
                 }
                 uiConfig={uiConfig}
               />
+            )
+          }
+          {
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
             )
           }
         </LegendsContainer>

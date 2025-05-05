@@ -30,6 +30,7 @@ import DetailedInsights from "../../../components/common/DetailedInsights";
 import Icon from "../../../components/common/Icon";
 import Legends from "./Legends";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -55,6 +56,7 @@ const GeographicDistributionWidget = ({
   onViewMore,
   onCountryChange,
   uiConfig,
+  onDownload
 }) => {
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
@@ -308,6 +310,11 @@ const GeographicDistributionWidget = ({
               {selectedCountry.display}
             </span>
           ) : null)
+        }
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
         }
         {
           (!!config?.countryFilter && !!countryOptions.length && !!selectedCountry) && (

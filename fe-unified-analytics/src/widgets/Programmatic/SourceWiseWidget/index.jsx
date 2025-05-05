@@ -20,6 +20,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import {
   parseMetrics,
@@ -53,6 +54,7 @@ const SourceWiseWidget = ({
   onViewMore,
   uiConfig,
   onTriggerLocalFilter,
+  onDownload
 }) => {
   const [filter, setFilter] = useState(null);
   const [isViewMoreDisabled, toggleViewMoreDisabled] = useState(false);
@@ -195,6 +197,11 @@ const SourceWiseWidget = ({
                   : {}
               }
             />
+          )
+        }
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
           )
         }
       </Header>

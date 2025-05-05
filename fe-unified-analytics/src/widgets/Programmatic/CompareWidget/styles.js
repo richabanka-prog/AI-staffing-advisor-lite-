@@ -74,3 +74,8 @@ export const LegendContainer = styled.div`
       margin-right: 0rem;
     `}
 `;
+export const DownloadContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-self: flex-end;
+`;

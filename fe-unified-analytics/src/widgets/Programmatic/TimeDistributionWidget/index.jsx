@@ -21,6 +21,7 @@ import DetailedInsights from "../../../components/common/DetailedInsights";
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -47,6 +48,7 @@ const TimeDistributionWidget = ({
   filters,
   uiConfig,
   onViewMore,
+  onDownload
 }) => {
   const [timeFilter, setTimeFilter] = useState(null);
   const [isInfoHovering, toggleHovering] = useState(false);
@@ -165,6 +167,11 @@ const TimeDistributionWidget = ({
             )
           }
         </GlobeIconContainer>
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
       <Body>
         {

@@ -65,7 +65,6 @@ const DetailedInsightsAPI = ({
   );
 
   const combinedFilters = useMemo(() => {
-    // if (!Object.keys(selectedFilters).length) return null
     const dashboardId = dashboards?.[dbDetails?.dashboardKey]?.id
     const advFilters = advancedFilters?.reduce(
       (acc, item) => ({
@@ -250,7 +249,7 @@ const DetailedInsightsAPI = ({
             </LoaderContainer>
           )
         }
-        {
+        {/* {
           (widgetResponseStatus === "success" && !!widgetData) && (
             <WidgetComponent
               data={widgetData}
@@ -276,7 +275,7 @@ const DetailedInsightsAPI = ({
               }}
             />
           )
-        }
+        } */}
       </WidgetsContainer>
       {
         (widgetResponseStatus !== "success" && isFilterDataLoading) && (

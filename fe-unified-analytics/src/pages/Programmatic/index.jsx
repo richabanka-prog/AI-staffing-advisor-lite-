@@ -27,7 +27,7 @@ import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 import Loader from "../../components/common/Loader";
 import Upgrade from "../Upgrade";
-import DetailedInsights from "../../components/SalesDemo/DetailedInsights";
+import DetailedInsightsFigmaEmbed from "../../components/SalesDemo/DetailedInsightsFigmaEmbed";
 import DetailedInsightsAPI from "../../components/common/DetailedInsightsAPI";
 import ProgrammaticAPI from "../ProgrammaticAPI";
 
@@ -318,8 +318,9 @@ export const Programmatic = ({
 
   const isDetailedInsightsAPIEnabled = useMemo(() => {
     if (!viewMoreDb) return false
-    const isDetailedInsightsAPIEnabled = DETAILED_INSIGHTS_API_DASHBOARDS.includes(viewMoreDb?.dashboardKey)
-    return isDetailedInsightsAPIEnabled
+    return true
+    // const isDetailedInsightsAPIEnabled = DETAILED_INSIGHTS_API_DASHBOARDS.includes(viewMoreDb?.dashboardKey)
+    // return isDetailedInsightsAPIEnabled
   }, [viewMoreDb])
 
   const isLoading = !products?.length || !hierarchy || !embedUrl;
@@ -386,7 +387,11 @@ export const Programmatic = ({
             //   onDbLoad={toggleDbLoad}
             //   dashboards={dashboards}
             // />
-            <ProgrammaticAPI />
+            <ProgrammaticAPI
+              filters={localFilters}
+              advancedFilterOptions={advancedFilterOptions}
+              setViewMoreDb={setViewMoreDb}
+            />
           )
         }
         {
@@ -404,7 +409,12 @@ export const Programmatic = ({
               isDialogOpen && (
                 <Modal onClose={() => toggleDialog(false)}>
                   <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                    {
+                    <DetailedInsightsAPI
+                      dbDetails={viewMoreDb}
+                      advancedFilters={advancedFilters}
+                      advancedFilterOptions={advancedFilterOptions}
+                    />
+                    {/* {
                       isDetailedInsightsAPIEnabled ?
                         <DetailedInsightsAPI
                           dbDetails={viewMoreDb}
@@ -417,7 +427,7 @@ export const Programmatic = ({
                           advancedFilters={advancedFilters}
                           advancedFilterOptions={advancedFilterOptions}
                         />
-                    }
+                    } */}
                   </Dialog>
                 </Modal>
               )
@@ -432,7 +442,7 @@ export const Programmatic = ({
               salesDemoDashboards?.map((item) => (
                 <Modal onClose={() => toggleDialog(false)} className={salesDemoModalClasses[item.title]}>
                   <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                    <DetailedInsights iframeSrc={item.iframeSrc} />
+                    <DetailedInsightsFigmaEmbed iframeSrc={item.iframeSrc} />
                   </Dialog>
                 </Modal>
               ))

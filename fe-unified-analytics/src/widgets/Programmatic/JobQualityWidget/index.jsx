@@ -24,6 +24,7 @@ import { default as ScoreIndicator } from "../../../components/common/ScoreBanne
 import GaugeChart from '../../../components/common/GaugeChart';
 import Loader from '../../../components/common/Loader';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { getOptimisedScore, getJobCount, getOriginalScore } from './helpers';
 
@@ -35,7 +36,8 @@ const JobQualityWidget = ({
   config,
   uiConfig,
   isLoading = false,
-  onViewMore
+  onViewMore,
+  onDownload
 }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
 
@@ -45,6 +47,11 @@ const JobQualityWidget = ({
         config?.showTitle && (
           <HeaderContainer screenWidth={uiConfig?.width}>
             <Title text={config.title} />
+            {
+              (!!onDownload) && (
+                <WidgetDownload onDownload={onDownload} />
+              )
+            }
           </HeaderContainer>
         )
       }

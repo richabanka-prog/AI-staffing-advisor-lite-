@@ -17,6 +17,7 @@ import Title from "../../../components/common/Title";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { DASHBOARD_MAP } from "../../../constants/AppConstants";
@@ -25,7 +26,8 @@ const JobCompensation = ({
   data,
   config,
   onViewMore,
-  uiConfig
+  uiConfig,
+  onDownload
 }) => {
   const totalJobsData = getCompensationData(data?.[0], config?.jobCountTargetKey, config?.jobCountValueKey);
 
@@ -67,7 +69,11 @@ const JobCompensation = ({
         {
           !!config?.showTitle && <Title text={config.title} />
         }
-
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
       <Body>
         {

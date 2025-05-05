@@ -25,6 +25,7 @@ import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown"
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -78,6 +79,7 @@ const PublisherAnalysisWidget = ({
   onViewMore,
   filter,
   uiConfig,
+  onDownload
 }) => {
   const [compareOption, setCompareOption] = useState(null);
 
@@ -282,6 +284,11 @@ const PublisherAnalysisWidget = ({
                   : {}
               }
             />
+          )
+        }
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
           )
         }
       </Header>

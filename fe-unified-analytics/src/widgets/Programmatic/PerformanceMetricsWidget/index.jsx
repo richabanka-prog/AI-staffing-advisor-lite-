@@ -17,6 +17,7 @@ import Pagination from "../../../components/common/Pagination";
 import Dropdown from "../../../components/common/Dropdown";
 import Dimension from "./Dimension";
 import PerformanceFilters from "./PerformanceFilters";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { COMMON_COLUMNS, parseMetricsData } from "./helpers";
 import { DATE_OPTIONS, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -30,6 +31,7 @@ const PerformanceMetrics = ({
   onTriggerLocalFilter,
   onGlobalFilterChange,
   uiConfig,
+  onDownload
 }) => {
   const [level, setLevel] = useState(null);
   const [page, setPage] = useState(1);
@@ -366,6 +368,11 @@ const PerformanceMetrics = ({
           selected={filters?.sort}
           onChange={onSortFilterChange}
         />
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
       <Body>
         <Table columns={columns} data={tableData} />

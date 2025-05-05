@@ -13,6 +13,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { constructChart, getMaxValue, getBudgetCap, getLegends, TIME_OPTIONS } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
@@ -36,7 +37,8 @@ const SpendPredictionWidget = ({
   config,
   uiConfig,
   triggerFilters,
-  onTriggerLocalFilter
+  onTriggerLocalFilter,
+  onDownload
 }) => {
   const [selectedFilter, setSelectedFilter] = useState(null)
   const [extremeValues, setExtremeValues] = useState(null);
@@ -158,6 +160,11 @@ const SpendPredictionWidget = ({
                 </Legend>
               </div>
             ))
+          }
+          {
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
+            )
           }
         </LegendsContainer>
       </Header>

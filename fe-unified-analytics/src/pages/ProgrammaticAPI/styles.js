@@ -7,6 +7,12 @@ export const ProgrammaticAPIContainer = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   padding-bottom: 2rem;
+
+  .WidgetDownloadModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `;
 
 export const Row = styled.div`
@@ -34,6 +40,7 @@ export const LoadingContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid rgb(208, 213, 221);
+  /* border: 1px solid rgb(208, 213, 221); */
   border-radius: 0.3rem;
+  background-color: #ffffff;
 `;

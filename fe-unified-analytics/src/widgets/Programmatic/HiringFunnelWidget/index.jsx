@@ -19,7 +19,7 @@ import EmptyText from "../../../components/common/EmptyText";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Tooltip from "../../../components/common/Tooltip";
-import Download from "../../../components/common/WidgetDownload";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 import Chart from "../../../components/common/Chart";
 
 import { DASHBOARD_MAP } from "../../../constants/AppConstants";
@@ -69,7 +69,7 @@ const HiringFunnelWidget = ({
           !!config?.showTitle && <Title text={config.title} />
         }
         {
-          !!onDownload && <Download onDownload={onDownload} />
+          !!onDownload && <WidgetDownload onDownload={onDownload} />
         }
       </Header>
       <Body>
