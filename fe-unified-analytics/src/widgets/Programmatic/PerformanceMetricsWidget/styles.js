@@ -25,6 +25,11 @@ export const TitleContainer = styled.div`
     z-index: 4;
   }
 `;
+export const DownloadContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+`;
 export const Body = styled.div`
   border: 1px solid #edf2f7;
   

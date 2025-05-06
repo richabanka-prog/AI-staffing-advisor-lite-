@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
@@ -42,14 +42,15 @@ import CompensationWidget from "../../widgets/Programmatic/JobCompensationWidget
 import PerformanceMetricsWidget from "../../widgets/Programmatic/PerformanceMetricsWidget"
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { buildPayload, WIDGETS } from "./helpers";
+import { buildPayload, WIDGETS, WIDGETS_CONFIG_MAP } from "./helpers";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import { JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 
 const ProgrammaticAPI = ({
   filters,
   advancedFilterOptions,
-  setViewMoreDb
+  setViewMoreDb,
+  onFiltersChange
 }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -59,23 +60,47 @@ const ProgrammaticAPI = ({
   const [isDownloading, toggleDownloading] = useState(false);
 
   const [
-    { data: overviewData = OVERVIEW_DATA, isLoading: isOverviewLoading },
-    { data: spendAnalysisData = SPEND_ANALYSIS_DATA, isLoading: isSpendAnalysisLoading },
-    { data: funnelData = HIRING_FUNNEL_DATA, isLoading: isFunnelLoading },
-    { data: compareData = COMPARE_DATA, isLoading: isCompareLoading },
-    { data: timeData = TIME_DISTRIBUTION_DATA, isLoading: isTimeLoading },
-    { data: geographicData = GEOGRAPHIC_DISTRIBUTION_DATA, isLoading: isGeographicLoading },
-    { data: sourceWiseData = SOURCE_WISE_DATA, isLoading: isSourceWiseLoading },
-    { data: publisherData = PUBLISHER_DATA, isLoading: isPublisherLoading },
-    { data: periodData = PERIOD_OVER_PERIOD_DATA, isLoading: isPeriodLoading },
-    { data: jobQualityData = JOB_QUALITY_DATA, isLoading: isJobQualityLoading },
-    { data: compensationData = JOB_COMPENSATION_DATA, isLoading: isCompensationLoading },
-    { data: performanceData = PERFORMANCE_METRICS_DATA, isLoading: isPerformanceLoading },
+    { data: { data: overviewResponse = OVERVIEW_DATA, config: overviewConfig = OVERVIEW_CONFIG } = {}, isLoading: isOverviewLoading } = {},
+    { data: { data: spendAnalysisResponse = SPEND_ANALYSIS_DATA, config: spendAnalysisConfig = SPEND_ANALYSIS_CONFIG } = {}, isLoading: isSpendAnalysisLoading } = {},
+    { data: { data: hiringFunnelResponse = HIRING_FUNNEL_DATA, config: hiringFunnelConfig = HIRING_FUNNEL_CONFIG } = {}, isLoading: isFunnelLoading } = {},
+    { data: { data: compareResponse = COMPARE_DATA, config: compareConfig = COMPARE_CONFIG } = {}, isLoading: isCompareLoading } = {},
+    { data: { data: timeDistributionResponse = TIME_DISTRIBUTION_DATA, config: timeDistributionConfig = TIME_DISTRIBUTION_CONFIG } = {}, isLoading: isTimeLoading } = {},
+    { data: { data: geographicDistributionResponse = GEOGRAPHIC_DISTRIBUTION_DATA, config: geographicDistributionConfig = GEOGRAPHIC_DISTRIBUTION_CONFIG } = {}, isLoading: isGeographicLoading } = {},
+    { data: { data: sourceWiseResponse = SOURCE_WISE_DATA, config: sourceWiseConfig = SOURCE_WISE_CONFIG } = {}, isLoading: isSourceWiseLoading } = {},
+    { data: { data: publisherResponse = PUBLISHER_DATA, config: publisherConfig = PUBLISHER_CONFIG } = {}, isLoading: isPublisherLoading } = {},
+    { data: { data: periodOverPeriodResponse = PERIOD_OVER_PERIOD_DATA, config: periodOverPeriodConfig = PERIOD_OVER_PERIOD_CONFIG } = {}, isLoading: isPeriodLoading } = {},
+    { data: { data: jobQualityResponse = JOB_QUALITY_DATA, config: jobQualityConfig = JOB_QUALITY_CONFIG } = {}, isLoading: isJobQualityLoading } = {},
+    { data: { data: jobCompensationResponse = JOB_COMPENSATION_DATA, config: jobCompensationConfig = JOB_COMPENSATION_CONFIG } = {}, isLoading: isCompensationLoading } = {},
+    { data: { data: performanceMetricsResponse = PERFORMANCE_METRICS_DATA, config: performanceMetricsConfig = PERFORMANCE_METRICS_CONFIG } = {}, isLoading: isPerformanceLoading } = {},
   ] = useFetchProgrammaticWidgetsData(buildPayload({ filters, advancedFilterOptions }));
+
+  const overviewData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.OVERVIEW]?.processWidgetData(overviewResponse, overviewConfig), [overviewResponse, overviewConfig])
+  const spendAnalysisData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.SPEND_ANALYSIS]?.processWidgetData(spendAnalysisResponse, spendAnalysisConfig), [spendAnalysisResponse, spendAnalysisConfig])
+  const hiringFunnelData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.HIRING_FUNNEL]?.processWidgetData(hiringFunnelResponse, hiringFunnelConfig), [hiringFunnelResponse, hiringFunnelConfig])
+  const compareData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.COMPARE]?.processWidgetData(compareResponse, compareConfig), [compareResponse, compareConfig])
+  const timeDistributionData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.TIME]?.processWidgetData(timeDistributionResponse, timeDistributionConfig), [timeDistributionResponse, timeDistributionConfig])
+  const geographicDistributionData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.GEOGRAPHIC]?.processWidgetData(geographicDistributionResponse, geographicDistributionConfig), [geographicDistributionResponse, geographicDistributionConfig])
+  const sourceWiseData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.SOURCE_WISE]?.processWidgetData(sourceWiseResponse, sourceWiseConfig), [sourceWiseResponse, sourceWiseConfig])
+  const publisherData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.PUBLISHER]?.processWidgetData(publisherResponse, publisherConfig), [publisherResponse, publisherConfig])
+  const periodOverPeriodData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.PERIOD_OVER_PERIOD]?.processWidgetData(periodOverPeriodResponse, periodOverPeriodConfig), [periodOverPeriodResponse, periodOverPeriodConfig])
+  const jobQualityData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.JOB_QUALITY]?.processWidgetData(jobQualityResponse, jobQualityConfig), [jobQualityResponse, jobQualityConfig])
+  const jobCompensationData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.JOB_COMPENSATION]?.processWidgetData(jobCompensationResponse, jobCompensationConfig), [jobCompensationResponse, jobCompensationConfig])
+  const performanceMetricsData = useMemo(() => WIDGETS_CONFIG_MAP[WIDGETS.PERFORMANCE_METRICS]?.processWidgetData(performanceMetricsResponse, performanceMetricsConfig), [performanceMetricsResponse, performanceMetricsConfig])
 
   const handleOnDownload = (id) => {
     toggleDownloadPopup(true)
     setWidgetToDownload(id)
+  }
+
+  const handleFilterChange = (filters) => {
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      onFiltersChange(final)
+    } else {
+      onFiltersChange({
+        [filters.field]: filters.value
+      })
+    }
   }
 
   const handleDownloadSubmit = async (opt) => {
@@ -109,8 +134,6 @@ const ProgrammaticAPI = ({
     </LoadingContainer>
   )
 
-  console.log({ advancedFilterOptions })
-
   return (
     <ProgrammaticAPIContainer>
       <Row>
@@ -118,19 +141,19 @@ const ProgrammaticAPI = ({
           isOverviewLoading ? Load(1) : (
             <SkeletonContainer style={{ flex: "1" }}>
               <OverviewWidget
-                data={OVERVIEW_DATA}
-                config={OVERVIEW_CONFIG}
+                data={overviewData}
+                config={overviewConfig}
                 onDownload={() => handleOnDownload(WIDGETS.OVERVIEW)}
               />
             </SkeletonContainer>
           )
         }
         {
-          isCompareLoading ? Load(3) : (
+          isSpendAnalysisLoading ? Load(3) : (
             <SkeletonContainer style={{ flex: "3" }}>
               <SpendAnalysisWidget
-                data={SPEND_ANALYSIS_DATA}
-                config={SPEND_ANALYSIS_CONFIG}
+                data={spendAnalysisData}
+                config={spendAnalysisConfig}
                 onDownload={() => handleOnDownload(WIDGETS.SPEND_ANALYSIS)}
               />
             </SkeletonContainer>
@@ -142,8 +165,8 @@ const ProgrammaticAPI = ({
           isFunnelLoading ? Load(2) : (
             <SkeletonContainer style={{ flex: "2" }}>
               <FunnelWidget
-                data={HIRING_FUNNEL_DATA}
-                config={HIRING_FUNNEL_CONFIG}
+                data={hiringFunnelData}
+                config={hiringFunnelConfig}
                 onViewMore={() => {
                   setViewMoreDb({ ...DASHBOARD_MAP.hiringFunnel })
                 }}
@@ -153,14 +176,18 @@ const ProgrammaticAPI = ({
           )
         }
         {
-          isSpendAnalysisLoading ? Load(3) : (
+          isCompareLoading ? Load(3) : (
             <SkeletonContainer style={{ flex: "3" }}>
               <CompareWidget
-                data={COMPARE_DATA}
-                config={COMPARE_CONFIG}
+                data={compareData}
+                config={compareConfig}
+                triggerFilters={{
+                  timeFilter: "Daily"
+                }}
                 onViewMore={() => {
                   setViewMoreDb({ ...DASHBOARD_MAP.compareWidget })
                 }}
+                onTriggerLocalFilter={handleFilterChange}
                 onDownload={() => handleOnDownload(WIDGETS.COMPARE)}
               />
             </SkeletonContainer>
@@ -172,8 +199,8 @@ const ProgrammaticAPI = ({
           isTimeLoading ? Load(2) : (
             <SkeletonContainer style={{ flex: "2" }}>
               <TimeDistributionWidget
-                data={TIME_DISTRIBUTION_DATA}
-                config={TIME_DISTRIBUTION_CONFIG}
+                data={timeDistributionData}
+                config={timeDistributionConfig}
                 onViewMore={() => {
                   setViewMoreDb({ ...DASHBOARD_MAP.timeDistribution })
                 }}
@@ -186,8 +213,8 @@ const ProgrammaticAPI = ({
           isGeographicLoading ? Load(3) : (
             <SkeletonContainer style={{ flex: "3" }}>
               <GeographicDistributionWidget
-                data={GEOGRAPHIC_DISTRIBUTION_DATA}
-                config={GEOGRAPHIC_DISTRIBUTION_CONFIG}
+                data={geographicDistributionData}
+                config={geographicDistributionConfig}
                 onViewMore={() => {
                   setViewMoreDb({ ...DASHBOARD_MAP.geographicDistribution })
                 }}
@@ -202,11 +229,15 @@ const ProgrammaticAPI = ({
           isSourceWiseLoading ? Load(3) : (
             <SkeletonContainer style={{ flex: "3" }}>
               <SourceWiseWidget
-                data={SOURCE_WISE_DATA}
-                config={SOURCE_WISE_CONFIG}
+                data={sourceWiseData}
+                config={sourceWiseConfig}
+                triggerFilters={{
+                  timeFilter: "Daily"
+                }}
                 onViewMore={() => {
                   setViewMoreDb({ ...DASHBOARD_MAP.sourceWise })
                 }}
+                onTriggerLocalFilter={handleFilterChange}
                 onDownload={() => handleOnDownload(WIDGETS.SOURCE_WISE)}
               />
             </SkeletonContainer>
@@ -216,8 +247,8 @@ const ProgrammaticAPI = ({
           isPublisherLoading ? Load(2) : (
             <SkeletonContainer style={{ flex: "2" }}>
               <PublisherAnalysisWidget
-                data={PUBLISHER_DATA}
-                config={PUBLISHER_CONFIG}
+                data={publisherData}
+                config={publisherConfig}
                 onViewMore={() => {
                   setViewMoreDb({ ...DASHBOARD_MAP.publisherAnalysis })
                 }}
@@ -232,8 +263,8 @@ const ProgrammaticAPI = ({
           isPeriodLoading ? Load(1) : (
             <SkeletonContainer style={{ flex: "1" }}>
               <PeriodOverPeriodWidget
-                data={PERIOD_OVER_PERIOD_DATA}
-                config={PERIOD_OVER_PERIOD_CONFIG}
+                data={periodOverPeriodData}
+                config={periodOverPeriodConfig}
                 filters={{
                   "date": "2025-04-01 00:00:00 to 2025-04-30 23:59:59",
                   "period": "pp",
@@ -242,6 +273,7 @@ const ProgrammaticAPI = ({
                 triggerFilters={{
                   "timeFilter": "Daily"
                 }}
+                onTriggerLocalFilter={handleFilterChange}
                 onDownload={() => handleOnDownload(WIDGETS.PERIOD_OVER_PERIOD)}
               />
             </SkeletonContainer>
@@ -253,8 +285,8 @@ const ProgrammaticAPI = ({
           isJobQualityLoading ? Load(1) : (
             <SkeletonContainer style={{ flex: "1" }}>
               <JobQualityWidget
-                data={JOB_QUALITY_DATA}
-                config={JOB_QUALITY_CONFIG}
+                data={jobQualityData}
+                config={jobQualityConfig}
                 onViewMore={() => {
                   const params = Object.fromEntries([...searchParams]);
                   const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -272,8 +304,8 @@ const ProgrammaticAPI = ({
           isCompensationLoading ? Load(3) : (
             <SkeletonContainer style={{ flex: "3" }}>
               <CompensationWidget
-                data={JOB_COMPENSATION_DATA}
-                config={JOB_COMPENSATION_CONFIG}
+                data={jobCompensationData}
+                config={jobCompensationConfig}
                 onDownload={() => handleOnDownload(WIDGETS.JOB_COMPENSATION)}
               />
             </SkeletonContainer>
@@ -284,8 +316,8 @@ const ProgrammaticAPI = ({
         {
           isPerformanceLoading ? Load(1) : (
             <PerformanceMetricsWidget
-              data={PERFORMANCE_METRICS_DATA}
-              config={PERFORMANCE_METRICS_CONFIG}
+              data={performanceMetricsData}
+              config={performanceMetricsConfig}
               filters={{
                 "sort": "Less clicks",
                 "date": "2025-04-01 00:00:00 to 2025-04-30 23:59:59",
@@ -296,6 +328,7 @@ const ProgrammaticAPI = ({
                 "jobgroupId": ""
               }}
               onDownload={() => handleOnDownload(WIDGETS.PERFORMANCE_METRICS)}
+              onTriggerLocalFilter={handleFilterChange}
             />
           )
         }

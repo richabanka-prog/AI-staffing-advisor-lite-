@@ -5,6 +5,7 @@ import HighchartsReact from "highcharts-react-official";
 import {
   GeographicDistributionContainer,
   Header,
+  TitleContainer,
   Body,
   Footer,
   EmptyContainer,
@@ -268,49 +269,52 @@ const GeographicDistributionWidget = ({
   return (
     <GeographicDistributionContainer>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config?.title || ""} />
-        }
-        {
-          !!config?.optionSelection && (
-            <Dropdown
-              idKey="display"
-              valueKey="display"
-              options={config?.options}
-              selected={filter}
-              onChange={onFilterChange}
-              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-              dropdownButtonStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.TABLET
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-              style={{ zIndex: 2 }}
-            />
-          )
-        }
-        {
-          !!config?.countrySelection &&
-          (countriesList && countriesList.length > 1 ? (
-            <Dropdown
-              idKey="display"
-              valueKey="display"
-              options={countriesList}
-              selected={selectedCountry}
-              onChange={onCountryChangeLocal}
-              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-              dropdownButtonStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-            />
-          ) : selectedCountry && !!selectedCountry.display ? (
-            <span className="Demographic__label">
-              {selectedCountry.display}
-            </span>
-          ) : null)
-        }
+        <TitleContainer>
+
+          {
+            !!config?.showTitle && <Title text={config?.title || ""} />
+          }
+          {
+            !!config?.optionSelection && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={config?.options}
+                selected={filter}
+                onChange={onFilterChange}
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.TABLET
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+                style={{ zIndex: 2 }}
+              />
+            )
+          }
+          {
+            !!config?.countrySelection &&
+            (countriesList && countriesList.length > 1 ? (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={countriesList}
+                selected={selectedCountry}
+                onChange={onCountryChangeLocal}
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+              />
+            ) : selectedCountry && !!selectedCountry.display ? (
+              <span className="Demographic__label">
+                {selectedCountry.display}
+              </span>
+            ) : null)
+          }
+        </TitleContainer>
         {
           (!!onDownload) && (
             <WidgetDownload onDownload={onDownload} />

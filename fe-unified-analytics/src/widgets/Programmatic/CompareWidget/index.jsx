@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   CompareContainer,
   Header,
+  TitleContainer,
   Body,
   Footer,
   Legend,
@@ -156,76 +157,78 @@ const CompareWidget = ({
   return (
     <CompareContainer>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config.title} />
-        }
-        {
-          (!!config?.optionSelection || !!config?.timeFilter) && (
-            <Filters>
-              {
-                (!!config?.optionSelection && !!config?.options) && (
-                  <Dropdown
-                    idKey="display"
-                    valueKey="display"
-                    options={config.options}
-                    selected={compareOption}
-                    onChange={onFilterChange}
-                    displayFormatter={getLegendOption}
-                    customOptionsContainerStyle={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? {
-                          right: 0,
-                        }
-                        : {}
-                    }
-                    dropdownButtonStyle={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? DROPDOWN_BUTTON_STYLE
-                        : {}
-                    }
-                  />
-                )
-              }
-              {
-                !!config?.timeFilter && (
-                  <Dropdown
-                    idKey="display"
-                    valueKey="display"
-                    options={TIME_OPTIONS}
-                    selected={timeFilter}
-                    onChange={(option) => {
-                      if (!!onTriggerLocalFilter) {
-                        onTriggerLocalFilter({
-                          field: config?.timeFilterUpdateKey,
-                          value: option.key,
-                        })
+        <TitleContainer>
+          {
+            !!config?.showTitle && <Title text={config.title} />
+          }
+          {
+            (!!config?.optionSelection || !!config?.timeFilter) && (
+              <Filters>
+                {
+                  (!!config?.optionSelection && !!config?.options) && (
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={config.options}
+                      selected={compareOption}
+                      onChange={onFilterChange}
+                      displayFormatter={getLegendOption}
+                      customOptionsContainerStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? {
+                            right: 0,
+                          }
+                          : {}
                       }
-                      if (!!option) {
-                        onTrackMixPanelEvent("Compare Time Option Selected", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                          "Screen name": config?.screenName || "Programmatic Analytics",
-                          "Selection Made": option?.key,
-                        });
+                      dropdownButtonStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? DROPDOWN_BUTTON_STYLE
+                          : {}
                       }
-                    }}
-                    customOptionsContainerStyle={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? {
-                          right: 0,
+                    />
+                  )
+                }
+                {
+                  !!config?.timeFilter && (
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={TIME_OPTIONS}
+                      selected={timeFilter}
+                      onChange={(option) => {
+                        if (!!onTriggerLocalFilter) {
+                          onTriggerLocalFilter({
+                            field: config?.timeFilterUpdateKey,
+                            value: option.key,
+                          })
                         }
-                        : {}
-                    }
-                    dropdownButtonStyle={
-                      uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                        ? DROPDOWN_BUTTON_STYLE
-                        : {}
-                    }
-                  />
-                )
-              }
-            </Filters>
-          )
-        }
+                        if (!!option) {
+                          onTrackMixPanelEvent("Compare Time Option Selected", {
+                            [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                            "Screen name": config?.screenName || "Programmatic Analytics",
+                            "Selection Made": option?.key,
+                          });
+                        }
+                      }}
+                      customOptionsContainerStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? {
+                            right: 0,
+                          }
+                          : {}
+                      }
+                      dropdownButtonStyle={
+                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                          ? DROPDOWN_BUTTON_STYLE
+                          : {}
+                      }
+                    />
+                  )
+                }
+              </Filters>
+            )
+          }
+        </TitleContainer>
         {
           (!!onDownload && !!config?.viewMore) && (
             <DownloadContainer>

@@ -89,8 +89,8 @@ export const PERFORMANCE_METRICS_CONFIG = {
       "value": "value"
     }
   ],
-  "sortFilterKey": "performance_metric.sort_by",
-  "levelFilterKey": "performance_metric.performance_breakdown_entity_parameter"
+  "sortFilterKey": "performanceMetricSort",
+  "levelFilterKey": "performanceBreakdownEntityFilter"
 }
 
 export const PERFORMANCE_METRICS_DATA = [
@@ -163,7 +163,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 1"
     },
     "performance_metric.status": {
       "value": "A"
@@ -226,7 +226,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 2"
     },
     "performance_metric.status": {
       "value": "A"
@@ -289,7 +289,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 3"
     },
     "performance_metric.status": {
       "value": "A"
@@ -352,7 +352,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 5"
     },
     "performance_metric.status": {
       "value": "A"
@@ -415,7 +415,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 6"
     },
     "performance_metric.status": {
       "value": "A"
@@ -478,7 +478,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 7"
     },
     "performance_metric.status": {
       "value": "A"
@@ -541,7 +541,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 8"
     },
     "performance_metric.status": {
       "value": "A"
@@ -604,7 +604,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 9"
     },
     "performance_metric.status": {
       "value": "A"
@@ -667,7 +667,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 10"
     },
     "performance_metric.status": {
       "value": "A"
@@ -730,7 +730,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 11"
     },
     "performance_metric.status": {
       "value": "A"
@@ -793,7 +793,7 @@ export const PERFORMANCE_METRICS_DATA = [
       "filterable_value": "\"18457b0e-361a-4ad5-88e3-9be503cfcc2b\""
     },
     "performance_metric.entity": {
-      "value": "Uber"
+      "value": "Uber 12"
     },
     "performance_metric.status": {
       "value": "A"

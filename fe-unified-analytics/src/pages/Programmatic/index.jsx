@@ -101,13 +101,14 @@ export const Programmatic = ({
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
+  const [localFilters, setLocalFilters] = useState({})
   const prevFilters = useRef(null);
 
   const {
     data: { data: entityCountSummary } = {},
   } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
 
-  const localFilters = useMemo(() => {
+  const combinedFilters = useMemo(() => {
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
     const defaultCountry = (() => {
       const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
@@ -139,7 +140,8 @@ export const Programmatic = ({
       useOldNewTable,
       overviewUseOldNewTable,
       periodOverPeriodUseOldNewTable,
-      periodSelection: "pp"
+      periodSelection: "pp",
+      ...localFilters
     };
     const combined = advancedFilters
       .map((item) => ({
@@ -161,9 +163,10 @@ export const Programmatic = ({
       useOldNewTable,
       overviewUseOldNewTable,
       periodOverPeriodUseOldNewTable,
-      periodSelection: "pp"
+      periodSelection: "pp",
+      ...localFilters
     };
-  }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
+  }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart, localFilters]);
 
   const salesDemoDashboards = useMemo(() => {
     if (!isDemoDashboard) return []
@@ -316,14 +319,7 @@ export const Programmatic = ({
     return classMap
   })()
 
-  const isDetailedInsightsAPIEnabled = useMemo(() => {
-    if (!viewMoreDb) return false
-    return true
-    // const isDetailedInsightsAPIEnabled = DETAILED_INSIGHTS_API_DASHBOARDS.includes(viewMoreDb?.dashboardKey)
-    // return isDetailedInsightsAPIEnabled
-  }, [viewMoreDb])
-
-  const isLoading = !products?.length || !hierarchy || !embedUrl;
+  const isLoading = !products?.length || !hierarchy;
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -379,18 +375,14 @@ export const Programmatic = ({
           </FiltersContainer>
         )}
         {
-          (!!embedUrl && !isLoading) && (
-            // <EmbeddedDashboard
-            //   embedURL={embedUrl}
-            //   lookerFilter={globalFilters}
-            //   localWidgetFilters={localFilters}
-            //   onDbLoad={toggleDbLoad}
-            //   dashboards={dashboards}
-            // />
+          !isLoading && (
             <ProgrammaticAPI
-              filters={localFilters}
+              filters={combinedFilters}
               advancedFilterOptions={advancedFilterOptions}
               setViewMoreDb={setViewMoreDb}
+              onFiltersChange={(opt) => {
+                setLocalFilters(lf => ({ ...lf, ...opt }))
+              }}
             />
           )
         }
@@ -414,20 +406,6 @@ export const Programmatic = ({
                       advancedFilters={advancedFilters}
                       advancedFilterOptions={advancedFilterOptions}
                     />
-                    {/* {
-                      isDetailedInsightsAPIEnabled ?
-                        <DetailedInsightsAPI
-                          dbDetails={viewMoreDb}
-                          advancedFilters={advancedFilters}
-                          advancedFilterOptions={advancedFilterOptions}
-                        />
-                        :
-                        <ViewMore
-                          dbDetails={viewMoreDb}
-                          advancedFilters={advancedFilters}
-                          advancedFilterOptions={advancedFilterOptions}
-                        />
-                    } */}
                   </Dialog>
                 </Modal>
               )

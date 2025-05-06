@@ -73,7 +73,7 @@ export const COMPARE_CONFIG = {
   "xAxisKeyType": "date",
   "multiColor": false,
   "timeFilter": true,
-  "timeFilterUpdateKey": "compare_widget.date_period"
+  "timeFilterUpdateKey": "compareDatePeriod"
 }
 
 export const COMPARE_DATA = [

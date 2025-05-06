@@ -13,6 +13,11 @@ export const GeographicDistributionContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
+`;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
   gap: 1rem;
 `;
 
@@ -25,15 +30,6 @@ export const Footer = styled.div`
   align-items: center;
   justify-content: flex-end;
 `;
-
-
-
-
-
-
-
-
-
 export const EmptyContainer = styled.div`
   width: 100%;
   height: 22rem;

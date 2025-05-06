@@ -9,12 +9,12 @@ export const PERIOD_OVER_PERIOD_CONFIG = {
   "periodValueKey": "value",
   "modifiedDateTargetKey": "period_over_period.modified_date",
   "modifiedDateValueKey": "value",
-  "periodUpdateFilter": "period_over_period.period_selection",
+  "periodUpdateFilter": "periodSelection",
   "timeFilter": true,
   "timeFilterTargetKey": "period_over_period.period_over_period_date_period",
-  "timeFilterUpdateKey": "period_over_period.period_over_period_date_period",
+  "timeFilterUpdateKey": "periodOverPeriodDatePeriod",
   "timeFilterValueKey": "value",
-  "periodCacheTableKey": "period_over_period.period_over_period_old_new_data",
+  "periodCacheTableKey": "periodOverPeriodUseOldNewTable",
   "options": {
     "metrics": [
       {

@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   PublisherAnalysisContainer,
   Header,
+  TitleContainer,
   Body,
   Footer,
   LegendText,
@@ -226,66 +227,68 @@ const PublisherAnalysisWidget = ({
   return (
     <PublisherAnalysisContainer>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config?.title} />
-        }
-        {
-          (!!config?.isInitialDropdown && !!data?.length) && (
-            <MultiSelectDropdown
-              title={filter}
-              options={getInitialDropdownOptions(data, config)}
-              selected={initialDropdownSelectedOption}
-              activeDropdown={true}
-              onChange={(option) => {
-                setInitialDropdownSelectedOption(option);
-                onTrackMixPanelEvent(
-                  "Compensation Performance Action",
-                  {
-                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
-                    "Screen name": config?.screenName || "Programmatic Analytics",
-                    "Category Selected": option,
-                    "Metric Selected": compareOption?.display
-                  }
-                );
-              }}
-              placeholder={`Search by ${filter.toLowerCase()}`}
-              dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
-              dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
-              customOptionsContainerStyle={
-                MULTISELECT_OPTIONS_CONTAINER_STYLE
-              }
-              idKey="value"
-            />
-          )}
-        {
-          (!!config?.optionSelection && !!chartOptions?.options) && (
-            <Dropdown
-              options={config?.options}
-              idKey="label"
-              valueKey="label"
-              selected={compareOption}
-              onChange={(option) => {
-                setCompareOption(option);
-                onTrackMixPanelEvent(
-                  "Compensation Performance Action",
-                  {
-                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
-                    "Screen name": config?.screenName || "Programmatic Analytics",
-                    "Category Selected": initialDropdownSelectedOption,
-                    "Metric Selected": option?.display
-                  }
-                );
-              }}
-              customOptionStyle={CUSTOM_OPTION_STYLE}
-              className="Publisher__dropdown"
-              dropdownButtonStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-            />
-          )
-        }
+        <TitleContainer>
+          {
+            !!config?.showTitle && <Title text={config?.title} />
+          }
+          {
+            (!!config?.isInitialDropdown && !!data?.length) && (
+              <MultiSelectDropdown
+                title={filter}
+                options={getInitialDropdownOptions(data, config)}
+                selected={initialDropdownSelectedOption}
+                activeDropdown={true}
+                onChange={(option) => {
+                  setInitialDropdownSelectedOption(option);
+                  onTrackMixPanelEvent(
+                    "Compensation Performance Action",
+                    {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                      "Screen name": config?.screenName || "Programmatic Analytics",
+                      "Category Selected": option,
+                      "Metric Selected": compareOption?.display
+                    }
+                  );
+                }}
+                placeholder={`Search by ${filter.toLowerCase()}`}
+                dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+                dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+                customOptionsContainerStyle={
+                  MULTISELECT_OPTIONS_CONTAINER_STYLE
+                }
+                idKey="value"
+              />
+            )}
+          {
+            (!!config?.optionSelection) && (
+              <Dropdown
+                options={config?.options}
+                idKey="label"
+                valueKey="label"
+                selected={compareOption}
+                onChange={(option) => {
+                  setCompareOption(option);
+                  onTrackMixPanelEvent(
+                    "Compensation Performance Action",
+                    {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                      "Screen name": config?.screenName || "Programmatic Analytics",
+                      "Category Selected": initialDropdownSelectedOption,
+                      "Metric Selected": option?.display
+                    }
+                  );
+                }}
+                customOptionStyle={CUSTOM_OPTION_STYLE}
+                className="Publisher__dropdown"
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+              />
+            )
+          }
+        </TitleContainer>
         {
           (!!onDownload) && (
             <WidgetDownload onDownload={onDownload} />

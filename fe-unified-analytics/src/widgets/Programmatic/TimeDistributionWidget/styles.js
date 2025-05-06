@@ -24,10 +24,15 @@ export const Footer = styled.div`
   justify-content: flex-end;
   align-items: center;
 `;
-export const TextContainer = styled.div`
+export const TitleContainer = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
+`;
+export const DownloadContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 `;
 export const DetailedInsightsContainer = styled.a`
   color: #283593;
@@ -37,13 +42,13 @@ export const DetailedInsightsContainer = styled.a`
   align-self: flex-end;
   z-index: 2;
 `;
-export const TitleContainer = styled.div`
+export const TextContainer = styled.div`
   display: flex;
   gap: 0.4rem;
   align-items: center;
   position: relative;
 
-  img {
+  .InfoIcon {
     cursor: pointer;
     width: 1.3rem;
     margin-top: 0.1rem;
@@ -86,9 +91,8 @@ export const Arrow = styled.div`
 export const GlobeIconContainer = styled.div`
   position: relative;
   cursor: pointer;
-  margin-right: 1rem;
-  margin-top: -0.2rem;
-
+  display: flex;
+  align-items: center;
   .GlobeIcon {
     height: 1rem;
     width: 1rem;

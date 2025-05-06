@@ -7,6 +7,7 @@ import {
   Arrow,
   Header,
   TextContainer,
+  DownloadContainer,
   Body,
   Footer,
   TitleContainer,
@@ -100,13 +101,14 @@ const TimeDistributionWidget = ({
   return (
     <TimeDistributionContainer>
       <Header>
-        <TextContainer>
+        <TitleContainer>
           {
             !!config?.showTitle && (
-              <TitleContainer>
+              <TextContainer>
                 <Title text={config?.title || ""} />
                 <Icon
                   name="info"
+                  className="InfoIcon"
                   onMouseEnter={() => toggleHovering(true)}
                   onMouseLeave={() => toggleHovering(false)}
                 />
@@ -120,7 +122,7 @@ const TimeDistributionWidget = ({
                     <Arrow />
                   </>
                 )}
-              </TitleContainer>
+              </TextContainer>
             )
           }
           {
@@ -148,30 +150,32 @@ const TimeDistributionWidget = ({
               />
             )
           }
-        </TextContainer>
-        <GlobeIconContainer inViewMore={config?.viewMore}>
-          <Icon
-            className="GlobeIcon"
-            name="globe"
-            onMouseEnter={() => toggleGlobeHovering(true)}
-            onMouseLeave={() => toggleGlobeHovering(false)}
-          />
+        </TitleContainer>
+        <DownloadContainer>
+          <GlobeIconContainer inViewMore={config?.viewMore}>
+            <Icon
+              className="GlobeIcon"
+              name="globe"
+              onMouseEnter={() => toggleGlobeHovering(true)}
+              onMouseLeave={() => toggleGlobeHovering(false)}
+            />
+            {
+              isGlobeHovering && (
+                <>
+                  <GlobeIconTextContainer>
+                    Results are in UTC timezone
+                  </GlobeIconTextContainer>
+                  <GlobeIconArrow />
+                </>
+              )
+            }
+          </GlobeIconContainer>
           {
-            isGlobeHovering && (
-              <>
-                <GlobeIconTextContainer>
-                  Results are in UTC timezone
-                </GlobeIconTextContainer>
-                <GlobeIconArrow />
-              </>
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
             )
           }
-        </GlobeIconContainer>
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        </DownloadContainer>
       </Header>
       <Body>
         {

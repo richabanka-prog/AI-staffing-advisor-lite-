@@ -4,6 +4,7 @@ import {
   PerformanceMetricsContainer,
   Header,
   TitleContainer,
+  DownloadContainer,
   PaginationContainer,
   Body,
   ProjectedSpend,
@@ -363,16 +364,18 @@ const PerformanceMetrics = ({
             customOptionsContainerStyle={getCustomOptionsContainerStyle()}
           />
         </TitleContainer>
-        <PerformanceFilters
-          options={config?.sortOptions}
-          selected={filters?.sort}
-          onChange={onSortFilterChange}
-        />
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        <DownloadContainer>
+          <PerformanceFilters
+            options={config?.sortOptions}
+            selected={filters?.sort}
+            onChange={onSortFilterChange}
+          />
+          {
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
+            )
+          }
+        </DownloadContainer>
       </Header>
       <Body>
         <Table columns={columns} data={tableData} />

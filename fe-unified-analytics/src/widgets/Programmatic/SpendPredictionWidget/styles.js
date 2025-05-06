@@ -37,13 +37,18 @@ export const Legend = styled.div`
 export const LegendsContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.8rem;
 
   div {
     display: flex;
     align-items: center;
   }
 `;
+
+export const Legends = styled.div`
+  display: flex;
+  align-items: center;
+`
 
 export const SpendLegend = styled.div`
   height: 3px;

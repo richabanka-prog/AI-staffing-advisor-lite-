@@ -6,6 +6,7 @@ import {
   Body,
   Legend,
   LegendsContainer,
+  Legends,
   Header
 } from "./styles";
 
@@ -149,18 +150,20 @@ const SpendPredictionWidget = ({
             )
           }
         </TitleContainer>
-        <LegendsContainer >
-          {
-            getLegends(selectedFilter).map((legend) => (
-              <div key={legend.title}>
-                <Legend>
-                  &nbsp;&nbsp;&nbsp;&nbsp;
-                  {legend.element}
-                  &nbsp;&nbsp; <span>{legend.title}</span>
-                </Legend>
-              </div>
-            ))
-          }
+        <LegendsContainer>
+          <Legends>
+            {
+              getLegends(selectedFilter).map((legend) => (
+                <div key={legend.title}>
+                  <Legend>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    {legend.element}
+                    &nbsp;&nbsp; <span>{legend.title}</span>
+                  </Legend>
+                </div>
+              ))
+            }
+          </Legends>
           {
             (!!onDownload) && (
               <WidgetDownload onDownload={onDownload} />

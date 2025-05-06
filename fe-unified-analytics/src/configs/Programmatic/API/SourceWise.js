@@ -5,7 +5,7 @@ export const SOURCE_WISE_CONFIG = {
   "viewMore": true,
   "dateKey": "source_wise_widget.source_wise_date_value",
   "timeFilter": true,
-  "timeFilterUpdateKey": "source_wise_widget.source_wise_date_period",
+  "timeFilterUpdateKey": "sourceWiseDatePeriod",
   "options": [
     {
       "targetKey": "source_wise_widget.cumulative_clicks",

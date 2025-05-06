@@ -3,6 +3,7 @@ import React, { useMemo, useCallback, useState, useEffect } from "react";
 import {
   SourceWiseContainer,
   Header,
+  TitleContainer,
   Body,
   Footer,
   LegendsContainer,
@@ -139,66 +140,68 @@ const SourceWiseWidget = ({
   return (
     <SourceWiseContainer>
       <Header>
-        {
-          config?.showTitle && <Title text={config.title} />
-        }
-        {
-          !!config?.optionSelection && (
-            <Dropdown
-              idKey="display"
-              valueKey="display"
-              options={config?.options}
-              selected={filter}
-              onChange={onFilterChange}
-              customOptionsContainerStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                  : { ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }
-              }
-              dropdownButtonStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-            />
-          )}
-        {
-          !!config?.timeFilter && (
-            <Dropdown
-              idKey="display"
-              valueKey="display"
-              options={TIME_OPTIONS}
-              selected={timeFilter}
-              onChange={(option) => {
-                if (!!onTriggerLocalFilter) {
-                  onTriggerLocalFilter({
-                    field: config?.timeFilterUpdateKey,
-                    value: option.key,
-                  });
+        <TitleContainer>
+          {
+            config?.showTitle && <Title text={config.title} />
+          }
+          {
+            !!config?.optionSelection && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={config?.options}
+                selected={filter}
+                onChange={onFilterChange}
+                customOptionsContainerStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? CUSTOM_OPTIONS_CONTAINER_STYLE
+                    : { ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }
                 }
-                if (!!option) {
-                  onTrackMixPanelEvent("Source wise widget Time Option Selected", {
-                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                    "Screen name": config?.screenName || "Programmatic Analytics",
-                    "Selection Made": option?.key,
-                  });
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
                 }
-              }}
-              customOptionsContainerStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? {
-                    right: 0,
+              />
+            )}
+          {
+            !!config?.timeFilter && (
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={TIME_OPTIONS}
+                selected={timeFilter}
+                onChange={(option) => {
+                  if (!!onTriggerLocalFilter) {
+                    onTriggerLocalFilter({
+                      field: config?.timeFilterUpdateKey,
+                      value: option.key,
+                    });
                   }
-                  : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
-              }
-              dropdownButtonStyle={
-                uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                  ? DROPDOWN_BUTTON_STYLE
-                  : {}
-              }
-            />
-          )
-        }
+                  if (!!option) {
+                    onTrackMixPanelEvent("Source wise widget Time Option Selected", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                      "Screen name": config?.screenName || "Programmatic Analytics",
+                      "Selection Made": option?.key,
+                    });
+                  }
+                }}
+                customOptionsContainerStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? {
+                      right: 0,
+                    }
+                    : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
+                }
+                dropdownButtonStyle={
+                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                    ? DROPDOWN_BUTTON_STYLE
+                    : {}
+                }
+              />
+            )
+          }
+        </TitleContainer>
         {
           (!!onDownload) && (
             <WidgetDownload onDownload={onDownload} />

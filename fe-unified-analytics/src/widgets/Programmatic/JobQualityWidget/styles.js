@@ -15,7 +15,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 1rem;
   padding: 0.4rem 0rem 0rem 0.4rem;
   box-sizing: border-box;
