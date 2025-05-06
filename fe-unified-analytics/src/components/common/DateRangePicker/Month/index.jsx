@@ -85,7 +85,10 @@ class Month extends PureComponent {
                 <div key={index} className={styles.weekNumberContainer}>
                   <div 
                   className={styles.weekNumber} 
-                  style={{ backgroundColor: getSelectedWeeks.includes(weekNumber) ? "#216BA5" : "transparent" }}
+                  style={{ 
+                    fontWeight: getSelectedWeeks.includes(weekNumber) ? "600" : "400", 
+                    color: getSelectedWeeks.includes(weekNumber) ? "#3D4759" : "#A0AEC0" 
+                  }}
                   >
                   {weekNumber}
                 </div>

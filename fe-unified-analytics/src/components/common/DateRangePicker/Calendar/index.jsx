@@ -167,7 +167,6 @@ class Calendar extends PureComponent {
     onShownDateChange && onShownDateChange(newDate);
   };
   handleRangeFocusChange = (rangesIndex, rangeItemIndex) => {
-    console.log("range focus change", rangesIndex, rangeItemIndex);
     this.props.onRangeFocusChange && this.props.onRangeFocusChange([rangesIndex, rangeItemIndex]);
   };
   handleScroll = () => {

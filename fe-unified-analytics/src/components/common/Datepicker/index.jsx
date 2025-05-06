@@ -40,9 +40,7 @@ const Datepicker = ({
   );
 
   useEffect(() => {
-    console.log("css importing");
     setTimeout(() => {
-      import('../DateRangePicker/theme/default.css');
       import('../DateRangePicker/App.css');
     }, 1000);
   }, []);
@@ -263,6 +261,7 @@ const Datepicker = ({
   const handleDateChange = (item) => {
     setState([item.selection]);
     setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
+    setWeekOptions([])
     setDateRange([item.selection.startDate, item.selection.endDate]);
   }
 
@@ -401,6 +400,9 @@ const Datepicker = ({
                   onClick={() => {
                     togglePicker(true);
                   }}
+                  onClickOutside={() => {
+                    togglePicker(false)
+                  }}
                 />
                 {isOpen && <div
                     ref={ref}
@@ -418,9 +420,6 @@ const Datepicker = ({
                       borderRadius: "4px",
                       padding: "0.5rem",
                       boxShadow: "rgba(0, 0, 0, 0.1) 0px 10px 15px, rgba(0, 0, 0, 0.05) 0px 4px 6px"
-                    }}
-                    onClickOutside={() => {
-                      togglePicker(false)
                     }}
                   >
                     <OptionsContainer>
@@ -478,9 +477,10 @@ const Datepicker = ({
                         showDateInputTitle={true}
                         rangeColors={["#303F9F"]}
                         weekdayDisplayFormat="EEEEE"
-                        weekStartsOn={1}
+                        weekStartsOn={weekStart}
                         dateDisplayFormat="dd MMM yyyy"
                         selectedWeeks={weekOptions}
+                        retainEndDateOnFirstSelection={true}
                       ></DateRange>
                       <ButtonsContainer>
                         <CalendarButton
@@ -502,7 +502,7 @@ const Datepicker = ({
                         </CalendarButton>
                       </ButtonsContainer>
                     </DateRangeContainer>
-                </div>}
+                  </div>}
               </InputContainer>
             )}
           </>

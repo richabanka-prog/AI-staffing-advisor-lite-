@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Calendar from '../Calendar';
 import { rangeShape } from '../DayCell';
 import { findNextRangeIndex, generateStyles } from '../utils';
-import { isBefore, differenceInCalendarDays, addDays, min, isWithinInterval, max } from 'date-fns';
+import { isBefore, differenceInCalendarDays, addDays, min, isWithinInterval, max, isAfter } from 'date-fns';
 import classnames from 'classnames';
 import coreStyles from '../styles';
 
@@ -21,6 +21,7 @@ class DateRange extends Component {
     const {
       ranges,
       onChange,
+      minDate,
       maxDate,
       moveRangeOnFirstSelection,
       retainEndDateOnFirstSelection,
@@ -46,23 +47,62 @@ class DateRange extends Component {
           if (!endDate || isBefore(value, endDate)) {
             return endDate;
           }
+          if(value > maxDate) {
+            return endDate;
+          }
+          if(value < minDate) {
+            return minDate;
+          }
           return value;
         }
         return value || now;
       };
-      startDate = value;
+      const calculateStartDate = () => {
+        if(value < minDate) {
+          return minDate;
+        }
+        return value;
+      }
+      startDate = calculateStartDate();
       endDate = calculateEndDate();
       if (maxDate) endDate = min([endDate, maxDate]);
       nextFocusRange = [focusedRange[0], 1];
     } else {
-      endDate = value;
+      if(value > maxDate) {
+        endDate = maxDate;
+      } else {
+        endDate = value;
+      }
     }
 
-    // reverse dates if startDate before endDate
+    // reverse dates if endDate before startDate
     let isStartDateSelected = focusedRange[1] === 0;
     if (isBefore(endDate, startDate)) {
       isStartDateSelected = !isStartDateSelected;
+      if(startDate > maxDate) {
+        startDate = endDate;
+      }
+      if(endDate < startDate) {
+        endDate = startDate;
+      }
       [startDate, endDate] = [endDate, startDate];
+    }
+
+    if (minDate) {
+      if (isBefore(startDate, minDate)) {
+        startDate = minDate;
+      }
+      if (isBefore(endDate, minDate)) {
+        endDate = minDate;
+      }
+    }
+    if (maxDate) {
+      if (isAfter(startDate, maxDate)) {
+        startDate = maxDate;
+      }
+      if (isAfter(endDate, maxDate)) {
+        endDate = maxDate;
+      }
     }
 
     const inValidDatesWithinRange = disabledDates.filter(disabledDate =>
