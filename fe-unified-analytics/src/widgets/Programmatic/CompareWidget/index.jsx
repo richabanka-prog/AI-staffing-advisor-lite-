@@ -81,6 +81,9 @@ const CompareWidget = ({
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
+      if (!!config?.timeFilter && !timeFilter) return null;
+      if (!!config?.optionSelection && !compareOption) return null;
+      if (!config?.optionSelection && !filters?.length) return null;
       let displayKey1, displayKey2, valueKey1, valueKey2;
       if (config.optionSelection) {
         if (!!compareOption) {
@@ -120,7 +123,18 @@ const CompareWidget = ({
     }
 
     return null;
-  }, [data, compareOption, isRatioChecked, config, filters, uiConfig, timeFilter, triggerFilters]);
+  }, [
+    data,
+    config,
+    compareOption,
+    timeFilter,
+    uiConfig,
+    triggerFilters?.timeFilter,
+    triggerFilters?.weekStartDay,
+    isRatioChecked,
+    filters
+  ]);
+
 
   const onFilterChange = (option) => {
     setCompareOption(option);
@@ -143,102 +157,108 @@ const CompareWidget = ({
   }, [compareOption, filters]);
 
   useEffect(() => {
-    if (!!config?.options?.length && !compareOption) {
-      setCompareOption(config?.options[0]);
+    if (!!config?.options?.length) {
+      setCompareOption(co => co || config?.options[0]);
     }
-  }, [compareOption, config?.options]);
+  }, [config?.options, setCompareOption]);
 
   useEffect(() => {
     if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
       setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
     }
-  }, [config?.timeFilter, triggerFilters?.timeFilter])
+  }, [config?.timeFilter, triggerFilters?.timeFilter, setTimeFilter])
 
   return (
     <CompareContainer>
       <Header>
-        <TitleContainer>
-          {
-            !!config?.showTitle && <Title text={config.title} />
-          }
-          {
-            (!!config?.optionSelection || !!config?.timeFilter) && (
-              <Filters>
-                {
-                  (!!config?.optionSelection && !!config?.options) && (
-                    <Dropdown
-                      idKey="display"
-                      valueKey="display"
-                      options={config.options}
-                      selected={compareOption}
-                      onChange={onFilterChange}
-                      displayFormatter={getLegendOption}
-                      customOptionsContainerStyle={
-                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                          ? {
-                            right: 0,
-                          }
-                          : {}
-                      }
-                      dropdownButtonStyle={
-                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                          ? DROPDOWN_BUTTON_STYLE
-                          : {}
-                      }
-                    />
-                  )
-                }
-                {
-                  !!config?.timeFilter && (
-                    <Dropdown
-                      idKey="display"
-                      valueKey="display"
-                      options={TIME_OPTIONS}
-                      selected={timeFilter}
-                      onChange={(option) => {
-                        if (!!onTriggerLocalFilter) {
-                          onTriggerLocalFilter({
-                            field: config?.timeFilterUpdateKey,
-                            value: option.key,
-                          })
-                        }
-                        if (!!option) {
-                          onTrackMixPanelEvent("Compare Time Option Selected", {
-                            [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                            "Screen name": config?.screenName || "Programmatic Analytics",
-                            "Selection Made": option?.key,
-                          });
-                        }
-                      }}
-                      customOptionsContainerStyle={
-                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                          ? {
-                            right: 0,
-                          }
-                          : {}
-                      }
-                      dropdownButtonStyle={
-                        uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                          ? DROPDOWN_BUTTON_STYLE
-                          : {}
-                      }
-                    />
-                  )
-                }
-              </Filters>
-            )
-          }
-        </TitleContainer>
         {
-          (!!onDownload && !!config?.viewMore) && (
-            <DownloadContainer>
-              <Download onDownload={onDownload} />
-            </DownloadContainer>
+          !!config?.viewMore && (
+            <>
+              <TitleContainer>
+                {
+                  !!config?.showTitle && <Title text={config.title} />
+                }
+                {
+                  (!!config?.optionSelection || !!config?.timeFilter) && (
+                    <Filters>
+                      {
+                        (!!config?.optionSelection && !!config?.options) && (
+                          <Dropdown
+                            idKey="display"
+                            valueKey="display"
+                            options={config.options}
+                            selected={compareOption}
+                            onChange={onFilterChange}
+                            displayFormatter={getLegendOption}
+                            customOptionsContainerStyle={
+                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                                ? {
+                                  right: 0,
+                                }
+                                : {}
+                            }
+                            dropdownButtonStyle={
+                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                                ? DROPDOWN_BUTTON_STYLE
+                                : {}
+                            }
+                          />
+                        )
+                      }
+                      {
+                        !!config?.timeFilter && (
+                          <Dropdown
+                            idKey="display"
+                            valueKey="display"
+                            options={TIME_OPTIONS}
+                            selected={timeFilter}
+                            onChange={(option) => {
+                              if (!!onTriggerLocalFilter) {
+                                onTriggerLocalFilter({
+                                  field: config?.timeFilterUpdateKey,
+                                  value: option.key,
+                                })
+                              }
+                              if (!!option) {
+                                onTrackMixPanelEvent("Compare Time Option Selected", {
+                                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                                  "Screen name": config?.screenName || "Programmatic Analytics",
+                                  "Selection Made": option?.key,
+                                });
+                              }
+                            }}
+                            customOptionsContainerStyle={
+                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                                ? {
+                                  right: 0,
+                                }
+                                : {}
+                            }
+                            dropdownButtonStyle={
+                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
+                                ? DROPDOWN_BUTTON_STYLE
+                                : {}
+                            }
+                          />
+                        )
+                      }
+                    </Filters>
+                  )
+                }
+              </TitleContainer>
+              {
+                (!!onDownload && !!config?.viewMore) && (
+                  <DownloadContainer>
+                    <Download onDownload={onDownload} />
+                  </DownloadContainer>
+                )
+              }
+            </>
           )
         }
         {
           !config?.viewMore && (
-            <>
+            <TitleContainer>
               {
                 (!!config?.plotRatio && !!chartOptions && !!data?.length) && (
                   <Label>
@@ -265,7 +285,7 @@ const CompareWidget = ({
                   </Label>
                 )
               }
-            </>
+            </TitleContainer>
           )
         }
         {
@@ -287,7 +307,7 @@ const CompareWidget = ({
       </Header>
       <Body>
         {
-          !!chartOptions && <Chart options={chartOptions} />
+          !!chartOptions && <Chart options={chartOptions} immutable />
         }
         {
           (!chartOptions || !data?.length) && <WidgetEmptyState />
@@ -295,31 +315,37 @@ const CompareWidget = ({
       </Body>
       <Footer>
         {
-          !!config?.plotRatio && !!chartOptions && !!data?.length && (
-            <Label>
-              <input
-                type="checkbox"
-                onChange={(e) => {
-                  toggleRatio(e.target.checked);
-                  onTrackMixPanelEvent("Compare Widget Action", {
-                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                    "Screen name": config?.screenName || "Programmatic Analytics",
-                    Action: "Plot Ratio",
-                  });
-                }}
-              />
-              {!!config?.optionSelection ? "Plot ratio" : ratioText}
-            </Label>
-          )
-        }
-        {
-          !!config?.viewMore && !!chartOptions && !!data?.length && (
-            <DetailedInsightsContainer
-              screenWidth={uiConfig?.width}
-              onClick={() => onViewMore("compareWidget", uiConfig)}
-            >
-              <DetailedInsights />
-            </DetailedInsightsContainer>
+          !!config?.viewMore && (
+            <>
+              {
+                !!config?.plotRatio && !!chartOptions && !!data?.length && (
+                  <Label>
+                    <input
+                      type="checkbox"
+                      onChange={(e) => {
+                        toggleRatio(e.target.checked);
+                        onTrackMixPanelEvent("Compare Widget Action", {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                          "Screen name": config?.screenName || "Programmatic Analytics",
+                          Action: "Plot Ratio",
+                        });
+                      }}
+                    />
+                    {!!config?.optionSelection ? "Plot ratio" : ratioText}
+                  </Label>
+                )
+              }
+              {
+                !!chartOptions && !!data?.length && (
+                  <DetailedInsightsContainer
+                    screenWidth={uiConfig?.width}
+                    onClick={() => onViewMore("compareWidget", uiConfig)}
+                  >
+                    <DetailedInsights />
+                  </DetailedInsightsContainer>
+                )
+              }
+            </>
           )
         }
       </Footer>

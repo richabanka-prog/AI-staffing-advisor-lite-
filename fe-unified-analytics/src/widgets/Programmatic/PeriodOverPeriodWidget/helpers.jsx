@@ -89,35 +89,6 @@ const formatNumber = (num) => {
     return parseFloat(num.toFixed(2));
   }
 };
-const getPreviousData = (data, key, dateTargetKey, dateValueKey, periodTargetKey, periodValueKey) => {
-  return data
-    .filter(
-      (item) => item[periodTargetKey]?.[periodValueKey] === "Previous"
-    )
-    .map((item) => ({
-      x: Date.parse(item[dateTargetKey][dateValueKey]),
-      y: formatNumber(
-        ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
-          ? Number(item[key]?.rendered.split("%")[0])
-          : item[key]?.value) || 0
-      ),
-    }));
-};
-
-const getCurrentData = (data, key, dateTargetKey, dateValueKey, periodTargetKey, periodValueKey) => {
-  return data
-    .filter(
-      (item) => item[periodTargetKey]?.[periodValueKey] === "Current"
-    )
-    .map((item) => ({
-      x: Date.parse(item[dateTargetKey][dateValueKey]),
-      y: formatNumber(
-        ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
-          ? Number(item[key]?.rendered.split("%")[0])
-          : item[key]?.value) || 0
-      ),
-    }));
-};
 
 const decreaseDate = (originalDate, daysToDecrease) => {
   const date = new Date(originalDate);
@@ -133,35 +104,35 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
 
   data.sort(
     (a, b) =>
-      new Date(a[config.dateTargetKey][config.dateValueKey]) -
-      new Date(b[config.dateTargetKey][config.dateValueKey])
+      new Date(a[config.dateKey]) -
+      new Date(b[config.dateKey])
   );
 
-  let currentData = data.filter(item => item[config.periodTargetKey]?.[config.periodValueKey] === "Current")
-  let previousData = data.filter(item => item[config.periodTargetKey]?.[config.periodValueKey] === "Previous")
+  let currentData = data.filter(item => item[config.periodKey] === "Current")
+  let previousData = data.filter(item => item[config.periodKey] === "Previous")
 
   if (currentData?.length !== previousData?.length) {
     previousData = previousData.filter(item => {
-      const doesCurrentExist = currentData?.find(curr => curr[config.modifiedDateTargetKey][config.modifiedDateValueKey] === item[config.modifiedDateTargetKey][config.modifiedDateValueKey])
+      const doesCurrentExist = currentData?.find(curr => curr[config.modifiedDateKey] === item[config.modifiedDateKey])
       return !!doesCurrentExist
     })
   }
 
   currentData = currentData.map((item) => ({
-    x: Date.parse(item[config.modifiedDateTargetKey][config.modifiedDateValueKey]),
+    x: Date.parse(item[config.modifiedDateKey]),
     y: formatNumber(
       ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
-        ? Number(item[key]?.rendered.split("%")[0])
-        : item[key]?.value) || 0
+        ? Number(item[key]?.split("%")[0])
+        : item[key]) || 0
     ),
   }))
 
   previousData = previousData.map((item) => ({
-    x: Date.parse(item[config.modifiedDateTargetKey][config.modifiedDateValueKey]),
+    x: Date.parse(item[config.modifiedDateKey]),
     y: formatNumber(
       ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
-        ? Number(item[key]?.rendered.split("%")[0])
-        : item[key]?.value) || 0
+        ? Number(item[key]?.split("%")[0])
+        : item[key]) || 0
     ),
   }))
 
@@ -207,11 +178,11 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
         const currentDate = this.x;
         const prevDateEntry = data.find(
           (item) =>
-            item[config.periodTargetKey][config.periodValueKey] ===
+            item[config.periodKey] ===
             "Previous" &&
-            Date.parse(item[config.modifiedDateTargetKey][config.modifiedDateValueKey]) === this.x
+            Date.parse(item[config.modifiedDateKey]) === this.x
         )
-        const previousDate = !!prevDateEntry ? prevDateEntry[config.dateTargetKey][config.dateValueKey] : decreaseDate(this.x, daysDifference);
+        const previousDate = !!prevDateEntry ? prevDateEntry[config.dateKey] : decreaseDate(this.x, daysDifference);
         const prevDate = Date.parse(previousDate)
         const multiSeriesList = this.points.map((point) => ({
           label: point.series.name.startsWith("Previous")
@@ -294,7 +265,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
   };
 };
 
-export const getCacheTableValue = (option, filters, config) => {
+export const getCacheTableValue = (option, filters) => {
   if (!option || !filters?.date) return ""
   const startDate = parseDateToCurrentTimezone(filters.date?.split(" ")?.[0] || "")
   const endDate = parseDateToCurrentTimezone(filters.date.split(" to ")[1].split(" ")?.[0] || "")

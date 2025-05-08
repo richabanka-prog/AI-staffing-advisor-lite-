@@ -63,30 +63,51 @@ const TimeDistributionWidget = ({
 
   const timeChartOptions = useMemo(() => {
     if (!!data?.length && !!config) {
-      if (config.optionSelection && !!timeFilter) {
-        return constructTimeChart(
-          data,
-          config,
-          timeFilter.targetKey,
-          timeFilter.valueKey,
-          timeFilter.display,
-          config?.viewMore,
-          uiConfig
-        );
-      } else if (!config.optionSelection && !!filters) {
-        return constructTimeChart(
-          data,
-          config,
-          config.metricTargetKey,
-          config.metricValueKey,
-          filters,
-          config?.viewMore,
-          uiConfig
-        );
-      }
-    }
+      const isValid = (() => {
+        if (config.optionSelection && !!timeFilter) return true
+        if (!config.optionSelection && !!filters) return true
+        return false
+      })()
+      if (!isValid) return null
 
-    return null;
+      return constructTimeChart({
+        data,
+        config,
+        filter: timeFilter,
+        filters,
+        uiConfig
+      })
+      //     data,
+      //     config,
+      //     config.metricTargetKey,
+      //     config.metricValueKey,
+      //     filters,
+      //     config?.viewMore,
+      //     uiConfig
+      //   );
+      // if (config.optionSelection && !!timeFilter) {
+      //   return constructTimeChart(
+      //     data,
+      //     config,
+      //     timeFilter.targetKey,
+      //     timeFilter.valueKey,
+      //     timeFilter.display,
+      //     config?.viewMore,
+      //     uiConfig
+      //   );
+      // } else if (!config.optionSelection && !!filters) {
+      //   return constructTimeChart(
+      //     data,
+      //     config,
+      //     config.metricTargetKey,
+      //     config.metricValueKey,
+      //     filters,
+      //     config?.viewMore,
+      //     uiConfig
+      //   );
+      // }
+      // }
+    }
   }, [data, config, timeFilter, filters]);
 
   const onFilterChange = (option) => {

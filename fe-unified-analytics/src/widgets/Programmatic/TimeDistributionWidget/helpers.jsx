@@ -32,7 +32,7 @@ const DAY_SLOTS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const MIN_COLOR = "#E8E8E8";
 
-const parseTimeChartData = (data, config, targetKey, valueKey) => {
+const parseTimeChartData = ({ data, config, filter }) => {
   const timeSlots = [];
   DAY_SLOTS.forEach((_, di) => {
     TIME_SLOTS.forEach((_, ti) => {
@@ -40,15 +40,14 @@ const parseTimeChartData = (data, config, targetKey, valueKey) => {
     });
   });
   data.forEach((item) => {
-    const timeStart =
-      item[config.timeSlotTargetKey][config.timeSlotValueKey].split(" - ")[0];
+    const timeStart = item[config.timeSlotKey].split(" - ")[0];
     const timeIndex = TIME_SLOTS.findIndex((slot) => slot === timeStart);
-    const target = item[targetKey];
+    const target = item[filter.key];
     for (let [day, value] of Object.entries(target)) {
       const dayIndex = DAY_SLOTS.findIndex((slot) =>
         day.toLocaleLowerCase().startsWith(slot.toLocaleLowerCase())
       );
-      const targetValue = value[valueKey] || 0;
+      const targetValue = value || 0;
       const slotIndex = dayIndex * TIME_SLOTS.length + timeIndex;
       timeSlots[slotIndex].value += targetValue;
       timeSlots[slotIndex].color =
@@ -58,18 +57,18 @@ const parseTimeChartData = (data, config, targetKey, valueKey) => {
   return timeSlots;
 };
 
-export const constructTimeChart = (
+export const constructTimeChart = ({
   data,
   config,
-  targetKey,
-  valueKey,
-  display,
-  isNormalWidget,
+  filter,
+  filters,
   uiConfig
-) => {
-  const timeSlots = parseTimeChartData(data, config, targetKey, valueKey);
+}) => {
+  if (!data || !config) return null
+
+  const timeSlots = parseTimeChartData({ data, config, filter });
   const colorAxisRequired = isColorAxisRequired(timeSlots);
-  const displayKey = display;
+  const displayKey = filter.display;
 
   const currencyKey = (() => {
     if (!data || data.length === 0) {
@@ -88,7 +87,7 @@ export const constructTimeChart = (
   })();
 
   const getColorAxisConfig = () => {
-    if (isNormalWidget) {
+    if (config?.viewMore) {
       return {
         align:
           (!config?.viewMore &&

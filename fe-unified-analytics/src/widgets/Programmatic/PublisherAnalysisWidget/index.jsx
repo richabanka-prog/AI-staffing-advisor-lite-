@@ -57,8 +57,8 @@ const getInitialDropdownOptions = (data, config) => {
   }
 
   const dimensionOptions = data.map((dataObj) => ({
-    label: dataObj[config?.dimensionKey]?.value,
-    value: dataObj[config?.dimensionKey]?.value,
+    label: dataObj[config?.dimensionKey],
+    value: dataObj[config?.dimensionKey],
   }));
 
   return dimensionOptions;
@@ -69,7 +69,7 @@ const getInitialDropdownSelectedOptionValue = (data, config) => {
     return null;
   }
 
-  const initialDropdownOption = data?.[0]?.[config?.dimensionKey]?.value;
+  const initialDropdownOption = data?.[0]?.[config?.dimensionKey];
 
   return initialDropdownOption;
 };
@@ -185,7 +185,7 @@ const PublisherAnalysisWidget = ({
           display2,
           valueKey1,
           valueKey2,
-          config.publisherTargetKey,
+          config.publisherKey,
           currencyKey,
           uiConfig
         );
@@ -198,7 +198,7 @@ const PublisherAnalysisWidget = ({
         );
         const legends = getLegends(
           data,
-          config.publisherTargetKey,
+          config.publisherKey,
           "value",
           valueKey1,
           config

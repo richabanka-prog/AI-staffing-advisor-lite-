@@ -23,11 +23,11 @@ export const parseOverviewData = (data, config) => {
   return config?.metrics?.map(item => {
     const fields = {
       title: item?.title || "",
-      diffValue: data[item?.diffTargetKey]?.value,
-      diff: data[item?.diffTargetKey]?.[item?.diffValueKey] || "No change from previous period",
+      diffValue: data[item?.diffKey],
+      diff: data[item?.diffKey] || "No change from previous period",
       value: formatUAData({
-        column: item.title,
-        value: data[item?.metricTargetKey]?.[item?.metricValueKey] || 0,
+        column: item.metricKey,
+        value: data[item?.metricKey],
         currency: currencyKey,
         minDecimalNo: 2,
       }),

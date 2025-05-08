@@ -170,7 +170,7 @@ export const getCurrencyKey = (data) => {
   const firstDataObj = data[0];
 
   for (const key in firstDataObj) {
-    if (key.endsWith("currency") && firstDataObj[key].value) {
+    if (key.toLocaleLowerCase().endsWith("currency") && firstDataObj[key].value) {
       return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key].value];
     }
   }

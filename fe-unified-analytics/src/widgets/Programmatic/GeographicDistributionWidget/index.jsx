@@ -64,8 +64,8 @@ const GeographicDistributionWidget = ({
   const [isLoading, setIsLoading] = useState(false);
 
   const countriesList = useMemo(
-    () => getCountriesList(data, config?.countryTargetKey),
-    [data, config?.countryTargetKey]
+    () => getCountriesList(data, config?.countryKey),
+    [data, config?.countryKey]
   );
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
@@ -79,16 +79,6 @@ const GeographicDistributionWidget = ({
       width: "100%",
     }),
   };
-
-  const noLocationCount = useMemo(() => {
-    const noLocationCountObj = data?.find(
-      (dataObj) => dataObj[config?.stateTargetKey][config?.hcValueKey] === null
-    );
-    if (!noLocationCountObj) {
-      return 0;
-    }
-    return noLocationCountObj[config?.metricTargetKey][config?.hcValueKey];
-  }, [data]);
 
   const onFilterChange = (option) => {
     setFilter(option);
@@ -201,51 +191,69 @@ const GeographicDistributionWidget = ({
         setIsLoading(true);
         if (config.optionSelection) {
           if (!!filter) {
-            res = await constructDemographicChart(
+            res = await constructDemographicChart({
               data,
-              selectedCountry.display,
-              filter.targetKey,
-              filter.valueKey,
-              filter.display,
-              config.countryTargetKey,
-              config.stateTargetKey,
-              config.hcTargetKey,
-              config.hcValueKey,
-              config?.viewMore,
-              uiConfig,
-              config
+              config,
+              filter,
+              country: selectedCountry.display,
+              uiConfig
+            }
+              // data,
+              // selectedCountry.display,
+              // filter.targetKey,
+              // filter.valueKey,
+              // filter.display,
+              // config.countryTargetKey,
+              // config.stateTargetKey,
+              // config.hcTargetKey,
+              // config.hcValueKey,
+              // config?.viewMore,
+              // uiConfig,
+              // config
             );
           }
         } else if (!!filters) {
-          res = await constructDemographicChart(
+          res = await constructDemographicChart({
             data,
-            selectedCountry.display,
-            config.metricTargetKey,
-            config.metricValueKey,
-            filters?.metric,
-            config.countryTargetKey,
-            config.stateTargetKey,
-            config.hcTargetKey,
-            config.hcValueKey,
-            config?.viewMore,
-            uiConfig,
-            config
+            config,
+            filters,
+            country: selectedCountry.display,
+            uiConfig
+          }
+            // data,
+            // selectedCountry.display,
+            // config.metricTargetKey,
+            // config.metricValueKey,
+            // filters?.metric,
+            // config.countryTargetKey,
+            // config.stateTargetKey,
+            // config.hcTargetKey,
+            // config.hcValueKey,
+            // config?.viewMore,
+            // uiConfig,
+            // config
           );
         }
         else if (!!config?.metric) {
-          res = await constructDemographicChart(
+          res = await constructDemographicChart({
             data,
-            selectedCountry.display,
-            config.metricTargetKey,
-            config.metricValueKey,
-            config?.metric,
-            config.countryTargetKey,
-            config.stateTargetKey,
-            config.hcTargetKey,
-            config.hcValueKey,
-            config?.viewMore,
-            uiConfig,
-            config
+            config,
+            metric: config?.metric,
+            country: selectedCountry.display,
+            uiConfig
+          }
+            // data,
+            // selectedCountry.display,
+            // config.metricTargetKey,
+            // config.metricValueKey,
+            // config?.metric,
+            // config.countryTargetKey,
+            // config.stateTargetKey,
+            // config.hcTargetKey,
+            // config.hcValueKey,
+            // config?.viewMore,
+            // uiConfig,
+            // config
           );
         }
         setIsLoading(false);
@@ -375,21 +383,6 @@ const GeographicDistributionWidget = ({
           )}
       </Header>
       <Body>
-        {
-          (config?.checkNoLocation && !!noLocationCount) && (
-            <CheckNoLocationTextContainer>
-              <Icon
-                name="CRM__errorInfo"
-                alt="CRM__errorInfo"
-                height="16px"
-                width="16px"
-              />
-              <CheckNoLocationText>
-                {formatNumberThousandSeparatedWithoutCurrency(noLocationCount)}
-                {config?.checkNoLocationSuffixText}
-              </CheckNoLocationText>
-            </CheckNoLocationTextContainer>
-          )}
         {
           isLoading && (
             <EmptyContainer>

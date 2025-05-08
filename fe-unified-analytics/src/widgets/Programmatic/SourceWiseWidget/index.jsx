@@ -29,7 +29,6 @@ import {
   isNonJoveoNull,
   TIME_OPTIONS,
 } from "./helpers";
-import { getCurrencyKey } from "../../../utils/helpers";
 import {
   DASHBOARD_MAP,
   DEVICE_SIZES_PX,
@@ -48,6 +47,13 @@ const VIEW_MORE_DISABLED_TEXT = [
   " will remain disabled until this is completed",
 ];
 
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  left: "0",
+  maxHeight: "50vh",
+  overflow: "hidden scroll",
+  width: "100%",
+};
+
 const SourceWiseWidget = ({
   data,
   config,
@@ -62,40 +68,26 @@ const SourceWiseWidget = ({
   const [isInfoOpen, toggleInfo] = useState(false);
   const [timeFilter, setTimeFilter] = useState(null);
 
-  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    left: "0",
-    maxHeight: "50vh",
-    overflow: "hidden scroll",
-    width: "100%",
-  };
-
   const chartData = useMemo(() => {
-    if (!!data?.length && !!filter) {
-      const metrics = parseMetrics(
-        data,
-        filter.targetKey,
-        filter.valueKey,
-        config?.dateKey
-      );
-      const currencyKey = getCurrencyKey(data);
-      const options = constructChartOptions(
-        metrics,
-        currencyKey,
-        filter.display,
-        uiConfig,
+    if (!!data?.length && !!filter && !!config) {
+      const metrics = parseMetrics({ data, config, filter })
+      const options = constructChartOptions({
+        data: metrics,
         config,
+        filter,
+        uiConfig,
         timeFilter,
-        triggerFilters?.weekStartDay
-      );
+        weekStartDay: triggerFilters?.weekStartDay
+      })
       const legends = metrics.map((metric) => ({
         name: metric.source,
         color: metric.color,
       }));
       return { options, legends, metrics };
     }
-
     return null;
   }, [data, filter, config, uiConfig, timeFilter]);
+
 
   const getTrimmedText = useCallback((text) => {
     if (text) {

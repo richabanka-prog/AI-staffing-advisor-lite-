@@ -4,16 +4,18 @@ import { useShallow } from 'zustand/react/shallow';
 import {
   DetailedInsightsAPIContainer,
   FilterContainer,
-  LoaderContainer,
-  WidgetsContainer
+  LoadingContainer,
+  WidgetsContainer,
+  WidgetContainer,
+  TableContainer
 } from './styles';
 
 import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
 import TableWidget from '../../../widgets/Programmatic/TableWidget';
-import Loader from '../Loader';
 import Modal from '../Modal';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
 import { alert } from '../Toast';
+import WidgetLoader from '../WidgetLoader';
 
 import { useFetchWidgetData } from '../../../api/detailedInsights';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
@@ -222,68 +224,72 @@ const DetailedInsightsAPI = ({
 
   return (
     <DetailedInsightsAPIContainer>
-      <FilterContainer isLoading={isFilterDataLoading && widgetResponseStatus !== "success"}>
-        {!!filterData && !isFilterDataLoading && (
-          <FilterWidget
-            data={filterData}
-            config={filterConfig}
-            filters={filterWidgetFilters}
-            onFilterChange={onFilterChange}
-            dashboardKey={dbDetails?.dashboardKey}
-            widgetTitle={dbDetails?.title}
-          />
-        )}
+      <FilterContainer>
         {
-          (isFilterDataLoading && widgetResponseStatus === "success") && (
-            <LoaderContainer>
-              <Loader size="small" />
-            </LoaderContainer>
+          (!!filterData && !isFilterDataLoading) && (
+            <FilterWidget
+              data={filterData}
+              config={filterConfig}
+              filters={filterWidgetFilters}
+              onFilterChange={onFilterChange}
+              dashboardKey={dbDetails?.dashboardKey}
+              widgetTitle={dbDetails?.title}
+            />
+          )
+        }
+        {
+          (isFilterDataLoading) && (
+            <LoadingContainer>
+              <WidgetLoader />
+            </LoadingContainer>
           )
         }
       </FilterContainer>
       <WidgetsContainer>
         {
-          (widgetResponseStatus !== "success" && !isFilterDataLoading) && (
-            <LoaderContainer>
-              <Loader size="medium" />
-            </LoaderContainer>
+          (widgetResponseStatus !== "success") && (
+            <>
+              <LoadingContainer>
+                <WidgetLoader />
+              </LoadingContainer>
+              <LoadingContainer>
+                <WidgetLoader />
+              </LoadingContainer>
+            </>
           )
         }
-        {/* {
+        {
           (widgetResponseStatus === "success" && !!widgetData) && (
-            <WidgetComponent
-              data={widgetData}
-              config={CONFIG_MAP[dbDetails?.dashboardKey]?.widgetConfig}
-              filters={widgetAndTableFilters}
-              uiConfig={{ width: window.innerWidth }}
-              onDownload={() => {
-                toggleDownloadPopup(true)
-                setDownloadWidgetType("chart")
-              }}
-            />
+            <WidgetContainer>
+              <WidgetComponent
+                data={widgetData}
+                config={CONFIG_MAP[dbDetails?.dashboardKey]?.widgetConfig}
+                filters={widgetAndTableFilters}
+                uiConfig={{ width: window.innerWidth }}
+                onDownload={() => {
+                  toggleDownloadPopup(true)
+                  setDownloadWidgetType("chart")
+                }}
+              />
+            </WidgetContainer>
           )
         }
         {
           (widgetResponseStatus === "success" && !!tableData) && (
-            <TableWidget
-              data={tableData}
-              config={CONFIG_MAP[dbDetails?.dashboardKey]?.tableConfig}
-              filters={widgetAndTableFilters}
-              onDownload={() => {
-                toggleDownloadPopup(true)
-                setDownloadWidgetType("table")
-              }}
-            />
+            <TableContainer>
+              <TableWidget
+                data={tableData}
+                config={CONFIG_MAP[dbDetails?.dashboardKey]?.tableConfig}
+                filters={widgetAndTableFilters}
+                onDownload={() => {
+                  toggleDownloadPopup(true)
+                  setDownloadWidgetType("table")
+                }}
+              />
+            </TableContainer>
           )
-        } */}
+        }
       </WidgetsContainer>
-      {
-        (widgetResponseStatus !== "success" && isFilterDataLoading) && (
-          <LoaderContainer>
-            <Loader size="medium" />
-          </LoaderContainer>
-        )
-      }
       {
         isDownloadPopupOpen && (
           <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>

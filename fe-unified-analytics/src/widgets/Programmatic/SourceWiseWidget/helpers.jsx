@@ -5,6 +5,7 @@ import { endOfWeek, getWeek, startOfWeek, format } from "date-fns";
 import {
   formatUAData,
   getChartHeight,
+  getCurrencyKey,
   getFormattedDate,
   getYAxisLabel
 } from "../../../utils/helpers";
@@ -21,16 +22,21 @@ export const TIME_OPTIONS = [
   { key: "Monthly", display: "Monthly" }
 ]
 
-export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => {
-  const sources = Object.keys(data[0][metricTargetKey]);
-  const dates = data.map((d) => d[dateKey]);
+export const parseMetrics = ({
+  data,
+  config,
+  filter
+}) => {
+  // data, metricTargetKey, metricValueKey, dateKey) => {
+  const sources = Object.keys(data[0][filter.key]);
+  const dates = data.map((d) => d[config.dateKey]);
   const parsedData = sources.map((source) => ({
     source: source,
     metrics: dates.map((date) => ({
       date,
       value: data.find(
-        (d) => d[dateKey].value === date.value
-      )[metricTargetKey][source][metricValueKey] || 0,
+        (d) => d[config.dateKey] === date
+      )[filter.key][source] || 0,
     })),
   }));
   const sortedData = parsedData.sort((a, b) => {
@@ -41,8 +47,16 @@ export const parseMetrics = (data, metricTargetKey, metricValueKey, dateKey) => 
   return sortedData.map((d, i) => ({ ...d, color: colors[i] }));
 };
 
-export const constructChartOptions = (data, currencyKey, metric, uiConfig, config, timeFilter, weekStartDay) => {
+export const constructChartOptions = ({
+  data,
+  config,
+  filter,
+  uiConfig,
+  timeFilter,
+  weekStartDay
+}) => {
   const weekStart = parseInt(weekStartDay || 1)
+  const currencyKey = getCurrencyKey(data);
 
   return {
     chart: {
@@ -83,7 +97,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
     },
     yAxis: {
       title: {
-        text: getYAxisLabel(metric, currencyKey),
+        text: getYAxisLabel(filter.display, currencyKey),
       },
       min: 0,
       opposite: true,
@@ -99,7 +113,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
           value: formatUAData({
             value: point.y,
             currency: currencyKey,
-            column: metric,
+            column: filter.display,
             type: "standard",
           }),
         }));
@@ -108,7 +122,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
           value: formatUAData({
             value: totalSpend,
             currency: currencyKey,
-            column: metric,
+            column: filter.display,
             type: "standard",
           }),
         });
@@ -137,7 +151,7 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
       },
       data: d.metrics.map((metric) => ({
         y: metric.value,
-        x: Date.parse(metric.date.value),
+        x: Date.parse(metric.date),
       })),
     })),
   };
@@ -145,9 +159,9 @@ export const constructChartOptions = (data, currencyKey, metric, uiConfig, confi
 
 export const isNonJoveoNull = (data, options) => {
   return options.every(option => {
-    const { targetKey } = option
+    const { key } = option
     return data.every(item => {
-      const nonJoveo = Object.keys(item[targetKey]).find(key => key === "Non joveo")
+      const nonJoveo = Object.keys(item[key]).find(key => key === "Non joveo")
       return !(!!nonJoveo)
     })
   })

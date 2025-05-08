@@ -1,15 +1,35 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const JobCompensationCompareContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   background: #ffffff;
-  border-radius: 0.5rem;
-  padding: 0rem;
-  position: relative;
+  padding: 1rem;
+  flex: 1;
+  height: 100%;
 `;
-export const HeaderContainer = styled.div`
-  width: 100%;
-  padding: 0rem 1rem 0.8rem 1rem;
+
+export const Header = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+`;
+
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+
+export const Body = styled.div`
+  flex: 1;
+  height: 100%;
+`;
+
+export const Footer = styled.div`
+  display: flex;
+  align-items: center;
 `;
 
 export const LegendsContainer = styled.div`
@@ -40,7 +60,7 @@ export const LegendsContainer = styled.div`
 
   .legend-text {
     margin-left: 0.5rem;
-    color: var(--gray-600, #475467);
+    color:#475467;
     font-size: 0.9rem;
     font-style: normal;
     font-weight: 400;
@@ -48,22 +68,10 @@ export const LegendsContainer = styled.div`
   overflow-x: scroll;
     word-break: break-all;
   }
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      flex-wrap: wrap;
-
-      .legend-div {
-        justify-content: center;
-        margin-right: 0rem;
-      }
-    `}
 `;
 
 export const SubText = styled.p`
-  color: var(--plain-gray-500, #6b7280);
+  color: #6b7280;
   font-size: 1rem;
   font-style: normal;
   font-weight: 400;
@@ -73,11 +81,4 @@ export const SubText = styled.p`
   overflow-x: scroll;
   overflow-y: hidden;
   word-break: break-all;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      margin-top: 0.3rem;
-    `}
 `;

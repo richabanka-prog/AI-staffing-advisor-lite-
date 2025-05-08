@@ -12,18 +12,18 @@ import { JOB_COMPENSATION_CONFIG_MAP } from "../../constants/API/Programmatic/Jo
 import { PERFORMANCE_METRICS_CONFIG_MAP } from "../../constants/API/Programmatic/PerformanceMetrics";
 
 export const WIDGETS = {
-  OVERVIEW: "overview",
-  SPEND_ANALYSIS: "spendAnalysis",
-  HIRING_FUNNEL: "hiringFunnel",
-  COMPARE: "compare",
-  TIME: "time",
-  GEOGRAPHIC: "geographic",
-  SOURCE_WISE: "sourceWise",
-  PUBLISHER: "publisher",
-  PERIOD_OVER_PERIOD: "periodOverPeriod",
-  JOB_QUALITY: "jobQuality",
-  JOB_COMPENSATION: "jobCompensation",
-  PERFORMANCE_METRICS: "performanceMetrics"
+  OVERVIEW: OVERVIEW_CONFIG_MAP.identifierKey,
+  SPEND_ANALYSIS: SPEND_ANALYSIS_CONFIG_MAP.identifierKey,
+  HIRING_FUNNEL: HIRING_FUNNEL_CONFIG_MAP.identifierKey,
+  COMPARE: COMPARISON_CONFIG_MAP.identifierKey,
+  TIME: TIME_DISTRIBUTION_CONFIG_MAP.identifierKey,
+  GEOGRAPHIC: GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP.identifierKey,
+  SOURCE_WISE: SOURCE_WISE_CONFIG_MAP.identifierKey,
+  PUBLISHER: PUBLISHER_CONFIG_MAP.identifierKey,
+  PERIOD_OVER_PERIOD: PERIOD_OVER_PERIOD_CONFIG_MAP.identifierKey,
+  JOB_QUALITY: JOB_QUALITY_CONFIG_MAP.identifierKey,
+  JOB_COMPENSATION: JOB_COMPENSATION_CONFIG_MAP.identifierKey,
+  PERFORMANCE_METRICS: PERFORMANCE_METRICS_CONFIG_MAP.identifierKey
 }
 
 export const WIDGETS_CONFIG_MAP = {
@@ -41,22 +41,53 @@ export const WIDGETS_CONFIG_MAP = {
   [WIDGETS.PERFORMANCE_METRICS]: PERFORMANCE_METRICS_CONFIG_MAP
 }
 
+export const getWidgetConfigMap = (widgets) => {
+  const map = {}
+  widgets
+    .forEach((widget) => {
+      map[widget.widgetId] = {
+        ...widget,
+        ...WIDGETS_CONFIG_MAP[widget.widgetId],
+        config: JSON.parse(widget.widgetConfig || "{}")
+      }
+    })
+  const orderedWidgets = [
+    ...new Set(Object.values(map).map(widget => widget.widgetPosition.row))
+  ]
+    .sort((a, b) => a - b)
+    .map(row => {
+      const columns = widgets
+        .filter(widget => widget.widgetPosition.row === row)
+        .map(widget => ({
+          ...widget,
+          ...WIDGETS_CONFIG_MAP[widget.widgetId],
+          config: JSON.parse(widget.widgetConfig || "{}")
+        }))
+      return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
+    })
+  console.log({ orderedWidgets })
+  return orderedWidgets
+}
+
 export const buildPayload = ({
   filters,
   advancedFilterOptions,
-  widgets = WIDGETS
+  widgets = []
 }) => {
   const { dashboardId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget) => {
-    const config = WIDGETS_CONFIG_MAP[widget]
-    const payload = config?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
-    const queryKey = config?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
+    // const config = WIDGETS_CONFIG_MAP[widget]
+    const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
+    const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
 
     return {
       queryKey,
       payload,
+      apiIdentifier: widget?.identifierKey
     }
   })
+
+  console.log({ payload })
 
   return payload;
 }

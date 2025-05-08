@@ -34,2134 +34,1362 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG = {
 }
 export const GEOGRAPHIC_DISTRIBUTION_DATA = [
   {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Texas"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-tx",
-      "filterable_value": "\"us-tx\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 19726,
-      "rendered": "19,726"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 570
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 4395963.75,
-      "rendered": "4,395,963.75"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "North Carolina"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-nc",
-      "filterable_value": "\"us-nc\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 18383,
-      "rendered": "18,383"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 299
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 2122712.18,
-      "rendered": "2,122,712.18"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Arizona"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-az",
-      "filterable_value": "\"us-az\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 15073,
-      "rendered": "15,073"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 334
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1902729.46,
-      "rendered": "1,902,729.46"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Georgia"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ga",
-      "filterable_value": "\"us-ga\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 14476,
-      "rendered": "14,476"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 432
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 2197989.7,
-      "rendered": "2,197,989.7"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Virginia"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-va",
-      "filterable_value": "\"us-va\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 12725,
-      "rendered": "12,725"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 175
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1434943.56,
-      "rendered": "1,434,943.56"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Ohio"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-oh",
-      "filterable_value": "\"us-oh\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 11506,
-      "rendered": "11,506"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 278
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1729798.57,
-      "rendered": "1,729,798.57"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Indiana"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-in",
-      "filterable_value": "\"us-in\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 11034,
-      "rendered": "11,034"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 229
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1896150.89,
-      "rendered": "1,896,150.89"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "South Carolina"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-sc",
-      "filterable_value": "\"us-sc\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 8769,
-      "rendered": "8,769"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 232
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1183800.22,
-      "rendered": "1,183,800.22"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Michigan"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-mi",
-      "filterable_value": "\"us-mi\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 7227,
-      "rendered": "7,227"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 181
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1249455.54,
-      "rendered": "1,249,455.54"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Tennessee"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-tn",
-      "filterable_value": "\"us-tn\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 6638,
-      "rendered": "6,638"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 160
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 952627.4,
-      "rendered": "952,627.4"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Pennsylvania"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-pa",
-      "filterable_value": "\"us-pa\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 6131,
-      "rendered": "6,131"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 90
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 836414,
-      "rendered": "836,414",
-      "filterable_value": "836414.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Arkansas"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ar",
-      "filterable_value": "\"us-ar\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 5480,
-      "rendered": "5,480"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 178
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 681300.48,
-      "rendered": "681,300.48"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Kentucky"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ky",
-      "filterable_value": "\"us-ky\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 5385,
-      "rendered": "5,385"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 199
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1234461.78,
-      "rendered": "1,234,461.78"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-mx",
-      "filterable_value": "\"mx-mx\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 5345,
-      "rendered": "5,345"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 55
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 162828.67,
-      "rendered": "162,828.67"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Maryland"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-md",
-      "filterable_value": "\"us-md\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 5140,
-      "rendered": "5,140"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 60
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 636820.96,
-      "rendered": "636,820.96"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Colorado"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-co",
-      "filterable_value": "\"us-co\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 4700,
-      "rendered": "4,700"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 134
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 871900.05,
-      "rendered": "871,900.05"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Illinois"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-il",
-      "filterable_value": "\"us-il\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 4220,
-      "rendered": "4,220"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 127
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 999194.85,
-      "rendered": "999,194.85"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Iowa"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ia",
-      "filterable_value": "\"us-ia\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 4015,
-      "rendered": "4,015"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 111
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 681218.74,
-      "rendered": "681,218.74"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Massachusetts"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ma",
-      "filterable_value": "\"us-ma\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 3671,
-      "rendered": "3,671"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 76
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 533984.73,
-      "rendered": "533,984.73"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "New Hampshire"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-nh",
-      "filterable_value": "\"us-nh\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 3512,
-      "rendered": "3,512"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 50
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 476061.08,
-      "rendered": "476,061.08"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Washington, D.C.",
-      "filterable_value": "\"Washington, D.C.\""
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-dc",
-      "filterable_value": "\"us-dc\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 3475,
-      "rendered": "3,475"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 23
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 309899.2,
-      "rendered": "309,899.2"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "New Mexico"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-nm",
-      "filterable_value": "\"us-nm\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 2179,
-      "rendered": "2,179"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 108
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 532871.63,
-      "rendered": "532,871.63"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Guanajuato"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-gj",
-      "filterable_value": "\"mx-gj\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1684,
-      "rendered": "1,684"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 11
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 40765.43,
-      "rendered": "40,765.43"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Buenos Aires F.D."
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-df",
-      "filterable_value": "\"ar-df\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1275,
-      "rendered": "1,275"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 4
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 14230.25,
-      "rendered": "14,230.25"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Jalisco"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-ja",
-      "filterable_value": "\"mx-ja\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1264,
-      "rendered": "1,264"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 2
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 6687.28,
-      "rendered": "6,687.28"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Minnesota"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-mn",
-      "filterable_value": "\"us-mn\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1216,
-      "rendered": "1,216"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 39
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 474965.38,
-      "rendered": "474,965.38"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Morelos"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-mo",
-      "filterable_value": "\"mx-mo\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1168,
-      "rendered": "1,168"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 14
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 27457.84,
-      "rendered": "27,457.84"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Sonora"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-so",
-      "filterable_value": "\"mx-so\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1147,
-      "rendered": "1,147"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 10
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 31091.06,
-      "rendered": "31,091.06"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Puebla"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-pu",
-      "filterable_value": "\"mx-pu\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1109,
-      "rendered": "1,109"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 15
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 43442.08,
-      "rendered": "43,442.08"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Michoacan"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-mi",
-      "filterable_value": "\"mx-mi\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1105,
-      "rendered": "1,105"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 9
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 28168.31,
-      "rendered": "28,168.31"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Veracruz"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-ve",
-      "filterable_value": "\"mx-ve\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 1038,
-      "rendered": "1,038"
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 6
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 17166.04,
-      "rendered": "17,166.04"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Mexico City"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-df",
-      "filterable_value": "\"mx-df\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 935
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 7
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 21466.25,
-      "rendered": "21,466.25"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Tabasco"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-tb",
-      "filterable_value": "\"mx-tb\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 927
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 7
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 15947.72,
-      "rendered": "15,947.72"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Queretaro"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-qt",
-      "filterable_value": "\"mx-qt\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 896
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 5
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 17133.86,
-      "rendered": "17,133.86"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Nuevo Leon"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-nl",
-      "filterable_value": "\"mx-nl\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 871
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 9
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 25339.48,
-      "rendered": "25,339.48"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Coahuila"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-co",
-      "filterable_value": "\"mx-co\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 746
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 5
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 16877.33,
-      "rendered": "16,877.33"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Baja California"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-bc",
-      "filterable_value": "\"mx-bc\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 745
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 3
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 6242.91,
-      "rendered": "6,242.91"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Tucuman"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-tm",
-      "filterable_value": "\"ar-tm\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 731
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 8
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 34859.06,
-      "rendered": "34,859.06"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Nayarit"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-na",
-      "filterable_value": "\"mx-na\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 718
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 1
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1439.2,
-      "rendered": "1,439.2"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Cordoba"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-cb",
-      "filterable_value": "\"ar-cb\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 696
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 8
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 32780.7,
-      "rendered": "32,780.7"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Hidalgo"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-hg",
-      "filterable_value": "\"mx-hg\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 664
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 7
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 13231.94,
-      "rendered": "13,231.94"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Sinaloa"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-si",
-      "filterable_value": "\"mx-si\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 630
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 8
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 22672.39,
-      "rendered": "22,672.39"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Buenos Aires"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 577
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 8
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 27567.41,
-      "rendered": "27,567.41"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Chiapas"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-cs",
-      "filterable_value": "\"mx-cs\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 576
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 7
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 14920.72,
-      "rendered": "14,920.72"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Santa Fe"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-sf",
-      "filterable_value": "\"ar-sf\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 493
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 4
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 22241.94,
-      "rendered": "22,241.94"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Oklahoma"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ok",
-      "filterable_value": "\"us-ok\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 477
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 193
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 100706.57,
-      "rendered": "100,706.57"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Tlaxcala"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-tl",
-      "filterable_value": "\"mx-tl\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 443
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 3
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 13937.19,
-      "rendered": "13,937.19"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Guerrero"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-gr",
-      "filterable_value": "\"mx-gr\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 435
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 7
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 10349.19,
-      "rendered": "10,349.19"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Tamaulipas"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-tm",
-      "filterable_value": "\"mx-tm\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 369
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 1
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 997.44
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Yucatan"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-yu",
-      "filterable_value": "\"mx-yu\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 364
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 1
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 5793.32,
-      "rendered": "5,793.32"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Misiones"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-mn",
-      "filterable_value": "\"ar-mn\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 342
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 4
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 12446.68,
-      "rendered": "12,446.68"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Zacatecas"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-za",
-      "filterable_value": "\"mx-za\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 321
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 5
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 20565.33,
-      "rendered": "20,565.33"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Chaco"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-cc",
-      "filterable_value": "\"ar-cc\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 316
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 4
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 16129.47,
-      "rendered": "16,129.47"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Mississippi"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ms",
-      "filterable_value": "\"us-ms\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 304
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 13
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 20210.53,
-      "rendered": "20,210.53"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Chihuahua"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-ch",
-      "filterable_value": "\"mx-ch\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 265
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 1
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1946.18,
-      "rendered": "1,946.18"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Mendoza"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-mz",
-      "filterable_value": "\"ar-mz\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 258
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Quintana Roo"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-qr",
-      "filterable_value": "\"mx-qr\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 257
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 6
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 9242.18,
-      "rendered": "9,242.18"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Durango"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-dg",
-      "filterable_value": "\"mx-dg\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 247
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 2
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 4285.42,
-      "rendered": "4,285.42"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "San Luis Potosi"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-sl",
-      "filterable_value": "\"mx-sl\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 237
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 1
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 2735.78,
-      "rendered": "2,735.78"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Aguascalientes"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-ag",
-      "filterable_value": "\"mx-ag\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 190
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 4
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 9098.7,
-      "rendered": "9,098.7"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Chubut"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-ch",
-      "filterable_value": "\"ar-ch\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 185
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 3
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 24542.92,
-      "rendered": "24,542.92"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Salta"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-sa",
-      "filterable_value": "\"ar-sa\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 181
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 3
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 14972.02,
-      "rendered": "14,972.02"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Baja California Sur"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-bs",
-      "filterable_value": "\"mx-bs\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 155
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 3
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 12276.24,
-      "rendered": "12,276.24"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Colima"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-cl",
-      "filterable_value": "\"mx-cl\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 141
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 1
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 1913.14,
-      "rendered": "1,913.14"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "New Jersey"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-nj",
-      "filterable_value": "\"us-nj\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 118
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 1
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Campeche"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-cm",
-      "filterable_value": "\"mx-cm\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 104
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 298.28
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Mexico"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Oaxaca"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "mx-oa",
-      "filterable_value": "\"mx-oa\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 75
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Florida"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-fl",
-      "filterable_value": "\"us-fl\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 47
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 1
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 16939.94,
-      "rendered": "16,939.94"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "California"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ca",
-      "filterable_value": "\"us-ca\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 27
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 10
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 13138.02,
-      "rendered": "13,138.02"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "Argentina"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Entre Rios"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "ar-er",
-      "filterable_value": "\"ar-er\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 23
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Washington"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-wa",
-      "filterable_value": "\"us-wa\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 0
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United Kingdom"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "England"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "gb-eng",
-      "filterable_value": "\"gb-eng\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 0
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "New York"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-ny",
-      "filterable_value": "\"us-ny\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 0
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United Kingdom"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Scotland"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "gb-sct",
-      "filterable_value": "\"gb-sct\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 0
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
-  },
-  {
-    "geographic_distribution_widget.joveo_country": {
-      "value": "United States"
-    },
-    "geographic_distribution_widget.joveo_state": {
-      "value": "Louisiana"
-    },
-    "geographic_distribution_widget.hc_key": {
-      "value": "us-la",
-      "filterable_value": "\"us-la\""
-    },
-    "geographic_distribution_widget.clicks": {
-      "value": 0
-    },
-    "geographic_distribution_widget.applies": {
-      "value": 0
-    },
-    "geographic_distribution_widget.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "geographic_distribution_widget.hires": {
-      "value": 0
-    },
-    "geographic_distribution_widget.currency": {
-      "value": "₹"
-    }
+    "Joveo Country": "United States",
+    "Joveo State": "Texas",
+    "Hc Key": "us-tx",
+    "Clicks": 76229,
+    "Applies": 2250,
+    "Hires": 0,
+    "Spend": 162787.7,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Georgia",
+    "Hc Key": "us-ga",
+    "Clicks": 54366,
+    "Applies": 1515,
+    "Hires": 0,
+    "Spend": 91257.76,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "North Carolina",
+    "Hc Key": "us-nc",
+    "Clicks": 51574,
+    "Applies": 1139,
+    "Hires": 0,
+    "Spend": 93988.2,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Virginia",
+    "Hc Key": "us-va",
+    "Clicks": 42156,
+    "Applies": 712,
+    "Hires": 0,
+    "Spend": 67359.39,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Arizona",
+    "Hc Key": "us-az",
+    "Clicks": 41139,
+    "Applies": 1348,
+    "Hires": 0,
+    "Spend": 82944.49,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Ohio",
+    "Hc Key": "us-oh",
+    "Clicks": 35718,
+    "Applies": 1200,
+    "Hires": 0,
+    "Spend": 78070.82,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Indiana",
+    "Hc Key": "us-in",
+    "Clicks": 33447,
+    "Applies": 931,
+    "Hires": 0,
+    "Spend": 76156.55,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "South Carolina",
+    "Hc Key": "us-sc",
+    "Clicks": 27326,
+    "Applies": 853,
+    "Hires": 0,
+    "Spend": 57210.51,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Tennessee",
+    "Hc Key": "us-tn",
+    "Clicks": 24049,
+    "Applies": 756,
+    "Hires": 0,
+    "Spend": 59884.14,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Michigan",
+    "Hc Key": "us-mi",
+    "Clicks": 22456,
+    "Applies": 807,
+    "Hires": 0,
+    "Spend": 48949.95,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Maryland",
+    "Hc Key": "us-md",
+    "Clicks": 19110,
+    "Applies": 215,
+    "Hires": 0,
+    "Spend": 25947.08,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Pennsylvania",
+    "Hc Key": "us-pa",
+    "Clicks": 17819,
+    "Applies": 354,
+    "Hires": 0,
+    "Spend": 33794.12,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Kentucky",
+    "Hc Key": "us-ky",
+    "Clicks": 16301,
+    "Applies": 644,
+    "Hires": 0,
+    "Spend": 43767.66,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Arkansas",
+    "Hc Key": "us-ar",
+    "Clicks": 16078,
+    "Applies": 584,
+    "Hires": 0,
+    "Spend": 32041.42,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Mexico",
+    "Hc Key": "mx-mx",
+    "Clicks": 15467,
+    "Applies": 204,
+    "Hires": 0,
+    "Spend": 5897.86,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Colorado",
+    "Hc Key": "us-co",
+    "Clicks": 15039,
+    "Applies": 475,
+    "Hires": 0,
+    "Spend": 36270.82,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "Ontario",
+    "Hc Key": "ca-on",
+    "Clicks": 12690,
+    "Applies": 1761,
+    "Hires": 0,
+    "Spend": 7502.58,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Iowa",
+    "Hc Key": "us-ia",
+    "Clicks": 12381,
+    "Applies": 365,
+    "Hires": 0,
+    "Spend": 27643.24,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Illinois",
+    "Hc Key": "us-il",
+    "Clicks": 11733,
+    "Applies": 423,
+    "Hires": 0,
+    "Spend": 37279.08,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "New Hampshire",
+    "Hc Key": "us-nh",
+    "Clicks": 11371,
+    "Applies": 195,
+    "Hires": 0,
+    "Spend": 18294.8,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United Kingdom",
+    "Joveo State": "England",
+    "Hc Key": "gb-eng",
+    "Clicks": 11178,
+    "Applies": 267,
+    "Hires": 0,
+    "Spend": 10550.23,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Massachusetts",
+    "Hc Key": "us-ma",
+    "Clicks": 10620,
+    "Applies": 327,
+    "Hires": 0,
+    "Spend": 29385.32,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Washington, D.C.",
+    "Hc Key": "us-dc",
+    "Clicks": 8177,
+    "Applies": 66,
+    "Hires": 0,
+    "Spend": 9096.96,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Florida",
+    "Hc Key": "us-fl",
+    "Clicks": 6881,
+    "Applies": 1029,
+    "Hires": 0,
+    "Spend": 10970.74,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Guanajuato",
+    "Hc Key": "mx-gj",
+    "Clicks": 6853,
+    "Applies": 53,
+    "Hires": 0,
+    "Spend": 1815.48,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "New Mexico",
+    "Hc Key": "us-nm",
+    "Clicks": 6727,
+    "Applies": 373,
+    "Hires": 0,
+    "Spend": 24474.8,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "Quebec",
+    "Hc Key": "ca-qc",
+    "Clicks": 5607,
+    "Applies": 443,
+    "Hires": 0,
+    "Spend": 3006.18,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Puebla",
+    "Hc Key": "mx-pu",
+    "Clicks": 5458,
+    "Applies": 76,
+    "Hires": 0,
+    "Spend": 2123.82,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Jalisco",
+    "Hc Key": "mx-ja",
+    "Clicks": 4935,
+    "Applies": 44,
+    "Hires": 0,
+    "Spend": 1035.24,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "Alberta",
+    "Hc Key": "ca-ab",
+    "Clicks": 4615,
+    "Applies": 936,
+    "Hires": 0,
+    "Spend": 2231.2,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "British Columbia",
+    "Hc Key": "ca-bc",
+    "Clicks": 4550,
+    "Applies": 1212,
+    "Hires": 0,
+    "Spend": 2564.21,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Veracruz",
+    "Hc Key": "mx-ve",
+    "Clicks": 4463,
+    "Applies": 55,
+    "Hires": 0,
+    "Spend": 1655.31,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Australia",
+    "Joveo State": "New South Wales",
+    "Hc Key": "au-nsw",
+    "Clicks": 3920,
+    "Applies": 270,
+    "Hires": 0,
+    "Spend": 8922.88,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Baja California",
+    "Hc Key": "mx-bc",
+    "Clicks": 3901,
+    "Applies": 30,
+    "Hires": 0,
+    "Spend": 771.26,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Buenos Aires F.D.",
+    "Hc Key": "ar-df",
+    "Clicks": 3759,
+    "Applies": 62,
+    "Hires": 0,
+    "Spend": 1849.07,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Morelos",
+    "Hc Key": "mx-mo",
+    "Clicks": 3751,
+    "Applies": 29,
+    "Hires": 0,
+    "Spend": 800.37,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Australia",
+    "Joveo State": "Victoria",
+    "Hc Key": "au-vic",
+    "Clicks": 3390,
+    "Applies": 161,
+    "Hires": 0,
+    "Spend": 6474.21,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Minnesota",
+    "Hc Key": "us-mn",
+    "Clicks": 3344,
+    "Applies": 129,
+    "Hires": 0,
+    "Spend": 15753.5,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Tabasco",
+    "Hc Key": "mx-tb",
+    "Clicks": 3234,
+    "Applies": 36,
+    "Hires": 0,
+    "Spend": 872.75,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Queretaro",
+    "Hc Key": "mx-qt",
+    "Clicks": 3206,
+    "Applies": 21,
+    "Hires": 0,
+    "Spend": 708.03,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Australia",
+    "Joveo State": "Queensland",
+    "Hc Key": "au-qld",
+    "Clicks": 3080,
+    "Applies": 202,
+    "Hires": 0,
+    "Spend": 5647.18,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Coahuila",
+    "Hc Key": "mx-co",
+    "Clicks": 3017,
+    "Applies": 30,
+    "Hires": 0,
+    "Spend": 929.87,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Sonora",
+    "Hc Key": "mx-so",
+    "Clicks": 3006,
+    "Applies": 32,
+    "Hires": 0,
+    "Spend": 1245.28,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Tlaxcala",
+    "Hc Key": "mx-tl",
+    "Clicks": 2981,
+    "Applies": 26,
+    "Hires": 0,
+    "Spend": 735.12,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Nuevo Leon",
+    "Hc Key": "mx-nl",
+    "Clicks": 2845,
+    "Applies": 26,
+    "Hires": 0,
+    "Spend": 758.72,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Michoacan",
+    "Hc Key": "mx-mi",
+    "Clicks": 2815,
+    "Applies": 30,
+    "Hires": 0,
+    "Spend": 1003.4,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Mexico City",
+    "Hc Key": "mx-df",
+    "Clicks": 2736,
+    "Applies": 34,
+    "Hires": 0,
+    "Spend": 1365.29,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Santa Fe",
+    "Hc Key": "ar-sf",
+    "Clicks": 2591,
+    "Applies": 44,
+    "Hires": 0,
+    "Spend": 1083.93,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Cordoba",
+    "Hc Key": "ar-cb",
+    "Clicks": 2500,
+    "Applies": 26,
+    "Hires": 0,
+    "Spend": 974.07,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Buenos Aires",
+    "Clicks": 2471,
+    "Applies": 21,
+    "Hires": 0,
+    "Spend": 576.54,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Fukuoka",
+    "Hc Key": "jp-fo",
+    "Clicks": 2452,
+    "Applies": 493,
+    "Hires": 0,
+    "Spend": 52845.44,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Chaco",
+    "Hc Key": "ar-cc",
+    "Clicks": 2361,
+    "Applies": 19,
+    "Hires": 0,
+    "Spend": 552.74,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Ibaraki",
+    "Hc Key": "jp-ib",
+    "Clicks": 2262,
+    "Applies": 463,
+    "Hires": 0,
+    "Spend": 52626.7,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Hidalgo",
+    "Hc Key": "mx-hg",
+    "Clicks": 2243,
+    "Applies": 24,
+    "Hires": 0,
+    "Spend": 643.99,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Sinaloa",
+    "Hc Key": "mx-si",
+    "Clicks": 2155,
+    "Applies": 27,
+    "Hires": 0,
+    "Spend": 946.28,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Oklahoma",
+    "Hc Key": "us-ok",
+    "Clicks": 2079,
+    "Applies": 290,
+    "Hires": 0,
+    "Spend": 3241.34,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Misiones",
+    "Hc Key": "ar-mn",
+    "Clicks": 1832,
+    "Applies": 16,
+    "Hires": 0,
+    "Spend": 573.33,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Yucatan",
+    "Hc Key": "mx-yu",
+    "Clicks": 1805,
+    "Applies": 15,
+    "Hires": 0,
+    "Spend": 672.32,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Chiapas",
+    "Hc Key": "mx-cs",
+    "Clicks": 1792,
+    "Applies": 28,
+    "Hires": 0,
+    "Spend": 997.91,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Salta",
+    "Hc Key": "ar-sa",
+    "Clicks": 1726,
+    "Applies": 23,
+    "Hires": 0,
+    "Spend": 795.47,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Tucuman",
+    "Hc Key": "ar-tm",
+    "Clicks": 1463,
+    "Applies": 24,
+    "Hires": 0,
+    "Spend": 969.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Shizuoka",
+    "Hc Key": "jp-sz",
+    "Clicks": 1451,
+    "Applies": 272,
+    "Hires": 0,
+    "Spend": 29463.33,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Tamaulipas",
+    "Hc Key": "mx-tm",
+    "Clicks": 1446,
+    "Applies": 17,
+    "Hires": 0,
+    "Spend": 383.37,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Toyama",
+    "Hc Key": "jp-ty",
+    "Clicks": 1446,
+    "Applies": 307,
+    "Hires": 0,
+    "Spend": 32382.14,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Nayarit",
+    "Hc Key": "mx-na",
+    "Clicks": 1434,
+    "Applies": 13,
+    "Hires": 0,
+    "Spend": 288.97,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Guerrero",
+    "Hc Key": "mx-gr",
+    "Clicks": 1406,
+    "Applies": 17,
+    "Hires": 0,
+    "Spend": 375.5,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Quintana Roo",
+    "Hc Key": "mx-qr",
+    "Clicks": 1384,
+    "Applies": 21,
+    "Hires": 0,
+    "Spend": 627.63,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "Saskatchewan",
+    "Hc Key": "ca-sk",
+    "Clicks": 1382,
+    "Applies": 154,
+    "Hires": 0,
+    "Spend": 471.58,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Hiroshima",
+    "Hc Key": "jp-hs",
+    "Clicks": 1344,
+    "Applies": 278,
+    "Hires": 0,
+    "Spend": 32508.77,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Zacatecas",
+    "Hc Key": "mx-za",
+    "Clicks": 1332,
+    "Applies": 16,
+    "Hires": 0,
+    "Spend": 565.55,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "Manitoba",
+    "Hc Key": "ca-mb",
+    "Clicks": 1230,
+    "Applies": 327,
+    "Hires": 0,
+    "Spend": 605.49,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Mississippi",
+    "Hc Key": "us-ms",
+    "Clicks": 1196,
+    "Applies": 28,
+    "Hires": 0,
+    "Spend": 1050.28,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Nara",
+    "Hc Key": "jp-nr",
+    "Clicks": 1165,
+    "Applies": 211,
+    "Hires": 0,
+    "Spend": 22347.25,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Osaka",
+    "Hc Key": "jp-os",
+    "Clicks": 1117,
+    "Applies": 221,
+    "Hires": 0,
+    "Spend": 23607.03,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Kumamoto",
+    "Hc Key": "jp-km",
+    "Clicks": 1110,
+    "Applies": 203,
+    "Hires": 0,
+    "Spend": 21520.39,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Tochigi",
+    "Hc Key": "jp-tc",
+    "Clicks": 1076,
+    "Applies": 255,
+    "Hires": 0,
+    "Spend": 28916.27,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "San Luis Potosi",
+    "Hc Key": "mx-sl",
+    "Clicks": 1076,
+    "Applies": 21,
+    "Hires": 0,
+    "Spend": 498.46,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Chihuahua",
+    "Hc Key": "mx-ch",
+    "Clicks": 1036,
+    "Applies": 8,
+    "Hires": 0,
+    "Spend": 313.31,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Shimane",
+    "Hc Key": "jp-sm",
+    "Clicks": 1026,
+    "Applies": 215,
+    "Hires": 0,
+    "Spend": 24305.33,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Ishikawa",
+    "Hc Key": "jp-is",
+    "Clicks": 1017,
+    "Applies": 211,
+    "Hires": 0,
+    "Spend": 22912.89,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Kochi",
+    "Hc Key": "jp-kc",
+    "Clicks": 1012,
+    "Applies": 190,
+    "Hires": 0,
+    "Spend": 22542.76,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Mie",
+    "Hc Key": "jp-me",
+    "Clicks": 984,
+    "Applies": 197,
+    "Hires": 0,
+    "Spend": 21783.5,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Niigata",
+    "Hc Key": "jp-ni",
+    "Clicks": 982,
+    "Applies": 208,
+    "Hires": 0,
+    "Spend": 24804.58,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Aguascalientes",
+    "Hc Key": "mx-ag",
+    "Clicks": 953,
+    "Applies": 16,
+    "Hires": 0,
+    "Spend": 441.79,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Australia",
+    "Joveo State": "Northern Territory",
+    "Hc Key": "au-jb",
+    "Clicks": 932,
+    "Applies": 92,
+    "Hires": 0,
+    "Spend": 2360.27,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Okinawa",
+    "Hc Key": "jp-3302",
+    "Clicks": 911,
+    "Applies": 186,
+    "Hires": 0,
+    "Spend": 21050.72,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Okayama",
+    "Hc Key": "jp-oy",
+    "Clicks": 905,
+    "Applies": 189,
+    "Hires": 0,
+    "Spend": 20725.25,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Fukui",
+    "Hc Key": "jp-fi",
+    "Clicks": 902,
+    "Applies": 186,
+    "Hires": 0,
+    "Spend": 20281.15,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Shiga",
+    "Hc Key": "jp-sh",
+    "Clicks": 892,
+    "Applies": 181,
+    "Hires": 0,
+    "Spend": 23172.24,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Kyoto",
+    "Hc Key": "jp-ky",
+    "Clicks": 889,
+    "Applies": 171,
+    "Hires": 0,
+    "Spend": 18748.67,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Fukushima",
+    "Hc Key": "jp-fs",
+    "Clicks": 881,
+    "Applies": 173,
+    "Hires": 0,
+    "Spend": 22033.52,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Oregon",
+    "Hc Key": "us-or",
+    "Clicks": 877,
+    "Applies": 134,
+    "Hires": 0,
+    "Spend": 1196.43,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Kanagawa",
+    "Hc Key": "jp-kn",
+    "Clicks": 862,
+    "Applies": 195,
+    "Hires": 0,
+    "Spend": 23949.52,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Durango",
+    "Hc Key": "mx-dg",
+    "Clicks": 815,
+    "Applies": 8,
+    "Hires": 0,
+    "Spend": 328.82,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Gunma",
+    "Hc Key": "jp-3480",
+    "Clicks": 814,
+    "Applies": 178,
+    "Hires": 0,
+    "Spend": 19847.56,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Miyagi",
+    "Hc Key": "jp-mg",
+    "Clicks": 760,
+    "Applies": 165,
+    "Hires": 0,
+    "Spend": 18921.49,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Yamaguchi",
+    "Hc Key": "jp-yc",
+    "Clicks": 732,
+    "Applies": 128,
+    "Hires": 0,
+    "Spend": 13143.2,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Oaxaca",
+    "Hc Key": "mx-oa",
+    "Clicks": 720,
+    "Applies": 6,
+    "Hires": 0,
+    "Spend": 261.27,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Kagoshima",
+    "Hc Key": "jp-3457",
+    "Clicks": 712,
+    "Applies": 148,
+    "Hires": 0,
+    "Spend": 16647.49,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Aichi",
+    "Hc Key": "jp-ai",
+    "Clicks": 711,
+    "Applies": 148,
+    "Hires": 0,
+    "Spend": 17304.29,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "New Brunswick",
+    "Hc Key": "ca-nb",
+    "Clicks": 705,
+    "Applies": 6,
+    "Hires": 0,
+    "Spend": 229.29,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Colima",
+    "Hc Key": "mx-cl",
+    "Clicks": 662,
+    "Applies": 17,
+    "Hires": 0,
+    "Spend": 429.42,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Miyazaki",
+    "Hc Key": "jp-mz",
+    "Clicks": 659,
+    "Applies": 125,
+    "Hires": 0,
+    "Spend": 14112.3,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Kagawa",
+    "Hc Key": "jp-kg",
+    "Clicks": 642,
+    "Applies": 147,
+    "Hires": 0,
+    "Spend": 16528.47,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Campeche",
+    "Hc Key": "mx-cm",
+    "Clicks": 633,
+    "Applies": 22,
+    "Hires": 0,
+    "Spend": 514.96,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Tottori",
+    "Hc Key": "jp-tt",
+    "Clicks": 563,
+    "Applies": 112,
+    "Hires": 0,
+    "Spend": 12757.13,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Nagano",
+    "Hc Key": "jp-nn",
+    "Clicks": 530,
+    "Applies": 99,
+    "Hires": 0,
+    "Spend": 11112.25,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Oita",
+    "Hc Key": "jp-ot",
+    "Clicks": 518,
+    "Applies": 116,
+    "Hires": 0,
+    "Spend": 13151.33,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "New Jersey",
+    "Hc Key": "us-nj",
+    "Clicks": 509,
+    "Applies": 38,
+    "Hires": 0,
+    "Spend": 4239.21,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Mexico",
+    "Joveo State": "Baja California Sur",
+    "Hc Key": "mx-bs",
+    "Clicks": 504,
+    "Applies": 5,
+    "Hires": 0,
+    "Spend": 235.23,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Australia",
+    "Joveo State": "Western Australia",
+    "Hc Key": "au-wa",
+    "Clicks": 491,
+    "Applies": 27,
+    "Hires": 0,
+    "Spend": 930.48,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Australia",
+    "Joveo State": "Australian Capital Territory",
+    "Hc Key": "au-act",
+    "Clicks": 412,
+    "Applies": 13,
+    "Hires": 0,
+    "Spend": 1237.06,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "Nova Scotia",
+    "Hc Key": "ca-ns",
+    "Clicks": 357,
+    "Applies": 104,
+    "Hires": 0,
+    "Spend": 208.73,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Mendoza",
+    "Hc Key": "ar-mz",
+    "Clicks": 329,
+    "Applies": 3,
+    "Hires": 0,
+    "Spend": 120.95,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "California",
+    "Hc Key": "us-ca",
+    "Clicks": 322,
+    "Applies": 55,
+    "Hires": 0,
+    "Spend": 4841.77,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Chubut",
+    "Hc Key": "ar-ch",
+    "Clicks": 232,
+    "Applies": 10,
+    "Hires": 0,
+    "Spend": 528.52,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Saitama",
+    "Hc Key": "jp-st",
+    "Clicks": 216,
+    "Applies": 51,
+    "Hires": 0,
+    "Spend": 5670.18,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Chiba",
+    "Hc Key": "jp-ch",
+    "Clicks": 169,
+    "Applies": 41,
+    "Hires": 0,
+    "Spend": 4571.02,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Tokyo",
+    "Hc Key": "jp-tk",
+    "Clicks": 133,
+    "Applies": 29,
+    "Hires": 0,
+    "Spend": 3251.38,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Canada",
+    "Joveo State": "Newfoundland and Labrador",
+    "Hc Key": "ca-nl",
+    "Clicks": 116,
+    "Applies": 167,
+    "Hires": 0,
+    "Spend": 31.29,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Argentina",
+    "Joveo State": "Entre Rios",
+    "Hc Key": "ar-er",
+    "Clicks": 96,
+    "Applies": 6,
+    "Hires": 0,
+    "Spend": 139.03,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United Kingdom",
+    "Joveo State": "Scotland",
+    "Hc Key": "gb-sct",
+    "Clicks": 29,
+    "Applies": 3,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Japan",
+    "Joveo State": "Hokkaido",
+    "Hc Key": "jp-hk",
+    "Clicks": 13,
+    "Applies": 2,
+    "Hires": 0,
+    "Spend": 210.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United Kingdom",
+    "Joveo State": "Wales",
+    "Hc Key": "gb-wls",
+    "Clicks": 12,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "New York",
+    "Hc Key": "us-ny",
+    "Clicks": 3,
+    "Applies": 19,
+    "Hires": 0,
+    "Spend": 2353.41,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Australia",
+    "Joveo State": "Tasmania",
+    "Hc Key": "au-tas",
+    "Clicks": 1,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 3.92,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Taiwan",
+    "Joveo State": "Taiwan",
+    "Hc Key": "tw-il",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "China",
+    "Joveo State": "Guangdong",
+    "Hc Key": "cn-gd",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Taiwan",
+    "Joveo State": "Taipei",
+    "Hc Key": "tw-tp",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Taiwan",
+    "Joveo State": "Takao",
+    "Hc Key": "tw-kh",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Louisiana",
+    "Hc Key": "us-la",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Washington",
+    "Hc Key": "us-wa",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Nebraska",
+    "Hc Key": "us-ne",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Wisconsin",
+    "Hc Key": "us-wi",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "United States",
+    "Joveo State": "Nevada",
+    "Hc Key": "us-nv",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Joveo Country": "Taiwan",
+    "Joveo State": "Taiwan",
+    "Hc Key": "tw-ty",
+    "Clicks": 0,
+    "Applies": 0,
+    "Hires": 0,
+    "Spend": 0.0,
+    "Currency": "$"
   }
 ]

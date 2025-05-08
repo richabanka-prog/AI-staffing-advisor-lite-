@@ -100,108 +100,58 @@ export const PUBLISHER_CONFIG = {
 
 export const PUBLISHER_DATA = [
   {
-    "publisher_analysis_new.publisher": {
-      "value": "JoveoExchange"
-    },
-    "publisher_analysis_new.clicks": {
-      "value": 251050,
-      "rendered": "251,050"
-    },
-    "publisher_analysis_new.applies": {
-      "value": 3972,
-      "rendered": "3,972"
-    },
-    "publisher_analysis_new.CTA": {
-      "value": 1.58,
-      "rendered": "1.58%"
-    },
-    "publisher_analysis_new.CPA": {
-      "value": 11145.28,
-      "rendered": "11,145.28"
-    },
-    "publisher_analysis_new.CPC": {
-      "value": 176.34
-    },
-    "publisher_analysis_new.spend_converted": {
-      "value": 44269069.76,
-      "rendered": "44,269,069.76"
-    },
-    "publisher_analysis_new.cpa_target": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "publisher_analysis_new.currency": {
-      "value": "₹"
-    }
+    "Publisher": "Others",
+    "Clicks": 143043,
+    "Applies": 32646,
+    "CTA (%)": 22.82,
+    "CPA": 5.32,
+    "CPC": 1.21,
+    "Target CPA": 10.463757972814522,
+    "Spend": 173622.96,
+    "Currency": "$"
   },
   {
-    "publisher_analysis_new.publisher": {
-      "value": "Talroo"
-    },
-    "publisher_analysis_new.clicks": {
-      "value": 25197,
-      "rendered": "25,197"
-    },
-    "publisher_analysis_new.applies": {
-      "value": 599
-    },
-    "publisher_analysis_new.CTA": {
-      "value": 2.38,
-      "rendered": "2.38%"
-    },
-    "publisher_analysis_new.CPA": {
-      "value": 1902,
-      "rendered": "1,902",
-      "filterable_value": "1902.0"
-    },
-    "publisher_analysis_new.CPC": {
-      "value": 45.22
-    },
-    "publisher_analysis_new.spend_converted": {
-      "value": 1139299.83,
-      "rendered": "1,139,299.83"
-    },
-    "publisher_analysis_new.cpa_target": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "publisher_analysis_new.currency": {
-      "value": "₹"
-    }
+    "Publisher": "PlacedApp CPA USD",
+    "Clicks": 43912,
+    "Applies": 6014,
+    "CTA (%)": 13.7,
+    "CPA": 2.97,
+    "CPC": 0.41,
+    "Target CPA": 1.7273809523809525,
+    "Spend": 17875.49,
+    "Currency": "$"
   },
   {
-    "publisher_analysis_new.publisher": {
-      "value": "Others"
-    },
-    "publisher_analysis_new.clicks": {
-      "value": 0
-    },
-    "publisher_analysis_new.applies": {
-      "value": 0
-    },
-    "publisher_analysis_new.CTA": {
-      "value": 0,
-      "rendered": "0.00%",
-      "filterable_value": "0.0"
-    },
-    "publisher_analysis_new.CPA": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "publisher_analysis_new.CPC": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "publisher_analysis_new.spend_converted": {
-      "value": 0,
-      "filterable_value": "0.0"
-    },
-    "publisher_analysis_new.cpa_target": {
-      "value": null,
-      "filterable_value": "NULL"
-    },
-    "publisher_analysis_new.currency": {
-      "value": "₹"
-    }
+    "Publisher": "Indeed Campaign",
+    "Clicks": 40846,
+    "Applies": 4393,
+    "CTA (%)": 10.76,
+    "CPA": 6.39,
+    "CPC": 0.69,
+    "Target CPA": 9.05833133954246,
+    "Spend": 28068.7,
+    "Currency": "$"
+  },
+  {
+    "Publisher": "Indeed Organic",
+    "Clicks": 36018,
+    "Applies": 3818,
+    "CTA (%)": 10.6,
+    "CPA": 0.0,
+    "CPC": 0.0,
+    "Target CPA": 7.171530612244899,
+    "Spend": 0.0,
+    "Currency": "$"
+  },
+  {
+    "Publisher": "ZipRecruiter CPC USD - DE - Indv.",
+    "Clicks": 16214,
+    "Applies": 1293,
+    "CTA (%)": 7.97,
+    "CPA": 14.26,
+    "CPC": 1.14,
+    "Target CPA": 9.260723660065699,
+    "Spend": 18443.28,
+    "Currency": "$"
   }
 ]

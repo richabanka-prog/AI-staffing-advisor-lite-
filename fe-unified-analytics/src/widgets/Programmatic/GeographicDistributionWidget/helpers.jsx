@@ -32,71 +32,80 @@ const getCountryTopoJsonLink = (country) => {
   return countryTopoJsonLink;
 };
 
-const parseDataForCountry = (
+const parseDataForCountry = ({
   data,
-  mapData,
+  config,
+  filter,
   country,
-  targetKey,
-  valueKey,
-  countryKey,
-  stateKey,
-  hcTargetKey,
-  hcValueKey
+  mapData
+}
+  // data,
+  // mapData,
+  // country,
+  // targetKey,
+  // countryKey,
+  // stateKey,
+  // hcKey
 ) => {
   const geometries = mapData.objects.default.geometries;
   return data
-    .filter((item) => item[countryKey].value === country)
+    .filter((item) => item[config.countryKey] === country)
     .map((item) => {
       const stateObj = geometries.find(
         (i) =>
-          i.properties["woe-name"] === item[stateKey].value ||
-          i.properties["woe-label"] === item[stateKey].value ||
-          i.properties["alt-name"] === item[stateKey].value ||
-          i.properties["name"] === item[stateKey].value ||
-          i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
+          i.properties["woe-name"] === item[config.stateKey] ||
+          i.properties["woe-label"] === item[config.stateKey] ||
+          i.properties["alt-name"] === item[config.stateKey] ||
+          i.properties["name"] === item[config.stateKey] ||
+          i.properties["hc-key"] === item[config.hcKey]
       );
       if (stateObj) {
         return {
-          name: item[stateKey].value,
+          name: item[config.stateKey],
           code: geometries.find(
             (i) =>
-              i.properties["woe-name"] === item[stateKey].value ||
-              i.properties["woe-label"] === item[stateKey].value ||
-              i.properties["alt-name"] === item[stateKey].value ||
-              i.properties["name"] === item[stateKey].value ||
-              i.properties["hc-key"] === item[hcTargetKey][hcValueKey]
+              i.properties["woe-name"] === item[config.stateKey] ||
+              i.properties["woe-label"] === item[config.stateKey] ||
+              i.properties["alt-name"] === item[config.stateKey] ||
+              i.properties["name"] === item[config.stateKey] ||
+              i.properties["hc-key"] === item[config.hcKey]
           ).properties["hc-key"],
-          value: item[targetKey][valueKey],
-          color: item[targetKey][valueKey] === 0 ? MIN_COLOR : "",
+          value: item[filter.key],
+          color: item[filter.key] === 0 ? MIN_COLOR : "",
         };
       }
-      console.log("state error", item[stateKey].value);
+      console.log("state error", item[stateKey]);
       return {};
     });
 };
 
-export const constructDemographicChart = async (
+export const constructDemographicChart = async ({
   data,
+  config,
+  filter,
   country,
-  targetKey,
-  valueKey,
-  displayKey,
-  countryKey,
-  stateKey,
-  hcTargetKey,
-  hcValueKey,
-  isNormalWidget,
-  uiConfig,
-  config
+  uiConfig
+}
+  // data,
+  // country,
+  // targetKey,
+  // valueKey,
+  // displayKey,
+  // countryKey,
+  // stateKey,
+  // hcTargetKey,
+  // hcValueKey,
+  // isNormalWidget,
+  // uiConfig,
+  // config
 ) => {
-  const isValid =
-    !!data?.length &&
-    !!country &&
-    !!targetKey &&
-    !!valueKey &&
-    !!displayKey &&
-    !!countryKey &&
-    !!stateKey;
+  if (!data?.length || !config || !country) return null
+
+  const isValid = (() => {
+    if (!filter) return false
+    return true
+  })()
+
   if (!isValid) {
     return null;
   }
@@ -106,16 +115,18 @@ export const constructDemographicChart = async (
   const mapData = await fetch(countryTopoJsonLink).then((response) =>
     response.json()
   );
-  const demographicData = parseDataForCountry(
-    data,
-    mapData,
-    country,
-    targetKey,
-    valueKey,
-    countryKey,
-    stateKey,
-    hcTargetKey,
-    hcValueKey
+  const demographicData = parseDataForCountry({
+    data, config, filter, country, mapData
+  }
+    // data,
+    // mapData,
+    // country,
+    // targetKey,
+    // valueKey,
+    // countryKey,
+    // stateKey,
+    // hcTargetKey,
+    // hcValueKey
   );
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
@@ -123,7 +134,7 @@ export const constructDemographicChart = async (
   const currencyKey = getCurrencyKey(data);
 
   const getColorAxisConfig = () => {
-    if (isNormalWidget) {
+    if (!!config?.viewMore) {
       return {
         align:
           !config?.viewMore &&
@@ -204,11 +215,11 @@ export const constructDemographicChart = async (
         const value = formatUAData({
           value: this.point.value,
           currency: currencyKey,
-          column: displayKey,
+          column: filter.display,
           type: "standard",
         });
         return renderToStaticMarkup(
-          <ChartTooltip title={this.key} label={displayKey} value={value} />
+          <ChartTooltip title={this.key} label={filter.display} value={value} />
         );
       },
     },
@@ -228,7 +239,7 @@ export const constructDemographicChart = async (
           return formatUAData({
             value: this.value,
             currency: currencyKey,
-            column: displayKey,
+            column: filter.display,
             type: "compact",
           });
         },
@@ -286,7 +297,7 @@ export const getCountriesList = (data, countryKey) => {
 
   const countriesList = data
     .reduce((acc, curr) => {
-      const countryValue = curr[countryKey].value;
+      const countryValue = curr[countryKey];
       if (!!countryValue && !acc.includes(countryValue)) {
         acc.push(countryValue);
       }

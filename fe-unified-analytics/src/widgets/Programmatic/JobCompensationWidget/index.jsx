@@ -29,7 +29,7 @@ const JobCompensation = ({
   uiConfig,
   onDownload
 }) => {
-  const totalJobsData = getCompensationData(data?.[0], config?.jobCountTargetKey, config?.jobCountValueKey);
+  const totalJobsData = getCompensationData(data?.[0], config?.jobCountKey);
 
   const isSalaryDataAvailable = useMemo(() => {
     if (!data || data.length === 0) {
@@ -37,17 +37,14 @@ const JobCompensation = ({
     }
 
     const jobCompensationData = data?.[0];
-    const jobsWithSalaryData = getCompensationData(jobCompensationData, config?.jobWithSalaryTargetKey, config?.jobWithSalaryValueKey);
+    const jobsWithSalaryData = getCompensationData(jobCompensationData, config?.jobWithSalaryKey);
 
     if (jobsWithSalaryData === 0) {
       return false;
     }
 
-    const jobsWithNoSalaryData = getCompensationData(
-      jobCompensationData,
-      config?.jobWithoutSalaryTargetKey,
-      config?.jobWithoutSalaryValueKey
-    );
+    const jobsWithNoSalaryData = getCompensationData(jobCompensationData, config?.jobWithoutSalaryKey);
+
     return totalJobsData !== jobsWithNoSalaryData;
   }, [data, totalJobsData]);
 

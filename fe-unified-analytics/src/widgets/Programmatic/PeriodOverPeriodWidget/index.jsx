@@ -106,7 +106,14 @@ const PeriodOverPeriodWidget = ({
     }
 
     return null;
-  }, [data, trendAnalysisOption, config, uiConfig, timeFilter, filters]);
+  }, [data,
+    trendAnalysisOption,
+    config,
+    uiConfig,
+    timeFilter,
+    filters?.date,
+    filters?.weekStartDay
+  ]);
 
   useEffect(() => {
     if (config?.options?.metrics?.length && !trendAnalysisOption) {
@@ -121,7 +128,7 @@ const PeriodOverPeriodWidget = ({
       );
       setPeriodOption(option);
     }
-  }, [config?.options?.period, filters]);
+  }, [config?.options?.period, filters?.period]);
 
   useEffect(() => {
     if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {

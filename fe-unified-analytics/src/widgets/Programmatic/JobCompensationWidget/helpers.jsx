@@ -18,17 +18,8 @@ const PAYING_MORE_THAN_MARKET = "Paying more than market";
 const NORMAL_RANGE = "Normal range";
 const PAYING_LESS_THAN_MARKET = "Paying less than market";
 
-// const COMPENSATION_DATA_KEYS = {
-//   [JOBS]: "job_compensation_widget.count",
-//   [SALARY]: "job_compensation_widget.jobs_with_salary_data",
-//   [NO_SALARY_DATA]: "job_compensation_widget.jobs_without_salary_data",
-//   [PAYING_MORE_THAN_MARKET]: "job_compensation_widget.paying_more_than_market",
-//   [NORMAL_RANGE]: "job_compensation_widget.paying_in_range_of_market",
-//   [PAYING_LESS_THAN_MARKET]: "job_compensation_widget.paying_less_than_market",
-// };
-
-export const getCompensationData = (data, targetKey, valueKey) => {
-  const compensationData = data?.[targetKey]?.[valueKey];
+export const getCompensationData = (data, key) => {
+  const compensationData = data?.[key];
   return compensationData;
 };
 
@@ -190,7 +181,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
           {
             from: JOBS,
             to: SALARY,
-            weight: getCompensationData(data, config?.jobWithSalaryTargetKey, config?.jobWithSalaryValueKey),
+            weight: getCompensationData(data, config?.jobWithSalaryKey),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
@@ -202,7 +193,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
           {
             from: JOBS,
             to: NO_SALARY_DATA,
-            weight: getCompensationData(data, config?.jobWithoutSalaryTargetKey, config?.jobWithoutSalaryValueKey),
+            weight: getCompensationData(data, config?.jobWithoutSalaryKey),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
@@ -214,7 +205,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
           {
             from: SALARY,
             to: PAYING_MORE_THAN_MARKET,
-            weight: getCompensationData(data, config?.payingMoreThanMarketTargetKey, config?.payingMoreThanMarketValueKey),
+            weight: getCompensationData(data, config?.payingMoreThanMarketKey),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
@@ -226,7 +217,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
           {
             from: SALARY,
             to: NORMAL_RANGE,
-            weight: getCompensationData(data, config?.payingInRangeOfMarketTargetKey, config?.payingInRangeOfMarketValueKey),
+            weight: getCompensationData(data, config?.payingInRangeOfMarketKey),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [
@@ -238,7 +229,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
           {
             from: SALARY,
             to: PAYING_LESS_THAN_MARKET,
-            weight: getCompensationData(data, config?.payingLessThanMarketTargetKey, config?.payingLessThanMarketValueKey),
+            weight: getCompensationData(data, config?.payingLessThanMarketKey),
             color: {
               linearGradient: { x1: 0, x2: 1, y1: 0, y2: 0 },
               stops: [

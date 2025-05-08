@@ -1,14 +1,16 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { endOfWeek, format, startOfWeek, getWeek } from "date-fns";
 
-import { BudgetCapLegend, PredictedSpendLegend, PredictedSpendLegendContainer, SpendLegend } from "./styles";
+import {
+  BudgetCapLegend,
+  PredictedSpendLegend,
+  PredictedSpendLegendContainer,
+  SpendLegend
+} from "./styles";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import {
-  getFormattedDate,
-  formatNumberThousandSeparated,
   getCurrencyKey,
   getCurrencySign,
   formatUAData,
@@ -66,22 +68,19 @@ const getCurrentSpendData = (spendTrendData, config, filter) => {
   if (!!config?.optionSelection && !filter) return [];
 
   const currentData = [];
-  const targetKey = !!config?.optionSelection ? filter.targetKey : config.metricTargetKey
-  const valueKey = !!config?.optionSelection ? filter.valueKey : config.metricValueKey
+  const targetKey = !!config?.optionSelection ? filter.key : config.metricKey
 
   for (let i = 0; i < spendTrendData.length; i++) {
     if (
-      spendTrendData[i][config.identifierTargetKey]?.[
-      config.identifierValueKey
-      ] !== 0
+      spendTrendData[i][config.identifierKey] !== 0
     ) {
       break;
     }
     currentData.push({
       x: Date.parse(
-        spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]
+        spendTrendData[i]?.[config.dateKey]
       ),
-      y: spendTrendData[i]?.[targetKey]?.[valueKey],
+      y: spendTrendData[i]?.[targetKey],
     });
   }
   return currentData;
@@ -92,11 +91,10 @@ const getProjectedSpendData = (spendTrendData, config, filter) => {
   if (!!config?.optionSelection && !filter) return [];
 
   const projectedData = [];
-  const targetKey = !!config?.optionSelection ? filter.targetKey : config.metricTargetKey
-  const valueKey = !!config?.optionSelection ? filter.valueKey : config.metricValueKey
+  const targetKey = !!config?.optionSelection ? filter.key : config.metricKey
   const lastIndex = spendTrendData.findIndex(
     (item) =>
-      item[config.identifierTargetKey]?.[config.identifierValueKey] !== 0
+      item[config.identifierKey] !== 0
   );
 
   if (lastIndex === -1) {
@@ -105,9 +103,9 @@ const getProjectedSpendData = (spendTrendData, config, filter) => {
   for (let i = lastIndex - 1; i < spendTrendData.length; i++) {
     projectedData.push({
       x: Date.parse(
-        spendTrendData[i]?.[config.dateTargetKey]?.[config.dateValueKey]
+        spendTrendData[i]?.[config.dateKey]
       ),
-      y: spendTrendData[i]?.[targetKey]?.[valueKey],
+      y: spendTrendData[i]?.[targetKey],
     });
   }
   return projectedData;
@@ -115,9 +113,8 @@ const getProjectedSpendData = (spendTrendData, config, filter) => {
 
 export const getBudgetCap = (spendTrendData, config, filter) => {
   if (!spendTrendData?.length) return 0;
-  const targetKey = !!filter ? filter.goalTargetKey : config.budgetTargetKey
-  const valueKey = !!filter ? filter.goalValueKey : config.budgetValueKey
-  const budgetCap = spendTrendData[0]?.[targetKey]?.[valueKey];
+  const targetKey = !!filter ? filter.goalKey : config.budgetKey
+  const budgetCap = spendTrendData[0]?.[targetKey];
   if (!!config?.isWeekly) {
     if (filter?.display === "CPA") return budgetCap
     return parseInt(budgetCap / 4)
@@ -130,12 +127,11 @@ export const getMaxValue = (spendTrendData, config, filter) => {
     return 0;
   }
 
-  const targetKey = !!filter ? filter.targetKey : config.metricTargetKey
-  const valueKey = !!filter ? filter.valueKey : config.metricValueKey
+  const targetKey = !!filter ? filter.key : config.metricKey
 
   const valuesList = spendTrendData.map(
     (spendTrendDataObj) =>
-      spendTrendDataObj[targetKey][valueKey]
+      spendTrendDataObj[targetKey]
   );
   const maxValue = Math.max(...valuesList);
   return maxValue;
@@ -173,7 +169,6 @@ const getSeriesType = (filter) => {
   if (filter?.display === "CPA") return "line"
   return "areaspline"
 }
-
 
 export const constructChart = (data, config, extremes, filter, uiConfig, timeFilter) => {
   const currSpend = getCurrentSpendData(data, config, filter);
@@ -315,7 +310,6 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
       plotBands: !!config?.shouldDisplayBudget
         ? [
           {
-            // color: "rgba(210, 214, 220, 0.3)",
             color: "#f6f7fb90",
             from: getGoalFrom(budgetCap, filter),
             to: getGoalTo(budgetCap, filter),

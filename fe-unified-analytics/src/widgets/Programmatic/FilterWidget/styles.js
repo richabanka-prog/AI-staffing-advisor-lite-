@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const FilterWidgetContainer = styled.div`
   background: #ffffff;
@@ -9,27 +8,18 @@ export const FilterWidgetContainer = styled.div`
   flex-direction: column;
   height: 100%;
   flex: 1;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-  overflow: scroll;
-  height: 500px;
-`}
+  min-width: 12rem;
 `;
 export const Header = styled.div`
   display: flex;
   flex-direction: column;
+  padding: 1rem;
+  padding-left: 2rem;
+  justify-content: center;
   color: #374151;
   font-weight: 500;
   font-size: 0.9rem;
   gap: 0.8rem;
-  padding: ${(props) => (props.addBottomPadding ? "1.2rem 0" : "1.2rem 0 0")};
-
-  span {
-    padding-left: 2rem;
-  }
 `;
 export const Selection = styled.div`
   background-color: #e2e8f0;
@@ -93,5 +83,4 @@ export const BlankLine = styled.div`
   border-top: 1px solid var(--cool-gray-300, #e2e8f0);
   border-bottom: 1px solid var(--cool-gray-300, #e2e8f0);
   background: var(--cool-gray-200, #edf2f7);
-  /* margin-bottom: 0.75rem; */
 `;

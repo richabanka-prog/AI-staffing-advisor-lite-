@@ -12,6 +12,15 @@ export const ENTITY_PLURAL = {
   "Job group": "job groups",
 };
 
+export const getTitle = (config, filters) => {
+  let title = config.title;
+  if (title.includes("$$")) {
+    const count = title.charAt(title.indexOf("$$") + 2);
+    title = title.replace(`$$${count}`, filters?.entity);
+  }
+  return title;
+};
+
 const getRangeData = (key, jobCompensationCompareData) =>
   key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
 

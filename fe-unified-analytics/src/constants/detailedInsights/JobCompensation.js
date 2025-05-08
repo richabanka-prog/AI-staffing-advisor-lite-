@@ -184,3 +184,10 @@ export const TABLE_CONFIG = {
     }
   ]
 }
+
+export const JOB_COMPENSATION_CONFIG_MAP = {
+  filterConfig: FILTER_CONFIG,
+  tableConfig: TABLE_CONFIG,
+  compensationByConfig: COMPENSATION_BY_CATEGORY_WIDGET_CONFIG,
+  compensationVsConfig: COMPENSATION_VS_PERFORMANCE_WIDGET_CONFIG,
+}

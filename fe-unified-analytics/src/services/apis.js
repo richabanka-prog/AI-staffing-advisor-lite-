@@ -36,6 +36,16 @@ export const getUserMetadata = () => {
   });
 };
 
+export const getWidgetData = ({ payload, apiIdentifier, params }) => {
+  return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}`, payload, {
+    headers: {
+      Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
+
 export const getLookerEmbeddedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {

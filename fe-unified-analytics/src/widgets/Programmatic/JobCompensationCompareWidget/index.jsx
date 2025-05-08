@@ -1,88 +1,90 @@
 import React, { useMemo } from "react";
-import Highcharts from "highcharts/highstock";
-import HighchartsReact from "highcharts-react-official";
 
 import {
   JobCompensationCompareContainer,
-  HeaderContainer,
+  Header,
+  TitleContainer,
+  Body,
+  Footer,
   LegendsContainer,
   SubText,
 } from "./styles";
-import { constructChartOptions, ENTITY_PLURAL } from "./helpers";
+import { constructChartOptions, ENTITY_PLURAL, getTitle } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import Chart from "../../../components/common/Chart";
+import WidgetDownload from "../../../components/common/WidgetDownload";
+
 import { chunkArray } from "../../../utils/helpers";
 
-const getTitle = (config, filters) => {
-  let title = config.title;
-  if (title.includes("$$")) {
-    const count = title.charAt(title.indexOf("$$") + 2);
-    title = title.replace(`$$${count}`, filters?.entity);
-  }
-  return title;
-};
-
 const JobCompensationCompareWidget = ({
-  data: jobCompensationCompareData,
+  data,
   config,
   filters,
   uiConfig,
+  onDownload,
 }) => {
   const chartOptions = useMemo(() => {
-    if (!!jobCompensationCompareData?.length) {
+    if (!!data?.length) {
       const options = constructChartOptions(
-        jobCompensationCompareData,
+        data,
         config,
         uiConfig
       );
       return options;
     }
     return null;
-  }, [config, jobCompensationCompareData, uiConfig]);
+  }, [config, data, uiConfig]);
 
   return (
     <JobCompensationCompareContainer>
-      <HeaderContainer>
-        {config?.showTitle && <Title text={getTitle(config, filters)} />}
-        {!!chartOptions && (
-          <SubText screenWidth={uiConfig?.width}>
-            {uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
-              ? "Job quality across categories, revealing potential inequalities"
-              : `Job compensation variations across ${ENTITY_PLURAL[filters.entity]
-              },
-            revealing salary trends and potential inequalities.`}
-          </SubText>
-        )}
-      </HeaderContainer>
-      {!chartOptions && (
-       <WidgetEmptyState/>
-      )}
-      {!!chartOptions && (
-        <HighchartsReact
-          highcharts={Highcharts}
-          options={chartOptions}
-          immutable
-        />
-      )}
-      {!!chartOptions && (
-        <LegendsContainer screenWidth={uiConfig?.width}>
-          {chunkArray(config?.dataColumns, 2).map((row, rowIndex) => (
-            <div key={rowIndex} className="legend-row">
-              {row.map(({ name, color }) => (
-                <span className="legend-div" key={name}>
-                  <span
-                    style={{ backgroundColor: color }}
-                    className="legend-color-span"
-                  ></span>
-                  <span className="legend-text">{name}</span>
-                </span>
+      <Header>
+        <TitleContainer>
+          {
+            config?.showTitle && <Title text={getTitle(config, filters)} />
+          }
+          {
+            !!onDownload && <WidgetDownload onDownload={onDownload} />
+          }
+        </TitleContainer>
+        {
+          !!chartOptions && (
+            <SubText>
+              Job compensation variations across {ENTITY_PLURAL[filters.entity]},
+              revealing salary trends and potential inequalities.
+            </SubText>
+          )}
+      </Header>
+      <Body>
+        {
+          !chartOptions && <WidgetEmptyState />
+        }
+        {
+          !!chartOptions && <Chart options={chartOptions} />
+        }
+      </Body>
+      <Footer>
+        {
+          !!chartOptions && (
+            <LegendsContainer>
+              {chunkArray(config?.dataColumns, 2).map((row, rowIndex) => (
+                <div key={rowIndex} className="legend-row">
+                  {row.map(({ name, color }) => (
+                    <span className="legend-div" key={name}>
+                      <span
+                        style={{ backgroundColor: color }}
+                        className="legend-color-span"
+                      />
+                      <span className="legend-text">{name}</span>
+                    </span>
+                  ))}
+                </div>
               ))}
-            </div>
-          ))}
-        </LegendsContainer>
-      )}
+            </LegendsContainer>
+          )
+        }
+      </Footer>
     </JobCompensationCompareContainer>
   );
 };

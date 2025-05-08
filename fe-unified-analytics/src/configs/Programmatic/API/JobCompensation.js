@@ -20,25 +20,11 @@ export const JOB_COMPENSATION_CONFIG = {
 
 export const JOB_COMPENSATION_DATA = [
   {
-    "job_compensation_widget.count": {
-      "value": 651106,
-      "rendered": "651,106"
-    },
-    "job_compensation_widget.paying_in_range_of_market": {
-      "value": 200
-    },
-    "job_compensation_widget.paying_less_than_market": {
-      "value": 3000
-    },
-    "job_compensation_widget.paying_more_than_market": {
-      "value": 1000
-    },
-    "job_compensation_widget.jobs_with_salary_data": {
-      "value": 10000
-    },
-    "job_compensation_widget.jobs_without_salary_data": {
-      "value": 621106,
-      "rendered": "651,106"
-    }
+    "Total jobs": 6611573,
+    "Normal range": 13933,
+    "Paying less than market": 119,
+    "Paying more than market": 1776,
+    "Salary": 15862,
+    "No salary data": 6595711
   }
 ]

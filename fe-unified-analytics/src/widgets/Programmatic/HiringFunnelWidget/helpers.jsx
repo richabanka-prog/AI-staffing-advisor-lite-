@@ -48,23 +48,22 @@ export const parseFunnelData = (data, config, sortOrder) => {
     const customSortOrder = sortOrder.split(",");
 
     data.sort((a, b) => {
-      const titleA = a[config.titleTargetKey][config.titleValueKey];
-      const titleB = b[config.titleTargetKey][config.titleValueKey];
+      const titleA = a[config.titleKey];
+      const titleB = b[config.titleKey];
       const indexA = customSortOrder.indexOf(titleA);
       const indexB = customSortOrder.indexOf(titleB);
       return indexA - indexB;
     });
   }
-
   return {
     stats: data.map((item) => ({
-      title: item[config.titleTargetKey][config.titleValueKey],
-      value: item[config.statTargetKey][config.statValueKey],
-      drop: item[config.dropTargetKey][config.dropValueKey],
+      title: item[config.titleKey],
+      value: Number(item[config.statKey]),
+      drop: item[config.dropKey],
     })),
     parsedData: data.map((item) => ({
-      name: item[config.titleTargetKey][config.titleValueKey],
-      value: item[config.statTargetKey][config.statValueKey],
+      name: item[config.titleKey],
+      value: Number(item[config.statKey]),
     })),
   };
 };
@@ -214,9 +213,7 @@ export const isNullData = (data, config) => {
 
   const funnelValues = data.map(
     (item) =>
-      item[config?.["dataConfig"]?.statTargetKey][
-      config?.["dataConfig"]?.statValueKey
-      ]
+      item[config?.["dataConfig"]?.statKey]
   );
 
   const allValuesNull = funnelValues.every(
