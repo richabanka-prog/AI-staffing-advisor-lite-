@@ -21,7 +21,6 @@ class DateRange extends Component {
     const {
       ranges,
       onChange,
-      minDate,
       maxDate,
       moveRangeOnFirstSelection,
       retainEndDateOnFirstSelection,
@@ -44,65 +43,26 @@ class DateRange extends Component {
           return addDays(value, dayOffset);
         }
         if (retainEndDateOnFirstSelection) {
-          if (!endDate || isBefore(value, endDate)) {
+          if (!endDate) {
             return endDate;
-          }
-          if(value > maxDate) {
-            return endDate;
-          }
-          if(value < minDate) {
-            return minDate;
           }
           return value;
         }
         return value || now;
       };
-      const calculateStartDate = () => {
-        if(value < minDate) {
-          return minDate;
-        }
-        return value;
-      }
-      startDate = calculateStartDate();
+      startDate = value;
       endDate = calculateEndDate();
       if (maxDate) endDate = min([endDate, maxDate]);
       nextFocusRange = [focusedRange[0], 1];
     } else {
-      if(value > maxDate) {
-        endDate = maxDate;
-      } else {
-        endDate = value;
-      }
+      endDate = value;
     }
 
-    // reverse dates if endDate before startDate
+    // reverse dates if startDate before endDate
     let isStartDateSelected = focusedRange[1] === 0;
     if (isBefore(endDate, startDate)) {
       isStartDateSelected = !isStartDateSelected;
-      if(startDate > maxDate) {
-        startDate = endDate;
-      }
-      if(endDate < startDate) {
-        endDate = startDate;
-      }
       [startDate, endDate] = [endDate, startDate];
-    }
-
-    if (minDate) {
-      if (isBefore(startDate, minDate)) {
-        startDate = minDate;
-      }
-      if (isBefore(endDate, minDate)) {
-        endDate = minDate;
-      }
-    }
-    if (maxDate) {
-      if (isAfter(startDate, maxDate)) {
-        startDate = maxDate;
-      }
-      if (isAfter(endDate, maxDate)) {
-        endDate = maxDate;
-      }
     }
 
     const inValidDatesWithinRange = disabledDates.filter(disabledDate =>
