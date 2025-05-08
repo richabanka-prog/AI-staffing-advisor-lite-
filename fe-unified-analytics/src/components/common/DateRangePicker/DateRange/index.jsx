@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Calendar from '../Calendar';
 import { rangeShape } from '../DayCell';
 import { findNextRangeIndex, generateStyles } from '../utils';
-import { isBefore, differenceInCalendarDays, addDays, min, isWithinInterval, max, isAfter } from 'date-fns';
+import { isBefore, differenceInCalendarDays, addDays, min, isWithinInterval, max } from 'date-fns';
 import classnames from 'classnames';
 import coreStyles from '../styles';
 
@@ -22,6 +22,7 @@ class DateRange extends Component {
       ranges,
       onChange,
       maxDate,
+      minDate,
       moveRangeOnFirstSelection,
       retainEndDateOnFirstSelection,
       disabledDates,
@@ -30,8 +31,11 @@ class DateRange extends Component {
     const selectedRange = ranges[focusedRangeIndex];
     if (!selectedRange || !onChange) return {};
     let { startDate, endDate } = selectedRange;
+    let prevStartDate = startDate;
+    let prevEndDate = endDate;
     const now = new Date();
     let nextFocusRange;
+    
     if (!isSingleValue) {
       startDate = value.startDate;
       endDate = value.endDate;
@@ -84,14 +88,21 @@ class DateRange extends Component {
       const nextFocusRangeIndex = findNextRangeIndex(this.props.ranges, focusedRange[0]);
       nextFocusRange = [nextFocusRangeIndex, 0];
     }
+    if(isWithinInterval(startDate, {start: minDate, end: maxDate}) && isWithinInterval(endDate, {start: minDate, end: maxDate})) {
+      return {
+        wasValid: !(inValidDatesWithinRange.length > 0),
+        range: { startDate, endDate },
+        nextFocusRange: nextFocusRange,
+      };
+    }
     return {
-      wasValid: !(inValidDatesWithinRange.length > 0),
-      range: { startDate, endDate },
+      wasValid: false,
+      range: { startDate: prevStartDate, endDate: prevEndDate },
       nextFocusRange: nextFocusRange,
     };
   };
   setSelection = (value, isSingleValue) => {
-    const { onChange, ranges, onRangeFocusChange } = this.props;
+    const { onChange, ranges, onRangeFocusChange} = this.props;
     const focusedRange = this.props.focusedRange || this.state.focusedRange;
     const focusedRangeIndex = focusedRange[0];
     const selectedRange = ranges[focusedRangeIndex];

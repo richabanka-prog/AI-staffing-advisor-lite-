@@ -1,7 +1,7 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
-import { format, parse, isValid, isEqual } from 'date-fns';
+import { format, parse, isValid, isEqual, isWithinInterval } from 'date-fns';
 
 class DateInput extends PureComponent {
   constructor(props, context) {
@@ -12,6 +12,7 @@ class DateInput extends PureComponent {
       changed: false,
       value: this.formatDate(props),
     };
+    this.inputRef = React.createRef();
   }
 
   componentDidUpdate(prevProps) {
@@ -29,7 +30,7 @@ class DateInput extends PureComponent {
     return '';
   }
 
-  update(value) {
+  update(value, minDate, maxDate) {
     const { invalid, changed } = this.state;
 
     if (invalid || !changed || !value) {
@@ -39,6 +40,11 @@ class DateInput extends PureComponent {
     const { onChange, dateDisplayFormat, dateOptions } = this.props;
     const parsed = parse(value, dateDisplayFormat, new Date(), dateOptions);
 
+    if(!isWithinInterval(value, {start: minDate, end: maxDate})){
+      this.setState({ invalid: true });
+      return;
+    }
+
     if (isValid(parsed)) {
       this.setState({ changed: false }, () => onChange(parsed));
     } else {
@@ -46,11 +52,14 @@ class DateInput extends PureComponent {
     }
   }
 
-  onKeyDown = e => {
+  onKeyDown = (minDate, maxDate) => e => {
     const { value } = this.state;
 
     if (e.key === 'Enter') {
-      this.update(value);
+      this.update(value, minDate, maxDate);
+      if (this.inputRef.current) {
+        this.inputRef.current.blur();
+      }
     }
   };
 
@@ -58,26 +67,27 @@ class DateInput extends PureComponent {
     this.setState({ value: e.target.value, changed: true, invalid: false });
   };
 
-  onBlur = () => {
+  onBlur = (minDate, maxDate) => () => {
     const { value } = this.state;
-    this.update(value);
+    this.update(value, minDate, maxDate);
   };
 
   render() {
-    const { className, readOnly, placeholder, ariaLabel, disabled, onFocus } = this.props;
+    const { className, readOnly, placeholder, ariaLabel, disabled, onFocus, minDate, maxDate } = this.props;
     const { value, invalid } = this.state;
 
     return (
       <span className={classnames('rdrDateInput', className)}>
         <input
+          ref={this.inputRef}
           readOnly={readOnly}
           disabled={disabled}
           value={value}
           placeholder={placeholder}
           aria-label={ariaLabel}
-          onKeyDown={this.onKeyDown}
+          onKeyDown={this.onKeyDown(minDate, maxDate)}
           onChange={this.onChange}
-          onBlur={this.onBlur}
+          onBlur={this.onBlur(minDate, maxDate)}
           onFocus={onFocus}
         />
         {invalid && <span className="rdrWarning">&#9888;</span>}

@@ -320,6 +320,8 @@ class Calendar extends PureComponent {
                   }
                   onChange={this.onDragSelectionEnd}
                   onFocus={() => this.handleRangeFocusChange(i, 0)}
+                  minDate={this.props.minDate}
+                  maxDate={this.props.maxDate}
                 />
               </div>
               <div className={styles.dateInputContainer}>
@@ -345,6 +347,8 @@ class Calendar extends PureComponent {
                   }
                   onChange={this.onDragSelectionEnd}
                   onFocus={() => this.handleRangeFocusChange(i, 1)}
+                  minDate={this.props.minDate}
+                  maxDate={this.props.maxDate}
                 />
               </div>
             </div>
@@ -370,12 +374,27 @@ class Calendar extends PureComponent {
   };
 
   onDragSelectionEnd = date => {
-    const { updateRange, displayMode, onChange, dragSelectionEnabled } = this.props;
+    const { updateRange, displayMode, onChange, dragSelectionEnabled, ranges, focusedRange, maxDate, minDate } = this.props;
+    const {startDate, endDate} = ranges[focusedRange[0]];
 
     if (!dragSelectionEnabled) return;
-
+    
     if (displayMode === 'date' || !this.state.drag.status) {
-      onChange && onChange(date);
+      // onChange && onChange(date);
+      // return;
+      let newRange;
+      if(focusedRange[1] === 0) {
+        newRange = {
+          startDate: date,
+          endDate: endDate
+        }
+      } else {
+        newRange = {
+          startDate: startDate,
+          endDate: date
+        }
+      }
+      updateRange && updateRange(newRange);
       return;
     }
     const newRange = {
