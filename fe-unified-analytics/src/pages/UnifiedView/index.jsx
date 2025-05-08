@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useShallow } from 'zustand/react/shallow';
 import { useSearchParams } from "react-router-dom";
+import { startOfMonth, subMonths, isSameDay, isAfter, subDays, differenceInDays } from "date-fns";
 
 import {
   UnifiedViewContainer,
@@ -17,7 +18,7 @@ import Upgrade from "../Upgrade";
 import { getFiltersForDashboard } from "./helpers"
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
-import { formatDate } from "../../utils/dateHelpers";
+import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
@@ -49,11 +50,30 @@ const UnifiedView = ({
   const [isDbLoading, toggleDbLoading] = useState(false)
 
   const combinedFilters = useMemo(() => {
+    let [useOldNewTable, trendUseOldNewTable] = ["OLD", "OLD"]
+    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    if (!!startDate) {
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
+        useOldNewTable = "NEW"
+      }
+      const dataStartMonth = startOfMonth(threeMonthsAgo)
+      const endDateStr = date.split(" to ")[1].split(" ")?.[0] || ""
+      const endDate = parseDateToCurrentTimezone(endDateStr)
+      const diff = differenceInDays(endDate, startDate)
+      const overviewStartDate = subDays(startDate, diff)
+      if (isSameDay(overviewStartDate, dataStartMonth) || isAfter(overviewStartDate, dataStartMonth)) {
+        trendUseOldNewTable = "NEW"
+      }
+    }
     const combined = {
       ...getFiltersForDashboard(localWidgetFilters),
+      useOldNewTable,
+      trendUseOldNewTable,
     }
     return combined
-  }, [localWidgetFilters])
+  }, [localWidgetFilters, globalFilters])
 
   useEffect(() => {
     Mixpanel.trackEvent("Career Site Analytics Opened", {});
