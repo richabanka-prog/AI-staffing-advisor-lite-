@@ -70,9 +70,8 @@ const CompareWidget = ({
   config,
   filters,
   uiConfig,
-  triggerFilters,
-  onViewMore,
-  onTriggerLocalFilter,
+  onDetailedInisights,
+  onFilterChange,
   onDownload
 }) => {
   const [compareOption, setCompareOption] = useState(null);
@@ -80,46 +79,21 @@ const CompareWidget = ({
   const [timeFilter, setTimeFilter] = useState(null)
 
   const chartOptions = useMemo(() => {
-    if (!!data?.length && !!config) {
+    if (!!data?.length && !!config && !!filters) {
       if (!!config?.timeFilter && !timeFilter) return null;
       if (!!config?.optionSelection && !compareOption) return null;
-      if (!config?.optionSelection && !filters?.length) return null;
-      let displayKey1, displayKey2, valueKey1, valueKey2;
-      if (config.optionSelection) {
-        if (!!compareOption) {
-          [displayKey1, displayKey2] = compareOption.display.split(" vs ");
-          [valueKey1, valueKey2] = compareOption.keys;
-        }
-      } else {
-        displayKey1 = filters?.[0];
-        displayKey2 = filters?.[1];
-        valueKey1 = config.dataColumns?.[0]?.dataTargetKey;
-        valueKey2 = config.dataColumns?.[1]?.dataTargetKey;
-      }
-      const isValid = (() => {
-        const length = config.dataColumns?.length;
-        if (length === 1) return !!displayKey1 && !!valueKey1;
-        return !!displayKey1 && !!displayKey2 && !!valueKey1 && !!valueKey2;
-      })();
-      if (isValid) {
-        const options = constructChart({
-          data,
-          displayKey1,
-          displayKey2,
-          valueKey1,
-          valueKey2,
-          isRatio: isRatioChecked,
-          xAxisKey: config.xAxisKey,
-          xAxisKeyType: config.xAxisKeyType,
-          multiColor: config.multiColor,
-          config,
-          uiConfig,
-          timeFilter,
-          weekStartDay: triggerFilters?.weekStartDay
-        });
-        return options;
-      }
-      return null;
+      if (!config?.optionSelection && !filters?.metrics?.length) return null;
+
+      const options = constructChart({
+        data,
+        config,
+        selectedOption: compareOption,
+        filters,
+        timeFilter,
+        isRatio: isRatioChecked,
+        uiConfig,
+      })
+      return options;
     }
 
     return null;
@@ -129,14 +103,12 @@ const CompareWidget = ({
     compareOption,
     timeFilter,
     uiConfig,
-    triggerFilters?.timeFilter,
-    triggerFilters?.weekStartDay,
     isRatioChecked,
-    filters
+    filters?.weekStartDay,
+    filters?.metrics
   ]);
 
-
-  const onFilterChange = (option) => {
+  const handleFilterChange = (option) => {
     setCompareOption(option);
     onTrackMixPanelEvent("Compare Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
@@ -149,8 +121,8 @@ const CompareWidget = ({
     if (!!config?.optionSelection && !!compareOption && !!config?.plotRatio) {
       const [displayKey1, displayKey2] = compareOption.display.split(" vs ");
       return `Plot ${displayKey1}/${displayKey2} ratio`;
-    } else if (!!filters) {
-      const [key1, key2] = filters;
+    } else if (!!filters?.metrics?.length) {
+      const [key1, key2] = filters.metrics;
       return `Plot ${key1}/${key2} ratio`;
     }
     return "";
@@ -163,10 +135,10 @@ const CompareWidget = ({
   }, [config?.options, setCompareOption]);
 
   useEffect(() => {
-    if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
+    if (!!config?.timeFilter && !!filters?.timeFilter) {
+      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.timeFilter))
     }
-  }, [config?.timeFilter, triggerFilters?.timeFilter, setTimeFilter])
+  }, [config?.timeFilter, filters?.timeFilter, setTimeFilter])
 
   return (
     <CompareContainer>
@@ -188,7 +160,7 @@ const CompareWidget = ({
                             valueKey="display"
                             options={config.options}
                             selected={compareOption}
-                            onChange={onFilterChange}
+                            onChange={handleFilterChange}
                             displayFormatter={getLegendOption}
                             customOptionsContainerStyle={
                               uiConfig?.width < DEVICE_SIZES_PX.MOBILE
@@ -213,8 +185,8 @@ const CompareWidget = ({
                             options={TIME_OPTIONS}
                             selected={timeFilter}
                             onChange={(option) => {
-                              if (!!onTriggerLocalFilter) {
-                                onTriggerLocalFilter({
+                              if (!!onFilterChange) {
+                                onFilterChange({
                                   field: config?.timeFilterUpdateKey,
                                   value: option.key,
                                 })
@@ -307,7 +279,7 @@ const CompareWidget = ({
       </Header>
       <Body>
         {
-          !!chartOptions && <Chart options={chartOptions} immutable />
+          !!chartOptions && <Chart options={chartOptions} />
         }
         {
           (!chartOptions || !data?.length) && <WidgetEmptyState />
@@ -339,7 +311,7 @@ const CompareWidget = ({
                 !!chartOptions && !!data?.length && (
                   <DetailedInsightsContainer
                     screenWidth={uiConfig?.width}
-                    onClick={() => onViewMore("compareWidget", uiConfig)}
+                    onClick={() => onDetailedInisights("compareWidget", uiConfig)}
                   >
                     <DetailedInsights />
                   </DetailedInsightsContainer>

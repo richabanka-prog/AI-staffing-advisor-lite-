@@ -37,21 +37,27 @@ const SpendPredictionWidget = ({
   data,
   config,
   uiConfig,
-  triggerFilters,
-  onTriggerLocalFilter,
+  filters,
+  onFilterChange,
   onDownload
 }) => {
   const [selectedFilter, setSelectedFilter] = useState(null)
-  const [extremeValues, setExtremeValues] = useState(null);
   const [timeFilter, setTimeFilter] = useState(null)
 
   const chartOptions = useMemo(() => {
-    if (!!data?.length && !!config && !!extremeValues) {
-      const options = constructChart(data, config, extremeValues, selectedFilter, uiConfig, timeFilter);
+    if (!!data?.length && !!config && !!filters) {
+      const options = constructChart({
+        data,
+        config,
+        selectedFilter,
+        uiConfig,
+        timeFilter,
+        filters
+      });
       return options;
     }
     return null;
-  }, [data, config, extremeValues, selectedFilter, uiConfig, timeFilter]);
+  }, [data, config, selectedFilter, uiConfig, timeFilter, filters?.shouldDisplayBudget]);
 
   useEffect(() => {
     if (config?.options?.length && !!config?.optionSelection) {
@@ -60,25 +66,10 @@ const SpendPredictionWidget = ({
   }, [config?.options]);
 
   useEffect(() => {
-    if (!!data?.length && !!config) {
-      const budgetCap = getBudgetCap(data, config, selectedFilter);
-      const maxValue = getMaxValue(data, config, selectedFilter);
-      const extremeValuesObj = {
-        max: maxValue * 1.2,
-        min: 0,
-      };
-      if (maxValue < Number(budgetCap)) {
-        extremeValuesObj.max = budgetCap * 1.2;
-      }
-      setExtremeValues(extremeValuesObj);
+    if (!!config?.timeFilter && !!filters?.timeFilter) {
+      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.timeFilter))
     }
-  }, [data, config, selectedFilter]);
-
-  useEffect(() => {
-    if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
-    }
-  }, [config?.timeFilter, triggerFilters?.timeFilter])
+  }, [config?.timeFilter, filters?.timeFilter])
 
   return (
     <SpendPredictionWidgetContainer>
@@ -127,8 +118,8 @@ const SpendPredictionWidget = ({
                 options={TIME_OPTIONS}
                 selected={timeFilter}
                 onChange={(option) => {
-                  if (!!onTriggerLocalFilter) {
-                    onTriggerLocalFilter({
+                  if (!!onFilterChange) {
+                    onFilterChange({
                       field: config?.timeFilterUpdateKey,
                       value: option.key,
                     })

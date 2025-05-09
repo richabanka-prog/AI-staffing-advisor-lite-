@@ -15,6 +15,15 @@ const PAGE_TYPE = {
 
 const COLUMN_AND_ORDER_FILTER_KEYS = ["fields", "columnFilters", "order"]
 
+export const WIDGET_LOCAL_FILTERS = {
+  compareDatePeriod: "Daily",
+  sourceWiseDatePeriod: "Daily",
+  periodOverPeriodDatePeriod: "Daily",
+  periodSelection: "pp",
+  performanceBreakdownSort: "Less clicks",
+  performanceBreakdownLevel: "Clients"
+}
+
 export const getAdvancedFiltersFromFilters = (filterId, views) => {
   if (!filterId || !views?.length) return []
   const currentView = views.find(item => item.filterId === filterId)

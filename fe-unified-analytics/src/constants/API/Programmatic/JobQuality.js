@@ -2,7 +2,8 @@ import JobQualityWidget from "../../../widgets/Programmatic/JobQualityWidget";
 import { LOOKER_FILTER_KEYS } from "../../AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "useOldNewTable"
+  "useOldNewTable",
+  "date"
 ]
 
 const WIDGET_IDENTIFIER = "quality_of_jobs"
@@ -21,7 +22,7 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     return acc
   }, {})
 
-  return ["jobQuality", filterMap]
+  return [WIDGET_IDENTIFIER, filterMap]
 }
 
 export const buildPayload = ({
@@ -46,13 +47,29 @@ export const buildPayload = ({
   }
 }
 
-export const processWidgetData = (data, config) => {
-  if (!data?.length || !config) return []
-  return data
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  const isViewMoreDisabled = (() => {
+    const clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
+    if (!clientId) {
+      return true
+    }
+    return false
+  })()
+
+  return { ...filterProps, isViewMoreDisabled }
 }
 
 export const JOB_QUALITY_CONFIG_MAP = {
-  processWidgetData,
+  buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,

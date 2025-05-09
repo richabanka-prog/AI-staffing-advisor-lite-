@@ -10,8 +10,6 @@ import {
   Footer,
   EmptyContainer,
   CountryFilterContainer,
-  CheckNoLocationTextContainer,
-  CheckNoLocationText,
   ContentContainer,
   ChartContainer,
   DetailedInsightsContainer
@@ -28,7 +26,6 @@ import Dropdown from "../../../components/common/Dropdown";
 import Loader from "../../../components/common/Loader";
 import TabFilter from "../../../components/common/TabFilter";
 import DetailedInsights from "../../../components/common/DetailedInsights";
-import Icon from "../../../components/common/Icon";
 import Legends from "./Legends";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
@@ -36,7 +33,6 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmatic/GeographicDistribution";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const MAX_COUNTRIES = 7;
 
@@ -54,9 +50,9 @@ const GeographicDistributionWidget = ({
   data,
   config,
   filters,
-  onViewMore,
-  onCountryChange,
   uiConfig,
+  onDetailedInisights,
+  onCountryChange,
   onDownload
 }) => {
   const [filter, setFilter] = useState(null);
@@ -197,20 +193,7 @@ const GeographicDistributionWidget = ({
               filter,
               country: selectedCountry.display,
               uiConfig
-            }
-              // data,
-              // selectedCountry.display,
-              // filter.targetKey,
-              // filter.valueKey,
-              // filter.display,
-              // config.countryTargetKey,
-              // config.stateTargetKey,
-              // config.hcTargetKey,
-              // config.hcValueKey,
-              // config?.viewMore,
-              // uiConfig,
-              // config
-            );
+            });
           }
         } else if (!!filters) {
           res = await constructDemographicChart({
@@ -219,20 +202,7 @@ const GeographicDistributionWidget = ({
             filters,
             country: selectedCountry.display,
             uiConfig
-          }
-            // data,
-            // selectedCountry.display,
-            // config.metricTargetKey,
-            // config.metricValueKey,
-            // filters?.metric,
-            // config.countryTargetKey,
-            // config.stateTargetKey,
-            // config.hcTargetKey,
-            // config.hcValueKey,
-            // config?.viewMore,
-            // uiConfig,
-            // config
-          );
+          });
         }
         else if (!!config?.metric) {
           res = await constructDemographicChart({
@@ -241,20 +211,7 @@ const GeographicDistributionWidget = ({
             metric: config?.metric,
             country: selectedCountry.display,
             uiConfig
-          }
-            // data,
-            // selectedCountry.display,
-            // config.metricTargetKey,
-            // config.metricValueKey,
-            // config?.metric,
-            // config.countryTargetKey,
-            // config.stateTargetKey,
-            // config.hcTargetKey,
-            // config.hcValueKey,
-            // config?.viewMore,
-            // uiConfig,
-            // config
-          );
+          });
         }
         setIsLoading(false);
         setChartOptions(res);
@@ -428,7 +385,7 @@ const GeographicDistributionWidget = ({
           (config?.viewMore && !!chartOptions && !isLoading && !!data?.length) && (
             <DetailedInsightsContainer
               screenWidth={uiConfig?.width}
-              onClick={() => onViewMore("geographicDistribution", uiConfig)}
+              onClick={() => onDetailedInisights("geographicDistribution", uiConfig)}
             >
               <DetailedInsights />
             </DetailedInsightsContainer>

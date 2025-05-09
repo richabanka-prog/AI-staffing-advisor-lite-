@@ -16,7 +16,6 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import {
   constructChart,
-  getDayDifference,
   getCurrentDateLegend,
   getPeriodCompareLegend,
   TIME_OPTIONS,
@@ -37,18 +36,15 @@ const getCustomOptionStyle = (uiConfig) => {
   if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
     return { minWidth: "100%" };
   }
-  return {
-    maxWidth: "8rem",
-  };
+  return {};
 };
 
 const PeriodOverPeriodWidget = ({
   data,
   config,
   filters,
-  triggerFilters,
   uiConfig,
-  onTriggerLocalFilter,
+  onFilterChange,
   onDownload
 }) => {
   const [trendAnalysisOption, setTrendAnalysisOption] = useState(null);
@@ -66,15 +62,15 @@ const PeriodOverPeriodWidget = ({
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
-    const cacheTableValue = getCacheTableValue(option, filters, config);
+    const cacheTableValue = getCacheTableValue(option, filters);
     onTrackMixPanelEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Screen name": config?.screenName || "Programmatic Analytics",
       "Option Selected": option?.display,
     });
 
-    if (!!onTriggerLocalFilter) {
-      onTriggerLocalFilter([
+    if (!!onFilterChange) {
+      onFilterChange([
         {
           field: config?.periodUpdateFilter,
           value: option.value,
@@ -88,16 +84,12 @@ const PeriodOverPeriodWidget = ({
   };
 
   const chartOptions = useMemo(() => {
-    if (data?.length && trendAnalysisOption?.key && !!config) {
-      const key = trendAnalysisOption.key;
-      const displayKey = trendAnalysisOption.display;
-      const daysDifference = getDayDifference(filters?.date);
+    if (data?.length && trendAnalysisOption && !!config && !!filters) {
+      if (!!config?.timeFilter && !timeFilter) return null;
       const options = constructChart({
         data,
-        key,
-        displayKey: displayKey,
-        daysDifference,
         config,
+        selectedOption: trendAnalysisOption,
         uiConfig,
         timeFilter,
         weekStartDay: filters?.weekStartDay,
@@ -111,7 +103,6 @@ const PeriodOverPeriodWidget = ({
     config,
     uiConfig,
     timeFilter,
-    filters?.date,
     filters?.weekStartDay
   ]);
 
@@ -131,10 +122,10 @@ const PeriodOverPeriodWidget = ({
   }, [config?.options?.period, filters?.period]);
 
   useEffect(() => {
-    if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === triggerFilters.timeFilter))
+    if (!!config?.timeFilter && !!filters?.timeFilter) {
+      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.timeFilter))
     }
-  }, [config?.timeFilter, triggerFilters?.timeFilter])
+  }, [config?.timeFilter, filters?.timeFilter])
 
   return (
     <PeriodOverPeriodWidgetContainer>
@@ -171,8 +162,8 @@ const PeriodOverPeriodWidget = ({
                 options={TIME_OPTIONS}
                 selected={timeFilter}
                 onChange={(option) => {
-                  if (!!onTriggerLocalFilter) {
-                    onTriggerLocalFilter({
+                  if (!!onFilterChange) {
+                    onFilterChange({
                       field: config?.timeFilterUpdateKey,
                       value: option.key,
                     })

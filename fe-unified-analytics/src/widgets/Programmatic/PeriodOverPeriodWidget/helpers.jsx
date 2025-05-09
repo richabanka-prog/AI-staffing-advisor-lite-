@@ -30,6 +30,7 @@ const getDateRangeString = (label, dateFilterString) => {
 };
 
 export const getDayDifference = (dateFilter) => {
+  if (!dateFilter) return 0;
   let dateFilterStr = "";
   if (dateFilter.includes("this month")) {
     const option = DATE_OPTIONS.find((item) => item.key === "this month");
@@ -95,12 +96,19 @@ const decreaseDate = (originalDate, daysToDecrease) => {
   return format(subDays(date, daysToDecrease), "yyyy-MM-dd")
 }
 
-export const constructChart = ({ data, key, displayKey, daysDifference, config, uiConfig, timeFilter, weekStartDay }) => {
-  if (!data?.length || !key) {
-    return null;
-  }
+export const constructChart = ({
+  data,
+  config,
+  selectedOption,
+  filters,
+  timeFilter,
+  weekStartDay,
+  uiConfig,
+}) => {
+  if (!data?.length || !config || !selectedOption) return null;
 
   const weekStart = parseInt(weekStartDay || 1)
+  const daysDifference = getDayDifference(filters?.date)
 
   data.sort(
     (a, b) =>
@@ -121,18 +129,18 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
   currentData = currentData.map((item) => ({
     x: Date.parse(item[config.modifiedDateKey]),
     y: formatNumber(
-      ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
-        ? Number(item[key]?.split("%")[0])
-        : item[key]) || 0
+      ((selectedOption.key.toLocaleLowerCase().includes("cta") || selectedOption.key.toLocaleLowerCase().includes("ath"))
+        ? Number(item[selectedOption.key]?.split("%")[0])
+        : item[selectedOption.key]) || 0
     ),
   }))
 
   previousData = previousData.map((item) => ({
     x: Date.parse(item[config.modifiedDateKey]),
     y: formatNumber(
-      ((key.toLocaleLowerCase().includes("cta") || key.toLocaleLowerCase().includes("ath"))
-        ? Number(item[key]?.split("%")[0])
-        : item[key]) || 0
+      ((selectedOption.key.toLocaleLowerCase().includes("cta") || selectedOption.key.toLocaleLowerCase().includes("ath"))
+        ? Number(item[selectedOption.key]?.split("%")[0])
+        : item[selectedOption.key]) || 0
     ),
   }))
 
@@ -166,7 +174,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
       gridLineDashStyle: "longdash",
       min: 0,
       title: {
-        text: getYAxisLabel(displayKey, currencyKey),
+        text: getYAxisLabel(selectedOption.display, currencyKey),
       },
     },
     tooltip: {
@@ -189,7 +197,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
             ? formatDateWithTimeFilter({ value: prevDate, timeFilter, weekStartDay: weekStart })
             : formatDateWithTimeFilter({ value: currentDate, timeFilter, weekStartDay: weekStart }),
           value: formatUAData({
-            column: displayKey,
+            column: selectedOption.display,
             value: point.y,
             currency: currencyKey,
             type: "standard",
@@ -202,7 +210,7 @@ export const constructChart = ({ data, key, displayKey, daysDifference, config, 
           });
         }
         return renderToStaticMarkup(
-          <ChartTooltip title={displayKey} multiSeriesList={multiSeriesList} />
+          <ChartTooltip title={selectedOption.display} multiSeriesList={multiSeriesList} />
         );
       },
     },

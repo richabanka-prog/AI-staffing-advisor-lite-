@@ -31,17 +31,17 @@ const Dimension = ({
   }
 
   const onDimensionClick = () => {
-    if (!!filters?.level.toLocaleLowerCase().includes("jobgroup")) {
+    if (!!filters?.level?.toLocaleLowerCase().includes("jobgroup")) {
       toggleDropdown(!isDropdownOpen)
       return
     }
     if (onFilterChange) {
-      if (!!filters?.level.toLocaleLowerCase().includes("client")) {
+      if (!!filters?.level?.toLocaleLowerCase().includes("client")) {
         onFilterChange({
           [LOOKER_FILTER_KEYS.CLIENT_ID]: data.entityId,
         })
       }
-      if (!!filters?.level.toLocaleLowerCase().includes("campaign")) {
+      if (!!filters?.level?.toLocaleLowerCase().includes("campaign")) {
         onFilterChange({
           [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: data.entityId,
         })
@@ -50,9 +50,9 @@ const Dimension = ({
   }
 
   const isActive = (() => {
-    if (filters?.level.toLocaleLowerCase().includes("client") && (data.entityId === filters?.clientId)) return false
-    if (filters?.level.toLocaleLowerCase().includes("campaign") && (data.entityId === filters?.campaignId)) return false
-    if (filters?.level.toLocaleLowerCase().includes("jobgroup") && (data.entityId === filters?.jobgroupId)) return false
+    if (filters?.level?.toLocaleLowerCase().includes("client") && (data.entityId === filters?.clientId)) return false
+    if (filters?.level?.toLocaleLowerCase().includes("campaign") && (data.entityId === filters?.campaignId)) return false
+    if (filters?.level?.toLocaleLowerCase().includes("jobgroup") && (data.entityId === filters?.jobgroupId)) return false
     return true
   })()
 

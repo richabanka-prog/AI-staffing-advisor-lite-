@@ -2,7 +2,8 @@ import HiringFunnelWidget from "../../../widgets/Programmatic/HiringFunnelWidget
 import { LOOKER_FILTER_KEYS } from "../../AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "useOldNewTable"
+  "useOldNewTable",
+  "date"
 ]
 
 const WIDGET_IDENTIFIER = "hiring_funnel"
@@ -21,7 +22,7 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     return acc
   }, {})
 
-  return ["hiringFunnel", filterMap]
+  return [WIDGET_IDENTIFIER, filterMap]
 }
 
 export const buildPayload = ({
@@ -46,15 +47,31 @@ export const buildPayload = ({
   }
 }
 
-export const processWidgetData = (data, config) => {
-  if (!data?.length || !config) return []
-  return data
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  const isViewMoreDisabled = (() => {
+    const clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
+    if (!clientId) {
+      return true
+    }
+    return false
+  })()
+
+  return { ...filterProps, isViewMoreDisabled }
 }
 
 export const HIRING_FUNNEL_CONFIG_MAP = {
-  processWidgetData,
   buildPayload,
   buildQueryKey,
+  buildFilterProps,
   identifierKey: WIDGET_IDENTIFIER,
   Component: HiringFunnelWidget
 }

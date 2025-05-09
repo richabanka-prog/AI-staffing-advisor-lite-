@@ -44,7 +44,7 @@ import {
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import Mixpanel from "../../services/MixPanel";
-import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters } from "./helpers";
+import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters, WIDGET_LOCAL_FILTERS } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
@@ -101,7 +101,7 @@ export const Programmatic = ({
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
-  const [localFilters, setLocalFilters] = useState({})
+  const [localFilters, setLocalFilters] = useState(null)
   const prevFilters = useRef(null);
 
   const {
@@ -132,9 +132,11 @@ export const Programmatic = ({
         periodOverPeriodUseOldNewTable = "NEW"
       }
     }
+    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
 
     if (!advancedFilters.length) return {
-      ...globalFilters,
+      ...filters,
+      date: dateGlobal,
       weekStartDay: String(weekStart),
       defaultCountry,
       useOldNewTable,
@@ -156,7 +158,8 @@ export const Programmatic = ({
         {}
       );
     return {
-      ...globalFilters,
+      ...filters,
+      date: dateGlobal,
       ...combined,
       weekStartDay: String(weekStart),
       defaultCountry,
@@ -296,6 +299,10 @@ export const Programmatic = ({
       }
     }
   }, [searchParams, views, advancedFilterOptions])
+
+  useEffect(() => {
+    setLocalFilters(lf => !lf ? WIDGET_LOCAL_FILTERS : lf)
+  }, [])
 
   const isSalesDemo = (() => {
     if (!isDemoDashboard) return false

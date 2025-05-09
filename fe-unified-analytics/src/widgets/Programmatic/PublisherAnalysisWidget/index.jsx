@@ -77,7 +77,7 @@ const getInitialDropdownSelectedOptionValue = (data, config) => {
 const PublisherAnalysisWidget = ({
   data,
   config,
-  onViewMore,
+  onDetailedInisights,
   filter,
   uiConfig,
   onDownload
@@ -352,7 +352,7 @@ const PublisherAnalysisWidget = ({
             <DetailedInsightsContainer
               screenWidth={uiConfig?.width}
               onClick={() =>
-                onViewMore(
+                onDetailedInisights(
                   DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey,
                   uiConfig
                 )

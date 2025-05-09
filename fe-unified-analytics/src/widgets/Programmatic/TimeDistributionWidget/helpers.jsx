@@ -78,9 +78,9 @@ export const constructTimeChart = ({
     const firstDataObj = data[0];
 
     for (const key in firstDataObj) {
-      if (key.endsWith("currency") && typeof firstDataObj[key] === 'object' && Object.keys(firstDataObj[key]).length > 0) {
+      if (key.toLocaleLowerCase().endsWith("currency") && typeof firstDataObj[key] === 'object' && Object.keys(firstDataObj[key]).length > 0) {
         const currKey = Object.keys(firstDataObj[key])[0];
-        return firstDataObj[key][currKey].value;
+        return firstDataObj[key][currKey];
       }
     }
     return CURRENCY_KEYS.DOLLAR;

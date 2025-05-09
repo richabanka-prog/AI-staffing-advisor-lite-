@@ -48,7 +48,7 @@ const TimeDistributionWidget = ({
   config,
   filters,
   uiConfig,
-  onViewMore,
+  onDetailedInisights,
   onDownload
 }) => {
   const [timeFilter, setTimeFilter] = useState(null);
@@ -65,7 +65,7 @@ const TimeDistributionWidget = ({
     if (!!data?.length && !!config) {
       const isValid = (() => {
         if (config.optionSelection && !!timeFilter) return true
-        if (!config.optionSelection && !!filters) return true
+        if (!config.optionSelection && !!filters?.metric) return true
         return false
       })()
       if (!isValid) return null
@@ -77,38 +77,8 @@ const TimeDistributionWidget = ({
         filters,
         uiConfig
       })
-      //     data,
-      //     config,
-      //     config.metricTargetKey,
-      //     config.metricValueKey,
-      //     filters,
-      //     config?.viewMore,
-      //     uiConfig
-      //   );
-      // if (config.optionSelection && !!timeFilter) {
-      //   return constructTimeChart(
-      //     data,
-      //     config,
-      //     timeFilter.targetKey,
-      //     timeFilter.valueKey,
-      //     timeFilter.display,
-      //     config?.viewMore,
-      //     uiConfig
-      //   );
-      // } else if (!config.optionSelection && !!filters) {
-      //   return constructTimeChart(
-      //     data,
-      //     config,
-      //     config.metricTargetKey,
-      //     config.metricValueKey,
-      //     filters,
-      //     config?.viewMore,
-      //     uiConfig
-      //   );
-      // }
-      // }
     }
-  }, [data, config, timeFilter, filters]);
+  }, [data, config, timeFilter, filters?.metric]);
 
   const onFilterChange = (option) => {
     setTimeFilter(option);
@@ -210,7 +180,7 @@ const TimeDistributionWidget = ({
         {
           config?.viewMore && !!timeChartOptions && (
             <DetailedInsightsContainer
-              onClick={() => onViewMore("timeDistribution", uiConfig)}
+              onClick={() => onDetailedInisights("timeDistribution", uiConfig)}
             >
               <DetailedInsights />
             </DetailedInsightsContainer>

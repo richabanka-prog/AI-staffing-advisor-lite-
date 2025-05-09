@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { isColorAxisRequired, formatUAData, getChartHeight, getCurrencyKey } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import JOVEO_COUNTRIES_LIST from "../../../constants/countriesList";
-import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 HSMap(Highcharts);
 
@@ -38,15 +38,7 @@ const parseDataForCountry = ({
   filter,
   country,
   mapData
-}
-  // data,
-  // mapData,
-  // country,
-  // targetKey,
-  // countryKey,
-  // stateKey,
-  // hcKey
-) => {
+}) => {
   const geometries = mapData.objects.default.geometries;
   return data
     .filter((item) => item[config.countryKey] === country)
@@ -85,20 +77,7 @@ export const constructDemographicChart = async ({
   filter,
   country,
   uiConfig
-}
-  // data,
-  // country,
-  // targetKey,
-  // valueKey,
-  // displayKey,
-  // countryKey,
-  // stateKey,
-  // hcTargetKey,
-  // hcValueKey,
-  // isNormalWidget,
-  // uiConfig,
-  // config
-) => {
+}) => {
   if (!data?.length || !config || !country) return null
 
   const isValid = (() => {
@@ -117,17 +96,7 @@ export const constructDemographicChart = async ({
   );
   const demographicData = parseDataForCountry({
     data, config, filter, country, mapData
-  }
-    // data,
-    // mapData,
-    // country,
-    // targetKey,
-    // valueKey,
-    // countryKey,
-    // stateKey,
-    // hcTargetKey,
-    // hcValueKey
-  );
+  });
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
 

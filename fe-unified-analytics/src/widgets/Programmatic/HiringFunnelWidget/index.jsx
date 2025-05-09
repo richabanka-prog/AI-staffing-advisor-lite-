@@ -27,7 +27,6 @@ import {
   constructFunnelChart,
   parseFunnelData,
   isNullData,
-  getDrop,
   getTitleStyles,
   VIEW_MORE_DISABLED_TEXT,
 } from "./helpers";
@@ -35,9 +34,10 @@ import {
 const HiringFunnelWidget = ({
   data,
   config,
-  onViewMore,
   sortOrder,
+  filters,
   uiConfig,
+  onDetailedInisights,
   onDownload
 }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
@@ -94,7 +94,7 @@ const HiringFunnelWidget = ({
                       {stat.value !== 0 ? (
                         <>
                           <Value>{stat.value.toLocaleString("en-US")}</Value>
-                          {index !== 0 ? <Stat>{getDrop(stat.drop)}</Stat> : null}
+                          {index !== 0 ? <Stat>{stat.drop}</Stat> : null}
                         </>
                       ) : (
                         <EmptyText text="No data" style={{ width: "max-content" }} />
@@ -118,18 +118,18 @@ const HiringFunnelWidget = ({
           (!!config?.viewMore && !isNullData(data, config) && !!chartData) && (
             <DetailedInsightsContainer
               onMouseEnter={() => {
-                if (config?.viewMoreDisabled) {
+                if (filters?.isViewMoreDisabled) {
                   toggleInfo(true);
                 }
               }}
               onMouseLeave={() => {
-                if (config?.viewMoreDisabled) {
+                if (filters?.isViewMoreDisabled) {
                   toggleInfo(false);
                 }
               }}
               onClick={() => {
-                if (!config?.viewMoreDisabled) {
-                  onViewMore(DASHBOARD_MAP.hiringFunnel.dashboardKey, uiConfig);
+                if (!filters?.isViewMoreDisabled) {
+                  onDetailedInisights(DASHBOARD_MAP.hiringFunnel.dashboardKey, uiConfig);
                 }
               }}
             >
@@ -143,7 +143,7 @@ const HiringFunnelWidget = ({
                   </>
                 )
               }
-              <DetailedInsights disabled={!!config?.viewMoreDisabled} />
+              <DetailedInsights disabled={!!filters?.isViewMoreDisabled} />
             </DetailedInsightsContainer>
           )
         }

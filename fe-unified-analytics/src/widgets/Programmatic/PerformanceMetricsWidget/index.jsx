@@ -29,9 +29,9 @@ const PerformanceMetrics = ({
   data,
   config,
   filters,
-  onTriggerLocalFilter,
-  onGlobalFilterChange,
   uiConfig,
+  onFilterChange,
+  onGlobalFilterChange,
   onDownload
 }) => {
   const [level, setLevel] = useState(null);
@@ -46,8 +46,8 @@ const PerformanceMetrics = ({
       "Option Selected": option,
       "Level Selected": level?.display,
     });
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
+    if (onFilterChange) {
+      onFilterChange({
         field: config?.sortFilterKey,
         value: option?.key,
       });
@@ -61,15 +61,15 @@ const PerformanceMetrics = ({
       "Option Selected": filters?.sort,
       "Level Selected": option?.display,
     });
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
+    if (onFilterChange) {
+      onFilterChange({
         field: config?.levelFilterKey,
         value: option.key,
       });
     }
   };
 
-  const getCampaignElement = (data, index, filters) => {
+  const getEntityElement = (data, index, filters) => {
     return (
       <Dimension
         data={data}
@@ -117,22 +117,22 @@ const PerformanceMetrics = ({
   }, [page, data]);
 
   const tableData = useMemo(() => {
-    if (!!filteredData?.length && !!config) {
+    if (!!filteredData?.length && !!config && !!filters?.date && !!level) {
       let tData = [];
       const parsedData = parseMetricsData(filteredData, config, currencyKey);
-      parsedData.forEach((campaign, index) => {
+      parsedData.forEach((entity, index) => {
         tData.push({
-          id: JSON.stringify(campaign),
+          id: JSON.stringify(entity),
           elements: [
             {
               id: 1,
-              element: getCampaignElement(campaign, index, filters),
+              element: getEntityElement(entity, index, filters),
             },
             {
               id: 2,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.spend}
+                  {entity.spend}
                 </div>
               ),
             },
@@ -140,7 +140,7 @@ const PerformanceMetrics = ({
               id: 3,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.budget}
+                  {entity.budget}
                 </div>
               ),
             },
@@ -148,7 +148,7 @@ const PerformanceMetrics = ({
               id: 4,
               element: (
                 <div className="Table__right-align Table__text">
-                  {getProjectedSpend(campaign)}
+                  {getProjectedSpend(entity)}
                 </div>
               ),
             },
@@ -156,7 +156,7 @@ const PerformanceMetrics = ({
               id: 12,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.mediaSpend}
+                  {entity.mediaSpend}
                 </div>
               ),
             }]) : []),
@@ -164,7 +164,7 @@ const PerformanceMetrics = ({
               id: 15,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.fiscalWeek}
+                  {entity.fiscalWeek}
                 </div>
               ),
             }]) : []),
@@ -172,7 +172,7 @@ const PerformanceMetrics = ({
               id: 5,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.clicks}
+                  {entity.clicks}
                 </div>
               ),
             },
@@ -180,7 +180,7 @@ const PerformanceMetrics = ({
               id: 6,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.cpc}
+                  {entity.cpc}
                 </div>
               ),
             }]) : []),
@@ -188,14 +188,14 @@ const PerformanceMetrics = ({
               id: 7,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.applyStarts}
+                  {entity.applyStarts}
                 </div>
               ),
             }]) : ([{
               id: 7,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.applies}
+                  {entity.applies}
                 </div>
               ),
             }])),
@@ -203,14 +203,14 @@ const PerformanceMetrics = ({
               id: 8,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.cpas}
+                  {entity.cpas}
                 </div>
               ),
             }]) : ([{
               id: 8,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.cpa}
+                  {entity.cpa}
                 </div>
               ),
             }])),
@@ -218,7 +218,7 @@ const PerformanceMetrics = ({
               id: 13,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.targetCpa}
+                  {entity.targetCpa}
                 </div>
               ),
             }]) : []),
@@ -226,7 +226,7 @@ const PerformanceMetrics = ({
               id: 9,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.cta || "-"}
+                  {entity.cta || "-"}
                 </div>
               ),
             }]) : []),
@@ -234,7 +234,7 @@ const PerformanceMetrics = ({
               id: 15,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.ctas}
+                  {entity.ctas}
                 </div>
               ),
             }]) : []),
@@ -242,7 +242,7 @@ const PerformanceMetrics = ({
               id: 10,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.hires}
+                  {entity.hires}
                 </div>
               ),
             }]) : []),
@@ -250,7 +250,7 @@ const PerformanceMetrics = ({
               id: 11,
               element: (
                 <div className="Table__right-align Table__text">
-                  {campaign.cph}
+                  {entity.cph}
                 </div>
               ),
             }]) : []),
@@ -274,7 +274,7 @@ const PerformanceMetrics = ({
       }));
     }
     return null;
-  }, [filteredData, filters, config, level]);
+  }, [filteredData, filters?.date, config, level]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {
@@ -382,10 +382,14 @@ const PerformanceMetrics = ({
         {
           pageCount > 0 && (
             <PaginationContainer>
-              <Note>
-                <strong>Note : </strong>
-                {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
-              </Note>
+              {
+                !!level && (
+                  <Note>
+                    <strong>Note : </strong>
+                    {`Showing only ${level?.display?.toLocaleLowerCase()} with activity.`}
+                  </Note>
+                )
+              }
               {
                 pageCount > 1 && (
                   <Pagination

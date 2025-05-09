@@ -170,9 +170,27 @@ const getSeriesType = (filter) => {
   return "areaspline"
 }
 
-export const constructChart = (data, config, extremes, filter, uiConfig, timeFilter) => {
-  const currSpend = getCurrentSpendData(data, config, filter);
-  const projSpend = getProjectedSpendData(data, config, filter);
+const getExtremes = (data, config, selectedFilter) => {
+  const budgetCap = getBudgetCap(data, config, selectedFilter);
+  const maxValue = getMaxValue(data, config, selectedFilter);
+  let max = maxValue * 1.2;
+  const min = 0;
+  if (maxValue < Number(budgetCap)) {
+    max = budgetCap * 1.2;
+  }
+  return { min, max }
+}
+
+export const constructChart = ({
+  data,
+  config,
+  selectedFilter,
+  uiConfig,
+  timeFilter,
+  filters
+}) => {
+  const currSpend = getCurrentSpendData(data, config, selectedFilter);
+  const projSpend = getProjectedSpendData(data, config, selectedFilter);
 
   if (isDataNull(currSpend, "y") && isDataNull(projSpend, "y")) {
     return null;
@@ -180,7 +198,8 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
 
   const currencyKey = getCurrencyKey(data);
   const currencySign = getCurrencySign(data);
-  const budgetCap = getBudgetCap(data, config, filter);
+  const budgetCap = getBudgetCap(data, config, selectedFilter);
+  const { min, max } = getExtremes(data, config, selectedFilter);
 
   return {
     chart: {
@@ -188,7 +207,10 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
       type: "area",
       events: {
         load: function () {
-          this.yAxis[0].setExtremes(extremes.min, extremes.max);
+          if (filters?.shouldDisplayBudget) {
+            this.yAxis[0].setExtremes(min, max);
+          }
+
           const spendSeries = this.series.find(
             (series) => series.name === "Predicted Spend"
           );
@@ -215,9 +237,9 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
       formatter: function () {
         const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter });
         const label = (() => {
-          if (!!filter) {
+          if (!!selectedFilter) {
             return projSpend?.[0]?.x === this.x
-              ? filter.display
+              ? selectedFilter.display
               : this.series.name;
           }
           return projSpend?.[0]?.x === this.x ? "Spend" : this.series.name;
@@ -226,7 +248,7 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
           return formatUAData({
             value: this.y,
             currency: currencyKey,
-            column: filter?.display || "Spend",
+            column: selectedFilter?.display || "Spend",
             minDecimalNo: 0,
             maxDecimalNo: 2,
             type: "standard",
@@ -279,7 +301,7 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
     },
     yAxis: {
       title: {
-        text: `${!!filter ? filter.display : "Spend"} ${filter?.display === "Spend" || filter?.display === "CPA" || !filter
+        text: `${!!selectedFilter ? selectedFilter.display : "Spend"} ${selectedFilter?.display === "Spend" || selectedFilter?.display === "CPA" || !selectedFilter
           ? `(${currencySign})`
           : ""
           }`,
@@ -289,7 +311,9 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
       lineColor: "#8D8D8D",
       gridLineWidth: 1,
       gridLineColor: "#E0E0E0",
-      max: getYaxisMaxValue(extremes, budgetCap),
+      ...(filters?.shouldDisplayBudget && {
+        max: max,
+      }),
       labels: {
         style: {
           color: "#777777",
@@ -298,7 +322,7 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
           fontSize: "0.8rem",
         },
       },
-      plotLines: !!config?.shouldDisplayBudget
+      plotLines: !!filters?.shouldDisplayBudget
         ? [
           {
             color: "#E2E6F1",
@@ -307,17 +331,17 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
           },
         ]
         : null,
-      plotBands: !!config?.shouldDisplayBudget
+      plotBands: !!filters?.shouldDisplayBudget
         ? [
           {
             color: "#f6f7fb90",
-            from: getGoalFrom(budgetCap, filter),
-            to: getGoalTo(budgetCap, filter),
+            from: getGoalFrom(budgetCap, selectedFilter),
+            to: getGoalTo(budgetCap, selectedFilter),
             zIndex: 1,
             label: {
-              text: getGoalText(filter, budgetCap, currencyKey),
+              text: getGoalText(selectedFilter, budgetCap, currencyKey),
               align: "left",
-              y: getGoalTextPosition(filter),
+              y: getGoalTextPosition(selectedFilter),
               style: {
                 color: "#252F3F",
                 fontWeight: "500",
@@ -336,8 +360,8 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
     },
     series: [
       {
-        name: `${!!filter ? filter.display : "Spend"}`,
-        type: getSeriesType(filter),
+        name: `${!!selectedFilter ? selectedFilter.display : "Spend"}`,
+        type: getSeriesType(selectedFilter),
         color: "#6D78D8",
         marker: {
           enabled: !!data && data.length === 1,
@@ -346,8 +370,8 @@ export const constructChart = (data, config, extremes, filter, uiConfig, timeFil
         data: currSpend,
       },
       {
-        name: `Predicted ${!!filter ? filter.display : "Spend"}`,
-        type: getSeriesType(filter),
+        name: `Predicted ${!!selectedFilter ? selectedFilter.display : "Spend"}`,
+        type: getSeriesType(selectedFilter),
         dashStyle: "ShortDash",
         color: "#6E78D933",
         lineColor: "#2E3B93B3",

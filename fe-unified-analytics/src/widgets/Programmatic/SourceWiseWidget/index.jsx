@@ -57,10 +57,10 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 const SourceWiseWidget = ({
   data,
   config,
-  triggerFilters,
-  onViewMore,
+  filters,
   uiConfig,
-  onTriggerLocalFilter,
+  onDetailedInisights,
+  onFilterChange,
   onDownload
 }) => {
   const [filter, setFilter] = useState(null);
@@ -70,6 +70,7 @@ const SourceWiseWidget = ({
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!filter && !!config) {
+      if (!!config?.timeFilter && !timeFilter) return null;
       const metrics = parseMetrics({ data, config, filter })
       const options = constructChartOptions({
         data: metrics,
@@ -77,7 +78,7 @@ const SourceWiseWidget = ({
         filter,
         uiConfig,
         timeFilter,
-        weekStartDay: triggerFilters?.weekStartDay
+        weekStartDay: filters?.weekStartDay
       })
       const legends = metrics.map((metric) => ({
         name: metric.source,
@@ -86,7 +87,7 @@ const SourceWiseWidget = ({
       return { options, legends, metrics };
     }
     return null;
-  }, [data, filter, config, uiConfig, timeFilter]);
+  }, [data, filter, config, uiConfig, timeFilter, filters?.weekStartDay]);
 
 
   const getTrimmedText = useCallback((text) => {
@@ -96,7 +97,7 @@ const SourceWiseWidget = ({
     return "";
   }, []);
 
-  const onFilterChange = (option) => {
+  const handleFilterChange = (option) => {
     setFilter(option);
     onTrackMixPanelEvent("Source Wise Distribution Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
@@ -122,12 +123,10 @@ const SourceWiseWidget = ({
   }, [data, config?.options]);
 
   useEffect(() => {
-    if (!!config?.timeFilter && !!triggerFilters?.timeFilter) {
-      setTimeFilter(
-        TIME_OPTIONS.find((item) => item.key === triggerFilters.timeFilter)
-      );
+    if (!!config?.timeFilter && !!filters?.timeFilter) {
+      setTimeFilter(TIME_OPTIONS.find((item) => item.key === filters.timeFilter))
     }
-  }, [config?.timeFilter, triggerFilters?.timeFilter]);
+  }, [config?.timeFilter, filters?.timeFilter]);
 
   return (
     <SourceWiseContainer>
@@ -143,7 +142,7 @@ const SourceWiseWidget = ({
                 valueKey="display"
                 options={config?.options}
                 selected={filter}
-                onChange={onFilterChange}
+                onChange={handleFilterChange}
                 customOptionsContainerStyle={
                   uiConfig?.width < DEVICE_SIZES_PX.MOBILE
                     ? CUSTOM_OPTIONS_CONTAINER_STYLE
@@ -164,8 +163,8 @@ const SourceWiseWidget = ({
                 options={TIME_OPTIONS}
                 selected={timeFilter}
                 onChange={(option) => {
-                  if (!!onTriggerLocalFilter) {
-                    onTriggerLocalFilter({
+                  if (!!onFilterChange) {
+                    onFilterChange({
                       field: config?.timeFilterUpdateKey,
                       value: option.key,
                     });
@@ -237,7 +236,7 @@ const SourceWiseWidget = ({
               }}
               onClick={() => {
                 if (!isViewMoreDisabled) {
-                  onViewMore(DASHBOARD_MAP.sourceWise.dashboardKey, uiConfig);
+                  onDetailedInisights(DASHBOARD_MAP.sourceWise.dashboardKey, uiConfig);
                 }
               }}
             >

@@ -20,7 +20,6 @@ export const useFetchEntityCountSummary = ({ payload, pageType }) => {
 }
 
 export const useFetchProgrammaticWidgetsData = (apis) => {
-  console.log({ apis })
   return useQueries(apis.map(api => ({
     queryKey: api.queryKey,
     queryFn: () => getWidgetData({
@@ -30,14 +29,6 @@ export const useFetchProgrammaticWidgetsData = (apis) => {
         format: "json"
       }
     }),
-    // queryFn: () => {
-    //   return new Promise((resolve) => {
-    //     const randomNumber = Math.floor(Math.random() * 5) + 1;
-    //     setTimeout(() => {
-    //       resolve({ data: undefined, config: undefined })
-    //     }, randomNumber * 1000)
-    //   })
-    // },
     staleTime: Infinity,
     retry: 1,
     enabled: !!api.payload && !!api.queryKey

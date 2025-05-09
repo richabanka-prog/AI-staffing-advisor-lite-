@@ -2,8 +2,9 @@ import SourceWiseWidget from "../../../widgets/Programmatic/SourceWiseWidget";
 import { LOOKER_FILTER_KEYS } from "../../AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "datePeriod",
-  "useOldNewTable"
+  { globalKey: "sourceWiseDatePeriod", localKey: "datePeriod" },
+  { globalKey: "weekStartDay", localKey: "weekStartDay" },
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
 const WIDGET_IDENTIFIER = "source_wise"
@@ -12,7 +13,7 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -22,7 +23,13 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     return acc
   }, {})
 
-  return ["sourceWise", filterMap]
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [WIDGET_IDENTIFIER, filterMap]
 }
 
 export const buildPayload = ({
@@ -32,7 +39,7 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -42,18 +49,32 @@ export const buildPayload = ({
     return acc
   }, {})
 
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
   return {
     filters: filterMap,
   }
 }
 
-export const processWidgetData = (data, config) => {
-  if (!data?.length || !config) return []
-  return data
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  return filterProps
 }
 
 export const SOURCE_WISE_CONFIG_MAP = {
-  processWidgetData,
+  buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,

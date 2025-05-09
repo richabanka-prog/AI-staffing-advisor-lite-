@@ -155,8 +155,8 @@ export const getCurrencySign = (data, currencyKey = "") => {
   }
 
   for (const key in firstDataObj) {
-    if (key.endsWith("currency") && firstDataObj[key].value) {
-      return firstDataObj[key].value;
+    if (key.toLocaleLowerCase().endsWith("currency") && firstDataObj[key]) {
+      return firstDataObj[key];
     }
   }
   return CURRENCY_SIGNS.DOLLAR;
@@ -170,8 +170,8 @@ export const getCurrencyKey = (data) => {
   const firstDataObj = data[0];
 
   for (const key in firstDataObj) {
-    if (key.toLocaleLowerCase().endsWith("currency") && firstDataObj[key].value) {
-      return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key].value];
+    if (key.toLocaleLowerCase().endsWith("currency") && firstDataObj[key]) {
+      return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key]];
     }
   }
   return CURRENCY_KEYS.DOLLAR;

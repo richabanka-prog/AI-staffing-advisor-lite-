@@ -34,9 +34,10 @@ const VIEW_MORE_DISABLED_TEXT =
 const JobQualityWidget = ({
   data,
   config,
+  filters,
   uiConfig,
   isLoading = false,
-  onViewMore,
+  onDetailedInisights,
   onDownload
 }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
@@ -129,18 +130,18 @@ const JobQualityWidget = ({
                   <Link
                     screenWidth={uiConfig?.width}
                     onMouseEnter={() => {
-                      if (config?.viewMoreDisabled) {
+                      if (filters?.isViewMoreDisabled) {
                         toggleInfo(true);
                       }
                     }}
                     onMouseLeave={() => {
-                      if (config?.viewMoreDisabled) {
+                      if (filters?.isViewMoreDisabled) {
                         toggleInfo(false);
                       }
                     }}
                     onClick={() => {
-                      if (!config?.viewMoreDisabled) {
-                        onViewMore();
+                      if (!filters?.isViewMoreDisabled) {
+                        onDetailedInisights();
                       }
                     }}
                   >
@@ -150,7 +151,7 @@ const JobQualityWidget = ({
                         <Arrow />
                       </>
                     )}
-                    <DetailedInsights disabled={config?.viewMoreDisabled} />
+                    <DetailedInsights disabled={filters?.isViewMoreDisabled} />
                   </Link>
                 )
               }

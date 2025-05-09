@@ -68,7 +68,8 @@ const getCircleText = (item, key, currencyKey) => {
 export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
   const maxHeight = 35;
   const maxWidth = 35;
-  if (isNullData(data, key)) {
+  const parsedData = key?.toLocaleLowerCase().includes("cta") ? data.map(item => ({ ...item, [key]: Number(item[key].split("%")[0]) })) : data
+  if (isNullData(parsedData, key)) {
     return [
       ...Array.from({ length: 5 }).map((_, index) => (
         <Circle
@@ -83,8 +84,8 @@ export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
     ];
   }
   const sorted = config?.isInitialDropdown
-    ? Object.values(data?.[0]?.[key]).sort((a, b) => a.value - b.value)
-    : data.sort((a, b) => a?.[key] - b?.[key]);
+    ? Object.values(parsedData?.[0]?.[key]).sort((a, b) => a.value - b.value)
+    : parsedData.sort((a, b) => a?.[key] - b?.[key]);
   const max = config?.isInitialDropdown
     ? sorted?.[sorted.length - 1]?.value || 0
     : sorted?.[sorted.length - 1]?.[key] || 0;

@@ -31,18 +31,6 @@ export const getTitleStyles = (count) => {
   };
 }
 
-export const getDrop = (value) => {
-  if (!value || value === "null") {
-    return "";
-  }
-
-  if (value === "NA") {
-    return value;
-  }
-
-  return `${value} Drop`;
-};
-
 export const parseFunnelData = (data, config, sortOrder) => {
   if (sortOrder) {
     const customSortOrder = sortOrder.split(",");
@@ -58,12 +46,12 @@ export const parseFunnelData = (data, config, sortOrder) => {
   return {
     stats: data.map((item) => ({
       title: item[config.titleKey],
-      value: Number(item[config.statKey]),
+      value: item[config.statKey],
       drop: item[config.dropKey],
     })),
     parsedData: data.map((item) => ({
       name: item[config.titleKey],
-      value: Number(item[config.statKey]),
+      value: item[config.statKey],
     })),
   };
 };

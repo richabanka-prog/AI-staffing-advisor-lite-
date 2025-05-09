@@ -20,6 +20,7 @@ export const Header = styled.div`
 export const Body = styled.div`
   height: 100%;
   flex: 1;
+  display: flex;
 `;
 
 export const Footer = styled.div`
@@ -31,16 +32,17 @@ export const DetailedInsightsContainer = styled.div`
   z-index: 2;
 `;
 
-export const Text = styled.div`
+export const TextContainer = styled.div`
   font-size: 0.9rem;
   font-weight: 400;
-  color: var(--plain-gray-400, #9fa6b2);
-  text-align: right;
-  font-style: normal;
-  line-height: normal;
+  color: #9fa6b2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   .span {
-    color: var(--plain-gray-500, #6b7280);
+    color: #6b7280;
     font-weight: 600;
   }
 `;

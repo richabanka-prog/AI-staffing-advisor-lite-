@@ -6,7 +6,7 @@ import {
   Body,
   Footer,
   DetailedInsightsContainer,
-  Text,
+  TextContainer,
 } from "./styles";
 import {
   constructChartOptions,
@@ -25,8 +25,9 @@ import { DASHBOARD_MAP } from "../../../constants/AppConstants";
 const JobCompensation = ({
   data,
   config,
-  onViewMore,
+  filters,
   uiConfig,
+  onDetailedInisights,
   onDownload
 }) => {
   const totalJobsData = getCompensationData(data?.[0], config?.jobCountKey);
@@ -78,17 +79,13 @@ const JobCompensation = ({
         }
         {
           (!isSalaryDataAvailable && totalJobsData > 0) && (
-            <Text>
-              Salary details are unavailable for all{" "}
+            <TextContainer>
+              Salary details are unavailable for all &nbsp;
               <span className="span">
-                {
-                  formatNumberThousandSeparatedWithoutCurrency(
-                    getCompensationData(data[0], config?.jobCountTargetKey, config?.jobCountValueKey)
-                  )
-                }
-                {" "}jobs
+                {formatNumberThousandSeparatedWithoutCurrency(totalJobsData)}
+                &nbsp;jobs
               </span>
-            </Text>
+            </TextContainer>
           )}
         {
           !!chartOptions && isSalaryDataAvailable && !!data?.length && (
@@ -102,7 +99,7 @@ const JobCompensation = ({
             <DetailedInsightsContainer
               screenWidth={uiConfig?.width}
               onClick={() =>
-                onViewMore(DASHBOARD_MAP?.jobCompensation?.dashboardKey, uiConfig)
+                onDetailedInisights(DASHBOARD_MAP?.jobCompensation?.dashboardKey, uiConfig)
               }
             >
               <DetailedInsights />
