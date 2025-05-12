@@ -74,3 +74,90 @@ export const buildEntityCountSummaryPayload = (params) => {
   const pageType = getPageType(params);
   return { payload, pageType }
 }
+
+export const searchHierarchyForPerformance = ({
+  filters,
+  hierarchy
+}) => {
+  let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, jobGroupName;
+  if (!!filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  ) {
+    campaignId = filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
+    clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
+    if (!!clientId) {
+      for (let account of hierarchy) {
+        const subAccounts = account.subAccounts
+        for (let subAccount of subAccounts) {
+          const clients = subAccount.clients;
+          const client = clients.find((cl) => cl.id === clientId)
+          if (!!client) {
+            accountId = account.id;
+            subAccountId = subAccount.id
+            agencyId = client.agencyId
+            break
+          }
+        }
+      }
+    }
+    if (!!campaignId) {
+      for (let account of hierarchy) {
+        const subAccounts = account.subAccounts
+        for (let subAccount of subAccounts) {
+          const clients = subAccount.clients;
+          const client = clients.find((cl) => {
+            const campaigns = cl.campaigns;
+            return !!campaigns.find((c) => c.id === campaignId);
+          });
+          if (!!client) {
+            clientId = client.id;
+            agencyId = client.agencyId
+            accountId = account.id;
+            subAccountId = subAccount.id
+            break
+          }
+        }
+      }
+    }
+    return {
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+      ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
+    }
+  } else if (!!filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
+    jobGroupId = filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
+
+    for (let account of hierarchy) {
+      for (let subAccount of account.subAccounts) {
+        for (let client of subAccount.clients) {
+          for (const campaign of client.campaigns) {
+            const jobGroup = campaign.jobGroups.find(
+              (group) => group.id === jobGroupId
+            );
+            if (jobGroup) {
+              accountId = account.id;
+              subAccountId = subAccount.id
+              clientId = client.id;
+              agencyId = client.agencyId
+              campaignId = campaign.id;
+              jobGroupName = jobGroup.name
+              break;
+            }
+          }
+        }
+      }
+    }
+    return {
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+      jobGroupName
+    }
+  }
+}
+

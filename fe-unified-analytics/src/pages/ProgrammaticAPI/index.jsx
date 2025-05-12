@@ -17,16 +17,17 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { buildPayload, getOrderedWidgets } from "./helpers";
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
+import { downloadWidget } from "../../services/apis";
 
 const ProgrammaticAPI = ({
   filters,
   advancedFilterOptions,
-  setViewMoreDb,
-  onFiltersChange
+  onDetailedInsights,
+  onFiltersChange,
+  onGlobalFilterChange
 }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -96,33 +97,36 @@ const ProgrammaticAPI = ({
     }
   }
 
+  const handleGlobalFilterChange = (filters) => {
+    onGlobalFilterChange(filters)
+  }
+
   const handleDownloadSubmit = async (opt) => {
-    console.log({ opt })
-    // if (!!widgetPayload) {
-    //   toggleDownloading(true)
-    //   try {
-    //     const params = {
-    //       apply_formatting: true,
-    //       apply_vis: true
-    //     }
-    //     const response = await getReportsDownloadUsingRunInlineQuery(
-    //       getDownloadPayload(widgetPayload, CONFIG_MAP[dbDetails?.dashboardKey], downloadWidgetType),
-    //       format,
-    //       params
-    //     );
-    //     downloadCSV(response, dbDetails?.title, format);
-    //     toggleDownloading(false)
-    //     toggleDownloadPopup(false)
-    //   } catch (error) {
-    //     console.log("Error during widget download", error)
-    //     alert("Error in downloading report. Please try again later.", "error")
-    //     toggleDownloading(false)
-    //   }
-    // }
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters, advancedFilterOptions })
+        const params = { format: opt }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
+        parseDownloadedFile({ response, format: opt, name: widget.widgetId })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
   }
 
   const handleDetailedInisights = (id) => {
     console.log({ id })
+    onDetailedInsights(id)
+    // navigate(({
+    //   pathname: JOB_QUALITY_ROUTE,
+    //   search: `?${searchParams.toString()}`
+    // }))
   }
 
   const Load = (flex = "1") => (
@@ -147,7 +151,8 @@ const ProgrammaticAPI = ({
                       config={configs[widget.widgetId]}
                       filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters, config: configs[widget.widgetId] }) : null}
                       onFilterChange={handleFilterChange}
-                      onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
+                      onGlobalFilterChange={handleGlobalFilterChange}
+                      onDetailedInisights={(id) => handleDetailedInisights(id)}
                       onDownload={() => handleOnDownload(widget.widgetId)}
                     />
                   </SkeletonContainer>

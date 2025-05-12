@@ -15,6 +15,7 @@ import {
   FiltersContainer,
   LoaderContainer,
   WidgetsContainer,
+  WidgetContainer,
   CompensationWidgets,
   HomeButtonLink,
   HomeButtomText,
@@ -165,29 +166,35 @@ const JobCompensation = ({
         </FiltersContainer>
         <WidgetsContainer>
           <CompensationWidgets>
-            <JobCompensationCompareWidget
-              data={JOB_COMPENSATION_COMPARE_DATA}
-              config={JOB_COMPENSATION_COMPARE_CONFIG}
-              filters={{
-                "entity": "Category"
-              }}
-            />
-            <PublisherAnalysisWidget
-              data={PUBLISHER_ANALYSIS_DATA}
-              config={PUBLISHER_ANALYSIS_CONFIG}
-              filter={"Category"}
-            />
+            <WidgetContainer>
+              <JobCompensationCompareWidget
+                data={JOB_COMPENSATION_COMPARE_DATA}
+                config={JOB_COMPENSATION_COMPARE_CONFIG}
+                filters={{
+                  "entity": "Category"
+                }}
+              />
+            </WidgetContainer>
+            {/* <WidgetContainer>
+              <PublisherAnalysisWidget
+                data={PUBLISHER_ANALYSIS_DATA}
+                config={PUBLISHER_ANALYSIS_CONFIG}
+                filter={"Category"}
+              />
+            </WidgetContainer> */}
           </CompensationWidgets>
-          <TableWidget
-            data={TABLE_DATA}
-            config={TABLE_CONFIG}
-            filters={[
-              "Category"
-            ]}
-          />
+          <WidgetContainer>
+            <TableWidget
+              data={TABLE_DATA}
+              config={TABLE_CONFIG}
+              filters={[
+                "Category"
+              ]}
+            />
+          </WidgetContainer>
         </WidgetsContainer>
-      </Body>
-    </JobCompensationContainer>
+      </Body >
+    </JobCompensationContainer >
   );
 };
 

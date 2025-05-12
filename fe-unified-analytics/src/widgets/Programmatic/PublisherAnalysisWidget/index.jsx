@@ -69,7 +69,7 @@ const getInitialDropdownSelectedOptionValue = (data, config) => {
     return null;
   }
 
-  const initialDropdownOption = data?.[0]?.[config?.dimensionKey];
+  const initialDropdownOption = data?.[0]?.[config?.dimensionKey]?.value;
 
   return initialDropdownOption;
 };

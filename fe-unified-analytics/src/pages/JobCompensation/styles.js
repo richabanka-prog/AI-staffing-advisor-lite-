@@ -21,6 +21,7 @@ export const Body = styled.div`
   gap: 1rem;
   flex: 1;
   height: 100%;
+  overflow-y: auto;
 `;
 export const FiltersContainer = styled.div`
   height: 100%;
@@ -37,7 +38,9 @@ export const WidgetsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  flex: 1;
+  height: 100%;
+  flex: 1 1 auto;
+  overflow-y: auto;
 `;
 export const CompensationWidgets = styled.div`
   display: flex;
@@ -50,6 +53,10 @@ export const CompensationWidgets = styled.div`
   ${JobCompensationCompareContainer} {
     border-radius: 0.5rem;
   }
+`;
+export const WidgetContainer = styled.div`
+  flex: 1;
+  overflow-y: auto;
 `;
 
 export const HomeButtonLink = styled.div`

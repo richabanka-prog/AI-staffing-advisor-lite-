@@ -3,8 +3,8 @@ import { HiringFunnelContainer } from "../../../widgets/Programmatic/HiringFunne
 
 export const DetailedInsightsAPIContainer = styled.div`
   width: 100%;
-  height: calc(100vh - 3rem);
-  display: inline-flex;
+  height: calc(100vh - 4rem);
+  display: flex;
   gap: 1rem;
   padding: 1.5rem;
 
@@ -32,8 +32,7 @@ export const WidgetsContainer = styled.div`
 `;
 export const WidgetContainer = styled.div`
   flex: 2;
-  width: 100%;
-  height: 100%;
+  overflow-y: auto;
 `;
 export const TableContainer = styled.div`
   flex: 3;
