@@ -21,7 +21,6 @@ const SearchBox = ({
     if (!!inputRef?.current) {
       inputRef.current?.addEventListener('focus', () => {
         setTimeout(() => {
-          console.log("scrolling into view")
           if (!!inputRef?.current) {
             inputRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
