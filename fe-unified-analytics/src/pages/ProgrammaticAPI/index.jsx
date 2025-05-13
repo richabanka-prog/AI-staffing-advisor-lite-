@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
@@ -18,10 +18,11 @@ import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsight
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
-import { DETAILED_INSIGHTS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { DETAILED_INSIGHTS_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import Mixpanel from "../../services/MixPanel";
 
 const ProgrammaticAPI = ({
   filters,
@@ -34,13 +35,16 @@ const ProgrammaticAPI = ({
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { apiDashboards } = useGlobalDataStore(useShallow((state) => ({
-    apiDashboards: state.apiDashboards
+  const { apiDashboards, apiDurationTimer } = useGlobalDataStore(useShallow((state) => ({
+    apiDashboards: state.apiDashboards,
+    apiDurationTimer: state.apiDurationTimer
   })))
 
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const [isDownloading, toggleDownloading] = useState(false);
+  const [isFirstRun, toggleFirstRun] = useState(true);
+  const runTimer = useRef(null);
 
   const widgets = useMemo(() => {
     const widgetList = apiDashboards?.programmatic?.main || []
@@ -60,7 +64,7 @@ const ProgrammaticAPI = ({
   const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({ filters, advancedFilterOptions, widgets: widgets?.flatMap(row => row) }));
 
   const loaders = useMemo(() => {
-    if (!widgets?.length) return []
+    if (!widgets?.length) return {}
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
@@ -144,6 +148,42 @@ const ProgrammaticAPI = ({
       return
     }
   }
+
+  useEffect(() => {
+    const isLoading = Object.values(loaders).some(loader => !!loader)
+    if (isLoading && !runTimer.current) {
+      runTimer.current = performance.now()
+      return
+    }
+    if (!isLoading && runTimer.current) {
+      const apiRunTime = performance.now() - runTimer.current
+      if (isFirstRun) {
+        const { hierarchy, productsAPI } = apiDurationTimer
+        const total = hierarchy + productsAPI + apiRunTime
+        console.log("Programmatic dashboard API load profile:", {
+          hierarchy: `${(hierarchy / 1000).toFixed(2)}s`,
+          productsAPI: `${(productsAPI / 1000).toFixed(2)}s`,
+          apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
+          total: `${(total / 1000).toFixed(2)}s`,
+        })
+        Mixpanel.trackEvent('Programmatic dashboard API load profile:', {
+          hierarchy,
+          productsAPI,
+          apiRunTime,
+          total,
+        });
+        toggleFirstRun(false)
+        runTimer.current = null
+      } else {
+        console.log("Programmatic dashboard API load time:", {
+          apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
+        })
+        Mixpanel.trackEvent('Programmatic dashboard API load time:', {
+          apiRunTime,
+        });
+      }
+    }
+  }, [loaders, apiDurationTimer, isFirstRun])
 
   const Load = (flex = "1") => (
     <LoadingContainer style={{ flex }}>
