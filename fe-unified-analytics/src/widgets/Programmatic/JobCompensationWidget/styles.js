@@ -34,7 +34,6 @@ export const Footer = styled.div`
 `;
 
 export const DetailedInsightsContainer = styled.div`
-  z-index: 2;
 `;
 
 export const TextContainer = styled.div`

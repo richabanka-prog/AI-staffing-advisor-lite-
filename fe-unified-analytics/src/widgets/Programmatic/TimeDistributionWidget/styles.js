@@ -35,12 +35,7 @@ export const DownloadContainer = styled.div`
   gap: 0.8rem;
 `;
 export const DetailedInsightsContainer = styled.a`
-  color: #283593;
-  font-weight: 500;
-  font-size: 0.9rem;
-  cursor: pointer;
   align-self: flex-end;
-  z-index: 2;
 `;
 export const TextContainer = styled.div`
   display: flex;

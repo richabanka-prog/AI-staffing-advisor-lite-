@@ -23,7 +23,6 @@ export const Footer = styled.div`
   align-items: center;
 `;
 export const DetailedInsightsContainer = styled.div`
-  z-index: 2;
   position: relative;
 `;
 export const StatsContainer = styled.div`

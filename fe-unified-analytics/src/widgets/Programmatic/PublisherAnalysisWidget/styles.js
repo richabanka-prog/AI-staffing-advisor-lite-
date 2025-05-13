@@ -87,5 +87,4 @@ export const LegendText = styled.span`
   color: #6b7280;
 `;
 export const DetailedInsightsContainer = styled.a`
-  z-index: 2;
 `;

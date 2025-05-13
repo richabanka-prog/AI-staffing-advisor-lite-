@@ -52,7 +52,6 @@ export const Label = styled.label`
 `;
 export const DetailedInsightsContainer = styled.a`
   align-self: flex-end;
-  z-index: 2;
 `;
 export const Legend = styled.span`
   display: flex;

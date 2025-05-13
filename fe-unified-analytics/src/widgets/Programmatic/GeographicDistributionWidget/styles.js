@@ -43,7 +43,6 @@ export const EmptyContainer = styled.div`
   }
 `;
 export const DetailedInsightsContainer = styled.a`
-  z-index: 2;
 `;
 export const CountryFilterContainer = styled.div`
   padding: 1rem;

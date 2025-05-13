@@ -16,6 +16,8 @@ import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../u
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
+const TICK_INTERVAL_PER_WEEK = 24 * 3600 * 1000 * 7
+
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
   { key: "Weekly", display: "Weekly" },
@@ -27,7 +29,6 @@ export const parseMetrics = ({
   config,
   filter
 }) => {
-  // data, metricTargetKey, metricValueKey, dateKey) => {
   const sources = Object.keys(data[0][filter.key]);
   const dates = data.map((d) => d[config.dateKey]);
   const parsedData = sources.map((source) => ({
@@ -62,7 +63,6 @@ export const constructChartOptions = ({
     chart: {
       type: "areaspline",
       height: getChartHeight(uiConfig?.width, config, 240, 280, 300),
-      marginRight: 80,
     },
     title: {
       text: "",
@@ -72,7 +72,9 @@ export const constructChartOptions = ({
     },
     xAxis: {
       type: "datetime",
-      gridLineWidth: 1,
+      ...(timeFilter?.display === "Weekly" && {
+        tickInterval: TICK_INTERVAL_PER_WEEK,
+      }),
       labels: {
         style: {
           color: "#777777",
@@ -137,7 +139,7 @@ export const constructChartOptions = ({
     plotOptions: {
       series: {
         stacking: "normal",
-      },
+      }
     },
     credits: {
       enabled: false,

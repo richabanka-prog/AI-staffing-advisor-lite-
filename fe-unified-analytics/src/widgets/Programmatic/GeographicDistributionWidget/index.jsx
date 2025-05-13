@@ -253,7 +253,6 @@ const GeographicDistributionWidget = ({
                     ? DROPDOWN_BUTTON_STYLE
                     : {}
                 }
-                style={{ zIndex: 2 }}
               />
             )
           }

@@ -51,7 +51,6 @@ export const Text = styled.span`
   color: #475467;
 `;
 export const DetailedInsightsContainer = styled.a`
-  z-index: 2;
   position: relative;
 `;
 export const InfoContainer = styled.div`
