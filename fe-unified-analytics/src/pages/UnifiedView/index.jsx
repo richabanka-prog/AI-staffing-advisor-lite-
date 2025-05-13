@@ -61,7 +61,7 @@ const UnifiedView = ({
       const dataStartMonth = startOfMonth(threeMonthsAgo)
       const endDateStr = date.split(" to ")[1].split(" ")?.[0] || ""
       const endDate = parseDateToCurrentTimezone(endDateStr)
-      const diff = differenceInDays(endDate, startDate)
+      const diff = differenceInDays(endDate, startDate) || 1
       const overviewStartDate = subDays(startDate, diff)
       if (isSameDay(overviewStartDate, dataStartMonth) || isAfter(overviewStartDate, dataStartMonth)) {
         trendUseOldNewTable = "NEW"
