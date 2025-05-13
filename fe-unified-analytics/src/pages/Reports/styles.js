@@ -182,7 +182,7 @@ export const LoaderContainer = styled.div`
 
 export const TabContainer = styled.div`
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
   background-color: #ffffff;
   align-items: center;
 
@@ -402,4 +402,22 @@ export const TabListItemTitleContainer = styled.div`
 
 export const IconContainer = styled.span`
   position: relative;
+`;
+
+export const SelectMoreButtonContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap:4px;
+  cursor: pointer;
+  position: relative;
+`;
+
+export const SelectMoreContainer = styled.div`
+  position: relative;
+`;
+
+export const SelectMoreButtonText = styled.span`
+  font-size: 14px;
+  font-weight: 500;
+  color: #303F9F;
 `;

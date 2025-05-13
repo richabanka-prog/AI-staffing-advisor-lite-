@@ -45,6 +45,9 @@ import {
   ButtonsDropdownContainer,
   PaginationTextContainer,
   PaginationContainer,
+  SelectMoreButtonContainer,
+  SelectMoreButtonText,
+  SelectMoreContainer,
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -136,6 +139,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
 import useInterval from '../../utils/useInterval';
 import Nav from './Nav';
+import ReportsFilterDropdown from '../../components/ReportsFilterDropdown';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -198,7 +202,7 @@ const Reports = ({
   const [downloadFormat, setDownloadFormat] = useState("")
   const [locationState, setLocationState] = useState(null)
   const prevFilters = useRef(null);
-
+  const [isSelectMoreOpen, toggleSelectMore] = useState(false);
   const {
     data: { data: campaignMetrics = [] } = {},
     isLoading: isCampaignMetricsLoading,
@@ -872,9 +876,13 @@ const Reports = ({
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
+  console.log("reports tabs", REPORTS_TABS);
+
   const tabOptions = REPORTS_TABS
     .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === false)) ? false : true)
     .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
+
+  console.log("tab options", tabOptions);
 
   const handleTabDropdownModalClose = () => {
     setIsTabDropdownOpen(false);
@@ -918,6 +926,15 @@ const Reports = ({
             });
           }}
         />
+        <SelectMoreContainer>
+          <SelectMoreButtonContainer onClick={() => toggleSelectMore(!isSelectMoreOpen)}>
+            <Icon name="plus" height={16} width={16} style={{ color: "#303F9F" }}/>
+            <SelectMoreButtonText>Select more</SelectMoreButtonText>
+          </SelectMoreButtonContainer>
+          {isSelectMoreOpen && (
+            <ReportsFilterDropdown tabs={tabOptions}/>
+          )}
+        </SelectMoreContainer>
       </TabContainer>
       <TabDropdownContainer>
         <TabDropdownButton onClick={handleTabDropdownOpen}>
