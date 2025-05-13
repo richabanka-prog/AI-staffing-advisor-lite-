@@ -442,8 +442,8 @@ export const ButtonsContainer = styled.div`
 `;
 
 export const CalendarButton = styled.button`
-  background-color: ${props => props.submit ? '#303F9F' : '#FFFFFF'};
-  color: ${props => props.submit ? '#FFFFFF' : '#374151'};
+  background-color: ${props => props.submit ? props.disabled ? '#E8EAF6' : '#303F9F' : '#FFFFFF'};
+  color: ${props => props.submit ? props.disabled ? '#A0AEC0' : '#FFFFFF' : '#374151'};
   border: ${props => props.submit ? 'none' : '1px solid #CBD5E0'};
   font-weight: 500;
   font-size: 0.9rem;

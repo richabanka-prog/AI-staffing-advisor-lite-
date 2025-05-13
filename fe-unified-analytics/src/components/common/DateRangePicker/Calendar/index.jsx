@@ -323,6 +323,7 @@ class Calendar extends PureComponent {
                   minDate={this.props.minDate}
                   maxDate={this.props.maxDate}
                   inputType={0} // 0 for start date
+                  toggleDateValidity={this.props.toggleDateValidity}
                 />
               </div>
               <div className={styles.dateInputContainer}>
@@ -351,6 +352,7 @@ class Calendar extends PureComponent {
                   minDate={this.props.minDate}
                   maxDate={this.props.maxDate}
                   inputType={1} // 1 for end date
+                  toggleDateValidity={this.props.toggleDateValidity}
                 />
               </div>
             </div>
@@ -593,8 +595,8 @@ Calendar.defaultProps = {
   maxDate: addYears(new Date(), 20),
   minDate: addYears(new Date(), -100),
   rangeColors: ['#3d91ff', '#3ecf8e', '#fed14c'],
-  startDatePlaceholder: 'Early',
-  endDatePlaceholder: 'Continuous',
+  startDatePlaceholder: 'Enter start date',
+  endDatePlaceholder: 'Enter end date',
   editableDateInputs: false,
   dragSelectionEnabled: true,
   fixedHeight: false,

@@ -55,6 +55,7 @@ const Datepicker = ({
   const [isOpen, togglePicker] = useState(false)
   const [isWeekOptionOpen, toggleWeekOption] = useState(false)
   const [weekOptions, setWeekOptions] = useState(null)
+  const [isDateValid, setIsDateValid] = useState(true);
 
   const [state, setState] = useState([
     {
@@ -481,6 +482,7 @@ const Datepicker = ({
                         dateDisplayFormat="dd MMM yyyy"
                         selectedWeeks={weekOptions}
                         retainEndDateOnFirstSelection={true}
+                        toggleDateValidity={setIsDateValid}
                       ></DateRange>
                       <ButtonsContainer>
                         <CalendarButton
@@ -489,13 +491,14 @@ const Datepicker = ({
                             setDateRange(prevState.range);
                             toggleWeekOption(false)
                             togglePicker(false)
+                            setIsDateValid(true)
                           }}
                         >
                           Cancel
                         </CalendarButton>
                         <CalendarButton
                           submit
-                          disabled={!isValid}
+                          disabled={!isDateValid}
                           onClick={onSubmit}
                         >
                           Apply
