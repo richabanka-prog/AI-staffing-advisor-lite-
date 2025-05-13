@@ -19,6 +19,7 @@ class DateInput extends PureComponent {
 
   componentDidUpdate(prevProps) {
     const { value } = prevProps;
+    const { toggleDateValidity } = this.props;
 
     if (!isEqual(value, this.props.value)) {
       const formatted = this.formatDate(this.props);
@@ -27,6 +28,7 @@ class DateInput extends PureComponent {
         value: formatted,
         invalid: !isValueValid
       });
+      toggleDateValidity(isValueValid);
     }
   }
 
