@@ -322,6 +322,7 @@ class Calendar extends PureComponent {
                   onFocus={() => this.handleRangeFocusChange(i, 0)}
                   minDate={this.props.minDate}
                   maxDate={this.props.maxDate}
+                  inputType={0} // 0 for start date
                 />
               </div>
               <div className={styles.dateInputContainer}>
@@ -349,6 +350,7 @@ class Calendar extends PureComponent {
                   onFocus={() => this.handleRangeFocusChange(i, 1)}
                   minDate={this.props.minDate}
                   maxDate={this.props.maxDate}
+                  inputType={1} // 1 for end date
                 />
               </div>
             </div>

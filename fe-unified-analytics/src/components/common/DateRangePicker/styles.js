@@ -57,5 +57,8 @@ export default {
   dateInputContainer: 'rdrDateInputContainer',
   dateInputTitle: 'rdrDateInputTitle',
   calendarContainer: 'rdrCalendarContainer',
-  weekNumberContainer: 'rdrWeekNumberContainer'
+  weekNumberContainer: 'rdrWeekNumberContainer',
+  warningContainer: 'rdrWarningContainer',
+  warningTooltip: 'rdrWarningTooltip',
+  warningTooltipArrow: 'rdrWarningTooltipArrow'
 };

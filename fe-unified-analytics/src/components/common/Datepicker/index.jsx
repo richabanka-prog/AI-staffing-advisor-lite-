@@ -256,7 +256,7 @@ const Datepicker = ({
 
   const today = new Date();
   const todayDate = new Date(today.setDate(today.getDate()));
-  const oneYearPrev = new Date(today.setFullYear(today.getFullYear() - 1));
+  const minDate = new Date("2022-01-01");
 
   const handleDateChange = (item) => {
     setState([item.selection]);
@@ -471,7 +471,7 @@ const Datepicker = ({
                         showSelectionPreview={true}
                         navigateToDate={dateRange?.[0]}
                         maxDate={todayDate}
-                        minDate={oneYearPrev}
+                        minDate={minDate}
                         preventSnapRefocus={true}
                         showWeekNumbers={true}
                         showDateInputTitle={true}

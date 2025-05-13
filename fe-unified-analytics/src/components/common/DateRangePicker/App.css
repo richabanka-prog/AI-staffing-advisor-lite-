@@ -645,3 +645,36 @@
   font-weight: 400;
   line-height: 18px;
  }
+
+ .rdrWarningContainer {
+  position: relative;
+}
+
+.rdrWarningTooltip {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  min-width: fit-content;
+  text-wrap: nowrap;
+  background-color: #FFF;
+  border-radius: 4px;
+  box-shadow: 0px 20px 25px 0px rgba(0, 0, 0, 0.10), 0px 10px 10px 0px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-size: 12px;
+  color : #718096;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+.rdrWarningTooltipArrow {
+  position: absolute;
+  bottom: -5px;
+  right: 63px;
+  width: 10px;
+  height: 10px;
+  background-color: #FFF;
+  transform: rotate(45deg);
+}

@@ -2,7 +2,7 @@ import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import { format, parse, isValid, isEqual, isWithinInterval } from 'date-fns';
-
+import Icon from '../../Icon';
 class DateInput extends PureComponent {
   constructor(props, context) {
     super(props, context);
@@ -11,6 +11,7 @@ class DateInput extends PureComponent {
       invalid: false,
       changed: false,
       value: this.formatDate(props),
+      isErrorIconHovered: false,
     };
     this.inputRef = React.createRef();
   }
@@ -19,7 +20,12 @@ class DateInput extends PureComponent {
     const { value } = prevProps;
 
     if (!isEqual(value, this.props.value)) {
-      this.setState({ value: this.formatDate(this.props) });
+      const formatted = this.formatDate(this.props);
+      const isValueValid = value && isValid(value);
+      this.setState({ 
+        value: formatted,
+        invalid: !isValueValid
+      });
     }
   }
 
@@ -42,7 +48,6 @@ class DateInput extends PureComponent {
 
     if(!isWithinInterval(value, {start: minDate, end: maxDate})){
       this.setState({ invalid: true });
-      return;
     }
 
     if (isValid(parsed)) {
@@ -74,7 +79,7 @@ class DateInput extends PureComponent {
 
   render() {
     const { className, readOnly, placeholder, ariaLabel, disabled, onFocus, minDate, maxDate } = this.props;
-    const { value, invalid } = this.state;
+    const { value, invalid, isErrorIconHovered } = this.state;
 
     return (
       <span className={classnames('rdrDateInput', className)}>
@@ -90,7 +95,22 @@ class DateInput extends PureComponent {
           onBlur={this.onBlur(minDate, maxDate)}
           onFocus={onFocus}
         />
-        {invalid && <span className="rdrWarning">&#9888;</span>}
+        {invalid && 
+        <div className='rdrWarningContainer'>
+          <Icon name="error-outline-red" height={16} width={16} style={{ position: 'absolute', right: '10px', top: '8px'}} 
+            onMouseOver={() => {
+              this.setState({ isErrorIconHovered: true });
+            }}
+            onMouseLeave={() => {
+              this.setState({ isErrorIconHovered: false });
+            }}
+          />
+          {isErrorIconHovered && <div className='rdrWarningTooltip'>
+            {this.props.inputType === 0 ? "Select dates starting from 2022 onward" : "Select a date up to today"}
+            <div className='rdrWarningTooltipArrow'></div>
+            </div>}
+        </div>
+        }
       </span>
     );
   }
