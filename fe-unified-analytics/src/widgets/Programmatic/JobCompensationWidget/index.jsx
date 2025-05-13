@@ -73,7 +73,7 @@ const JobCompensation = ({
           )
         }
       </Header>
-      <Body>
+      <Body isEmpty={!isSalaryDataAvailable && totalJobsData > 0}>
         {
           !totalJobsData && <WidgetEmptyState />
         }

@@ -29,9 +29,6 @@ export const Filters = styled.div`
 `;
 export const Body = styled.div`
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 `;
 export const Footer = styled.div`
   display: flex;
