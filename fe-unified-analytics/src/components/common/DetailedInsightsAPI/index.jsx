@@ -260,33 +260,29 @@ const DetailedInsightsAPI = ({
         }
         {
           (widgetResponseStatus === "success" && !!widgetData) && (
-            <WidgetContainer>
-              <WidgetComponent
-                data={widgetData}
-                config={CONFIG_MAP[dbDetails?.dashboardKey]?.widgetConfig}
-                filters={widgetAndTableFilters}
-                uiConfig={{ width: window.innerWidth }}
-                onDownload={() => {
-                  toggleDownloadPopup(true)
-                  setDownloadWidgetType("chart")
-                }}
-              />
-            </WidgetContainer>
+            <WidgetComponent
+              data={widgetData}
+              config={CONFIG_MAP[dbDetails?.dashboardKey]?.widgetConfig}
+              filters={widgetAndTableFilters}
+              uiConfig={{ width: window.innerWidth }}
+              onDownload={() => {
+                toggleDownloadPopup(true)
+                setDownloadWidgetType("chart")
+              }}
+            />
           )
         }
         {
           (widgetResponseStatus === "success" && !!tableData) && (
-            <TableContainer>
-              <TableWidget
-                data={tableData}
-                config={CONFIG_MAP[dbDetails?.dashboardKey]?.tableConfig}
-                filters={widgetAndTableFilters}
-                onDownload={() => {
-                  toggleDownloadPopup(true)
-                  setDownloadWidgetType("table")
-                }}
-              />
-            </TableContainer>
+            <TableWidget
+              data={tableData}
+              config={CONFIG_MAP[dbDetails?.dashboardKey]?.tableConfig}
+              filters={widgetAndTableFilters}
+              onDownload={() => {
+                toggleDownloadPopup(true)
+                setDownloadWidgetType("table")
+              }}
+            />
           )
         }
       </WidgetsContainer>

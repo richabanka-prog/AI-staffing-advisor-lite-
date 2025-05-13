@@ -928,6 +928,7 @@ function MainApp() {
                   dbDetails={dbDetails}
                   isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
                   onAdvancedFilterChange={onAdvancedFilterChange}
+                  setDbDetails={setDbDetails}
                 />
               }
             />

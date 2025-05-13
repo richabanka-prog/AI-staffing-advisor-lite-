@@ -46,16 +46,15 @@ const JobQualityWidget = ({
   const optimisedScore = getOptimisedScore(data?.[0], config)
   const originalLeft = (() => {
     const val = originalScore.split("%")[0]
-    if (val >= 0 && val <= 15) return `calc(${val}% - 16px)`
-    if (val >= 85 && val <= 100) return `calc(${val}% - 32px)`
-    return `calc(${originalScore} - 16px)`
+    if (val >= 0 && val <= 50) return `calc(${val}% - 16px)`
+    if (val >= 50 && val <= 85) return `calc(${val}% - 32px)`
+    return `calc(${originalScore} - 58px)`
   })()
-
   const optimisedLeft = (() => {
     const val = optimisedScore.split("%")[0]
-    if (val >= 0 && val <= 15) return `calc(${val}% - 16px)`
-    if (val >= 85 && val <= 100) return `calc(${val}% - 32px)`
-    return `calc(${optimisedScore} - 16px)`
+    if (val >= 0 && val <= 50) return `calc(${val}% - 16px)`
+    if (val >= 50 && val <= 85) return `calc(${val}% - 32px)`
+    return `calc(${optimisedScore} - 58px)`
   })()
   const jobCount = getJobCount(data?.[0], config)
 
@@ -136,8 +135,8 @@ const JobQualityWidget = ({
                         <LabelText>High</LabelText>
                       </Labels>
                       <BannerText>{`Optimisation can increase your original score up to  ${optimisedScore} 🚀`}</BannerText>
-                      <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalScore }} />
-                      <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedScore }} />
+                      <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalLeft }} />
+                      <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedLeft }} />
                     </ScoreComparisonBanner>
                   </>
                 )
@@ -158,7 +157,7 @@ const JobQualityWidget = ({
                     }}
                     onClick={() => {
                       if (!filters?.isViewMoreDisabled) {
-                        onDetailedInisights();
+                        onDetailedInisights("jobQuality");
                       }
                     }}
                   >

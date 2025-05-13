@@ -44,9 +44,6 @@ export const CONFIG_MAP = {
   [DASHBOARD_MAP.hiringFunnel.dashboardKey]: HIRING_FUNNEL_CONFIG_MAP,
   [DASHBOARD_MAP.publisherAnalysis.dashboardKey]: PUBLISHER_ANALYSIS_CONFIG_MAP,
   [DASHBOARD_MAP.compareWidget.dashboardKey]: COMPARE_CONFIG_MAP,
-  [DASHBOARD_MAP.timeDistribution.dashboardKey]: TIME_DISTRIBUTION_CONFIG_MAP,
-  [DASHBOARD_MAP.geographicDistribution.dashboardKey]: GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP,
-  [DASHBOARD_MAP.sourceWise.dashboardKey]: SOURCE_WISE_CONFIG_MAP,
 }
 
 export const getLookerFilterWithoutDashboardId = (lookerFilter) => {

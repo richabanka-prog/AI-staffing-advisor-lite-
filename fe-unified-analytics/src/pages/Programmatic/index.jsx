@@ -28,6 +28,7 @@ import Upgrade from "../Upgrade";
 import DetailedInsightsFigmaEmbed from "../../components/SalesDemo/DetailedInsightsFigmaEmbed";
 import DetailedInsightsAPI from "../../components/common/DetailedInsightsAPI";
 import ProgrammaticAPI from "../ProgrammaticAPI";
+import ViewMore from "../../components/ViewMore";
 
 import {
   DEVICE_SIZES_PX,
@@ -43,7 +44,7 @@ import {
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import Mixpanel from "../../services/MixPanel";
-import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters, searchHierarchyForPerformance, WIDGET_LOCAL_FILTERS } from "./helpers";
+import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters, searchHierarchyForPerformance, WIDGET_LOCAL_FILTERS } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
@@ -60,6 +61,7 @@ export const Programmatic = ({
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
+  setDbDetails
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -336,6 +338,12 @@ export const Programmatic = ({
     return classMap
   })()
 
+  const isDetailedInsightsAPIEnabled = useMemo(() => {
+    if (!viewMoreDb) return false
+    const isDetailedInsightsAPIEnabled = DETAILED_INSIGHTS_API_DASHBOARDS.includes(viewMoreDb?.dashboardKey)
+    return isDetailedInsightsAPIEnabled
+  }, [viewMoreDb])
+
   const isLoading = !products?.length || !hierarchy;
 
   const isLocked = !products?.length ||
@@ -401,6 +409,7 @@ export const Programmatic = ({
                 setLocalFilters(lf => ({ ...lf, ...opt }))
               }}
               onGlobalFilterChange={handleGlobalFilterChange}
+              setDbDetails={setDbDetails}
             />
           )
         }
@@ -419,11 +428,20 @@ export const Programmatic = ({
               isDialogOpen && (
                 <Modal onClose={() => toggleDialog(false)}>
                   <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                    <DetailedInsightsAPI
-                      dbDetails={viewMoreDb}
-                      advancedFilters={advancedFilters}
-                      advancedFilterOptions={advancedFilterOptions}
-                    />
+                    {
+                      isDetailedInsightsAPIEnabled ?
+                        <DetailedInsightsAPI
+                          dbDetails={viewMoreDb}
+                          advancedFilters={advancedFilters}
+                          advancedFilterOptions={advancedFilterOptions}
+                        />
+                        :
+                        <ViewMore
+                          dbDetails={viewMoreDb}
+                          advancedFilters={advancedFilters}
+                          advancedFilterOptions={advancedFilterOptions}
+                        />
+                    }
                   </Dialog>
                 </Modal>
               )

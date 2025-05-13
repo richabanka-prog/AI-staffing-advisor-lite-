@@ -31,7 +31,8 @@ function MainContent({
   setJobGroupDetails,
   dbDetails,
   isCurrentDashboardUADashboard,
-  onAdvancedFilterChange
+  onAdvancedFilterChange,
+  setDbDetails
 }) {
   const {
     globalFilters,
@@ -123,6 +124,7 @@ function MainContent({
                 onAdvancedFilterChange(advFilters, advancedFilterOptions)
               }}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              setDbDetails={setDbDetails}
             />
           }
         />

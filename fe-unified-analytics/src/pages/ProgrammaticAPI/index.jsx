@@ -18,16 +18,18 @@ import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsight
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
-import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { DETAILED_INSIGHTS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
 
 const ProgrammaticAPI = ({
   filters,
   advancedFilterOptions,
   onDetailedInsights,
   onFiltersChange,
-  onGlobalFilterChange
+  onGlobalFilterChange,
+  setDbDetails
 }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -121,12 +123,26 @@ const ProgrammaticAPI = ({
   }
 
   const handleDetailedInisights = (id) => {
-    console.log({ id })
-    onDetailedInsights(id)
-    // navigate(({
-    //   pathname: JOB_QUALITY_ROUTE,
-    //   search: `?${searchParams.toString()}`
-    // }))
+    const config = DASHBOARD_MAP[id]
+    if (id === "jobCompensation") {
+      const params = Object.fromEntries([...searchParams]);
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      setDbDetails({ ...config });
+      navigate({
+        pathname: DETAILED_INSIGHTS_ROUTE,
+        search: urlSearchParams,
+      });
+    } else if (id === "jobQuality") {
+      const params = Object.fromEntries([...searchParams]);
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      navigate({
+        pathname: JOB_QUALITY_ROUTE,
+        search: urlSearchParams,
+      });
+    } else if (!!config) {
+      onDetailedInsights({ ...config })
+      return
+    }
   }
 
   const Load = (flex = "1") => (
