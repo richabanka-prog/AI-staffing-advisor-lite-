@@ -20,7 +20,12 @@ export const Header = styled.div`
 export const Body = styled.div`
   height: 100%;
   flex: 1;
-  display: ${({ isEmpty }) => isEmpty ? "flex" : "block"};
+  display: flex;
+  align-items: center;
+
+  & > * {
+    flex: 1;
+  }
 `;
 
 export const Footer = styled.div`
