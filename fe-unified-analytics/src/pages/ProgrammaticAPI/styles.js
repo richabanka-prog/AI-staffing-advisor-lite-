@@ -30,7 +30,7 @@ export const SkeletonContainer = styled.div`
   width: 100%;
   height: 100%;
   flex: 1;
-  border-radius: 0.5rem;
+  border-radius: 1rem;
   overflow: hidden;
   background-color: #ffffff;
 `;
@@ -40,7 +40,6 @@ export const LoadingContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  /* border: 1px solid rgb(208, 213, 221); */
-  border-radius: 0.3rem;
+  border-radius: 1rem;
   background-color: #ffffff;
 `;

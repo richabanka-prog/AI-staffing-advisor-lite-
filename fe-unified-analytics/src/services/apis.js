@@ -39,7 +39,7 @@ export const getUserMetadata = () => {
 export const getWidgetData = ({ payload, apiIdentifier, params }) => {
   return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}`, payload, {
     headers: {
-      Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
     params
   });
@@ -48,7 +48,7 @@ export const getWidgetData = ({ payload, apiIdentifier, params }) => {
 export const downloadWidget = ({ payload, apiIdentifier, params }) => {
   return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}/reports`, payload, {
     headers: {
-      Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
     responseType: "blob",
     params
