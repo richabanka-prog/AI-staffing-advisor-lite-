@@ -81,7 +81,12 @@ export const FILTERS_TO_HIDE = [
   "performanceBreakdownEntityFilter",
   "sort_by",
   "visitorsParam",
-  "visitorsByCampaignParam"
+  "visitorsByCampaignParam",
+  "useOldNewTable",
+  "overviewUseOldNewTable",
+  "periodOverPeriodUseOldNewTable",
+  "trendUseOldNewTable",
+  "funnelType"
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
