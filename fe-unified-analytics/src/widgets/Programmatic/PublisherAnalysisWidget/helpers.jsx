@@ -119,9 +119,11 @@ export const constructChart = (
     return null;
   }
 
+  const parsedData = valueKey2?.toLocaleLowerCase().includes("cta") ? data.map(item => ({ ...item, [valueKey2]: Number(item[valueKey2].split("%")[0]) })) : data
+
   const sortedByKey2 = config?.isInitialDropdown
     ? Object.values(data?.[0]?.[valueKey2]).sort((a, b) => a.value - b.value)
-    : [...data].sort((a, b) => a?.[valueKey2] - b?.[valueKey2]);
+    : [...parsedData].sort((a, b) => a?.[valueKey2] - b?.[valueKey2]);
 
   const max = config?.isInitialDropdown
     ? sortedByKey2?.[sortedByKey2.length - 1]?.value || 0
@@ -211,7 +213,7 @@ export const constructChart = (
         borderWidth: 5,
         minPointSize: 30,
         innerSize: "1%",
-        data: data.map((pub, i) => ({
+        data: parsedData.map((pub, i) => ({
           name: pub?.[publisherKey],
           y: config?.isInitialDropdown
             ? pub?.[valueKey1]?.[pub?.[publisherKey]?.value]?.value || 0

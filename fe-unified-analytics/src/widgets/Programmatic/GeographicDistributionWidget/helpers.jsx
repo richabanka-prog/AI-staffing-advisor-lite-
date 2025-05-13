@@ -66,7 +66,7 @@ const parseDataForCountry = ({
           color: item[filter.key] === 0 ? MIN_COLOR : "",
         };
       }
-      console.log("state error", item[stateKey]);
+      console.log("state error", item[config.stateKey]);
       return {};
     });
 };

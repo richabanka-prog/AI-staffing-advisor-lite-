@@ -42,6 +42,23 @@ const JobQualityWidget = ({
 }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
 
+  const originalScore = getOriginalScore(data?.[0], config)
+  const optimisedScore = getOptimisedScore(data?.[0], config)
+  const originalLeft = (() => {
+    const val = originalScore.split("%")[0]
+    if (val >= 0 && val <= 15) return `calc(${val}% - 16px)`
+    if (val >= 85 && val <= 100) return `calc(${val}% - 32px)`
+    return `calc(${originalScore} - 16px)`
+  })()
+
+  const optimisedLeft = (() => {
+    const val = optimisedScore.split("%")[0]
+    if (val >= 0 && val <= 15) return `calc(${val}% - 16px)`
+    if (val >= 85 && val <= 100) return `calc(${val}% - 32px)`
+    return `calc(${optimisedScore} - 16px)`
+  })()
+  const jobCount = getJobCount(data?.[0], config)
+
   return (
     <JobQualityContainer>
       {
@@ -80,23 +97,23 @@ const JobQualityWidget = ({
                   <IconContainer>
                     <Icon name="info" width="100%" />
                   </IconContainer>
-                  <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
+                  <BannerText>{`Scores are derived from ${jobCount} sample data points`}</BannerText>
                 </ScoreBanner>
               )
             }
             {
               !uiConfig?.width && (
                 <>
-                  <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} height={140} />
+                  <GaugeChart value={originalScore} width={uiConfig?.width} height={140} />
                   <ScoreComparisonBanner>
                     <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
                     <Labels>
                       <LabelText>Low</LabelText>
                       <LabelText>High</LabelText>
                     </Labels>
-                    <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data?.[0], config)} 🚀`}</BannerText>
-                    <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: getOriginalScore(data?.[0], config) }} />
-                    <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: getOptimisedScore(data?.[0], config) }} />
+                    <BannerText>{`Optimisation can increase your original score up to  ${optimisedScore} 🚀`}</BannerText>
+                    <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalLeft }} />
+                    <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedLeft }} />
                   </ScoreComparisonBanner>
                 </>
               )
@@ -109,18 +126,18 @@ const JobQualityWidget = ({
                       <IconContainer>
                         <Icon name="info" width="100%" />
                       </IconContainer>
-                      <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
+                      <BannerText>{`Scores are derived from ${jobCount} sample data points`}</BannerText>
                     </ScoreBanner>
-                    <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} height={140} />
+                    <GaugeChart value={originalScore} width={uiConfig?.width} height={140} />
                     <ScoreComparisonBanner>
                       <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
                       <Labels>
                         <LabelText>Low</LabelText>
                         <LabelText>High</LabelText>
                       </Labels>
-                      <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data?.[0], config)} 🚀`}</BannerText>
-                      <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: getOriginalScore(data?.[0], config) }} />
-                      <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: getOptimisedScore(data?.[0], config) }} />
+                      <BannerText>{`Optimisation can increase your original score up to  ${optimisedScore} 🚀`}</BannerText>
+                      <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalScore }} />
+                      <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedScore }} />
                     </ScoreComparisonBanner>
                   </>
                 )

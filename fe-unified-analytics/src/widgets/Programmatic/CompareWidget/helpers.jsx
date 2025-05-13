@@ -128,7 +128,7 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 180, 210, 250),
+      height: getChartHeight(uiConfig?.width, config, 180, 210, 280),
       panning: true,
       panKey: "shift",
       zoomType: "x",
