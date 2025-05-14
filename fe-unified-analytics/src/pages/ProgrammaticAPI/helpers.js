@@ -36,11 +36,15 @@ export const getOrderedWidgets = (widgets) => {
     .map(row => {
       const columns = widgets
         .filter(widget => widget.widgetPosition.row === row)
-        .map(widget => ({
-          ...widget,
-          ...WIDGETS_CONFIG_MAP[widget.widgetId],
-          config: JSON.parse(widget.widgetConfig || "{}")
-        }))
+        .map(widget => {
+          const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+          return {
+            ...widget,
+            ...WIDGETS_CONFIG_MAP[map],
+            widgetId: widget.widgetId,
+            config: JSON.parse(widget.widgetConfig || "{}")
+          }
+        })
       return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
     })
   return orderedWidgets
@@ -59,7 +63,7 @@ export const buildPayload = ({
     return {
       queryKey,
       payload,
-      apiIdentifier: widget?.identifierKey
+      apiIdentifier: widget?.widgetId
     }
   })
 

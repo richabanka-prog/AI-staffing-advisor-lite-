@@ -119,7 +119,7 @@ export const constructChart = (
     return null;
   }
 
-  const parsedData = valueKey2?.toLocaleLowerCase().includes("cta") ? data.map(item => ({ ...item, [valueKey2]: Number(item[valueKey2].split("%")[0]) })) : data
+  const parsedData = valueKey2?.toLocaleLowerCase().includes("cta") ? data.map(item => ({ ...item, [valueKey2]: Number(item[valueKey2]?.split("%")?.[0]) })) : data
 
   const sortedByKey2 = config?.isInitialDropdown
     ? Object.values(data?.[0]?.[valueKey2]).sort((a, b) => a.value - b.value)
