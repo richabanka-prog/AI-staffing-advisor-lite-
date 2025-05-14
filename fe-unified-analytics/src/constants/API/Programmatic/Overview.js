@@ -76,5 +76,6 @@ export const OVERVIEW_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: OverviewWidget
+  Component: OverviewWidget,
+  downloadedFileName: "Overview"
 }

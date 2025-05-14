@@ -79,5 +79,6 @@ export const PERIOD_OVER_PERIOD_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PeriodOverPeriodWidget
+  Component: PeriodOverPeriodWidget,
+  downloadedFileName: "Period over period comparison"
 }

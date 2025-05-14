@@ -1,5 +1,3 @@
-import { format } from "date-fns";
-
 import { OVERVIEW_CONFIG_MAP } from "../../constants/API/Programmatic/Overview";
 import { SPEND_ANALYSIS_CONFIG_MAP } from "../../constants/API/Programmatic/SpendAnalysis";
 import { HIRING_FUNNEL_CONFIG_MAP } from "../../constants/API/Programmatic/HiringFunnel";
@@ -71,11 +69,10 @@ export const buildPayload = ({
 }
 
 export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
-  const date = format(new Date(), "dd-MM-yyyy")
   const href = window.URL.createObjectURL(response.data);
   const link = document.createElement('a');
   link.href = href;
-  link.setAttribute('download', `${name} report ${date}.${fileFormat}`)
+  link.setAttribute('download', `${name}.${fileFormat}`)
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

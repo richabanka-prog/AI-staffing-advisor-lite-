@@ -78,5 +78,6 @@ export const SOURCE_WISE_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: SourceWiseWidget
+  Component: SourceWiseWidget,
+  downloadedFileName: "Source wise"
 }

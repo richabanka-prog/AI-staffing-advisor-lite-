@@ -115,7 +115,7 @@ const ProgrammaticAPI = ({
         const payload = widget.buildPayload({ filters, advancedFilterOptions })
         const params = { format: opt }
         const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
-        parseDownloadedFile({ response, format: opt, name: widget.widgetId })
+        parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)
       } catch (error) {

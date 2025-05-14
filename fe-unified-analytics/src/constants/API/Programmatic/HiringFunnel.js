@@ -73,5 +73,6 @@ export const HIRING_FUNNEL_CONFIG_MAP = {
   buildQueryKey,
   buildFilterProps,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: HiringFunnelWidget
+  Component: HiringFunnelWidget,
+  downloadedFileName: "Hiring funnel"
 }

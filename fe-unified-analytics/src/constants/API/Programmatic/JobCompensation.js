@@ -65,5 +65,6 @@ export const JOB_COMPENSATION_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: JobCompensationWidget
+  Component: JobCompensationWidget,
+  downloadedFileName: "Compensations"
 }

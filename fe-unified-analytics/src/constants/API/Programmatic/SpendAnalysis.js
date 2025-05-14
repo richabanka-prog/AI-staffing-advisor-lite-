@@ -113,5 +113,6 @@ export const SPEND_ANALYSIS_CONFIG_MAP = {
   buildQueryKey,
   buildFilterProps,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: SpendPredictionWidget
+  Component: SpendPredictionWidget,
+  downloadedFileName: "Spend analysis"
 }

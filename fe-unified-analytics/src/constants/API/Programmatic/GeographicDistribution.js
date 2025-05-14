@@ -65,5 +65,6 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: GeographicDistributionWidget
+  Component: GeographicDistributionWidget,
+  downloadedFileName: "Geographic distribution"
 }

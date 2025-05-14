@@ -78,5 +78,6 @@ export const PERFORMANCE_METRICS_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PerformanceMetricsWidget
+  Component: PerformanceMetricsWidget,
+  downloadedFileName: "Performance breakdown"
 }

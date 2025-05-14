@@ -73,5 +73,6 @@ export const JOB_QUALITY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: JobQualityWidget
+  Component: JobQualityWidget,
+  downloadedFileName: "Quality of jobs"
 }

@@ -65,5 +65,6 @@ export const PUBLISHER_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PublisherAnalysisWidget
+  Component: PublisherAnalysisWidget,
+  downloadedFileName: "Publisher comparison"
 }
