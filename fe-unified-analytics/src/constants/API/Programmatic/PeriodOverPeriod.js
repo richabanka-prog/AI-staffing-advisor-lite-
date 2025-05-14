@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "periodSelection", localKey: "periodSelection" },
   { globalKey: "periodOverPeriodDatePeriod", localKey: "datePeriod" },
   { globalKey: "weekStartDay", localKey: "weekStartDay" },
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+  { globalKey: "periodOverPeriodUseOldNewTable", localKey: "useOldNewTable" }
 ]
 
 const WIDGET_IDENTIFIER = "period_over_period_comparison"

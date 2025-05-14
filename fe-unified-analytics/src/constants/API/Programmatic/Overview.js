@@ -2,8 +2,7 @@ import OverviewWidget from "../../../widgets/Programmatic/OverviewWidget";
 import { LOOKER_FILTER_KEYS } from "../../AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "useOldNewTable",
-  "date"
+  { globalKey: "overviewUseOldNewTable", localKey: "useOldNewTable" }
 ]
 
 const WIDGET_IDENTIFIER = "overview"
@@ -12,7 +11,7 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -21,6 +20,12 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -32,7 +37,7 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -41,6 +46,12 @@ export const buildPayload = ({
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return {
     filters: filterMap,
