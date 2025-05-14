@@ -173,7 +173,6 @@ const ProgrammaticAPI = ({
           total,
         });
         toggleFirstRun(false)
-        runTimer.current = null
       } else {
         console.log("Programmatic dashboard API load time:", {
           apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
@@ -182,6 +181,7 @@ const ProgrammaticAPI = ({
           apiRunTime,
         });
       }
+      runTimer.current = null
     }
   }, [loaders, apiDurationTimer, isFirstRun])
 
