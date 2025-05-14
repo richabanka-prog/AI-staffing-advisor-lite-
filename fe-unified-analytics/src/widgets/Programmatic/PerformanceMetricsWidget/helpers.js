@@ -43,7 +43,7 @@ export const parseMetricsData = (data, config, currencyKey) => {
     FISCAL_WEEK: "Fiscal Week",
     APPLY_STARTS: "Apply Starts",
     CPAS: "CPAS",
-    CTAS: "CTAS",
+    CTAS: "CTAS (%)",
   };
   return data.filter(
     (item) =>
