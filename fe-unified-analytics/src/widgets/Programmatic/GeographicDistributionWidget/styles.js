@@ -19,6 +19,16 @@ export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  .Demographic__label {
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+  }
 `;
 
 export const Body = styled.div`
