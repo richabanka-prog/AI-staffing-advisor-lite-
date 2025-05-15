@@ -6,7 +6,7 @@ export const JobQualityContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  padding: 0.6rem;
+  padding: 1rem;
   position: relative;
   height: 100%;
   flex: 1;
@@ -15,7 +15,7 @@ export const HeaderContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 1rem;
   padding: 0.4rem 0rem 0rem 0.4rem;
   box-sizing: border-box;
@@ -38,13 +38,9 @@ export const FooterContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  position: fixed;
   z-index: 2;
   width: 100%;
-  left: 1rem;
-  bottom: 1rem;
-  padding: 0 1rem;
-  padding-right: 2rem;
+  align-self: flex-end;
     
 
   ${(props) =>

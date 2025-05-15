@@ -37,8 +37,8 @@ export const buildAdvancedFilterOptions = ({
   cifFields
 }) => {
   const params = globalFilters;
-  const { [LOOKER_FILTER_KEYS.CLIENT_ID]: campaignId = "" } = params || {};
-  if (!campaignId) {
+  const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "" } = params || {};
+  if (!clientId) {
     return getAdvancedFilterOptions(publisherFilter).map((item) => ({
       ...item,
       key: item.name,

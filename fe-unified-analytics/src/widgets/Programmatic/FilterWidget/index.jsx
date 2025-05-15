@@ -321,8 +321,8 @@ const FilterWidget = ({
         )}
       </Header>
       {filteredData?.length &&
-        config.inputType === "radio" &&
-        !!config?.title && <BlankLine />}
+        config.inputType === "radio" ?
+        !!config?.title && <BlankLine /> : null}
       {!filteredData?.length && (
         <WidgetEmptyState />
       )}

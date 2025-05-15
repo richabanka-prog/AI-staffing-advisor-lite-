@@ -36,6 +36,25 @@ export const getUserMetadata = () => {
   });
 };
 
+export const getWidgetData = ({ payload, apiIdentifier, params }) => {
+  return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
+export const downloadWidget = ({ payload, apiIdentifier, params }) => {
+  return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}/reports`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    responseType: "blob",
+    params
+  });
+};
+
 export const getLookerEmbeddedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {

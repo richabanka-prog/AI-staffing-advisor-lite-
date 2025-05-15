@@ -1,0 +1,239 @@
+import { useState, useMemo, useRef, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
+
+import {
+  ProgrammaticAPIContainer,
+  SkeletonContainer,
+  Row,
+  LoadingContainer,
+} from "./styles";
+
+import Modal from "../../components/common/Modal";
+import ReportDownloadForm from "../../pages/Reports/ReportDownloadForm";
+import { alert } from "../../components/common/Toast";
+import WidgetLoader from "../../components/common/WidgetLoader";
+
+import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
+
+import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
+import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
+import { DETAILED_INSIGHTS_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { useGlobalDataStore } from "../../stores/global";
+import { downloadWidget } from "../../services/apis";
+import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import Mixpanel from "../../services/MixPanel";
+
+const ProgrammaticAPI = ({
+  filters,
+  advancedFilterOptions,
+  onDetailedInsights,
+  onFiltersChange,
+  onGlobalFilterChange,
+  setDbDetails
+}) => {
+  let [searchParams] = useSearchParams();
+  let navigate = useNavigate();
+
+  const { apiDashboards, apiDurationTimer } = useGlobalDataStore(useShallow((state) => ({
+    apiDashboards: state.apiDashboards,
+    apiDurationTimer: state.apiDurationTimer
+  })))
+
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
+  const [widgetToDownload, setWidgetToDownload] = useState(null);
+  const [isDownloading, toggleDownloading] = useState(false);
+  const [isFirstRun, toggleFirstRun] = useState(true);
+  const runTimer = useRef(null);
+
+  const widgets = useMemo(() => {
+    const widgetList = apiDashboards?.programmatic?.main || []
+    const widgetMap = getOrderedWidgets(widgetList)
+    return widgetMap.slice(0, 7)
+  }, [apiDashboards])
+
+  const configs = useMemo(() => {
+    if (!widgets?.length) return []
+    const widgetsConfig = widgets
+      ?.flatMap(row => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
+
+    return widgetsConfig
+  }, [widgets])
+
+  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({ filters, advancedFilterOptions, widgets: widgets?.flatMap(row => row) }));
+
+  const loaders = useMemo(() => {
+    if (!widgets?.length) return {}
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetLoaders = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const isLoading = apiResponse[index]?.isLoading
+        return { ...acc, [widgetId]: !!isLoading }
+      }, {})
+    return widgetLoaders
+  }, [apiResponse, widgets])
+
+  const widgetDataMap = useMemo(() => {
+    if (!widgets?.length) return []
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetData = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const data = apiResponse[index]?.data
+        if (!data) return { ...acc, [widgetId]: [] }
+        return { ...acc, [widgetId]: data?.data?.data || [] }
+      }, {})
+    return widgetData
+  }, [apiResponse, widgets])
+
+
+  const handleOnDownload = (id) => {
+    toggleDownloadPopup(true)
+    setWidgetToDownload(id)
+  }
+
+  const handleFilterChange = (filters) => {
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      onFiltersChange(final)
+    } else {
+      onFiltersChange({
+        [filters.field]: filters.value
+      })
+    }
+  }
+
+  const handleGlobalFilterChange = (filters) => {
+    onGlobalFilterChange(filters)
+  }
+
+  const handleDownloadSubmit = async (opt) => {
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters, advancedFilterOptions })
+        const params = { format: opt }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
+        parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  }
+
+  const handleDetailedInisights = (id) => {
+    const config = DASHBOARD_MAP[id]
+    if (id === "jobCompensation") {
+      const params = Object.fromEntries([...searchParams]);
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      setDbDetails({ ...config });
+      navigate({
+        pathname: DETAILED_INSIGHTS_ROUTE,
+        search: urlSearchParams,
+      });
+    } else if (id === "jobQuality") {
+      const params = Object.fromEntries([...searchParams]);
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      navigate({
+        pathname: JOB_QUALITY_ROUTE,
+        search: urlSearchParams,
+      });
+    } else if (!!config) {
+      onDetailedInsights({ ...config })
+      return
+    }
+  }
+
+  useEffect(() => {
+    const isLoading = Object.values(loaders).some(loader => !!loader)
+    if (isLoading && !runTimer.current) {
+      runTimer.current = performance.now()
+      return
+    }
+    if (!isLoading && runTimer.current) {
+      const apiRunTime = performance.now() - runTimer.current
+      if (isFirstRun) {
+        const { hierarchy, productsAPI } = apiDurationTimer
+        const total = hierarchy + productsAPI + apiRunTime
+        console.log("Programmatic dashboard API load profile:", {
+          hierarchy: `${(hierarchy / 1000).toFixed(2)}s`,
+          productsAPI: `${(productsAPI / 1000).toFixed(2)}s`,
+          apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
+          total: `${(total / 1000).toFixed(2)}s`,
+        })
+        Mixpanel.trackEvent('Programmatic dashboard API load profile:', {
+          hierarchy,
+          productsAPI,
+          apiRunTime,
+          total,
+        });
+        toggleFirstRun(false)
+      } else {
+        console.log("Programmatic dashboard API load time:", {
+          apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
+        })
+        Mixpanel.trackEvent('Programmatic dashboard API load time:', {
+          apiRunTime,
+        });
+      }
+      runTimer.current = null
+    }
+  }, [loaders, apiDurationTimer, isFirstRun])
+
+  const Load = (flex = "1") => (
+    <LoadingContainer style={{ flex }}>
+      <WidgetLoader />
+    </LoadingContainer>
+  )
+
+  if (!apiDashboards?.programmatic?.main?.length) return null
+
+  return (
+    <ProgrammaticAPIContainer>
+      {
+        !!widgets?.length && widgets.map(row => (
+          <Row key={row[0]?.widgetId}>
+            {
+              row.map(widget => (
+                loaders[widget.widgetId] ? Load(widget.widgetPosition.width) : (
+                  <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                    <widget.Component
+                      data={widgetDataMap[widget.widgetId]}
+                      config={configs[widget.widgetId]}
+                      filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters, config: configs[widget.widgetId] }) : null}
+                      onFilterChange={handleFilterChange}
+                      onGlobalFilterChange={handleGlobalFilterChange}
+                      onDetailedInisights={(id) => handleDetailedInisights(id)}
+                      onDownload={() => handleOnDownload(widget.widgetId)}
+                    />
+                  </SkeletonContainer>
+                )
+              ))
+            }
+          </Row>
+        ))
+      }
+      {
+        isDownloadPopupOpen && (
+          <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>
+            <ReportDownloadForm
+              options={DOWNLOAD_FORMAT_OPTIONS}
+              showLoadingIcon
+              isLoading={isDownloading}
+              onSubmit={handleDownloadSubmit}
+              onClose={() => {
+                toggleDownloadPopup(false)
+              }} />
+          </Modal>
+        )
+      }
+    </ProgrammaticAPIContainer>
+  );
+}
+
+export default ProgrammaticAPI;

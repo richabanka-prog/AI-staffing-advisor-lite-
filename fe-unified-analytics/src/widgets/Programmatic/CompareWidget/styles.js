@@ -1,49 +1,46 @@
 import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const CompareContainer = styled.div`
   background: #ffffff;
-  border-radius: 0.5rem;
   position: relative;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  height: 100%;
-  flex: 1;
-`;
-export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  height: 100%;
+  flex: 1;
+  padding: 1rem;
+  padding-top: 0.8rem;
 `;
-export const HeaderContainer = styled.div`
-  width: 100%;
+export const Header = styled.div`
   display: flex;
+  align-items: center;
+  gap: 1rem;
   justify-content: space-between;
-  padding: 0.4rem 0rem 1rem;
-  padding-top: ${(props) => (props.inViewMore ? "1rem" : "0.4rem")};
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-      padding: 0.4rem 0rem 1rem;
-    `}
 `;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`
 export const Filters = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+`;
+export const Body = styled.div`
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: stretch;
 
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
+  & > * {
+    flex: 1;
+  }
+`;
+export const Footer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 `;
 export const Label = styled.label`
   display: flex;
@@ -52,20 +49,9 @@ export const Label = styled.label`
   font-weight: 400;
   font-size: 0.8rem;
   gap: 0.5rem;
-
-  &.normalWidget {
-    position: fixed;
-    bottom: 1rem;
-    z-index: 2;
-
-    ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-        position: static;
-        margin-top: 1rem;
-      `}
-  }
+`;
+export const DetailedInsightsContainer = styled.a`
+  align-self: flex-end;
 `;
 export const Legend = styled.span`
   display: flex;
@@ -88,63 +74,20 @@ export const Legend = styled.span`
     background-color: #30388D80;
   }
 `;
-export const Link = styled.a`
-  color: #283593;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  line-height: 28px;
-  bottom: 0.5rem;
-  position: fixed;
-  right: 1rem;
-  z-index: 2;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: -0.4rem;
-    `}
-`;
-export const Text = styled.span`
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: #7f7f7f;
-`;
-
-export const CompareInnerContainer = styled.div`
-  display: flex;
-  gap: 16px;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-    `}
-`;
-
 export const LegendContainer = styled.div`
   display: flex;
   justify-content: center;
   margin-right: 1rem;
 
   ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    !!props.isViewMore &&
-    css`
-      margin-top: 2rem;
-    `}
-
-    ${(props) =>
     !!props.hasDownload &&
     css`
       gap: 1rem;
       margin-right: 0rem;
     `}
+`;
+export const DownloadContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-self: flex-end;
 `;

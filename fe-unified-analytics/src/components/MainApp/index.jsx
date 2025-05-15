@@ -148,6 +148,8 @@ function MainApp() {
     hierarchy,
     views,
     weekStartForAccounts,
+    apiDashboards,
+    setApiDashboards,
     setApiDurationTimer,
     setIsFirstLoad,
     setHierarchy,
@@ -342,6 +344,7 @@ function MainApp() {
       setDetailedInsightsFigmaLinks(
         userMetadata?.detailedInsightsFigmaLinks || {}
       );
+      setApiDashboards(userMetadata?.apiDashboards || {})
     }
     if (
       !!userMetadata &&
@@ -925,6 +928,7 @@ function MainApp() {
                   dbDetails={dbDetails}
                   isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
                   onAdvancedFilterChange={onAdvancedFilterChange}
+                  setDbDetails={setDbDetails}
                 />
               }
             />

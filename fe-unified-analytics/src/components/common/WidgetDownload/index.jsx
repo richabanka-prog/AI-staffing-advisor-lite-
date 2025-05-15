@@ -11,7 +11,7 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 const OPTIONS = [
   {
-    title: "Download",
+    title: "Download data",
     icon: "download",
   }
 ]

@@ -24,6 +24,7 @@ import { default as ScoreIndicator } from "../../../components/common/ScoreBanne
 import GaugeChart from '../../../components/common/GaugeChart';
 import Loader from '../../../components/common/Loader';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { getOptimisedScore, getJobCount, getOriginalScore } from './helpers';
 
@@ -33,11 +34,29 @@ const VIEW_MORE_DISABLED_TEXT =
 const JobQualityWidget = ({
   data,
   config,
+  filters,
   uiConfig,
   isLoading = false,
-  onViewMore
+  onDetailedInisights,
+  onDownload
 }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
+
+  const originalScore = getOriginalScore(data?.[0], config)
+  const optimisedScore = getOptimisedScore(data?.[0], config)
+  const originalLeft = (() => {
+    const val = originalScore.split("%")[0]
+    if (val >= 0 && val <= 50) return `calc(${val}% - 16px)`
+    if (val >= 50 && val <= 85) return `calc(${val}% - 32px)`
+    return `calc(${originalScore} - 58px)`
+  })()
+  const optimisedLeft = (() => {
+    const val = optimisedScore.split("%")[0]
+    if (val >= 0 && val <= 50) return `calc(${val}% - 16px)`
+    if (val >= 50 && val <= 85) return `calc(${val}% - 32px)`
+    return `calc(${optimisedScore} - 58px)`
+  })()
+  const jobCount = getJobCount(data?.[0], config)
 
   return (
     <JobQualityContainer>
@@ -45,6 +64,11 @@ const JobQualityWidget = ({
         config?.showTitle && (
           <HeaderContainer screenWidth={uiConfig?.width}>
             <Title text={config.title} />
+            {
+              (!!onDownload) && (
+                <WidgetDownload onDownload={onDownload} />
+              )
+            }
           </HeaderContainer>
         )
       }
@@ -72,23 +96,23 @@ const JobQualityWidget = ({
                   <IconContainer>
                     <Icon name="info" width="100%" />
                   </IconContainer>
-                  <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
+                  <BannerText>{`Scores are derived from ${jobCount} sample data points`}</BannerText>
                 </ScoreBanner>
               )
             }
             {
               !uiConfig?.width && (
                 <>
-                  <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} height={140} />
+                  <GaugeChart value={originalScore} width={uiConfig?.width} height={140} />
                   <ScoreComparisonBanner>
                     <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
                     <Labels>
                       <LabelText>Low</LabelText>
                       <LabelText>High</LabelText>
                     </Labels>
-                    <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data?.[0], config)} 🚀`}</BannerText>
-                    <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: getOriginalScore(data?.[0], config) }} />
-                    <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: getOptimisedScore(data?.[0], config) }} />
+                    <BannerText>{`Optimisation can increase your original score up to  ${optimisedScore} 🚀`}</BannerText>
+                    <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalLeft }} />
+                    <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedLeft }} />
                   </ScoreComparisonBanner>
                 </>
               )
@@ -101,18 +125,18 @@ const JobQualityWidget = ({
                       <IconContainer>
                         <Icon name="info" width="100%" />
                       </IconContainer>
-                      <BannerText>{`Scores are derived from ${getJobCount(data?.[0], config)} sample data points`}</BannerText>
+                      <BannerText>{`Scores are derived from ${jobCount} sample data points`}</BannerText>
                     </ScoreBanner>
-                    <GaugeChart value={getOriginalScore(data?.[0], config)} width={uiConfig?.width} height={140} />
+                    <GaugeChart value={originalScore} width={uiConfig?.width} height={140} />
                     <ScoreComparisonBanner>
                       <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
                       <Labels>
                         <LabelText>Low</LabelText>
                         <LabelText>High</LabelText>
                       </Labels>
-                      <BannerText>{`Optimisation can increase your original score up to  ${getOptimisedScore(data?.[0], config)} 🚀`}</BannerText>
-                      <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: getOriginalScore(data?.[0], config) }} />
-                      <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: getOptimisedScore(data?.[0], config) }} />
+                      <BannerText>{`Optimisation can increase your original score up to  ${optimisedScore} 🚀`}</BannerText>
+                      <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalLeft }} />
+                      <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedLeft }} />
                     </ScoreComparisonBanner>
                   </>
                 )
@@ -122,18 +146,18 @@ const JobQualityWidget = ({
                   <Link
                     screenWidth={uiConfig?.width}
                     onMouseEnter={() => {
-                      if (config?.viewMoreDisabled) {
+                      if (filters?.isViewMoreDisabled) {
                         toggleInfo(true);
                       }
                     }}
                     onMouseLeave={() => {
-                      if (config?.viewMoreDisabled) {
+                      if (filters?.isViewMoreDisabled) {
                         toggleInfo(false);
                       }
                     }}
                     onClick={() => {
-                      if (!config?.viewMoreDisabled) {
-                        onViewMore();
+                      if (!filters?.isViewMoreDisabled) {
+                        onDetailedInisights("jobQuality");
                       }
                     }}
                   >
@@ -143,7 +167,7 @@ const JobQualityWidget = ({
                         <Arrow />
                       </>
                     )}
-                    <DetailedInsights disabled={config?.viewMoreDisabled} />
+                    <DetailedInsights disabled={filters?.isViewMoreDisabled} />
                   </Link>
                 )
               }

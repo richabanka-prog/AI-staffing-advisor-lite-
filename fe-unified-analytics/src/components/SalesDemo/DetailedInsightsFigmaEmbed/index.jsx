@@ -2,7 +2,7 @@ import React from 'react';
 
 import { DetailedInsightsContainer } from './styles';
 
-const DetailedInsights = ({
+const DetailedInsightsFigmaEmbed = ({
   iframeSrc
 }) => {
   if (!iframeSrc) return null;
@@ -21,4 +21,4 @@ const DetailedInsights = ({
   );
 }
 
-export default DetailedInsights;
+export default DetailedInsightsFigmaEmbed;
