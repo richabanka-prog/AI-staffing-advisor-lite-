@@ -13,7 +13,7 @@ export const NavbarFilterDropdownContainer = styled.div`
   width: ${props => props.type === "medium" ? "calc(48vw + 2.4rem)" : props.type === "small" ? "calc(20vw + 2.4rem)" : "51vw"};
   padding: 1.2rem;
   gap: 2rem;
-  z-index: 2;
+  z-index: 3;
   position: absolute;
   left: 0;
   top: 3.5rem;
