@@ -288,10 +288,30 @@ const ConfigureMediaPlan = (props) => {
             }}
           >
             <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
-              {" "}
-              <Typography variant="body2Medium" color="text.dark">
-                CTA%
-              </Typography>{" "}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Typography variant="body2Medium" color="text.dark">
+                  CTA%
+                </Typography>
+                <Typography
+                  variant="body2Regular"
+                  color="primary.main"
+                  sx={{ cursor: "pointer" }}
+                  onClick={() =>
+                    setFormState((prevState) => ({
+                      ...prevState,
+                      ctaPercentage: prevState?.defaultCtaPercentage || "3",
+                    }))
+                  }
+                >
+                  Restore
+                </Typography>
+              </Box>
               <IrisTextField
                 key="ctaPercentage"
                 className="CTA%_BOX"

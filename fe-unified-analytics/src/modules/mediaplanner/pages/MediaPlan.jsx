@@ -3,7 +3,14 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGlobalDataStore } from "../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
-import { Box, Typography, Divider, Button } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Divider,
+  Button,
+  Snackbar,
+  Alert,
+} from "@mui/material";
 import { IrisTable, formatNumber, formatCurrency } from "@joveo/react-iris";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
@@ -23,6 +30,8 @@ import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 import MediaPlanAnimation from "../components/MediaPlanAnimationTransition";
 import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
 import EmptyTableSVG from "../components/Nodata";
+import { DownloadReport } from "../components/DownloadReport";
+import Filter from "../components/filters";
 
 const PerfomanceGoalMap = [
   {
@@ -95,6 +104,7 @@ const MediaPlanSMP = () => {
     easyApply: false,
     titleExpansion: false,
     locationExpansion: false,
+    defaultCtaPercentage: "",
   });
   const [formErrors, setFormErrors] = useState({});
   const [overallNumbers, setOverallNumbers] = useState(null);
@@ -106,7 +116,11 @@ const MediaPlanSMP = () => {
   });
   const [mediaAnimationLoading, setMediaAnimationLoading] = useState(false);
   const [currentAnimationStep, setCurrentAnimationStep] = useState(-1);
-
+  const [snackBarstate, setSnackBarState] = useState({
+    open: false,
+    message: "",
+    type: "",
+  });
   const formatCurrencyNoDecimals = (
     value,
     currency = "USD",
@@ -379,16 +393,20 @@ const MediaPlanSMP = () => {
     pageIndex: 0,
     totalRecords: 0,
     pageSize: 5,
+    sortField: "budgetAllocated",
+    sortOrder: 1,
   });
 
   // Force re-render when table view mode changes
   const [tableKey, setTableKey] = useState(0);
 
-  // Update the effect to also reset the table key when view mode changes
+  // Update the effect to use numeric sort order
   useEffect(() => {
     setTableState((prev) => ({
       ...prev,
       pageIndex: 0,
+      sortField: "budgetAllocated",
+      sortOrder: 1, // Use 1 for ascending instead of "asc"
     }));
 
     // Force table to re-render by changing its key
@@ -403,83 +421,83 @@ const MediaPlanSMP = () => {
         ...tableColumnsPublisher,
         ...(mediaPlanData?.publisherData?.publisherDataSummary?.expectedHires
           ? [
-            {
-              field: "expectedHires",
-              headerName: (
-                <Typography variant="body1SemiBold" color="text.darker">
-                  Expected hires
-                </Typography>
-              ),
-              type: "custom",
-              customComponent: (row) => (
-                <Typography variant="body1Regular" color="text.darker">
-                  {row.expectedHires}
-                </Typography>
-              ),
-              emptyCellText: "N/A",
-              subHeaderField: "expectedHires",
-              bodySXProps: {
-                whiteSpace: "nowrap",
-                borderColor: "coolGray.400",
-                textAlign: "right",
-              },
-              headSXProps: {
-                borderBottom: "1px solid",
-                borderColor: "coolGray.400",
-                textAlign: "right",
-                whiteSpace: "nowrap",
-              },
-              subHeadSXProps: {
-                textAlign: "right",
-              },
-              subHeaderType: "custom",
-              customSubHeaderComponent: (row) => (
-                <Box>
-                  <Typography variant="body1Regular" color="text.darker">
-                    {row.expectedHires ?? "NA"}
+              {
+                field: "expectedHires",
+                headerName: (
+                  <Typography variant="body1SemiBold" color="text.darker">
+                    Expected hires
                   </Typography>
-                </Box>
-              ),
-            },
-            {
-              field: "expectedCPH",
-              headerName: (
-                <Typography variant="body1SemiBold" color="text.darker">
-                  Expected CPH
-                </Typography>
-              ),
-              type: "custom",
-              customComponent: (row) => (
-                <Typography variant="body1Regular" color="text.darker">
-                  {row.expectedCPH}
-                </Typography>
-              ),
-              emptyCellText: "N/A",
-              subHeaderField: "expectedCPH",
-              bodySXProps: {
-                whiteSpace: "nowrap",
-                borderColor: "coolGray.400",
-                textAlign: "right",
-              },
-              headSXProps: {
-                borderBottom: "1px solid",
-                borderColor: "coolGray.400",
-                textAlign: "right",
-                whiteSpace: "nowrap",
-              },
-              subHeadSXProps: {
-                textAlign: "right",
-              },
-              subHeaderType: "custom",
-              customSubHeaderComponent: (row) => (
-                <Box>
+                ),
+                type: "custom",
+                customComponent: (row) => (
                   <Typography variant="body1Regular" color="text.darker">
-                    {row.expectedCPH ?? "NA"}
+                    {row.expectedHires}
                   </Typography>
-                </Box>
-              ),
-            },
-          ]
+                ),
+                emptyCellText: "N/A",
+                subHeaderField: "expectedHires",
+                bodySXProps: {
+                  whiteSpace: "nowrap",
+                  borderColor: "coolGray.400",
+                  textAlign: "right",
+                },
+                headSXProps: {
+                  borderBottom: "1px solid",
+                  borderColor: "coolGray.400",
+                  textAlign: "right",
+                  whiteSpace: "nowrap",
+                },
+                subHeadSXProps: {
+                  textAlign: "right",
+                },
+                subHeaderType: "custom",
+                customSubHeaderComponent: (row) => (
+                  <Box>
+                    <Typography variant="body1Regular" color="text.darker">
+                      {row.expectedHires ?? "NA"}
+                    </Typography>
+                  </Box>
+                ),
+              },
+              {
+                field: "expectedCPH",
+                headerName: (
+                  <Typography variant="body1SemiBold" color="text.darker">
+                    Expected CPH
+                  </Typography>
+                ),
+                type: "custom",
+                customComponent: (row) => (
+                  <Typography variant="body1Regular" color="text.darker">
+                    {row.expectedCPH}
+                  </Typography>
+                ),
+                emptyCellText: "N/A",
+                subHeaderField: "expectedCPH",
+                bodySXProps: {
+                  whiteSpace: "nowrap",
+                  borderColor: "coolGray.400",
+                  textAlign: "right",
+                },
+                headSXProps: {
+                  borderBottom: "1px solid",
+                  borderColor: "coolGray.400",
+                  textAlign: "right",
+                  whiteSpace: "nowrap",
+                },
+                subHeadSXProps: {
+                  textAlign: "right",
+                },
+                subHeaderType: "custom",
+                customSubHeaderComponent: (row) => (
+                  <Box>
+                    <Typography variant="body1Regular" color="text.darker">
+                      {row.expectedCPH ?? "NA"}
+                    </Typography>
+                  </Box>
+                ),
+              },
+            ]
           : []),
       ];
     } else {
@@ -488,83 +506,83 @@ const MediaPlanSMP = () => {
         ...tableColumnsCampaign,
         ...(mediaPlanData?.publisherData?.publisherDataSummary?.expectedHires
           ? [
-            {
-              field: "expectedHires",
-              headerName: (
-                <Typography variant="body1SemiBold" color="text.darker">
-                  Expected hires
-                </Typography>
-              ),
-              type: "custom",
-              customComponent: (row) => (
-                <Typography variant="body1Regular" color="text.darker">
-                  {row.expectedHires}
-                </Typography>
-              ),
-              emptyCellText: "N/A",
-              subHeaderField: "expectedHires",
-              bodySXProps: {
-                whiteSpace: "nowrap",
-                borderColor: "coolGray.400",
-                textAlign: "right",
-              },
-              headSXProps: {
-                borderBottom: "1px solid",
-                borderColor: "coolGray.400",
-                textAlign: "right",
-                whiteSpace: "nowrap",
-              },
-              subHeadSXProps: {
-                textAlign: "right",
-              },
-              subHeaderType: "custom",
-              customSubHeaderComponent: (row) => (
-                <Box>
-                  <Typography variant="body1Regular" color="text.darker">
-                    {row.expectedHires ?? "NA"}
+              {
+                field: "expectedHires",
+                headerName: (
+                  <Typography variant="body1SemiBold" color="text.darker">
+                    Expected hires
                   </Typography>
-                </Box>
-              ),
-            },
-            {
-              field: "expectedCPH",
-              headerName: (
-                <Typography variant="body1SemiBold" color="text.darker">
-                  Expected CPH
-                </Typography>
-              ),
-              type: "custom",
-              customComponent: (row) => (
-                <Typography variant="body1Regular" color="text.darker">
-                  {row.expectedCPH}
-                </Typography>
-              ),
-              emptyCellText: "N/A",
-              subHeaderField: "expectedCPH",
-              bodySXProps: {
-                whiteSpace: "nowrap",
-                borderColor: "coolGray.400",
-                textAlign: "right",
-              },
-              headSXProps: {
-                borderBottom: "1px solid",
-                borderColor: "coolGray.400",
-                textAlign: "right",
-                whiteSpace: "nowrap",
-              },
-              subHeadSXProps: {
-                textAlign: "right",
-              },
-              subHeaderType: "custom",
-              customSubHeaderComponent: (row) => (
-                <Box>
+                ),
+                type: "custom",
+                customComponent: (row) => (
                   <Typography variant="body1Regular" color="text.darker">
-                    {row.expectedCPH ?? "NA"}
+                    {row.expectedHires}
                   </Typography>
-                </Box>
-              ),
-            },
-          ]
+                ),
+                emptyCellText: "N/A",
+                subHeaderField: "expectedHires",
+                bodySXProps: {
+                  whiteSpace: "nowrap",
+                  borderColor: "coolGray.400",
+                  textAlign: "right",
+                },
+                headSXProps: {
+                  borderBottom: "1px solid",
+                  borderColor: "coolGray.400",
+                  textAlign: "right",
+                  whiteSpace: "nowrap",
+                },
+                subHeadSXProps: {
+                  textAlign: "right",
+                },
+                subHeaderType: "custom",
+                customSubHeaderComponent: (row) => (
+                  <Box>
+                    <Typography variant="body1Regular" color="text.darker">
+                      {row.expectedHires ?? "NA"}
+                    </Typography>
+                  </Box>
+                ),
+              },
+              {
+                field: "expectedCPH",
+                headerName: (
+                  <Typography variant="body1SemiBold" color="text.darker">
+                    Expected CPH
+                  </Typography>
+                ),
+                type: "custom",
+                customComponent: (row) => (
+                  <Typography variant="body1Regular" color="text.darker">
+                    {row.expectedCPH}
+                  </Typography>
+                ),
+                emptyCellText: "N/A",
+                subHeaderField: "expectedCPH",
+                bodySXProps: {
+                  whiteSpace: "nowrap",
+                  borderColor: "coolGray.400",
+                  textAlign: "right",
+                },
+                headSXProps: {
+                  borderBottom: "1px solid",
+                  borderColor: "coolGray.400",
+                  textAlign: "right",
+                  whiteSpace: "nowrap",
+                },
+                subHeadSXProps: {
+                  textAlign: "right",
+                },
+                subHeaderType: "custom",
+                customSubHeaderComponent: (row) => (
+                  <Box>
+                    <Typography variant="body1Regular" color="text.darker">
+                      {row.expectedCPH ?? "NA"}
+                    </Typography>
+                  </Box>
+                ),
+              },
+            ]
           : []),
       ];
     }
@@ -607,8 +625,48 @@ const MediaPlanSMP = () => {
             expectedHires: row?.expectedHires
               ? formatNumber(row?.expectedHires)
               : "N/A",
+            _rawBudgetAllocated: row?.budgetAllocated || 0,
+            _rawExpectedCPA: row?.expectedCPA || 0,
+            _rawExpectedApplies: row?.expectedApplies || 0,
+            _rawTotalJobs: row?.totalJobs || 0,
+            _rawExpandedJobs: row?.jobs?.expandedJobs || 0,
+            _rawOriginalJobs: row?.jobs?.originalJobs || 0,
+            _rawExpectedCPH: row?.expectedCPH || 0,
+            _rawExpectedHires: row?.expectedHires || 0,
           });
         });
+
+        // Apply sorting if sort field is set
+        if (tableState.sortField && tableState.sortOrder) {
+          rows.sort((a, b) => {
+            const field = tableState.sortField;
+            const order = tableState.sortOrder;
+
+            // Use raw numeric values for sorting where applicable
+            if (field === "budgetAllocated") {
+              return (a._rawBudgetAllocated - b._rawBudgetAllocated) * order;
+            } else if (field === "expectedCPA") {
+              return (a._rawExpectedCPA - b._rawExpectedCPA) * order;
+            } else if (field === "expectedApplies") {
+              return (a._rawExpectedApplies - b._rawExpectedApplies) * order;
+            } else if (field === "totalJobs") {
+              return (a._rawTotalJobs - b._rawTotalJobs) * order;
+            } else if (field === "expandedJobs") {
+              return (a._rawExpandedJobs - b._rawExpandedJobs) * order;
+            } else if (field === "originalJobs") {
+              return (a._rawOriginalJobs - b._rawOriginalJobs) * order;
+            } else if (field === "expectedCPH") {
+              return (a._rawExpectedCPH - b._rawExpectedCPH) * order;
+            } else if (field === "expectedHires") {
+              return (a._rawExpectedHires - b._rawExpectedHires) * order;
+            } else if (field === "campaignName") {
+              // String comparison for text fields
+              return a.campaignName.localeCompare(b.campaignName) * order;
+            }
+
+            return 0;
+          });
+        }
 
         // Implement client-side pagination
         const startIndex = tableState.pageIndex * tableState.pageSize;
@@ -631,10 +689,10 @@ const MediaPlanSMP = () => {
           campaignName: "Total",
           budgetAllocated: summaryData?.budgetAllocated
             ? formatCurrencyNoDecimals(
-              summaryData?.budgetAllocated,
-              "USD",
-              "en-US"
-            )
+                summaryData?.budgetAllocated,
+                "USD",
+                "en-US"
+              )
             : "N/A",
           expectedCPA: summaryData?.expectedCPA
             ? formatCurrencyNoDecimals(summaryData?.expectedCPA, "USD", "en-US")
@@ -687,8 +745,42 @@ const MediaPlanSMP = () => {
             expectedHires: row?.expectedHires
               ? formatNumber(row?.expectedHires)
               : "N/A",
+            _rawPqs: row?.pqs || 0,
+            _rawBudgetAllocated: row?.budgetAllocated || 0,
+            _rawExpectedCPA: row?.expectedCPA || 0,
+            _rawExpectedApplies: row?.expectedApplies || 0,
+            _rawExpectedCPH: row?.expectedCPH || 0,
+            _rawExpectedHires: row?.expectedHires || 0,
           });
         });
+
+        // Apply sorting if sort field is set
+        if (tableState.sortField && tableState.sortOrder) {
+          rows.sort((a, b) => {
+            const field = tableState.sortField;
+            const order = tableState.sortOrder;
+
+            // Use raw numeric values for sorting where applicable
+            if (field === "pqs") {
+              return (a._rawPqs - b._rawPqs) * order;
+            } else if (field === "budgetAllocated") {
+              return (a._rawBudgetAllocated - b._rawBudgetAllocated) * order;
+            } else if (field === "expectedCPA") {
+              return (a._rawExpectedCPA - b._rawExpectedCPA) * order;
+            } else if (field === "expectedApplies") {
+              return (a._rawExpectedApplies - b._rawExpectedApplies) * order;
+            } else if (field === "expectedCPH") {
+              return (a._rawExpectedCPH - b._rawExpectedCPH) * order;
+            } else if (field === "expectedHires") {
+              return (a._rawExpectedHires - b._rawExpectedHires) * order;
+            } else if (field === "publisherName") {
+              // String comparison for text fields
+              return a.publisherName.localeCompare(b.publisherName) * order;
+            }
+
+            return 0;
+          });
+        }
 
         // Implement client-side pagination
         const startIndex = tableState.pageIndex * tableState.pageSize;
@@ -833,7 +925,6 @@ const MediaPlanSMP = () => {
       },
     };
   };
-
   const generateMediaPlanAPI = async (postData) => {
     setIsMediaPlanLoading(true);
     try {
@@ -850,6 +941,7 @@ const MediaPlanSMP = () => {
           isGraphView: false,
         });
         setMediaPlanData(apiResponse);
+        console.log("apiResponse", apiResponse);
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
         setFormState({
           ...formState,
@@ -860,8 +952,8 @@ const MediaPlanSMP = () => {
           athPercentage: apiResponse?.generateReportInput?.conversionInput
             ?.athPercentage
             ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(
-              2
-            )
+                2
+              )
             : null,
           perfomanceGoalsinput: {
             primaryGoalType:
@@ -870,32 +962,32 @@ const MediaPlanSMP = () => {
             primaryGoalValue:
               apiResponse?.generateReportInput?.performanceInput
                 ?.primaryGoalType === "BUDGET" ||
-                apiResponse?.generateReportInput?.performanceInput
-                  ?.primaryGoalType === "APPLIES_GOAL" ||
-                apiResponse?.generateReportInput?.performanceInput
-                  ?.primaryGoalType === "HIRES"
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType === "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType === "HIRES"
                 ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                  0
-                )
+                    0
+                  )
                 : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                  2
-                ),
+                    2
+                  ),
             secondaryGoalType:
               apiResponse?.generateReportInput?.performanceInput
                 ?.secondaryGoalType,
             secondaryGoalValue:
               apiResponse?.generateReportInput?.performanceInput
                 ?.secondaryGoalType === "BUDGET" ||
-                apiResponse?.generateReportInput?.performanceInput
-                  ?.secondaryGoalType === "APPLIES_GOAL" ||
-                apiResponse?.generateReportInput?.performanceInput
-                  ?.secondaryGoalType === "HIRES"
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType === "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType === "HIRES"
                 ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                  0
-                )
+                    0
+                  )
                 : apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                  2
-                ),
+                    2
+                  ),
           },
           tradingStrategy: [
             {
@@ -913,6 +1005,9 @@ const MediaPlanSMP = () => {
           locationExpansion:
             apiResponse?.generateReportInput?.additionalSettings
               ?.locationExpansions,
+          defaultCtaPercentage:
+            apiResponse?.generateReportInput?.conversionInput
+              ?.defaultCtaPercentage,
         });
 
         setFormErrors({});
@@ -940,6 +1035,7 @@ const MediaPlanSMP = () => {
         easyApply: false,
         titleExpansion: false,
         locationExpansion: false,
+        defaultCtaPercentage: "",
       });
       setFormErrors({});
       setMediaPlanData(null);
@@ -948,7 +1044,6 @@ const MediaPlanSMP = () => {
       setIsMediaPlanLoading(false);
     }
   };
-
   const IrisTableStyles = {
     "& .MuiTableContainer-root": {
       "& table": {
@@ -1017,6 +1112,7 @@ const MediaPlanSMP = () => {
       if (response.status === 200) {
         let apiResponse = response.data.data;
         setMediaPlanData(apiResponse);
+        console.log("apiResponse", apiResponse);
         setFormState({
           ...formState,
           ctaPercentage:
@@ -1026,8 +1122,8 @@ const MediaPlanSMP = () => {
           athPercentage: apiResponse?.generateReportInput?.conversionInput
             ?.athPercentage
             ? apiResponse?.generateReportInput?.conversionInput?.athPercentage.toFixed(
-              2
-            )
+                2
+              )
             : null,
           perfomanceGoalsinput: {
             primaryGoalType:
@@ -1036,32 +1132,32 @@ const MediaPlanSMP = () => {
             primaryGoalValue:
               apiResponse?.generateReportInput?.performanceInput
                 ?.primaryGoalType === "BUDGET" ||
-                apiResponse?.generateReportInput?.performanceInput
-                  ?.primaryGoalType === "APPLIES_GOAL" ||
-                apiResponse?.generateReportInput?.performanceInput
-                  ?.primaryGoalType === "HIRES"
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType === "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput
+                ?.primaryGoalType === "HIRES"
                 ? apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                  0
-                )
+                    0
+                  )
                 : apiResponse?.generateReportInput?.performanceInput?.primaryGoalValue?.toFixed(
-                  2
-                ),
+                    2
+                  ),
             secondaryGoalType:
               apiResponse?.generateReportInput?.performanceInput
                 ?.secondaryGoalType,
             secondaryGoalValue:
               apiResponse?.generateReportInput?.performanceInput
                 ?.secondaryGoalType === "BUDGET" ||
-                apiResponse?.generateReportInput?.performanceInput
-                  ?.secondaryGoalType === "APPLIES_GOAL" ||
-                apiResponse?.generateReportInput?.performanceInput
-                  ?.secondaryGoalType === "HIRES"
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType === "APPLIES_GOAL" ||
+              apiResponse?.generateReportInput?.performanceInput
+                ?.secondaryGoalType === "HIRES"
                 ? apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                  0
-                )
+                    0
+                  )
                 : apiResponse?.generateReportInput?.performanceInput?.secondaryGoalValue?.toFixed(
-                  2
-                ),
+                    2
+                  ),
           },
           tradingStrategy: [
             {
@@ -1079,6 +1175,9 @@ const MediaPlanSMP = () => {
           locationExpansion:
             apiResponse?.generateReportInput?.additionalSettings
               ?.locationExpansions,
+          defaultCtaPercentage:
+            apiResponse?.generateReportInput?.conversionInput
+              ?.defaultCtaPercentage,
         });
         setTableViewMode({
           tableDataMode: "CAMPAIGN",
@@ -1108,6 +1207,7 @@ const MediaPlanSMP = () => {
         easyApply: false,
         titleExpansion: false,
         locationExpansion: false,
+        defaultCtaPercentage: "",
       });
       setFormErrors({});
       setOverallNumbers(null);
@@ -1145,514 +1245,573 @@ const MediaPlanSMP = () => {
     setMediaPlanData(null);
   }, [isSMPDataLoading]);
 
+  // Add a sort handler function
+  const handleSort = (args) => {
+    setTableState((prev) => ({
+      ...prev,
+      sortField: args.sortField,
+      sortOrder: args.sortOrder,
+    }));
+
+    // Force table to re-render
+    setTableKey((prevKey) => prevKey + 1);
+  };
+
   return mediaAnimationLoading ? (
     <MediaPlanAnimation currentStep={currentAnimationStep} />
   ) : (
-    <Box
-      className="MarketInsightsWrapper"
-      sx={{
-        ...IrisTableStyles,
-        py: 3,
-        px: 6,
-        height: "calc(100vh - 56px)",
-        display: "flex",
-        flexDirection: "column",
-        overflow: "auto",
-      }}
-    >
+    <>
+      {snackBarstate.open && (
+        <Snackbar
+          open={snackBarstate.open}
+          autoHideDuration={6000}
+          onClose={() => setSnackBarState({ open: false })}
+          anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+          sx={{
+            width: "256px",
+            transform: `translateX(calc((100vw - 256px - 5rem)/2 ))`,
+          }}
+          key={"bottom" + "center"}
+        >
+          <Alert
+            severity={snackBarstate.type}
+            variant="filled"
+            sx={{ width: "100%" }}
+            onClose={() => setSnackBarState({ open: false })}
+          >
+            {snackBarstate.message}
+          </Alert>
+        </Snackbar>
+      )}
       <Box
-        className="HeaderContainer"
-        sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}
+        className="MarketInsightsWrapper"
+        sx={{
+          ...IrisTableStyles,
+          py: 3,
+          px: 6,
+          height: "calc(100vh - 56px)",
+          display: "flex",
+          flexDirection: "column",
+          overflow: "auto",
+        }}
       >
         <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            width: "100%",
-            gap: 1,
-          }}
+          className="HeaderContainer"
+          sx={{ display: "flex", flexDirection: "column", gap: 1, mb: 3 }}
         >
-          <Typography variant="subtitle1SemiBold" color="text.dark">
-            Media Plan
-          </Typography>
-          <Divider sx={{ flex: 1 }} />
-        </Box>
-        <Typography variant="body1Medium" color="text.main">
-          See how your budget is distributed across publishers and locations
-        </Typography>
-      </Box>
-      {isMediaPlanLoading || isSMPDataLoading ? (
-        <ConfigureSekleton />
-      ) : (
-        <ConfigureMediaPlan
-          formState={formState}
-          setFormState={setFormState}
-          handleGenerateMediaPlan={handleGenerateMediaPlan}
-          handleInputChange={handleInputChange}
-          formErrors={formErrors}
-          PerfomanceGoalMap={PerfomanceGoalMap}
-          setFormErrors={setFormErrors}
-          setMediaPlanData={setMediaPlanData}
-        />
-      )}
-
-      {/* Conversion metrics and Performance goals */}
-      {mediaPlanData && !isMediaPlanLoading ? (
-        <Box
-          sx={{
-            mt: 4,
-            mb: 3,
-            p: 3,
-            backgroundColor: "white",
-            borderRadius: "12px",
-            border: "1px solid",
-            borderColor: "border.light",
-          }}
-        >
-          <Typography
-            variant="subtitle2SemiBold"
-            color="text.darker"
-            sx={{ mb: 3 }}
-          >
-            Overall numbers
-          </Typography>
-
           <Box
             sx={{
               display: "flex",
-              gap: overallNumbers?.expectedCPH ? 6 : 10,
-              overflowX: "auto",
+              alignItems: "center",
               width: "100%",
+              gap: 1,
             }}
           >
-            {/* spends// */}
-            {overallNumbers?.budgetAllocated ? (
-              <>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                    gap: 1,
-                  }}
-                >
-                  <AccountBalanceWalletOutlinedIcon color="#3D4759" />
-                  <Typography
-                    variant="body1Regular"
-                    color="text.main"
-                    sx={{ whiteSpace: "nowrap" }}
-                  >
-                    Spend
-                  </Typography>
-                  <Typography variant="subtitle1Semibold" color="text.darker">
-                    {formatCurrencyNoDecimals(
-                      overallNumbers?.budgetAllocated,
-                      "USD",
-                      "en-US"
-                    )}
-                  </Typography>
-                </Box>
-                <Divider
-                  orientation="vertical"
-                  flexItem
-                  sx={{ height: "48px", alignSelf: "center" }}
-                />
-              </>
-            ) : null}
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: 1,
-              }}
-            >
-              <ExpectedClickIcon color="#F57C00" />
-              <Typography
-                variant="body1Regular"
-                color="text.main"
-                sx={{ whiteSpace: "nowrap" }}
-              >
-                Expected clicks
-              </Typography>
-              <Typography variant="subtitle1Semibold" color="text.darker">
-                {formatNumber(overallNumbers?.clicks)}
-              </Typography>
-            </Box>
-            <Divider
-              orientation="vertical"
-              flexItem
-              sx={{ height: "48px", alignSelf: "center" }}
-            />
-            {/* // Expected CPC */}
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: 1,
-              }}
-            >
-              <AdsClickOutlinedIcon sx={{ color: "#673AB7", fontSize: 24 }} />
-              <Typography
-                variant="body1Regular"
-                color="text.main"
-                sx={{ whiteSpace: "nowrap" }}
-              >
-                Expected CPC
-              </Typography>
-              <Typography variant="subtitle1Semibold" color="text.darker">
-                {formatCurrency(
-                  overallNumbers?.expectedCPC ?? 0,
-                  "USD",
-                  "en-US"
-                )}
-              </Typography>
-            </Box>
-
-            {/* Expected applies */}
-            {overallNumbers?.expectedApplies ? (
-              <>
-                <Divider
-                  orientation="vertical"
-                  flexItem
-                  sx={{ height: "48px", alignSelf: "center" }}
-                />
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                    gap: 1,
-                  }}
-                >
-                  <AssignmentOutlinedIcon
-                    sx={{ color: "success.main", fontSize: 24 }}
-                  />
-                  <Typography
-                    variant="body1Regular"
-                    color="text.main"
-                    sx={{ whiteSpace: "nowrap" }}
-                  >
-                    Expected applies
-                  </Typography>
-                  <Typography variant="subtitle1Semibold" color="text.darker">
-                    {formatNumber(overallNumbers?.expectedApplies)}
-                  </Typography>
-                </Box>
-              </>
-            ) : null}
-
-            {/* Expected CPA */}
-            {overallNumbers?.expectedCPA ? (
-              <>
-                <Divider
-                  orientation="vertical"
-                  flexItem
-                  sx={{ height: "48px", alignSelf: "center" }}
-                />{" "}
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                    gap: 1,
-                  }}
-                >
-                  <PaymentsOutlinedIcon
-                    sx={{ color: "info.dark", fontSize: 24 }}
-                  />
-                  <Typography
-                    variant="body1Regular"
-                    color="text.main"
-                    sx={{ whiteSpace: "nowrap" }}
-                  >
-                    Expected CPA
-                  </Typography>
-                  <Typography variant="subtitle1Semibold" color="text.darker">
-                    {formatCurrencyNoDecimals(
-                      overallNumbers?.expectedCPA,
-                      "USD",
-                      "en-US"
-                    )}
-                  </Typography>
-                </Box>
-              </>
-            ) : null}
-            {overallNumbers?.expectedHires ? (
-              <>
-                <Divider
-                  orientation="vertical"
-                  flexItem
-                  sx={{ height: "48px", alignSelf: "center" }}
-                />
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                    gap: 1,
-                  }}
-                >
-                  <GroupOutlinedIcon sx={{ color: "#283593", fontSize: 24 }} />
-                  <Typography
-                    variant="body1Regular"
-                    color="text.main"
-                    sx={{ whiteSpace: "nowrap" }}
-                  >
-                    Expected hires
-                  </Typography>
-                  <Typography variant="subtitle1Semibold" color="text.darker">
-                    {formatNumber(overallNumbers?.expectedHires)}
-                  </Typography>
-                </Box>
-              </>
-            ) : null}
-
-            {/* Expected CPA */}
-
-            {overallNumbers?.expectedCPH ? (
-              <>
-                <Divider
-                  orientation="vertical"
-                  flexItem
-                  sx={{ height: "48px", alignSelf: "center" }}
-                />
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                    gap: 1,
-                  }}
-                >
-                  <AttachMoneyIcon sx={{ color: "error.main", fontSize: 24 }} />
-                  <Typography
-                    variant="body1Regular"
-                    color="text.main"
-                    sx={{ whiteSpace: "nowrap" }}
-                  >
-                    Expected CPH
-                  </Typography>
-                  <Typography variant="subtitle1Semibold" color="text.darker">
-                    {formatCurrencyNoDecimals(
-                      overallNumbers?.expectedCPH,
-                      "USD",
-                      "en-US"
-                    )}
-                  </Typography>
-                </Box>
-              </>
-            ) : null}
+            <Typography variant="subtitle1SemiBold" color="text.dark">
+              Media Plan
+            </Typography>
+            <Divider sx={{ flex: 1 }} />
           </Box>
+          <Typography variant="body1Medium" color="text.main">
+            See how your budget is distributed across publishers and locations
+          </Typography>
         </Box>
-      ) : null}
-      {!mediaPlanData && !isMediaPlanLoading ? (
-        <Box
-          sx={{
-            py: "88.5px",
-            px: "283.5px",
-            backgroundColor: "white",
-            borderRadius: "12px",
-            border: "1px solid",
-            borderColor: "border.light",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 2.5,
-            mt: 3,
-          }}
-        >
-          <EmptyTableSVG />
+        {isMediaPlanLoading || isSMPDataLoading ? (
+          <ConfigureSekleton />
+        ) : (
+          <ConfigureMediaPlan
+            formState={formState}
+            setFormState={setFormState}
+            handleGenerateMediaPlan={handleGenerateMediaPlan}
+            handleInputChange={handleInputChange}
+            formErrors={formErrors}
+            PerfomanceGoalMap={PerfomanceGoalMap}
+            setFormErrors={setFormErrors}
+            setMediaPlanData={setMediaPlanData}
+          />
+        )}
+
+        {/* Conversion metrics and Performance goals */}
+        {mediaPlanData && !isMediaPlanLoading ? (
           <Box
             sx={{
+              mt: 4,
+              mb: 3,
+              p: 3,
+              backgroundColor: "white",
+              borderRadius: "12px",
+              border: "1px solid",
+              borderColor: "border.light",
+            }}
+          >
+            <Typography
+              variant="subtitle2SemiBold"
+              color="text.darker"
+              sx={{ mb: 3 }}
+            >
+              Overall numbers
+            </Typography>
+
+            <Box
+              sx={{
+                display: "flex",
+                gap: overallNumbers?.expectedCPH ? 6 : 10,
+                overflowX: "auto",
+                width: "100%",
+              }}
+            >
+              {/* spends// */}
+              {overallNumbers?.budgetAllocated ? (
+                <>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: 1,
+                    }}
+                  >
+                    <AccountBalanceWalletOutlinedIcon color="#3D4759" />
+                    <Typography
+                      variant="body1Regular"
+                      color="text.main"
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      Spend
+                    </Typography>
+                    <Typography variant="subtitle1Semibold" color="text.darker">
+                      {formatCurrencyNoDecimals(
+                        overallNumbers?.budgetAllocated,
+                        "USD",
+                        "en-US"
+                      )}
+                    </Typography>
+                  </Box>
+                  <Divider
+                    orientation="vertical"
+                    flexItem
+                    sx={{ height: "48px", alignSelf: "center" }}
+                  />
+                </>
+              ) : null}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 1,
+                }}
+              >
+                <ExpectedClickIcon color="#F57C00" />
+                <Typography
+                  variant="body1Regular"
+                  color="text.main"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
+                  Expected clicks
+                </Typography>
+                <Typography variant="subtitle1Semibold" color="text.darker">
+                  {formatNumber(overallNumbers?.clicks)}
+                </Typography>
+              </Box>
+              <Divider
+                orientation="vertical"
+                flexItem
+                sx={{ height: "48px", alignSelf: "center" }}
+              />
+              {/* // Expected CPC */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 1,
+                }}
+              >
+                <AdsClickOutlinedIcon sx={{ color: "#673AB7", fontSize: 24 }} />
+                <Typography
+                  variant="body1Regular"
+                  color="text.main"
+                  sx={{ whiteSpace: "nowrap" }}
+                >
+                  Expected CPC
+                </Typography>
+                <Typography variant="subtitle1Semibold" color="text.darker">
+                  {formatCurrency(
+                    overallNumbers?.expectedCPC ?? 0,
+                    "USD",
+                    "en-US"
+                  )}
+                </Typography>
+              </Box>
+
+              {/* Expected applies */}
+              {overallNumbers?.expectedApplies ? (
+                <>
+                  <Divider
+                    orientation="vertical"
+                    flexItem
+                    sx={{ height: "48px", alignSelf: "center" }}
+                  />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: 1,
+                    }}
+                  >
+                    <AssignmentOutlinedIcon
+                      sx={{ color: "success.main", fontSize: 24 }}
+                    />
+                    <Typography
+                      variant="body1Regular"
+                      color="text.main"
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      Expected applies
+                    </Typography>
+                    <Typography variant="subtitle1Semibold" color="text.darker">
+                      {formatNumber(overallNumbers?.expectedApplies)}
+                    </Typography>
+                  </Box>
+                </>
+              ) : null}
+
+              {/* Expected CPA */}
+              {overallNumbers?.expectedCPA ? (
+                <>
+                  <Divider
+                    orientation="vertical"
+                    flexItem
+                    sx={{ height: "48px", alignSelf: "center" }}
+                  />{" "}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: 1,
+                    }}
+                  >
+                    <PaymentsOutlinedIcon
+                      sx={{ color: "info.dark", fontSize: 24 }}
+                    />
+                    <Typography
+                      variant="body1Regular"
+                      color="text.main"
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      Expected CPA
+                    </Typography>
+                    <Typography variant="subtitle1Semibold" color="text.darker">
+                      {formatCurrencyNoDecimals(
+                        overallNumbers?.expectedCPA,
+                        "USD",
+                        "en-US"
+                      )}
+                    </Typography>
+                  </Box>
+                </>
+              ) : null}
+              {overallNumbers?.expectedHires ? (
+                <>
+                  <Divider
+                    orientation="vertical"
+                    flexItem
+                    sx={{ height: "48px", alignSelf: "center" }}
+                  />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: 1,
+                    }}
+                  >
+                    <GroupOutlinedIcon
+                      sx={{ color: "#283593", fontSize: 24 }}
+                    />
+                    <Typography
+                      variant="body1Regular"
+                      color="text.main"
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      Expected hires
+                    </Typography>
+                    <Typography variant="subtitle1Semibold" color="text.darker">
+                      {formatNumber(overallNumbers?.expectedHires)}
+                    </Typography>
+                  </Box>
+                </>
+              ) : null}
+
+              {/* Expected CPA */}
+
+              {overallNumbers?.expectedCPH ? (
+                <>
+                  <Divider
+                    orientation="vertical"
+                    flexItem
+                    sx={{ height: "48px", alignSelf: "center" }}
+                  />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: 1,
+                    }}
+                  >
+                    <AttachMoneyIcon
+                      sx={{ color: "error.main", fontSize: 24 }}
+                    />
+                    <Typography
+                      variant="body1Regular"
+                      color="text.main"
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      Expected CPH
+                    </Typography>
+                    <Typography variant="subtitle1Semibold" color="text.darker">
+                      {formatCurrencyNoDecimals(
+                        overallNumbers?.expectedCPH,
+                        "USD",
+                        "en-US"
+                      )}
+                    </Typography>
+                  </Box>
+                </>
+              ) : null}
+            </Box>
+          </Box>
+        ) : null}
+        {!mediaPlanData && !isMediaPlanLoading ? (
+          <Box
+            sx={{
+              py: "88.5px",
+              px: "283.5px",
+              backgroundColor: "white",
+              borderRadius: "12px",
+              border: "1px solid",
+              borderColor: "border.light",
               display: "flex",
               flexDirection: "column",
-              justifyContent: "center",
               alignItems: "center",
+              justifyContent: "center",
+              gap: 2.5,
+              mt: 3,
             }}
           >
-            <Typography variant="body1Medium" color="text.main">
-              Add performance goals to generate
-            </Typography>
-            <Typography variant="body1Medium" color="text.main">
-              your media plan.
-            </Typography>
-          </Box>
-        </Box>
-      ) : null}
-      {mediaPlanData || isMediaPlanLoading ? (
-        <Box
-          sx={{
-            py: 2.5,
-            px: 3,
-            backgroundColor: "white",
-            borderRadius: "12px",
-            border: "1px solid",
-            borderColor: "border.light",
-            display: "flex",
-            flexDirection: "column",
-            gap: 2.5,
-          }}
-        >
-          <Box
-            className="mediaPlanTableHeader"
-            sx={{ display: "flex", justifyContent: "space-between" }}
-          >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              <Typography variant="subtitle2SemiBold" color="text.darker">
-                Media plan
-              </Typography>
-              {tableViewMode.tableDataMode === "PUBLISHER" && (
-                <BooleanSelect
-                  options={[
-                    { display: "Tabular data", value: false },
-                    { display: "Graphical data", value: true },
-                  ]}
-                  value={{
-                    display: tableViewMode.isGraphView
-                      ? "Graphical data"
-                      : "Tabular data",
-                    value: tableViewMode.isGraphView,
-                  }}
-                  onChange={(option) => {
-                    setTableViewMode((prev) => ({
-                      ...prev,
-                      isGraphView: option.value,
-                    }));
-                    // Force table to re-render
-                    setTableKey((prevKey) => prevKey + 1);
-                  }}
-                />
-              )}
-            </Box>
+            <EmptyTableSVG />
             <Box
               sx={{
                 display: "flex",
-                border: "1px solid",
-                borderColor: "border.light",
-                borderRadius: "4px",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
               }}
             >
-              <Button
-                variant="text"
-                sx={{
-                  borderRight: "1px solid",
-                  borderColor: "border.light",
-                  borderRadius: "4px 0 0 4px",
-                  px: 2,
-                  backgroundColor:
-                    tableViewMode.tableDataMode === "CAMPAIGN"
-                      ? "background.light"
-                      : "white",
-                }}
-                onClick={() =>
-                  setTableViewMode({
-                    isGraphView: false,
-                    tableDataMode: "CAMPAIGN",
-                  })
-                }
-              >
-                <Typography
-                  variant={
-                    tableViewMode.tableDataMode === "CAMPAIGN"
-                      ? "body1SemiBold"
-                      : "body1Medium"
-                  }
-                  color={
-                    tableViewMode.tableDataMode === "CAMPAIGN"
-                      ? "text.dark"
-                      : "text.main"
-                  }
-                >
-                  Campaign
-                </Typography>
-              </Button>
-              <Button
-                variant="text"
-                sx={{
-                  color:
-                    tableViewMode.tableDataMode === "PUBLISHER"
-                      ? "text.dark"
-                      : "text.main",
-                  px: 2,
-                  backgroundColor:
-                    tableViewMode.tableDataMode === "PUBLISHER"
-                      ? "background.light"
-                      : "white",
-                }}
-                onClick={() =>
-                  setTableViewMode({
-                    isGraphView: false,
-                    tableDataMode: "PUBLISHER",
-                  })
-                }
-              >
-                <Typography
-                  variant={
-                    tableViewMode.tableDataMode === "PUBLISHER"
-                      ? "body1SemiBold"
-                      : "body1Medium"
-                  }
-                  color={
-                    tableViewMode.tableDataMode === "PUBLISHER"
-                      ? "text.dark"
-                      : "text.main"
-                  }
-                >
-                  Publisher
-                </Typography>
-              </Button>
+              <Typography variant="body1Medium" color="text.main">
+                Add performance goals to generate
+              </Typography>
+              <Typography variant="body1Medium" color="text.main">
+                your media plan.
+              </Typography>
             </Box>
           </Box>
-
-          {tableViewMode.isGraphView ? (
-            <PieChart mediaPlanData={mediaPlanData} />
-          ) : (
-            <IrisTable
-              key={tableKey}
-              rows={generateTableRows("row")}
-              columns={getTableColumns()}
-              subHeaderData={generateTableRows("subheaderData")}
-              isTableLoading={isMediaPlanLoading}
-              isPagination={true}
-              pageIndex={tableState.pageIndex}
-              totalRecords={tableState.totalRecords}
-              pageSize={tableState.pageSize}
-              onPageChange={(pageIndex) =>
-                setTableState((prevState) => ({
-                  ...prevState,
-                  pageIndex: pageIndex,
-                }))
-              }
-              onPageSizeChange={(pageSize) =>
-                setTableState((prevState) => ({
-                  ...prevState,
-                  pageSize: pageSize,
-                }))
-              }
-              noResultComponent={<EmptyTableResults />}
-              tableStyle={{
-                tableBox: {
-                  border: "none",
-                  borderTop: "1px solid",
+        ) : null}
+        {mediaPlanData || isMediaPlanLoading ? (
+          <Box
+            sx={{
+              py: 2.5,
+              px: 3,
+              backgroundColor: "white",
+              borderRadius: "12px",
+              border: "1px solid",
+              borderColor: "border.light",
+              display: "flex",
+              flexDirection: "column",
+              gap: 2.5,
+            }}
+          >
+            <Box
+              className="mediaPlanTableHeader"
+              sx={{ display: "flex", justifyContent: "space-between" }}
+            >
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                <Typography variant="subtitle2SemiBold" color="text.darker">
+                  Media plan
+                </Typography>
+                {tableViewMode.tableDataMode === "PUBLISHER" && (
+                  <BooleanSelect
+                    options={[
+                      { display: "Tabular data", value: false },
+                      { display: "Graphical data", value: true },
+                    ]}
+                    value={{
+                      display: tableViewMode.isGraphView
+                        ? "Graphical data"
+                        : "Tabular data",
+                      value: tableViewMode.isGraphView,
+                    }}
+                    onChange={(option) => {
+                      setTableViewMode((prev) => ({
+                        ...prev,
+                        isGraphView: option.value,
+                      }));
+                      // Force table to re-render
+                      setTableKey((prevKey) => prevKey + 1);
+                    }}
+                  />
+                )}
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  border: "1px solid",
                   borderColor: "border.light",
-                },
-                Typography: {},
-                tablePagination: {
-                  backgroundColor: "#FFFFFF",
-                  borderRadius: "0 0 12px 12px",
-                  borderTop: "1px solid",
-                  borderColor: "coolGray.200",
-                },
-              }}
-              applyTableCellBorder
-            />
-          )}
-        </Box>
-      ) : null}
-    </Box>
+                  borderRadius: "4px",
+                }}
+              >
+                <Button
+                  variant="text"
+                  sx={{
+                    borderRight: "1px solid",
+                    borderColor: "border.light",
+                    borderRadius: "4px 0 0 4px",
+                    px: 2,
+                    backgroundColor:
+                      tableViewMode.tableDataMode === "CAMPAIGN"
+                        ? "background.light"
+                        : "white",
+                  }}
+                  onClick={() =>
+                    setTableViewMode({
+                      isGraphView: false,
+                      tableDataMode: "CAMPAIGN",
+                    })
+                  }
+                >
+                  <Typography
+                    variant={
+                      tableViewMode.tableDataMode === "CAMPAIGN"
+                        ? "body1SemiBold"
+                        : "body1Medium"
+                    }
+                    color={
+                      tableViewMode.tableDataMode === "CAMPAIGN"
+                        ? "text.dark"
+                        : "text.main"
+                    }
+                  >
+                    Campaign
+                  </Typography>
+                </Button>
+                <Button
+                  variant="text"
+                  sx={{
+                    color:
+                      tableViewMode.tableDataMode === "PUBLISHER"
+                        ? "text.dark"
+                        : "text.main",
+                    px: 2,
+                    backgroundColor:
+                      tableViewMode.tableDataMode === "PUBLISHER"
+                        ? "background.light"
+                        : "white",
+                  }}
+                  onClick={() =>
+                    setTableViewMode({
+                      isGraphView: false,
+                      tableDataMode: "PUBLISHER",
+                    })
+                  }
+                >
+                  <Typography
+                    variant={
+                      tableViewMode.tableDataMode === "PUBLISHER"
+                        ? "body1SemiBold"
+                        : "body1Medium"
+                    }
+                    color={
+                      tableViewMode.tableDataMode === "PUBLISHER"
+                        ? "text.dark"
+                        : "text.main"
+                    }
+                  >
+                    Publisher
+                  </Typography>
+                </Button>
+              </Box>
+            </Box>
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  width: "100%",
+                }}
+              >
+                <Filter />
+                <DownloadReport
+                  selectedSMPCustomerID={customerId}
+                  setSnackBarState={setSnackBarState}
+                />
+              </Box>
+            </Box>
+
+            {tableViewMode.isGraphView ? (
+              <PieChart mediaPlanData={mediaPlanData} />
+            ) : (
+              <IrisTable
+                key={tableKey}
+                rows={generateTableRows("row")}
+                columns={getTableColumns()}
+                subHeaderData={generateTableRows("subheaderData")}
+                isTableLoading={isMediaPlanLoading}
+                isPagination={true}
+                pageIndex={tableState.pageIndex}
+                totalRecords={tableState.totalRecords}
+                pageSize={tableState.pageSize}
+                sortField={tableState.sortField}
+                sortOrder={tableState.sortOrder}
+                onSort={handleSort}
+                onPageChange={(pageIndex) =>
+                  setTableState((prevState) => ({
+                    ...prevState,
+                    pageIndex: pageIndex,
+                  }))
+                }
+                onPageSizeChange={(pageSize) =>
+                  setTableState((prevState) => ({
+                    ...prevState,
+                    pageSize: pageSize,
+                  }))
+                }
+                noResultComponent={<EmptyTableResults />}
+                tableStyle={{
+                  tableBox: {
+                    border: "none",
+                    borderTop: "1px solid",
+                    borderColor: "border.light",
+                  },
+                  Typography: {},
+                  tablePagination: {
+                    backgroundColor: "#FFFFFF",
+                    borderRadius: "0 0 12px 12px",
+                    borderTop: "1px solid",
+                    borderColor: "coolGray.200",
+                  },
+                }}
+                applyTableCellBorder
+              />
+            )}
+          </Box>
+        ) : null}
+      </Box>
+    </>
   );
 };
 

@@ -219,6 +219,7 @@ const AddOrEditCustomer = (props) => {
       "atsName",
       "jobCategory",
       "jobUrl",
+      "defaultCtaPercentage",
     ];
     const missingFields = mandatoryFields.filter((field) => {
       const value = formState[field];
@@ -252,6 +253,7 @@ const AddOrEditCustomer = (props) => {
         numberOfDocumentsToUpload:
           formState.applicationFormComplexity.numberOfDocumentsToUpload,
       },
+      defaultCtaPercentage: Number(formState.defaultCtaPercentage),
       feedCreateRequest: {
         xmlFeedUrl: formState.jobUrl,
         fileType: "XML",
@@ -563,6 +565,33 @@ const AddOrEditCustomer = (props) => {
                 setFormState((prevState) => ({
                   ...prevState,
                   atsName: e.target.value,
+                }))
+              }
+              required
+              sx={{
+                width: "420px",
+                "& .MuiInputBase-root": {
+                  paddingLeft: "12px",
+                  backgroundColor: "white",
+                },
+                "& .MuiOutlinedInput-notchedOutline": {
+                  borderColor: "coolGray.200",
+                },
+                "& .MuiInputBase-input": {
+                  paddingLeft: "0px",
+                },
+              }}
+              mergeHelperTextElement={false}
+            />
+            <IrisTextField
+              className="search-box"
+              placeholder="Enter default CTA%"
+              value={formState.defaultCtaPercentage}
+              fieldLabel="Default CTA"
+              onChange={(e) =>
+                setFormState((prevState) => ({
+                  ...prevState,
+                  defaultCtaPercentage: e.target.value,
                 }))
               }
               required

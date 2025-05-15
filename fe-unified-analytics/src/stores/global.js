@@ -28,6 +28,7 @@ export const useGlobalDataStore = create((set) => ({
   detailedInsightsFigmaLinks: null,
   isSMPDataLoading: false,
   selectedSMPCustomerId: null,
+  selectedSMPCustomerName: null,
   apiDurationTimer: {
     userMetadataAPI: null,
     productsAPI: null,
@@ -66,7 +67,10 @@ export const useGlobalDataStore = create((set) => ({
   setIsSMPDataLoading: (isSMPDataLoading) => set({ isSMPDataLoading }),
   setSelectedSMPCustomerId: (selectedSMPCustomerId) =>
     set({ selectedSMPCustomerId }),
-  setApiDurationTimer: (updater) => set((state) => ({ apiDurationTimer: updater(state.apiDurationTimer) })),
+  setSelectedSMPCustomerName: (selectedSMPCustomerName) =>
+    set({ selectedSMPCustomerName }),
+  setApiDurationTimer: (updater) =>
+    set((state) => ({ apiDurationTimer: updater(state.apiDurationTimer) })),
   setIsFirstLoad: (isFirstLoad) => set({ isFirstLoad }),
 }));
 

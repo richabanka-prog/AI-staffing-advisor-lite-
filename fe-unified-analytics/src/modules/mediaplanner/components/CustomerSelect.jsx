@@ -25,12 +25,14 @@ const CustomerSelect = () => {
     setIsSMPDataLoading,
     selectedSMPCustomerId,
     setSelectedSMPCustomerId,
+    setSelectedSMPCustomerName,
   } = useGlobalDataStore(
     useShallow((state) => ({
       isSMPDataLoading: state.isSMPDataLoading,
       setIsSMPDataLoading: state.setIsSMPDataLoading,
       selectedSMPCustomerId: state.selectedSMPCustomerId,
       setSelectedSMPCustomerId: state.setSelectedSMPCustomerId,
+      setSelectedSMPCustomerName: state.setSelectedSMPCustomerName,
     }))
   );
 
@@ -58,13 +60,22 @@ const CustomerSelect = () => {
         const currentCustomerId = getCurrentCustomerId();
         const targetCustomerId =
           currentCustomerId || clientListOptions[0].value;
+
         // Find the selected client option
         const selectedClientOption = clientListOptions.find(
           (client) => client.value === targetCustomerId
         );
+        console.log(
+          "selectedClientOption",
+          selectedClientOption,
+          clientListOptions
+        );
+        const targetCustomerName =
+          selectedClientOption.display || clientListOptions[0].display;
         // Update state and URL if needed
         setSelectedClient([selectedClientOption]);
         setSelectedSMPCustomerId(targetCustomerId);
+        setSelectedSMPCustomerName(targetCustomerName);
         // Only update query params if needed
         if (!currentCustomerId || currentCustomerId !== targetCustomerId) {
           // Preserve existing query params while updating customerId
@@ -101,6 +112,7 @@ const CustomerSelect = () => {
     const selectedOption = options[0];
     setSelectedClient(options);
     setSelectedSMPCustomerId(selectedOption.value);
+    setSelectedSMPCustomerName(selectedOption.display);
 
     // Update query params while preserving existing ones
     const newSearchParams = new URLSearchParams(searchParams);
