@@ -1,3 +1,4 @@
+import { WIDGET_IDENTIFIER as PERFORMANCE_METRICS_WIDGET_IDENTIFIER } from "../../constants/API/Programmatic/PerformanceMetrics";
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
 
 export const DETAILED_INSIGHTS_API_DASHBOARDS = [
@@ -22,6 +23,20 @@ export const WIDGET_LOCAL_FILTERS = {
   periodSelection: "pp",
   performanceBreakdownSort: "Less clicks",
   performanceBreakdownLevel: "Clients"
+}
+
+export const getWidgetLocalFilters = (dashboards) => {
+  const programmaticMain = dashboards?.programmatic?.main
+  const performanceMetricsWidget = programmaticMain?.find(item => item.widgetId.startsWith(PERFORMANCE_METRICS_WIDGET_IDENTIFIER))
+  const config = JSON.parse(performanceMetricsWidget?.widgetConfig || "{}")
+  return {
+    compareDatePeriod: "Daily",
+    sourceWiseDatePeriod: "Daily",
+    periodOverPeriodDatePeriod: "Daily",
+    periodSelection: "pp",
+    performanceBreakdownSort: config?.defaultFilters?.sort || "Less clicks",
+    performanceBreakdownLevel: config?.defaultFilters?.level || "Clients"
+  }
 }
 
 export const getAdvancedFiltersFromFilters = (filterId, views) => {

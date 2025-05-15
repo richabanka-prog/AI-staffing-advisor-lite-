@@ -7,7 +7,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ]
 
-const WIDGET_IDENTIFIER = "performance_breakdown"
+export const WIDGET_IDENTIFIER = "performance_breakdown"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [

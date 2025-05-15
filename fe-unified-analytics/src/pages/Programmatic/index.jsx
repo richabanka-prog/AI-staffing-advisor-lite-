@@ -44,7 +44,7 @@ import {
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import Mixpanel from "../../services/MixPanel";
-import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters, searchHierarchyForPerformance, WIDGET_LOCAL_FILTERS } from "./helpers";
+import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters, getWidgetLocalFilters, searchHierarchyForPerformance, WIDGET_LOCAL_FILTERS } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
@@ -73,7 +73,8 @@ export const Programmatic = ({
     products,
     weekStart,
     isDemoDashboard,
-    detailedInsightsFigmaLinks
+    detailedInsightsFigmaLinks,
+    apiDashboards
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
@@ -83,7 +84,8 @@ export const Programmatic = ({
       products: state.products,
       weekStart: state.weekStart,
       isDemoDashboard: state.isDemoDashboard,
-      detailedInsightsFigmaLinks: state.detailedInsightsFigmaLinks
+      detailedInsightsFigmaLinks: state.detailedInsightsFigmaLinks,
+      apiDashboards: state.apiDashboards
     }))
   );
 
@@ -313,8 +315,10 @@ export const Programmatic = ({
   }, [searchParams, views, advancedFilterOptions])
 
   useEffect(() => {
-    setLocalFilters(lf => !lf ? WIDGET_LOCAL_FILTERS : lf)
-  }, [])
+    if (!!apiDashboards?.programmatic?.main?.length) {
+      setLocalFilters(lf => !lf ? getWidgetLocalFilters(apiDashboards) : lf)
+    }
+  }, [apiDashboards])
 
   const isSalesDemo = (() => {
     if (!isDemoDashboard) return false
