@@ -70,6 +70,7 @@ export const tableColumnsCampaign = [
     ),
     emptyCellText: "N/A",
     subHeaderField: "budgetAllocated",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
@@ -124,6 +125,7 @@ export const tableColumnsCampaign = [
       textAlign: "right",
     },
     subHeaderType: "custom",
+    isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
         <Typography variant="body1Regular" color="text.darker">
@@ -163,6 +165,7 @@ export const tableColumnsCampaign = [
       textAlign: "right",
     },
     subHeaderType: "custom",
+    isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
         <Typography variant="body1Regular" color="text.darker">
@@ -202,6 +205,7 @@ export const tableColumnsCampaign = [
       textAlign: "right",
     },
     subHeaderType: "custom",
+    isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
         <Typography variant="body1Regular" color="text.darker">
@@ -288,6 +292,7 @@ export const tableColumnsCampaign = [
       </Box>
     ),
     subHeaderType: "custom",
+    isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
         <Typography variant="body1Medium" color="text.darker">
@@ -377,6 +382,7 @@ export const tableColumnsPublisher = [
     type: "custom",
     emptyCellText: "N/A",
     subHeaderField: "pqs",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
@@ -422,6 +428,7 @@ export const tableColumnsPublisher = [
     ),
     emptyCellText: "N/A",
     subHeaderField: "budgetAllocated",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
@@ -460,6 +467,7 @@ export const tableColumnsPublisher = [
     ),
     emptyCellText: "N/A",
     subHeaderField: "expectedCPA",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
@@ -499,6 +507,7 @@ export const tableColumnsPublisher = [
     ),
     emptyCellText: "N/A",
     subHeaderField: "expectedApplies",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
