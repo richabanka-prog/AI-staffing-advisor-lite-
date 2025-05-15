@@ -20,7 +20,7 @@ import {
 import Icon from "../../components/common/Icon";
 import Title from "../../components/common/Title";
 import SearchBox from "../../components/common/SearchBox";
-import JobQualityWidget from "../../widgets/Programmatic/JobQualityWidget"
+import JobQualityWidget from "../../widgets/Programmatic/Legacy/JobQualityWidget"
 import JobDetails from "./JobDetails";
 import ParameterVsScore from "./ParameterVsScore";
 import Modal from "../../components/common/Modal";

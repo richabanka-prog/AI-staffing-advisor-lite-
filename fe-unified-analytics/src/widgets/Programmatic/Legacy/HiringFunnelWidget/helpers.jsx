@@ -1,8 +1,8 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import ChartTooltip from "../../../../components/common/ChartTooltip";
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../../utils/helpers";
 
 const PARTIAL_DATA_COLORS = ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"];
 const COMPLETE_DATA_COLORS = [

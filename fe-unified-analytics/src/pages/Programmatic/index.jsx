@@ -19,16 +19,16 @@ import {
 
 import Subheader from "../../components/common/Subheader";
 import EntityCountSummaryData from "../../components/EntityCountSummaryData";
-import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
-import ViewMore from "../../components/ViewMore";
 import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 import Loader from "../../components/common/Loader";
 import Upgrade from "../Upgrade";
-import DetailedInsights from "../../components/SalesDemo/DetailedInsights";
+import DetailedInsightsFigmaEmbed from "../../components/SalesDemo/DetailedInsightsFigmaEmbed";
 import DetailedInsightsAPI from "../../components/common/DetailedInsightsAPI";
+import ProgrammaticAPI from "../ProgrammaticAPI";
+import ViewMore from "../../components/ViewMore";
 
 import {
   DEVICE_SIZES_PX,
@@ -39,14 +39,15 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   EMAIL_LS_KEY,
   DEFAULT_COUNTRY_MAP_AMAZON,
+  DASHBOARD_MAP,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import Mixpanel from "../../services/MixPanel";
-import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters } from "./helpers";
+import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters, getWidgetLocalFilters, searchHierarchyForPerformance, WIDGET_LOCAL_FILTERS } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
+import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
@@ -60,11 +61,11 @@ export const Programmatic = ({
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
+  setDbDetails
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
   const {
-    dashboards,
     hierarchy,
     publisherFilter,
     exchangeVisibility,
@@ -72,10 +73,10 @@ export const Programmatic = ({
     products,
     weekStart,
     isDemoDashboard,
-    detailedInsightsFigmaLinks
+    detailedInsightsFigmaLinks,
+    apiDashboards
   } = useGlobalDataStore(
     useShallow((state) => ({
-      dashboards: state.dashboards,
       hierarchy: state.hierarchy,
       views: state.views,
       publisherFilter: state.publisherFilter,
@@ -83,30 +84,30 @@ export const Programmatic = ({
       products: state.products,
       weekStart: state.weekStart,
       isDemoDashboard: state.isDemoDashboard,
-      detailedInsightsFigmaLinks: state.detailedInsightsFigmaLinks
+      detailedInsightsFigmaLinks: state.detailedInsightsFigmaLinks,
+      apiDashboards: state.apiDashboards
     }))
   );
 
   const {
     globalFilters,
-    embedUrl,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-      embedUrl: state.embedUrl,
     }))
   );
 
   const [isDialogOpen, toggleDialog] = useState(false);
   const [isDbLoading, toggleDbLoad] = useState(false);
   const [isJobDialogOpen, toggleJobDialog] = useState(false);
+  const [localFilters, setLocalFilters] = useState(null)
   const prevFilters = useRef(null);
 
   const {
     data: { data: entityCountSummary } = {},
   } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
 
-  const localFilters = useMemo(() => {
+  const combinedFilters = useMemo(() => {
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
     const defaultCountry = (() => {
       const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
@@ -130,15 +131,18 @@ export const Programmatic = ({
         periodOverPeriodUseOldNewTable = "NEW"
       }
     }
+    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
 
     if (!advancedFilters.length) return {
-      ...globalFilters,
+      ...filters,
+      date: dateGlobal,
       weekStartDay: String(weekStart),
       defaultCountry,
       useOldNewTable,
       overviewUseOldNewTable,
       periodOverPeriodUseOldNewTable,
-      periodSelection: "pp"
+      periodSelection: "pp",
+      ...localFilters
     };
     const combined = advancedFilters
       .map((item) => ({
@@ -153,16 +157,18 @@ export const Programmatic = ({
         {}
       );
     return {
-      ...globalFilters,
+      ...filters,
+      date: dateGlobal,
       ...combined,
       weekStartDay: String(weekStart),
       defaultCountry,
       useOldNewTable,
       overviewUseOldNewTable,
       periodOverPeriodUseOldNewTable,
-      periodSelection: "pp"
+      periodSelection: "pp",
+      ...localFilters
     };
-  }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart]);
+  }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart, localFilters]);
 
   const salesDemoDashboards = useMemo(() => {
     if (!isDemoDashboard) return []
@@ -183,6 +189,21 @@ export const Programmatic = ({
       }
     );
   };
+
+  const handleGlobalFilterChange = (filters) => {
+    const details = searchHierarchyForPerformance({ filters, hierarchy: hierarchy[PROGRAMMATIC_IDENTIFIERS.productKey] })
+    if (!!details) {
+      if (!!filters?.type && filters?.type === "View jobs") {
+        setJobGroupDetails({ ...details })
+        return
+      }
+      const params = Object.fromEntries([...searchParams])
+      setSearchParams({
+        ...params,
+        ...details
+      })
+    }
+  }
 
   useEffect(() => {
     if (!!globalFilters) {
@@ -293,6 +314,12 @@ export const Programmatic = ({
     }
   }, [searchParams, views, advancedFilterOptions])
 
+  useEffect(() => {
+    if (!!apiDashboards?.programmatic?.main?.length) {
+      setLocalFilters(lf => !lf ? getWidgetLocalFilters(apiDashboards) : lf)
+    }
+  }, [apiDashboards])
+
   const isSalesDemo = (() => {
     if (!isDemoDashboard) return false
     const key = viewMoreDb?.dashboardKey
@@ -321,7 +348,7 @@ export const Programmatic = ({
     return isDetailedInsightsAPIEnabled
   }, [viewMoreDb])
 
-  const isLoading = !products?.length || !hierarchy || !embedUrl;
+  const isLoading = !products?.length || !hierarchy;
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -377,13 +404,16 @@ export const Programmatic = ({
           </FiltersContainer>
         )}
         {
-          (!!embedUrl && !isLoading) && (
-            <EmbeddedDashboard
-              embedURL={embedUrl}
-              lookerFilter={globalFilters}
-              localWidgetFilters={localFilters}
-              onDbLoad={toggleDbLoad}
-              dashboards={dashboards}
+          !isLoading && (
+            <ProgrammaticAPI
+              filters={combinedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+              onDetailedInsights={setViewMoreDb}
+              onFiltersChange={(opt) => {
+                setLocalFilters(lf => ({ ...lf, ...opt }))
+              }}
+              onGlobalFilterChange={handleGlobalFilterChange}
+              setDbDetails={setDbDetails}
             />
           )
         }
@@ -430,7 +460,7 @@ export const Programmatic = ({
               salesDemoDashboards?.map((item) => (
                 <Modal onClose={() => toggleDialog(false)} className={salesDemoModalClasses[item.title]}>
                   <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                    <DetailedInsights iframeSrc={item.iframeSrc} />
+                    <DetailedInsightsFigmaEmbed iframeSrc={item.iframeSrc} />
                   </Dialog>
                 </Modal>
               ))
