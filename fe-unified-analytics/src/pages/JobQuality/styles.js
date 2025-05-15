@@ -119,6 +119,7 @@ export const ScoreContainer = styled.div`
   overflow-y: scroll;
   min-width: 20rem;
   border-radius: 0.5rem;
+  padding: 0 0.5rem;
   border: 1px solid #e2e6f1;
 
   ${JobQualityWidgetContainer} {

@@ -23,7 +23,7 @@ export const Wrapper = styled.div`
 export const ContentContainer = styled.div`
   margin-left: ${props => props.isRoadmapRoute ? "0" : props.isSidebarExpanded ? "14rem" : "5rem"};
   transition: ${props => props.isRoadmapRoute ? "none" : "margin-left 0.3s ease-out"};
-  /* padding: 0 8rem; */
+  height: calc(100vh - 3.5rem);
 
   .embeddedDashboard {
     height: ${props => !!props.doesHaveFilters ? "calc(-13rem + 100vh)" : "calc(-12rem + 100vh)"};

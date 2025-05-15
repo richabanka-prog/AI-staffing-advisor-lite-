@@ -1,4 +1,4 @@
-import CompareWidget from "../../widgets/Programmatic/CompareWidget";
+import CompareWidget from "../../widgets/Programmatic/Legacy/CompareWidget";
 import { LOOKER_FILTER_KEYS } from "../AppConstants";
 import { UNITS_CONFIG } from "../Units";
 

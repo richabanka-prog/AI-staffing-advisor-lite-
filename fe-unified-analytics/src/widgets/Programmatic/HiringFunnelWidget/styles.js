@@ -1,63 +1,29 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
-  padding: 0rem;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  height: 100%;
-  flex: 1;
-  /* overflow: auto; */
-`;
-export const TextContainer = styled.div`
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  height: 100%;
+  flex: 1;
 `;
-export const HeaderContainer = styled.div`
-  width: 100%;
-  position: relative;
+export const Header = styled.div`
   display: flex;
   justify-content: space-between;
-  padding: 0.8rem 1rem 0.8rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
-    css`
-      padding-bottom: 0;
-    `}
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      padding-bottom: 0;
-    `}
+  align-items: center;
 `;
-export const Link = styled.a`
-  color: #283593;
-  font-weight: 500;
-  font-size: 0.9rem;
-  cursor: pointer;
-  position: fixed;
-  z-index: 2;
-  bottom: 0.8rem;
-  right: 1rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: 0.3rem;
-    `}
+export const Body = styled.div`
+  flex: 1;
+`;
+export const Footer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+`;
+export const DetailedInsightsContainer = styled.div`
+  position: relative;
 `;
 export const StatsContainer = styled.div`
   width: 100%;
@@ -67,15 +33,6 @@ export const StatsContainer = styled.div`
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   overflow: auto;
   padding-bottom: 1rem;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      margin-top: 0;
-      margin-bottom: 0;
-      overflow-x: scroll;
-    `}
 `;
 
 export const Stats = styled.div`
@@ -120,15 +77,6 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 1;
   background-color: #ffffff;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: 14rem;
-      left: -2rem;
-      right: auto;
-    `}
 `;
 export const Arrow = styled.div`
   position: absolute;

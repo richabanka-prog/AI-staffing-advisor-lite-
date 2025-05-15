@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const Table = styled.div`
-  height: 467px;
+  min-height: 300px;
   overflow: auto;
   width: 100%;
 
@@ -28,8 +28,6 @@ export const Table = styled.div`
     min-width: 8rem;
     max-width: 20rem;
     word-break: break-word;
-    /* white-space: nowrap; */
-    /* text-overflow: clip; */
     overflow-wrap: break-word;
   }
 

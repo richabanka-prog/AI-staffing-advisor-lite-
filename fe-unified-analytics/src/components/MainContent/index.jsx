@@ -9,6 +9,7 @@ import JobQuality from "../../pages/JobQuality"
 import ViewMoreFullPage from "../ViewMoreFullPage";
 import Reports from "../../pages/Reports";
 import CustomDashboards from "../../pages/CustomDashboards";
+import JobCompensation from "../../pages/JobCompensation";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
@@ -17,6 +18,7 @@ import {
   CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER,
   DETAILED_INSIGHTS_ROUTE_IDENTIFIER,
   JOBS_BREAKDOWN_ROUTE,
+  JOB_COMPENSATION_ROUTE_IDENTIFIER,
   JOB_QUALITY_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
@@ -29,7 +31,8 @@ function MainContent({
   setJobGroupDetails,
   dbDetails,
   isCurrentDashboardUADashboard,
-  onAdvancedFilterChange
+  onAdvancedFilterChange,
+  setDbDetails
 }) {
   const {
     globalFilters,
@@ -87,6 +90,10 @@ function MainContent({
           }
         />
         <Route
+          path={JOB_COMPENSATION_ROUTE_IDENTIFIER}
+          element={<JobCompensation dbDetails={dbDetails} />}
+        />
+        <Route
           path={JOBS_BREAKDOWN_ROUTE}
           element={
             <JobLevelBreakdown
@@ -117,6 +124,7 @@ function MainContent({
                 onAdvancedFilterChange(advFilters, advancedFilterOptions)
               }}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              setDbDetails={setDbDetails}
             />
           }
         />

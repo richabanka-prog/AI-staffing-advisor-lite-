@@ -34,7 +34,7 @@ const searchProgrammatic = (hierarchy, filters) => {
                 [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
                 [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: matchingSubAccount.id,
                 [LOOKER_FILTER_KEYS.CLIENT_ID]: matchingClient.id,
-                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingAgency?.agencyId,
+                [LOOKER_FILTER_KEYS.AGENCY_ID]: matchingSubAccount?.agencyId,
                 [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: matchingCampaign?.id,
                 [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: matchingJobGroup?.id,
               },

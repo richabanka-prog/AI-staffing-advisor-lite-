@@ -41,6 +41,7 @@ export const useGlobalDataStore = create((set) => ({
     total: null,
   },
   isFirstLoad: false,
+  apiDashboards: null,
 
   setProducts: (products) => set({ products }),
   setModels: (models) => set({ models }),
@@ -72,6 +73,7 @@ export const useGlobalDataStore = create((set) => ({
   setApiDurationTimer: (updater) =>
     set((state) => ({ apiDurationTimer: updater(state.apiDurationTimer) })),
   setIsFirstLoad: (isFirstLoad) => set({ isFirstLoad }),
+  setApiDashboards: (apiDashboards) => set({ apiDashboards }),
 }));
 
 export const useGlobalFiltersStore = create((set) => ({
