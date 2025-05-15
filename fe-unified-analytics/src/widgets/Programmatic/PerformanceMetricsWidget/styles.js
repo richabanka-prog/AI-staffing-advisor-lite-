@@ -22,7 +22,7 @@ export const TitleContainer = styled.div`
   gap: 1rem;
 
   .Table-dropdown {
-    z-index: 4;
+    z-index: 2;
   }
 `;
 export const DownloadContainer = styled.div`
