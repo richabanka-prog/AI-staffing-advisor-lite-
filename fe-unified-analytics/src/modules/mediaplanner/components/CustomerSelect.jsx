@@ -65,11 +65,6 @@ const CustomerSelect = () => {
         const selectedClientOption = clientListOptions.find(
           (client) => client.value === targetCustomerId
         );
-        console.log(
-          "selectedClientOption",
-          selectedClientOption,
-          clientListOptions
-        );
         const targetCustomerName =
           selectedClientOption.display || clientListOptions[0].display;
         // Update state and URL if needed
