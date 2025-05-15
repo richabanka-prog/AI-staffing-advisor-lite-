@@ -38,7 +38,6 @@ export const FooterContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  z-index: 2;
   width: 100%;
   align-self: flex-end;
     
