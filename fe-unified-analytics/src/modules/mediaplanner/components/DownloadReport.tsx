@@ -43,10 +43,8 @@ export function DownloadReport(props) {
         `/fetch-report/${selectedSMPCustomerID}/download`,
         postData
       );
-      console.log("response", response);
       if (response.status === 200) {
         const apiResponse = response.data.data;
-        console.log("apiResponsedown", apiResponse);
         // Download the file using the unsignedUrl
         if (apiResponse.unsignedUrl) {
           const link = document.createElement("a");

@@ -159,19 +159,6 @@ const MediaPlanSMP = () => {
         secondaryGoalValue === null ||
         secondaryGoalValue === undefined);
     const doesRequireATh = primaryRequiresATH || secondaryRequiresATH;
-    console.log(
-      "primaryRequiresATH:",
-      primaryRequiresATH,
-      "secondaryRequiresATH:",
-      secondaryRequiresATH,
-      "isPrimaryValueMissing:",
-      isPrimaryValueMissing,
-      "isSecondaryValueMissing:",
-      isSecondaryValueMissing,
-      doesRequireATh,
-      "doesRequireATh",
-      "requiresATH"
-    );
 
     // Return true (show error) if any goal that requires ATH is missing its value
     return doesRequireATh && !isPrimaryValueMissing && !isSecondaryValueMissing;
@@ -187,7 +174,6 @@ const MediaPlanSMP = () => {
       formState?.perfomanceGoalsinput?.secondaryGoalValue;
 
     // Check if input is empty
-    console.log(requiresATH, "requiresATHhandle");
     // Handle percentage fields (ctaPercentage, athPercentage)
     if (field === "ctaPercentage" || field === "athPercentage") {
       if (field === "athPercentage" && requiresATH() && value === "") {
@@ -941,7 +927,6 @@ const MediaPlanSMP = () => {
           isGraphView: false,
         });
         setMediaPlanData(apiResponse);
-        console.log("apiResponse", apiResponse);
         setOverallNumbers(apiResponse.publisherData.publisherDataSummary);
         setFormState({
           ...formState,
@@ -1112,7 +1097,6 @@ const MediaPlanSMP = () => {
       if (response.status === 200) {
         let apiResponse = response.data.data;
         setMediaPlanData(apiResponse);
-        console.log("apiResponse", apiResponse);
         setFormState({
           ...formState,
           ctaPercentage:

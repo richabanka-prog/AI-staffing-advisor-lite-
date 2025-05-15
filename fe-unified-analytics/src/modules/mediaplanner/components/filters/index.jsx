@@ -33,7 +33,6 @@ const Filter = () => {
   const [currentActiveFilter, setCurrentActiveFilter] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleOpen = (event) => {
-    console.log(event.currentTarget, "event.currentTarget", event);
     setAnchorEl(event.currentTarget);
     setCurrentActiveFilter(event.currentTarget.dataset.filter);
   };
