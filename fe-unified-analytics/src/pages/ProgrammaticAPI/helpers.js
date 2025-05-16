@@ -53,7 +53,7 @@ export const buildPayload = ({
   advancedFilterOptions,
   widgets = []
 }) => {
-  const { dashboardId, ...filtersWithoutDb } = filters
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
