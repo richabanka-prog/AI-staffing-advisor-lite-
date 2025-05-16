@@ -23,7 +23,7 @@ export const parseDateToCurrentTimezone = (
   dateString,
   dateFormat = "yyyy-MM-dd"
 ) => {
-  const date = parse(dateString, dateFormat, new Date());
+  const date = parse(String(dateString), dateFormat, new Date());
   return date;
 };
 
