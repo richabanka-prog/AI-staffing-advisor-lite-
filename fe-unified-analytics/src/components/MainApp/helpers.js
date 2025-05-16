@@ -94,9 +94,10 @@ export const buildAccessTokenPayload = () => {
   return payload
 }
 
-export const doesDefaultFilterExist = (filters) => {
-  const defaultFilter = filters.find(item => item.isDefault)
-  return defaultFilter
+export const getDefaultFilter = ({ filters, product, dashboards }) => {
+  const dashboardId = dashboards[product.dashboardMapIdentifierKey]?.id
+  const defaultFilter = filters.find(item => item.isDefault && item.dashboardId === dashboardId)
+  return { ...defaultFilter, product }
 }
 
 export const doesFilterIdExist = (filters, filterId, location) => {

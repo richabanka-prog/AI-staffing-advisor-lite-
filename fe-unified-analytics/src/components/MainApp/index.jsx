@@ -49,7 +49,7 @@ import {
   hasGlobalFiltersChanged,
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
-  doesDefaultFilterExist,
+  getDefaultFilter,
   hasFiltersChangedInSavedFilter,
   buildEmbedUrlParams,
   buildAccessTokenPayload,
@@ -490,11 +490,11 @@ function MainApp() {
     const productHierarchy = hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]?.length ? hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey] : hierarchy[currentProduct?.productKey]
 
     if (!!productHierarchy?.length && (!params?.[LOOKER_FILTER_KEYS.ACCOUNT_ID])) {
-      const defaultFilter = doesDefaultFilterExist(views);
+      const defaultFilter = getDefaultFilter({ filters: views, product: currentProduct, dashboards });
       if (!!defaultFilter) {
         filterApiUtil({
           option: "select",
-          payload: { ...defaultFilter, product: currentProduct },
+          payload: defaultFilter,
           navigate,
           searchParams,
           dashboards
