@@ -62,8 +62,8 @@ class Calendar extends PureComponent {
     if (direction === 'vertical') {
       return {
         enabled: true,
-        monthHeight: scroll.monthHeight || 220,
-        longMonthHeight: longMonthHeight || 260,
+        monthHeight: scroll.monthHeight || 210, // earlier 220
+        longMonthHeight: longMonthHeight || 235, // earlier 260
         calendarWidth: 'auto',
         calendarHeight: (scroll.calendarHeight || longMonthHeight || 240) * months,
       };
@@ -438,6 +438,7 @@ class Calendar extends PureComponent {
     const isLongMonth = differenceInDays(end, start, this.dateOptions) + 1 > 7 * 5;
     return isLongMonth ? scrollArea.longMonthHeight : scrollArea.monthHeight;
   };
+
   render() {
     const {
       showDateDisplay,
@@ -499,6 +500,7 @@ class Calendar extends PureComponent {
                 axis={isVertical ? 'y' : 'x'}
                 itemRenderer={(index, key) => {
                   const monthStep = addMonths(minDate, index);
+                  console.log("estimateMonthSize", this.estimateMonthSize(index));
                   return (
                     <Month
                       {...this.props}

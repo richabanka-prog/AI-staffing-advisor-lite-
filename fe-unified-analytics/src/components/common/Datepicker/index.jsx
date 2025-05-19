@@ -455,7 +455,7 @@ const Datepicker = ({
                           width: "fit-content",
                           height: "fit-content",
                           backgroundColor: "white",
-                          maxWidth: "14.5rem",
+                          maxWidth: "13.5rem",
                         }}
                       />
                     )}

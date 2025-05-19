@@ -37,7 +37,7 @@ export const Options = styled.div`
   overflow: scroll;
 `;
 export const CheckboxContainer = styled.div`
-  padding: 0.8rem 1.5rem;
+  padding: 0.4rem 1.2rem;
   display: flex;
   align-items: center;
   font-size: 0.9rem;
@@ -56,12 +56,12 @@ export const TextContainer = styled.div`
 `
 export const Title = styled.p`
   color: #374151;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 400;
 `
 export const Text = styled.p`
   color: #A0AEC0;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 400;
 `
 export const EmptySearchResult = styled.p`
