@@ -1,189 +1,486 @@
-import { Box, Menu, MenuItem, styled, Typography } from "@mui/material";
-import React from "react";
+import {
+  Box,
+  Typography,
+  Popover,
+  Checkbox,
+  TextField,
+  Button,
+  Chip,
+  InputAdornment,
+  Tooltip,
+  Badge,
+} from "@mui/material";
+import React, { useState, useEffect, useRef } from "react";
 import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
-import { IrisSelect } from "@joveo/react-iris";
+import SearchIcon from "@mui/icons-material/Search";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { IrisTooltip } from "@joveo/react-iris";
 
-const CustomMenuItem = styled(MenuItem)(({ theme }) => ({
-  minHeight: "20px",
-  marginBottom: "4px",
-  marginLeft: "4px",
-  borderRadius: "4px",
-  "&.Mui-focusVisible": {
-    backgroundColor: "transparent",
-  },
-  "&.Mui-selected": {
-    color: "#303F9F",
-  },
-  "&:hover": {
-    backgroundColor: "#EDF2F7",
-  },
-}));
+// Custom multiselect filter component
+const CustomMultiSelect = ({
+  options,
+  label,
+  onApplyFilter,
+  initialSelectedOptions = [],
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+  const [selectedOptions, setSelectedOptions] = useState(
+    initialSelectedOptions
+  );
+  const [tempSelectedOptions, setTempSelectedOptions] = useState(
+    initialSelectedOptions
+  );
+  const anchorRef = useRef(null);
+  const popoverRef = useRef(null);
 
-const CustomMenu = styled(Menu)(({ theme }) => ({
-  "& .MuiMenu-paper": {
-    borderRadius: "4px",
-    width: "206px",
-    padding: "0px 8px",
-    boxShadow:
-      "0px 4px 6px 0px rgba(0, 0, 0, 0.10), 0px 2px 4px 0px rgba(0, 0, 0, 0.06)",
-  },
-}));
-const Filter = () => {
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [currentActiveFilter, setCurrentActiveFilter] = React.useState(null);
-  const open = Boolean(anchorEl);
-  const handleOpen = (event) => {
-    setAnchorEl(event.currentTarget);
-    setCurrentActiveFilter(event.currentTarget.dataset.filter);
+  // Update selected options if initialSelectedOptions changes
+  useEffect(() => {
+    setSelectedOptions(initialSelectedOptions);
+    setTempSelectedOptions(initialSelectedOptions);
+  }, [initialSelectedOptions]);
+
+  // Filter options based on search
+  const filteredOptions = options.filter((option) =>
+    option.display.toLowerCase().includes(searchValue.toLowerCase())
+  );
+
+  // Handle checkbox change
+  const handleCheckboxChange = (option) => {
+    if (option.value === "all") {
+      // If "All" is selected, clear all other selections
+      setTempSelectedOptions([]);
+    } else {
+      // Check if option is already selected
+      const isSelected = tempSelectedOptions.some(
+        (selected) => selected.value === option.value
+      );
+
+      if (isSelected) {
+        // Remove the option
+        setTempSelectedOptions(
+          tempSelectedOptions.filter(
+            (selected) => selected.value !== option.value
+          )
+        );
+      } else {
+        // Add the option
+        setTempSelectedOptions([...tempSelectedOptions, option]);
+      }
+    }
   };
-  const filterList = [
-    {
-      label: "Category",
-      field: "category",
-      filterOptions: [
-        {
-          display: "All",
-          value: "all",
-        },
-        {
-          display: "Category 2",
-          value: "category2",
-        },
-        {
-          display: "Category 3",
-          value: "category3",
-        },
-      ],
-      template: "MULTI_SELECT",
-    },
-    {
-      label: "Location",
-      field: "location",
-      filterOptions: [
-        {
-          display: "All",
-          value: "all",
-        },
-        {
-          display: "Location 2",
-          value: "location2",
-        },
-        {
-          display: "Location 3",
-          value: "location3",
-        },
-      ],
-      template: "MULTI_SELECT",
-    },
-  ];
+
+  // Handle apply filter
+  const handleApplyFilter = () => {
+    setSelectedOptions(tempSelectedOptions);
+    onApplyFilter(tempSelectedOptions);
+    setIsOpen(false);
+  };
+
+  // Handle click outside
+  const handleClose = () => {
+    setIsOpen(false);
+    // Reset temp selections to match actual selections
+    setTempSelectedOptions(selectedOptions);
+  };
+
+  // Handle toggle
+  const handleToggle = () => {
+    setIsOpen(!isOpen);
+    if (!isOpen) {
+      // Initialize temp selections with current selections when opening
+      setTempSelectedOptions(selectedOptions);
+    }
+  };
+
+  // Generate filter label text
+  const getFilterLabelText = () => {
+    if (selectedOptions.length === 0) {
+      return label;
+    } else if (selectedOptions.length === 1) {
+      return `${label} IN ${selectedOptions[0].display}`;
+    } else {
+      return `${label} IN ${selectedOptions[0].display}, +${
+        selectedOptions.length - 1
+      }`;
+    }
+  };
+
+  // Handle chip delete (remove filter)
+  const handleChipDelete = (optionToRemove) => {
+    const newSelection = selectedOptions.filter(
+      (option) => option.value !== optionToRemove.value
+    );
+    setSelectedOptions(newSelection);
+    onApplyFilter(newSelection);
+  };
+
   return (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-      <FilterAltOutlinedIcon sx={{ color: "primary.main", mt: 2 }} />
-      {filterList.map((filter) => (
-        <IrisSelect
-          options={filter.filterOptions}
-          selectedValues={currentActiveFilter}
-          onSelect={(opt) => console.log("opt", opt)}
-          width={"180px"}
-          placeholder={filter.label}
-          mergeHelperTextElement={false}
-          isMulti={true}
-          showSearch={true}
-          searchPlaceHolder={`Search ${filter.label}`}
-          MenuProps={{
-            PaperProps: {
-              sx: {
-                "&.MuiPaper-root": {
-                  mt: 1.5,
-                  ml: 4.75,
-                },
-              },
-            },
-          }}
+    <Box sx={{ position: "relative" }}>
+      <Box
+        ref={anchorRef}
+        onClick={handleToggle}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          border: "1px solid",
+          borderColor: "border.light",
+          borderRadius: "4px",
+          p: 1,
+          px: 2,
+          gap: 2,
+          // maxWidth: "256px",
+          // overflow: "hidden",
+          // textOverflow: "ellipsis",
+          // whiteSpace: "nowrap",
+          cursor: "pointer",
+          backgroundColor: "#fff",
+          "&:hover": {
+            borderColor: "primary.main",
+          },
+        }}
+      >
+        <Typography variant="body1Medium" color="text.dark">
+          {getFilterLabelText()}
+        </Typography>
+        <KeyboardArrowDownIcon color="action" />
+      </Box>
+
+      <Popover
+        open={isOpen}
+        anchorEl={anchorRef.current}
+        onClose={handleClose}
+        ref={popoverRef}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "left",
+        }}
+        PaperProps={{
+          sx: {
+            width: "250px",
+            maxHeight: "400px",
+            display: "flex",
+            flexDirection: "column",
+            padding: 0,
+            overflow: "hidden",
+          },
+        }}
+      >
+        {/* Header with label and search - fixed at top */}
+        <Box
           sx={{
-            "& .MuiInputBase-root": {
-              backgroundColor: "#ffffff",
-              border: 0,
-              pl: 0,
-              pr: 0,
-            },
-            "& .MuiTypography-root": {
-              color: "text.dark",
-            },
-            "& .MuiSelect-select": {
-              border: 0,
-              boxShadow: "none",
-              padding: 0,
-            },
-            "& .MuiOutlinedInput-notchedOutline": {
-              border: "1px solid",
-              borderColor: "border.light",
-              p: 2,
-            },
-
-            "& .MuiInputBase-input": {
-              color: "#FFFFFF",
-              p: 0,
-              m: 0,
-              pr: 0,
-              pl: 0,
-            },
-            "& .MuiSelect-icon": {
-              color: "#FFFFFF",
-            },
+            position: "sticky",
+            top: 0,
+            backgroundColor: "white",
+            zIndex: 1,
           }}
-        />
+        >
+          <Box sx={{ position: "relative" }}>
+            <Typography
+              variant="subtitle2Medium"
+              color="text.dark"
+              sx={{
+                p: 2,
+              }}
+            >
+              {label}
+            </Typography>
+            <Box
+              sx={{
+                borderTop: "1px solid",
+                borderBottom: "1px solid",
+                borderColor: "border.light",
+              }}
+            >
+              <TextField
+                placeholder={`Search ${label}`}
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+                fullWidth
+                size="small"
+                variant="outlined"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    "& fieldset": {
+                      border: "none",
+                    },
+                    "&:hover fieldset": {
+                      border: "none",
+                    },
+                    "&.Mui-focused fieldset": {
+                      border: "none",
+                    },
+                  },
+                }}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon
+                        color="action"
+                        sx={{ height: "16px", width: "16px" }}
+                      />
+                    </InputAdornment>
+                  ),
+                  style: { fontFamily: "San Francisco" },
+                  sx: {
+                    "& ::placeholder": {
+                      typography: "body1Regular",
+                      color: "text.secondary",
+                      opacity: 1,
+                    },
+                    "& .MuiOutlinedInput-notchedOutline": {
+                      border: "none",
+                    },
+                  },
+                }}
+              />
+            </Box>
+          </Box>
+        </Box>
 
-        /* <Box
+        {/* Options with checkboxes - scrollable */}
+        <Box sx={{ flexGrow: 1, overflowY: "auto", py: 1 }}>
+          {filteredOptions.length > 0 ? (
+            filteredOptions.map((option) => (
+              <Box
+                key={option.value}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  py: 0.5,
+                  "&:hover": {
+                    backgroundColor: "background.light",
+                  },
+                  borderRadius: "4px",
+                  px: 1,
+                }}
+              >
+                <Checkbox
+                  checked={
+                    option.value === "all"
+                      ? tempSelectedOptions.length === 0
+                      : tempSelectedOptions.some(
+                          (selected) => selected.value === option.value
+                        )
+                  }
+                  onChange={() => handleCheckboxChange(option)}
+                  size="small"
+                />
+                <Tooltip
+                  title={option.display}
+                  placement="right"
+                  arrow
+                  PopperProps={{
+                    container: document.body,
+                  }}
+                >
+                  <Typography
+                    variant="body1Regular"
+                    sx={{
+                      cursor: "pointer",
+                      maxWidth: "240px",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                    onClick={() => handleCheckboxChange(option)}
+                  >
+                    {option.display}
+                  </Typography>
+                </Tooltip>
+              </Box>
+            ))
+          ) : (
+            <Typography variant="body2" color="text.secondary" sx={{ p: 1 }}>
+              No options found
+            </Typography>
+          )}
+        </Box>
+
+        {/* Action buttons - fixed at bottom */}
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            borderTop: "1px solid",
+            borderColor: "border.light",
+            position: "sticky",
+            bottom: 0,
+            backgroundColor: "white",
+            zIndex: 1,
+          }}
+        >
+          <Button
+            variant="text"
+            size="small"
+            onClick={handleApplyFilter}
             sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 1,
-              border: "1px solid",
-              borderColor: "border.light",
-              px: 2,
-              py: 1,
-              borderRadius: 1,
-              cursor: "pointer",
+              p: 1.25,
             }}
           >
-            <Typography
-              variant="body1Medium"
-              color="text.dark"
-              onClick={handleOpen}
-            >
-              {filter.label}
+            <Typography variant="subtitle2Medium" color="text.dark">
+              Done
             </Typography>
-          </Box>
-          <CustomMenu
-            id="basic-menu"
-            anchorEl={anchorEl}
-            open={open}
-            onClose={() => setAnchorEl(null)}
-          >
-            {filter.filterOptions.map((option) => {
-              return (
-                <CustomMenuItem
-                  selected={
-                    currentActiveFilter === filter.value
-                    //  !!quickFilters.find(
-                    //    (item) =>
-                    //      item.field === filter.field
-                    //  )
-                  }
-                  dense
-                  onClick={(e) => console.log(e, filter)}
-                  key={option.label}
-                >
-                  <Typography variant="body1Regular" color="plainGray.700">
-                    {option.label}
-                  </Typography>
-                </CustomMenuItem>
-              );
-            })}
-          </CustomMenu> */
-      ))}
+          </Button>
+        </Box>
+      </Popover>
+    </Box>
+  );
+};
+
+const Filter = ({ mediaPlanData, setFilteredData }) => {
+  const [categoryOptions, setCategoryOptions] = useState([]);
+  const [locationOptions, setLocationOptions] = useState([]);
+  const [selectedCategoryFilters, setSelectedCategoryFilters] = useState([]);
+  const [selectedLocationFilters, setSelectedLocationFilters] = useState([]);
+
+  // Calculate active filter count
+  const getActiveFilterCount = () => {
+    let count = 0;
+    if (selectedCategoryFilters.length > 0) count++;
+    if (selectedLocationFilters.length > 0) count++;
+    return count;
+  };
+
+  useEffect(() => {
+    if (mediaPlanData?.campaignData?.campaignWiseData) {
+      // Extract unique categories
+      const uniqueCategories = [
+        ...new Set(
+          mediaPlanData.campaignData.campaignWiseData
+            .filter((campaign) => campaign.category)
+            .map((campaign) => campaign.category)
+        ),
+      ];
+
+      // Extract unique locations
+      const uniqueLocations = [
+        ...new Set(
+          mediaPlanData.campaignData.campaignWiseData
+            .filter((campaign) => campaign.location)
+            .map((campaign) => campaign.location)
+        ),
+      ];
+
+      // Create options for category filter
+      const categoryOpts = [
+        { display: "All Categories", value: "all" },
+        ...uniqueCategories.map((category) => ({
+          display: category,
+          value: category,
+        })),
+      ];
+
+      // Create options for location filter
+      const locationOpts = [
+        { display: "All Locations", value: "all" },
+        ...uniqueLocations.map((location) => ({
+          display: location,
+          value: location,
+        })),
+      ];
+
+      setCategoryOptions(categoryOpts);
+      setLocationOptions(locationOpts);
+
+      // Clear filters when media plan data changes
+      setSelectedCategoryFilters([]);
+      setSelectedLocationFilters([]);
+      setFilteredData(null);
+    }
+  }, [mediaPlanData]);
+
+  const applyFilters = () => {
+    if (!mediaPlanData?.campaignData?.campaignWiseData) return;
+
+    // If no filters are applied, reset to show all data
+    if (
+      selectedCategoryFilters.length === 0 &&
+      selectedLocationFilters.length === 0
+    ) {
+      setFilteredData(null);
+      return;
+    }
+
+    // Start with all campaign data
+    let filteredCampaigns = [...mediaPlanData.campaignData.campaignWiseData];
+
+    // Apply category filter if any
+    if (selectedCategoryFilters.length > 0) {
+      filteredCampaigns = filteredCampaigns.filter(
+        (campaign) =>
+          campaign.category &&
+          selectedCategoryFilters.some((cat) => cat.value === campaign.category)
+      );
+    }
+
+    // Apply location filter if any
+    if (selectedLocationFilters.length > 0) {
+      filteredCampaigns = filteredCampaigns.filter(
+        (campaign) =>
+          campaign.location &&
+          selectedLocationFilters.some((loc) => loc.value === campaign.location)
+      );
+    }
+
+    // Update the filtered data
+    setFilteredData(filteredCampaigns);
+  };
+
+  const handleApplyCategoryFilter = (selected) => {
+    setSelectedCategoryFilters(selected);
+  };
+
+  const handleApplyLocationFilter = (selected) => {
+    setSelectedLocationFilters(selected);
+  };
+
+  // Apply filters whenever selected filters change
+  useEffect(() => {
+    applyFilters();
+  }, [selectedCategoryFilters, selectedLocationFilters]);
+
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 2,
+      }}
+    >
+      <Badge
+        badgeContent={getActiveFilterCount()}
+        color="primary"
+        sx={{
+          "& .MuiBadge-badge": {
+            fontSize: "10px",
+            height: "16px",
+            minWidth: "16px",
+            padding: "0 4px",
+          },
+        }}
+        invisible={getActiveFilterCount() === 0}
+      >
+        <FilterAltOutlinedIcon sx={{ color: "primary.main" }} />
+      </Badge>
+      <CustomMultiSelect
+        options={categoryOptions}
+        label="Category"
+        onApplyFilter={handleApplyCategoryFilter}
+        initialSelectedOptions={selectedCategoryFilters}
+      />
+      <CustomMultiSelect
+        options={locationOptions}
+        label="Location"
+        onApplyFilter={handleApplyLocationFilter}
+        initialSelectedOptions={selectedLocationFilters}
+      />
     </Box>
   );
 };

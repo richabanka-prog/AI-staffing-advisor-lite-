@@ -109,6 +109,7 @@ const MediaPlanSMP = () => {
   const [formErrors, setFormErrors] = useState({});
   const [overallNumbers, setOverallNumbers] = useState(null);
   const [mediaPlanData, setMediaPlanData] = useState(null);
+  const [filteredCampaignData, setFilteredCampaignData] = useState(null);
   const [isMediaPlanLoading, setIsMediaPlanLoading] = useState(true);
   const [tableViewMode, setTableViewMode] = useState({
     isGraphView: false,
@@ -399,6 +400,13 @@ const MediaPlanSMP = () => {
     setTableKey((prevKey) => prevKey + 1);
   }, [tableViewMode.tableDataMode]);
 
+  // Reset filtered data when mediaPlanData changes
+  useEffect(() => {
+    if (mediaPlanData?.campaignData?.campaignWiseData) {
+      setFilteredCampaignData(null);
+    }
+  }, [mediaPlanData]);
+
   // Modify the table columns based on the current view mode
   const getTableColumns = () => {
     if (tableViewMode.tableDataMode === "PUBLISHER") {
@@ -581,7 +589,11 @@ const MediaPlanSMP = () => {
       !tableViewMode.isGraphView &&
       tableViewMode.tableDataMode === "CAMPAIGN"
     ) {
-      tableRowsData = mediaPlanData?.campaignData?.campaignWiseData || [];
+      // Use filtered data if available, otherwise use original data
+      tableRowsData =
+        filteredCampaignData ||
+        mediaPlanData?.campaignData?.campaignWiseData ||
+        [];
       const summaryData = mediaPlanData?.campaignData?.campaignDataSummary;
       if (type === "row") {
         let rows = [];
@@ -1734,11 +1746,19 @@ const MediaPlanSMP = () => {
                 sx={{
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "space-between",
+                  justifyContent:
+                    tableViewMode.tableDataMode === "CAMPAIGN"
+                      ? "space-between"
+                      : "flex-end",
                   width: "100%",
                 }}
               >
-                <Filter />
+                {tableViewMode.tableDataMode === "CAMPAIGN" && (
+                  <Filter
+                    mediaPlanData={mediaPlanData}
+                    setFilteredData={setFilteredCampaignData}
+                  />
+                )}
                 <DownloadReport
                   selectedSMPCustomerID={customerId}
                   setSnackBarState={setSnackBarState}
