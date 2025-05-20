@@ -58,20 +58,17 @@ const NavBarFilter = ({
   onFilterChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
-  let navigate = useNavigate();
 
   const {
     products,
     dashboards,
     hierarchy,
     views,
-    exchangeVisibility,
   } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
-    exchangeVisibility: state.exchangeVisibility,
     setEmbedUrl: state.setEmbedUrl
   })))
 
@@ -242,28 +239,6 @@ const NavBarFilter = ({
       setCurrentLevel(getCurrentLevel(navFilters, currentProduct))
     }
   }, [currentProduct, navFilters])
-
-  useEffect(() => {
-    if (!!hierarchy && !!currentProduct) {
-      const productHierarchy = hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]?.length ? hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey] : hierarchy[currentProduct?.productKey]
-      const queryParams = Object.fromEntries([...searchParams])
-      if (!!productHierarchy?.length && (!queryParams?.[LOOKER_FILTER_KEYS.ACCOUNT_ID])) {
-        const params = {
-          ...queryParams,
-          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
-        }
-        setSearchParams(params)
-        return
-      }
-    }
-  }, [
-    hierarchy,
-    currentProduct,
-    searchParams,
-    setSearchParams,
-  ]);
 
   useEffect(() => {
     if (!!globalFilters) {
