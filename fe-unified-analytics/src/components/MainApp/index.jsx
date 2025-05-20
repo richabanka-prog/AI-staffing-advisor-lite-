@@ -49,7 +49,7 @@ import {
   hasGlobalFiltersChanged,
   processHierarchyData,
   hasFilterBeenChangedOrApplied,
-  doesDefaultFilterExist,
+  getDefaultFilter,
   hasFiltersChangedInSavedFilter,
   buildEmbedUrlParams,
   buildAccessTokenPayload,
@@ -451,7 +451,7 @@ function MainApp() {
   }, [filtersData]);
 
   useEffect(() => {
-    if (!dashboards || !views || isFiltersLoading || !currentProduct) return;
+    if (!dashboards || !views || isFiltersLoading || !currentProduct || !hierarchy) return;
 
     const params = Object.fromEntries([...searchParams]);
     if (!Object.keys(params).length) return;
@@ -487,30 +487,29 @@ function MainApp() {
       return;
     }
 
-    const defaultFilter = doesDefaultFilterExist(views, location);
-    if (
-      !!defaultFilter &&
-      !params[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
-      !isDefaultFilterApplied
-    ) {
-      filterApiUtil({
-        option: "select",
-        payload: defaultFilter,
-        navigate,
-        searchParams,
-      });
-      toggleDefaultFilterApplied(true);
-      return;
-    }
+    const productHierarchy = hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]?.length ? hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey] : hierarchy[currentProduct?.productKey]
 
-    // const filterWithIdInParams = doesFilterIdExist(views, params[LOOKER_FILTER_KEYS.FILTER_ID], location)
-    // if (!!params[LOOKER_FILTER_KEYS.FILTER_ID] && !filterWithIdInParams) {
-    //   console.log("Clearing filter id in main app")
-    //   const paramsCopy = { ...params }
-    //   delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID]
-    //   setSearchParams(paramsCopy)
-    //   return
-    // }
+    if (!!productHierarchy?.length && (!params?.[LOOKER_FILTER_KEYS.ACCOUNT_ID])) {
+      const defaultFilter = getDefaultFilter({ filters: views, product: currentProduct, dashboards });
+      if (!!defaultFilter) {
+        filterApiUtil({
+          option: "select",
+          payload: defaultFilter,
+          navigate,
+          searchParams,
+          dashboards
+        });
+      } else {
+        const accountDetails = {
+          ...params,
+          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
+          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
+          [LOOKER_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
+        }
+        setSearchParams(accountDetails)
+      }
+      return
+    }
 
     setLookerFilter({
       ...LOOKER_FILTER_INITIAL_VALUES,
@@ -530,9 +529,8 @@ function MainApp() {
     searchParams,
     dashboards,
     views,
-    location,
+    hierarchy,
     additionalDashboards,
-    isDefaultFilterApplied,
     isFiltersLoading,
     currentProduct,
     weekStartForAccounts,

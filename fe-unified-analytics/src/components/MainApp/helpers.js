@@ -94,12 +94,10 @@ export const buildAccessTokenPayload = () => {
   return payload
 }
 
-export const doesDefaultFilterExist = (filters, location) => {
-  const reports = REPORTS_TABS.map(item => item.title)
-  const analyticsViews = filters.filter(item => !reports.includes(item.dashboardId))
-  const reportsViews = filters.filter(item => reports.includes(item.dashboardId))
-  const viewsToSearch = location.pathname.includes("report") ? reportsViews : location.pathname === "/" ? analyticsViews : []
-  return viewsToSearch.find(item => !!item.isDefault)
+export const getDefaultFilter = ({ filters, product, dashboards }) => {
+  const dashboardId = dashboards[product.dashboardMapIdentifierKey]?.id
+  const defaultFilter = filters.find(item => item.isDefault && item.dashboardId === dashboardId)
+  return { ...defaultFilter, product }
 }
 
 export const doesFilterIdExist = (filters, filterId, location) => {
