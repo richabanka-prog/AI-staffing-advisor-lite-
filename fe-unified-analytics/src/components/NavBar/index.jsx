@@ -53,7 +53,6 @@ const NavBar = ({
   isRoadmapFeatureEnabled,
   unseenRoadmapFeaturesCount,
   isInsightsFeatureEnabled,
-  openInsightSidebar,
   onCopilotSelect
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -125,7 +124,7 @@ const NavBar = ({
   const isDefaultNavbar = !isRoadmapRoute;
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
-  const isInsightsIconVisible = location.pathname === PROGRAMMATIC_ROUTE;
+
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
   };
@@ -182,7 +181,7 @@ const NavBar = ({
         {!showRoadmapIframe && (
           <>
             {
-              isInsightsIconVisible && (
+              isInsightsFeatureEnabled && (
                 <InsightIconContainer onClick={onCopilotSelect}>
                   <Icon
                     name="insightsIcon"
@@ -193,16 +192,6 @@ const NavBar = ({
                 </InsightIconContainer>
               )
             }
-            {/* {isInsightsFeatureEnabled && (
-              <InsightIconContainer onClick={openInsightSidebar}>
-                <Icon
-                  name="insightsIcon"
-                  className="insights-icon"
-                  style={{ height: 20, width: 20, filter: "brightness(2)" }}
-                />
-                <InsightText>Insights</InsightText>
-              </InsightIconContainer>
-            )} */}
             {isRoadmapFeatureEnabled && (
               <Link
                 to={`${ROADMAP_ROUTE}?${searchParams.toString()}`}

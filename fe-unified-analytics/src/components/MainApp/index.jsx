@@ -246,16 +246,12 @@ function MainApp() {
     disable: !isRoadmapFeatureEnabled,
   });
 
-  const isInsightsFeatureEnabled =
-    !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
-  const openInsightSidebar = () => {
-    if (isInsightsFeatureEnabled) {
-      setShowInsightSidebar(true);
-    }
-  };
+  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
+
   const isMediaPlannerRoute = location.pathname.includes(
     MEDIA_PLANNER_ROUTE_IDENTIFIER
   );
+
   useEffect(() => {
     const roadmapFeatureIds = roadmapFeatures?.data?.content?.map(
       (item) => item.id
@@ -788,7 +784,6 @@ function MainApp() {
           isRoadmapFeatureEnabled={isRoadmapFeatureEnabled}
           unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
           isInsightsFeatureEnabled={isInsightsFeatureEnabled}
-          openInsightSidebar={openInsightSidebar}
           onCopilotSelect={() => toggleChatbot(!isChatbotOpen)}
         />
         <ChatBot
