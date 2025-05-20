@@ -18,7 +18,7 @@ import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsight
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
-import { DETAILED_INSIGHTS_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { DETAILED_INSIGHTS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
@@ -139,7 +139,7 @@ const ProgrammaticAPI = ({
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setDbDetails({ ...config });
       navigate({
-        pathname: DETAILED_INSIGHTS_ROUTE,
+        pathname: JOB_COMPENSATION_ROUTE,
         search: urlSearchParams,
       });
     } else if (id === "jobQuality") {

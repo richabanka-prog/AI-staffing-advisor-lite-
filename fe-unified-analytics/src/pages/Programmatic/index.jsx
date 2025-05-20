@@ -432,7 +432,7 @@ export const Programmatic = ({
               isDialogOpen && (
                 <Modal onClose={() => toggleDialog(false)}>
                   <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                    {
+                    {/* {
                       isDetailedInsightsAPIEnabled ?
                         <DetailedInsightsAPI
                           dbDetails={viewMoreDb}
@@ -445,7 +445,12 @@ export const Programmatic = ({
                           advancedFilters={advancedFilters}
                           advancedFilterOptions={advancedFilterOptions}
                         />
-                    }
+                    } */}
+                    <DetailedInsightsAPI
+                      dbDetails={viewMoreDb}
+                      advancedFilters={advancedFilters}
+                      advancedFilterOptions={advancedFilterOptions}
+                    />
                   </Dialog>
                 </Modal>
               )
