@@ -1,18 +1,17 @@
-import JobQualityWidget from "../../../widgets/Programmatic/JobQualityWidget";
-import { LOOKER_FILTER_KEYS } from "../../AppConstants";
+import OverviewWidget from "../../../widgets/Programmatic/OverviewWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "useOldNewTable",
-  "date"
+  { globalKey: "overviewUseOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "quality_of_jobs"
+const WIDGET_IDENTIFIER = "overview"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -21,6 +20,12 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -32,7 +37,7 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -42,8 +47,14 @@ export const buildPayload = ({
     return acc
   }, {})
 
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
   return {
-    filters: filterMap
+    filters: filterMap,
   }
 }
 
@@ -57,22 +68,14 @@ export const buildFilterProps = ({ filters, config }) => {
     return acc
   }, {})
 
-  const isViewMoreDisabled = (() => {
-    const clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
-    if (!clientId) {
-      return true
-    }
-    return false
-  })()
-
-  return { ...filterProps, isViewMoreDisabled }
+  return filterProps
 }
 
-export const JOB_QUALITY_CONFIG_MAP = {
+export const OVERVIEW_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: JobQualityWidget,
-  downloadedFileName: "Quality of jobs"
+  Component: OverviewWidget,
+  downloadedFileName: "Overview"
 }

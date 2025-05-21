@@ -1,12 +1,12 @@
-import JobCompensationWidget from "../../../widgets/Programmatic/JobCompensationWidget";
-import { LOOKER_FILTER_KEYS } from "../../AppConstants";
+import PublisherAnalysisWidget from "../../../widgets/Programmatic/PublisherAnalysisWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   "useOldNewTable",
   "date"
 ]
 
-const WIDGET_IDENTIFIER = "job_compensation"
+const WIDGET_IDENTIFIER = "publisher_analysis"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
@@ -43,7 +43,7 @@ export const buildPayload = ({
   }, {})
 
   return {
-    filters: filterMap,
+    filters: filterMap
   }
 }
 
@@ -60,11 +60,11 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-export const JOB_COMPENSATION_CONFIG_MAP = {
+export const PUBLISHER_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: JobCompensationWidget,
-  downloadedFileName: "Compensations"
+  Component: PublisherAnalysisWidget,
+  downloadedFileName: "Publisher comparison"
 }

@@ -1,19 +1,18 @@
-import { LOOKER_FILTER_KEYS } from "../../AppConstants";
-import PerformanceMetricsWidget from "../../../widgets/Programmatic/PerformanceMetricsWidget";
+import JobCompensationWidget from "../../../widgets/Programmatic/JobCompensationWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "performanceBreakdownSort", localKey: "sortBy" },
-  { globalKey: "performanceBreakdownLevel", localKey: "entityFilter" },
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  "useOldNewTable",
+  "date"
 ]
 
-export const WIDGET_IDENTIFIER = "performance_breakdown"
+const WIDGET_IDENTIFIER = "job_compensation"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    "date"
+    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -22,12 +21,6 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
     return acc
   }, {})
-
-  ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
-    }
-  })
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -39,7 +32,7 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    "date"
+    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -48,12 +41,6 @@ export const buildPayload = ({
     }
     return acc
   }, {})
-
-  ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
-    }
-  })
 
   return {
     filters: filterMap,
@@ -73,11 +60,11 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-export const PERFORMANCE_METRICS_CONFIG_MAP = {
+export const JOB_COMPENSATION_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PerformanceMetricsWidget,
-  downloadedFileName: "Performance breakdown"
+  Component: JobCompensationWidget,
+  downloadedFileName: "Compensations"
 }

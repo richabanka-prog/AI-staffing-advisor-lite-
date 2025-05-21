@@ -1,54 +1,56 @@
-import GeographicDistributionWidget from "../../widgets/Programmatic/GeographicDistributionWidget"
-import { LOOKER_FILTER_KEYS } from "../AppConstants"
+import SourceWiseWidget from "../../../../widgets/Programmatic/SourceWiseWidget"
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
 
-export const DETAILED_INSIGHT_VIEW = "geographic_distribution"
+export const DETAILED_INSIGHT_VIEW = "source_wise"
 
 export const FILTER_CONFIG = {
-  title: "Performance metrics",
+  title: "",
   inputType: "radio",
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
   filterValueKey: "value",
+  groupSeparator: true,
+  groupedFilters: true,
   filtersToUpdate: [
     {
-      name: "statsDisplayParameter",
+      name: "source",
+    },
+    {
+      name: "compareBy",
+    },
+    {
+      name: "metric",
     },
   ],
   defaultFilters: [
     {
-      name: "Spend",
+      name: "Joveo",
     },
+    {
+      name: "Campaign",
+    },
+    {
+      name: "Clicks",
+    }
   ],
 }
 
 export const WIDGET_CONFIG = {
   "showTitle": false,
-  "title": "Geographic distribution on",
   "optionSelection": false,
-  "countrySelection": false,
-  "countryTargetKey": "view_geographical_events.joveo_country",
-  "countryValueKey": "value",
-  "stateTargetKey": "view_geographical_events.joveo_state",
-  "stateValueKey": "value",
-  "hcTargetKey": "view_geographical_events.hc_key",
-  "hcValueKey": "value",
-  "metricTargetKey": "view_geographical_events.dimension_1",
-  "metricValueKey": "value",
-  "countryFilter": true,
-  "lookerFilters": [
+  "plotRatio": false,
+  "legends": false,
+  "viewMore": false,
+  "xAxisKey": "source_wise.dynamic_dimension",
+  "xAxisKeyType": "string",
+  "multiColor": false,
+  "dataColumns": [
     {
-      "key": "country",
-      "filterTargetKey": "view_geographical_events.joveo_country",
-      "filterValueKey": "value"
+      "dataTargetKey": "source_wise.dimension_1",
+      "dataValueKey": "value"
     }
-  ],
-  "filtersToUpdate": [
-    {
-      "name": "countryFilter"
-    }
-  ],
-  "viewMore": false
+  ]
 }
 
 export const TABLE_CONFIG = {
@@ -56,24 +58,25 @@ export const TABLE_CONFIG = {
   "fillEmptyRows": true,
   "dynamicColumns": true,
   "dynamicRows": false,
-  "currencyTargetKey": "view_geographical_events.currency",
-  "currencyValueKey": "value",
   "columns": [
     {
-      "title": "Joveo State",
-      "dataTargetKey": "view_geographical_events.joveo_state",
+      "title": "$$1",
+      "dataTargetKey": "source_wise.dynamic_dimension",
       "dataValueKey": "value"
     },
     {
-      "title": "$$1",
-      "dataTargetKey": "view_geographical_events.dimension_1",
+      "title": "$$2",
+      "dataTargetKey": "source_wise.dimension_1",
       "dataValueKey": "value",
       "type": "number"
     }
   ],
   "lookerFilters": [
     {
-      "name": "view_geographical_events.parameter_1"
+      "name": "source_wise.compare_by_label"
+    },
+    {
+      "name": "source_wise.parameter_1"
     }
   ],
   "units": [
@@ -112,7 +115,7 @@ export const processTableData = (data, config) => {
   return data;
 }
 
-export const GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP = {
+export const SOURCE_WISE_CONFIG_MAP = {
   view: DETAILED_INSIGHT_VIEW,
   sorts: [
     `${DETAILED_INSIGHT_VIEW}.publisher_name`,
@@ -197,5 +200,5 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP = {
   widgetDataProcessor: processWidgetData,
   tableConfig: TABLE_CONFIG,
   tableDataProcessor: processTableData,
-  component: GeographicDistributionWidget
+  component: SourceWiseWidget
 }

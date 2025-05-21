@@ -1,18 +1,18 @@
-import CompareWidget from "../../widgets/Programmatic/Legacy/CompareWidget";
-import { LOOKER_FILTER_KEYS } from "../AppConstants";
-import { UNITS_CONFIG } from "../Units";
+import CompareWidget from "../../../../widgets/Programmatic/Legacy/CompareWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { UNITS_CONFIG } from "../../../../constants/Units";
 
-export const DETAILED_INSIGHT_VIEW = "entity_performance";
+export const DETAILED_INSIGHT_VIEW = "job_count_and_stats";
 
 export const FILTER_CONFIG = {
-  title: "Performance metrics",
+  title: "Performance Metrics",
   maxSelection: 2,
   selectionText: "Select any 2 metrics",
   selectMax: true,
   inputType: "checkbox",
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
-  filterTargetKey: "filter_data.keys",
+  filterTargetKey: "filter_data.attributes",
   filterValueKey: "value",
   filtersToUpdate: [
     {
@@ -30,64 +30,69 @@ export const FILTER_CONFIG = {
       name: "CPA",
     },
   ],
-};
+}
 
 export const WIDGET_CONFIG = {
   "showTitle": false,
+  "title": "Compare",
   "optionSelection": false,
-  "plotRatio": false,
+  "plotRatio": true,
   "legends": true,
   "viewMore": false,
-  "xAxisKey": "entity_performance.publisher_name",
+  "xAxisKey": "job_count_and_stats.date_value",
   "xAxisValueKey": "value",
-  "xAxisKeyType": "string",
-  "multiColor": true,
-  "currencyTargetKey": "entity_performance.currency",
+  "currencyTargetKey": "job_count_and_stats.currency",
   "currencyValueKey": "value",
+  "xAxisKeyType": "date",
+  "multiColor": false,
   "dataColumns": [
     {
-      "dataTargetKey": "entity_performance.dimension_1",
+      "dataTargetKey": "job_count_and_stats.dimension_1",
       "dataValueKey": "value"
     },
     {
-      "dataTargetKey": "entity_performance.dimension_2",
+      "dataTargetKey": "job_count_and_stats.dimension_2",
       "dataValueKey": "value"
     }
   ],
   "filters": [
     {
-      "dataTargetKey": "entity_performance.parameter_1",
+      "dataTargetKey": "job_count_and_stats.parameter_1",
       "dataValueKey": "value"
     },
     {
-      "dataTargetKey": "entity_performance.parameter_2",
+      "dataTargetKey": "job_count_and_stats.parameter_2",
       "dataValueKey": "value"
     }
-  ]
+  ],
+  "timeFilter": false,
+  "timeFilterUpdateKey": "job_count_and_stats.date_period",
+  "timeFilterTargetKey": "job_count_and_stats.date_period",
+  "timeFilterValueKey": "value"
 }
 
 export const TABLE_CONFIG = {
-  "pagination": false,
+  "pagination": true,
   "fillEmptyRows": true,
   "dynamicColumns": true,
   "dynamicRows": false,
-  "currencyTargetKey": "entity_performance.currency",
+  "currencyTargetKey": "job_count_and_stats.currency",
   "currencyValueKey": "value",
   "columns": [
     {
-      "title": "Publisher",
-      "dataTargetKey": "entity_performance.publisher_name",
+      "title": "Date",
+      "dataTargetKey": "job_count_and_stats.date_value",
       "dataValueKey": "value"
     },
     {
       "title": "$$1",
-      "dataTargetKey": "entity_performance.dimension_1",
+      "dataTargetKey": "job_count_and_stats.dimension_1",
       "dataValueKey": "value",
       "type": "number"
     },
     {
       "title": "$$2",
-      "dataTargetKey": "entity_performance.dimension_2",
+      "dataTargetKey": "job_count_and_stats.dimension_2",
       "dataValueKey": "value",
       "type": "number"
     },
@@ -100,10 +105,10 @@ export const TABLE_CONFIG = {
   ],
   "lookerFilters": [
     {
-      "name": "entity_performance.parameter_1"
+      "name": "job_count_and_stats.parameter_1"
     },
     {
-      "name": "entity_performance.parameter_2"
+      "name": "job_count_and_stats.parameter_2"
     }
   ],
   "units": [...UNITS_CONFIG]
@@ -175,50 +180,50 @@ export const processTableData = (data, config) => {
   return processedData
 }
 
-export const PUBLISHER_ANALYSIS_CONFIG_MAP = {
+export const COMPARE_CONFIG_MAP = {
   view: DETAILED_INSIGHT_VIEW,
   sorts: [
-    `${DETAILED_INSIGHT_VIEW}.publisher_name`,
+    `${DETAILED_INSIGHT_VIEW}.date_value desc`,
   ],
   fields: [
     `${DETAILED_INSIGHT_VIEW}.dimension_1`,
     `${DETAILED_INSIGHT_VIEW}.dimension_2`,
-    `${DETAILED_INSIGHT_VIEW}.publisher_name`,
+    `${DETAILED_INSIGHT_VIEW}.date_value`,
+    `${DETAILED_INSIGHT_VIEW}.date_value_report`,
     `${DETAILED_INSIGHT_VIEW}.currency`
   ],
   dynamicFields: {
     ui: {
-      chart: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
-      table: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
+      chart: "[{\"category\":\"table_calculation\",\"expression\":\"${job_count_and_stats.dimension_1} / ${job_count_and_stats.dimension_2}\",\"label\":\"Ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
+      table: "[{\"category\":\"table_calculation\",\"expression\":\"${job_count_and_stats.dimension_1} / ${job_count_and_stats.dimension_2}\",\"label\":\"Ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
     },
     download: {
-      chart: "",
-      table: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
-    }
+      chart: "[{\"category\":\"table_calculation\",\"expression\":\"${job_count_and_stats.dimension_1} / ${job_count_and_stats.dimension_2}\",\"label\":\"Ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
+      table: "[{\"category\":\"table_calculation\",\"expression\":\"${job_count_and_stats.dimension_1} / ${job_count_and_stats.dimension_2}\",\"label\":\"Ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
+    },
   },
   vis_config: {
     chart: {
       "hidden_fields": [
         "ratio_temp",
-        "ratio"
+        `${DETAILED_INSIGHT_VIEW}.date_value`
       ],
       "hidden_pivots": {},
-      "show_view_names": false,
-      "show_row_numbers": true
+      "show_view_names": false
     },
     table: {
       "hidden_fields": [
-        "ratio_temp"
+        "ratio_temp",
+        `${DETAILED_INSIGHT_VIEW}.date_value`
       ],
       "hidden_pivots": {},
-      "show_view_names": false,
-      "show_row_numbers": true
+      "show_view_names": false
     }
   },
   filterMap: {
     global: {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `sub_accounts.account_id`,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: `sub_accounts.sub_account_id`,
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `${DETAILED_INSIGHT_VIEW}.account_id`,
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: `${DETAILED_INSIGHT_VIEW}.sub_account_id`,
       [LOOKER_FILTER_KEYS.AGENCY_ID]: `${DETAILED_INSIGHT_VIEW}.agency_id`,
       [LOOKER_FILTER_KEYS.CLIENT_ID]: `${DETAILED_INSIGHT_VIEW}.client_id`,
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: `${DETAILED_INSIGHT_VIEW}.campaign_id`,
@@ -228,9 +233,9 @@ export const PUBLISHER_ANALYSIS_CONFIG_MAP = {
       [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: `${DETAILED_INSIGHT_VIEW}.exchange_visibility`,
     },
     advanced: {
-      "campaignName": `campaign_info.campaign_name`,
+      "campaignName": `${DETAILED_INSIGHT_VIEW}.campaign_name`,
       "jobTitle": `${DETAILED_INSIGHT_VIEW}.job_title`,
-      "jobGroup": `jg_info.job_group_name`,
+      "jobGroup": `${DETAILED_INSIGHT_VIEW}.job_group_name`,
       "publisherName": `${DETAILED_INSIGHT_VIEW}.publisher_name`,
       "publisherType": `${DETAILED_INSIGHT_VIEW}.publisher_type`,
       "jobCity": `${DETAILED_INSIGHT_VIEW}.job_city`,
@@ -244,11 +249,10 @@ export const PUBLISHER_ANALYSIS_CONFIG_MAP = {
     local: {
       [FILTER_CONFIG.filtersToUpdate[0].name]: `${DETAILED_INSIGHT_VIEW}.parameter_1` || "Clicks",
       [FILTER_CONFIG.filtersToUpdate[1].name]: `${DETAILED_INSIGHT_VIEW}.parameter_2` || "CPA",
+      // "datePeriod": `${DETAILED_INSIGHT_VIEW}.date_period`,
+      // "weekStartDayParam": `${DETAILED_INSIGHT_VIEW}.week_start_day_param`
     },
-    job: ["cif"],
-    additional: {
-      [`${DETAILED_INSIGHT_VIEW}.publisher_name`]: "-NULL"
-    }
+    job: ["cif"]
   },
   filterPayload: {
     "sorts": [

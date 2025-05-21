@@ -43,7 +43,7 @@ import { useFetchFilterDataViewMore } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { buildFilterDataPayload } from "../../components/ViewMore/helpers";
 import { PUBLISHER_ANALYSIS_CONFIG, PUBLISHER_ANALYSIS_DATA } from "./helpers";
-import { JOB_COMPENSATION_CONFIG_MAP } from "../../constants/detailedInsights/JobCompensation";
+import { JOB_COMPENSATION_CONFIG_MAP } from "../../components/common/DetailedInsightsAPI/apiBuilders";
 
 const JobCompensation = ({
   dbDetails,

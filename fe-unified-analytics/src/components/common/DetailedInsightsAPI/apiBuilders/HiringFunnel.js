@@ -1,5 +1,5 @@
-import { LOOKER_FILTER_KEYS } from "../AppConstants";
-import HiringFunnelWidget from "../../widgets/Programmatic/Legacy/HiringFunnelWidget";
+import HiringFunnelWidget from "../../../../widgets/Programmatic/Legacy/HiringFunnelWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 export const DETAILED_INSIGHT_VIEW = "view_more_hiring_funnel";
 

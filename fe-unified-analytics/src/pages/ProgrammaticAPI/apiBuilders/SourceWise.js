@@ -1,18 +1,19 @@
-import TimeDistributionWidget from "../../../widgets/Programmatic/TimeDistributionWidget";
-import { LOOKER_FILTER_KEYS } from "../../AppConstants";
+import SourceWiseWidget from "../../../widgets/Programmatic/SourceWiseWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "useOldNewTable",
-  "date"
+  { globalKey: "sourceWiseDatePeriod", localKey: "datePeriod" },
+  { globalKey: "weekStartDay", localKey: "weekStartDay" },
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "time_distribution"
+const WIDGET_IDENTIFIER = "source_wise"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -21,6 +22,12 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -32,7 +39,7 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -41,6 +48,12 @@ export const buildPayload = ({
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return {
     filters: filterMap,
@@ -60,11 +73,11 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-export const TIME_DISTRIBUTION_CONFIG_MAP = {
+export const SOURCE_WISE_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: TimeDistributionWidget,
-  downloadedFileName: "Time distribution"
+  Component: SourceWiseWidget,
+  downloadedFileName: "Source wise"
 }

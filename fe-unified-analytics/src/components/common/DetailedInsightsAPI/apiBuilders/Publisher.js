@@ -1,141 +1,181 @@
-import TimeDistributionWidget from "../../widgets/Programmatic/TimeDistributionWidget"
-import { LOOKER_FILTER_KEYS } from "../AppConstants"
+import CompareWidget from "../../../../widgets/Programmatic/Legacy/CompareWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { UNITS_CONFIG } from "../../../../constants/Units";
 
-export const DETAILED_INSIGHT_VIEW = "time_distribution"
+export const DETAILED_INSIGHT_VIEW = "entity_performance";
 
 export const FILTER_CONFIG = {
   title: "Performance metrics",
-  inputType: "radio",
+  maxSelection: 2,
+  selectionText: "Select any 2 metrics",
+  selectMax: true,
+  inputType: "checkbox",
   metricTargetKey: "filter_data.attributes",
   metricValueKey: "value",
   filterTargetKey: "filter_data.keys",
   filterValueKey: "value",
   filtersToUpdate: [
     {
-      name: "statsDisplayParameter",
+      name: "statsDisplayParameter1",
+    },
+    {
+      name: "statsDisplayParameter2",
     },
   ],
   defaultFilters: [
     {
-      name: "Spend",
+      name: "Clicks",
+    },
+    {
+      name: "CPA",
     },
   ],
-}
+};
 
 export const WIDGET_CONFIG = {
   "showTitle": false,
-  "title": "Time distribution on",
   "optionSelection": false,
+  "plotRatio": false,
+  "legends": true,
   "viewMore": false,
-  "timeSlotTargetKey": "combined_view.time_split",
-  "timeSlotValueKey": "value",
-  "metricTargetKey": "combined_view.dimension_1",
-  "metricValueKey": "value",
-  "lookerFilterKey": "popover.parameter_1"
+  "xAxisKey": "entity_performance.publisher_name",
+  "xAxisValueKey": "value",
+  "xAxisKeyType": "string",
+  "multiColor": true,
+  "currencyTargetKey": "entity_performance.currency",
+  "currencyValueKey": "value",
+  "dataColumns": [
+    {
+      "dataTargetKey": "entity_performance.dimension_1",
+      "dataValueKey": "value"
+    },
+    {
+      "dataTargetKey": "entity_performance.dimension_2",
+      "dataValueKey": "value"
+    }
+  ],
+  "filters": [
+    {
+      "dataTargetKey": "entity_performance.parameter_1",
+      "dataValueKey": "value"
+    },
+    {
+      "dataTargetKey": "entity_performance.parameter_2",
+      "dataValueKey": "value"
+    }
+  ]
 }
 
 export const TABLE_CONFIG = {
   "pagination": false,
   "fillEmptyRows": true,
+  "dynamicColumns": true,
   "dynamicRows": false,
-  "dynamicColumns": false,
-  "dataTargetColumn": "combined_view.dimension_1",
-  "titleKey": "combined_view.dimension_selected",
-  "currencyTargetKey": "combined_view.currency",
+  "currencyTargetKey": "entity_performance.currency",
   "currencyValueKey": "value",
   "columns": [
     {
-      "title": "Time vs Day",
-      "dataTargetKey": "combined_view.time_split",
+      "title": "Publisher",
+      "dataTargetKey": "entity_performance.publisher_name",
       "dataValueKey": "value"
     },
     {
-      "title": "Sunday",
-      "dataTargetKey": "Sunday|FIELD|6",
+      "title": "$$1",
+      "dataTargetKey": "entity_performance.dimension_1",
       "dataValueKey": "value",
-      "applyPrefix": true,
       "type": "number"
     },
     {
-      "title": "Monday",
-      "dataTargetKey": "Monday|FIELD|0",
+      "title": "$$2",
+      "dataTargetKey": "entity_performance.dimension_2",
       "dataValueKey": "value",
-      "applyPrefix": true,
       "type": "number"
     },
     {
-      "title": "Tuesday",
-      "dataTargetKey": "Tuesday|FIELD|1",
+      "title": "$$1 vs $$2 ratio",
+      "dataTargetKey": "ratio",
       "dataValueKey": "value",
-      "applyPrefix": true,
-      "type": "number"
-    },
-    {
-      "title": "Wednesday",
-      "dataTargetKey": "Wednesday|FIELD|2",
-      "dataValueKey": "value",
-      "applyPrefix": true,
-      "type": "number"
-    },
-    {
-      "title": "Thursday",
-      "dataTargetKey": "Thursday|FIELD|3",
-      "dataValueKey": "value",
-      "applyPrefix": true,
-      "type": "number"
-    },
-    {
-      "title": "Friday",
-      "dataTargetKey": "Friday|FIELD|4",
-      "dataValueKey": "value",
-      "applyPrefix": true,
-      "type": "number"
-    },
-    {
-      "title": "Saturday",
-      "dataTargetKey": "Saturday|FIELD|5",
-      "dataValueKey": "value",
-      "applyPrefix": true,
       "type": "number"
     }
   ],
-  "units": [
+  "lookerFilters": [
     {
-      "name": "spend",
-      "type": "currency"
+      "name": "entity_performance.parameter_1"
     },
     {
-      "name": "cta",
-      "type": "percentage"
-    },
-    {
-      "name": "cpc",
-      "type": "currency"
-    },
-    {
-      "name": "cpa",
-      "type": "currency"
-    },
-    {
-      "name": "cph",
-      "type": "currency"
-    },
-    {
-      "name": "ath",
-      "type": "percentage"
+      "name": "entity_performance.parameter_2"
     }
-  ]
+  ],
+  "units": [...UNITS_CONFIG]
 }
 
 export const processWidgetData = (data, config) => {
-  return data;
+  if (!data?.length || !config) return []
+
+  const processedData = data
+    .filter(item => Boolean(item[config.xAxisKey]))
+    .map(item => {
+      const xAxisValue = item[config.xAxisKey]
+      const currency = data.find(item => !!item[config.currencyTargetKey])
+      const currencyEntry = {
+        [config.currencyTargetKey]: {
+          [config.currencyValueKey]: currency[config.currencyTargetKey]
+        }
+      }
+      const dataColumns = config.dataColumns.reduce((acc, col) => {
+        const value = item[col.dataTargetKey]
+        return {
+          ...acc,
+          [col.dataTargetKey]: {
+            [col.dataValueKey]: value
+          }
+        }
+      }, {})
+
+      return {
+        ...item,
+        ...dataColumns,
+        ...currencyEntry,
+        [config.xAxisKey]: {
+          [config.xAxisValueKey]: xAxisValue,
+        },
+
+      }
+    })
+
+  return processedData
 }
 
 export const processTableData = (data, config) => {
-  return data;
+  if (!data?.length || !config) return []
+  const currency = data.find(item => !!item[config.currencyTargetKey])
+  const currencyEntry = {
+    [config.currencyTargetKey]: {
+      [config.currencyValueKey]: currency[config.currencyTargetKey]
+    }
+  }
+
+  const processedData = data.map(item => {
+    const cols = config.columns.reduce((acc, col) => {
+      const value = item[col.dataTargetKey]
+      return {
+        ...acc,
+        [col.dataTargetKey]: {
+          [col.dataValueKey]: col.convertToPercentage ? (!!value ? (value * 100).toFixed(2) : value) : value
+        }
+      }
+    }, {})
+    return {
+      ...item,
+      ...cols,
+      ...currencyEntry
+    }
+  })
+
+  return processedData
 }
 
-export const TIME_DISTRIBUTION_CONFIG_MAP = {
+export const PUBLISHER_ANALYSIS_CONFIG_MAP = {
   view: DETAILED_INSIGHT_VIEW,
   sorts: [
     `${DETAILED_INSIGHT_VIEW}.publisher_name`,
@@ -203,6 +243,7 @@ export const TIME_DISTRIBUTION_CONFIG_MAP = {
     },
     local: {
       [FILTER_CONFIG.filtersToUpdate[0].name]: `${DETAILED_INSIGHT_VIEW}.parameter_1` || "Clicks",
+      [FILTER_CONFIG.filtersToUpdate[1].name]: `${DETAILED_INSIGHT_VIEW}.parameter_2` || "CPA",
     },
     job: ["cif"],
     additional: {
@@ -220,5 +261,5 @@ export const TIME_DISTRIBUTION_CONFIG_MAP = {
   widgetDataProcessor: processWidgetData,
   tableConfig: TABLE_CONFIG,
   tableDataProcessor: processTableData,
-  component: TimeDistributionWidget
+  component: CompareWidget
 }

@@ -1,20 +1,18 @@
-import PeriodOverPeriodWidget from "../../../widgets/Programmatic/PeriodOverPeriodWidget";
-import { LOOKER_FILTER_KEYS } from "../../AppConstants";
+import GeographicDistributionWidget from "../../../widgets/Programmatic/GeographicDistributionWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "periodSelection", localKey: "periodSelection" },
-  { globalKey: "periodOverPeriodDatePeriod", localKey: "datePeriod" },
-  { globalKey: "weekStartDay", localKey: "weekStartDay" },
-  { globalKey: "periodOverPeriodUseOldNewTable", localKey: "useOldNewTable" }
+  "useOldNewTable",
+  "date"
 ]
 
-const WIDGET_IDENTIFIER = "period_over_period_comparison"
+const WIDGET_IDENTIFIER = "geographical_distribution"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    "date"
+    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -23,12 +21,6 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
     return acc
   }, {})
-
-  ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
-    }
-  })
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -40,7 +32,7 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    "date"
+    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -50,14 +42,8 @@ export const buildPayload = ({
     return acc
   }, {})
 
-  ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey]
-    }
-  })
-
   return {
-    filters: filterMap,
+    filters: filterMap
   }
 }
 
@@ -74,11 +60,11 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-export const PERIOD_OVER_PERIOD_CONFIG_MAP = {
+export const GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PeriodOverPeriodWidget,
-  downloadedFileName: "Period over period comparison"
+  Component: GeographicDistributionWidget,
+  downloadedFileName: "Geographic distribution"
 }

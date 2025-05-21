@@ -1,10 +1,12 @@
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
-import { COMPARE_CONFIG_MAP } from "../../../constants/detailedInsights/Comparison";
-import { HIRING_FUNNEL_CONFIG_MAP } from "../../../constants/detailedInsights/HiringFunnel";
-import { PUBLISHER_ANALYSIS_CONFIG_MAP } from "../../../constants/detailedInsights/Publisher";
-import { TIME_DISTRIBUTION_CONFIG_MAP } from "../../../constants/detailedInsights/TimeDistribution";
-import { GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP } from "../../../constants/detailedInsights/GeographicDistribution";
-import { SOURCE_WISE_CONFIG_MAP } from "../../../constants/detailedInsights/SourceWise";
+import {
+  COMPARE_CONFIG_MAP,
+  HIRING_FUNNEL_CONFIG_MAP,
+  PUBLISHER_ANALYSIS_CONFIG_MAP,
+  TIME_DISTRIBUTION_CONFIG_MAP,
+  GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP,
+  SOURCE_WISE_CONFIG_MAP,
+} from "./apiBuilders";
 import { getCurrentFormattedDate } from "../../../pages/Reports/helpers";
 import { getModel } from "../../../utils/helpers";
 
@@ -44,6 +46,9 @@ export const CONFIG_MAP = {
   [DASHBOARD_MAP.hiringFunnel.dashboardKey]: HIRING_FUNNEL_CONFIG_MAP,
   [DASHBOARD_MAP.publisherAnalysis.dashboardKey]: PUBLISHER_ANALYSIS_CONFIG_MAP,
   [DASHBOARD_MAP.compareWidget.dashboardKey]: COMPARE_CONFIG_MAP,
+  [DASHBOARD_MAP.timeDistribution.dashboardKey]: TIME_DISTRIBUTION_CONFIG_MAP,
+  [DASHBOARD_MAP.geographicDistribution.dashboardKey]: GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP,
+  [DASHBOARD_MAP.sourceWise.dashboardKey]: SOURCE_WISE_CONFIG_MAP,
 }
 
 export const getLookerFilterWithoutDashboardId = (lookerFilter) => {

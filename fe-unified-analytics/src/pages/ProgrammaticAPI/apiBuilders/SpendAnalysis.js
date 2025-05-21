@@ -2,7 +2,7 @@ import { getDate, isLastDayOfMonth } from "date-fns";
 
 import SpendPredictionWidget from "../../../widgets/Programmatic/SpendPredictionWidget";
 
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../AppConstants";
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const ADDITIONAL_FILTERS = [

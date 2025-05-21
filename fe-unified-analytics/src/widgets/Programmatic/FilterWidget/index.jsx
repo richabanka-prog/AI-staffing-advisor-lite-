@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   FilterWidgetContainer,
@@ -16,18 +17,17 @@ import Button from "../../../components/common/Button";
 import RadioButton from "../../../components/common/RadioButton";
 import Title from "../../../components/common/Title";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import FilterGroup from "./FilterGroup";
 
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
-import FilterGroup from "./FilterGroup";
 import Mixpanel from "../../../services/MixPanel";
 import { HIRING_FUNNEL_CONFIG_HOME } from "../../../configs/Programmatic/HiringFunnel";
 import { SOURCE_WISE_CONFIG_HOME } from "../../../configs/Programmatic/SourceWise";
 import { useGlobalFiltersStore } from "../../../stores/global";
-import { useShallow } from "zustand/react/shallow";
 
 const FilterWidget = ({
   data,

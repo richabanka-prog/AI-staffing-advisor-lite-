@@ -1,18 +1,19 @@
-import HiringFunnelWidget from "../../../widgets/Programmatic/HiringFunnelWidget";
-import { LOOKER_FILTER_KEYS } from "../../AppConstants";
+import CompareWidget from "../../../widgets/Programmatic/CompareWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "useOldNewTable",
-  "date"
+  { globalKey: "compareDatePeriod", localKey: "datePeriod" },
+  { globalKey: "weekStartDay", localKey: "weekStartDay" },
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "hiring_funnel"
+const WIDGET_IDENTIFIER = "compare"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -21,6 +22,12 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -32,7 +39,6 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -41,6 +47,12 @@ export const buildPayload = ({
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return {
     filters: filterMap,
@@ -51,28 +63,20 @@ export const buildFilterProps = ({ filters, config }) => {
   const filterTargets = config?.filterTargets || []
 
   const filterProps = filterTargets.reduce((acc, item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters[item.globalKey]) {
       acc[item.localKey] = filters[item.globalKey]
     }
     return acc
   }, {})
 
-  const isViewMoreDisabled = (() => {
-    const clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
-    if (!clientId) {
-      return true
-    }
-    return false
-  })()
-
-  return { ...filterProps, isViewMoreDisabled }
+  return filterProps
 }
 
-export const HIRING_FUNNEL_CONFIG_MAP = {
+export const COMPARISON_CONFIG_MAP = {
+  buildFilterProps,
   buildPayload,
   buildQueryKey,
-  buildFilterProps,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: HiringFunnelWidget,
-  downloadedFileName: "Hiring funnel"
+  Component: CompareWidget,
+  downloadedFileName: "Compare"
 }
