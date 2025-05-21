@@ -488,24 +488,31 @@ function MainApp() {
     const productHierarchy = hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]?.length ? hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey] : hierarchy[currentProduct?.productKey]
 
     if (!!productHierarchy?.length && (!params?.[LOOKER_FILTER_KEYS.ACCOUNT_ID])) {
-      const defaultFilter = getDefaultFilter({ filters: views, product: currentProduct, dashboards });
-      if (!!defaultFilter) {
-        filterApiUtil({
-          option: "select",
-          payload: defaultFilter,
-          navigate,
-          searchParams,
-          dashboards
-        });
-      } else {
-        const accountDetails = {
-          ...params,
-          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
-          [LOOKER_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
-        }
-        setSearchParams(accountDetails)
+      const accountDetails = {
+        ...params,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
+        [LOOKER_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
       }
+      setSearchParams(accountDetails)
+      // const defaultFilter = getDefaultFilter({ filters: views, product: currentProduct, dashboards });
+      // if (!!defaultFilter) {
+      //   filterApiUtil({
+      //     option: "select",
+      //     payload: defaultFilter,
+      //     navigate,
+      //     searchParams,
+      //     dashboards
+      //   });
+      // } else {
+      //   const accountDetails = {
+      //     ...params,
+      //     [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
+      //     [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
+      //     [LOOKER_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
+      //   }
+      //   setSearchParams(accountDetails)
+      // }
       return
     }
 
