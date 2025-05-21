@@ -187,7 +187,7 @@ const SaveFilterForm = ({
             )
           }
         </Inputs>
-        <Selections>
+        {/* <Selections>
           <Checkbox
             key={CHECKBOX_OPTIONS[0].name}
             id={CHECKBOX_OPTIONS[0].name}
@@ -195,7 +195,7 @@ const SaveFilterForm = ({
             checked={isDefault}
             onChange={() => toggleDefault(val => !val)}
           />
-        </Selections>
+        </Selections> */}
       </Body>
       <Footer>
         <Button
