@@ -113,6 +113,11 @@ export const InsightIconContainer = styled.div`
   gap: 8px;
   margin-right: 20px;
 
+  &:hover {
+    scale: 1.05;
+    transition: scale 0.2s ease-in-out;
+  }
+
   @media screen and ${devices.mobile} {
     display: none;
   }
