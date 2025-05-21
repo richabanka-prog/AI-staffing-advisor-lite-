@@ -17,6 +17,7 @@ import {
   Navigate,
   createSearchParams,
 } from "react-router-dom";
+import { ChatBot } from "fe-conversation-ai";
 
 import {
   Wrapper,
@@ -193,6 +194,7 @@ function MainApp() {
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false);
   const [showInsightSidebar, setShowInsightSidebar] = useState(false);
+  const [isChatbotOpen, toggleChatbot] = useState(false);
   const prevFilters = useRef(null);
   const apiTimer = useRef({
     embedUrl: null,
@@ -244,16 +246,12 @@ function MainApp() {
     disable: !isRoadmapFeatureEnabled,
   });
 
-  const isInsightsFeatureEnabled =
-    !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
-  const openInsightSidebar = () => {
-    if (isInsightsFeatureEnabled) {
-      setShowInsightSidebar(true);
-    }
-  };
+  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
+
   const isMediaPlannerRoute = location.pathname.includes(
     MEDIA_PLANNER_ROUTE_IDENTIFIER
   );
+
   useEffect(() => {
     const roadmapFeatureIds = roadmapFeatures?.data?.content?.map(
       (item) => item.id
@@ -786,7 +784,18 @@ function MainApp() {
           isRoadmapFeatureEnabled={isRoadmapFeatureEnabled}
           unseenRoadmapFeaturesCount={unseenRoadmapFeaturesCount}
           isInsightsFeatureEnabled={isInsightsFeatureEnabled}
-          openInsightSidebar={openInsightSidebar}
+          onCopilotSelect={() => toggleChatbot(!isChatbotOpen)}
+        />
+        <ChatBot
+          entityFilters={{
+            "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+            "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+            "CLIENT": globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+            "CAMPAIGN": globalFilters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
+            "JOBGROUP": globalFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
+          }}
+          isOpen={isChatbotOpen}
+          onClose={() => toggleChatbot(false)}
         />
         {!isRoadmapRoute && (
           <Sidebar
