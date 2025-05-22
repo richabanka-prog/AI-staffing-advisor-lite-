@@ -308,7 +308,7 @@ export const searchBoxContainerStyle = {
 
 export const multiLevelDropdownContainerStyle = {
   position: "absolute",
-  top: "20px",
+  top: "44px",
   left: "0",
   zIndex: 1000,
   width: "336px",
