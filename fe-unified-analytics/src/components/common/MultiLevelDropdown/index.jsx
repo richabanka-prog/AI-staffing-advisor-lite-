@@ -1,10 +1,14 @@
 import React, { useMemo, useRef, useState } from 'react';
 
 import {
+  DisableAllText,
+  DisableAllTextContainer,
   EmptyContainer,
   Line,
   MultiLevelDropdownContainer,
   Option,
+  OptionContainer,
+  OptionHoverContainer,
   OptionsContainer,
   Sections,
   SectionsContainer,
@@ -25,9 +29,16 @@ const MultiLevelDropdown = ({
   selected,
   className,
   onSelect,
-  onClose
+  onClose,
+  searchBoxContainerStyle = {},
+  multiLevelDropdownContainerStyle = {},
+  sectionsContainerStyle = {},
+  disableAll = false,
+  disableAllHeadingText = "",
+  disableAllHoverText = ""
 }) => {
   const [searchText, setSearchText] = useState("")
+  const [isOptionHover, toggleOptionHoverId] = useState(null)
   const wrapperRef = useRef(null)
 
   const filteredSections = useMemo(() => {
@@ -47,48 +58,61 @@ const MultiLevelDropdown = ({
   });
 
   return (
-    <MultiLevelDropdownContainer className={className} ref={wrapperRef}>
+    <MultiLevelDropdownContainer
+      className={className}
+      ref={wrapperRef}
+      style={multiLevelDropdownContainerStyle}
+    >
       <SearchBox
         placeholder={placeholder}
         clearIcon={false}
         onChange={setSearchText}
+        searchBoxContainerStyle={searchBoxContainerStyle}
       />
+      {disableAll && (
+        <DisableAllTextContainer>
+          <DisableAllText>{disableAllHeadingText}</DisableAllText>
+        </DisableAllTextContainer>
+      )}
       <Sections>
-        {
-          !!filteredSections?.length && filteredSections.map(section => (
-            <SectionsContainer key={section.title}>
+        {!!filteredSections?.length &&
+          filteredSections.map((section) => (
+            <SectionsContainer key={section.title} style={sectionsContainerStyle}>
               <TitleContainer>
                 <Title>{section?.title || ""}</Title>
                 <Line />
               </TitleContainer>
-              {
-                !!section?.options?.length && (
-                  <OptionsContainer>
-                    {
-                      section.options?.map(option => (
-                        <Option
-                          key={option.id}
-                          active={option.id === selected?.id && selectedSection?.name === section?.title}
-                          onClick={() => onSelect(option)}
-                        >
-                          {option.display}
-                        </Option>
-                      ))
-                    }
-                  </OptionsContainer>
-                )
-              }
+              {!!section?.options?.length && (
+                <OptionsContainer>
+                  {section.options?.map((option, index) => (
+                    <OptionContainer key={option.id}>
+                      <Option
+                        active={
+                        option.id === selected?.id &&
+                        selectedSection?.name === section?.title
+                      }
+                      onClick={() => !option.disabled && onSelect(option)}
+                      disabled={option.disabled || disableAll || false}
+                      onMouseEnter={() => toggleOptionHoverId(option.id)}
+                      onMouseLeave={() => toggleOptionHoverId(null)}
+                    >
+                        {option.display}
+                      </Option>
+                      {option.disabled && option.disabledText && isOptionHover === option.id && <OptionHoverContainer>
+                        {disableAll ? disableAllHoverText : option.disabledText}
+                      </OptionHoverContainer>}
+                    </OptionContainer>
+                  ))}
+                </OptionsContainer>
+              )}
             </SectionsContainer>
-          ))
-        }
+          ))}
       </Sections>
-      {
-        (!filteredSections?.length) && (
-          <EmptyContainer>
-            <EmptyText text={emptyPlaceholder} />
-          </EmptyContainer>
-        )
-      }
+      {!filteredSections?.length && (
+        <EmptyContainer>
+          <EmptyText text={emptyPlaceholder} />
+        </EmptyContainer>
+      )}
     </MultiLevelDropdownContainer>
   );
 }

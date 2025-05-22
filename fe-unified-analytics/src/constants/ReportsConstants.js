@@ -10,7 +10,9 @@ import {
   EVENT_REPORT_ROUTE,
   EVENT_REPORT_ROUTE_IDENTIFIER,
   TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
-  TOTAL_STATS_REPORT_ROUTE
+  TOTAL_STATS_REPORT_ROUTE,
+  CAREER_SITE_REPORT_ROUTE_IDENTIFIER,
+  CAREER_SITE_REPORT_ROUTE
 } from './AppRoutes';
 
 export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
@@ -19,6 +21,7 @@ export const JOB_SPONSORSHIP_VIEW = "job_count_at_entity_level"
 export const EXPANSIONS_VIEW = "expansion_report"
 export const EVENT_VIEW = "ip_report"
 export const TOTAL_STATS_VIEW = "total_stats_report"
+export const CAREER_SITE_VIEW = "career_site_reports"
 
 export const CAMPAIGN_REPORT_TITLE = 'Campaign Performance'
 export const JOB_PERFORMANCE_REPORT_TITLE = 'Job Performance'
@@ -26,6 +29,7 @@ export const JOB_SPONSORSHIP_REPORT_TITLE = 'Job Sponsorship'
 export const EXPANSIONS_REPORT_TITLE = 'Expansions'
 export const EVENT_REPORT_TITLE = 'Event'
 export const TOTAL_STATS_REPORT_TITLE = "Non-Joveo Stats"
+export const CAREER_SITE_REPORT_TITLE = "Career Site Overview"
 
 const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
 const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
@@ -108,13 +112,24 @@ export const TOTAL_STATS_GLOBAL_FILTERS = {
   DATE: `${TOTAL_STATS_VIEW}.event_published_date`
 }
 
+export const CAREER_SITE_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `${CAREER_SITE_VIEW}.account_id`,
+  SUB_ACCOUNT_ID: `${CAREER_SITE_VIEW}.sub_account_id`,
+  // AGENCY_ID: `${CAREER_SITE_VIEW}.agency_id`,
+  // CLIENT_ID: `${CAREER_SITE_VIEW}.client_id`,
+  // CAMPAIGN_ID: `${CAREER_SITE_VIEW}.campaign_id`,
+  // JOB_GROUP_ID: `${CAREER_SITE_VIEW}.job_group_id`,
+  DATE: `${CAREER_SITE_VIEW}.event_date`
+}
+
 export const REPORTS_TABS = [
-  { title: CAMPAIGN_REPORT_TITLE, redirect: CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: CAMPAIGN_PERFORMANCE_REPORT_ROUTE },
-  { title: JOB_PERFORMANCE_REPORT_TITLE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT },
-  { title: JOB_SPONSORSHIP_REPORT_TITLE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: JOB_SPONSORSHIP_REPORT_ROUTE },
-  { title: EXPANSIONS_REPORT_TITLE, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: EXPANSIONS_REPORT_ROUTE, disabledText: EXPANSIONS_REPORT_DISABLED_TEXT },
-  { title: EVENT_REPORT_TITLE, redirect: EVENT_REPORT_ROUTE_IDENTIFIER, route: EVENT_REPORT_ROUTE, disabledText: EVENT_REPORT_DISABLED_TEXT },
-  { title: TOTAL_STATS_REPORT_TITLE, redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER, route: TOTAL_STATS_REPORT_ROUTE, disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT }
+  { title: CAMPAIGN_REPORT_TITLE, redirect: CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: CAMPAIGN_PERFORMANCE_REPORT_ROUTE, group: "Programmatic" },
+  { title: JOB_PERFORMANCE_REPORT_TITLE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT, group: "Programmatic" },
+  { title: JOB_SPONSORSHIP_REPORT_TITLE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: JOB_SPONSORSHIP_REPORT_ROUTE, group: "Programmatic" },
+  { title: EXPANSIONS_REPORT_TITLE, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: EXPANSIONS_REPORT_ROUTE, disabledText: EXPANSIONS_REPORT_DISABLED_TEXT, group: "Programmatic" },
+  { title: EVENT_REPORT_TITLE, redirect: EVENT_REPORT_ROUTE_IDENTIFIER, route: EVENT_REPORT_ROUTE, disabledText: EVENT_REPORT_DISABLED_TEXT, group: "Programmatic" },
+  { title: TOTAL_STATS_REPORT_TITLE, redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER, route: TOTAL_STATS_REPORT_ROUTE, disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT, group: "Programmatic" },
+  { title: CAREER_SITE_REPORT_TITLE, redirect: CAREER_SITE_REPORT_ROUTE_IDENTIFIER, route: CAREER_SITE_REPORT_ROUTE, group: "Career Site" }
 ]
 
 export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
@@ -517,6 +532,64 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
   }
 ]
 
+export const CAREER_SITE_DIMENSION_GROUPS = [
+  {
+    title: "Time",
+    options: [
+      { name: "Day", key: "career_site_reports.event_date" },
+      { name: "Month", key: "career_site_reports.event_month" },
+      { name: "Week", key: "career_site_reports.event_week" },
+    ]
+  },
+  {
+    title: "Geography",
+    options: [
+      { name: "Country", key: "career_site_reports.event_country"},
+      { name: "State", key: "career_site_reports.event_state" },
+      { name: "City", key: "career_site_reports.event_city" },
+    ]
+  },
+  {
+    title: "Source",
+    options: [
+      { name: "Source", key: "career_site_reports.event_source" },
+      { name: "Utm Campaign", key: "career_site_reports.utm_campaign" },
+      { name: "Utm Medium", key: "career_site_reports.utm_medium" },
+      { name: "DSP", key: "dsp_wise_reports.custom_param1" },
+      { name: "Referrer", key: "career_site_reports.referral_url" },
+      { name: "Utm Audience", key: "career_site_reports.utm_audience" },
+      { name: "Utm Content", key: "career_site_reports.utm_content" },
+      { name: "Utm Job ID", key: "career_site_reports.utm_job_id" },
+      { name: "Utm Page", key: "career_site_reports.utm_page" },
+      { name: "Utm source", key: "career_site_reports.utm_source" },
+      { name: "Utm source type", key: "career_site_reports.utm_source_type" },
+      { name: "Utm Term", key: "career_site_reports.utm_term" }
+    ]
+  },
+  {
+    title: "Content",
+    options: [
+      { name: "Page name", key: "career_site_reports.page_name" },
+      { name: "Website ID", key: "career_site_reports.website_id" }
+    ]
+  },
+  {
+    title: "Campaign",
+    options: [
+      { name: "Campaign name", key: "campaign_info.campaign_name" },
+      { name: "Campaign ID", key: "total_stats_report.campaign_id" }
+    ]
+  },
+  {
+    title: "Device info",
+    options: [
+      { name: "Device type", key: "career_site_reports.device_type" },
+      { name: "Browser type", key: "career_site_reports.browser_type" },
+      { name: "Operating System", key: "career_site_reports.operating_system" }
+    ]
+  }
+]
+
 export const JOB_DIMENSION_OPTIONS_HOME = [
   {
     title: "Job",
@@ -726,6 +799,104 @@ export const TOTAL_STATS_METRIC_GROUPS = [
     options: [
       { name: "Hires", key: "total_stats_report.hires" },
       { name: "ATH", key: "total_stats_report.ATH" },
+    ]
+  }
+]
+
+export const CAREER_SITE_METRIC_GROUPS = [
+  // default : visitors_reports , page_key : page_wise_reports , dsp_key : dsp_wise_reports
+  {
+    title: "Traffic",
+    options: [
+      { name: "Unique visitors", key: "visitors_reports.unique_visitors", pageKey: "page_wise_reports.unique_visitors", dspKey: "dsp_wise_reports.unique_visitors" },
+      { name: "Total visitors", key: "visitors_reports.total_visitors", pageKey: "page_wise_reports.total_visitors", dspKey: "dsp_wise_reports.total_visitors" },
+      { name: "New visitors", key: "visitors_reports.new_visitors", pageKey: "page_wise_reports.new_visitors", dspKey: "dsp_wise_reports.new_visitors" },
+      { name: "Returning visitors", key: "visitors_reports.returning_visitors", pageKey: "page_wise_reports.returning_visitors", dspKey: "dsp_wise_reports.returning_visitors" },
+      { name: "Page views", key: "career_site_reports.total_event_count" }
+    ],
+  },
+  {
+    title: "Engagement",
+    options: [
+      { name: "Average session duration",type: "seconds", key: "career_site_reports.average_session_duration" },
+      { name: "Session duration per user", type: "seconds", key: "career_site_reports.session_duration_per_user" },
+      { name: "Session per user", key: "career_site_reports.session_per_user" },
+      { name: "Bounce rate", 
+        type : 'percentage',
+        key : 'career_site_reports.bounce_rate',
+        numeratorKey : {
+          key : 'visitors_reports.bounced_session',
+          pageKey : 'page_wise_reports.bounced_session',
+          dspKey : 'dsp_wise_reports.bounced_session'
+        },
+        denominatorKey : {
+          key : 'visitors_reports.total_visitors',
+          pageKey : 'page_wise_reports.total_visitors',
+          dspKey : 'dsp_wise_reports.total_visitors'
+        }
+      },
+      { name: "Scroll depth", key: "career_site_reports.avg_scroll_depth" }
+    ],
+  },
+  {
+    title: "Conversion",
+    options: [
+      { name: "Visited jobs page",
+        type : 'percentage',
+        key : 'career_site_reports.visited_jobs_page',
+        numeratorKey : {
+          key : 'visitors_reports.cs_visits',
+          pageKey : 'page_wise_reports.cs_visits',
+          dspKey : 'dsp_wise_reports.cs_visits'
+        },
+        denominatorKey : {
+          key : 'visitors_reports.job_page_visits',
+          pageKey : 'page_wise_reports.job_page_visits',
+          dspKey : 'dsp_wise_reports.job_page_visits'
+        }
+       },
+      { name: "Started application",
+        type : 'percentage',
+        key : 'career_site_reports.started_application',
+        numeratorKey : {
+          key : 'dsp_wise_reports.apply_started',
+          pageKey : 'page_wise_reports.apply_started',
+          dspKey : 'dsp_wise_reports.apply_started'
+        },
+        denominatorKey : {
+          key : 'visitors_reports.cs_visits',
+          pageKey : 'page_wise_reports.cs_visits',
+          dspKey : 'dsp_wise_reports.cs_visits'
+        }
+      },
+      { name: "Completed application",
+        type : 'percentage',
+        key : 'career_site_reports.completed_application',
+        numeratorKey : {
+          key : 'dsp_wise_reports.apply_finished',
+          pageKey : 'page_wise_reports.apply_finished',
+          dspKey : 'dsp_wise_reports.apply_finished'
+        },
+        denominatorKey : {
+          key : 'visitors_reports.cs_visits',
+          pageKey : 'page_wise_reports.cs_visits',
+          dspKey : 'dsp_wise_reports.cs_visits'
+        }
+      },
+      { name: "Conversion rate",
+        type : 'percentage',
+        key : 'career_site_reports.conversion_rate',
+        numeratorKey : {
+          key : 'visitors_reports.apply_finished',
+          pageKey : 'page_wise_reports.apply_finished',
+          dspKey : 'dsp_wise_reports.apply_finished'
+        },
+        denominatorKey : {
+          key : 'visitors_reports.unique_visitors',
+          pageKey : 'page_wise_reports.unique_visitors',
+          dspKey : 'dsp_wise_reports.unique_visitors'
+        }
+      },
     ]
   }
 ]
@@ -1023,6 +1194,90 @@ export const TOTAL_STATS_COLUMN_DEFAULTS = {
   ]
 }
 
+export const CAREER_SITE_COLUMN_DEFAULTS = {
+  dimensions: [
+    {
+      title: "Time",
+      options: [
+        { name: "Day", key: "career_site_reports.event_date" }
+      ]
+    },
+    {
+      title: "Source",
+      options: [
+        { name: "Source", key: "career_site_reports.event_source" },
+        { name: "DSP", key: "dsp_wise_reports.custom_param1" },
+        { name: "Utm Page", key: "career_site_reports.utm_page" },
+      ]
+    }
+  ],
+  metrics: [
+    {
+      title: "Traffic",
+      options: [
+        { name: "Unique visitors", key: "visitors_reports.unique_visitors", pageKey: "page_wise_reports.unique_visitors", dspKey: "dsp_wise_reports.unique_visitors" },
+        { name: "Total visitors", key: "visitors_reports.total_visitors", pageKey: "page_wise_reports.total_visitors", dspKey: "dsp_wise_reports.total_visitors" },
+      ],
+    },
+    {
+      title: "Engagement",
+      options: [
+        { name: "Bounce rate", 
+          type : 'percentage',
+          key : 'career_site_reports.bounce_rate',
+          numeratorKey : {
+            key : 'visitors_reports.bounced_session',
+            pageKey : 'page_wise_reports.bounced_session',
+            dspKey : 'dsp_wise_reports.bounced_session'
+          },
+          denominatorKey : {
+            key : 'visitors_reports.total_visitors',
+            pageKey : 'page_wise_reports.total_visitors',
+            dspKey : 'dsp_wise_reports.total_visitors'
+          }
+        },
+        { name: "Average session duration",
+          type: "seconds",
+          key: "career_site_reports.average_session_duration"
+        },
+      ]
+    },
+    {
+      title: "Conversion",
+      options: [
+        { name: "Started application",
+          type : 'percentage',
+          key : 'career_site_reports.started_application',
+          numeratorKey : {
+            key : 'visitors_reports.apply_started',
+            pageKey : 'page_wise_reports.apply_started',
+            dspKey : 'dsp_wise_reports.apply_started'
+          },
+          denominatorKey : {
+            key : 'visitors_reports.cs_visits',
+            pageKey : 'page_wise_reports.cs_visits',
+            dspKey : 'dsp_wise_reports.cs_visits'
+          }
+         },
+        { name: "Completed application",
+          type : 'percentage',
+          key : 'career_site_reports.completed_application',
+          numeratorKey : {
+            key : 'visitors_reports.apply_finished',
+            pageKey : 'page_wise_reports.apply_finished',
+            dspKey : 'dsp_wise_reports.apply_finished'
+          },
+          denominatorKey : {
+            key : 'visitors_reports.cs_visits',
+            pageKey : 'page_wise_reports.cs_visits',
+            dspKey : 'dsp_wise_reports.cs_visits'
+          }
+        },
+      ],
+    },
+  ]
+}
+
 export const REPORTS_CONFIG_MAP = {
   [CAMPAIGN_REPORT_TITLE]: {
     VIEW: CAMPAIGN_PERFORMANCE_VIEW,
@@ -1113,5 +1368,22 @@ export const REPORTS_CONFIG_MAP = {
     JOB_ADDITIONAL_NODE_INDEX: 3,
     UTM_TAGS_LOCATION: 4,
     CURRENCY_KEY: `${TOTAL_STATS_VIEW}.currency`
+  },
+  [CAREER_SITE_REPORT_TITLE]: {
+    VIEW: CAREER_SITE_VIEW,
+    GLOBAL_FILTERS: CAREER_SITE_GLOBAL_FILTERS,
+    DEFAULT_COLUMNS: CAREER_SITE_COLUMN_DEFAULTS,
+    // BASE_ADVANCED_FILTERS: TOTAL_STATS_ADVANCED_FILTERS,
+    DIMENSIONS: CAREER_SITE_DIMENSION_GROUPS,
+    METRICS: CAREER_SITE_METRIC_GROUPS,
+    // PREFIX: `${CAREER_SITE_VIEW}.cif`,
+    // JOB_NODES_LOCATION: 3,
+    ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${CAREER_SITE_VIEW}.currency`],
+    ADDITIONAL_FIELDS_IN_API: [`${CAREER_SITE_VIEW}.currency`],
+    // ADDITIONAL_ADVANCED_FILTERS: true,
+    // SORTS: [`${CAREER_SITE_VIEW}.clicks desc`, `${CAREER_SITE_VIEW}.spend_converted desc`],
+    // JOB_ADDITIONAL_NODE_INDEX: 3,
+    // UTM_TAGS_LOCATION: 4,
+    CURRENCY_KEY: `${CAREER_SITE_VIEW}.currency`
   },
 }

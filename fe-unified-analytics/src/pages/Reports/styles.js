@@ -410,10 +410,14 @@ export const SelectMoreButtonContainer = styled.div`
   gap:4px;
   cursor: pointer;
   position: relative;
+  background: #fff;
+  height: 100%;
+  padding: 0 0.75rem;
 `;
 
 export const SelectMoreContainer = styled.div`
   position: relative;
+  height: 100%;
 `;
 
 export const SelectMoreButtonText = styled.span`
