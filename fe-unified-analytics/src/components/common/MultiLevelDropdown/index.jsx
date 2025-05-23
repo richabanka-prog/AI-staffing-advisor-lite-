@@ -40,6 +40,7 @@ const MultiLevelDropdown = ({
   const [searchText, setSearchText] = useState("")
   const [isOptionHover, toggleOptionHoverId] = useState(null)
   const wrapperRef = useRef(null)
+  const [position, setPosition] = useState("bottom")
 
   const filteredSections = useMemo(() => {
     if (!searchText) return sections
@@ -93,12 +94,23 @@ const MultiLevelDropdown = ({
                       }
                       onClick={() => !option.disabled && onSelect(option)}
                       disabled={option.disabled || disableAll || false}
-                      onMouseEnter={() => toggleOptionHoverId(option.id)}
+                      onMouseEnter={(e) => {
+                        toggleOptionHoverId(option.id)
+                        const childRect = e.currentTarget.getBoundingClientRect();
+                        const parentRect = wrapperRef.current.getBoundingClientRect();
+
+                        const spaceBelow = parentRect.bottom - childRect.bottom;
+                        if (spaceBelow < childRect.height) {
+                          setPosition("top");
+                        } else {
+                          setPosition("bottom");
+                        }
+                      }}
                       onMouseLeave={() => toggleOptionHoverId(null)}
                     >
                         {option.display}
                       </Option>
-                      {option.disabled && option.disabledText && isOptionHover === option.id && <OptionHoverContainer>
+                      {(option.disabled || disableAll) && isOptionHover === option.id && <OptionHoverContainer position={position}>
                         {disableAll ? disableAllHoverText : option.disabledText}
                       </OptionHoverContainer>}
                     </OptionContainer>

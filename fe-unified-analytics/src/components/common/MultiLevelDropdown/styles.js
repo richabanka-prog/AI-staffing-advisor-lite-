@@ -80,11 +80,11 @@ export const OptionContainer = styled.div`
 
 export const OptionHoverContainer = styled.div`
   position: absolute;
-  top: 38px;
+  ${({ position }) => position === "top" ? "bottom: 38px;" : "top: 38px;"}
   left: 30%;
   max-width: 180px;
   padding: 8px 12px;
-  z-index: 2000;
+  z-index: 20;
   border-radius: 4px;
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.11), 0px -1px 1px 0px rgba(0, 0, 0, 0.09);
   color: #718096;
