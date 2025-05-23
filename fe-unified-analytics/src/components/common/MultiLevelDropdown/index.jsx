@@ -92,7 +92,7 @@ const MultiLevelDropdown = ({
                         option.id === selected?.id &&
                         selectedSection?.name === section?.title
                       }
-                      onClick={() => !option.disabled && onSelect(option)}
+                      onClick={() => (!option.disabled && !disableAll) && onSelect(option)}
                       disabled={option.disabled || disableAll || false}
                       onMouseEnter={(e) => {
                         toggleOptionHoverId(option.id)
