@@ -119,7 +119,7 @@ export const CAREER_SITE_GLOBAL_FILTERS = {
   // CLIENT_ID: `${CAREER_SITE_VIEW}.client_id`,
   // CAMPAIGN_ID: `${CAREER_SITE_VIEW}.campaign_id`,
   // JOB_GROUP_ID: `${CAREER_SITE_VIEW}.job_group_id`,
-  DATE: `${CAREER_SITE_VIEW}.event_date`
+  DATE: `${CAREER_SITE_VIEW}.event_date_filter`
 }
 
 export const REPORTS_TABS = [
@@ -553,24 +553,25 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
     title: "Source",
     options: [
       { name: "Source", key: "career_site_reports.event_source" },
-      { name: "Utm Campaign", key: "career_site_reports.utm_campaign" },
-      { name: "Utm Medium", key: "career_site_reports.utm_medium" },
       { name: "DSP", key: "dsp_wise_reports.custom_param1" },
       { name: "Referrer", key: "career_site_reports.referral_url" },
-      { name: "Utm Audience", key: "career_site_reports.utm_audience" },
-      { name: "Utm Content", key: "career_site_reports.utm_content" },
-      { name: "Utm Job ID", key: "career_site_reports.utm_job_id" },
-      { name: "Utm Page", key: "career_site_reports.utm_page" },
-      { name: "Utm source", key: "career_site_reports.utm_source" },
-      { name: "Utm source type", key: "career_site_reports.utm_source_type" },
-      { name: "Utm Term", key: "career_site_reports.utm_term" }
+      { name: "UTM Medium", key: "career_site_reports.utm_medium" },
+      { name: "UTM Campaign", key: "career_site_reports.utm_campaign" },
+      { name: "UTM Source", key: "career_site_reports.utm_source" },
+      { name: "UTM Source Type", key: "career_site_reports.utm_source_type" },
+      { name: "UTM Audience", key: "career_site_reports.utm_audience" },
+      { name: "UTM Content", key: "career_site_reports.utm_content" },
+      { name: "UTM Job ID", key: "career_site_reports.utm_job_id" },
+      { name: "UTM Page", key: "career_site_reports.utm_page" },
+      { name: "UTM Term", key: "career_site_reports.utm_term" }
     ]
   },
   {
     title: "Content",
     options: [
-      { name: "Page name", key: "career_site_reports.page_name" },
-      { name: "Website ID", key: "career_site_reports.website_id" }
+      { name: "Page name", key: "page_wise_reports.page_name" },
+      { name: "Website ID", key: "career_site_reports.website_id" },
+      { name: "Page URL", key: "page_wise_reports.page_url" }
     ]
   },
   {
@@ -859,7 +860,7 @@ export const CAREER_SITE_METRIC_GROUPS = [
         type : 'percentage',
         key : 'career_site_reports.started_application',
         numeratorKey : {
-          key : 'dsp_wise_reports.apply_started',
+          key : 'visitors_reports.apply_started',
           pageKey : 'page_wise_reports.apply_started',
           dspKey : 'dsp_wise_reports.apply_started'
         },
@@ -873,7 +874,7 @@ export const CAREER_SITE_METRIC_GROUPS = [
         type : 'percentage',
         key : 'career_site_reports.completed_application',
         numeratorKey : {
-          key : 'dsp_wise_reports.apply_finished',
+          key : 'visitors_reports.apply_finished',
           pageKey : 'page_wise_reports.apply_finished',
           dspKey : 'dsp_wise_reports.apply_finished'
         },
@@ -1206,8 +1207,6 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
       title: "Source",
       options: [
         { name: "Source", key: "career_site_reports.event_source" },
-        { name: "DSP", key: "dsp_wise_reports.custom_param1" },
-        { name: "Utm Page", key: "career_site_reports.utm_page" },
       ]
     }
   ],

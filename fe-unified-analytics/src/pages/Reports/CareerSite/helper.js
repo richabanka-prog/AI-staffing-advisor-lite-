@@ -2,22 +2,7 @@ import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants"
 import { CAREER_SITE_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants"
 import { parseSecondsForLabel } from "../../../utils/dateHelpers"
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers"
-const parseAdvancedFilters = (filters, advancedFilters) => {
-   const payload = {}
-   if (!advancedFilters) return payload
-   advancedFilters.forEach(item => {
-     if (item?.filterKey) {
-       if (!!filters?.[item.filterKey]) {
-         payload[item.filterKey] = filters[item.filterKey]
-       }
-     } else {
-       if (!!filters?.[item.field]) {
-         payload[item.field] = filters[item.field]
-       }
-     }
-   })
-   return payload
- }
+
 
  export const getMetricsKey = (item, isDSPSelected, isPageMetricSelected) => {
   // check if item contains dspKey
@@ -40,7 +25,7 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
    if (!columns?.order?.length) return []
    const dimensions = columns.order[0]?.options?.map(item => item.key)
    const isDSPSelected = dimensions.includes("dsp_wise_reports.custom_param1");
-   const isPageMetricSelected = dimensions.includes("career_site_reports.utm_page");
+   const isPageMetricSelected = dimensions.includes("page_wise_reports.page_name") || dimensions.includes("page_wise_reports.page_url");
    const metrics = columns.order[1]?.options?.filter(item => item.type !== "percentage").map(item => getMetricsKey(item, isDSPSelected, isPageMetricSelected))
    const additionalFieldsForCalculation = columns.order[1]?.options
      ?.filter((item) => item.type === "percentage")
@@ -55,7 +40,7 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
  export const parseColumnsForTable = (columns) => {
    if (!columns?.dimensions?.length || !columns?.metrics?.length) return []
    const isDSPSelected = columns.dimensions[0].options.some(item => item.key === "dsp_wise_reports.custom_param1");
-   const isPageMetricSelected = columns.dimensions[0].options.some(item => item.key === "page_wise_reports.custom_param1");
+   const isPageMetricSelected = columns.dimensions[0].options.some(item => item.key === "page_wise_reports.page_name" || item.key === "page_wise_reports.page_url");
    return {
      dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key }))),
      metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: getMetricsKey(opt, isDSPSelected, isPageMetricSelected) })))
@@ -65,7 +50,7 @@ const parseAdvancedFilters = (filters, advancedFilters) => {
  export const parsePinnedColumns = (columns) => {
    if (!columns?.order?.length) return []
    const isDSPSelected = columns.dimensions.some(item => item.key === "dsp_wise_reports.custom_param1");
-   const isPageMetricSelected = columns.dimensions.some(item => item.key === "page_wise_reports.custom_param1"); 
+   const isPageMetricSelected = columns.dimensions.some(item => item.key === "page_wise_reports.page_name" || item.key === "page_wise_reports.page_url"); 
    return columns.order?.[0].options
      .map(item => ({ ...item, label: item.name, dataTargetKey: getMetricsKey(item, isDSPSelected, isPageMetricSelected) }))
      .map(item => `${JSON.stringify(item)}`)
@@ -163,12 +148,12 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
   const denominatorKey = getMetricsKey(metric.denominatorKey, isDSPSelected, isPageMetricSelected)
   const numeratorValue = data[numeratorKey] || 0
   const denominatorValue = data[denominatorKey] || 0
-  return numeratorValue / denominatorValue
+  return numeratorValue / denominatorValue * 100
  }
 
  export const getFormattedData = (data, columns) => {
    const isDSPSelected = columns?.dimensions[0]?.options.some((item) => item.key === 'dsp_wise_reports.custom_param1');
-   const isPageMetricSelected = columns?.dimensions[0]?.options.some((item) => item.key === 'page_wise_reports.custom_param1');
+   const isPageMetricSelected = columns?.dimensions[0]?.options.some((item) => item.key === 'page_wise_reports.page_name' || item.key === 'page_wise_reports.page_url');
     
    const bounceRateMetric = columns?.order[1]?.options?.find((item) => item.name === 'Bounce rate');
    const visitedJobsPageMetric = columns?.order[1]?.options?.find((item) => item.name === 'Visited jobs page');
@@ -201,8 +186,9 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
    if(type === "percentage") {
       return `${formatNumberThousandSeparatedWithoutCurrency(
          value,
-         type,
-         0
+         "standard",
+         0,
+         2
        )}%`;
    }
    if(type === "seconds") {
