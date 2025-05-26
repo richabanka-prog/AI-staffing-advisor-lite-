@@ -155,7 +155,7 @@ const JobFeedInjestion = () => {
           atsName: response.data?.ats,
           schemaMappings: response.data?.feed?.schemaMappings,
           applicationFormComplexity: response.data?.applicationFormComplexity,
-          defaultCtaPercentage: response.data?.defaultCTA,
+          defaultCtaPercentage: response.data?.defaultCtaPercentage,
         }));
         setIsFormDetailsLoading(false);
       }
