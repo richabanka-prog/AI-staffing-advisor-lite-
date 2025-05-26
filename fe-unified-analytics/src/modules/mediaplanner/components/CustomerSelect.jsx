@@ -112,6 +112,7 @@ const CustomerSelect = () => {
     // Update query params while preserving existing ones
     const newSearchParams = new URLSearchParams(searchParams);
     newSearchParams.set("customerId", selectedOption.value);
+    newSearchParams.set("customerName", selectedOption.display);
     newSearchParams.delete("campaignId");
     setSearchParams(newSearchParams);
     setIsSMPDataLoading(false);

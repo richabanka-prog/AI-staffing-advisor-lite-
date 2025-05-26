@@ -6,17 +6,20 @@ import ErrorIcon from "@mui/icons-material/Error";
 import { useGlobalDataStore } from "../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
 import { mediaPlannerClient } from "../../../helpers/axiosClient";
+import { useSearchParams } from "react-router-dom";
 
 export function DownloadReport(props) {
   const { selectedSMPCustomerID, setSnackBarState } = props;
-  const { selectedSMPCustomerName } = useGlobalDataStore(
-    useShallow((state) => ({
-      selectedSMPCustomerName: state.selectedSMPCustomerName,
-    }))
-  );
+  // const { selectedSMPCustomerName } = useGlobalDataStore(
+  //   useShallow((state) => ({
+  //     selectedSMPCustomerName: state.selectedSMPCustomerName,
+  //   }))
+  // );
+  const [searchParams, setSearchParams] = useSearchParams();
+  const customerName = searchParams.get("customerName");
   const [isOpen, setIsOpen] = React.useState(false);
   const [reportName, setReportName] = React.useState(
-    `Media Plan - ${selectedSMPCustomerName}`
+    `Media Plan - ${customerName}`
   );
   const [reportLevel, setReportLevel] = React.useState([
     { display: "ALL", value: "ALL" },
@@ -67,6 +70,9 @@ export function DownloadReport(props) {
       setIsReportDownloading(false);
     }
   };
+  React.useEffect(() => {
+    setReportName(`Media Plan - ${customerName}`);
+  }, [customerName]);
   return (
     <Box>
       <Box
