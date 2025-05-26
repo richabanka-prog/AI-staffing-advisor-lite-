@@ -276,7 +276,7 @@ export const parseColumnOrder = ({ dimensions, metrics, order }) => {
   ]
 }
 
-export const TABS_IN_DISPLAY_MAX_LIMIT = 4;
+export const TABS_IN_DISPLAY_MAX_LIMIT = 6;
 export const TABS_IN_DISPLAY_MIN_LIMIT = 1;
 export const REPORTS_GROUPS = ["Programmatic", "Career Site"]
 

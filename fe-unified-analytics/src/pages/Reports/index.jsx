@@ -298,7 +298,40 @@ const Reports = ({
   };
 
   const handleColumnSelection = (columns) => {
-    setColumnSelections(columns)
+    if(selectedTab === CAREER_SITE_REPORT_TITLE) {
+      let selectedDimensions = columns.dimensions;
+      let selectedOrder = columns.order;
+
+    const hasDSP = selectedDimensions.flatMap((item) => item.options).some((item) => item.name === "DSP");
+
+    if (hasDSP) {
+      selectedDimensions = selectedDimensions.map((item) => ({
+        ...item,
+        options: item.options.filter(
+          (opt) => opt.name !== "Page name" && opt.name !== "Page URL"
+        ),
+      }));
+      selectedOrder = selectedOrder.map((group) => ({
+        ...group,
+        options: group.options.filter(
+          (opt) => opt.name !== "Page name" && opt.name !== "Page URL"
+        ),
+      }));
+    }
+
+    setColumnSelections({
+      ...columns,
+      dimensions: selectedDimensions,
+      metrics: columns.metrics,
+      order: parseColumnOrder({
+        dimensions: selectedDimensions,
+        metrics: columns.metrics,
+        order: selectedOrder,
+      }),
+    });
+    } else {
+      setColumnSelections(columns)
+    }
     toggleColumnSelection(false)
     if (globalFilters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
       setViewMode("update")
@@ -966,9 +999,10 @@ const Reports = ({
   }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
 
   const tabs = useMemo(() => {
-    return REPORTS_TABS.filter(item => (
-      (item.title === TOTAL_STATS_REPORT_TITLE && publisherFilter === false) ? false : true
-    ));
+    // return REPORTS_TABS.filter(item => (
+    //   ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === false)) ? false : true
+    // ));
+    return REPORTS_TABS;
   }, []);
   
   useEffect(() => {
@@ -993,7 +1027,7 @@ const Reports = ({
       setTabsInReportsDropdown(defaultTabsInReportsDropdown);
       localStorage.setItem('tabsInReportsDropdown', JSON.stringify(defaultTabsInReportsDropdown));
     }
-  }, []);
+  }, [REPORTS_TABS, tabs]);
 
   useEffect(() => {
     if(tabsInReportsDropdown.length === 0) return;
@@ -1001,7 +1035,6 @@ const Reports = ({
     setTabsInReportsDropdown(updatedTabsInReportsDropdown);
     localStorage.setItem('tabsInReportsDropdown', JSON.stringify(updatedTabsInReportsDropdown));
   }, [isClientReportsDisabled])
-  
 
   return (
     <ReportsContainer>
