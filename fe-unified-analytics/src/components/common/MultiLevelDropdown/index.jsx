@@ -70,7 +70,7 @@ const MultiLevelDropdown = ({
         onChange={setSearchText}
         searchBoxContainerStyle={searchBoxContainerStyle}
       />
-      {disableAll && (
+      {disableAll && filteredSections?.length > 0 && (
         <DisableAllTextContainer>
           <DisableAllText>{disableAllHeadingText}</DisableAllText>
         </DisableAllTextContainer>

@@ -1003,10 +1003,9 @@ const Reports = ({
   }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
 
   const tabs = useMemo(() => {
-    // return REPORTS_TABS.filter(item => (
-    //   ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === false)) ? false : true
-    // ));
-    return REPORTS_TABS;
+    return REPORTS_TABS.filter(item => (
+      ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)) ? false : true
+    ));
   }, []);
   
   useEffect(() => {

@@ -561,11 +561,16 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
     ]
   },
   {
-    title: "Source",
+    title: "Channel",
     options: [
       { name: "Source", key: "career_site_reports.event_source" },
       { name: "DSP", key: "dsp_wise_reports.custom_param1" },
-      { name: "Referrer", key: "career_site_reports.referral_url" },
+      { name: "Referrer", key: "career_site_reports.referral_url" }
+    ]
+  },
+  {
+    title: "UTM parameters",
+    options: [
       { name: "UTM Medium", key: "career_site_reports.utm_medium" },
       { name: "UTM Campaign", key: "career_site_reports.utm_campaign" },
       { name: "UTM Source", key: "career_site_reports.utm_source" },
@@ -1272,7 +1277,7 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
       ]
     },
     {
-      title: "Source",
+      title: "Channel",
       options: [
         { name: "Source", key: "career_site_reports.event_source" },
       ]
