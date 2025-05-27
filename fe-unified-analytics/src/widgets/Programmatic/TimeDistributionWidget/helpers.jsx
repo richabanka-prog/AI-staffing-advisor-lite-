@@ -26,7 +26,6 @@ const TIME_SLOTS = [
   "15:00",
   "18:00",
   "21:00",
-  // "24:00",
 ];
 const DAY_SLOTS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -66,9 +65,11 @@ export const constructTimeChart = ({
 }) => {
   if (!data || !config) return null
 
-  const timeSlots = parseTimeChartData({ data, config, filter });
+  const filterToApply = filters?.metric ? { key: filters.metric, display: filters.metric } : filter
+
+  const timeSlots = parseTimeChartData({ data, config, filter: filterToApply });
   const colorAxisRequired = isColorAxisRequired(timeSlots);
-  const displayKey = filter.display;
+  const displayKey = filterToApply.display;
 
   const currencyKey = (() => {
     if (!data || data.length === 0) {

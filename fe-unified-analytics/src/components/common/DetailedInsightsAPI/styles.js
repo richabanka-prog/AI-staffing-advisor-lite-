@@ -30,16 +30,6 @@ export const WidgetsContainer = styled.div`
     border-radius: 1rem;
   }
 `;
-export const WidgetContainer = styled.div`
-  flex: 2;
-  overflow-y: auto;
-`;
-export const TableContainer = styled.div`
-  flex: 3;
-  width: 100%;
-  height: 100%;
-  overflow-y: auto;
-`;
 export const LoadingContainer = styled.div`
   flex: 1;
   width: 100%;
@@ -47,7 +37,28 @@ export const LoadingContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  /* border: 1px solid rgb(208, 213, 221); */
-  border-radius: 0.3rem;
+  border-radius: 1rem;
   background-color: #ffffff;
+`;
+
+export const SkeletonContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
+`;
+
+export const Row = styled.div`
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+  overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
+
+  & > * {
+    width: 100%;
+    min-height: 350px;
+    height: 100%;
+  }
 `;

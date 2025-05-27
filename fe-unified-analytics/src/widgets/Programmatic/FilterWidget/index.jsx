@@ -25,8 +25,8 @@ import {
 } from "../../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
 import Mixpanel from "../../../services/MixPanel";
-import { HIRING_FUNNEL_CONFIG_HOME } from "../../../configs/Programmatic/HiringFunnel";
-import { SOURCE_WISE_CONFIG_HOME } from "../../../configs/Programmatic/SourceWise";
+import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from "../../../components/common/DetailedInsightsAPI/apiBuilders/HiringFunnel";
+import { MAIN_WIDGET_IDENTIFIER as SOURCE_WISE_WIDGET_IDENTIFIER } from "../../../components/common/DetailedInsightsAPI/apiBuilders/SourceWise";
 import { useGlobalFiltersStore } from "../../../stores/global";
 
 const FilterWidget = ({
@@ -34,9 +34,7 @@ const FilterWidget = ({
   config,
   filters,
   onFilterChange,
-  dashboardKey,
-  setIsOpen = () => { },
-  widgetTitle,
+  dashboardId,
 }) => {
   const [selected, setSelected] = useState([]);
   const [previousSelected, setPreviousSelected] = useState([]);
@@ -79,19 +77,21 @@ const FilterWidget = ({
           ),
         };
       }
-      if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
+      if (dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
         payload["sortOrder"] = ordered.join(",");
         for (let index = 0; index < ordered.length; index++) {
           payload[`row${index + 1}`] = ordered[index];
+        }
+        for (let index = 3; index < config?.maxSelection; index++) {
+          payload[`row${index + 1}`] = ""
         }
       }
       setPreviousSelected(selected);
       setFilterGroups([...filterGroups]);
       setPreviousGroups([...filterGroups]);
-      setIsOpen(false);
       onFilterChange(payload);
       Mixpanel.trackEvent("Detailed Insights Action", {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: widgetTitle,
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "",
         "Option Selected": Object.values(payload),
       });
     }
@@ -136,17 +136,16 @@ const FilterWidget = ({
       ]);
     }
     if (
-      dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey &&
+      dashboardId.startsWith(SOURCE_WISE_WIDGET_IDENTIFIER) &&
       groupIndex === 1
     ) {
       payload["compareByLabel"] = option.displayValue;
     }
-    setIsOpen(false);
     onFilterChange(payload);
     const selectedOptionsCopy = [...selected];
     selectedOptionsCopy[groupIndex] = option?.displayValue;
     Mixpanel.trackEvent("Detailed Insights Action", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: widgetTitle,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "",
       "Option Selected": selectedOptionsCopy.filter(value => !!value),
     });
   };
@@ -158,23 +157,18 @@ const FilterWidget = ({
 
   const filteredData = useMemo(() => {
     if (!!data) {
-      if (dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey) {
-        let filter = "";
-        if (!selected?.length) {
-          filter = filters?.[0];
-        } else {
-          filter = selected[0];
-        }
+      if (dashboardId.startsWith(SOURCE_WISE_WIDGET_IDENTIFIER)) {
+        let filter = filters[0];
         return filterSourceWiseData(data, filter, config, "Compare by");
       }
       return data;
     }
     return [];
-  }, [data, selected, filters, config, dashboardKey]);
+  }, [data, selected, filters, config, dashboardId]);
 
   const filterOptionsBasedOnFilteredData = (filterGroup, filteredData) => {
     const allowedFilterOptions = new Set(
-      filteredData?.map((option) => option?.["filter_data.attributes"])
+      filteredData?.map((option) => option?.[config?.valueKey])
     );
     return filterGroup?.map((group) => {
       const filteredOptions = group.options.filter((option) =>
@@ -187,14 +181,14 @@ const FilterWidget = ({
 
   useEffect(() => {
     if (!!filteredData?.length && !!config) {
-      const key = `${dashboardKey}-${globalFilters?.clientId || "order"}`
+      const key = `${dashboardId}-${globalFilters?.clientId || "order"}`
       const storedFilterGroup = JSON.parse(localStorage.getItem(key));
       const updatedStoredFilterGroup = filterOptionsBasedOnFilteredData(storedFilterGroup, filteredData);
       const initialFilterGroups = updatedStoredFilterGroup || parseGroupData(filteredData, config);
       setFilterGroups(parseGroupData(filteredData, config));
       setPreviousGroups(initialFilterGroups);
     }
-  }, [filteredData, config, dashboardKey, globalFilters]);
+  }, [filteredData, config, dashboardId, globalFilters]);
 
   useEffect(() => {
     let toSet = null;
@@ -224,7 +218,7 @@ const FilterWidget = ({
             [config?.filtersToUpdate[0].name]: toSet.join(","),
           };
         }
-        if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
+        if (dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
           payload["sortOrder"] = toSet.join(",");
           for (let index = 0; index < toSet.length; index++) {
             payload[`row${index + 1}`] = toSet[index];
@@ -233,7 +227,7 @@ const FilterWidget = ({
         onFilterChange(payload);
       }
     }
-  }, [selected, filterGroups, config, filters, dashboardKey]);
+  }, [selected, filterGroups, config, filters, dashboardId]);
 
   const isInitialAndCurrentFiltersSame = useMemo(() => {
     if (!previousSelected || !selected) {
@@ -255,7 +249,7 @@ const FilterWidget = ({
   const onDragEnd = (result, key) => {
     if (
       !result.destination ||
-      dashboardKey !== HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey
+      !dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)
     ) {
       return;
     }
@@ -297,7 +291,7 @@ const FilterWidget = ({
         });
       });
 
-      const key = `${dashboardKey}-${globalFilters?.clientId || "order"}`
+      const key = `${dashboardId}-${globalFilters?.clientId || "order"}`
       localStorage.setItem(
         key,
         JSON.stringify(filterGroupsCopy)
@@ -306,9 +300,6 @@ const FilterWidget = ({
       setFilterGroups(filterGroupsCopy);
     }
   };
-
-  const isDragAndDropEnabled =
-    dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey;
 
   return (
     <FilterWidgetContainer>
@@ -336,7 +327,7 @@ const FilterWidget = ({
               config={config}
               groupIndex={groupIndex}
               onDragEnd={onDragEnd}
-              isDragAndDropEnabled={isDragAndDropEnabled}
+              isDragAndDropEnabled={!!config?.dragAndDrop}
               selected={selected}
               handleSelect={handleSelect}
               isPreSelectedItem={isPreSelectedItem}

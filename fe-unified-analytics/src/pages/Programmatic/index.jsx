@@ -28,7 +28,6 @@ import Upgrade from "../Upgrade";
 import DetailedInsightsFigmaEmbed from "../../components/SalesDemo/DetailedInsightsFigmaEmbed";
 import DetailedInsightsAPI from "../../components/common/DetailedInsightsAPI";
 import ProgrammaticAPI from "../ProgrammaticAPI";
-import ViewMore from "../../components/ViewMore";
 
 import {
   DEVICE_SIZES_PX,
@@ -39,29 +38,24 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   EMAIL_LS_KEY,
   DEFAULT_COUNTRY_MAP_AMAZON,
-  DASHBOARD_MAP,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import Mixpanel from "../../services/MixPanel";
-import { buildEntityCountSummaryPayload, DETAILED_INSIGHTS_API_DASHBOARDS, getAdvancedFiltersFromFilters, getWidgetLocalFilters, searchHierarchyForPerformance, WIDGET_LOCAL_FILTERS } from "./helpers";
+import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters, getWidgetLocalFilters, searchHierarchyForPerformance } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
+import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { getConfig } from "../../components/common/DetailedInsightsAPI/helpers";
 
 export const Programmatic = ({
-  viewMoreDb,
-  jobGroupDetails,
-  setViewMoreDb,
-  setJobGroupDetails,
   advancedFilters,
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
-  setDbDetails
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -97,10 +91,12 @@ export const Programmatic = ({
     }))
   );
 
-  const [isDialogOpen, toggleDialog] = useState(false);
-  const [isDbLoading, toggleDbLoad] = useState(false);
-  const [isJobDialogOpen, toggleJobDialog] = useState(false);
+  const [isDetailedInsightsOpen, toggleDetailedInsights] = useState(false);
+  const [isJobBreakdownOpen, toggleJobBreakdown] = useState(false);
   const [localFilters, setLocalFilters] = useState(null)
+  const [detailedInsightsDb, setDetailedInsightsDb] = useState(null)
+  const [jobGroupDetails, setJobGroupDetails] = useState(null)
+  const [isDbLoading, toggleDbLoading] = useState(false);
   const prevFilters = useRef(null);
 
   const {
@@ -238,16 +234,16 @@ export const Programmatic = ({
   }, [globalFilters, views, setAdvancedFilters]);
 
   useEffect(() => {
-    if (viewMoreDb) {
-      toggleDialog(true);
+    if (detailedInsightsDb) {
+      toggleDetailedInsights(true);
     }
-  }, [viewMoreDb]);
+  }, [detailedInsightsDb]);
 
   useEffect(() => {
     return () => {
-      setViewMoreDb(null);
-      toggleDialog(false);
-      toggleJobDialog(false);
+      setDetailedInsightsDb(null);
+      toggleDetailedInsights(false);
+      toggleJobBreakdown(false);
       if (window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
         setJobGroupDetails(null);
       }
@@ -256,9 +252,9 @@ export const Programmatic = ({
 
   useEffect(() => {
     if (!!jobGroupDetails && window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
-      toggleJobDialog(true);
+      toggleJobBreakdown(true);
     } else if (window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
-      toggleJobDialog(false);
+      toggleJobBreakdown(false);
     }
   }, [jobGroupDetails]);
 
@@ -322,8 +318,7 @@ export const Programmatic = ({
 
   const isSalesDemo = (() => {
     if (!isDemoDashboard) return false
-    const key = viewMoreDb?.dashboardKey
-    if (Object.keys(detailedInsightsFigmaLinks).includes(key)) return true
+    if (Object.keys(detailedInsightsFigmaLinks).includes(detailedInsightsDb)) return true
     return false
   })()
 
@@ -334,19 +329,19 @@ export const Programmatic = ({
       acc[key] = "close"
       return acc
     }, {})
-    if (!!isDialogOpen) {
-      if (keys.includes(viewMoreDb?.dashboardKey)) {
-        classMap[viewMoreDb?.dashboardKey] = "open"
+    if (!!isDetailedInsightsOpen) {
+      if (keys.includes(detailedInsightsDb)) {
+        classMap[detailedInsightsDb] = "open"
       }
     }
     return classMap
   })()
 
-  const isDetailedInsightsAPIEnabled = useMemo(() => {
-    if (!viewMoreDb) return false
-    const isDetailedInsightsAPIEnabled = DETAILED_INSIGHTS_API_DASHBOARDS.includes(viewMoreDb?.dashboardKey)
-    return isDetailedInsightsAPIEnabled
-  }, [viewMoreDb])
+  const detailedInsightsTitle = (() => {
+    if (!detailedInsightsDb) return ""
+    const config = getConfig(detailedInsightsDb)
+    return config?.title || ""
+  })()
 
   const isLoading = !products?.length || !hierarchy;
 
@@ -408,12 +403,15 @@ export const Programmatic = ({
             <ProgrammaticAPI
               filters={combinedFilters}
               advancedFilterOptions={advancedFilterOptions}
-              onDetailedInsights={setViewMoreDb}
+              onDetailedInsights={(db) => {
+                setDetailedInsightsDb(db)
+                toggleDetailedInsights(true)
+              }}
               onFiltersChange={(opt) => {
                 setLocalFilters(lf => ({ ...lf, ...opt }))
               }}
               onGlobalFilterChange={handleGlobalFilterChange}
-              setDbDetails={setDbDetails}
+              setDbDetails={() => { }}
             />
           )
         }
@@ -429,26 +427,12 @@ export const Programmatic = ({
         !isSalesDemo && (
           <>
             {
-              isDialogOpen && (
-                <Modal onClose={() => toggleDialog(false)}>
-                  <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
-                    {/* {
-                      isDetailedInsightsAPIEnabled ?
-                        <DetailedInsightsAPI
-                          dbDetails={viewMoreDb}
-                          advancedFilters={advancedFilters}
-                          advancedFilterOptions={advancedFilterOptions}
-                        />
-                        :
-                        <ViewMore
-                          dbDetails={viewMoreDb}
-                          advancedFilters={advancedFilters}
-                          advancedFilterOptions={advancedFilterOptions}
-                        />
-                    } */}
+              isDetailedInsightsOpen && (
+                <Modal onClose={() => toggleDetailedInsights(false)}>
+                  <Dialog title={detailedInsightsTitle} onClose={() => toggleDetailedInsights(false)}>
                     <DetailedInsightsAPI
-                      dbDetails={viewMoreDb}
-                      advancedFilters={advancedFilters}
+                      filters={combinedFilters}
+                      dashboardId={detailedInsightsDb}
                       advancedFilterOptions={advancedFilterOptions}
                     />
                   </Dialog>
@@ -463,8 +447,8 @@ export const Programmatic = ({
           <>
             {
               salesDemoDashboards?.map((item) => (
-                <Modal onClose={() => toggleDialog(false)} className={salesDemoModalClasses[item.title]}>
-                  <Dialog title={viewMoreDb?.title} onClose={() => toggleDialog(false)}>
+                <Modal onClose={() => toggleDetailedInsights(false)} className={salesDemoModalClasses[item.title]}>
+                  <Dialog title={detailedInsightsDb} onClose={() => toggleDetailedInsights(false)}>
                     <DetailedInsightsFigmaEmbed iframeSrc={item.iframeSrc} />
                   </Dialog>
                 </Modal>
@@ -473,12 +457,12 @@ export const Programmatic = ({
           </>
         )
       }
-      {isJobDialogOpen && (
-        <Modal onClose={() => toggleJobDialog(false)}>
+      {isJobBreakdownOpen && (
+        <Modal onClose={() => toggleJobBreakdown(false)}>
           <Dialog
             subtitle={`Job group : ${jobGroupDetails?.jobGroupName || ""}`}
             title="Job level breakdown"
-            onClose={() => toggleJobDialog(false)}
+            onClose={() => toggleJobBreakdown(false)}
           >
             <JobLevelBreakdown
               jobGroupDetails={jobGroupDetails}

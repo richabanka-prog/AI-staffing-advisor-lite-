@@ -1,23 +1,129 @@
-import HiringFunnelWidget from "../../../../widgets/Programmatic/Legacy/HiringFunnelWidget";
+import HiringFunnelWidget from "../../../../widgets/Programmatic/HiringFunnelWidget";
+import TableWidget from "../../../../widgets/Programmatic/TableWidget";
+
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
-export const DETAILED_INSIGHT_VIEW = "view_more_hiring_funnel";
+const TITLE = "Hiring funnel"
+export const MAIN_WIDGET_IDENTIFIER = "hiring_funnel"
+const FILTER_WIDGET_IDENTIFIER = "hiringfunnel"
+const WIDGET_IDENTIFIER_GRAPH = "hiring_funnel_detailed_insights_graph"
+const WIDGET_IDENTIFIER_TABLE = "hiring_funnel_detailed_insights_table"
+
+const ADDITIONAL_FILTERS = [
+  { globalKey: "hiringFunnelFilter", localKey: "statSelection" },
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
+
+export const buildQueryKey = ({
+  advancedFilterOptions,
+  filters,
+  type = "graph"
+}) => {
+  if (!filters) return null
+
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  const identifier = (() => {
+    let id = MAIN_WIDGET_IDENTIFIER
+    if (type === "graph") id = WIDGET_IDENTIFIER_GRAPH
+    if (type === "table") id = WIDGET_IDENTIFIER_TABLE
+    if (type === "filter") id = FILTER_WIDGET_IDENTIFIER
+    id = `${id}_${type}}`
+    return id
+  })()
+
+  if (type === "filter") return [identifier, filterMap]
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [identifier, filterMap]
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions,
+  type = "graph"
+}) => {
+  if (!filters) return null
+
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
+  rows.forEach((row, index) => {
+    filterMap[`row${index + 1}`] = filters[row]
+  })
+
+  if (type === "filter") {
+    filterMap["widgetFilter"] = FILTER_WIDGET_IDENTIFIER
+  }
+
+  return {
+    filters: filterMap,
+  }
+}
+
+export const buildFilterProps = ({ filters, config }) => {
+  if (!filters) return null
+
+  const filterTargets = config?.filterTargets || []
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (!!filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  return filterProps
+}
 
 export const FILTER_CONFIG = {
   title: "Funnel metrics",
   inputType: "checkbox",
   maxSelection: 8,
   selectionText: "Maximum selection : 8",
+  dragAndDrop: true,
   combineFilterValues: true,
   getInitFiltersFromData: true,
   updateFilterOnLoad: true,
-  metricTargetKey: "filter_data.attributes",
-  metricValueKey: "value",
-  filterTargetKey: "filter_data.keys",
-  filterValueKey: "value",
+  groupKey: "Attribute Group",
+  labelKey: "Attribute Label",
+  valueKey: "Attributes",
   filtersToUpdate: [
     {
-      name: "statSelection",
+      name: "hiringFunnelFilter",
     },
   ],
 };
@@ -27,20 +133,16 @@ export const WIDGET_CONFIG = {
   title: "Hiring funnel",
   viewMore: false,
   showLogScale: true,
-  "currencyTargetKey": "view_more_hiring_funnel.currency",
-  "currencyValueKey": "value",
+  "currencyKey": "Currency",
   dataConfig: {
-    titleTargetKey: "view_more_hiring_funnel.attribute",
-    titleValueKey: "value",
-    statTargetKey: "view_more_hiring_funnel.attribute_values",
-    statValueKey: "value",
-    dropTargetKey: "drop_from_previous",
-    dropValueKey: "value",
-    conversionTargetKey: "conversion_from_prev",
-    conversionValueKey: "value",
-    convertDropToPercentage: true,
-    convertConversionToPercentage: true,
+    "titleKey": "Metric",
+    "statKey": "Value",
+    "conversionKey": "Conversion from previous state",
+    "dropKey": "Drop from previous state"
   },
+  filterTargets: [
+    { globalKey: "hiringFunnelFilter", localKey: "sortOrder" },
+  ]
 };
 
 export const TABLE_CONFIG = {
@@ -49,189 +151,53 @@ export const TABLE_CONFIG = {
   maxRows: 8,
   dynamicRows: true,
   dynamicColumns: false,
-  currencyTargetKey: "view_more_hiring_funnel.currency",
-  currencyValueKey: "value",
+  currencyKey: "Currency",
   columns: [
     {
       title: "Funnel metric",
-      dataTargetKey: "view_more_hiring_funnel.attribute",
-      dataValueKey: "value",
+      key: "Metric",
     },
     {
       title: "Number of events",
-      dataTargetKey: "view_more_hiring_funnel.attribute_values",
-      dataValueKey: "value",
+      key: "Value",
       type: "number"
     },
     {
       title: "Cost per event",
-      dataTargetKey: "cost_per_event",
-      dataValueKey: "value",
+      key: "Cost Per Event",
       type: "currency",
     },
     {
       title: "Drop from previous stage",
-      dataTargetKey: "drop_from_previous",
-      dataValueKey: "rendered",
+      key: "Drop from previous state",
       type: "percentage",
       convertToPercentage: true
     },
     {
       title: "Conversion from previous stage",
-      dataTargetKey: "conversion_from_prev",
-      dataValueKey: "rendered",
+      key: "Conversion from previous state",
       type: "percentage",
       convertToPercentage: true
     },
   ],
 };
 
-export const processWidgetData = (data, config) => {
-  if (!data?.length || !config) return []
 
-  const processedData = data.map(item => {
-    const title = item[config.dataConfig.titleTargetKey]
-    const value = item[config.dataConfig.statTargetKey]
-    let dropFromPrevious = item[config.dataConfig.dropTargetKey]
-    let conversionFromPrevious = item[config.dataConfig.conversionTargetKey]
-    if (config.dataConfig.convertDropToPercentage) {
-      dropFromPrevious = `${(dropFromPrevious * 100).toFixed(2)}%`
-    }
-    if (config.dataConfig.convertConversionToPercentage) {
-      conversionFromPrevious = `${(conversionFromPrevious * 100).toFixed(2)}%`
-    }
-    return {
-      ...item,
-      [config.dataConfig.titleTargetKey]: {
-        [config.dataConfig.titleValueKey]: title,
-      },
-      [config.dataConfig.statTargetKey]: {
-        [config.dataConfig.statValueKey]: value,
-      },
-      [config.dataConfig.dropTargetKey]: {
-        [config.dataConfig.dropValueKey]: dropFromPrevious,
-      },
-      [config.dataConfig.conversionTargetKey]: {
-        [config.dataConfig.conversionValueKey]: conversionFromPrevious,
-      }
-    }
-  })
-
-  return processedData
-}
-
-export const processTableData = (data, config) => {
-  if (!data?.length || !config) return []
-  const currency = data.find(item => !!item[config.currencyTargetKey])
-  const currencyEntry = {
-    [config.currencyTargetKey]: {
-      [config.currencyValueKey]: currency[config.currencyTargetKey]
-    }
-  }
-
-  const processedData = data.map(item => {
-    const cols = config.columns.reduce((acc, col) => {
-      const value = item[col.dataTargetKey]
-      return {
-        ...acc,
-        [col.dataTargetKey]: {
-          [col.dataValueKey]: col.convertToPercentage ? (!!value ? `${(value * 100).toFixed(2)}%` : value) : value
-        }
-      }
-    }, {})
-    return {
-      ...item,
-      ...cols,
-      ...currencyEntry
-    }
-  })
-
-  return processedData
-}
 
 export const HIRING_FUNNEL_CONFIG_MAP = {
-  view: DETAILED_INSIGHT_VIEW,
-  sorts: [
-    `${DETAILED_INSIGHT_VIEW}.sortBy`,
-    `${DETAILED_INSIGHT_VIEW}.attribute_values desc`
-  ],
-  fields: [
-    `${DETAILED_INSIGHT_VIEW}.attribute`,
-    `${DETAILED_INSIGHT_VIEW}.attribute_values`,
-    // `${DETAILED_INSIGHT_VIEW}.drop_from_previous`,
-    // `${DETAILED_INSIGHT_VIEW}.conversion_from_prev`,
-    `${DETAILED_INSIGHT_VIEW}.spend`,
-    `${DETAILED_INSIGHT_VIEW}.currency`,
-    `${DETAILED_INSIGHT_VIEW}.sortBy`
-  ],
-  dynamicFields: {
-    ui: {
-      chart: "[{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.spend}/${view_more_hiring_funnel.attribute_values}\",\"label\":\"Cost Per Event\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"cost_per_event\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.attribute_values}/offset(${view_more_hiring_funnel.attribute_values},-1)\",\"label\":\"Conversion from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"conversion_from_prev\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"if(offset(${view_more_hiring_funnel.attribute_values}, -1) < ${view_more_hiring_funnel.attribute_values}, null, abs((offset(${view_more_hiring_funnel.attribute_values},-1)-${view_more_hiring_funnel.attribute_values})/offset(${view_more_hiring_funnel.attribute_values},-1)))\",\"label\":\"Drop from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"drop_from_previous\",\"_type_hint\":\"number\"}]",
-      table: "[{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.spend}/${view_more_hiring_funnel.attribute_values}\",\"label\":\"Cost Per Event\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"cost_per_event\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.attribute_values}/offset(${view_more_hiring_funnel.attribute_values},-1)\",\"label\":\"Conversion from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"conversion_from_prev\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"if(offset(${view_more_hiring_funnel.attribute_values}, -1) < ${view_more_hiring_funnel.attribute_values}, null, abs((offset(${view_more_hiring_funnel.attribute_values},-1)-${view_more_hiring_funnel.attribute_values})/offset(${view_more_hiring_funnel.attribute_values},-1)))\",\"label\":\"Drop from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"drop_from_previous\",\"_type_hint\":\"number\"}]",
-    },
-    download: {
-      chart: "[{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.spend}/${view_more_hiring_funnel.attribute_values}\",\"label\":\"Cost Per Event\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"cost_per_event\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.attribute_values}/offset(${view_more_hiring_funnel.attribute_values},-1)\",\"label\":\"Conversion from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"conversion_from_prev\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"if(offset(${view_more_hiring_funnel.attribute_values}, -1) < ${view_more_hiring_funnel.attribute_values}, null, abs((offset(${view_more_hiring_funnel.attribute_values},-1)-${view_more_hiring_funnel.attribute_values})/offset(${view_more_hiring_funnel.attribute_values},-1)))\",\"label\":\"Drop from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"drop_from_previous\",\"_type_hint\":\"number\"}]",
-      table: "[{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.spend}/${view_more_hiring_funnel.attribute_values}\",\"label\":\"Cost Per Event\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"cost_per_event\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${view_more_hiring_funnel.attribute_values}/offset(${view_more_hiring_funnel.attribute_values},-1)\",\"label\":\"Conversion from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"conversion_from_prev\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"if(offset(${view_more_hiring_funnel.attribute_values}, -1) < ${view_more_hiring_funnel.attribute_values}, null, abs((offset(${view_more_hiring_funnel.attribute_values},-1)-${view_more_hiring_funnel.attribute_values})/offset(${view_more_hiring_funnel.attribute_values},-1)))\",\"label\":\"Drop from previous state\",\"value_format\":null,\"value_format_name\":\"percent_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"drop_from_previous\",\"_type_hint\":\"number\"}]",
-    }
-  },
-  vis_config: {
-    chart: {
-      "hidden_fields": [
-        `${DETAILED_INSIGHT_VIEW}.sortBy`,
-        `${DETAILED_INSIGHT_VIEW}.spend`
-      ],
-      "hidden_pivots": {},
-      "show_view_names": false
-    },
-    table: {
-      "hidden_fields": [
-        `${DETAILED_INSIGHT_VIEW}.sortBy`,
-        `${DETAILED_INSIGHT_VIEW}.spend`
-      ],
-      "hidden_pivots": {},
-      "show_view_names": false
-    }
-  },
-  filterMap: {
-    global: {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `${DETAILED_INSIGHT_VIEW}.account_id`,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: `${DETAILED_INSIGHT_VIEW}.sub_account_id`,
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: `${DETAILED_INSIGHT_VIEW}.agency_id`,
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: `${DETAILED_INSIGHT_VIEW}.client_id`,
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: `${DETAILED_INSIGHT_VIEW}.campaign_id`,
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: `${DETAILED_INSIGHT_VIEW}.job_group_id`,
-      [LOOKER_FILTER_KEYS.DATE]: `${DETAILED_INSIGHT_VIEW}.date_filter`,
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: `${DETAILED_INSIGHT_VIEW}.currency_rate`,
-      [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: `${DETAILED_INSIGHT_VIEW}.exchange_visibility`,
-    },
-    advanced: {
-      "campaignName": `${DETAILED_INSIGHT_VIEW}.campaign_name`,
-      "jobTitle": `${DETAILED_INSIGHT_VIEW}.job_title`,
-      "jobGroup": `${DETAILED_INSIGHT_VIEW}.job_group_name`,
-      "publisherName": `${DETAILED_INSIGHT_VIEW}.publisher_name`,
-      "publisherType": `${DETAILED_INSIGHT_VIEW}.publisher_type`,
-      "jobCity": `${DETAILED_INSIGHT_VIEW}.job_city`,
-      "jobState": `${DETAILED_INSIGHT_VIEW}.job_state`,
-      "jobCountry": `${DETAILED_INSIGHT_VIEW}.job_country`,
-      "jobZip": `${DETAILED_INSIGHT_VIEW}.job_zip`,
-      "jobRefNumber": `${DETAILED_INSIGHT_VIEW}.job_ref_number`,
-      "jobCategory": `${DETAILED_INSIGHT_VIEW}.job_category`,
-      "jobCompany": `${DETAILED_INSIGHT_VIEW}.job_company`,
-    },
-    local: {
-      [FILTER_CONFIG.filtersToUpdate[0].name]: `${DETAILED_INSIGHT_VIEW}.attribute`,
-    },
-    job: ["cif", "row"]
-  },
-  filterPayload: {
-    "sorts": [
-      "filter_data.value desc"
-    ],
-  },
+  title: TITLE,
   filterConfig: FILTER_CONFIG,
-  widgetConfig: WIDGET_CONFIG,
-  widgetDataProcessor: processWidgetData,
-  tableConfig: TABLE_CONFIG,
-  tableDataProcessor: processTableData,
-  component: HiringFunnelWidget
+  config: {
+    graph: WIDGET_CONFIG,
+    table: TABLE_CONFIG,
+  },
+  components: {
+    graph: HiringFunnelWidget,
+    table: TableWidget
+  },
+  buildQueryKey,
+  buildPayload,
+  buildFilterProps,
+  identifierKey: MAIN_WIDGET_IDENTIFIER,
+  downloadedFileName: "Hiring funnel"
 }

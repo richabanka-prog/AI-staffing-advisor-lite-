@@ -75,13 +75,14 @@ export const constructDemographicChart = async ({
   data,
   config,
   filter,
+  filters,
   country,
   uiConfig
 }) => {
   if (!data?.length || !config || !country) return null
 
   const isValid = (() => {
-    if (!filter) return false
+    if (!filter && !filters?.metric) return false
     return true
   })()
 
@@ -94,8 +95,9 @@ export const constructDemographicChart = async ({
   const mapData = await fetch(countryTopoJsonLink).then((response) =>
     response.json()
   );
+  const filterToApply = filters?.metric ? { key: filters.metric, display: filters.metric } : filter
   const demographicData = parseDataForCountry({
-    data, config, filter, country, mapData
+    data, config, filter: filterToApply, country, mapData
   });
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
@@ -184,11 +186,11 @@ export const constructDemographicChart = async ({
         const value = formatUAData({
           value: this.point.value,
           currency: currencyKey,
-          column: filter.display,
+          column: filterToApply.display,
           type: "standard",
         });
         return renderToStaticMarkup(
-          <ChartTooltip title={this.key} label={filter.display} value={value} />
+          <ChartTooltip title={this.key} label={filterToApply.display} value={value} />
         );
       },
     },
@@ -208,7 +210,7 @@ export const constructDemographicChart = async ({
           return formatUAData({
             value: this.value,
             currency: currencyKey,
-            column: filter.display,
+            column: filterToApply.display,
             type: "compact",
           });
         },

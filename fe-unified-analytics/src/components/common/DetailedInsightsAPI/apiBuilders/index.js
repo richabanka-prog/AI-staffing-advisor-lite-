@@ -1,6 +1,6 @@
 export { HIRING_FUNNEL_CONFIG_MAP } from "./HiringFunnel"
 export { PUBLISHER_ANALYSIS_CONFIG_MAP } from "./Publisher"
-export { COMPARE_CONFIG_MAP } from "./Comparison"
+export { COMPARISON_CONFIG_MAP } from "./Comparison"
 export { TIME_DISTRIBUTION_CONFIG_MAP } from "./TimeDistribution"
 export { GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP } from "./GeographicDistribution"
 export { JOB_COMPENSATION_CONFIG_MAP } from "./JobCompensation"

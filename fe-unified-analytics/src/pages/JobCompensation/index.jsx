@@ -41,7 +41,6 @@ import { BETA_TEXT, buildFilterPayload, JOB_COMPENSATION_COMPARE_CONFIG, JOB_COM
 import { DASHBOARD_MAP, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useFetchFilterDataViewMore } from "../../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { buildFilterDataPayload } from "../../components/ViewMore/helpers";
 import { PUBLISHER_ANALYSIS_CONFIG, PUBLISHER_ANALYSIS_DATA } from "./helpers";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../components/common/DetailedInsightsAPI/apiBuilders";
 

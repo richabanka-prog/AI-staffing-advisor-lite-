@@ -1,10 +1,9 @@
-import { LOOKER_KEYS_CONV } from "../../components/ViewMore/helpers"
 import { DASHBOARD_MAP, DATE_OPTIONS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import { getModel } from "../../utils/helpers"
 
 export const BETA_TEXT = "We are improving the way to calculate jobs compensation. If you have any feedback to share, "
 
-const getLookFilters = (filters, conversionMap = LOOKER_KEYS_CONV) => {
+const getLookFilters = (filters, conversionMap) => {
   const finalFilters = {}
   for (let [key, value] of Object.entries(filters)) {
     if (!!conversionMap[key]) {

@@ -52,7 +52,7 @@ const GeographicDistributionWidget = ({
   filters,
   uiConfig,
   onDetailedInisights,
-  onCountryChange,
+  onFilterChange,
   onDownload
 }) => {
   const [filter, setFilter] = useState(null);
@@ -76,7 +76,7 @@ const GeographicDistributionWidget = ({
     }),
   };
 
-  const onFilterChange = (option) => {
+  const onFilterChangeLocal = (option) => {
     setFilter(option);
     setChartOptions(null);
     onTrackMixPanelEvent("Geographic Distribution Option Selected", {
@@ -100,17 +100,17 @@ const GeographicDistributionWidget = ({
     if (option.key === MORE_OPTION.key) {
       toggleCountryDropdown(!isCountryDropdownOpen);
     } else {
-      if (onCountryChange) {
+      setSelectedCountry(option);
+      toggleCountryDropdown(false);
+      setChartOptions(null);
+      if (onFilterChange) {
         const payload = {
           ...config.filtersToUpdate.reduce(
             (acc, lf) => ({ ...acc, [lf.name]: option.display }),
             {}
           ),
         };
-        setSelectedCountry(option);
-        toggleCountryDropdown(false);
-        setChartOptions(null);
-        onCountryChange("viewMoreFilters", payload);
+        onFilterChange(payload);
       }
     }
   };
@@ -204,15 +204,6 @@ const GeographicDistributionWidget = ({
             uiConfig
           });
         }
-        else if (!!config?.metric) {
-          res = await constructDemographicChart({
-            data,
-            config,
-            metric: config?.metric,
-            country: selectedCountry.display,
-            uiConfig
-          });
-        }
         setIsLoading(false);
         setChartOptions(res);
       } catch (e) {
@@ -246,7 +237,7 @@ const GeographicDistributionWidget = ({
                 valueKey="display"
                 options={config?.options}
                 selected={filter}
-                onChange={onFilterChange}
+                onChange={onFilterChangeLocal}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
                 dropdownButtonStyle={
                   uiConfig?.width < DEVICE_SIZES_PX.TABLET
@@ -279,11 +270,6 @@ const GeographicDistributionWidget = ({
             ) : null)
           }
         </TitleContainer>
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
         {
           (!!config?.countryFilter && !!countryOptions.length && !!selectedCountry) && (
             <CountryFilterContainer>
@@ -337,6 +323,11 @@ const GeographicDistributionWidget = ({
               }
             </CountryFilterContainer>
           )}
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
       <Body>
         {

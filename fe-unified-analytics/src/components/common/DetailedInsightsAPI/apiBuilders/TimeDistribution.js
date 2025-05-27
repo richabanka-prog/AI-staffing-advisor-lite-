@@ -1,18 +1,122 @@
 import TimeDistributionWidget from "../../../../widgets/Programmatic/TimeDistributionWidget"
+import TableWidget from "../../../../widgets/Programmatic/TableWidget"
+
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
 
-export const DETAILED_INSIGHT_VIEW = "time_distribution"
+const TITLE = "Time distribution"
+const MAIN_WIDGET_IDENTIFIER = "time_distribution"
+const FILTER_WIDGET_IDENTIFIER = "time"
+const WIDGET_IDENTIFIER_GRAPH = "time_distribution_detailed_insights_graph"
+const WIDGET_IDENTIFIER_TABLE = "time_distribution_detailed_insights_table"
+
+const ADDITIONAL_FILTERS = [
+  { globalKey: "timeDistributionFilter", localKey: "statsDisplayParameter" },
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
+
+export const buildQueryKey = ({
+  advancedFilterOptions,
+  filters,
+  type = "graph"
+}) => {
+  if (!filters) return null
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  const identifier = (() => {
+    let id = MAIN_WIDGET_IDENTIFIER
+    if (type === "graph") id = WIDGET_IDENTIFIER_GRAPH
+    if (type === "table") id = WIDGET_IDENTIFIER_TABLE
+    if (type === "filter") id = FILTER_WIDGET_IDENTIFIER
+    id = `${id}_${type}}`
+    return id
+  })()
+
+  if (type === "filter") return [identifier, filterMap]
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [identifier, filterMap]
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions,
+  type = "graph"
+}) => {
+  if (!filters) return null
+
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  if (type === "filter") {
+    filterMap["widgetFilter"] = FILTER_WIDGET_IDENTIFIER
+  }
+
+  return {
+    filters: filterMap,
+  }
+}
+
+export const buildFilterProps = ({ filters, config }) => {
+  if (!filters) return null
+
+  const filterTargets = config?.filterTargets || []
+  const metricFilter = ["timeDistributionFilter"]
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (!!filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    if (item.localKey === "metrics") {
+      acc.metric = filters?.[metricFilter]
+      acc.columns = [filters?.[metricFilter]]
+    }
+    return acc
+  }, {})
+
+  return filterProps
+}
 
 export const FILTER_CONFIG = {
   title: "Performance metrics",
   inputType: "radio",
-  metricTargetKey: "filter_data.attributes",
-  metricValueKey: "value",
-  filterTargetKey: "filter_data.keys",
-  filterValueKey: "value",
+  groupKey: "Attribute Group",
+  labelKey: "Attribute Label",
+  valueKey: "Attributes",
   filtersToUpdate: [
     {
-      name: "statsDisplayParameter",
+      name: "timeDistributionFilter",
     },
   ],
   defaultFilters: [
@@ -27,11 +131,16 @@ export const WIDGET_CONFIG = {
   "title": "Time distribution on",
   "optionSelection": false,
   "viewMore": false,
-  "timeSlotTargetKey": "combined_view.time_split",
-  "timeSlotValueKey": "value",
-  "metricTargetKey": "combined_view.dimension_1",
-  "metricValueKey": "value",
-  "lookerFilterKey": "popover.parameter_1"
+  "timeSlotKey": "Time Split",
+  "filterTargets": [
+    {
+      "globalKey": "weekStartDay",
+      "localKey": "weekStartDay"
+    },
+    {
+      "localKey": "metrics"
+    }
+  ],
 }
 
 export const TABLE_CONFIG = {
@@ -39,64 +148,60 @@ export const TABLE_CONFIG = {
   "fillEmptyRows": true,
   "dynamicRows": false,
   "dynamicColumns": false,
-  "dataTargetColumn": "combined_view.dimension_1",
-  "titleKey": "combined_view.dimension_selected",
-  "currencyTargetKey": "combined_view.currency",
-  "currencyValueKey": "value",
+  "dataTargetColumn": "Spend",
+  "titleKey": "Dimension Selected",
+  "currencyKey": "Currency",
   "columns": [
     {
       "title": "Time vs Day",
-      "dataTargetKey": "combined_view.time_split",
-      "dataValueKey": "value"
+      "key": "Time Split",
     },
     {
       "title": "Sunday",
-      "dataTargetKey": "Sunday|FIELD|6",
-      "dataValueKey": "value",
+      "key": "Sunday",
       "applyPrefix": true,
       "type": "number"
     },
     {
       "title": "Monday",
-      "dataTargetKey": "Monday|FIELD|0",
-      "dataValueKey": "value",
+      "key": "Monday",
       "applyPrefix": true,
       "type": "number"
     },
     {
       "title": "Tuesday",
-      "dataTargetKey": "Tuesday|FIELD|1",
-      "dataValueKey": "value",
+      "key": "Tuesday",
       "applyPrefix": true,
       "type": "number"
     },
     {
       "title": "Wednesday",
-      "dataTargetKey": "Wednesday|FIELD|2",
-      "dataValueKey": "value",
+      "key": "Wednesday",
       "applyPrefix": true,
       "type": "number"
     },
     {
       "title": "Thursday",
-      "dataTargetKey": "Thursday|FIELD|3",
-      "dataValueKey": "value",
+      "key": "Thursday",
       "applyPrefix": true,
       "type": "number"
     },
     {
       "title": "Friday",
-      "dataTargetKey": "Friday|FIELD|4",
-      "dataValueKey": "value",
+      "key": "Friday",
       "applyPrefix": true,
       "type": "number"
     },
     {
       "title": "Saturday",
-      "dataTargetKey": "Saturday|FIELD|5",
-      "dataValueKey": "value",
+      "key": "Saturday",
       "applyPrefix": true,
       "type": "number"
+    }
+  ],
+  "filterTargets": [
+    {
+      "localKey": "metrics"
     }
   ],
   "units": [
@@ -127,98 +232,20 @@ export const TABLE_CONFIG = {
   ]
 }
 
-export const processWidgetData = (data, config) => {
-  return data;
-}
-
-export const processTableData = (data, config) => {
-  return data;
-}
-
 export const TIME_DISTRIBUTION_CONFIG_MAP = {
-  view: DETAILED_INSIGHT_VIEW,
-  sorts: [
-    `${DETAILED_INSIGHT_VIEW}.publisher_name`,
-  ],
-  fields: [
-    `${DETAILED_INSIGHT_VIEW}.dimension_1`,
-    `${DETAILED_INSIGHT_VIEW}.dimension_2`,
-    `${DETAILED_INSIGHT_VIEW}.publisher_name`,
-    `${DETAILED_INSIGHT_VIEW}.currency`
-  ],
-  dynamicFields: {
-    ui: {
-      chart: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
-      table: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
-    },
-    download: {
-      chart: "",
-      table: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
-    }
-  },
-  vis_config: {
-    chart: {
-      "hidden_fields": [
-        "ratio_temp",
-        "ratio"
-      ],
-      "hidden_pivots": {},
-      "show_view_names": false,
-      "show_row_numbers": true
-    },
-    table: {
-      "hidden_fields": [
-        "ratio_temp"
-      ],
-      "hidden_pivots": {},
-      "show_view_names": false,
-      "show_row_numbers": true
-    }
-  },
-  filterMap: {
-    global: {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `sub_accounts.account_id`,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: `sub_accounts.sub_account_id`,
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: `${DETAILED_INSIGHT_VIEW}.agency_id`,
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: `${DETAILED_INSIGHT_VIEW}.client_id`,
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: `${DETAILED_INSIGHT_VIEW}.campaign_id`,
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: `${DETAILED_INSIGHT_VIEW}.job_group_id`,
-      [LOOKER_FILTER_KEYS.DATE]: `${DETAILED_INSIGHT_VIEW}.date_filter`,
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: `${DETAILED_INSIGHT_VIEW}.currency_rate`,
-      [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: `${DETAILED_INSIGHT_VIEW}.exchange_visibility`,
-    },
-    advanced: {
-      "campaignName": `campaign_info.campaign_name`,
-      "jobTitle": `${DETAILED_INSIGHT_VIEW}.job_title`,
-      "jobGroup": `jg_info.job_group_name`,
-      "publisherName": `${DETAILED_INSIGHT_VIEW}.publisher_name`,
-      "publisherType": `${DETAILED_INSIGHT_VIEW}.publisher_type`,
-      "jobCity": `${DETAILED_INSIGHT_VIEW}.job_city`,
-      "jobState": `${DETAILED_INSIGHT_VIEW}.job_state`,
-      "jobCountry": `${DETAILED_INSIGHT_VIEW}.job_country`,
-      "jobZip": `${DETAILED_INSIGHT_VIEW}.job_zip`,
-      "jobRefNumber": `${DETAILED_INSIGHT_VIEW}.job_ref_number`,
-      "jobCategory": `${DETAILED_INSIGHT_VIEW}.job_category`,
-      "jobCompany": `${DETAILED_INSIGHT_VIEW}.job_company`,
-    },
-    local: {
-      [FILTER_CONFIG.filtersToUpdate[0].name]: `${DETAILED_INSIGHT_VIEW}.parameter_1` || "Clicks",
-    },
-    job: ["cif"],
-    additional: {
-      [`${DETAILED_INSIGHT_VIEW}.publisher_name`]: "-NULL"
-    }
-  },
-  filterPayload: {
-    "sorts": [
-      "filter_data.sortBy",
-      "filter_data.attributes"
-    ]
-  },
+  title: TITLE,
   filterConfig: FILTER_CONFIG,
-  widgetConfig: WIDGET_CONFIG,
-  widgetDataProcessor: processWidgetData,
-  tableConfig: TABLE_CONFIG,
-  tableDataProcessor: processTableData,
-  component: TimeDistributionWidget
+  config: {
+    graph: WIDGET_CONFIG,
+    table: TABLE_CONFIG,
+  },
+  components: {
+    graph: TimeDistributionWidget,
+    table: TableWidget
+  },
+  buildQueryKey,
+  buildPayload,
+  buildFilterProps,
+  identifierKey: MAIN_WIDGET_IDENTIFIER,
+  downloadedFileName: "Time distribution"
 }

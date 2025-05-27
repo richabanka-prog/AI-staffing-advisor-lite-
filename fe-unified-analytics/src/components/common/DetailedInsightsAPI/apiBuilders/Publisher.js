@@ -1,8 +1,114 @@
-import CompareWidget from "../../../../widgets/Programmatic/Legacy/CompareWidget";
+import CompareWidget from "../../../../widgets/Programmatic/CompareWidget";
+import TableWidget from "../../../../widgets/Programmatic/TableWidget"
+
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { UNITS_CONFIG } from "../../../../constants/Units";
 
-export const DETAILED_INSIGHT_VIEW = "entity_performance";
+const TITLE = "Publisher analysis"
+const MAIN_WIDGET_IDENTIFIER = "publisher_analysis"
+const FILTER_WIDGET_IDENTIFIER = "publisheranalysis"
+const WIDGET_IDENTIFIER_GRAPH = "publisher_analysis_detailed_insights_graph"
+const WIDGET_IDENTIFIER_TABLE = "publisher_analysis_detailed_insights_table"
+
+const ADDITIONAL_FILTERS = [
+  { globalKey: "publisherFilter1", localKey: "statsDisplayParameter1" },
+  { globalKey: "publisherFilter2", localKey: "statsDisplayParameter2" },
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
+
+export const buildQueryKey = ({
+  advancedFilterOptions,
+  filters,
+  type = "graph"
+}) => {
+  if (!filters) return null
+
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  const identifier = (() => {
+    let id = MAIN_WIDGET_IDENTIFIER
+    if (type === "graph") id = WIDGET_IDENTIFIER_GRAPH
+    if (type === "table") id = WIDGET_IDENTIFIER_TABLE
+    if (type === "filter") id = FILTER_WIDGET_IDENTIFIER
+    id = `${id}_${type}}`
+    return id
+  })()
+
+  if (type === "filter") return [identifier, filterMap]
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [identifier, filterMap]
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions,
+  type = "graph"
+}) => {
+  if (!filters) return null
+
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  if (type === "filter") {
+    filterMap["widgetFilter"] = FILTER_WIDGET_IDENTIFIER
+  }
+
+  return {
+    filters: filterMap,
+  }
+}
+
+export const buildFilterProps = ({ filters, config }) => {
+  if (!filters) return null
+  const filterTargets = config?.filterTargets || []
+  const metricFilters = ["publisherFilter1", "publisherFilter2"]
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (!!filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    if (item.localKey === "metrics") {
+      acc.metrics = [filters?.[metricFilters[0]], filters?.[metricFilters[1]]]
+      acc.columns = [filters?.[metricFilters[0]], filters?.[metricFilters[1]]]
+    }
+    return acc
+  }, {})
+
+  return filterProps
+}
 
 export const FILTER_CONFIG = {
   title: "Performance metrics",
@@ -10,16 +116,15 @@ export const FILTER_CONFIG = {
   selectionText: "Select any 2 metrics",
   selectMax: true,
   inputType: "checkbox",
-  metricTargetKey: "filter_data.attributes",
-  metricValueKey: "value",
-  filterTargetKey: "filter_data.keys",
-  filterValueKey: "value",
+  groupKey: "Attribute Group",
+  labelKey: "Attribute Label",
+  valueKey: "Attributes",
   filtersToUpdate: [
     {
-      name: "statsDisplayParameter1",
+      name: "publisherFilter1",
     },
     {
-      name: "statsDisplayParameter2",
+      name: "publisherFilter2",
     },
   ],
   defaultFilters: [
@@ -38,32 +143,15 @@ export const WIDGET_CONFIG = {
   "plotRatio": false,
   "legends": true,
   "viewMore": false,
-  "xAxisKey": "entity_performance.publisher_name",
-  "xAxisValueKey": "value",
+  "xAxisKey": "Publisher Name",
   "xAxisKeyType": "string",
   "multiColor": true,
-  "currencyTargetKey": "entity_performance.currency",
-  "currencyValueKey": "value",
-  "dataColumns": [
+  "currencyKey": "Currency",
+  "filterTargets": [
     {
-      "dataTargetKey": "entity_performance.dimension_1",
-      "dataValueKey": "value"
-    },
-    {
-      "dataTargetKey": "entity_performance.dimension_2",
-      "dataValueKey": "value"
+      "localKey": "metrics"
     }
   ],
-  "filters": [
-    {
-      "dataTargetKey": "entity_performance.parameter_1",
-      "dataValueKey": "value"
-    },
-    {
-      "dataTargetKey": "entity_performance.parameter_2",
-      "dataValueKey": "value"
-    }
-  ]
 }
 
 export const TABLE_CONFIG = {
@@ -71,195 +159,50 @@ export const TABLE_CONFIG = {
   "fillEmptyRows": true,
   "dynamicColumns": true,
   "dynamicRows": false,
-  "currencyTargetKey": "entity_performance.currency",
-  "currencyValueKey": "value",
+  "currencyKey": "Currency",
   "columns": [
     {
       "title": "Publisher",
-      "dataTargetKey": "entity_performance.publisher_name",
-      "dataValueKey": "value"
+      "key": "Publisher Name",
     },
     {
       "title": "$$1",
-      "dataTargetKey": "entity_performance.dimension_1",
-      "dataValueKey": "value",
+      "key": "$$1",
       "type": "number"
     },
     {
       "title": "$$2",
-      "dataTargetKey": "entity_performance.dimension_2",
-      "dataValueKey": "value",
+      "key": "$$2",
       "type": "number"
     },
     {
       "title": "$$1 vs $$2 ratio",
-      "dataTargetKey": "ratio",
-      "dataValueKey": "value",
+      "key": "Ratio",
       "type": "number"
     }
   ],
-  "lookerFilters": [
+  "filterTargets": [
     {
-      "name": "entity_performance.parameter_1"
-    },
-    {
-      "name": "entity_performance.parameter_2"
+      "localKey": "metrics"
     }
   ],
   "units": [...UNITS_CONFIG]
 }
 
-export const processWidgetData = (data, config) => {
-  if (!data?.length || !config) return []
-
-  const processedData = data
-    .filter(item => Boolean(item[config.xAxisKey]))
-    .map(item => {
-      const xAxisValue = item[config.xAxisKey]
-      const currency = data.find(item => !!item[config.currencyTargetKey])
-      const currencyEntry = {
-        [config.currencyTargetKey]: {
-          [config.currencyValueKey]: currency[config.currencyTargetKey]
-        }
-      }
-      const dataColumns = config.dataColumns.reduce((acc, col) => {
-        const value = item[col.dataTargetKey]
-        return {
-          ...acc,
-          [col.dataTargetKey]: {
-            [col.dataValueKey]: value
-          }
-        }
-      }, {})
-
-      return {
-        ...item,
-        ...dataColumns,
-        ...currencyEntry,
-        [config.xAxisKey]: {
-          [config.xAxisValueKey]: xAxisValue,
-        },
-
-      }
-    })
-
-  return processedData
-}
-
-export const processTableData = (data, config) => {
-  if (!data?.length || !config) return []
-  const currency = data.find(item => !!item[config.currencyTargetKey])
-  const currencyEntry = {
-    [config.currencyTargetKey]: {
-      [config.currencyValueKey]: currency[config.currencyTargetKey]
-    }
-  }
-
-  const processedData = data.map(item => {
-    const cols = config.columns.reduce((acc, col) => {
-      const value = item[col.dataTargetKey]
-      return {
-        ...acc,
-        [col.dataTargetKey]: {
-          [col.dataValueKey]: col.convertToPercentage ? (!!value ? (value * 100).toFixed(2) : value) : value
-        }
-      }
-    }, {})
-    return {
-      ...item,
-      ...cols,
-      ...currencyEntry
-    }
-  })
-
-  return processedData
-}
-
 export const PUBLISHER_ANALYSIS_CONFIG_MAP = {
-  view: DETAILED_INSIGHT_VIEW,
-  sorts: [
-    `${DETAILED_INSIGHT_VIEW}.publisher_name`,
-  ],
-  fields: [
-    `${DETAILED_INSIGHT_VIEW}.dimension_1`,
-    `${DETAILED_INSIGHT_VIEW}.dimension_2`,
-    `${DETAILED_INSIGHT_VIEW}.publisher_name`,
-    `${DETAILED_INSIGHT_VIEW}.currency`
-  ],
-  dynamicFields: {
-    ui: {
-      chart: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
-      table: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
-    },
-    download: {
-      chart: "",
-      table: "[{\"category\":\"table_calculation\",\"expression\":\"${entity_performance.dimension_1}/${entity_performance.dimension_2}\",\"label\":\"ratio_temp\",\"value_format\":null,\"value_format_name\":null,\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio_temp\",\"_type_hint\":\"number\"},{\"category\":\"table_calculation\",\"expression\":\"${ratio_temp}/max(${ratio_temp})\",\"label\":\"Ratio\",\"value_format\":null,\"value_format_name\":\"decimal_2\",\"_kind_hint\":\"measure\",\"table_calculation\":\"ratio\",\"_type_hint\":\"number\"}]",
-    }
-  },
-  vis_config: {
-    chart: {
-      "hidden_fields": [
-        "ratio_temp",
-        "ratio"
-      ],
-      "hidden_pivots": {},
-      "show_view_names": false,
-      "show_row_numbers": true
-    },
-    table: {
-      "hidden_fields": [
-        "ratio_temp"
-      ],
-      "hidden_pivots": {},
-      "show_view_names": false,
-      "show_row_numbers": true
-    }
-  },
-  filterMap: {
-    global: {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: `sub_accounts.account_id`,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: `sub_accounts.sub_account_id`,
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: `${DETAILED_INSIGHT_VIEW}.agency_id`,
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: `${DETAILED_INSIGHT_VIEW}.client_id`,
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: `${DETAILED_INSIGHT_VIEW}.campaign_id`,
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: `${DETAILED_INSIGHT_VIEW}.job_group_id`,
-      [LOOKER_FILTER_KEYS.DATE]: `${DETAILED_INSIGHT_VIEW}.date_filter`,
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: `${DETAILED_INSIGHT_VIEW}.currency_rate`,
-      [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: `${DETAILED_INSIGHT_VIEW}.exchange_visibility`,
-    },
-    advanced: {
-      "campaignName": `campaign_info.campaign_name`,
-      "jobTitle": `${DETAILED_INSIGHT_VIEW}.job_title`,
-      "jobGroup": `jg_info.job_group_name`,
-      "publisherName": `${DETAILED_INSIGHT_VIEW}.publisher_name`,
-      "publisherType": `${DETAILED_INSIGHT_VIEW}.publisher_type`,
-      "jobCity": `${DETAILED_INSIGHT_VIEW}.job_city`,
-      "jobState": `${DETAILED_INSIGHT_VIEW}.job_state`,
-      "jobCountry": `${DETAILED_INSIGHT_VIEW}.job_country`,
-      "jobZip": `${DETAILED_INSIGHT_VIEW}.job_zip`,
-      "jobRefNumber": `${DETAILED_INSIGHT_VIEW}.job_ref_number`,
-      "jobCategory": `${DETAILED_INSIGHT_VIEW}.job_category`,
-      "jobCompany": `${DETAILED_INSIGHT_VIEW}.job_company`,
-    },
-    local: {
-      [FILTER_CONFIG.filtersToUpdate[0].name]: `${DETAILED_INSIGHT_VIEW}.parameter_1` || "Clicks",
-      [FILTER_CONFIG.filtersToUpdate[1].name]: `${DETAILED_INSIGHT_VIEW}.parameter_2` || "CPA",
-    },
-    job: ["cif"],
-    additional: {
-      [`${DETAILED_INSIGHT_VIEW}.publisher_name`]: "-NULL"
-    }
-  },
-  filterPayload: {
-    "sorts": [
-      "filter_data.sortBy",
-      "filter_data.attributes"
-    ]
-  },
+  title: TITLE,
   filterConfig: FILTER_CONFIG,
-  widgetConfig: WIDGET_CONFIG,
-  widgetDataProcessor: processWidgetData,
-  tableConfig: TABLE_CONFIG,
-  tableDataProcessor: processTableData,
-  component: CompareWidget
+  config: {
+    graph: WIDGET_CONFIG,
+    table: TABLE_CONFIG,
+  },
+  components: {
+    graph: CompareWidget,
+    table: TableWidget
+  },
+  buildQueryKey,
+  buildPayload,
+  buildFilterProps,
+  identifierKey: MAIN_WIDGET_IDENTIFIER,
+  downloadedFileName: "Publisher analysis"
 }

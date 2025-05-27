@@ -6,55 +6,56 @@ import {
   FilterContainer,
   LoadingContainer,
   WidgetsContainer,
-  WidgetContainer,
-  TableContainer
+  Row,
+  SkeletonContainer
 } from './styles';
 
 import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
-import TableWidget from '../../../widgets/Programmatic/TableWidget';
 import Modal from '../Modal';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
-import { alert } from '../Toast';
 import WidgetLoader from '../WidgetLoader';
+import { alert } from '../Toast';
 
 import { useFetchWidgetData } from '../../../api/detailedInsights';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 import {
   buildFilterPayload,
   buildPayload,
-  getLookerFilterWithoutDashboardId,
-  processWidgetData,
-  processTableData,
-  CONFIG_MAP,
-  downloadCSV,
   DOWNLOAD_FORMAT_OPTIONS,
-  getDownloadPayload
+  getOrderedWidgets,
+  getConfig,
+  getLocalFilters,
+  processWidgetData,
+  parseDownloadedFile
 } from './helpers';
 import { useFetchFilterDataViewMore } from '../../../api/common';
 import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 import { parseFilterExpressions } from '../../../utils/helpers';
-import { getReportsDownloadUsingRunInlineQuery } from '../../../services/apis';
+import { downloadWidget, getReportsDownloadUsingRunInlineQuery } from '../../../services/apis';
 import Mixpanel from '../../../services/MixPanel';
+import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
+import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
 
 const DetailedInsightsAPI = ({
-  dbDetails,
-  advancedFilters,
+  filters,
+  dashboardId,
   advancedFilterOptions
 }) => {
-  const [selectedFilters, setSelectedFilters] = useState({})
+  const [filterWidgetSelections, setFilterWidgetSelections] = useState()
+  const [widgetFilters, setWidgetFilters] = useState(null)
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false)
   const [isDownloading, toggleDownloading] = useState(false)
-  const [downloadWidgetType, setDownloadWidgetType] = useState("")
+  const [widgetToDownload, setWidgetToDownload] = useState(null)
 
   const apiDurationTimer = useRef(null)
 
   const {
-    models,
-    dashboards
+    apiDashboards,
+    filterWidgetApiKey
   } = useGlobalDataStore(
     useShallow((state) => ({
-      models: state.models,
-      dashboards: state.dashboards
+      apiDashboards: state.apiDashboards,
+      filterWidgetApiKey: state.filterWidgetApiKey
     }))
   );
 
@@ -67,124 +68,112 @@ const DetailedInsightsAPI = ({
   );
 
   const combinedFilters = useMemo(() => {
-    const dashboardId = dashboards?.[dbDetails?.dashboardKey]?.id
-    const advFilters = advancedFilters?.reduce(
-      (acc, item) => ({
-        ...acc,
-        ...parseFilterExpressions(item, advancedFilterOptions),
-      }),
-      {}
-    );
-    const filters = {
-      ...getLookerFilterWithoutDashboardId(globalFilters),
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
-      ...advFilters,
-      ...selectedFilters,
+    if (!widgetFilters) return null
+    const finalFilters = {
+      ...filters,
+      ...widgetFilters,
     };
-    return filters;
-  }, [
-    advancedFilters,
-    advancedFilterOptions,
-    globalFilters,
-    dashboards,
-    dbDetails,
-    selectedFilters
-  ])
+    return finalFilters;
+  }, [filters, widgetFilters])
 
   const filterConfig = useMemo(() => {
-    return CONFIG_MAP[dbDetails?.dashboardKey]?.filterConfig || null
-  }, [dbDetails])
-
-  const widgetPayload = useMemo(() => {
-    return buildPayload({ filters: combinedFilters, models, dbDetails })
-  }, [combinedFilters, models, dbDetails])
+    const config = getConfig(dashboardId)
+    return config?.filterConfig || null
+  }, [dashboardId])
 
   const {
-    data: { data: filterDataRes = [] } = {},
+    data: { data: { data: filterDataRes = [] } = {} } = {},
     isLoading: isFilterDataLoading
-  } = useFetchFilterDataViewMore(
-    buildFilterPayload({ filters: globalFilters, models, dbDetails }),
-    { ...globalFilters, dashboardKey: dbDetails?.dashboardKey }
-  )
-
-  const {
-    data: { data: widgetDataRes = [] } = {},
-    status: widgetResponseStatus
   } = useFetchWidgetData(
-    widgetPayload,
-    combinedFilters,
+    buildFilterPayload({
+      filters: combinedFilters,
+      advancedFilterOptions,
+      widgetId: dashboardId,
+      filterWidgetApiKey
+    })
   );
 
   const filterData = useMemo(() => {
     if (!!filterDataRes && Array.isArray(filterDataRes)) {
-      const filterData = filterDataRes.filter(
-        (filterDataValue) => !!filterDataValue?.["filter_data.attributes"]
-      );
+      const filterData = filterDataRes.filter(item => !!item?.["Attributes"]?.length);
       return filterData;
     }
     return []
   }, [filterDataRes])
 
-  const widgetData = useMemo(() => {
-    if (!!widgetDataRes && Array.isArray(widgetDataRes)) {
-      return processWidgetData({ data: widgetDataRes, dbDetails });
-    }
-    return []
-  }, [widgetDataRes, dbDetails])
+  const canLoadWidgets = (() => {
+    if (!dashboardId) return false
+    if (!dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) return true
+    return !!filterData?.length && !!combinedFilters?.hiringFunnelFilter
+  })()
 
-  const tableData = useMemo(() => {
-    if (!!widgetDataRes && Array.isArray(widgetDataRes)) {
-      return processTableData({ data: widgetDataRes, dbDetails });
-    }
-    return []
-  }, [widgetDataRes, dbDetails])
+  const widgets = useMemo(() => {
+    const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId))
+    const widgetList = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(widgetList)
+    return widgetMap
+  }, [apiDashboards])
 
-  const filterWidgetFilters = useMemo(() => {
-    let filters = null;
-    if (!!filterConfig?.defaultFilters) {
-      filters = filterConfig.defaultFilters.map(
-        (item) => item.name
-      );
-    }
-    return filters;
-  }, [filterConfig]);
+  const configs = useMemo(() => {
+    if (!widgets?.length) return []
+    const widgetsConfig = widgets
+      ?.flatMap(row => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
 
-  const WidgetComponent = useMemo(() => {
-    return CONFIG_MAP[dbDetails?.dashboardKey]?.component || null
-  }, [dbDetails])
+    return widgetsConfig
+  }, [widgets])
 
-  const widgetAndTableFilters = useMemo(() => {
-    if (!dbDetails) return null
-    const config = CONFIG_MAP[dbDetails?.dashboardKey].widgetConfig
-    if (!config?.filters?.length) return null
-    return Object.values(selectedFilters || {})
-  }, [dbDetails, selectedFilters])
+  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+    filters: combinedFilters,
+    advancedFilterOptions,
+    widgets: widgets?.flatMap(row => row),
+    enabled: canLoadWidgets
+  }));
+
+  const loaders = useMemo(() => {
+    if (!widgets?.length) return {}
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetLoaders = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const isLoading = apiResponse[index]?.isLoading
+        return { ...acc, [widgetId]: !!isLoading }
+      }, {})
+    return widgetLoaders
+  }, [apiResponse, widgets])
+
+  const widgetDataMap = useMemo(() => {
+    if (!widgets?.length) return []
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetData = allWidgets
+      .reduce((acc, widget, index) => {
+        const data = apiResponse[index]?.data
+        if (!data) return { ...acc, [widget.widgetId]: [] }
+        return { ...acc, [widget.widgetId]: processWidgetData({ data: data?.data?.data, filters: combinedFilters, widget }) }
+      }, {})
+    return widgetData
+  }, [apiResponse, widgets, combinedFilters, configs])
 
   const onFilterChange = async (filters) => {
-    setSelectedFilters((sf) => ({
+    setWidgetFilters((sf) => ({
       ...sf,
       ...filters,
     }));
+    setFilterWidgetSelections(Object.values(filters));
   };
 
   const handleDownload = async (format) => {
-    if (!!widgetPayload) {
+    if (!!widgetToDownload) {
       toggleDownloading(true)
       try {
-        const params = {
-          apply_formatting: true,
-          apply_vis: true
-        }
-        const response = await getReportsDownloadUsingRunInlineQuery(
-          getDownloadPayload(widgetPayload, CONFIG_MAP[dbDetails?.dashboardKey], downloadWidgetType),
-          format,
-          params
-        );
-        downloadCSV(response, dbDetails?.title, format);
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters, advancedFilterOptions })
+        const params = { format }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
+        parseDownloadedFile({ response, format, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)
       } catch (error) {
-        console.log("error during widget download", error)
+        console.log("Error during widget download", error)
         alert("Error in downloading report. Please try again later.", "error")
         toggleDownloading(false)
       }
@@ -193,34 +182,41 @@ const DetailedInsightsAPI = ({
 
   useEffect(() => {
     if (!!filterConfig?.defaultFilters) {
-      const filterKeys = filterConfig?.filtersToUpdate.map(item => item.name)
       const defaults = filterConfig.defaultFilters.map(
         (item) => item.name
       );
-      const initFilters = filterKeys.reduce((acc, item, index) => ({
-        ...acc,
-        [item]: defaults[index]
-      }), {})
-      setSelectedFilters(initFilters)
+      setFilterWidgetSelections(defaults)
     }
   }, [filterConfig])
 
   useEffect(() => {
-    if (widgetResponseStatus === "loading") {
-      apiDurationTimer.current = performance.now();
-    } else if (widgetResponseStatus === "success" && !!apiDurationTimer.current) {
-      const duration = performance.now() - apiDurationTimer.current;
-      apiDurationTimer.current = null;
-      console.log("Detailed insights API performance Metrics:", {
-        runDuration: `${(duration / 1000).toFixed(2)}s`,
-        dashboardId: dbDetails?.dashboardKey,
-      });
-      Mixpanel.trackEvent('Detailed insights API performance Metrics', {
-        dashboardId: dbDetails?.dashboardKey,
-        runDuration: duration,
-      });
+    if (!!widgets.length) {
+      setWidgetFilters(lf => !lf ? getLocalFilters() : lf)
     }
-  }, [widgetResponseStatus, dbDetails])
+  }, [widgets])
+
+  // useEffect(() => {
+  //   if (widgetResponseStatus === "loading") {
+  //     apiDurationTimer.current = performance.now();
+  //   } else if (widgetResponseStatus === "success" && !!apiDurationTimer.current) {
+  //     const duration = performance.now() - apiDurationTimer.current;
+  //     apiDurationTimer.current = null;
+  //     console.log("Detailed insights API performance Metrics:", {
+  //       runDuration: `${(duration / 1000).toFixed(2)}s`,
+  //       dashboardId: dbDetails?.dashboardKey,
+  //     });
+  //     Mixpanel.trackEvent('Detailed insights API performance Metrics', {
+  //       dashboardId: dbDetails?.dashboardKey,
+  //       runDuration: duration,
+  //     });
+  //   }
+  // }, [widgetResponseStatus, dbDetails])
+
+  const Load = (flex = "1", widgetId) => (
+    <LoadingContainer style={{ flex }} key={widgetId}>
+      <WidgetLoader />
+    </LoadingContainer>
+  )
 
   return (
     <DetailedInsightsAPIContainer>
@@ -230,10 +226,9 @@ const DetailedInsightsAPI = ({
             <FilterWidget
               data={filterData}
               config={filterConfig}
-              filters={filterWidgetFilters}
+              filters={filterWidgetSelections}
               onFilterChange={onFilterChange}
-              dashboardKey={dbDetails?.dashboardKey}
-              widgetTitle={dbDetails?.title}
+              dashboardId={dashboardId}
             />
           )
         }
@@ -247,43 +242,33 @@ const DetailedInsightsAPI = ({
       </FilterContainer>
       <WidgetsContainer>
         {
-          (widgetResponseStatus !== "success") && (
-            <>
-              <LoadingContainer>
-                <WidgetLoader />
-              </LoadingContainer>
-              <LoadingContainer>
-                <WidgetLoader />
-              </LoadingContainer>
-            </>
-          )
-        }
-        {
-          (widgetResponseStatus === "success" && !!widgetData) && (
-            <WidgetComponent
-              data={widgetData}
-              config={CONFIG_MAP[dbDetails?.dashboardKey]?.widgetConfig}
-              filters={widgetAndTableFilters}
-              uiConfig={{ width: window.innerWidth }}
-              onDownload={() => {
-                toggleDownloadPopup(true)
-                setDownloadWidgetType("chart")
-              }}
-            />
-          )
-        }
-        {
-          (widgetResponseStatus === "success" && !!tableData) && (
-            <TableWidget
-              data={tableData}
-              config={CONFIG_MAP[dbDetails?.dashboardKey]?.tableConfig}
-              filters={widgetAndTableFilters}
-              onDownload={() => {
-                toggleDownloadPopup(true)
-                setDownloadWidgetType("table")
-              }}
-            />
-          )
+          !!widgets?.length && widgets.map((row, index) => (
+            <Row key={row[0]?.widgetId} shouldScroll={index !== 0}>
+              {
+                row.map(widget => (
+                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
+                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                      <widget.component
+                        data={widgetDataMap[widget.widgetId]}
+                        config={widget?.config}
+                        filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId], type: widget?.widgetId.includes("table") ? "table" : "graph" }) : null}
+                        onFilterChange={(filters) => {
+                          setWidgetFilters((sf) => ({
+                            ...sf,
+                            ...filters,
+                          }));
+                        }}
+                        onDownload={() => {
+                          toggleDownloadPopup(true)
+                          setWidgetToDownload(widget.widgetId)
+                        }}
+                      />
+                    </SkeletonContainer>
+                  )
+                ))
+              }
+            </Row>
+          ))
         }
       </WidgetsContainer>
       {

@@ -150,9 +150,9 @@ const ProgrammaticAPI = ({
         search: urlSearchParams,
       });
     } else if (!!config) {
-      onDetailedInsights({ ...config })
       return
     }
+    onDetailedInsights(id)
   }
 
   useEffect(() => {
@@ -217,7 +217,7 @@ const ProgrammaticAPI = ({
                       filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters, config: configs[widget.widgetId] }) : null}
                       onFilterChange={handleFilterChange}
                       onGlobalFilterChange={handleGlobalFilterChange}
-                      onDetailedInisights={(id) => handleDetailedInisights(id)}
+                      onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
                       onDownload={() => handleOnDownload(widget.widgetId)}
                     />
                   </SkeletonContainer>
