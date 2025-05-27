@@ -4,6 +4,17 @@ import { parseSecondsForLabel } from "../../../utils/dateHelpers"
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers"
 
 
+export const checkDSPAndPageMetricSelected = (dimensions = []) => {
+  const options = dimensions[0]?.options || [];
+
+  const isDSPSelected = options.some(item => item.name === "DSP");
+  const isPageMetricSelected = options.some(
+    item => item.name === "Page name" || item.name === "Page URL"
+  );
+
+  return { isDSPSelected, isPageMetricSelected };
+};
+
  export const getMetricsKey = (item, isDSPSelected, isPageMetricSelected) => {
   // check if item contains dspKey
   const keysIncludeDSPorPage = Object.keys(item).includes("dspKey") || Object.keys(item).includes("pageKey")
@@ -24,8 +35,7 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/hel
  export const parseColumnsForFields = (columns, additionalFields) => {
    if (!columns?.order?.length) return []
    const dimensions = columns.order[0]?.options?.map(item => item.key)
-   const isDSPSelected = dimensions.includes("dsp_wise_reports.custom_param1");
-   const isPageMetricSelected = dimensions.includes("page_wise_reports.page_name") || dimensions.includes("page_wise_reports.page_url");
+   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns.dimensions);
    const metrics = columns.order[1]?.options?.filter(item => item.type !== "percentage").map(item => getMetricsKey(item, isDSPSelected, isPageMetricSelected))
    const additionalFieldsForCalculation = columns.order[1]?.options
      ?.filter((item) => item.type === "percentage")
@@ -39,8 +49,7 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/hel
 
  export const parseColumnsForTable = (columns) => {
    if (!columns?.dimensions?.length || !columns?.metrics?.length) return []
-   const isDSPSelected = columns.dimensions[0].options.some(item => item.key === "dsp_wise_reports.custom_param1");
-   const isPageMetricSelected = columns.dimensions[0].options.some(item => item.key === "page_wise_reports.page_name" || item.key === "page_wise_reports.page_url");
+   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns.dimensions);
    return {
      dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key }))),
      metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: getMetricsKey(opt, isDSPSelected, isPageMetricSelected) })))
@@ -49,8 +58,7 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/hel
 
  export const parsePinnedColumns = (columns) => {
    if (!columns?.order?.length) return []
-   const isDSPSelected = columns.dimensions.some(item => item.key === "dsp_wise_reports.custom_param1");
-   const isPageMetricSelected = columns.dimensions.some(item => item.key === "page_wise_reports.page_name" || item.key === "page_wise_reports.page_url"); 
+   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns.dimensions);
    return columns.order?.[0].options
      .map(item => ({ ...item, label: item.name, dataTargetKey: getMetricsKey(item, isDSPSelected, isPageMetricSelected) }))
      .map(item => `${JSON.stringify(item)}`)
@@ -152,8 +160,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
  }
 
  export const getFormattedData = (data, columns) => {
-   const isDSPSelected = columns?.dimensions[0]?.options.some((item) => item.key === 'dsp_wise_reports.custom_param1');
-   const isPageMetricSelected = columns?.dimensions[0]?.options.some((item) => item.key === 'page_wise_reports.page_name' || item.key === 'page_wise_reports.page_url');
+   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.dimensions[0]?.options);
     
    const bounceRateMetric = columns?.order[1]?.options?.find((item) => item.name === 'Bounce rate');
    const visitedJobsPageMetric = columns?.order[1]?.options?.find((item) => item.name === 'Visited jobs page');

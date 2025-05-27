@@ -12,7 +12,9 @@ import {
   TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
   TOTAL_STATS_REPORT_ROUTE,
   CAREER_SITE_REPORT_ROUTE_IDENTIFIER,
-  CAREER_SITE_REPORT_ROUTE
+  CAREER_SITE_REPORT_ROUTE,
+  CRM_REPORT_ROUTE_IDENTIFIER,
+  CRM_REPORT_ROUTE
 } from './AppRoutes';
 
 export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
@@ -22,6 +24,7 @@ export const EXPANSIONS_VIEW = "expansion_report"
 export const EVENT_VIEW = "ip_report"
 export const TOTAL_STATS_VIEW = "total_stats_report"
 export const CAREER_SITE_VIEW = "career_site_reports"
+export const CRM_VIEW = "crm_reports"
 
 export const CAMPAIGN_REPORT_TITLE = 'Campaign Performance'
 export const JOB_PERFORMANCE_REPORT_TITLE = 'Job Performance'
@@ -30,6 +33,7 @@ export const EXPANSIONS_REPORT_TITLE = 'Expansions'
 export const EVENT_REPORT_TITLE = 'Event'
 export const TOTAL_STATS_REPORT_TITLE = "Non-Joveo Stats"
 export const CAREER_SITE_REPORT_TITLE = "Career Site Overview"
+export const CRM_REPORT_TITLE = "CRM Overview"
 
 const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
 const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
@@ -122,6 +126,12 @@ export const CAREER_SITE_GLOBAL_FILTERS = {
   DATE: `${CAREER_SITE_VIEW}.event_date_filter`
 }
 
+export const CRM_GLOBAL_FILTERS = {
+  ACCOUNT_ID: `${CRM_VIEW}.account_id`,
+  SUB_ACCOUNT_ID: `${CRM_VIEW}.sub_account_id`,
+  DATE: `${CRM_VIEW}.event_date_filter`
+}
+
 export const REPORTS_TABS = [
   { title: CAMPAIGN_REPORT_TITLE, redirect: CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: CAMPAIGN_PERFORMANCE_REPORT_ROUTE, group: "Programmatic" },
   { title: JOB_PERFORMANCE_REPORT_TITLE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: JOB_PERFORMANCE_REPORT_ROUTE, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT, group: "Programmatic" },
@@ -129,7 +139,8 @@ export const REPORTS_TABS = [
   { title: EXPANSIONS_REPORT_TITLE, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: EXPANSIONS_REPORT_ROUTE, disabledText: EXPANSIONS_REPORT_DISABLED_TEXT, group: "Programmatic" },
   { title: EVENT_REPORT_TITLE, redirect: EVENT_REPORT_ROUTE_IDENTIFIER, route: EVENT_REPORT_ROUTE, disabledText: EVENT_REPORT_DISABLED_TEXT, group: "Programmatic" },
   { title: TOTAL_STATS_REPORT_TITLE, redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER, route: TOTAL_STATS_REPORT_ROUTE, disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT, group: "Programmatic" },
-  { title: CAREER_SITE_REPORT_TITLE, redirect: CAREER_SITE_REPORT_ROUTE_IDENTIFIER, route: CAREER_SITE_REPORT_ROUTE, group: "Career Site" }
+  { title: CAREER_SITE_REPORT_TITLE, redirect: CAREER_SITE_REPORT_ROUTE_IDENTIFIER, route: CAREER_SITE_REPORT_ROUTE, group: "Career Site" },
+  { title: CRM_REPORT_TITLE, redirect: CRM_REPORT_ROUTE_IDENTIFIER, route: CRM_REPORT_ROUTE, group: "CRM" }
 ]
 
 export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [
@@ -591,6 +602,39 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   }
 ]
 
+export const CRM_DIMENSION_GROUPS = [
+  {
+    title: "Time",
+    options: [
+      { name: "Day", key: "crm_reports.event_date" },
+      { name: "Month", key: "crm_reports.event_month" },
+      { name: "Week", key: "crm_reports.event_week" },
+    ]
+  },
+  {
+    title: "Candidate",
+    options: [
+      { name: "Source", key: "crm_reports.source"},
+      { name: "Country", key: "crm_reports.country" },
+      { name: "State", key: "crm_reports.state" }
+    ]
+  },
+  {
+    title: "Campaign",
+    options: [
+      { name: "Campaign type", key: "crm_reports.delivery_channel" },
+      { name: "Campaign name", key: "crm_reports.campaign_name" },
+      { name: "Campaign activated", key: "crm_reports.campaign_status" }
+    ]
+  },
+  {
+    title: "Recruiter",
+    options: [
+      { name: "Recruiter name", key: "crm_reports.recruiter_info" }
+    ]
+  }
+]
+
 export const JOB_DIMENSION_OPTIONS_HOME = [
   {
     title: "Job",
@@ -898,6 +942,30 @@ export const CAREER_SITE_METRIC_GROUPS = [
           dspKey : 'dsp_wise_reports.unique_visitors'
         }
       },
+    ]
+  }
+]
+
+export const CRM_METRIC_GROUPS = [
+  {
+    title: "Engagement",
+    options: [
+      { name: "Delivery Rate", type: "percentageFromFraction", key: "crm_reports.delivery_rate" },
+      { name: "Open Rate", type: "percentageFromFraction", key: "crm_reports.open_rate" },
+      { name: "Click Rate", type: "percentageFromFraction", key: "crm_reports.click_rate" },
+      { name: "Unsubscribe Rate", type: "percentageFromFraction", key: "crm_reports.unsubscribe_rate" },
+      { name: "Messages Sent", key: "crm_reports.total_sends_by_sms" }
+    ],
+  },
+  {
+    title: "Conversion",
+    options: [
+      { name: "Apply Start", key: "crm_reports.apply_start" },
+      { name: "Apply Finish", key: "crm_reports.apply_finish" },
+      { name: "Shortlisted", key: "crm_reports.shortlisted" },
+      { name: "Call Screened", key: "crm_reports.call_screened" },
+      { name: "Interview", key: "crm_reports.interview" },
+      { name: "Hires", key: "crm_reports.total_applicants" }
     ]
   }
 ]
@@ -1277,6 +1345,38 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
   ]
 }
 
+export const CRM_COLUMN_DEFAULTS = {
+  dimensions: [
+    {
+      title: "Time",
+      options: [
+        { name: "Day", key: "crm_reports.event_date" }
+      ]
+    },
+    {
+      title: "Campaign",
+      options: [
+        { name: "Campaign name", key: "crm_reports.campaign_name" },
+      ]
+    },
+    {
+      title: "Recruiter",
+      options: [
+        { name: "Recruiter name", key: "crm_reports.recruiter_info" }
+      ]
+    }
+  ],
+  metrics: [
+    {
+      title: "Engagement",
+      options: [
+        { name: "Delivery Rate", type: "percentageFromFraction", key: "crm_reports.delivery_rate" },
+        { name: "Open Rate", type: "percentageFromFraction", key: "crm_reports.open_rate" }
+      ],
+    }
+  ]
+}
+
 export const REPORTS_CONFIG_MAP = {
   [CAMPAIGN_REPORT_TITLE]: {
     VIEW: CAMPAIGN_PERFORMANCE_VIEW,
@@ -1385,4 +1485,19 @@ export const REPORTS_CONFIG_MAP = {
     // UTM_TAGS_LOCATION: 4,
     CURRENCY_KEY: `${CAREER_SITE_VIEW}.currency`
   },
+  [CRM_REPORT_TITLE]: {
+    VIEW: CRM_VIEW,
+    GLOBAL_FILTERS: CRM_GLOBAL_FILTERS,
+    DEFAULT_COLUMNS: CRM_COLUMN_DEFAULTS,
+    DIMENSIONS: CRM_DIMENSION_GROUPS,
+    METRICS: CRM_METRIC_GROUPS,
+    ADDITIONAL_FIELDS_IN_DOWNLOAD: [`${CRM_VIEW}.currency`],
+    ADDITIONAL_FIELDS_IN_API: [`${CRM_VIEW}.currency`],
+    CURRENCY_KEY: `${CRM_VIEW}.currency`
+  },
 }
+
+
+export const TABS_IN_DISPLAY_MAX_LIMIT = 6;
+export const TABS_IN_DISPLAY_MIN_LIMIT = 1;
+export const REPORTS_GROUPS = ["Programmatic", "Career Site", "CRM"]

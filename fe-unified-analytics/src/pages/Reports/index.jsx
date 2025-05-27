@@ -83,7 +83,10 @@ import {
   JOB_PERFORMANCE_VIEW,
   TOTAL_STATS_REPORT_TITLE,
   TOTAL_STATS_VIEW,
-  CAREER_SITE_REPORT_TITLE
+  CAREER_SITE_REPORT_TITLE,
+  TABS_IN_DISPLAY_MAX_LIMIT,
+  TABS_IN_DISPLAY_MIN_LIMIT,
+  CRM_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -106,6 +109,7 @@ import {
   TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE,
   CAREER_SITE_REPORT_ROUTE_IDENTIFIER,
+  CRM_REPORT_ROUTE_IDENTIFIER,
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -119,12 +123,10 @@ import {
   getColumnsFromFilters,
   checkMetricsLoadState,
   parseColumnOrder,
-  TABS_IN_DISPLAY_MAX_LIMIT,
   constructTabsInReportsDropdown,
   searchBoxContainerStyle,
   multiLevelDropdownContainerStyle,
-  sectionsContainerStyle,
-  TABS_IN_DISPLAY_MIN_LIMIT
+  sectionsContainerStyle
 } from './helpers';
 import {
   useFetchCampaignPerformanceMetrics,
@@ -150,6 +152,7 @@ import useInterval from '../../utils/useInterval';
 import Nav from './Nav';
 import MultiLevelDropdown from '../../components/common/MultiLevelDropdown';
 import DisabledReportState from './DisabledReportState';
+import CRMReport from './CRM';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -450,6 +453,7 @@ const Reports = ({
     if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys;
     if (selectedTab === CAREER_SITE_REPORT_TITLE) metrics = REPORTS_CONFIG_MAP[selectedTab].METRICS;
+    if (selectedTab === CRM_REPORT_TITLE) metrics = REPORTS_CONFIG_MAP[selectedTab].METRICS;
 
     return metrics
       .filter(item => item.title !== "Goals")
@@ -558,7 +562,7 @@ const Reports = ({
   ])
 
   const advancedFilterOptions = useMemo(() => {
-    if (!selectedTab || selectedTab === CAREER_SITE_REPORT_TITLE) return []
+    if (!selectedTab || selectedTab === CAREER_SITE_REPORT_TITLE || selectedTab === CRM_REPORT_TITLE) return []
 
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
@@ -1008,8 +1012,9 @@ const Reports = ({
   useEffect(() => {
     const savedTabsInDisplay = localStorage.getItem('tabsInDisplay');
     const savedTabsInReportsDropdown = localStorage.getItem('tabsInReportsDropdown');
-  
-    if (!!savedTabsInDisplay && !!savedTabsInReportsDropdown && savedTabsInDisplay.length > 0) {
+    
+    const tabsCountInLocalStorage = JSON.parse(savedTabsInDisplay)?.length + JSON.parse(savedTabsInReportsDropdown)?.length;
+    if (!!savedTabsInDisplay && !!savedTabsInReportsDropdown && savedTabsInDisplay.length > 0 && tabsCountInLocalStorage === REPORTS_TABS.length) {
       setTabsInDisplay(JSON.parse(savedTabsInDisplay));
       setTabsInReportsDropdown(JSON.parse(savedTabsInReportsDropdown));
     } else {
@@ -1295,6 +1300,23 @@ const Reports = ({
             } />
             <Route path={CAREER_SITE_REPORT_ROUTE_IDENTIFIER} element={
               <CareerSiteReport
+                lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
+                columnSelections={columnsSelected}
+                pinnedColumns={pinnedColumns}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
+                isDownloading={isDownloadingReport}
+                onPinnedColumnsChange={setPinnedColumns}
+                onLoad={toggleLoading}
+                onDownload={() => toggleReportDownloadForm(true)}
+              />
+            } />
+            <Route path={CRM_REPORT_ROUTE_IDENTIFIER} element={
+              <CRMReport
                 lookFilters={lookFilters}
                 advancedFilters={advancedFilterOptions}
                 columnSelections={columnsSelected}
