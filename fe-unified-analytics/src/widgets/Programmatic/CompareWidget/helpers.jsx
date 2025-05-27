@@ -83,7 +83,7 @@ export const constructChart = ({
           }),
           y: item[valueKey1] || 0,
           color: config?.multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
-          name: item[config?.xAxisKey],
+          name: !!valueKey2 ? item[config?.xAxisKey] : item[filters?.dimensions?.[0]],
         })),
       });
     }
@@ -143,9 +143,6 @@ export const constructChart = ({
       panning: true,
       panKey: "shift",
       zoomType: "x",
-      spacingBottom: !!config?.["xAxisKey"]?.startsWith("source_wise")
-        ? 10
-        : 15,
     },
     credits: {
       enabled: false,
@@ -212,7 +209,7 @@ export const constructChart = ({
       {
         type: config?.xAxisKeyType === "date" ? "datetime" : "category",
         ...(config?.xAxisKeyType !== "date" && {
-          categories: sortedData.map((item) => item[config?.xAxisKey]),
+          categories: sortedData.map((item) => !!valueKey2 ? item[config?.xAxisKey] : item[filters?.dimensions?.[0]]),
         }),
         tickLength: 0.8,
         labels: {

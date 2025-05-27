@@ -77,7 +77,7 @@ const FilterWidget = ({
           ),
         };
       }
-      if (dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
+      if (dashboardId?.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
         payload["sortOrder"] = ordered.join(",");
         for (let index = 0; index < ordered.length; index++) {
           payload[`row${index + 1}`] = ordered[index];
@@ -135,12 +135,6 @@ const FilterWidget = ({
         ...sel.slice(groupIndex + 1),
       ]);
     }
-    if (
-      dashboardId.startsWith(SOURCE_WISE_WIDGET_IDENTIFIER) &&
-      groupIndex === 1
-    ) {
-      payload["compareByLabel"] = option.displayValue;
-    }
     onFilterChange(payload);
     const selectedOptionsCopy = [...selected];
     selectedOptionsCopy[groupIndex] = option?.displayValue;
@@ -157,7 +151,7 @@ const FilterWidget = ({
 
   const filteredData = useMemo(() => {
     if (!!data) {
-      if (dashboardId.startsWith(SOURCE_WISE_WIDGET_IDENTIFIER)) {
+      if (dashboardId?.startsWith(SOURCE_WISE_WIDGET_IDENTIFIER)) {
         let filter = filters[0];
         return filterSourceWiseData(data, filter, config, "Compare by");
       }

@@ -105,7 +105,8 @@ export const buildFilterProps = ({ filters, config }) => {
       acc[item.localKey] = filters[item.globalKey]
     }
     if (item.localKey === "metrics") {
-      acc.metrics = [filters?.[metricFilters[0]], filters?.[metricFilters[1]]]
+      acc.metrics = [filters?.[metricFilters[1]]]
+      acc.dimensions = [filters?.[metricFilters[0]]]
       acc.columns = [filters?.[metricFilters[0]], filters?.[metricFilters[1]]]
     }
     return acc
@@ -124,13 +125,13 @@ export const FILTER_CONFIG = {
   groupedFilters: true,
   filtersToUpdate: [
     {
-      name: "source",
+      name: "sourceWiseSourceFilter",
     },
     {
-      name: "compareBy",
+      name: "sourceWiseCompareByFilter",
     },
     {
-      name: "metric",
+      name: "sourceWiseMetricFilter",
     },
   ],
   defaultFilters: [

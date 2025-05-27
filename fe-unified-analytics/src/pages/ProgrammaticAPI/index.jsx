@@ -23,6 +23,7 @@ import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
+import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 
 const ProgrammaticAPI = ({
   filters,
@@ -134,7 +135,7 @@ const ProgrammaticAPI = ({
 
   const handleDetailedInisights = (id) => {
     const config = DASHBOARD_MAP[id]
-    if (id === "jobCompensation") {
+    if (id.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setDbDetails({ ...config });

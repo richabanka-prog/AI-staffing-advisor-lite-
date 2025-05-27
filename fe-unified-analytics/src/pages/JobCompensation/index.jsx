@@ -13,10 +13,8 @@ import {
   Header,
   Body,
   FiltersContainer,
-  LoaderContainer,
   WidgetsContainer,
-  WidgetContainer,
-  CompensationWidgets,
+  LoadingContainer,
   HomeButtonLink,
   HomeButtomText,
   TitleContainer,
@@ -26,61 +24,121 @@ import {
   Arrow,
   InfoContainer,
   InfoTitle,
+  Row,
+  SkeletonContainer,
 } from "./styles";
 
 import Icon from "../../components/common/Icon";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
-import JobCompensationCompareWidget from "../../widgets/Programmatic/JobCompensationCompareWidget";
-import PublisherAnalysisWidget from "../../widgets/Programmatic/PublisherAnalysisWidget";
-import TableWidget from "../../widgets/Programmatic/TableWidget";
-import Loader from "../../components/common/Loader";
+import WidgetLoader from "../../components/common/WidgetLoader";
 
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import { BETA_TEXT, buildFilterPayload, JOB_COMPENSATION_COMPARE_CONFIG, JOB_COMPENSATION_COMPARE_DATA, TABLE_CONFIG, TABLE_DATA } from "./helpers";
-import { DASHBOARD_MAP, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
-import { useFetchFilterDataViewMore } from "../../api/common";
+import { BETA_TEXT, buildFilterPayload, buildPayload, getOrderedWidgets } from "./helpers";
+import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { PUBLISHER_ANALYSIS_CONFIG, PUBLISHER_ANALYSIS_DATA } from "./helpers";
-import { JOB_COMPENSATION_CONFIG_MAP } from "../../components/common/DetailedInsightsAPI/apiBuilders";
+import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER } from "./apiBuilder";
+import { useFetchWidgetData } from "../../api/detailedInsights";
+import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 
-const JobCompensation = ({
-  dbDetails,
-}) => {
+const JobCompensation = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const {
-    models
-  } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
+    apiDashboards,
+    filterWidgetApiKey
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      apiDashboards: state.apiDashboards,
+      filterWidgetApiKey: state.filterWidgetApiKey
+    }))
+  );
 
   const {
     globalFilters
-  } = useGlobalFiltersStore()
+  } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
 
+  const [filterWidgetSelections, setFilterWidgetSelections] = useState()
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
-  const [filterData, setFilterData] = useState(null);
   const wrapperRef = useRef(null);
 
   const {
-    data: { data: filterDataRes = [] } = {},
+    data: { data: { data: filterDataRes = [] } = {} } = {},
     isLoading: isFilterDataLoading
-  } = useFetchFilterDataViewMore(
-    buildFilterPayload({ filters: globalFilters, models }),
-    { dbDetails, globalFilters },
-  )
+  } = useFetchWidgetData(
+    buildFilterPayload({
+      filters: globalFilters,
+      filterWidgetApiKey
+    })
+  );
 
-  const filterWidgetFilters = useMemo(() => {
-    let filters = null;
-    if (!!JOB_COMPENSATION_CONFIG_MAP?.defaultFilters) {
-      filters = JOB_COMPENSATION_CONFIG_MAP.defaultFilters.map(
-        (item) => item.name
-      );
+  const filterData = useMemo(() => {
+    if (!!filterDataRes && Array.isArray(filterDataRes)) {
+      const filterData = filterDataRes.filter(item => !!item?.["Attributes"]?.length);
+      return filterData;
     }
-    return filters;
-  }, []);
+    return []
+  }, [filterDataRes])
+
+  const filterConfig = useMemo(() => {
+    return JOB_COMPENSATION_CONFIG_MAP?.filterConfig || null
+  }, [])
+
+  const widgets = useMemo(() => {
+    const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
+    const widgetList = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(widgetList)
+    if (widgetMap?.length > 1) {
+      return [[widgetMap[0][0]]]
+    }
+    return widgetMap
+  }, [apiDashboards])
+
+  const configs = useMemo(() => {
+    if (!widgets?.length) return []
+    const widgetsConfig = widgets
+      ?.flatMap(row => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
+
+    return widgetsConfig
+  }, [widgets])
+
+
+  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+    filters: globalFilters,
+    widgets: widgets?.flatMap(row => row),
+  }));
+
+  console.log({ widgets, configs, apiResponse })
+
+  const loaders = useMemo(() => {
+    if (!widgets?.length) return {}
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetLoaders = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const isLoading = apiResponse[index]?.isLoading
+        return { ...acc, [widgetId]: !!isLoading }
+      }, {})
+    return widgetLoaders
+  }, [apiResponse, widgets])
+
+  const widgetDataMap = useMemo(() => {
+    if (!widgets?.length) return []
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetData = allWidgets
+      .reduce((acc, widget, index) => {
+        const data = apiResponse[index]?.data
+        if (!data) return { ...acc, [widget.widgetId]: [] }
+        // return { ...acc, [widget.widgetId]: processWidgetData({ data: data?.data?.data, filters: combinedFilters, widget }) }
+        return { ...acc, [widget.widgetId]: data?.data?.data }
+      }, {})
+    return widgetData
+  }, [apiResponse, widgets, globalFilters, configs])
 
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -91,20 +149,34 @@ const JobCompensation = ({
     });
   }, [navigate, searchParams]);
 
+  const onFilterChange = async (filters) => {
+    // setWidgetFilters((sf) => ({
+    //   ...sf,
+    //   ...filters,
+    // }));
+    setFilterWidgetSelections(Object.values(filters));
+  };
+
   useEffect(() => {
-    if (!!filterDataRes && Array.isArray(filterDataRes)) {
-      const filterData = filterDataRes.filter(
-        (filterDataValue) => !!filterDataValue?.["filter_data.attributes"]
+    if (!!filterConfig?.defaultFilters) {
+      const defaults = filterConfig.defaultFilters.map(
+        (item) => item.name
       );
-      setFilterData(filterData);
+      setFilterWidgetSelections(defaults)
     }
-  }, [filterDataRes])
+  }, [filterConfig])
 
   useOnClickOutside(wrapperRef, () => {
     if (isBetaPopupExpanded) {
       toggleBetaPopup(false);
     }
   });
+
+  const Load = (flex = "1", widgetId) => (
+    <LoadingContainer style={{ flex }} key={widgetId}>
+      <WidgetLoader />
+    </LoadingContainer>
+  )
 
   return (
     <JobCompensationContainer>
@@ -148,49 +220,51 @@ const JobCompensation = ({
             (!!filterData && !isFilterDataLoading) && (
               <FilterWidget
                 data={filterData}
-                config={JOB_COMPENSATION_CONFIG_MAP.filterConfig}
-                filters={filterWidgetFilters}
+                config={filterConfig}
+                filters={filterWidgetSelections}
                 // onFilterChange={onFilterChange}
-                dashboardKey={DASHBOARD_MAP.jobCompensation.dashboardKey}
-                widgetTitle={JOB_COMPENSATION_CONFIG_MAP.filterConfig?.title}
+                dashboardId={MAIN_WIDGET_IDENTIFIER}
+              // widgetTitle={JOB_COMPENSATION_CONFIG_MAP.filterConfig?.title}
               />
             )}
           {
             (isFilterDataLoading) && (
-              <LoaderContainer>
-                <Loader size="small" />
-              </LoaderContainer>
+              <LoadingContainer>
+                <WidgetLoader />
+              </LoadingContainer>
             )
           }
         </FiltersContainer>
         <WidgetsContainer>
-          <CompensationWidgets>
-            <WidgetContainer>
-              <JobCompensationCompareWidget
-                data={JOB_COMPENSATION_COMPARE_DATA}
-                config={JOB_COMPENSATION_COMPARE_CONFIG}
-                filters={{
-                  "entity": "Category"
-                }}
-              />
-            </WidgetContainer>
-            {/* <WidgetContainer>
-              <PublisherAnalysisWidget
-                data={PUBLISHER_ANALYSIS_DATA}
-                config={PUBLISHER_ANALYSIS_CONFIG}
-                filter={"Category"}
-              />
-            </WidgetContainer> */}
-          </CompensationWidgets>
-          <WidgetContainer>
-            <TableWidget
-              data={TABLE_DATA}
-              config={TABLE_CONFIG}
-              filters={[
-                "Category"
-              ]}
-            />
-          </WidgetContainer>
+          {
+            !!widgets?.length && widgets.map((row, index) => (
+              <Row key={row[0]?.widgetId} shouldScroll={index !== 0}>
+                {
+                  row.map(widget => (
+                    loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
+                      <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                        <widget.component
+                          data={widgetDataMap[widget.widgetId]}
+                          config={widget?.config}
+                          filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: globalFilters, config: configs[widget.widgetId], type: widget?.widgetId.includes("table") ? "table" : "graph" }) : null}
+                          onFilterChange={(filters) => {
+                            setWidgetFilters((sf) => ({
+                              ...sf,
+                              ...filters,
+                            }));
+                          }}
+                          onDownload={() => {
+                            toggleDownloadPopup(true)
+                            setWidgetToDownload(widget.widgetId)
+                          }}
+                        />
+                      </SkeletonContainer>
+                    )
+                  ))
+                }
+              </Row>
+            ))
+          }
         </WidgetsContainer>
       </Body >
     </JobCompensationContainer >

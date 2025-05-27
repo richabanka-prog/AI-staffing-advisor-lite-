@@ -9,6 +9,7 @@ import Download from "../../../components/common/WidgetDownload";
 import SearchBox from "../../../components/common/SearchBox";
 
 import {
+  DifferenceFromMedian,
   getColumnDetails,
   getColumnHead,
   getSortedData,
@@ -70,8 +71,7 @@ const TableWidget = ({
         !!searchText && !!searchText.length
           ? finalData.filter((item) =>
             config.searchFields.some((searchField) => {
-              const target =
-                item?.[searchField.key];
+              const target = item?.[searchField.key];
               return target.toLowerCase().includes(searchText.toLowerCase());
             })
           )

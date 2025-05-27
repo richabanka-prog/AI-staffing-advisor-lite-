@@ -1,6 +1,5 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { getChartHeight } from "../../../utils/helpers";
 
 export const ENTITY_PLURAL = {
@@ -22,7 +21,7 @@ export const getTitle = (config, filters) => {
 };
 
 const getRangeData = (key, jobCompensationCompareData) =>
-  key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
+  key ? jobCompensationCompareData.map((obj) => obj[key]) : [];
 
 const getSeries = (config, jobCompensationCompareData) => {
   const series = config?.dataColumns.map(({ name, key, color }) => ({

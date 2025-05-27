@@ -67,13 +67,11 @@ const GeographicDistributionWidget = ({
   const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
 
   const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    left: 0,
-    right: "auto",
-    maxHeight: "50vh",
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
+    right: "1rem",
+    maxHeight: "30vh",
+    width: "fit-content",
+    position: "absolute",
+    justifySelf: "flex-end"
   };
 
   const onFilterChangeLocal = (option) => {
@@ -309,6 +307,7 @@ const GeographicDistributionWidget = ({
                     customOptionsContainerStyle={{
                       ...CUSTOM_OPTIONS_CONTAINER_STYLE,
                       minWidth: "14rem",
+                      width: "auto"
                     }}
                     customOptionStyle={{
                       padding: "1rem 0.8rem",

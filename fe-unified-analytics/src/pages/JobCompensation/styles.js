@@ -27,13 +27,6 @@ export const FiltersContainer = styled.div`
   height: 100%;
   width: 20%;
 `;
-export const LoaderContainer = styled.div`
-  height: 100%;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
 export const WidgetsContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -42,21 +35,37 @@ export const WidgetsContainer = styled.div`
   flex: 1 1 auto;
   overflow-y: auto;
 `;
-export const CompensationWidgets = styled.div`
-  display: flex;
-  gap: 1rem;
-
-  ${PublisherAnalysisContainer} {
-    border-radius: 0.5rem;
-  }
-
-  ${JobCompensationCompareContainer} {
-    border-radius: 0.5rem;
-  }
-`;
-export const WidgetContainer = styled.div`
+export const LoadingContainer = styled.div`
   flex: 1;
-  overflow-y: auto;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  background-color: #ffffff;
+`;
+
+export const SkeletonContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
+`;
+
+export const Row = styled.div`
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+  overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
+
+  & > * {
+    width: 100%;
+    min-height: 350px;
+    height: 100%;
+  }
 `;
 
 export const HomeButtonLink = styled.div`

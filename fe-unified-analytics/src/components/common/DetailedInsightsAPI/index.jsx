@@ -28,10 +28,7 @@ import {
   processWidgetData,
   parseDownloadedFile
 } from './helpers';
-import { useFetchFilterDataViewMore } from '../../../api/common';
-import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
-import { parseFilterExpressions } from '../../../utils/helpers';
-import { downloadWidget, getReportsDownloadUsingRunInlineQuery } from '../../../services/apis';
+import { downloadWidget } from '../../../services/apis';
 import Mixpanel from '../../../services/MixPanel';
 import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
@@ -47,8 +44,6 @@ const DetailedInsightsAPI = ({
   const [isDownloading, toggleDownloading] = useState(false)
   const [widgetToDownload, setWidgetToDownload] = useState(null)
 
-  const apiDurationTimer = useRef(null)
-
   const {
     apiDashboards,
     filterWidgetApiKey
@@ -56,14 +51,6 @@ const DetailedInsightsAPI = ({
     useShallow((state) => ({
       apiDashboards: state.apiDashboards,
       filterWidgetApiKey: state.filterWidgetApiKey
-    }))
-  );
-
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
-    useShallow((state) => ({
-      globalFilters: state.globalFilters,
     }))
   );
 
@@ -105,6 +92,11 @@ const DetailedInsightsAPI = ({
     if (!dashboardId) return false
     if (!dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) return true
     return !!filterData?.length && !!combinedFilters?.hiringFunnelFilter
+  })()
+
+  const areWidgetsLoading = (() => {
+    if (!dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) return false
+    return !filterData?.length || !combinedFilters?.hiringFunnelFilter
   })()
 
   const widgets = useMemo(() => {
@@ -158,6 +150,18 @@ const DetailedInsightsAPI = ({
       ...sf,
       ...filters,
     }));
+    const keys = Object.keys(filters)
+    if (keys?.length === 1) {
+      const index = filterConfig?.filtersToUpdate?.findIndex(item => item.name === keys[0])
+      if (index !== -1) {
+        setFilterWidgetSelections(wf => [
+          ...wf.slice(0, index),
+          Object.values(filters)[0],
+          ...wf.slice(index + 1)
+        ])
+      }
+      return
+    }
     setFilterWidgetSelections(Object.values(filters));
   };
 
@@ -195,23 +199,6 @@ const DetailedInsightsAPI = ({
     }
   }, [widgets])
 
-  // useEffect(() => {
-  //   if (widgetResponseStatus === "loading") {
-  //     apiDurationTimer.current = performance.now();
-  //   } else if (widgetResponseStatus === "success" && !!apiDurationTimer.current) {
-  //     const duration = performance.now() - apiDurationTimer.current;
-  //     apiDurationTimer.current = null;
-  //     console.log("Detailed insights API performance Metrics:", {
-  //       runDuration: `${(duration / 1000).toFixed(2)}s`,
-  //       dashboardId: dbDetails?.dashboardKey,
-  //     });
-  //     Mixpanel.trackEvent('Detailed insights API performance Metrics', {
-  //       dashboardId: dbDetails?.dashboardKey,
-  //       runDuration: duration,
-  //     });
-  //   }
-  // }, [widgetResponseStatus, dbDetails])
-
   const Load = (flex = "1", widgetId) => (
     <LoadingContainer style={{ flex }} key={widgetId}>
       <WidgetLoader />
@@ -246,7 +233,7 @@ const DetailedInsightsAPI = ({
             <Row key={row[0]?.widgetId} shouldScroll={index !== 0}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
+                  (loaders[widget.widgetId] || areWidgetsLoading) ? Load(widget.widgetPosition.width, widget.widgetId) : (
                     <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.component
                         data={widgetDataMap[widget.widgetId]}
