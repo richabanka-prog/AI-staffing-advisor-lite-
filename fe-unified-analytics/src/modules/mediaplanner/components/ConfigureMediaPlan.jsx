@@ -305,7 +305,7 @@ const ConfigureMediaPlan = (props) => {
                   onClick={() =>
                     setFormState((prevState) => ({
                       ...prevState,
-                      ctaPercentage: prevState?.defaultCtaPercentage || "3",
+                      ctaPercentage: prevState?.defaultCtaPercentage || "",
                     }))
                   }
                 >
