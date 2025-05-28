@@ -168,9 +168,10 @@ const Reports = ({
   let location = useLocation()
   const navigate = useNavigate();
 
-  const { hierarchy, views, publisherFilter, exchangeVisibility, models } =
+  const { hierarchy, views, publisherFilter, exchangeVisibility, models , products} =
     useGlobalDataStore(
       useShallow((state) => ({
+        products: state.products,
         hierarchy: state.hierarchy,
         views: state.views,
         publisherFilter: state.publisherFilter,
@@ -926,10 +927,6 @@ const Reports = ({
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
-  // const tabs = REPORTS_TABS
-  //   .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === false)) ? false : true)
-    // .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
-
 
   const handleTabDropdownModalClose = () => {
     setIsTabDropdownOpen(false);
@@ -1003,17 +1000,26 @@ const Reports = ({
   }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
 
   const tabs = useMemo(() => {
-    return REPORTS_TABS.filter(item => (
-      ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)) ? false : true
-    ));
-  }, []);
-  
+    return REPORTS_TABS.filter(item => {
+      if((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)){
+        return false;
+      }
+      if(item.title === CAREER_SITE_REPORT_TITLE && !products.some((item)=> item.productKey === "CS")){
+        return false;
+      }
+      if(item.title === CRM_REPORT_TITLE && !products.some((item)=> item.productKey === "CRM")){
+        return false;
+      }
+      return true;
+    });
+  }, [products, publisherFilter]);
+
   useEffect(() => {
     const savedTabsInDisplay = localStorage.getItem('tabsInDisplay');
     const savedTabsInReportsDropdown = localStorage.getItem('tabsInReportsDropdown');
     
     const tabsCountInLocalStorage = JSON.parse(savedTabsInDisplay)?.length + JSON.parse(savedTabsInReportsDropdown)?.length;
-    if (!!savedTabsInDisplay && !!savedTabsInReportsDropdown && savedTabsInDisplay.length > 0 && tabsCountInLocalStorage === REPORTS_TABS.length) {
+    if (!!savedTabsInDisplay && !!savedTabsInReportsDropdown && savedTabsInDisplay.length > 0 && tabsCountInLocalStorage === tabs.length) {
       setTabsInDisplay(JSON.parse(savedTabsInDisplay));
       setTabsInReportsDropdown(JSON.parse(savedTabsInReportsDropdown));
     } else {
