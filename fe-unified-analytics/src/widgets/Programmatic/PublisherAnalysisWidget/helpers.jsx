@@ -24,17 +24,18 @@ export const parseData = (
   data,
   sortKey,
   config = {},
+  filters,
   initialDropdownSelectedOption
 ) => {
   if (config?.isInitialDropdown) {
     const initialDropdownSelectedData = data.find(
       (dataObj) =>
-        dataObj[config.dimensionKey] === initialDropdownSelectedOption
+        dataObj[filters?.metric] === initialDropdownSelectedOption
     );
 
     const parsedData = config.legends.map((dataObj) => ({
       key: dataObj.key,
-      [config.publisherTargetKey]: {
+      [config.publisherKey]: {
         value: dataObj.name,
       },
       ...initialDropdownSelectedData,

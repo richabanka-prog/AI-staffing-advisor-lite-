@@ -63,7 +63,8 @@ const JobCompensation = () => {
     }))
   );
 
-  const [filterWidgetSelections, setFilterWidgetSelections] = useState()
+  const [filterWidgetSelections, setFilterWidgetSelections] = useState(null)
+  const [widgetFilters, setWidgetFilters] = useState({ metric: "Category" })
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const wrapperRef = useRef(null);
 
@@ -89,13 +90,20 @@ const JobCompensation = () => {
     return JOB_COMPENSATION_CONFIG_MAP?.filterConfig || null
   }, [])
 
+  const combinedFilters = useMemo(() => {
+    return {
+      ...globalFilters,
+      ...widgetFilters
+    }
+  }, [globalFilters, widgetFilters])
+
   const widgets = useMemo(() => {
     const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
     const widgetList = mainWidget?.detailedInsights || []
     const widgetMap = getOrderedWidgets(widgetList)
-    if (widgetMap?.length > 1) {
-      return [[widgetMap[0][0]]]
-    }
+    // if (widgetMap?.length > 1) {
+    //   return [[widgetMap[0][1]]]
+    // }
     return widgetMap
   }, [apiDashboards])
 
@@ -110,11 +118,9 @@ const JobCompensation = () => {
 
 
   const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
-    filters: globalFilters,
+    filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
   }));
-
-  console.log({ widgets, configs, apiResponse })
 
   const loaders = useMemo(() => {
     if (!widgets?.length) return {}
@@ -138,7 +144,7 @@ const JobCompensation = () => {
         return { ...acc, [widget.widgetId]: data?.data?.data }
       }, {})
     return widgetData
-  }, [apiResponse, widgets, globalFilters, configs])
+  }, [apiResponse, widgets, combinedFilters, configs])
 
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -150,10 +156,7 @@ const JobCompensation = () => {
   }, [navigate, searchParams]);
 
   const onFilterChange = async (filters) => {
-    // setWidgetFilters((sf) => ({
-    //   ...sf,
-    //   ...filters,
-    // }));
+    setWidgetFilters({ metric: Object.values(filters)[0] });
     setFilterWidgetSelections(Object.values(filters));
   };
 
@@ -171,6 +174,8 @@ const JobCompensation = () => {
       toggleBetaPopup(false);
     }
   });
+
+  console.log({ filterWidgetSelections, widgetFilters })
 
   const Load = (flex = "1", widgetId) => (
     <LoadingContainer style={{ flex }} key={widgetId}>
@@ -222,7 +227,7 @@ const JobCompensation = () => {
                 data={filterData}
                 config={filterConfig}
                 filters={filterWidgetSelections}
-                // onFilterChange={onFilterChange}
+                onFilterChange={onFilterChange}
                 dashboardId={MAIN_WIDGET_IDENTIFIER}
               // widgetTitle={JOB_COMPENSATION_CONFIG_MAP.filterConfig?.title}
               />
@@ -246,7 +251,7 @@ const JobCompensation = () => {
                         <widget.component
                           data={widgetDataMap[widget.widgetId]}
                           config={widget?.config}
-                          filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: globalFilters, config: configs[widget.widgetId], type: widget?.widgetId.includes("table") ? "table" : "graph" }) : null}
+                          filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId], type: widget?.widgetId.includes("table") ? "table" : "graph" }) : null}
                           onFilterChange={(filters) => {
                             setWidgetFilters((sf) => ({
                               ...sf,

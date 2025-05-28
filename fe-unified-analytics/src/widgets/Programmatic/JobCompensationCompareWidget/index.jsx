@@ -27,15 +27,16 @@ const JobCompensationCompareWidget = ({
 }) => {
   const chartOptions = useMemo(() => {
     if (!!data?.length) {
-      const options = constructChartOptions(
+      const options = constructChartOptions({
         data,
         config,
+        filters,
         uiConfig
-      );
+      });
       return options;
     }
     return null;
-  }, [config, data, uiConfig]);
+  }, [config, data, uiConfig, filters]);
 
   return (
     <JobCompensationCompareContainer>
@@ -51,7 +52,7 @@ const JobCompensationCompareWidget = ({
         {
           !!chartOptions && (
             <SubText>
-              Job compensation variations across {ENTITY_PLURAL[filters.entity]},
+              Job compensation variations across {ENTITY_PLURAL[filters.metric]},
               revealing salary trends and potential inequalities.
             </SubText>
           )}

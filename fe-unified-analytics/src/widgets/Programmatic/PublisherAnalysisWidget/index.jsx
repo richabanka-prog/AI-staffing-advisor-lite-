@@ -79,12 +79,10 @@ const getInitialDropdownOptions = (data, config) => {
   return dimensionOptions;
 };
 
-const getInitialDropdownSelectedOptionValue = (data, config) => {
-  if (!data) {
-    return null;
-  }
+const getInitialDropdownSelectedOptionValue = (data, filters) => {
+  if (!data?.length || !filters?.metric) return null
 
-  const initialDropdownOption = data?.[0]?.[config?.dimensionKey]?.value;
+  const initialDropdownOption = data?.[0]?.[filters?.metric];
 
   return initialDropdownOption;
 };
@@ -93,14 +91,12 @@ const PublisherAnalysisWidget = ({
   data,
   config,
   onDetailedInisights,
-  filter,
+  filters,
   uiConfig,
   onDownload
 }) => {
   const [compareOption, setCompareOption] = useState(null);
-
-  const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] =
-    useState(getInitialDropdownSelectedOptionValue(data, config));
+  const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] = useState("");
 
   const currencyKey = getCurrencyKey(data);
 
@@ -111,12 +107,12 @@ const PublisherAnalysisWidget = ({
   }, [config?.options, compareOption]);
 
   useEffect(() => {
-    if (!!data?.length && !!filter && !initialDropdownSelectedOption) {
+    if (!!data?.length && !!filters?.metric && !initialDropdownSelectedOption) {
       setInitialDropdownSelectedOption(
-        getInitialDropdownSelectedOptionValue(data, config)
+        getInitialDropdownSelectedOptionValue(data, filters)
       );
     }
-  }, [config, data, filter, initialDropdownSelectedOption]);
+  }, [data, filters?.metric, initialDropdownSelectedOption]);
 
   const chartOptions = useMemo(() => {
     if (!data || data?.length === 0) {
@@ -129,6 +125,7 @@ const PublisherAnalysisWidget = ({
           return null;
         }
 
+
         const valueKey1 = config.jobCountKey;
         const valueKey2 = compareOption.key;
         const display1 = initialDropdownSelectedOption;
@@ -137,6 +134,7 @@ const PublisherAnalysisWidget = ({
           data,
           valueKey2,
           config,
+          filters,
           initialDropdownSelectedOption
         );
 
@@ -149,7 +147,7 @@ const PublisherAnalysisWidget = ({
         );
         const legends = getLegends(
           data,
-          config.publisherTargetKey,
+          config.publisherKey,
           "value",
           valueKey1,
           config
@@ -161,12 +159,11 @@ const PublisherAnalysisWidget = ({
           display2,
           valueKey1,
           valueKey2,
-          config.publisherTargetKey,
+          config.publisherKey,
           currencyKey,
           uiConfig,
           legends
         );
-
         return { options, circles, legends };
       }
     } else {
@@ -212,6 +209,7 @@ const PublisherAnalysisWidget = ({
     initialDropdownSelectedOption,
     currencyKey,
     uiConfig,
+    filters,
   ]);
 
   const getTrimmedText = useCallback((config, text) => {
@@ -231,7 +229,7 @@ const PublisherAnalysisWidget = ({
           {
             (!!config?.isInitialDropdown && !!data?.length) && (
               <MultiSelectDropdown
-                title={filter}
+                title={filters?.metric}
                 options={getInitialDropdownOptions(data, config)}
                 selected={initialDropdownSelectedOption}
                 activeDropdown={true}
@@ -247,7 +245,7 @@ const PublisherAnalysisWidget = ({
                     }
                   );
                 }}
-                placeholder={`Search by ${filter.toLowerCase()}`}
+                placeholder={`Search by ${filters?.metric?.toLowerCase()}`}
                 dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
                 dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
                 customOptionsContainerStyle={

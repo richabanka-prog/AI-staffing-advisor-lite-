@@ -15,28 +15,29 @@ export const getTitle = (config, filters) => {
   let title = config.title;
   if (title.includes("$$")) {
     const count = title.charAt(title.indexOf("$$") + 2);
-    title = title.replace(`$$${count}`, filters?.entity);
+    title = title.replace(`$$${count}`, filters?.metric);
   }
   return title;
 };
 
-const getRangeData = (key, jobCompensationCompareData) =>
-  key ? jobCompensationCompareData.map((obj) => obj[key]) : [];
+const getRangeData = (key, data) => key ? data.map((obj) => obj[key]) : [];
 
-const getSeries = (config, jobCompensationCompareData) => {
+const getSeries = (config, data) => {
   const series = config?.dataColumns.map(({ name, key, color }) => ({
     name,
     color,
-    data: getRangeData(key, jobCompensationCompareData),
+    data: getRangeData(key, data),
   }));
   return series;
 };
 
-export const constructChartOptions = (
-  jobCompensationCompareData,
+export const constructChartOptions = ({
+  data,
   config,
-  uiConfig
-) => {
+  uiConfig,
+  filters
+}) => {
+  if (!data?.length || !config || !filters?.metric) return null
   return {
     chart: {
       type: "column",
@@ -52,12 +53,12 @@ export const constructChartOptions = (
     xAxis: {
       type: "category",
       categories: getRangeData(
-        config?.dimensionKey,
-        jobCompensationCompareData
+        filters?.metric,
+        data
       ),
       offset: 10,
       min: 0,
-      max: Math.min(jobCompensationCompareData.length - 1, 7),
+      max: Math.min(data.length - 1, 7),
       labels: {
         formatter: function () {
           const maxLabelWidth = 30;
@@ -137,6 +138,6 @@ export const constructChartOptions = (
     scrollbar: {
       enabled: true,
     },
-    series: getSeries(config, jobCompensationCompareData),
+    series: getSeries(config, data),
   };
 };

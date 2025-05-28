@@ -12,11 +12,7 @@ const WIDGET_IDENTIFIER_COMPENSATION_VS = "job_compensation_detailed_insights_co
 const WIDGET_IDENTIFIER_TABLE = "job_compensation_detailed_insights_table"
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "compareFilter1", localKey: "statsDisplayParameter1" },
-  { globalKey: "compareFilter2", localKey: "statsDisplayParameter2" },
-  { globalKey: "compareDatePeriod", localKey: "timeFilter" },
-  { globalKey: "weekStartDay", localKey: "weekStartDay" },
-  { globalKey: "Date", localKey: "date" },
+  { globalKey: "metric", localKey: "selectDimension" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -98,15 +94,10 @@ export const buildFilterProps = ({
 }) => {
   if (!filters) return null
   const filterTargets = config?.filterTargets || []
-  const metricFilters = ["compareFilter1", "compareFilter2"]
 
   const filterProps = filterTargets.reduce((acc, item) => {
     if (!!filters[item.globalKey]) {
       acc[item.localKey] = filters[item.globalKey]
-    }
-    if (item.localKey === "metrics") {
-      acc.metrics = [filters?.[metricFilters[0]], filters?.[metricFilters[1]]]
-      acc.columns = [filters?.[metricFilters[0]], filters?.[metricFilters[1]]]
     }
     return acc
   }, {})
@@ -139,7 +130,6 @@ export const COMPARE_WIDGET_CONFIG = {
   "title": "Compensation by $$1",
   "optionSelection": false,
   "legends": true,
-  "dimensionKey": "Selected Dimension",
   "dataColumns": [
     {
       "name": "Paying more than market",
@@ -166,6 +156,12 @@ export const COMPARE_WIDGET_CONFIG = {
   "xAxisKey": "Selected Dimension",
   "xAxisKeyType": "string",
   "yAxisTitle": "% of jobs",
+  "filterTargets": [
+    {
+      "globalKey": "metric",
+      "localKey": "metric"
+    },
+  ]
 }
 
 export const VS_WIDGET_CONFIG = {
@@ -173,8 +169,7 @@ export const VS_WIDGET_CONFIG = {
   "title": "Compensation vs Performance",
   "viewMore": false,
   "multipleDropdowns": true,
-  "publisherTargetKey": "Selected Dimension",
-  "publisherValueKey": "value",
+  "publisherKey": "Publisher",
   "optionSelection": true,
   "addTotalRowInData": true,
   "isJobPerformancePieChart": true,
@@ -230,6 +225,12 @@ export const VS_WIDGET_CONFIG = {
       "label": "CTA%",
       "display": "CTA%"
     }
+  ],
+  "filterTargets": [
+    {
+      "globalKey": "metric",
+      "localKey": "metric"
+    },
   ]
 }
 
@@ -277,7 +278,12 @@ export const TABLE_CONFIG = {
       "key": "Job Title",
       "title": "Job Title"
     }
-  ]
+  ],
+  "filterTargets": [
+    {
+      "globalKey": "metric", "localKey": "selectDimension"
+    }
+  ],
 }
 
 export const JOB_COMPENSATION_CONFIG_MAP = {

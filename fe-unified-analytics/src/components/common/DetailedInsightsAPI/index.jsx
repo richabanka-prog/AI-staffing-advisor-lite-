@@ -170,7 +170,7 @@ const DetailedInsightsAPI = ({
       toggleDownloading(true)
       try {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
-        const payload = widget.buildPayload({ filters, advancedFilterOptions })
+        const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions })
         const params = { format }
         const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
         parseDownloadedFile({ response, format, name: widget.downloadedFileName })
