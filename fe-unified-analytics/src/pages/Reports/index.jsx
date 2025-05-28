@@ -1074,7 +1074,7 @@ const Reports = ({
         />
         <SelectMoreContainer>
           {tabsInReportsDropdown.length > 0 && <SelectMoreButtonContainer onClick={() => toggleSelectMore(!isSelectMoreOpen)}>
-            <Icon name="plus" height={16} width={16} style={{ color: "#303F9F" }}/>
+            <Icon name="plus" height={16} width={16} style={{ filter: "brightness(0) saturate(100%) invert(20%) sepia(58%) saturate(2555%) hue-rotate(215deg) brightness(90%) contrast(90%)" }}/>
             <SelectMoreButtonText>Select more</SelectMoreButtonText>
           </SelectMoreButtonContainer>}
           {isSelectMoreOpen && (
@@ -1093,6 +1093,7 @@ const Reports = ({
                 disableAll={tabsInDisplay.length === TABS_IN_DISPLAY_MAX_LIMIT}
                 disableAllHeadingText={`You can open up to ${TABS_IN_DISPLAY_MAX_LIMIT} reports at a time. Please close one to open a new report.`}
                 disableAllHoverText="Close a report to open another."
+                searchBoxAutoFocus={true}
               />
           )}
         </SelectMoreContainer>

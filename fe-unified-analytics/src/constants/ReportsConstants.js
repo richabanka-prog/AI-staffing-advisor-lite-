@@ -1503,6 +1503,6 @@ export const REPORTS_CONFIG_MAP = {
 }
 
 
-export const TABS_IN_DISPLAY_MAX_LIMIT = 6;
+export const TABS_IN_DISPLAY_MAX_LIMIT = 8;
 export const TABS_IN_DISPLAY_MIN_LIMIT = 1;
 export const REPORTS_GROUPS = ["Programmatic", "Career Site", "CRM"]

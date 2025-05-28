@@ -9,13 +9,13 @@ export const DisabledReportStateContainer = styled.div`
 `;
 
 export const DisabledReportHeadering = styled.div`
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
-  color: #000;
+  color: #3D4759;
 `;
 
 export const DisabledReportSubheading = styled.div`
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
-  color: #000;
+  color: #3D4759;
 `;

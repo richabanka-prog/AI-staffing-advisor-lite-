@@ -35,7 +35,8 @@ const MultiLevelDropdown = ({
   sectionsContainerStyle = {},
   disableAll = false,
   disableAllHeadingText = "",
-  disableAllHoverText = ""
+  disableAllHoverText = "",
+  searchBoxAutoFocus = false
 }) => {
   const [searchText, setSearchText] = useState("")
   const [isOptionHover, toggleOptionHoverId] = useState(null)
@@ -69,6 +70,7 @@ const MultiLevelDropdown = ({
         clearIcon={false}
         onChange={setSearchText}
         searchBoxContainerStyle={searchBoxContainerStyle}
+        autoFocus={searchBoxAutoFocus}
       />
       {disableAll && filteredSections?.length > 0 && (
         <DisableAllTextContainer>
