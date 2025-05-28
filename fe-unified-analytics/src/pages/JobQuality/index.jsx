@@ -20,7 +20,7 @@ import {
 import Icon from "../../components/common/Icon";
 import Title from "../../components/common/Title";
 import SearchBox from "../../components/common/SearchBox";
-import JobQualityWidget from "../../widgets/Programmatic/Legacy/JobQualityWidget"
+import JobQualityWidget from "../../widgets/Programmatic/JobQualityWidget"
 import JobDetails from "./JobDetails";
 import ParameterVsScore from "./ParameterVsScore";
 import Modal from "../../components/common/Modal";
@@ -29,28 +29,18 @@ import JobOptimisation from "./JobOptimisation";
 import GroupDropdown from "./GroupDropdown";
 import ScoreModal from "./ScoreModal";
 
-import { JOB_QUALITY_CONFIG } from "../../configs/Programmatic/JobQuality";
 import {
-  useFetchJobInsights,
-  useFetchJobsAggregated,
-  useFetchJobsOverview,
-} from "../../api/jobs";
-import {
-  AGGREGATED_TYPE,
   CAMPAIGN_GROUP,
-  INSIGHTS_TYPE,
   JOBGROUP_GROUP,
-  JOBS_API_CONFIG,
   JOBS_BREAKDOWN_JOB_TITLE_KEY,
-  JOB_AGGREGATED_CAMPAIGN_FIELD,
-  JOB_AGGREGATED_JOBGROUP_FIELD,
-  SCORE_TYPE,
+  JOB_QUALITY_JOB_SCORE_CONFIG,
 } from "./constants";
 import {
   buildPayload,
-  parseFilters,
+  JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER,
+  JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER,
+  JOB_QUALITY_SCORE_WIDGET_IDENTIFIER,
   parseJobInsights,
-  parseJobScore,
 } from "./helpers";
 import {
   DEVICE_SIZES_PX,
@@ -63,6 +53,7 @@ import useOnClickOutside from "../../utils/useOnClickOutside";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
+import { useFetchProgrammaticWidgetData } from "../../api/programmatic";
 
 const ICON_STYLE = { cursor: "pointer" };
 
@@ -80,11 +71,12 @@ const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const { models } = useGlobalDataStore(
+  const { apiDashboards } = useGlobalDataStore(
     useShallow((state) => ({
-      models: state.models,
+      apiDashboards: state.apiDashboards,
     }))
   );
+
   const { setEmbedUrl, globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       setEmbedUrl: state.setEmbedUrl,
@@ -102,7 +94,7 @@ const JobQuality = () => {
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const popupRef = useRef(null);
 
-  const filters = useMemo(() => {
+  const combinedFilters = useMemo(() => {
     const params = globalFilters;
     if (!Object.entries(params || {})?.length)
       return LOOKER_FILTER_INITIAL_VALUES;
@@ -110,25 +102,39 @@ const JobQuality = () => {
   }, [globalFilters]);
 
   const {
-    data: { data: jobsAggregated = [] } = {},
+    data: { data: { data: jobsAggregated = [] } = {} } = {},
     isLoading: isJobsAggregationLoading,
-  } = useFetchJobsAggregated(
-    buildPayload(filters, JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter], models),
-    parseFilters(filters, JOBS_API_CONFIG[AGGREGATED_TYPE][groupFilter]?.FIELDS)
+  } = useFetchProgrammaticWidgetData(
+    buildPayload({
+      filters: { ...combinedFilters, groupFilter: groupFilter },
+      widgetId: JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER,
+      apiDashboards,
+      addAdditionalFilters: true
+    }),
   );
 
-  const { data: { data: jobScore = [] } = {}, isLoading: isJobsScoreLoading } =
-    useFetchJobsOverview(
-      buildPayload(filters, JOBS_API_CONFIG[SCORE_TYPE], models),
-      parseFilters(filters, JOBS_API_CONFIG.SCORE.FIELDS)
-    );
+  const {
+    data: { data: { data: jobScore = [] } = {} } = {},
+    isLoading: isJobsScoreLoading,
+  } = useFetchProgrammaticWidgetData(
+    buildPayload({
+      filters: combinedFilters,
+      widgetId: JOB_QUALITY_SCORE_WIDGET_IDENTIFIER,
+      apiDashboards,
+      addAdditionalFilters: false
+    }),
+  );
 
   const {
-    data: { data: jobInsights = [] } = {},
+    data: { data: { data: jobInsights = [] } = {} } = {},
     isLoading: isJobsInsightsLoading,
-  } = useFetchJobInsights(
-    buildPayload(filters, JOBS_API_CONFIG[INSIGHTS_TYPE], models),
-    parseFilters(filters, JOBS_API_CONFIG.INSIGHTS.FIELDS)
+  } = useFetchProgrammaticWidgetData(
+    buildPayload({
+      filters: combinedFilters,
+      widgetId: JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER,
+      apiDashboards,
+      addAdditionalFilters: false
+    }),
   );
 
   const handleNavigateToHome = () => {
@@ -156,11 +162,6 @@ const JobQuality = () => {
     setScoreJob(job);
     toggleGetScore(true);
   };
-
-  const searchColumn =
-    groupFilter === JOBGROUP_GROUP
-      ? JOB_AGGREGATED_JOBGROUP_FIELD
-      : JOB_AGGREGATED_CAMPAIGN_FIELD;
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
@@ -253,11 +254,10 @@ const JobQuality = () => {
           </FiltersContainer>
           <JobDetails
             jobs={jobsAggregated?.filter((item) =>
-              item[searchColumn]
+              item[groupFilter]
                 .toLocaleLowerCase()
                 .includes(searchQuery.toLocaleLowerCase())
             )}
-            filters={filters}
             type={groupFilter}
             isLoading={isJobsAggregationLoading}
             onGetScore={handleGetScore}
@@ -267,12 +267,12 @@ const JobQuality = () => {
         <ScoreContainer>
           <JobQualityWidget
             config={{
-              ...JOB_QUALITY_CONFIG,
+              ...JOB_QUALITY_JOB_SCORE_CONFIG,
               showTitle: false,
               viewMore: false,
               showSubtitle: true,
             }}
-            data={parseJobScore(jobScore)}
+            data={jobScore}
             isLoading={isJobsScoreLoading}
           />
           <ParameterVsScore
@@ -281,25 +281,27 @@ const JobQuality = () => {
           />
         </ScoreContainer>
       </ContentContainer>
-      {isJobExpanded && (
-        <Modal onClose={() => toggleJobExpansion(false)}>
-          <Dialog onClose={() => toggleJobExpansion(false)}>
-            <JobOptimisation
-              job={expandedJob}
-              filters={filters}
-              type={groupFilter}
-              onClose={() => toggleJobExpansion(false)}
-            />
-          </Dialog>
-        </Modal>
-      )}
-      {isGetScoreExpanded && (
-        <ScoreModal
-          job={scoreJob}
-          onExpand={handleJobExpand}
-          onClose={() => toggleGetScore(false)}
-        />
-      )}
+      {
+        isJobExpanded && (
+          <Modal onClose={() => toggleJobExpansion(false)}>
+            <Dialog onClose={() => toggleJobExpansion(false)}>
+              <JobOptimisation
+                job={expandedJob}
+                onClose={() => toggleJobExpansion(false)}
+              />
+            </Dialog>
+          </Modal>
+        )
+      }
+      {
+        isGetScoreExpanded && (
+          <ScoreModal
+            job={scoreJob}
+            onExpand={handleJobExpand}
+            onClose={() => toggleGetScore(false)}
+          />
+        )
+      }
     </JobQualityContainer>
   );
 };

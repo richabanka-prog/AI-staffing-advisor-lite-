@@ -1,15 +1,28 @@
-import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
-import { getModel } from "../../utils/helpers"
-import { JOB_INSIGHTS_JOB_NAME_KEY, JOB_INSIGHTS_JOB_SCORE_KEY, JOB_SCORE_WIDGET_CONFIG } from "./constants"
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import {
+  JOB_AGGREGATED_ENTITY_ID_KEY,
+  JOB_AGGREGATED_ORIGINAL_JOBS_SCORE_KEY,
+  JOB_AGGREGATED_TOTAL_JOBS_KEY,
+  JOB_INSIGHTS_JOB_NAME_KEY,
+  JOB_INSIGHTS_JOB_SCORE_KEY,
+} from "./constants"
 
-export const parseJobScore = (data) => {
-  const jobScoreData = data.map(item => ({
-    [JOB_SCORE_WIDGET_CONFIG[0].targetKey]: { [JOB_SCORE_WIDGET_CONFIG[0].valueKey]: `${parseInt(item[JOB_SCORE_WIDGET_CONFIG[0].targetKey] * 100)}%` },
-    [JOB_SCORE_WIDGET_CONFIG[1].targetKey]: { [JOB_SCORE_WIDGET_CONFIG[1].valueKey]: `${parseInt(item[JOB_SCORE_WIDGET_CONFIG[1].targetKey] * 100)}%` },
-    [JOB_SCORE_WIDGET_CONFIG[2].targetKey]: { [JOB_SCORE_WIDGET_CONFIG[2].valueKey]: item[JOB_SCORE_WIDGET_CONFIG[2].targetKey] }
-  }))
+export const JOB_QUALITY_WIDGET_IDENTIFIER = "quality_of_jobs"
+export const JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_entity_wise"
+export const JOB_QUALITY_SCORE_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_graph_pre_prod"
+export const JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_content_wise_score"
 
-  return jobScoreData
+const ADDITIONAL_FILTERS = [
+  { globalKey: "groupFilter", localKey: "entityFilter" }
+]
+
+export const parseJobsAggregated = (data, type) => {
+  return {
+    title: data[type],
+    label: data[JOB_AGGREGATED_TOTAL_JOBS_KEY],
+    score: `${parseInt(data?.[JOB_AGGREGATED_ORIGINAL_JOBS_SCORE_KEY] * 100)}%`,
+    entityId: data[JOB_AGGREGATED_ENTITY_ID_KEY]
+  }
 }
 
 export const parseJobInsights = (data) => {
@@ -20,55 +33,50 @@ export const parseJobInsights = (data) => {
   return jobInsights
 }
 
-export const buildPayload = (filters, config, models) => {
-  if (!Object.entries(filters || {})?.length || !config || !models) return null
-
-  const filterMap = config.FILTER_MAP
-
-  const payload = {
-    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
-    "view": config.VIEW,
-    "pivots": null,
-    "filters": {
-      [filterMap.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-      [filterMap.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-      [filterMap.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-      [filterMap.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-      [filterMap.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
-      [filterMap.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-    },
-    "fill_fields": null,
-    "sorts": [],
-    "column_limit": "100",
-    "total": false,
-    "row_total": null,
-    "subtotals": null,
-    "fields": config.FIELDS,
-    "cache": true
-  }
-
-  return payload
+export const getWidgetId = ({ apiDashboards, widgetId }) => {
+  const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER))
+  const widgetList = mainWidget?.detailedInsights || []
+  const id = widgetList.find(item => item.widgetId.startsWith(widgetId))?.widgetId
+  return id
 }
 
-export const parseFilters = (filters, fields = []) => {
-  if (!Object.keys(filters || {})?.length) return null
+export const buildPayload = ({
+  filters,
+  widgetId,
+  apiDashboards,
+  addAdditionalFilters = false
+}) => {
+  if (!filters) return null
 
-  let accountId, subAccountId, clientId, campaignId, jobGroupId
+  const { dashboardId, filterId, Date, ...filtersWithoutDb } = filters
+  const keys = [...Object.values(LOOKER_FILTER_KEYS)]
 
-  accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
-  subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
-  clientId = filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
-  campaignId = filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "";
-  jobGroupId = filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "";
+  const filterMap = keys.reduce((acc, key) => {
+    if (filtersWithoutDb[key]) {
+      acc[key] = filtersWithoutDb[key]
+    }
+    return acc
+  }, {})
 
-  const payload = {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-    ...fields
+  if (addAdditionalFilters) {
+    ADDITIONAL_FILTERS.forEach((item) => {
+      if (filters[item.globalKey]) {
+        filterMap[item.localKey] = filters[item.globalKey]
+      }
+    })
   }
 
-  return payload
-};
+  filterMap.date = Date
+  const payload = { filters: filterMap }
+
+  const widgetIdentifier = getWidgetId({ apiDashboards, widgetId })
+
+  const queryKey = [widgetIdentifier, filters]
+
+  return {
+    queryKey,
+    payload,
+    apiIdentifier: widgetIdentifier,
+    enabled: true
+  }
+}

@@ -13,7 +13,7 @@ const Dialog = ({
 }) => {
   return (
     <DialogContainer style={dialogContainerStyle}>
-      <Header subtitle={!!subtitle} title={!!title}>
+      <Header subtitle={!!subtitle} showTitle={!!title}>
         {
           title && (
             <>

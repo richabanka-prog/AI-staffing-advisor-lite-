@@ -19,14 +19,9 @@ import EmptyText from '../../../components/common/EmptyText';
 import Loader from '../../../components/common/Loader';
 import SearchBox from "../../../components/common/SearchBox";
 
-import { useFetchJobs } from '../../../api/jobs';
-import { buildPayload, parseFilters } from './helpers';
+import { buildPayload } from './helpers';
 import {
-  BREAKDOWN_TYPE,
   JOBGROUP_GROUP,
-  JOBS_API_CONFIG,
-  JOBS_BREAKDOWN_CAMPAIGN_FIELD,
-  JOBS_BREAKDOWN_JOB_GROUP_FIELD,
   JOBS_BREAKDOWN_JOB_TITLE_KEY,
   JOBS_BREAKDOWN_ORIGINAL_SCORE_KEY
 } from '../constants';
@@ -35,7 +30,9 @@ import DataTable from '../../../components/common/DataTable';
 import Pagination from '../../../components/common/Pagination';
 import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
 import Mixpanel from '../../../services/MixPanel';
-import { useGlobalDataStore } from '../../../stores/global';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { parseJobsAggregated } from '../helpers';
+import { useFetchProgrammaticWidgetData } from '../../../api/programmatic';
 
 const COLUMNS = [
   {
@@ -50,9 +47,7 @@ const COLUMNS = [
   },
   {
     label: "Campaign name",
-    keyParser: (type) => {
-      return type === JOBGROUP_GROUP ? JOBS_BREAKDOWN_CAMPAIGN_FIELD : JOBS_BREAKDOWN_JOB_GROUP_FIELD
-    },
+    keyParser: () => "Entity",
     headerParser: (_, type) => {
       return <div className="Table__title">{type === JOBGROUP_GROUP ? "Campaign name" : "Jobgroup name"}</div>
     },
@@ -134,38 +129,38 @@ const JobRow = ({
   onGetScore,
   onExpand
 }) => {
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
+  const { apiDashboards } = useGlobalDataStore(
+    useShallow((state) => ({
+      apiDashboards: state.apiDashboards,
+    }))
+  );
+
+  const { globalFilters } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
 
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
   const [searchQuery, setSearchQuery] = useState("")
   const rowRef = useRef(null)
 
-  const { title, label, score } = (() => {
-    const config = JOBS_API_CONFIG.AGGREGATED[type]
-
-    return config.dataParser(job, type)
+  const { title, label, score, entityId } = (() => {
+    return parseJobsAggregated(job, type)
   })()
 
   const {
-    data: { data: jobs = [] } = {},
+    data: { data: { data: jobs = [] } = {} } = {},
     isLoading: isJobsLoading,
-  } = useFetchJobs(
-    buildPayload(
-      filters,
-      job,
-      JOBS_API_CONFIG[BREAKDOWN_TYPE][type],
-      models
-    ),
-    parseFilters(
-      { filters, isExpanded },
-      {
-        ...JOBS_API_CONFIG[BREAKDOWN_TYPE][type].FIELDS,
-        ...JOBS_API_CONFIG[BREAKDOWN_TYPE][type].getAdditionalFilters(job)
-      }
-    )
+  } = useFetchProgrammaticWidgetData(
+    buildPayload({
+      filters: globalFilters,
+      type,
+      apiDashboards,
+      entityId,
+      enabled: isExpanded
+    }),
   );
 
   return (
