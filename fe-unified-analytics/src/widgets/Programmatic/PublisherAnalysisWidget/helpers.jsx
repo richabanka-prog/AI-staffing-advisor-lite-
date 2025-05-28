@@ -20,6 +20,18 @@ export const isNullData = (data, key) => {
   );
 };
 
+export const normalizeData = (data, config) => {
+  if (config?.isInitialDropdown) {
+    return data.map((item) => ({
+      ...item,
+      [config.publisherKey]: item[config.publisherKey],
+    }));
+  }
+
+  return data
+};
+
+
 export const parseData = (
   data,
   sortKey,
@@ -35,9 +47,7 @@ export const parseData = (
 
     const parsedData = config.legends.map((dataObj) => ({
       key: dataObj.key,
-      [config.publisherKey]: {
-        value: dataObj.name,
-      },
+      [config.publisherKey]: dataObj.name,
       ...initialDropdownSelectedData,
     }));
 
@@ -85,10 +95,10 @@ export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
     ];
   }
   const sorted = config?.isInitialDropdown
-    ? Object.values(parsedData?.[0]?.[key]).sort((a, b) => a.value - b.value)
+    ? Object.values(parsedData?.[0]?.[key]).sort((a, b) => a - b)
     : parsedData.sort((a, b) => a?.[key] - b?.[key]);
   const max = config?.isInitialDropdown
-    ? sorted?.[sorted.length - 1]?.value || 0
+    ? sorted?.[sorted.length - 1] || 0
     : sorted?.[sorted.length - 1]?.[key] || 0;
 
   const chunk = max / 5;
@@ -123,11 +133,11 @@ export const constructChart = (
   const parsedData = valueKey2?.toLocaleLowerCase().includes("cta") ? data.map(item => ({ ...item, [valueKey2]: Number(item[valueKey2]?.split("%")?.[0]) })) : data
 
   const sortedByKey2 = config?.isInitialDropdown
-    ? Object.values(data?.[0]?.[valueKey2]).sort((a, b) => a.value - b.value)
+    ? Object.values(data?.[0]?.[valueKey2]).sort((a, b) => a - b)
     : [...parsedData].sort((a, b) => a?.[valueKey2] - b?.[valueKey2]);
 
   const max = config?.isInitialDropdown
-    ? sortedByKey2?.[sortedByKey2.length - 1]?.value || 0
+    ? sortedByKey2?.[sortedByKey2.length - 1] || 0
     : sortedByKey2?.[sortedByKey2.length - 1]?.[valueKey2] || 0;
   const chunk = max / 5;
   const circles = Array.from({ length: 5 })
@@ -162,7 +172,7 @@ export const constructChart = (
         const name = this.key;
         const value1 = this.y;
         const value2 = config?.isInitialDropdown
-          ? data?.[0]?.[valueKey2]?.[name]?.value
+          ? data?.[0]?.[valueKey2]?.[name]
           : data.find((item) => item[publisherKey] === name)[valueKey2];
 
         const series = [
@@ -217,14 +227,14 @@ export const constructChart = (
         data: parsedData.map((pub, i) => ({
           name: pub?.[publisherKey],
           y: config?.isInitialDropdown
-            ? pub?.[valueKey1]?.[pub?.[publisherKey]?.value]?.value || 0
+            ? pub?.[valueKey1]?.[pub?.[publisherKey]] || 0
             : pub?.[valueKey1] || 0,
           z: config?.isInitialDropdown
-            ? pub?.[valueKey2]?.[pub?.[publisherKey]?.value]?.value > 0
+            ? pub?.[valueKey2]?.[pub?.[publisherKey]] > 0
               ? circles.length -
               circles.findIndex(
                 (item) =>
-                  pub?.[valueKey2]?.[pub?.[publisherKey]?.value]?.value > item
+                  pub?.[valueKey2]?.[pub?.[publisherKey]] > item
               )
               : 1
             : pub?.[valueKey2] > 0
@@ -236,4 +246,58 @@ export const constructChart = (
       },
     ],
   };
+};
+
+export const CUSTOM_OPTION_STYLE = {
+  width: "auto",
+};
+
+export const DROPDOWN_BUTTON_STYLE = {
+  width: "100%",
+  marginTop: "1rem",
+};
+
+export const MULTISELECT_DROPDOWN_MENU_STYLE = {
+  marginTop: "0",
+  zIndex: "3",
+};
+
+export const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
+  maxHeight: "10rem",
+};
+
+export const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "1rem",
+  backgroundColor: "#ffffff",
+  padding: "0.5rem 1rem",
+  border: "1px solid rgba(0, 0, 0, 0.12)",
+  borderRadius: "0.3rem",
+  color: "#374151",
+  fontSize: "0.9rem",
+  fontWeight: "500",
+  cursor: "pointer",
+};
+
+export const getInitialDropdownOptions = (data, filters) => {
+  if (!data) {
+    return [];
+  }
+
+  const dimensionOptions = data.map((dataObj) => ({
+    label: dataObj[filters?.metric],
+    value: dataObj[filters?.metric],
+  }));
+
+  return dimensionOptions;
+};
+
+export const getInitialDropdownSelectedOptionValue = (data, filters) => {
+  if (!data?.length || !filters?.metric) return null
+
+  const initialDropdownOption = data?.[0]?.[filters?.metric];
+
+  return initialDropdownOption;
 };

@@ -82,7 +82,7 @@ const FilterWidget = ({
         for (let index = 0; index < ordered.length; index++) {
           payload[`row${index + 1}`] = ordered[index];
         }
-        for (let index = 3; index < config?.maxSelection; index++) {
+        for (let index = ordered.length; index < config?.maxSelection; index++) {
           payload[`row${index + 1}`] = ""
         }
       }

@@ -146,8 +146,7 @@ const TableWidget = ({
     const type = titleUnit?.type || column?.type;
 
     if (type === "link") {
-      const medianCompensation =
-        row["inbound_norm_jobs.avg_median_market_rate"]["value"];
+      const medianCompensation = row["Median Market rate"];
       if (!medianCompensation) return null;
       return (
         <div className="Table__text link">

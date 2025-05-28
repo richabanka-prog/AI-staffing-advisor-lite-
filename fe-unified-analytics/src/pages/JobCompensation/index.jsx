@@ -31,6 +31,7 @@ import {
 import Icon from "../../components/common/Icon";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import JobCompare from "./JobCompare";
 
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import useOnClickOutside from "../../utils/useOnClickOutside";
@@ -66,6 +67,8 @@ const JobCompensation = () => {
   const [filterWidgetSelections, setFilterWidgetSelections] = useState(null)
   const [widgetFilters, setWidgetFilters] = useState({ metric: "Category" })
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
+  const [isJobCompareOpen, toggleJobCompare] = useState(false);
+  const [jobCompareDetails, setJobCompareDetails] = useState(null);
   const wrapperRef = useRef(null);
 
   const {
@@ -101,9 +104,6 @@ const JobCompensation = () => {
     const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
     const widgetList = mainWidget?.detailedInsights || []
     const widgetMap = getOrderedWidgets(widgetList)
-    // if (widgetMap?.length > 1) {
-    //   return [[widgetMap[0][1]]]
-    // }
     return widgetMap
   }, [apiDashboards])
 
@@ -262,6 +262,10 @@ const JobCompensation = () => {
                             toggleDownloadPopup(true)
                             setWidgetToDownload(widget.widgetId)
                           }}
+                          onClickJobCompareLink={(jsDetails) => {
+                            setJobCompareDetails(jsDetails)
+                            toggleJobCompare(true)
+                          }}
                         />
                       </SkeletonContainer>
                     )
@@ -271,6 +275,14 @@ const JobCompensation = () => {
             ))
           }
         </WidgetsContainer>
+        {
+          isJobCompareOpen && (
+            <JobCompare modalData={jobCompareDetails} onClose={() => {
+              toggleJobCompare(false)
+              setJobCompareDetails(null)
+            }} />
+          )
+        }
       </Body >
     </JobCompensationContainer >
   );

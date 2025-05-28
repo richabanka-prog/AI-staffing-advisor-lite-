@@ -3,12 +3,13 @@ import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import HCBellcurve from "highcharts/modules/histogram-bellcurve";
 
-import { formatNumberThousandSeparated } from "../../utils/helpers";
 
-import Modal from "../common/Modal";
-import Dialog from "../common/Dialog";
+import Modal from "../../../components/common/Modal";
+import Dialog from "../../../components/common/Dialog";
+
 import { getChartDataOptions } from "./helpers";
-import { DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { formatNumberThousandSeparated } from "../../../utils/helpers";
 
 HCBellcurve(Highcharts);
 
@@ -16,13 +17,11 @@ const JobCompare = ({ modalData, onClose }) => {
   const { row, value, currency } = modalData;
 
   const title = "Compensation positioning";
-  const avgMedianCompensation =
-    row["inbound_norm_jobs.avg_median_market_rate"]["value"];
-  const job = row["inbound_norm_jobs.job_title"]["value"];
-  const avgMinMarketCompensation =
-    row["inbound_norm_jobs.avg_min_market_rate"]["value"];
-  const avgMaxMarketCompensation =
-    row["inbound_norm_jobs.avg_max_market_rate"]["value"];
+  const avgMedianCompensation = row["Median Market rate"];
+  const job = row["Job Title"];
+  const avgMinMarketCompensation = row["Market rate (p25%)"];
+  const avgMaxMarketCompensation = row["Market rate (p75%)"];
+
   const subText = (
     <p
       style={{
@@ -47,6 +46,8 @@ const JobCompare = ({ modalData, onClose }) => {
     currency,
     avgMedianCompensation,
   });
+
+  console.log({ modalData })
 
   return (
     <Modal

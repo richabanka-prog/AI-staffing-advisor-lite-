@@ -102,6 +102,8 @@ export const buildFilterProps = ({
     return acc
   }, {})
 
+  filterProps.columns = [filters.metric]
+
   return filterProps
 }
 
@@ -173,7 +175,7 @@ export const VS_WIDGET_CONFIG = {
   "optionSelection": true,
   "addTotalRowInData": true,
   "isJobPerformancePieChart": true,
-  "jobCountKey": "inbound_norm_jobs_and_stats.count",
+  "jobCountKey": "Total jobs",
   "valueKey2": "value2",
   "dimensionKey": "inbound_norm_jobs_and_stats.selected_dimension",
   "filterTargetKey": "inbound_norm_jobs_and_stats.select_dimension",
@@ -248,7 +250,7 @@ export const TABLE_CONFIG = {
     },
     {
       "title": "$$1",
-      "key": "Selected Dimension"
+      "key": "$$1"
     },
     {
       "title": "Compensation",
@@ -265,11 +267,11 @@ export const TABLE_CONFIG = {
       "key": "Difference from median",
       "type": "compensationDifference"
     },
-    // {
-    //   "title": "Distribution",
-    //   "type": "link",
-    //   "key": "Distribution"
-    // }
+    {
+      "title": "Distribution",
+      "type": "link",
+      "key": "Compensation"
+    }
   ],
   "search": true,
   "searchPlaceholder": "Search by ",

@@ -17,6 +17,12 @@ import {
   getLegends,
   parseData,
   generateCircles,
+  getInitialDropdownOptions,
+  getInitialDropdownSelectedOptionValue,
+  CUSTOM_OPTION_STYLE,
+  MULTISELECT_DROPDOWN_BUTTON_STYLE,
+  MULTISELECT_DROPDOWN_MENU_STYLE,
+  MULTISELECT_OPTIONS_CONTAINER_STYLE,
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
@@ -33,60 +39,6 @@ import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { JOB_COMPENSATION_CONFIG_HOME } from "../../../configs/Programmatic/JobCompensation";
 import { getCurrencyKey } from "../../../utils/helpers";
 
-const CUSTOM_OPTION_STYLE = {
-  width: "auto",
-};
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
-
-const MULTISELECT_DROPDOWN_MENU_STYLE = {
-  marginTop: "0",
-  zIndex: "3",
-};
-
-const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
-  maxHeight: "10rem",
-};
-
-const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "1rem",
-  backgroundColor: "#ffffff",
-  padding: "0.5rem 1rem",
-  border: "1px solid rgba(0, 0, 0, 0.12)",
-  borderRadius: "0.3rem",
-  color: "#374151",
-  fontSize: "0.9rem",
-  fontWeight: "500",
-  cursor: "pointer",
-};
-
-const getInitialDropdownOptions = (data, config) => {
-  if (!data) {
-    return [];
-  }
-
-  const dimensionOptions = data.map((dataObj) => ({
-    label: dataObj[config?.dimensionKey],
-    value: dataObj[config?.dimensionKey],
-  }));
-
-  return dimensionOptions;
-};
-
-const getInitialDropdownSelectedOptionValue = (data, filters) => {
-  if (!data?.length || !filters?.metric) return null
-
-  const initialDropdownOption = data?.[0]?.[filters?.metric];
-
-  return initialDropdownOption;
-};
-
 const PublisherAnalysisWidget = ({
   data,
   config,
@@ -99,6 +51,10 @@ const PublisherAnalysisWidget = ({
   const [initialDropdownSelectedOption, setInitialDropdownSelectedOption] = useState("");
 
   const currencyKey = getCurrencyKey(data);
+
+  // const parsedData = useMemo(() => {
+
+  // }, [data, config])
 
   useEffect(() => {
     if (config?.options?.length && !compareOption) {
@@ -124,7 +80,6 @@ const PublisherAnalysisWidget = ({
         if (!initialDropdownSelectedOption) {
           return null;
         }
-
 
         const valueKey1 = config.jobCountKey;
         const valueKey2 = compareOption.key;
@@ -230,7 +185,7 @@ const PublisherAnalysisWidget = ({
             (!!config?.isInitialDropdown && !!data?.length) && (
               <MultiSelectDropdown
                 title={filters?.metric}
-                options={getInitialDropdownOptions(data, config)}
+                options={getInitialDropdownOptions(data, filters)}
                 selected={initialDropdownSelectedOption}
                 activeDropdown={true}
                 onChange={(option) => {

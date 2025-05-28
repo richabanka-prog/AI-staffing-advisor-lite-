@@ -1,4 +1,4 @@
-import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../constants/AppConstants";
+import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const getChartDataOptions = ({
   value,

@@ -52,6 +52,7 @@ export const SkeletonContainer = styled.div`
   flex: 1;
   border-radius: 1rem;
   background-color: #ffffff;
+  overflow: hidden;
   overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
 `;
 
