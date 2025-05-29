@@ -107,7 +107,9 @@ const getCircleText = (item, key, currencyKey) => {
 export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
   const maxHeight = 35;
   const maxWidth = 35;
-  const parsedData = key?.toLocaleLowerCase().includes("cta") ? data.map(item => ({ ...item, [key]: Number(item[key]?.split("%")?.[0]) })) : data
+  const parsedData = key?.toLocaleLowerCase().includes("cta")
+    ? data.map(item => ({ ...item, [key]: typeof (item?.[key]) === "string" && item?.[key]?.includes("%") ? Number(item?.[key]?.split("%")?.[0]) : item?.[key] }))
+    : data
   if (isNullData(parsedData, key)) {
     return [
       ...Array.from({ length: 5 }).map((_, index) => (
@@ -158,7 +160,9 @@ export const constructChart = (
     return null;
   }
 
-  const parsedData = valueKey2?.toLocaleLowerCase().includes("cta") ? data.map(item => ({ ...item, [valueKey2]: Number(item[valueKey2]?.split("%")?.[0]) })) : data
+  const parsedData = valueKey2?.toLocaleLowerCase().includes("cta")
+    ? data.map(item => ({ ...item, [valueKey2]: typeof (item?.[valueKey2]) === "string" && item?.[valueKey2]?.includes("%") ? Number(item?.[valueKey2]?.split("%")?.[0]) : item?.[valueKey2] }))
+    : data
 
   const sortedByKey2 = config?.isInitialDropdown
     ? Object.values(data?.[0]?.[valueKey2]).sort((a, b) => a - b)

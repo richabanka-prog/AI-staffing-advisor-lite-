@@ -102,7 +102,7 @@ export const constructChart = ({
           }),
           y:
             (valueKey2.includes("CTA")
-              ? Number(item?.[valueKey2]?.split("%")?.[0])
+              ? typeof (item?.[valueKey2]) === "string" && item?.[valueKey2]?.includes("%") ? Number(item?.[valueKey2]?.split("%")?.[0]) : item?.[valueKey2]
               : item[valueKey2]) || 0,
           name: item[config?.xAxisKey],
         })),
@@ -127,7 +127,7 @@ export const constructChart = ({
             item[valueKey1] && item[valueKey2]
               ? item[valueKey1] /
               (valueKey2.includes("CTA")
-                ? Number(item[valueKey2].split("%")[0])
+                ? typeof (item?.[valueKey2]) === "string" && item?.[valueKey2]?.includes("%") ? Number(item?.[valueKey2]?.split("%")?.[0]) : item?.[valueKey2]
                 : item[valueKey2])
               : 0,
         })),

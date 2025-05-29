@@ -223,7 +223,7 @@ export const VS_WIDGET_CONFIG = {
       "display": "CPC"
     },
     {
-      "key": "CTA",
+      "key": "CTA (%)",
       "label": "CTA%",
       "display": "CTA%"
     }
