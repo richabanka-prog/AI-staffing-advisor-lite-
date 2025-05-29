@@ -7,6 +7,12 @@ import React, {
 } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from 'zustand/react/shallow';
+import {
+  isAfter,
+  isSameDay,
+  startOfMonth,
+  subMonths
+} from "date-fns";
 
 import {
   JobCompensationContainer,
@@ -36,11 +42,12 @@ import JobCompare from "./JobCompare";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import useOnClickOutside from "../../utils/useOnClickOutside";
 import { BETA_TEXT, buildFilterPayload, buildPayload, getOrderedWidgets } from "./helpers";
-import { UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER } from "./apiBuilder";
 import { useFetchWidgetData } from "../../api/detailedInsights";
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
+import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 const JobCompensation = () => {
   const [searchParams] = useSearchParams();
@@ -71,12 +78,31 @@ const JobCompensation = () => {
   const [jobCompareDetails, setJobCompareDetails] = useState(null);
   const wrapperRef = useRef(null);
 
+  const combinedFilters = useMemo(() => {
+    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters;
+    if (!Object.keys(filters || {})?.length) return LOOKER_FILTER_INITIAL_VALUES;
+    let useOldNewTable = "OLD"
+    const startDate = parseDateToCurrentTimezone(dateGlobal?.split(" ")?.[0] || "")
+    if (!!startDate) {
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
+        useOldNewTable = "NEW"
+      }
+    }
+    return {
+      ...filters,
+      ...widgetFilters,
+      date: dateGlobal,
+      useOldNewTable,
+    };
+  }, [globalFilters, widgetFilters])
+
   const {
     data: { data: { data: filterDataRes = [] } = {} } = {},
     isLoading: isFilterDataLoading
   } = useFetchWidgetData(
     buildFilterPayload({
-      filters: globalFilters,
+      filters: combinedFilters,
       filterWidgetApiKey
     })
   );
@@ -92,13 +118,6 @@ const JobCompensation = () => {
   const filterConfig = useMemo(() => {
     return JOB_COMPENSATION_CONFIG_MAP?.filterConfig || null
   }, [])
-
-  const combinedFilters = useMemo(() => {
-    return {
-      ...globalFilters,
-      ...widgetFilters
-    }
-  }, [globalFilters, widgetFilters])
 
   const widgets = useMemo(() => {
     const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
@@ -174,8 +193,6 @@ const JobCompensation = () => {
       toggleBetaPopup(false);
     }
   });
-
-  console.log({ filterWidgetSelections, widgetFilters })
 
   const Load = (flex = "1", widgetId) => (
     <LoadingContainer style={{ flex }} key={widgetId}>

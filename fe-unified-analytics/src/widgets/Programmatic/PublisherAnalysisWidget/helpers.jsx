@@ -2,11 +2,12 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
+import { Circle } from "./styles";
+
 import { formatUAData, getChartHeight } from "../../../utils/helpers";
 
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
-import { Circle } from "./styles";
 
 const COLORS = ["#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -20,12 +21,39 @@ export const isNullData = (data, key) => {
   );
 };
 
-export const normalizeData = (data, config) => {
-  if (config?.isInitialDropdown) {
-    return data.map((item) => ({
-      ...item,
-      [config.publisherKey]: item[config.publisherKey],
-    }));
+export const getInitialDropdownOptions = (data, filters) => {
+  if (!data) {
+    return [];
+  }
+
+  const dimensionOptions = data.map((dataObj) => ({
+    label: dataObj[filters?.metric],
+    value: dataObj[filters?.metric],
+  }));
+
+  return dimensionOptions;
+};
+
+export const getInitialDropdownSelectedOptionValue = (data, filters) => {
+  if (!data?.length || !filters?.metric) return null
+
+  const initialDropdownOption = data?.[0]?.[filters?.metric];
+
+  return initialDropdownOption;
+};
+
+export const normalizeData = (data, config, filters) => {
+  if (!data?.length || !config) return []
+  if (config?.isInitialDropdown && config?.addTotalRowInData) {
+    const entry = data?.find(item => !item?.[filters?.metric])
+    const updatedData = [
+      {
+        ...entry,
+        [filters?.metric]: config?.selectAllOptionNames?.[filters?.metric]
+      },
+      ...data.filter(item => !!item?.[filters?.metric])
+    ]
+    return updatedData
   }
 
   return data
@@ -279,25 +307,4 @@ export const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
   fontSize: "0.9rem",
   fontWeight: "500",
   cursor: "pointer",
-};
-
-export const getInitialDropdownOptions = (data, filters) => {
-  if (!data) {
-    return [];
-  }
-
-  const dimensionOptions = data.map((dataObj) => ({
-    label: dataObj[filters?.metric],
-    value: dataObj[filters?.metric],
-  }));
-
-  return dimensionOptions;
-};
-
-export const getInitialDropdownSelectedOptionValue = (data, filters) => {
-  if (!data?.length || !filters?.metric) return null
-
-  const initialDropdownOption = data?.[0]?.[filters?.metric];
-
-  return initialDropdownOption;
 };

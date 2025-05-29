@@ -36,7 +36,7 @@ const JobCompensationCompareWidget = ({
       return options;
     }
     return null;
-  }, [config, data, uiConfig, filters]);
+  }, [config, data, uiConfig, filters?.metric]);
 
   return (
     <JobCompensationCompareContainer>

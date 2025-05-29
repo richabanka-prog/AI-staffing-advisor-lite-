@@ -59,22 +59,22 @@ export const buildPayload = ({
 }) => {
   if (!filters) return null
 
-  const { Date, ...withoutDate } = filters
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
+    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
-    if (withoutDate[key]) {
-      acc[key] = withoutDate[key]
+    if (filtersWithoutDb[key]) {
+      acc[key] = filtersWithoutDb[key]
     }
     return acc
   }, {})
-  filterMap.date = Date
 
   ADDITIONAL_FILTERS.forEach((item) => {
-    if (withoutDate[item.globalKey]) {
-      filterMap[item.localKey] = withoutDate[item.globalKey]
+    if (filtersWithoutDb[item.globalKey]) {
+      filterMap[item.localKey] = filtersWithoutDb[item.globalKey]
     }
   })
 

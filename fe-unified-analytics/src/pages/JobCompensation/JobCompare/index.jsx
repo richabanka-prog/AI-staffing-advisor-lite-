@@ -47,8 +47,6 @@ const JobCompare = ({ modalData, onClose }) => {
     avgMedianCompensation,
   });
 
-  console.log({ modalData })
-
   return (
     <Modal
       position="center"

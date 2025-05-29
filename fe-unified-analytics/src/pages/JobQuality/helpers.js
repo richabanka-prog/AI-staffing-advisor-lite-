@@ -13,7 +13,7 @@ export const JOB_QUALITY_SCORE_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_ins
 export const JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_content_wise_score"
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "groupFilter", localKey: "entityFilter" }
+  { globalKey: "groupFilter", localKey: "entityFilter" },
 ]
 
 export const parseJobsAggregated = (data, type) => {
@@ -48,8 +48,12 @@ export const buildPayload = ({
 }) => {
   if (!filters) return null
 
-  const { dashboardId, filterId, Date, ...filtersWithoutDb } = filters
-  const keys = [...Object.values(LOOKER_FILTER_KEYS)]
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    "date",
+    "useOldNewTable"
+  ]
 
   const filterMap = keys.reduce((acc, key) => {
     if (filtersWithoutDb[key]) {
@@ -66,7 +70,6 @@ export const buildPayload = ({
     })
   }
 
-  filterMap.date = Date
   const payload = { filters: filterMap }
 
   const widgetIdentifier = getWidgetId({ apiDashboards, widgetId })

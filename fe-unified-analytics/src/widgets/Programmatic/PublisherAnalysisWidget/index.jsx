@@ -23,6 +23,7 @@ import {
   MULTISELECT_DROPDOWN_BUTTON_STYLE,
   MULTISELECT_DROPDOWN_MENU_STYLE,
   MULTISELECT_OPTIONS_CONTAINER_STYLE,
+  normalizeData,
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
@@ -52,9 +53,9 @@ const PublisherAnalysisWidget = ({
 
   const currencyKey = getCurrencyKey(data);
 
-  // const parsedData = useMemo(() => {
-
-  // }, [data, config])
+  const parsedData = useMemo(() => {
+    return normalizeData(data, config, filters)
+  }, [data, config, filters?.metric])
 
   useEffect(() => {
     if (config?.options?.length && !compareOption) {
@@ -63,20 +64,20 @@ const PublisherAnalysisWidget = ({
   }, [config?.options, compareOption]);
 
   useEffect(() => {
-    if (!!data?.length && !!filters?.metric && !initialDropdownSelectedOption) {
+    if (!!parsedData?.length && !!filters?.metric && !initialDropdownSelectedOption) {
       setInitialDropdownSelectedOption(
-        getInitialDropdownSelectedOptionValue(data, filters)
+        getInitialDropdownSelectedOptionValue(parsedData, filters)
       );
     }
-  }, [data, filters?.metric, initialDropdownSelectedOption]);
+  }, [parsedData, filters?.metric, initialDropdownSelectedOption]);
 
   const chartOptions = useMemo(() => {
-    if (!data || data?.length === 0) {
+    if (!parsedData || parsedData?.length === 0) {
       return null;
     }
 
     if (config?.isJobPerformancePieChart) {
-      if (!!data?.length && compareOption && !!config) {
+      if (!!parsedData?.length && compareOption && !!config) {
         if (!initialDropdownSelectedOption) {
           return null;
         }
@@ -85,8 +86,8 @@ const PublisherAnalysisWidget = ({
         const valueKey2 = compareOption.key;
         const display1 = initialDropdownSelectedOption;
         const display2 = compareOption.display;
-        const parsedData = parseData(
-          data,
+        const normalisedData = parseData(
+          parsedData,
           valueKey2,
           config,
           filters,
@@ -94,7 +95,7 @@ const PublisherAnalysisWidget = ({
         );
 
         const circles = generateCircles(
-          parsedData,
+          normalisedData,
           valueKey2,
           currencyKey,
           uiConfig,
@@ -109,7 +110,7 @@ const PublisherAnalysisWidget = ({
         );
         const options = constructChart(
           config,
-          parsedData,
+          normalisedData,
           display1,
           display2,
           valueKey1,
@@ -125,11 +126,11 @@ const PublisherAnalysisWidget = ({
       if (!!data?.length && compareOption && !!config) {
         const [valueKey1, valueKey2] = compareOption.keys;
         const [display1, display2] = compareOption.display;
-        const parsedData = parseData(data, valueKey1);
+        const normalisedData = parseData(parsedData, valueKey1);
 
         const options = constructChart(
           config,
-          parsedData,
+          normalisedData,
           display1,
           display2,
           valueKey1,
@@ -139,14 +140,14 @@ const PublisherAnalysisWidget = ({
           uiConfig
         );
         const circles = generateCircles(
-          parsedData,
+          normalisedData,
           valueKey2,
           currencyKey,
           uiConfig,
           config
         );
         const legends = getLegends(
-          data,
+          normalisedData,
           config.publisherKey,
           "value",
           valueKey1,
@@ -159,7 +160,7 @@ const PublisherAnalysisWidget = ({
     return null;
   }, [
     config,
-    data,
+    parsedData,
     compareOption,
     initialDropdownSelectedOption,
     currencyKey,
@@ -182,10 +183,10 @@ const PublisherAnalysisWidget = ({
             !!config?.showTitle && <Title text={config?.title} />
           }
           {
-            (!!config?.isInitialDropdown && !!data?.length) && (
+            (!!config?.isInitialDropdown && !!parsedData?.length) && (
               <MultiSelectDropdown
                 title={filters?.metric}
-                options={getInitialDropdownOptions(data, filters)}
+                options={getInitialDropdownOptions(parsedData, filters)}
                 selected={initialDropdownSelectedOption}
                 activeDropdown={true}
                 onChange={(option) => {

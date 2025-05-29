@@ -155,7 +155,7 @@ const JobRow = ({
     isLoading: isJobsLoading,
   } = useFetchProgrammaticWidgetData(
     buildPayload({
-      filters: globalFilters,
+      filters,
       type,
       apiDashboards,
       entityId,

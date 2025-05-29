@@ -21,8 +21,12 @@ export const buildPayload = ({
 }) => {
   if (!filters) return null
 
-  const { dashboardId, filterId, Date, ...filtersWithoutDb } = filters
-  const keys = [...Object.values(LOOKER_FILTER_KEYS)]
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    "date",
+    "useOldNewTable"
+  ]
 
   const filterMap = keys.reduce((acc, key) => {
     if (filtersWithoutDb[key]) {
@@ -30,7 +34,7 @@ export const buildPayload = ({
     }
     return acc
   }, {})
-  filterMap.date = Date
+
   const idKey = type === JOBGROUP_GROUP ? LOOKER_FILTER_KEYS.JOB_GROUP_ID : LOOKER_FILTER_KEYS.CAMPAIGN_ID
   filterMap[idKey] = entityId
   const payload = { filters: filterMap }

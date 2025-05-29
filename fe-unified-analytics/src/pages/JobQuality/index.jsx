@@ -1,6 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from 'zustand/react/shallow';
+import {
+  isAfter,
+  isSameDay,
+  startOfMonth,
+  subMonths
+} from "date-fns";
 
 import {
   JobQualityContainer,
@@ -43,7 +49,6 @@ import {
   parseJobInsights,
 } from "./helpers";
 import {
-  DEVICE_SIZES_PX,
   LOOKER_FILTER_INITIAL_VALUES,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
@@ -54,6 +59,7 @@ import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import { useFetchProgrammaticWidgetData } from "../../api/programmatic";
+import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 const ICON_STYLE = { cursor: "pointer" };
 
@@ -95,10 +101,22 @@ const JobQuality = () => {
   const popupRef = useRef(null);
 
   const combinedFilters = useMemo(() => {
-    const params = globalFilters;
-    if (!Object.entries(params || {})?.length)
-      return LOOKER_FILTER_INITIAL_VALUES;
-    return params;
+    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters;
+    if (!Object.keys(filters || {})?.length) return LOOKER_FILTER_INITIAL_VALUES;
+    let useOldNewTable = "OLD"
+    const date = dateGlobal
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    if (!!startDate) {
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
+        useOldNewTable = "NEW"
+      }
+    }
+    return {
+      ...filters,
+      date: dateGlobal,
+      useOldNewTable,
+    };
   }, [globalFilters]);
 
   const {
@@ -253,6 +271,7 @@ const JobQuality = () => {
             </GroupFilter>
           </FiltersContainer>
           <JobDetails
+            filters={combinedFilters}
             jobs={jobsAggregated?.filter((item) =>
               item[groupFilter]
                 .toLocaleLowerCase()

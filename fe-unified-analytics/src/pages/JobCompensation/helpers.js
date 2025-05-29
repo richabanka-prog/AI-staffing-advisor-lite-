@@ -61,6 +61,7 @@ export const buildPayload = ({
   widgets = [],
 }) => {
   if (!filters) return []
+
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget) => {
     const type = (() => {
@@ -71,8 +72,6 @@ export const buildPayload = ({
     })()
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, type })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, type })
-
-    console.log({ queryKey, payload })
 
     return {
       queryKey,
