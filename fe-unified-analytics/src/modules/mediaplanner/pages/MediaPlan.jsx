@@ -33,6 +33,19 @@ import EmptyTableSVG from "../components/Nodata";
 import { DownloadReport } from "../components/DownloadReport";
 import Filter from "../components/filters";
 
+// Campaign Duration Options mapping
+export const CAMPAIGN_DURATION_OPTIONS = [
+  { display: "7 days", value: "WEEKLY" },
+  { display: "30 days", value: "MONTHLY" },
+  { display: "1 year", value: "YEARLY" },
+];
+
+// Helper function to map backend enum value to IrisSelect option array
+const mapDurationValueToOption = (value) => {
+  const option = CAMPAIGN_DURATION_OPTIONS.find((opt) => opt.value === value);
+  return option ? [option] : [CAMPAIGN_DURATION_OPTIONS[1]]; // Default to MONTHLY if not found
+};
+
 const PerfomanceGoalMap = [
   {
     display: "Budget",
@@ -94,12 +107,7 @@ const MediaPlanSMP = () => {
       secondaryGoalValue: null,
     },
     tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
-    campaignDuration: [
-      {
-        value: "30",
-        label: "30 days",
-      },
-    ],
+    campaignDuration: mapDurationValueToOption("MONTHLY"),
     mojoApply: false,
     easyApply: false,
     titleExpansion: false,
@@ -122,6 +130,7 @@ const MediaPlanSMP = () => {
     message: "",
     type: "",
   });
+  const [clientDetails, setClientDetails] = useState(null);
   const formatCurrencyNoDecimals = (
     value,
     currency = "USD",
@@ -921,6 +930,7 @@ const MediaPlanSMP = () => {
         titleExpansions: formState?.titleExpansion || false,
         locationExpansions: formState?.locationExpansion || false,
       },
+      campaignDuration: formState?.campaignDuration[0]?.value || "MONTHLY",
     };
   };
   const generateMediaPlanAPI = async (postData) => {
@@ -992,6 +1002,9 @@ const MediaPlanSMP = () => {
               value: apiResponse?.generateReportInput?.tradingStrategy,
             },
           ],
+          campaignDuration: mapDurationValueToOption(
+            apiResponse?.generateReportInput?.campaignDuration || "MONTHLY"
+          ),
           mojoApply:
             apiResponse?.generateReportInput?.additionalSettings?.mojoApply,
           easyApply:
@@ -1002,9 +1015,6 @@ const MediaPlanSMP = () => {
           locationExpansion:
             apiResponse?.generateReportInput?.additionalSettings
               ?.locationExpansions,
-          defaultCtaPercentage:
-            apiResponse?.generateReportInput?.conversionInput
-              ?.defaultCtaPercentage,
         });
 
         setFormErrors({});
@@ -1022,12 +1032,7 @@ const MediaPlanSMP = () => {
           secondaryGoalValue: null,
         },
         tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
-        campaignDuration: [
-          {
-            value: "30",
-            label: "30 days",
-          },
-        ],
+        campaignDuration: mapDurationValueToOption("MONTHLY"),
         mojoApply: false,
         easyApply: false,
         titleExpansion: false,
@@ -1161,6 +1166,9 @@ const MediaPlanSMP = () => {
               value: apiResponse?.generateReportInput?.tradingStrategy,
             },
           ],
+          campaignDuration: mapDurationValueToOption(
+            apiResponse?.generateReportInput?.campaignDuration || "MONTHLY"
+          ),
           mojoApply:
             apiResponse?.generateReportInput?.additionalSettings?.mojoApply,
           easyApply:
@@ -1193,12 +1201,7 @@ const MediaPlanSMP = () => {
           secondaryGoalValue: null,
         },
         tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
-        campaignDuration: [
-          {
-            value: "30",
-            label: "30 days",
-          },
-        ],
+        campaignDuration: mapDurationValueToOption("MONTHLY"),
         mojoApply: false,
         easyApply: false,
         titleExpansion: false,
@@ -1212,10 +1215,31 @@ const MediaPlanSMP = () => {
       setIsMediaPlanLoading(false);
     }
   };
-
+  const getClientDetails = async (clientId) => {
+    try {
+      const response = await mediaPlannerClient.get(
+        `/client?clientId=${clientId}`
+      );
+      if (response.status === 200 && response?.data) {
+        setClientDetails({
+          customerName: response.data?.customerName,
+          defaultCtaPercentage: response.data?.defaultCtaPercentage,
+        });
+      }
+    } catch (error) {
+      setSnackBarState({
+        open: true,
+        message: "Error fetching customer details",
+        type: "error",
+      });
+      setIsAddEditMode(false);
+      setSelectedClient(null);
+    }
+  };
   useEffect(() => {
     if (customerId) {
       getMediaPlanForCustomerId();
+      getClientDetails(customerId);
     }
   }, [customerId]);
   useEffect(() => {
@@ -1225,12 +1249,7 @@ const MediaPlanSMP = () => {
       athPercentage: "",
       perfomanceGoalsinput: {},
       tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
-      campaignDuration: [
-        {
-          value: "30",
-          label: "30 days",
-        },
-      ],
+      campaignDuration: mapDurationValueToOption("MONTHLY"),
       mojoApply: false,
       easyApply: false,
       titleExpansion: false,
@@ -1324,6 +1343,8 @@ const MediaPlanSMP = () => {
             PerfomanceGoalMap={PerfomanceGoalMap}
             setFormErrors={setFormErrors}
             setMediaPlanData={setMediaPlanData}
+            defaultCtaPercentage={clientDetails?.defaultCtaPercentage}
+            campaignDurationOptions={CAMPAIGN_DURATION_OPTIONS}
           />
         )}
 
@@ -1762,6 +1783,7 @@ const MediaPlanSMP = () => {
                 <DownloadReport
                   selectedSMPCustomerID={customerId}
                   setSnackBarState={setSnackBarState}
+                  customerName={clientDetails?.customerName}
                 />
               </Box>
             </Box>

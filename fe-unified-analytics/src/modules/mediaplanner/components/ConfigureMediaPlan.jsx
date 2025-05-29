@@ -15,6 +15,14 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import ErrorIcon from "@mui/icons-material/Error";
 import AIicon from "./AIicon";
+import { CAMPAIGN_DURATION_OPTIONS } from "../pages/MediaPlan";
+
+// Helper function to map backend enum value to IrisSelect option array
+const mapDurationValueToOption = (value) => {
+  const option = CAMPAIGN_DURATION_OPTIONS.find((opt) => opt.value === value);
+  return option ? [option] : [CAMPAIGN_DURATION_OPTIONS[1]]; // Default to MONTHLY if not found
+};
+
 const StyledDivider = (props) => {
   return (
     <Divider
@@ -36,6 +44,8 @@ const ConfigureMediaPlan = (props) => {
     PerfomanceGoalMap,
     setFormErrors,
     setMediaPlanData,
+    defaultCtaPercentage,
+    campaignDurationOptions,
   } = props;
   const [anchorEl, setAnchorEl] = useState(null);
   const [hoveredField, setHoveredField] = useState(null);
@@ -185,12 +195,7 @@ const ConfigureMediaPlan = (props) => {
         secondaryGoalValue: null,
       },
       tradingStrategy: [{ display: "Balanced", value: "Balanced" }],
-      campaignDuration: [
-        {
-          value: "30",
-          label: "30 days",
-        },
-      ],
+      campaignDuration: mapDurationValueToOption("MONTHLY"),
       mojoApply: false,
       easyApply: false,
       titleExpansion: false,
@@ -305,7 +310,7 @@ const ConfigureMediaPlan = (props) => {
                   onClick={() =>
                     setFormState((prevState) => ({
                       ...prevState,
-                      ctaPercentage: prevState?.defaultCtaPercentage || "",
+                      ctaPercentage: defaultCtaPercentage || "",
                     }))
                   }
                 >
@@ -954,11 +959,13 @@ const ConfigureMediaPlan = (props) => {
                       }}
                     >
                       <IrisSelect
-                        options={[
-                          { display: "15 days", value: "15" },
-                          { display: "30 days", value: "30" },
-                          { display: "60 days", value: "60" },
-                        ]}
+                        options={
+                          campaignDurationOptions || [
+                            { display: "7 days", value: "WEEKLY" },
+                            { display: "30 days", value: "MONTHLY" },
+                            { display: "1 year", value: "YEARLY" },
+                          ]
+                        }
                         selectedValues={formState?.campaignDuration}
                         onSelect={(opt) =>
                           setFormState((prevState) => ({
@@ -970,7 +977,6 @@ const ConfigureMediaPlan = (props) => {
                         placeholder="Select duration"
                         mergeHelperTextElement={false}
                         sx={{ backgroundColor: "#ffffff" }}
-                        disabled={true}
                       />
                     </Box>
                     <StyledDivider />
