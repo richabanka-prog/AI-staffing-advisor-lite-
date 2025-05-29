@@ -9,14 +9,13 @@ import { mediaPlannerClient } from "../../../helpers/axiosClient";
 import { useSearchParams } from "react-router-dom";
 
 export function DownloadReport(props) {
-  const { selectedSMPCustomerID, setSnackBarState } = props;
+  const { selectedSMPCustomerID, setSnackBarState, customerName } = props;
   // const { selectedSMPCustomerName } = useGlobalDataStore(
   //   useShallow((state) => ({
   //     selectedSMPCustomerName: state.selectedSMPCustomerName,
   //   }))
   // );
   const [searchParams, setSearchParams] = useSearchParams();
-  const customerName = searchParams.get("customerName");
   const [isOpen, setIsOpen] = React.useState(false);
   const [reportName, setReportName] = React.useState(
     `Media Plan - ${customerName}`
@@ -33,7 +32,7 @@ export function DownloadReport(props) {
     setIsReportDownloading(true);
     setSnackBarState({
       open: true,
-      message: "Downloading report",
+      message: "Your report is downloading",
       type: "info",
     });
     const postData = {
@@ -59,7 +58,7 @@ export function DownloadReport(props) {
 
           setSnackBarState({
             open: true,
-            message: "Downloaded report",
+            message: "Your report is downloaded",
             type: "success",
           });
         }
@@ -73,6 +72,7 @@ export function DownloadReport(props) {
   React.useEffect(() => {
     setReportName(`Media Plan - ${customerName}`);
   }, [customerName]);
+
   return (
     <Box>
       <Box
