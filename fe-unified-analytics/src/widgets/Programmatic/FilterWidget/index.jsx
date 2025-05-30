@@ -299,7 +299,7 @@ const FilterWidget = ({
     <FilterWidgetContainer>
       <Header addBottomPadding={config.inputType === "radio" && config?.title}>
         {!!config?.title && (
-          <Title text={!!config?.title ? config.title : ""} />
+          <Title text={!!config?.title ? config.title : ""} styles={{ paddingLeft: "2rem" }} />
         )}
         {!!config?.selectionText && (
           <Selection>{config.selectionText}</Selection>
