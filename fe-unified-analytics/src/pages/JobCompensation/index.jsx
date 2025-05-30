@@ -38,16 +38,20 @@ import Icon from "../../components/common/Icon";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import JobCompare from "./JobCompare";
+import Modal from "../../components/common/Modal";
+import ReportDownloadForm from "../Reports/ReportDownloadForm";
 
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import { BETA_TEXT, buildFilterPayload, buildPayload, getOrderedWidgets } from "./helpers";
+import { BETA_TEXT, buildFilterPayload, buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER } from "./apiBuilder";
 import { useFetchWidgetData } from "../../api/detailedInsights";
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
+import { downloadWidget } from "../../services/apis";
 
 const JobCompensation = () => {
   const [searchParams] = useSearchParams();
@@ -76,6 +80,9 @@ const JobCompensation = () => {
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const [isJobCompareOpen, toggleJobCompare] = useState(false);
   const [jobCompareDetails, setJobCompareDetails] = useState(null);
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
+  const [isDownloading, toggleDownloading] = useState(false);
+  const [widgetToDownload, setWidgetToDownload] = useState(null);
   const wrapperRef = useRef(null);
 
   const combinedFilters = useMemo(() => {
@@ -178,6 +185,25 @@ const JobCompensation = () => {
     setWidgetFilters({ metric: Object.values(filters)[0] });
     setFilterWidgetSelections(Object.values(filters));
   };
+
+  const handleDownload = async (format) => {
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters: combinedFilters })
+        const params = { format }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
+        parseDownloadedFile({ response, format, name: widget.downloadedFileName })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  }
 
   useEffect(() => {
     if (!!filterConfig?.defaultFilters) {
@@ -298,6 +324,20 @@ const JobCompensation = () => {
               toggleJobCompare(false)
               setJobCompareDetails(null)
             }} />
+          )
+        }
+        {
+          isDownloadPopupOpen && (
+            <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
+              <ReportDownloadForm
+                options={DOWNLOAD_FORMAT_OPTIONS}
+                showLoadingIcon
+                isLoading={isDownloading}
+                onSubmit={handleDownload}
+                onClose={() => {
+                  toggleDownloadPopup(false)
+                }} />
+            </Modal>
           )
         }
       </Body >

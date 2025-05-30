@@ -10,6 +10,12 @@ export const JobCompensationContainer = styled.div`
   gap: 1rem;
   height: calc(100vh - 3.5rem);
   padding: 2rem;
+
+  .DownloadModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `;
 export const Header = styled.div`
   display: flex;

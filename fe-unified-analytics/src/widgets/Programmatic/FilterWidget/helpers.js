@@ -18,7 +18,7 @@ export const getGroups = (data, config) => {
 };
 
 export const filterSourceWiseData = (data, filter, config, groupName) => {
-  if (!data?.length || !config) {
+  if (!data?.length || !config || !filter) {
     return []
   }
 

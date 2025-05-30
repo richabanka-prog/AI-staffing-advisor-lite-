@@ -152,7 +152,7 @@ const FilterWidget = ({
   const filteredData = useMemo(() => {
     if (!!data) {
       if (dashboardId?.startsWith(SOURCE_WISE_WIDGET_IDENTIFIER)) {
-        let filter = filters[0];
+        let filter = filters?.[0];
         return filterSourceWiseData(data, filter, config, "Compare by");
       }
       return data;
