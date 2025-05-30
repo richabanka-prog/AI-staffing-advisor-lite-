@@ -292,6 +292,8 @@ export const DROPDOWN_BUTTON_STYLE = {
 export const MULTISELECT_DROPDOWN_MENU_STYLE = {
   marginTop: "0",
   zIndex: "3",
+  minWidth: "10rem",
+  width: "100%"
 };
 
 export const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
@@ -311,4 +313,6 @@ export const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
   fontSize: "0.9rem",
   fontWeight: "500",
   cursor: "pointer",
+  minWidth: "6rem",
+  width: "100%"
 };

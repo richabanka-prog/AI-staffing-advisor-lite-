@@ -231,11 +231,8 @@ const PublisherAnalysisWidget = ({
                 }}
                 customOptionStyle={CUSTOM_OPTION_STYLE}
                 className="Publisher__dropdown"
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                dropdownButtonStyle={{ minWidth: "4rem" }}
+                customOptionsContainerStyle={{ minWidth: "4rem", width: "100%" }}
               />
             )
           }

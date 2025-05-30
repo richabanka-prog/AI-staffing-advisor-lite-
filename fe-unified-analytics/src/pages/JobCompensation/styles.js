@@ -70,8 +70,9 @@ export const Row = styled.div`
 
   & > * {
     width: 100%;
-    min-height: 350px;
+    min-height: 300px;
     height: 100%;
+    overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
   }
 `;
 

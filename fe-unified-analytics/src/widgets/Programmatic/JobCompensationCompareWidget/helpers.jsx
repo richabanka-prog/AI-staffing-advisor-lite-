@@ -43,7 +43,7 @@ export const constructChartOptions = ({
       type: "column",
       panning: true,
       zoomType: "x",
-      height: getChartHeight(uiConfig?.width, config, 230, 280, 280),
+      height: getChartHeight(uiConfig?.width, config, 230, 250, 220),
     },
     title: null,
     credits: {
