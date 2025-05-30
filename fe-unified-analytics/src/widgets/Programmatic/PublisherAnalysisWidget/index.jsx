@@ -64,12 +64,12 @@ const PublisherAnalysisWidget = ({
   }, [config?.options, compareOption]);
 
   useEffect(() => {
-    if (!!parsedData?.length && !!filters?.metric && !initialDropdownSelectedOption) {
+    if (!!parsedData?.length && !!filters?.metric) {
       setInitialDropdownSelectedOption(
         getInitialDropdownSelectedOptionValue(parsedData, filters)
       );
     }
-  }, [parsedData, filters?.metric, initialDropdownSelectedOption]);
+  }, [parsedData, filters?.metric]);
 
   const chartOptions = useMemo(() => {
     if (!parsedData || parsedData?.length === 0) {

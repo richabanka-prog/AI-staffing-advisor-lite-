@@ -25,6 +25,7 @@ export const WidgetsContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 3;
+  overflow: auto;
 
   ${HiringFunnelContainer} {
     border-radius: 1rem;
@@ -47,18 +48,11 @@ export const SkeletonContainer = styled.div`
   flex: 1;
   border-radius: 1rem;
   background-color: #ffffff;
-  overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
 `;
 
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
   flex: 1;
-  overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
-
-  & > * {
-    width: 100%;
-    min-height: 350px;
-    height: 100%;
-  }
+  max-height: ${({ isLoading, index }) => (!isLoading && index === 0) ? "41vh" : "none"};
 `;

@@ -37,8 +37,9 @@ export const WidgetsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 75%;
   height: 100%;
-  flex: 1 1 auto;
+  flex: 3;
   overflow-y: auto;
 `;
 export const LoadingContainer = styled.div`
@@ -58,22 +59,14 @@ export const SkeletonContainer = styled.div`
   flex: 1;
   border-radius: 1rem;
   background-color: #ffffff;
-  overflow: hidden;
-  overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
+  overflow-x: hidden;
 `;
 
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
   flex: 1;
-  overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
-
-  & > * {
-    width: 100%;
-    min-height: 300px;
-    height: 100%;
-    overflow: ${({ shouldScroll }) => shouldScroll ? "auto" : "none"};
-  }
+  max-height: ${({ isLoading, index }) => (!isLoading && index === 0) ? "38vh" : "none"};
 `;
 
 export const HomeButtonLink = styled.div`

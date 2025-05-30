@@ -77,6 +77,9 @@ export const constructChartOptions = ({
           );
         },
       },
+      scrollbar: {
+        enabled: true,
+      },
     },
     yAxis: {
       min: 0,
@@ -134,9 +137,6 @@ export const constructChartOptions = ({
     },
     legend: {
       enabled: false,
-    },
-    scrollbar: {
-      enabled: true,
     },
     series: getSeries(config, data),
   };

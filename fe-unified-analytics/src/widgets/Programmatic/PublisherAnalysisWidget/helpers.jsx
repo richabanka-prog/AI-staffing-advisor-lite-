@@ -72,6 +72,7 @@ export const parseData = (
       (dataObj) =>
         dataObj[filters?.metric] === initialDropdownSelectedOption
     );
+    if (!initialDropdownSelectedData) return []
 
     const parsedData = config.legends.map((dataObj) => ({
       key: dataObj.key,

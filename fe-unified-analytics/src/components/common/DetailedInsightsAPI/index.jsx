@@ -17,7 +17,7 @@ import WidgetLoader from '../WidgetLoader';
 import { alert } from '../Toast';
 
 import { useFetchWidgetData } from '../../../api/detailedInsights';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { useGlobalDataStore } from '../../../stores/global';
 import {
   buildFilterPayload,
   buildPayload,
@@ -230,7 +230,7 @@ const DetailedInsightsAPI = ({
       <WidgetsContainer>
         {
           !!widgets?.length && widgets.map((row, index) => (
-            <Row key={row[0]?.widgetId} shouldScroll={index !== 0}>
+            <Row key={row[0]?.widgetId} index={index} isLoading={areWidgetsLoading || Object.values(loaders).some(item => item)}>
               {
                 row.map(widget => (
                   (loaders[widget.widgetId] || areWidgetsLoading) ? Load(widget.widgetPosition.width, widget.widgetId) : (

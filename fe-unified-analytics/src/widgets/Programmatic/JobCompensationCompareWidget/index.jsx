@@ -1,4 +1,6 @@
 import React, { useMemo } from "react";
+import Highcharts from "highcharts/highstock";
+import HighchartsReact from "highcharts-react-official";
 
 import {
   JobCompensationCompareContainer,
@@ -13,7 +15,6 @@ import { constructChartOptions, ENTITY_PLURAL, getTitle } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
-import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { chunkArray } from "../../../utils/helpers";
@@ -62,7 +63,13 @@ const JobCompensationCompareWidget = ({
           !chartOptions && <WidgetEmptyState />
         }
         {
-          !!chartOptions && <Chart options={chartOptions} />
+          !!chartOptions && (
+            <HighchartsReact
+              highcharts={Highcharts}
+              options={chartOptions}
+              immutable
+            />
+          )
         }
       </Body>
       <Footer>

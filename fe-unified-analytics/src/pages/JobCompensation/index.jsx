@@ -286,7 +286,7 @@ const JobCompensation = () => {
         <WidgetsContainer>
           {
             !!widgets?.length && widgets.map((row, index) => (
-              <Row key={row[0]?.widgetId} shouldScroll={index !== 0}>
+              <Row key={row[0]?.widgetId} isLoading={Object.values(loaders).some(item => item)} index={index}>
                 {
                   row.map(widget => (
                     loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
