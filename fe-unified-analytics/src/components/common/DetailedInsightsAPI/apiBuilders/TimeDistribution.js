@@ -148,7 +148,6 @@ export const TABLE_CONFIG = {
   "fillEmptyRows": true,
   "dynamicRows": false,
   "dynamicColumns": false,
-  "dataTargetColumn": "Spend",
   "titleKey": "Dimension Selected",
   "currencyKey": "Currency",
   "columns": [

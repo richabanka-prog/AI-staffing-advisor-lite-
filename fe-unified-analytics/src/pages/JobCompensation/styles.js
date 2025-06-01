@@ -1,9 +1,6 @@
 import styled from "styled-components";
-import { PublisherAnalysisContainer } from "../../widgets/Programmatic/PublisherAnalysisWidget/styles";
-import { JobCompensationCompareContainer } from "../../widgets/Programmatic/JobCompensationCompareWidget/styles";
 
 export const JobCompensationContainer = styled.div`
-  /* background: #ffffff; */
   position: relative;
   display: flex;
   flex-direction: column;
@@ -16,6 +13,15 @@ export const JobCompensationContainer = styled.div`
     justify-content: center;
     align-items: center;
   }
+`;
+
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  height: 100%;
+  width: 75%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 export const Header = styled.div`
   display: flex;

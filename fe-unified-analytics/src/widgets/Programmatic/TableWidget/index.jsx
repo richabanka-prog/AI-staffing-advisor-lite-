@@ -13,12 +13,12 @@ import {
   getColumnDetails,
   getColumnHead,
   getSortedData,
+  getCurrencyKey,
 } from "./helpers";
 import {
   formatUAData,
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
-  getCurrencyKey,
 } from "../../../utils/helpers";
 import {
   MIXPANEL_ATTRIBUTES_KEY,

@@ -21,6 +21,9 @@ import {
   Header,
   ContentContainer,
   JobsContainer,
+  HomeButtonLink,
+  HomeButtomText,
+  TitleContainer,
 } from "./styles";
 
 import Icon from "../../components/common/Icon";
@@ -122,6 +125,7 @@ const JobQuality = () => {
   const {
     data: { data: { data: jobsAggregated = [] } = {} } = {},
     isLoading: isJobsAggregationLoading,
+    isIdle: isJobsAggregationIdle,
   } = useFetchProgrammaticWidgetData(
     buildPayload({
       filters: { ...combinedFilters, groupFilter: groupFilter },
@@ -134,6 +138,7 @@ const JobQuality = () => {
   const {
     data: { data: { data: jobScore = [] } = {} } = {},
     isLoading: isJobsScoreLoading,
+    isIdle: isJobsScoreIdle,
   } = useFetchProgrammaticWidgetData(
     buildPayload({
       filters: combinedFilters,
@@ -146,6 +151,7 @@ const JobQuality = () => {
   const {
     data: { data: { data: jobInsights = [] } = {} } = {},
     isLoading: isJobsInsightsLoading,
+    isIdle: isJobsInsightsIdle,
   } = useFetchProgrammaticWidgetData(
     buildPayload({
       filters: combinedFilters,
@@ -176,7 +182,6 @@ const JobQuality = () => {
   };
 
   const handleGetScore = (job) => {
-    console.log({ job });
     setScoreJob(job);
     toggleGetScore(true);
   };
@@ -206,41 +211,46 @@ const JobQuality = () => {
   return (
     <JobQualityContainer>
       <Header>
-        <Icon
-          name="chevron-left-black"
-          style={{ cursor: "pointer" }}
-          onClick={handleNavigateToHome}
-        />
-        <Title
-          text={"Quality of jobs"}
-          styles={{
-            color: "var(--gray-900, #101828)",
-            fontSize: "1.25rem",
-            fontStyle: "normal",
-            fontWeight: 600,
-            lineHeight: "2.25rem",
-          }}
-        />
-        <BetaText
-          onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}
-        >
-          beta
-          <Icon name="info" alt="info" />
-          {isBetaPopupExpanded && (
-            <div ref={popupRef}>
-              <InfoContainer>
-                <InfoTitle>Beta feature</InfoTitle>
-                {BETA_TEXT[0]}
-                <Link
-                  href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}
-                >
-                  {BETA_TEXT[1]}
-                </Link>
-              </InfoContainer>
-              <Arrow />
-            </div>
-          )}
-        </BetaText>
+        <HomeButtonLink>
+          <Icon
+            name="arrow-circle-left"
+            onClick={handleNavigateToHome}
+            style={{ cursor: "pointer" }}
+          />{" "}
+          <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
+        </HomeButtonLink>
+        <TitleContainer>
+          <Title
+            text={"Quality of jobs"}
+            styles={{
+              color: "var(--gray-900, #101828)",
+              fontSize: "1.25rem",
+              fontStyle: "normal",
+              fontWeight: 600,
+              lineHeight: "2.25rem",
+            }}
+          />
+          <BetaText
+            onClick={() => toggleBetaPopup(!isBetaPopupExpanded)}
+          >
+            beta
+            <Icon name="info" alt="info" />
+            {isBetaPopupExpanded && (
+              <div ref={popupRef}>
+                <InfoContainer>
+                  <InfoTitle>Beta feature</InfoTitle>
+                  {BETA_TEXT[0]}
+                  <Link
+                    href={`mailto:${UNIFIED_ANALYTICS_FEEDBACK_EMAIL}`}
+                  >
+                    {BETA_TEXT[1]}
+                  </Link>
+                </InfoContainer>
+                <Arrow />
+              </div>
+            )}
+          </BetaText>
+        </TitleContainer>
       </Header>
       <ContentContainer>
         <JobsContainer>
@@ -278,7 +288,7 @@ const JobQuality = () => {
                 .includes(searchQuery.toLocaleLowerCase())
             )}
             type={groupFilter}
-            isLoading={isJobsAggregationLoading}
+            isLoading={isJobsAggregationLoading || isJobsAggregationIdle}
             onGetScore={handleGetScore}
             onJobExpand={handleJobExpand}
           />
@@ -292,11 +302,11 @@ const JobQuality = () => {
               showSubtitle: true,
             }}
             data={jobScore}
-            isLoading={isJobsScoreLoading}
+            isLoading={isJobsScoreLoading || isJobsScoreIdle}
           />
           <ParameterVsScore
             scores={parseJobInsights(jobInsights)}
-            isLoading={isJobsInsightsLoading}
+            isLoading={isJobsInsightsLoading || isJobsInsightsIdle}
           />
         </ScoreContainer>
       </ContentContainer>

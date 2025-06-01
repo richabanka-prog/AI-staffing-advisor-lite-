@@ -32,6 +32,7 @@ import {
   InfoTitle,
   Row,
   SkeletonContainer,
+  EmptyContainer,
 } from "./styles";
 
 import Icon from "../../components/common/Icon";
@@ -40,6 +41,7 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import JobCompare from "./JobCompare";
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import Loader from "../../components/common/Loader";
 
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import useOnClickOutside from "../../utils/useOnClickOutside";
@@ -153,7 +155,7 @@ const JobCompensation = () => {
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading
+        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders
@@ -166,7 +168,6 @@ const JobCompensation = () => {
       .reduce((acc, widget, index) => {
         const data = apiResponse[index]?.data
         if (!data) return { ...acc, [widget.widgetId]: [] }
-        // return { ...acc, [widget.widgetId]: processWidgetData({ data: data?.data?.data, filters: combinedFilters, widget }) }
         return { ...acc, [widget.widgetId]: data?.data?.data }
       }, {})
     return widgetData
@@ -283,41 +284,52 @@ const JobCompensation = () => {
             )
           }
         </FiltersContainer>
-        <WidgetsContainer>
-          {
-            !!widgets?.length && widgets.map((row, index) => (
-              <Row key={row[0]?.widgetId} isLoading={Object.values(loaders).some(item => item)} index={index}>
-                {
-                  row.map(widget => (
-                    loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                      <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                        <widget.component
-                          data={widgetDataMap[widget.widgetId]}
-                          config={widget?.config}
-                          filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId], type: widget?.widgetId.includes("table") ? "table" : "graph" }) : null}
-                          onFilterChange={(filters) => {
-                            setWidgetFilters((sf) => ({
-                              ...sf,
-                              ...filters,
-                            }));
-                          }}
-                          onDownload={() => {
-                            toggleDownloadPopup(true)
-                            setWidgetToDownload(widget.widgetId)
-                          }}
-                          onClickJobCompareLink={(jsDetails) => {
-                            setJobCompareDetails(jsDetails)
-                            toggleJobCompare(true)
-                          }}
-                        />
-                      </SkeletonContainer>
-                    )
-                  ))
-                }
-              </Row>
-            ))
-          }
-        </WidgetsContainer>
+        {
+          !!widgets?.length && (
+            <WidgetsContainer>
+              {
+                !!widgets?.length && widgets.map((row, index) => (
+                  <Row key={row[0]?.widgetId} isLoading={Object.values(loaders).some(item => item)} index={index}>
+                    {
+                      row.map(widget => (
+                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
+                          <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                            <widget.component
+                              data={widgetDataMap[widget.widgetId]}
+                              config={widget?.config}
+                              filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId], type: widget?.widgetId.includes("table") ? "table" : "graph" }) : null}
+                              onFilterChange={(filters) => {
+                                setWidgetFilters((sf) => ({
+                                  ...sf,
+                                  ...filters,
+                                }));
+                              }}
+                              onDownload={() => {
+                                toggleDownloadPopup(true)
+                                setWidgetToDownload(widget.widgetId)
+                              }}
+                              onClickJobCompareLink={(jsDetails) => {
+                                setJobCompareDetails(jsDetails)
+                                toggleJobCompare(true)
+                              }}
+                            />
+                          </SkeletonContainer>
+                        )
+                      ))
+                    }
+                  </Row>
+                ))
+              }
+            </WidgetsContainer>
+          )
+        }
+        {
+          !widgets?.length && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
+        }
         {
           isJobCompareOpen && (
             <JobCompare modalData={jobCompareDetails} onClose={() => {

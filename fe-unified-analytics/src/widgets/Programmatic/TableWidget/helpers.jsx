@@ -1,3 +1,5 @@
+import { CURRENCY_KEYS, CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+
 export const DifferenceFromMedian = ({ value }) => {
   const containerStyle = {
     display: "flex",
@@ -121,4 +123,22 @@ export const getSortedData = (unsortedData, sortOrder) => {
   });
 
   return sortedData;
+};
+
+export const getCurrencyKey = (data) => {
+  if (!data || data.length === 0) {
+    return CURRENCY_KEYS.DOLLAR;
+  }
+
+  const firstDataObj = data[0];
+
+  for (const key in firstDataObj) {
+    if (key.toLocaleLowerCase().endsWith("currency") && typeof firstDataObj[key] === 'object' && Object.keys(firstDataObj[key]).length > 0) {
+      const currKey = Object.keys(firstDataObj[key])[0];
+      return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key][currKey]];
+    } else if (key.toLocaleLowerCase().endsWith("currency") && firstDataObj[key]) {
+      return CURRENCY_SIGN_TO_KEY_MAP[firstDataObj[key]];
+    }
+  }
+  return CURRENCY_KEYS.DOLLAR;
 };
