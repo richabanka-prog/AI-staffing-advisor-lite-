@@ -500,7 +500,6 @@ class Calendar extends PureComponent {
                 axis={isVertical ? 'y' : 'x'}
                 itemRenderer={(index, key) => {
                   const monthStep = addMonths(minDate, index);
-                  console.log("estimateMonthSize", this.estimateMonthSize(index));
                   return (
                     <Month
                       {...this.props}

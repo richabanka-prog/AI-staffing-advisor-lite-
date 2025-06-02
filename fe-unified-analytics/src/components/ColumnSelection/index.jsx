@@ -48,7 +48,17 @@ const ColumnSelection = ({
   const handleReset = () => {
     setSelectedDimensions([])
     setSelectedMetrics([])
-    setColumnOrder([])
+    let newOrder = [
+      {
+        title: COLUMN_ORDER[0].title,
+        options: []
+      },
+      {
+        title: COLUMN_ORDER[1].title,
+        options: []
+      }
+    ]
+    setColumnOrder(newOrder)
   }
 
   const handleDimensionSelection = (dimens) => {

@@ -650,7 +650,6 @@ const Reports = ({
       setLookFilters(lf => ({ ...lf, ...filters }))
     }
     if (date) {
-      if (selectedDate) return
       const [d1, d2] = date.split(" to ");
       const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
       const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
@@ -658,7 +657,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [searchParams, selectedTab, selectedDate]);
+  }, [searchParams, selectedTab]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)

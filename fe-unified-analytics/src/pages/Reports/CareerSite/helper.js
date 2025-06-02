@@ -160,7 +160,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
  }
 
  export const getFormattedData = (data, columns) => {
-   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.dimensions[0]?.options);
+   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.dimensions);
     
    const bounceRateMetric = columns?.order[1]?.options?.find((item) => item.name === 'Bounce rate');
    const visitedJobsPageMetric = columns?.order[1]?.options?.find((item) => item.name === 'Visited jobs page');
