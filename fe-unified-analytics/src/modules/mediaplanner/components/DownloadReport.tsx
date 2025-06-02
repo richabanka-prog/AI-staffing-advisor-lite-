@@ -24,6 +24,8 @@ export function DownloadReport(props) {
     { display: "ALL", value: "ALL" },
   ]);
   const [isReportDownloading, setIsReportDownloading] = React.useState(false);
+  const [hasInvalidChar, setHasInvalidChar] = React.useState(false);
+  const [exceedsCharLimit, setExceedsCharLimit] = React.useState(false);
   const onClose = () => {
     setIsOpen(false);
   };
@@ -51,7 +53,7 @@ export function DownloadReport(props) {
         if (apiResponse.unsignedUrl) {
           const link = document.createElement("a");
           link.href = apiResponse.unsignedUrl;
-          link.setAttribute("download", "file"); // You can set a default file name here
+          link.setAttribute("download", apiResponse.fileName || "report"); // Use fileName from API response
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -139,19 +141,45 @@ export function DownloadReport(props) {
               name="reportName"
               value={reportName}
               placeholder="Enter here"
-              error={!reportName}
+              error={!reportName || hasInvalidChar || exceedsCharLimit}
               helperText={
-                !reportName && (
+                (!reportName || hasInvalidChar || exceedsCharLimit) && (
                   <Box display={"flex"} alignItems={"center"} gap={0.25}>
                     <ErrorIcon
                       sx={{ height: "16px", width: "16px" }}
                       color="error"
                     />
-                    <span>Required</span>
+                    <span style={{ color: "#d32f2f" }}>
+                      {!reportName
+                        ? "Required"
+                        : exceedsCharLimit
+                        ? "Max. character limit is 70"
+                        : "Only following special characters allowed . , - _ ()"}
+                    </span>
                   </Box>
                 )
               }
-              onChange={(e) => setReportName(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+
+                // Check character limit first
+                if (value.length > 70) {
+                  setExceedsCharLimit(true);
+                  return; // Don't update the field value
+                }
+
+                // Allow letters, numbers, spaces, and specific special characters: . , - _ ( )
+                const regex = /^[a-zA-Z0-9.,\-_() ]*$/;
+
+                if (regex.test(value)) {
+                  setReportName(value);
+                  setHasInvalidChar(false);
+                  setExceedsCharLimit(false);
+                } else {
+                  setHasInvalidChar(true);
+                  setExceedsCharLimit(false);
+                }
+              }}
               mergeHelperTextElement={false}
             />
           </Box>
@@ -213,7 +241,12 @@ export function DownloadReport(props) {
 
             <IrisButton
               variant="contained"
-              disabled={!reportName || !reportLevel}
+              disabled={
+                !reportName ||
+                !reportLevel ||
+                hasInvalidChar ||
+                exceedsCharLimit
+              }
               onClick={handleDownloadReport}
             >
               {!isReportDownloading ? (
