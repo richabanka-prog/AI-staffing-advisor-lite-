@@ -311,6 +311,12 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
     ]
   },
   {
+    title: "Publisher",
+    options: [
+      { name: "Publisher name", key: "expansion_report.publisher_name" }
+    ]
+  },
+  {
     title: "Date",
     options: [
       { name: "Day wise", key: "expansion_report.formated_date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
