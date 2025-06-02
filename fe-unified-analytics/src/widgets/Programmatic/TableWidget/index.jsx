@@ -168,23 +168,33 @@ const TableWidget = ({
       return "-";
     }
 
-    if (typeof value === "number" && type === "annualCompensation")
+    if (typeof value === "number" && type === "annualCompensation") {
       return (
         <div className="Table__text">
           <>
             <span style={{ textTransform: "capitalize", fontSize: "1rem" }}>
-              {formatUAData({
-                value,
-                currency,
-                placeholder: "-",
-                column: type,
-                maxDecimal: 1,
-              })}
+              {
+                !value ? "-" : formatUAData({
+                  value,
+                  currency,
+                  placeholder: "-",
+                  column: type,
+                  maxDecimal: 1,
+                })
+              }
             </span>
-            &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
+            {
+              !!value && (
+                <>
+                  &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
+                </>
+              )
+            }
+
           </>
         </div>
       );
+    }
     if (typeof value === "string" && type === "percentage")
       return <div className="Table__text right-aligned">{value}</div>;
     if (typeof value === "string") return value;
