@@ -256,7 +256,7 @@ const MarketInsights = () => {
   }, [categories, searchParams, setSearchParams]);
 
   useEffect(() => {
-    const hasLocationsLoaded = !!locations?.length && (locations.length !== 1 && locations[0].id !== DEFAULT_LOCATION_ID)
+    const hasLocationsLoaded = !!locations?.length && (locations.length === 1 ? locations[0].id !== DEFAULT_LOCATION_ID : true)
     if (hasLocationsLoaded && !!selectedTab) {
       const params = Object.fromEntries([...searchParams]);
       const categoryId = params[SEARCH_PARAMS_KEYS.CATEGORY_ID];
