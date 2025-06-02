@@ -588,12 +588,18 @@ const AddOrEditCustomer = (props) => {
               placeholder="Enter default CTA%"
               value={formState.defaultCtaPercentage}
               fieldLabel="Default CTA"
-              onChange={(e) =>
-                setFormState((prevState) => ({
-                  ...prevState,
-                  defaultCtaPercentage: e.target.value,
-                }))
-              }
+              onChange={(e) => {
+                const value = e.target.value;
+                // Allow empty string, numbers with up to 1 decimal place
+                const regex = /^(\d*\.?\d{0,1})$/;
+
+                if (value === "" || regex.test(value)) {
+                  setFormState((prevState) => ({
+                    ...prevState,
+                    defaultCtaPercentage: value,
+                  }));
+                }
+              }}
               required
               sx={{
                 width: "420px",

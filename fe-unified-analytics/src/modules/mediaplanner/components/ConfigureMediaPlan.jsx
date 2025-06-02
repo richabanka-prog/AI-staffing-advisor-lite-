@@ -307,12 +307,16 @@ const ConfigureMediaPlan = (props) => {
                   variant="body2Regular"
                   color="primary.main"
                   sx={{ cursor: "pointer" }}
-                  onClick={() =>
+                  onClick={() => {
                     setFormState((prevState) => ({
                       ...prevState,
                       ctaPercentage: defaultCtaPercentage || "",
-                    }))
-                  }
+                    }));
+                    setFormErrors((prevState) => ({
+                      ...prevState,
+                      ctaPercentage: null,
+                    }));
+                  }}
                 >
                   Restore
                 </Typography>

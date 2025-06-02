@@ -214,7 +214,7 @@ const MediaPlanSMP = () => {
       if (/^\d*\.?\d{0,1}$/.test(value)) {
         // Convert to number if it's a valid decimal number, otherwise keep as empty string
         const numValue = parseFloat(value);
-        if (numValue === 0 || numValue === "0") {
+        if (!isNaN(numValue) && numValue === 0) {
           updateFormState(field, value);
           setFormErrors((prev) => ({
             ...prev,
@@ -257,7 +257,7 @@ const MediaPlanSMP = () => {
       if (/^\d*\.?\d{0,1}$/.test(value)) {
         const [parent, child] = field.split(".");
         const numValue = parseFloat(value);
-        if (numValue === 0 || numValue === "0") {
+        if (!isNaN(numValue) && numValue === 0) {
           updateFormState(field, value);
           setFormErrors((prev) => ({
             ...prev,
@@ -390,7 +390,7 @@ const MediaPlanSMP = () => {
     totalRecords: 0,
     pageSize: 5,
     sortField: "budgetAllocated",
-    sortOrder: 1,
+    sortOrder: -1,
   });
 
   // Force re-render when table view mode changes
@@ -402,7 +402,7 @@ const MediaPlanSMP = () => {
       ...prev,
       pageIndex: 0,
       sortField: "budgetAllocated",
-      sortOrder: 1, // Use 1 for ascending instead of "asc"
+      sortOrder: -1, // Use 1 for ascending instead of "asc"
     }));
 
     // Force table to re-render by changing its key
@@ -450,6 +450,7 @@ const MediaPlanSMP = () => {
                   textAlign: "right",
                   whiteSpace: "nowrap",
                 },
+                isSortable: true,
                 subHeadSXProps: {
                   textAlign: "right",
                 },
@@ -488,6 +489,7 @@ const MediaPlanSMP = () => {
                   textAlign: "right",
                   whiteSpace: "nowrap",
                 },
+                isSortable: true,
                 subHeadSXProps: {
                   textAlign: "right",
                 },
@@ -538,6 +540,7 @@ const MediaPlanSMP = () => {
                 subHeadSXProps: {
                   textAlign: "right",
                 },
+                isSortable: true,
                 subHeaderType: "custom",
                 customSubHeaderComponent: (row) => (
                   <Box>
@@ -576,6 +579,7 @@ const MediaPlanSMP = () => {
                 subHeadSXProps: {
                   textAlign: "right",
                 },
+                isSortable: true,
                 subHeaderType: "custom",
                 customSubHeaderComponent: (row) => (
                   <Box>
@@ -690,6 +694,54 @@ const MediaPlanSMP = () => {
         // Return paginated data
         return rows.slice(startIndex, endIndex);
       } else if (type === "subheaderData") {
+        // Calculate summary from filtered data if filtering is applied
+        if (filteredCampaignData && filteredCampaignData.length > 0) {
+          const filteredSummary = filteredCampaignData.reduce(
+            (acc, row) => {
+              acc.budgetAllocated += row.budgetAllocated || 0;
+              acc.expectedApplies += row.expectedApplies || 0;
+              acc.totalJobs += row.totalJobs || 0;
+              acc.originalJobs += row.jobs?.originalJobs || 0;
+              acc.expandedJobs += row.jobs?.expandedJobs || 0;
+              acc.expectedHires += row.expectedHires || 0;
+              return acc;
+            },
+            {
+              budgetAllocated: 0,
+              expectedApplies: 0,
+              totalJobs: 0,
+              originalJobs: 0,
+              expandedJobs: 0,
+              expectedHires: 0,
+            }
+          );
+
+          // Calculate weighted average for CPA and CPH
+          const totalApplies = filteredSummary.expectedApplies;
+          const totalHires = filteredSummary.expectedHires;
+          const totalBudget = filteredSummary.budgetAllocated;
+
+          const avgCPA = totalApplies > 0 ? totalBudget / totalApplies : 0;
+          const avgCPH = totalHires > 0 ? totalBudget / totalHires : 0;
+
+          return {
+            campaignName: "Total",
+            budgetAllocated: formatCurrencyNoDecimals(
+              filteredSummary.budgetAllocated,
+              "USD",
+              "en-US"
+            ),
+            expectedCPA: formatCurrencyNoDecimals(avgCPA, "USD", "en-US"),
+            expectedApplies: formatNumber(filteredSummary.expectedApplies),
+            totalJobs: formatNumber(filteredSummary.totalJobs),
+            originalJobs: formatNumber(filteredSummary.originalJobs),
+            expandedJobs: formatNumber(filteredSummary.expandedJobs),
+            expectedHires: formatNumber(filteredSummary.expectedHires),
+            expectedCPH: formatCurrencyNoDecimals(avgCPH, "USD", "en-US"),
+          };
+        }
+
+        // Use original summary data if no filtering is applied
         if (!summaryData) return null;
 
         return {
@@ -840,7 +892,7 @@ const MediaPlanSMP = () => {
     if (
       !formState.ctaPercentage ||
       formState.ctaPercentage === "" ||
-      formState.ctaPercentage?.toString() === "0"
+      parseFloat(formState.ctaPercentage) === 0
     ) {
       errors.ctaPercentage = "This field is Mandatory";
     }
@@ -849,7 +901,7 @@ const MediaPlanSMP = () => {
       requiresATH() &&
       (!formState.athPercentage ||
         formState.athPercentage === "" ||
-        formState.athPercentage?.toString() === "0")
+        parseFloat(formState.athPercentage) === 0)
     ) {
       errors.athPercentage = "This field is Mandatory";
     }
@@ -858,7 +910,7 @@ const MediaPlanSMP = () => {
       if (
         formState.perfomanceGoalsinput.primaryGoalValue === "" ||
         formState.perfomanceGoalsinput.primaryGoalValue === null ||
-        formState.perfomanceGoalsinput.primaryGoalValue?.toString() === "0"
+        parseFloat(formState.perfomanceGoalsinput.primaryGoalValue) === 0
       ) {
         errors = {
           ...errors,
@@ -1279,7 +1331,7 @@ const MediaPlanSMP = () => {
       {snackBarstate.open && (
         <Snackbar
           open={snackBarstate.open}
-          autoHideDuration={6000}
+          autoHideDuration={3000}
           onClose={() => setSnackBarState({ open: false })}
           anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
           sx={{
