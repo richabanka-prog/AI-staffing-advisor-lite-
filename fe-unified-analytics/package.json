@@ -58,7 +58,6 @@
     "cronstrue": "^2.48.0",
     "date-fns": "^2.29.3",
     "embla-carousel-react": "^8.3.0",
-    "fe-conversation-ai": "https://doltff1luzi93.cloudfront.net/packages/fe-conv-ai-013.tgz",
     "highcharts": "^11.3.0",
     "highcharts-react-official": "^3.2.0",
     "input-otp": "^1.2.4",
@@ -85,9 +84,8 @@
     "tailwind-merge": "^2.5.2",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^0.9.3",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.2/xlsx-0.20.2.tgz",
     "zod": "^3.23.8",
-    "zustand": "^4.5.2"
+    "fe-conversation-ai": "https://doltff1luzi93.cloudfront.net/packages/fe-conv-ai-015.tgz"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",

@@ -40,6 +40,7 @@ import CareerAndJobSite from "../../pages/CareerAndJobSite";
 import InsightSidebar from "../InsightSidebar";
 import Roadmap from "../../pages/Roadmap";
 import Nav from "../../pages/Reports/Nav";
+import StaffingAnalytics from "../../pages/StaffingAnalytics";
 
 import {
   getItemFromLocalStorage,
@@ -129,6 +130,7 @@ import PredictiveAnalytics from "../../pages/PredictiveAnalytics";
 import { TooltipProvider } from "../../pages/CampaignMargin/components/ui/tooltip";
 import { Toaster } from "../../pages/CampaignMargin/components/ui/toaster";
 import Reports from "../../pages/Reports";
+import { CONVERSATIONAL_BOT_ID } from "../../constants/Environment";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -787,6 +789,7 @@ function MainApp() {
           onCopilotSelect={() => toggleChatbot(!isChatbotOpen)}
         />
         <ChatBot
+          botId={CONVERSATIONAL_BOT_ID}
           entityFilters={{
             "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
             "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",

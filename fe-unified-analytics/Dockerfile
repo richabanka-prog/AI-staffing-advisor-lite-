@@ -19,7 +19,7 @@ ENV UA_MIXPANEL_TOKEN=f7634de8e7c304c0ed5f4d1e9ebc171a
 ENV UA_CLOUDFRONT_URL=https://doltff1luzi93.cloudfront.net
 ENV UA_HOST_URL=https://analytics.joveo.com
 ENV UA_MAINTAINENCE=false
-ENV UA_CONVERSATIONAL_BOT_ID=e206cdd4-cec5-4acc-929f-e43c800fb2d5
+ENV UA_CONVERSATIONAL_BOT_ID=1d120fc8-3a99-4abb-8de0-14c17dad11c0
 
 
 FROM build-${ENVIRONMENT} AS final-build
