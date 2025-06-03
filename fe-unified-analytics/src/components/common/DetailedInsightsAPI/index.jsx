@@ -151,18 +151,23 @@ const DetailedInsightsAPI = ({
       ...filters,
     }));
     const keys = Object.keys(filters)
-    if (keys?.length === 1) {
-      const index = filterConfig?.filtersToUpdate?.findIndex(item => item.name === keys[0])
+    let finalFilters = filterWidgetSelections
+    keys.forEach(key => {
+      const index = filterConfig?.filtersToUpdate?.findIndex(item => item.name === key)
       if (index !== -1) {
-        setFilterWidgetSelections(wf => [
-          ...wf.slice(0, index),
-          Object.values(filters)[0],
-          ...wf.slice(index + 1)
-        ])
+        finalFilters = [
+          ...finalFilters?.slice(0, index),
+          { key, value: filters[key] },
+          ...finalFilters?.slice(index + 1)
+        ]
+      } else {
+        finalFilters = [
+          ...finalFilters,
+          { key, value: filters[key] }
+        ]
       }
-      return
-    }
-    setFilterWidgetSelections(Object.values(filters));
+    })
+    setFilterWidgetSelections(finalFilters)
   };
 
   const handleDownload = async (format) => {
@@ -187,7 +192,10 @@ const DetailedInsightsAPI = ({
   useEffect(() => {
     if (!!filterConfig?.defaultFilters) {
       const defaults = filterConfig.defaultFilters.map(
-        (item) => item.name
+        (item, index) => ({
+          key: filterConfig.filtersToUpdate[index].name,
+          value: item.name
+        })
       );
       setFilterWidgetSelections(defaults)
     }

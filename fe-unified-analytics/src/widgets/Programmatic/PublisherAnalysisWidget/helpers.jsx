@@ -293,7 +293,7 @@ export const DROPDOWN_BUTTON_STYLE = {
 export const MULTISELECT_DROPDOWN_MENU_STYLE = {
   marginTop: "0",
   zIndex: "3",
-  minWidth: "10rem",
+  minWidth: "14rem",
   width: "100%"
 };
 

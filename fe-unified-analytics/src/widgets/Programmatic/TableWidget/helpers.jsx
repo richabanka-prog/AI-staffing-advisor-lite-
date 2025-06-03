@@ -67,7 +67,8 @@ export const getColumnHead = (filters, column) => {
         break;
       }
       const count = title.charAt(title.indexOf("$$") + 2);
-      const parsedTitle = title.replace(`$$${count}`, filters?.columns?.[Number(count) - 1]);
+      const colTitle = filters?.columns?.[Number(count) - 1]?.label || filters?.columns?.[Number(count) - 1]?.key
+      const parsedTitle = title.replace(`$$${count}`, colTitle);
       title = parsedTitle;
     }
   }
@@ -76,8 +77,8 @@ export const getColumnHead = (filters, column) => {
       if (!key.includes("$$")) {
         break;
       }
-      const count = title.charAt(title.indexOf("$$") + 2);
-      const parsedTitle = title.replace(`$$${count}`, filters?.columns?.[Number(count) - 1]);
+      const count = key.charAt(key.indexOf("$$") + 2);
+      const parsedTitle = key.replace(`$$${count}`, filters?.columns?.[Number(count) - 1]?.key);
       key = parsedTitle
     }
   }

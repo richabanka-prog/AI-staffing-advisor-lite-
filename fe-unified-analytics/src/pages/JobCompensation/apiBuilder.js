@@ -102,7 +102,9 @@ export const buildFilterProps = ({
     return acc
   }, {})
 
-  filterProps.columns = [filters.metric]
+  filterProps.columns = [{
+    key: filters.metric,
+  }]
 
   return filterProps
 }

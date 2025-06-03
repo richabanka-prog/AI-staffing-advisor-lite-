@@ -32,7 +32,7 @@ export const filterSourceWiseData = (data, filter, config, groupName) => {
   }
   const grouped = data.filter(item => {
     if (item[config.groupKey] !== groupName) return true
-    return !!options.find(opt => opt.displayValue === item[config.labelKey])
+    return !!options?.find(opt => opt.displayValue === item[config.labelKey])
   })
   return grouped
 }

@@ -101,7 +101,9 @@ export const buildFilterProps = ({ filters, config }) => {
     }
     if (item.localKey === "metrics") {
       acc.metric = filters?.[metricFilters[0]]
-      acc.columns = [filters?.[metricFilters[0]]]
+      acc.columns = [{
+        key: filters?.[metricFilters[0]],
+      }]
     }
     return acc
   }, {})

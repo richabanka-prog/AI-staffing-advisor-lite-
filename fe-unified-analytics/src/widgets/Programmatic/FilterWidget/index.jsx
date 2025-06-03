@@ -98,9 +98,10 @@ const FilterWidget = ({
   };
 
   const handleRadioButtonSelect = (option, groupIndex = 0) => {
+    const filterKey = config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name
     let payload = {
-      [config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name]:
-        option.filterValue,
+      [filterKey]: option.filterValue,
+      [`${filterKey}Column`]: option.displayValue,
     };
     if (!config?.groupedFilters) {
       setSelected([option.filterValue]);
@@ -152,7 +153,7 @@ const FilterWidget = ({
   const filteredData = useMemo(() => {
     if (!!data) {
       if (dashboardId?.startsWith(SOURCE_WISE_WIDGET_IDENTIFIER)) {
-        let filter = filters?.[0];
+        let filter = filters?.[0]?.value;
         return filterSourceWiseData(data, filter, config, "Compare by");
       }
       return data;
@@ -171,7 +172,6 @@ const FilterWidget = ({
       return { ...group, options: filteredOptions };
     });
   }
-
 
   useEffect(() => {
     if (!!filteredData?.length && !!config) {
@@ -200,7 +200,7 @@ const FilterWidget = ({
         setSelected(toSet);
         setPreviousSelected(toSet);
       } else {
-        toSet = allOptions.filter((item) => filters?.includes(item));
+        toSet = allOptions.filter((item) => !!filters?.find(filter => filter.value === item));
         setSelected(toSet);
         setPreviousSelected(toSet);
       }

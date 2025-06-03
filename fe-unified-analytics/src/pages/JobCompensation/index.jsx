@@ -184,7 +184,24 @@ const JobCompensation = () => {
 
   const onFilterChange = async (filters) => {
     setWidgetFilters({ metric: Object.values(filters)[0] });
-    setFilterWidgetSelections(Object.values(filters));
+    const keys = Object.keys(filters)
+    let finalFilters = filterWidgetSelections
+    keys.forEach(key => {
+      const index = filterConfig?.filtersToUpdate?.findIndex(item => item.name === key)
+      if (index !== -1) {
+        finalFilters = [
+          ...finalFilters.slice(0, index),
+          { key, value: filters[key] },
+          ...finalFilters.slice(index + 1)
+        ]
+      } else {
+        finalFilters = [
+          ...finalFilters,
+          { key, value: filters[key] }
+        ]
+      }
+    })
+    setFilterWidgetSelections(finalFilters)
   };
 
   const handleDownload = async (format) => {
@@ -209,7 +226,10 @@ const JobCompensation = () => {
   useEffect(() => {
     if (!!filterConfig?.defaultFilters) {
       const defaults = filterConfig.defaultFilters.map(
-        (item) => item.name
+        (item, index) => ({
+          key: filterConfig.filtersToUpdate[index].name,
+          value: item.name
+        })
       );
       setFilterWidgetSelections(defaults)
     }
