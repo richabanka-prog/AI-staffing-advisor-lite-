@@ -619,6 +619,21 @@ const Reports = ({
     return jobFilters
   }, [publisherFilter, dimensions, cifFields, selectedTab, UTMTags])
 
+  const tabs = useMemo(() => {
+    return REPORTS_TABS.filter(item => {
+      if((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)){
+        return false;
+      }
+      if(item.title === CAREER_SITE_REPORT_TITLE && !products.some((item)=> item.productKey === "CS")){
+        return false;
+      }
+      if(item.title === CRM_REPORT_TITLE && !products.some((item)=> item.productKey === "CRM")){
+        return false;
+      }
+      return true;
+    });
+  }, [products, publisherFilter]);
+
   useEffect(() => {
     if (!selectedTab) return
     const params = Object.fromEntries([...searchParams]);
@@ -662,6 +677,28 @@ const Reports = ({
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
+    const isTabInReportsDropdown = tabsInReportsDropdown.some(item => item.title === toSet)
+    if (isTabInReportsDropdown) {
+      const tabToAdd = tabs.find(t => t.title === toSet);
+      if (tabToAdd) {
+        const filteredDropdown = tabsInReportsDropdown
+          .filter(t => t.title !== toSet)
+          .map(t => ({
+            ...t,
+            disabled: t?.disabledText && isClientReportsDisabled
+          }));
+  
+        const updatedDisplay = [...tabsInDisplay, tabToAdd];
+  
+        setTabsInReportsDropdown(filteredDropdown);
+        setTabsInDisplay(updatedDisplay);
+        localStorage.setItem('tabsInReportsDropdown', JSON.stringify(filteredDropdown));
+        localStorage.setItem('tabsInDisplay', JSON.stringify(updatedDisplay));
+  
+        toggleInitialColumnsSet(false);
+        toggleSelectMore(false);
+      }
+    }  
     setSelectedTab(toSet)
     if (
       toSet === JOB_PERFORMANCE_REPORT_TITLE
@@ -997,21 +1034,6 @@ const Reports = ({
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
   }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
-
-  const tabs = useMemo(() => {
-    return REPORTS_TABS.filter(item => {
-      if((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)){
-        return false;
-      }
-      if(item.title === CAREER_SITE_REPORT_TITLE && !products.some((item)=> item.productKey === "CS")){
-        return false;
-      }
-      if(item.title === CRM_REPORT_TITLE && !products.some((item)=> item.productKey === "CRM")){
-        return false;
-      }
-      return true;
-    });
-  }, [products, publisherFilter]);
 
   useEffect(() => {
     const savedTabsInDisplay = localStorage.getItem('tabsInDisplay');
