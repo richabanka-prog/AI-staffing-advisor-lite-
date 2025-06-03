@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { DownloadContainer } from "../../../components/common/WidgetDownload/styles";
 
 export const PublisherAnalysisContainer = styled.div`
   background: #ffffff;
@@ -14,11 +15,22 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+
+  ${DownloadContainer} {
+    align-self: flex-start;
+  }
 `;
 export const TitleContainer = styled.div`
   display: flex;
+  align-items: ${(props) => props.isMultiple ? "flex-start" : "center"};
+  flex-direction: ${(props) => props.isMultiple ? "column" : "row"};
+  gap: 1rem;
+`;
+export const DropdownContainer = styled.div`
+  display: flex;
   align-items: center;
   gap: 1rem;
+  flex: 1;
 `;
 export const Body = styled.div`
   flex: 1;
