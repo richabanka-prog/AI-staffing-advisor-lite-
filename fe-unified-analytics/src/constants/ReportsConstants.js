@@ -94,7 +94,8 @@ export const EXPANSIONS_GLOBAL_FILTERS = {
   CAMPAIGN_ID: `${EXPANSIONS_VIEW}.campaign_id`,
   JOB_GROUP_ID: `${EXPANSIONS_VIEW}.job_group_id`,
   CURRENCY_RATE: `${EXPANSIONS_VIEW}.currency_rate`,
-  DATE: `${EXPANSIONS_VIEW}.event_publisher_date`
+  DATE: `${EXPANSIONS_VIEW}.event_publisher_date`,
+  EXCHANGE_VISIBILITY: `${EXPANSIONS_VIEW}.exchange_visibility`
 }
 
 export const TOTAL_STATS_GLOBAL_FILTERS = {
