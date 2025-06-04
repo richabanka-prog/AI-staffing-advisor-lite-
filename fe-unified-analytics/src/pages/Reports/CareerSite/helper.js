@@ -36,9 +36,9 @@ export const checkDSPAndPageMetricSelected = (dimensions = []) => {
    if (!columns?.order?.length) return []
    const dimensions = columns.order[0]?.options?.map(item => item.key)
    const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.order);
-   const metrics = columns.order[1]?.options?.filter(item => item.type !== "percentage" && !item.numeratorKey && !item.denominatorKey).map(item => getMetricsKey(item, isDSPSelected, isPageMetricSelected))
+   const metrics = columns.order[1]?.options?.filter(item => item.type !== "percentage").map(item => getMetricsKey(item, isDSPSelected, isPageMetricSelected))
    const additionalFieldsForCalculation = columns.order[1]?.options
-     ?.filter((item) => item.type === "percentage" && item.numeratorKey && item.denominatorKey)
+     ?.filter((item) => item.type === "percentage")
      .flatMap((item) => [
        getMetricsKey(item.numeratorKey, isDSPSelected, isPageMetricSelected),
        getMetricsKey(item.denominatorKey, isDSPSelected, isPageMetricSelected),
@@ -181,7 +181,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
  export const formatDataToType = (value, type) => {
    if(!type) return value || "";
    if (typeof value !== "number" || isNaN(value)) return "N/A";
-   if(type === "percentage") {
+   if(type === "percentage" || type === "calculatedPercentage") {
       return `${formatNumberThousandSeparatedWithoutCurrency(
          value,
          "standard",

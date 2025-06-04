@@ -881,7 +881,7 @@ export const CAREER_SITE_METRIC_GROUPS = [
           dspKey : 'dsp_wise_reports.total_visitors'
         }
       },
-      { name: "Scroll depth",type : "percentage", key: "career_site_reports.avg_scroll_depth", pageKey: "page_wise_reports.scroll_depth", dspKey: "career_site_reports.avg_scroll_depth"}
+      { name: "Scroll depth",type : "calculatedPercentage", key: "career_site_reports.avg_scroll_depth", pageKey: "page_wise_reports.scroll_depth", dspKey: "career_site_reports.avg_scroll_depth"}
     ],
   },
   {
