@@ -6,10 +6,14 @@ import {
 } from "../../constants/AppConstants";
 import {
   CAMPAIGN_REPORT_TITLE,
+  CAREER_SITE_REPORT_TITLE,
+  CRM_REPORT_TITLE,
   REPORTS_CONFIG_MAP,
   TOTAL_STATS_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 import { getModel } from "../../utils/helpers";
+import { buildCareerSiteReportPayload } from "./CareerSite/helper";
+import { buildCRMReportPayload } from "./CRM/helper";
 
 const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy", "filter_data.attribute_label"];
 
@@ -192,8 +196,14 @@ export const buildPayloadForDownload = (
   models
 ) => {
   const config = REPORTS_CONFIG_MAP[type]
-
-  let payload = buildPayload(filters, columns, advancedFilters, type, models)
+  let payload;
+  if (type === CAREER_SITE_REPORT_TITLE) {
+    payload = buildCareerSiteReportPayload(filters, columns, type, models)
+  } else if (type === CRM_REPORT_TITLE) {
+    payload = buildCRMReportPayload(filters, columns, type, models)
+  } else {
+    payload = buildPayload(filters, columns, advancedFilters, type, models)
+  }
   const fields = [
     ...payload.fields,
     ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD,

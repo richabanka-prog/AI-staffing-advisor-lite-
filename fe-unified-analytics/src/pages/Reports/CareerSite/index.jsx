@@ -11,7 +11,7 @@ import { useFetchCareerSiteData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { CAREER_SITE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
-import { buildPayload, parsePinnedColumns, getMetricsKey, parseColumnsForTable, parseLookerFilters, calculateMetricValue, getFormattedData, formatDataToType } from './helper';
+import { buildCareerSiteReportPayload, parsePinnedColumns, parseColumnsForTable, parseLookerFilters, getFormattedData, formatDataToType } from './helper';
 
 const CareerSiteReport = ({
   lookFilters,
@@ -33,7 +33,7 @@ const CareerSiteReport = ({
     data: { data = [] } = {},
     status
   } = useFetchCareerSiteData(
-    buildPayload(lookFilters, columnSelections, CAREER_SITE_REPORT_TITLE),
+    buildCareerSiteReportPayload(lookFilters, columnSelections, CAREER_SITE_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters)
   );
 

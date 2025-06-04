@@ -1,10 +1,10 @@
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants"
+import { CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../../constants/AppConstants"
 import {
   REPORTS_CONFIG_MAP,
   CRM_REPORT_TITLE
 } from "../../../constants/ReportsConstants"
 import { parseSecondsForLabel } from "../../../utils/dateHelpers"
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers"
+import { formatNumberThousandSeparatedWithoutCurrency, getModel } from "../../../utils/helpers"
 
 export const parseColumnsForFields = (columns, additionalFields) => {
    if (!columns?.order?.length) return []
@@ -29,14 +29,13 @@ export const parsePinnedColumns = (columns) => {
      .map(item => `${JSON.stringify(item)}`)
 }
 
-export const buildPayload = (filters, columns, type = CRM_REPORT_TITLE) => {
+export const buildCRMReportPayload = (filters, columns, type = CRM_REPORT_TITLE, models) => {
    if (!Object.entries(filters || {})?.length) return null
    const config = REPORTS_CONFIG_MAP[type]
    const isRightView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
    if (!isRightView) return null
    if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
-   // const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
-   const model = "crm_pre_prod"
+   const model = getModel(models, CRM_IDENTIFIERS.modelKey)
    if (!model) return null
  
    // const advancedFiltersSelected = parseAdvancedFilters(filters, advancedFilters)

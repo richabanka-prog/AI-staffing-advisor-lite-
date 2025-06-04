@@ -1,7 +1,7 @@
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../../constants/AppConstants"
 import { CAREER_SITE_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants"
 import { parseSecondsForLabel } from "../../../utils/dateHelpers"
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers"
+import { formatNumberThousandSeparatedWithoutCurrency, getModel } from "../../../utils/helpers"
 
 
 export const checkDSPAndPageMetricSelected = (dimensions = []) => {
@@ -35,10 +35,10 @@ export const checkDSPAndPageMetricSelected = (dimensions = []) => {
  export const parseColumnsForFields = (columns, additionalFields) => {
    if (!columns?.order?.length) return []
    const dimensions = columns.order[0]?.options?.map(item => item.key)
-   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns.dimensions);
-   const metrics = columns.order[1]?.options?.filter(item => item.type !== "percentage").map(item => getMetricsKey(item, isDSPSelected, isPageMetricSelected))
+   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.order);
+   const metrics = columns.order[1]?.options?.filter(item => item.type !== "percentage" && !item.numeratorKey && !item.denominatorKey).map(item => getMetricsKey(item, isDSPSelected, isPageMetricSelected))
    const additionalFieldsForCalculation = columns.order[1]?.options
-     ?.filter((item) => item.type === "percentage")
+     ?.filter((item) => item.type === "percentage" && item.numeratorKey && item.denominatorKey)
      .flatMap((item) => [
        getMetricsKey(item.numeratorKey, isDSPSelected, isPageMetricSelected),
        getMetricsKey(item.denominatorKey, isDSPSelected, isPageMetricSelected),
@@ -58,7 +58,7 @@ export const checkDSPAndPageMetricSelected = (dimensions = []) => {
 
  export const parsePinnedColumns = (columns) => {
    if (!columns?.order?.length) return []
-   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns.dimensions);
+   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.order);
    return columns.order?.[0].options
      .map(item => ({ ...item, label: item.name, dataTargetKey: getMetricsKey(item, isDSPSelected, isPageMetricSelected) }))
      .map(item => `${JSON.stringify(item)}`)
@@ -76,14 +76,13 @@ export const checkDSPAndPageMetricSelected = (dimensions = []) => {
  }
 
 
-export const buildPayload = (filters, columns, type = CAREER_SITE_REPORT_TITLE) => {
+export const buildCareerSiteReportPayload = (filters, columns, type = CAREER_SITE_REPORT_TITLE, models) => {
    if (!Object.entries(filters || {})?.length) return null
    const config = REPORTS_CONFIG_MAP[type]
    const isRightView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
    if (!isRightView) return null
    if (!columns?.dimensions?.length || !columns?.metrics?.length) return null
-   // const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
-   const model = "career-site_pre_prod"
+   const model = getModel(models, CAREER_SITE_IDENTIFIERS.modelKey)
    if (!model) return null
  
    // const advancedFiltersSelected = parseAdvancedFilters(filters, advancedFilters)
@@ -134,17 +133,9 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
    const payload = {
      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
-   //   [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
-   //   [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
-   //   [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
-   //   [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
      [LOOKER_FILTER_KEYS.DATE]: filters?.[filterMap.DATE] || "this month",
      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "",
-   //   ...(!!filterMap?.EXCHANGE_VISIBILITY && { [filterMap.EXCHANGE_VISIBILITY]: filters?.[filterMap.EXCHANGE_VISIBILITY] || EXCHANGE_VISIBILITY_VALUES.CLOSE }),
-     // advanced filters
-   //   ...parseAdvancedFilters(filters, advancedFilters),
      ...parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API),
-   //   ...parseColumnsForFilters(columns)
    }
    return payload
  }
@@ -160,7 +151,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
  }
 
  export const getFormattedData = (data, columns) => {
-   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.dimensions);
+   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.order);
     
    const bounceRateMetric = columns?.order[1]?.options?.find((item) => item.name === 'Bounce rate');
    const visitedJobsPageMetric = columns?.order[1]?.options?.find((item) => item.name === 'Visited jobs page');

@@ -677,28 +677,35 @@ const Reports = ({
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
+
     const isTabInReportsDropdown = tabsInReportsDropdown.some(item => item.title === toSet)
+    // removing the tab from the reports dropdown and adding it to the display
     if (isTabInReportsDropdown) {
-      const tabToAdd = tabs.find(t => t.title === toSet);
-      if (tabToAdd) {
-        const filteredDropdown = tabsInReportsDropdown
+      const tabToAddInDisplay = tabs.find(t => t.title === toSet);
+      if (tabToAddInDisplay) {
+        const updatedTabsInReportsDropdown = tabsInReportsDropdown
           .filter(t => t.title !== toSet)
           .map(t => ({
             ...t,
             disabled: t?.disabledText && isClientReportsDisabled
           }));
   
-        const updatedDisplay = [...tabsInDisplay, tabToAdd];
-  
-        setTabsInReportsDropdown(filteredDropdown);
-        setTabsInDisplay(updatedDisplay);
-        localStorage.setItem('tabsInReportsDropdown', JSON.stringify(filteredDropdown));
-        localStorage.setItem('tabsInDisplay', JSON.stringify(updatedDisplay));
-  
-        toggleInitialColumnsSet(false);
-        toggleSelectMore(false);
+        const updatedTabsInDisplay = [...tabsInDisplay, tabToAddInDisplay];
+
+        setTabsInReportsDropdown(updatedTabsInReportsDropdown);
+        setTabsInDisplay(updatedTabsInDisplay);
+        localStorage.setItem('tabsInReportsDropdown', JSON.stringify(updatedTabsInReportsDropdown));
+        localStorage.setItem('tabsInDisplay', JSON.stringify(updatedTabsInDisplay));
       }
     }  
+
+    // handling enable / disable of tabs in reports dropdown
+    if(tabsInReportsDropdown.length > 0 && !isTabInReportsDropdown) {
+      const updatedTabsInReportsDropdown = tabsInReportsDropdown.map(t => ({...t, disabled: t?.disabledText && isClientReportsDisabled}));
+      setTabsInReportsDropdown(updatedTabsInReportsDropdown);
+      localStorage.setItem('tabsInReportsDropdown', JSON.stringify(updatedTabsInReportsDropdown));
+    }
+
     setSelectedTab(toSet)
     if (
       toSet === JOB_PERFORMANCE_REPORT_TITLE
@@ -1059,13 +1066,6 @@ const Reports = ({
       localStorage.setItem('tabsInReportsDropdown', JSON.stringify(defaultTabsInReportsDropdown));
     }
   }, [REPORTS_TABS, tabs]);
-
-  useEffect(() => {
-    if(tabsInReportsDropdown.length === 0) return;
-    const updatedTabsInReportsDropdown = tabsInReportsDropdown.map(t => ({...t, disabled: t?.disabledText && isClientReportsDisabled}));
-    setTabsInReportsDropdown(updatedTabsInReportsDropdown);
-    localStorage.setItem('tabsInReportsDropdown', JSON.stringify(updatedTabsInReportsDropdown));
-  }, [isClientReportsDisabled])
 
   return (
     <ReportsContainer>

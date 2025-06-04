@@ -11,7 +11,7 @@ import { useFetchCampaignPerformanceData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { CRM_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
-import { buildPayload, formatDataToType, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from './helper';
+import { buildCRMReportPayload, formatDataToType, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from './helper';
 
 const CRMReport = ({
   lookFilters,
@@ -33,7 +33,7 @@ const CRMReport = ({
     data: { data = [] } = {},
     status
   } = useFetchCampaignPerformanceData(
-    buildPayload(lookFilters, columnSelections, CRM_REPORT_TITLE),
+    buildCRMReportPayload(lookFilters, columnSelections, CRM_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters)
   );
 
