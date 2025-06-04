@@ -256,7 +256,7 @@ function MainApp() {
     disable: !isRoadmapFeatureEnabled,
   });
 
-  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
+  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE && !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID];
 
   const isMediaPlannerRoute = location.pathname.includes(
     MEDIA_PLANNER_ROUTE_IDENTIFIER
