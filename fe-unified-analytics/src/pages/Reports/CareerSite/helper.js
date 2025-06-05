@@ -180,7 +180,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
 
  export const formatDataToType = (value, type) => {
    if(!type) return value || "";
-   if (typeof value !== "number" || isNaN(value)) return "N/A";
+   if (typeof value !== "number" || isNaN(value) || !isFinite(value)) return "N/A";
    if(type === "percentage" || type === "calculatedPercentage") {
       return `${formatNumberThousandSeparatedWithoutCurrency(
          value,
