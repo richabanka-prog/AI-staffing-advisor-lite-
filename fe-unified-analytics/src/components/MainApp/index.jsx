@@ -131,6 +131,7 @@ import { TooltipProvider } from "../../pages/CampaignMargin/components/ui/toolti
 import { Toaster } from "../../pages/CampaignMargin/components/ui/toaster";
 import Reports from "../../pages/Reports";
 import { CONVERSATIONAL_BOT_ID } from "../../constants/Environment";
+import ApplyAnalytics from "../../pages/ApplyAnalytics";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -256,7 +257,7 @@ function MainApp() {
     disable: !isRoadmapFeatureEnabled,
   });
 
-  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE && !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID];
+  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE
 
   const isMediaPlannerRoute = location.pathname.includes(
     MEDIA_PLANNER_ROUTE_IDENTIFIER

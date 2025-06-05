@@ -169,8 +169,8 @@ export const Section = styled.section`
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  padding: 24px;
-  margin-bottom: 24px;
+  padding: 0 1.5rem;
+  /* margin-bottom: 24px; */
 `;
 
 export const Footer = styled.div`
@@ -190,6 +190,7 @@ export const HeaderFiltersRow = styled.div`
   justify-content: space-between;
   width: 100%;
   margin-bottom: 16px;
+  background: transparent;
 `;
 
 export const HeaderLeft = styled.div`
@@ -288,7 +289,7 @@ export const AddFilterButton = styled.button`
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  padding: 8px 16px;
+  padding: 16px 0;
   border-radius: 4px;
   transition: background 0.2s;
   &:hover {
@@ -552,16 +553,16 @@ export const PerformanceCardBarFill = styled.div`
 `;
 
 export const PerformanceCardTrend = styled.div`
-  font-size: 12px;
+  font-size: 14px;
   color: #6A7185;
-  font-family: 'SF Pro Text', sans-serif;
-  margin-top: 8px;
+  margin-top: 4px;
 `;
 
 export const CompetitorCardsRow = styled.div`
   display: flex;
   gap: 24px;
   width: 100%;
+  margin-top: 24px;
 `;
 
 export const CompetitorCard = styled.div`
@@ -569,12 +570,12 @@ export const CompetitorCard = styled.div`
   border: 1px solid #E2E8F0;
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
-  padding: 24px;
+  padding: 20px 24px;
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 `;
 
 export const CompetitorCardHeader = styled.div`
@@ -589,13 +590,11 @@ export const CompetitorCardLogo = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #F4F5FB;
-  border-radius: 50%;
 `;
 
 export const CompetitorCardTitle = styled.div`
   font-family: 'SF Pro Text', sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: #3D4759;
 `;
@@ -608,10 +607,9 @@ export const CompetitorCardValue = styled.div`
 `;
 
 export const CompetitorCardTrend = styled.div`
-  font-size: 12px;
+  font-size: 14px;
   color: #6A7185;
-  font-family: 'SF Pro Text', sans-serif;
-  margin-top: 8px;
+  margin-top: 4px;
 `;
 
 export const LowPerformersAvatar = styled.div`
@@ -619,12 +617,13 @@ export const LowPerformersAvatar = styled.div`
   height: 32px;
   border-radius: 50%;
   background: #F4F5FB;
+  color: #1976D2;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  color: #1976D2;
   font-size: 16px;
+  font-weight: 600;
+  font-family: 'SF Pro Text', sans-serif;
 `;
 
 export const LowPerformersTableCard = styled.div`
@@ -632,16 +631,15 @@ export const LowPerformersTableCard = styled.div`
   border: 1px solid #E2E8F0;
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
-  padding: 0;
+  padding: 24px;
   width: 100%;
-  overflow: hidden;
+  margin-top: 24px;
 `;
 
 export const LowPerformersTable = styled.table`
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-family: 'SF Pro Text', sans-serif;
 `;
 
 export const LowPerformersTableHead = styled.thead`
@@ -649,26 +647,31 @@ export const LowPerformersTableHead = styled.thead`
 `;
 
 export const LowPerformersTableHeaderCell = styled.th`
+  font-family: 'SF Pro Text', sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: #6A7185;
-  padding: 16px 20px;
+  color: #3D4759;
+  padding: 12px 16px;
   text-align: left;
-  border-bottom: 1px solid #E2E8F0;
 `;
 
 export const LowPerformersTableBody = styled.tbody``;
 
 export const LowPerformersTableRow = styled.tr`
-  &:hover {
-    background: #F9FAFB;
-  }
+  border-bottom: 1px solid #E2E8F0;
 `;
 
 export const LowPerformersTableCell = styled.td`
+  font-family: 'SF Pro Text', sans-serif;
   font-size: 14px;
   color: #3D4759;
-  padding: 16px 20px;
-  border-bottom: 1px solid #E2E8F0;
+  padding: 12px 16px;
   vertical-align: middle;
-`; 
+`;
+
+export const BreakdownChartDescription = styled.div`
+  font-size: 14px;
+  color: #6A7185;
+  margin-bottom: 8px;
+  font-family: 'SF Pro Text', sans-serif;
+`;
