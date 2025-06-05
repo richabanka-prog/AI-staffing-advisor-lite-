@@ -110,6 +110,7 @@ import {
   SOCIAL_ANALYTICS_ROUTE,
   CAMPAIGN_MARGIN_ROUTE,
   PREDICTIVE_ANALYTICS_ROUTE,
+  APPLY_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -894,6 +895,12 @@ function MainApp() {
                   <Toaster />
                   <CampaignManager />
                 </TooltipProvider>
+              }
+            />
+            <Route
+              path={APPLY_ANALYTICS_ROUTE}
+              element={
+                <ApplyAnalytics />
               }
             />
             <Route

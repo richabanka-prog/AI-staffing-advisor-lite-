@@ -2,8 +2,10 @@ import styled from 'styled-components';
 
 export const PageContainer = styled.div`
   background: #F4F5FB;
-  min-height: 100vh;
-  width: 100vw;
+  /* min-height: 100vh;
+  width: 100vw; */
+  height: 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
 `;
@@ -48,7 +50,7 @@ export const TopHeaderTitle = styled.div`
 export const TopHeaderBreadcrumb = styled.div`
   color: rgba(255,255,255,0.5);
   font-size: 12px;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   margin-left: 12px;
 `;
 
@@ -80,7 +82,7 @@ export const TopHeaderProfileCircle = styled.div`
 export const TopHeaderProfileName = styled.div`
   color: #fff;
   font-size: 14px;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-weight: 500;
 `;
 
@@ -146,14 +148,14 @@ export const LeftNavItem = styled.li`
 `;
 
 export const MainContent = styled.main`
-  margin-left: 64px;
-  padding: 88px 24px 32px 24px;
-  width: calc(100vw - 64px);
-  box-sizing: border-box;
+  /* margin-left: 64px; */
+  padding: 2rem;
+  /* width: calc(100vw - 64px);
+  box-sizing: border-box; */
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.5rem;
 `;
 
 export const Breadcrumb = styled.div`
@@ -169,7 +171,7 @@ export const Section = styled.section`
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  padding: 0 1.5rem;
+  /* padding: 0 1.5rem; */
   /* margin-bottom: 24px; */
 `;
 
@@ -200,7 +202,7 @@ export const HeaderLeft = styled.div`
 `;
 
 export const HeaderTitle = styled.h1`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 20px;
   font-weight: 600;
   color: #101828;
@@ -255,7 +257,7 @@ export const DateFilter = styled.div`
   padding: 8px 16px;
   gap: 8px;
   font-size: 12px;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   color: #373F50;
 `;
 
@@ -332,7 +334,7 @@ export const SummaryCardTop = styled.div`
 `;
 
 export const SummaryCardTitle = styled.div`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 16px;
   font-weight: 500;
   color: #1A202C;
@@ -340,7 +342,7 @@ export const SummaryCardTitle = styled.div`
 `;
 
 export const SummaryCardValue = styled.div`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 18px;
   font-weight: 600;
   color: #1A202C;
@@ -391,7 +393,7 @@ export const BreakdownChartHeader = styled.div`
 `;
 
 export const BreakdownChartTitle = styled.div`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: #3D4759;
@@ -414,7 +416,7 @@ export const BreakdownDropdown = styled.button`
   font-size: 14px;
   color: #3D4759;
   cursor: pointer;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-weight: 500;
 `;
 
@@ -448,7 +450,7 @@ export const BreakdownToggleCircle = styled.div`
 export const BreakdownToggleLabel = styled.div`
   font-size: 14px;
   color: #3D4759;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-weight: 400;
 `;
 
@@ -474,7 +476,7 @@ export const BreakdownFeedbackBox = styled.div`
   gap: 8px;
   color: #6B7280;
   font-size: 14px;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
 `;
 
 export const BreakdownFeedbackIcon = styled.div`
@@ -511,24 +513,24 @@ export const PerformanceCardHeader = styled.div`
 `;
 
 export const PerformanceCardIcon = styled.div`
-  width: 32px;
-  height: 32px;
+  /* width: 32px;
+  height: 32px; */
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #F4F5FB;
-  border-radius: 50%;
+  /* background: #F4F5FB; */
+  /* border-radius: 50%; */
 `;
 
 export const PerformanceCardTitle = styled.div`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 14px;
   font-weight: 500;
-  color: #3D4759;
+  color: #374151;
 `;
 
 export const PerformanceCardValue = styled.div`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 24px;
   font-weight: 600;
   color: #1A202C;
@@ -553,6 +555,10 @@ export const PerformanceCardBarFill = styled.div`
 `;
 
 export const PerformanceCardTrend = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
   font-size: 14px;
   color: #6A7185;
   margin-top: 4px;
@@ -593,14 +599,14 @@ export const CompetitorCardLogo = styled.div`
 `;
 
 export const CompetitorCardTitle = styled.div`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 16px;
   font-weight: 500;
   color: #3D4759;
 `;
 
 export const CompetitorCardValue = styled.div`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 24px;
   font-weight: 600;
   color: #1A202C;
@@ -623,7 +629,7 @@ export const LowPerformersAvatar = styled.div`
   justify-content: center;
   font-size: 16px;
   font-weight: 600;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
 `;
 
 export const LowPerformersTableCard = styled.div`
@@ -647,7 +653,7 @@ export const LowPerformersTableHead = styled.thead`
 `;
 
 export const LowPerformersTableHeaderCell = styled.th`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 14px;
   font-weight: 600;
   color: #3D4759;
@@ -662,7 +668,7 @@ export const LowPerformersTableRow = styled.tr`
 `;
 
 export const LowPerformersTableCell = styled.td`
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
   font-size: 14px;
   color: #3D4759;
   padding: 12px 16px;
@@ -673,5 +679,98 @@ export const BreakdownChartDescription = styled.div`
   font-size: 14px;
   color: #6A7185;
   margin-bottom: 8px;
-  font-family: 'SF Pro Text', sans-serif;
+  font-family: 'San Francisco', sans-serif;
+`;
+
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+`;
+
+export const HomeButtonLink = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+export const HomeButtomText = styled.div`
+  color: #283593;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+`;
+
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+export const Title = styled.h1`
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #101828;
+`;
+
+export const Arrow = styled.div`
+  display: initial;
+  position: absolute;
+  top: 75%;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
+`;
+
+export const Link = styled.a`
+  color: #303f9f;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+`;
+
+export const InfoTitle = styled.h4`
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #3d4759;
+`;
+
+export const BetaText = styled.p`
+  color: #3d5afe;
+  font-size: 0.9rem;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: pointer;
+  position: relative;
+`;
+
+export const InfoContainer = styled.div`
+  display: initial;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 100%;
+  left: -9rem;
+  width: 20rem;
+  padding: 1rem 1.2rem;
+  z-index: 1;
+  cursor: default;
+  background-color: #ffffff;
+`;
+
+export const LeftWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 `;

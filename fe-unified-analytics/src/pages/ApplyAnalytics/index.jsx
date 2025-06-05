@@ -1,6 +1,6 @@
 // Apply Analytics Page
 // Figma: https://www.figma.com/design/YsTX77shB9S2y1iRz9dIrf/Apply-Analytics?node-id=401-8321&t=xmSkhsWZYE7tecoC-4
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   PageContainer,
   TopHeader,
@@ -77,11 +77,25 @@ import {
   LowPerformersTableRow,
   LowPerformersTableCell,
   LowPerformersAvatar,
-  BreakdownChartDescription
+  BreakdownChartDescription,
+  Header,
+  HomeButtonLink,
+  HomeButtomText,
+  TitleContainer,
+  Title,
+  BetaText,
+  LeftWrapper
 } from './styles';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import styled from 'styled-components';
+import Icon from '../../components/common/Icon';
+import PremiumFeature from '../../components/common/PremiumFeature';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { PROGRAMMATIC_ROUTE } from '../../constants/AppRoutes';
+import Datepicker from '../../components/common/Datepicker';
+
+const SF_FONT_STACK = `'San Francisco', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif`;
 
 // Placeholder SVGs for icons (replace with real SVGs later)
 const LogoSVG = () => (
@@ -194,32 +208,47 @@ const FeedbackIconSVG = () => (
 );
 
 const DropOffIconSVG = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="16" cy="16" r="16" fill="#F4F5FB" />
-    <path d="M10 20L16 12L22 20" stroke="#388E3C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14.6666 11.8346L8.99992 6.16797L5.66659 9.5013L1.33325 5.16797" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M10.6667 11.832H14.6667V7.83203" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
 );
 
 const MultiApplyIconSVG = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="16" cy="16" r="16" fill="#F4F5FB" />
-    <rect x="10" y="10" width="12" height="12" rx="3" fill="#649EF5" />
+  <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 5.16536H12C11.6464 5.16536 11.3073 5.02489 11.0572 4.77484C10.8072 4.52479 10.6667 4.18565 10.6667 3.83203V1.83203" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M14 4.4987V8.83203C14 9.36536 13.5333 9.83203 13 9.83203H8.33331C7.79998 9.83203 7.33331 9.36536 7.33331 8.83203V2.83203C7.33331 2.2987 7.79998 1.83203 8.33331 1.83203H11.3333L14 4.4987Z" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M4.66669 5.83203V11.6987C4.66669 11.8987 4.80002 12.0987 4.93335 12.232C5.06669 12.3654 5.26669 12.4987 5.46669 12.4987H10" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M2 8.5V14.3667C2 14.5667 2.13333 14.7667 2.26667 14.9C2.4 15.0333 2.6 15.1667 2.8 15.1667H7.33333" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
+
 );
 
 const ReengagementIconSVG = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="16" cy="16" r="16" fill="#F4F5FB" />
-    <path d="M16 10V22M10 16H22" stroke="#F2C634" strokeWidth="2" strokeLinecap="round" />
+  <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 8.5C14 6.9087 13.3679 5.38258 12.2426 4.25736C11.1174 3.13214 9.5913 2.5 8 2.5C6.32263 2.50631 4.71265 3.16082 3.50667 4.32667L2 5.83333" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M2 2.5V5.83333H5.33333" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M2 8.5C2 10.0913 2.63214 11.6174 3.75736 12.7426C4.88258 13.8679 6.4087 14.5 8 14.5C9.67737 14.4937 11.2874 13.8392 12.4933 12.6733L14 11.1667" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M10.6663 11.168H13.9996V14.5013" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
+
 );
 
 const ExperienceIconSVG = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="16" cy="16" r="16" fill="#F4F5FB" />
-    <circle cx="16" cy="16" r="6" fill="#1976D2" />
+  <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M7.68274 1.02863C7.71196 0.969601 7.75709 0.919915 7.81304 0.885177C7.869 0.850439 7.93355 0.832031 7.99941 0.832031C8.06527 0.832031 8.12982 0.850439 8.18577 0.885177C8.24173 0.919915 8.28686 0.969601 8.31608 1.02863L9.85608 4.14796C9.95753 4.35327 10.1073 4.5309 10.2925 4.6656C10.4777 4.80029 10.6928 4.88804 10.9194 4.92129L14.3634 5.42529C14.4287 5.43475 14.49 5.46228 14.5404 5.50476C14.5908 5.54724 14.6284 5.60299 14.6488 5.6657C14.6691 5.7284 14.6716 5.79556 14.6558 5.85958C14.64 5.9236 14.6066 5.98193 14.5594 6.02796L12.0687 8.45329C11.9045 8.61336 11.7816 8.81095 11.7106 9.02905C11.6397 9.24714 11.6228 9.47922 11.6614 9.70529L12.2494 13.132C12.2609 13.1972 12.2539 13.2643 12.2291 13.3258C12.2043 13.3872 12.1627 13.4404 12.1091 13.4793C12.0555 13.5182 11.9921 13.5413 11.926 13.5459C11.8599 13.5505 11.7939 13.5364 11.7354 13.5053L8.65674 11.8866C8.45389 11.7801 8.2282 11.7245 7.99908 11.7245C7.76996 11.7245 7.54426 11.7801 7.34141 11.8866L4.26341 13.5053C4.20496 13.5362 4.13901 13.5502 4.07304 13.5455C4.00708 13.5408 3.94375 13.5177 3.89027 13.4788C3.83679 13.4399 3.7953 13.3868 3.77051 13.3254C3.74573 13.2641 3.73865 13.1971 3.75008 13.132L4.33741 9.70596C4.37621 9.47978 4.3594 9.24756 4.28843 9.02933C4.21747 8.81109 4.09448 8.6134 3.93008 8.45329L1.43941 6.02863C1.39181 5.98265 1.35807 5.92422 1.34205 5.86001C1.32603 5.7958 1.32837 5.72837 1.3488 5.66542C1.36922 5.60247 1.40692 5.54652 1.45759 5.50395C1.50827 5.46138 1.56988 5.43389 1.63541 5.42463L5.07874 4.92129C5.30558 4.88829 5.521 4.80067 5.70647 4.66595C5.89193 4.53124 6.04188 4.35347 6.14341 4.14796L7.68274 1.02863Z" stroke="#718096" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
+
 );
+
+const UpArrowSVG = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14.6667 4.66797L9.00004 10.3346L5.66671 7.0013L1.33337 11.3346" stroke="#388E3C" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M10.6666 4.66797H14.6666V8.66797" stroke="#388E3C" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+
+
+)
 
 const CompetitorLogo1SVG = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -260,8 +289,10 @@ const lowPerformersData = [
 const ReengagementContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  /* gap: 20px; */
   width: 100%;
+  justify-content: space-between;
+  flex: 1;
 `;
 const ReengagementStatsRow = styled.div`
   display: flex;
@@ -275,11 +306,12 @@ const ReengagementStat = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  flex: 1;
 `;
 const ReengagementStatValue = styled.div`
   font-size: 32px;
   font-weight: 600;
-  color: #232B3A;
+  color: #3D4759;
 `;
 const ReengagementStatSub = styled.div`
   color: #6A7185;
@@ -314,7 +346,7 @@ const OpportunitiesHeader = styled.div`
 `;
 const OpportunitiesTitle = styled.span`
   font-weight: 600;
-  color: #232B3A;
+  color: #3D4759;
   font-size: 16px;
 `;
 const OpportunitiesValue = styled.span`
@@ -352,9 +384,9 @@ const BreakdownSectionContainer = styled.section`
 const StyledTable = styled.table`
   width: 100%;
   border-collapse: collapse;
-  /* font-family: 'SF Pro Text, sans-serif'; */
+  /* font-family: 'San Francisco, sans-serif'; */
   font-size: 16px;
-  color: #232B3A;
+  color: #3D4759;
   th, td {
     padding: 16px 20px;
     border: 1px solid #E2E8F0;
@@ -393,10 +425,10 @@ const WorkflowsHeader = styled.div`
   margin-bottom: 18px;
 `;
 const WorkflowsTitle = styled.span`
-  /* font-family: 'SF Pro Text, sans-serif'; */
+  /* font-family: 'San Francisco, sans-serif'; */
   font-size: 16px;
   font-weight: 700;
-  color: #232B3A;
+  color: #3D4759;
   margin-right: 18px;
 `;
 const WorkflowsDropdown = styled.button`
@@ -405,8 +437,8 @@ const WorkflowsDropdown = styled.button`
   border-radius: 8px;
   padding: 8px 20px;
   font-size: 16px;
-  color: #232B3A;
-  font-family: 'SF Pro Text, sans-serif';
+  color: #3D4759;
+  /* font-family: 'San Francisco, sans-serif'; */
   font-weight: 500;
   cursor: pointer;
   display: flex;
@@ -434,7 +466,7 @@ const WorkflowsTableBody = styled.tbody``;
 const WorkflowsTableCell = styled.td`
   padding: 14px 0;
   font-size: 16px;
-  color: #232B3A;
+  color: #3D4759;
   font-weight: 500;
   vertical-align: middle;
 `;
@@ -454,7 +486,7 @@ const HelperCard = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #232B3A;
+  color: #3D4759;
   font-size: 16px;
   font-weight: 500;
 `;
@@ -481,7 +513,7 @@ function WorkflowsWidget() {
     <WorkflowsCard>
       <WorkflowsHeader>
         <WorkflowsTitle>Workflows</WorkflowsTitle>
-        <WorkflowsDropdown>
+        <WorkflowsDropdown style={{ fontFamily: 'San Francisco, sans-serif' }}>
           Average time to apply
           <svg width="16" height="16" fill="none"><path d="M4 6l4 4 4-4" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </WorkflowsDropdown>
@@ -520,7 +552,7 @@ function BreakdownSection() {
     <Section style={{ background: 'none' }}>
       <BreakdownSectionContainer>
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: 18 }}>
-          <span style={{ fontFamily: 'SF Pro Text, sans-serif', fontSize: 16, fontWeight: 700, color: '#232B3A', marginRight: 18 }}>
+          <span style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginRight: 18 }}>
             Performance breakdown by
           </span>
           <WorkflowsDropdown style={{ marginRight: 8 }}>
@@ -562,6 +594,9 @@ function BreakdownSection() {
 }
 
 const ApplyAnalytics = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
   const [optimised, setOptimised] = useState(false);
   // Example data for the column chart
   const defaultData = [180, 320, 260, 380, 300, 220, 340];
@@ -574,84 +609,43 @@ const ApplyAnalytics = () => {
   const defaultSummary = { value: '43%', trendText: '-2.8% from last month', color: '#4FAD53' };
   const optimisedSummary = { value: '28%', trendText: '-15% with optimisation', color: '#4FAD53' };
 
+  const handleNavigateToHome = useCallback(() => {
+    const params = Object.fromEntries([...searchParams]);
+    const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    navigate({
+      pathname: PROGRAMMATIC_ROUTE,
+      search: urlSearchParams,
+    });
+  }, [navigate, searchParams]);
+
   return (
     <PageContainer>
-      <TopHeader>
-        {/* Logo, Analytics, Programmatic, breadcrumb (all in one row), dropdown below breadcrumb, right profile/notification */}
-        <div style={{ display: 'flex', alignItems: 'center', flex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ width: 24, height: 24, background: '#fff', borderRadius: '50%' }} />
-            <span style={{ color: '#fff', fontWeight: 500, fontSize: 16 }}>Analytics</span>
-            <span style={{ color: '#fff', fontWeight: 500, fontSize: 16 }}>Programmatic</span>
-          </div>
-          <div style={{ display: 'flex', flexDirection: "column", gap: 16 }}>
-            <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: 12, marginLeft: 16 }}>All accounts &gt; Demo account &gt; Campaign</span>
-            <button style={{ padding: '8px 8px', border: '1px solid #283593', borderRadius: 4, background: '#1C2536', color: '#fff', fontWeight: 500, fontSize: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
-              Demo account
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-          </div>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 18.333c1.375 0 2.5-1.125 2.5-2.5h-5c0 1.375 1.125 2.5 2.5 2.5zm6.667-5V9.167c0-3.042-1.958-5.625-5-6.292V2.5a1.667 1.667 0 10-3.334 0v.375c-3.042.667-5 3.25-5 6.292v4.166L2.5 15v.833h15V15l-1.833-1.667z" fill="#283593" />
-          </svg>
-          <div style={{
-            width: 32,
-            height: 32,
-            background: '#485ABB',
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#fff',
-            fontWeight: 600,
-            fontSize: 16
-          }}>
-            S
-          </div>
-        </div>
-      </TopHeader>
-      <LeftNav>
-        <LeftNavList>
-          <LeftNavItem><BarChartSVG /></LeftNavItem>
-          <LeftNavItem><ReportSVG /></LeftNavItem>
-          <LeftNavItem><BarChartSVG /></LeftNavItem>
-          <LeftNavItem><MedalSVG /></LeftNavItem>
-        </LeftNavList>
-      </LeftNav>
       <MainContent>
-        <Breadcrumb>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ margin: '0 4px 0 0', verticalAlign: 'middle' }} xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 4L6 8L10 12" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span>Home</span>
-        </Breadcrumb>
-        {/* Header and Filters (node: 401:8325) */}
-        <Section style={{ background: 'none' }}>
-          <HeaderFiltersRow>
-            <HeaderLeft style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <HeaderTitle>Apply Analytics</HeaderTitle>
-                <ProBadge>
-                  <ProBadgeIcon><ProIconSVG /></ProBadgeIcon>
-                  Pro feature
-                </ProBadge>
-              </div>
-              <AddFilterButton style={{ marginTop: 8, background: "none" }}>
-                <AddFilterIcon><AddFilterSVG /></AddFilterIcon>
-                Add filter
-              </AddFilterButton>
-            </HeaderLeft>
-            <HeaderRight>
-              <DateFilter>
-                <DateFilterIcon><CalendarSVG /></DateFilterIcon>
-                <DateFilterLabel>This month</DateFilterLabel>
-                <DateFilterRange>1 Mar 2025 - 31 Mar 2025</DateFilterRange>
-              </DateFilter>
-            </HeaderRight>
-          </HeaderFiltersRow>
-        </Section>
+
+        <Header>
+          <LeftWrapper>
+            <HomeButtonLink>
+              <Icon
+                name="arrow-circle-left"
+                onClick={handleNavigateToHome}
+                style={{ cursor: "pointer" }}
+              />{" "}
+              <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>
+            </HomeButtonLink>
+            <TitleContainer>
+              <Title>Apply Analytics</Title>
+              <PremiumFeature />
+            </TitleContainer>
+          </LeftWrapper>
+
+          <Datepicker
+            // selected={selectedDate}
+            className="Datepicker__mobile"
+          // onChange={onDateChange}
+          // disabled={filtersDisabled}
+          />
+        </Header>
+
         {/* Summary Cards (node: 401:8338) */}
         <Section style={{ background: 'none' }}>
           <SummaryCardsRow>
@@ -669,7 +663,20 @@ const ApplyAnalytics = () => {
                 12.30% from last month
               </SummaryCardTrend>
               <SummaryCardGraph>
-                <MiniGraphSVG color="#388E3C" />
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={{
+                    chart: { type: 'area', backgroundColor: 'transparent', height: 56, margin: [0, 0, 0, 0] },
+                    title: { text: null },
+                    xAxis: { visible: false },
+                    yAxis: { visible: false },
+                    legend: { enabled: false },
+                    credits: { enabled: false },
+                    tooltip: { enabled: false },
+                    plotOptions: { area: { color: '#388E3C', lineWidth: 2, marker: { enabled: false }, fillOpacity: 0.1 } },
+                    series: [{ data: [10, 12, 14, 13, 15, 17, 16], color: '#388E3C' }],
+                  }}
+                />
               </SummaryCardGraph>
             </SummaryCard>
             {/* Card 2: Time to apply */}
@@ -685,7 +692,20 @@ const ApplyAnalytics = () => {
                 1 min from last month
               </SummaryCardTrend>
               <SummaryCardGraph>
-                <MiniGraphSVG color="#388E3C" />
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={{
+                    chart: { type: 'area', backgroundColor: 'transparent', height: 56, margin: [0, 0, 0, 0] },
+                    title: { text: null },
+                    xAxis: { visible: false },
+                    yAxis: { visible: false },
+                    legend: { enabled: false },
+                    credits: { enabled: false },
+                    tooltip: { enabled: false },
+                    plotOptions: { area: { color: '#388E3C', lineWidth: 2, marker: { enabled: false }, fillOpacity: 0.1 } },
+                    series: [{ data: [10, 12, 14, 13, 15, 17, 16], color: '#388E3C' }],
+                  }}
+                />
               </SummaryCardGraph>
             </SummaryCard>
             {/* Card 3: Apply start to complete */}
@@ -701,7 +721,20 @@ const ApplyAnalytics = () => {
                 5% from last month
               </SummaryCardTrend>
               <SummaryCardGraph>
-                <MiniGraphSVG color="#388E3C" />
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={{
+                    chart: { type: 'area', backgroundColor: 'transparent', height: 56, margin: [0, 0, 0, 0] },
+                    title: { text: null },
+                    xAxis: { visible: false },
+                    yAxis: { visible: false },
+                    legend: { enabled: false },
+                    credits: { enabled: false },
+                    tooltip: { enabled: false },
+                    plotOptions: { area: { color: '#388E3C', lineWidth: 2, marker: { enabled: false }, fillOpacity: 0.1 } },
+                    series: [{ data: [10, 12, 14, 13, 15, 17, 16], color: '#388E3C' }],
+                  }}
+                />
               </SummaryCardGraph>
             </SummaryCard>
             {/* Card 4: Candidate experience rating */}
@@ -717,7 +750,20 @@ const ApplyAnalytics = () => {
                 7 from last month
               </SummaryCardTrend>
               <SummaryCardGraph>
-                <MiniGraphSVG color="#388E3C" />
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={{
+                    chart: { type: 'area', backgroundColor: 'transparent', height: 56, margin: [0, 0, 0, 0] },
+                    title: { text: null },
+                    xAxis: { visible: false },
+                    yAxis: { visible: false },
+                    legend: { enabled: false },
+                    credits: { enabled: false },
+                    tooltip: { enabled: false },
+                    plotOptions: { area: { color: '#388E3C', lineWidth: 2, marker: { enabled: false }, fillOpacity: 0.1 } },
+                    series: [{ data: [10, 12, 14, 13, 15, 17, 16], color: '#388E3C' }],
+                  }}
+                />
               </SummaryCardGraph>
             </SummaryCard>
             {/* Card 5: Cost per application */}
@@ -733,7 +779,20 @@ const ApplyAnalytics = () => {
                 $2 lower than last month
               </SummaryCardTrend>
               <SummaryCardGraph>
-                <MiniGraphSVG color="#388E3C" />
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={{
+                    chart: { type: 'area', backgroundColor: 'transparent', height: 56, margin: [0, 0, 0, 0] },
+                    title: { text: null },
+                    xAxis: { visible: false },
+                    yAxis: { visible: false },
+                    legend: { enabled: false },
+                    credits: { enabled: false },
+                    tooltip: { enabled: false },
+                    plotOptions: { area: { color: '#388E3C', lineWidth: 2, marker: { enabled: false }, fillOpacity: 0.1 } },
+                    series: [{ data: [10, 12, 14, 13, 15, 17, 16], color: '#388E3C' }],
+                  }}
+                />
               </SummaryCardGraph>
             </SummaryCard>
           </SummaryCardsRow>
@@ -743,17 +802,17 @@ const ApplyAnalytics = () => {
           <div style={{ background: '#fff', borderRadius: 16, padding: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                <span style={{ fontFamily: 'SF Pro Text, sans-serif', fontSize: 16, fontWeight: 600, color: '#232B3A' }}>
+                <span style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759' }}>
                   Application form breakdown by
                 </span>
                 <button style={{
-                  background: '#F7F8FA',
+                  background: '#FFF',
                   border: '1px solid #E2E8F0',
                   borderRadius: 8,
                   padding: '8px 20px',
                   fontSize: 16,
-                  color: '#232B3A',
-                  fontFamily: 'SF Pro Text, sans-serif',
+                  color: '#3D4759',
+                  fontFamily: 'San Francisco, sans-serif',
                   fontWeight: 500,
                   cursor: 'pointer',
                   display: 'flex',
@@ -799,7 +858,7 @@ const ApplyAnalytics = () => {
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 32, marginBottom: 8, padding: 16 }}>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 4 }}>
                 <div style={{ color: '#6A7185', fontSize: 14, fontWeight: 500, marginBottom: 4 }}>Average drop off rate</div>
-                <div style={{ fontSize: 20, fontWeight: 700, color: '#232B3A', lineHeight: 1 }}>43%</div>
+                <div style={{ fontSize: 20, fontWeight: 700, color: '#3D4759', lineHeight: 1 }}>43%</div>
                 <div style={{ color: '#4FAD53', fontSize: 12, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 4 }}>
                   <svg width="16" height="16" fill="none"><path d="M4 10l4-4 4 4" stroke="#4FAD53" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   -2.8% from last month
@@ -809,7 +868,7 @@ const ApplyAnalytics = () => {
                 <HighchartsReact
                   highcharts={Highcharts}
                   options={{
-                    chart: { type: 'column', backgroundColor: 'transparent', spacing: [0, 0, 0, 0], height: 250 },
+                    chart: { type: 'column', backgroundColor: 'transparent', height: 250 },
                     title: { text: null },
                     xAxis: {
                       categories: [
@@ -823,7 +882,7 @@ const ApplyAnalytics = () => {
                         'Job related questions',
                         'Review details'
                       ],
-                      labels: { style: { color: '#6A7185', fontSize: 15, fontFamily: 'SF Pro Text, sans-serif', fontWeight: 400 }, autoRotation: false },
+                      labels: { style: { color: '#6A7185', fontSize: 15, fontFamily: 'San Francisco, sans-serif', fontWeight: 400 }, autoRotation: false },
                       lineColor: '#E2E8F0',
                       lineWidth: 1,
                     },
@@ -831,7 +890,7 @@ const ApplyAnalytics = () => {
                       min: 0,
                       max: 50,
                       tickInterval: 10,
-                      title: { text: 'Drop off rate', style: { color: '#6A7185', fontSize: 15, fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500 } },
+                      title: { text: 'Drop off rate', style: { color: '#6A7185', fontSize: 15, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
                       labels: { style: { color: '#6A7185', fontSize: 15 } },
                       gridLineColor: '#F4F5FB',
                     },
@@ -866,7 +925,7 @@ const ApplyAnalytics = () => {
               gap: 10,
               color: '#6A7185',
               fontSize: 16,
-              fontFamily: 'SF Pro Text, sans-serif'
+              fontFamily: 'San Francisco, sans-serif'
             }}>
               <svg width="24" height="24" fill="none"><circle cx="12" cy="12" r="12" fill="#E3E0FF" /><path d="M12 7l1.09 4.26L17 12.27l-3 2.87.82 3.88L12 17.77l-2.82 2.25L10 15.14l-3-2.87 3.91-1.01L12 7z" fill="#8B5CF6" /></svg>
               <span><b>High drop-off at Resume Upload (46%)</b>, consider allowing candidates to skip or auto-fill details to improve completion rates.</span>
@@ -882,25 +941,29 @@ const ApplyAnalytics = () => {
                 <PerformanceCardIcon><DropOffIconSVG /></PerformanceCardIcon>
                 <PerformanceCardTitle>Drop offs</PerformanceCardTitle>
               </PerformanceCardHeader>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {/* You (current) */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
-                  <span style={{ color: '#3D4759', fontSize: 12 }}>You</span>
-                  <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>43%</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
+                    <span style={{ color: '#374151', fontSize: 12 }}>Your drop offs</span>
+                    <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>43%</span>
+                  </div>
+                  <PerformanceCardBar style={{ position: 'relative', height: 10, marginBottom: 8 }}>
+                    <PerformanceCardBarFill style={{ width: '43%', background: '#6E78D9', height: 8, top: 0, zIndex: 2, position: 'absolute' }} />
+                  </PerformanceCardBar>
                 </div>
-                <PerformanceCardBar style={{ position: 'relative', height: 10, marginBottom: 8 }}>
-                  <PerformanceCardBarFill style={{ width: '43%', background: '#6E78D9', height: 8, top: 0, zIndex: 2, position: 'absolute' }} />
-                </PerformanceCardBar>
                 {/* Optimised */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
-                  <span style={{ color: '#3D4759', fontSize: 12 }}>Optimised</span>
-                  <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>28%</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
+                    <span style={{ color: '#374151', fontSize: 12 }}>Optimised drop offs</span>
+                    <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>28%</span>
+                  </div>
+                  <PerformanceCardBar style={{ position: 'relative', height: 10 }}>
+                    <PerformanceCardBarFill style={{ width: '28%', background: '#85CB8B', height: 8, top: 0, zIndex: 1, position: 'absolute' }} />
+                  </PerformanceCardBar>
                 </div>
-                <PerformanceCardBar style={{ position: 'relative', height: 10 }}>
-                  <PerformanceCardBarFill style={{ width: '28%', background: '#85CB8B', height: 8, top: 0, zIndex: 1, position: 'absolute' }} />
-                </PerformanceCardBar>
               </div>
-              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}>19% lower with optimisation</PerformanceCardTrend>
+              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}><UpArrowSVG /> 119% lower with optimisation</PerformanceCardTrend>
             </PerformanceCard>
             {/* Card 2: Multi-apply */}
             <PerformanceCard>
@@ -908,25 +971,29 @@ const ApplyAnalytics = () => {
                 <PerformanceCardIcon><MultiApplyIconSVG /></PerformanceCardIcon>
                 <PerformanceCardTitle>Multi-apply</PerformanceCardTitle>
               </PerformanceCardHeader>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {/* You (current) */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
-                  <span style={{ color: '#3D4759', fontSize: 12 }}>You</span>
-                  <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>21.7%</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
+                    <span style={{ color: '#374151', fontSize: 12 }}>Your multi-apply percentage</span>
+                    <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>21.7%</span>
+                  </div>
+                  <PerformanceCardBar style={{ position: 'relative', height: 10, marginBottom: 8 }}>
+                    <PerformanceCardBarFill style={{ width: '21%', background: '#6E78D9', height: 8, top: 0, zIndex: 2, position: 'absolute' }} />
+                  </PerformanceCardBar>
                 </div>
-                <PerformanceCardBar style={{ position: 'relative', height: 10, marginBottom: 8 }}>
-                  <PerformanceCardBarFill style={{ width: '21.7%', background: '#6E78D9', height: 8, top: 0, zIndex: 2, position: 'absolute' }} />
-                </PerformanceCardBar>
                 {/* Optimised */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
-                  <span style={{ color: '#3D4759', fontSize: 12 }}>Optimised</span>
-                  <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>30%</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
+                    <span style={{ color: '#374151', fontSize: 12 }}>Optimised multi-apply percentage</span>
+                    <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>66%</span>
+                  </div>
+                  <PerformanceCardBar style={{ position: 'relative', height: 10 }}>
+                    <PerformanceCardBarFill style={{ width: '66%', background: '#85CB8B', height: 8, top: 0, zIndex: 1, position: 'absolute' }} />
+                  </PerformanceCardBar>
                 </div>
-                <PerformanceCardBar style={{ position: 'relative', height: 10 }}>
-                  <PerformanceCardBarFill style={{ width: '30%', background: '#85CB8B', height: 8, top: 0, zIndex: 1, position: 'absolute' }} />
-                </PerformanceCardBar>
               </div>
-              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}>44.3% higher with optimisation</PerformanceCardTrend>
+              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}><UpArrowSVG />1 44.3% higher with optimisation</PerformanceCardTrend>
             </PerformanceCard>
             {/* Card 3: Candidate re-engagement */}
             <PerformanceCard>
@@ -934,25 +1001,29 @@ const ApplyAnalytics = () => {
                 <PerformanceCardIcon><ReengagementIconSVG /></PerformanceCardIcon>
                 <PerformanceCardTitle>Candidate re-engagement</PerformanceCardTitle>
               </PerformanceCardHeader>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {/* You (current) */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
-                  <span style={{ color: '#3D4759', fontSize: 12 }}>You</span>
-                  <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>26.6%</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
+                    <span style={{ color: '#374151', fontSize: 12 }}>Your candidate re-engagement</span>
+                    <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>26.6%</span>
+                  </div>
+                  <PerformanceCardBar style={{ position: 'relative', height: 10, marginBottom: 8 }}>
+                    <PerformanceCardBarFill style={{ width: '26%', background: '#6E78D9', height: 8, top: 0, zIndex: 2, position: 'absolute' }} />
+                  </PerformanceCardBar>
                 </div>
-                <PerformanceCardBar style={{ position: 'relative', height: 10, marginBottom: 8 }}>
-                  <PerformanceCardBarFill style={{ width: '26.6%', background: '#6E78D9', height: 8, top: 0, zIndex: 2, position: 'absolute' }} />
-                </PerformanceCardBar>
                 {/* Optimised */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
-                  <span style={{ color: '#3D4759', fontSize: 12 }}>Optimised</span>
-                  <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>38%</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
+                    <span style={{ color: '#374151', fontSize: 12 }}>Optimised candidate re-engagement</span>
+                    <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>68%</span>
+                  </div>
+                  <PerformanceCardBar style={{ position: 'relative', height: 10 }}>
+                    <PerformanceCardBarFill style={{ width: '68%', background: '#85CB8B', height: 8, top: 0, zIndex: 1, position: 'absolute' }} />
+                  </PerformanceCardBar>
                 </div>
-                <PerformanceCardBar style={{ position: 'relative', height: 10 }}>
-                  <PerformanceCardBarFill style={{ width: '38%', background: '#85CB8B', height: 8, top: 0, zIndex: 1, position: 'absolute' }} />
-                </PerformanceCardBar>
               </div>
-              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}>41.4% higher with optimisation</PerformanceCardTrend>
+              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}><UpArrowSVG />141.4% higher with optimisation</PerformanceCardTrend>
             </PerformanceCard>
             {/* Card 4: Candidate experience rating */}
             <PerformanceCard>
@@ -960,25 +1031,29 @@ const ApplyAnalytics = () => {
                 <PerformanceCardIcon><ExperienceIconSVG /></PerformanceCardIcon>
                 <PerformanceCardTitle>Candidate experience rating</PerformanceCardTitle>
               </PerformanceCardHeader>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {/* You (current) */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
-                  <span style={{ color: '#3D4759', fontSize: 12 }}>You</span>
-                  <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>78</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
+                    <span style={{ color: '#374151', fontSize: 12 }}>Your candidate experience rating</span>
+                    <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>78</span>
+                  </div>
+                  <PerformanceCardBar style={{ position: 'relative', height: 10, marginBottom: 8 }}>
+                    <PerformanceCardBarFill style={{ width: '78%', background: '#6E78D9', height: 8, top: 0, zIndex: 2, position: 'absolute' }} />
+                  </PerformanceCardBar>
                 </div>
-                <PerformanceCardBar style={{ position: 'relative', height: 10, marginBottom: 8 }}>
-                  <PerformanceCardBarFill style={{ width: '78%', background: '#6E78D9', height: 8, top: 0, zIndex: 2, position: 'absolute' }} />
-                </PerformanceCardBar>
                 {/* Optimised */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
-                  <span style={{ color: '#3D4759', fontSize: 12 }}>Optimised</span>
-                  <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>88</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 2 }}>
+                    <span style={{ color: '#374151', fontSize: 12 }}>Optimised candidate experience rating</span>
+                    <span style={{ color: '#1A202C', fontSize: 14, fontWeight: 600 }}>68%</span>
+                  </div>
+                  <PerformanceCardBar style={{ position: 'relative', height: 10 }}>
+                    <PerformanceCardBarFill style={{ width: '68%', background: '#85CB8B', height: 8, top: 0, zIndex: 1, position: 'absolute' }} />
+                  </PerformanceCardBar>
                 </div>
-                <PerformanceCardBar style={{ position: 'relative', height: 10 }}>
-                  <PerformanceCardBarFill style={{ width: '88%', background: '#85CB8B', height: 8, top: 0, zIndex: 1, position: 'absolute' }} />
-                </PerformanceCardBar>
               </div>
-              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}>10% higher with optimisation</PerformanceCardTrend>
+              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}><UpArrowSVG />10% higher with optimisation</PerformanceCardTrend>
             </PerformanceCard>
           </PerformanceCardsRow>
         </Section>
@@ -987,22 +1062,22 @@ const ApplyAnalytics = () => {
           <div style={{ display: 'flex', gap: 24, width: '100%' }}>
             <div style={{ flex: 1, background: '#fff', borderRadius: 12, boxShadow: '0 1px 2px rgba(16,24,40,0.08)', padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 16 }}>
-                <span style={{ fontFamily: 'SF Pro Text, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginRight: 16 }}>Breakdown by</span>
-                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '6px 16px', fontSize: 14, color: '#3D4759', fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500, marginRight: 8, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+                <span style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginRight: 16 }}>Breakdown by</span>
+                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '6px 16px', fontSize: 14, color: '#3D4759', fontFamily: 'San Francisco, sans-serif', fontWeight: 500, marginRight: 8, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
                   Source <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
-                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '6px 16px', fontSize: 14, color: '#3D4759', fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '6px 16px', fontSize: 14, color: '#3D4759', fontFamily: 'San Francisco, sans-serif', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
                   Last 6 months <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
               </div>
               <HighchartsReact
                 highcharts={Highcharts}
                 options={{
-                  chart: { type: 'area', backgroundColor: 'transparent', height: 240 },
+                  chart: { type: 'area', backgroundColor: 'transparent', height: 280 },
                   title: { text: null },
                   xAxis: {
                     categories: ['0-2', '2-4', '4-6', '6-8'],
-                    title: { text: 'Time to apply (minutes)', style: { color: '#6A7185', fontSize: 13, fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500 } },
+                    title: { text: 'Time to apply (minutes)', style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
                     labels: { style: { color: '#6A7185', fontSize: 12 } },
                     tickmarkPlacement: 'on',
                     tickPlacement: 'on',
@@ -1016,7 +1091,7 @@ const ApplyAnalytics = () => {
                   yAxis: {
                     title: {
                       text: 'Candidates',
-                      style: { color: '#6A7185', fontSize: 13, fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500 },
+                      style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 },
                       align: 'middle',
                       rotation: 270,
                       y: 0
@@ -1028,7 +1103,7 @@ const ApplyAnalytics = () => {
                     align: 'center',
                     verticalAlign: 'bottom',
                     layout: 'horizontal',
-                    itemStyle: { color: '#3D4759', fontWeight: 500, fontFamily: 'SF Pro Text, sans-serif', fontSize: 13 },
+                    itemStyle: { color: '#3D4759', fontWeight: 500, fontFamily: 'San Francisco, sans-serif', fontSize: 13 },
                     symbolHeight: 12,
                     symbolWidth: 24,
                     symbolRadius: 6,
@@ -1054,11 +1129,11 @@ const ApplyAnalytics = () => {
               />
             </div>
             <div style={{ flex: 1, background: '#fff', borderRadius: 12, boxShadow: '0 1px 2px rgba(16,24,40,0.08)', padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-              <div style={{ fontFamily: 'SF Pro Text, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginBottom: 16 }}>Comparison by source</div>
+              <div style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginBottom: 16 }}>Comparison by source</div>
               <HighchartsReact
                 highcharts={Highcharts}
                 options={{
-                  chart: { backgroundColor: 'transparent', height: 240 },
+                  chart: { backgroundColor: 'transparent', height: 280 },
                   title: { text: null },
                   xAxis: {
                     categories: ['Indeed', 'LinkedIn', 'Monster', 'Glassdoor'],
@@ -1069,12 +1144,12 @@ const ApplyAnalytics = () => {
                   yAxis: [
                     {
                       min: 0,
-                      title: { text: 'Applies', enabled: true, style: { color: '#6A7185', fontSize: 13, fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500 } },
+                      title: { text: 'Applies', enabled: true, style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
                       labels: { style: { color: '#6A7185', fontSize: 12 } },
                     },
                     {
                       min: 0,
-                      title: { text: 'Conversion Rate (%)', style: { color: '#6A7185', fontSize: 13, fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500 } },
+                      title: { text: 'Conversion Rate (%)', style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
                       labels: {
                         style: { color: '#6A7185', fontSize: 12 },
                         formatter: function () { return (this.value * 100).toFixed(0) + '%'; }
@@ -1087,7 +1162,7 @@ const ApplyAnalytics = () => {
                     align: 'center',
                     verticalAlign: 'bottom',
                     layout: 'horizontal',
-                    itemStyle: { color: '#3D4759', fontWeight: 500, fontFamily: 'SF Pro Text, sans-serif', fontSize: 13 },
+                    itemStyle: { color: '#3D4759', fontWeight: 500, fontFamily: 'San Francisco, sans-serif', fontSize: 13 },
                     symbolHeight: 12,
                     symbolWidth: 24,
                     symbolRadius: 6,
@@ -1138,8 +1213,8 @@ const ApplyAnalytics = () => {
             {/* Candidate quality widget */}
             <div style={{ flex: 1, background: '#fff', borderRadius: 12, boxShadow: '0 1px 2px rgba(16,24,40,0.08)', padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 16 }}>
-                <span style={{ fontFamily: 'SF Pro Text, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginRight: 16 }}>Candidate quality</span>
-                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '6px 16px', fontSize: 14, color: '#3D4759', fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+                <span style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginRight: 16 }}>Candidate quality</span>
+                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '8px 20px', fontSize: 14, color: '#3D4759', fontFamily: 'San Francisco, sans-serif', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
                   Application to qualified application ratio <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
               </div>
@@ -1164,7 +1239,7 @@ const ApplyAnalytics = () => {
                     },
                     yAxis: {
                       min: 0,
-                      title: { text: 'Ratio (%)', style: { color: '#6A7185', fontSize: 13, fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500 } },
+                      title: { text: 'Ratio (%)', style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
                       labels: {
                         style: { color: '#6A7185', fontSize: 12 },
                         formatter: function () { return (this.value * 100).toFixed(0) + '%'; }
@@ -1204,17 +1279,17 @@ const ApplyAnalytics = () => {
           <div style={{ display: 'flex', gap: 24, width: '100%' }}>
             {/* Candidate experience widget */}
             <div style={{ flex: 1, background: '#fff', borderRadius: 12, boxShadow: '0 1px 2px rgba(16,24,40,0.08)', padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-              <div style={{ fontFamily: 'SF Pro Text, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginBottom: 16 }}>Candidate experience</div>
+              <div style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginBottom: 16 }}>Candidate experience</div>
               <div style={{ width: '100%' }}>
                 <HighchartsReact
                   highcharts={Highcharts}
                   options={{
-                    chart: { type: 'bar', backgroundColor: 'transparent', height: 220, marginLeft: 80 },
+                    chart: { type: 'bar', backgroundColor: 'transparent', height: 280, marginLeft: 80 },
                     title: { text: null },
                     xAxis: {
                       categories: ['Positive', 'Negative', 'Neutral'],
                       title: { text: null },
-                      labels: { style: { color: '#6A7185', fontSize: 14, fontFamily: 'SF Pro Text, sans-serif', fontWeight: 500 } },
+                      labels: { style: { color: '#6A7185', fontSize: 14, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
                       lineColor: '#929AAF',
                       lineWidth: 2,
                     },
@@ -1231,7 +1306,7 @@ const ApplyAnalytics = () => {
                         borderRadius: 6,
                         pointPadding: 0.2,
                         groupPadding: 0.1,
-                        dataLabels: { enabled: true, style: { fontWeight: 600, color: '#3D4759', fontFamily: 'SF Pro Text, sans-serif' } },
+                        dataLabels: { enabled: true, style: { fontWeight: 600, color: '#3D4759', fontFamily: 'San Francisco, sans-serif' } },
                         pointWidth: 18,
                       },
                     },
@@ -1248,8 +1323,8 @@ const ApplyAnalytics = () => {
               </div>
             </div>
             {/* Candidate re-engagement widget */}
-            <div style={{ flex: 1, background: '#fff', borderRadius: 12, boxShadow: '0 1px 2px rgba(16,24,40,0.08)', padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-              <div style={{ fontFamily: 'SF Pro Text, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginBottom: 16 }}>Candidate re-engagement</div>
+            <div style={{ flex: 1, background: '#fff', borderRadius: 12, boxShadow: '0 1px 2px rgba(16,24,40,0.08)', padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 16 }}>
+              <div style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginBottom: 16 }}>Candidate re-engagement</div>
               <ReengagementContainer>
                 <ReengagementStatsRow>
                   <ReengagementStat>
