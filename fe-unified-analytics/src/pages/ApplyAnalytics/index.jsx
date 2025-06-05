@@ -94,8 +94,15 @@ import PremiumFeature from '../../components/common/PremiumFeature';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { PROGRAMMATIC_ROUTE } from '../../constants/AppRoutes';
 import Datepicker from '../../components/common/Datepicker';
+import Dropdown from '../../components/common/Dropdown';
 
 const SF_FONT_STACK = `'San Francisco', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif`;
+
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  left: 0,
+  right: "auto",
+  maxHeight: "30vh",
+};
 
 // Placeholder SVGs for icons (replace with real SVGs later)
 const LogoSVG = () => (
@@ -508,45 +515,6 @@ function TrendIcon({ value }) {
   );
 }
 
-function WorkflowsWidget() {
-  return (
-    <WorkflowsCard>
-      <WorkflowsHeader>
-        <WorkflowsTitle>Workflows</WorkflowsTitle>
-        <WorkflowsDropdown style={{ fontFamily: 'San Francisco, sans-serif' }}>
-          Average time to apply
-          <svg width="16" height="16" fill="none"><path d="M4 6l4 4 4-4" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </WorkflowsDropdown>
-      </WorkflowsHeader>
-      <WorkflowsTable>
-        <WorkflowsTableHead>
-          <tr>
-            <WorkflowsTableHeaderCell>Apply form</WorkflowsTableHeaderCell>
-            <WorkflowsTableHeaderCell>Avg time to apply</WorkflowsTableHeaderCell>
-            <WorkflowsTableHeaderCell>Trend</WorkflowsTableHeaderCell>
-          </tr>
-        </WorkflowsTableHead>
-        <WorkflowsTableBody>
-          {workflowsData.map(row => (
-            <WorkflowsTableRow key={row.form}>
-              <WorkflowsTableCell>{row.form}</WorkflowsTableCell>
-              <WorkflowsTableCell>{row.avg}</WorkflowsTableCell>
-              <TrendCell positive={row.trend < 0}>
-                <TrendIcon value={row.trend} />
-                {Math.abs(row.trend).toFixed(1)}s
-              </TrendCell>
-            </WorkflowsTableRow>
-          ))}
-        </WorkflowsTableBody>
-      </WorkflowsTable>
-      <HelperCard>
-        <svg width="24" height="24" fill="none"><circle cx="12" cy="12" r="12" fill="#E3E0FF" /><path d="M12 7l1.09 4.26L17 12.27l-3 2.87.82 3.88L12 17.77l-2.82 2.25L10 15.14l-3-2.87 3.91-1.01L12 7z" fill="#8B5CF6" /></svg>
-        21.7% of candidates already apply to multiple roles. Suggesting openings for receptionists can drive more applications.
-      </HelperCard>
-    </WorkflowsCard>
-  );
-}
-
 function BreakdownSection() {
   return (
     <Section style={{ background: 'none' }}>
@@ -598,6 +566,32 @@ const ApplyAnalytics = () => {
   const navigate = useNavigate();
 
   const [optimised, setOptimised] = useState(false);
+  const [dropdownState, setDropdownState] = useState({
+    a: {
+      key: "Drop off rate",
+      display: "Drop off rate"
+    },
+    b: {
+      key: "Device",
+      display: "Device"
+    },
+    c: {
+      key: "Applies",
+      display: "Applies"
+    },
+    d: {
+      key: "Applications",
+      display: "Applications"
+    },
+    e: {
+      key: "Application to qualified application ratio",
+      display: "Application to qualified application ratio"
+    },
+    f: {
+      key: "Workflows",
+      display: "Workflows"
+    },
+  });
   // Example data for the column chart
   const defaultData = [180, 320, 260, 380, 300, 220, 340];
   const optimisedData = [220, 360, 300, 400, 340, 260, 380];
@@ -805,23 +799,14 @@ const ApplyAnalytics = () => {
                 <span style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759' }}>
                   Application form breakdown by
                 </span>
-                <button style={{
-                  background: '#FFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: 8,
-                  padding: '8px 20px',
-                  fontSize: 16,
-                  color: '#3D4759',
-                  fontFamily: 'San Francisco, sans-serif',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8
-                }}>
-                  Drop off rate
-                  <svg width="16" height="16" fill="none"><path d="M4 6l4 4 4-4" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
+                <Dropdown
+                  idKey="display"
+                  valueKey="display"
+                  options={[{ key: "Drop off rate", display: "Drop off rate" }, { key: "Time to complete", display: "Time to complete" }]}
+                  selected={dropdownState.a}
+                  onChange={(option) => setDropdownState({ ...dropdownState, a: option })}
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                />
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ color: '#6A7185', fontSize: 16, fontWeight: 500, marginRight: 8 }}>Show optimised state</span>
@@ -1061,42 +1046,59 @@ const ApplyAnalytics = () => {
         <Section style={{ background: 'none' }}>
           <div style={{ display: 'flex', gap: 24, width: '100%' }}>
             <div style={{ flex: 1, background: '#fff', borderRadius: 12, boxShadow: '0 1px 2px rgba(16,24,40,0.08)', padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-              <div style={{ display: 'flex', alignItems: 'center', marginBottom: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', marginBottom: 16, gap: 8 }}>
                 <span style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginRight: 16 }}>Breakdown by</span>
-                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '6px 16px', fontSize: 14, color: '#3D4759', fontFamily: 'San Francisco, sans-serif', fontWeight: 500, marginRight: 8, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
-                  Source <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
-                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '6px 16px', fontSize: 14, color: '#3D4759', fontFamily: 'San Francisco, sans-serif', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
-                  Last 6 months <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
+                <Dropdown
+                  idKey="display"
+                  valueKey="display"
+                  options={[{ key: "Device", display: "Device" }, { key: "Channel", display: "Channel" }]}
+                  selected={dropdownState.b}
+                  onChange={(option) => setDropdownState({ ...dropdownState, b: option })}
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                />
+                <Dropdown
+                  idKey="display"
+                  valueKey="display"
+                  options={[{ key: "Applies", display: "Applies" }, { key: "Apply start to complete ratio", display: "Apply start to complete ratio" }, { key: "Average time to apply", display: "Average time to apply" }]}
+                  selected={dropdownState.c}
+                  onChange={(option) => setDropdownState({ ...dropdownState, c: option })}
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                />
               </div>
               <HighchartsReact
                 highcharts={Highcharts}
                 options={{
-                  chart: { type: 'area', backgroundColor: 'transparent', height: 280 },
+                  chart: { type: 'area', backgroundColor: 'transparent', height: 340, style: { fontFamily: 'San Francisco, sans-serif' } },
                   title: { text: null },
                   xAxis: {
-                    categories: ['0-2', '2-4', '4-6', '6-8'],
                     title: { text: 'Time to apply (minutes)', style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
+                    categories: [2, 4, 6, 8, 12, 16, 20, 24, 28, 32, 36],
                     labels: { style: { color: '#6A7185', fontSize: 12 } },
-                    tickmarkPlacement: 'on',
-                    tickPlacement: 'on',
-                    startOnTick: true,
-                    endOnTick: true,
-                    min: 0,
-                    max: 3,
-                    minPadding: 0,
-                    maxPadding: 0,
+                    plotLines: [{
+                      color: '#6A7185',
+                      dashStyle: 'Dash',
+                      value: 2,
+                      width: 2,
+                      zIndex: 5,
+                      label: {
+                        text: 'Median time to apply: 6 mins',
+                        align: 'left',
+                        verticalAlign: 'top',
+                        y: -10,
+                        x: 10,
+                        style: { color: '#303F9F', fontWeight: 500, fontSize: 13, fontFamily: 'San Francisco, sans-serif' }
+                      }
+                    }],
+                    gridLineColor: '#F4F5FB',
+                    lineColor: '#E2E8F0',
+                    lineWidth: 1,
                   },
                   yAxis: {
-                    title: {
-                      text: 'Candidates',
-                      style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 },
-                      align: 'middle',
-                      rotation: 270,
-                      y: 0
-                    },
-                    labels: { style: { color: '#6A7185', fontSize: 12 } },
+                    min: 0,
+                    // tickInterval: 1000,
+                    title: { text: 'Candidates', style: { color: '#6A7185', fontSize: 15, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
+                    labels: { style: { color: '#6A7185', fontSize: 15 } },
+                    gridLineColor: '#F4F5FB',
                   },
                   legend: {
                     enabled: true,
@@ -1106,25 +1108,37 @@ const ApplyAnalytics = () => {
                     itemStyle: { color: '#3D4759', fontWeight: 500, fontFamily: 'San Francisco, sans-serif', fontSize: 13 },
                     symbolHeight: 12,
                     symbolWidth: 24,
-                    symbolRadius: 6,
-                    y: 16
                   },
                   credits: { enabled: false },
+                  tooltip: { enabled: false },
                   plotOptions: {
                     area: {
                       stacking: 'normal',
                       lineWidth: 2,
                       marker: { enabled: false },
-                      fillOpacity: 0.2,
-                      pointPlacement: 'on',
-                    }
+                      fillOpacity: 0.5,
+                    },
                   },
                   series: [
-                    { name: 'Indeed', data: [30, 50, 40, 60], color: '#6E78D9' },
-                    { name: 'LinkedIn', data: [20, 30, 25, 35], color: '#85CB8B' },
-                    { name: 'LinkedIn', data: [20, 30, 25, 35], color: '#85CB8B' },
-                    { name: 'LinkedIn', data: [20, 30, 25, 35], color: '#85CB8B' },
-                  ],
+                    {
+                      name: 'Desktop',
+                      data: [0, 3000, 1000, 200, 50, 20, 10, 5, 2, 1, 0],
+                      color: '#3B44E3',
+                      fillColor: 'rgba(59,68,227,0.18)'
+                    },
+                    {
+                      name: 'Mobile - Android',
+                      data: [0, 1000, 800, 300, 100, 40, 20, 10, 5, 2, 0],
+                      color: '#3BC6B7',
+                      fillColor: 'rgba(59,198,183,0.18)'
+                    },
+                    {
+                      name: 'Mobile - IOS',
+                      data: [0, 800, 600, 200, 80, 30, 15, 8, 3, 1, 0],
+                      color: '#F2D16D',
+                      fillColor: 'rgba(242,209,109,0.18)'
+                    }
+                  ]
                 }}
               />
             </div>
@@ -1133,7 +1147,7 @@ const ApplyAnalytics = () => {
               <HighchartsReact
                 highcharts={Highcharts}
                 options={{
-                  chart: { backgroundColor: 'transparent', height: 280 },
+                  chart: { backgroundColor: 'transparent', height: 340 },
                   title: { text: null },
                   xAxis: {
                     categories: ['Indeed', 'LinkedIn', 'Monster', 'Glassdoor'],
@@ -1208,15 +1222,57 @@ const ApplyAnalytics = () => {
           <div style={{ display: 'flex', gap: 24, width: '100%' }}>
             {/* Workflows widget */}
             <div style={{ flex: 1 }}>
-              <WorkflowsWidget />
+              <WorkflowsCard>
+                <WorkflowsHeader>
+                  <WorkflowsTitle>Workflows</WorkflowsTitle>
+                  <Dropdown
+                    idKey="display"
+                    valueKey="display"
+                    options={[{ key: "Applications", display: "Applications" }, { key: "Apply start to complete", display: "Apply start to complete" }, { key: "Drop offs", display: "Drop offs" }, { key: "Average time to apply", display: "Average time to apply" }]}
+                    selected={dropdownState.d}
+                    onChange={(option) => setDropdownState({ ...dropdownState, d: option })}
+                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                  />
+                </WorkflowsHeader>
+                <WorkflowsTable>
+                  <WorkflowsTableHead>
+                    <tr>
+                      <WorkflowsTableHeaderCell>Apply form</WorkflowsTableHeaderCell>
+                      <WorkflowsTableHeaderCell>Avg time to apply</WorkflowsTableHeaderCell>
+                      <WorkflowsTableHeaderCell>Trend</WorkflowsTableHeaderCell>
+                    </tr>
+                  </WorkflowsTableHead>
+                  <WorkflowsTableBody>
+                    {workflowsData.map(row => (
+                      <WorkflowsTableRow key={row.form}>
+                        <WorkflowsTableCell>{row.form}</WorkflowsTableCell>
+                        <WorkflowsTableCell>{row.avg}</WorkflowsTableCell>
+                        <TrendCell positive={row.trend < 0}>
+                          <TrendIcon value={row.trend} />
+                          {Math.abs(row.trend).toFixed(1)}s
+                        </TrendCell>
+                      </WorkflowsTableRow>
+                    ))}
+                  </WorkflowsTableBody>
+                </WorkflowsTable>
+                <HelperCard>
+                  <svg width="24" height="24" fill="none"><circle cx="12" cy="12" r="12" fill="#E3E0FF" /><path d="M12 7l1.09 4.26L17 12.27l-3 2.87.82 3.88L12 17.77l-2.82 2.25L10 15.14l-3-2.87 3.91-1.01L12 7z" fill="#8B5CF6" /></svg>
+                  21.7% of candidates already apply to multiple roles. Suggesting openings for receptionists can drive more applications.
+                </HelperCard>
+              </WorkflowsCard>
             </div>
             {/* Candidate quality widget */}
             <div style={{ flex: 1, background: '#fff', borderRadius: 12, boxShadow: '0 1px 2px rgba(16,24,40,0.08)', padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 16 }}>
                 <span style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginRight: 16 }}>Candidate quality</span>
-                <button style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 4, padding: '8px 20px', fontSize: 14, color: '#3D4759', fontFamily: 'San Francisco, sans-serif', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
-                  Application to qualified application ratio <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6L8 10L12 6" stroke="#283593" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
+                <Dropdown
+                  idKey="display"
+                  valueKey="display"
+                  options={[{ key: "Application to qualified application ratio", display: "Application to qualified application ratio" }, { key: "Application to hire ratio", display: "Application to hire ratio" }]}
+                  selected={dropdownState.e}
+                  onChange={(option) => setDropdownState({ ...dropdownState, e: option })}
+                  customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                />
               </div>
               <div style={{ width: '100%' }}>
                 <HighchartsReact
@@ -1362,7 +1418,51 @@ const ApplyAnalytics = () => {
           </div>
         </Section>
         {/* Performance Breakdown By Section */}
-        <BreakdownSection />
+        <Section style={{ background: 'none' }}>
+          <BreakdownSectionContainer>
+            <div style={{ display: 'flex', alignItems: 'center', marginBottom: 18 }}>
+              <span style={{ fontFamily: 'San Francisco, sans-serif', fontSize: 16, fontWeight: 600, color: '#3D4759', marginRight: 18 }}>
+                Performance breakdown by
+              </span>
+              <Dropdown
+                idKey="display"
+                valueKey="display"
+                options={[{ key: "Workflows", display: "Workflows" }, { key: "Sources", display: "Sources" }, { key: "Channel", display: "Channel" }]}
+                selected={dropdownState.f}
+                onChange={(option) => setDropdownState({ ...dropdownState, f: option })}
+                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+              />
+            </div>
+            <StyledTable>
+              <thead>
+                <tr>
+                  <th>Workflow</th>
+                  <th>Applies</th>
+                  <th>Complete</th>
+                  <th>Drop off</th>
+                  <th>Avg. time</th>
+                  <th>CPA</th>
+                </tr>
+              </thead>
+              <tbody>
+                {performanceBreakdownData.map((row) => (
+                  <WorkflowsTableRow key={row.workflow}>
+                    <td>{row.workflow}</td>
+                    <td>{row.applies}</td>
+                    <td>{row.complete.value} <span style={{ color: '#6A7185', fontWeight: 400, fontSize: 14 }}>({row.complete.percent}%)</span></td>
+                    <td>{row.dropoff}</td>
+                    <td>{row.avgTime}</td>
+                    <td>{row.cpa}</td>
+                  </WorkflowsTableRow>
+                ))}
+              </tbody>
+            </StyledTable>
+            <HelperCard style={{ marginTop: 18 }}>
+              <svg width="24" height="24" fill="none"><circle cx="12" cy="12" r="12" fill="#E3E0FF" /><path d="M12 7l1.09 4.26L17 12.27l-3 2.87.82 3.88L12 17.77l-2.82 2.25L10 15.14l-3-2.87 3.91-1.01L12 7z" fill="#8B5CF6" /></svg>
+              Workflows with higher drop-off rates may need shorter forms or clearer instructions to improve completion rates.
+            </HelperCard>
+          </BreakdownSectionContainer>
+        </Section>
       </MainContent>
       <Footer>
         © 2025 Joveo.com | Terms of Service | Privacy Policy
