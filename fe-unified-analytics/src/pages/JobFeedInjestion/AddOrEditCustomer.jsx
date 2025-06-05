@@ -587,7 +587,7 @@ const AddOrEditCustomer = (props) => {
               className="search-box"
               placeholder="Enter default CTA%"
               value={formState.defaultCtaPercentage}
-              fieldLabel="Default CTA"
+              fieldLabel="Default CTA%"
               onChange={(e) => {
                 const value = e.target.value;
                 // Allow empty string, numbers with up to 1 decimal place
