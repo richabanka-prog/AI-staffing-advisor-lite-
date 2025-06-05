@@ -316,23 +316,24 @@ const ReengagementStat = styled.div`
   flex: 1;
 `;
 const ReengagementStatValue = styled.div`
-  font-size: 32px;
+  font-size: 18px;
   font-weight: 600;
-  color: #3D4759;
+  color: #252F3F;
 `;
 const ReengagementStatSub = styled.div`
-  color: #6A7185;
-  font-size: 15px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 400;
   margin-top: 4px;
 `;
 const ReengagementStatPercent = styled.span`
-  font-size: 20px;
-  color: #6A7185;
-  font-weight: 500;
+  font-size: 18px;
+  color: #252F3F;
+  font-weight: 600;
   margin-left: 4px;
 `;
 const OpportunitiesCard = styled.div`
-  background: #F6F8FF;
+  background: #F3F5FF;
   border-radius: 12px;
   padding: 18px 20px;
   display: flex;
@@ -352,24 +353,24 @@ const OpportunitiesHeader = styled.div`
   margin-bottom: 2px;
 `;
 const OpportunitiesTitle = styled.span`
-  font-weight: 600;
-  color: #3D4759;
-  font-size: 16px;
+  font-weight: 500;
+  color: #374151;
+  font-size: 14px;
 `;
 const OpportunitiesValue = styled.span`
-  font-weight: 700;
-  color: #F57C00;
-  font-size: 20px;
+  font-weight: 600;
+  color: #E65100;
+  font-size: 18px;
 `;
 const OpportunitiesPercent = styled.span`
-  font-size: 16px;
-  color: #F57C00;
-  font-weight: 700;
+  font-size: 18px;
+  color: #E65100;
+  font-weight: 600;
   margin-left: 4px;
 `;
 const OpportunitiesDesc = styled.div`
-  color: #6A7185;
-  font-size: 15px;
+  color: #6B7280;
+  font-size: 14px;
   margin-top: 2px;
 `;
 
@@ -394,19 +395,27 @@ const StyledTable = styled.table`
   /* font-family: 'San Francisco, sans-serif'; */
   font-size: 16px;
   color: #3D4759;
+  th {
+    color: #475467;
+    background: #F6F8FF;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  td {
+    color: #3D4759;
+    font-size: 14px;
+    font-weight: 400;
+    background: #fff;
+  }
   th, td {
     padding: 16px 20px;
     border: 1px solid #E2E8F0;
-    background: #fff;
-  }
-  th {
-    background: #F6F8FF;
-    font-weight: 500;
     text-align: left;
+    /* background: #fff; */
   }
-  th:first-child, td:first-child {
+  /* th:first-child, td:first-child {
     text-align: left;
-  }
+  } */
 `;
 
 // Styled component for Workflows table row with grid line
@@ -472,9 +481,9 @@ const WorkflowsTableHeaderCell = styled.th`
 const WorkflowsTableBody = styled.tbody``;
 const WorkflowsTableCell = styled.td`
   padding: 14px 0;
-  font-size: 16px;
+  font-size: 14px;
   color: #3D4759;
-  font-weight: 500;
+  font-weight: 400;
   vertical-align: middle;
 `;
 const TrendCell = styled(WorkflowsTableCell)`
@@ -486,15 +495,15 @@ const TrendCell = styled(WorkflowsTableCell)`
 `;
 const HelperCard = styled.div`
   margin-top: 18px;
-  background: #F8F7FF;
+  background: #E4E8FF6E;
   border: 1.5px solid #B9A9F7;
   border-radius: 10px;
   padding: 18px 20px;
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #3D4759;
-  font-size: 16px;
+  color: #6B7280;
+  font-size: 14px;
   font-weight: 500;
 `;
 
@@ -653,7 +662,8 @@ const ApplyAnalytics = () => {
                 {/* Optionally, an icon or badge here */}
               </SummaryCardTop>
               <SummaryCardTrend>
-                <SummaryCardTrendIcon><TrendUpSVG /></SummaryCardTrendIcon>
+                {/* <SummaryCardTrendIcon><TrendUpSVG /></SummaryCardTrendIcon> */}
+                <Icon name="greenUp" />
                 12.30% from last month
               </SummaryCardTrend>
               <SummaryCardGraph>
@@ -682,7 +692,8 @@ const ApplyAnalytics = () => {
                 </div>
               </SummaryCardTop>
               <SummaryCardTrend>
-                <SummaryCardTrendIcon><TrendDownSVG /></SummaryCardTrendIcon>
+                {/* <SummaryCardTrendIcon><TrendDownSVG /></SummaryCardTrendIcon> */}
+                <Icon name="greenDown" />
                 1 min from last month
               </SummaryCardTrend>
               <SummaryCardGraph>
@@ -711,7 +722,8 @@ const ApplyAnalytics = () => {
                 </div>
               </SummaryCardTop>
               <SummaryCardTrend>
-                <SummaryCardTrendIcon><TrendUpSVG /></SummaryCardTrendIcon>
+                {/* <SummaryCardTrendIcon><TrendUpSVG /></SummaryCardTrendIcon> */}
+                <Icon name="greenUp" />
                 5% from last month
               </SummaryCardTrend>
               <SummaryCardGraph>
@@ -740,7 +752,8 @@ const ApplyAnalytics = () => {
                 </div>
               </SummaryCardTop>
               <SummaryCardTrend>
-                <SummaryCardTrendIcon><TrendUpSVG /></SummaryCardTrendIcon>
+                {/* <SummaryCardTrendIcon><TrendUpSVG /></SummaryCardTrendIcon> */}
+                <Icon name="greenUp" />
                 7 from last month
               </SummaryCardTrend>
               <SummaryCardGraph>
@@ -769,7 +782,8 @@ const ApplyAnalytics = () => {
                 </div>
               </SummaryCardTop>
               <SummaryCardTrend>
-                <SummaryCardTrendIcon><TrendDownSVG /></SummaryCardTrendIcon>
+                {/* <SummaryCardTrendIcon><TrendDownSVG /></SummaryCardTrendIcon> */}
+                <Icon name="redDown" />
                 $2 lower than last month
               </SummaryCardTrend>
               <SummaryCardGraph>
@@ -845,8 +859,8 @@ const ApplyAnalytics = () => {
                 <div style={{ color: '#6A7185', fontSize: 14, fontWeight: 500, marginBottom: 4 }}>Average drop off rate</div>
                 <div style={{ fontSize: 20, fontWeight: 700, color: '#3D4759', lineHeight: 1 }}>43%</div>
                 <div style={{ color: '#4FAD53', fontSize: 12, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <svg width="16" height="16" fill="none"><path d="M4 10l4-4 4 4" stroke="#4FAD53" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  -2.8% from last month
+                  <Icon name="greenDown" />
+                  2.8% from last month
                 </div>
               </div>
               <div style={{ flex: 1, minWidth: 0, width: "100%" }}>
@@ -901,19 +915,20 @@ const ApplyAnalytics = () => {
             </div>
             <div style={{
               marginTop: 24,
-              background: '#F7F8FA',
+              background: '#E4E8FF6E',
               border: '1.5px solid #B9A9F7',
               borderRadius: 8,
               padding: '14px 20px',
               display: 'flex',
               alignItems: 'center',
               gap: 10,
-              color: '#6A7185',
-              fontSize: 16,
+              color: '#6B7280',
+              fontSize: 14,
+              fontWeight: 500,
               fontFamily: 'San Francisco, sans-serif'
             }}>
-              <svg width="24" height="24" fill="none"><circle cx="12" cy="12" r="12" fill="#E3E0FF" /><path d="M12 7l1.09 4.26L17 12.27l-3 2.87.82 3.88L12 17.77l-2.82 2.25L10 15.14l-3-2.87 3.91-1.01L12 7z" fill="#8B5CF6" /></svg>
-              <span><b>High drop-off at Resume Upload (46%)</b>, consider allowing candidates to skip or auto-fill details to improve completion rates.</span>
+              <Icon name="ai" />
+              <span>High drop-off at Resume Upload (46%), consider allowing candidates to skip or auto-fill details to improve completion rates.</span>
             </div>
           </div>
         </Section>
@@ -948,7 +963,7 @@ const ApplyAnalytics = () => {
                   </PerformanceCardBar>
                 </div>
               </div>
-              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}><UpArrowSVG /> 119% lower with optimisation</PerformanceCardTrend>
+              <PerformanceCardTrend style={{ textAlign: 'right', width: '100%', color: '#388E3C' }}><UpArrowSVG /> 119%&nbsp;&nbsp;lower with optimisation</PerformanceCardTrend>
             </PerformanceCard>
             {/* Card 2: Multi-apply */}
             <PerformanceCard>
@@ -1083,8 +1098,9 @@ const ApplyAnalytics = () => {
                       label: {
                         text: 'Median time to apply: 6 mins',
                         align: 'left',
-                        verticalAlign: 'top',
-                        y: -10,
+                        // verticalAlign: 'top',
+                        rotation: 0,
+                        // y: -10,
                         x: 10,
                         style: { color: '#303F9F', fontWeight: 500, fontSize: 13, fontFamily: 'San Francisco, sans-serif' }
                       }
@@ -1107,7 +1123,8 @@ const ApplyAnalytics = () => {
                     layout: 'horizontal',
                     itemStyle: { color: '#3D4759', fontWeight: 500, fontFamily: 'San Francisco, sans-serif', fontSize: 13 },
                     symbolHeight: 12,
-                    symbolWidth: 24,
+                    symbolWidth: 12,
+                    symbolRadius: 6,
                   },
                   credits: { enabled: false },
                   tooltip: { enabled: false },
@@ -1124,19 +1141,19 @@ const ApplyAnalytics = () => {
                       name: 'Desktop',
                       data: [0, 3000, 1000, 200, 50, 20, 10, 5, 2, 1, 0],
                       color: '#3B44E3',
-                      fillColor: 'rgba(59,68,227,0.18)'
+                      fillColor: '#525DC2'
                     },
                     {
                       name: 'Mobile - Android',
                       data: [0, 1000, 800, 300, 100, 40, 20, 10, 5, 2, 0],
                       color: '#3BC6B7',
-                      fillColor: 'rgba(59,198,183,0.18)'
+                      fillColor: '#59CEE0'
                     },
                     {
                       name: 'Mobile - IOS',
                       data: [0, 800, 600, 200, 80, 30, 15, 8, 3, 1, 0],
                       color: '#F2D16D',
-                      fillColor: 'rgba(242,209,109,0.18)'
+                      fillColor: '#FFC296'
                     }
                   ]
                 }}
@@ -1150,7 +1167,7 @@ const ApplyAnalytics = () => {
                   chart: { backgroundColor: 'transparent', height: 340 },
                   title: { text: null },
                   xAxis: {
-                    categories: ['Indeed', 'LinkedIn', 'Monster', 'Glassdoor'],
+                    categories: ['Indeed', 'LinkedIn', 'Google SEO', 'QR Code', 'Career site', 'Others'],
                     labels: { style: { color: '#6A7185', fontSize: 12 } },
                     lineColor: '#929AAF',
                     lineWidth: 2,
@@ -1158,15 +1175,18 @@ const ApplyAnalytics = () => {
                   yAxis: [
                     {
                       min: 0,
-                      title: { text: 'Applies', enabled: true, style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
-                      labels: { style: { color: '#6A7185', fontSize: 12 } },
+                      title: { text: 'Conversion', enabled: true, style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
+                      labels: {
+                        style: { color: '#6A7185', fontSize: 12 },
+                        formatter: function () { return (this.value).toFixed(0) + '%'; }
+                      },
                     },
                     {
                       min: 0,
-                      title: { text: 'Conversion Rate (%)', style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
+                      title: { text: 'CPA', style: { color: '#6A7185', fontSize: 13, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
                       labels: {
                         style: { color: '#6A7185', fontSize: 12 },
-                        formatter: function () { return (this.value * 100).toFixed(0) + '%'; }
+                        formatter: function () { return "$" + this.value; }
                       },
                       opposite: true,
                     }
@@ -1198,16 +1218,16 @@ const ApplyAnalytics = () => {
                   },
                   series: [
                     {
-                      name: 'Applies',
+                      name: 'Conversion',
                       type: 'column',
-                      data: [120, 90, 60, 30],
+                      data: [21, 38, 25, 35, 35, 12],
                       color: '#6E78D9',
                       yAxis: 0,
                     },
                     {
-                      name: 'Conversion Rate',
+                      name: 'CPA',
                       type: 'spline',
-                      data: [40, 55, 30, 20],
+                      data: [0.75, 0.11, 0.9, 0.13, 0.8, 0.4],
                       color: '#649EF5',
                       yAxis: 1,
                     }
@@ -1248,7 +1268,8 @@ const ApplyAnalytics = () => {
                         <WorkflowsTableCell>{row.form}</WorkflowsTableCell>
                         <WorkflowsTableCell>{row.avg}</WorkflowsTableCell>
                         <TrendCell positive={row.trend < 0}>
-                          <TrendIcon value={row.trend} />
+                          {/* <TrendIcon value={row.trend} /> */}
+                          <Icon name={row.trend < 0 ? "greenDown" : "greenUp"} />
                           {Math.abs(row.trend).toFixed(1)}s
                         </TrendCell>
                       </WorkflowsTableRow>
@@ -1256,7 +1277,7 @@ const ApplyAnalytics = () => {
                   </WorkflowsTableBody>
                 </WorkflowsTable>
                 <HelperCard>
-                  <svg width="24" height="24" fill="none"><circle cx="12" cy="12" r="12" fill="#E3E0FF" /><path d="M12 7l1.09 4.26L17 12.27l-3 2.87.82 3.88L12 17.77l-2.82 2.25L10 15.14l-3-2.87 3.91-1.01L12 7z" fill="#8B5CF6" /></svg>
+                  <Icon name="ai" />
                   21.7% of candidates already apply to multiple roles. Suggesting openings for receptionists can drive more applications.
                 </HelperCard>
               </WorkflowsCard>
@@ -1281,7 +1302,7 @@ const ApplyAnalytics = () => {
                     chart: { type: 'line', backgroundColor: 'transparent', spacingRight: 0, marginLeft: 48 },
                     title: { text: null },
                     xAxis: {
-                      categories: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                      categories: ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'],
                       labels: { style: { color: '#6A7185', fontSize: 12 } },
                       lineColor: '#929AAF',
                       lineWidth: 2,
@@ -1289,7 +1310,7 @@ const ApplyAnalytics = () => {
                       endOnTick: false,
                       tickmarkPlacement: 'on',
                       min: 0,
-                      max: 3,
+                      // max: 3,
                       minPadding: 0,
                       maxPadding: 0,
                     },
@@ -1320,7 +1341,7 @@ const ApplyAnalytics = () => {
                     series: [
                       {
                         name: 'Application to qualified application ratio',
-                        data: [1.2, 1.4, 1.1, 1.5],
+                        data: [0.4, 0.33, 0.37, 0.5, 0.58],
                         color: '#303F9F',
                       },
                     ],
@@ -1343,7 +1364,7 @@ const ApplyAnalytics = () => {
                     chart: { type: 'bar', backgroundColor: 'transparent', height: 280, marginLeft: 80 },
                     title: { text: null },
                     xAxis: {
-                      categories: ['Positive', 'Negative', 'Neutral'],
+                      categories: ['Positive', 'Neutral', 'Negative'],
                       title: { text: null },
                       labels: { style: { color: '#6A7185', fontSize: 14, fontFamily: 'San Francisco, sans-serif', fontWeight: 500 } },
                       lineColor: '#929AAF',
@@ -1362,16 +1383,16 @@ const ApplyAnalytics = () => {
                         borderRadius: 6,
                         pointPadding: 0.2,
                         groupPadding: 0.1,
-                        dataLabels: { enabled: true, style: { fontWeight: 600, color: '#3D4759', fontFamily: 'San Francisco, sans-serif' } },
+                        // dataLabels: { enabled: true, style: { fontWeight: 600, color: '#3D4759', fontFamily: 'San Francisco, sans-serif' } },
                         pointWidth: 18,
                       },
                     },
                     series: [
                       {
                         name: 'Responses',
-                        data: [68, 12, 20],
+                        data: [82, 39, 12],
                         colorByPoint: true,
-                        colors: ['#4FAD53', '#EF9A9A', '#FFCC80'],
+                        colors: ['#4FAD53', '#FFCC80', '#EF9A9A'],
                       },
                     ],
                   }}
@@ -1398,10 +1419,11 @@ const ApplyAnalytics = () => {
                 </ReengagementStatsRow>
                 <OpportunitiesCard>
                   <OpportunitiesIcon>
-                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    {/* <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
                       <circle cx="14" cy="14" r="14" fill="#E3E0FF" />
                       <path d="M14 8L15.09 12.26L19 13.27L16 16.14L16.82 20.02L14 17.77L11.18 20.02L12 16.14L9 13.27L12.91 12.26L14 8Z" fill="#8B5CF6" />
-                    </svg>
+                    </svg> */}
+                    <Icon name="ai" />
                   </OpportunitiesIcon>
                   <OpportunitiesContent>
                     <OpportunitiesHeader>
@@ -1438,9 +1460,9 @@ const ApplyAnalytics = () => {
                 <tr>
                   <th>Workflow</th>
                   <th>Applies</th>
-                  <th>Complete</th>
-                  <th>Drop off</th>
-                  <th>Avg. time</th>
+                  <th>Apply start to complete</th>
+                  <th>Drop off rate</th>
+                  <th>Average time to apply</th>
                   <th>CPA</th>
                 </tr>
               </thead>
@@ -1457,16 +1479,12 @@ const ApplyAnalytics = () => {
                 ))}
               </tbody>
             </StyledTable>
-            <HelperCard style={{ marginTop: 18 }}>
-              <svg width="24" height="24" fill="none"><circle cx="12" cy="12" r="12" fill="#E3E0FF" /><path d="M12 7l1.09 4.26L17 12.27l-3 2.87.82 3.88L12 17.77l-2.82 2.25L10 15.14l-3-2.87 3.91-1.01L12 7z" fill="#8B5CF6" /></svg>
-              Workflows with higher drop-off rates may need shorter forms or clearer instructions to improve completion rates.
-            </HelperCard>
           </BreakdownSectionContainer>
         </Section>
-      </MainContent>
-      <Footer>
+      {/* <Footer>
         © 2025 Joveo.com | Terms of Service | Privacy Policy
-      </Footer>
+      </Footer> */}
+      </MainContent>
     </PageContainer>
   );
 };
