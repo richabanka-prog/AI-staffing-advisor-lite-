@@ -891,23 +891,23 @@ export const CAREER_SITE_METRIC_GROUPS = [
         type : 'percentage',
         key : 'career_site_reports.visited_jobs_page',
         numeratorKey : {
-          key : 'visitors_reports.cs_visits',
-          pageKey : 'page_wise_reports.cs_visits',
-          dspKey : 'dsp_wise_reports.cs_visits'
-        },
-        denominatorKey : {
           key : 'visitors_reports.job_page_visits',
           pageKey : 'page_wise_reports.job_page_visits',
           dspKey : 'dsp_wise_reports.job_page_visits'
+        },
+        denominatorKey : {
+          key : 'visitors_reports.cs_visits',
+          pageKey : 'page_wise_reports.cs_visits',
+          dspKey : 'dsp_wise_reports.cs_visits'
         }
        },
       { name: "Started application",
         type : 'percentage',
         key : 'career_site_reports.started_application',
         numeratorKey : {
-          key : 'visitors_reports.apply_started',
-          pageKey : 'page_wise_reports.apply_started',
-          dspKey : 'dsp_wise_reports.apply_started'
+          key : 'visitors_reports.visitors_started_application',
+          pageKey : 'page_wise_reports.visitors_started_application',
+          dspKey : 'dsp_wise_reports.visitors_started_application'
         },
         denominatorKey : {
           key : 'visitors_reports.cs_visits',
@@ -919,9 +919,9 @@ export const CAREER_SITE_METRIC_GROUPS = [
         type : 'percentage',
         key : 'career_site_reports.completed_application',
         numeratorKey : {
-          key : 'visitors_reports.apply_finished',
-          pageKey : 'page_wise_reports.apply_finished',
-          dspKey : 'dsp_wise_reports.apply_finished'
+          key : 'visitors_reports.visitors_finished_application',
+          pageKey : 'page_wise_reports.visitors_finished_application',
+          dspKey : 'dsp_wise_reports.visitors_finished_application'
         },
         denominatorKey : {
           key : 'visitors_reports.cs_visits',
@@ -933,9 +933,9 @@ export const CAREER_SITE_METRIC_GROUPS = [
         type : 'percentage',
         key : 'career_site_reports.conversion_rate',
         numeratorKey : {
-          key : 'visitors_reports.apply_finished',
-          pageKey : 'page_wise_reports.apply_finished',
-          dspKey : 'dsp_wise_reports.apply_finished'
+          key : 'visitors_reports.total_conversions',
+          pageKey : 'page_wise_reports.total_conversions',
+          dspKey : 'dsp_wise_reports.total_conversions'
         },
         denominatorKey : {
           key : 'visitors_reports.unique_visitors',
@@ -1319,9 +1319,9 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
           type : 'percentage',
           key : 'career_site_reports.started_application',
           numeratorKey : {
-            key : 'visitors_reports.apply_started',
-            pageKey : 'page_wise_reports.apply_started',
-            dspKey : 'dsp_wise_reports.apply_started'
+            key : 'visitors_reports.visitors_started_application',
+            pageKey : 'page_wise_reports.visitors_started_application',
+            dspKey : 'dsp_wise_reports.visitors_started_application'
           },
           denominatorKey : {
             key : 'visitors_reports.cs_visits',
@@ -1333,9 +1333,9 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
           type : 'percentage',
           key : 'career_site_reports.completed_application',
           numeratorKey : {
-            key : 'visitors_reports.apply_finished',
-            pageKey : 'page_wise_reports.apply_finished',
-            dspKey : 'dsp_wise_reports.apply_finished'
+            key : 'visitors_reports.visitors_finished_application',
+            pageKey : 'page_wise_reports.visitors_finished_application',
+            dspKey : 'dsp_wise_reports.visitors_finished_application'
           },
           denominatorKey : {
             key : 'visitors_reports.cs_visits',
