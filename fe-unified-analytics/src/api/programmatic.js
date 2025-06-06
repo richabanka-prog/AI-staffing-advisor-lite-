@@ -31,6 +31,6 @@ export const useFetchProgrammaticWidgetsData = (apis) => {
     }),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!api.payload && !!api.queryKey
+    enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
   })))
 }
