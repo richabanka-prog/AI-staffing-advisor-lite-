@@ -44,12 +44,13 @@ const ProgrammaticAPI = ({
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const [isDownloading, toggleDownloading] = useState(false);
   const [isFirstRun, toggleFirstRun] = useState(true);
+  const [loadAll, toggleLoadAll] = useState(false);
   const runTimer = useRef(null);
 
   const widgets = useMemo(() => {
     const widgetList = apiDashboards?.programmatic?.main || []
     const widgetMap = getOrderedWidgets(widgetList)
-    return widgetMap.slice(0, 7)
+    return widgetMap
   }, [apiDashboards])
 
   const configs = useMemo(() => {
@@ -61,7 +62,12 @@ const ProgrammaticAPI = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({ filters, advancedFilterOptions, widgets: widgets?.flatMap(row => row) }));
+  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+    filters,
+    advancedFilterOptions,
+    widgets: widgets?.flatMap(row => row),
+    loadAll
+  }));
 
   const loaders = useMemo(() => {
     if (!widgets?.length) return {}
@@ -194,7 +200,10 @@ const ProgrammaticAPI = ({
   if (!apiDashboards?.programmatic?.main?.length) return null
 
   return (
-    <ProgrammaticAPIContainer>
+    <ProgrammaticAPIContainer onScroll={(e) => {
+      const scrolled = e.target.scrollTop
+      toggleLoadAll(scrolled > 300)
+    }}>
       {
         !!widgets?.length && widgets.map(row => (
           <Row key={row[0]?.widgetId}>

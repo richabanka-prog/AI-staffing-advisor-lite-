@@ -51,17 +51,20 @@ export const getOrderedWidgets = (widgets) => {
 export const buildPayload = ({
   filters,
   advancedFilterOptions,
-  widgets = []
+  widgets = [],
+  loadAll = false
 }) => {
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
-  const payload = Object.values(widgets).map((widget) => {
+  const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
+    const enabled = loadAll || index <= 5
 
     return {
       queryKey,
       payload,
-      apiIdentifier: widget?.widgetId
+      apiIdentifier: widget?.widgetId,
+      enabled
     }
   })
 
