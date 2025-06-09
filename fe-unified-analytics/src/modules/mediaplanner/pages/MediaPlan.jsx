@@ -10,11 +10,18 @@ import {
   Button,
   Snackbar,
   Alert,
+  InputAdornment,
 } from "@mui/material";
-import { IrisTable, formatNumber, formatCurrency } from "@joveo/react-iris";
+import {
+  IrisTable,
+  formatNumber,
+  formatCurrency,
+  IrisTextField,
+} from "@joveo/react-iris";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import SearchIcon from "@mui/icons-material/Search";
 import EmptyTableResults from "../components/EmptyTableResults";
 import BooleanSelect from "../components/BooleanSelect";
 import PieChart from "../components/PieChart";
@@ -131,6 +138,7 @@ const MediaPlanSMP = () => {
     type: "",
   });
   const [clientDetails, setClientDetails] = useState(null);
+  const [publisherSearch, setPublisherSearch] = useState("");
   const formatCurrencyNoDecimals = (
     value,
     currency = "USD",
@@ -404,6 +412,9 @@ const MediaPlanSMP = () => {
       sortField: "budgetAllocated",
       sortOrder: -1, // Use 1 for ascending instead of "asc"
     }));
+
+    // Reset publisher search when switching table modes
+    setPublisherSearch("");
 
     // Force table to re-render by changing its key
     setTableKey((prevKey) => prevKey + 1);
@@ -782,6 +793,16 @@ const MediaPlanSMP = () => {
       tableViewMode.tableDataMode === "PUBLISHER"
     ) {
       tableRowsData = mediaPlanData?.publisherData?.publisherWise || [];
+
+      // Filter publisher data based on search string
+      if (publisherSearch.trim() !== "") {
+        tableRowsData = tableRowsData.filter((publisher) =>
+          publisher.publisherName
+            ?.toLowerCase()
+            .includes(publisherSearch.toLowerCase())
+        );
+      }
+
       const summaryData = mediaPlanData?.publisherData?.publisherDataSummary;
       if (type === "row") {
         let rows = [];
@@ -1821,10 +1842,13 @@ const MediaPlanSMP = () => {
                   display: "flex",
                   alignItems: "center",
                   justifyContent:
-                    tableViewMode.tableDataMode === "CAMPAIGN"
+                    tableViewMode.tableDataMode === "CAMPAIGN" ||
+                    (tableViewMode.tableDataMode === "PUBLISHER" &&
+                      !tableViewMode.isGraphView)
                       ? "space-between"
                       : "flex-end",
                   width: "100%",
+                  gap: 2,
                 }}
               >
                 {tableViewMode.tableDataMode === "CAMPAIGN" && (
@@ -1833,6 +1857,32 @@ const MediaPlanSMP = () => {
                     setFilteredData={setFilteredCampaignData}
                   />
                 )}
+                {tableViewMode.tableDataMode === "PUBLISHER" &&
+                  !tableViewMode.isGraphView && (
+                    <IrisTextField
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <SearchIcon />
+                          </InputAdornment>
+                        ),
+                      }}
+                      placeholder="Search publisher"
+                      value={publisherSearch}
+                      onChange={(e) => setPublisherSearch(e.target.value)}
+                      sx={{
+                        width: "304px",
+                        "& .MuiInputBase-root": {
+                          paddingLeft: "12px",
+                          backgroundColor: "white",
+                        },
+                        "& .MuiInputBase-input": {
+                          paddingLeft: "0px",
+                        },
+                      }}
+                      mergeHelperTextElement={false}
+                    />
+                  )}
                 <DownloadReport
                   selectedSMPCustomerID={customerId}
                   setSnackBarState={setSnackBarState}
