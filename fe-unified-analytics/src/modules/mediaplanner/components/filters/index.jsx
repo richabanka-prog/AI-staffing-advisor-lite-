@@ -23,14 +23,21 @@ const CustomMultiSelect = ({
   onApplyFilter,
   initialSelectedOptions = [],
 }) => {
+  // Get all individual options (excluding "all" option)
+  const getAllIndividualOptions = () =>
+    options.filter((opt) => opt.value !== "all");
+
+  // Set default to all individual options if no initial selection provided
+  const defaultSelection =
+    initialSelectedOptions.length > 0
+      ? initialSelectedOptions
+      : getAllIndividualOptions();
+
   const [isOpen, setIsOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
-  const [selectedOptions, setSelectedOptions] = useState(
-    initialSelectedOptions
-  );
-  const [tempSelectedOptions, setTempSelectedOptions] = useState(
-    initialSelectedOptions
-  );
+  const [selectedOptions, setSelectedOptions] = useState(defaultSelection);
+  const [tempSelectedOptions, setTempSelectedOptions] =
+    useState(defaultSelection);
   const anchorRef = useRef(null);
   const popoverRef = useRef(null);
 
@@ -48,10 +55,20 @@ const CustomMultiSelect = ({
   // Handle checkbox change
   const handleCheckboxChange = (option) => {
     if (option.value === "all") {
-      // If "All" is selected, clear all other selections
-      setTempSelectedOptions([]);
+      // If "All" is clicked
+      const allIndividualOptions = options.filter((opt) => opt.value !== "all");
+      const allSelected =
+        tempSelectedOptions.length === allIndividualOptions.length;
+
+      if (allSelected) {
+        // If all are selected, uncheck all
+        setTempSelectedOptions([]);
+      } else {
+        // If not all are selected, select all
+        setTempSelectedOptions(allIndividualOptions);
+      }
     } else {
-      // Check if option is already selected
+      // Handle individual option selection
       const isSelected = tempSelectedOptions.some(
         (selected) => selected.value === option.value
       );
@@ -67,6 +84,21 @@ const CustomMultiSelect = ({
         // Add the option
         setTempSelectedOptions([...tempSelectedOptions, option]);
       }
+    }
+  };
+
+  // Get "All" checkbox state
+  const getAllCheckboxState = () => {
+    const allIndividualOptions = options.filter((opt) => opt.value !== "all");
+    const selectedCount = tempSelectedOptions.length;
+    const totalCount = allIndividualOptions.length;
+
+    if (selectedCount === 0) {
+      return { checked: false, indeterminate: false };
+    } else if (selectedCount === totalCount) {
+      return { checked: true, indeterminate: false };
+    } else {
+      return { checked: false, indeterminate: true };
     }
   };
 
@@ -97,12 +129,17 @@ const CustomMultiSelect = ({
 
   // Generate filter label text
   const getFilterLabelText = () => {
+    const allIndividualOptions = options.filter((opt) => opt.value !== "all");
+    const allSelected = selectedOptions.length === allIndividualOptions.length;
+
     if (selectedOptions.length === 0) {
       return label;
+    } else if (allSelected && allIndividualOptions.length > 0) {
+      return `${label} : All`;
     } else if (selectedOptions.length === 1) {
-      return `${label} IN ${selectedOptions[0].display}`;
+      return `${label} : ${selectedOptions[0].display}`;
     } else {
-      return `${label} IN ${selectedOptions[0].display}, +${
+      return `${label} : ${selectedOptions[0].display}, +${
         selectedOptions.length - 1
       }`;
     }
@@ -265,10 +302,15 @@ const CustomMultiSelect = ({
                 <Checkbox
                   checked={
                     option.value === "all"
-                      ? tempSelectedOptions.length === 0
+                      ? getAllCheckboxState().checked
                       : tempSelectedOptions.some(
                           (selected) => selected.value === option.value
                         )
+                  }
+                  indeterminate={
+                    option.value === "all"
+                      ? getAllCheckboxState().indeterminate
+                      : false
                   }
                   onChange={() => handleCheckboxChange(option)}
                   size="small"
@@ -405,9 +447,18 @@ const Filter = ({ mediaPlanData, setFilteredData }) => {
       setCategoryOptions(categoryOpts);
       setLocationOptions(locationOpts);
 
-      // Clear filters when media plan data changes
-      setSelectedCategoryFilters([]);
-      setSelectedLocationFilters([]);
+      // Set default selections to all individual options
+      const defaultCategorySelection = categoryOpts.filter(
+        (opt) => opt.value !== "all"
+      );
+      const defaultLocationSelection = locationOpts.filter(
+        (opt) => opt.value !== "all"
+      );
+
+      setSelectedCategoryFilters(defaultCategorySelection);
+      setSelectedLocationFilters(defaultLocationSelection);
+
+      // Since all are selected by default, no filtering needed (show all data)
       setFilteredData(null);
     }
   }, [mediaPlanData]);

@@ -594,6 +594,14 @@ const AddOrEditCustomer = (props) => {
                 const regex = /^(\d*\.?\d{0,1})$/;
 
                 if (value === "" || regex.test(value)) {
+                  // If it's not empty, check if it's within 0-100 range
+                  if (value !== "") {
+                    const numValue = parseFloat(value);
+                    if (!isNaN(numValue) && (numValue < 0 || numValue > 100)) {
+                      return; // Don't update if outside 0-100 range
+                    }
+                  }
+
                   setFormState((prevState) => ({
                     ...prevState,
                     defaultCtaPercentage: value,
