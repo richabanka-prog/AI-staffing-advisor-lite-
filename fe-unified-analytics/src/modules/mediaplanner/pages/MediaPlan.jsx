@@ -137,8 +137,8 @@ const MediaPlanSMP = () => {
     locale = "en-US"
   ) => {
     // Round the value to 0 decimal places
-    const roundedValue = Math.round(value);
-    return formatCurrency(roundedValue, currency, locale);
+    const uptoTwoDecimalPlaces = Math.round(value * 100) / 100;
+    return formatCurrency(uptoTwoDecimalPlaces, currency, locale);
   };
   const requiresATH = () => {
     const primaryGoalType = formState.perfomanceGoalsinput.primaryGoalType;
@@ -743,6 +743,7 @@ const MediaPlanSMP = () => {
 
         // Use original summary data if no filtering is applied
         if (!summaryData) return null;
+        if (!summaryData || tableRowsData.length === 0) return null;
 
         return {
           campaignName: "Total",
@@ -856,7 +857,7 @@ const MediaPlanSMP = () => {
         // Return paginated data
         return rows.slice(startIndex, endIndex);
       } else if (type === "subheaderData") {
-        if (!summaryData) return null;
+        if (!summaryData || tableRowsData.length === 0) return null;
 
         return {
           publisherName: "Total",

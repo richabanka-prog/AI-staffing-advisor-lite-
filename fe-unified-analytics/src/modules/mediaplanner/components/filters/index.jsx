@@ -75,11 +75,13 @@ const CustomMultiSelect = ({
     setSelectedOptions(tempSelectedOptions);
     onApplyFilter(tempSelectedOptions);
     setIsOpen(false);
+    setSearchValue("");
   };
 
   // Handle click outside
   const handleClose = () => {
     setIsOpen(false);
+    setSearchValue("");
     // Reset temp selections to match actual selections
     setTempSelectedOptions(selectedOptions);
   };
@@ -296,7 +298,11 @@ const CustomMultiSelect = ({
               </Box>
             ))
           ) : (
-            <Typography variant="body2" color="text.secondary" sx={{ p: 1 }}>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ p: 1, textAlign: "center" }}
+            >
               No options found
             </Typography>
           )}
@@ -317,13 +323,24 @@ const CustomMultiSelect = ({
         >
           <Button
             variant="text"
+            fullWidth
             size="small"
             onClick={handleApplyFilter}
             sx={{
               p: 1.25,
             }}
           >
-            <Typography variant="subtitle2Medium" color="text.dark">
+            <Typography
+              variant="subtitle2Medium"
+              color="text.dark"
+              sx={{
+                textAlign: "center",
+                cursor: "pointer",
+                "&:hover": {
+                  color: "primary.main",
+                },
+              }}
+            >
               Done
             </Typography>
           </Button>

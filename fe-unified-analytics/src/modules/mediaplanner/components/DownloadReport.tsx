@@ -28,6 +28,9 @@ export function DownloadReport(props) {
   const [exceedsCharLimit, setExceedsCharLimit] = React.useState(false);
   const onClose = () => {
     setIsOpen(false);
+    setTimeout(() => {
+      setReportName(`Media Plan - ${customerName}`);
+    }, 100);
   };
 
   const handleDownloadReport = async () => {
@@ -169,9 +172,14 @@ export function DownloadReport(props) {
                 }
 
                 // Allow letters, numbers, spaces, and specific special characters: . , - _ ( )
+                // Trim to check if it starts with space
+                const trimmedValue = value.trimStart();
                 const regex = /^[a-zA-Z0-9.,\-_() ]*$/;
 
-                if (regex.test(value)) {
+                if (
+                  value === "" ||
+                  (regex.test(value) && value === trimmedValue)
+                ) {
                   setReportName(value);
                   setHasInvalidChar(false);
                   setExceedsCharLimit(false);
@@ -241,12 +249,7 @@ export function DownloadReport(props) {
 
             <IrisButton
               variant="contained"
-              disabled={
-                !reportName ||
-                !reportLevel ||
-                hasInvalidChar ||
-                exceedsCharLimit
-              }
+              disabled={!reportName || !reportLevel || exceedsCharLimit}
               onClick={handleDownloadReport}
             >
               {!isReportDownloading ? (

@@ -834,7 +834,7 @@ const ConfigureMediaPlan = (props) => {
                     }}
                   >
                     <Typography variant="body1Medium" color="text.dark">
-                      Mojo Apply
+                      MOJO Apply
                     </Typography>
                     <Box
                       sx={{
@@ -879,7 +879,7 @@ const ConfigureMediaPlan = (props) => {
                     }}
                   >
                     <Typography variant="body1Medium" color="text.dark">
-                      EasyApply
+                    Easyapply
                     </Typography>
                     <Box
                       sx={{
