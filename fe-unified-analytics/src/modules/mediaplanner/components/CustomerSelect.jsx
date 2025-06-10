@@ -43,6 +43,53 @@ const CustomerSelect = () => {
     getClientList();
   }, []);
 
+  // Monitor URL changes and update selected client accordingly
+  useEffect(() => {
+    const currentCustomerId = getCurrentCustomerId();
+
+    // Only proceed if we have client options and a customerId
+    if (clientListOptions.length > 0 && currentCustomerId) {
+      // Check if the customerId exists in the client list
+      const validClient = clientListOptions.find(
+        (client) => client.value === currentCustomerId
+      );
+
+      if (validClient) {
+        // Valid customerId - update selected client if it's different
+        const currentSelectedId = selectedClient?.[0]?.value;
+        if (currentSelectedId !== currentCustomerId) {
+          setSelectedClient([validClient]);
+          setSelectedSMPCustomerId(currentCustomerId);
+        }
+      } else {
+        // Invalid customerId - redirect to error page
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.set("errorAPP", "SALES_MEDIA_PLANNER");
+        navigate({
+          pathname: "/error",
+          search: newSearchParams.toString(),
+        });
+      }
+    } else if (clientListOptions.length > 0 && !currentCustomerId) {
+      // No customerId in URL but we have clients - redirect to first client
+      const firstClient = clientListOptions[0];
+      setSelectedClient([firstClient]);
+      setSelectedSMPCustomerId(firstClient.value);
+
+      const newSearchParams = new URLSearchParams(searchParams);
+      newSearchParams.set("customerId", firstClient.value);
+
+      if (location.pathname === "/media-planner") {
+        navigate({
+          pathname: "/media-planner/market-mp-insights",
+          search: newSearchParams.toString(),
+        });
+      } else {
+        setSearchParams(newSearchParams);
+      }
+    }
+  }, [searchParams, clientListOptions]); // Watch for changes in URL params and client list
+
   const getClientList = async () => {
     setIsSMPDataLoading(true);
     setIsLoading(true);
@@ -54,35 +101,17 @@ const CustomerSelect = () => {
           display: client.name,
         }));
         setClientListOptions(clientListOptions);
-        // Get current customerId from query params or use first client
-        const currentCustomerId = getCurrentCustomerId();
-        const targetCustomerId =
-          currentCustomerId || clientListOptions[0].value;
-
-        // Find the selected client option
-        const selectedClientOption = clientListOptions.find(
-          (client) => client.value === targetCustomerId
-        );
-
-        // Update state and URL if needed
-        setSelectedClient([selectedClientOption]);
-        setSelectedSMPCustomerId(targetCustomerId);
-        // Only update query params if needed
-        if (!currentCustomerId || currentCustomerId !== targetCustomerId) {
-          // Preserve existing query params while updating customerId
-          const newSearchParams = new URLSearchParams(searchParams);
-          newSearchParams.set("customerId", targetCustomerId);
-          if (location.pathname === "/media-planner") {
-            navigate({
-              pathname: "/media-planner/market-mp-insights",
-              search: newSearchParams.toString(),
-            });
-          } else {
-            setSearchParams(newSearchParams);
-          }
-        }
+      } else {
+        // No clients found - redirect to error page
+        const newSearchParams = new URLSearchParams(searchParams);
+        newSearchParams.set("errorAPP", "SALES_MEDIA_PLANNER");
+        navigate({
+          pathname: "/error",
+          search: newSearchParams.toString(),
+        });
       }
     } catch (error) {
+      // API error - redirect to error page
       const newSearchParams = new URLSearchParams(searchParams);
       newSearchParams.set("errorAPP", "SALES_MEDIA_PLANNER");
       navigate({
@@ -90,8 +119,6 @@ const CustomerSelect = () => {
         search: newSearchParams.toString(),
       });
     } finally {
-      const newSearchParams = new URLSearchParams(searchParams);
-      newSearchParams.set("errorAPP", "SALES_MEDIA_PLANNER");
       setIsSMPDataLoading(false);
       setIsLoading(false);
     }

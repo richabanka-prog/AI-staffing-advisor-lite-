@@ -878,6 +878,48 @@ const MediaPlanSMP = () => {
         // Return paginated data
         return rows.slice(startIndex, endIndex);
       } else if (type === "subheaderData") {
+        // Calculate summary from filtered data if search is applied
+        if (publisherSearch.trim() !== "" && tableRowsData.length > 0) {
+          const filteredSummary = tableRowsData.reduce(
+            (acc, row) => {
+              acc.pqs += row.pqs || 0;
+              acc.budgetAllocated += row.budgetAllocated || 0;
+              acc.expectedApplies += row.expectedApplies || 0;
+              acc.expectedHires += row.expectedHires || 0;
+              return acc;
+            },
+            {
+              pqs: 0,
+              budgetAllocated: 0,
+              expectedApplies: 0,
+              expectedHires: 0,
+            }
+          );
+
+          // Calculate weighted average for CPA and CPH
+          const totalApplies = filteredSummary.expectedApplies;
+          const totalHires = filteredSummary.expectedHires;
+          const totalBudget = filteredSummary.budgetAllocated;
+
+          const avgCPA = totalApplies > 0 ? totalBudget / totalApplies : 0;
+          const avgCPH = totalHires > 0 ? totalBudget / totalHires : 0;
+
+          return {
+            publisherName: "Total",
+            pqs: formatNumber(filteredSummary.pqs),
+            budgetAllocated: formatCurrencyNoDecimals(
+              filteredSummary.budgetAllocated,
+              "USD",
+              "en-US"
+            ),
+            expectedCPA: formatCurrencyNoDecimals(avgCPA, "USD", "en-US"),
+            expectedApplies: formatNumber(filteredSummary.expectedApplies),
+            expectedCPH: formatCurrencyNoDecimals(avgCPH, "USD", "en-US"),
+            expectedHires: formatNumber(filteredSummary.expectedHires),
+          };
+        }
+
+        // Use original summary data if no search is applied
         if (!summaryData || tableRowsData.length === 0) return null;
 
         return {
