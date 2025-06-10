@@ -17,6 +17,7 @@ import {
   formatNumber,
   formatCurrency,
   IrisTextField,
+  IrisTooltip,
 } from "@joveo/react-iris";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
@@ -128,7 +129,7 @@ const MediaPlanSMP = () => {
   const [isMediaPlanLoading, setIsMediaPlanLoading] = useState(true);
   const [tableViewMode, setTableViewMode] = useState({
     isGraphView: false,
-    tableDataMode: "CAMPAIGN",
+    tableDataMode: "PUBLISHER",
   });
   const [mediaAnimationLoading, setMediaAnimationLoading] = useState(false);
   const [currentAnimationStep, setCurrentAnimationStep] = useState(-1);
@@ -705,55 +706,7 @@ const MediaPlanSMP = () => {
         // Return paginated data
         return rows.slice(startIndex, endIndex);
       } else if (type === "subheaderData") {
-        // Calculate summary from filtered data if filtering is applied
-        if (filteredCampaignData && filteredCampaignData.length > 0) {
-          const filteredSummary = filteredCampaignData.reduce(
-            (acc, row) => {
-              acc.budgetAllocated += row.budgetAllocated || 0;
-              acc.expectedApplies += row.expectedApplies || 0;
-              acc.totalJobs += row.totalJobs || 0;
-              acc.originalJobs += row.jobs?.originalJobs || 0;
-              acc.expandedJobs += row.jobs?.expandedJobs || 0;
-              acc.expectedHires += row.expectedHires || 0;
-              return acc;
-            },
-            {
-              budgetAllocated: 0,
-              expectedApplies: 0,
-              totalJobs: 0,
-              originalJobs: 0,
-              expandedJobs: 0,
-              expectedHires: 0,
-            }
-          );
-
-          // Calculate weighted average for CPA and CPH
-          const totalApplies = filteredSummary.expectedApplies;
-          const totalHires = filteredSummary.expectedHires;
-          const totalBudget = filteredSummary.budgetAllocated;
-
-          const avgCPA = totalApplies > 0 ? totalBudget / totalApplies : 0;
-          const avgCPH = totalHires > 0 ? totalBudget / totalHires : 0;
-
-          return {
-            campaignName: "Total",
-            budgetAllocated: formatCurrencyNoDecimals(
-              filteredSummary.budgetAllocated,
-              "USD",
-              "en-US"
-            ),
-            expectedCPA: formatCurrencyNoDecimals(avgCPA, "USD", "en-US"),
-            expectedApplies: formatNumber(filteredSummary.expectedApplies),
-            totalJobs: formatNumber(filteredSummary.totalJobs),
-            originalJobs: formatNumber(filteredSummary.originalJobs),
-            expandedJobs: formatNumber(filteredSummary.expandedJobs),
-            expectedHires: formatNumber(filteredSummary.expectedHires),
-            expectedCPH: formatCurrencyNoDecimals(avgCPH, "USD", "en-US"),
-          };
-        }
-
-        // Use original summary data if no filtering is applied
-        if (!summaryData) return null;
+        // Always use original summary data from API response
         if (!summaryData || tableRowsData.length === 0) return null;
 
         return {
@@ -878,48 +831,7 @@ const MediaPlanSMP = () => {
         // Return paginated data
         return rows.slice(startIndex, endIndex);
       } else if (type === "subheaderData") {
-        // Calculate summary from filtered data if search is applied
-        if (publisherSearch.trim() !== "" && tableRowsData.length > 0) {
-          const filteredSummary = tableRowsData.reduce(
-            (acc, row) => {
-              acc.pqs += row.pqs || 0;
-              acc.budgetAllocated += row.budgetAllocated || 0;
-              acc.expectedApplies += row.expectedApplies || 0;
-              acc.expectedHires += row.expectedHires || 0;
-              return acc;
-            },
-            {
-              pqs: 0,
-              budgetAllocated: 0,
-              expectedApplies: 0,
-              expectedHires: 0,
-            }
-          );
-
-          // Calculate weighted average for CPA and CPH
-          const totalApplies = filteredSummary.expectedApplies;
-          const totalHires = filteredSummary.expectedHires;
-          const totalBudget = filteredSummary.budgetAllocated;
-
-          const avgCPA = totalApplies > 0 ? totalBudget / totalApplies : 0;
-          const avgCPH = totalHires > 0 ? totalBudget / totalHires : 0;
-
-          return {
-            publisherName: "Total",
-            pqs: formatNumber(filteredSummary.pqs),
-            budgetAllocated: formatCurrencyNoDecimals(
-              filteredSummary.budgetAllocated,
-              "USD",
-              "en-US"
-            ),
-            expectedCPA: formatCurrencyNoDecimals(avgCPA, "USD", "en-US"),
-            expectedApplies: formatNumber(filteredSummary.expectedApplies),
-            expectedCPH: formatCurrencyNoDecimals(avgCPH, "USD", "en-US"),
-            expectedHires: formatNumber(filteredSummary.expectedHires),
-          };
-        }
-
-        // Use original summary data if no search is applied
+        // Always use original summary data from API response
         if (!summaryData || tableRowsData.length === 0) return null;
 
         return {
@@ -1061,7 +973,7 @@ const MediaPlanSMP = () => {
         // Handle successful response
         const apiResponse = response.data.data;
         setTableViewMode({
-          tableDataMode: "CAMPAIGN",
+          tableDataMode: "PUBLISHER",
           isGraphView: false,
         });
         setMediaPlanData(apiResponse);
@@ -1300,7 +1212,7 @@ const MediaPlanSMP = () => {
               ?.defaultCtaPercentage,
         });
         setTableViewMode({
-          tableDataMode: "CAMPAIGN",
+          tableDataMode: "PUBLISHER",
           isGraphView: false,
         });
         setFormErrors({});
@@ -1477,13 +1389,22 @@ const MediaPlanSMP = () => {
               borderColor: "border.light",
             }}
           >
-            <Typography
-              variant="subtitle2SemiBold"
-              color="text.darker"
-              sx={{ mb: 3 }}
-            >
-              Overall numbers
-            </Typography>
+            <IrisTooltip title="Totals may vary slightly from overall numbers due to rounding.">
+              <Typography
+                variant="subtitle2SemiBold"
+                color="text.darker"
+                sx={{
+                  mb: 3,
+                  textDecoration: "underline",
+                  textUnderlineOffset: "4px",
+                  textDecorationColor: "#A0AEC0",
+                  textDecorationStyle: "dotted",
+                  width: "fit-content",
+                }}
+              >
+                Overall numbers
+              </Typography>
+            </IrisTooltip>
 
             <Box
               sx={{
@@ -1813,37 +1734,6 @@ const MediaPlanSMP = () => {
                     borderRight: "1px solid",
                     borderColor: "border.light",
                     borderRadius: "4px 0 0 4px",
-                    px: 2,
-                    backgroundColor:
-                      tableViewMode.tableDataMode === "CAMPAIGN"
-                        ? "background.light"
-                        : "white",
-                  }}
-                  onClick={() =>
-                    setTableViewMode({
-                      isGraphView: false,
-                      tableDataMode: "CAMPAIGN",
-                    })
-                  }
-                >
-                  <Typography
-                    variant={
-                      tableViewMode.tableDataMode === "CAMPAIGN"
-                        ? "body1SemiBold"
-                        : "body1Medium"
-                    }
-                    color={
-                      tableViewMode.tableDataMode === "CAMPAIGN"
-                        ? "text.dark"
-                        : "text.main"
-                    }
-                  >
-                    Campaign
-                  </Typography>
-                </Button>
-                <Button
-                  variant="text"
-                  sx={{
                     color:
                       tableViewMode.tableDataMode === "PUBLISHER"
                         ? "text.dark"
@@ -1874,6 +1764,37 @@ const MediaPlanSMP = () => {
                     }
                   >
                     Publisher
+                  </Typography>
+                </Button>
+                <Button
+                  variant="text"
+                  sx={{
+                    px: 2,
+                    backgroundColor:
+                      tableViewMode.tableDataMode === "CAMPAIGN"
+                        ? "background.light"
+                        : "white",
+                  }}
+                  onClick={() =>
+                    setTableViewMode({
+                      isGraphView: false,
+                      tableDataMode: "CAMPAIGN",
+                    })
+                  }
+                >
+                  <Typography
+                    variant={
+                      tableViewMode.tableDataMode === "CAMPAIGN"
+                        ? "body1SemiBold"
+                        : "body1Medium"
+                    }
+                    color={
+                      tableViewMode.tableDataMode === "CAMPAIGN"
+                        ? "text.dark"
+                        : "text.main"
+                    }
+                  >
+                    Campaign
                   </Typography>
                 </Button>
               </Box>

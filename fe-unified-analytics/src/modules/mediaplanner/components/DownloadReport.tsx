@@ -206,9 +206,9 @@ export function DownloadReport(props) {
             />
             <IrisSelect
               options={[
-                { display: "Campaign & Publisher", value: "ALL" },
-                { display: "Campaign", value: "CAMPAIGN" },
+                { display: "Publisher & Campaign ", value: "ALL" },
                 { display: "Publisher", value: "PUBLISHER" },
+                { display: "Campaign", value: "CAMPAIGN" },
               ]}
               selectedValues={reportLevel}
               onSelect={(opt: any) => setReportLevel(opt)}
