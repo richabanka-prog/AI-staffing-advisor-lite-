@@ -36,14 +36,8 @@ export const checkDSPAndPageMetricSelected = (dimensions = []) => {
    if (!columns?.order?.length) return []
    const dimensions = columns.order[0]?.options?.map(item => item.key)
    const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.order);
-   const metrics = columns.order[1]?.options?.filter(item => item.type !== "percentage").map(item => getMetricsKey(item, isDSPSelected, isPageMetricSelected))
-   const additionalFieldsForCalculation = columns.order[1]?.options
-     ?.filter((item) => item.type === "percentage")
-     .flatMap((item) => [
-       getMetricsKey(item.numeratorKey, isDSPSelected, isPageMetricSelected),
-       getMetricsKey(item.denominatorKey, isDSPSelected, isPageMetricSelected),
-     ]);
-   const combined = [...dimensions, ...metrics, ...additionalFields, ...additionalFieldsForCalculation]
+   const metrics = columns.order[1]?.options?.map(item => getMetricsKey(item, isDSPSelected, isPageMetricSelected))
+   const combined = [...dimensions, ...metrics, ...additionalFields]
    return combined
  }
 
@@ -98,15 +92,8 @@ export const buildCareerSiteReportPayload = (filters, columns, type = CAREER_SIT
      "filters": {
        [filterMap.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
        [filterMap.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
-      //  [filterMap.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
-      //  [filterMap.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
-      //  [filterMap.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
-      //  [filterMap.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
        ...(!!filterMap?.CURRENCY_RATE && { [filterMap.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "" }),
        [filterMap.DATE]: filters?.[filterMap.DATE] || "this month",
-      //  ...(!!filterMap?.EXCHANGE_VISIBILITY && { [filterMap.EXCHANGE_VISIBILITY]: filters?.[filterMap.EXCHANGE_VISIBILITY] || EXCHANGE_VISIBILITY_VALUES.CLOSE }),
-      //  ...advancedFiltersSelected,
-      //  ...customFilters,
      },
      "fill_fields": null,
      "limit": "-1",
@@ -150,38 +137,10 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
   return numeratorValue / denominatorValue * 100
  }
 
- export const getFormattedData = (data, columns) => {
-   const { isDSPSelected, isPageMetricSelected } = checkDSPAndPageMetricSelected(columns?.order);
-    
-   const bounceRateMetric = columns?.order[1]?.options?.find((item) => item.name === 'Bounce rate');
-   const visitedJobsPageMetric = columns?.order[1]?.options?.find((item) => item.name === 'Visited jobs page');
-   const startedApplicationMetric = columns?.order[1]?.options?.find((item) => item.name === 'Started application');
-   const completedApplicationMetric = columns?.order[1]?.options?.find((item) => item.name === 'Completed application');
-   const conversionRateMetric = columns?.order[1]?.options?.find((item) => item.name === 'Conversion rate');
-   
-   const dataWithCalculatedMetrics = data.map((item) => {
-      const bounceRate = calculateMetricValue(bounceRateMetric, item, isDSPSelected, isPageMetricSelected);
-      const visitedJobsPage = calculateMetricValue(visitedJobsPageMetric, item, isDSPSelected, isPageMetricSelected);
-      const startedApplication = calculateMetricValue(startedApplicationMetric, item, isDSPSelected, isPageMetricSelected);
-      const completedApplication = calculateMetricValue(completedApplicationMetric, item, isDSPSelected, isPageMetricSelected);
-      const conversionRate = calculateMetricValue(conversionRateMetric, item, isDSPSelected, isPageMetricSelected);
-
-      // now add the keys and its respective values to the item
-      if(bounceRateMetric) item[bounceRateMetric.key] = bounceRate;
-      if(visitedJobsPageMetric) item[visitedJobsPageMetric.key] = visitedJobsPage;
-      if(startedApplicationMetric) item[startedApplicationMetric.key] = startedApplication;
-      if(completedApplicationMetric) item[completedApplicationMetric.key] = completedApplication;
-      if(conversionRateMetric) item[conversionRateMetric.key] = conversionRate;
-      
-      return item;
-    })
-    return dataWithCalculatedMetrics;
- }
-
  export const formatDataToType = (value, type) => {
    if(!type) return value || "";
    if (typeof value !== "number" || isNaN(value) || !isFinite(value)) return "N/A";
-   if(type === "percentage" || type === "calculatedPercentage") {
+   if(type === "percentage") {
       return `${formatNumberThousandSeparatedWithoutCurrency(
          value,
          "standard",

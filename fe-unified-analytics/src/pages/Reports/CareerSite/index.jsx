@@ -11,7 +11,7 @@ import { useFetchCareerSiteData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { CAREER_SITE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
-import { buildCareerSiteReportPayload, parsePinnedColumns, parseColumnsForTable, parseLookerFilters, getFormattedData, formatDataToType } from './helper';
+import { buildCareerSiteReportPayload, parsePinnedColumns, parseColumnsForTable, parseLookerFilters, formatDataToType } from './helper';
 
 const CareerSiteReport = ({
   lookFilters,
@@ -36,11 +36,6 @@ const CareerSiteReport = ({
     buildCareerSiteReportPayload(lookFilters, columnSelections, CAREER_SITE_REPORT_TITLE, models),
     parseLookerFilters(lookFilters, columnSelections, advancedFilters)
   );
-
-  const formattedData = useMemo(() => {
-    if (!data?.length || !columnSelections?.dimensions || !columnSelections?.metrics) return []
-    return getFormattedData(data, columnSelections);
-  }, [data, columnSelections])
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
@@ -100,7 +95,7 @@ const CareerSiteReport = ({
       {
         (status === "success" && !!columns?.length) && (
           <DataTable
-            data={formattedData}
+            data={data}
             columns={columns}
             pinnedColumns={parsePinnedColumns(columnSelections)}
             className="CareerSiteTable"

@@ -858,91 +858,26 @@ export const CAREER_SITE_METRIC_GROUPS = [
       { name: "Total visitors", key: "visitors_reports.total_visitors", pageKey: "page_wise_reports.total_visitors", dspKey: "dsp_wise_reports.total_visitors" },
       { name: "New visitors", key: "visitors_reports.new_visitors", pageKey: "page_wise_reports.new_visitors", dspKey: "dsp_wise_reports.new_visitors" },
       { name: "Returning visitors", key: "visitors_reports.returning_visitors", pageKey: "page_wise_reports.returning_visitors", dspKey: "dsp_wise_reports.returning_visitors" },
-      { name: "Page views", key: "career_site_reports.total_event_count" , pageKey: "page_wise_reports.page_views", dspKey: "career_site_reports.total_event_count"}
+      { name: "Page views", key: "career_site_reports.page_views" , pageKey: "page_wise_reports.page_views", dspKey: "dsp_wise_reports.page_views"}
     ],
   },
   {
     title: "Engagement",
     options: [
-      { name: "Average session duration",type: "seconds", key: "career_site_reports.average_session_duration" , pageKey: "page_wise_reports.avg_session_duration", dspKey: "career_site_reports.average_session_duration"},
-      { name: "Session duration per user", type: "seconds", key: "career_site_reports.session_duration_per_user" },
-      { name: "Session per user", key: "career_site_reports.session_per_user" },
-      { name: "Bounce rate", 
-        type : 'percentage',
-        key : 'career_site_reports.bounce_rate',
-        numeratorKey : {
-          key : 'visitors_reports.bounced_session',
-          pageKey : 'page_wise_reports.bounced_session',
-          dspKey : 'dsp_wise_reports.bounced_session'
-        },
-        denominatorKey : {
-          key : 'visitors_reports.total_visitors',
-          pageKey : 'page_wise_reports.total_visitors',
-          dspKey : 'dsp_wise_reports.total_visitors'
-        }
-      },
-      { name: "Scroll depth",type : "calculatedPercentage", key: "career_site_reports.avg_scroll_depth", pageKey: "page_wise_reports.scroll_depth", dspKey: "career_site_reports.avg_scroll_depth"}
+      { name: "Average session duration",type: "seconds", key: "career_site_reports.average_session_duration" , pageKey: "page_wise_reports.avg_session_duration", dspKey: "dsp_wise_reports.avg_session_duration"},
+      { name: "Session duration per user", type: "seconds", key: "career_site_reports.session_duration_per_user", pageKey: "page_wise_reports.session_duration_per_user", dspKey: "dsp_wise_reports.session_duration_per_user"},
+      { name: "Session per user", key: "career_site_reports.session_per_user", pageKey: "page_wise_reports.session_per_user", dspKey: "dsp_wise_reports.session_per_user"},
+      { name: "Bounce rate",type: "percentage", key: "career_site_reports.bounce_rate", pageKey: "page_wise_reports.bounce_rate", dspKey: "dsp_wise_reports.bounce_rate"},
+      { name: "Scroll depth", key: "career_site_reports.avg_scroll_depth", pageKey: "page_wise_reports.scroll_depth", dspKey: "dsp_wise_reports.scroll_depth"}
     ],
   },
   {
     title: "Conversion",
     options: [
-      { name: "Visited jobs page",
-        type : 'percentage',
-        key : 'career_site_reports.visited_jobs_page',
-        numeratorKey : {
-          key : 'visitors_reports.job_page_visits',
-          pageKey : 'page_wise_reports.job_page_visits',
-          dspKey : 'dsp_wise_reports.job_page_visits'
-        },
-        denominatorKey : {
-          key : 'visitors_reports.cs_visits',
-          pageKey : 'page_wise_reports.cs_visits',
-          dspKey : 'dsp_wise_reports.cs_visits'
-        }
-       },
-      { name: "Started application",
-        type : 'percentage',
-        key : 'career_site_reports.started_application',
-        numeratorKey : {
-          key : 'visitors_reports.visitors_started_application',
-          pageKey : 'page_wise_reports.visitors_started_application',
-          dspKey : 'dsp_wise_reports.visitors_started_application'
-        },
-        denominatorKey : {
-          key : 'visitors_reports.cs_visits',
-          pageKey : 'page_wise_reports.cs_visits',
-          dspKey : 'dsp_wise_reports.cs_visits'
-        }
-      },
-      { name: "Completed application",
-        type : 'percentage',
-        key : 'career_site_reports.completed_application',
-        numeratorKey : {
-          key : 'visitors_reports.visitors_finished_application',
-          pageKey : 'page_wise_reports.visitors_finished_application',
-          dspKey : 'dsp_wise_reports.visitors_finished_application'
-        },
-        denominatorKey : {
-          key : 'visitors_reports.cs_visits',
-          pageKey : 'page_wise_reports.cs_visits',
-          dspKey : 'dsp_wise_reports.cs_visits'
-        }
-      },
-      { name: "Conversion rate",
-        type : 'percentage',
-        key : 'career_site_reports.conversion_rate',
-        numeratorKey : {
-          key : 'visitors_reports.total_conversions',
-          pageKey : 'page_wise_reports.total_conversions',
-          dspKey : 'dsp_wise_reports.total_conversions'
-        },
-        denominatorKey : {
-          key : 'visitors_reports.unique_visitors',
-          pageKey : 'page_wise_reports.unique_visitors',
-          dspKey : 'dsp_wise_reports.unique_visitors'
-        }
-      },
+      { name: "Visited jobs page", key: "visitors_reports.visited_job_page", pageKey: "page_wise_reports.visited_job_page", dspKey: "dsp_wise_reports.visited_job_page"},
+      { name: "Started application",type: "percentage", key: "visitors_reports.started_application", pageKey: "page_wise_reports.started_application", dspKey: "dsp_wise_reports.started_application"},
+      { name: "Completed application",type: "percentage", key: "visitors_reports.completed_application", pageKey: "page_wise_reports.completed_application", dspKey: "dsp_wise_reports.completed_application"},
+      { name: "Conversion rate", key: "visitors_reports.conversion_rate", pageKey: "page_wise_reports.conversion_rate", dspKey: "dsp_wise_reports.conversion_rate"},
     ]
   }
 ]
@@ -1290,59 +1225,15 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
     {
       title: "Engagement",
       options: [
-        { name: "Bounce rate", 
-          type : 'percentage',
-          key : 'career_site_reports.bounce_rate',
-          numeratorKey : {
-            key : 'visitors_reports.bounced_session',
-            pageKey : 'page_wise_reports.bounced_session',
-            dspKey : 'dsp_wise_reports.bounced_session'
-          },
-          denominatorKey : {
-            key : 'visitors_reports.total_visitors',
-            pageKey : 'page_wise_reports.total_visitors',
-            dspKey : 'dsp_wise_reports.total_visitors'
-          }
-        },
-        { name: "Average session duration",
-          type: "seconds",
-          key: "career_site_reports.average_session_duration",
-          pageKey: "page_wise_reports.avg_session_duration",
-          dspKey: "career_site_reports.average_session_duration"
-        },
+        { name: "Bounce rate",type: "percentage", key: "career_site_reports.bounce_rate", pageKey: "page_wise_reports.bounce_rate", dspKey: "dsp_wise_reports.bounce_rate"},
+        { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "page_wise_reports.avg_session_duration", dspKey: "dsp_wise_reports.avg_session_duration"},
       ]
     },
     {
       title: "Conversion",
       options: [
-        { name: "Started application",
-          type : 'percentage',
-          key : 'career_site_reports.started_application',
-          numeratorKey : {
-            key : 'visitors_reports.visitors_started_application',
-            pageKey : 'page_wise_reports.visitors_started_application',
-            dspKey : 'dsp_wise_reports.visitors_started_application'
-          },
-          denominatorKey : {
-            key : 'visitors_reports.cs_visits',
-            pageKey : 'page_wise_reports.cs_visits',
-            dspKey : 'dsp_wise_reports.cs_visits'
-          }
-         },
-        { name: "Completed application",
-          type : 'percentage',
-          key : 'career_site_reports.completed_application',
-          numeratorKey : {
-            key : 'visitors_reports.visitors_finished_application',
-            pageKey : 'page_wise_reports.visitors_finished_application',
-            dspKey : 'dsp_wise_reports.visitors_finished_application'
-          },
-          denominatorKey : {
-            key : 'visitors_reports.cs_visits',
-            pageKey : 'page_wise_reports.cs_visits',
-            dspKey : 'dsp_wise_reports.cs_visits'
-          }
-        },
+        { name: "Started application", type: "percentage", key: "visitors_reports.started_application", pageKey: "page_wise_reports.started_application", dspKey: "dsp_wise_reports.started_application"},
+        { name: "Completed application", type: "percentage", key: "visitors_reports.completed_application", pageKey: "page_wise_reports.completed_application", dspKey: "dsp_wise_reports.completed_application"}
       ],
     },
   ]
