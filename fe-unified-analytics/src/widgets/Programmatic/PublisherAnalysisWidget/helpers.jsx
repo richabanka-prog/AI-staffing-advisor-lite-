@@ -106,6 +106,7 @@ const getCircleText = (item, key, currencyKey) => {
 };
 
 export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
+  if (!data?.length || !config) return []
   const maxHeight = 35;
   const maxWidth = 35;
   const parsedData = key?.toLocaleLowerCase().includes("cta")

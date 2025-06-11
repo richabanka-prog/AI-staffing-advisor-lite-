@@ -7,8 +7,8 @@ import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 const TITLE = "Job compensation"
 export const MAIN_WIDGET_IDENTIFIER = "job_compensation"
 const FILTER_WIDGET_IDENTIFIER = "job^_compensation"
-const WIDGET_IDENTIFIER_COMPENSATION_COMPARE = "job_compensation_detailed_insights_compesation_by"
-const WIDGET_IDENTIFIER_COMPENSATION_VS = "job_compensation_detailed_insights_compesation_vs_performance"
+const WIDGET_IDENTIFIER_COMPENSATION_COMPARE = "job_compensation_detailed_insights_compensation_by"
+export const WIDGET_IDENTIFIER_COMPENSATION_VS = "job_compensation_detailed_insights_compensation_vs_performance"
 const WIDGET_IDENTIFIER_TABLE = "job_compensation_detailed_insights_table"
 
 const ADDITIONAL_FILTERS = [

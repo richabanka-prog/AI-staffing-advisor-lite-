@@ -43,7 +43,8 @@ export const useFetchProgrammaticWidgetData = (api) => {
       apiIdentifier: api.apiIdentifier,
       params: {
         format: "json"
-      }
+      },
+      suffix: api.suffix
     }),
     {
       staleTime: Infinity,

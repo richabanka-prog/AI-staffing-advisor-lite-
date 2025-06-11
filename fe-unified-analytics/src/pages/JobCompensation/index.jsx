@@ -45,12 +45,20 @@ import Loader from "../../components/common/Loader";
 
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import { BETA_TEXT, buildFilterPayload, buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
+import {
+  BETA_TEXT,
+  buildFilterPayload,
+  buildPayload,
+  buildVsPayload,
+  getOrderedWidgets,
+  parseDownloadedFile,
+  processVsData,
+} from "./helpers";
 import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER } from "./apiBuilder";
+import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER, WIDGET_IDENTIFIER_COMPENSATION_VS } from "./apiBuilder";
 import { useFetchWidgetData } from "../../api/detailedInsights";
-import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
+import { useFetchProgrammaticWidgetData, useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../services/apis";
@@ -150,16 +158,31 @@ const JobCompensation = () => {
     widgets: widgets?.flatMap(row => row),
   }));
 
+  const {
+    data: { data: { data: vsTotalData = [] } = {} } = {},
+    isLoading: isVsTotalDataLoading,
+  } = useFetchProgrammaticWidgetData(
+    buildVsPayload({
+      filters: combinedFilters,
+      widgetId: widgets?.flatMap(row => row)?.find(widget => widget.widgetId.startsWith(WIDGET_IDENTIFIER_COMPENSATION_VS))?.widgetId
+    }),
+  );
+
   const loaders = useMemo(() => {
     if (!widgets?.length) return {}
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = (() => {
+          if (widgetId.startsWith(WIDGET_IDENTIFIER_COMPENSATION_VS)) {
+            return apiResponse[index]?.isLoading || apiResponse[index]?.isIdle || isVsTotalDataLoading
+          }
+          return apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        })()
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders
-  }, [apiResponse, widgets])
+  }, [apiResponse, widgets, isVsTotalDataLoading])
 
   const widgetDataMap = useMemo(() => {
     if (!widgets?.length) return []
@@ -168,10 +191,13 @@ const JobCompensation = () => {
       .reduce((acc, widget, index) => {
         const data = apiResponse[index]?.data
         if (!data) return { ...acc, [widget.widgetId]: [] }
+        if (widget.widgetId.startsWith(WIDGET_IDENTIFIER_COMPENSATION_VS)) {
+          return { ...acc, [widget.widgetId]: processVsData({ data: data?.data?.data, totalData: vsTotalData }) }
+        }
         return { ...acc, [widget.widgetId]: data?.data?.data }
       }, {})
     return widgetData
-  }, [apiResponse, widgets, combinedFilters, configs])
+  }, [apiResponse, widgets, combinedFilters, configs, vsTotalData])
 
   const handleNavigateToHome = useCallback(() => {
     const params = Object.fromEntries([...searchParams]);

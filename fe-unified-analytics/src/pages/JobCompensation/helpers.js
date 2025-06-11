@@ -1,4 +1,8 @@
-import { JOB_COMPENSATION_CONFIG_MAP } from "./apiBuilder"
+import {
+  JOB_COMPENSATION_CONFIG_MAP,
+  buildPayload as buildCompVsPayload,
+  buildQueryKey as buildVsQueryKey
+} from "./apiBuilder"
 
 export const BETA_TEXT = "We are improving the way to calculate jobs compensation. If you have any feedback to share, "
 
@@ -13,8 +17,8 @@ export const getOrderedWidgets = (widgets) => {
         .map(widget => {
           const map = JOB_COMPENSATION_CONFIG_MAP
           const type = (() => {
-            if (widget.widgetId.includes("compesation_by")) return "compare"
-            if (widget.widgetId.includes("compesation_vs")) return "vs"
+            if (widget.widgetId.includes("compensation_by")) return "compare"
+            if (widget.widgetId.includes("compensation_vs")) return "vs"
             if (widget.widgetId.includes("table")) return "table"
             return "graph"
           })()
@@ -65,8 +69,8 @@ export const buildPayload = ({
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget) => {
     const type = (() => {
-      if (widget.widgetId.includes("compesation_by")) return "compare"
-      if (widget.widgetId.includes("compesation_vs")) return "vs"
+      if (widget.widgetId.includes("compensation_by")) return "compare"
+      if (widget.widgetId.includes("compensation_vs")) return "vs"
       if (widget.widgetId.includes("table")) return "table"
       return "graph"
     })()
@@ -77,10 +81,41 @@ export const buildPayload = ({
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
+      enabled: true,
     }
   })
 
   return payload;
+}
+
+export const buildVsPayload = ({
+  filters,
+  widgetId
+}) => {
+  if (!filters) return []
+
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
+
+  const payload = buildCompVsPayload({ filters: filtersWithoutDb, type: "vs" })
+  const queryKey = buildVsQueryKey({ filters: filtersWithoutDb, type: "vs" })
+  queryKey.push("total")
+
+  return {
+    queryKey,
+    payload,
+    apiIdentifier: widgetId,
+    enabled: true,
+    suffix: "total"
+  }
+}
+
+export const processVsData = ({ data, totalData }) => {
+  if (!data?.length || !totalData?.length) return []
+
+  return [
+    ...data,
+    ...totalData
+  ]
 }
 
 export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
