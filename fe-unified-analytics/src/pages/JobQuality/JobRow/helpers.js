@@ -1,51 +1,52 @@
 import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
 import { getModel } from "../../../utils/helpers";
+import { JOBGROUP_GROUP } from "../constants";
+import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../helpers";
 
-export const buildPayload = (filters, row, config, models) => {
-  if (!Object.entries(filters || {})?.length || !config) return null
+const JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_job_level_score"
 
-  const filterMap = config.FILTER_MAP
-
-  const payload = {
-    "model": getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey),
-    "view": config.VIEW,
-    "pivots": null,
-    "filters": {
-      [filterMap.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-      [filterMap.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-      [filterMap.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-      [filterMap.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-      ...config.getAdditionalFilters(row)
-
-    },
-    "fill_fields": null,
-    "limit": "-1",
-    "sorts": config.SORTS,
-    "column_limit": "100",
-    "total": false,
-    "row_total": null,
-    "subtotals": null,
-    "fields": config.FIELDS,
-    "cache": true
-  }
-  return payload
+export const getWidgetId = ({ apiDashboards, widgetId }) => {
+  const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER))
+  const widgetList = mainWidget?.detailedInsights || []
+  const id = widgetList.find(item => item.widgetId.startsWith(widgetId))?.widgetId
+  return id
 }
 
-export const parseFilters = (filters, fields) => {
-  if (!Object.keys(filters || {})?.length) return null
-  if (!filters.isExpanded) return null
+export const buildPayload = ({
+  filters,
+  type,
+  apiDashboards,
+  entityId,
+  enabled
+}) => {
+  if (!filters) return null
 
-  let accountId, subAccountId, clientId
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    "date",
+    "useOldNewTable"
+  ]
 
-  accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "";
-  subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
-  clientId = filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "";
+  const filterMap = keys.reduce((acc, key) => {
+    if (filtersWithoutDb[key]) {
+      acc[key] = filtersWithoutDb[key]
+    }
+    return acc
+  }, {})
 
-  const payload = {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-    ...fields,
+  const idKey = type === JOBGROUP_GROUP ? LOOKER_FILTER_KEYS.JOB_GROUP_ID : LOOKER_FILTER_KEYS.CAMPAIGN_ID
+  filterMap[idKey] = entityId
+  const payload = { filters: filterMap }
+
+  const widgetIdentifier = getWidgetId({ apiDashboards, widgetId: JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER })
+
+  const queryKey = [widgetIdentifier, filterMap]
+
+  return {
+    queryKey,
+    payload,
+    apiIdentifier: widgetIdentifier,
+    enabled
   }
-  return payload
-};
+}

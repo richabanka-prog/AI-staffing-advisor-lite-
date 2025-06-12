@@ -1,11 +1,5 @@
-import { WIDGET_IDENTIFIER as PERFORMANCE_METRICS_WIDGET_IDENTIFIER } from "../../constants/API/Programmatic/PerformanceMetrics";
+import { WIDGET_IDENTIFIER as PERFORMANCE_METRICS_WIDGET_IDENTIFIER } from "../ProgrammaticAPI/apiBuilders/PerformanceMetrics";
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
-
-export const DETAILED_INSIGHTS_API_DASHBOARDS = [
-  DASHBOARD_MAP.hiringFunnel.dashboardKey,
-  DASHBOARD_MAP.publisherAnalysis.dashboardKey,
-  DASHBOARD_MAP.compareWidget.dashboardKey,
-]
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",

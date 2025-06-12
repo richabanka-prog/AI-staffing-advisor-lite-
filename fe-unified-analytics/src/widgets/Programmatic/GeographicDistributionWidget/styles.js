@@ -58,6 +58,8 @@ export const CountryFilterContainer = styled.div`
   padding: 1rem;
   margin-right: 1rem;
   border-bottom: 1px solid #e2e8f0;
+  flex: 1;
+  position: relative;
 `;
 
 export const CheckNoLocationTextContainer = styled.div`

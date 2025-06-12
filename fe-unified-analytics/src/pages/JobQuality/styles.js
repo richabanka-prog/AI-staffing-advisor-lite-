@@ -8,8 +8,8 @@ export const JobQualityContainer = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 2rem 0 1rem 0;
+  /* gap: 1rem; */
+  padding: 2rem 0 0 0;
   height: calc(100vh - 3.5rem);
 
   .ScoreModal {
@@ -26,10 +26,29 @@ export const JobQualityContainer = styled.div`
 `;
 export const Header = styled.div`
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0 2rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 3rem;
 `;
+export const HomeButtonLink = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+export const HomeButtomText = styled.div`
+  color: #283593;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+`;
+
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
 export const BetaText = styled.p`
   color: #3d5afe;
   font-size: 0.9rem;

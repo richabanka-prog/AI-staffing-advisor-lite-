@@ -1,15 +1,17 @@
-import { OVERVIEW_CONFIG_MAP } from "../../constants/API/Programmatic/Overview";
-import { SPEND_ANALYSIS_CONFIG_MAP } from "../../constants/API/Programmatic/SpendAnalysis";
-import { HIRING_FUNNEL_CONFIG_MAP } from "../../constants/API/Programmatic/HiringFunnel";
-import { COMPARISON_CONFIG_MAP } from "../../constants/API/Programmatic/Comparison";
-import { TIME_DISTRIBUTION_CONFIG_MAP } from "../../constants/API/Programmatic/TimeDistribution";
-import { GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP } from "../../constants/API/Programmatic/GeographicDistribution";
-import { SOURCE_WISE_CONFIG_MAP } from "../../constants/API/Programmatic/SourceWise";
-import { PUBLISHER_CONFIG_MAP } from "../../constants/API/Programmatic/Publisher";
-import { PERIOD_OVER_PERIOD_CONFIG_MAP } from "../../constants/API/Programmatic/PeriodOverPeriod";
-import { JOB_QUALITY_CONFIG_MAP } from "../../constants/API/Programmatic/JobQuality";
-import { JOB_COMPENSATION_CONFIG_MAP } from "../../constants/API/Programmatic/JobCompensation";
-import { PERFORMANCE_METRICS_CONFIG_MAP } from "../../constants/API/Programmatic/PerformanceMetrics";
+import {
+  OVERVIEW_CONFIG_MAP,
+  SPEND_ANALYSIS_CONFIG_MAP,
+  HIRING_FUNNEL_CONFIG_MAP,
+  COMPARISON_CONFIG_MAP,
+  TIME_DISTRIBUTION_CONFIG_MAP,
+  GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP,
+  SOURCE_WISE_CONFIG_MAP,
+  PUBLISHER_CONFIG_MAP,
+  PERIOD_OVER_PERIOD_CONFIG_MAP,
+  JOB_QUALITY_CONFIG_MAP,
+  JOB_COMPENSATION_CONFIG_MAP,
+  PERFORMANCE_METRICS_CONFIG_MAP
+} from "./apiBuilders"
 
 export const WIDGETS_CONFIG_MAP = {
   [OVERVIEW_CONFIG_MAP.identifierKey]: OVERVIEW_CONFIG_MAP,
