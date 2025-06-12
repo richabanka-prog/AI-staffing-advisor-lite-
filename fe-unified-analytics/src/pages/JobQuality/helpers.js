@@ -9,7 +9,7 @@ import {
 
 export const JOB_QUALITY_WIDGET_IDENTIFIER = "quality_of_jobs"
 export const JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_entity_wise"
-export const JOB_QUALITY_SCORE_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_graph_pre_prod"
+export const JOB_QUALITY_SCORE_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_graph"
 export const JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_content_wise_score"
 
 const ADDITIONAL_FILTERS = [
