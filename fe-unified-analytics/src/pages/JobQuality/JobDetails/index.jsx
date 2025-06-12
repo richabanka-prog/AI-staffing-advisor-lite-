@@ -21,13 +21,6 @@ const JobDetails = ({
 }) => {
   const [expandedRow, setExpandedRow] = useState(0)
 
-  const filtersStripped = {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-  }
-
   return (
     <JobDetailsContainer>
       {
@@ -49,7 +42,7 @@ const JobDetails = ({
           <JobRow
             key={JSON.stringify(job)}
             job={job}
-            filters={filtersStripped}
+            filters={filters}
             type={type}
             isExpanded={index === (expandedRow - 1)}
             onRowExpand={() => {

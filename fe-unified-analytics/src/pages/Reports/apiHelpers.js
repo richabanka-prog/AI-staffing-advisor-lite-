@@ -8,7 +8,6 @@ import {
   REPORTS_CONFIG_MAP,
   TOTAL_STATS_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
-import { getLookFilters } from "../../components/ViewMore/helpers"
 import { getModel } from "../../utils/helpers";
 
 const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy", "filter_data.attribute_label"];
@@ -21,6 +20,30 @@ export const TOTAL_STATS_LOOKER_KEYS_CONVERSION = {
   "total_stats_report.campaign_id": "campaign_id",
   "total_stats_report.job_group_id": "job_group_id",
   "total_stats_report.event_published_date": "event_publisher_date"
+}
+
+export const LOOKER_KEYS_CONV = {
+  "accountId": "account_id",
+  "subAccountId": "sub_account_id",
+  "agencyId": "agency_id",
+  "clientId": "client_id",
+  "campaignId": "campaign_id",
+  "jobgroupId": "job_group_id",
+  "Date": "event_publisher_date"
+}
+
+export const getLookFilters = (filters, conversionMap = LOOKER_KEYS_CONV) => {
+  const finalFilters = {}
+  for (let [key, value] of Object.entries(filters)) {
+    if (!!conversionMap[key]) {
+      finalFilters[`filter_data.${conversionMap[key]}`] = value
+    }
+  }
+  if (!filters['Date']) {
+    const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
+    finalFilters[`filter_data.event_publisher_date`] = thisMonth.getDateFilterString();
+  }
+  return finalFilters
 }
 
 const parseAdvancedFilters = (filters, advancedFilters) => {

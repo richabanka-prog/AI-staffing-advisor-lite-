@@ -1,15 +1,27 @@
 import styled from "styled-components";
-import { PublisherAnalysisContainer } from "../../widgets/Programmatic/PublisherAnalysisWidget/styles";
-import { JobCompensationCompareContainer } from "../../widgets/Programmatic/JobCompensationCompareWidget/styles";
 
 export const JobCompensationContainer = styled.div`
-  /* background: #ffffff; */
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   height: calc(100vh - 3.5rem);
   padding: 2rem;
+
+  .DownloadModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+`;
+
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  height: 100%;
+  width: 75%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 export const Header = styled.div`
   display: flex;
@@ -27,36 +39,40 @@ export const FiltersContainer = styled.div`
   height: 100%;
   width: 20%;
 `;
-export const LoaderContainer = styled.div`
-  height: 100%;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
 export const WidgetsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 75%;
   height: 100%;
-  flex: 1 1 auto;
+  flex: 3;
   overflow-y: auto;
 `;
-export const CompensationWidgets = styled.div`
-  display: flex;
-  gap: 1rem;
-
-  ${PublisherAnalysisContainer} {
-    border-radius: 0.5rem;
-  }
-
-  ${JobCompensationCompareContainer} {
-    border-radius: 0.5rem;
-  }
-`;
-export const WidgetContainer = styled.div`
+export const LoadingContainer = styled.div`
   flex: 1;
-  overflow-y: auto;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  background-color: #ffffff;
+`;
+
+export const SkeletonContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  overflow-x: hidden;
+`;
+
+export const Row = styled.div`
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+  max-height: ${({ isLoading, index }) => (!isLoading && index === 0) ? "max(38vh, 360px)" : "none"};
 `;
 
 export const HomeButtonLink = styled.div`

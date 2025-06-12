@@ -267,7 +267,7 @@ const CompareWidget = ({
               inViewMore={!config?.viewMore}
               hasDownload={!!onDownload}
             >
-              {getLegend(filters?.[0], filters?.[1])}
+              {getLegend(filters?.metrics?.[0], filters?.metrics?.[1])}
               {
                 !!onDownload && (
                   <Download onDownload={onDownload} />

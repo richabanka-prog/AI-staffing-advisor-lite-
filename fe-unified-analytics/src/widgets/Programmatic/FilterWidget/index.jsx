@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   FilterWidgetContainer,
@@ -16,27 +17,24 @@ import Button from "../../../components/common/Button";
 import RadioButton from "../../../components/common/RadioButton";
 import Title from "../../../components/common/Title";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import FilterGroup from "./FilterGroup";
 
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { parseGroupData, filterSourceWiseData } from "./helpers";
-import FilterGroup from "./FilterGroup";
 import Mixpanel from "../../../services/MixPanel";
-import { HIRING_FUNNEL_CONFIG_HOME } from "../../../configs/Programmatic/HiringFunnel";
-import { SOURCE_WISE_CONFIG_HOME } from "../../../configs/Programmatic/SourceWise";
+import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from "../../../components/common/DetailedInsightsAPI/apiBuilders/HiringFunnel";
+import { MAIN_WIDGET_IDENTIFIER as SOURCE_WISE_WIDGET_IDENTIFIER } from "../../../components/common/DetailedInsightsAPI/apiBuilders/SourceWise";
 import { useGlobalFiltersStore } from "../../../stores/global";
-import { useShallow } from "zustand/react/shallow";
 
 const FilterWidget = ({
   data,
   config,
   filters,
   onFilterChange,
-  dashboardKey,
-  setIsOpen = () => { },
-  widgetTitle,
+  dashboardId,
 }) => {
   const [selected, setSelected] = useState([]);
   const [previousSelected, setPreviousSelected] = useState([]);
@@ -79,28 +77,31 @@ const FilterWidget = ({
           ),
         };
       }
-      if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
+      if (dashboardId?.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
         payload["sortOrder"] = ordered.join(",");
         for (let index = 0; index < ordered.length; index++) {
           payload[`row${index + 1}`] = ordered[index];
+        }
+        for (let index = ordered.length; index < config?.maxSelection; index++) {
+          payload[`row${index + 1}`] = ""
         }
       }
       setPreviousSelected(selected);
       setFilterGroups([...filterGroups]);
       setPreviousGroups([...filterGroups]);
-      setIsOpen(false);
       onFilterChange(payload);
       Mixpanel.trackEvent("Detailed Insights Action", {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: widgetTitle,
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "",
         "Option Selected": Object.values(payload),
       });
     }
   };
 
   const handleRadioButtonSelect = (option, groupIndex = 0) => {
+    const filterKey = config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name
     let payload = {
-      [config.filtersToUpdate[!!config?.groupedFilters ? groupIndex : 0].name]:
-        option.filterValue,
+      [filterKey]: option.filterValue,
+      [`${filterKey}Column`]: option.displayValue,
     };
     if (!config?.groupedFilters) {
       setSelected([option.filterValue]);
@@ -135,18 +136,11 @@ const FilterWidget = ({
         ...sel.slice(groupIndex + 1),
       ]);
     }
-    if (
-      dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey &&
-      groupIndex === 1
-    ) {
-      payload["compareByLabel"] = option.displayValue;
-    }
-    setIsOpen(false);
     onFilterChange(payload);
     const selectedOptionsCopy = [...selected];
     selectedOptionsCopy[groupIndex] = option?.displayValue;
     Mixpanel.trackEvent("Detailed Insights Action", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: widgetTitle,
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "",
       "Option Selected": selectedOptionsCopy.filter(value => !!value),
     });
   };
@@ -158,23 +152,18 @@ const FilterWidget = ({
 
   const filteredData = useMemo(() => {
     if (!!data) {
-      if (dashboardKey === SOURCE_WISE_CONFIG_HOME.viewMoreDbKey) {
-        let filter = "";
-        if (!selected?.length) {
-          filter = filters?.[0];
-        } else {
-          filter = selected[0];
-        }
+      if (dashboardId?.startsWith(SOURCE_WISE_WIDGET_IDENTIFIER)) {
+        let filter = filters?.[0]?.value;
         return filterSourceWiseData(data, filter, config, "Compare by");
       }
       return data;
     }
     return [];
-  }, [data, selected, filters, config, dashboardKey]);
+  }, [data, selected, filters, config, dashboardId]);
 
   const filterOptionsBasedOnFilteredData = (filterGroup, filteredData) => {
     const allowedFilterOptions = new Set(
-      filteredData?.map((option) => option?.["filter_data.attributes"])
+      filteredData?.map((option) => option?.[config?.valueKey])
     );
     return filterGroup?.map((group) => {
       const filteredOptions = group.options.filter((option) =>
@@ -184,17 +173,16 @@ const FilterWidget = ({
     });
   }
 
-
   useEffect(() => {
     if (!!filteredData?.length && !!config) {
-      const key = `${dashboardKey}-${globalFilters?.clientId || "order"}`
+      const key = `${dashboardId}-${globalFilters?.clientId || "order"}`
       const storedFilterGroup = JSON.parse(localStorage.getItem(key));
       const updatedStoredFilterGroup = filterOptionsBasedOnFilteredData(storedFilterGroup, filteredData);
       const initialFilterGroups = updatedStoredFilterGroup || parseGroupData(filteredData, config);
-      setFilterGroups(parseGroupData(filteredData, config));
+      setFilterGroups(initialFilterGroups);
       setPreviousGroups(initialFilterGroups);
     }
-  }, [filteredData, config, dashboardKey, globalFilters]);
+  }, [filteredData, config, dashboardId, globalFilters]);
 
   useEffect(() => {
     let toSet = null;
@@ -212,7 +200,7 @@ const FilterWidget = ({
         setSelected(toSet);
         setPreviousSelected(toSet);
       } else {
-        toSet = allOptions.filter((item) => filters?.includes(item));
+        toSet = allOptions.filter((item) => !!filters?.find(filter => filter.value === item));
         setSelected(toSet);
         setPreviousSelected(toSet);
       }
@@ -224,7 +212,7 @@ const FilterWidget = ({
             [config?.filtersToUpdate[0].name]: toSet.join(","),
           };
         }
-        if (dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey) {
+        if (dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
           payload["sortOrder"] = toSet.join(",");
           for (let index = 0; index < toSet.length; index++) {
             payload[`row${index + 1}`] = toSet[index];
@@ -233,7 +221,7 @@ const FilterWidget = ({
         onFilterChange(payload);
       }
     }
-  }, [selected, filterGroups, config, filters, dashboardKey]);
+  }, [selected, filterGroups, config, filters, dashboardId]);
 
   const isInitialAndCurrentFiltersSame = useMemo(() => {
     if (!previousSelected || !selected) {
@@ -255,7 +243,7 @@ const FilterWidget = ({
   const onDragEnd = (result, key) => {
     if (
       !result.destination ||
-      dashboardKey !== HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey
+      !dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)
     ) {
       return;
     }
@@ -297,7 +285,7 @@ const FilterWidget = ({
         });
       });
 
-      const key = `${dashboardKey}-${globalFilters?.clientId || "order"}`
+      const key = `${dashboardId}-${globalFilters?.clientId || "order"}`
       localStorage.setItem(
         key,
         JSON.stringify(filterGroupsCopy)
@@ -307,14 +295,11 @@ const FilterWidget = ({
     }
   };
 
-  const isDragAndDropEnabled =
-    dashboardKey === HIRING_FUNNEL_CONFIG_HOME.viewMoreDbKey;
-
   return (
     <FilterWidgetContainer>
       <Header addBottomPadding={config.inputType === "radio" && config?.title}>
         {!!config?.title && (
-          <Title text={!!config?.title ? config.title : ""} />
+          <Title text={!!config?.title ? config.title : ""} styles={{ paddingLeft: "2rem" }} />
         )}
         {!!config?.selectionText && (
           <Selection>{config.selectionText}</Selection>
@@ -336,7 +321,7 @@ const FilterWidget = ({
               config={config}
               groupIndex={groupIndex}
               onDragEnd={onDragEnd}
-              isDragAndDropEnabled={isDragAndDropEnabled}
+              isDragAndDropEnabled={!!config?.dragAndDrop}
               selected={selected}
               handleSelect={handleSelect}
               isPreSelectedItem={isPreSelectedItem}

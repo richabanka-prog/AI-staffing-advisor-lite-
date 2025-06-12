@@ -18,11 +18,13 @@ import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsight
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
-import { DETAILED_INSIGHTS_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
 import { DASHBOARD_MAP } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
+import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
+import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
 
 const ProgrammaticAPI = ({
   filters,
@@ -134,15 +136,15 @@ const ProgrammaticAPI = ({
 
   const handleDetailedInisights = (id) => {
     const config = DASHBOARD_MAP[id]
-    if (id === "jobCompensation") {
+    if (id.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setDbDetails({ ...config });
       navigate({
-        pathname: DETAILED_INSIGHTS_ROUTE,
+        pathname: JOB_COMPENSATION_ROUTE,
         search: urlSearchParams,
       });
-    } else if (id === "jobQuality") {
+    } else if (id.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
@@ -150,9 +152,9 @@ const ProgrammaticAPI = ({
         search: urlSearchParams,
       });
     } else if (!!config) {
-      onDetailedInsights({ ...config })
       return
     }
+    onDetailedInsights(id)
   }
 
   useEffect(() => {
@@ -217,7 +219,7 @@ const ProgrammaticAPI = ({
                       filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters, config: configs[widget.widgetId] }) : null}
                       onFilterChange={handleFilterChange}
                       onGlobalFilterChange={handleGlobalFilterChange}
-                      onDetailedInisights={(id) => handleDetailedInisights(id)}
+                      onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
                       onDownload={() => handleOnDownload(widget.widgetId)}
                     />
                   </SkeletonContainer>
