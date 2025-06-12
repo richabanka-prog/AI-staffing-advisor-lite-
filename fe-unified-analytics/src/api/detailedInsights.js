@@ -1,20 +1,23 @@
 import { useQuery } from 'react-query';
 
-import { getLookerData } from '../services/apis';
-import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants"
-import { withTracing } from '../utils/helpers';
+import { getWidgetData } from '../services/apis';
+import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants"
 import { getItemFromLocalStorage } from '../helpers/commonHelper';
 
-export const useFetchWidgetData = (payload, filters, params) => {
+export const useFetchWidgetData = (api) => {
   return useQuery(
-    ['detailedInsights', { ...filters }],
-    () => (
-      withTracing(getLookerData, payload, params)
-    ),
+    api.queryKey,
+    () => getWidgetData({
+      payload: api.payload,
+      apiIdentifier: api.apiIdentifier,
+      params: {
+        format: "json"
+      }
+    }),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && !!payload && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
+      enabled: !!api?.payload && !!api?.queryKey && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }

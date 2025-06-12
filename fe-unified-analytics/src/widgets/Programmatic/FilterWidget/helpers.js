@@ -4,9 +4,9 @@ const JOVEO_FILTERS = ["Publisher"]
 export const getGroups = (data, config) => {
   return Object.values(
     data.reduce((acc, item) => {
-      const groupName = item["filter_data.attribute_group"];
-      const displayValue = item["filter_data.attribute_label"];
-      const filterValue = item["filter_data.attributes"]
+      const groupName = item[config.groupKey];
+      const displayValue = item[config.labelKey];
+      const filterValue = item[config.valueKey]
 
       acc[groupName] = acc[groupName] || { name: groupName, options: [] };
       acc[groupName]["inputType"] = config.inputType;
@@ -18,7 +18,7 @@ export const getGroups = (data, config) => {
 };
 
 export const filterSourceWiseData = (data, filter, config, groupName) => {
-  if (!data?.length || !config) {
+  if (!data?.length || !config || !filter) {
     return []
   }
 
@@ -31,8 +31,8 @@ export const filterSourceWiseData = (data, filter, config, groupName) => {
     options = group.options.filter(item => !JOVEO_FILTERS.includes(item.displayValue))
   }
   const grouped = data.filter(item => {
-    if (item["filter_data.attribute_group"] !== groupName) return true
-    return !!options.find(opt => opt.displayValue === item["filter_data.attribute_label"])
+    if (item[config.groupKey] !== groupName) return true
+    return !!options?.find(opt => opt.displayValue === item[config.labelKey])
   })
   return grouped
 }

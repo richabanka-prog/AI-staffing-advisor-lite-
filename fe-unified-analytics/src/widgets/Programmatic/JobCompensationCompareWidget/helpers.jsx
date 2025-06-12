@@ -1,6 +1,5 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { getChartHeight } from "../../../utils/helpers";
 
 export const ENTITY_PLURAL = {
@@ -16,34 +15,35 @@ export const getTitle = (config, filters) => {
   let title = config.title;
   if (title.includes("$$")) {
     const count = title.charAt(title.indexOf("$$") + 2);
-    title = title.replace(`$$${count}`, filters?.entity);
+    title = title.replace(`$$${count}`, filters?.metric);
   }
   return title;
 };
 
-const getRangeData = (key, jobCompensationCompareData) =>
-  key ? jobCompensationCompareData.map((obj) => obj[key]?.value) : [];
+const getRangeData = (key, data) => key ? data.map((obj) => obj[key]) : [];
 
-const getSeries = (config, jobCompensationCompareData) => {
+const getSeries = (config, data) => {
   const series = config?.dataColumns.map(({ name, key, color }) => ({
     name,
     color,
-    data: getRangeData(key, jobCompensationCompareData),
+    data: getRangeData(key, data),
   }));
   return series;
 };
 
-export const constructChartOptions = (
-  jobCompensationCompareData,
+export const constructChartOptions = ({
+  data,
   config,
-  uiConfig
-) => {
+  uiConfig,
+  filters
+}) => {
+  if (!data?.length || !config || !filters?.metric) return null
   return {
     chart: {
       type: "column",
       panning: true,
       zoomType: "x",
-      height: getChartHeight(uiConfig?.width, config, 230, 280, 280),
+      height: getChartHeight(uiConfig?.width, config, 230, 250, 220),
     },
     title: null,
     credits: {
@@ -53,12 +53,12 @@ export const constructChartOptions = (
     xAxis: {
       type: "category",
       categories: getRangeData(
-        config?.dimensionKey,
-        jobCompensationCompareData
+        filters?.metric,
+        data
       ),
       offset: 10,
       min: 0,
-      max: Math.min(jobCompensationCompareData.length - 1, 7),
+      max: Math.min(data.length - 1, 7),
       labels: {
         formatter: function () {
           const maxLabelWidth = 30;
@@ -76,6 +76,9 @@ export const constructChartOptions = (
             "</span>"
           );
         },
+      },
+      scrollbar: {
+        enabled: true,
       },
     },
     yAxis: {
@@ -135,9 +138,6 @@ export const constructChartOptions = (
     legend: {
       enabled: false,
     },
-    scrollbar: {
-      enabled: true,
-    },
-    series: getSeries(config, jobCompensationCompareData),
+    series: getSeries(config, data),
   };
 };

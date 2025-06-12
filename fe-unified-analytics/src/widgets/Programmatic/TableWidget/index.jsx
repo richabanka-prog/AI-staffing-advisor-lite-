@@ -6,14 +6,20 @@ import Table from "../../../components/common/Table";
 import Pagination from "../../../components/common/Pagination";
 import Icon from "../../../components/common/Icon";
 import Download from "../../../components/common/WidgetDownload";
+import SearchBox from "../../../components/common/SearchBox";
 
+import {
+  DifferenceFromMedian,
+  getColumnDetails,
+  getColumnHead,
+  getSortedData,
+  getCurrencyKey,
+} from "./helpers";
 import {
   formatUAData,
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
-  getCurrencyKey,
 } from "../../../utils/helpers";
-import SearchBox from "../../../components/common/SearchBox";
 import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
@@ -21,120 +27,6 @@ import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { JOB_COMPENSATION_CONFIG_HOME } from "../../../configs/Programmatic/JobCompensation";
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
-
-const DifferenceFromMedian = ({ value }) => {
-  const containerStyle = {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: "100%",
-  };
-
-  const valueStyle = {
-    fontSize: "1rem",
-    display: "inline-block",
-    marginRight: "0.5rem",
-    marginLeft: "0.5rem",
-    wordBreak: "keep-all",
-  };
-
-  if (!value || value === "null") {
-    return (
-      <div
-        className="Table__text"
-        style={{ textAlign: "center", display: "block", width: "100%" }}
-      >
-        <div style={containerStyle}>
-          <span style={valueStyle}>-</span>
-        </div>
-      </div>
-    );
-  }
-
-  const numericValue = parseFloat(value);
-  const isPositive = numericValue > 0;
-  const width = Math.abs(numericValue) / 3 + "%";
-
-  const coloredDivStyle = {
-    height: "0.5rem",
-    width,
-    backgroundColor: isPositive ? "green" : "red",
-  };
-
-  const emptyDivStyle = {
-    height: "0.5rem",
-    width,
-  };
-
-  return (
-    <div
-      className="Table__text"
-      style={{ textAlign: "center", display: "block", width: "100%" }}
-    >
-      <div style={containerStyle}>
-        <span style={!isPositive ? coloredDivStyle : emptyDivStyle}></span>
-        <span style={valueStyle}>{value || "-"}</span>
-        <span style={isPositive ? coloredDivStyle : emptyDivStyle}></span>
-      </div>
-    </div>
-  );
-};
-
-const getColumnHead = (filters, column) => {
-  let title = column.title;
-  if (title.includes("$$")) {
-    for (let i = 1; i < 10; i++) {
-      if (!title.includes("$$")) {
-        break;
-      }
-      const count = title.charAt(title.indexOf("$$") + 2);
-      title = title.replace(`$$${count}`, filters[Number(count) - 1]);
-    }
-  }
-  return {
-    title,
-    dataTargetKey: column.dataTargetKey,
-    dataValueKey: column.dataValueKey,
-    type: column.type,
-  };
-};
-
-const getColumnDetails = (column, config, data) => {
-  if (config?.titleKey) {
-    if (column?.type === "number") {
-      const unit = config?.units?.find((unit) =>
-        data[0][config.titleKey].value
-          .toLocaleLowerCase()
-          .startsWith(unit.name.toLocaleLowerCase())
-      );
-      if (!!unit) {
-        return { type: unit.type, label: unit.name };
-      }
-      return { type: "number" };
-    }
-  }
-  return { type: column?.type };
-};
-
-const getSortedData = (unsortedData, sortOrder) => {
-  if (!sortOrder) {
-    return unsortedData;
-  }
-
-  const sortedData = unsortedData.slice();
-
-  const customSortOrder = sortOrder.split(",");
-
-  sortedData.sort((a, b) => {
-    const titleA = a?.["view_more_hiring_funnel.attribute"]?.value;
-    const titleB = b?.["view_more_hiring_funnel.attribute"]?.value;
-    const indexA = customSortOrder?.indexOf(titleA);
-    const indexB = customSortOrder?.indexOf(titleB);
-    return indexA - indexB;
-  });
-
-  return sortedData;
-};
 
 const TableWidget = ({
   data: unsortedData,
@@ -154,16 +46,17 @@ const TableWidget = ({
     let finalData = [];
     if (data?.length) {
       if (config?.dynamicRows) {
-        finalData = data.filter((item) =>
-          !!filters
-            ? filters.find(
-              (i) =>
-                item[config.columns[0].dataTargetKey][
-                  config.columns[0].dataValueKey
-                ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
-            )
-            : true
-        );
+        finalData = data
+          .filter((item) =>
+            !!Object.keys(filters)?.length
+              ? filters?.columns?.find(
+                (i) =>
+                  item[config.columns[0].key][
+                    config.columns[0].key
+                  ].toLocaleLowerCase() === i.displayValue.toLocaleLowerCase()
+              )
+              : true
+          );
       }
       if (config?.dynamicColumns) {
         finalData = [...data];
@@ -178,8 +71,7 @@ const TableWidget = ({
         !!searchText && !!searchText.length
           ? finalData.filter((item) =>
             config.searchFields.some((searchField) => {
-              const target =
-                item?.[searchField.dataTargetKey]?.[searchField.dataValueKey];
+              const target = item?.[searchField.key];
               return target.toLowerCase().includes(searchText.toLowerCase());
             })
           )
@@ -190,11 +82,11 @@ const TableWidget = ({
   }, [page, data, filters, config, searchText]);
 
   const columns = useMemo(() => {
+    if (!data?.length || !config) return []
     if (!config?.dynamicColumns && !config?.dynamicRows) {
       return config?.columns.map((item) => ({
         title: item.title,
-        dataTargetKey: item.dataTargetKey,
-        dataValueKey: item.dataValueKey,
+        key: item.key,
         applyPrefix: item.applyPrefix,
         ...getColumnDetails(item, config, data),
       }));
@@ -205,8 +97,7 @@ const TableWidget = ({
     if (config?.dynamicRows) {
       return config.columns.map((item) => ({
         title: item.title,
-        dataTargetKey: item.dataTargetKey,
-        dataValueKey: item.dataValueKey,
+        key: item.key,
         type: item.type,
       }));
     }
@@ -255,8 +146,7 @@ const TableWidget = ({
     const type = titleUnit?.type || column?.type;
 
     if (type === "link") {
-      const medianCompensation =
-        row["inbound_norm_jobs.avg_median_market_rate"]["value"];
+      const medianCompensation = row["Median Market rate"];
       if (!medianCompensation) return null;
       return (
         <div className="Table__text link">
@@ -278,23 +168,33 @@ const TableWidget = ({
       return "-";
     }
 
-    if (typeof value === "number" && type === "annualCompensation")
+    if (typeof value === "number" && type === "annualCompensation") {
       return (
         <div className="Table__text">
           <>
             <span style={{ textTransform: "capitalize", fontSize: "1rem" }}>
-              {formatUAData({
-                value,
-                currency,
-                placeholder: "-",
-                column: type,
-                maxDecimal: 1,
-              })}
+              {
+                !value ? "-" : formatUAData({
+                  value,
+                  currency,
+                  placeholder: "-",
+                  column: type,
+                  maxDecimal: 1,
+                })
+              }
             </span>
-            &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
+            {
+              !!value && (
+                <>
+                  &nbsp;<span style={{ fontSize: "0.9rem" }}>/year</span>
+                </>
+              )
+            }
+
           </>
         </div>
       );
+    }
     if (typeof value === "string" && type === "percentage")
       return <div className="Table__text right-aligned">{value}</div>;
     if (typeof value === "string") return value;
@@ -337,11 +237,11 @@ const TableWidget = ({
     return <div className="Table__text right-aligned">{formatted}</div>;
   };
 
-  const getCellData = (row, cell, config, currency) => {
+  const getCellData = (row, cell, config, currency, filters) => {
     return formatValueWithUnits(
       cell.applyPrefix
-        ? row[config?.dataTargetColumn][cell.dataTargetKey]?.[cell.dataValueKey]
-        : row[cell.dataTargetKey]?.[cell.dataValueKey],
+        ? row[filters.metric][cell.key]
+        : row[cell.key],
       currency,
       cell,
       config?.units,
@@ -358,14 +258,14 @@ const TableWidget = ({
           id: JSON.stringify(item),
           elements: columns.map((md, mdi) => ({
             id: mdi + filteredData.length,
-            element: getCellData(item, md, config, currency),
+            element: getCellData(item, md, config, currency, filters),
           })),
         });
       });
       return tData;
     }
     return null;
-  }, [filteredData, columns, config, searchText]);
+  }, [filteredData, columns, config, searchText, filters]);
 
   const pageCount = useMemo(() => {
     if (data?.length) {

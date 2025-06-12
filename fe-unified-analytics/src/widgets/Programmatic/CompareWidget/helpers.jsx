@@ -40,8 +40,19 @@ export const constructChart = ({
   uiConfig,
   timeFilter,
 }) => {
-  const [valueKey1, valueKey2] = selectedOption.keys;
-  const [displayKey1, displayKey2] = selectedOption.display.split(" vs ");
+  let valueKey1, valueKey2, displayKey1, displayKey2;
+  if (!filters || !filters?.metrics?.length && selectedOption) {
+    valueKey1 = selectedOption.keys[0];
+    valueKey2 = selectedOption.keys[1];
+    displayKey1 = selectedOption.display.split(" vs ")[0];
+    displayKey2 = selectedOption.display.split(" vs ")[1];
+  };
+  if (filters?.metrics?.length) {
+    valueKey1 = filters?.metrics[0];
+    valueKey2 = filters?.metrics[1];
+    displayKey1 = filters?.metrics[0];
+    displayKey2 = filters?.metrics[1];
+  }
 
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||
@@ -72,7 +83,7 @@ export const constructChart = ({
           }),
           y: item[valueKey1] || 0,
           color: config?.multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
-          name: item[config?.xAxisKey],
+          name: !!valueKey2 ? item[config?.xAxisKey] : item[filters?.dimensions?.[0]],
         })),
       });
     }
@@ -91,7 +102,7 @@ export const constructChart = ({
           }),
           y:
             (valueKey2.includes("CTA")
-              ? Number(item?.[valueKey2]?.split("%")?.[0])
+              ? typeof (item?.[valueKey2]) === "string" && item?.[valueKey2]?.includes("%") ? Number(item?.[valueKey2]?.split("%")?.[0]) : item?.[valueKey2]
               : item[valueKey2]) || 0,
           name: item[config?.xAxisKey],
         })),
@@ -116,7 +127,7 @@ export const constructChart = ({
             item[valueKey1] && item[valueKey2]
               ? item[valueKey1] /
               (valueKey2.includes("CTA")
-                ? Number(item[valueKey2].split("%")[0])
+                ? typeof (item?.[valueKey2]) === "string" && item?.[valueKey2]?.includes("%") ? Number(item?.[valueKey2]?.split("%")?.[0]) : item?.[valueKey2]
                 : item[valueKey2])
               : 0,
         })),
@@ -132,9 +143,6 @@ export const constructChart = ({
       panning: true,
       panKey: "shift",
       zoomType: "x",
-      spacingBottom: !!config?.["xAxisKey"]?.startsWith("source_wise")
-        ? 10
-        : 15,
     },
     credits: {
       enabled: false,
@@ -201,7 +209,7 @@ export const constructChart = ({
       {
         type: config?.xAxisKeyType === "date" ? "datetime" : "category",
         ...(config?.xAxisKeyType !== "date" && {
-          categories: sortedData.map((item) => item[config?.xAxisKey]),
+          categories: sortedData.map((item) => !!valueKey2 ? item[config?.xAxisKey] : item[filters?.dimensions?.[0]]),
         }),
         tickLength: 0.8,
         labels: {

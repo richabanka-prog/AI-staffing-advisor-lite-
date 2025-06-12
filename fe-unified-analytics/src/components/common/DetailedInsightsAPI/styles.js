@@ -25,20 +25,11 @@ export const WidgetsContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 3;
+  overflow: auto;
 
   ${HiringFunnelContainer} {
     border-radius: 1rem;
   }
-`;
-export const WidgetContainer = styled.div`
-  flex: 2;
-  overflow-y: auto;
-`;
-export const TableContainer = styled.div`
-  flex: 3;
-  width: 100%;
-  height: 100%;
-  overflow-y: auto;
 `;
 export const LoadingContainer = styled.div`
   flex: 1;
@@ -47,7 +38,21 @@ export const LoadingContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  /* border: 1px solid rgb(208, 213, 221); */
-  border-radius: 0.3rem;
+  border-radius: 1rem;
   background-color: #ffffff;
+`;
+
+export const SkeletonContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border-radius: 1rem;
+  background-color: #ffffff;
+`;
+
+export const Row = styled.div`
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+  max-height: ${({ isLoading, index }) => (!isLoading && index === 0) ? "max(41vh, 400px)" : "none"};
 `;
