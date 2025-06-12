@@ -54,7 +54,6 @@ import {
   hasFiltersChangedInSavedFilter,
   buildEmbedUrlParams,
   buildAccessTokenPayload,
-  handleWindowEvents,
   getWebViewDashboardList,
   getMobileViewDashboardList,
   hasFilterLevelChanged,
@@ -167,6 +166,7 @@ function MainApp() {
     setWeekStartForAccounts,
     setIsDemoDashboard,
     setDetailedInsightsFigmaLinks,
+    setFilterWidgetApiKey
   } = useGlobalDataStore();
 
   const {
@@ -183,12 +183,8 @@ function MainApp() {
   const prevLocation = usePrevLocation(location);
   const [lookerFilter, setLookerFilter] = useState(null);
   const [localWidgetFilters, setLocalWidgetFilters] = useState(null);
-  const [viewMoreDb, setViewMoreDb] = useState(null);
-  const [jobGroupDetails, setJobGroupDetails] = useState(null);
   const [isHamburgerMenuOpen, setIsHamburgerMenuOpen] = useState(false);
-  const [dbDetails, setDbDetails] = useState(null);
   const [currentDashboardId, setCurrentDashboardId] = useState(null);
-  const [isDefaultFilterApplied, toggleDefaultFilterApplied] = useState(false);
   const [roadmapIframeDetails, setRoadmapIframeDetails] = useState(null);
   const [seenRoadmapFeatures, setSeenRoadmapFeatures] = useState([]);
   const [unseenRoadmapFeaturesCount, setUnseenRoadmapFeaturesCount] = useState(0);
@@ -339,10 +335,9 @@ function MainApp() {
       setAccountCount(userMetadata?.accountCount || 0);
       setWeekStartForAccounts(userMetadata?.weekStartDays);
       setIsDemoDashboard(!!userMetadata?.isDemoDashboard);
-      setDetailedInsightsFigmaLinks(
-        userMetadata?.detailedInsightsFigmaLinks || {}
-      );
+      setDetailedInsightsFigmaLinks(userMetadata?.detailedInsightsFigmaLinks || {});
       setApiDashboards(userMetadata?.apiDashboards || {})
+      setFilterWidgetApiKey(userMetadata?.filterWidgetApiKey || "")
     }
     if (
       !!userMetadata &&
@@ -562,25 +557,6 @@ function MainApp() {
     }
     prevFilters.current = params;
   }, [searchParams, currentProduct]);
-
-  useEffect(() => {
-    window.onmessage = (event) => {
-      handleWindowEvents({
-        event,
-        setLocalWidgetFilters,
-        setViewMoreDb,
-        setDbDetails,
-        navigate,
-        searchParams,
-        hierarchyData: hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey],
-        setSearchParams,
-        setJobGroupDetails,
-      });
-    };
-    return () => {
-      window.onmessage = null;
-    };
-  }, [dashboards, hierarchy, navigate, searchParams]);
 
   useEffect(() => {
     setCurrentDashboardId(globalFilters?.[LOOKER_FILTER_KEYS.DASHBOARD_ID]);
@@ -935,14 +911,8 @@ function MainApp() {
               path={`${PROGRAMMATIC_ROUTE}/*`}
               element={
                 <MainContent
-                  viewMoreDb={viewMoreDb}
-                  setViewMoreDb={setViewMoreDb}
-                  jobGroupDetails={jobGroupDetails}
-                  setJobGroupDetails={setJobGroupDetails}
-                  dbDetails={dbDetails}
                   isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
                   onAdvancedFilterChange={onAdvancedFilterChange}
-                  setDbDetails={setDbDetails}
                 />
               }
             />

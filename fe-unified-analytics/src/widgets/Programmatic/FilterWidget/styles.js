@@ -14,8 +14,6 @@ export const Header = styled.div`
   display: flex;
   flex-direction: column;
   padding: 1rem 0 1rem 0;
-  text-align: center;
-  justify-content: center;
   color: #374151;
   font-weight: 500;
   font-size: 0.9rem;

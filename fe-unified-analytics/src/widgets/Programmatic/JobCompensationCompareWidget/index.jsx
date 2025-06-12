@@ -1,4 +1,6 @@
 import React, { useMemo } from "react";
+import Highcharts from "highcharts/highstock";
+import HighchartsReact from "highcharts-react-official";
 
 import {
   JobCompensationCompareContainer,
@@ -13,7 +15,6 @@ import { constructChartOptions, ENTITY_PLURAL, getTitle } from "./helpers";
 
 import Title from "../../../components/common/Title";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
-import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { chunkArray } from "../../../utils/helpers";
@@ -27,15 +28,16 @@ const JobCompensationCompareWidget = ({
 }) => {
   const chartOptions = useMemo(() => {
     if (!!data?.length) {
-      const options = constructChartOptions(
+      const options = constructChartOptions({
         data,
         config,
+        filters,
         uiConfig
-      );
+      });
       return options;
     }
     return null;
-  }, [config, data, uiConfig]);
+  }, [config, data, uiConfig, filters?.metric]);
 
   return (
     <JobCompensationCompareContainer>
@@ -51,7 +53,7 @@ const JobCompensationCompareWidget = ({
         {
           !!chartOptions && (
             <SubText>
-              Job compensation variations across {ENTITY_PLURAL[filters.entity]},
+              Job compensation variations across {ENTITY_PLURAL[filters.metric]},
               revealing salary trends and potential inequalities.
             </SubText>
           )}
@@ -61,7 +63,13 @@ const JobCompensationCompareWidget = ({
           !chartOptions && <WidgetEmptyState />
         }
         {
-          !!chartOptions && <Chart options={chartOptions} />
+          !!chartOptions && (
+            <HighchartsReact
+              highcharts={Highcharts}
+              options={chartOptions}
+              immutable
+            />
+          )
         }
       </Body>
       <Footer>

@@ -34,7 +34,6 @@ import {
 const HiringFunnelWidget = ({
   data,
   config,
-  sortOrder,
   filters,
   uiConfig,
   onDetailedInisights,
@@ -49,7 +48,7 @@ const HiringFunnelWidget = ({
         return null;
       }
 
-      const parsed = parseFunnelData(data, config?.dataConfig, sortOrder);
+      const parsed = parseFunnelData(data, config?.dataConfig, filters?.sortOrder);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed.parsedData, config, uiConfig);
 
@@ -60,7 +59,7 @@ const HiringFunnelWidget = ({
     }
 
     return null;
-  }, [data, config, sortOrder]);
+  }, [data, config, filters?.sortOrder]);
 
   return (
     <HiringFunnelContainer>

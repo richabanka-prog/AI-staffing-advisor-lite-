@@ -35,6 +35,7 @@ export const parseFunnelData = (data, config, sortOrder) => {
   if (sortOrder) {
     const customSortOrder = sortOrder.split(",");
 
+
     data.sort((a, b) => {
       const titleA = a[config.titleKey];
       const titleB = b[config.titleKey];
@@ -47,7 +48,7 @@ export const parseFunnelData = (data, config, sortOrder) => {
     stats: data.map((item) => ({
       title: item[config.titleKey],
       value: item[config.statKey],
-      drop: item[config.dropKey]?.includes("%") ? `${item[config.dropKey]} drop` : item[config.dropKey],
+      drop: typeof (item?.[config.dropKey]) === "string" ? (item?.[config.dropKey]?.includes("%") ? `${item[config.dropKey]} drop` : item[config.dropKey]) : item?.[config.dropKey],
     })),
     parsedData: data.map((item) => ({
       name: item[config.titleKey],

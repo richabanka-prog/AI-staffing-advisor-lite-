@@ -34,3 +34,22 @@ export const useFetchProgrammaticWidgetsData = (apis) => {
     enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
   })))
 }
+
+export const useFetchProgrammaticWidgetData = (api) => {
+  return useQuery(
+    api.queryKey,
+    () => getWidgetData({
+      payload: api.payload,
+      apiIdentifier: api.apiIdentifier,
+      params: {
+        format: "json"
+      },
+      suffix: api.suffix
+    }),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled
+    }
+  )
+}

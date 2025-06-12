@@ -6,7 +6,6 @@ import { MainContentContainer } from "./styles";
 
 import Programmatic from "../../pages/Programmatic";
 import JobQuality from "../../pages/JobQuality"
-import ViewMoreFullPage from "../ViewMoreFullPage";
 import Reports from "../../pages/Reports";
 import CustomDashboards from "../../pages/CustomDashboards";
 import JobCompensation from "../../pages/JobCompensation";
@@ -25,14 +24,8 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { buildAdvancedFilterOptions } from "./helpers";
 
 function MainContent({
-  viewMoreDb,
-  jobGroupDetails,
-  setViewMoreDb,
-  setJobGroupDetails,
-  dbDetails,
   isCurrentDashboardUADashboard,
   onAdvancedFilterChange,
-  setDbDetails
 }) {
   const {
     globalFilters,
@@ -47,6 +40,7 @@ function MainContent({
   })))
 
   const [advancedFilters, setAdvancedFilters] = useState([])
+  const [jobGroupDetails, setJobGroupDetails] = useState(null)
 
   const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
     globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]
@@ -67,20 +61,6 @@ function MainContent({
           onAdvancedFilterChange={onAdvancedFilterChange}
         />} />
         <Route
-          path={DETAILED_INSIGHTS_ROUTE_IDENTIFIER}
-          exact
-          element={
-            <ViewMoreFullPage
-              dbDetails={dbDetails}
-              uiConfig={{
-                width: window.innerWidth,
-              }}
-              advancedFilters={advancedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-            />
-          }
-        />
-        <Route
           path={JOB_QUALITY_ROUTE_IDENTIFIER}
           element={
             <JobQuality
@@ -91,7 +71,7 @@ function MainContent({
         />
         <Route
           path={JOB_COMPENSATION_ROUTE_IDENTIFIER}
-          element={<JobCompensation dbDetails={dbDetails} />}
+          element={<JobCompensation />}
         />
         <Route
           path={JOBS_BREAKDOWN_ROUTE}
@@ -113,10 +93,6 @@ function MainContent({
           exact
           element={
             <Programmatic
-              viewMoreDb={viewMoreDb}
-              setViewMoreDb={setViewMoreDb}
-              jobGroupDetails={jobGroupDetails}
-              setJobGroupDetails={setJobGroupDetails}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               setAdvancedFilters={(advFilters) => {
@@ -124,7 +100,6 @@ function MainContent({
                 onAdvancedFilterChange(advFilters, advancedFilterOptions)
               }}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
-              setDbDetails={setDbDetails}
             />
           }
         />
