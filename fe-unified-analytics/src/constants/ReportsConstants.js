@@ -866,7 +866,7 @@ export const CAREER_SITE_METRIC_GROUPS = [
     options: [
       { name: "Average session duration",type: "seconds", key: "career_site_reports.average_session_duration" , pageKey: "page_wise_reports.avg_session_duration", dspKey: "dsp_wise_reports.avg_session_duration"},
       { name: "Session duration per user", type: "seconds", key: "career_site_reports.session_duration_per_user", pageKey: "page_wise_reports.session_duration_per_user", dspKey: "dsp_wise_reports.session_duration_per_user"},
-      { name: "Session per user", key: "career_site_reports.session_per_user", pageKey: "page_wise_reports.session_per_user", dspKey: "dsp_wise_reports.session_per_user"},
+      { name: "Sessions per user", key: "career_site_reports.session_per_user", pageKey: "page_wise_reports.session_per_user", dspKey: "dsp_wise_reports.session_per_user"},
       { name: "Bounce rate",type: "percentage", key: "career_site_reports.bounce_rate", pageKey: "page_wise_reports.bounce_rate", dspKey: "dsp_wise_reports.bounce_rate"},
       { name: "Scroll depth", key: "career_site_reports.avg_scroll_depth", pageKey: "page_wise_reports.scroll_depth", dspKey: "dsp_wise_reports.scroll_depth"}
     ],
@@ -874,10 +874,10 @@ export const CAREER_SITE_METRIC_GROUPS = [
   {
     title: "Conversion",
     options: [
-      { name: "Visited jobs page", key: "visitors_reports.visited_job_page", pageKey: "page_wise_reports.visited_job_page", dspKey: "dsp_wise_reports.visited_job_page"},
+      { name: "Visited jobs page", type: "percentage", key: "visitors_reports.visited_job_page", pageKey: "page_wise_reports.visited_job_page", dspKey: "dsp_wise_reports.visited_job_page"},
       { name: "Started application",type: "percentage", key: "visitors_reports.started_application", pageKey: "page_wise_reports.started_application", dspKey: "dsp_wise_reports.started_application"},
       { name: "Completed application",type: "percentage", key: "visitors_reports.completed_application", pageKey: "page_wise_reports.completed_application", dspKey: "dsp_wise_reports.completed_application"},
-      { name: "Conversion rate", key: "visitors_reports.conversion_rate", pageKey: "page_wise_reports.conversion_rate", dspKey: "dsp_wise_reports.conversion_rate"},
+      { name: "Conversion rate", type: "percentage", key: "visitors_reports.conversion_rate", pageKey: "page_wise_reports.conversion_rate", dspKey: "dsp_wise_reports.conversion_rate"},
     ]
   }
 ]
@@ -1202,12 +1202,6 @@ export const TOTAL_STATS_COLUMN_DEFAULTS = {
 export const CAREER_SITE_COLUMN_DEFAULTS = {
   dimensions: [
     {
-      title: "Time",
-      options: [
-        { name: "Day", key: "career_site_reports.event_date" }
-      ]
-    },
-    {
       title: "Channel",
       options: [
         { name: "Source", key: "career_site_reports.event_source" },
@@ -1241,18 +1235,6 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
 
 export const CRM_COLUMN_DEFAULTS = {
   dimensions: [
-    {
-      title: "Time",
-      options: [
-        { name: "Day", key: "crm_reports.event_date" }
-      ]
-    },
-    {
-      title: "Campaign",
-      options: [
-        { name: "Campaign name", key: "crm_reports.campaign_name" },
-      ]
-    },
     {
       title: "Recruiter",
       options: [
