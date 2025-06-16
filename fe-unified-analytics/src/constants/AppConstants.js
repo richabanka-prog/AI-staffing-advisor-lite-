@@ -29,6 +29,7 @@ import {
   JOB_QUALITY_ROUTE,
   COMPETITOR_INSIGHTS_ROUTE,
   JOB_COMPENSATION_ROUTE,
+  STAFFING_ANALYTICS_ROUTE,
 } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
@@ -146,7 +147,12 @@ export const PROGRAMMATIC_IDENTIFIERS = {
     productTitle: PROGRAMMATIC_PRODUCT_TITLE,
     productText: PROGRAMMATIC_PRODUCT_TEXT
   },
-  isActive: (location) => (location.pathname === PROGRAMMATIC_ROUTE || location.pathname === JOB_QUALITY_ROUTE || location.pathname === JOB_COMPENSATION_ROUTE),
+  isActive: (location) => (
+    location.pathname === PROGRAMMATIC_ROUTE
+    || location.pathname === JOB_QUALITY_ROUTE
+    || location.pathname === JOB_COMPENSATION_ROUTE
+    || location.pathname === STAFFING_ANALYTICS_ROUTE
+  ),
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
