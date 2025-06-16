@@ -792,6 +792,7 @@ function MainApp() {
         />
         <ChatBot
           botId={CONVERSATIONAL_BOT_ID}
+          hierarchy={hierarchy?.[PROGRAMMATIC_IDENTIFIERS?.productKey]}
           entityFilters={{
             "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
             "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",

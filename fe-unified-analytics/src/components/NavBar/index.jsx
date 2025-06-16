@@ -59,9 +59,10 @@ const NavBar = ({
   let navigate = useNavigate();
   let location = useLocation();
 
-  const { dashboards } = useGlobalDataStore(
+  const { dashboards, hierarchy } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
+      hierarchy: state.hierarchy,
     }))
   );
 
@@ -181,7 +182,7 @@ const NavBar = ({
         {!showRoadmapIframe && (
           <>
             {
-              isInsightsFeatureEnabled && (
+              (isInsightsFeatureEnabled && !!hierarchy) && (
                 <InsightIconContainer onClick={onCopilotSelect}>
                   <Icon
                     name="insightsIcon"
