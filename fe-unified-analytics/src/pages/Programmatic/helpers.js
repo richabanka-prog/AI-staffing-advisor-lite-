@@ -1,5 +1,5 @@
 import { WIDGET_IDENTIFIER as PERFORMANCE_METRICS_WIDGET_IDENTIFIER } from "../ProgrammaticAPI/apiBuilders/PerformanceMetrics";
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",

@@ -422,7 +422,6 @@ export const Programmatic = ({
                 setLocalFilters(lf => ({ ...lf, ...opt }))
               }}
               onGlobalFilterChange={handleGlobalFilterChange}
-              setDbDetails={() => { }}
             />
           )
         }

@@ -1,24 +1,14 @@
 import {
   startOfToday,
   startOfYesterday,
-  startOfWeek,
-  endOfWeek,
   endOfToday,
   endOfYesterday,
-  subWeeks,
   startOfMonth,
   endOfMonth,
   subMonths,
   sub,
 } from "date-fns";
 import { formatDate } from "../utils/dateHelpers";
-import { HIRING_FUNNEL_FILTER_CONFIG } from "../configs/Programmatic/HiringFunnel";
-import { PUBLISHER_ANALYSIS_FILTER_CONFIG } from "../configs/Programmatic/PublisherAnalysis";
-import { COMPARE_FILTER_CONFIG } from "../configs/Programmatic/Compare";
-import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/TimeDistribution";
-import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
-import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
-import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
 import {
   CAREER_SITE_ROUTE,
   CRM_ROUTE,
@@ -412,32 +402,6 @@ export const DATE_OPTIONS = [
     expandable: true,
     getDateFilterString: () => ""
   },
-  // {
-  //   key: "this week",
-  //   display: "This week",
-  //   getDateRange: () => {
-  //     try {
-  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-  //       return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
-  //     } catch (e) {
-  //       return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
-  //     }
-  //   },
-  //   getDateFilterString: () => {
-  //     try {
-  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-  //       return `${formatDate(
-  //         startOfWeek(new Date(), { weekStartsOn }),
-  //         "start"
-  //       )} to ${formatDate(new Date(), "end")}`;
-  //     } catch (e) {
-  //       return `${formatDate(
-  //         startOfWeek(new Date(), { weekStartsOn: 1 }),
-  //         "start"
-  //       )} to ${formatDate(new Date(), "end")}`;
-  //     }
-  //   },
-  // },
   {
     key: "last week",
     display: "Last week",
@@ -643,51 +607,6 @@ export const DASHBOARD_MAP = {
   campaign: "campaign",
   client: "client",
   jobGroup: "jobGroup",
-  filter: {
-    dashboardKey: "viewMoreHiringFunnel",
-  },
-  hiringFunnel: {
-    title: "Hiring funnel",
-    dashboardKey: "hiringFunnel",
-    filterConfigKey: "hiringfunnel",
-    filtersConfig: HIRING_FUNNEL_FILTER_CONFIG
-  },
-  publisherAnalysis: {
-    title: "Publisher analysis",
-    dashboardKey: "publisherAnalysis",
-    filterConfigKey: "publisheranalysis",
-    filtersConfig: PUBLISHER_ANALYSIS_FILTER_CONFIG
-  },
-  compareWidget: {
-    title: "Comparison analysis",
-    dashboardKey: "comparisonAnalysis",
-    filterConfigKey: "compare",
-    filtersConfig: COMPARE_FILTER_CONFIG
-  },
-  timeDistribution: {
-    title: "Time distribution",
-    dashboardKey: "rationalDistributionTime",
-    filterConfigKey: "time",
-    filtersConfig: TIME_DISTRIBUTION_METRICS_FILTER_CONFIG
-  },
-  geographicDistribution: {
-    title: "Geographic distribution",
-    dashboardKey: "rationalDistributionLocation",
-    filterConfigKey: "geographic",
-    filtersConfig: GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG
-  },
-  jobCompensation: {
-    title: "Job Compensation",
-    dashboardKey: "jobCompensation",
-    filterConfigKey: "job^_compensation",
-    filtersConfig: JOB_COMPENSATION_FILTER_CONFIG
-  },
-  sourceWise: {
-    title: "Source wise distribution",
-    dashboardKey: "sourceWise",
-    filterConfigKey: "source^_wise",
-    filtersConfig: SOURCE_WISE_FILTER_CONFIG
-  },
   marketInsights: "marketInsights",
   competitorInsights: "competitorInsights",
   programmatic: {

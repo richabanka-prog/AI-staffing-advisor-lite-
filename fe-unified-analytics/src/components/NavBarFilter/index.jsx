@@ -33,7 +33,6 @@ import {
 } from "./helpers";
 import {
   CRM_IDENTIFIERS,
-  DASHBOARD_MAP,
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   LOOKER_FILTER_KEYS,
