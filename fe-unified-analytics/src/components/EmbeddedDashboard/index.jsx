@@ -56,7 +56,6 @@ const EmbeddedDashboard = ({
   const queryRunCount = useRef(0)
 
   const setupDashboard = (d) => {
-    console.log("dashboard setup done");
     setDashboard(d);
     window.lookerDashboardRef = d;
   };
