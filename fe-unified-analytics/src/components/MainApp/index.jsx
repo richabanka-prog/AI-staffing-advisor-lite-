@@ -105,6 +105,7 @@ import {
   SMP_JOB_INGESTION_ROUTE_IDENTIFIER,
   MEDIA_PLANNER_ROUTE_IDENTIFIER,
   MEDIA_PLANNER_ROUTE,
+  STAFFING_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -118,6 +119,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
+import StaffingAnalytics from "../../pages/StaffingAnalytics";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -853,6 +855,7 @@ function MainApp() {
               }
             />
             <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
+            <Route path={STAFFING_ANALYTICS_ROUTE} element={<StaffingAnalytics />} />
             <Route
               path={`${MARKET_INSIGHTS_ROUTE}/*`}
               element={<MarketInsights />}
