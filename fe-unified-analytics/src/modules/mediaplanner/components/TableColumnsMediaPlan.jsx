@@ -70,6 +70,7 @@ export const tableColumnsCampaign = [
     ),
     emptyCellText: "N/A",
     subHeaderField: "budgetAllocated",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
@@ -90,44 +91,6 @@ export const tableColumnsCampaign = [
       <Box>
         <Typography variant="body1Regular" color="text.darker">
           {summary.budgetAllocated ?? "NA"}
-        </Typography>
-      </Box>
-    ),
-  },
-  {
-    field: "expectedCPA",
-    headerName: (
-      <Typography variant="body1SemiBold" color="text.darker">
-        Expected CPA
-      </Typography>
-    ),
-    type: "custom",
-    customComponent: (row) => (
-      <Typography variant="body1Regular" color="text.darker">
-        {row.expectedCPA ?? "N/A"}
-      </Typography>
-    ),
-    emptyCellText: "N/A",
-    subHeaderField: "expectedCPA",
-    bodySXProps: {
-      whiteSpace: "nowrap",
-      borderColor: "coolGray.400",
-      textAlign: "right",
-    },
-    headSXProps: {
-      borderBottom: "1px solid",
-      borderColor: "coolGray.400",
-      whiteSpace: "nowrap",
-      textAlign: "right",
-    },
-    subHeadSXProps: {
-      textAlign: "right",
-    },
-    subHeaderType: "custom",
-    customSubHeaderComponent: (summary) => (
-      <Box>
-        <Typography variant="body1Regular" color="text.darker">
-          {summary.expectedCPA ?? "NA"}
         </Typography>
       </Box>
     ),
@@ -163,10 +126,50 @@ export const tableColumnsCampaign = [
       textAlign: "right",
     },
     subHeaderType: "custom",
+    isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
         <Typography variant="body1Regular" color="text.darker">
           {summary.expectedApplies ?? "NA"}
+        </Typography>
+      </Box>
+    ),
+  },
+  {
+    field: "expectedCPA",
+    headerName: (
+      <Typography variant="body1SemiBold" color="text.darker">
+        Expected CPA
+      </Typography>
+    ),
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.expectedCPA ?? "N/A"}
+      </Typography>
+    ),
+    emptyCellText: "N/A",
+    subHeaderField: "expectedCPA",
+    bodySXProps: {
+      whiteSpace: "nowrap",
+      borderColor: "coolGray.400",
+      textAlign: "right",
+    },
+    headSXProps: {
+      borderBottom: "1px solid",
+      borderColor: "coolGray.400",
+      whiteSpace: "nowrap",
+      textAlign: "right",
+    },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    isSortable: true,
+    customSubHeaderComponent: (summary) => (
+      <Box>
+        <Typography variant="body1Regular" color="text.darker">
+          {summary.expectedCPA ?? "NA"}
         </Typography>
       </Box>
     ),
@@ -202,6 +205,7 @@ export const tableColumnsCampaign = [
       textAlign: "right",
     },
     subHeaderType: "custom",
+    isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
         <Typography variant="body1Regular" color="text.darker">
@@ -288,6 +292,7 @@ export const tableColumnsCampaign = [
       </Box>
     ),
     subHeaderType: "custom",
+    isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
         <Typography variant="body1Medium" color="text.darker">
@@ -377,6 +382,7 @@ export const tableColumnsPublisher = [
     type: "custom",
     emptyCellText: "N/A",
     subHeaderField: "pqs",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
@@ -422,6 +428,7 @@ export const tableColumnsPublisher = [
     ),
     emptyCellText: "N/A",
     subHeaderField: "budgetAllocated",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
@@ -446,6 +453,45 @@ export const tableColumnsPublisher = [
     ),
   },
   {
+    field: "expectedApplies",
+    headerName: (
+      <Typography variant="body1SemiBold" color="text.darker">
+        Expected applies
+      </Typography>
+    ),
+    type: "custom",
+    customComponent: (row) => (
+      <Typography variant="body1Regular" color="text.darker">
+        {row.expectedApplies}
+      </Typography>
+    ),
+    emptyCellText: "N/A",
+    subHeaderField: "expectedApplies",
+    isSortable: true,
+    bodySXProps: {
+      whiteSpace: "nowrap",
+      borderColor: "coolGray.400",
+      textAlign: "right",
+    },
+    headSXProps: {
+      borderBottom: "1px solid",
+      borderColor: "coolGray.400",
+      whiteSpace: "nowrap",
+      textAlign: "right",
+    },
+    subHeadSXProps: {
+      textAlign: "right",
+    },
+    subHeaderType: "custom",
+    customSubHeaderComponent: (row) => (
+      <Box>
+        <Typography variant="body1Regular" color="text.darker">
+          {row.expectedApplies ?? "NA"}
+        </Typography>
+      </Box>
+    ),
+  },
+  {
     field: "expectedCPA",
     headerName: (
       <Typography variant="body1SemiBold" color="text.darker">
@@ -460,6 +506,7 @@ export const tableColumnsPublisher = [
     ),
     emptyCellText: "N/A",
     subHeaderField: "expectedCPA",
+    isSortable: true,
     bodySXProps: {
       whiteSpace: "nowrap",
       borderColor: "coolGray.400",
@@ -480,44 +527,6 @@ export const tableColumnsPublisher = [
       <Box>
         <Typography variant="body1Regular" color="text.darker">
           {row.expectedCPA ?? "NA"}
-        </Typography>
-      </Box>
-    ),
-  },
-  {
-    field: "expectedApplies",
-    headerName: (
-      <Typography variant="body1SemiBold" color="text.darker">
-        Expected applies
-      </Typography>
-    ),
-    type: "custom",
-    customComponent: (row) => (
-      <Typography variant="body1Regular" color="text.darker">
-        {row.expectedApplies}
-      </Typography>
-    ),
-    emptyCellText: "N/A",
-    subHeaderField: "expectedApplies",
-    bodySXProps: {
-      whiteSpace: "nowrap",
-      borderColor: "coolGray.400",
-      textAlign: "right",
-    },
-    headSXProps: {
-      borderBottom: "1px solid",
-      borderColor: "coolGray.400",
-      whiteSpace: "nowrap",
-      textAlign: "right",
-    },
-    subHeadSXProps: {
-      textAlign: "right",
-    },
-    subHeaderType: "custom",
-    customSubHeaderComponent: (row) => (
-      <Box>
-        <Typography variant="body1Regular" color="text.darker">
-          {row.expectedApplies ?? "NA"}
         </Typography>
       </Box>
     ),
