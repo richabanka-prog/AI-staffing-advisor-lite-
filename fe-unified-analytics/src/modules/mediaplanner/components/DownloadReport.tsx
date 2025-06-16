@@ -21,7 +21,7 @@ export function DownloadReport(props) {
     `Media Plan - ${customerName}`
   );
   const [reportLevel, setReportLevel] = React.useState([
-    { display: "ALL", value: "ALL" },
+    { display: "Publisher & Campaign", value: "ALL" },
   ]);
   const [isReportDownloading, setIsReportDownloading] = React.useState(false);
   const [hasInvalidChar, setHasInvalidChar] = React.useState(false);
