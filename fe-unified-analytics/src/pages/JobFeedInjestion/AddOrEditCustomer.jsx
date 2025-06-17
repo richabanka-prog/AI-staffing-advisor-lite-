@@ -219,6 +219,7 @@ const AddOrEditCustomer = (props) => {
       "atsName",
       "jobCategory",
       "jobUrl",
+      "defaultCtaPercentage",
     ];
     const missingFields = mandatoryFields.filter((field) => {
       const value = formState[field];
@@ -252,6 +253,7 @@ const AddOrEditCustomer = (props) => {
         numberOfDocumentsToUpload:
           formState.applicationFormComplexity.numberOfDocumentsToUpload,
       },
+      defaultCtaPercentage: Number(formState.defaultCtaPercentage),
       feedCreateRequest: {
         xmlFeedUrl: formState.jobUrl,
         fileType: "XML",
@@ -565,6 +567,47 @@ const AddOrEditCustomer = (props) => {
                   atsName: e.target.value,
                 }))
               }
+              required
+              sx={{
+                width: "420px",
+                "& .MuiInputBase-root": {
+                  paddingLeft: "12px",
+                  backgroundColor: "white",
+                },
+                "& .MuiOutlinedInput-notchedOutline": {
+                  borderColor: "coolGray.200",
+                },
+                "& .MuiInputBase-input": {
+                  paddingLeft: "0px",
+                },
+              }}
+              mergeHelperTextElement={false}
+            />
+            <IrisTextField
+              className="search-box"
+              placeholder="Enter default CTA%"
+              value={formState.defaultCtaPercentage}
+              fieldLabel="Default CTA%"
+              onChange={(e) => {
+                const value = e.target.value;
+                // Allow empty string, numbers with up to 1 decimal place
+                const regex = /^(\d*\.?\d{0,1})$/;
+
+                if (value === "" || regex.test(value)) {
+                  // If it's not empty, check if it's within 0-100 range
+                  if (value !== "") {
+                    const numValue = parseFloat(value);
+                    if (!isNaN(numValue) && (numValue < 0 || numValue > 100)) {
+                      return; // Don't update if outside 0-100 range
+                    }
+                  }
+
+                  setFormState((prevState) => ({
+                    ...prevState,
+                    defaultCtaPercentage: value,
+                  }));
+                }
+              }}
               required
               sx={{
                 width: "420px",

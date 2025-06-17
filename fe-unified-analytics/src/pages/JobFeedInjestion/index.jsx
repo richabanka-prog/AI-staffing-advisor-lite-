@@ -44,6 +44,7 @@ const JobFeedInjestion = () => {
       numberOfPagesInApplicationForm: 0,
       numberOfDocumentsToUpload: 0,
     },
+    defaultCtaPercentage: "",
   });
   const [snackBarstate, setSnackBarState] = useState({
     open: false,
@@ -154,6 +155,7 @@ const JobFeedInjestion = () => {
           atsName: response.data?.ats,
           schemaMappings: response.data?.feed?.schemaMappings,
           applicationFormComplexity: response.data?.applicationFormComplexity,
+          defaultCtaPercentage: response.data?.defaultCtaPercentage,
         }));
         setIsFormDetailsLoading(false);
       }

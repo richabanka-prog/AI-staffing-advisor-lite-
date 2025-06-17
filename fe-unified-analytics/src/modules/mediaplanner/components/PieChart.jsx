@@ -149,6 +149,13 @@ const PieChart = ({ mediaPlanData }) => {
         fontFamily: "San Francisco, Arial, sans-serif",
         color: "#3D4759",
       },
+      events: {
+        itemClick: function (e) {
+          e.preventDefault();
+          // Prevent the default legend click behavior (toggling visibility)
+          return false;
+        },
+      },
     },
     series: [
       {
