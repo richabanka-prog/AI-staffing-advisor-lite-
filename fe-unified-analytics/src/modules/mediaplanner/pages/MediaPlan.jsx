@@ -469,7 +469,7 @@ const MediaPlanSMP = () => {
                 subHeaderType: "custom",
                 customSubHeaderComponent: (row) => (
                   <Box>
-                    <Typography variant="body1Regular" color="text.darker">
+                    <Typography variant="body1Medium" color="text.darker">
                       {row.expectedHires ?? "NA"}
                     </Typography>
                   </Box>
@@ -508,7 +508,7 @@ const MediaPlanSMP = () => {
                 subHeaderType: "custom",
                 customSubHeaderComponent: (row) => (
                   <Box>
-                    <Typography variant="body1Regular" color="text.darker">
+                    <Typography variant="body1Medium" color="text.darker">
                       {row.expectedCPH ?? "NA"}
                     </Typography>
                   </Box>
@@ -556,7 +556,7 @@ const MediaPlanSMP = () => {
                 subHeaderType: "custom",
                 customSubHeaderComponent: (row) => (
                   <Box>
-                    <Typography variant="body1Regular" color="text.darker">
+                    <Typography variant="body1Medium" color="text.darker">
                       {row.expectedHires ?? "NA"}
                     </Typography>
                   </Box>
@@ -595,7 +595,7 @@ const MediaPlanSMP = () => {
                 subHeaderType: "custom",
                 customSubHeaderComponent: (row) => (
                   <Box>
-                    <Typography variant="body1Regular" color="text.darker">
+                    <Typography variant="body1Medium" color="text.darker">
                       {row.expectedCPH ?? "NA"}
                     </Typography>
                   </Box>

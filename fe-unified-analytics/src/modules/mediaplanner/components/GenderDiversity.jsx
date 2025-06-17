@@ -45,7 +45,9 @@ const GenderDiversity = ({ data }) => {
           >
             <Box>
               <Typography variant="h4" color="#3D4759">
-                {femalePercentage ? `${formatNumber(femalePercentage)}` : "N/A"}
+                {femalePercentage
+                  ? `${formatNumber(femalePercentage)}%`
+                  : "N/A"}
               </Typography>
               <Typography variant="body1Regular" color="text.dark">
                 Female
@@ -56,7 +58,7 @@ const GenderDiversity = ({ data }) => {
             </Box>
             <Box>
               <Typography variant="h4" color="#3D4759">
-                {malePercentage ? `${formatNumber(malePercentage)}` : "N/A"}%
+                {malePercentage ? `${formatNumber(malePercentage)}%` : "N/A"}
               </Typography>
               <Typography variant="body1Regular" color="text.dark">
                 Male
