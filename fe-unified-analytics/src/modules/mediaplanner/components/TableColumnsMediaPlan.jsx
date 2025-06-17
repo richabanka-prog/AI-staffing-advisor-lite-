@@ -89,7 +89,7 @@ export const tableColumnsCampaign = [
     subHeaderType: "custom",
     customSubHeaderComponent: (summary) => (
       <Box>
-        <Typography variant="body1Regular" color="text.darker">
+        <Typography variant="body1Medium" color="text.darker">
           {summary.budgetAllocated ?? "NA"}
         </Typography>
       </Box>
@@ -129,7 +129,7 @@ export const tableColumnsCampaign = [
     isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
-        <Typography variant="body1Regular" color="text.darker">
+        <Typography variant="body1Medium" color="text.darker">
           {summary.expectedApplies ?? "NA"}
         </Typography>
       </Box>
@@ -168,7 +168,7 @@ export const tableColumnsCampaign = [
     isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
-        <Typography variant="body1Regular" color="text.darker">
+        <Typography variant="body1Medium" color="text.darker">
           {summary.expectedCPA ?? "NA"}
         </Typography>
       </Box>
@@ -208,7 +208,7 @@ export const tableColumnsCampaign = [
     isSortable: true,
     customSubHeaderComponent: (summary) => (
       <Box>
-        <Typography variant="body1Regular" color="text.darker">
+        <Typography variant="body1Medium" color="text.darker">
           {summary.totalJobs ?? "NA"}
         </Typography>
       </Box>
@@ -407,7 +407,7 @@ export const tableColumnsPublisher = [
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
       <Box>
-        <Typography variant="body1Regular" color="text.darker">
+        <Typography variant="body1Medium" color="text.darker">
           {row.pqs}/10
         </Typography>
       </Box>
@@ -446,7 +446,7 @@ export const tableColumnsPublisher = [
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
       <Box>
-        <Typography variant="body1Regular" color="text.darker">
+        <Typography variant="body1Medium" color="text.darker">
           {row.budgetAllocated ?? "NA"}
         </Typography>
       </Box>
@@ -485,7 +485,7 @@ export const tableColumnsPublisher = [
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
       <Box>
-        <Typography variant="body1Regular" color="text.darker">
+        <Typography variant="body1Medium" color="text.darker">
           {row.expectedApplies ?? "NA"}
         </Typography>
       </Box>
@@ -525,7 +525,7 @@ export const tableColumnsPublisher = [
     subHeaderType: "custom",
     customSubHeaderComponent: (row) => (
       <Box>
-        <Typography variant="body1Regular" color="text.darker">
+        <Typography variant="body1Medium" color="text.darker">
           {row.expectedCPA ?? "NA"}
         </Typography>
       </Box>
