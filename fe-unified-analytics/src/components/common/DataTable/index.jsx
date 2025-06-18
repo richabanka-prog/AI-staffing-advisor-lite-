@@ -122,10 +122,6 @@ const DataTable = ({
   const onPinColumn = (id, isPinned = true) => {
     const newCols = columns.map((col) => ({ ...col, isPinned: col.id === id ? isPinned : !!col.isPinned }))
     newCols.sort((a, b) => Number(b.isPinned) - Number(a.isPinned))
-    // setColumns(newCols);
-    if (onPinnedColumnsChange) {
-      onPinnedColumnsChange(newCols.filter(item => item.isPinned).map(item => item.id))
-    }
   };
 
   const getLeftStickyPos = (index, header, type) => {

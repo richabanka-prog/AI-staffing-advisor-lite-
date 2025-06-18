@@ -13,10 +13,10 @@ import {
   EntityCountContainer,
 } from "./styles";
 
-import Icon from "../common/Icon";
-import Button from "../common/Button";
-import Tooltip from "../common/Tooltip";
-import MultiSelectListMobileView from "../common/MultiSelectListMobileView";
+import Icon from "../../common/Icon";
+import Button from "../../common/Button";
+import Tooltip from "../../common/Tooltip";
+import MultiSelectListMobileView from "../../common/MultiSelectListMobileView";
 
 const DIMENSIONS = "Dimensions";
 const METRICS = "Metrics";

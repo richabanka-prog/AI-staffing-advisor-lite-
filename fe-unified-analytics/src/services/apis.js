@@ -55,6 +55,15 @@ export const downloadWidget = ({ payload, apiIdentifier, params, productId }) =>
   });
 };
 
+export const getReportsData = ({ payload, apiIdentifier, params }) => {
+  return unifiedServiceClient.post(`/programmatic/reports/${apiIdentifier}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
 export const getSocialAnalyticsCampaigns = (clientId) => {
   return unifiedServiceClient.get(`/social-analytics/clients/${clientId}/campaign-mapping`, {
     headers: {

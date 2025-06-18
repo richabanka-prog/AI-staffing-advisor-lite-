@@ -24,6 +24,8 @@ import Title from '../common/Title';
 import Modal from '../common/Modal';
 import Pagination from '../common/Pagination';
 import BottomModal from '../common/BottomModal';
+import ColumnSelection from '../ColumnSelection';
+import ColumnSelectionMobileView from '../ColumnSelection/Mobile';
 
 import {
   DEVICE_SIZES_PX,
@@ -46,8 +48,6 @@ import {
   parseJobLookerFilters as parseLookerFiltersForMetric,
 } from './helpers';
 import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
-import ColumnSelection from '../ColumnSelection';
-import ColumnSelectionMobileView from '../ColumnSelectionMobileView';
 import { useGlobalDataStore } from '../../stores/global';
 
 const JOB_PERFORMANCE_PARSE_KEY = "job_performance.conversion_type"

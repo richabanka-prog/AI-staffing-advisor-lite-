@@ -149,37 +149,6 @@ export const WidgetContainer = styled.div`
   overflow-y: scroll;
   flex: 1 1 auto;
 `;
-export const ReportsTableContainer = styled.div`
-  height: 100%;
-  width: 100%;
-  position: relative;
-
-  iframe {
-    display: ${(props) => (props.setupDone ? "initial" : "none")};
-  }
-
-  .performance-reports-table-iframe {
-    height: 100%;
-    width: 100%;
-  }
-`;
-export const HeaderMask = styled.div`
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  height: 2.5rem;
-  width: 20%;
-  background-color: #ffffff;
-  display: ${(props) => (props.setupDone ? "initial" : "none")};
-`;
-export const LoaderContainer = styled.div`
-  height: 100%;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
-
 export const TabContainer = styled.div`
   display: flex;
   /* justify-content: space-between; */
@@ -332,6 +301,18 @@ export const TabDropdownContainer = styled.div`
     box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.04);
     cursor: pointer;
   }
+`;
+
+export const Arrow = styled.div`
+  position: absolute;
+  top: -0.7rem;
+  right: -1px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
 `;
 
 export const TabDropdownButton = styled.button`

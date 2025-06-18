@@ -78,13 +78,10 @@ export const parseColumnsForFields = (columns, additionalFields) => {
 }
 
 export const parseColumnsForFilters = (columns) => {
-  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => ({ key: opt.name, filterKey: opt.columnFilterKey }))).filter(item => !!item.filterKey)
-  const metrics = [...columns.metrics].flatMap(item => item.options).filter(item => !!item.filterKey).reduce((acc, item) => ({ ...acc, [item.filterKey]: item.name }), {})
+  const dimensions = [...columns.dimensions].flatMap(item => item.options).filter(item => !!item.columnFilterKey).reduce((acc, item) => ({ ...acc, [item.columnFilterKey]: item.name }), {})
+  const metrics = [...columns.metrics].flatMap(item => item.options).filter(item => !!item.columnFilterKey).reduce((acc, item) => ({ ...acc, [item.columnFilterKey]: item.name }), {})
 
-  const filters = {
-    ...metrics,
-    ...dimensions.reduce((acc, item) => ({ ...acc, [item.filterKey]: item.key }), {})
-  }
+  const filters = { ...metrics, ...dimensions }
   return filters
 }
 

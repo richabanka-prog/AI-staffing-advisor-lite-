@@ -12,7 +12,7 @@ import JobCompensation from "../../pages/JobCompensation";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
-import JobLevelBreakdown from "../JobLevelBreakdown";
+// import JobLevelBreakdown from "../JobLevelBreakdown";
 import {
   CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER,
   DETAILED_INSIGHTS_ROUTE_IDENTIFIER,
@@ -73,7 +73,7 @@ function MainContent({
           path={JOB_COMPENSATION_ROUTE_IDENTIFIER}
           element={<JobCompensation />}
         />
-        <Route
+        {/* <Route
           path={JOBS_BREAKDOWN_ROUTE}
           element={
             <JobLevelBreakdown
@@ -81,7 +81,7 @@ function MainContent({
               advancedFiltersFromParent={advancedFilters}
             />
           }
-        />
+        /> */}
         <Route
           path={CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER}
           element={

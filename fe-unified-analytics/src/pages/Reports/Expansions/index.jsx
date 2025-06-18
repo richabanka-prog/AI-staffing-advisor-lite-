@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo } from 'react';
-import { useShallow } from 'zustand/react/shallow';
 
 import { ExpansionsReportContainer } from './styles';
 
@@ -7,35 +6,32 @@ import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
 import { EXPANSIONS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
-import { useFetchExpansionsData } from '../../../api/reports';
+import { useFetchReportData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
+import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
 import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
-import { useGlobalDataStore } from '../../../stores/global';
+import { buildApi } from './apiHelpers';
 
 const ExpansionsReport = ({
-  lookFilters,
+  filters,
   advancedFilters,
   columnSelections,
-  pinnedColumns,
   page,
   onPageCountChange,
   isDownloading,
-  onPinnedColumnsChange,
   onLoad,
   onDownload
 }) => {
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
-
   const {
-    data: { data = [] } = {},
-    status,
-  } = useFetchExpansionsData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE, models),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters, EXPANSIONS_REPORT_TITLE)
-  );
+    data: { data: { data: data = [] } = {} } = {},
+    status
+  } = useFetchReportData(
+    buildApi({
+      filters,
+      columns: columnSelections,
+      advancedFilters,
+    })
+  )
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
@@ -108,8 +104,6 @@ const ExpansionsReport = ({
             page={page}
             pageSize={25}
             onPageCountChange={onPageCountChange}
-            className="ExpansionsTable"
-            onPinnedColumnsChange={onPinnedColumnsChange}
           />
         )
       }
