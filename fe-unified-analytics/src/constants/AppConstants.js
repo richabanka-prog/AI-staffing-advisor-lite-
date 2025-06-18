@@ -30,6 +30,7 @@ import {
   COMPETITOR_INSIGHTS_ROUTE,
   JOB_COMPENSATION_ROUTE,
   STAFFING_ANALYTICS_ROUTE,
+  SOCIAL_ANALYTICS_ROUTE
 } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
@@ -298,6 +299,20 @@ export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
   isActive: (location) => location.pathname.includes(JOB_SITE_ROUTE) || location.pathname.includes(CAREER_SITE_ROUTE)
 }
 
+export const SOCIAL_ANALYTICS_IDENTIFIERS = {
+  productKey: "SOCIAL_ANALYTICS",
+  apiIdentifierKey: "social-analytics",
+  display: "Social analytics",
+  dashboardMapIdentifierKey: "socialAnalytics",
+  route: SOCIAL_ANALYTICS_ROUTE,
+  icon: "social-analytics",
+  modelKey: "socialAnalytics",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+  ],
+}
+
 export const PRODUCTS_MAP = {
   [PROGRAMMATIC_IDENTIFIERS.productKey]: {
     id: PROGRAMMATIC_IDENTIFIERS.productKey,
@@ -318,7 +333,7 @@ export const PRODUCTS_MAP = {
   [JOB_SITE_IDENTIFIERS.productKey]: {
     id: JOB_SITE_IDENTIFIERS.productKey,
     ...JOB_SITE_IDENTIFIERS
-  },
+  }
 }
 
 const MONTH_DATE_FILTER_STRING = `${formatDate(
