@@ -9,7 +9,7 @@ const getDesciptionFields = (item) => {
     }
   } else if (!!item.diffValue) {
     const unit = UNITS_CONFIG.find(unit => unit.name === item.title.toLocaleLowerCase())
-    const diffValue = +(item?.diffValue?.split("%")[0] || "0")
+    const diffValue = +(item?.diffValue?.split("%")?.[0] || "0")
     let img = ""
     if (unit?.type === "currency") {
       img = diffValue >= 0 ? getIconUrl("redUp") : getIconUrl("greenDown")
