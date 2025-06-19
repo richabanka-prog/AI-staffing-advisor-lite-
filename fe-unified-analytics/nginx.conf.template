@@ -1,19 +1,13 @@
-map $ {
-    DOLLA
-}
-http_upgrade $ {
-    DOLLA
-}
-connection_upgrade {
+map ${DOLLAR}http_upgrade ${DOLLAR}connection_upgrade {
     default upgrade;
     '' close;
 }
 
 server {
     # the port your site will be served on
-    listen 80;
+    listen      80;
     server_name _;
-    charset utf-8;
+    charset     utf-8;
 
     # Hide nginx version information for security
     server_tokens off;
@@ -26,7 +20,7 @@ server {
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains";
 
     # max upload size
-    client_max_body_size 200M; # adjust to taste
+    client_max_body_size 200M;   # adjust to taste
     large_client_header_buffers 4 128K;
 
 
@@ -38,16 +32,16 @@ server {
     gzip_buffers 16 8k;
     gzip_proxied any;
     gzip_types
-    text/plain
-    text/css
-    text/js
-    text/xml
-    text/javascript
-    application/javascript
-    application/json
-    application/xml
-    application/rss+xml
-    image/svg+xml;
+        text/plain
+        text/css
+        text/js
+        text/xml
+        text/javascript
+        application/javascript
+        application/json
+        application/xml
+        application/rss+xml
+        image/svg+xml;
 
     # comment this block if your application doesn't need HTTPS
     if ($ {
@@ -94,6 +88,9 @@ server {
         add_header Pragma public;
         add_header Cache-Control "public";
     }
+    
+    set ${DOLLAR}fna_heimdall_endpoint http://${FNA_HEIMDALL_API_SERVICE_URL}:${FNA_HEIMDALL_API_SERVICE_PORT};
+    set ${DOLLAR}fna_heimdall_endpoint_host ${FNA_HEIMDALL_API_SERVICE_URL};
 
     set $ {
         DOLLA
