@@ -1,4 +1,5 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
+import { UNITS_CONFIG } from "../../../constants/Units";
 import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey } from "../../../utils/helpers";
 
 const getDesciptionFields = (item) => {
@@ -7,8 +8,14 @@ const getDesciptionFields = (item) => {
       description: "No change from previous period"
     }
   } else if (!!item.diffValue) {
-    const isSpend = item.title.toLocaleLowerCase().includes("spend")
-    const img = item.value >= 0 ? getIconUrl(isSpend ? "greenUp" : "redUp") : getIconUrl(isSpend ? "redDown" : "greenDown")
+    const unit = UNITS_CONFIG.find(unit => unit.name === item.title.toLocaleLowerCase())
+    const diffValue = +(item?.diffValue?.split("%")?.[0] || "0")
+    let img = ""
+    if (unit?.type === "currency") {
+      img = diffValue >= 0 ? getIconUrl("redUp") : getIconUrl("greenDown")
+    } else {
+      img = diffValue >= 0 ? getIconUrl("greenUp") : getIconUrl("redDown")
+    }
     return {
       descriptionImgSrc: img,
       description: `${convertNegativePercentageToPositive(
