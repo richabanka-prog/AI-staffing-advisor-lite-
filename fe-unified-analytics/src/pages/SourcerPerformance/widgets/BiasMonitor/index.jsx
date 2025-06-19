@@ -12,7 +12,6 @@ import {
   LegendText,
 } from './styles';
 
-import Button from '../../../../components/common/Button';
 import Dropdown from '../../../../components/common/Dropdown';
 import Title from '../../../../components/common/Title';
 

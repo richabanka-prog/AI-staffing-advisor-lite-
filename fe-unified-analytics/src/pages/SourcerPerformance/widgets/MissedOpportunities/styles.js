@@ -4,7 +4,7 @@ export const Container = styled.div`
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 12px;
-  padding: 16px 24px 20px;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 32px;

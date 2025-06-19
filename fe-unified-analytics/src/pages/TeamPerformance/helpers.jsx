@@ -4,13 +4,17 @@ import OverviewWidget from "../../widgets/Programmatic/OverviewWidget";
 // import MyPerformance from "./widgets/MyPerformance";
 // import SourcingConversion from "./widgets/SourcingConversion";
 // import EngagementBreakdown from "./widgets/EngagementBreakdown";
-// import BiasMonitor from "./widgets/BiasMonitor";
+import BiasMonitor from "../SourcerPerformance/widgets/BiasMonitor";
 // import PeriodOverPeriod from "./widgets/PeriodOverPeriod";
 import ChannelBreakdown from "../SourcerPerformance/widgets/ChannelBreakdown";
 import MissedOpportunities from "../SourcerPerformance/widgets/MissedOpportunities";
 import Leaderboard from "../SourcerPerformance/widgets/Leaderboard";
 import StatListWithIconWidget from "./widgets/StatListWithIconWidget";
 import PipelineRiskAlerts from "./widgets/PipelineRiskAlerts";
+import SourceComparison from "./widgets/SourceComparison";
+import SourcingQuality from "./widgets/SourcingQuality";
+import CompareByDepartment from "./widgets/CompareByDepartment";
+import LineChartWithProgressStatsWidget from "./widgets/LineChartWithProgressBarWidget";
 
 export const WIDGETS = [
   [
@@ -290,34 +294,34 @@ export const WIDGETS = [
       }
     },
   ],
-  // [
-  //   {
-  //     widgetId: "sourcer-performance-4",
-  //     widgetPosition: {
-  //       width: 1,
-  //       height: 1,
-  //     },
-  //     Component: MyPerformance
-  //   },
-  // ],
-  // [
-  //   {
-  //     widgetId: "sourcer-performance-5",
-  //     widgetPosition: {
-  //       width: 3,
-  //       height: 1,
-  //     },
-  //     Component: SourcingConversion
-  //   },
-  //   {
-  //     widgetId: "sourcer-performance-6",
-  //     widgetPosition: {
-  //       width: 1,
-  //       height: 1,
-  //     },
-  //     Component: BiasMonitor
-  //   },
-  // ],
+  [
+    {
+      widgetId: "team-performance-4",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: SourceComparison
+    },
+  ],
+  [
+    {
+      widgetId: "team-performance-5",
+      widgetPosition: {
+        width: 3,
+        height: 1,
+      },
+      Component: SourcingQuality
+    },
+    {
+      widgetId: "sourcer-performance-6",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: BiasMonitor
+    },
+  ],
   [
     {
       widgetId: "team-performance-9",
@@ -325,12 +329,523 @@ export const WIDGETS = [
         width: 1,
         height: 1,
       },
+      Component: LineChartWithProgressStatsWidget,
+      data: [
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-01"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 22.673275,
+            "rendered": "23"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 83.39337498580616,
+            "rendered": "83",
+            "filterable_value": "83.393374985806166"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-02"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 12.3313194444445,
+            "rendered": "12"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 86.50535198657641,
+            "rendered": "87",
+            "filterable_value": "86.505351986576416"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-03"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 28.6054772257835,
+            "rendered": "29"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 82.51021183361512,
+            "rendered": "83",
+            "filterable_value": "82.510211833615123"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-04"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 23.57913180326625,
+            "rendered": "24"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 80.22919826069328,
+            "rendered": "80"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-05"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 33.8335375854701,
+            "rendered": "34"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 78.75832947608048,
+            "rendered": "79",
+            "filterable_value": "78.758329476080474"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-06"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 28.984508751780666,
+            "rendered": "29",
+            "filterable_value": "28.984508751780667"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 99.8046101294798,
+            "rendered": "100",
+            "filterable_value": "99.804610129479792"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 80.47003123730697,
+            "rendered": "80",
+            "filterable_value": "80.470031237306971"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-07"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 32.120696430097716,
+            "rendered": "32",
+            "filterable_value": "32.120696430097714"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 94.05953777082605,
+            "rendered": "94",
+            "filterable_value": "94.059537770826059"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 77.89541896172031,
+            "rendered": "78",
+            "filterable_value": "77.895418961720308"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-08"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 30.44222023943075,
+            "rendered": "30"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 89.00576750558808,
+            "rendered": "89",
+            "filterable_value": "89.005767505588083"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 76.46634798080005,
+            "rendered": "76",
+            "filterable_value": "76.466347980800058"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-09"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 30.380073630335723,
+            "rendered": "30",
+            "filterable_value": "30.380073630335722"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 87.71450566587774,
+            "rendered": "88",
+            "filterable_value": "87.714505665877741"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 77.3659472249546,
+            "rendered": "77",
+            "filterable_value": "77.365947224954589"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-10"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 39.75429217639305,
+            "rendered": "40"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 85.96315470944397,
+            "rendered": "86",
+            "filterable_value": "85.963154709443967"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 81.77300858975576,
+            "rendered": "82",
+            "filterable_value": "81.773008589755763"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-11"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 36.50792470581187,
+            "rendered": "37",
+            "filterable_value": "36.507924705811864"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 85.99033480970878,
+            "rendered": "86",
+            "filterable_value": "85.990334809708788"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 83.54224264486878,
+            "rendered": "84",
+            "filterable_value": "83.542242644868785"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-12"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 36.007366258105336,
+            "rendered": "36",
+            "filterable_value": "36.007366258105333"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 85.57923441422433,
+            "rendered": "86",
+            "filterable_value": "85.579234414224333"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 82.96617361979526,
+            "rendered": "83",
+            "filterable_value": "82.966173619795261"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-13"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 34.80072759489446,
+            "rendered": "35",
+            "filterable_value": "34.800727594894462"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 83.15251117398802,
+            "rendered": "83",
+            "filterable_value": "83.152511173988019"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 80.62777871080065,
+            "rendered": "81",
+            "filterable_value": "80.627778710800648"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-14"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 34.03166223097343,
+            "rendered": "34",
+            "filterable_value": "34.031662230973429"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 82.55794160574712,
+            "rendered": "83",
+            "filterable_value": "82.557941605747113"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 78.99810576255177,
+            "rendered": "79",
+            "filterable_value": "78.998105762551771"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-15"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 32.7897925266863,
+            "rendered": "33"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 80.54663314621057,
+            "rendered": "81",
+            "filterable_value": "80.546633146210572"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 77.31061254333669,
+            "rendered": "77",
+            "filterable_value": "77.310612543336686"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-16"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 31.856007446893408,
+            "rendered": "32",
+            "filterable_value": "31.856007446893406"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 80.08182570032368,
+            "rendered": "80",
+            "filterable_value": "80.081825700323682"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 76.76205275125301,
+            "rendered": "77",
+            "filterable_value": "76.762052751253008"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-17"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 30.0422109304095,
+            "rendered": "30"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 79.79651077694723,
+            "rendered": "80"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 75.7588637546777,
+            "rendered": "76",
+            "filterable_value": "75.758863754677702"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-18"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 30.718890522594723,
+            "rendered": "31",
+            "filterable_value": "30.718890522594722"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 79.64857086020331,
+            "rendered": "80"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 77.03043511135593,
+            "rendered": "77",
+            "filterable_value": "77.030435111355922"
+          }
+        },
+        {
+          "engagement_conversion_scores.event_date": {
+            "value": "2025-06-19"
+          },
+          "engagement_conversion_scores.engagement_crm": {
+            "value": 30.65258674508974,
+            "rendered": "31",
+            "filterable_value": "30.652586745089737"
+          },
+          "engagement_conversion_scores.engagement_organic": {
+            "value": 80.45312618090361,
+            "rendered": "80",
+            "filterable_value": "80.453126180903609"
+          },
+          "engagement_conversion_scores.engagement_programmatic": {
+            "value": 100,
+            "rendered": "100",
+            "filterable_value": "100.0"
+          },
+          "engagement_conversion_scores.engagement_score": {
+            "value": 76.29242027685572,
+            "rendered": "76",
+            "filterable_value": "76.292420276855726"
+          }
+        }
+      ],
+      config: {
+        "showTitle": true,
+        "title": "Engagement breakdown",
+        "scoreTargetKey": "engagement_conversion_scores.engagement_score",
+        "scoreValueKey": "value",
+        "xAxisTargetKey": "engagement_conversion_scores.event_date",
+        "xAxisValueKey": "value",
+        "scoreLabel": "Score",
+        "progressBarColorRequired": true,
+        "statsConfig": [
+          {
+            "label": "Organic",
+            "targetKey": "engagement_conversion_scores.engagement_organic",
+            "valueKey": "value"
+          },
+          {
+            "label": "Programmatic",
+            "targetKey": "engagement_conversion_scores.engagement_programmatic",
+            "valueKey": "value"
+          },
+          {
+            "label": "CRM",
+            "targetKey": "engagement_conversion_scores.engagement_crm",
+            "valueKey": "value"
+          }
+        ],
+        "chartHeight": 100
+      }
+    },
+    {
+      widgetId: "team-performance-10",
+      widgetPosition: {
+        width: 3,
+        height: 1,
+      },
+      Component: CompareByDepartment
+    },
+  ],
+  [
+    {
+      widgetId: "team-performance-11",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
       Component: ChannelBreakdown
     },
     {
-      widgetId: "sourcer-performance-10",
+      widgetId: "team-performance-12",
       widgetPosition: {
-        width: 1,
+        width: 3,
         height: 1,
       },
       Component: MissedOpportunities

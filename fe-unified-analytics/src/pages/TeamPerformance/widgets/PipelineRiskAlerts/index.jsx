@@ -67,11 +67,11 @@ const PipelineRiskAlerts = () => {
           <TableRow key={index}>
             <DepartmentCell>{row.department}</DepartmentCell>
             <RiskBadge>{row.rolesAtRisk} roles</RiskBadge>
-            <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <ProgressBarContainer>
                 <ProgressBar value={row.pipelineFill} />
-                <ProgressValue>{row.pipelineFill}%</ProgressValue>
               </ProgressBarContainer>
+              <ProgressValue>{row.pipelineFill}%</ProgressValue>
             </div>
             <IssueCell>{row.issues}</IssueCell>
           </TableRow>

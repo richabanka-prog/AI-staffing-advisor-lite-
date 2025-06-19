@@ -4,7 +4,7 @@ export const Container = styled.div`
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 12px;
-  padding: 16px 24px;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -48,7 +48,7 @@ export const TableRow = styled.div`
   display: grid;
   grid-template-columns: 1.6fr 0.8fr 1fr 2fr;
   padding: 12px;
-  gap: 12px;
+  gap: 1.5rem;
   border-bottom: 1px solid #E2E8F0;
   align-items: center;
 `;
