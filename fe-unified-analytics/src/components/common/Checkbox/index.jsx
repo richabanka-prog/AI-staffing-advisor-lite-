@@ -10,9 +10,10 @@ const Checkbox = ({
   onClick,
   disabled,
   isPreSelected = false,
+  customCheckboxContainerStyle,
 }) => {
   return (
-    <CheckboxContainer isPreSelected={isPreSelected} htmlFor={id} onClick={(e) => {
+    <CheckboxContainer style={customCheckboxContainerStyle} isPreSelected={isPreSelected} htmlFor={id} onClick={(e) => {
       if (onClick) onClick(e)
     }}>
       <input

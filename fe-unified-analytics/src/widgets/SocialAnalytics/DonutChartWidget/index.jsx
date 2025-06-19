@@ -56,7 +56,7 @@ const DonutChartWidget = ({
   const chartOptions = useMemo(() => {
     const currencyKey = getCurrencyKey(data)
     return constructChartDataAndLegends(parsedData, currencyKey, config, uiConfig);
-  }, [data, config, uiConfig]);
+  }, [data, config, uiConfig, selections]);
 
   const handleFilterChange = (opt, filter) => {
     if (!filter?.isTrigger) {
@@ -82,7 +82,6 @@ const DonutChartWidget = ({
       if (!!config?.filters?.length && !!Object.keys(filterOptions)?.length) {
         setSelections(prevSelections => {
           const selections = config.filters.reduce((acc, item) => {
-            console.log("item", item)
             if (!!item?.isTrigger) {
               acc[item.name] = filterOptions[item.name]?.find(opt => opt.key === filters?.[item.name]) || filterOptions[item.name][0];
             } else if (!prevSelections?.[item.name]) {

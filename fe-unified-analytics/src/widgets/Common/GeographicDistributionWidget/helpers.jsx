@@ -62,8 +62,8 @@ const parseDataForCountry = ({
               i.properties["name"] === item[config.stateKey] ||
               i.properties["hc-key"] === item[config.hcKey]
           ).properties["hc-key"],
-          value: item[filter.key],
-          color: item[filter.key] === 0 ? MIN_COLOR : "",
+          value: item[filter.metricKey],
+          color: item[filter.metricKey] === 0 ? MIN_COLOR : "",
         };
       }
       console.log("state error", item[config.stateKey]);
@@ -132,6 +132,7 @@ export const constructDemographicChart = async ({
             !!config?.viewMore
             ? "center"
             : "left",
+      x: 150
     };
   };
 

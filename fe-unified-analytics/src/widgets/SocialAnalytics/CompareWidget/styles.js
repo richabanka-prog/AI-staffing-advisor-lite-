@@ -39,7 +39,7 @@ export const Body = styled.div`
 `;
 export const Footer = styled.div`
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
 `;
 export const Label = styled.label`
@@ -86,8 +86,22 @@ export const LegendContainer = styled.div`
       margin-right: 0rem;
     `}
 `;
+
+export const LegendLabel = styled.span`
+  font-size: 14px;
+  font-weight: 400;
+  color: #718096;
+  line-height: 20px;
+`;
+
 export const DownloadContainer = styled.div`
   display: flex;
   align-items: center;
   justify-self: flex-end;
+`;
+
+export const PlotRatioContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;

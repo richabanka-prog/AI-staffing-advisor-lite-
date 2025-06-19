@@ -36,8 +36,8 @@ export const getUserMetadata = () => {
   });
 };
 
-export const getWidgetData = ({ payload, apiIdentifier, params, suffix }) => {
-  return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`, payload, {
+export const getWidgetData = ({productId, payload, apiIdentifier, params, suffix }) => {
+  return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },

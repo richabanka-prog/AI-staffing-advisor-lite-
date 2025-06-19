@@ -379,17 +379,6 @@ const GeographicDistributionWidget = ({
           )
         }
       </Body>
-      {/* <Footer>
-        {
-          (config?.viewMore && !!chartOptions && !isLoading && !!data?.length) && (
-            <DetailedInsightsContainer
-              screenWidth={uiConfig?.width}
-              onClick={() => onDetailedInisights("geographicDistribution", uiConfig)}
-            >
-              <DetailedInsights />
-            </DetailedInsightsContainer>
-          )}
-      </Footer> */}
     </GeographicDistributionContainer>
   );
 };

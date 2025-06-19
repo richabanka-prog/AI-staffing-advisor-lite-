@@ -97,6 +97,7 @@ export const filterData = (data , config , metricFilter, countryFilter) => {
 const getTotalProgressValue = (data , config , metricFilter, countryFilter) => {
   const filteredData = filterData(data , config , metricFilter, countryFilter);
   const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);
+
   const progressValue = filteredData.reduce((acc, item) => {
     return acc + getDataValue(item, progressValueColumn, metricFilter);
   }, 0);

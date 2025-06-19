@@ -38,6 +38,15 @@ export const parseData = (data, config, filter) => {
     }));
   }
 
+  if(!!filter && config?.metricKey === "dynamic") {
+    const dynamicFilter = filter?.[config?.metricValueFilter];
+    return data.map((item, index) => ({
+      name: item?.[config?.labelKey],
+      value: item?.[dynamicFilter?.metricKey],
+      color: config?.colors?.[index],
+    }));
+  }
+
   return data.map((item, index) => ({
     name: item?.[config?.labelKey],
     value: item?.[config?.metricKey],
