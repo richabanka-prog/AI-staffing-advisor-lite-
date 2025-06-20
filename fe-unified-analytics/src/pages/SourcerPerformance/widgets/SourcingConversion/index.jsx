@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import { renderToStaticMarkup } from "react-dom/server";
+
 import {
   Container,
   Header,
@@ -17,6 +19,7 @@ import {
 import Title from '../../../../components/common/Title';
 import Icon from '../../../../components/common/Icon';
 import Dropdown from '../../../../components/common/Dropdown';
+import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -24,8 +27,9 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const SourcingConversion = () => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "Sourced-to-screen conversion", display: "Sourced-to-screen conversion" });
+const SourcingConversion = ({ data }) => {
+  const [selectedMetric, setSelectedMetric] = useState({ key: "screened", display: "Sourced-to-screen conversion" });
+
   const chartOptions = {
     chart: {
       type: 'spline',
@@ -52,7 +56,7 @@ const SourcingConversion = () => {
     },
     yAxis: {
       title: {
-        text: '',
+        text: selectedMetric.display,
       },
       labels: {
         style: {
@@ -64,23 +68,13 @@ const SourcingConversion = () => {
       gridLineDashStyle: 'Dot',
       gridLineWidth: 1,
       min: 0,
-      max: 25,
-      tickInterval: 5,
+      // tickInterval: 5,
     },
     series: [
       {
-        name: 'Sourced',
-        data: [10, 8.5, 8, 11, 8, 8],
+        name: selectedMetric.display?.replaceAll("-", " "),
+        data: data.series[selectedMetric.key],
         color: '#525DC2',
-        lineWidth: 2,
-        marker: {
-          enabled: false,
-        },
-      },
-      {
-        name: 'Target',
-        data: [10, 11, 7.5, 10.5, 12, 10],
-        color: '#90CAF9',
         lineWidth: 2,
         marker: {
           enabled: false,
@@ -94,14 +88,18 @@ const SourcingConversion = () => {
       enabled: false,
     },
     tooltip: {
-      backgroundColor: '#FFFFFF',
-      borderColor: '#E2E8F0',
-      borderRadius: 8,
-      padding: 12,
-      style: {
-        color: '#3D4759',
-      },
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
+      formatter: function () {
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={this.x}
+            label={this.series.name}
+            value={this.y.toString()}
+          />
+        );
+      },
     },
   };
 
@@ -113,9 +111,9 @@ const SourcingConversion = () => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Sourced-to-screen conversion", display: "Sourced-to-screen conversion" },
-            { key: "Sourced-to-interview conversion", display: "Sourced-to-interview conversion" },
-            { key: "Sourced-to-offer conversion", display: "Sourced-to-offer conversion" }
+            { key: "screened", display: "Sourced-to-screen conversion" },
+            { key: "interview", display: "Sourced-to-interview conversion" },
+            { key: "offer", display: "Sourced-to-offer conversion" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -125,11 +123,11 @@ const SourcingConversion = () => {
 
       <MetricsContainer>
         <MetricHeader>
-          <MetricLabel>Sourced to screen conversion</MetricLabel>
-          <MetricValue>71%</MetricValue>
+          <MetricLabel>{selectedMetric.display?.replaceAll("-", " ")}</MetricLabel>
+          <MetricValue>{data.current_month[selectedMetric.key]}%</MetricValue>
           <ChangeIndicator>
-            <Icon name="greenUp" />
-            <span>3% from last month</span>
+            <Icon name={data.last_month_delta[selectedMetric.key] > 0 ? "greenUp" : "redDown"} />
+            <span>{data.last_month_delta[selectedMetric.key]}% from last month</span>
           </ChangeIndicator>
         </MetricHeader>
 
@@ -142,7 +140,7 @@ const SourcingConversion = () => {
       <InsightBox>
         <Icon name="ai" />
         <InsightText>
-          Conversion rate is stable but trending slightly down. Audit recent outreach messages and candidate profiles to identify mismatch. Optimize for role fit earlier in the funnel to lift screening conversions.
+          {data.insight}
         </InsightText>
       </InsightBox>
     </Container>

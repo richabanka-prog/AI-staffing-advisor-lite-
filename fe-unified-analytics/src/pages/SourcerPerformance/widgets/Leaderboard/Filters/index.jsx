@@ -8,13 +8,13 @@ const PerformanceFilters = ({ onChange, options, selected }) => {
       {!!options &&
         options.map((filter) => (
           <Filter
-            active={selected === filter.key}
-            key={filter.key}
+            active={selected === filter}
+            key={filter}
             onClick={() => {
               onChange(filter);
             }}
           >
-            <Text>{filter.display}</Text>
+            <Text>{filter}</Text>
           </Filter>
         ))}
     </PerformanceFiltersContainer>

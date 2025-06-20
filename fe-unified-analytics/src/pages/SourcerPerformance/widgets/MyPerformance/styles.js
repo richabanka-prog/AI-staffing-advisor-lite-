@@ -82,6 +82,7 @@ export const LegendText = styled.span`
   font-size: 14px;
   line-height: 1.43;
   color: #718096;
+  text-transform: capitalize;
 `;
 
 export const InsightBox = styled.div`

@@ -15,31 +15,31 @@ import {
 import Icon from '../../../../components/common/Icon';
 import Title from '../../../../components/common/Title';
 
-const EngagementBreakdown = () => {
+const EngagementBreakdown = ({ data }) => {
   const metrics = [
     {
       icon: 'CRM__applyToHire',
-      value: '83',
+      value: data.summary.engagement_score,
       label: 'Engagement score',
     },
     {
       icon: 'CRM__email',
-      value: '27',
+      value: data.summary.emails_sms_sent,
       label: 'Email/SMS sent',
     },
     {
       icon: 'CRM__outreachToApply',
-      value: '16',
+      value: data.summary.open_rate,
       label: 'Open rate',
-      percentage: '59',
-      progress: 59,
+      percentage: data.summary.open_rate,
+      progress: data.summary.open_rate,
     },
     {
       icon: 'send',
-      value: '9',
+      value: data.summary.response_rate,
       label: 'Response rate',
-      percentage: '33',
-      progress: 33,
+      percentage: data.summary.response_rate,
+      progress: data.summary.response_rate,
     },
   ];
 

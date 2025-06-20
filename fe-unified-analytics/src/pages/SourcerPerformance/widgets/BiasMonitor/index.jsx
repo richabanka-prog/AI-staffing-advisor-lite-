@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import { renderToStaticMarkup } from "react-dom/server";
+
 import {
   Container,
   Header,
@@ -14,6 +16,7 @@ import {
 
 import Dropdown from '../../../../components/common/Dropdown';
 import Title from '../../../../components/common/Title';
+import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -21,14 +24,15 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const BiasMonitor = () => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "Gender", display: "Gender" });
-  const data = [
-    { name: 'Female', y: 65, color: '#5C6BC0' },
-    { name: 'Male', y: 20, color: '#4DCFE1' },
-    { name: 'Non-binary', y: 10, color: '#64B4F6' },
-    { name: 'Unknown', y: 5, color: '#7FC485' },
-  ];
+const COLORS = [
+  '#5C6BC0',
+  '#4DCFE1',
+  '#64B4F6',
+  '#7FC485',
+];
+
+const BiasMonitor = ({ data }) => {
+  const [selectedMetric, setSelectedMetric] = useState({ key: "gender", display: "Gender" });
 
   const chartOptions = {
     chart: {
@@ -54,23 +58,30 @@ const BiasMonitor = () => {
             brightness: 0.1,
           },
         },
-        // innerSize: '70%',
       },
     },
     series: [{
-      name: 'Distribution',
+      name: selectedMetric.display,
       colorByPoint: true,
-      data: data,
+      data: Object.entries(data[selectedMetric.key]).map(([key, value], index) => ({
+        name: key,
+        y: value,
+        color: COLORS[index % COLORS.length],
+      })),
     }],
     tooltip: {
-      backgroundColor: '#FFFFFF',
-      borderColor: '#E2E8F0',
-      borderRadius: 8,
-      padding: 12,
-      style: {
-        color: '#3D4759',
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      shared: true,
+      formatter: function () {
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={this.series.name}
+            label={this.point.name}
+            value={`${this.point.y.toString()}%`}
+          />
+        );
       },
-      pointFormat: '{point.percentage:.1f}%',
     },
     credits: {
       enabled: false,
@@ -85,9 +96,9 @@ const BiasMonitor = () => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Gender", display: "Gender" },
-            // { key: "Sourced-to-interview conversion", display: "Sourced-to-interview conversion" },
-            // { key: "Sourced-to-offer conversion", display: "Sourced-to-offer conversion" }
+            { key: "gender", display: "Gender" },
+            { key: "age_group", display: "Age group" },
+            { key: "ethnicity", display: "Ethnicity" },
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -102,12 +113,14 @@ const BiasMonitor = () => {
           />
         </ChartContainer>
         <Legend>
-          {data.map((item, index) => (
-            <LegendItem key={index}>
-              <LegendColor color={item.color} />
-              <LegendText>{item.name} ({item.y}%)</LegendText>
-            </LegendItem>
-          ))}
+          {
+            Object.entries(data[selectedMetric.key]).map(([key, value], index) => (
+              <LegendItem key={index}>
+                <LegendColor color={COLORS[index]} />
+                <LegendText>{key} ({value}%)</LegendText>
+              </LegendItem>
+            ))
+          }
         </Legend>
       </Content>
     </Container>

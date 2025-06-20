@@ -3,46 +3,31 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/
 import { RightAlign } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../../constants/AppConstants";
 
-const NUMBER_TYPES = ["number", "percentage"];
-
-const parseSeconds = (secondsValue, config) => {
-  const date = new Date(secondsValue * 1000);
-  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
-}
-
-export const getColumns = (config) => {
-  if (!config || !config?.columns) return [];
-  return config.columns.map((col) => ({
-    header: (NUMBER_TYPES.includes(col.type) || col.alignRight) ? (
-      <RightAlign>{col.title}</RightAlign>
-    ) : (
-      col.title
-    ),
-    accessorFn: (row) => row[col.dataTargetKey][col.dataValueKey],
+export const getColumns = (data) => {
+  if (!data || !data?.columns) return [];
+  return data.columns.map((col, index) => ({
+    header: col === "Sourcer" ? col : <RightAlign>{col}</RightAlign>,
+    accessorFn: (row) => row[index],
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
-      if (!cell.getValue() && cell.getValue() !== 0) {
-        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
-          return <RightAlign>-</RightAlign>;
+      let formatted = cell.getValue();
+      if (typeof formatted === "number" || [1, 9, 10].includes(index)) {
+        if (cell.row.index === data?.current_position - 1 && index === 1) {
+          return <b>{formatted}</b>;
         }
-        return "-";
+        if (typeof formatted === "number") {
+          formatted = `${formatNumberThousandSeparatedWithoutCurrency(
+            cell.getValue()
+          )}`
+          return <RightAlign>{formatted}</RightAlign>;
+        } else if ([9, 10].includes(index)) {
+          return <RightAlign>{formatted}</RightAlign>;
+        }
+        return formatted
+      } else {
+        return formatted;
       }
-      if (col.type === "time") {
-        const parsedValue = parseSeconds(cell.getValue(), col);
-        return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
-      }
-      if (!NUMBER_TYPES.includes(col?.type)) {
-        return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
-      }
-      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
-        cell.getValue()
-      )}`;
-      if (col.type === "percentage") {
-        formatted += "%";
-      }
-      return <RightAlign>{formatted}</RightAlign>;
     },
     sortingFn: "alphanumeric",
     size: col.type === "number" ? col.size || SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : "auto",

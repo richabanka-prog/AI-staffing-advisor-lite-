@@ -17,65 +17,42 @@ import Icon from '../../../../components/common/Icon';
 
 import { getColumns } from "./helpers";
 
-const SimpleTableWidget = ({
-  config,
-  data,
-  filters,
-  uiConfig,
-  onTriggerLocalFilter,
-}) => {
+const SimpleTableWidget = ({ data }) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
 
   const columns = useMemo(() => {
-    return getColumns(config);
-  }, [config]);
+    return getColumns(data);
+  }, [data]);
 
   const onSortFilterChange = (option) => {
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
-        field: config?.sortFilterKey,
-        value: option?.key,
-      });
-      onTrackMixPanelEvent(
-        "Table widget sort Option Selected",
-        {
-          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": config?.screenName || "Career Analytics",
-          "Option Selected": option.key
-        }
-      );
-    }
   };
 
-  useEffect(() => {
-    if (!!filters?.sort && !!config?.sortOptions?.length)
-      setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
-  }, [filters, config?.sortOptions]);
+  // useEffect(() => {
+  //   if (!!filters?.sort && !!config?.sortOptions?.length)
+  //     setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
+  // }, [filters, config?.sortOptions]);
 
   return (
     <SimpleTableWidgetContainer>
-      <Header screenWidth={uiConfig?.width}>
-        {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          (!!config?.sortSelection && !!data?.length) && (
-            <PerformanceFilters
-              options={config?.sortOptions}
-              selected={sortSelection}
-              onChange={onSortFilterChange}
-            />
-          )}
+      <Header >
+        <Title text="Leaderboard" />
+        <PerformanceFilters
+          options={data?.filters}
+          selected={sortSelection}
+          onChange={onSortFilterChange}
+        />
       </Header>
       {
         !!columns?.length && (
           <TableContainer>
             <InfoBox>
               <Icon name="info" />
-              <InfoText>Your current position is 8th in the leaderboard.</InfoText>
+              <InfoText>Your current position is <b>{data?.current_position}th</b> in the leaderboard.</InfoText>
             </InfoBox>
             <DataTable
-              data={data}
+              data={data?.rows}
               columns={columns}
               headerOptionsEnabled={false}
               page={page}

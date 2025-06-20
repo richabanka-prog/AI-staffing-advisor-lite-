@@ -15,7 +15,7 @@ import {
 import Title from '../../../../components/common/Title';
 import Icon from '../../../../components/common/Icon';
 
-const MissedOpportunities = () => {
+const MissedOpportunities = ({ data }) => {
   return (
     <Container>
       <Title text="Missed talent pool opportunities" />
@@ -23,20 +23,20 @@ const MissedOpportunities = () => {
       <InfoContainer>
         <MetricsContainer>
           <MetricGroup>
-            <MetricValue>6 candidates</MetricValue>
+            <MetricValue>{data.candidates_sourced_externally} candidates</MetricValue>
             <MetricLabel>Sourced externally</MetricLabel>
           </MetricGroup>
 
           <MetricGroup>
             <MetricValue>
-              $540
+              ${data.estimated_wasted_spend}
               <Icon name="lightbulb" />
             </MetricValue>
             <MetricLabel>Estimated wasted spend</MetricLabel>
           </MetricGroup>
 
           <MetricGroup>
-            <MetricValue>2.1 days</MetricValue>
+            <MetricValue>{data.avg_time_lost_per_role_days} days</MetricValue>
             <MetricLabel>Avg. time lost per role</MetricLabel>
           </MetricGroup>
         </MetricsContainer>
@@ -44,14 +44,14 @@ const MissedOpportunities = () => {
         <InfoBox>
           <Icon name="lightbulb" />
           <span>
-            <b>$320</b> was spent on 2 campaigns <b>$220</b> on agency fees for 2 hires with matching profiles in the talent pool.
+            <b>${data.estimated_wasted_spend_to_hires}</b> was spent on 2 campaigns <b>${data.estimated_wasted_spend_to_agency_fees}</b> on agency fees for 2 hires with matching profiles in the talent pool.
           </span>
         </InfoBox>
 
         <InsightBox>
           <Icon name="ai" />
           <InsightText>
-            Indeed accounts for 29% of sourcing but delivers 40% higher hire rate than LinkedIn, shifting 15% of LinkedIn’s budget to Indeed could yield 12 more hires/month at 30% lower cost.
+            {data.insight}
           </InsightText>
         </InsightBox>
       </InfoContainer>

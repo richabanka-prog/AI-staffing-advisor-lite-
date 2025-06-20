@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import { renderToStaticMarkup } from "react-dom/server";
+
 import {
   Container,
   Header,
@@ -17,6 +19,7 @@ import {
 import Dropdown from '../../../../components/common/Dropdown';
 import Title from '../../../../components/common/Title';
 import Icon from '../../../../components/common/Icon';
+import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -24,14 +27,15 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const ChannelBreakdown = () => {
+const COLORS = [
+  '#5C6BC0',
+  '#4DCFE1',
+  '#64B4F6',
+  '#7FC485',
+];
+
+const ChannelBreakdown = ({ data }) => {
   const [selectedMetric, setSelectedMetric] = useState({ key: "Sourced", display: "Sourced" });
-  const data = [
-    { name: 'LinkedIn', y: 65, color: '#5C6BC0' },
-    { name: 'Indeed resume database', y: 20, color: '#4DCFE1' },
-    { name: 'Internal database', y: 10, color: '#64B4F6' },
-    { name: 'Academic institutions', y: 5, color: '#7FC485' },
-  ];
 
   const chartOptions = {
     chart: {
@@ -57,23 +61,30 @@ const ChannelBreakdown = () => {
             brightness: 0.1,
           },
         },
-        // innerSize: '70%',
       },
     },
     series: [{
-      name: 'Distribution',
+      name: selectedMetric.display,
       colorByPoint: true,
-      data: data,
+      data: Object.entries(data[selectedMetric.key]).map(([key, value], index) => ({
+        name: key,
+        y: value,
+        color: COLORS[index % COLORS.length],
+      })),
     }],
     tooltip: {
-      backgroundColor: '#FFFFFF',
-      borderColor: '#E2E8F0',
-      borderRadius: 8,
-      padding: 12,
-      style: {
-        color: '#3D4759',
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      shared: true,
+      formatter: function () {
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={this.series.name}
+            label={this.point.name}
+            value={`${this.point.y.toString()}%`}
+          />
+        );
       },
-      pointFormat: '{point.percentage:.1f}%',
     },
     credits: {
       enabled: false,
@@ -89,8 +100,7 @@ const ChannelBreakdown = () => {
           valueKey="display"
           options={[
             { key: "Sourced", display: "Sourced" },
-            // { key: "Sourced-to-interview conversion", display: "Sourced-to-interview conversion" },
-            // { key: "Sourced-to-offer conversion", display: "Sourced-to-offer conversion" }
+            { key: "Hired", display: "Hired" },
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -104,10 +114,10 @@ const ChannelBreakdown = () => {
             options={chartOptions}
           />
           <Legend>
-            {data.map((item, index) => (
+            {Object.entries(data[selectedMetric.key]).map(([key, value], index) => (
               <LegendItem key={index}>
-                <LegendColor color={item.color} />
-                <LegendText>{item.name} ({item.y}%)</LegendText>
+                <LegendColor color={COLORS[index % COLORS.length]} />
+                <LegendText>{key} ({value}%)</LegendText>
               </LegendItem>
             ))}
           </Legend>
@@ -115,7 +125,7 @@ const ChannelBreakdown = () => {
         <InsightBox>
           <Icon name="ai" />
           <InsightText>
-            Indeed accounts for 29% of sourcing but delivers 40% higher hire rate than LinkedIn, shifting 15% of LinkedIn’s budget to Indeed could yield 12 more hires/month at 30% lower cost.
+            {data.insight}
           </InsightText>
         </InsightBox>
       </Content>

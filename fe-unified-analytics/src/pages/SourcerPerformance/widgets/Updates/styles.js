@@ -2,7 +2,6 @@ import styled from 'styled-components';
 
 export const Container = styled.div`
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
   border-radius: 8px;
   padding: 16px 24px;
   display: flex;

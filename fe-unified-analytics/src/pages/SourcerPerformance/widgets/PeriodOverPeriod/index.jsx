@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import { renderToStaticMarkup } from "react-dom/server";
+
 import {
   Container,
   Header,
@@ -9,6 +11,7 @@ import {
 
 import Title from '../../../../components/common/Title';
 import Dropdown from '../../../../components/common/Dropdown';
+import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -16,8 +19,8 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const PeriodOverPeriod = () => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "Engagement score", display: "Engagement score" });
+const PeriodOverPeriod = ({ data }) => {
+  const [selectedMetric, setSelectedMetric] = useState({ key: "engagement_score", display: "Engagement score" });
   const chartOptions = {
     chart: {
       type: 'spline',
@@ -38,13 +41,16 @@ const PeriodOverPeriod = () => {
           fontSize: '12px',
         },
       },
+      title: {
+        text: 'Months',
+      },
       tickLength: 0,
       lineColor: '#E2E8F0',
       gridLineWidth: 0,
     },
     yAxis: {
       title: {
-        text: '',
+        text: selectedMetric.display,
       },
       labels: {
         style: {
@@ -56,23 +62,13 @@ const PeriodOverPeriod = () => {
       gridLineDashStyle: 'Dot',
       gridLineWidth: 1,
       min: 0,
-      max: 25,
-      tickInterval: 5,
+      // tickInterval: 5,
     },
     series: [
       {
-        name: 'Sourced',
-        data: [10, 8.5, 8, 11, 8, 8],
+        name: selectedMetric.display,
+        data: data.series[selectedMetric.key],
         color: '#525DC2',
-        lineWidth: 2,
-        marker: {
-          enabled: false,
-        },
-      },
-      {
-        name: 'Target',
-        data: [10, 11, 7.5, 10.5, 12, 10],
-        color: '#90CAF9',
         lineWidth: 2,
         marker: {
           enabled: false,
@@ -86,14 +82,18 @@ const PeriodOverPeriod = () => {
       enabled: false,
     },
     tooltip: {
-      backgroundColor: '#FFFFFF',
-      borderColor: '#E2E8F0',
-      borderRadius: 8,
-      padding: 12,
-      style: {
-        color: '#3D4759',
-      },
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
+      formatter: function () {
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={this.x}
+            label={this.series.name}
+            value={this.y.toString()}
+          />
+        );
+      },
     },
   };
 
@@ -105,10 +105,10 @@ const PeriodOverPeriod = () => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Engagement score", display: "Engagement score" },
-            { key: "Email/SMS sent", display: "Email/SMS sent" },
-            { key: "Open rate", display: "Open rate" },
-            { key: "Response rate", display: "Response rate" }
+            { key: "engagement_score", display: "Engagement score" },
+            { key: "email_sms_sent", display: "Email/SMS sent" },
+            { key: "open_rate", display: "Open rate" },
+            { key: "response_rate", display: "Response rate" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -116,28 +116,10 @@ const PeriodOverPeriod = () => {
         />
       </Header>
 
-      {/* <MetricsContainer> */}
-      {/* <MetricHeader>
-          <MetricLabel>Sourced to screen conversion</MetricLabel>
-          <MetricValue>71%</MetricValue>
-          <ChangeIndicator>
-            <Icon name="greenUp" />
-            <span>3% from last month</span>
-          </ChangeIndicator>
-        </MetricHeader> */}
-
       <ChartContainer>
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       </ChartContainer>
 
-      {/* </MetricsContainer> */}
-
-      {/* <InsightBox>
-        <Icon name="ai" />
-        <InsightText>
-          Conversion rate is stable but trending slightly down. Audit recent outreach messages and candidate profiles to identify mismatch. Optimize for role fit earlier in the funnel to lift screening conversions.
-        </InsightText>
-      </InsightBox> */}
     </Container>
   );
 };
