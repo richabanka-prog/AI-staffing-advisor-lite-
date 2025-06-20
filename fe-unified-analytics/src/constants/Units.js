@@ -22,5 +22,9 @@ export const UNITS_CONFIG = [
   {
     name: "ath",
     type: "percentage"
+  },
+  {
+    name: "cpm",
+    type: "currency"
   }
 ];

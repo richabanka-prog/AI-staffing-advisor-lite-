@@ -15,7 +15,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData } from "./helpers";
 
-const StatListWithChartWidget = ({ data, config, uiConfig }) => {
+const StatListWithChartWidget = ({ data, config }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
   }, [data, config]);

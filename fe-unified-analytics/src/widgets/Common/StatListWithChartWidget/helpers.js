@@ -4,6 +4,7 @@ import {
   convertNegativePercentageToPositive,
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
   getChartHeight,
   getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
@@ -58,7 +59,7 @@ const getDesciptionFields = (item, config) => {
     }
   } else if (item.diffValue === "N/A") {
     return {
-      description: "No data available"
+      description: ""
     }
   } else if (!!item.diffValue) {
     const isNormalDiff = config?.diffType === "normal"
@@ -126,6 +127,16 @@ const parseValueForCurrent = (data, config, dataMap) => {
     const average = current.reduce((acc, item) => acc + item[dataMap?.metricKey], 0) / current.length
     return `${formatNumberThousandSeparatedWithoutCurrency(average)}%`
   }
+  if (dataMap?.type === "number") {
+    return formatNumberThousandSeparatedWithoutCurrency(data[0]?.[dataMap?.metricKey])
+  }
+  if (dataMap?.type === "currency") {
+    return formatUAData({
+      value: data[0]?.[dataMap?.metricKey],
+      currency: "usd",
+      column: dataMap?.metricKey
+    })
+  }
 }
 
 export const parseData = (data, config, uiConfig) => {
@@ -179,11 +190,19 @@ export const parseData = (data, config, uiConfig) => {
   return parsedData
 };
 
-export const constructChart = (data, config, dataMap, uiConfig) => {
-  if (!data?.length || !config) return null;
+const isDataNull = ({ data, config }) => {
+  if (!data?.length || !config) return true
+  if (data?.every(item => !item[config?.metricKey])) return true
 
+  return false
+}
+
+export const constructChart = (data, config, dataMap, uiConfig) => {
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
-  if (!current?.length) return null
+  const previous = data.filter(item => item[config?.prevCurrentKey] === "Previous")
+  if (!current?.length || !previous?.length) return null
+  const isNull = isDataNull({ data, config: dataMap })
+  if (isNull) return null;
 
   return {
     "chart": {

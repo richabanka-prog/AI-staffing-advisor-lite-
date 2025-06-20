@@ -10,7 +10,7 @@ const WIDGET_IDENTIFIER = "social_cost_overview"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-   //  ...advancedFilterOptions.map((item) => item.filter),
+    //  ...advancedFilterOptions.map((item) => item.filter),
     "date"
   ]
 
@@ -36,7 +36,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-   //  ...advancedFilterOptions.map((item) => item.filter),
+    //  ...advancedFilterOptions.map((item) => item.filter),
     "date"
   ]
 
@@ -72,48 +72,45 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const costOverviewConfig = {
-   "showTitle": true,
-   "title": "Cost overview",
-   "singleRecord": true,
-   "recordPosition": "last",
-   "descriptionSuffix": " from previous period",
-   "iconHeight": 24,
-   "iconWidth": 24,
-   "isDiffIconRequired": true,
-   "descriptionDefaultText": "No change from previous period",
-   "parseDiffFromPrevious": true,
-   "prevCurrentKey": "Prev Current",
-   "xAxisKey": "hiring_overview.event_date",
-   "dataConfig": [
-       {
-           "title": "Total spend",
-           "metricKey": "Total Spend",
-           "type": "averageDays",
-           "diffType": "reverse",
-           "diffKey": "Spend Diff"
-       },
-       {
-           "title": "CPC",
-           "metricKey": "CPC", 
-           "type": "currency",
-           "diffType": "reverse",
-           "diffKey": "CPC Diff"
-       },
-       {
-           "title": "Cost per Conversion",
-           "metricKey": "Cost per Conversion",
-           "type": "currency",
-           "diffType": "reverse",
-           "diffKey": "Cost per Conversion Diff"
-       },
-       {
-           "title": "CPM",
-           "metricKey": "CPM",
-           "type": "averagePercentage",
-           "diffType": "normal"
-       }
-   ],
-   "orientation": "vertical"
+  "showTitle": true,
+  "title": "Cost overview",
+  "singleRecord": true,
+  "recordPosition": "last",
+  "descriptionSuffix": " from previous period",
+  "iconHeight": 24,
+  "iconWidth": 24,
+  "isDiffIconRequired": true,
+  "descriptionDefaultText": "No change from previous period",
+  "parseDiffFromPrevious": true,
+  "prevCurrentKey": "Prev Current",
+  "xAxisKey": "hiring_overview.event_date",
+  "dataConfig": [
+    {
+      "title": "Total spend",
+      "metricKey": "Spend",
+      "type": "currency",
+      "diffKey": "Spend Diff"
+    },
+    {
+      "title": "CPC",
+      "metricKey": "CPC",
+      "type": "currency",
+      "diffKey": "CPC Diff"
+    },
+    {
+      "title": "Cost per Conversion",
+      "metricKey": "Cost per Conversion",
+      "type": "currency",
+      "diffKey": "Cost per Conversion Diff"
+    },
+    {
+      "title": "CPM",
+      "metricKey": "CPM",
+      "type": "currency",
+      "diffKey": "CPM Diff"
+    }
+  ],
+  "orientation": "vertical"
 }
 
 export const COST_OVERVIEW_CONFIG_MAP = {

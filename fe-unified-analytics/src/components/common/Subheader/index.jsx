@@ -35,7 +35,8 @@ const Subheader = ({
   advancedFilterOptions,
   showAdvancedFiltersInForm = false,
   showWelcomeText = false,
-  filtersDisabled = false
+  filtersDisabled = false,
+  showSaveSchedule = true,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -131,11 +132,15 @@ const Subheader = ({
         )}
       </TitleContainer>
       <SaveScheduleContainer>
-        <SaveOrSchedule
-          advancedFilters={advancedFilters}
-          advancedFilterOptions={advancedFilterOptions}
-          showAdvancedFiltersInForm={showAdvancedFiltersInForm}
-        />
+        {
+          showSaveSchedule && (
+            <SaveOrSchedule
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+              showAdvancedFiltersInForm={showAdvancedFiltersInForm}
+            />
+          )
+        }
         <Datepicker
           selected={selectedDate}
           className="Datepicker__mobile"

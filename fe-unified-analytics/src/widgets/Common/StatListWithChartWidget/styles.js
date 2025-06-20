@@ -15,6 +15,7 @@ export const ContentContainer = styled.div`
   gap: 1.5rem;
   justify-content: space-between;
   height: 100%;
+  overflow-y: scroll;
 `
 export const Row = styled.div`
   display: flex;
@@ -29,5 +30,6 @@ export const StatsContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   flex: 1;
+  height: 100%;
   overflow-y: scroll;
 `;

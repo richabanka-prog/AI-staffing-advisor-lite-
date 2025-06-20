@@ -333,7 +333,11 @@ export const PRODUCTS_MAP = {
   [JOB_SITE_IDENTIFIERS.productKey]: {
     id: JOB_SITE_IDENTIFIERS.productKey,
     ...JOB_SITE_IDENTIFIERS
-  }
+  },
+  [SOCIAL_ANALYTICS_IDENTIFIERS.productKey]: {
+    id: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
+    ...SOCIAL_ANALYTICS_IDENTIFIERS
+  },
 }
 
 const MONTH_DATE_FILTER_STRING = `${formatDate(
