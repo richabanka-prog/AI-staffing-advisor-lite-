@@ -7,6 +7,12 @@ export const Container = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  .talent-pool-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 `;
 
 export const Header = styled.div`

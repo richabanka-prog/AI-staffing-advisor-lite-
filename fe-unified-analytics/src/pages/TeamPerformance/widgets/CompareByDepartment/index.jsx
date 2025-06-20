@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import {
   Container,
@@ -10,6 +11,7 @@ import {
 
 import Title from "../../../../components/common/Title";
 import Dropdown from "../../../../components/common/Dropdown";
+import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -66,8 +68,18 @@ const SourcingQuality = () => {
       showInLegend: false,
     }],
     tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      shared: true,
       formatter: function () {
-        return `<b>${this.x}</b><br/>${this.y}%`;
+        console.log("this", this)
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={this.x}
+            label={this.series.name.key}
+            value={this.y.toString()}
+          />
+        );
       },
     },
     credits: {

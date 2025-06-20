@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import {
   Container,
@@ -20,6 +21,7 @@ import {
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
+import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const tabs = ['Sourced vs outreached', 'Sourced vs target', 'Time to source'];
 
@@ -107,15 +109,38 @@ const SourceComparison = () => {
       enabled: false,
     },
     tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
-      backgroundColor: '#FFFFFF',
-      borderColor: '#E2E8F0',
-      borderRadius: 8,
-      padding: 16,
-      shadow: false,
-      style: {
-        fontSize: '12px',
-        fontFamily: 'SF Pro Text',
+      formatter: function () {
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={this.x}
+            label={this.series.name}
+            value={this.y.toString()}
+          />
+        );
+
+        // const p1 = this.points?.find((p) => p.series.name === display1);
+        // const p2 = this.points?.find((p) => p.series.name === display2);
+
+        // const multiSeriesList = [
+        //   {
+        //     label: display1,
+        //     value: p1.y.toString(),
+        //   },
+        //   {
+        //     label: display2,
+        //     value: p2.y.toString(),
+        //   },
+        // ];
+
+        // return renderToStaticMarkup(
+        //   <ChartTooltip
+        //     title={this.x}
+        //     multiSeriesList={multiSeriesList}
+        //   />
+        // );
       },
     },
   };

@@ -153,7 +153,46 @@
                 "message": "4 matching candidates identified in talent pool for Registered Nurses.",
                 "action_label": "Review profiles"
             }
-        ]
+        ],
+        "action": {
+            "candidates": [
+                {
+                    "name": "John Doe",
+                    "experience": "10 years",
+                    "location": "New York, NY",
+                    "match": 80,
+                    "notes": "John has a strong background in healthcare and is a great fit for the role."
+                },
+                {
+                    "name": "Sarah Chen",
+                    "experience": "8 years",
+                    "location": "San Francisco, CA",
+                    "match": 85,
+                    "notes": "Previously worked at major hospitals, specialized in critical care nursing."
+                },
+                {
+                    "name": "Michael Rodriguez",
+                    "experience": "12 years",
+                    "location": "Chicago, IL",
+                    "match": 75,
+                    "notes": "Strong leadership experience, managed nursing teams of 20+ people."
+                },
+                {
+                    "name": "Emily Williams",
+                    "experience": "6 years",
+                    "location": "Boston, MA",
+                    "match": 90,
+                    "notes": "Perfect skill match, currently seeking new opportunities in the area."
+                },
+                {
+                    "name": "James Wilson",
+                    "experience": "15 years",
+                    "location": "Seattle, WA",
+                    "match": 70,
+                    "notes": "Extensive experience in emergency medicine and trauma care."
+                }
+            ]
+        }
     },
     "my_performance": {
         "dropdowns": [

@@ -19,6 +19,7 @@ export const StatsContainer = styled.div`
   align-items: center;
   flex: 1;
   overflow-y: scroll;
+  padding-left: 1rem;
 
   ${StatsCardContainer} {
     gap: 0.2rem;
