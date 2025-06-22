@@ -28,10 +28,11 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const COLORS = [
-  '#5C6BC0',
-  '#4DCFE1',
-  '#64B4F6',
-  '#7FC485',
+  '#525DC2',
+  '#7CE0F0',
+  '#85CB8B',
+  '#7681E8',
+  '#649EF5'
 ];
 
 const ChannelBreakdown = ({ data }) => {

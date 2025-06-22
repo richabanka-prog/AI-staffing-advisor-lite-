@@ -41,7 +41,9 @@ const SourcingQuality = ({ data }) => {
       categories: data.data.map(item => item.department),
     },
     yAxis: {
-      title: null,
+      title: {
+        text: selectedMetric.display,
+      },
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
       gridLineDashStyle: 'ShortDash',

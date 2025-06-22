@@ -96,7 +96,7 @@ export const ProgressValue = styled.span`
 `;
 
 export const IssueCell = styled.div`
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: #3D4759;
 `; 

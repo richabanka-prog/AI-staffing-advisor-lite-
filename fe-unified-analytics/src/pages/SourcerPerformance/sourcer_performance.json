@@ -201,8 +201,18 @@
             "Time to source"
         ],
         "summary": {
-            "sourced": 8,
-            "diff": 2
+            "sourced_vs_target": {
+                "value": "7/15",
+                "diff": 2
+            },
+            "sourced_vs_outreached": {
+                "value": "7/27",
+                "diff": 2
+            },
+            "time_to_source": {
+                "value": "19 days",
+                "diff": 2
+            }
         },
         "series": {
             "sourced": [

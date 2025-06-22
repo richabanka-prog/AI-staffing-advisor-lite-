@@ -1,0 +1,1232 @@
+{
+  "metadata": {
+    "industry": "Healthcare",
+    "generated_on": "2025-06-20T10:02:59.748195Z",
+    "currency": "USD",
+    "filters": [
+      {
+        "title": "Job class",
+        "options": [
+          {
+            "title": "Nursing"
+          },
+          {
+            "title": "Physicians assistant"
+          },
+          {
+            "title": "Pharmacy"
+          },
+          {
+            "title": "Laboratory"
+          },
+          {
+            "title": "Occupational therapists"
+          }
+        ]
+      },
+      {
+        "title": "Job type",
+        "options": [
+          {
+            "title": "Hard to fill"
+          },
+          {
+            "title": "Easy to fill"
+          }
+        ]
+      },
+      {
+        "title": "Hospital",
+        "options": [
+          {
+            "title": "Hospital 1"
+          },
+          {
+            "title": "Hospital 2"
+          },
+          {
+            "title": "Hospital 3"
+          },
+          {
+            "title": "Hospital 4"
+          }
+        ]
+      },
+      {
+        "title": "Location",
+        "options": [
+          {
+            "title": "New York"
+          },
+          {
+            "title": "Los Angeles"
+          },
+          {
+            "title": "Chicago"
+          },
+          {
+            "title": "Houston"
+          }
+        ]
+      },
+      {
+        "title": "Sourcer performance",
+        "radioOptions": [
+          "Top 10 performers",
+          "Bottom 10 performers"
+        ],
+        "options": [
+          {
+            "title": "By sourcing volume"
+          },
+          {
+            "title": "By outreach activity"
+          },
+          {
+            "title": "By engagement score"
+          },
+          {
+            "title": "By time to source"
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": {
+      "active_sourcers": {
+        "title": "Active sourcers",
+        "value": 20,
+        "icon": "demand"
+      },
+      "average_roles_per_sourcer": {
+        "title": "Average roles per sourcer",
+        "value": 18,
+        "icon": "live-jobs"
+      }
+    },
+    "insight": "This slice highlights the 10 most\u2011 and least\u2011productive sourcerers (20 in total)."
+  },
+  "sourcing_summary": {
+    "sourced_vs_target": {
+      "title": "Candidates sourced vs target",
+      "current_month": "1400/2000",
+      "diff": 60,
+      "icon": "spend"
+    },
+    "candidates_outreached": {
+      "title": "Candidates outreached",
+      "current_month": 3500,
+      "diff": 300,
+      "icon": "hires"
+    },
+    "time_to_source": {
+      "title": "Average time to source",
+      "current_month": "15 days",
+      "icon": "fill-rate",
+      "diff": -2
+    }
+  },
+  "quality_and_engagement": {
+    "summary": {
+      "qualified_pipeline_ratio": {
+        "title": "Qualified pipeline ratio",
+        "value": "75%",
+        "diff": 3
+      },
+      "engagement_score": {
+        "title": "Engagement score",
+        "value": "90/100",
+        "diff": 4
+      }
+    }
+  },
+  "sourced_comparison": {
+    "metrics": {
+      "Sourced vs Outreached": {
+        "value": "320/960",
+        "diff": "58% sourcing goal achieved"
+      },
+      "Sourced vs target": {
+        "value": "320/552",
+        "diff": "58% sourcing goal achieved"
+      },
+      "Time to source": {
+        "value": "18 days"
+      }
+    },
+    "data": [
+      {
+        "department": "Alice Kim",
+        "sourced": 250,
+        "outreached": 626,
+        "target": 356,
+        "time_to_source": 14
+      },
+      {
+        "department": "Brian O'Neal",
+        "sourced": 140,
+        "outreached": 350,
+        "target": 199,
+        "time_to_source": 14
+      },
+      {
+        "department": "Carlos Perez",
+        "sourced": 130,
+        "outreached": 325,
+        "target": 185,
+        "time_to_source": 15
+      },
+      {
+        "department": "Deepa Iyer",
+        "sourced": 120,
+        "outreached": 300,
+        "target": 171,
+        "time_to_source": 15
+      },
+      {
+        "department": "Elena Popov",
+        "sourced": 110,
+        "outreached": 275,
+        "target": 157,
+        "time_to_source": 15
+      },
+      {
+        "department": "Francis Yang",
+        "sourced": 100,
+        "outreached": 250,
+        "target": 143,
+        "time_to_source": 16
+      },
+      {
+        "department": "Giulia Conti",
+        "sourced": 90,
+        "outreached": 225,
+        "target": 129,
+        "time_to_source": 16
+      },
+      {
+        "department": "Henrik Larsson",
+        "sourced": 80,
+        "outreached": 200,
+        "target": 114,
+        "time_to_source": 16
+      },
+      {
+        "department": "Ingrid M\u00fcller",
+        "sourced": 70,
+        "outreached": 175,
+        "target": 100,
+        "time_to_source": 17
+      },
+      {
+        "department": "Jorge Souza",
+        "sourced": 60,
+        "outreached": 150,
+        "target": 86,
+        "time_to_source": 17
+      },
+      {
+        "department": "Kira Novak",
+        "sourced": 35,
+        "outreached": 88,
+        "target": 50,
+        "time_to_source": 18
+      },
+      {
+        "department": "Lukas Olsen",
+        "sourced": 30,
+        "outreached": 75,
+        "target": 43,
+        "time_to_source": 18
+      },
+      {
+        "department": "Mateo Torres",
+        "sourced": 30,
+        "outreached": 75,
+        "target": 43,
+        "time_to_source": 18
+      },
+      {
+        "department": "Nidhi Chawla",
+        "sourced": 25,
+        "outreached": 62,
+        "target": 36,
+        "time_to_source": 19
+      },
+      {
+        "department": "Omar Farouk",
+        "sourced": 25,
+        "outreached": 62,
+        "target": 36,
+        "time_to_source": 19
+      },
+      {
+        "department": "Patricia Diaz",
+        "sourced": 25,
+        "outreached": 62,
+        "target": 36,
+        "time_to_source": 20
+      },
+      {
+        "department": "Quan Vu",
+        "sourced": 20,
+        "outreached": 50,
+        "target": 29,
+        "time_to_source": 20
+      },
+      {
+        "department": "Rohan Kapoor",
+        "sourced": 20,
+        "outreached": 50,
+        "target": 29,
+        "time_to_source": 20
+      },
+      {
+        "department": "Sasha Greer",
+        "sourced": 20,
+        "outreached": 50,
+        "target": 29,
+        "time_to_source": 21
+      },
+      {
+        "department": "Tomasz Kowalski",
+        "sourced": 20,
+        "outreached": 50,
+        "target": 29,
+        "time_to_source": 21
+      }
+    ],
+    "insights": [
+      "Top\u2011performer Alice Kim sources 215 candidates\u201410\u00d7 more than lowest\u2011performer Tomasz Kowalski."
+    ]
+  },
+  "sourcing_quality": {
+    "data": [
+      {
+        "Department": "Alice Kim",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Brian O'Neal",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Carlos Perez",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Deepa Iyer",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Elena Popov",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Francis Yang",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Giulia Conti",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Henrik Larsson",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Ingrid M\u00fcller",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Jorge Souza",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 55
+      },
+      {
+        "Department": "Kira Novak",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Lukas Olsen",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Mateo Torres",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Nidhi Chawla",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Omar Farouk",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Patricia Diaz",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Quan Vu",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Rohan Kapoor",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Sasha Greer",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Tomasz Kowalski",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 38
+      }
+    ],
+    "insights": [
+      "Top 10 sourcerers average 65\u202f% sourced\u2011to\u2011screened conversion versus 45\u202f% for the bottom 10\u2014an actionable 20\u202fpp gap."
+    ]
+  },
+  "bias_monitor": {
+    "dropdowns": [
+      "Gender",
+      "Age group",
+      "Ethnicity"
+    ],
+    "gender": {
+      "Female": 65,
+      "Male": 20,
+      "Non-binary": 10,
+      "Unknown": 5
+    },
+    "age_group": {
+      "20\u201129": 30,
+      "30\u201139": 40,
+      "40\u201149": 20,
+      "50+": 10
+    },
+    "ethnicity": {
+      "White": 50,
+      "Asian": 20,
+      "Black": 15,
+      "Hispanic": 10,
+      "Other": 5
+    },
+    "insight": "Diversity mix skews female (65\u202f%) with balanced age split, but Black and Hispanic talent constitute just 25\u202f% combined\u2014below the 35\u202f% industry benchmark."
+  },
+  "engagement_breakdown": {
+    "metrics": {
+      "engagement_score": 90,
+      "email_sms_sent": {
+        "progress": 0,
+        "display": 6500
+      },
+      "open_rate": {
+        "progress": 59,
+        "display": "3300 (51%)"
+      },
+      "response_rate": {
+        "progress": 31,
+        "display": "2009 (31%)"
+      }
+    },
+    "data": [
+      {
+        "date": "2025-06-01",
+        "engagement_score": 87
+      },
+      {
+        "date": "2025-05-01",
+        "engagement_score": 87
+      },
+      {
+        "date": "2025-04-01",
+        "engagement_score": 87
+      },
+      {
+        "date": "2025-03-01",
+        "engagement_score": 83
+      },
+      {
+        "date": "2025-02-01",
+        "engagement_score": 84
+      },
+      {
+        "date": "2025-01-01",
+        "engagement_score": 84
+      }
+    ]
+  },
+  "compare_by_department": {
+    "data": [
+      {
+        "department": "Alice Kim",
+        "engagement_score": 92,
+        "email_sms_sent": 36,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Brian O'Neal",
+        "engagement_score": 91,
+        "email_sms_sent": 35,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Carlos Perez",
+        "engagement_score": 90,
+        "email_sms_sent": 35,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Deepa Iyer",
+        "engagement_score": 90,
+        "email_sms_sent": 35,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Elena Popov",
+        "engagement_score": 89,
+        "email_sms_sent": 35,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Francis Yang",
+        "engagement_score": 89,
+        "email_sms_sent": 35,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Giulia Conti",
+        "engagement_score": 88,
+        "email_sms_sent": 34,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Henrik Larsson",
+        "engagement_score": 88,
+        "email_sms_sent": 34,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Ingrid M\u00fcller",
+        "engagement_score": 87,
+        "email_sms_sent": 34,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Jorge Souza",
+        "engagement_score": 87,
+        "email_sms_sent": 34,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Kira Novak",
+        "engagement_score": 70,
+        "email_sms_sent": 27,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Lukas Olsen",
+        "engagement_score": 71,
+        "email_sms_sent": 28,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Mateo Torres",
+        "engagement_score": 73,
+        "email_sms_sent": 28,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Nidhi Chawla",
+        "engagement_score": 72,
+        "email_sms_sent": 28,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Omar Farouk",
+        "engagement_score": 74,
+        "email_sms_sent": 29,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Patricia Diaz",
+        "engagement_score": 71,
+        "email_sms_sent": 28,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Quan Vu",
+        "engagement_score": 70,
+        "email_sms_sent": 27,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Rohan Kapoor",
+        "engagement_score": 69,
+        "email_sms_sent": 27,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Sasha Greer",
+        "engagement_score": 68,
+        "email_sms_sent": 26,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "Tomasz Kowalski",
+        "engagement_score": 68,
+        "email_sms_sent": 26,
+        "open_rate": 50,
+        "response_rate": 30
+      }
+    ],
+    "filters": {
+      "Metric": [
+        "Engagement score",
+        "Email/SMS sent",
+        "Open rate",
+        "Response rate"
+      ]
+    },
+    "insights": [
+      "Alice Kim tops engagement at 92, whereas Tomasz Kowalski sits at 68\u2014leverage best\u2011practice templates to narrow the gap."
+    ]
+  },
+  "channel_breakdown": {
+    "dropdowns": [
+      "Sourced",
+      "Hired"
+    ],
+    "Sourced": {
+      "LinkedIn": 26,
+      "Indeed Resume DB": 23,
+      "Internal database": 14,
+      "Academic institutions": 14,
+      "Other": 15
+    },
+    "Hired": {
+      "LinkedIn": 30,
+      "Indeed Resume DB": 30,
+      "Internal database": 25,
+      "Academic institutions": 5,
+      "Other": 10
+    },
+    "insight": "Indeed delivers 25\u202f% of hires from 20\u202f% of sourcing effort\u2014yielding the best hire efficiency; consider reallocating budget from low\u2011yield academic channels."
+  },
+  "missed_talent_pool": {
+    "dropdowns": [],
+    "candidates_sourced_externally": 6,
+    "estimated_wasted_spend_to_hires": 320,
+    "estimated_wasted_spend_to_agency_fees": 220,
+    "estimated_wasted_spend": 540,
+    "avg_time_lost_per_role_days": 2.1,
+    "insight": "6 external hires equated to $540 lost spend and 2.1\u202fdays per role; internal rediscovery would have cut sourcing cost by 35\u202f%."
+  },
+  "pipeline_risk_alerts": {
+    "summary": "Departments with high-risk roles that may miss pipeline targets.",
+    "columns": [
+      "Department",
+      "No. of roles at risk",
+      "Average pipeline fill",
+      "Top issues"
+    ],
+    "data": [
+      {
+        "department": "Medical Technologists",
+        "roles_at_risk": 5,
+        "average_pipeline_fill": 35,
+        "top_issue": "Low outreach volume + limited candidate pool for senior roles"
+      },
+      {
+        "department": "Nursing",
+        "roles_at_risk": 3,
+        "average_pipeline_fill": 42,
+        "top_issue": "Night\u2011shift positions + high competition from other hospitals"
+      },
+      {
+        "department": "Pharmacy",
+        "roles_at_risk": 3,
+        "average_pipeline_fill": 44,
+        "top_issue": "Specialized certifications req\u2019d + limited local talent"
+      },
+      {
+        "department": "Physicians",
+        "roles_at_risk": 2,
+        "average_pipeline_fill": 36,
+        "top_issue": "High competition from retail chains + salary expectations"
+      }
+    ]
+  },
+  "performance_breakdown": {
+    "filters": [
+      "Low outreach",
+      "Low sourced",
+      "Low engagement",
+      "High time to source"
+    ],
+    "columns": [
+      "Department",
+      "Open Requisitions",
+      "Outreached",
+      "Candidates sourced",
+      "Avg Time to Source (days)",
+      "Qualified pipeline ratio",
+      "Engagement score",
+      "Email/SMS sent",
+      "Open rate",
+      "Response rate"
+    ],
+    "rows": {
+      "Low outreach": [
+        [
+          "Radiologic technologists",
+          23,
+          30,
+          20,
+          15,
+          65,
+          82,
+          27,
+          "60%",
+          "59%"
+        ],
+        [
+          "Occupational therapists",
+          18,
+          32,
+          18,
+          16,
+          70,
+          87,
+          28,
+          "62%",
+          "58%"
+        ],
+        [
+          "Medical Technologists",
+          15,
+          34,
+          18,
+          17,
+          68,
+          80,
+          29,
+          "61%",
+          "57%"
+        ],
+        [
+          "Pharmacy",
+          17,
+          24,
+          16,
+          19,
+          71,
+          88,
+          30,
+          "63%",
+          "56%"
+        ],
+        [
+          "Medical Technologists",
+          20,
+          80,
+          15,
+          19,
+          71,
+          88,
+          31,
+          "64%",
+          "55%"
+        ],
+        [
+          "Medical Technologists",
+          22,
+          90,
+          15,
+          20,
+          67,
+          84,
+          32,
+          "65%",
+          "54%"
+        ],
+        [
+          "Medical Technologists",
+          12,
+          120,
+          12,
+          21,
+          64,
+          83,
+          33,
+          "66%",
+          "53%"
+        ],
+        [
+          "Medical Technologists",
+          18,
+          80,
+          9,
+          22,
+          66,
+          85,
+          34,
+          "67%",
+          "52%"
+        ],
+        [
+          "Medical Technologists",
+          13,
+          85,
+          7,
+          23,
+          69,
+          89,
+          35,
+          "68%",
+          "51%"
+        ],
+        [
+          "Medical Technologists",
+          21,
+          60,
+          5,
+          24,
+          63,
+          81,
+          36,
+          "69%",
+          "50%"
+        ]
+      ],
+      "Low sourced": [
+        [
+          "Occupational therapists",
+          23,
+          30,
+          20,
+          15,
+          65,
+          82,
+          27,
+          "60%",
+          "59%"
+        ],
+        [
+          "Radiologic technologists",
+          18,
+          32,
+          18,
+          16,
+          70,
+          87,
+          28,
+          "62%",
+          "58%"
+        ],
+        [
+          "Medical Technologists",
+          15,
+          34,
+          18,
+          17,
+          68,
+          80,
+          29,
+          "61%",
+          "57%"
+        ],
+        [
+          "Pharmacy",
+          17,
+          24,
+          16,
+          19,
+          71,
+          88,
+          30,
+          "63%",
+          "56%"
+        ],
+        [
+          "Medical Technologists",
+          20,
+          80,
+          15,
+          19,
+          71,
+          88,
+          31,
+          "64%",
+          "55%"
+        ],
+        [
+          "Medical Technologists",
+          22,
+          90,
+          15,
+          20,
+          67,
+          84,
+          32,
+          "65%",
+          "54%"
+        ],
+        [
+          "Medical Technologists",
+          12,
+          120,
+          12,
+          21,
+          64,
+          83,
+          33,
+          "66%",
+          "53%"
+        ],
+        [
+          "Medical Technologists",
+          18,
+          80,
+          9,
+          22,
+          66,
+          85,
+          34,
+          "67%",
+          "52%"
+        ],
+        [
+          "Medical Technologists",
+          13,
+          85,
+          7,
+          23,
+          69,
+          89,
+          35,
+          "68%",
+          "51%"
+        ],
+        [
+          "Medical Technologists",
+          21,
+          60,
+          5,
+          24,
+          63,
+          81,
+          36,
+          "69%",
+          "50%"
+        ]
+      ],
+      "Low engagement": [
+        [
+          "Radiologic technologists",
+          23,
+          30,
+          20,
+          15,
+          65,
+          82,
+          27,
+          "60%",
+          "59%"
+        ],
+        [
+          "Occupational therapists",
+          18,
+          32,
+          18,
+          16,
+          70,
+          87,
+          28,
+          "62%",
+          "58%"
+        ],
+        [
+          "Medical Technologists",
+          15,
+          34,
+          18,
+          17,
+          68,
+          80,
+          29,
+          "61%",
+          "57%"
+        ],
+        [
+          "Pharmacy",
+          17,
+          24,
+          16,
+          19,
+          71,
+          88,
+          30,
+          "63%",
+          "56%"
+        ],
+        [
+          "Medical Technologists",
+          20,
+          80,
+          15,
+          19,
+          71,
+          88,
+          31,
+          "64%",
+          "55%"
+        ],
+        [
+          "Medical Technologists",
+          22,
+          90,
+          15,
+          20,
+          67,
+          84,
+          32,
+          "65%",
+          "54%"
+        ],
+        [
+          "Medical Technologists",
+          12,
+          120,
+          12,
+          21,
+          64,
+          83,
+          33,
+          "66%",
+          "53%"
+        ],
+        [
+          "Medical Technologists",
+          18,
+          80,
+          9,
+          22,
+          66,
+          85,
+          34,
+          "67%",
+          "52%"
+        ],
+        [
+          "Medical Technologists",
+          13,
+          85,
+          7,
+          23,
+          69,
+          89,
+          35,
+          "68%",
+          "51%"
+        ],
+        [
+          "Medical Technologists",
+          21,
+          60,
+          5,
+          24,
+          63,
+          81,
+          36,
+          "69%",
+          "50%"
+        ]
+      ],
+      "High time to source": [
+        [
+          "Radiologic technologists",
+          23,
+          30,
+          20,
+          15,
+          65,
+          82,
+          27,
+          "60%",
+          "59%"
+        ],
+        [
+          "Occupational therapists",
+          18,
+          32,
+          18,
+          16,
+          70,
+          87,
+          28,
+          "62%",
+          "58%"
+        ],
+        [
+          "Medical Technologists",
+          15,
+          34,
+          18,
+          17,
+          68,
+          80,
+          29,
+          "61%",
+          "57%"
+        ],
+        [
+          "Pharmacy",
+          17,
+          24,
+          16,
+          19,
+          71,
+          88,
+          30,
+          "63%",
+          "56%"
+        ],
+        [
+          "Medical Technologists",
+          20,
+          80,
+          15,
+          19,
+          71,
+          88,
+          31,
+          "64%",
+          "55%"
+        ],
+        [
+          "Medical Technologists",
+          22,
+          90,
+          15,
+          20,
+          67,
+          84,
+          32,
+          "65%",
+          "54%"
+        ],
+        [
+          "Medical Technologists",
+          12,
+          120,
+          12,
+          21,
+          64,
+          83,
+          33,
+          "66%",
+          "53%"
+        ],
+        [
+          "Medical Technologists",
+          18,
+          80,
+          9,
+          22,
+          66,
+          85,
+          34,
+          "67%",
+          "52%"
+        ],
+        [
+          "Medical Technologists",
+          13,
+          85,
+          7,
+          23,
+          69,
+          89,
+          35,
+          "68%",
+          "51%"
+        ],
+        [
+          "Medical Technologists",
+          21,
+          60,
+          5,
+          24,
+          63,
+          81,
+          36,
+          "69%",
+          "50%"
+        ]
+      ]
+    },
+    "insight": "Top performer Shawn White outpaces peers with 20 sourced hires from 23 requisitions, maintaining the fastest average TTS (15\u202fdays)."
+  }
+}

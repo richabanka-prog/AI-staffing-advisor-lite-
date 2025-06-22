@@ -44,7 +44,7 @@ const MissedOpportunities = ({ data }) => {
         <InfoBox>
           <Icon name="lightbulb" />
           <span>
-            <b>${data.estimated_wasted_spend_to_hires}</b> was spent on 2 campaigns <b>${data.estimated_wasted_spend_to_agency_fees}</b> on agency fees for 2 hires with matching profiles in the talent pool.
+            <b>${data.estimated_wasted_spend_to_hires}</b> was spent on 2 campaigns, <b>${data.estimated_wasted_spend_to_agency_fees}</b> on agency fees for 2 hires with matching profiles in the talent pool.
           </span>
         </InfoBox>
 

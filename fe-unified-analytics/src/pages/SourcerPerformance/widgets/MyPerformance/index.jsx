@@ -32,10 +32,12 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const Performance = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "sourced vs target", display: "Sourced vs target" });
+  const [selectedMetric, setSelectedMetric] = useState({ key: "sourced vs target", display: "Sourced vs target", summaryKey: "sourced_vs_target" });
 
   const [metric1, metric2] = selectedMetric.key.split(" vs ");
   const [display1, display2] = selectedMetric.display.split(" vs ");
+
+
 
   const chartOptions = {
     chart: {
@@ -150,9 +152,9 @@ const Performance = ({ data }) => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "sourced vs target", display: "Sourced vs target" },
-            { key: "sourced vs outreached", display: "Sourced vs outreached" },
-            { key: "time_to_source", display: "Time to source" }
+            { key: "sourced vs target", display: "Sourced vs target", summaryKey: "sourced_vs_target" },
+            { key: "sourced vs outreached", display: "Sourced vs outreached", summaryKey: "sourced_vs_outreached" },
+            { key: "time_to_source", display: "Time to source", summaryKey: "time_to_source" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -163,15 +165,15 @@ const Performance = ({ data }) => {
       <MetricsContainer>
         <MetricHeader>
           <MetricLabel>Candidates sourced</MetricLabel>
-          <MetricValue>{data.summary.sourced}</MetricValue>
+          <MetricValue>{data.summary[selectedMetric.summaryKey].value}</MetricValue>
           <ChangeIndicator>
-            <Icon name={data.summary.diff > 0 ? "greenUp" : "redDown"} />
-            <span>{data.summary.diff} from last month</span>
+            <Icon name={data.summary[selectedMetric.summaryKey].diff > 0 ? "greenUp" : "redDown"} />
+            <span>{data.summary[selectedMetric.summaryKey].diff} from last month</span>
           </ChangeIndicator>
         </MetricHeader>
 
         <ChartContainer>
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+          <HighchartsReact highcharts={Highcharts} options={chartOptions} immutable />
           <Legend>
             <LegendItem>
               <LegendColor color="#525DC2" />

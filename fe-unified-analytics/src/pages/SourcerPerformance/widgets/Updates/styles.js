@@ -79,7 +79,7 @@ export const UpdateHeader = styled.div`
 
 export const UpdateText = styled.p`
   font-weight: 400;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: #3D4759;
   margin: 0;
@@ -99,7 +99,7 @@ export const ActionButton = styled.button`
   border-radius: 4px;
   padding: 4px 12px;
   font-weight: 500;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: #3D4759;
   cursor: pointer;

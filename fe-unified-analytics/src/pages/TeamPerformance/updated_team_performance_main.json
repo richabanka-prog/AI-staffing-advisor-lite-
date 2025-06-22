@@ -143,7 +143,7 @@
   },
   "sourced_comparison": {
     "metrics": {
-      "Sourced vs outreached": {
+      "Sourced vs Outreached": {
         "value": "5600/14000",
         "diff": "40% outreach-to-source conversion"
       },
@@ -522,7 +522,7 @@
     "filters": [
       "Low outreach",
       "Low sourced",
-      "Low engagment",
+      "Low engagement",
       "High time to source"
     ],
     "columns": [

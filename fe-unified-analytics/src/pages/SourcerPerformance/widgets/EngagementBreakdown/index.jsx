@@ -50,7 +50,7 @@ const EngagementBreakdown = ({ data }) => {
         {metrics.map((metric, index) => (
           <MetricRow key={index}>
             <IconWrapper>
-              <Icon name={metric.icon} style={{ filter: index == 3 ? 'invert(1)' : 'none' }} height={18} width={18} />
+              <Icon name={metric.icon} style={{ filter: index == 3 ? 'invert(0.3)' : 'none' }} height={18} width={18} />
             </IconWrapper>
             <MetricContent hasProgress={!!metric.progress}>
               <Value>{metric.value}</Value>

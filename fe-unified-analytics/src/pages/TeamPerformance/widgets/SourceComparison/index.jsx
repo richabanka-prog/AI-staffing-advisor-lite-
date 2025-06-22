@@ -23,12 +23,14 @@ import {
 import Icon from '../../../../components/common/Icon';
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
-const tabs = ['Sourced vs outreached', 'Sourced vs Target', 'Time to source'];
+const tabs = [
+  { title: 'Sourced vs Outreached', keys: ["sourced", "outreached"], display: ["Sourced", "Outreached"] },
+  { title: 'Sourced vs Target', keys: ["sourced", "target"], display: ["Sourced", "Target"] },
+  { title: 'Time to source', keys: ["time_to_source"], display: ["Time to source"] }
+];
 
 const SourceComparison = ({ data }) => {
   const [activeTab, setActiveTab] = useState(tabs[0]);
-
-  const [metric1, metric2] = activeTab.split(' vs ');
 
   const chartOptions = {
     chart: {
@@ -85,14 +87,14 @@ const SourceComparison = ({ data }) => {
     //   }] : [])
     // ],
     series: [
-      ...(!!metric2 ? [{
-        name: metric2,
-        data: data.data.map(item => item[metric2.toLowerCase()]),
+      ...(!!activeTab.display[1] ? [{
+        name: activeTab.display[1],
+        data: data.data.map(item => item[activeTab.keys[1].toLowerCase()]),
         color: '#C5CAE9',
       }] : []),
       {
-        name: metric1,
-        data: data.data.map(item => item[metric1.toLowerCase()]),
+        name: activeTab.display[0],
+        data: data.data.map(item => item[activeTab.keys[0].toLowerCase()]),
         color: '#6E78D9',
       },
     ],
@@ -107,7 +109,7 @@ const SourceComparison = ({ data }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
-        if (!metric2) {
+        if (!activeTab.display?.[1]) {
           return renderToStaticMarkup(
             <ChartTooltip
               title={this.x}
@@ -117,16 +119,16 @@ const SourceComparison = ({ data }) => {
           );
         }
 
-        const p1 = this.points?.find((p) => p.series.name === metric1);
-        const p2 = this.points?.find((p) => p.series.name === metric2);
+        const p1 = this.points?.find((p) => p.series.name === activeTab.display[0]);
+        const p2 = this.points?.find((p) => p.series.name === activeTab.display[1]);
 
         const multiSeriesList = [
           {
-            label: metric1,
+            label: activeTab.display[0],
             value: p1.y.toString(),
           },
           {
-            label: metric2,
+            label: activeTab.display[1],
             value: p2.y.toString(),
           },
         ];
@@ -146,18 +148,18 @@ const SourceComparison = ({ data }) => {
       <TabsContainer>
         {tabs.map((tab, index) => (
           <Tab
-            key={tab}
-            isActive={activeTab === tab}
+            key={tab.title}
+            isActive={activeTab.title === tab.title}
             onClick={() => setActiveTab(tab)}
           >
-            {tab}
+            {tab?.title}
           </Tab>
         ))}
       </TabsContainer>
 
       <Content>
         <MetricsContainer>
-          <MetricValue>{data.metrics[activeTab].value}</MetricValue>
+          <MetricValue>{data.metrics[activeTab?.title]?.value}</MetricValue>
           <MetricLabel>{data.metrics[activeTab]?.diff || ''}</MetricLabel>
         </MetricsContainer>
 
@@ -168,13 +170,13 @@ const SourceComparison = ({ data }) => {
         <Legend>
           <LegendItem>
             <LegendColor color="#6E78D9" />
-            <LegendLabel>{metric1}</LegendLabel>
+            <LegendLabel>{activeTab.display[0]}</LegendLabel>
           </LegendItem>
           {
-            !!metric2 && (
+            !!activeTab.display?.[1] && (
               <LegendItem>
                 <LegendColor color="#C5CAE9" />
-                <LegendLabel>{metric2}</LegendLabel>
+                <LegendLabel>{activeTab.display[1]}</LegendLabel>
               </LegendItem>
             )
           }

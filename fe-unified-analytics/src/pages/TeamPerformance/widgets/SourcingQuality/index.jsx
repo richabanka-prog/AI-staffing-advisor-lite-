@@ -47,7 +47,7 @@ const SourcingQuality = ({ data }) => {
   const chartOptions = {
     chart: {
       type: 'column',
-      height: 220,
+      height: 280,
       backgroundColor: 'transparent',
     },
     title: {
@@ -57,7 +57,9 @@ const SourcingQuality = ({ data }) => {
       categories: data.data.map(item => item.Department),
     },
     yAxis: {
-      title: null,
+      title: {
+        text: selectedMetric.display,
+      },
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
       gridLineDashStyle: 'ShortDash',
