@@ -35,7 +35,7 @@ const OverviewWidget = ({ data }) => {
   return (
     <OverviewWidgetContainer>
       <Header>
-        <Title text="Overview" />
+        <Title text="Sourcing summary" />
       </Header>
       <Body>
         <StatsContainer>

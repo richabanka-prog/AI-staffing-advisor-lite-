@@ -25,3 +25,10 @@ export const StatsContainer = styled.div`
     gap: 0.2rem;
   }
 `;
+
+export const Insight = styled.p`
+  font-size: 14px;
+  color: #718096;
+  font-weight: 400;
+  align-self: flex-start;
+`

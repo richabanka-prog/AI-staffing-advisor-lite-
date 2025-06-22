@@ -19,33 +19,26 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const departments = [
-  'Laboratory',
-  'Physicians',
-  'Nursing',
-  'Pharmacy',
-  'Medical Technologists',
-  'Radiologic Technologists',
-  'Occupational Therapists',
-  'Physician Assistants',
-];
+const SourcingQuality = ({ data }) => {
+  const [selectedMetric, setSelectedMetric] = useState({ key: "engagement_score", display: "Engagement score" });
 
-const data = [60, 70, 70, 70, 75, 82, 48, 90];
-
-const SourcingQuality = () => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "Engagement score", display: "Engagement score" });
+  const series = [{
+    name: selectedMetric.display,
+    data: data.data.map(item => item[selectedMetric.key]),
+    showInLegend: false,
+  }]
 
   const chartOptions = {
     chart: {
       type: 'column',
-      height: 220,
+      height: 250,
       backgroundColor: 'transparent',
     },
     title: {
       text: null,
     },
     xAxis: {
-      categories: departments,
+      categories: data.data.map(item => item.department),
     },
     yAxis: {
       title: null,
@@ -62,21 +55,16 @@ const SourcingQuality = () => {
         color: '#6E78D9',
       },
     },
-    series: [{
-      name: selectedMetric,
-      data: data,
-      showInLegend: false,
-    }],
+    series,
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
-        console.log("this", this)
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.x}
-            label={this.series.name.key}
+            label={this.series.name}
             value={this.y.toString()}
           />
         );
@@ -94,10 +82,10 @@ const SourcingQuality = () => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Engagement score", display: "Engagement score" },
-            { key: "Email/SMS sent", display: "Email/SMS sent" },
-            { key: "Open rate", display: "Open rate" },
-            { key: "Response rate", display: "Response rate" },
+            { key: "engagement_score", display: "Engagement score" },
+            { key: "email_sms_sent", display: "Email/SMS sent" },
+            { key: "open_rate", display: "Open rate" },
+            { key: "response_rate", display: "Response rate" },
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}

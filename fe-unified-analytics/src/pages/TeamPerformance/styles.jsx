@@ -13,6 +13,29 @@ export const TeamPerformanceContainer = styled.div`
   padding-bottom: 0;
 `;
 
+export const FiltersContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #283593;
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+`;
+
+export const SelectedFilters = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #3D4759;
+  font-size: 14px;
+
+  img {
+    height: 12px;
+    width: 12px;
+  }
+`;
+
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;

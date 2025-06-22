@@ -10,28 +10,31 @@ import Title from "../../../../components/common/Title";
 import StatsCard from "./Card";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
-import { parseData } from "./helpers";
 
-const StatListWithIconWidget = ({ data, config, uiConfig }) => {
+const StatListWithIconWidget = ({ data }) => {
   const breakdownData = useMemo(() => {
-    return parseData(data, config);
-  }, [data, config]);
+    return Object.entries(data.summary).map(([key, value]) => {
+      return {
+        title: value.title,
+        value: value.value,
+        icon: value.icon,
+        diff: value.diff,
+        description: `${value.diff} from last month`,
+        diffIcon: value.diff > 0 ? "greenUp" : "redDown"
+      }
+    })
+  }, [data])
 
-  const orientation = config?.orientation || "horizontal";
-
-  const isDescriptionRequired = Boolean(
-    config?.dataConfig?.[0]?.descriptionTargetKey
-  );
+  const orientation = "vertical";
 
   return (
     <StatListWithIconWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
-        {!!config?.showTitle && <Title text={config?.title || ""} />}
+        <Title text="Quality and engagement" />
       </Header>
       {!!breakdownData?.length && (
         <StatsContainer
           orientation={orientation}
-          isDescriptionRequired={isDescriptionRequired}
         >
           {breakdownData.map((item, index) => (
             <StatsCard
@@ -39,11 +42,11 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
               title={item.title}
               value={item.value}
               description={item.description}
+              diffIcon={item.diffIcon}
               key={index}
-              diffIcon={item.diffIcon || null}
-              iconHeight={config?.iconHeight}
-              iconWidth={config?.iconWidth}
-              titleAtTop={config?.titleAtTop}
+              iconHeight={24}
+              iconWidth={24}
+              titleAtTop={true}
             />
           ))}
         </StatsContainer>

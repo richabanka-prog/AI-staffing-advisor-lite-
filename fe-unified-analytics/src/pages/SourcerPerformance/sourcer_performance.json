@@ -1,0 +1,1081 @@
+{
+    "metadata": {
+        "industry": "Healthcare",
+        "generated_on": "2025-06-20T10:02:59.748195Z",
+        "currency": "USD"
+    },
+    "overview": {
+        "dropdowns": [
+            "This month",
+            "Last month",
+            "Quarter\u2011to\u2011date"
+        ],
+        "data": {
+            "sourced_vs_target": {
+                "title": "Sourced vs target",
+                "current_month": "7/15 (47%)",
+                "diff": 2,
+                "icon": "eye-outlined",
+                "monthly_series": [
+                    {
+                        "month": "2025-01",
+                        "sourced": 5,
+                        "target": 15
+                    },
+                    {
+                        "month": "2025-02",
+                        "sourced": 8,
+                        "target": 15
+                    },
+                    {
+                        "month": "2025-03",
+                        "sourced": 6,
+                        "target": 15
+                    },
+                    {
+                        "month": "2025-04",
+                        "sourced": 10,
+                        "target": 15
+                    },
+                    {
+                        "month": "2025-05",
+                        "sourced": 9,
+                        "target": 15
+                    },
+                    {
+                        "month": "2025-06",
+                        "sourced": 7,
+                        "target": 15
+                    }
+                ],
+                "insight": "Sourcing is at 47\u202f% of the monthly goal. Historically, hitting \u226510 sourced candidates by day\u201120 correlates with 95\u202f% target attainment; you\u2019re at 7 today (on track)."
+            },
+            "candidates_outreached": {
+                "title": "Candidates outreached",
+                "current_month": 27,
+                "diff": -5,
+                "icon": "clicks-outlined",
+                "monthly_series": [
+                    {
+                        "month": "2025-01",
+                        "outreached": 25
+                    },
+                    {
+                        "month": "2025-02",
+                        "outreached": 30
+                    },
+                    {
+                        "month": "2025-03",
+                        "outreached": 28
+                    },
+                    {
+                        "month": "2025-04",
+                        "outreached": 32
+                    },
+                    {
+                        "month": "2025-05",
+                        "outreached": 26
+                    },
+                    {
+                        "month": "2025-06",
+                        "outreached": 27
+                    }
+                ],
+                "insight": "Outreach volume (27) is 8\u202f% below the 6\u2011month average (29.7). Slight uplift could close the sourced\u2011candidate gap."
+            },
+            "time_to_source": {
+                "title": "Time to source",
+                "current_month": 19,
+                "icon": "cpc-orange",
+                "diff": 2,
+                "monthly_series": [
+                    {
+                        "month": "2025-01",
+                        "days": 18
+                    },
+                    {
+                        "month": "2025-02",
+                        "days": 17
+                    },
+                    {
+                        "month": "2025-03",
+                        "days": 19
+                    },
+                    {
+                        "month": "2025-04",
+                        "days": 20
+                    },
+                    {
+                        "month": "2025-05",
+                        "days": 22
+                    },
+                    {
+                        "month": "2025-06",
+                        "days": 19
+                    }
+                ],
+                "insight": "Average time\u2011to\u2011source is 19\u202fdays, 1\u202fday faster than the 6\u2011month median (20\u202fdays) and 5\u202fdays faster than the healthcare\u2011industry benchmark (24\u202fdays)."
+            }
+        }
+    },
+    "quality_and_engagement": {
+        "dropdowns": [
+            "Qualified pipeline ratio",
+            "Engagement score"
+        ],
+        "qualified_pipeline_ratio": {
+            "current_month": 70,
+            "last_month_delta": -2,
+            "remarks": "Moderate"
+        },
+        "engagement_score": {
+            "current_month": 82,
+            "last_month_delta": 3,
+            "remarks": "Good"
+        },
+        "insight": "Pipeline quality dipped 2\u202fppts MoM to 71\u202f% (moderate) while engagement rose to 83 (good). Stronger engagement is offsetting a minor quality slide."
+    },
+    "updates": {
+        "count": 3,
+        "updates": [
+            {
+                "severity": "critical",
+                "message": "3 open roles with no sourcing activity in the last 7\u202fdays.",
+                "action_label": "Launch outreach"
+            },
+            {
+                "severity": "medium",
+                "message": "Outreach\u2011to\u2011source conversion dropped to 28\u202f%. Refine templates using best\u2011performing copy.",
+                "action_label": "Review templates"
+            },
+            {
+                "severity": "medium",
+                "message": "4 matching candidates identified in talent pool for Registered Nurses.",
+                "action_label": "Review profiles"
+            }
+        ],
+        "action": {
+            "candidates": [
+                {
+                    "name": "John Doe",
+                    "experience": "10 years",
+                    "location": "New York, NY",
+                    "match": 80,
+                    "notes": "John has a strong background in healthcare and is a great fit for the role."
+                },
+                {
+                    "name": "Sarah Chen",
+                    "experience": "8 years",
+                    "location": "San Francisco, CA",
+                    "match": 85,
+                    "notes": "Previously worked at major hospitals, specialized in critical care nursing."
+                },
+                {
+                    "name": "Michael Rodriguez",
+                    "experience": "12 years",
+                    "location": "Chicago, IL",
+                    "match": 75,
+                    "notes": "Strong leadership experience, managed nursing teams of 20+ people."
+                },
+                {
+                    "name": "Emily Williams",
+                    "experience": "6 years",
+                    "location": "Boston, MA",
+                    "match": 90,
+                    "notes": "Perfect skill match, currently seeking new opportunities in the area."
+                },
+                {
+                    "name": "James Wilson",
+                    "experience": "15 years",
+                    "location": "Seattle, WA",
+                    "match": 70,
+                    "notes": "Extensive experience in emergency medicine and trauma care."
+                }
+            ]
+        }
+    },
+    "my_performance": {
+        "dropdowns": [
+            "Sourced vs target",
+            "Sourced vs outreached",
+            "Time to source"
+        ],
+        "summary": {
+            "sourced": 8,
+            "diff": 2
+        },
+        "series": {
+            "sourced": [
+                5,
+                8,
+                6,
+                10,
+                9,
+                7
+            ],
+            "target": [
+                12,
+                15,
+                15,
+                15,
+                13,
+                11
+            ],
+            "outreached": [
+                25,
+                30,
+                28,
+                32,
+                26,
+                27
+            ],
+            "time_to_source": [
+                18,
+                17,
+                19,
+                20,
+                22,
+                19
+            ]
+        },
+        "insight": "60\u202f% of qualified sourcing came from campaigns launched in the first 10\u202fdays of each month\u2014front\u2011load outreach to stay ahead of targets."
+    },
+    "sourcing_conversion": {
+        "dropdowns": [
+            "Sourced\u2011to\u2011screened conversion",
+            "Sourced\u2011to\u2011interview conversion",
+            "Sourced\u2011to\u2011offer conversion"
+        ],
+        "series": {
+            "screened": [
+                68,
+                65,
+                75,
+                72,
+                66,
+                71
+            ],
+            "interview": [
+                35,
+                38,
+                40,
+                36,
+                34,
+                39
+            ],
+            "offer": [
+                20,
+                18,
+                22,
+                21,
+                19,
+                20
+            ]
+        },
+        "current_month": {
+            "screened": 71,
+            "interview": 39,
+            "offer": 20
+        },
+        "last_month_delta": {
+            "screened": 1,
+            "interview": 2,
+            "offer": 1
+        },
+        "insight": "Screen\u2011conversion held at 71\u202f% (<1\u202fppt var over 3\u202fmonths) but offer\u2011rate plateaued at ~20\u202f%. Prioritise late\u2011funnel nurturing."
+    },
+    "bias_monitor": {
+        "dropdowns": [
+            "Gender",
+            "Age group",
+            "Ethnicity"
+        ],
+        "gender": {
+            "Female": 65,
+            "Male": 20,
+            "Non-binary": 10,
+            "Unknown": 5
+        },
+        "age_group": {
+            "20\u201129": 30,
+            "30\u201139": 40,
+            "40\u201149": 20,
+            "50+": 10
+        },
+        "ethnicity": {
+            "White": 50,
+            "Asian": 20,
+            "Black": 15,
+            "Hispanic": 10,
+            "Other": 5
+        },
+        "insight": "Diversity mix skews female (65\u202f%) with balanced age split, but Black and Hispanic talent constitute just 25\u202f% combined\u2014below the 35\u202f% industry benchmark."
+    },
+    "engagement_breakdown": {
+        "summary": {
+            "engagement_score": 83,
+            "emails_sms_sent": 27,
+            "open_rate": 59,
+            "response_rate": 31
+        },
+        "insight": "Engagement recovered 5\u202fppts since March slump; response\u2011rate lifted to 33\u202f%, highest in 6\u202fmonths."
+    },
+    "period_over_period": {
+        "period_over_period_dropdowns": [
+            "Engagement score",
+            "Email/SMS sent",
+            "Open rate",
+            "Response rate"
+        ],
+        "series": {
+            "engagement_score": [
+                80,
+                85,
+                78,
+                86,
+                84,
+                83
+            ],
+            "email_sms_sent": [
+                25,
+                30,
+                28,
+                32,
+                26,
+                27
+            ],
+            "open_rate": [
+                60,
+                62,
+                61,
+                58,
+                57,
+                59
+            ],
+            "response_rate": [
+                30,
+                32,
+                31,
+                29,
+                28,
+                33
+            ]
+        }
+    },
+    "channel_breakdown": {
+        "dropdowns": [
+            "Sourced",
+            "Hired"
+        ],
+        "Sourced": {
+            "LinkedIn": 26,
+            "Indeed Resume DB": 23,
+            "Internal database": 14,
+            "Academic institutions": 14,
+            "Other": 15
+        },
+        "Hired": {
+            "LinkedIn": 30,
+            "Indeed Resume DB": 30,
+            "Internal database": 25,
+            "Academic institutions": 5,
+            "Other": 10
+        },
+        "insight": "Indeed delivers 25\u202f% of hires from 20\u202f% of sourcing effort\u2014yielding the best hire efficiency; consider reallocating budget from low\u2011yield academic channels."
+    },
+    "missed_talent_pool": {
+        "dropdowns": [],
+        "candidates_sourced_externally": 6,
+        "estimated_wasted_spend_to_hires": 320,
+        "estimated_wasted_spend_to_agency_fees": 220,
+        "estimated_wasted_spend": 540,
+        "avg_time_lost_per_role_days": 2.1,
+        "insight": "6 external hires equated to $540 lost spend and 2.1\u202fdays per role; internal rediscovery would have cut sourcing cost by 35\u202f%."
+    },
+    "leaderboard": {
+        "filters": [
+            "High sourcing volume",
+            "High outreach",
+            "Low time to source",
+            "High pipeline quality",
+            "High engagement"
+        ],
+        "current_position": 8,
+        "columns": [
+            "Rank",
+            "Sourcer",
+            "Open Requisitions",
+            "Candidates outreached",
+            "Candidates sourced",
+            "Avg Time to Source (days)",
+            "Qualified pipeline ratio",
+            "Engagement score",
+            "Email/SMS sent",
+            "Open rate",
+            "Response rate"
+        ],
+        "rows": {
+            "High sourcing volume": [
+                [
+                    1,
+                    "Shawn White",
+                    23,
+                    30,
+                    20,
+                    15,
+                    65,
+                    82,
+                    27,
+                    "60%",
+                    "59%"
+                ],
+                [
+                    2,
+                    "Emily Johnson",
+                    18,
+                    32,
+                    18,
+                    16,
+                    70,
+                    87,
+                    28,
+                    "62%",
+                    "58%"
+                ],
+                [
+                    3,
+                    "Olivia Brown",
+                    15,
+                    34,
+                    18,
+                    17,
+                    68,
+                    80,
+                    29,
+                    "61%",
+                    "57%"
+                ],
+                [
+                    4,
+                    "Liu Chen",
+                    17,
+                    24,
+                    16,
+                    19,
+                    71,
+                    88,
+                    30,
+                    "63%",
+                    "56%"
+                ],
+                [
+                    5,
+                    "Jacob Kim",
+                    20,
+                    80,
+                    15,
+                    19,
+                    71,
+                    88,
+                    31,
+                    "64%",
+                    "55%"
+                ],
+                [
+                    6,
+                    "Michael Thompson",
+                    22,
+                    90,
+                    15,
+                    20,
+                    67,
+                    84,
+                    32,
+                    "65%",
+                    "54%"
+                ],
+                [
+                    7,
+                    "Daniel Lee",
+                    12,
+                    120,
+                    12,
+                    21,
+                    64,
+                    83,
+                    33,
+                    "66%",
+                    "53%"
+                ],
+                [
+                    8,
+                    "Ava Davis",
+                    18,
+                    80,
+                    9,
+                    22,
+                    66,
+                    85,
+                    34,
+                    "67%",
+                    "52%"
+                ],
+                [
+                    9,
+                    "Jim Patrick",
+                    13,
+                    85,
+                    7,
+                    23,
+                    69,
+                    89,
+                    35,
+                    "68%",
+                    "51%"
+                ],
+                [
+                    10,
+                    "Sophia Martinez",
+                    21,
+                    60,
+                    5,
+                    24,
+                    63,
+                    81,
+                    36,
+                    "69%",
+                    "50%"
+                ]
+            ],
+            "High outreach": [
+                [
+                    1,
+                    "Emily Johnson",
+                    23,
+                    30,
+                    20,
+                    15,
+                    65,
+                    82,
+                    27,
+                    "60%",
+                    "59%"
+                ],
+                [
+                    2,
+                    "Shawn White",
+                    18,
+                    32,
+                    18,
+                    16,
+                    70,
+                    87,
+                    28,
+                    "62%",
+                    "58%"
+                ],
+                [
+                    3,
+                    "Olivia Brown",
+                    15,
+                    34,
+                    18,
+                    17,
+                    68,
+                    80,
+                    29,
+                    "61%",
+                    "57%"
+                ],
+                [
+                    4,
+                    "Liu Chen",
+                    17,
+                    24,
+                    16,
+                    19,
+                    71,
+                    88,
+                    30,
+                    "63%",
+                    "56%"
+                ],
+                [
+                    5,
+                    "Jacob Kim",
+                    20,
+                    80,
+                    15,
+                    19,
+                    71,
+                    88,
+                    31,
+                    "64%",
+                    "55%"
+                ],
+                [
+                    6,
+                    "Michael Thompson",
+                    22,
+                    90,
+                    15,
+                    20,
+                    67,
+                    84,
+                    32,
+                    "65%",
+                    "54%"
+                ],
+                [
+                    7,
+                    "Daniel Lee",
+                    12,
+                    120,
+                    12,
+                    21,
+                    64,
+                    83,
+                    33,
+                    "66%",
+                    "53%"
+                ],
+                [
+                    8,
+                    "Ava Davis",
+                    18,
+                    80,
+                    9,
+                    22,
+                    66,
+                    85,
+                    34,
+                    "67%",
+                    "52%"
+                ],
+                [
+                    9,
+                    "Jim Patrick",
+                    13,
+                    85,
+                    7,
+                    23,
+                    69,
+                    89,
+                    35,
+                    "68%",
+                    "51%"
+                ],
+                [
+                    10,
+                    "Sophia Martinez",
+                    21,
+                    60,
+                    5,
+                    24,
+                    63,
+                    81,
+                    36,
+                    "69%",
+                    "50%"
+                ]
+            ],
+            "Low time to source": [
+                [
+                    1,
+                    "Shawn White",
+                    23,
+                    30,
+                    20,
+                    15,
+                    65,
+                    82,
+                    27,
+                    "60%",
+                    "59%"
+                ],
+                [
+                    2,
+                    "Emily Johnson",
+                    18,
+                    32,
+                    18,
+                    16,
+                    70,
+                    87,
+                    28,
+                    "62%",
+                    "58%"
+                ],
+                [
+                    3,
+                    "Olivia Brown",
+                    15,
+                    34,
+                    18,
+                    17,
+                    68,
+                    80,
+                    29,
+                    "61%",
+                    "57%"
+                ],
+                [
+                    4,
+                    "Liu Chen",
+                    17,
+                    24,
+                    16,
+                    19,
+                    71,
+                    88,
+                    30,
+                    "63%",
+                    "56%"
+                ],
+                [
+                    5,
+                    "Jacob Kim",
+                    20,
+                    80,
+                    15,
+                    19,
+                    71,
+                    88,
+                    31,
+                    "64%",
+                    "55%"
+                ],
+                [
+                    6,
+                    "Michael Thompson",
+                    22,
+                    90,
+                    15,
+                    20,
+                    67,
+                    84,
+                    32,
+                    "65%",
+                    "54%"
+                ],
+                [
+                    7,
+                    "Daniel Lee",
+                    12,
+                    120,
+                    12,
+                    21,
+                    64,
+                    83,
+                    33,
+                    "66%",
+                    "53%"
+                ],
+                [
+                    8,
+                    "Ava Davis",
+                    18,
+                    80,
+                    9,
+                    22,
+                    66,
+                    85,
+                    34,
+                    "67%",
+                    "52%"
+                ],
+                [
+                    9,
+                    "Jim Patrick",
+                    13,
+                    85,
+                    7,
+                    23,
+                    69,
+                    89,
+                    35,
+                    "68%",
+                    "51%"
+                ],
+                [
+                    10,
+                    "Sophia Martinez",
+                    21,
+                    60,
+                    5,
+                    24,
+                    63,
+                    81,
+                    36,
+                    "69%",
+                    "50%"
+                ]
+            ],
+            "High pipeline quality": [
+                [
+                    1,
+                    "Shawn White",
+                    23,
+                    30,
+                    20,
+                    15,
+                    65,
+                    82,
+                    27,
+                    "60%",
+                    "59%"
+                ],
+                [
+                    2,
+                    "Emily Johnson",
+                    18,
+                    32,
+                    18,
+                    16,
+                    70,
+                    87,
+                    28,
+                    "62%",
+                    "58%"
+                ],
+                [
+                    3,
+                    "Olivia Brown",
+                    15,
+                    34,
+                    18,
+                    17,
+                    68,
+                    80,
+                    29,
+                    "61%",
+                    "57%"
+                ],
+                [
+                    4,
+                    "Liu Chen",
+                    17,
+                    24,
+                    16,
+                    19,
+                    71,
+                    88,
+                    30,
+                    "63%",
+                    "56%"
+                ],
+                [
+                    5,
+                    "Jacob Kim",
+                    20,
+                    80,
+                    15,
+                    19,
+                    71,
+                    88,
+                    31,
+                    "64%",
+                    "55%"
+                ],
+                [
+                    6,
+                    "Michael Thompson",
+                    22,
+                    90,
+                    15,
+                    20,
+                    67,
+                    84,
+                    32,
+                    "65%",
+                    "54%"
+                ],
+                [
+                    7,
+                    "Daniel Lee",
+                    12,
+                    120,
+                    12,
+                    21,
+                    64,
+                    83,
+                    33,
+                    "66%",
+                    "53%"
+                ],
+                [
+                    8,
+                    "Ava Davis",
+                    18,
+                    80,
+                    9,
+                    22,
+                    66,
+                    85,
+                    34,
+                    "67%",
+                    "52%"
+                ],
+                [
+                    9,
+                    "Jim Patrick",
+                    13,
+                    85,
+                    7,
+                    23,
+                    69,
+                    89,
+                    35,
+                    "68%",
+                    "51%"
+                ],
+                [
+                    10,
+                    "Sophia Martinez",
+                    21,
+                    60,
+                    5,
+                    24,
+                    63,
+                    81,
+                    36,
+                    "69%",
+                    "50%"
+                ]
+            ],
+            "High engagement": [
+                [
+                    1,
+                    "Shawn White",
+                    23,
+                    30,
+                    20,
+                    15,
+                    65,
+                    82,
+                    27,
+                    "60%",
+                    "59%"
+                ],
+                [
+                    2,
+                    "Emily Johnson",
+                    18,
+                    32,
+                    18,
+                    16,
+                    70,
+                    87,
+                    28,
+                    "62%",
+                    "58%"
+                ],
+                [
+                    3,
+                    "Olivia Brown",
+                    15,
+                    34,
+                    18,
+                    17,
+                    68,
+                    80,
+                    29,
+                    "61%",
+                    "57%"
+                ],
+                [
+                    4,
+                    "Liu Chen",
+                    17,
+                    24,
+                    16,
+                    19,
+                    71,
+                    88,
+                    30,
+                    "63%",
+                    "56%"
+                ],
+                [
+                    5,
+                    "Jacob Kim",
+                    20,
+                    80,
+                    15,
+                    19,
+                    71,
+                    88,
+                    31,
+                    "64%",
+                    "55%"
+                ],
+                [
+                    6,
+                    "Michael Thompson",
+                    22,
+                    90,
+                    15,
+                    20,
+                    67,
+                    84,
+                    32,
+                    "65%",
+                    "54%"
+                ],
+                [
+                    7,
+                    "Daniel Lee",
+                    12,
+                    120,
+                    12,
+                    21,
+                    64,
+                    83,
+                    33,
+                    "66%",
+                    "53%"
+                ],
+                [
+                    8,
+                    "Ava Davis",
+                    18,
+                    80,
+                    9,
+                    22,
+                    66,
+                    85,
+                    34,
+                    "67%",
+                    "52%"
+                ],
+                [
+                    9,
+                    "Jim Patrick",
+                    13,
+                    85,
+                    7,
+                    23,
+                    69,
+                    89,
+                    35,
+                    "68%",
+                    "51%"
+                ],
+                [
+                    10,
+                    "Sophia Martinez",
+                    21,
+                    60,
+                    5,
+                    24,
+                    63,
+                    81,
+                    36,
+                    "69%",
+                    "50%"
+                ]
+            ]
+        },
+        "insight": "Top performer Shawn White outpaces peers with 20 sourced hires from 23 requisitions, maintaining the fastest average TTS (15\u202fdays)."
+    }
+}

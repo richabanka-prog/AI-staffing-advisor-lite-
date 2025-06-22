@@ -11,7 +11,7 @@ import MissedOpportunities from "./widgets/MissedOpportunities";
 import Leaderboard from "./widgets/Leaderboard";
 
 
-import data from "./data.json";
+import data from "./sourcer_performance.json";
 
 export const WIDGETS = [
   [

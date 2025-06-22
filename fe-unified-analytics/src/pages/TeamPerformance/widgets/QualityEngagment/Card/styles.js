@@ -10,6 +10,7 @@ export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  flex: 1;
 `;
 export const Title = styled.h4`
   color: #374151;

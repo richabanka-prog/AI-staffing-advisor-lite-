@@ -26,13 +26,10 @@ const SimpleTableWidget = ({ data }) => {
     return getColumns(data);
   }, [data]);
 
-  const onSortFilterChange = (option) => {
-  };
-
-  // useEffect(() => {
-  //   if (!!filters?.sort && !!config?.sortOptions?.length)
-  //     setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
-  // }, [filters, config?.sortOptions]);
+  useEffect(() => {
+    if (!!data?.filters?.length)
+      setSortSelection(ss => ss || data.filters[0]);
+  }, [data?.filters?.length]);
 
   return (
     <SimpleTableWidgetContainer>
@@ -41,7 +38,7 @@ const SimpleTableWidget = ({ data }) => {
         <PerformanceFilters
           options={data?.filters}
           selected={sortSelection}
-          onChange={onSortFilterChange}
+          onChange={setSortSelection}
         />
       </Header>
       {
@@ -52,7 +49,7 @@ const SimpleTableWidget = ({ data }) => {
               <InfoText>Your current position is <b>{data?.current_position}th</b> in the leaderboard.</InfoText>
             </InfoBox>
             <DataTable
-              data={data?.rows}
+              data={data?.rows?.[sortSelection] || []}
               columns={columns}
               headerOptionsEnabled={false}
               page={page}

@@ -25,25 +25,10 @@ import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const tabs = ['Sourced vs outreached', 'Sourced vs target', 'Time to source'];
 
-const chartData = {
-  categories: [
-    'Laboratory',
-    'Physicians',
-    'Nursing',
-    'Pharmacy',
-    'Medical Technologists',
-    'Radiologic Technologists',
-    'Occupational Therapists',
-    'Physician Assistants',
-    'Respiratory Therapists',
-    'Dietary',
-  ],
-  sourced: [80, 90, 115, 50, 45, 40, 30, 50, 45, 35],
-  outreached: [30, 45, 50, 35, 30, 25, 30, 35, 25, 35],
-};
+const SourceComparison = ({ data }) => {
+  const [activeTab, setActiveTab] = useState(tabs[0]);
 
-const SourceComparison = () => {
-  const [activeTab, setActiveTab] = useState(0);
+  const [metric1, metric2] = activeTab.split(' vs ');
 
   const chartOptions = {
     chart: {
@@ -55,14 +40,13 @@ const SourceComparison = () => {
       text: null,
     },
     xAxis: {
-      categories: chartData.categories,
+      categories: data.data.map(item => item.department),
       lineColor: '#929AAF',
       lineWidth: 1,
       labels: {
         style: {
           color: '#777777',
           fontSize: '12px',
-          // fontFamily: 'SF Pro Text',
         },
       },
     },
@@ -76,11 +60,9 @@ const SourceComparison = () => {
         style: {
           color: '#777777',
           fontSize: '12px',
-          // fontFamily: 'SF Pro Text',
         },
       },
       tickAmount: 8,
-      max: 160,
     },
     plotOptions: {
       column: {
@@ -92,15 +74,15 @@ const SourceComparison = () => {
     },
     series: [
       {
-        name: 'Sourced',
-        data: chartData.sourced,
+        name: metric1,
+        data: data.data.map(item => item[metric1.toLowerCase()]),
         color: '#6E78D9',
       },
-      {
-        name: 'Outreached',
-        data: chartData.outreached,
+      ...(!!metric2 ? [{
+        name: metric2,
+        data: data.data.map(item => item[metric2.toLowerCase()]),
         color: '#C5CAE9',
-      },
+      }] : [])
     ],
     legend: {
       enabled: false,
@@ -113,34 +95,36 @@ const SourceComparison = () => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
+        if (!metric2) {
+          return renderToStaticMarkup(
+            <ChartTooltip
+              title={this.x}
+              label={this.series.name}
+              value={this.y.toString()}
+            />
+          );
+        }
+
+        const p1 = this.points?.find((p) => p.series.name === metric1);
+        const p2 = this.points?.find((p) => p.series.name === metric2);
+
+        const multiSeriesList = [
+          {
+            label: metric1,
+            value: p1.y.toString(),
+          },
+          {
+            label: metric2,
+            value: p2.y.toString(),
+          },
+        ];
+
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.x}
-            label={this.series.name}
-            value={this.y.toString()}
+            multiSeriesList={multiSeriesList}
           />
         );
-
-        // const p1 = this.points?.find((p) => p.series.name === display1);
-        // const p2 = this.points?.find((p) => p.series.name === display2);
-
-        // const multiSeriesList = [
-        //   {
-        //     label: display1,
-        //     value: p1.y.toString(),
-        //   },
-        //   {
-        //     label: display2,
-        //     value: p2.y.toString(),
-        //   },
-        // ];
-
-        // return renderToStaticMarkup(
-        //   <ChartTooltip
-        //     title={this.x}
-        //     multiSeriesList={multiSeriesList}
-        //   />
-        // );
       },
     },
   };
@@ -150,9 +134,9 @@ const SourceComparison = () => {
       <TabsContainer>
         {tabs.map((tab, index) => (
           <Tab
-            key={index}
-            isActive={activeTab === index}
-            onClick={() => setActiveTab(index)}
+            key={tab}
+            isActive={activeTab === tab}
+            onClick={() => setActiveTab(tab)}
           >
             {tab}
           </Tab>
@@ -161,8 +145,8 @@ const SourceComparison = () => {
 
       <Content>
         <MetricsContainer>
-          <MetricValue>320 /960</MetricValue>
-          <MetricLabel>58% sourcing goal achieved</MetricLabel>
+          <MetricValue>{data.metrics[activeTab].value}</MetricValue>
+          <MetricLabel>{data.metrics[activeTab]?.diff || ''}</MetricLabel>
         </MetricsContainer>
 
         <ChartContainer>
@@ -183,7 +167,7 @@ const SourceComparison = () => {
         <InsightBox>
           <Icon name="ai" />
           <InsightText>
-            Nursing achieves 82% outreach-to-source conversion vs 68% average. Replicate their messaging templates to boost Physicians from 68% to 75%+, 15 more qualified candidates/month.
+            {data.insights}
           </InsightText>
         </InsightBox>
       </Content>

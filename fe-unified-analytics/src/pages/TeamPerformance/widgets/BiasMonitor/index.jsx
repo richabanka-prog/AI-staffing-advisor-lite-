@@ -37,8 +37,8 @@ const BiasMonitor = ({ data }) => {
   const chartOptions = {
     chart: {
       type: 'pie',
-      height: 250,
-      width: 250,
+      height: 220,
+      width: 220,
       backgroundColor: 'transparent',
     },
     title: {
@@ -116,7 +116,7 @@ const BiasMonitor = ({ data }) => {
           {
             Object.entries(data[selectedMetric.key]).map(([key, value], index) => (
               <LegendItem key={index}>
-                <LegendColor color={COLORS[index]} />
+                <LegendColor color={COLORS[index % COLORS.length]} />
                 <LegendText>{key} ({value}%)</LegendText>
               </LegendItem>
             ))

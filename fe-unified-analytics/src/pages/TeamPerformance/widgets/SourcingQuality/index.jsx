@@ -22,21 +22,27 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const departments = [
-  'Laboratory',
-  'Physicians',
-  'Nursing',
-  'Pharmacy',
-  'Medical Technologists',
-  'Radiologic Technologists',
-  'Occupational Therapists',
-  'Physician Assistants',
-];
+// const departments = [
+//   'Laboratory',
+//   'Physicians',
+//   'Nursing',
+//   'Pharmacy',
+//   'Medical Technologists',
+//   'Radiologic Technologists',
+//   'Occupational Therapists',
+//   'Physician Assistants',
+// ];
 
-const data = [60, 70, 70, 70, 75, 82, 48, 90];
+// const data = [60, 70, 70, 70, 75, 82, 48, 90];
 
-const SourcingQuality = () => {
+const SourcingQuality = ({ data }) => {
   const [selectedMetric, setSelectedMetric] = useState({ key: "Sourced-to-screened conversion", display: "Sourced-to-screened conversion" });
+
+  const series = [{
+    name: selectedMetric.display,
+    data: data.data.map(item => item[selectedMetric.key]),
+    showInLegend: false,
+  }]
 
   const chartOptions = {
     chart: {
@@ -48,7 +54,7 @@ const SourcingQuality = () => {
       text: null,
     },
     xAxis: {
-      categories: departments,
+      categories: data.data.map(item => item.Department),
     },
     yAxis: {
       title: null,
@@ -65,21 +71,16 @@ const SourcingQuality = () => {
         color: '#6E78D9',
       },
     },
-    series: [{
-      name: selectedMetric,
-      data: data,
-      showInLegend: false,
-    }],
+    series,
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
-        console.log("this", this)
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.x}
-            label={this.series.name.key}
+            label={this.series.name}
             value={this.y.toString()}
           />
         );

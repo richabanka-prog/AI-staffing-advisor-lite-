@@ -18,62 +18,34 @@ import {
 
 import Title from '../../../../components/common/Title';
 
-const data = [
-  {
-    department: 'Medical Technologists',
-    rolesAtRisk: 5,
-    pipelineFill: 45,
-    issues: 'Low outreach volume + limited candidate pool for senior roles',
-  },
-  {
-    department: 'Nursing',
-    rolesAtRisk: 3,
-    pipelineFill: 42,
-    issues: 'Night shift positions + high competition from other hospitals',
-  },
-  {
-    department: 'Pharmacy',
-    rolesAtRisk: 3,
-    pipelineFill: 38,
-    issues: 'Specialized certifications required + limited local talent',
-  },
-  {
-    department: 'Physicians',
-    rolesAtRisk: 2,
-    pipelineFill: 35,
-    issues: 'High competition from retail chains + salary expectations',
-  },
-];
-
-const PipelineRiskAlerts = () => {
+const PipelineRiskAlerts = ({ data }) => {
   return (
     <Container>
       <Header>
         <Title text="Pipeline risk alerts" />
         <Description>
-          Departments with high-risk roles that may miss pipeline targets.
+          {data.summary}
         </Description>
       </Header>
 
       <Table>
         <TableHeader>
-          <TableHeaderCell>Department</TableHeaderCell>
-          <TableHeaderCell>No. of roles at risk</TableHeaderCell>
-          <TableHeaderCell>Average pipeline fill</TableHeaderCell>
-          <TableHeaderCell>Top issues</TableHeaderCell>
+          {data.columns.map((column, index) => (
+            <TableHeaderCell key={index}>{column}</TableHeaderCell>
+          ))}
         </TableHeader>
 
-        {data.map((row, index) => (
+        {data.data.map((row, index) => (
           <TableRow key={index}>
             <DepartmentCell>{row.department}</DepartmentCell>
-            <RiskBadge>{row.rolesAtRisk} roles</RiskBadge>
+            <RiskBadge>{row.roles_at_risk} roles</RiskBadge>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <ProgressBarContainer>
-                <ProgressBar value={row.pipelineFill} />
+                <ProgressBar value={row.average_pipeline_fill} />
               </ProgressBarContainer>
-              <ProgressValue>{row.pipelineFill}%</ProgressValue>
+              <ProgressValue>{row.average_pipeline_fill}%</ProgressValue>
             </div>
-            <IssueCell>{row.issues}</IssueCell>
+            <IssueCell>{row.top_issue}</IssueCell>
           </TableRow>
         ))}
       </Table>
