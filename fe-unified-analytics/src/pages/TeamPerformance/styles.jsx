@@ -54,6 +54,12 @@ export const Row = styled.div`
     min-height: 350px;
     height: 100%;
   }
+
+  &:first-child {
+    & > * {
+      min-height: 250px;
+    }
+  }
 `;
 
 export const SkeletonContainer = styled.div`

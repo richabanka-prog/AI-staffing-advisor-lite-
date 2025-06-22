@@ -23,7 +23,7 @@ import {
 import Icon from '../../../../components/common/Icon';
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
-const tabs = ['Sourced vs outreached', 'Sourced vs target', 'Time to source'];
+const tabs = ['Sourced vs outreached', 'Sourced vs Target', 'Time to source'];
 
 const SourceComparison = ({ data }) => {
   const [activeTab, setActiveTab] = useState(tabs[0]);
@@ -72,17 +72,29 @@ const SourceComparison = ({ data }) => {
         stacking: 'normal',
       },
     },
+    // series: [
+    //   {
+    //     name: metric1,
+    //     data: data.data.map(item => item[metric1.toLowerCase()]),
+    //     color: '#6E78D9',
+    //   },
+    //   ...(!!metric2 ? [{
+    //     name: metric2,
+    //     data: data.data.map(item => item[metric2.toLowerCase()]),
+    //     color: '#C5CAE9',
+    //   }] : [])
+    // ],
     series: [
+      ...(!!metric2 ? [{
+        name: metric2,
+        data: data.data.map(item => item[metric2.toLowerCase()]),
+        color: '#C5CAE9',
+      }] : []),
       {
         name: metric1,
         data: data.data.map(item => item[metric1.toLowerCase()]),
         color: '#6E78D9',
       },
-      ...(!!metric2 ? [{
-        name: metric2,
-        data: data.data.map(item => item[metric2.toLowerCase()]),
-        color: '#C5CAE9',
-      }] : [])
     ],
     legend: {
       enabled: false,
@@ -156,12 +168,16 @@ const SourceComparison = ({ data }) => {
         <Legend>
           <LegendItem>
             <LegendColor color="#6E78D9" />
-            <LegendLabel>Sourced</LegendLabel>
+            <LegendLabel>{metric1}</LegendLabel>
           </LegendItem>
-          <LegendItem>
-            <LegendColor color="#C5CAE9" />
-            <LegendLabel>Outreached</LegendLabel>
-          </LegendItem>
+          {
+            !!metric2 && (
+              <LegendItem>
+                <LegendColor color="#C5CAE9" />
+                <LegendLabel>{metric2}</LegendLabel>
+              </LegendItem>
+            )
+          }
         </Legend>
 
         <InsightBox>
