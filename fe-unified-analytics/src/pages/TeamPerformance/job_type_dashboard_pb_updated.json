@@ -1,0 +1,667 @@
+{
+  "metadata": {
+    "industry": "Healthcare",
+    "generated_on": "2025-06-20T10:02:59.748195Z",
+    "currency": "USD",
+    "filters": [
+      {
+        "title": "Job class",
+        "options": [
+          {
+            "title": "Nursing"
+          },
+          {
+            "title": "Physicians assistant"
+          },
+          {
+            "title": "Pharmacy"
+          },
+          {
+            "title": "Laboratory"
+          },
+          {
+            "title": "Occupational therapists"
+          }
+        ]
+      },
+      {
+        "title": "Job type",
+        "options": [
+          {
+            "title": "Hard to fill"
+          },
+          {
+            "title": "Easy to fill"
+          }
+        ]
+      },
+      {
+        "title": "Hospital",
+        "options": [
+          {
+            "title": "Hospital 1"
+          },
+          {
+            "title": "Hospital 2"
+          },
+          {
+            "title": "Hospital 3"
+          },
+          {
+            "title": "Hospital 4"
+          }
+        ]
+      },
+      {
+        "title": "Location",
+        "options": [
+          {
+            "title": "New York"
+          },
+          {
+            "title": "Los Angeles"
+          },
+          {
+            "title": "Chicago"
+          },
+          {
+            "title": "Houston"
+          }
+        ]
+      },
+      {
+        "title": "Sourcer performance",
+        "radioOptions": [
+          "Top 10 performers",
+          "Bottom 10 performers"
+        ],
+        "options": [
+          {
+            "title": "By sourcing volume"
+          },
+          {
+            "title": "By outreach activity"
+          },
+          {
+            "title": "By engagement score"
+          },
+          {
+            "title": "By time to source"
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": {
+      "active_sourcers": {
+        "title": "Active sourcers",
+        "value": 241,
+        "icon": "demand"
+      },
+      "average_roles_per_sourcer": {
+        "title": "Average roles per sourcer",
+        "value": 26,
+        "icon": "live-jobs"
+      }
+    },
+    "insight": "241 sourcerers hunt hard\u2011to\u2011fill talent, each handling ~26 specialised roles\u2014focus coaching time here."
+  },
+  "sourcing_summary": {
+    "sourced_vs_target": {
+      "title": "Candidates sourced vs target",
+      "current_month": "3500/6300",
+      "diff": 320,
+      "icon": "spend"
+    },
+    "candidates_outreached": {
+      "title": "Candidates outreached",
+      "current_month": 9100,
+      "diff": 1500,
+      "icon": "hires"
+    },
+    "time_to_source": {
+      "title": "Average time to source",
+      "current_month": "19 days",
+      "icon": "fill-rate",
+      "diff": -1
+    }
+  },
+  "quality_and_engagement": {
+    "summary": {
+      "qualified_pipeline_ratio": {
+        "title": "Qualified pipeline",
+        "value": "68%",
+        "diff": 2
+      },
+      "engagement_score": {
+        "title": "Engagement score",
+        "value": "82/100",
+        "diff": 1
+      }
+    }
+  },
+  "sourced_comparison": {
+    "metrics": {
+      "Sourced vs outreached": {
+        "value": "3500/9100",
+        "diff": "38% outreach\u2011to\u2011source conversion"
+      },
+      "Sourced vs target": {
+        "value": "3500/6300",
+        "diff": "55.6% of goal achieved"
+      },
+      "Time to source": {
+        "value": "19 days"
+      }
+    },
+    "data": [
+      {
+        "department": "Liam Chen",
+        "sourced": 500,
+        "outreached": 1300,
+        "target": 900,
+        "time_to_source": 19
+      },
+      {
+        "department": "Mia Wilson",
+        "sourced": 480,
+        "outreached": 1248,
+        "target": 864,
+        "time_to_source": 19
+      },
+      {
+        "department": "Noah Davis",
+        "sourced": 450,
+        "outreached": 1170,
+        "target": 810,
+        "time_to_source": 19
+      },
+      {
+        "department": "Olivia Martinez",
+        "sourced": 400,
+        "outreached": 1040,
+        "target": 720,
+        "time_to_source": 20
+      },
+      {
+        "department": "Pablo Lopez",
+        "sourced": 350,
+        "outreached": 910,
+        "target": 630,
+        "time_to_source": 20
+      },
+      {
+        "department": "Qi Zhang",
+        "sourced": 300,
+        "outreached": 780,
+        "target": 540,
+        "time_to_source": 20
+      },
+      {
+        "department": "Riya Mehta",
+        "sourced": 280,
+        "outreached": 728,
+        "target": 504,
+        "time_to_source": 21
+      },
+      {
+        "department": "Samuel Carter",
+        "sourced": 260,
+        "outreached": 676,
+        "target": 468,
+        "time_to_source": 21
+      },
+      {
+        "department": "Tanya Ivanova",
+        "sourced": 240,
+        "outreached": 624,
+        "target": 432,
+        "time_to_source": 21
+      },
+      {
+        "department": "Uri Rosen",
+        "sourced": 240,
+        "outreached": 624,
+        "target": 432,
+        "time_to_source": 20
+      }
+    ],
+    "insights": [
+      "Liam Chen contributes 500 of 3500 sourced (14%); share their tactics to lift peers.",
+      "Tanya Ivanova is at 240/432 sourced (56% of quota)\u2014set weekly micro\u2011goals to close the gap.",
+      "Overall fill\u2011rate is 56% with 2.6 outreaches per sourced candidate; optimise cadence to hit 100\u202f% target."
+    ]
+  },
+  "sourcing_quality": {
+    "data": [
+      {
+        "Department": "Liam Chen",
+        "Sourced-to-screened conversion": 55,
+        "Sourced-to-interview conversion": 50,
+        "Sourced-to-offer conversion": 47
+      },
+      {
+        "Department": "Mia Wilson",
+        "Sourced-to-screened conversion": 55,
+        "Sourced-to-interview conversion": 50,
+        "Sourced-to-offer conversion": 47
+      },
+      {
+        "Department": "Noah Davis",
+        "Sourced-to-screened conversion": 55,
+        "Sourced-to-interview conversion": 50,
+        "Sourced-to-offer conversion": 47
+      },
+      {
+        "Department": "Olivia Martinez",
+        "Sourced-to-screened conversion": 55,
+        "Sourced-to-interview conversion": 50,
+        "Sourced-to-offer conversion": 47
+      },
+      {
+        "Department": "Pablo Lopez",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 45,
+        "Sourced-to-offer conversion": 42
+      },
+      {
+        "Department": "Qi Zhang",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 45,
+        "Sourced-to-offer conversion": 42
+      },
+      {
+        "Department": "Riya Mehta",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 45,
+        "Sourced-to-offer conversion": 42
+      },
+      {
+        "Department": "Samuel Carter",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 45,
+        "Sourced-to-offer conversion": 42
+      },
+      {
+        "Department": "Tanya Ivanova",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 45,
+        "Sourced-to-offer conversion": 42
+      },
+      {
+        "Department": "Uri Rosen",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 45,
+        "Sourced-to-offer conversion": 42
+      }
+    ],
+    "insights": [
+      "Average sourced\u2011to\u2011screened conversion is 52%\u2014aim for +5\u202fpp via tighter matching.",
+      "Top performer Liam Chen converts 50% to interview; replicate their qualifying questions.",
+      "Lowest offer conversion is Pablo Lopez at 42%; run post\u2011interview coaching to lift acceptance."
+    ]
+  },
+  "bias_monitor": {
+    "dropdowns": [
+      "Gender",
+      "Age group",
+      "Ethnicity"
+    ],
+    "gender": {
+      "Female": 65,
+      "Male": 20,
+      "Non-binary": 10,
+      "Unknown": 5
+    },
+    "age_group": {
+      "20\u201129": 30,
+      "30\u201139": 40,
+      "40\u201149": 20,
+      "50+": 10
+    },
+    "ethnicity": {
+      "White": 50,
+      "Asian": 20,
+      "Black": 15,
+      "Hispanic": 10,
+      "Other": 5
+    },
+    "insight": "Diversity mix skews female (65\u202f%) with balanced age split, but Black and Hispanic talent constitute just 25\u202f% combined\u2014below the 35\u202f% industry benchmark."
+  },
+  "engagement_breakdown": {
+    "metrics": {
+      "engagement_score": 82,
+      "email_sms_sent": {
+        "progress": 0,
+        "display": 9100
+      },
+      "open_rate": {
+        "progress": 59,
+        "display": "4550 (50%)"
+      },
+      "response_rate": {
+        "progress": 31,
+        "display": "1365 (30%)"
+      }
+    },
+    "data": [
+      {
+        "date": "2025-06-01",
+        "engagement_score": 87
+      },
+      {
+        "date": "2025-05-01",
+        "engagement_score": 87
+      },
+      {
+        "date": "2025-04-01",
+        "engagement_score": 87
+      },
+      {
+        "date": "2025-03-01",
+        "engagement_score": 83
+      },
+      {
+        "date": "2025-02-01",
+        "engagement_score": 84
+      },
+      {
+        "date": "2025-01-01",
+        "engagement_score": 84
+      }
+    ]
+  },
+  "compare_by_department": {
+    "data": [
+      {
+        "department": "Liam Chen",
+        "engagement_score": 83,
+        "email_sms_sent": 1300,
+        "open_rate": 650,
+        "response_rate": 195
+      },
+      {
+        "department": "Mia Wilson",
+        "engagement_score": 85,
+        "email_sms_sent": 1248,
+        "open_rate": 624,
+        "response_rate": 187
+      },
+      {
+        "department": "Noah Davis",
+        "engagement_score": 81,
+        "email_sms_sent": 1170,
+        "open_rate": 585,
+        "response_rate": 175
+      },
+      {
+        "department": "Olivia Martinez",
+        "engagement_score": 82,
+        "email_sms_sent": 1040,
+        "open_rate": 520,
+        "response_rate": 156
+      },
+      {
+        "department": "Pablo Lopez",
+        "engagement_score": 80,
+        "email_sms_sent": 910,
+        "open_rate": 455,
+        "response_rate": 136
+      },
+      {
+        "department": "Qi Zhang",
+        "engagement_score": 79,
+        "email_sms_sent": 780,
+        "open_rate": 390,
+        "response_rate": 117
+      },
+      {
+        "department": "Riya Mehta",
+        "engagement_score": 78,
+        "email_sms_sent": 728,
+        "open_rate": 364,
+        "response_rate": 109
+      },
+      {
+        "department": "Samuel Carter",
+        "engagement_score": 81,
+        "email_sms_sent": 676,
+        "open_rate": 338,
+        "response_rate": 101
+      },
+      {
+        "department": "Tanya Ivanova",
+        "engagement_score": 80,
+        "email_sms_sent": 624,
+        "open_rate": 312,
+        "response_rate": 93
+      },
+      {
+        "department": "Uri Rosen",
+        "engagement_score": 77,
+        "email_sms_sent": 624,
+        "open_rate": 312,
+        "response_rate": 93
+      }
+    ],
+    "filters": {
+      "Metric": [
+        "Engagement score",
+        "Email/SMS sent",
+        "Open rate",
+        "Response rate"
+      ]
+    },
+    "insights": [
+      "Mia Wilson tops engagement for hard\u2011to\u2011fill roles\u2014share her follow\u2011up schedule."
+    ]
+  },
+  "channel_breakdown": {
+    "dropdowns": [
+      "Sourced",
+      "Hired"
+    ],
+    "Sourced": {
+      "LinkedIn": 30,
+      "Indeed Resume DB": 30,
+      "Internal database": 25,
+      "Academic institutions": 5,
+      "Other": 10
+    },
+    "Hired": {
+      "LinkedIn": 32,
+      "Indeed Resume DB": 28,
+      "Internal database": 25,
+      "Academic institutions": 7,
+      "Other": 8
+    },
+    "insight": "LinkedIn and Indeed Resume DB together account for 60% of sourcing effort and 60% of hires\u2014double\u2011down on these channels while piloting academic partnerships."
+  },
+  "missed_talent_pool": {
+    "dropdowns": [],
+    "candidates_sourced_externally": 77,
+    "estimated_wasted_spend_to_hires": 1680,
+    "estimated_wasted_spend_to_agency_fees": 1120,
+    "estimated_wasted_spend": 2800,
+    "avg_time_lost_per_role_days": 3.2,
+    "insight": "77 hard\u2011to\u2011fill hires cost roughly $2,800. Scale alumni referrals to cut this 30\u202f%."
+  },
+  "pipeline_risk_alerts": {
+    "summary": "Departments with high-risk roles that may miss pipeline targets.",
+    "columns": [
+      "Department",
+      "No. of roles at risk",
+      "Average pipeline fill",
+      "Top issues"
+    ],
+    "data": [
+      {
+        "department": "Liam Chen",
+        "roles_at_risk": 3,
+        "average_pipeline_fill": 55,
+        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+      },
+      {
+        "department": "Mia Wilson",
+        "roles_at_risk": 5,
+        "average_pipeline_fill": 55,
+        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+      },
+      {
+        "department": "Noah Davis",
+        "roles_at_risk": 2,
+        "average_pipeline_fill": 55,
+        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+      },
+      {
+        "department": "Olivia Martinez",
+        "roles_at_risk": 5,
+        "average_pipeline_fill": 55,
+        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+      },
+      {
+        "department": "Pablo Lopez",
+        "roles_at_risk": 3,
+        "average_pipeline_fill": 50,
+        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+      }
+    ]
+  },
+  "performance_breakdown": {
+    "columns": [
+      "Department",
+      "Open Requisitions",
+      "Outreached",
+      "Candidates sourced",
+      "Avg Time to Source (days)",
+      "Qualified pipeline ratio",
+      "Engagement score",
+      "Email/SMS sent",
+      "Open rate",
+      "Response rate"
+    ],
+    "rows": [
+      [
+        "Liam Chen",
+        900,
+        1300,
+        500,
+        19,
+        "55%",
+        83,
+        1300,
+        650,
+        195
+      ],
+      [
+        "Mia Wilson",
+        864,
+        1248,
+        480,
+        19,
+        "55%",
+        85,
+        1248,
+        624,
+        187
+      ],
+      [
+        "Noah Davis",
+        810,
+        1170,
+        450,
+        19,
+        "55%",
+        81,
+        1170,
+        585,
+        175
+      ],
+      [
+        "Olivia Martinez",
+        720,
+        1040,
+        400,
+        20,
+        "55%",
+        82,
+        1040,
+        520,
+        156
+      ],
+      [
+        "Pablo Lopez",
+        630,
+        910,
+        350,
+        20,
+        "50%",
+        80,
+        910,
+        455,
+        136
+      ],
+      [
+        "Qi Zhang",
+        540,
+        780,
+        300,
+        20,
+        "50%",
+        79,
+        780,
+        390,
+        117
+      ],
+      [
+        "Riya Mehta",
+        504,
+        728,
+        280,
+        21,
+        "50%",
+        78,
+        728,
+        364,
+        109
+      ],
+      [
+        "Samuel Carter",
+        468,
+        676,
+        260,
+        21,
+        "50%",
+        81,
+        676,
+        338,
+        101
+      ],
+      [
+        "Tanya Ivanova",
+        432,
+        624,
+        240,
+        21,
+        "50%",
+        80,
+        624,
+        312,
+        93
+      ],
+      [
+        "Uri Rosen",
+        432,
+        624,
+        240,
+        20,
+        "50%",
+        77,
+        624,
+        312,
+        93
+      ]
+    ]
+  }
+}

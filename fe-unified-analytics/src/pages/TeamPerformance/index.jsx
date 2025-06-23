@@ -14,9 +14,9 @@ import GlobalFilters from "./GlobalFilters";
 
 import { getWidgets } from "./helpers";
 import mainData from "./main_dashboard_v5.json";
-import jobClassData from "./updated_job_class_subset.json";
-import jobTypeData from "./updated_job_type_subset.json";
-import sourcerPerformanceData from "./updated_sourcer_performance_subset.json";
+import jobClassData from "./job_class_dashboard_pb_updated.json";
+import jobTypeData from "./job_type_dashboard_pb_updated.json";
+import sourcerPerformanceData from "./sourcer_dashboard_pb_updated.json";
 
 import Button from "../../components/common/Button";
 
