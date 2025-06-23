@@ -87,22 +87,22 @@ export const costOverviewConfig = {
    "dataConfig": [
        {
            "title": "Total spend",
-           "metricKey": "Spend",
+           "metricKey": "Total Spend",
            "type": "averageDays",
            "diffType": "reverse",
            "diffKey": "Spend Diff"
        },
        {
            "title": "CPC",
-           "metricKey": "CPC",
-           "type": "averageDays",
+           "metricKey": "CPC", 
+           "type": "currency",
            "diffType": "reverse",
            "diffKey": "CPC Diff"
        },
        {
            "title": "Cost per Conversion",
            "metricKey": "Cost per Conversion",
-           "type": "averageDays",
+           "type": "currency",
            "diffType": "reverse",
            "diffKey": "Cost per Conversion Diff"
        },

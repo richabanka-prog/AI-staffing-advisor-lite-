@@ -73,10 +73,10 @@ export const buildFilterProps = ({ filters, config }) => {
 export const campaignOverviewConfig = {
    "showTitle": true,
    "title": "Campaign overview by",
-   "label": "Spend",
+   "label": "Campaign",
    "labelKey": "Campaign Segments",
    "metricKey": "dynamic",
-   "metricValueFilter" : "filter2",
+   "metricValueFilter" : "metricFilters",
    "optionSelection": true,
    "colors": [
        "#649EF5",
@@ -87,7 +87,7 @@ export const campaignOverviewConfig = {
    ],
    "filters": [
      {
-         "name": "filter1",
+         "name": "triggerFilters",
          "isTrigger": true,
          "updateKey": "breakdown_by_cs.medium_param",
          "optionIdKey": "key",
@@ -100,7 +100,7 @@ export const campaignOverviewConfig = {
          ]
      },
      {
-         "name": "filter2",
+         "name": "metricFilters",
          "optionIdKey": "key",
          "optionValueKey": "metricKey",
          "optionPercentageKey": "percentageKey",
@@ -108,42 +108,58 @@ export const campaignOverviewConfig = {
              {
                  "display": "Impressions",
                  "percentageKey": "Impressions Percent",
-                 "metricKey": "Impressions"
+                 "metricKey": "Impressions",
+                 "type": "number",
+                 "label": "impressions"
              },
              {
                  "display": "Clicks",
                  "percentageKey": "Clicks Percent",
-                 "metricKey": "Clicks"
+                 "metricKey": "Clicks",
+                 "type": "number",
+                 "label": "clicks"
              },
              {
                  "display": "Conversions",
                  "percentageKey": "Conversions Percent",
-                 "metricKey": "Conversions"
+                 "metricKey": "Conversions",
+                 "type": "number",
+                 "label": "conversions"
              },
              {
                  "display": "CTR",
                  "percentageKey": "CTR Percent",
-                 "metricKey": "CTR"
+                 "metricKey": "CTR",
+                 "type": "percentage",
+                 "label": "CTR"
              },
              {
                  "display": "Spend",
                  "percentageKey": "Spend Percent",
-                 "metricKey": "Spend"
+                 "metricKey": "Spend",
+                 "type": "currency",
+                 "label": "spend"
              },
              {
                  "display": "CPC",
                  "percentageKey": "CPC Percent",
-                 "metricKey": "CPC"
+                 "metricKey": "CPC",
+                 "type": "currency",
+                 "label": "CPC"
              },
              {
                  "display": "CPM",
                  "percentageKey": "CPM Percent",
-                 "metricKey": "CPM"
+                 "metricKey": "CPM",
+                 "type": "currency",
+                 "label": "CPM"
              },
              {
                  "display": "Total Campaigns",
                  "percentageKey": "Total Campaigns Percent",
-                 "metricKey": "Total Campaigns"
+                 "metricKey": "Total Campaigns",
+                 "type": "number",
+                 "label": "campaigns"
              },
          ]
      }

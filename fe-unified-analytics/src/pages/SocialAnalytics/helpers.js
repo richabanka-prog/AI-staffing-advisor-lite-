@@ -60,8 +60,8 @@ export const buildPayload = ({
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
-    const enabled = loadAll || index <= 5
-
+    // const enabled = loadAll || index <= 5
+    const enabled = true;
     return {
       queryKey,
       payload,

@@ -1,10 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { DropdownContainer, Button, OptionsContainer, Option } from '../Dropdown/styles'
 import useOnClickOutside from '../../../utils/useOnClickOutside'
-import Tooltip from '../Tooltip'
 import Icon from '../Icon'
 import { DEVICE_SIZES_PX } from '../../../constants/AppConstants'
-import { CheckboxContainer } from './styles'
+import Tooltip from '../Tooltip'
+import { CheckboxContainer, SubmitButton, OptionsContainer, DropdownContainer, Button, OptionsList, CustomTooltip } from './styles'
 import Checkbox from '../Checkbox'
 
 const DropdownWithMultiSelect = ({
@@ -22,74 +21,90 @@ const DropdownWithMultiSelect = ({
    customOptionsContainerStyle,
    customOptionStyle,
    displayFormatter = (value) => value,
-   style,
    uiConfig,
    className,
    isOpen = false,
    showSelected = true,
    placeholder = "Please select options",
+   disabledTextColor = "#CBD5E0",
    ...props
-}) => {
+   }) => {
    const [isDropdownActive, toggleDropdown] = useState(false);
+   const [optionsSelected, setOptionsSelected] = useState(() => {
+    if(Array.isArray(selected)) {
+      return selected;
+    }
+    return [];
+   });
+   const [isSubmitButtonDisabled, setIsSubmitButtonDisabled] = useState(false);
+   const [tooltipOptionId, setTooltipOptionId] = useState(null);
    const wrapperRef = useRef(null);
-
-   useOnClickOutside(wrapperRef, () => {
-      onClose();
-   });
-
+ 
    const displayValue = useMemo(() => {
-      if (!!selected && Array.isArray(selected) && selected.length > 0) {
-         return displayFormatter(selected);
-      }
-      return placeholder;
+     if (selected?.length > 0) {
+       return displayFormatter(selected);
+     }
+     return placeholder;
    }, [selected, displayFormatter, placeholder]);
-
+ 
    const handleOnChange = (option) => {
-      if (!onChange) return;
-      
-      let newSelected = [];
-      
-      if (!selected || !Array.isArray(selected)) {
-         newSelected = [option];
-      } else {
-         const isSelected = selected.find(s => s[idKey] === option[idKey]);
-         
-         if (isSelected) {
-            if (selected.length > minSelectionLimit) {
-               newSelected = selected.filter(s => s[idKey] !== option[idKey]);
-            } else {
-               newSelected = selected;
-            }
-         } else {
-            if (selected.length < maxSelectionLimit) {
-               newSelected = [...selected, option];
-            } else {
-               newSelected = [...selected.slice(1), option];
-            }
-         }
-      }
-      
-      onChange(newSelected);
+     const isSelected = optionsSelected?.find((s) => s[idKey] === option[idKey]);
+     let updatedOptionsSelected = [...optionsSelected];
+     if (!!isSelected) {
+       updatedOptionsSelected = optionsSelected.filter((s) => s[idKey] !== option[idKey]);
+       if(updatedOptionsSelected.length < minSelectionLimit) {
+        setIsSubmitButtonDisabled(true);
+       } else {
+        setIsSubmitButtonDisabled(false);
+       }
+     } else {
+       if(updatedOptionsSelected.length < maxSelectionLimit) {
+        updatedOptionsSelected = [...optionsSelected, option];
+       }
+       if(updatedOptionsSelected.length >= minSelectionLimit) {
+        setIsSubmitButtonDisabled(false);
+       } else {
+        setIsSubmitButtonDisabled(true);
+       }
+     }
+     onChange(updatedOptionsSelected);
+     setOptionsSelected(updatedOptionsSelected);
    };
-   
-   useEffect(() => {
-      if (isOpen) {
-         toggleDropdown(true);
-      }
-   }, [isOpen]);
+ 
+   const isOptionDisabled = (option) => {
+     const isSelected = selected?.find((s) => s[idKey] === option[idKey]);
+     return selected?.length >= maxSelectionLimit && !isSelected;
+   };
+ 
+   const handleDone = () => {
+     if (!isSubmitButtonDisabled) {
+       onSubmit?.(selected);
+       toggleDropdown(false);
+       onClose();
+     }
+   };
 
    useOnClickOutside(wrapperRef, () => {
-      if (isDropdownActive) {
-         toggleDropdown(false);
-         onClose();
+      toggleDropdown(false);
+      onClose();
+    });
+  
+    useEffect(() => {
+      if (isOpen) toggleDropdown(true);
+    }, [isOpen]);
+
+    useEffect(() => {
+      if (Array.isArray(selected)) {
+        setOptionsSelected(selected);
+        setIsSubmitButtonDisabled(selected.length < minSelectionLimit);
       }
-   });
+    }, [selected]);
+  
 
   return (
     <DropdownContainer
       className={className ? className : ""}
       ref={wrapperRef}
-      style={style}
       showSelected={showSelected}
     >
       {showSelected && (
@@ -122,19 +137,40 @@ const DropdownWithMultiSelect = ({
         </Button>
       )}
       {isDropdownActive && options?.length && (
-        <OptionsContainer style={customOptionsContainerStyle}>
-          {options.map((option) => (
-            <CheckboxContainer key={JSON.stringify(option)}>
-              <Checkbox
-                key={option[idKey]}
-                id={option[idKey]}
-                label={option[displayKey]}
-                checked={!!selected?.find(s => s[idKey] === option[idKey])}
-                onChange={() => handleOnChange(option)}
-                customCheckboxContainerStyle={customOptionStyle}
-            />
-          </CheckboxContainer>
-          ))}
+        <OptionsContainer style={{...customOptionsContainerStyle}}>
+          <OptionsList>
+            {options.map((option) => (
+              <CheckboxContainer
+                key={JSON.stringify(option)}
+                optionDisabled={isOptionDisabled(option)}
+                onMouseEnter={() => setTooltipOptionId(option[idKey])}
+                onMouseLeave={() => setTooltipOptionId(null)}
+              >
+                <Checkbox
+                  key={option[idKey]}
+                  id={option[idKey]}
+                  label={option[displayKey]}
+                  checked={
+                    !!optionsSelected?.find((s) => s[idKey] === option[idKey])
+                  }
+                  disabled={isOptionDisabled(option)}
+                  onChange={() => handleOnChange(option)}
+                  customCheckboxContainerStyle={customOptionStyle}
+                  disabledTextColor={disabledTextColor}
+                />
+                {tooltipOptionId === option[idKey] &&
+                  isOptionDisabled(option) && (
+                    <CustomTooltip text={option[displayKey]} position="bottom">
+                      {isOptionDisabled(option) &&
+                        `You can select a maximum of ${maxSelectionLimit} metrics`}
+                    </CustomTooltip>
+                  )}
+              </CheckboxContainer>
+            ))}
+          </OptionsList>
+          <SubmitButton onClick={handleDone} disabled={isSubmitButtonDisabled}>
+            Done
+          </SubmitButton>
         </OptionsContainer>
       )}
     </DropdownContainer>

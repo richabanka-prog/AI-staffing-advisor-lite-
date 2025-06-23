@@ -51,6 +51,13 @@ export const Legend = styled.div`
   align-items: center;
   gap: 0.8rem;
 `;
+
+export const LegendContent = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+`;
+
 export const Marker = styled.div`
   background: ${(props) => props.color || "red"};
   width: 0.9rem;
@@ -58,14 +65,30 @@ export const Marker = styled.div`
   border-radius: 0.3rem;
 `;
 export const Label = styled.div`
-  color: #6b7280;
-  font-size: 0.9rem;
+  color: #3D4759;
+  font-size: 16px;
   font-weight: 400;
-  white-space: nowrap;
+  line-height: 24px;
 `;
 export const InnerText = styled.p`
   color: #1A202C;
   font-weight: 700;
   font-size: 1.3rem;
   font-family: "San Francisco";
+  text-align: center;
 `
+
+export const SubInnerText = styled.p`
+  color: #718096;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-align: center;
+`;
+
+export const Value = styled.p`
+  color: #3D4759;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+`;

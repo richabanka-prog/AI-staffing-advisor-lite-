@@ -71,7 +71,7 @@ export const Body = styled.div`
 `;
 export const Footer = styled.div`
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
 `;
 export const Label = styled.label`
@@ -106,6 +106,14 @@ export const Legend = styled.span`
     background-color: #30388D80;
   }
 `;
+
+export const LegendLabel = styled.span`
+  font-size: 14px;
+  font-weight: 400;
+  color: #718096;
+  line-height: 20px;
+`;
+
 export const LegendContainer = styled.div`
   display: flex;
   justify-content: center;

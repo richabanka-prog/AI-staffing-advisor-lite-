@@ -9,6 +9,8 @@ import {
   Legend,
   Marker,
   Label,
+  Value,
+  LegendContent,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -16,7 +18,7 @@ import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
-import { constructChartDataAndLegends, parseData } from "./helpers";
+import { constructChartDataAndLegends, getLegendValueAndPercentage, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey, getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
@@ -55,7 +57,8 @@ const DonutChartWidget = ({
 
   const chartOptions = useMemo(() => {
     const currencyKey = getCurrencyKey(data)
-    return constructChartDataAndLegends(parsedData, currencyKey, config, uiConfig);
+    const metricFilter = selections?.metricFilters;
+    return constructChartDataAndLegends(parsedData, currencyKey, config, uiConfig, metricFilter);
   }, [data, config, uiConfig, selections]);
 
   const handleFilterChange = (opt, filter) => {
@@ -128,7 +131,11 @@ const DonutChartWidget = ({
               chartOptions.legends.map((legend) => (
                 <Legend key={legend.label}>
                   <Marker color={legend.color} />
-                  <Label>{legend.label}</Label>
+                  <LegendContent>
+                    <Label>{legend.label}</Label>
+                    <span>-</span>
+                    <Value>{getLegendValueAndPercentage(data, legend, config, selections?.metricFilters)}</Value>
+                  </LegendContent>
                 </Legend>
               ))}
           </LegendsContainer>

@@ -40,8 +40,8 @@ export const constructChart = ({
   uiConfig,
   timeFilter,
 }) => {
-  const [valueKey1, valueKey2] = selectedOption.keys;
-  const [displayKey1, displayKey2] = selectedOption.display.split(" vs ");
+  const [valueKey1, valueKey2] = selectedOption.map((option) => option.metricKey);
+  const [displayKey1, displayKey2] = selectedOption.map((option) => option.display);
 
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||

@@ -1,4 +1,4 @@
-import PerformanceMetricsWidget from "../../../widgets/Programmatic/PerformanceMetricsWidget";
+import PerformanceMetricsWidget from "../../../widgets/SocialAnalytics/PerformanceMetricsWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -72,82 +72,13 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const performanceWidgetConfig = {
-   "options": [
-     {
-       "keys": [
-         "Spend",
-         "Sponsored Jobs Count"
-       ],
-       "display": "Spend vs Sponsored Job count"
-     },
-     {
-       "keys": [
-         "Applies",
-         "Sponsored Jobs Count"
-       ],
-       "display": "Applies vs Sponsored Job count"
-     },
-     {
-       "keys": [
-         "Clicks",
-         "Sponsored Jobs Count"
-       ],
-       "display": "Clicks vs Sponsored Job count"
-     },
-     {
-       "keys": [
-         "Spend",
-         "CTA (%)"
-       ],
-       "display": "Spend vs CTA"
-     },
-     {
-       "keys": [
-         "Applies",
-         "CTA (%)"
-       ],
-       "display": "Applies vs CTA"
-     },
-     {
-       "keys": [
-         "Sponsored Jobs Count",
-         "Total Jobs Count"
-       ],
-       "display": "Sponsored Job count vs Total Job count"
-     },
-     {
-       "keys": [
-         "CPA",
-         "Target CPA"
-       ],
-       "display": "CPA vs Target CPA"
-     }
-   ],
-   "filterTargets": [
-     {
-       "name": "timeFilter",
-       "target": "Date",
-       "value": "value"
-     },
-     {
-       "name": "weekStartDay",
-       "target": "Week Start Day",
-       "value": "value"
-     }
-   ],
-   "showTitle": true,
-   "title": "Performance by",
-   "optionSelection": true,
-   "plotRatio": true,
-   "legends": false,
-   "viewMore": true,
-   "viewMoreDbKey": "comparisonAnalysis",
-   "xAxisKey": "Date",
-   "xAxisKeyType": "date",
-   "multiColor": false,
-   "timeFilter": true,
-   "timeFilterUpdateKey": "compareDatePeriod"
- }
+  "triggerFilter": [
+    {
+      "display": "Campaign 1",
+      "metricKey": "campaign1"
+    }
+  ]
+}
 
 export const PERFORMANCE_METRICS_CONFIG_MAP = {
   buildFilterProps,

@@ -3,8 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparated, getChartHeight } from "../../../utils/helpers";
-import { InnerText } from "./styles";
+import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { InnerText, SubInnerText } from "./styles";
 
 export const parseData = (data, config, filter) => {
   if (!data?.length || !config) return null;
@@ -54,7 +54,28 @@ export const parseData = (data, config, filter) => {
   }));
 };
 
-export const constructChartDataAndLegends = (data, currencyKey, config, uiConfig) => {
+export const formatData = (data, currencyKey, config, filter) => {
+  if (filter?.type === "currency") {
+    return formatNumberThousandSeparated(data, currencyKey, "compact");
+  }
+  if (filter?.type === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(data)}%`
+  }
+  return data;
+}
+
+export const getSubtitle = (filter) => {
+  return `Total ${filter?.label}`
+}
+
+export const getLegendValueAndPercentage = (data, legend, config, filter) => {
+  const legendData = data.find(item => item?.[config?.labelKey] === legend.label);
+  const legendValue = legendData?.[filter?.metricKey];
+  const legendPercentage = legendData?.[filter?.percentageKey];
+  return `${legendValue} (${formatNumberThousandSeparatedWithoutCurrency(legendPercentage)}%)`
+}
+
+export const constructChartDataAndLegends = (data, currencyKey, config, uiConfig, filter) => {
   if (!data?.length) return null;
 
   const total = data.reduce((acc, item) => acc + item.value, 0)
@@ -71,7 +92,12 @@ export const constructChartDataAndLegends = (data, currencyKey, config, uiConfig
       },
       subtitle: {
         useHTML: true,
-        text: renderToStaticMarkup(<InnerText>{formatNumberThousandSeparated(total, currencyKey, "compact")}</InnerText>),
+        text: renderToStaticMarkup(
+        <InnerText>
+          {formatData(total, currencyKey, config, filter)}
+          <br />
+          <SubInnerText>{getSubtitle(filter)}</SubInnerText>
+        </InnerText>),
         floating: true,
         verticalAlign: "middle",
         y: 10,
@@ -89,8 +115,8 @@ export const constructChartDataAndLegends = (data, currencyKey, config, uiConfig
           return renderToStaticMarkup(
             <ChartTooltip
               title={this.key}
-              label={config?.label}
-              value={formatNumberThousandSeparated(this.y, currencyKey)}
+              label={filter?.display}
+              value={formatData(this.y, currencyKey, config)}
             />
           );
         },

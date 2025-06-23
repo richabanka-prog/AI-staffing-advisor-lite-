@@ -87,7 +87,7 @@ const CompareWidget = ({
 }) => {
   const [compareOptions, setCompareOptions] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
-  const [triggerFilterSelection, setTriggerFilterSelection] = useState(null);
+  const [triggerFilter, setTriggerFilter] = useState(null);
 
   const filterOptions = useMemo(() => {
     return config?.compareFilters
@@ -102,7 +102,7 @@ const CompareWidget = ({
       const options = constructChart({
         data,
         config,
-        triggerFilterSelected : triggerFilterSelection,
+        triggerFilterSelected : triggerFilter,
         selectedOption: compareOptions,
         isRatio: isRatioChecked,
         uiConfig,
@@ -117,11 +117,11 @@ const CompareWidget = ({
     compareOptions,
     uiConfig,
     isRatioChecked,
-    triggerFilterSelection
+    triggerFilter
   ]);
 
   const handleTriggerFilterChange = (option) => {
-    setTriggerFilterSelection(option);
+    setTriggerFilter(option);
     onTrackMixPanelEvent("Trigger Filter Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Screen name": config?.screenName || "Social Analytics",
@@ -151,7 +151,7 @@ const CompareWidget = ({
 
   useEffect(() => {
     if (!!config?.triggerFilters) {
-      setTriggerFilterSelection(config?.triggerFilters[0]);
+      setTriggerFilter(config?.triggerFilters[0]);
     }
   }, [config]);
 
@@ -174,7 +174,7 @@ const CompareWidget = ({
                   idKey="display"
                   valueKey="display"
                   options={config?.triggerFilters}
-                  selected={triggerFilterSelection}
+                  selected={triggerFilter}
                   onChange={handleTriggerFilterChange}
                   dropdownButtonStyle={
                     uiConfig?.width < DEVICE_SIZES_PX.TABLET
@@ -199,6 +199,7 @@ const CompareWidget = ({
                   }}
                   maxSelectionLimit={2}
                   minSelectionLimit={2}
+                  disabledTextColor="#A0AEC0"
                 />
               )}
             </TitleContainer>

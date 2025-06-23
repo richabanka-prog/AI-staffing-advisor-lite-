@@ -72,56 +72,61 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const performanceWidgetConfig = {
-   "options": [
-     {
-       "keys": [
-         "Spend",
-         "Sponsored Jobs Count"
-       ],
-       "display": "Spend vs Sponsored Job count"
-     },
-     {
-       "keys": [
-         "Applies",
-         "Sponsored Jobs Count"
-       ],
-       "display": "Applies vs Sponsored Job count"
-     },
-     {
-       "keys": [
-         "Clicks",
-         "Sponsored Jobs Count"
-       ],
-       "display": "Clicks vs Sponsored Job count"
-     },
-     {
-       "keys": [
-         "Spend",
-         "CTA (%)"
-       ],
-       "display": "Spend vs CTA"
-     },
-     {
-       "keys": [
-         "Applies",
-         "CTA (%)"
-       ],
-       "display": "Applies vs CTA"
-     },
-     {
-       "keys": [
-         "Sponsored Jobs Count",
-         "Total Jobs Count"
-       ],
-       "display": "Sponsored Job count vs Total Job count"
-     },
-     {
-       "keys": [
-         "CPA",
-         "Target CPA"
-       ],
-       "display": "CPA vs Target CPA"
-     }
+   "triggerFilter": [
+      {
+         "display": "Campaign 1",
+         "metricKey": "campaign1"
+      },
+      {
+         "display": "Campaign 2",
+         "metricKey": "campaign2"
+      },
+      {
+         "display": "Campaign 3",
+         "metricKey": "campaign3"
+      }
+   ],
+   "compareFilters": [
+      {
+         "display": "Impressions",
+         "metricKey": "Impressions"
+      },
+      {
+         "display": "Clicks",
+         "metricKey": "Clicks"
+      },
+      {
+         "display": "CTR",
+         "metricKey": "CTR"
+      },
+      {
+         "display": "Conversions",
+         "metricKey": "Conversions"
+      },
+      {
+         "display": "Conversion Rate",
+         "metricKey": "Conversion Rate"
+      },
+      {
+         "display": "Spend",
+         "metricKey": "Spend"
+      },
+      {
+         "display": "CPC",
+         "metricKey": "CPC"
+      },
+      {
+         "display": "Cost Per Conversion",
+         "metricKey": "Cost per Conversion"
+      },
+      {
+         "display": "CPM",
+         "metricKey": "CPM"
+      },
+      {
+         "display": "Total Campaigns",
+         "metricKey": "Total Campaigns"
+      }
    ],
    "filterTargets": [
      {
@@ -139,10 +144,10 @@ export const performanceWidgetConfig = {
    "title": "Performance by",
    "optionSelection": true,
    "plotRatio": true,
-   "legends": false,
+   "legends": true,
    "viewMore": true,
    "viewMoreDbKey": "comparisonAnalysis",
-   "xAxisKey": "Date",
+   "xAxisKey": "Period Type",
    "xAxisKeyType": "date",
    "multiColor": false,
    "timeFilter": true,
