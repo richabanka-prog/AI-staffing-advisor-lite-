@@ -58,7 +58,7 @@ const SourcingQuality = ({ data }) => {
     },
     yAxis: {
       title: {
-        text: selectedMetric.display,
+        text: `${selectedMetric.display} (%)`,
       },
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
@@ -122,7 +122,7 @@ const SourcingQuality = ({ data }) => {
       <InsightBox>
         <Icon name="ai" />
         <InsightText>
-          Occupational therapists achieves only 48% sourced to screened conversion vs 68% average. Tighten pre-screening criteria or adjust job requirements to improve quality by 8-10%.
+          {data.insights[selectedMetric.key]}
         </InsightText>
       </InsightBox>
     </Container >

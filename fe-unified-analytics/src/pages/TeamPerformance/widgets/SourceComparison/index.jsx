@@ -160,7 +160,7 @@ const SourceComparison = ({ data }) => {
       <Content>
         <MetricsContainer>
           <MetricValue>{data.metrics[activeTab?.title]?.value}</MetricValue>
-          <MetricLabel>{data.metrics[activeTab]?.diff || ''}</MetricLabel>
+          <MetricLabel>{data.metrics[activeTab?.title]?.diff || ''}</MetricLabel>
         </MetricsContainer>
 
         <ChartContainer>
@@ -185,7 +185,7 @@ const SourceComparison = ({ data }) => {
         <InsightBox>
           <Icon name="ai" />
           <InsightText>
-            {data.insights}
+            {data.insights[activeTab?.title]}
           </InsightText>
         </InsightBox>
       </Content>

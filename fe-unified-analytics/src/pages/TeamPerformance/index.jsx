@@ -13,7 +13,7 @@ import Icon from "../../components/common/Icon";
 import GlobalFilters from "./GlobalFilters";
 
 import { getWidgets } from "./helpers";
-import mainData from "./updated_team_performance_main.json";
+import mainData from "./main_dashboard_v5.json";
 import jobClassData from "./updated_job_class_subset.json";
 import jobTypeData from "./updated_job_type_subset.json";
 import sourcerPerformanceData from "./updated_sourcer_performance_subset.json";
@@ -84,11 +84,6 @@ const TeamPerformance = () => {
                     <widget.Component
                       data={widget.data}
                       config={widget.config}
-                    // filters={{ sort: "High sourcing volume" }}
-                    // onFilterChange={handleFilterChange}
-                    // onGlobalFilterChange={handleGlobalFilterChange}
-                    // onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
-                    // onDownload={() => handleOnDownload(widget.widgetId)}
                     />
                   </SkeletonContainer>
                 ))

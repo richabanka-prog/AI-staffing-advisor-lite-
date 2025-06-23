@@ -47,8 +47,8 @@ const SourcingQuality = ({ data }) => {
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
       gridLineDashStyle: 'ShortDash',
-      max: 100,
-      tickInterval: 20,
+      // max: 100,
+      // tickInterval: 20,
     },
     plotOptions: {
       column: {

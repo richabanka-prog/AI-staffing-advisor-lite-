@@ -45,7 +45,7 @@ const SimpleTableWidget = ({ data }) => {
         !!columns?.length && (
           <TableContainer>
             <DataTable
-              data={data?.rows?.[sortSelection] || []}
+              data={data?.rows || []}
               columns={columns}
               headerOptionsEnabled={false}
               page={page}

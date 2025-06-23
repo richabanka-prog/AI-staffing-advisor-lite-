@@ -6,7 +6,7 @@ import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../../constants/AppConsta
 export const getColumns = (data) => {
   if (!data || !data?.columns) return [];
   return data.columns.map((col, index) => ({
-    header: col === "Sourcer" ? col : <RightAlign>{col}</RightAlign>,
+    header: col === "Department" ? col : <RightAlign>{col}</RightAlign>,
     accessorFn: (row) => row[index],
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
