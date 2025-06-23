@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import {
   Container,
@@ -13,18 +13,36 @@ import {
   Status,
   ProgressBar,
   Progress,
+  InfoContainer,
+  TitleContainer,
 } from './styles';
 
 import Title from '../../../../components/common/Title';
 import Icon from '../../../../components/common/Icon';
 
 const QualityEngagement = ({ data }) => {
+  const [isInfoHovering, toggleHovering] = useState("");
+
   return (
     <Container>
       <Title text="Quality and engagement" />
       <MetricsContainer>
         <MetricSection>
-          <MetricLabel>Qualified pipeline ratio</MetricLabel>
+          <TitleContainer>
+            <MetricLabel>Qualified pipeline ratio</MetricLabel>
+            <Icon name="info"
+              style={{ cursor: "pointer" }}
+              onMouseEnter={() => toggleHovering("Qualified pipeline ratio")}
+              onMouseLeave={() => toggleHovering("")}
+            />
+            {isInfoHovering === "Qualified pipeline ratio" && (
+              <>
+                <InfoContainer>
+                  {data.qualified_pipeline_ratio.tooltip}
+                </InfoContainer>
+              </>
+            )}
+          </TitleContainer>
           <MetricContent>
             <MetricHeader>
               <MetricValue>
@@ -43,7 +61,21 @@ const QualityEngagement = ({ data }) => {
         </MetricSection>
 
         <MetricSection>
-          <MetricLabel>Engagement score</MetricLabel>
+          <TitleContainer>
+            <MetricLabel>Engagement score</MetricLabel>
+            <Icon name="info"
+              style={{ cursor: "pointer" }}
+              onMouseEnter={() => toggleHovering("Engagement score")}
+              onMouseLeave={() => toggleHovering("")}
+            />
+            {isInfoHovering === "Engagement score" && (
+              <>
+                <InfoContainer>
+                  {data.engagement_score.tooltip}
+                </InfoContainer>
+              </>
+            )}
+          </TitleContainer>
           <MetricContent>
             <MetricHeader>
               <MetricValue>

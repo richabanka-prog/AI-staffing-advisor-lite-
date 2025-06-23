@@ -126,12 +126,14 @@
         "qualified_pipeline_ratio": {
             "current_month": 70,
             "last_month_delta": "2%",
-            "remarks": "Moderate"
+            "remarks": "Moderate",
+            "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
         },
         "engagement_score": {
             "current_month": 82,
             "last_month_delta": "3%",
-            "remarks": "Good"
+            "remarks": "Good",
+            "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
         },
         "insight": "Pipeline quality dipped 2\u202fppts MoM to 71\u202f% (moderate) while engagement rose to 83 (good). Stronger engagement is offsetting a minor quality slide."
     },

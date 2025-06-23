@@ -93,3 +93,26 @@ export const Progress = styled.div`
   background-color: ${props => props.color};
   border-radius: 12px;
 `;
+
+export const InfoContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 2rem;
+  left: 1rem;
+  /* width: 22rem; */
+  padding: 0.5rem 1rem;
+  z-index: 2;
+  background-color: #ffffff;
+`;
+
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+`;
