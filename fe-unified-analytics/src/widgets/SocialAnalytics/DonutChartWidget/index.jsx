@@ -31,9 +31,10 @@ const DonutChartWidget = ({
   onTriggerLocalFilter,
 }) => {
   const [selections, setSelections] = useState({});
-  
+
+  console.log({ filters })
+
   const filterOptions = useMemo(() => {
-    // do we have to add filters in the if condition?
     if (!!config?.filters?.length) {
       const options = config.filters.reduce((acc, item) => {
         let opt = [];
@@ -119,7 +120,7 @@ const DonutChartWidget = ({
               customOptionsContainerStyle={{ width: "100%" }}
             />
           )
-        ))}
+          ))}
       </Header>
       {!!chartOptions && !!data?.length && !isEmptyData && (
         <ContentContainer screenWidth={uiConfig?.width} orientation={orientation}>
@@ -142,7 +143,7 @@ const DonutChartWidget = ({
         </ContentContainer>
       )}
       {(!data?.length || !chartOptions || isEmptyData) && (
-        <WidgetEmptyState/>
+        <WidgetEmptyState />
       )}
     </DonutChartWidgetContainer>
   );

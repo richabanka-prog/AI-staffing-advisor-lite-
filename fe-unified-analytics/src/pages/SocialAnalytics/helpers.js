@@ -9,6 +9,14 @@ import {
   PERFORMANCE_METRICS_CONFIG_MAP
 } from "./apiBuilders"
 
+export const WIDGET_LOCAL_FILTERS = {
+  campaignOverviewBy: "Channel",
+  compareBy: "Channel",
+  performanceBy: "Channel",
+  performancePeriod: "Daily",
+  performanceBreakdownBy: "Channel"
+}
+
 export const parsePayloadFilters = (params) => {
   const payload = {
     [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE],

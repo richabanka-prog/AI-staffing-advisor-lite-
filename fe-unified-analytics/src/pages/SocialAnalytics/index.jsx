@@ -25,7 +25,7 @@ import Loader from "../../components/common/Loader";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { SOCIAL_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { buildPayload, getOrderedWidgets } from "./helpers";
+import { buildPayload, getOrderedWidgets, WIDGET_LOCAL_FILTERS } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { useFetchCampaigns, useFetchSocialAnalyticsWidgetsData } from "../../api/socialAnalytics";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
@@ -51,6 +51,7 @@ const SocialAnalytics = () => {
     }))
   );
 
+  const [localFilters, setLocalFilters] = useState(null)
   const [loadAll, toggleLoadAll] = useState(false);
 
 
@@ -69,9 +70,10 @@ const SocialAnalytics = () => {
     return {
       ...filters,
       date: dateGlobal,
-      useOldNewTable
+      useOldNewTable,
+      ...localFilters
     };
-  }, [globalFilters]);
+  }, [globalFilters, localFilters]);
 
   const {
     data: { data: campaigns } = [],
@@ -129,6 +131,12 @@ const SocialAnalytics = () => {
   useEffect(() => {
     Mixpanel.trackEvent("Social Analytics Opened", {});
   }, []);
+
+  useEffect(() => {
+    if (!!apiDashboards?.socialAnalytics?.main?.length) {
+      setLocalFilters(lf => !lf ? WIDGET_LOCAL_FILTERS : lf)
+    }
+  }, [apiDashboards])
 
   const isLocked = !products?.length ||
     !hierarchy ||
