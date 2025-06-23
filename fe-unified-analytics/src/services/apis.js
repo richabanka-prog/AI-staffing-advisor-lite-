@@ -36,7 +36,7 @@ export const getUserMetadata = () => {
   });
 };
 
-export const getWidgetData = ({productId, payload, apiIdentifier, params, suffix }) => {
+export const getWidgetData = ({ productId, payload, apiIdentifier, params, suffix }) => {
   return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
@@ -52,6 +52,14 @@ export const downloadWidget = ({ payload, apiIdentifier, params }) => {
     },
     responseType: "blob",
     params
+  });
+};
+
+export const getSocialAnalyticsCampaigns = (clientId) => {
+  return unifiedServiceClient.get(`/social-analytics/clients/${clientId}/campaign-mapping`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
   });
 };
 

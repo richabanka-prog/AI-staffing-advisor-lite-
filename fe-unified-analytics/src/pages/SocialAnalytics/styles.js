@@ -39,7 +39,6 @@ export const Row = styled.div`
   & > * {
     width: 100%;
     min-height: 350px;
-    max-height: 400px;
     height: 100%;
   }
 `;

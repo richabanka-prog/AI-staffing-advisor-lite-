@@ -1,12 +1,4 @@
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-
-export const parsePayloadFilters = (params) => {
-  const payload = {
-    [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE],
-  };
-  return payload;
-};
-
 import {
   CAMPAIGN_OVERVIEW_CONFIG_MAP,
   COMPARISON_CONFIG_MAP,
@@ -16,6 +8,14 @@ import {
   GEOGRAPHICAL_DISTRIBUTION_CONFIG_MAP,
   PERFORMANCE_METRICS_CONFIG_MAP
 } from "./apiBuilders"
+
+export const parsePayloadFilters = (params) => {
+  const payload = {
+    [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE],
+  };
+  return payload;
+};
+
 
 export const WIDGETS_CONFIG_MAP = {
   [OVERVIEW_CONFIG_MAP.identifierKey]: OVERVIEW_CONFIG_MAP,
@@ -54,19 +54,20 @@ export const buildPayload = ({
   filters,
   advancedFilterOptions,
   widgets = [],
+  enabled = true,
   loadAll = false
 }) => {
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
-    // const enabled = loadAll || index <= 5
-    const enabled = true;
+    const enableApiCall = enabled && (loadAll || index <= 5)
+
     return {
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
-      enabled
+      enabled: enableApiCall
     }
   })
 

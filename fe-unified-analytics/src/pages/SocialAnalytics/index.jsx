@@ -27,11 +27,15 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { SOCIAL_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { buildPayload, getOrderedWidgets } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { useFetchSocialAnalyticsWidgetsData } from "../../api/socialAnalytics";
+import { useFetchCampaigns, useFetchSocialAnalyticsWidgetsData } from "../../api/socialAnalytics";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 const SocialAnalytics = () => {
-  const { hierarchy, products, apiDashboards } = useGlobalDataStore(
+  const {
+    hierarchy,
+    products,
+    apiDashboards,
+  } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
@@ -48,6 +52,7 @@ const SocialAnalytics = () => {
   );
 
   const [loadAll, toggleLoadAll] = useState(false);
+
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -68,6 +73,14 @@ const SocialAnalytics = () => {
     };
   }, [globalFilters]);
 
+  const {
+    data: { data: campaigns } = [],
+    isLoading: isCampaignsLoading
+  } =
+    useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+
+  const isLoading = !products?.length || !hierarchy || isCampaignsLoading;
+
   const widgets = useMemo(() => {
     const widgetList = apiDashboards?.socialAnalytics?.main || []
     const widgetMap = getOrderedWidgets(widgetList)
@@ -86,6 +99,7 @@ const SocialAnalytics = () => {
   const apiResponse = useFetchSocialAnalyticsWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
+    enabled: !isLoading,
     loadAll
   }));
 
@@ -115,8 +129,6 @@ const SocialAnalytics = () => {
   useEffect(() => {
     Mixpanel.trackEvent("Social Analytics Opened", {});
   }, []);
-
-  const isLoading = !products?.length || !hierarchy;
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -172,7 +184,7 @@ const SocialAnalytics = () => {
       }}
       >
         {
-          !!widgets?.length && widgets.map(row => (
+          (!isLoading && !!widgets?.length) && widgets.map(row => (
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
