@@ -86,14 +86,14 @@ const SourcingQuality = ({ data }) => {
           options={[
             { key: "engagement_score", display: "Engagement score" },
             { key: "email_sms_sent", display: "Email/SMS sent" },
-            { key: "open_rate", display: "Open rate" },
-            { key: "response_rate", display: "Response rate" },
+            { key: "open_rate", display: "Opens" },
+            { key: "response_rate", display: "Responses" },
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
           customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
         />
-        <Title text="by department" />
+        <Title text={data.title} />
       </Header>
 
       <ChartContainer>

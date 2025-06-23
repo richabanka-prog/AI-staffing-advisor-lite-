@@ -31,7 +31,7 @@ const QualityEngagement = ({ data }) => {
                 <Value>{data.qualified_pipeline_ratio.current_month}%</Value>
                 <Change>
                   <Icon name={data.qualified_pipeline_ratio.last_month_delta > 0 ? "greenUp" : "redDown"} />
-                  <span>{Math.abs(data.qualified_pipeline_ratio.last_month_delta)} from last month</span>
+                  <span>{data.qualified_pipeline_ratio.last_month_delta} from last month</span>
                 </Change>
               </MetricValue>
               <Status color="#F57C00">{data.qualified_pipeline_ratio.remarks}</Status>
@@ -50,7 +50,7 @@ const QualityEngagement = ({ data }) => {
                 <Value>{data.engagement_score.current_month}</Value>
                 <Change>
                   <Icon name={data.engagement_score.last_month_delta > 0 ? "greenUp" : "redDown"} />
-                  <span>{Math.abs(data.engagement_score.last_month_delta)} from last month</span>
+                  <span>{data.engagement_score.last_month_delta} from last month</span>
                 </Change>
               </MetricValue>
               <Status color="#388E3C">{data.engagement_score.remarks}</Status>

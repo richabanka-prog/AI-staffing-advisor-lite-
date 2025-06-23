@@ -132,22 +132,24 @@
       "qualified_pipeline_ratio": {
         "title": "Qualified pipeline",
         "value": "68%",
-        "diff": 2
+        "diff": "2%",
+        "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
       },
       "engagement_score": {
         "title": "Engagement score",
         "value": "82/100",
-        "diff": 1
+        "diff": "1%",
+        "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
       }
     }
   },
   "sourced_comparison": {
     "metrics": {
-      "Sourced vs outreached": {
+      "Sourced vs Outreached": {
         "value": "3500/9100",
         "diff": "38% outreach\u2011to\u2011source conversion"
       },
-      "Sourced vs target": {
+      "Sourced vs Target": {
         "value": "3500/6300",
         "diff": "55.6% of goal achieved"
       },
@@ -227,11 +229,11 @@
         "time_to_source": 20
       }
     ],
-    "insights": [
-      "Liam Chen contributes 500 of 3500 sourced (14%); share their tactics to lift peers.",
-      "Tanya Ivanova is at 240/432 sourced (56% of quota)\u2014set weekly micro\u2011goals to close the gap.",
-      "Overall fill\u2011rate is 56% with 2.6 outreaches per sourced candidate; optimise cadence to hit 100\u202f% target."
-    ]
+    "insights": {
+      "Sourced vs Outreached": "Liam Chen contributes 500 of 3500 sourced (14%); share their tactics to lift peers.",
+      "Sourced vs Target": "Tanya Ivanova is at 240/432 sourced (56% of quota)\u2014set weekly micro\u2011goals to close the gap.",
+      "Time to source": "Overall fill\u2011rate is 56% with 2.6 outreaches per sourced candidate; optimise cadence to hit 100\u202f% target."
+    }
   },
   "sourcing_quality": {
     "data": [
@@ -296,11 +298,11 @@
         "Sourced-to-offer conversion": 42
       }
     ],
-    "insights": [
-      "Average sourced\u2011to\u2011screened conversion is 52%\u2014aim for +5\u202fpp via tighter matching.",
-      "Top performer Liam Chen converts 50% to interview; replicate their qualifying questions.",
-      "Lowest offer conversion is Pablo Lopez at 42%; run post\u2011interview coaching to lift acceptance."
-    ]
+    "insights": {
+      "Sourced-to-screened conversion": "Average sourced\u2011to\u2011screened conversion is 52%, use tighter matching for higher conversion.",
+      "Sourced-to-interview conversion": "Top performer Liam Chen converts 50% to interview, replicate their qualifying questions.",
+      "Sourced-to-offer conversion": "Lowest offer conversion is Pablo Lopez at 42%, run post\u2011interview coaching to lift acceptance."
+    }
   },
   "bias_monitor": {
     "dropdowns": [
@@ -373,6 +375,7 @@
     ]
   },
   "compare_by_department": {
+    "title": "by sourcer",
     "data": [
       {
         "department": "Liam Chen",
@@ -485,12 +488,12 @@
     "estimated_wasted_spend_to_agency_fees": 1120,
     "estimated_wasted_spend": 2800,
     "avg_time_lost_per_role_days": 3.2,
-    "insight": "77 hard\u2011to\u2011fill hires cost roughly $2,800. Scale alumni referrals to cut this 30\u202f%."
+    "insight": "77 hard\u2011to\u2011fill hires cost roughly $2,800. Scale internal database to cut this by 30%."
   },
   "pipeline_risk_alerts": {
     "summary": "Departments with high-risk roles that may miss pipeline targets.",
     "columns": [
-      "Department",
+      "Sourcer",
       "No. of roles at risk",
       "Average pipeline fill",
       "Top issues"
@@ -500,25 +503,25 @@
         "department": "Liam Chen",
         "roles_at_risk": 3,
         "average_pipeline_fill": 55,
-        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+        "top_issue": "Slow recruiter response time, candidates dropping off pipeline"
       },
       {
         "department": "Mia Wilson",
         "roles_at_risk": 5,
         "average_pipeline_fill": 55,
-        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+        "top_issue": "Low response rate to outreach, revisit messaging strategy"
       },
       {
         "department": "Noah Davis",
         "roles_at_risk": 2,
         "average_pipeline_fill": 55,
-        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+        "top_issue": "Slow recruiter response time, candidates dropping off pipeline"
       },
       {
         "department": "Olivia Martinez",
         "roles_at_risk": 5,
         "average_pipeline_fill": 55,
-        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+        "top_issue": "Slow recruiter response time, candidates dropping off pipeline"
       },
       {
         "department": "Pablo Lopez",
@@ -530,7 +533,7 @@
   },
   "performance_breakdown": {
     "columns": [
-      "Department",
+      "Sourcer",
       "Open Requisitions",
       "Outreached",
       "Candidates sourced",
@@ -538,8 +541,8 @@
       "Qualified pipeline ratio",
       "Engagement score",
       "Email/SMS sent",
-      "Open rate",
-      "Response rate"
+      "Opens",
+      "Responses"
     ],
     "rows": [
       [

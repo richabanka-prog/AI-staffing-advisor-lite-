@@ -131,12 +131,14 @@
       "qualified_pipeline_ratio": {
         "title": "Qualified pipeline",
         "value": "70%",
-        "diff": "2%"
+        "diff": "2%",
+        "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
       },
       "engagement_score": {
         "title": "Engagement score",
         "value": "86/100",
-        "diff": "1%"
+        "diff": "1%",
+        "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
       }
     }
   },
@@ -371,6 +373,7 @@
     ]
   },
   "compare_by_department": {
+    "title": "by department",
     "data": [
       {
         "department": "Physicians",

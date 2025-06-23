@@ -57,7 +57,7 @@ export const Row = styled.div`
 
   &:first-child {
     & > * {
-      min-height: 250px;
+      min-height: 300px;
     }
   }
 `;

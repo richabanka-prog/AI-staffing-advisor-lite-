@@ -13,10 +13,10 @@ import Icon from "../../components/common/Icon";
 import GlobalFilters from "./GlobalFilters";
 
 import { getWidgets } from "./helpers";
-import mainData from "./main_dashboard_v5.json";
-import jobClassData from "./job_class_dashboard_pb_updated.json";
-import jobTypeData from "./job_type_dashboard_pb_updated.json";
-import sourcerPerformanceData from "./sourcer_dashboard_pb_updated.json";
+import mainData from "./team_performance_main.json";
+import jobClassData from "./team_performance_job_class.json";
+import jobTypeData from "./team_performance_job_type.json";
+import sourcerPerformanceData from "./team_performance_sourcer.json";
 
 import Button from "../../components/common/Button";
 

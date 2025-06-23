@@ -35,11 +35,11 @@ const SimpleTableWidget = ({ data }) => {
     <SimpleTableWidgetContainer>
       <Header >
         <Title text="Leaderboard" />
-        <PerformanceFilters
+        {/* <PerformanceFilters
           options={data?.filters}
           selected={sortSelection}
           onChange={setSortSelection}
-        />
+        /> */}
       </Header>
       {
         !!columns?.length && (

@@ -37,7 +37,11 @@ const Updates = ({ data }) => {
                     {update.severity === 'critical' ? 'Critical' : 'Medium'}
                   </Badge>
                 </UpdateHeader>
-                <ActionButton onClick={() => setIsModalOpen(true)}>
+                <ActionButton onClick={() => {
+                  if (update.action_label === 'Review profiles') {
+                    setIsModalOpen(true)
+                  }
+                }}>
                   {update.action_label}
                 </ActionButton>
               </UpdateItem>

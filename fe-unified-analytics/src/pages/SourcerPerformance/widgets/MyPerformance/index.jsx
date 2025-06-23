@@ -164,12 +164,12 @@ const Performance = ({ data }) => {
 
       <MetricsContainer>
         <MetricHeader>
-          <MetricLabel>Candidates sourced</MetricLabel>
+          <MetricLabel>{selectedMetric.display}</MetricLabel>
           <MetricValue>{data.summary[selectedMetric.summaryKey].value}</MetricValue>
-          <ChangeIndicator>
+          {/* <ChangeIndicator>
             <Icon name={data.summary[selectedMetric.summaryKey].diff > 0 ? "greenUp" : "redDown"} />
             <span>{data.summary[selectedMetric.summaryKey].diff} from last month</span>
-          </ChangeIndicator>
+          </ChangeIndicator> */}
         </MetricHeader>
 
         <ChartContainer>

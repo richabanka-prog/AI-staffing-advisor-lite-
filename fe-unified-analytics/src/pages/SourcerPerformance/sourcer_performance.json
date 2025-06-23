@@ -125,12 +125,12 @@
         ],
         "qualified_pipeline_ratio": {
             "current_month": 70,
-            "last_month_delta": -2,
+            "last_month_delta": "2%",
             "remarks": "Moderate"
         },
         "engagement_score": {
             "current_month": 82,
-            "last_month_delta": 3,
+            "last_month_delta": "3%",
             "remarks": "Good"
         },
         "insight": "Pipeline quality dipped 2\u202fppts MoM to 71\u202f% (moderate) while engagement rose to 83 (good). Stronger engagement is offsetting a minor quality slide."
@@ -368,7 +368,7 @@
                 31,
                 29,
                 28,
-                33
+                31
             ]
         }
     },
@@ -378,11 +378,11 @@
             "Hired"
         ],
         "Sourced": {
-            "LinkedIn": 26,
-            "Indeed Resume DB": 23,
-            "Internal database": 14,
-            "Academic institutions": 14,
-            "Other": 15
+            "LinkedIn": 30,
+            "Indeed Resume DB": 25,
+            "Internal database": 25,
+            "Academic institutions": 15,
+            "Other": 5
         },
         "Hired": {
             "LinkedIn": 30,

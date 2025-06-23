@@ -131,107 +131,109 @@
     "summary": {
       "qualified_pipeline_ratio": {
         "title": "Qualified pipeline",
-        "value": "75%",
-        "diff": 2
+        "value": "45%",
+        "diff": "2%",
+        "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
       },
       "engagement_score": {
         "title": "Engagement score",
         "value": "90/100",
-        "diff": 1
+        "diff": "1%",
+        "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
       }
     }
   },
   "sourced_comparison": {
     "metrics": {
-      "Sourced vs outreached": {
-        "value": "2500/6500",
-        "diff": "38% outreach\u2011to\u2011source conversion"
+      "Sourced vs Outreached": {
+        "value": "204/1300",
+        "diff": "15.6% outreach\u2011to\u2011source conversion"
       },
-      "Sourced vs target": {
-        "value": "2500/4500",
-        "diff": "55.6% of goal achieved"
+      "Sourced vs Target": {
+        "value": "204/260",
+        "diff": "78% of goal achieved"
       },
       "Time to source": {
-        "value": "15 days"
+        "value": "27 days"
       }
     },
     "data": [
       {
         "department": "Kira Novak",
         "sourced": 12,
-        "outreached": 5200,
+        "outreached": 260,
         "target": 26,
         "time_to_source": 25
       },
       {
         "department": "Lukas Olsen",
         "sourced": 14,
-        "outreached": 5200,
+        "outreached": 260,
         "target": 26,
         "time_to_source": 26
       },
       {
         "department": "Mateo Torres",
         "sourced": 16,
-        "outreached": 2080,
+        "outreached": 104,
         "target": 26,
         "time_to_source": 27
       },
       {
         "department": "Nidhi Chawla",
         "sourced": 18,
-        "outreached": 1820,
+        "outreached": 91,
         "target": 26,
         "time_to_source": 25
       },
       {
         "department": "Omar Farouk",
         "sourced": 20,
-        "outreached": 1560,
+        "outreached": 78,
         "target": 26,
         "time_to_source": 28
       },
       {
         "department": "Patricia Diaz",
         "sourced": 22,
-        "outreached": 2600,
+        "outreached": 130,
         "target": 26,
         "time_to_source": 26
       },
       {
         "department": "Quan Vu",
         "sourced": 24,
-        "outreached": 1040,
+        "outreached": 52,
         "target": 26,
         "time_to_source": 27
       },
       {
         "department": "Rohan Kapoor",
         "sourced": 25,
-        "outreached": 1040,
+        "outreached": 52,
         "target": 26,
         "time_to_source": 29
       },
       {
         "department": "Sasha Greer",
         "sourced": 26,
-        "outreached": 780,
+        "outreached": 39,
         "target": 26,
         "time_to_source": 28
       },
       {
         "department": "Tomasz Kowalski",
         "sourced": 27,
-        "outreached": 4680,
+        "outreached": 234,
         "target": 26,
         "time_to_source": 30
       }
     ],
-    "insights": [
-      "Tomasz Kowalski contributes 27 of 204 sourced (13%); share their tactics to lift peers.",
-      "Kira Novak is at 12/26 sourced (46% of quota)\u2014set weekly micro\u2011goals to close the gap.",
-      "Overall fill\u2011rate is 78% with 127.5 outreaches per sourced candidate; optimise cadence to hit 100\u202f% target."
-    ]
+    "insights": {
+      "Sourced vs Outreached": "Only 2 of 10 sourcers are above quota—team output sits at 204 / 260 (78 %). Re-allocate low-priority requisitions from the bottom cohort to ease load and recover.",
+      "Sourced vs Target": "1300 outreaches for 204 sources (≈ 6 : 1). Trim prospect lists before sending",
+      "Time to source": "Tomasz Kowalski hits 104 % of quota; have the team copy his outreach steps"
+    }
   },
   "sourcing_quality": {
     "data": [
@@ -296,11 +298,11 @@
         "Sourced-to-offer conversion": 38
       }
     ],
-    "insights": [
-      "Average sourced\u2011to\u2011screened conversion is 45%\u2014aim for +5\u202fpp via tighter matching.",
-      "Top performer Kira Novak converts 40% to interview; replicate their qualifying questions.",
-      "Lowest offer conversion is Kira Novak at 38%; run post\u2011interview coaching to lift acceptance."
-    ]
+    "insights": {
+      "Sourced-to-screened conversion": "Average sourced\u2011to\u2011screened conversion is 45%\u2014aim for +5\u202fpp via tighter matching.",
+      "Sourced-to-interview conversion": "Top performer Kira Novak converts 40% to interview; replicate their qualifying questions.",
+      "Sourced-to-offer conversion": "Lowest offer conversion is Kira Novak at 38%; run post\u2011interview coaching to lift acceptance."
+    }
   },
   "bias_monitor": {
     "dropdowns": [
@@ -373,6 +375,7 @@
     ]
   },
   "compare_by_department": {
+    "title": "by sourcer",
     "data": [
       {
         "department": "Kira Novak",
@@ -490,7 +493,7 @@
   "pipeline_risk_alerts": {
     "summary": "Departments with high-risk roles that may miss pipeline targets.",
     "columns": [
-      "Department",
+      "Sourcer",
       "No. of roles at risk",
       "Average pipeline fill",
       "Top issues"
@@ -500,37 +503,37 @@
         "department": "Kira Novak",
         "roles_at_risk": 3,
         "average_pipeline_fill": 45,
-        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+        "top_issue": "Slow recruiter response time, candidates dropping off pipeline"
       },
       {
         "department": "Lukas Olsen",
         "roles_at_risk": 4,
-        "average_pipeline_fill": 45,
+        "average_pipeline_fill": 15,
         "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
       },
       {
         "department": "Mateo Torres",
         "roles_at_risk": 5,
-        "average_pipeline_fill": 45,
-        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+        "average_pipeline_fill": 35,
+        "top_issue": "Low response rate to outreach, revisit messaging strategy"
       },
       {
         "department": "Nidhi Chawla",
         "roles_at_risk": 4,
-        "average_pipeline_fill": 45,
+        "average_pipeline_fill": 25,
         "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
       },
       {
         "department": "Omar Farouk",
         "roles_at_risk": 4,
         "average_pipeline_fill": 45,
-        "top_issue": "Low outreach volume vs target\u2014needs personalised cadence"
+        "top_issue": "Slow recruiter response time, candidates dropping off pipeline"
       }
     ]
   },
   "performance_breakdown": {
     "columns": [
-      "Department",
+      "Sourcer",
       "Open Requisitions",
       "Outreached",
       "Candidates sourced",

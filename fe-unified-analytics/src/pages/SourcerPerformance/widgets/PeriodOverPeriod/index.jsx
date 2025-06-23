@@ -50,7 +50,7 @@ const PeriodOverPeriod = ({ data }) => {
     },
     yAxis: {
       title: {
-        text: selectedMetric.display,
+        text: ["open_rate", "response_rate"].includes(selectedMetric.key) ? `${selectedMetric.display}%` : selectedMetric.display,
       },
       labels: {
         style: {
