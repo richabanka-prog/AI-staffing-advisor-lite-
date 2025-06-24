@@ -1,0 +1,861 @@
+{
+  "metadata": {
+    "industry": "Healthcare",
+    "generated_on": "2025-06-20T10:02:59.748195Z",
+    "currency": "USD",
+    "filters": [
+      {
+        "title": "Job class",
+        "options": [
+          {
+            "title": "Nursing"
+          },
+          {
+            "title": "Physicians assistant"
+          },
+          {
+            "title": "Pharmacy"
+          },
+          {
+            "title": "Laboratory"
+          },
+          {
+            "title": "Occupational therapists"
+          }
+        ]
+      },
+      {
+        "title": "Job type",
+        "options": [
+          {
+            "title": "Hard to fill"
+          },
+          {
+            "title": "Easy to fill"
+          }
+        ]
+      },
+      {
+        "title": "Hospital",
+        "options": [
+          {
+            "title": "Hospital 1"
+          },
+          {
+            "title": "Hospital 2"
+          },
+          {
+            "title": "Hospital 3"
+          },
+          {
+            "title": "Hospital 4"
+          }
+        ]
+      },
+      {
+        "title": "Location",
+        "options": [
+          {
+            "title": "New York"
+          },
+          {
+            "title": "Los Angeles"
+          },
+          {
+            "title": "Chicago"
+          },
+          {
+            "title": "Houston"
+          }
+        ]
+      },
+      {
+        "title": "Sourcer performance",
+        "radioOptions": [
+          "Top 10 performers",
+          "Bottom 10 performers"
+        ],
+        "options": [
+          {
+            "title": "By sourcing volume"
+          },
+          {
+            "title": "By outreach activity"
+          },
+          {
+            "title": "By engagement score"
+          },
+          {
+            "title": "By time to source"
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": {
+      "active_sourcers": {
+        "title": "Active sourcers",
+        "value": 16,
+        "icon": "demand"
+      },
+      "average_roles_per_sourcer": {
+        "title": "Average roles per sourcer",
+        "value": 36,
+        "icon": "live-jobs"
+      }
+    },
+    "insight": "Our 16 specialized sourcers are averaging 36 candidates sourced per person this month on hard-to-fill positions. ICU and specialty physician roles driving the complexity with extended search cycles."
+  },
+  "sourcing_summary": {
+    "sourced_vs_target": {
+      "title": "Candidates sourced vs target",
+      "current_month": "575/625",
+      "diff": -12,
+      "icon": "spend"
+    },
+    "candidates_outreached": {
+      "title": "Candidates outreached",
+      "current_month": "2,180",
+      "diff": 85,
+      "icon": "hires"
+    },
+    "time_to_source": {
+      "title": "Average time to source",
+      "current_month": "22 days",
+      "diff": 4,
+      "icon": "fill-rate"
+    }
+  },
+  "quality_and_engagement": {
+    "summary": {
+      "qualified_pipeline_ratio": {
+        "title": "Qualified pipeline",
+        "value": "57%",
+        "diff": "-4%",
+        "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
+      },
+      "engagement_score": {
+        "title": "Engagement score",
+        "value": "82/100",
+        "diff": "-1%",
+        "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
+      }
+    }
+  },
+  "sourced_comparison": {
+    "metrics": {
+      "Sourced vs Outreached": {
+        "value": "575/2,180",
+        "diff": "26% outreach‑to‑source conversion"
+      },
+      "Sourced vs Target": {
+        "value": "575/625",
+        "diff": "92.0% of goal achieved"
+      },
+      "Time to source": {
+        "value": "22 days"
+      }
+    },
+    "data": [
+      {
+        "department": "Marcus Rodriguez",
+        "sourced": 52,
+        "outreached": 185,
+        "target": 55,
+        "time_to_source": 20
+      },
+      {
+        "department": "Jennifer Kim",
+        "sourced": 48,
+        "outreached": 175,
+        "target": 52,
+        "time_to_source": 21
+      },
+      {
+        "department": "Daniel Foster",
+        "sourced": 45,
+        "outreached": 170,
+        "target": 48,
+        "time_to_source": 19
+      },
+      {
+        "department": "Priya Patel",
+        "sourced": 42,
+        "outreached": 162,
+        "target": 45,
+        "time_to_source": 22
+      },
+      {
+        "department": "Alessandro Rossi",
+        "sourced": 38,
+        "outreached": 155,
+        "target": 42,
+        "time_to_source": 24
+      },
+      {
+        "department": "Chen Wei",
+        "sourced": 35,
+        "outreached": 148,
+        "target": 38,
+        "time_to_source": 23
+      },
+      {
+        "department": "Fatima Al-Zahra",
+        "sourced": 32,
+        "outreached": 138,
+        "target": 35,
+        "time_to_source": 25
+      },
+      {
+        "department": "Ryan Thompson",
+        "sourced": 30,
+        "outreached": 135,
+        "target": 33,
+        "time_to_source": 21
+      },
+      {
+        "department": "Sofia Andersson",
+        "sourced": 28,
+        "outreached": 128,
+        "target": 32,
+        "time_to_source": 26
+      },
+      {
+        "department": "Kwame Asante",
+        "sourced": 25,
+        "outreached": 118,
+        "target": 28,
+        "time_to_source": 24
+      },
+      {
+        "department": "Maria Santos",
+        "sourced": 22,
+        "outreached": 112,
+        "target": 25,
+        "time_to_source": 23
+      },
+      {
+        "department": "James Wilson",
+        "sourced": 20,
+        "outreached": 105,
+        "target": 22,
+        "time_to_source": 27
+      },
+      {
+        "department": "Yuki Tanaka",
+        "sourced": 18,
+        "outreached": 98,
+        "target": 20,
+        "time_to_source": 25
+      },
+      {
+        "department": "Amit Sharma",
+        "sourced": 16,
+        "outreached": 92,
+        "target": 18,
+        "time_to_source": 28
+      },
+      {
+        "department": "Isabella Cruz",
+        "sourced": 14,
+        "outreached": 85,
+        "target": 16,
+        "time_to_source": 26
+      },
+      {
+        "department": "Olga Petrov",
+        "sourced": 10,
+        "outreached": 74,
+        "target": 13,
+        "time_to_source": 29
+      }
+    ],
+    "insights": {
+      "Sourced vs Outreached": "Marcus Rodriguez leads with 52 sourced from 185 outreach, achieving 28% conversion on critical care positions.",
+      "Sourced vs Target": "Olga Petrov at 10/13 sourced with 77% of quota on psychiatric specialty roles. Extended search cycles typical for this specialty.",
+      "Time to source": "Average 22 days reflects hard-to-fill complexity. Critical care fastest at 20 days, psychiatric specialties extending to 29 days."
+    }
+  },
+  "sourcing_quality": {
+    "data": [
+      {
+        "Department": "Marcus Rodriguez",
+        "Sourced-to-screened conversion": 62,
+        "Sourced-to-interview conversion": 54,
+        "Sourced-to-offer conversion": 46
+      },
+      {
+        "Department": "Jennifer Kim",
+        "Sourced-to-screened conversion": 60,
+        "Sourced-to-interview conversion": 52,
+        "Sourced-to-offer conversion": 44
+      },
+      {
+        "Department": "Daniel Foster",
+        "Sourced-to-screened conversion": 59,
+        "Sourced-to-interview conversion": 51,
+        "Sourced-to-offer conversion": 43
+      },
+      {
+        "Department": "Priya Patel",
+        "Sourced-to-screened conversion": 58,
+        "Sourced-to-interview conversion": 50,
+        "Sourced-to-offer conversion": 42
+      },
+      {
+        "Department": "Alessandro Rossi",
+        "Sourced-to-screened conversion": 56,
+        "Sourced-to-interview conversion": 48,
+        "Sourced-to-offer conversion": 40
+      },
+      {
+        "Department": "Chen Wei",
+        "Sourced-to-screened conversion": 55,
+        "Sourced-to-interview conversion": 47,
+        "Sourced-to-offer conversion": 39
+      },
+      {
+        "Department": "Fatima Al-Zahra",
+        "Sourced-to-screened conversion": 54,
+        "Sourced-to-interview conversion": 46,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Ryan Thompson",
+        "Sourced-to-screened conversion": 53,
+        "Sourced-to-interview conversion": 45,
+        "Sourced-to-offer conversion": 37
+      },
+      {
+        "Department": "Sofia Andersson",
+        "Sourced-to-screened conversion": 52,
+        "Sourced-to-interview conversion": 44,
+        "Sourced-to-offer conversion": 36
+      },
+      {
+        "Department": "Kwame Asante",
+        "Sourced-to-screened conversion": 51,
+        "Sourced-to-interview conversion": 43,
+        "Sourced-to-offer conversion": 35
+      },
+      {
+        "Department": "Maria Santos",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 42,
+        "Sourced-to-offer conversion": 34
+      },
+      {
+        "Department": "James Wilson",
+        "Sourced-to-screened conversion": 49,
+        "Sourced-to-interview conversion": 41,
+        "Sourced-to-offer conversion": 33
+      },
+      {
+        "Department": "Yuki Tanaka",
+        "Sourced-to-screened conversion": 48,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 32
+      },
+      {
+        "Department": "Amit Sharma",
+        "Sourced-to-screened conversion": 47,
+        "Sourced-to-interview conversion": 39,
+        "Sourced-to-offer conversion": 31
+      },
+      {
+        "Department": "Isabella Cruz",
+        "Sourced-to-screened conversion": 46,
+        "Sourced-to-interview conversion": 38,
+        "Sourced-to-offer conversion": 30
+      },
+      {
+        "Department": "Olga Petrov",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 37,
+        "Sourced-to-offer conversion": 29
+      }
+    ],
+    "insights": {
+      "Sourced-to-screened conversion": "Marcus Rodriguez leads at 62% screening conversion with strong critical care candidate targeting and specialized requirements knowledge.",
+      "Sourced-to-interview conversion": "Conversion rates show declining trend through pipeline stages reflecting competitive hard-to-fill market where candidates evaluate multiple opportunities.",
+      "Sourced-to-offer conversion": "Olga Petrov at 29% offer conversion on psychiatric roles suggests extended decision timelines. Consider streamlining interview process for specialty positions."
+    }
+  },
+  "bias_monitor": {
+    "dropdowns": [
+      "Gender",
+      "Age group",
+      "Ethnicity"
+    ],
+    "gender": {
+      "Female": 65,
+      "Male": 20,
+      "Non-binary": 10,
+      "Unknown": 5
+    },
+    "age_group": {
+      "20–29": 30,
+      "30–39": 40,
+      "40–49": 20,
+      "50+": 10
+    },
+    "ethnicity": {
+      "White": 50,
+      "Asian": 20,
+      "Black": 15,
+      "Hispanic": 10,
+      "Other": 5
+    }
+  },
+  "engagement_breakdown": {
+    "metrics": {
+      "engagement_score": 82,
+      "email_sms_sent": {
+        "progress": 0,
+        "display": "2,180"
+      },
+      "open_rate": {
+        "progress": 45,
+        "display": "981 (45%)"
+      },
+      "response_rate": {
+        "progress": 29,
+        "display": "632 (29%)"
+      }
+    },
+    "data": [
+      {
+        "date": "2025-06-01",
+        "engagement_score": 82
+      },
+      {
+        "date": "2025-05-01",
+        "engagement_score": 84
+      },
+      {
+        "date": "2025-04-01",
+        "engagement_score": 83
+      },
+      {
+        "date": "2025-03-01",
+        "engagement_score": 80
+      },
+      {
+        "date": "2025-02-01",
+        "engagement_score": 81
+      },
+      {
+        "date": "2025-01-01",
+        "engagement_score": 85
+      }
+    ]
+  },
+  "compare_by_department": {
+    "title": "by sourcer",
+    "data": [
+      {
+        "department": "Marcus Rodriguez",
+        "engagement_score": 88,
+        "email_sms_sent": 185,
+        "open_rate": 89,
+        "response_rate": 56
+      },
+      {
+        "department": "Jennifer Kim",
+        "engagement_score": 86,
+        "email_sms_sent": 175,
+        "open_rate": 81,
+        "response_rate": 52
+      },
+      {
+        "department": "Daniel Foster",
+        "engagement_score": 85,
+        "email_sms_sent": 170,
+        "open_rate": 78,
+        "response_rate": 49
+      },
+      {
+        "department": "Priya Patel",
+        "engagement_score": 84,
+        "email_sms_sent": 162,
+        "open_rate": 74,
+        "response_rate": 46
+      },
+      {
+        "department": "Alessandro Rossi",
+        "engagement_score": 83,
+        "email_sms_sent": 155,
+        "open_rate": 70,
+        "response_rate": 43
+      },
+      {
+        "department": "Chen Wei",
+        "engagement_score": 82,
+        "email_sms_sent": 148,
+        "open_rate": 67,
+        "response_rate": 41
+      },
+      {
+        "department": "Fatima Al-Zahra",
+        "engagement_score": 81,
+        "email_sms_sent": 138,
+        "open_rate": 62,
+        "response_rate": 38
+      },
+      {
+        "department": "Ryan Thompson",
+        "engagement_score": 83,
+        "email_sms_sent": 135,
+        "open_rate": 61,
+        "response_rate": 37
+      },
+      {
+        "department": "Sofia Andersson",
+        "engagement_score": 80,
+        "email_sms_sent": 128,
+        "open_rate": 58,
+        "response_rate": 35
+      },
+      {
+        "department": "Kwame Asante",
+        "engagement_score": 82,
+        "email_sms_sent": 118,
+        "open_rate": 53,
+        "response_rate": 32
+      },
+      {
+        "department": "Maria Santos",
+        "engagement_score": 81,
+        "email_sms_sent": 112,
+        "open_rate": 50,
+        "response_rate": 30
+      },
+      {
+        "department": "James Wilson",
+        "engagement_score": 79,
+        "email_sms_sent": 105,
+        "open_rate": 47,
+        "response_rate": 28
+      },
+      {
+        "department": "Yuki Tanaka",
+        "engagement_score": 80,
+        "email_sms_sent": 98,
+        "open_rate": 44,
+        "response_rate": 26
+      },
+      {
+        "department": "Amit Sharma",
+        "engagement_score": 78,
+        "email_sms_sent": 92,
+        "open_rate": 41,
+        "response_rate": 24
+      },
+      {
+        "department": "Isabella Cruz",
+        "engagement_score": 81,
+        "email_sms_sent": 85,
+        "open_rate": 38,
+        "response_rate": 22
+      },
+      {
+        "department": "Olga Petrov",
+        "engagement_score": 77,
+        "email_sms_sent": 74,
+        "open_rate": 33,
+        "response_rate": 19
+      }
+    ],
+    "filters": {
+      "Metric": [
+        "Engagement score",
+        "Email/SMS sent",
+        "Open rate",
+        "Response rate"
+      ]
+    },
+    "insights": [
+      "Marcus Rodriguez achieves 88 engagement score with critical care positions through personalized outreach. Olga Petrov scoring 77 with psychiatric specialties reflects challenging candidate pool requiring specialized approach."
+    ]
+  },
+  "channel_breakdown": {
+    "dropdowns": [
+      "Sourced",
+      "Hired"
+    ],
+    "Sourced": {
+      "LinkedIn": 35,
+      "Indeed Resume DB": 20,
+      "Internal database": 20,
+      "Academic institutions": 20,
+      "Other": 5
+    },
+    "Hired": {
+      "LinkedIn": 32,
+      "Indeed Resume DB": 22,
+      "Internal database": 18,
+      "Academic institutions": 25,
+      "Other": 3
+    },
+    "insight": "Academic institutions deliver 25% of hard-to-fill hires from 20% of sourcing effort, showing strong ROI for specialty positions. LinkedIn remains primary channel but academic partnerships crucial for rare specialties."
+  },
+  "missed_talent_pool": {
+    "dropdowns": [],
+    "candidates_sourced_externally": 58,
+    "estimated_wasted_spend_to_hires": "6,800",
+    "estimated_wasted_spend_to_agency_fees": "4,200",
+    "estimated_wasted_spend": "11,000",
+    "avg_time_lost_per_role_days": 6.2,
+    "insight": "Sourcing 58 hard-to-fill candidates externally cost an estimated $11,000 and 6 extra days per role. Specialized talent pools require continuous cultivation and relationship building."
+  },
+  "pipeline_risk_alerts": {
+    "summary": "Sourcers with high-risk hard-to-fill roles that may miss pipeline targets.",
+    "columns": [
+      "Sourcer",
+      "No. of roles at risk",
+      "Average pipeline fill",
+      "Top issues"
+    ],
+    "data": [
+      {
+        "department": "Olga Petrov",
+        "roles_at_risk": 6,
+        "average_pipeline_fill": 28,
+        "top_issue": "Psychiatric subspecialty certifications and limited candidate pool willing to relocate"
+      },
+      {
+        "department": "Amit Sharma",
+        "roles_at_risk": 5,
+        "average_pipeline_fill": 32,
+        "top_issue": "Nuclear medicine technologist shortage and specialized equipment experience requirements"
+      },
+      {
+        "department": "Sofia Andersson",
+        "roles_at_risk": 4,
+        "average_pipeline_fill": 35,
+        "top_issue": "Pediatric intensive care nursing requiring PICU certification and pediatric experience"
+      },
+      {
+        "department": "James Wilson",
+        "roles_at_risk": 4,
+        "average_pipeline_fill": 38,
+        "top_issue": "Interventional cardiology positions demanding fellowship training and extensive cath lab experience"
+      },
+      {
+        "department": "Fatima Al-Zahra",
+        "roles_at_risk": 3,
+        "average_pipeline_fill": 41,
+        "top_issue": "Trauma surgery roles with call requirements and level 1 trauma center experience"
+      }
+    ]
+  },
+  "performance_breakdown": {
+    "columns": [
+      "Sourcer",
+      "Open Requisitions",
+      "Outreached",
+      "Candidates sourced",
+      "Avg Time to Source (days)",
+      "Qualified pipeline ratio",
+      "Engagement score",
+      "Email/SMS sent",
+      "Opens",
+      "Responses"
+    ],
+    "rows": [
+      [
+        "Marcus Rodriguez",
+        55,
+        185,
+        52,
+        20,
+        "62%",
+        88,
+        185,
+        89,
+        56
+      ],
+      [
+        "Jennifer Kim",
+        52,
+        175,
+        48,
+        21,
+        "60%",
+        86,
+        175,
+        81,
+        52
+      ],
+      [
+        "Daniel Foster",
+        48,
+        170,
+        45,
+        19,
+        "59%",
+        85,
+        170,
+        78,
+        49
+      ],
+      [
+        "Priya Patel",
+        45,
+        162,
+        42,
+        22,
+        "58%",
+        84,
+        162,
+        74,
+        46
+      ],
+      [
+        "Alessandro Rossi",
+        42,
+        155,
+        38,
+        24,
+        "56%",
+        83,
+        155,
+        70,
+        43
+      ],
+      [
+        "Chen Wei",
+        38,
+        148,
+        35,
+        23,
+        "55%",
+        82,
+        148,
+        67,
+        41
+      ],
+      [
+        "Fatima Al-Zahra",
+        35,
+        138,
+        32,
+        25,
+        "54%",
+        81,
+        138,
+        62,
+        38
+      ],
+      [
+        "Ryan Thompson",
+        33,
+        135,
+        30,
+        21,
+        "53%",
+        83,
+        135,
+        61,
+        37
+      ],
+      [
+        "Sofia Andersson",
+        32,
+        128,
+        28,
+        26,
+        "52%",
+        80,
+        128,
+        58,
+        35
+      ],
+      [
+        "Kwame Asante",
+        28,
+        118,
+        25,
+        24,
+        "51%",
+        82,
+        118,
+        53,
+        32
+      ],
+      [
+        "Maria Santos",
+        25,
+        112,
+        22,
+        23,
+        "50%",
+        81,
+        112,
+        50,
+        30
+      ],
+      [
+        "James Wilson",
+        22,
+        105,
+        20,
+        27,
+        "49%",
+        79,
+        105,
+        47,
+        28
+      ],
+      [
+        "Yuki Tanaka",
+        20,
+        98,
+        18,
+        25,
+        "48%",
+        80,
+        98,
+        44,
+        26
+      ],
+      [
+        "Amit Sharma",
+        18,
+        92,
+        16,
+        28,
+        "47%",
+        78,
+        92,
+        41,
+        24
+      ],
+      [
+        "Isabella Cruz",
+        16,
+        85,
+        14,
+        26,
+        "46%",
+        81,
+        85,
+        38,
+        22
+      ],
+      [
+        "Olga Petrov",
+        13,
+        74,
+        10,
+        29,
+        "45%",
+        77,
+        74,
+        33,
+        19
+      ]
+    ]
+  }
+}

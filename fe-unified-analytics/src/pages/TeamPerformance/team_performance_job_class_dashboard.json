@@ -1,0 +1,599 @@
+{
+  "metadata": {
+    "industry": "Healthcare",
+    "generated_on": "2025-06-20T10:02:59.748195Z",
+    "currency": "USD",
+    "filters": [
+      {
+        "title": "Job class",
+        "options": [
+          {
+            "title": "Nursing"
+          },
+          {
+            "title": "Physicians assistant"
+          },
+          {
+            "title": "Pharmacy"
+          },
+          {
+            "title": "Laboratory"
+          },
+          {
+            "title": "Occupational therapists"
+          }
+        ]
+      },
+      {
+        "title": "Job type",
+        "options": [
+          {
+            "title": "Hard to fill"
+          },
+          {
+            "title": "Easy to fill"
+          }
+        ]
+      },
+      {
+        "title": "Hospital",
+        "options": [
+          {
+            "title": "Hospital 1"
+          },
+          {
+            "title": "Hospital 2"
+          },
+          {
+            "title": "Hospital 3"
+          },
+          {
+            "title": "Hospital 4"
+          }
+        ]
+      },
+      {
+        "title": "Location",
+        "options": [
+          {
+            "title": "New York"
+          },
+          {
+            "title": "Los Angeles"
+          },
+          {
+            "title": "Chicago"
+          },
+          {
+            "title": "Houston"
+          }
+        ]
+      },
+      {
+        "title": "Sourcer performance",
+        "radioOptions": [
+          "Top 10 performers",
+          "Bottom 10 performers"
+        ],
+        "options": [
+          {
+            "title": "By sourcing volume"
+          },
+          {
+            "title": "By outreach activity"
+          },
+          {
+            "title": "By engagement score"
+          },
+          {
+            "title": "By time to source"
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": {
+      "active_sourcers": {
+        "title": "Active sourcers",
+        "value": 8,
+        "icon": "demand"
+      },
+      "average_roles_per_sourcer": {
+        "title": "Average roles per sourcer",
+        "value": 16,
+        "icon": "live-jobs"
+      }
+    },
+    "insight": "Our 8 physician-focused sourcers are averaging 16 candidates sourced per person this month. Emergency medicine and cardiology specialists leading volume while specialty competition remains challenging."
+  },
+  "sourcing_summary": {
+    "sourced_vs_target": {
+      "title": "Candidates sourced vs target",
+      "current_month": "130/150",
+      "diff": -5,
+      "icon": "spend"
+    },
+    "candidates_outreached": {
+      "title": "Candidates outreached",
+      "current_month": 520,
+      "diff": 35,
+      "icon": "hires"
+    },
+    "time_to_source": {
+      "title": "Average time to source",
+      "current_month": "24 days",
+      "diff": 3,
+      "icon": "fill-rate"
+    }
+  },
+  "quality_and_engagement": {
+    "summary": {
+      "qualified_pipeline_ratio": {
+        "title": "Qualified pipeline",
+        "value": "48%",
+        "diff": "-4%",
+        "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
+      },
+      "engagement_score": {
+        "title": "Engagement score",
+        "value": "86/100",
+        "diff": "2%",
+        "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
+      }
+    }
+  },
+  "sourced_comparison": {
+    "metrics": {
+      "Sourced vs Outreached": {
+        "value": "130/520",
+        "diff": "25% outreach‑to‑source conversion"
+      },
+      "Sourced vs Target": {
+        "value": "130/150",
+        "diff": "86.7% of goal achieved"
+      },
+      "Time to source": {
+        "value": "24 days"
+      }
+    },
+    "data": [
+      {
+        "department": "Sarah Mitchell",
+        "sourced": 22,
+        "outreached": 75,
+        "target": 25,
+        "time_to_source": 22
+      },
+      {
+        "department": "Michael Chen",
+        "sourced": 20,
+        "outreached": 68,
+        "target": 23,
+        "time_to_source": 21
+      },
+      {
+        "department": "Rebecca Torres",
+        "sourced": 18,
+        "outreached": 62,
+        "target": 21,
+        "time_to_source": 23
+      },
+      {
+        "department": "David Kumar",
+        "sourced": 17,
+        "outreached": 70,
+        "target": 20,
+        "time_to_source": 26
+      },
+      {
+        "department": "Lisa Thompson",
+        "sourced": 16,
+        "outreached": 68,
+        "target": 18,
+        "time_to_source": 25
+      },
+      {
+        "department": "Ahmed Hassan",
+        "sourced": 15,
+        "outreached": 65,
+        "target": 17,
+        "time_to_source": 24
+      },
+      {
+        "department": "Jennifer Park",
+        "sourced": 12,
+        "outreached": 58,
+        "target": 14,
+        "time_to_source": 27
+      },
+      {
+        "department": "Robert Williams",
+        "sourced": 10,
+        "outreached": 54,
+        "target": 12,
+        "time_to_source": 28
+      }
+    ],
+    "insights": {
+      "Sourced vs Outreached": "Sarah Mitchell leads with 22 sourced from 75 outreach, achieving 29% conversion in emergency medicine roles.",
+      "Sourced vs Target": "Robert Williams trailing at 10/12 sourced with 83% of quota. Specialty radiology roles proving challenging in current market.",
+      "Time to source": "Average 24 days reflects physician market complexity. Emergency medicine fastest at 22 days, radiology slowest at 28 days."
+    }
+  },
+  "sourcing_quality": {
+    "data": [
+      {
+        "Department": "Sarah Mitchell",
+        "Sourced-to-screened conversion": 52,
+        "Sourced-to-interview conversion": 45,
+        "Sourced-to-offer conversion": 38
+      },
+      {
+        "Department": "Michael Chen",
+        "Sourced-to-screened conversion": 50,
+        "Sourced-to-interview conversion": 43,
+        "Sourced-to-offer conversion": 36
+      },
+      {
+        "Department": "Rebecca Torres",
+        "Sourced-to-screened conversion": 49,
+        "Sourced-to-interview conversion": 42,
+        "Sourced-to-offer conversion": 35
+      },
+      {
+        "Department": "David Kumar",
+        "Sourced-to-screened conversion": 47,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 33
+      },
+      {
+        "Department": "Lisa Thompson",
+        "Sourced-to-screened conversion": 46,
+        "Sourced-to-interview conversion": 39,
+        "Sourced-to-offer conversion": 32
+      },
+      {
+        "Department": "Ahmed Hassan",
+        "Sourced-to-screened conversion": 45,
+        "Sourced-to-interview conversion": 38,
+        "Sourced-to-offer conversion": 31
+      },
+      {
+        "Department": "Jennifer Park",
+        "Sourced-to-screened conversion": 44,
+        "Sourced-to-interview conversion": 37,
+        "Sourced-to-offer conversion": 30
+      },
+      {
+        "Department": "Robert Williams",
+        "Sourced-to-screened conversion": 43,
+        "Sourced-to-interview conversion": 36,
+        "Sourced-to-offer conversion": 29
+      }
+    ],
+    "insights": {
+      "Sourced-to-screened conversion": "Sarah Mitchell leads at 52% screening conversion with strong emergency medicine candidate targeting.",
+      "Sourced-to-interview conversion": "Conversion rates declining through pipeline stages reflect competitive physician market where candidates have multiple options.",
+      "Sourced-to-offer conversion": "Robert Williams at 29% offer conversion suggests radiology candidates receiving competing offers. Consider expediting interview process."
+    }
+  },
+  "bias_monitor": {
+    "dropdowns": [
+      "Gender",
+      "Age group",
+      "Ethnicity"
+    ],
+    "gender": {
+      "Female": 65,
+      "Male": 20,
+      "Non-binary": 10,
+      "Unknown": 5
+    },
+    "age_group": {
+      "20–29": 30,
+      "30–39": 40,
+      "40–49": 20,
+      "50+": 10
+    },
+    "ethnicity": {
+      "White": 50,
+      "Asian": 20,
+      "Black": 15,
+      "Hispanic": 10,
+      "Other": 5
+    }
+  },
+  "engagement_breakdown": {
+    "metrics": {
+      "engagement_score": 86,
+      "email_sms_sent": {
+        "progress": 0,
+        "display": "520"
+      },
+      "open_rate": {
+        "progress": 46,
+        "display": "239 (46%)"
+      },
+      "response_rate": {
+        "progress": 28,
+        "display": "146 (28%)"
+      }
+    },
+    "data": [
+      {
+        "date": "2025-06-01",
+        "engagement_score": 86
+      },
+      {
+        "date": "2025-05-01",
+        "engagement_score": 84
+      },
+      {
+        "date": "2025-04-01",
+        "engagement_score": 87
+      },
+      {
+        "date": "2025-03-01",
+        "engagement_score": 82
+      },
+      {
+        "date": "2025-02-01",
+        "engagement_score": 85
+      },
+      {
+        "date": "2025-01-01",
+        "engagement_score": 88
+      }
+    ]
+  },
+  "compare_by_department": {
+    "title": "by sourcer",
+    "data": [
+      {
+        "department": "Sarah Mitchell",
+        "engagement_score": 91,
+        "email_sms_sent": 75,
+        "open_rate": 37,
+        "response_rate": 23
+      },
+      {
+        "department": "Michael Chen",
+        "engagement_score": 89,
+        "email_sms_sent": 68,
+        "open_rate": 32,
+        "response_rate": 20
+      },
+      {
+        "department": "Rebecca Torres",
+        "engagement_score": 87,
+        "email_sms_sent": 62,
+        "open_rate": 29,
+        "response_rate": 18
+      },
+      {
+        "department": "David Kumar",
+        "engagement_score": 84,
+        "email_sms_sent": 70,
+        "open_rate": 32,
+        "response_rate": 19
+      },
+      {
+        "department": "Lisa Thompson",
+        "engagement_score": 86,
+        "email_sms_sent": 68,
+        "open_rate": 31,
+        "response_rate": 18
+      },
+      {
+        "department": "Ahmed Hassan",
+        "engagement_score": 85,
+        "email_sms_sent": 65,
+        "open_rate": 29,
+        "response_rate": 16
+      },
+      {
+        "department": "Jennifer Park",
+        "engagement_score": 83,
+        "email_sms_sent": 58,
+        "open_rate": 26,
+        "response_rate": 15
+      },
+      {
+        "department": "Robert Williams",
+        "engagement_score": 81,
+        "email_sms_sent": 54,
+        "open_rate": 23,
+        "response_rate": 13
+      }
+    ],
+    "filters": {
+      "Metric": [
+        "Engagement score",
+        "Email/SMS sent",
+        "Open rate",
+        "Response rate"
+      ]
+    },
+    "insights": [
+      "Sarah Mitchell achieves 91 engagement score with emergency medicine roles through specialized messaging. Robert Williams scoring 81 with radiology positions showing need for specialty-specific outreach strategies."
+    ]
+  },
+  "channel_breakdown": {
+    "dropdowns": [
+      "Sourced",
+      "Hired"
+    ],
+    "Sourced": {
+      "LinkedIn": 30,
+      "Indeed Resume DB": 25,
+      "Internal database": 25,
+      "Academic institutions": 15,
+      "Other": 5
+    },
+    "Hired": {
+      "LinkedIn": 30,
+      "Indeed Resume DB": 30,
+      "Internal database": 25,
+      "Academic institutions": 5,
+      "Other": 10
+    },
+    "insight": "Indeed delivers 30% of physician hires from 25% of sourcing effort, yielding the best hire efficiency. Academic institutions showing stronger performance for physician roles compared to other job classes."
+  },
+  "missed_talent_pool": {
+    "dropdowns": [],
+    "candidates_sourced_externally": 32,
+    "estimated_wasted_spend_to_hires": "3,200",
+    "estimated_wasted_spend_to_agency_fees": "2,100",
+    "estimated_wasted_spend": "5,300",
+    "avg_time_lost_per_role_days": 4.8,
+    "insight": "Sourcing 32 physician candidates externally cost an estimated $5,300 and 5 extra days per role. Internal physician database needs regular updates to capture returning candidates."
+  },
+  "pipeline_risk_alerts": {
+    "summary": "Sourcers with high-risk physician roles that may miss pipeline targets.",
+    "columns": [
+      "Sourcer",
+      "No. of roles at risk",
+      "Average pipeline fill",
+      "Top issues"
+    ],
+    "data": [
+      {
+        "department": "Robert Williams",
+        "roles_at_risk": 4,
+        "average_pipeline_fill": 35,
+        "top_issue": "Radiology specialty competition and limited fellowship-trained candidates"
+      },
+      {
+        "department": "Jennifer Park",
+        "roles_at_risk": 3,
+        "average_pipeline_fill": 38,
+        "top_issue": "Psychiatry roles requiring specific subspecialty certifications"
+      },
+      {
+        "department": "David Kumar",
+        "roles_at_risk": 2,
+        "average_pipeline_fill": 42,
+        "top_issue": "Surgery positions demanding extensive OR experience and board certification"
+      },
+      {
+        "department": "Ahmed Hassan",
+        "roles_at_risk": 2,
+        "average_pipeline_fill": 45,
+        "top_issue": "Anesthesiology roles with call schedule requirements deterring candidates"
+      }
+    ]
+  },
+  "performance_breakdown": {
+    "columns": [
+      "Sourcer",
+      "Open Requisitions",
+      "Outreached",
+      "Candidates sourced",
+      "Avg Time to Source (days)",
+      "Qualified pipeline ratio",
+      "Engagement score",
+      "Email/SMS sent",
+      "Opens",
+      "Responses"
+    ],
+    "rows": [
+      [
+        "Sarah Mitchell",
+        25,
+        75,
+        22,
+        22,
+        "52%",
+        91,
+        75,
+        37,
+        23
+      ],
+      [
+        "Michael Chen",
+        23,
+        68,
+        20,
+        21,
+        "50%",
+        89,
+        68,
+        32,
+        20
+      ],
+      [
+        "Rebecca Torres",
+        21,
+        62,
+        18,
+        23,
+        "49%",
+        87,
+        62,
+        29,
+        18
+      ],
+      [
+        "David Kumar",
+        20,
+        70,
+        17,
+        26,
+        "47%",
+        84,
+        70,
+        32,
+        19
+      ],
+      [
+        "Lisa Thompson",
+        18,
+        68,
+        16,
+        25,
+        "46%",
+        86,
+        68,
+        31,
+        18
+      ],
+      [
+        "Ahmed Hassan",
+        17,
+        65,
+        15,
+        24,
+        "45%",
+        85,
+        65,
+        29,
+        16
+      ],
+      [
+        "Jennifer Park",
+        14,
+        58,
+        12,
+        27,
+        "44%",
+        83,
+        58,
+        26,
+        15
+      ],
+      [
+        "Robert Williams",
+        12,
+        54,
+        10,
+        28,
+        "43%",
+        81,
+        54,
+        23,
+        13
+      ]
+    ]
+  }
+}
