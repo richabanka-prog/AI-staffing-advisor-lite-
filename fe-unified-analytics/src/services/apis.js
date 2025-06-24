@@ -45,8 +45,8 @@ export const getWidgetData = ({ productId, payload, apiIdentifier, params, suffi
   });
 };
 
-export const downloadWidget = ({ payload, apiIdentifier, params }) => {
-  return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}/reports`, payload, {
+export const downloadWidget = ({ payload, apiIdentifier, params, productId }) => {
+  return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}/reports`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },

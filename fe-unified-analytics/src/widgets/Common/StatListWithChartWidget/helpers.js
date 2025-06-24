@@ -2,11 +2,9 @@ import React from "react";
 
 import {
   convertNegativePercentageToPositive,
-  formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
   getChartHeight,
-  getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
 
 const parseSeconds = (secondsValue) => {

@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   DonutChartWidgetContainer,
   Header,
+  TitleContainer,
   ContentContainer,
   ChartContainer,
   LegendsContainer,
@@ -22,17 +23,17 @@ import { constructChartDataAndLegends, getLegendValueAndPercentage, parseData } 
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey, getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Download from "../../../components/common/WidgetDownload";
 
 const DonutChartWidget = ({
   config,
   data,
-  uiConfig,
   filters,
+  uiConfig,
+  onDownload,
   onTriggerLocalFilter,
 }) => {
   const [selections, setSelections] = useState({});
-
-  console.log({ filters })
 
   const filterOptions = useMemo(() => {
     if (!!config?.filters?.length) {
@@ -107,20 +108,27 @@ const DonutChartWidget = ({
   return (
     <DonutChartWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
       <Header screenWidth={uiConfig?.width}>
-        {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {!!config?.optionSelection && (
-          !!config?.filters?.length && config.filters.map(item => (
-            <Dropdown
-              key={item.name}
-              options={item?.options || []}
-              idKey={item?.optionIdKey || "display"}
-              valueKey={item?.optionValueKey || "display"}
-              selected={selections?.[item?.name]}
-              onChange={(opt) => handleFilterChange(opt, item)}
-              customOptionsContainerStyle={{ width: "100%" }}
-            />
+        <TitleContainer>
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {!!config?.optionSelection && (
+            !!config?.filters?.length && config.filters.map(item => (
+              <Dropdown
+                key={item.name}
+                options={item?.options || []}
+                idKey={item?.optionIdKey || "display"}
+                valueKey={item?.optionValueKey || "display"}
+                selected={selections?.[item?.name]}
+                onChange={(opt) => handleFilterChange(opt, item)}
+                customOptionsContainerStyle={{ width: "100%" }}
+              />
+            )
+            ))}
+        </TitleContainer>
+        {
+          !!onDownload && (
+            <Download onDownload={onDownload} />
           )
-          ))}
+        }
       </Header>
       {!!chartOptions && !!data?.length && !isEmptyData && (
         <ContentContainer screenWidth={uiConfig?.width} orientation={orientation}>

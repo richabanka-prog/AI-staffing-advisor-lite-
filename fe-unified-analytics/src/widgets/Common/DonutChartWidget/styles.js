@@ -1,5 +1,6 @@
 import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { OptionsContainer } from "../../../components/common/Dropdown/styles";
 
 export const DonutChartWidgetContainer = styled.div`
   display: flex;
@@ -13,17 +14,19 @@ export const DonutChartWidgetContainer = styled.div`
 export const Header = styled.div`
   width: 100%;
   display: flex;
-  -webkit-box-pack: justify;
-  gap: 1rem;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-      margin-bottom: 0.5rem;
-    `}
+  ${OptionsContainer} {
+    max-height: 25vh;
+  }
+`;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 `;
 export const ContentContainer = styled.div`
   display: flex;

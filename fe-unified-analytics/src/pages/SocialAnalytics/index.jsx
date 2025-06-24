@@ -21,6 +21,8 @@ import Subheader from "../../components/common/Subheader";
 import Upgrade from "../Upgrade";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import Loader from "../../components/common/Loader";
+import Modal from "../../components/common/Modal";
+import ReportDownloadForm from "../Reports/ReportDownloadForm";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
@@ -29,6 +31,11 @@ import { buildPayload, getOrderedWidgets, WIDGET_LOCAL_FILTERS } from "./helpers
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { useFetchCampaigns, useFetchSocialAnalyticsWidgetsData } from "../../api/socialAnalytics";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+
+import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
+import { downloadWidget } from "../../services/apis";
+import { parseDownloadedFile } from "./helpers";
+
 
 const SocialAnalytics = () => {
   const {
@@ -53,7 +60,9 @@ const SocialAnalytics = () => {
 
   const [localFilters, setLocalFilters] = useState(null)
   const [loadAll, toggleLoadAll] = useState(false);
-
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
+  const [isDownloading, toggleDownloading] = useState(false);
+  const [widgetToDownload, setWidgetToDownload] = useState(null);
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -75,13 +84,14 @@ const SocialAnalytics = () => {
     };
   }, [globalFilters, localFilters]);
 
-  const {
-    data: { data: campaigns } = [],
-    isLoading: isCampaignsLoading
-  } =
-    useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  // const {
+  //   data: { data: campaigns } = [],
+  //   isLoading: isCampaignsLoading
+  // } =
+  //   useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
-  const isLoading = !products?.length || !hierarchy || isCampaignsLoading;
+  const isLoading = !products?.length || !hierarchy
+  // || isCampaignsLoading;
 
   const widgets = useMemo(() => {
     const widgetList = apiDashboards?.socialAnalytics?.main || []
@@ -128,6 +138,37 @@ const SocialAnalytics = () => {
     return widgetData
   }, [apiResponse, widgets])
 
+  const handleFilterChange = (filters) => {
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      setLocalFilters(lf => ({ ...lf, ...final }))
+    } else {
+      setLocalFilters(lf => ({
+        ...lf,
+        [filters.field]: filters.value
+      }))
+    }
+  }
+
+  const handleDownloadSubmit = async (opt) => {
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters: combinedFilters })
+        const params = { format: opt }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey })
+        parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  }
+
   useEffect(() => {
     Mixpanel.trackEvent("Social Analytics Opened", {});
   }, []);
@@ -157,8 +198,8 @@ const SocialAnalytics = () => {
 
   if (!apiDashboards?.socialAnalytics?.main?.length) return null
 
-  const Load = (flex = "1") => (
-    <LoadingContainer style={{ flex }}>
+  const Load = (flex = "1", key) => (
+    <LoadingContainer style={{ flex }} key={key}>
       <WidgetLoader />
     </LoadingContainer>
   )
@@ -196,16 +237,17 @@ const SocialAnalytics = () => {
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width) : (
+                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
                     <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}
                         filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
-                      // onFilterChange={handleFilterChange}
-                      // onGlobalFilterChange={handleGlobalFilterChange}
-                      // onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
-                      // onDownload={() => handleOnDownload(widget.widgetId)}
+                        onFilterChange={handleFilterChange}
+                        onDownload={() => {
+                          toggleDownloadPopup(true)
+                          setWidgetToDownload(widget.widgetId)
+                        }}
                       />
                     </SkeletonContainer>
                   )
@@ -219,6 +261,20 @@ const SocialAnalytics = () => {
             <EmptyContainer>
               <Loader size="medium" />
             </EmptyContainer>
+          )
+        }
+        {
+          isDownloadPopupOpen && (
+            <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>
+              <ReportDownloadForm
+                options={DOWNLOAD_FORMAT_OPTIONS}
+                showLoadingIcon
+                isLoading={isDownloading}
+                onSubmit={handleDownloadSubmit}
+                onClose={() => {
+                  toggleDownloadPopup(false)
+                }} />
+            </Modal>
           )
         }
       </ContentContainer>

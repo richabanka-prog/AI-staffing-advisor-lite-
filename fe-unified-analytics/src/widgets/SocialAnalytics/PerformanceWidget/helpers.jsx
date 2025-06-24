@@ -5,6 +5,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { Legend, LegendLabel } from "./styles";
 
 const COLORS = [
   "#7681E8",
@@ -25,6 +26,56 @@ export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
   { key: "Weekly", display: "Weekly" },
   { key: "Monthly", display: "Monthly" }
+]
+
+export const getLegendOption = (selectedOptions) => {
+  if (!selectedOptions || !Array.isArray(selectedOptions) || selectedOptions.length < 2) {
+    return "Please select 2 options";
+  }
+
+  const [option1, option2] = selectedOptions;
+  const legend1 = option1.display;
+  const legend2 = option2.display;
+
+  return (
+    <Legend>
+      <div>
+        <span className="l1" />
+        {legend1}
+      </div>
+      <span>vs</span>
+      <div>
+        <span className="l2" />
+        {legend2}
+      </div>
+    </Legend>
+  );
+};
+
+export const getLegend = (key1, key2) => {
+  return (
+    <Legend space="wide">
+      <div>
+        <span className="l1" />
+        <LegendLabel>{key1}</LegendLabel>
+      </div>
+      <div>
+        <span className="l2" />
+        <LegendLabel>{key2}</LegendLabel>
+      </div>
+    </Legend>
+  );
+};
+
+export const TAB_OPTIONS = [
+  {
+    key: "campaign",
+    display: "Campaign"
+  },
+  {
+    key: "channel",
+    display: "Channel"
+  }
 ]
 
 const isDataNull = (data, key) => {
@@ -55,6 +106,8 @@ export const constructChart = ({
       ? new Date(a[config?.xAxisKey]) - new Date(b[config?.xAxisKey])
       : a[config?.xAxisKey] - b[config?.xAxisKey]
   );
+
+  console.log({ sortedData })
 
   const weekStart = parseInt(filters?.weekStartDay || 1)
 

@@ -5,6 +5,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { Legend, LegendLabel } from "./styles";
 
 const COLORS = [
   "#7681E8",
@@ -27,6 +28,45 @@ export const TIME_OPTIONS = [
   { key: "Monthly", display: "Monthly" }
 ]
 
+export const getLegendOption = (selectedOptions) => {
+  if (!selectedOptions || !Array.isArray(selectedOptions) || selectedOptions.length < 2) {
+    return "Please select 2 options";
+  }
+
+  const [option1, option2] = selectedOptions;
+  const legend1 = option1.display;
+  const legend2 = option2.display;
+
+  return (
+    <Legend>
+      <div>
+        <span className="l1" />
+        {legend1}
+      </div>
+      <span>vs</span>
+      <div>
+        <span className="l2" />
+        {legend2}
+      </div>
+    </Legend>
+  );
+};
+
+export const getLegend = (key1, key2) => {
+  return (
+    <Legend space="wide">
+      <div>
+        <span className="l1" />
+        <LegendLabel>{key1}</LegendLabel>
+      </div>
+      <div>
+        <span className="l2" />
+        <LegendLabel>{key2}</LegendLabel>
+      </div>
+    </Legend>
+  );
+};
+
 const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null);
 };
@@ -43,7 +83,7 @@ export const constructChart = ({
 }) => {
   const [valueKey1, valueKey2] = selectedOption.map((option) => option.metricKey);
   const [displayKey1, displayKey2] = selectedOption.map((option) => option.display);
-  
+
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||
     (!!valueKey2 && isDataNull(data, valueKey2))
@@ -138,6 +178,7 @@ export const constructChart = ({
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
+      shared: true,
       formatter: function () {
         const categoryName = this.point?.category || this.key;
         const value1 = Number(this.y.toFixed(2));
@@ -152,7 +193,12 @@ export const constructChart = ({
           );
         }
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
-        const value2 = currentItem ? currentItem[key] || 0 : 0;
+        const value2 =
+          sortedData.find((item) =>
+            config?.xAxisKeyType === "date"
+              ? Date.parse(item[config?.xAxisKey]) === this.x
+              : item[config?.xAxisKey] === this.key
+          )[key] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 

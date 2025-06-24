@@ -14,8 +14,13 @@ import Chart from "../../../components/common/Chart";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseData } from "./helpers";
+import Download from "../../../components/common/WidgetDownload";
 
-const StatListWithChartWidget = ({ data, config }) => {
+const StatListWithChartWidget = ({
+  data,
+  config,
+  onDownload
+}) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
   }, [data, config]);
@@ -30,6 +35,11 @@ const StatListWithChartWidget = ({ data, config }) => {
     <StatListWithChartWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
+        {
+          !!onDownload && (
+            <Download onDownload={onDownload} />
+          )
+        }
       </Header>
       {!!breakdownData?.length && (
         <ContentContainer>

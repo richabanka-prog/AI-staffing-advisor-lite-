@@ -2,6 +2,8 @@ import PerformanceWidget from "../../../widgets/SocialAnalytics/PerformanceWidge
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "performanceBy", localKey: "performanceParam" },
+  { globalKey: "performancePeriod", localKey: "periodParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -10,7 +12,7 @@ const WIDGET_IDENTIFIER = "social_performance_by"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-   //  ...advancedFilterOptions.map((item) => item.filter),
+    //  ...advancedFilterOptions.map((item) => item.filter),
     "date"
   ]
 
@@ -36,7 +38,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-   //  ...advancedFilterOptions.map((item) => item.filter),
+    //  ...advancedFilterOptions.map((item) => item.filter),
     "date"
   ]
 
@@ -72,87 +74,101 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const performanceWidgetConfig = {
-   "triggerFilter": [
-      {
-         "display": "Campaign 1",
-         "metricKey": "campaign1"
-      },
-      {
-         "display": "Campaign 2",
-         "metricKey": "campaign2"
-      },
-      {
-         "display": "Campaign 3",
-         "metricKey": "campaign3"
-      }
-   ],
-   "compareFilters": [
-      {
-         "display": "Impressions",
-         "metricKey": "Impressions"
-      },
-      {
-         "display": "Clicks",
-         "metricKey": "Clicks"
-      },
-      {
-         "display": "CTR",
-         "metricKey": "CTR"
-      },
-      {
-         "display": "Conversions",
-         "metricKey": "Conversions"
-      },
-      {
-         "display": "Conversion Rate",
-         "metricKey": "Conversion Rate"
-      },
-      {
-         "display": "Spend",
-         "metricKey": "Spend"
-      },
-      {
-         "display": "CPC",
-         "metricKey": "CPC"
-      },
-      {
-         "display": "Cost Per Conversion",
-         "metricKey": "Cost per Conversion"
-      },
-      {
-         "display": "CPM",
-         "metricKey": "CPM"
-      },
-      {
-         "display": "Total Campaigns",
-         "metricKey": "Total Campaigns"
-      }
-   ],
-   "filterTargets": [
-     {
-       "name": "timeFilter",
-       "target": "Date",
-       "value": "value"
-     },
-     {
-       "name": "weekStartDay",
-       "target": "Week Start Day",
-       "value": "value"
-     }
-   ],
-   "showTitle": true,
-   "title": "Performance by",
-   "optionSelection": true,
-   "plotRatio": true,
-   "legends": true,
-   "viewMore": true,
-   "viewMoreDbKey": "comparisonAnalysis",
-   "xAxisKey": "Period Type",
-   "xAxisKeyType": "date",
-   "multiColor": false,
-   "timeFilter": true,
-   "timeFilterUpdateKey": "compareDatePeriod"
- }
+  "filterTargets": [
+    {
+      "globalKey": "performanceBy",
+      "localKey": "campaign"
+    },
+    {
+      "globalKey": "performancePeriod",
+      "localKey": "period"
+    },
+    {
+      "globalKey": "campaigns",
+      "localKey": "campaigns"
+    },
+  ],
+  "triggerFilter": [
+    {
+      "display": "Campaign 1",
+      "metricKey": "campaign1"
+    },
+    {
+      "display": "Campaign 2",
+      "metricKey": "campaign2"
+    },
+    {
+      "display": "Campaign 3",
+      "metricKey": "campaign3"
+    }
+  ],
+  "compareFilters": [
+    {
+      "display": "Impressions",
+      "metricKey": "Impressions"
+    },
+    {
+      "display": "Clicks",
+      "metricKey": "Clicks"
+    },
+    {
+      "display": "CTR",
+      "metricKey": "CTR"
+    },
+    {
+      "display": "Conversions",
+      "metricKey": "Conversions"
+    },
+    {
+      "display": "Conversion Rate",
+      "metricKey": "Conversion Rate"
+    },
+    {
+      "display": "Spend",
+      "metricKey": "Spend"
+    },
+    {
+      "display": "CPC",
+      "metricKey": "CPC"
+    },
+    {
+      "display": "Cost Per Conversion",
+      "metricKey": "Cost per Conversion"
+    },
+    {
+      "display": "CPM",
+      "metricKey": "CPM"
+    },
+    {
+      "display": "Total Campaigns",
+      "metricKey": "Total Campaigns"
+    }
+  ],
+  "filterTargets": [
+    {
+      "name": "timeFilter",
+      "target": "Date",
+      "value": "value"
+    },
+    {
+      "name": "weekStartDay",
+      "target": "Week Start Day",
+      "value": "value"
+    }
+  ],
+  "showTitle": true,
+  "title": "Performance by",
+  "optionSelection": true,
+  "plotRatio": true,
+  "legends": true,
+  "viewMore": true,
+  "viewMoreDbKey": "comparisonAnalysis",
+  "xAxisKey": "Period Type",
+  "xAxisKeyType": "date",
+  "multiColor": false,
+  "timeFilter": true,
+  "timeFilterUpdateKey": "compareDatePeriod"
+}
 
 export const PERFORMANCE_CONFIG_MAP = {
   buildFilterProps,

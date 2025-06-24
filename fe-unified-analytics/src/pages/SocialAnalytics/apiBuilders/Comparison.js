@@ -2,6 +2,7 @@ import CompareWidget from "../../../widgets/SocialAnalytics/CompareWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "compareBy", localKey: "compareParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -10,7 +11,7 @@ const WIDGET_IDENTIFIER = "social_compare_by"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-   //  ...advancedFilterOptions.map((item) => item.filter),
+    //  ...advancedFilterOptions.map((item) => item.filter),
     "date"
   ]
 
@@ -36,7 +37,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-   //  ...advancedFilterOptions.map((item) => item.filter),
+    //  ...advancedFilterOptions.map((item) => item.filter),
     "date"
   ]
 
@@ -72,73 +73,83 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const compareWidgetConfig = {
-   "triggerFilters": [
-      {
-         "display": "Campaign",
-         "metricKey": "campaign",
-         "xAxisKey": "Compare Segments"
-      },
-      {
-         "display": "Platform",
-         "metricKey": "platform",
-         "xAxisKey": "Platform"
-      },
-   ],
-   "compareFilters": [
-      {
-         "display": "Impressions",
-         "metricKey": "Impressions"
-      },
-      {
-         "display": "Clicks",
-         "metricKey": "Clicks"
-      },
-      {
-         "display": "CTR",
-         "metricKey": "CTR"
-      },
-      {
-         "display": "Conversions",
-         "metricKey": "Conversions"
-      },
-      {
-         "display": "Conversion Rate",
-         "metricKey": "Conversion Rate"
-      },
-      {
-         "display": "Spend",
-         "metricKey": "Spend"
-      },
-      {
-         "display": "CPC",
-         "metricKey": "CPC"
-      },
-      {
-         "display": "Cost Per Conversion",
-         "metricKey": "Cost per Conversion"
-      },
-      {
-         "display": "CPM",
-         "metricKey": "CPM"
-      },
-      {
-         "display": "Total Campaigns",
-         "metricKey": "Total Campaigns"
-      }
-   ],
-   "showTitle": true,
-   "title": "Compare by",
-   "optionSelection": true,
-   "plotRatio": true,
-   "legends": true,
-   "viewMore": true,
-   "viewMoreDbKey": "comparisonAnalysis",
-   "xAxisKey": "metricKey",
-   "xAxisKeyType": "triggerFilter",
-   "multiColor": false,
-   "timeFilter": true,
-   "timeFilterUpdateKey": "compareDatePeriod"
- }
+  "filterTargets": [
+    {
+      "globalKey": "compareBy",
+      "localKey": "campaign"
+    },
+    {
+      "globalKey": "campaigns",
+      "localKey": "campaigns"
+    },
+  ],
+  "triggerFilters": [
+    {
+      "display": "Campaign",
+      "metricKey": "campaign",
+      "xAxisKey": "Compare Segments"
+    },
+    {
+      "display": "Platform",
+      "metricKey": "platform",
+      "xAxisKey": "Platform"
+    },
+  ],
+  "compareFilters": [
+    {
+      "display": "Impressions",
+      "metricKey": "Impressions"
+    },
+    {
+      "display": "Clicks",
+      "metricKey": "Clicks"
+    },
+    {
+      "display": "CTR",
+      "metricKey": "CTR"
+    },
+    {
+      "display": "Conversions",
+      "metricKey": "Conversions"
+    },
+    {
+      "display": "Conversion Rate",
+      "metricKey": "Conversion Rate"
+    },
+    {
+      "display": "Spend",
+      "metricKey": "Spend"
+    },
+    {
+      "display": "CPC",
+      "metricKey": "CPC"
+    },
+    {
+      "display": "Cost Per Conversion",
+      "metricKey": "Cost per Conversion"
+    },
+    {
+      "display": "CPM",
+      "metricKey": "CPM"
+    },
+    {
+      "display": "Total Campaigns",
+      "metricKey": "Total Campaigns"
+    }
+  ],
+  "showTitle": true,
+  "title": "Compare by",
+  "optionSelection": true,
+  "plotRatio": true,
+  "legends": true,
+  "viewMore": true,
+  "viewMoreDbKey": "comparisonAnalysis",
+  "xAxisKey": "metricKey",
+  "xAxisKeyType": "triggerFilter",
+  "multiColor": false,
+  "timeFilter": true,
+  "timeFilterUpdateKey": "compareDatePeriod"
+}
 
 export const COMPARISON_CONFIG_MAP = {
   buildFilterProps,

@@ -10,20 +10,13 @@ import {
 } from "./apiBuilders"
 
 export const WIDGET_LOCAL_FILTERS = {
+  campaigns: "",
   campaignOverviewBy: "Channel",
   compareBy: "Channel",
   performanceBy: "Channel",
   performancePeriod: "Daily",
   performanceBreakdownBy: "Channel"
 }
-
-export const parsePayloadFilters = (params) => {
-  const payload = {
-    [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE],
-  };
-  return payload;
-};
-
 
 export const WIDGETS_CONFIG_MAP = {
   [OVERVIEW_CONFIG_MAP.identifierKey]: OVERVIEW_CONFIG_MAP,

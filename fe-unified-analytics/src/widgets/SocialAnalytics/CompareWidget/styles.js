@@ -98,6 +98,7 @@ export const DownloadContainer = styled.div`
   display: flex;
   align-items: center;
   justify-self: flex-end;
+  gap: 1rem;
 `;
 
 export const PlotRatioContainer = styled.div`

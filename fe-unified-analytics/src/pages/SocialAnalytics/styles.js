@@ -10,6 +10,12 @@ export const SocialAnalyticsContainer = styled.div`
   flex-direction: column;
   gap: 2rem;
   overflow-x: hidden;
+
+  .WidgetDownloadModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `
 export const ContentContainer = styled.div`
   display: flex;

@@ -8,7 +8,11 @@ export const StatListWithChartWidgetContainer = styled.div`
   padding: 1rem;
   height: 100%;
 `;
-export const Header = styled.div``;
+export const Header = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: column;

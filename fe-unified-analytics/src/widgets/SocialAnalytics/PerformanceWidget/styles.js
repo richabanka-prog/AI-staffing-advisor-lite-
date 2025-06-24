@@ -5,11 +5,8 @@ export const CompareContainer = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
   height: 100%;
   flex: 1;
-  padding: 1rem;
-  padding-top: 0.8rem;
 `;
 
 export const Header = styled.div`
@@ -18,29 +15,16 @@ export const Header = styled.div`
   gap: 1rem;
   border-bottom: 1px solid #EDF2F7;
   justify-content: space-between;
+  padding-right: 1rem;
+`
 
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-
-      ${Text} {
-        display: none;
-      }
-
-      ${TabContainer} {
-        display: flex;
-      }
-
-      ${Option} {
-        padding: 0.5rem 1rem;
-
-        &:hover {
-          background-color: initial;
-        }
-      }
-    `}
+export const ContentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  flex: 1;
+  padding: 1rem;
 `
 
 export const SubHeader = styled.div`
@@ -48,6 +32,7 @@ export const SubHeader = styled.div`
   align-items: center;
   gap: 1rem;
   justify-content: space-between;
+  padding: 1rem;
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -129,7 +114,7 @@ export const LegendContainer = styled.div`
 export const DownloadContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-self: flex-end;
+  gap: 1rem;
 `;
 
 export const DropdownContainer = styled.div`
