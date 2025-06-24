@@ -52,10 +52,10 @@ const TalentPoolModal = ({ isOpen, onClose, candidates, className }) => {
               Review {candidates.length} matching candidates found in your talent pool before external sourcing.
             </Description>
           </div>
-          <Actions>
+          {/* <Actions>
             <Button text="Schedule call" icon="calendar" style={{ padding: '8px 16px' }} />
             <Button text="Send message" icon="send" style={{ padding: '8px 16px' }} />
-          </Actions>
+          </Actions> */}
         </Header>
         <TableContainer>
           <Table>
@@ -64,7 +64,10 @@ const TalentPoolModal = ({ isOpen, onClose, candidates, className }) => {
                 <TableHeader>
                   <Checkbox
                     checked={selectedCandidates.length === candidates.length}
-                    onChange={handleSelectAll}
+                    onChange={(e) => {
+                      console.log({ e })
+                      handleSelectAll(e)
+                    }}
                   />
                 </TableHeader>
                 <TableHeader>Candidate name</TableHeader>
@@ -75,11 +78,12 @@ const TalentPoolModal = ({ isOpen, onClose, candidates, className }) => {
             </TableHead>
             <TableBody>
               {candidates.map(candidate => (
-                <TableRow key={candidate.id}>
+                <TableRow key={candidate.name}>
                   <TableCell>
                     <Checkbox
-                      checked={selectedCandidates.includes(candidate.id)}
-                      onChange={() => handleSelectCandidate(candidate.id)}
+                      id={candidate.name}
+                      checked={selectedCandidates.includes(candidate.name)}
+                      onChange={() => handleSelectCandidate(candidate.name)}
                     />
                   </TableCell>
                   <TableCell>

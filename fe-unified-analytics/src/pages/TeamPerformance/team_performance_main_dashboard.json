@@ -99,23 +99,23 @@
         "icon": "demand"
       },
       "average_roles_per_sourcer": {
-        "title": "Average roles per sourcer",
+        "title": "Average candidates per sourcer",
         "value": 24,
         "icon": "live-jobs"
       }
     },
-    "insight": "Our 40 sourcers are averaging 23 candidates sourced per person this month. Nursing and allied health teams are carrying the heaviest loads, but we're seeing good momentum in pharmacy and radiology."
+    "insight": "Our 40 sourcers are averaging 24 candidates sourced per person this month. Nursing and allied health teams are carrying the heaviest loads, but we're seeing good momentum in pharmacy and radiology."
   },
   "sourcing_summary": {
     "sourced_vs_target": {
       "title": "Candidates sourced vs target",
       "current_month": "905/955",
       "diff": -15,
-      "icon": "spend"
+      "icon": "profile-square"
     },
     "candidates_outreached": {
       "title": "Candidates outreached",
-      "current_month": 3335,
+      "current_month": "3,335",
       "diff": 180,
       "icon": "hires"
     },
@@ -123,32 +123,32 @@
       "title": "Average time to source",
       "current_month": "19 days",
       "diff": 2,
-      "icon": "fill-rate"
+      "icon": "calendar"
     }
   },
   "quality_and_engagement": {
-    "summary": {
-      "qualified_pipeline_ratio": {
-        "title": "Qualified pipeline",
-        "value": "63%",
-        "diff": "-3%",
-        "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
-      },
-      "engagement_score": {
-        "title": "Engagement score",
-        "value": "81/100",
-        "diff": "-2%",
-        "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
-      }
+    "qualified_pipeline_ratio": {
+      "title": "Qualified pipeline ratio",
+      "value": "63%",
+      "diff": "-3%",
+      "remarks": "Average",
+      "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
+    },
+    "engagement_score": {
+      "title": "Engagement score",
+      "value": "81/100",
+      "diff": "-2%",
+      "remarks": "Excellent",
+      "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
     }
   },
   "sourced_comparison": {
     "metrics": {
-      "Sourced vs Outreached": {
-        "value": "905/3335",
+      "Sourced vs outreached": {
+        "value": "905/3,335",
         "diff": "27% outreach‑to‑source conversion"
       },
-      "Sourced vs Target": {
+      "Sourced vs target": {
         "value": "905/955",
         "diff": "94.8% of goal achieved"
       },
@@ -229,8 +229,8 @@
       }
     ],
     "insights": {
-      "Sourced vs Outreached": "Nursing is doing solid work with 220 sourced from 770 outreach, achieving a 29% conversion rate that others should study.",
-      "Sourced vs Target": "Laboratory and Respiratory Therapy are both trailing their monthly targets by 10+ candidates. Time to double down on outreach volume.",
+      "Sourced vs outreached": "Nursing is doing solid work with 220 sourced from 770 outreach, achieving a 29% conversion rate that others should study.",
+      "Sourced vs target": "Laboratory and Respiratory Therapy are both trailing their monthly targets by 10+ candidates. Time to double down on outreach volume.",
       "Time to source": "Physicians taking 24 days on average due to specialty competition. Meanwhile, dietary team is performing well at 12 days."
     }
   },
@@ -331,10 +331,10 @@
   },
   "engagement_breakdown": {
     "metrics": {
-      "engagement_score": 81,
+      "engagement_score": "81/100",
       "email_sms_sent": {
         "display": "3,335",
-        "progress": 0
+        "progress": 100
       },
       "open_rate": {
         "display": "1,468 (44%)",
@@ -518,10 +518,10 @@
   "performance_breakdown": {
     "columns": [
       "Department",
-      "Open Requisitions",
+      "Open requisitions",
       "Outreached",
       "Candidates sourced",
-      "Avg Time to Source (days)",
+      "Avg time to source (days)",
       "Qualified pipeline ratio",
       "Engagement score",
       "Email/SMS sent",

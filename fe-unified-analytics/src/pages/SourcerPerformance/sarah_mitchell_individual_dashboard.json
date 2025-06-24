@@ -15,7 +15,7 @@
                 "title": "Sourced vs target",
                 "current_month": "22/25 (88%)",
                 "diff": 3,
-                "icon": "eye-outlined",
+                "icon": "profile-square",
                 "monthly_series": [
                     {
                         "month": "2025-01",
@@ -54,7 +54,7 @@
                 "title": "Candidates outreached",
                 "current_month": 75,
                 "diff": 8,
-                "icon": "clicks-outlined",
+                "icon": "hires",
                 "monthly_series": [
                     {
                         "month": "2025-01",
@@ -86,7 +86,7 @@
             "time_to_source": {
                 "title": "Time to source",
                 "current_month": 22,
-                "icon": "cpc-orange",
+                "icon": "calendar",
                 "diff": -1,
                 "monthly_series": [
                     {
@@ -126,7 +126,7 @@
         "qualified_pipeline_ratio": {
             "current_month": 52,
             "last_month_delta": "2%",
-            "remarks": "Good",
+            "remarks": "Average",
             "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
         },
         "engagement_score": {
@@ -141,12 +141,12 @@
         "count": 3,
         "updates": [
             {
-                "severity": "medium",
+                "severity": "critical",
                 "message": "2 emergency medicine roles approaching 30-day mark without qualified candidates.",
                 "action_label": "Expand search criteria"
             },
             {
-                "severity": "low",
+                "severity": "medium",
                 "message": "Outreach-to-source conversion improved to 29%. Continue using current messaging templates.",
                 "action_label": "Maintain strategy"
             },
@@ -416,10 +416,10 @@
         "columns": [
             "Rank",
             "Sourcer",
-            "Open Requisitions",
+            "Open requisitions",
             "Candidates outreached",
             "Candidates sourced",
-            "Avg Time to Source (days)",
+            "Avg time to source (days)",
             "Qualified pipeline ratio",
             "Engagement score",
             "Email/SMS sent",

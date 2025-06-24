@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 
 import {
   GlobalFiltersContainer,
@@ -11,15 +11,21 @@ import {
 
 import Icon from "../../../components/common/Icon";
 import Radio from "../../../components/common/RadioButton";
+import useOnClickOutside from "../../../utils/useOnClickOutside";
 
 
 const GlobalFilters = ({ filters, onClose, onSubmit }) => {
   const [selectedFilter, setSelectedFilter] = useState(null);
+  const ref = useRef(null);
 
   const options = selectedFilter?.options || filters;
 
+  useOnClickOutside(ref, () => {
+    onClose();
+  });
+
   return (
-    <GlobalFiltersContainer>
+    <GlobalFiltersContainer ref={ref}>
       <SearchContainer>
         {
           selectedFilter ? (

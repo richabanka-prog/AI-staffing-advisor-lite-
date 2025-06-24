@@ -316,6 +316,21 @@ export const SOCIAL_ANALYTICS_IDENTIFIERS = {
   isLocked: false
 }
 
+export const TEAM_PERFORMANCE_IDENTIFIERS = {
+  productKey: "TEAM_PERFORMANCE",
+  apiIdentifierKey: "team-performance",
+  display: "Team performance",
+  dashboardMapIdentifierKey: "teamPerformance",
+  icon: "team-performance",
+  route: TEAM_PERFORMANCE_ROUTE,
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID
+  ],
+  isActive: (location) => location.pathname.includes(TEAM_PERFORMANCE_ROUTE)
+}
+
 export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
   productKey: "PREDICTIVE_ANALYTICS",
   apiIdentifierKey: "predictive-analytics",

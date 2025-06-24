@@ -24,8 +24,8 @@ import Icon from '../../../../components/common/Icon';
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const tabs = [
-  { title: 'Sourced vs Outreached', keys: ["sourced", "outreached"], display: ["Sourced", "Outreached"] },
-  { title: 'Sourced vs Target', keys: ["sourced", "target"], display: ["Sourced", "Target"] },
+  { title: 'Sourced vs outreached', keys: ["sourced", "outreached"], display: ["Sourced", "outreached"] },
+  { title: 'Sourced vs target', keys: ["sourced", "target"], display: ["Sourced", "Target"] },
   { title: 'Time to source', keys: ["time_to_source"], display: ["Time to source"] }
 ];
 
@@ -74,18 +74,6 @@ const SourceComparison = ({ data }) => {
         stacking: 'normal',
       },
     },
-    // series: [
-    //   {
-    //     name: metric1,
-    //     data: data.data.map(item => item[metric1.toLowerCase()]),
-    //     color: '#6E78D9',
-    //   },
-    //   ...(!!metric2 ? [{
-    //     name: metric2,
-    //     data: data.data.map(item => item[metric2.toLowerCase()]),
-    //     color: '#C5CAE9',
-    //   }] : [])
-    // ],
     series: [
       ...(!!activeTab.display[1] ? [{
         name: activeTab.display[1],

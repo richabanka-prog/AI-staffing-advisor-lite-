@@ -100,7 +100,7 @@
         "icon": "demand"
       },
       "average_roles_per_sourcer": {
-        "title": "Average roles per sourcer",
+        "title": "Average candidates per sourcer",
         "value": 13,
         "icon": "live-jobs"
       }
@@ -112,7 +112,7 @@
       "title": "Candidates sourced vs target",
       "current_month": "130/180",
       "diff": -25,
-      "icon": "spend"
+      "icon": "profile-square"
     },
     "candidates_outreached": {
       "title": "Candidates outreached",
@@ -124,32 +124,32 @@
       "title": "Average time to source",
       "current_month": "26 days",
       "diff": 7,
-      "icon": "fill-rate"
+      "icon": "calendar"
     }
   },
   "quality_and_engagement": {
-    "summary": {
-      "qualified_pipeline_ratio": {
-        "title": "Qualified pipeline",
-        "value": "47%",
-        "diff": "-8%",
-        "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
-      },
-      "engagement_score": {
-        "title": "Engagement score",
-        "value": "74/100",
-        "diff": "-6%",
-        "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
-      }
+    "qualified_pipeline_ratio": {
+      "title": "Qualified pipeline ratio",
+      "value": "47%",
+      "diff": "-8%",
+      "remarks": "Average",
+      "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
+    },
+    "engagement_score": {
+      "title": "Engagement score",
+      "value": "74/100",
+      "diff": "-6%",
+      "remarks": "Excellent",
+      "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
     }
   },
   "sourced_comparison": {
     "metrics": {
-      "Sourced vs Outreached": {
+      "Sourced vs outreached": {
         "value": "130/785",
         "diff": "17% outreach‑to‑source conversion"
       },
-      "Sourced vs Target": {
+      "Sourced vs target": {
         "value": "130/180",
         "diff": "72.2% of goal achieved"
       },
@@ -230,8 +230,8 @@
       }
     ],
     "insights": {
-      "Sourced vs Outreached": "Kevin Thompson leads bottom performers with 18 sourced from 125 outreach, achieving 14% conversion rate. Still below team benchmarks.",
-      "Sourced vs Target": "Uma Patel at 8/12 sourced with 67% of quota. Low outreach volume of 47 indicates activity level concerns requiring immediate attention.",
+      "Sourced vs outreached": "Kevin Thompson leads bottom performers with 18 sourced from 125 outreach, achieving 14% conversion rate. Still below team benchmarks.",
+      "Sourced vs target": "Uma Patel at 8/12 sourced with 67% of quota. Low outreach volume of 47 indicates activity level concerns requiring immediate attention.",
       "Time to source": "Average 26 days significantly above team standard. Sophie Chen and Tony Williams extending to 30+ days suggest process optimization needed."
     }
   },
@@ -332,9 +332,9 @@
   },
   "engagement_breakdown": {
     "metrics": {
-      "engagement_score": 74,
+      "engagement_score": "74/100",
       "email_sms_sent": {
-        "progress": 0,
+        "progress": 100,
         "display": "785"
       },
       "open_rate": {
@@ -533,10 +533,10 @@
   "performance_breakdown": {
     "columns": [
       "Sourcer",
-      "Open Requisitions",
+      "Open requisitions",
       "Outreached",
       "Candidates sourced",
-      "Avg Time to Source (days)",
+      "Avg time to source (days)",
       "Qualified pipeline ratio",
       "Engagement score",
       "Email/SMS sent",

@@ -100,7 +100,7 @@
         "icon": "demand"
       },
       "average_roles_per_sourcer": {
-        "title": "Average roles per sourcer",
+        "title": "Average candidates per sourcer",
         "value": 16,
         "icon": "live-jobs"
       }
@@ -112,7 +112,7 @@
       "title": "Candidates sourced vs target",
       "current_month": "130/150",
       "diff": -5,
-      "icon": "spend"
+      "icon": "profile-square"
     },
     "candidates_outreached": {
       "title": "Candidates outreached",
@@ -124,32 +124,32 @@
       "title": "Average time to source",
       "current_month": "24 days",
       "diff": 3,
-      "icon": "fill-rate"
+      "icon": "calendar"
     }
   },
   "quality_and_engagement": {
-    "summary": {
-      "qualified_pipeline_ratio": {
-        "title": "Qualified pipeline",
-        "value": "48%",
-        "diff": "-4%",
-        "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
-      },
-      "engagement_score": {
-        "title": "Engagement score",
-        "value": "86/100",
-        "diff": "2%",
-        "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
-      }
+    "qualified_pipeline_ratio": {
+      "title": "Qualified pipeline ratio",
+      "value": "48%",
+      "diff": "-4%",
+      "remarks": "Average",
+      "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
+    },
+    "engagement_score": {
+      "title": "Engagement score",
+      "value": "86/100",
+      "diff": "2%",
+      "remarks": "Excellent",
+      "tooltip": "A weighted score based on how candidates interact with your outreach, includes open, and response rates."
     }
   },
   "sourced_comparison": {
     "metrics": {
-      "Sourced vs Outreached": {
+      "Sourced vs outreached": {
         "value": "130/520",
         "diff": "25% outreach‑to‑source conversion"
       },
-      "Sourced vs Target": {
+      "Sourced vs target": {
         "value": "130/150",
         "diff": "86.7% of goal achieved"
       },
@@ -216,8 +216,8 @@
       }
     ],
     "insights": {
-      "Sourced vs Outreached": "Sarah Mitchell leads with 22 sourced from 75 outreach, achieving 29% conversion in emergency medicine roles.",
-      "Sourced vs Target": "Robert Williams trailing at 10/12 sourced with 83% of quota. Specialty radiology roles proving challenging in current market.",
+      "Sourced vs outreached": "Sarah Mitchell leads with 22 sourced from 75 outreach, achieving 29% conversion in emergency medicine roles.",
+      "Sourced vs target": "Robert Williams trailing at 10/12 sourced with 83% of quota. Specialty radiology roles proving challenging in current market.",
       "Time to source": "Average 24 days reflects physician market complexity. Emergency medicine fastest at 22 days, radiology slowest at 28 days."
     }
   },
@@ -306,9 +306,9 @@
   },
   "engagement_breakdown": {
     "metrics": {
-      "engagement_score": 86,
+      "engagement_score": "86/100",
       "email_sms_sent": {
-        "progress": 0,
+        "progress": 100,
         "display": "520"
       },
       "open_rate": {
@@ -487,10 +487,10 @@
   "performance_breakdown": {
     "columns": [
       "Sourcer",
-      "Open Requisitions",
+      "Open requisitions",
       "Outreached",
       "Candidates sourced",
-      "Avg Time to Source (days)",
+      "Avg time to source (days)",
       "Qualified pipeline ratio",
       "Engagement score",
       "Email/SMS sent",

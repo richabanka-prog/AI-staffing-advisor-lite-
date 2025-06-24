@@ -46,7 +46,7 @@ const SimpleTableWidget = ({ data }) => {
           <TableContainer>
             <InfoBox>
               <Icon name="info" />
-              <InfoText>Your current position is <b>{data?.current_position}th</b> in the leaderboard.</InfoText>
+              <InfoText>Your current position is <b>{data?.current_position}rd</b> in the leaderboard.</InfoText>
             </InfoBox>
             <DataTable
               data={data?.rows?.[sortSelection] || []}
