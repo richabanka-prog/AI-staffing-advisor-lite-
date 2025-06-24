@@ -132,7 +132,7 @@
       "title": "Qualified pipeline ratio",
       "value": "57%",
       "diff": "-4%",
-      "remarks": "Average",
+      "remarks": "Good",
       "tooltip": "Percentage of sourced candidates who meet screening criteria. A higher ratio indicates better targeting and sourcing quality."
     },
     "engagement_score": {

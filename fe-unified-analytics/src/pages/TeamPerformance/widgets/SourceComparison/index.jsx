@@ -24,7 +24,7 @@ import Icon from '../../../../components/common/Icon';
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 const tabs = [
-  { title: 'Sourced vs outreached', keys: ["sourced", "outreached"], display: ["Sourced", "outreached"] },
+  { title: 'Sourced vs outreached', keys: ["sourced", "outreached"], display: ["Sourced", "Outreached"] },
   { title: 'Sourced vs target', keys: ["sourced", "target"], display: ["Sourced", "Target"] },
   { title: 'Time to source', keys: ["time_to_source"], display: ["Time to source"] }
 ];
@@ -64,6 +64,7 @@ const SourceComparison = ({ data }) => {
           fontSize: '12px',
         },
       },
+      min: 0,
       tickAmount: 8,
     },
     plotOptions: {
@@ -77,7 +78,11 @@ const SourceComparison = ({ data }) => {
     series: [
       ...(!!activeTab.display[1] ? [{
         name: activeTab.display[1],
-        data: data.data.map(item => item[activeTab.keys[1].toLowerCase()]),
+        data: data.data.map(item => {
+          const value1 = item[activeTab.keys[0].toLowerCase()];
+          const value2 = item[activeTab.keys[1].toLowerCase()];
+          return value2 - value1
+        }),
         color: '#C5CAE9',
       }] : []),
       {
@@ -117,7 +122,7 @@ const SourceComparison = ({ data }) => {
           },
           {
             label: activeTab.display[1],
-            value: p2.y.toString(),
+            value: (p1.y + p2.y).toString(),
           },
         ];
 

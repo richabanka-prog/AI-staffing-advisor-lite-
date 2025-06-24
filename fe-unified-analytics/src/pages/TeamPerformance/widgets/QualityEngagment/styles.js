@@ -14,6 +14,7 @@ export const MetricsContainer = styled.div`
   flex-direction: column;
   gap: 12px;
   width: 100%;
+  padding-left: 1rem;
 `;
 
 export const MetricSection = styled.div`
