@@ -12,9 +12,9 @@ import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 import Chart from "../../../components/common/Chart";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Download from "../../../components/common/WidgetDownload";
 
 import { parseData } from "./helpers";
-import Download from "../../../components/common/WidgetDownload";
 
 const StatListWithChartWidget = ({
   data,

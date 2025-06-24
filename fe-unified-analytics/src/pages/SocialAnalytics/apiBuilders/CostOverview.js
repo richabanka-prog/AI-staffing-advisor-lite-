@@ -74,8 +74,8 @@ export const buildFilterProps = ({ filters, config }) => {
 export const costOverviewConfig = {
   "showTitle": true,
   "title": "Cost overview",
-  "singleRecord": true,
-  "recordPosition": "last",
+  // "singleRecord": true,
+  // "recordPosition": "last",
   "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
@@ -83,31 +83,35 @@ export const costOverviewConfig = {
   "descriptionDefaultText": "No change from previous period",
   "parseDiffFromPrevious": true,
   "prevCurrentKey": "Prev Current",
-  "xAxisKey": "hiring_overview.event_date",
+  "xAxisKey": "Date",
   "dataConfig": [
     {
       "title": "Total spend",
-      "metricKey": "Spend",
+      "key": "Total Spend",
       "type": "currency",
-      "diffKey": "Spend Diff"
+      "diffType": "reverse",
+      "parseType": "sum"
     },
     {
       "title": "CPC",
-      "metricKey": "CPC",
+      "key": "CPC",
       "type": "currency",
-      "diffKey": "CPC Diff"
+      "diffType": "reverse",
+      "parseType": "average"
     },
     {
       "title": "Cost per Conversion",
-      "metricKey": "Cost per Conversion",
+      "key": "Cost per Conversion",
       "type": "currency",
-      "diffKey": "Cost per Conversion Diff"
+      "diffType": "reverse",
+      "parseType": "average"
     },
     {
       "title": "CPM",
-      "metricKey": "CPM",
+      "key": "CPM",
       "type": "currency",
-      "diffKey": "CPM Diff"
+      "diffType": "reverse",
+      "parseType": "average"
     }
   ],
   "orientation": "vertical"

@@ -167,7 +167,8 @@ export const performanceWidgetConfig = {
   "xAxisKeyType": "date",
   "multiColor": false,
   "timeFilter": true,
-  "timeFilterUpdateKey": "compareDatePeriod"
+  "timeFilterUpdateKey": "compareDatePeriod",
+  "campaignOptionsKey": "Campaign",
 }
 
 export const PERFORMANCE_CONFIG_MAP = {

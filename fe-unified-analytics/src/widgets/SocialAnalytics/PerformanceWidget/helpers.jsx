@@ -107,8 +107,6 @@ export const constructChart = ({
       : a[config?.xAxisKey] - b[config?.xAxisKey]
   );
 
-  console.log({ sortedData })
-
   const weekStart = parseInt(filters?.weekStartDay || 1)
 
   let series = [];

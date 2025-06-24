@@ -9,7 +9,11 @@ const getDesciptionFields = (item) => {
     }
   } else if (!!item.diffValue) {
     const unit = UNITS_CONFIG.find(unit => unit.name === item.title.toLocaleLowerCase())
-    const diffValue = +(item?.diffValue?.split("%")?.[0] || "0")
+    const diffValue = (() => {
+      if (typeof item.diffValue === "number") return item.diffValue
+      if (item.diffValue.includes("%")) return +(item?.diffValue?.split("%")?.[0] || "0")
+      return item.diffValue
+    })()
     let img = ""
     if (unit?.type === "currency") {
       img = diffValue >= 0 ? getIconUrl("redUp") : getIconUrl("greenDown")
@@ -20,7 +24,7 @@ const getDesciptionFields = (item) => {
       descriptionImgSrc: img,
       description: `${convertNegativePercentageToPositive(
         item.diff
-      )} from previous period`
+      )}% from previous period`
     }
   }
 }

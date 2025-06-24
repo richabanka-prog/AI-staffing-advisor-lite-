@@ -73,82 +73,84 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const compareWidgetConfig = {
-  "filterTargets": [
-    {
-      "globalKey": "compareBy",
-      "localKey": "campaign"
-    },
-    {
-      "globalKey": "campaigns",
-      "localKey": "campaigns"
-    },
-  ],
-  "triggerFilters": [
-    {
-      "display": "Campaign",
-      "metricKey": "campaign",
-      "xAxisKey": "Compare Segments"
-    },
-    {
-      "display": "Platform",
-      "metricKey": "platform",
-      "xAxisKey": "Platform"
-    },
-  ],
-  "compareFilters": [
-    {
-      "display": "Impressions",
-      "metricKey": "Impressions"
-    },
-    {
-      "display": "Clicks",
-      "metricKey": "Clicks"
-    },
-    {
-      "display": "CTR",
-      "metricKey": "CTR"
-    },
-    {
-      "display": "Conversions",
-      "metricKey": "Conversions"
-    },
-    {
-      "display": "Conversion Rate",
-      "metricKey": "Conversion Rate"
-    },
-    {
-      "display": "Spend",
-      "metricKey": "Spend"
-    },
-    {
-      "display": "CPC",
-      "metricKey": "CPC"
-    },
-    {
-      "display": "Cost Per Conversion",
-      "metricKey": "Cost per Conversion"
-    },
-    {
-      "display": "CPM",
-      "metricKey": "CPM"
-    },
-    {
-      "display": "Total Campaigns",
-      "metricKey": "Total Campaigns"
-    }
-  ],
   "showTitle": true,
   "title": "Compare by",
   "optionSelection": true,
   "plotRatio": true,
   "legends": true,
-  "viewMore": true,
-  "viewMoreDbKey": "comparisonAnalysis",
-  "xAxisKey": "metricKey",
-  "xAxisKeyType": "triggerFilter",
   "multiColor": false,
-  "timeFilter": true,
-  "timeFilterUpdateKey": "compareDatePeriod"
+  "filterTargets": [
+    {
+      "globalKey": "compareBy",
+      "localKey": "compareBy"
+    }
+  ],
+  "filters": [
+    {
+      "name": "compareBy",
+      "type": "trigger",
+      "updateKey": "compareBy",
+      "selectionType": "single",
+      "options": [
+        {
+          "display": "Campaign",
+          "value": "campaign",
+          "xAxisKey": "Campaign"
+        },
+        {
+          "display": "Platform",
+          "value": "platform",
+          "xAxisKey": "Platform"
+        },
+      ]
+    },
+    {
+      "name": "metrics",
+      "selectionType": "multi",
+      "options": [
+        {
+          "display": "Impressions",
+          "key": "Impressions"
+        },
+        {
+          "display": "Clicks",
+          "key": "Clicks"
+        },
+        {
+          "display": "CTR",
+          "key": "CTR"
+        },
+        {
+          "display": "Conversions",
+          "key": "Conversions"
+        },
+        {
+          "display": "Conversion Rate",
+          "key": "Conversion Rate"
+        },
+        {
+          "display": "Spend",
+          "key": "Spend"
+        },
+        {
+          "display": "CPC",
+          "key": "CPC"
+        },
+        {
+          "display": "Cost Per Conversion",
+          "key": "Cost per Conversion"
+        },
+        {
+          "display": "CPM",
+          "key": "CPM"
+        },
+        {
+          "display": "Total Campaigns",
+          "key": "Total Campaigns"
+        }
+      ]
+    }
+  ],
 }
 
 export const COMPARISON_CONFIG_MAP = {

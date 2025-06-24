@@ -22,12 +22,6 @@ const COLORS = [
 const COLUMN_COLOR = "#6E78D9";
 const LINE_COLOR = "#30388D80";
 
-export const TIME_OPTIONS = [
-  { key: "Daily", display: "Daily" },
-  { key: "Weekly", display: "Weekly" },
-  { key: "Monthly", display: "Monthly" }
-]
-
 export const getLegendOption = (selectedOptions) => {
   if (!selectedOptions || !Array.isArray(selectedOptions) || selectedOptions.length < 2) {
     return "Please select 2 options";
@@ -52,16 +46,18 @@ export const getLegendOption = (selectedOptions) => {
   );
 };
 
-export const getLegend = (key1, key2) => {
+export const getLegend = (selected) => {
+  const [displayKey1, displayKey2] = selected.map((option) => option.display)
+
   return (
     <Legend space="wide">
       <div>
         <span className="l1" />
-        <LegendLabel>{key1}</LegendLabel>
+        <LegendLabel>{displayKey1}</LegendLabel>
       </div>
       <div>
         <span className="l2" />
-        <LegendLabel>{key2}</LegendLabel>
+        <LegendLabel>{displayKey2}</LegendLabel>
       </div>
     </Legend>
   );
@@ -74,15 +70,15 @@ const isDataNull = (data, key) => {
 export const constructChart = ({
   data,
   config,
-  triggerFilterSelected,
-  selectedOption,
+  selectedFilters,
   isRatio,
-  filters,
   uiConfig,
-  timeFilter,
 }) => {
-  const [valueKey1, valueKey2] = selectedOption.map((option) => option.metricKey);
-  const [displayKey1, displayKey2] = selectedOption.map((option) => option.display);
+  const metricFilter = config?.filters?.find(f => f?.name === "metrics")
+  const selected = selectedFilters?.[metricFilter?.name]
+
+  const [valueKey1, valueKey2] = selected.map((option) => option.key);
+  const [displayKey1, displayKey2] = selected.map((option) => option.display)
 
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||
@@ -91,14 +87,7 @@ export const constructChart = ({
     return null;
   }
 
-  const xAxisKey = triggerFilterSelected?.xAxisKey || config?.xAxisKey;
-
-  const sortedData = data.sort((a, b) => {
-    if (typeof a[xAxisKey] === 'string' && typeof b[xAxisKey] === 'string') {
-      return a[xAxisKey].localeCompare(b[xAxisKey]);
-    }
-    return a[xAxisKey] - b[xAxisKey];
-  });
+  const xAxisKey = selectedFilters?.compareBy?.xAxisKey;
 
   let series = [];
 
@@ -108,7 +97,7 @@ export const constructChart = ({
         name: displayKey1,
         type: "column",
         yAxis: 0,
-        data: sortedData.map((item, index) => ({
+        data: data.map((item, index) => ({
           y: item[valueKey1] || 0,
           color: config?.multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
           name: item[xAxisKey],
@@ -124,7 +113,7 @@ export const constructChart = ({
         marker: {
           enabled: !!data && data.length === 1,
         },
-        data: sortedData.map((item) => ({
+        data: data.map((item) => ({
           y:
             (valueKey2.includes("CTA")
               ? Number(item?.[valueKey2]?.split("%")?.[0])
@@ -143,7 +132,7 @@ export const constructChart = ({
           enabled: !!data && data.length === 1,
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
-        data: sortedData.map((item) => ({
+        data: data.map((item) => ({
           y:
             item[valueKey1] && item[valueKey2]
               ? item[valueKey1] /
@@ -165,9 +154,6 @@ export const constructChart = ({
       panning: true,
       panKey: "shift",
       zoomType: "x",
-      spacingBottom: !!config?.["xAxisKey"]?.startsWith("source_wise")
-        ? 10
-        : 15,
     },
     credits: {
       enabled: false,
@@ -193,12 +179,7 @@ export const constructChart = ({
           );
         }
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
-        const value2 =
-          sortedData.find((item) =>
-            config?.xAxisKeyType === "date"
-              ? Date.parse(item[config?.xAxisKey]) === this.x
-              : item[config?.xAxisKey] === this.key
-          )[key] || 0;
+        const value2 = data.find((item) => item[xAxisKey] === this.key)[key] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
 
@@ -225,7 +206,7 @@ export const constructChart = ({
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={formattedName}
+            title={categoryName}
             multiSeriesList={multiSeriesList}
           />
         );
@@ -234,7 +215,7 @@ export const constructChart = ({
     xAxis: [
       {
         type: "category",
-        categories: sortedData.map((item) => item[xAxisKey]),
+        categories: data.map((item) => item[xAxisKey]),
         tickLength: 0.8,
         labels: {
           style: {

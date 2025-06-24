@@ -10,7 +10,6 @@ import {
   LegendContainer,
   Filters,
   Label,
-  DetailedInsightsContainer,
   DownloadContainer,
   PlotRatioContainer,
   LegendLabel
@@ -18,24 +17,17 @@ import {
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import DetailedInsights from "../../../components/common/DetailedInsights";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
 import Download from "../../../components/common/WidgetDownload";
+import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
 
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { TIME_OPTIONS, constructChart, getLegend, getLegendOption } from "./helpers";
+import { constructChart, getLegend, getLegendOption } from "./helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import MultiSelect from "../../../components/common/Multiselect";
-import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
 
 const CompareWidget = ({
   data,
@@ -45,24 +37,17 @@ const CompareWidget = ({
   onFilterChange,
   onDownload
 }) => {
-  const [compareOptions, setCompareOptions] = useState(null);
   const [isRatioChecked, toggleRatio] = useState(false);
-  const [triggerFilter, setTriggerFilter] = useState(null);
-
-  const filterOptions = useMemo(() => {
-    return config?.compareFilters
-  }, [config?.compareFilters]);
+  const [selectedFilters, setSelectedFilters] = useState(null)
 
   const chartOptions = useMemo(() => {
     if (!!data?.length && !!config && !!filters) {
-      if (!!config?.optionSelection && !compareOptions) return null;
-      if (!config?.optionSelection && !filters?.metrics?.length) return null;
+      if (!!config?.optionSelection && !selectedFilters) return null;
 
       const options = constructChart({
         data,
         config,
-        triggerFilterSelected: triggerFilter,
-        selectedOption: compareOptions,
+        selectedFilters,
         isRatio: isRatioChecked,
         uiConfig,
       })
@@ -73,42 +58,39 @@ const CompareWidget = ({
   }, [
     data,
     config,
-    compareOptions,
+    selectedFilters,
     uiConfig,
     isRatioChecked,
-    triggerFilter
   ]);
 
-  const handleTriggerFilterChange = (option) => {
-    setTriggerFilter(option);
-    onTrackMixPanelEvent("Trigger Filter Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Social Analytics",
-      "Selection Made": option?.display,
-    });
-  };
-
-  const handleCompareFilterChange = (options) => {
-    setCompareOptions(options);
-    onTrackMixPanelEvent("Compare Filter Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Social Analytics",
-      "Selection Made": options?.display,
-    });
+  const handleFilterChange = ({ filter, options }) => {
+    if (filter?.type === "trigger") {
+      onFilterChange({ field: filter?.updateKey, value: options?.value })
+    } else {
+      setSelectedFilters(sf => ({ ...sf, [filter?.name]: options }))
+    }
   }
 
   useEffect(() => {
-    if (!!config?.triggerFilters) {
-      setTriggerFilter(config?.triggerFilters[0]);
+    if (!!config && !!filters) {
+      const triggerFilter = config?.filters?.find(f => f?.type === "trigger")
+      const selected = triggerFilter?.options?.find(o => o?.value === filters[triggerFilter?.name])
+      const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
+      setSelectedFilters(sf => {
+        const newFilters = { ...sf, [triggerFilter?.name]: selected }
+        nonTriggerFilters.forEach(f => {
+          if (!sf?.[f?.name]) {
+            if (f?.selectionType === "single") {
+              newFilters[f?.name] = f?.options[0]
+            } else {
+              newFilters[f?.name] = f?.options?.slice(0, 2)
+            }
+          }
+        })
+        return newFilters
+      })
     }
-  }, [config]);
-
-  useEffect(() => {
-    if (!!config?.compareFilters && !compareOptions) {
-      const firstTwoOptions = config?.compareFilters.slice(0, 2);
-      setCompareOptions(firstTwoOptions);
-    }
-  }, [config, compareOptions])
+  }, [filters, config])
 
   return (
     <CompareContainer>
@@ -118,36 +100,35 @@ const CompareWidget = ({
             !!config?.showTitle && <Title text={config.title} />
           }
           {
-            !!config?.triggerFilters && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.triggerFilters}
-                selected={triggerFilter}
-                onChange={handleTriggerFilterChange}
-              />
-            )
-          }
-          {
-            !!filterOptions && (
-              <DropdownWithMultiSelect
-                idKey="metricKey"
-                valueKey="metricKey"
-                selected={compareOptions}
-                options={filterOptions}
-                displayFormatter={() => getLegendOption(compareOptions)}
-                onChange={handleCompareFilterChange}
-                customOptionsContainerStyle={{
-                  padding: "4px",
-                }}
-                customOptionStyle={{
-                  gap: "0",
-                }}
-                maxSelectionLimit={2}
-                minSelectionLimit={2}
-                disabledTextColor="#A0AEC0"
-              />
-            )
+            !!config?.filters?.length && config?.filters?.map((filter) => (
+              filter?.selectionType === "single" ? (
+                <Dropdown
+                  idKey="display"
+                  valueKey="display"
+                  options={filter?.options}
+                  selected={selectedFilters?.[filter?.name]}
+                  onChange={(options) => handleFilterChange({ filter, options })}
+                />
+              ) : (
+                <DropdownWithMultiSelect
+                  idKey="display"
+                  valueKey="display"
+                  selected={selectedFilters?.[filter?.name]}
+                  options={filter?.options}
+                  displayFormatter={() => getLegendOption(selectedFilters?.[filter?.name])}
+                  onChange={(options) => handleFilterChange({ filter, options })}
+                  customOptionsContainerStyle={{
+                    padding: "4px",
+                  }}
+                  customOptionStyle={{
+                    gap: "0",
+                  }}
+                  maxSelectionLimit={2}
+                  minSelectionLimit={2}
+                  disabledTextColor="#A0AEC0"
+                />
+              )
+            ))
           }
         </TitleContainer>
         {!!onDownload && (
@@ -185,13 +166,9 @@ const CompareWidget = ({
       </Body>
       <Footer>
         {
-          !!config?.legends && (
-            <LegendContainer
-              screenWidth={uiConfig?.width}
-              inViewMore={!config?.viewMore}
-              hasDownload={!!onDownload}
-            >
-              {getLegend(compareOptions?.[0]?.display, compareOptions?.[1]?.display)}
+          (!!config?.legends && !!chartOptions) && (
+            <LegendContainer>
+              {getLegend(selectedFilters?.metrics)}
             </LegendContainer>
           )
         }

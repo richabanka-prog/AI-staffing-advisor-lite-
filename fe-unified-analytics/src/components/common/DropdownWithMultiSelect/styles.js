@@ -37,7 +37,7 @@ export const OptionsContainer = styled.div`
   width: 100%;
   word-wrap: break-word;
   min-height: 20vh;
-  max-height: 35vh;
+  max-height: 25vh;
 
   display: flex;
   flex-direction: column;

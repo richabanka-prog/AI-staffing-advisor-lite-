@@ -11,11 +11,11 @@ import {
 
 export const WIDGET_LOCAL_FILTERS = {
   campaigns: "",
-  campaignOverviewBy: "Channel",
-  compareBy: "Channel",
-  performanceBy: "Channel",
-  performancePeriod: "Daily",
-  performanceBreakdownBy: "Channel"
+  campaignOverviewBy: "segment^_1",
+  compareBy: "campaign",
+  performanceBy: "campaign",
+  performancePeriod: "day",
+  performanceBreakdownBy: "campaign"
 }
 
 export const WIDGETS_CONFIG_MAP = {

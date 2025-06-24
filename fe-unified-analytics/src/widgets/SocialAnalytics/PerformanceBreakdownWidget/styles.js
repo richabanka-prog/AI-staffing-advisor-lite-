@@ -45,3 +45,21 @@ export const PaginationContainer = styled.div`
   padding: 0 0.6rem;
   justify-self: flex-end;
 `
+export const CampaignNameContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  position: relative;
+`;
+
+export const CampaignName = styled.span`
+   overflow: hidden;
+   color: #3D5AFE;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+   font-size: 14px;
+   font-style: normal;
+   font-weight: 500;
+   line-height: 20px;
+`;
