@@ -9,13 +9,14 @@ import {
   PERFORMANCE_METRICS_CONFIG_MAP
 } from "./apiBuilders"
 
-export const WIDGET_LOCAL_FILTERS = {
-  campaigns: "",
-  campaignOverviewBy: "segment^_1",
+const WIDGET_LOCAL_FILTERS = {
+  campaignOverviewBy: "Segment 1",
+  campaignOverviewSegment: "Segment 1",
   compareBy: "campaign",
   performanceBy: "campaign",
   performancePeriod: "day",
-  performanceBreakdownBy: "campaign"
+  performanceBreakdownBy: "",
+  performanceBreakdownSegment: ""
 }
 
 export const WIDGETS_CONFIG_MAP = {
@@ -26,6 +27,17 @@ export const WIDGETS_CONFIG_MAP = {
   [PERFORMANCE_CONFIG_MAP.identifierKey]: PERFORMANCE_CONFIG_MAP,
   [GEOGRAPHICAL_DISTRIBUTION_CONFIG_MAP.identifierKey]: GEOGRAPHICAL_DISTRIBUTION_CONFIG_MAP,
   [PERFORMANCE_METRICS_CONFIG_MAP.identifierKey]: PERFORMANCE_METRICS_CONFIG_MAP
+}
+
+export const getLocalFilters = (campaigns) => {
+  return {
+    ...WIDGET_LOCAL_FILTERS,
+    campaigns,
+    campaignOverviewBy: campaigns?.length ? campaigns[0]?.key : "",
+    campaignOverviewSegment: campaigns?.length ? campaigns[0]?.value : "",
+    performanceBreakdownBy: campaigns?.length ? campaigns[0]?.key : "",
+    performanceBreakdownSegment: campaigns?.length ? campaigns[0]?.value : "",
+  }
 }
 
 export const getOrderedWidgets = (widgets) => {

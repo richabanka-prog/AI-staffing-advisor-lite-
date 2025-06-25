@@ -2,7 +2,7 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { OptionsContainer } from "../../../components/common/Dropdown/styles";
 
-export const DonutChartWidgetContainer = styled.div`
+export const CampaignOverviewWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
@@ -14,8 +14,7 @@ export const DonutChartWidgetContainer = styled.div`
 export const Header = styled.div`
   width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 1rem;
 
   ${OptionsContainer} {
@@ -28,6 +27,12 @@ export const TitleContainer = styled.div`
   justify-content: space-between;
   gap: 1rem;
 `;
+export const DropdownContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
+
 export const ContentContainer = styled.div`
   display: flex;
   flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};

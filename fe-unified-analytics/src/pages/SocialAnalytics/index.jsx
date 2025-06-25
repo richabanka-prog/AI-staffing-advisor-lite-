@@ -27,7 +27,7 @@ import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { SOCIAL_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { buildPayload, getOrderedWidgets, WIDGET_LOCAL_FILTERS } from "./helpers";
+import { buildPayload, getLocalFilters, getOrderedWidgets } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { useFetchCampaigns, useFetchSocialAnalyticsWidgetsData } from "../../api/socialAnalytics";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
@@ -36,17 +36,18 @@ import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsight
 import { downloadWidget } from "../../services/apis";
 import { parseDownloadedFile } from "./helpers";
 
-
 const SocialAnalytics = () => {
   const {
     hierarchy,
     products,
     apiDashboards,
+    weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
       apiDashboards: state.apiDashboards,
+      weekStart: state.weekStart,
     }))
   );
 
@@ -80,15 +81,16 @@ const SocialAnalytics = () => {
       ...filters,
       date: dateGlobal,
       useOldNewTable,
+      weekStartDay: String(weekStart),
       ...localFilters
     };
-  }, [globalFilters, localFilters]);
+  }, [globalFilters, localFilters, weekStart]);
 
-  // const {
-  //   data: { data: campaigns } = [],
-  //   isLoading: isCampaignsLoading
-  // } =
-  //   useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  const {
+    data: { data: campaigns = [] } = {},
+    isLoading: isCampaignsLoading
+  } =
+    useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const isLoading = !products?.length || !hierarchy
   // || isCampaignsLoading;
@@ -174,10 +176,10 @@ const SocialAnalytics = () => {
   }, []);
 
   useEffect(() => {
-    if (!!apiDashboards?.socialAnalytics?.main?.length) {
-      setLocalFilters(lf => !lf ? WIDGET_LOCAL_FILTERS : lf)
+    if (!!apiDashboards?.socialAnalytics?.main?.length && !!campaigns?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters(campaigns) : lf)
     }
-  }, [apiDashboards])
+  }, [apiDashboards, campaigns?.length])
 
   const isLocked = !products?.length ||
     !hierarchy ||

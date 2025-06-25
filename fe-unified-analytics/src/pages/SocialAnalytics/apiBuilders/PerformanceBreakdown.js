@@ -3,6 +3,7 @@ import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "performanceBreakdownBy", localKey: "performanceBreakdownParam" },
+  { globalKey: "performanceBreakdownSegment", localKey: "performanceBreakdownSegmentParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -78,8 +79,8 @@ export const CONFIG = {
   "optionSelection": true,
   "columns": [
     {
-      "title": "Campaign",
-      "key": "Performance Breakdown Segments"
+      "title": "$$1",
+      "key": "$$1"
     },
     {
       "title": "Impressions",
@@ -90,27 +91,21 @@ export const CONFIG = {
       "title": "Clicks",
       "key": "Clicks",
       "type": "number",
-      "shouldShowDiff": true,
-      "diffKey": "Clicks Diff"
     },
     {
       "title": "CTR",
-      "key": "CTR",
+      "key": "CTR (%)",
       "type": "percentage"
     },
     {
       "title": "Applies",
       "key": "Applies",
       "type": "number",
-      "shouldShowDiff": true,
-      "diffKey": "Applies Diff"
     },
     {
       "title": "Hires",
       "key": "Hires",
       "type": "number",
-      "shouldShowDiff": true,
-      "diffKey": "Hires Diff"
     },
     {
       "title": "CPA",
@@ -136,17 +131,23 @@ export const CONFIG = {
   "filterTargets": [
     {
       "globalKey": "performanceBreakdownBy",
-      "localKey": "campaign"
+      "localKey": "entity"
     },
     {
       "globalKey": "campaigns",
       "localKey": "campaigns"
     },
   ],
-  "triggerFilter": [
+  "filters": [
     {
-      "display": "Campaign 1",
-      "metricKey": "campaign1"
+      "name": "entity",
+      "type": "trigger",
+      "updateKey": "performanceBreakdownBy",
+      "segmentUpdateKey": "performanceBreakdownSegment",
+      "optionIdKey": "key",
+      "optionValueKey": "value",
+      "getOptionsFromFilters": true,
+      "optionsKey": "campaigns"
     }
   ]
 }

@@ -26,7 +26,7 @@ import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { constructChart, getLegend, getLegendOption } from "./helpers";
+import { constructChart, getLegend, getLegendOption, normaliseData } from "./helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const CompareWidget = ({
@@ -44,10 +44,13 @@ const CompareWidget = ({
     if (!!data?.length && !!config && !!filters) {
       if (!!config?.optionSelection && !selectedFilters) return null;
 
+      const normalisedData = normaliseData({ data, filters: selectedFilters?.metrics })
+
       const options = constructChart({
-        data,
+        data: normalisedData,
         config,
-        selectedFilters,
+        entityFilter: selectedFilters?.compareBy,
+        metricFilter: selectedFilters?.metrics,
         isRatio: isRatioChecked,
         uiConfig,
       })
@@ -58,7 +61,8 @@ const CompareWidget = ({
   }, [
     data,
     config,
-    selectedFilters,
+    selectedFilters?.compareBy,
+    selectedFilters?.metrics,
     uiConfig,
     isRatioChecked,
   ]);

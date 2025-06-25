@@ -20,7 +20,6 @@ import {
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import DetailedInsights from "../../../components/common/DetailedInsights";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
 import Tab from "../../../components/common/Tab";
@@ -31,121 +30,72 @@ import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { TIME_OPTIONS, constructChart } from "./helpers";
+import { TIME_OPTIONS, constructChart, TAB_OPTIONS, getLegend, getLegendOption, normaliseData } from "./helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
-
-
-const getLegendOption = (selectedOptions) => {
-  if (!selectedOptions || !Array.isArray(selectedOptions) || selectedOptions.length < 2) {
-    return "Please select 2 options";
-  }
-
-  const [option1, option2] = selectedOptions;
-  const legend1 = option1.display;
-  const legend2 = option2.display;
-
-  return (
-    <Legend>
-      <div>
-        <span className="l1" />
-        {legend1}
-      </div>
-      <span>vs</span>
-      <div>
-        <span className="l2" />
-        {legend2}
-      </div>
-    </Legend>
-  );
-};
-
-const getLegend = (key1, key2) => {
-  return (
-    <Legend space="wide">
-      <div>
-        <span className="l1" />
-        <LegendLabel>{key1}</LegendLabel>
-      </div>
-      <div>
-        <span className="l2" />
-        <LegendLabel>{key2}</LegendLabel>
-      </div>
-    </Legend>
-  );
-};
-
-const TAB_OPTIONS = [
-  {
-    key: "campaign",
-    display: "Campaign"
-  },
-  {
-    key: "channel",
-    display: "Channel"
-  }
-]
 
 const PerformanceWidget = ({
   data,
   config,
   filters,
   uiConfig,
-  onDetailedInisights,
   onFilterChange,
   onDownload
 }) => {
   const [compareOptions, setCompareOptions] = useState([]);
-  const [isRatioChecked, toggleRatio] = useState(false);
   const [timeFilter, setTimeFilter] = useState(null);
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0]);
   const [campaignOptionSelected, setCampaignOptionSelected] = useState(null);
 
-  const filterOptions = useMemo(() => {
-    return config?.compareFilters
-  }, [config?.compareFilters]);
-
   const chartOptions = useMemo(() => {
-    if (!!data?.length && !!config && !!filters) {
+    if (!!data?.length && !!config && !!filters && !!selectedTab) {
       if (!!config?.optionSelection && !compareOptions?.length) return null;
       if (!config?.optionSelection && !filters?.metrics?.length) return null;
       let filteredData = data;
       if (!!campaignOptionSelected) {
-        filteredData = data && data?.filter((item) => item?.[config?.campaignOptionsKey] === campaignOptionSelected?.value);
+        filteredData = data && data?.filter((item) => item?.[selectedTab?.display] === campaignOptionSelected?.value);
       }
 
+      const normalisedData = normaliseData({ data: filteredData, filters: compareOptions })
+
       const options = constructChart({
-        data: filteredData,
+        data: normalisedData,
         config,
         triggerFilterSelected: campaignOptionSelected,
         selectedOption: compareOptions,
-        isRatio: isRatioChecked,
         uiConfig,
+        timeFilter,
       });
       return options;
     }
 
     return null;
-  }, [data, config, compareOptions, uiConfig, campaignOptionSelected]);
+  }, [
+    data,
+    config,
+    compareOptions,
+    uiConfig,
+    campaignOptionSelected,
+    selectedTab,
+    timeFilter
+  ]);
 
   const campaignOptions = useMemo(() => {
-    if (!!data?.length && !!config && !!filters) {
-      const uniqueValues = [...new Set(data.map(item => item[config?.campaignOptionsKey]))];
+    if (!!data?.length && !!selectedTab) {
+      const uniqueValues = [...new Set(data.map(item => item[selectedTab?.display]))];
       return uniqueValues.map(value => ({
         display: value,
         value: value,
       }));
     }
     return null;
-  }, [data, config, filters]);
+  }, [data, selectedTab?.display]);
 
   const handleTabChange = (option) => {
-    setSelectedTab(option);
+    onFilterChange({
+      field: config?.tabUpdateKey,
+      value: option?.key,
+    });
     onTrackMixPanelEvent("Performance Tab Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
       "Screen name": config?.screenName || "Social Analytics",
@@ -174,10 +124,10 @@ const PerformanceWidget = ({
   }, [config])
 
   useEffect(() => {
-    if (!!config?.timeFilter && !!filters?.timeFilter) {
-      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.timeFilter))
+    if (!!config?.timeFilter && !!filters?.period) {
+      setTimeFilter(TIME_OPTIONS.find(item => item.key === filters.period))
     }
-  }, [config?.timeFilter, filters?.timeFilter, setTimeFilter])
+  }, [config?.timeFilter, filters?.period, setTimeFilter])
 
   useEffect(() => {
     if (!!campaignOptions && !!campaignOptions?.length) {
@@ -185,6 +135,12 @@ const PerformanceWidget = ({
       setCampaignOptionSelected(firstOption);
     }
   }, [campaignOptions]);
+
+  useEffect(() => {
+    if (!!filters?.entity) {
+      setSelectedTab(TAB_OPTIONS.find(item => item.key === filters.entity))
+    }
+  }, [filters?.entity])
 
   return (
     <CompareContainer>
@@ -201,7 +157,7 @@ const PerformanceWidget = ({
               idKey="display"
               valueKey="display"
               options={TIME_OPTIONS}
-              selected={TIME_OPTIONS[0]}
+              selected={timeFilter}
               onChange={(option) => {
                 if (!!onFilterChange) {
                   onFilterChange({
@@ -244,12 +200,12 @@ const PerformanceWidget = ({
                 }}
               />
             )}
-            {!!filterOptions && (
+            {!!config?.compareFilters?.length && (
               <DropdownWithMultiSelect
                 idKey="metricKey"
                 valueKey="metricKey"
                 selected={compareOptions}
-                options={filterOptions}
+                options={config?.compareFilters || []}
                 displayFormatter={() => getLegendOption(compareOptions)}
                 onChange={handleFilterChange}
                 customOptionsContainerStyle={{
@@ -272,15 +228,16 @@ const PerformanceWidget = ({
           {(!chartOptions || !data?.length) && <WidgetEmptyState />}
         </Body>
         <Footer>
-          {!!config?.legends && (
-            <LegendContainer
-              screenWidth={uiConfig?.width}
-              inViewMore={!config?.viewMore}
-              hasDownload={!!onDownload}
-            >
-              {getLegend(compareOptions?.[0]?.display, compareOptions?.[1]?.display)}
-            </LegendContainer>
-          )}
+          {
+            (!!config?.legends && !!chartOptions) && (
+              <LegendContainer
+                screenWidth={uiConfig?.width}
+                inViewMore={!config?.viewMore}
+                hasDownload={!!onDownload}
+              >
+                {getLegend(compareOptions?.[0]?.display, compareOptions?.[1]?.display)}
+              </LegendContainer>
+            )}
         </Footer>
       </ContentContainer>
     </CompareContainer >

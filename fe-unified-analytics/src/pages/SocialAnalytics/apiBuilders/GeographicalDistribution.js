@@ -78,7 +78,7 @@ export const geographicDistributionConfig = {
   "optionSelection": true,
   "countrySelection": true,
   "countryKey": "Country",
-  "stateKey": "Region",
+  "stateKey": "State",
   "hcKey": "Hc Key",
   "viewMore": false,
   "showLegends": true,
@@ -88,22 +88,31 @@ export const geographicDistributionConfig = {
   "showBanner": true,
   "legendsTableColumns": [
     {
+      "display": "State",
+      "metricKey": "State",
+      "filterType": "normal",
+      "type": "string",
+      "columnWidth": "40%",
+      "textAlign": "left"
+    },
+    {
       "display": "dynamicTitle",
       "filterType": "metricFilter",
       "metricKey": "metricKey",
       "isProgressValue": true,
-      "type": "string",
-      "columnWidth": "80%",
-      "textAlign": "left"
+      "type": "number",
+      "columnWidth": "30%",
+      "textAlign": "right"
     },
     {
       "display": "Trend",
       "filterType": "metricFilter",
       "metricKey": "diffKey",
+      "diffType": "percentage",
       "type": "number",
       "isProgressValue": true,
-      "columnWidth": "40%",
-      "textAlign": "left"
+      "columnWidth": "30%",
+      "textAlign": "right"
     }
   ],
   "options": [
@@ -123,12 +132,12 @@ export const geographicDistributionConfig = {
       "diffKey": "Conversions Diff"
     },
     {
-      "metricKey": "CTR",
+      "metricKey": "CTR (%)",
       "display": "CTR",
       "diffKey": "CTR Diff"
     },
     {
-      "metricKey": "Spend",
+      "metricKey": "Total Spend",
       "display": "Spend",
       "diffKey": "Spend Diff"
     },

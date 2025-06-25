@@ -26,5 +26,9 @@ export const UNITS_CONFIG = [
   {
     name: "cpm",
     type: "currency"
+  },
+  {
+    name: "cost per conversion",
+    type: "currency"
   }
 ];

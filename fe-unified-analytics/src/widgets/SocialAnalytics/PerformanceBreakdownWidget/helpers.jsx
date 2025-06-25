@@ -10,13 +10,16 @@ import {
 
 const NUMBER_TYPES = ["number", "percentage", "currency"];
 
-export const getColumns = (config, data) => {
+export const getColumns = (config, data, selectedFilter) => {
   if (!config?.columns?.length || !data?.length) return [];
 
   const currency = getCurrencyKey(data)
 
   return config?.columns?.map((col) => ({
     header: () => {
+      if (col.title.includes("$$")) {
+        return selectedFilter?.entity?.value
+      }
       if (NUMBER_TYPES.includes(col.type)) {
         return <RightAlign>{col.title}</RightAlign>
       }
@@ -26,6 +29,9 @@ export const getColumns = (config, data) => {
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
+      if (col.key.includes("$$")) {
+        return cell.row.original[selectedFilter?.entity?.value]
+      }
       if (!cell.getValue() && cell.getValue() !== 0) {
         if (NUMBER_TYPES.includes(col?.type)) {
           return <RightAlign>-</RightAlign>;
@@ -43,7 +49,14 @@ export const getColumns = (config, data) => {
         formatted = formatNumberThousandSeparated(cell.getValue(), currency, "standard", 2, 2, "-");
       }
       if (col.type === "percentage") {
-        formatted += "%";
+        formatted = (() => {
+          if (typeof cell.getValue() === "number") {
+            formatted = `${formatted}%`
+          }
+          const value = +cell.getValue()?.split("%")?.[0] || 0
+          formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
+          return formatted
+        })()
       }
       return <RightAlign>{formatted}</RightAlign>;
     },

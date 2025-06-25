@@ -23,9 +23,9 @@ const COLUMN_COLOR = "#6E78D9";
 const LINE_COLOR = "#30388D80";
 
 export const TIME_OPTIONS = [
-  { key: "Daily", display: "Daily" },
-  { key: "Weekly", display: "Weekly" },
-  { key: "Monthly", display: "Monthly" }
+  { key: "day", display: "Daily" },
+  { key: "week", display: "Weekly" },
+  { key: "month", display: "Monthly" }
 ]
 
 export const getLegendOption = (selectedOptions) => {
@@ -73,10 +73,22 @@ export const TAB_OPTIONS = [
     display: "Campaign"
   },
   {
-    key: "channel",
-    display: "Channel"
+    key: "platform",
+    display: "Platform"
   }
 ]
+
+export const normaliseData = ({ data, filters }) => {
+  if (!filters?.length) return data;
+  if (!filters.find(f => f?.type === "percentage")) return data;
+  const percentageFilters = filters.filter(f => f?.type === "percentage")
+  return data.map(item => {
+    percentageFilters.forEach(filter => {
+      item[`${filter?.metricKey}_converted`] = +item[filter?.metricKey]?.split("%")?.[0] || 0
+    })
+    return item
+  })
+}
 
 const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null);
@@ -86,13 +98,13 @@ export const constructChart = ({
   data,
   config,
   selectedOption,
-  isRatio,
   filters,
   uiConfig,
   timeFilter,
 }) => {
   const [valueKey1, valueKey2] = selectedOption.map((option) => option.metricKey);
   const [displayKey1, displayKey2] = selectedOption.map((option) => option.display);
+  const [type1, type2] = selectedOption.map((option) => option?.type)
 
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) ||
@@ -101,78 +113,49 @@ export const constructChart = ({
     return null;
   }
 
+  const dateKey = timeFilter?.display || "Daily"
   const sortedData = data.sort((a, b) =>
     config?.xAxisKeyType === "date"
-      ? new Date(a[config?.xAxisKey]) - new Date(b[config?.xAxisKey])
-      : a[config?.xAxisKey] - b[config?.xAxisKey]
+      ? new Date(a[dateKey]) - new Date(b[dateKey])
+      : a[dateKey] - b[dateKey]
   );
 
   const weekStart = parseInt(filters?.weekStartDay || 1)
 
   let series = [];
 
-  if (!isRatio) {
-    if (!!displayKey1 && !!valueKey1) {
-      series.push({
-        name: displayKey1,
-        type: "column",
-        yAxis: 0,
-        data: sortedData.map((item, index) => ({
-          ...(config?.xAxisKeyType === "date" && {
-            x: Date.parse(item[config?.xAxisKey]),
-          }),
-          y: item[valueKey1] || 0,
-          color: config?.multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
-          name: item[config?.xAxisKey],
-        })),
-      });
-    }
-    if (!!displayKey2 && !!valueKey2) {
-      series.push({
-        name: displayKey2,
-        type: "spline",
-        color: LINE_COLOR,
-        yAxis: 1,
-        marker: {
-          enabled: !!data && data.length === 1,
-        },
-        data: sortedData.map((item) => ({
-          ...(config?.xAxisKeyType === "date" && {
-            x: Date.parse(item[config?.xAxisKey]),
-          }),
-          y:
-            (valueKey2.includes("CTA")
-              ? Number(item?.[valueKey2]?.split("%")?.[0])
-              : item[valueKey2]) || 0,
-          name: item[config?.xAxisKey],
-        })),
-      });
-    }
-  } else {
-    series = [
-      {
-        name: `${displayKey1}/${displayKey2} ratio`,
-        type: "area",
-        lineWidth: 3,
-        marker: {
-          enabled: !!data && data.length === 1,
-        },
-        fillColor: "rgba(198, 208, 255, 0.3)",
-        data: sortedData.map((item) => ({
-          x:
-            config?.xAxisKeyType === "date"
-              ? Date.parse(item[config?.xAxisKey])
-              : item[config?.xAxisKey],
-          y:
-            item[valueKey1] && item[valueKey2]
-              ? item[valueKey1] /
-              (valueKey2.includes("CTA")
-                ? Number(item[valueKey2].split("%")[0])
-                : item[valueKey2])
-              : 0,
-        })),
+  if (!!displayKey1 && !!valueKey1) {
+    series.push({
+      name: displayKey1,
+      type: "column",
+      yAxis: 0,
+      data: sortedData.map((item, index) => ({
+        ...(config?.xAxisKeyType === "date" && {
+          x: Date.parse(item[dateKey]),
+        }),
+        y: type1 === "percentage" ? item[`${valueKey1}_converted`] || 0 : item[valueKey1] || 0,
+        color: config?.multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
+        // name: item[timeFilter],
+      })),
+    });
+  }
+  if (!!displayKey2 && !!valueKey2) {
+    series.push({
+      name: displayKey2,
+      type: "spline",
+      color: LINE_COLOR,
+      yAxis: 1,
+      marker: {
+        enabled: !!data && data.length === 1,
       },
-    ];
+      data: sortedData.map((item) => ({
+        ...(config?.xAxisKeyType === "date" && {
+          x: Date.parse(item[dateKey]),
+        }),
+        y: type2 === "percentage" ? item[`${valueKey2}_converted`] || 0 : item[valueKey2] || 0,
+        // name: item[timeFilter],
+      })),
+    });
   }
 
   const currencyKey = getCurrencyKey(data);
@@ -183,9 +166,6 @@ export const constructChart = ({
       panning: true,
       panKey: "shift",
       zoomType: "x",
-      spacingBottom: !!config?.["xAxisKey"]?.startsWith("source_wise")
-        ? 10
-        : 15,
     },
     credits: {
       enabled: false,
@@ -196,25 +176,17 @@ export const constructChart = ({
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
+      shared: true,
       formatter: function () {
         const formattedDate =
           config?.xAxisKeyType === "date" ? formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay: weekStart }) : this.key;
         const value1 = Number(this.y.toFixed(2));
-        if (this.series.name.includes("ratio") || !(displayKey2 && valueKey2)) {
-          return renderToStaticMarkup(
-            <ChartTooltip
-              title={formattedDate}
-              label={this.series.name}
-              value={value1.toString()}
-            />
-          );
-        }
         const key = this.series.name === displayKey1 ? valueKey2 : valueKey1;
         const value2 =
           sortedData.find((item) =>
             config?.xAxisKeyType === "date"
-              ? Date.parse(item[config?.xAxisKey]) === this.x
-              : item[config?.xAxisKey] === this.key
+              ? Date.parse(item[dateKey]) === this.x
+              : item[dateKey] === this.key
           )[key] || 0;
         const seriesValue1 = key === valueKey2 ? value1 : value2;
         const seriesValue2 = key === valueKey1 ? value1 : value2;
@@ -252,14 +224,14 @@ export const constructChart = ({
       {
         type: config?.xAxisKeyType === "date" ? "datetime" : "category",
         ...(config?.xAxisKeyType !== "date" && {
-          categories: sortedData.map((item) => item[config?.xAxisKey]),
+          categories: sortedData.map((item) => item[dateKey]),
         }),
         tickLength: 0.8,
         labels: {
-          useHTML: timeFilter?.display === "Weekly",
+          useHTML: dateKey?.display === "Weekly",
           formatter: function () {
             if (config?.xAxisKeyType !== "date") return this.value;
-            if (!timeFilter || timeFilter?.display === "Daily") {
+            if (!dateKey || timeFilter?.display === "Daily") {
               const d = parseDateToCurrentTimezone(this.value, "T");
               const day = d.getUTCDate();
               const month = d.toLocaleDateString("en-US", {
@@ -280,7 +252,6 @@ export const constructChart = ({
         min: 0,
         title: {
           text: getYAxisLabel(displayKey1, currencyKey),
-          enabled: !isRatio,
         },
         labels: {
           style: {
@@ -294,7 +265,6 @@ export const constructChart = ({
             min: 0,
             title: {
               text: getYAxisLabel(displayKey2, currencyKey),
-              enabled: !isRatio,
             },
             labels: {
               style: {

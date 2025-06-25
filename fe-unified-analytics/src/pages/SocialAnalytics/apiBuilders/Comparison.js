@@ -118,7 +118,8 @@ export const compareWidgetConfig = {
         },
         {
           "display": "CTR",
-          "key": "CTR"
+          "key": "CTR (%)",
+          "type": "percentage"
         },
         {
           "display": "Conversions",
@@ -126,11 +127,12 @@ export const compareWidgetConfig = {
         },
         {
           "display": "Conversion Rate",
-          "key": "Conversion Rate"
+          "key": "Conversion Rate",
+          "type": "percentage"
         },
         {
           "display": "Spend",
-          "key": "Spend"
+          "key": "Total Spend"
         },
         {
           "display": "CPC",

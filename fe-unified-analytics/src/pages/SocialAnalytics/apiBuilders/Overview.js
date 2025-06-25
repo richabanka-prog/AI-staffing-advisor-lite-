@@ -101,7 +101,7 @@ export const overviewConfig = {
     },
     {
       "title": "CTR",
-      "metricKey": "CTR",
+      "metricKey": "CTR (%)",
       "icon": "hires-blue",
       "diffKey": "CTR Diff",
       "showDecimal": false,

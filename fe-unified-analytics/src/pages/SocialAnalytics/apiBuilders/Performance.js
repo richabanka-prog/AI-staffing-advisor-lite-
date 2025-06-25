@@ -74,34 +74,6 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const performanceWidgetConfig = {
-  "filterTargets": [
-    {
-      "globalKey": "performanceBy",
-      "localKey": "campaign"
-    },
-    {
-      "globalKey": "performancePeriod",
-      "localKey": "period"
-    },
-    {
-      "globalKey": "campaigns",
-      "localKey": "campaigns"
-    },
-  ],
-  "triggerFilter": [
-    {
-      "display": "Campaign 1",
-      "metricKey": "campaign1"
-    },
-    {
-      "display": "Campaign 2",
-      "metricKey": "campaign2"
-    },
-    {
-      "display": "Campaign 3",
-      "metricKey": "campaign3"
-    }
-  ],
   "compareFilters": [
     {
       "display": "Impressions",
@@ -113,7 +85,8 @@ export const performanceWidgetConfig = {
     },
     {
       "display": "CTR",
-      "metricKey": "CTR"
+      "metricKey": "CTR (%)",
+      "type": "percentage"
     },
     {
       "display": "Conversions",
@@ -121,11 +94,12 @@ export const performanceWidgetConfig = {
     },
     {
       "display": "Conversion Rate",
-      "metricKey": "Conversion Rate"
+      "metricKey": "Conversion Rate (%)",
+      "type": "percentage"
     },
     {
       "display": "Spend",
-      "metricKey": "Spend"
+      "metricKey": "Total Spend"
     },
     {
       "display": "CPC",
@@ -146,29 +120,27 @@ export const performanceWidgetConfig = {
   ],
   "filterTargets": [
     {
-      "name": "timeFilter",
-      "target": "Date",
-      "value": "value"
+      "globalKey": "performanceBy",
+      "localKey": "entity"
     },
     {
-      "name": "weekStartDay",
-      "target": "Week Start Day",
-      "value": "value"
-    }
+      "globalKey": "performancePeriod",
+      "localKey": "period"
+    },
+    {
+      "globalKey": "weekStartDay",
+      "localKey": "weekStartDay"
+    },
   ],
   "showTitle": true,
   "title": "Performance by",
   "optionSelection": true,
-  "plotRatio": true,
   "legends": true,
-  "viewMore": true,
-  "viewMoreDbKey": "comparisonAnalysis",
-  "xAxisKey": "Period Type",
   "xAxisKeyType": "date",
   "multiColor": false,
   "timeFilter": true,
-  "timeFilterUpdateKey": "compareDatePeriod",
-  "campaignOptionsKey": "Campaign",
+  "timeFilterUpdateKey": "performancePeriod",
+  "tabUpdateKey": "performanceBy",
 }
 
 export const PERFORMANCE_CONFIG_MAP = {

@@ -2,8 +2,7 @@ import styled from "styled-components";
 
 export const SocialAnalyticsContainer = styled.div`
   width: 100%;
-  height: 100vh;
-  /* overflow-y: scroll; */
+  height: calc(100vh - 3.5rem);
   padding: 2rem;
   padding-bottom: 0;
   display: flex;
@@ -46,6 +45,10 @@ export const Row = styled.div`
     width: 100%;
     min-height: 350px;
     height: 100%;
+  }
+
+  &:first-child {
+    max-height: 350px;
   }
 `;
 

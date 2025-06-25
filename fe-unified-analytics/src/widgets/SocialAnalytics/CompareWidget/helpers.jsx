@@ -64,30 +64,41 @@ export const getLegend = (selected) => {
 };
 
 const isDataNull = (data, key) => {
-  return data.every((item) => item[key] === null);
+  return data.every((item) => !item[key]);
 };
+
+export const normaliseData = ({ data, filters }) => {
+  if (!filters?.length) return data;
+  if (!filters.find(f => f?.type === "percentage")) return data;
+  const percentageFilters = filters.filter(f => f?.type === "percentage")
+  return data.map(item => {
+    percentageFilters.forEach(filter => {
+      item[`${filter?.key}_converted`] = +item[filter?.key]?.split("%")?.[0] || 0
+    })
+    return item
+  })
+}
 
 export const constructChart = ({
   data,
   config,
-  selectedFilters,
+  entityFilter,
+  metricFilter,
   isRatio,
   uiConfig,
 }) => {
-  const metricFilter = config?.filters?.find(f => f?.name === "metrics")
-  const selected = selectedFilters?.[metricFilter?.name]
-
-  const [valueKey1, valueKey2] = selected.map((option) => option.key);
-  const [displayKey1, displayKey2] = selected.map((option) => option.display)
+  const [valueKey1, valueKey2] = metricFilter.map((option) => option.key);
+  const [displayKey1, displayKey2] = metricFilter.map((option) => option.display)
+  const [type1, type2] = metricFilter.map((option) => option?.type)
 
   if (
-    (!!valueKey1 && isDataNull(data, valueKey1)) ||
+    (!!valueKey1 && isDataNull(data, valueKey1)) &&
     (!!valueKey2 && isDataNull(data, valueKey2))
   ) {
     return null;
   }
 
-  const xAxisKey = selectedFilters?.compareBy?.xAxisKey;
+  const xAxisKey = entityFilter?.xAxisKey;
 
   let series = [];
 
@@ -98,7 +109,7 @@ export const constructChart = ({
         type: "column",
         yAxis: 0,
         data: data.map((item, index) => ({
-          y: item[valueKey1] || 0,
+          y: type1 === "percentage" ? item[`${valueKey1}_converted`] || 0 : item[valueKey1] || 0,
           color: config?.multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
           name: item[xAxisKey],
         })),
@@ -114,10 +125,7 @@ export const constructChart = ({
           enabled: !!data && data.length === 1,
         },
         data: data.map((item) => ({
-          y:
-            (valueKey2.includes("CTA")
-              ? Number(item?.[valueKey2]?.split("%")?.[0])
-              : item[valueKey2]) || 0,
+          y: type2 === "percentage" ? item[`${valueKey2}_converted`] || 0 : item[valueKey2] || 0,
           name: item[xAxisKey],
         })),
       });
@@ -133,13 +141,7 @@ export const constructChart = ({
         },
         fillColor: "rgba(198, 208, 255, 0.3)",
         data: data.map((item) => ({
-          y:
-            item[valueKey1] && item[valueKey2]
-              ? item[valueKey1] /
-              (valueKey2.includes("CTA")
-                ? Number(item[valueKey2].split("%")[0])
-                : item[valueKey2])
-              : 0,
+          y: (type1 === "percentage" ? item[`${valueKey1}_converted`] || 0 : item[valueKey1] || 0) / (type2 === "percentage" ? item[`${valueKey2}_converted`] || 0 : item[valueKey2] || 0),
           name: item[xAxisKey],
         })),
       },

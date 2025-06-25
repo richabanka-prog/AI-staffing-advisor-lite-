@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { ThContainer } from "../../../components/common/Th/styles";
+import { DropdownContainer } from "../../../components/common/Dropdown/styles";
 
 export const PerformanceBreakdownWidgetContainer = styled.div`
   background: #ffffff;
@@ -15,6 +16,15 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+`;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  ${DropdownContainer} {
+    z-index: 2;
+  }
 `;
 export const TableContainer = styled.div`
   background: #ffffff;
