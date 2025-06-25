@@ -1,4 +1,4 @@
-import StatListWithChartWidget from "../../../widgets/common/StatListWithChartWidget";
+import StatListWithChartWidget from "../../../widgets/commonWidgets/StatListWithChartWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
