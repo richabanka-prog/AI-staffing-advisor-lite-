@@ -19,6 +19,7 @@ import {
   constructDemographicChart,
   getCountriesList,
   getDefaultCountry,
+  normaliseData,
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
@@ -46,12 +47,19 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  left: 0,
+  right: "auto",
+  maxHeight: "30vh",
+  zIndex: 3,
+  minWidth: "7rem"
+};
+
 const GeographicDistributionWidget = ({
   data,
   config,
   filters,
   uiConfig,
-  onDetailedInisights,
   onCountryChange,
   onDownload
 }) => {
@@ -65,16 +73,6 @@ const GeographicDistributionWidget = ({
   );
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
-
-  const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-    left: 0,
-    right: "auto",
-    maxHeight: "50vh",
-    ...(uiConfig &&
-      uiConfig?.width < DEVICE_SIZES_PX.MOBILE && {
-      width: "100%",
-    }),
-  };
 
   const onFilterChange = (option) => {
     setFilter(option);
@@ -187,8 +185,9 @@ const GeographicDistributionWidget = ({
         setIsLoading(true);
         if (config.optionSelection) {
           if (!!filter) {
+            const normalisedData = normaliseData({ data, filter })
             res = await constructDemographicChart({
-              data,
+              data: normalisedData,
               config,
               filter,
               country: selectedCountry.display,
@@ -248,11 +247,7 @@ const GeographicDistributionWidget = ({
                 selected={filter}
                 onChange={onFilterChange}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.TABLET
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                dropdownButtonStyle={{ minWidth: "7rem" }}
               />
             )
           }
@@ -266,11 +261,7 @@ const GeographicDistributionWidget = ({
                 selected={selectedCountry}
                 onChange={onCountryChangeLocal}
                 customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                style={{ zIndex: 3 }}
               />
             ) : selectedCountry && !!selectedCountry.display ? (
               <span className="Demographic__label">
@@ -362,7 +353,7 @@ const GeographicDistributionWidget = ({
                   />
                 </ChartContainer>
                 <Legends
-                  data={data}
+                  data={normaliseData({ data, filter })}
                   config={config}
                   countryFilter={selectedCountry}
                   metricFilter={filter}

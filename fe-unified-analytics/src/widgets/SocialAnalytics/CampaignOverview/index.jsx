@@ -94,15 +94,8 @@ const CampaignOverviewWidget = ({
       <Header screenWidth={uiConfig?.width}>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
-          {
-            !!onDownload && (
-              <Download onDownload={onDownload} />
-            )
-          }
-        </TitleContainer>
-        <DropdownContainer>
           {!!config?.optionSelection && (
-            !!config?.filters?.length && config.filters.map(filter => (
+            !!config?.filters?.length && config.filters.map((filter, index) => (
               <Dropdown
                 key={filter.name}
                 options={!!filter?.getOptionsFromFilters ? filters?.[filter?.optionsKey] : filter?.options}
@@ -110,11 +103,17 @@ const CampaignOverviewWidget = ({
                 valueKey={filter?.optionValueKey || "display"}
                 selected={selectedFilters?.[filter?.name]}
                 onChange={(opt) => handleFilterChange(opt, filter)}
-                customOptionsContainerStyle={{ width: "100%" }}
+                customOptionsContainerStyle={{ minWidth: "8rem" }}
+                dropdownButtonStyle={{ minWidth: "8rem" }}
               />
             )
             ))}
-        </DropdownContainer>
+        </TitleContainer>
+        {
+          !!onDownload && (
+            <Download onDownload={onDownload} />
+          )
+        }
       </Header>
       {!!chartOptions && !!data?.length && (
         <ContentContainer screenWidth={uiConfig?.width} orientation={orientation}>

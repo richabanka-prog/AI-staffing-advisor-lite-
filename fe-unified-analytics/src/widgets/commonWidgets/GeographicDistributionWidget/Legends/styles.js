@@ -18,7 +18,7 @@ export const Header = styled.div`
   position: sticky;
   top: 0;
   background-color: white;
-  z-index: 100;
+  z-index: 2;
   width: 100%;
 `
 export const Title = styled.div`
@@ -41,7 +41,7 @@ export const Footer = styled.div`
   position: sticky;
   bottom: 0;
   background-color: white;
-  z-index: 100;
+  z-index: 2;
   width: 100%;
   padding-top: 0.6rem;
 

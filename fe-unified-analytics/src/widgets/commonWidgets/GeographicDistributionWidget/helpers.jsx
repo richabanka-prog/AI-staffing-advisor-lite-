@@ -19,6 +19,17 @@ const CUSTOM_MAPS = {
     "https://code.highcharts.com/mapdata/countries/gb/custom/gb-countries.topo.json",
 };
 
+
+
+export const normaliseData = ({ data, filter }) => {
+  if (!filter) return data;
+  if (!filter?.type || filter?.type !== "percentage") return data;
+  return data.map(item => ({
+    ...item,
+    [`${filter?.metricKey}_converted`]: +item[filter?.metricKey]?.split("%")?.[0] || 0
+  }))
+}
+
 const getCountryTopoJsonLink = (country) => {
   const countryData = JOVEO_COUNTRIES_LIST.find(
     (countryData) => countryData.name === country
@@ -62,8 +73,8 @@ const parseDataForCountry = ({
               i.properties["name"] === item[config.stateKey] ||
               i.properties["hc-key"] === item[config.hcKey]
           ).properties["hc-key"],
-          value: item[filter.metricKey],
-          color: item[filter.metricKey] === 0 ? MIN_COLOR : "",
+          value: filter?.type === "percentage" ? item[`${filter?.metricKey}_converted`] : item[filter.metricKey],
+          color: filter?.type === "percentage" ? item[`${filter?.metricKey}_converted`] === 0 ? MIN_COLOR : "" : item[filter.metricKey] === 0 ? MIN_COLOR : "",
         };
       }
       console.log("state error", item[config.stateKey]);

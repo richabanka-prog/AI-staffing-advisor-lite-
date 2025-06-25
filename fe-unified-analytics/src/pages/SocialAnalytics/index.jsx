@@ -92,8 +92,7 @@ const SocialAnalytics = () => {
   } =
     useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
-  const isLoading = !products?.length || !hierarchy
-  // || isCampaignsLoading;
+  const isLoading = !products?.length || !hierarchy || isCampaignsLoading;
 
   const widgets = useMemo(() => {
     const widgetList = apiDashboards?.socialAnalytics?.main || []

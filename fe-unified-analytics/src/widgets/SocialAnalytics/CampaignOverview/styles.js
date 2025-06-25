@@ -14,8 +14,10 @@ export const CampaignOverviewWidgetContainer = styled.div`
 export const Header = styled.div`
   width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  /* flex-direction: column; */
+  /* gap: 1rem; */
 
   ${OptionsContainer} {
     max-height: 25vh;
@@ -52,7 +54,9 @@ export const ChartContainer = styled.div``;
 export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.5rem;
+  max-height: 220px;
+  overflow: auto;
 `;
 export const Legend = styled.div`
   display: flex;
@@ -74,9 +78,8 @@ export const Marker = styled.div`
 `;
 export const Label = styled.div`
   color: #3D4759;
-  font-size: 16px;
+  font-size: 0.9rem;
   font-weight: 400;
-  line-height: 24px;
 `;
 export const InnerText = styled.p`
   color: #1A202C;

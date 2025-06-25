@@ -30,5 +30,9 @@ export const UNITS_CONFIG = [
   {
     name: "cost per conversion",
     type: "currency"
+  },
+  {
+    name: "ctr",
+    type: "percentage"
   }
 ];

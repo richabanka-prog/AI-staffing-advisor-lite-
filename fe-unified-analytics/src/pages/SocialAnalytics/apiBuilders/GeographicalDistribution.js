@@ -134,7 +134,8 @@ export const geographicDistributionConfig = {
     {
       "metricKey": "CTR (%)",
       "display": "CTR",
-      "diffKey": "CTR Diff"
+      "diffKey": "CTR Diff",
+      "type": "percentage"
     },
     {
       "metricKey": "Total Spend",

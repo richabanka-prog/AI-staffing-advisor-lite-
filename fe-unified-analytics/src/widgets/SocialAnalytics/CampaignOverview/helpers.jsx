@@ -59,8 +59,8 @@ export const constructChart = ({
   return {
     chart: {
       type: "pie",
-      height: getChartHeight(uiConfig?.width, config, 200, 200, 200),
-      width: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 200 : 200,
+      height: 220,
+      width: 220,
     },
     title: {
       text: null,

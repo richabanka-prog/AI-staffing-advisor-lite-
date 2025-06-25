@@ -27,6 +27,7 @@ export const Body = styled.div`
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
+  flex: 1;
 `;
 
 export const Stat = styled.div`
@@ -36,6 +37,7 @@ export const Stat = styled.div`
   padding: 1rem;
   background: #ffffff;
   border-top: 1px solid #e2e8f0;
+  flex: 1;
 
   &:nth-child(odd) {
     background-color: #f7fafc;

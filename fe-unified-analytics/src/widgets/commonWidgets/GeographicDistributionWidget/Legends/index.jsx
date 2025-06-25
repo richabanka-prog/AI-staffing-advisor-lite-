@@ -33,15 +33,15 @@ const Legends = ({ data, config, metricFilter, countryFilter }) => {
         ))}
       </Header>
       <Body>
-        {!!legendData?.length && <ProgressiveDataGrid data={legendData} color={config?.progressBarColor}/>}
+        {!!legendData?.length && <ProgressiveDataGrid data={legendData} color={config?.progressBarColor} />}
       </Body>
       <Footer>
         {(!!totalData?.length && !!legendData?.length) ?
-          <ProgressiveDataGrid data={totalData} color={config?.progressBarColor}/>
-        : 
-        <EmptyContainer>
+          <ProgressiveDataGrid data={totalData} color={config?.progressBarColor} />
+          :
+          <EmptyContainer>
             <EmptyText text={"No data to display"} />
-        </EmptyContainer>
+          </EmptyContainer>
         }
       </Footer>
     </LegendsContainer>

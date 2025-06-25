@@ -93,28 +93,23 @@ export const CONFIG = {
       "type": "number",
     },
     {
+      "title": "CPC",
+      "key": "CPC",
+      "type": "currency",
+    },
+    {
       "title": "CTR",
       "key": "CTR (%)",
       "type": "percentage"
     },
     {
-      "title": "Applies",
-      "key": "Applies",
+      "title": "Conversions",
+      "key": "Conversions",
       "type": "number",
     },
     {
-      "title": "Hires",
-      "key": "Hires",
-      "type": "number",
-    },
-    {
-      "title": "CPA",
-      "key": "CPA",
-      "type": "currency",
-    },
-    {
-      "title": "CPH",
-      "key": "CPH",
+      "title": "Cost per Conversion",
+      "key": "Cost per Conversion",
       "type": "currency",
     },
     {
