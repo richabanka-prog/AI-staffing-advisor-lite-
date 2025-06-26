@@ -55,7 +55,7 @@ const QualityEngagement = ({ data }) => {
               <Status color="#F57C00">{data.qualified_pipeline_ratio.remarks}</Status>
             </MetricHeader>
             <ProgressBar>
-              <Progress width={71} color="#F57C00" />
+              <Progress width={data.qualified_pipeline_ratio.current_month} color="#F57C00" />
             </ProgressBar>
           </MetricContent>
         </MetricSection>
@@ -88,7 +88,7 @@ const QualityEngagement = ({ data }) => {
               <Status color="#388E3C">{data.engagement_score.remarks}</Status>
             </MetricHeader>
             <ProgressBar>
-              <Progress width={83} color="#388E3C" />
+              <Progress width={data.engagement_score.current_month} color="#388E3C" />
             </ProgressBar>
           </MetricContent>
         </MetricSection>
