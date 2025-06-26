@@ -50,14 +50,14 @@ export const getDataValue = (dataItem, column, metricFilter, isPercentage = fals
     const metricKey = column.metricKey;
     const isPercentageKey = metricFilter?.type === "percentage"
     if (isPercentageKey) {
-      return (!isPercentage ? dataItem[`${metricFilter[metricKey]}_converted`] : dataItem[metricFilter[metricKey]]) || 0;
+      return (!isPercentage ? dataItem[`${metricFilter[metricKey]}_converted`] : dataItem[metricFilter[metricKey]]);
     }
     return dataItem[metricFilter[metricKey]]
   }
   return dataItem[column.metricKey] || 0;
 };
 
-const getDescription = (value, column) => {
+const getDescription = (value, column, metricFilter) => {
   if (column.type === "string") {
     return {
       description: value,
@@ -67,7 +67,7 @@ const getDescription = (value, column) => {
     if (typeof value !== "number" && !!value) return { description: value }
     const formatted = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)
     return {
-      description: `${formatted}${column?.type === "percentage" ? "%" : ""}`,
+      description: `${formatted}${metricFilter?.type === "percentage" ? "%" : ""}`,
     };
   }
   if (column.type === "diff") {
@@ -138,12 +138,12 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
     else {
       // For number columns
       const totalValue = filteredData.reduce((acc, item) => {
-        return acc + getDataValue(item, column, metricFilter);
+        return acc + (getDataValue(item, column, metricFilter) || 0);
       }, 0);
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,
-        ...getDescription(totalValue, column),
+        ...getDescription(totalValue, column, metricFilter),
       };
     }
   });

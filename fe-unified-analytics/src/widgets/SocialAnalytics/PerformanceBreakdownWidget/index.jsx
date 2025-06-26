@@ -33,6 +33,19 @@ const PerformanceBreakdown = ({
     return getColumns(config, data, selectedFilter);
   }, [config, data, selectedFilter]);
 
+  const options = useMemo(() => {
+    if(!!filters?.campaigns?.length) {
+      return [
+        {
+          value : "Campaign",
+          key : "campaign"
+        },
+        ...filters?.campaigns
+      ]
+    }
+    return filters?.campaigns
+  }, [filters])
+
   const handleFilterChange = (opt, filter) => {
     onFilterChange([{
 
@@ -49,7 +62,7 @@ const PerformanceBreakdown = ({
   useEffect(() => {
     if (!!config && !!filters) {
       const entityFilter = config?.filters?.find(f => f?.name === "entity")
-      const entityFilterOptions = !!entityFilter?.getOptionsFromFilters ? filters?.[entityFilter?.optionsKey] : entityFilter?.options
+      const entityFilterOptions = options ? options : !!entityFilter?.getOptionsFromFilters ? filters?.[entityFilter?.optionsKey] : entityFilter?.options
       const selected = entityFilterOptions?.find(o => o?.key === filters[entityFilter?.name])
       if (!selected) return;
       setSelectedFilter({
@@ -68,7 +81,7 @@ const PerformanceBreakdown = ({
             !!config?.filters?.length && config.filters.map(filter => (
               <Dropdown
                 key={filter.name}
-                options={!!filter?.getOptionsFromFilters ? filters?.[filter?.optionsKey] : filter?.options}
+                options={options}
                 idKey={filter?.optionIdKey || "display"}
                 valueKey={filter?.optionValueKey || "display"}
                 selected={selectedFilter?.[filter?.name]}

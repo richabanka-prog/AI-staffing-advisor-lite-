@@ -35,8 +35,8 @@ export const getLocalFilters = (campaigns) => {
     campaigns,
     campaignOverviewBy: campaigns?.length ? campaigns[0]?.key : "",
     campaignOverviewSegment: campaigns?.length ? campaigns[0]?.value : "",
-    performanceBreakdownBy: campaigns?.length ? campaigns[0]?.key : "",
-    performanceBreakdownSegment: campaigns?.length ? campaigns[0]?.value : "",
+    performanceBreakdownBy: "campaign",
+    performanceBreakdownSegment: "Campaign",
   }
 }
 

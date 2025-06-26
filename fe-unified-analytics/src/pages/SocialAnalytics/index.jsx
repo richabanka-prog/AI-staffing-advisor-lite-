@@ -18,7 +18,6 @@ import {
 } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
-import Upgrade from "../Upgrade";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import Loader from "../../components/common/Loader";
 import Modal from "../../components/common/Modal";
@@ -35,6 +34,9 @@ import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../services/apis";
 import { parseDownloadedFile } from "./helpers";
+import Locked from "../../components/common/Locked";
+
+const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png"
 
 const SocialAnalytics = () => {
   const {
@@ -182,17 +184,25 @@ const SocialAnalytics = () => {
 
   const isLocked = !products?.length ||
     !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] ||
     !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
     !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
     const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    const isProductNotAccessible = !products?.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
+    const lockedTexts = {
+      "isProductNotAccessible": "No access to product",
+      "isClientNotSelected": "Select a specific client to view social analytics"
+    }
     return (
-      <Upgrade
-        entity={entity}
-        {...SOCIAL_ANALYTICS_IDENTIFIERS.unlockDetails}
+      <Locked
+        title="Social analytics"
+        texts={[
+          lockedTexts[isProductNotAccessible ? "isProductNotAccessible" : "isClientNotSelected"]
+        ]}
+        imageUrl={SOCIAL_ANALYTICS_BANNER}
       />
     )
   }

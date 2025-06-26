@@ -7,6 +7,7 @@ import DiffCell from "./DiffCell";
 import {
   formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey
 } from "../../../utils/helpers";
+import CampaignCell from './CampaignCell';
 
 const NUMBER_TYPES = ["number", "percentage", "currency"];
 
@@ -30,6 +31,9 @@ export const getColumns = (config, data, selectedFilter) => {
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
       if (col.key.includes("$$")) {
+        if(selectedFilter?.value === "Campaign") {
+          return <CampaignCell value={cell.row.original[selectedFilter?.entity?.value]}/>
+        }
         return cell.row.original[selectedFilter?.entity?.value]
       }
       if (!cell.getValue() && cell.getValue() !== 0) {
