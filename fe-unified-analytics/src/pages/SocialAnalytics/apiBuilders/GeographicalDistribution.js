@@ -109,7 +109,7 @@ export const geographicDistributionConfig = {
       "filterType": "metricFilter",
       "metricKey": "diffKey",
       "diffType": "percentage",
-      "type": "number",
+      "type": "diff",
       "isProgressValue": true,
       "columnWidth": "30%",
       "textAlign": "right"

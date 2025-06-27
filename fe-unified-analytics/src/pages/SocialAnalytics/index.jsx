@@ -192,15 +192,11 @@ const SocialAnalytics = () => {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
     const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
     const isProductNotAccessible = !products?.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
-    const lockedTexts = {
-      "isProductNotAccessible": "No access to product",
-      "isClientNotSelected": "Select a specific client to view social analytics"
-    }
     return (
       <Locked
-        title="Social analytics"
+        title="Select a specific client to view social analytics"
         texts={[
-          lockedTexts[isProductNotAccessible ? "isProductNotAccessible" : "isClientNotSelected"]
+          "This page provides analytics tailored to specific clients. Please select a client from the dropdown to view the relevant data."
         ]}
         imageUrl={SOCIAL_ANALYTICS_BANNER}
       />

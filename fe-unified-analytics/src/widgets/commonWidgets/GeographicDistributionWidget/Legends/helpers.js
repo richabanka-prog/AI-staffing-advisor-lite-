@@ -11,7 +11,15 @@ export const getTitle = (column, metricFilter) => {
   return column.display;
 }
 
-const getDesciptionFields = (value, column) => {
+const getPercentageValue = (str) => {
+  if (!str) return null; 
+  if (typeof str === "number") return str*100;
+  const cleaned = str.replace("%", "");
+  const value = parseInt(cleaned, 10);
+  return isNaN(value) ? null : value;
+};
+
+const getDesciptionFields = (value, column, metricFilter) => {
   if (value === 0) {
     return {
       description: "No change",
@@ -21,19 +29,20 @@ const getDesciptionFields = (value, column) => {
       description: "No data available",
     };
   } else if (!!value) {
-    const img = value >= 0 ? "greenUp" : "redDown";
+    const percentageValue = column?.diffType === "percentage" ? getPercentageValue(value) : value;
+    const img = percentageValue >= 0 ? "greenUp" : "redDown";
     return {
       diffIcon: img,
       description:
         column?.diffType === "percentage"
           ? `${formatNumberThousandSeparatedWithoutCurrency(
-            value * 100,
+            Math.abs(percentageValue),
             "standard",
             1,
             2
           )}%`
           : `${formatNumberThousandSeparatedWithoutCurrency(
-            value,
+            Math.abs(percentageValue),
             "standard",
             0,
             0
@@ -49,6 +58,7 @@ export const getDataValue = (dataItem, column, metricFilter, isPercentage = fals
   if (column.filterType === "metricFilter") {
     const metricKey = column.metricKey;
     const isPercentageKey = metricFilter?.type === "percentage"
+    // console.log({dataItem, metricKey, isPercentageKey, metricFilter});
     if (isPercentageKey) {
       return (!isPercentage ? dataItem[`${metricFilter[metricKey]}_converted`] : dataItem[metricFilter[metricKey]]);
     }
@@ -71,7 +81,7 @@ const getDescription = (value, column, metricFilter) => {
     };
   }
   if (column.type === "diff") {
-    return getDesciptionFields(value, column);
+    return getDesciptionFields(value, column, metricFilter);
   }
 };
 
@@ -128,6 +138,7 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
       const previous = previousData.reduce((acc, item) => {
         return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
       }, 0);
+      console.log({current, previous});
       const diffValue = previous !== 0 ? (current - previous) / previous : null;
       return {
         width: column.columnWidth,
@@ -170,7 +181,7 @@ export const parseLegendData = ({
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,
-        ...getDescription(value, column),
+        ...getDescription(value, column, metricFilter),
       };
     });
     const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);
