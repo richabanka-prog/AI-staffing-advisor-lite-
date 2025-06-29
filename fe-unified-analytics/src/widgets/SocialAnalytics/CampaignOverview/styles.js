@@ -39,7 +39,7 @@ export const ContentContainer = styled.div`
   display: flex;
   flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
   align-items: center;
-  gap: 1rem;
+  gap: 2.5rem;
   justify-content: center;
   flex: 1;
 

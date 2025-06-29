@@ -90,6 +90,7 @@ export const constructChart = ({
   const [valueKey1, valueKey2] = metricFilter.map((option) => option.key);
   const [displayKey1, displayKey2] = metricFilter.map((option) => option.display)
   const [type1, type2] = metricFilter.map((option) => option?.type)
+  const [scale1, scale2] = metricFilter.map((option) => option?.scale || "linear")
 
   if (
     (!!valueKey1 && isDataNull(data, valueKey1)) &&
@@ -152,10 +153,14 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 180, 210, 280),
+      height: getChartHeight(uiConfig?.width, config, 180, 210, 300),
       panning: true,
       panKey: "shift",
       zoomType: "x",
+      scrollablePlotArea: {
+        minWidth: data.length * 150,
+        scrollPositionX: 0,
+      },
     },
     credits: {
       enabled: false,
@@ -231,7 +236,8 @@ export const constructChart = ({
     ],
     yAxis: [
       {
-        min: 0,
+        min: scale1 === "logarithmic" ? 100 : 0,
+        type: scale1,
         title: {
           text: getYAxisLabel(displayKey1, currencyKey),
           enabled: !isRatio,
@@ -245,7 +251,8 @@ export const constructChart = ({
       ...(!!displayKey2
         ? [
           {
-            min: 0,
+            min: scale2 === "logarithmic" ? 100 : 0,
+            type: scale2,
             title: {
               text: getYAxisLabel(displayKey2, currencyKey),
               enabled: !isRatio,

@@ -1,10 +1,10 @@
 import React from 'react'
-import { CampaignCellContainer, CampaignCellText } from './styles';
+import { CampaignCellContainer } from './styles';
 
 const CampaignCell = ({value}) => {
   return (
     <CampaignCellContainer>
-      <CampaignCellText>{value}</CampaignCellText>
+      {value}
     </CampaignCellContainer>
   )
 }

@@ -122,9 +122,9 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
 
   return {
     "chart": {
-      "type": "spline",
+      "type": "areaspline",
       "height": getChartHeight(uiConfig?.width, config, 70, 70, 70),
-      width: 100
+      "width": 120,
     },
     "credits": {
       "enabled": false
@@ -148,7 +148,8 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
         "tickLength": 0.8,
         labels: {
           enabled: false
-        }
+        },
+        "visible": false,
       }
     ],
     "tooltip": {
@@ -172,11 +173,24 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
     "series": [
       {
         "name": "Conversion percentage",
+        "type": "areaspline",
         "data": current.map(item => ({
           x: Date.parse(item[config.xAxisKey]),
           y: parseFloat(item[dataMap.key])
         })),
-        "color": gradient
+        "color": gradient,
+        "fillOpacity": 0.3,
+        "lineWidth": 2,
+        "marker": {
+          "enabled": false
+        },
+        fillColor: {
+          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 }, 
+          stops: [
+            [0, 'rgba(255, 0, 0, 0.3)'],
+            [1, 'rgba(0, 255, 0, 0)']
+          ]
+        },
       }
     ]
   }

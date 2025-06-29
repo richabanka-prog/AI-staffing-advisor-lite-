@@ -110,11 +110,13 @@ export const compareWidgetConfig = {
       "options": [
         {
           "display": "Impressions",
-          "key": "Impressions"
+          "key": "Impressions",
+          "scale": "logarithmic"
         },
         {
           "display": "Clicks",
-          "key": "Clicks"
+          "key": "Clicks",
+          "scale": "logarithmic"
         },
         {
           "display": "CTR",

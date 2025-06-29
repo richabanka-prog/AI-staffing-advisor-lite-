@@ -14,7 +14,8 @@ import {
   Row,
   SkeletonContainer,
   LoadingContainer,
-  EmptyContainer
+  EmptyContainer,
+  FiltersContainer
 } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
@@ -35,6 +36,7 @@ import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsight
 import { downloadWidget } from "../../services/apis";
 import { parseDownloadedFile } from "./helpers";
 import Locked from "../../components/common/Locked";
+import AdvancedFilters from "../../components/AdvancedFilters";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png"
 
@@ -66,6 +68,7 @@ const SocialAnalytics = () => {
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
+  const [isDbLoading, toggleDbLoading] = useState(false);
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
