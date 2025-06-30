@@ -74,7 +74,7 @@ export const buildFilterProps = ({ filters, config }) => {
 export const geographicDistributionConfig = {
   "chartHeight": 120,
   "showTitle": true,
-  "title": "Geographic Distribution",
+  "title": "Geographic distribution",
   "optionSelection": true,
   "countrySelection": true,
   "countryKey": "Country",

@@ -75,7 +75,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Performance Breakdown by",
+  "title": "Performance breakdown by",
   "optionSelection": true,
   "columns": [
     {
