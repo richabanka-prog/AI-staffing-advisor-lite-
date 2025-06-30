@@ -132,32 +132,11 @@ export const campaignOverviewConfig = {
           "label": "conversions"
         },
         {
-          "display": "CTR",
-          "percentageKey": "CTR Percent",
-          "key": "CTR",
-          "type": "percentage",
-          "label": "CTR"
-        },
-        {
           "display": "Spend",
           "percentageKey": "Spend Percent",
           "key": "Total Spend",
           "type": "currency",
           "label": "spend"
-        },
-        {
-          "display": "CPC",
-          "percentageKey": "CPC Percent",
-          "key": "CPC",
-          "type": "currency",
-          "label": "CPC"
-        },
-        {
-          "display": "CPM",
-          "percentageKey": "CPM Percent",
-          "key": "CPM",
-          "type": "currency",
-          "label": "CPM"
         },
         {
           "display": "Total Campaigns",

@@ -18,6 +18,7 @@ import {
 import {
   constructDemographicChart,
   getCountriesList,
+  getCurrentData,
   getDefaultCountry,
   normaliseData,
 } from "./helpers";
@@ -73,6 +74,8 @@ const GeographicDistributionWidget = ({
   );
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
+
+  const currentData = useMemo(() => getCurrentData(data, config), [data, config]);
 
   const onFilterChange = (option) => {
     setFilter(option);
@@ -338,10 +341,10 @@ const GeographicDistributionWidget = ({
           )
         }
         {
-          (!data?.length || (!isLoading && !chartOptions)) && <WidgetEmptyState />
+          (!currentData?.length || (!isLoading && !chartOptions)) && <WidgetEmptyState />
         }
         {
-          (!!chartOptions && !isLoading && !!data?.length) && (
+          (!!chartOptions && !isLoading && !!currentData?.length) && (
             !!config?.showLegends ? (
               <ContentContainer>
                 <ChartContainer>

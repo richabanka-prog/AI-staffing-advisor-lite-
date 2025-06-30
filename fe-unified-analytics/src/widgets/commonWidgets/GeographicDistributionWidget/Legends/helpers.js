@@ -58,7 +58,6 @@ export const getDataValue = (dataItem, column, metricFilter, isPercentage = fals
   if (column.filterType === "metricFilter") {
     const metricKey = column.metricKey;
     const isPercentageKey = metricFilter?.type === "percentage"
-    // console.log({dataItem, metricKey, isPercentageKey, metricFilter});
     if (isPercentageKey) {
       return (!isPercentage ? dataItem[`${metricFilter[metricKey]}_converted`] : dataItem[metricFilter[metricKey]]);
     }
@@ -138,7 +137,6 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
       const previous = previousData.reduce((acc, item) => {
         return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
       }, 0);
-      console.log({current, previous});
       const diffValue = previous !== 0 ? (current - previous) / previous : null;
       return {
         width: column.columnWidth,

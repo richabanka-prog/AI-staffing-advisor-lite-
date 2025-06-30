@@ -16,6 +16,7 @@ import Dropdown from "../../../components/common/Dropdown";
 
 import { getColumns } from "./helpers";
 import Download from "../../../components/common/WidgetDownload";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const PerformanceBreakdown = ({
   config,
@@ -109,6 +110,11 @@ const PerformanceBreakdown = ({
               }}
             />
           </TableContainer>
+        )
+      }
+      {
+        (!data?.length || !columns?.length) && (
+          <WidgetEmptyState />
         )
       }
       <Footer>

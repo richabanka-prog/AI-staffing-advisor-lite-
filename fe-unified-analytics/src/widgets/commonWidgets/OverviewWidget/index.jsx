@@ -30,7 +30,7 @@ const OverviewWidget = ({
 }) => {
   const overviewData = useMemo(() => {
     if (!data?.length) return [];
-    const stats = getStats(data);
+    const stats = getStats(data, config);
     const parsedData = parseOverviewData(stats, config);
     return parsedData;
   }, [data, config]);

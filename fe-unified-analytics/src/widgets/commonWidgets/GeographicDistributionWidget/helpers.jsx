@@ -143,7 +143,7 @@ export const constructDemographicChart = async ({
             !!config?.viewMore
             ? "center"
             : "left",
-      x: 150
+      x: 30
     };
   };
 
@@ -310,3 +310,15 @@ export const getDefaultCountry = (countriesList, filters) => {
   }
   return usOption;
 };
+
+export const getCurrentData = (data, config) => {
+  if (!data?.length || !config) return [];
+  const currentSorted = config?.isPrevCurrent
+    ? data.filter(
+      (item) =>
+        item[config?.prevCurrentKey] ===
+        "Current"
+    )
+    : data;
+  return currentSorted;
+}

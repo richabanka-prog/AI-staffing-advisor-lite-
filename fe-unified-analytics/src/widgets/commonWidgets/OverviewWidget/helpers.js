@@ -20,16 +20,22 @@ const getDesciptionFields = (item) => {
     } else {
       img = diffValue >= 0 ? getIconUrl("greenUp") : getIconUrl("redDown")
     }
+    if (diffValue === 0) {
+      return {
+        description: "No change from previous period"
+      }
+    }
     return {
       descriptionImgSrc: img,
       description: `${convertNegativePercentageToPositive(
         item.diff
-      )}% from previous period`
+      )} from previous period`
     }
   }
 }
 
 export const parseOverviewData = (data, config) => {
+  if (!data) return []
   const currencyKey = getCurrencyKey([data]);
   return config?.metrics?.map(item => {
     const fields = {
@@ -51,7 +57,12 @@ export const parseOverviewData = (data, config) => {
   }) || []
 };
 
-export const getStats = (data) => {
+export const getStats = (data, config) => {
+  if (!config?.parseDiffFromPrevious) {
+    const currentData = data?.filter(item => item[config?.prevCurrentKey] === "Current")
+    if (!currentData?.length) return null;
+    return currentData?.[0];
+  }
   if (data.length === 1) {
     return data[0];
   }

@@ -3,6 +3,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
   getChartHeight,
+  getCurrencyKey,
 } from "../../../utils/helpers";
 
 const gradient = {
@@ -55,7 +56,7 @@ const getDiffPercentage = (data, config, metric) => {
   return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
 }
 
-const parseValueForCurrent = (data, config, dataMap) => {
+const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (!data?.length || !config) return "";
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return "N/A";
@@ -77,13 +78,14 @@ const parseValueForCurrent = (data, config, dataMap) => {
   if (dataMap?.type === "currency") {
     return formatUAData({
       value: parsed,
-      currency: "usd",
+      currency,
       column: dataMap?.key
     })
   }
 }
 
 export const parseData = (data, config, uiConfig) => {
+  const currency = getCurrencyKey(data)
   if (!data?.length || !config) return null;
 
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
@@ -91,7 +93,7 @@ export const parseData = (data, config, uiConfig) => {
   const parsedData = config?.dataConfig.map((item) => {
     const fields = {
       title: item?.title || "",
-      value: parseValueForCurrent(data, config, item) || "N/A",
+      value: parseValueForCurrent(data, config, item, currency) || "N/A",
       icon: item?.icon || "",
       diff: getDiffValue(data, config, item),
       diffValue: getDiffValue(data, config, item),

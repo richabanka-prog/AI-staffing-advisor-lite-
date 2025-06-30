@@ -75,7 +75,7 @@ export const overviewConfig = {
   "showTitle": true,
   "title": "Overview",
   "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": true,
+  "parseDiffFromPrevious": false,
   "diffType": "normal",
   "metrics": [
     {
