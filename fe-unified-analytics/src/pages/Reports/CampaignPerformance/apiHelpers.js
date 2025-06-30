@@ -2,7 +2,7 @@ import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants"
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants"
 import { parseColumnsForFields } from "../apiHelpers"
 
-const REPORT_API_IDENTIFIER = "campaign_performance_stage"
+const REPORT_API_IDENTIFIER = "campaign_performance_pre_prod"
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -64,7 +64,6 @@ const buildPayload = ({
   return {
     filters: filterMap,
     fields,
-    "sorts": ["Applies desc"]
   }
 }
 
@@ -100,5 +99,3 @@ export const CAMPAIGN_PERFORMANCE_API_CONFIG = {
   buildPayload,
   REPORT_API_IDENTIFIER,
 }
-
-

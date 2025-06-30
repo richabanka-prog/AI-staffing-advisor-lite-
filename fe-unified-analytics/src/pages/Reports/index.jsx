@@ -230,11 +230,11 @@ const Reports = ({
   const [tabsInReportsDropdown, setTabsInReportsDropdown] = useState([]);
 
   const {
-    data: utms,
-  } = useFetchUtmTags(
-    buildUTMPayload(globalFilters, selectedTab, models),
-    parseUTMLookerFilters(globalFilters, selectedTab)
-  );
+    data: { data: utms } = {},
+  } = useFetchUtmTags({
+    clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+    params: { configKeys: "utmTagsMappingForUA" }
+  });
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
@@ -633,7 +633,6 @@ const Reports = ({
       setIsDownloadingReport(true);
       toggleReportDownloadForm(false)
       if (conversionMetricsStatus !== "success") {
-        console.log("conversionMetricsStatus !== success")
         toggleDownloadInQueue(true)
         setDownloadFormat(format)
         return
@@ -748,7 +747,6 @@ const Reports = ({
   }, [selectedTab])
 
   useEffect(() => {
-    console.log({ selectedTab, isInitialColumnsSet })
     if (!selectedTab || !!isInitialColumnsSet) return
     const hasSelectedTabBeenUpdated = (() => {
       const tab = REPORTS_TABS.find(item => item.title === selectedTab)

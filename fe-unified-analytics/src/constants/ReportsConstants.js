@@ -136,27 +136,27 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Job title", key: "job_performance.job_title", mojoKey: "title" },
-      { name: "Req ID", key: "job_performance.job_ref_number", mojoKey: "refNumber" },
-      { name: "Job company", key: "job_performance.job_company", mojoKey: "company" },
+      { name: "Job title", key: "Job Title", mojoKey: "title" },
+      { name: "Req ID", key: "Job Req Id", mojoKey: "refNumber" },
+      { name: "Job company", key: "Job company", mojoKey: "company" },
     ]
   },
   {
     title: "Job location(Client/Joveo)",
     options: [
-      { name: "Zip", key: "job_performance.job_zip", mojoKey: "zip" },
-      { name: "Job City", key: "job_performance.job_city", mojoKey: "city" },
-      { name: "Joveo City", key: "job_performance.joveo_city", mojoKey: "city" },
-      { name: "Job State", key: "job_performance.job_state", mojoKey: "state" },
-      { name: "Joveo State", key: "job_performance.joveo_state", mojoKey: "state" },
-      { name: "Job Country", key: "job_performance.job_country", mojoKey: "country" },
-      { name: "Joveo Country", key: "job_performance.joveo_country", mojoKey: "country" },
+      { name: "Zip", key: "Job Zip", mojoKey: "zip" },
+      { name: "Job City", key: "Job City", mojoKey: "city" },
+      { name: "Joveo City", key: "Joveo City", mojoKey: "city" },
+      { name: "Job State", key: "Job State", mojoKey: "state" },
+      { name: "Joveo State", key: "Joveo State", mojoKey: "state" },
+      { name: "Job Country", key: "Job Country", mojoKey: "country" },
+      { name: "Joveo Country", key: "Joveo Country", mojoKey: "country" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { name: "Category", key: "job_performance.job_category", mojoKey: "category" },
+      { name: "Category", key: "Job Category", mojoKey: "category" },
     ]
   },
   {
@@ -215,33 +215,33 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Original Req ID", key: "inbound_jobs.job_ref_number", mojoKey: "refNumber" },
-      { name: "Expanded Req ID", key: "expansion_report.job_ref_number" },
-      { name: "Original job title", key: "inbound_jobs.job_title", mojoKey: "title" },
-      { name: "Expanded job title", key: "expansion_report.job_title" },
-      { name: "Job company", key: "expansion_report.job_company", mojoKey: "company" },
+      { name: "Original Req ID", key: "Original Req IDr", mojoKey: "refNumber" },
+      { name: "Expanded Req ID", key: "Expanded Req ID" },
+      { name: "Original job title", key: "Original job title", mojoKey: "title" },
+      { name: "Expanded job title", key: "Expanded job title" },
+      { name: "Job company", key: "Job company", mojoKey: "company" },
     ]
   },
   {
     title: "Job location",
     options: [
-      { name: "Original Zip", key: "inbound_jobs.job_zip", mojoKey: "zip" },
-      { name: "Expanded Zip", key: "expansion_report.job_zip" },
-      { name: "Original City", key: "inbound_jobs.job_city", mojoKey: "city" },
-      { name: "Expanded Job City", key: "expansion_report.job_city" },
-      { name: "Expanded Joveo City", key: "expansion_report.joveo_city" },
-      { name: "Original State", key: "inbound_jobs.job_state", mojoKey: "state" },
-      { name: "Expanded Job State", key: "expansion_report.job_state" },
-      { name: "Expanded Joveo State", key: "expansion_report.joveo_state" },
-      { name: "Original Country", key: "inbound_jobs.job_country", mojoKey: "country" },
-      { name: "Expanded Job Country", key: "expansion_report.job_country" },
-      { name: "Expanded Joveo Country", key: "expansion_report.joveo_country" },
+      { name: "Original Zip", key: "Original Zip", mojoKey: "zip" },
+      { name: "Expanded Zip", key: "Expanded Zip" },
+      { name: "Original City", key: "Original City", mojoKey: "city" },
+      { name: "Expanded Job City", key: "Expanded Job City" },
+      { name: "Expanded Joveo City", key: "Expanded Joveo City" },
+      { name: "Original State", key: "Original State", mojoKey: "state" },
+      { name: "Expanded Job State", key: "Expanded Job State" },
+      { name: "Expanded Joveo State", key: "Expanded Joveo State" },
+      { name: "Original Country", key: "Original Country", mojoKey: "country" },
+      { name: "Expanded Job Country", key: "Expanded Job Country" },
+      { name: "Expanded Joveo Country", key: "Expanded Joveo Country" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { name: "Category", key: "inbound_jobs.job_category", mojoKey: "category" },
+      { name: "Category", key: "Category", mojoKey: "category" },
     ]
   },
   {
@@ -270,16 +270,16 @@ export const EVENT_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Job Req ID", key: "ip_report.original_job_ref_number", mojoKey: "refNumber", },
-      { name: "Expanded Req ID", key: "ip_report.expanded_job_ref_number", mojoKey: "refNumber", },
-      { name: "Job Title", key: "ip_report.job_title", mojoKey: "title", },
-      { name: "Job company", key: "ip_report.job_company", mojoKey: "company" },
-      { name: "Job City", key: "ip_report.job_city", mojoKey: "city", },
-      { name: "Joveo City", key: "ip_report.joveo_city", mojoKey: "city", },
-      { name: "Job Country", key: "ip_report.job_country", mojoKey: "country", },
-      { name: "Joveo Country", key: "ip_report.joveo_country", mojoKey: "country", },
-      { name: "Job State", key: "ip_report.job_state", mojoKey: "state", },
-      { name: "Joveo State", key: "ip_report.joveo_state", mojoKey: "state", },
+      { name: "Job Req ID", key: "Job Req ID", mojoKey: "refNumber", },
+      { name: "Expanded Req ID", key: "Expanded Req ID", mojoKey: "refNumber", },
+      { name: "Job Title", key: "Job Title", mojoKey: "title", },
+      { name: "Job company", key: "Job company", mojoKey: "company" },
+      { name: "Job City", key: "Job City", mojoKey: "city", },
+      { name: "Joveo City", key: "Joveo City", mojoKey: "city", },
+      { name: "Job Country", key: "Job Country", mojoKey: "country", },
+      { name: "Joveo Country", key: "Joveo Country", mojoKey: "country", },
+      { name: "Job State", key: "Job State", mojoKey: "state", },
+      { name: "Joveo State", key: "Joveo State", mojoKey: "state", },
     ],
   },
   {
@@ -291,20 +291,20 @@ export const EVENT_DIMENSION_GROUPS = [
   {
     title: "Click",
     options: [
-      { name: "Conversion Click ID", key: "ip_report.conversion_click_id", mojoKey: "refNumber", },
+      { name: "Conversion Click ID", key: "Conversion Click ID", mojoKey: "refNumber", },
     ],
   },
   {
     title: "Event",
     options: [
-      { name: "Event City", key: "ip_report.event_city", mojoKey: "city", },
-      { name: "Event Timestamp Time", key: "ip_report.event_timestamp_time", mojoKey: "title", },
-      { name: "Event IP", key: "ip_report.event_ip", mojoKey: "title", },
-      { name: "Click ID", key: "ip_report.click_id", mojoKey: "title", },
-      { name: "Device Type", key: "ip_report.device_type", mojoKey: "title", },
-      { name: "Event Operating System", key: "ip_report.event_operating_system", mojoKey: "refNumber", },
-      { name: "Event Type", key: "ip_report.event_type", mojoKey: "refNumber", },
-      { name: "Event Count", key: "ip_report.event_count", mojoKey: "title", },
+      { name: "Event City", key: "Event City", mojoKey: "city", },
+      { name: "Event Timestamp Time", key: "Event Timestamp Time", mojoKey: "title", },
+      { name: "Event IP", key: "Event IP", mojoKey: "title", },
+      { name: "Click ID", key: "Click ID", mojoKey: "title", },
+      { name: "Device Type", key: "Device Type", mojoKey: "title", },
+      { name: "Event Operating System", key: "Event Operating System", mojoKey: "refNumber", },
+      { name: "Event Type", key: "Event Type", mojoKey: "refNumber", },
+      { name: "Event Count", key: "Event Count", mojoKey: "title", },
     ],
   },
 ];
@@ -313,24 +313,24 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Job title", key: "total_stats_report.job_title", mojoKey: "title" },
-      { name: "Req ID", key: "total_stats_report.job_ref_number", mojoKey: "refNumber" },
-      { name: "Job company", key: "total_stats_report.job_company", mojoKey: "company" },
+      { name: "Job title", key: "Job title", mojoKey: "title" },
+      { name: "Req ID", key: "Req ID", mojoKey: "refNumber" },
+      { name: "Job company", key: "Job company", mojoKey: "company" },
     ]
   },
   {
     title: "Job location(Client/Joveo)",
     options: [
-      { name: "Job Zip", key: "total_stats_report.job_zip", mojoKey: "zip" },
-      { name: "Job City", key: "total_stats_report.job_city", mojoKey: "city" },
-      { name: "Job State", key: "total_stats_report.job_state", mojoKey: "state" },
-      { name: "Job Country", key: "total_stats_report.job_country", mojoKey: "country" },
+      { name: "Job Zip", key: "Job Zip", mojoKey: "zip" },
+      { name: "Job City", key: "Job City", mojoKey: "city" },
+      { name: "Job State", key: "Job State", mojoKey: "state" },
+      { name: "Job Country", key: "Job Country", mojoKey: "country" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { name: "Category", key: "total_stats_report.job_category", mojoKey: "category" },
+      { name: "Category", key: "Category", mojoKey: "category" },
     ]
   },
   {
@@ -550,7 +550,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Expansions",
     options: [
-      { name: "No of expansions", key: "job_performance.no_of_expansions" },
+      { name: "No of expansions", key: "No Of Expansions" },
     ]
   },
   {
@@ -620,7 +620,7 @@ export const EXPANSIONS_METRIC_GROUPS = [
   {
     title: "Applies",
     options: [
-      { name: "Applies", key: "expansion_report.applies" },
+      { name: "Applies", key: "Applies" },
       { name: "CPA", key: "CPA" },
       { name: "CTA", key: "CTA (%)" },
       { name: "Apply starts", key: "Apply Starts" },
@@ -794,8 +794,8 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Job title", key: "job_performance.job_title", mojoKey: "title" },
-        { name: "Req ID", key: "job_performance.job_ref_number", mojoKey: "refNumber" }
+        { name: "Job title", key: "Job Title", mojoKey: "title" },
+        { name: "Req ID", key: "Job Req Id", mojoKey: "refNumber" }
       ]
     },
   ],
@@ -803,7 +803,7 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Expansions",
       options: [
-        { name: "No of expansions", key: "job_performance.no_of_expansions" },
+        { name: "No of expansions", key: "No Of Expansions" },
       ]
     },
     {
@@ -862,17 +862,17 @@ export const EXPANSIONS_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Original Req ID", key: "inbound_jobs.job_ref_number", mojoKey: "refNumber" },
-        { name: "Expanded Req ID", key: "expansion_report.job_ref_number" },
-        { name: "Original job title", key: "inbound_jobs.job_title", mojoKey: "title" },
-        { name: "Expanded job title", key: "expansion_report.job_title" },
+        { name: "Original Req ID", key: "Original Req ID", mojoKey: "refNumber" },
+        { name: "Expanded Req ID", key: "Expanded Req ID" },
+        { name: "Original job title", key: "Original job title", mojoKey: "title" },
+        { name: "Expanded job title", key: "Expanded job title" },
       ]
     },
     {
       title: "Job location",
       options: [
-        { name: "Original City", key: "inbound_jobs.job_city", mojoKey: "city" },
-        { name: "Expanded Job City", key: "expansion_report.job_city" },
+        { name: "Original City", key: "Original City", mojoKey: "city" },
+        { name: "Expanded Job City", key: "Expanded Job City" },
       ]
     }
   ],
@@ -955,8 +955,8 @@ export const TOTAL_STATS_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Job title", key: "total_stats_report.job_title", mojoKey: "title" },
-        { name: "Req ID", key: "total_stats_report.job_ref_number", mojoKey: "refNumber" }
+        { name: "Job title", key: "Job title", mojoKey: "title" },
+        { name: "Req ID", key: "Req ID", mojoKey: "refNumber" }
       ]
     },
   ],

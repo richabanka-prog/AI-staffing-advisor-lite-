@@ -45,14 +45,18 @@ export const parseMetrics = ({ metrics, type }) => {
     const metricType = item.type
     if (metricType === APPLY_CUSTOM_FIELD_LABEL) {
       const applies = acc.find(mg => mg.title === "Applies")
-      const options = [...applies.options, { name: item.name, key: `customConversion${customConversionCount}`, columnFilterKey: `customConvParam${customConversionCount}` }]
-      customConversionCount++
-      return [...acc.filter(a => a.title !== applies.title), { ...applies, options }]
+      if (!!applies) {
+        const options = [...applies.options, { name: item.name, key: `customConversion${customConversionCount}`, columnFilterKey: `customConvParam${customConversionCount}` }]
+        customConversionCount++
+        return [...acc.filter(a => a.title !== applies.title), { ...applies, options }]
+      }
     } else if (metricType === HIRE_CUSTOM_FIELD_LABEL) {
       const hires = acc.find(mg => mg.title === "Hires")
-      const options = [...hires.options, { name: item.name, key: `tth${tthCount}`, columnFilterKey: `tthParam${tthCount}` }]
-      tthCount++
-      return [...acc.filter(a => a.title !== hires.title), { ...hires, options }]
+      if (!!hires) {
+        const options = [...hires.options, { name: item.name, key: `tth${tthCount}`, columnFilterKey: `tthParam${tthCount}` }]
+        tthCount++
+        return [...acc.filter(a => a.title !== hires.title), { ...hires, options }]
+      }
     }
     return acc
   }, init)
@@ -127,10 +131,12 @@ export const openFile = async (downloadedData, selectedTab, format) => {
 
 export const parseUTMTags = (utms) => {
   if (!utms?.length) return []
-  const utmTags = utms.filter(item => item["filter_data.attributes"].toLocaleLowerCase().startsWith("utm")).map(item => ({
-    name: item["filter_data.attribute_label"],
-    filterKey: `total_stats_report.${item["filter_data.attributes"]}`,
-    columnFilterKey: `total_stats_report.${item["filter_data.attributes"]}_label`
+  const entry = utms[0]
+  if (!Object.keys(entry?.value || {}).length) return []
+  const utmTags = Object.entries(entry?.value || {}).map(([key, value]) => ({
+    name: value,
+    filterKey: key,
+    columnFilterKey: `${key}Param`
   }))
   return utmTags
 }

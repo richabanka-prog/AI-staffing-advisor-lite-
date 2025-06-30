@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from 'react-query';
 
-import { getLookerData, getCIFFields, getReportsQuery, getReportsData } from '../services/apis';
+import { getLookerData, getCIFFields, getReportsQuery, getReportsData, getUTMTags } from '../services/apis';
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS } from "../constants/AppConstants"
 import { withTracing } from '../utils/helpers';
 import { getItemFromLocalStorage } from '../helpers/commonHelper';
@@ -53,21 +53,18 @@ export const useFetchCIFFields = (clientId) => useQuery(
   },
 );
 
-export const useFetchUtmTags = (payload, filters) => {
-  const enabled = !!filters && !!payload && (
-    !!filters[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
-    !!filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] &&
-    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
-  )
+export const useFetchUtmTags = ({ clientId, params }) => {
+  const enabled = !!clientId && !!params && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+
   return useQuery(
-    ['utmTags', { ...filters }],
+    ['utmTags', { clientId, params }],
     () => (
-      withTracing(getLookerData, payload)
+      getUTMTags({ clientId, params })
     ),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
+      enabled
     }
   );
 }

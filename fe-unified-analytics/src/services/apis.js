@@ -138,6 +138,15 @@ export const downloadPredictiveAnalyticsTableReport = (payload, widgetId, format
   });
 };
 
+export const getUTMTags = ({ clientId, params }) => {
+  return campaignManagementClient.get(`/client/${clientId}/config`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+    params,
+  });
+};
+
 export const getLookerEmbeddedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {
