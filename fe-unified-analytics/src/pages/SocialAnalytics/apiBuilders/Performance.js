@@ -120,10 +120,6 @@ export const performanceWidgetConfig = {
     {
       "display": "CPM",
       "metricKey": "CPM"
-    },
-    {
-      "display": "Total Campaigns",
-      "metricKey": "Total Campaigns"
     }
   ],
   "filterTargets": [

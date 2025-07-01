@@ -148,10 +148,6 @@ export const compareWidgetConfig = {
           "display": "CPM",
           "key": "CPM"
         },
-        {
-          "display": "Total Campaigns",
-          "key": "Total Campaigns"
-        }
       ]
     }
   ],
