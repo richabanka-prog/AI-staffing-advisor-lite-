@@ -193,7 +193,7 @@ const SocialAnalytics = () => {
       toggleDownloading(true)
       try {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
-        const payload = widget.buildPayload({ filters: combinedFilters })
+        const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions })
         const params = { format: opt }
         const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey })
         parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
