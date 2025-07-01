@@ -236,8 +236,8 @@ export const constructChart = ({
     ],
     yAxis: [
       {
-        min: isRatio ? 0 : scale1 === "logarithmic" ? 100 : 0,
-        type: isRatio ? "linear" : scale1,
+        min: scale1 === "logarithmic" ? isRatio ? 1 : 100 : 0,
+        type: scale1,
         title: {
           text: getYAxisLabel(displayKey1, currencyKey),
           enabled: !isRatio,
@@ -251,8 +251,8 @@ export const constructChart = ({
       ...(!!displayKey2
         ? [
           {
-            min: isRatio ? 0 : scale2 === "logarithmic" ? 100 : 0,
-            type: isRatio ? "linear" : scale2,
+            min: scale2 === "logarithmic" ? isRatio ? 1 : 100 : 0,
+            type: scale2,
             title: {
               text: getYAxisLabel(displayKey2, currencyKey),
               enabled: !isRatio,
