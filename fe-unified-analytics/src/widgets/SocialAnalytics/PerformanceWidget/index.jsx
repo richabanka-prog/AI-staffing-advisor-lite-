@@ -61,7 +61,6 @@ const PerformanceWidget = ({
       const options = constructChart({
         data: normalisedData,
         config,
-        segmentOption: campaignOptionSelected,
         selectedOption: compareOptions,
         uiConfig,
         timeFilter,
@@ -83,7 +82,7 @@ const PerformanceWidget = ({
   const campaignOptions = useMemo(() => {
     if (!!data?.length && !!selectedTab) {
       const allOption = selectedTab?.display === TAB_OPTIONS[0]?.display ? ALL_CAMPAIGNS_OPTION : ALL_PLATFORMS_OPTION
-      const uniqueValues = [...new Set(data.map(item => item[selectedTab?.display]))];
+      const uniqueValues = [...new Set(data.map(item => item[selectedTab?.display]).filter(item => !!item))];
       return [
         allOption,
         ...uniqueValues.map(value => ({

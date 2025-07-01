@@ -31,13 +31,14 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { SOCIAL_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { buildPayload, getAdvancedFilterOptions, getLocalFilters, getOrderedWidgets } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { useFetchCampaigns, useFetchSocialAnalyticsWidgetsData, useFetchSuggestions } from "../../api/socialAnalytics";
+import { useFetchCampaigns, useFetchSocialAnalyticsWidgetData, useFetchSocialAnalyticsWidgetsData, useFetchSuggestions } from "../../api/socialAnalytics";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../services/apis";
 import { parseDownloadedFile } from "./helpers";
 import { parseFilterExpressions } from "../../utils/helpers";
+import { WIDGET_IDENTIFIER as PERFORMANCE_WIDGET_IDENTIFIER, processTotalData } from "./apiBuilders/Performance";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png"
 
@@ -145,6 +146,19 @@ const SocialAnalytics = () => {
     return widgetsConfig
   }, [widgets])
 
+  const {
+    data: { data: { data: performanceTotalData = [] } = {} } = {},
+    isLoading: isPerformanceTotalDataLoading,
+  } = useFetchSocialAnalyticsWidgetData(
+    buildPayload({
+      filters: combinedFilters,
+      advancedFilterOptions,
+      widgets: widgets?.flatMap(row => row).filter(widget => widget.widgetId.startsWith(PERFORMANCE_WIDGET_IDENTIFIER)),
+      enabled: true,
+      suffix: "total"
+    })?.[0] || null
+  );
+
   const apiResponse = useFetchSocialAnalyticsWidgetsData(buildPayload({
     filters: combinedFilters,
     advancedFilterOptions,
@@ -158,11 +172,14 @@ const SocialAnalytics = () => {
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading
+        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        if (widgetId.startsWith(PERFORMANCE_WIDGET_IDENTIFIER)) {
+          return { ...acc, [widgetId]: apiResponse[index]?.isLoading || apiResponse[index]?.isIdle || isPerformanceTotalDataLoading }
+        }
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders
-  }, [apiResponse, widgets])
+  }, [apiResponse, widgets, isPerformanceTotalDataLoading])
 
   const widgetDataMap = useMemo(() => {
     if (!widgets?.length) return []
@@ -171,10 +188,13 @@ const SocialAnalytics = () => {
       .reduce((acc, { widgetId }, index) => {
         const data = apiResponse[index]?.data
         if (!data) return { ...acc, [widgetId]: [] }
+        if (widgetId.startsWith(PERFORMANCE_WIDGET_IDENTIFIER)) {
+          return { ...acc, [widgetId]: processTotalData({ data: data?.data?.data, totalData: performanceTotalData }) }
+        }
         return { ...acc, [widgetId]: data?.data?.data || [] }
       }, {})
     return widgetData
-  }, [apiResponse, widgets])
+  }, [apiResponse, widgets, performanceTotalData])
 
   const handleFilterChange = (filters) => {
     if (Array.isArray(filters)) {

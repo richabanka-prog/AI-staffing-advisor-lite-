@@ -7,9 +7,9 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "social_performance_by"
+export const WIDGET_IDENTIFIER = "social_performance_by"
 
-export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
+export const buildQueryKey = ({ advancedFilterOptions, filters, suffix }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
@@ -29,7 +29,7 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
   })
 
-  return [WIDGET_IDENTIFIER, filterMap]
+  return [WIDGET_IDENTIFIER, filterMap, suffix]
 }
 
 export const buildPayload = ({
@@ -71,6 +71,14 @@ export const buildFilterProps = ({ filters, config }) => {
   }, {})
 
   return filterProps
+}
+
+export const processTotalData = ({ data, totalData }) => {
+  if (!data?.length || !totalData?.length) return []
+  return [
+    ...data,
+    ...totalData
+  ]
 }
 
 export const performanceWidgetConfig = {

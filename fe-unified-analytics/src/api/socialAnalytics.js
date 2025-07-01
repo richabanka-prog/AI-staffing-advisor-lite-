@@ -20,6 +20,26 @@ export const useFetchSocialAnalyticsWidgetsData = (apis) => {
   })))
 }
 
+export const useFetchSocialAnalyticsWidgetData = (api) => {
+  return useQuery(
+    api?.queryKey,
+    () => getWidgetData({
+      productId: 'social-analytics',
+      payload: api?.payload,
+      apiIdentifier: api?.apiIdentifier,
+      params: {
+        format: "json"
+      },
+      suffix: api?.suffix
+    }),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!api?.payload && !!api?.apiIdentifier && !!api?.enabled
+    }
+  )
+};
+
 export const useFetchCampaigns = (clientId) => {
   return useQuery(
     ["campaign-mapping", { clientId }],

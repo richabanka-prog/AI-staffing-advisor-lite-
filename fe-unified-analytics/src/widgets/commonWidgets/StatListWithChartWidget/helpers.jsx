@@ -162,23 +162,24 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
       }
     ],
     tooltip: {
-      useHTML: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
-      formatter: function () {
-        const value = formatUAData({
-          value: this.y,
-          currency,
-          column: dataMap.title,
-          type: "compact",
-        });
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={formatDateForWidget(this.x)}
-            label={dataMap.title}
-            value={value}
-          />
-        );
-      },
+      enabled: false
+      // useHTML: true,
+      // backgroundColor: "rgba(31, 31, 31, 0.9)",
+      // formatter: function () {
+      //   const value = formatUAData({
+      //     value: this.y,
+      //     currency,
+      //     column: dataMap.title,
+      //     type: "compact",
+      //   });
+      //   return renderToStaticMarkup(
+      //     <ChartTooltip
+      //       title={formatDateForWidget(this.x)}
+      //       label={dataMap.title}
+      //       value={value}
+      //     />
+      //   );
+      // },
     },
     "legend": {
       "enabled": false
