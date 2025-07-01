@@ -9,6 +9,7 @@ import {
 import ProgressiveDataGrid from "../../../../components/common/ProgressiveDataGrid";
 import EmptyText from "../../../../components/common/EmptyText";
 import { EmptyContainer } from "../styles";
+import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 const Legends = ({ data, config, metricFilter, countryFilter }) => {
   const legendData = parseLegendData({
@@ -19,6 +20,8 @@ const Legends = ({ data, config, metricFilter, countryFilter }) => {
   });
 
   const totalData = getTotalData(data, config, metricFilter, countryFilter);
+
+  console.log({legendData});
 
   return (
     <LegendsContainer>
@@ -39,9 +42,7 @@ const Legends = ({ data, config, metricFilter, countryFilter }) => {
         {(!!totalData?.length && !!legendData?.length) ?
           <ProgressiveDataGrid data={totalData} color={config?.progressBarColor} />
           :
-          <EmptyContainer>
-            <EmptyText text={"No data to display"} />
-          </EmptyContainer>
+          <WidgetEmptyState />
         }
       </Footer>
     </LegendsContainer>

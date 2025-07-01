@@ -12,7 +12,7 @@ export const AdvancedFilterContainer = styled.div`
     top: 130%;
     /* max-width: 18rem; */
     min-width: 18rem;
-    z-index: 2;
+    z-index: 5;
   }
 
   .ExtendedFilter {

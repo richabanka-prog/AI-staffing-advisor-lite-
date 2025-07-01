@@ -101,7 +101,8 @@ export const filterData = (data, config, metricFilter, countryFilter) => {
         "Current"
     )
     : sorted;
-  return currentSorted;
+  const filteredData = currentSorted.filter(item => !!item[config.hcKey] && !!item[config.stateKey]);
+  return filteredData;
 }
 
 const getTotalProgressValue = (data, config, metricFilter, countryFilter) => {

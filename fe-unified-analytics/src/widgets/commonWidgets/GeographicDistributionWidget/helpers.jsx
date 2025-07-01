@@ -320,5 +320,6 @@ export const getCurrentData = (data, config) => {
         "Current"
     )
     : data;
-  return currentSorted;
+  const filteredData = currentSorted.filter(item => !!item[config.hcKey] && !!item[config.stateKey]);
+  return filteredData;
 }
