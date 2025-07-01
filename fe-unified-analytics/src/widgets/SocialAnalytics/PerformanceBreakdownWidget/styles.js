@@ -45,15 +45,13 @@ export const RightAlign = styled.div`
 `;
 export const Footer = styled.div`
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  padding: 0 0.6rem;
 `;
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;
-  padding: 0 0.6rem;
-  justify-self: flex-end;
+  justify-content: flex-end;
 `
 export const CampaignNameContainer = styled.div`
   display: flex;
