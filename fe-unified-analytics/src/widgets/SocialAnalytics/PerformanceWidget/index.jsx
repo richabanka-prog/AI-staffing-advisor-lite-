@@ -30,7 +30,7 @@ import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { TIME_OPTIONS, constructChart, TAB_OPTIONS, getLegend, getLegendOption, normaliseData } from "./helpers";
+import { TIME_OPTIONS, constructChart, TAB_OPTIONS, getLegend, getLegendOption, normaliseData, ALL_CAMPAIGNS_OPTION, ALL_PLATFORMS_OPTION, getFilteredData } from "./helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
 
@@ -53,7 +53,7 @@ const PerformanceWidget = ({
       if (!config?.optionSelection && !filters?.metrics?.length) return null;
       let filteredData = data;
       if (!!campaignOptionSelected) {
-        filteredData = data && data?.filter((item) => item?.[selectedTab?.display] === campaignOptionSelected?.value);
+        filteredData = getFilteredData({ data, selectedTab, campaignOptionSelected })
       }
 
       const normalisedData = normaliseData({ data: filteredData, filters: compareOptions })
@@ -61,7 +61,7 @@ const PerformanceWidget = ({
       const options = constructChart({
         data: normalisedData,
         config,
-        triggerFilterSelected: campaignOptionSelected,
+        segmentOption: campaignOptionSelected,
         selectedOption: compareOptions,
         uiConfig,
         timeFilter,
@@ -82,11 +82,15 @@ const PerformanceWidget = ({
 
   const campaignOptions = useMemo(() => {
     if (!!data?.length && !!selectedTab) {
+      const allOption = selectedTab?.display === TAB_OPTIONS[0]?.display ? ALL_CAMPAIGNS_OPTION : ALL_PLATFORMS_OPTION
       const uniqueValues = [...new Set(data.map(item => item[selectedTab?.display]))];
-      return uniqueValues.map(value => ({
-        display: value,
-        value: value,
-      }));
+      return [
+        allOption,
+        ...uniqueValues.map(value => ({
+          display: value,
+          value: value,
+        }))
+      ];
     }
     return null;
   }, [data, selectedTab?.display]);

@@ -12,7 +12,7 @@ const WIDGET_IDENTIFIER = "social_performance_by"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    //  ...advancedFilterOptions.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
 
@@ -38,7 +38,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    //  ...advancedFilterOptions.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
 

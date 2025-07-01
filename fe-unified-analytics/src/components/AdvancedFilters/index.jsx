@@ -53,6 +53,9 @@ const AdvancedFilters = ({
   className,
   disabled,
   value,
+  fetchSuggestionsFromParent = false,
+  suggestionsFromParent = [],
+  onExternalSearchChange,
   onChange,
 }) => {
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
@@ -212,11 +215,31 @@ const AdvancedFilters = ({
       }
     };
     if (searchText.length >= 1) {
-      fetchSuggestions(searchText);
+      if (!fetchSuggestionsFromParent) {
+        fetchSuggestions(searchText);
+      } else {
+        onExternalSearchChange({ filter: currentFilter, searchText })
+      }
     } else {
       setSuggestions([])
     }
-  }, [searchText, hierarchy, globalFilters, filters, currentFilter, currentProduct]);
+  }, [
+    searchText,
+    hierarchy,
+    globalFilters,
+    filters,
+    currentFilter,
+    currentProduct,
+    fetchSuggestionsFromParent,
+    onExternalSearchChange
+  ]);
+
+  useEffect(() => {
+    if (!!fetchSuggestionsFromParent && !!suggestionsFromParent?.length) {
+      setSuggestions(suggestionsFromParent)
+      setSearchText("")
+    }
+  }, [fetchSuggestionsFromParent, suggestionsFromParent])
 
   const filterOptions = filters?.filter(
     (item) => !!item.enabled
@@ -283,7 +306,7 @@ const AdvancedFilters = ({
             !MULTISELECT_FILTERS.find(item => item.name === currentFilter?.name)
               ?
               <AutocompleteSearch
-                suggestions={isJobFilter(currentFilter) ? jobSuggestions : suggestions}
+                suggestions={(isJobFilter(currentFilter) && !fetchSuggestionsFromParent) ? jobSuggestions : suggestions}
                 title={currentFilter?.name}
                 style={{ left: getPosition() }}
                 filters={EXTENDED_FILTERS}

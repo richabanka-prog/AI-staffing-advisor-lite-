@@ -10,7 +10,7 @@ const WIDGET_IDENTIFIER = "social_cost_overview"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    //  ...advancedFilterOptions.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
 
@@ -36,7 +36,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    //  ...advancedFilterOptions.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
 
@@ -74,8 +74,6 @@ export const buildFilterProps = ({ filters, config }) => {
 export const costOverviewConfig = {
   "showTitle": true,
   "title": "Cost overview",
-  // "singleRecord": true,
-  // "recordPosition": "last",
   "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,

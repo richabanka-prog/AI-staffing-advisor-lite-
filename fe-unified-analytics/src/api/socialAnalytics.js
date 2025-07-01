@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from "react-query"
-import { getSocialAnalyticsCampaigns, getWidgetData } from "../services/apis"
+import { getSocialAnalyticsCampaigns, getSocialAnalyticsSuggestions, getWidgetData } from "../services/apis"
 import { getItemFromLocalStorage } from "../helpers/commonHelper"
 import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants"
 
@@ -28,6 +28,18 @@ export const useFetchCampaigns = (clientId) => {
       staleTime: Infinity,
       retry: 1,
       enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!clientId,
+    }
+  );
+};
+
+export const useFetchSuggestions = ({ accountId, subaccountId, clientId }) => {
+  return useQuery(
+    ["suggestions", { accountId, subaccountId, clientId }],
+    () => getSocialAnalyticsSuggestions({ accountId, subaccountId, clientId }),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!clientId && !!accountId && !!subaccountId,
     }
   );
 };

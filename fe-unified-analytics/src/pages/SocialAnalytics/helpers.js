@@ -40,6 +40,19 @@ export const getLocalFilters = (campaigns) => {
   }
 }
 
+export const getAdvancedFilterOptions = (campaigns) => {
+  if (!campaigns?.length) return []
+  const options = campaigns.map((item) => ({
+    id: item.key,
+    name: item.value,
+    enabled: true,
+    field: item.key,
+    key: item.key,
+    filter: item.key,
+  }))
+  return options
+}
+
 export const getOrderedWidgets = (widgets) => {
   const orderedWidgets = [
     ...new Set(widgets.map(widget => widget.widgetPosition.row))

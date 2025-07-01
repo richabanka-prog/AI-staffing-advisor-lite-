@@ -63,6 +63,18 @@ export const getSocialAnalyticsCampaigns = (clientId) => {
   });
 };
 
+export const getSocialAnalyticsSuggestions = ({
+  accountId,
+  subaccountId,
+  clientId
+}) => {
+  return unifiedServiceClient.get(`/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/segment-suggestions`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
 export const getLookerEmbeddedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {

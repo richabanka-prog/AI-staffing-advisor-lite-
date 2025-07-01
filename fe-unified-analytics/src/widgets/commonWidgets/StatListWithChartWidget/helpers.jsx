@@ -1,3 +1,7 @@
+import { renderToStaticMarkup } from "react-dom/server";
+
+import ChartTooltip from "../../../components/common/ChartTooltip";
+
 import {
   convertNegativePercentageToPositive,
   formatNumberThousandSeparatedWithoutCurrency,
@@ -5,6 +9,7 @@ import {
   getChartHeight,
   getCurrencyKey,
 } from "../../../utils/helpers";
+import { formatDateForWidget } from "../../../utils/dateHelpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -122,6 +127,8 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
   const isNull = isDataNull({ data, config: dataMap })
   if (isNull) return null;
 
+  const currency = getCurrencyKey(data)
+
   return {
     "chart": {
       "type": "areaspline",
@@ -154,8 +161,24 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
         "visible": false,
       }
     ],
-    "tooltip": {
-      enabled: false
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        const value = formatUAData({
+          value: this.y,
+          currency,
+          column: dataMap.title,
+          type: "compact",
+        });
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={formatDateForWidget(this.x)}
+            label={dataMap.title}
+            value={value}
+          />
+        );
+      },
     },
     "legend": {
       "enabled": false
@@ -187,7 +210,7 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
           "enabled": false
         },
         fillColor: {
-          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 }, 
+          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
           stops: [
             [0, 'rgba(255, 0, 0, 0.3)'],
             [1, 'rgba(0, 255, 0, 0)']

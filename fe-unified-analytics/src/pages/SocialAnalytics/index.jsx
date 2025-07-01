@@ -23,20 +23,21 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import Loader from "../../components/common/Loader";
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import AdvancedFilters from "../../components/AdvancedFilters";
+import Locked from "../../components/common/Locked";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { SOCIAL_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { buildPayload, getLocalFilters, getOrderedWidgets } from "./helpers";
+import { buildPayload, getAdvancedFilterOptions, getLocalFilters, getOrderedWidgets } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { useFetchCampaigns, useFetchSocialAnalyticsWidgetsData } from "../../api/socialAnalytics";
+import { useFetchCampaigns, useFetchSocialAnalyticsWidgetsData, useFetchSuggestions } from "../../api/socialAnalytics";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../services/apis";
 import { parseDownloadedFile } from "./helpers";
-import Locked from "../../components/common/Locked";
-import AdvancedFilters from "../../components/AdvancedFilters";
+import { parseFilterExpressions } from "../../utils/helpers";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png"
 
@@ -69,6 +70,28 @@ const SocialAnalytics = () => {
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const [isDbLoading, toggleDbLoading] = useState(false);
+  const [advancedFilters, setAdvancedFilters] = useState([])
+  const [suggestions, setSuggestions] = useState([])
+
+  const {
+    data: { data: segments = [] } = {},
+    isLoading: isSegmentsLoading
+  } =
+    useFetchSuggestions({
+      accountId: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      subaccountId: globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+    });
+
+  const {
+    data: { data: campaigns = [] } = {},
+    isLoading: isCampaignsLoading
+  } =
+    useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+
+  const advancedFilterOptions = useMemo(() => {
+    return getAdvancedFilterOptions(campaigns)
+  }, [campaigns])
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -82,20 +105,28 @@ const SocialAnalytics = () => {
     }
     const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
 
+    const combined = advancedFilters
+      ?.map((item) => ({
+        ...item,
+        ...advancedFilterOptions.find((i) => i.name === item.key),
+      }))
+      ?.reduce(
+        (acc, item) => ({
+          ...acc,
+          ...parseFilterExpressions(item, advancedFilterOptions),
+        }),
+        {}
+      );
+
     return {
       ...filters,
       date: dateGlobal,
       useOldNewTable,
       weekStartDay: String(weekStart),
-      ...localFilters
+      ...localFilters,
+      ...combined
     };
-  }, [globalFilters, localFilters, weekStart]);
-
-  const {
-    data: { data: campaigns = [] } = {},
-    isLoading: isCampaignsLoading
-  } =
-    useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  }, [globalFilters, localFilters, weekStart, advancedFilters, advancedFilterOptions]);
 
   const isLoading = !products?.length || !hierarchy || isCampaignsLoading;
 
@@ -116,6 +147,7 @@ const SocialAnalytics = () => {
 
   const apiResponse = useFetchSocialAnalyticsWidgetsData(buildPayload({
     filters: combinedFilters,
+    advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,
     loadAll
@@ -173,6 +205,11 @@ const SocialAnalytics = () => {
         toggleDownloading(false)
       }
     }
+  }
+
+  const handleFilterSearchTextChange = ({ filter, searchText }) => {
+    if (!filter?.key || !segments?.[filter?.key]) return
+    setSuggestions(segments[filter.key]?.filter(item => item.toLowerCase().includes(searchText.toLowerCase())))
   }
 
   useEffect(() => {
@@ -237,6 +274,17 @@ const SocialAnalytics = () => {
           showSaveSchedule={false}
         />
       </HeaderContainer>
+      <FiltersContainer>
+        <AdvancedFilters
+          filters={advancedFilterOptions}
+          onChange={setAdvancedFilters}
+          value={advancedFilters}
+          disabled={Object.values(loaders).some(Boolean)}
+          fetchSuggestionsFromParent
+          suggestionsFromParent={suggestions}
+          onExternalSearchChange={handleFilterSearchTextChange}
+        />
+      </FiltersContainer>
       <ContentContainer onScroll={(e) => {
         const scrolled = e.target.scrollTop
         toggleLoadAll(scrolled > 300)

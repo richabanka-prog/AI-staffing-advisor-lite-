@@ -28,6 +28,16 @@ export const TIME_OPTIONS = [
   { key: "month", display: "Monthly" }
 ]
 
+export const ALL_CAMPAIGNS_OPTION = {
+  display: "All Campaigns",
+  value: ""
+}
+
+export const ALL_PLATFORMS_OPTION = {
+  display: "All Platforms",
+  value: ""
+}
+
 export const getLegendOption = (selectedOptions) => {
   if (!selectedOptions || !Array.isArray(selectedOptions) || selectedOptions.length < 2) {
     return "Please select 2 options";
@@ -90,6 +100,43 @@ export const normaliseData = ({ data, filters }) => {
   })
 }
 
+export const getFilteredData = ({ data, selectedTab, campaignOptionSelected }) => {
+  if (!campaignOptionSelected || !selectedTab) return data;
+  if (!!campaignOptionSelected?.value) {
+    return data.filter((item) => item?.[selectedTab?.display] === campaignOptionSelected?.value);
+  }
+  return data;
+}
+
+export const parseDataForAll = ({ data, filter1, filter2, dateKey }) => {
+  const dates = [...new Set(data.map(item => item[dateKey]))];
+  const { key: key1, type: type1 } = filter1
+  const { key: key2, type: type2 } = filter2
+
+  const allData = dates.map(date => {
+    const dataForDate = data.filter(item => item[dateKey] === date)
+    let key1Total = 0, key2Total = 0
+    if (type1 === "percentage") {
+      key1Total = dataForDate.reduce((acc, item) => acc + (item[`${key1}_converted`] || 0), 0) / dataForDate.length
+    } else {
+      key1Total = dataForDate.reduce((acc, item) => acc + (item[key1] || 0), 0)
+    }
+    if (type2 === "percentage") {
+      key2Total = dataForDate.reduce((acc, item) => acc + (item[`${key2}_converted`] || 0), 0) / dataForDate.length
+    } else {
+      key2Total = dataForDate.reduce((acc, item) => acc + (item[key2] || 0), 0)
+    }
+    return {
+      [dateKey]: date,
+      [key1]: type1 === "percentage" ? `${key1Total.toFixed(2)}%` : key1Total,
+      [key2]: type2 === "percentage" ? `${key2Total.toFixed(2)}%` : key2Total,
+      [`${key1}_converted`]: key1Total,
+      [`${key2}_converted`]: key2Total,
+    }
+  })
+  return allData
+}
+
 const isDataNull = (data, key) => {
   return data.every((item) => item[key] === null);
 };
@@ -98,6 +145,7 @@ export const constructChart = ({
   data,
   config,
   selectedOption,
+  segmentOption,
   filters,
   uiConfig,
   timeFilter,
@@ -114,7 +162,18 @@ export const constructChart = ({
   }
 
   const dateKey = timeFilter?.display || "Daily"
-  const sortedData = data.sort((a, b) =>
+  let parsedData = data
+
+  if (!!segmentOption && !segmentOption?.value) {
+    parsedData = parseDataForAll({
+      data,
+      filter1: { key: valueKey1, type: type1 },
+      filter2: { key: valueKey2, type: type2 },
+      dateKey
+    })
+  }
+
+  const sortedData = parsedData.sort((a, b) =>
     config?.xAxisKeyType === "date"
       ? new Date(a[dateKey]) - new Date(b[dateKey])
       : a[dateKey] - b[dateKey]
@@ -135,7 +194,6 @@ export const constructChart = ({
         }),
         y: type1 === "percentage" ? item[`${valueKey1}_converted`] || 0 : item[valueKey1] || 0,
         color: config?.multiColor ? COLORS[index % COLORS.length] : COLUMN_COLOR,
-        // name: item[timeFilter],
       })),
     });
   }
@@ -153,7 +211,6 @@ export const constructChart = ({
           x: Date.parse(item[dateKey]),
         }),
         y: type2 === "percentage" ? item[`${valueKey2}_converted`] || 0 : item[valueKey2] || 0,
-        // name: item[timeFilter],
       })),
     });
   }
