@@ -66,7 +66,6 @@ const SocialAnalytics = () => {
   );
 
   const [localFilters, setLocalFilters] = useState(null)
-  const [loadAll, toggleLoadAll] = useState(false);
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
@@ -164,7 +163,6 @@ const SocialAnalytics = () => {
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,
-    loadAll
   }));
 
   const loaders = useMemo(() => {
@@ -305,11 +303,7 @@ const SocialAnalytics = () => {
           onExternalSearchChange={handleFilterSearchTextChange}
         />
       </FiltersContainer>
-      <ContentContainer onScroll={(e) => {
-        const scrolled = e.target.scrollTop
-        toggleLoadAll(scrolled > 300)
-      }}
-      >
+      <ContentContainer>
         {
           (!isLoading && !!widgets?.length) && widgets.map(row => (
             <Row key={row[0]?.widgetId}>
