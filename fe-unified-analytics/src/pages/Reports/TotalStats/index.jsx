@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { TotalStatsContainer } from "./styles"
 
@@ -10,7 +11,8 @@ import { useFetchReportData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers"
 import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
-import { buildApi } from './apiHelpers';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const TotalStatsReport = ({
   filters,
@@ -22,6 +24,13 @@ const TotalStatsReport = ({
   onLoad,
   onDownload
 }) => {
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     status
@@ -30,6 +39,7 @@ const TotalStatsReport = ({
       filters,
       columns: columnSelections,
       advancedFilters,
+      widgetId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
 

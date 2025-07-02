@@ -1,8 +1,6 @@
 import {
-  DATE_OPTIONS,
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
-  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import {
   CAMPAIGN_REPORT_TITLE,
@@ -10,46 +8,15 @@ import {
   CRM_REPORT_TITLE,
   REPORTS_CONFIG_MAP,
   TOTAL_STATS_REPORT_TITLE,
+  JOB_PERFORMANCE_REPORT_TITLE,
+  EXPANSIONS_REPORT_TITLE,
+  JOB_SPONSORSHIP_REPORT_TITLE,
+  EVENT_REPORT_TITLE
 } from "../../constants/ReportsConstants"
 import { getModel } from "../../utils/helpers";
 import { buildCareerSiteReportPayload } from "./CareerSite/helper";
 import { buildCRMReportPayload } from "./CRM/helper";
 
-const UTM_FIELDS = ["filter_data.attributes", "filter_data.attribute_group", "filter_data.sortBy", "filter_data.attribute_label"];
-
-export const TOTAL_STATS_LOOKER_KEYS_CONVERSION = {
-  "sub_accounts.account_id": "account_id",
-  "sub_accounts.sub_account_id": "sub_account_id",
-  "total_stats_report.agency_id": "agency_id",
-  "total_stats_report.client_id": "client_id",
-  "total_stats_report.campaign_id": "campaign_id",
-  "total_stats_report.job_group_id": "job_group_id",
-  "total_stats_report.event_published_date": "event_publisher_date"
-}
-
-export const LOOKER_KEYS_CONV = {
-  "accountId": "account_id",
-  "subAccountId": "sub_account_id",
-  "agencyId": "agency_id",
-  "clientId": "client_id",
-  "campaignId": "campaign_id",
-  "jobgroupId": "job_group_id",
-  "Date": "event_publisher_date"
-}
-
-export const getLookFilters = (filters, conversionMap = LOOKER_KEYS_CONV) => {
-  const finalFilters = {}
-  for (let [key, value] of Object.entries(filters)) {
-    if (!!conversionMap[key]) {
-      finalFilters[`filter_data.${conversionMap[key]}`] = value
-    }
-  }
-  if (!filters['Date']) {
-    const thisMonth = DATE_OPTIONS.find(item => item.key === 'this month');
-    finalFilters[`filter_data.event_publisher_date`] = thisMonth.getDateFilterString();
-  }
-  return finalFilters
-}
 
 const parseAdvancedFilters = (filters, advancedFilters) => {
 
@@ -243,102 +210,17 @@ export const parseLookerFilters = (filters, columns, advancedFilters, type = CAM
   return payload
 }
 
-export const parseLookerFiltersForMetrics = (filters, type = CAMPAIGN_REPORT_TITLE) => {
-  if (!Object.keys(filters || {})?.length) return null
-  const config = REPORTS_CONFIG_MAP[type]
-
-  const isCorrectView = Object.keys(filters).some(item => item.split(".")[0].startsWith(config.VIEW))
-  if (!isCorrectView) return null
-
-  let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, date, currency;
-  const filterMap = config.GLOBAL_FILTERS
-
-  accountId = filters?.[filterMap.ACCOUNT_ID] || "";
-  subAccountId = filters?.[filterMap.SUB_ACCOUNT_ID] || "";
-  agencyId = filters?.[filterMap.AGENCY_ID] || "";
-  clientId = filters?.[filterMap.CLIENT_ID] || "";
-  campaignId = filters?.[filterMap.CAMPAIGN_ID] || "";
-  jobGroupId = filters?.[filterMap.JOB_GROUP_ID] || "";
-  date = filters?.[filterMap.DATE] || "this month";
-  currency = filters?.[filterMap.CURRENCY_RATE] || "";
-
-  const payload = {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-    [LOOKER_FILTER_KEYS.DATE]: date,
-    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency,
-    type
-  }
-
-  return payload
-};
-
-export const buildUTMPayload = (filters, type, models) => {
-  if (!Object.entries(filters || {})?.length) return null
-  if (type !== TOTAL_STATS_REPORT_TITLE) return null
-
-  const model = getModel(models, PROGRAMMATIC_IDENTIFIERS.modelKey)
-  if (!model) return null
-
-  const payload = {
-    model,
-    view: "filter_data",
-    fields: UTM_FIELDS,
-    pivots: null,
-    fill_fields: null,
-    filters: {
-      ...getLookFilters(filters, TOTAL_STATS_LOOKER_KEYS_CONVERSION),
-      "filter_data.view_more_filter": "sourceWiseReport",
-    },
-    sorts: ["filter_data.sortBy", "filter_data.attributes"],
-    limit: "100",
-    column_limit: "100",
-    total: false,
-    row_total: null,
-    subtotals: null,
-  }
-
-  return payload
-}
-
-export const parseUTMLookerFilters = (filters, type) => {
-  if (!Object.entries(filters || {})?.length) return null
-  if (type !== TOTAL_STATS_REPORT_TITLE) return null
-
-  const config = REPORTS_CONFIG_MAP[type]
-  const filterMap = config.GLOBAL_FILTERS
-  const payload = {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[filterMap.AGENCY_ID] || "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[filterMap.CLIENT_ID] || "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[filterMap.CAMPAIGN_ID] || "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[filterMap.JOB_GROUP_ID] || "",
-    [LOOKER_FILTER_KEYS.DATE]: filters?.[filterMap.DATE] || "this month",
-    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "",
-    // advanced filters
-    // ...parseAdvancedFilters(filters, advancedFilters),
-    // ...parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API),
-    // ...parseColumnsForFilters(columns)
-  }
-  return payload
-}
-
 export const parseColumnsForTable = (columns) => {
   if (!columns?.dimensions?.length || !columns?.metrics?.length) return []
   return {
-    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key }))),
-    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: opt.key })))
+    dimensions: columns.dimensions.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: !!opt.columnFilterKey ? opt.name : opt.key }))),
+    metrics: columns.metrics.flatMap(item => item.options.map(opt => ({ ...opt, label: opt.name, dataTargetKey: !!opt.columnFilterKey ? opt.name : opt.key })))
   }
 }
 
 export const parsePinnedColumns = (columns) => {
   if (!columns?.order?.length) return []
   return columns.order?.[0].options
-    .map(item => ({ ...item, label: item.name, dataTargetKey: item.key }))
+    .map(item => ({ ...item, label: item.name, dataTargetKey: !!item.columnFilterKey ? item.name : item.key }))
     .map(item => `${JSON.stringify(item)}`)
 }

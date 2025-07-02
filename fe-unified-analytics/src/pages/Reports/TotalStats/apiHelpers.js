@@ -1,8 +1,8 @@
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants"
 import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from "../../../constants/ReportsConstants"
-import { parseColumnsForFields } from "../apiHelpers"
+import { parseColumnsForFields, parseColumnsForFilters } from "../apiHelpers"
 
-const REPORT_API_IDENTIFIER = "non_joveo_stats_pre_prod"
+export const REPORT_API_IDENTIFIER = "non_joveo_stats"
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -60,9 +60,10 @@ const buildPayload = ({
   })
 
   const fields = parseColumnsForFields(columns, REPORTS_CONFIG_MAP[TOTAL_STATS_REPORT_TITLE].ADDITIONAL_FIELDS_IN_API)
+  const columnFilters = parseColumnsForFilters(columns)
 
   return {
-    filters: filterMap,
+    filters: { ...filterMap, ...columnFilters },
     fields
   }
 }
@@ -71,6 +72,7 @@ export const buildApi = ({
   filters,
   columns,
   advancedFilters,
+  widgetId
 }) => {
   const doesFiltersExist = Object.entries(filters || {})?.length
   const doesColumnsExist = columns?.dimensions?.length && columns?.metrics?.length
@@ -87,7 +89,7 @@ export const buildApi = ({
 
   return {
     queryKey,
-    apiIdentifier: REPORT_API_IDENTIFIER,
+    apiIdentifier: widgetId,
     enabled: true,
     payload
   }

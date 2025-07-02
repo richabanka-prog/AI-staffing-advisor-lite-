@@ -139,9 +139,8 @@ import {
 } from "../../api/reports"
 import {
   buildPayloadForDownload,
-  buildUTMPayload,
-  parseUTMLookerFilters,
-  buildConversionMetricsPayload
+  buildConversionMetricsPayload,
+  REPORTS_API_CONFIG_MAP
 } from "./apiHelpers"
 
 import Mixpanel from '../../services/MixPanel';
@@ -180,7 +179,7 @@ const Reports = ({
   const {
     views,
     publisherFilter,
-    models,
+    reports,
   } =
     useGlobalDataStore(
       useShallow((state) => ({
@@ -189,7 +188,7 @@ const Reports = ({
         views: state.views,
         publisherFilter: state.publisherFilter,
         exchangeVisibility: state.exchangeVisibility,
-        models: state.models,
+        reports: state.reports,
       }))
     );
 
@@ -222,7 +221,6 @@ const Reports = ({
   const [isReportDownloadFormOpen, toggleReportDownloadForm] = useState(false)
   const [isDownloadInQueue, toggleDownloadInQueue] = useState(false)
   const [downloadFormat, setDownloadFormat] = useState("")
-  const [locationState, setLocationState] = useState(null)
 
   const prevFilters = useRef(null);
   const [isSelectMoreOpen, toggleSelectMore] = useState(false);
@@ -427,20 +425,16 @@ const Reports = ({
       const cifs = Object.entries(cifFields).map(([key, value]) => ({
         name: key,
         key: `${config.PREFIX}_${value.split("cif")[1]}`,
-        columnFilterKey: `${config.PREFIX}${value.split("cif")[1]}`,
+        columnFilterKey: `${config.PREFIX}Param${value.split("cif")[1]}`,
         enabled: true,
-        field: `${config.PREFIX}_${value.split("cif")[1]}`,
-        filter: `${config.PREFIX}_${value.split("cif")[1]}`,
+        field: `${config.PREFIX}${value.split("cif")[1]}`,
+        filter: `${config.PREFIX}${value.split("cif")[1]}`,
         parseKey: key,
         suggestionsEnabled: true
       }))
-      const jobAdditonalFields = {
-        title: "Job additional nodes",
-        options: cifs
-      }
       jobFilters = [
         ...jobFilters,
-        jobAdditonalFields,
+        ...cifs,
       ]
       jobFilters = jobFilters.filter(
         (jobFilter) => jobFilter.field !== "ip_report.event_timestamp_time"
@@ -503,7 +497,7 @@ const Reports = ({
   );
 
   const conversionMetrics = useMemo(() => {
-    if (!conversionMetricKeys?.length || !selectedTab) return []
+    if (!selectedTab) return []
     const keys = parseMetrics({ metrics: conversionMetricKeys, type: selectedTab })
 
     return keys
@@ -523,8 +517,8 @@ const Reports = ({
       if (!!Object.entries(cifFields || {})?.length) {
         const cifs = Object.entries(cifFields).map(([key, value]) => ({
           name: key,
-          key: `${config.PREFIX}_${value.split("cif")[1]}`,
-          columnFilterKey: `${config.PREFIX}${value.split("cif")[1]}`
+          key: `${config.PREFIX}${value.split("cif")[1]}`,
+          columnFilterKey: `${config.PREFIX}Param${value.split("cif")[1]}`
         }))
         const jobAdditonalFields = {
           title: "Job additional nodes",
@@ -552,7 +546,7 @@ const Reports = ({
   }, [selectedTab, publisherFilter, cifFields, UTMTags])
 
   const columnsSelected = useMemo(() => {
-    if (!conversionMetrics?.length || !dimensions?.length || !columnSelections) return null
+    if (conversionMetricsStatus !== "success" || !dimensions?.length || !columnSelections) return null
 
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
     const selectedMetrics = parseColumnSelected(conversionMetrics, columnSelections, "metrics")
@@ -566,7 +560,8 @@ const Reports = ({
   }, [
     columnSelections,
     dimensions,
-    conversionMetrics
+    conversionMetrics,
+    conversionMetricsStatus
   ])
 
   // const onDateChange = (date, option) => {
@@ -605,25 +600,22 @@ const Reports = ({
   //   );
   // };
 
-  // const handleColumnSelection = (columns) => {
-  //   setColumnSelections(columns)
-  //   toggleColumnSelection(false)
-  //   if (globalFilters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-  //     setViewMode("update")
-  //   }
-
-  //   onTrackMixPanelEvent(
-  //     "Selecting columns",
-  //     {
-  //       "Screen name": "Reports",
-  //       "Columns Selected": columns
-  //     }
-  //   );
-  // }
-
-  // const handleFilterSelection = (filters) => {
-  //   setAdvancedFilters(filters)
-  // }
+  const handleTabChange = (tab) => {
+    setSelectedTab(tab.title)
+    toggleInitialColumnsSet(false)
+    setAdvancedFilters([])
+    setColumnSelections(null)
+    setPage(1)
+    const params = Object.fromEntries([...searchParams]);
+    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+    }
+    const urlSearchParams = "?" + createSearchParams(params).toString();
+    navigate({
+      pathname: tab.redirect,
+      search: urlSearchParams,
+    });
+  }
 
   const handleReportDownload = async (format, isDownloadInQueue = false) => {
     try {
@@ -638,7 +630,15 @@ const Reports = ({
         return
       }
       const params = { format }
-      const { payload, apiIdentifier } = buildPayloadForDownload({ filters: combinedFilters, columns: columnsSelected, advancedFilterOptions, type: selectedTab })
+      const config = REPORTS_API_CONFIG_MAP[selectedTab]
+      const widgetId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
+      const { payload, apiIdentifier } = buildPayloadForDownload({
+        filters: combinedFilters,
+        columns: columnsSelected,
+        advancedFilterOptions,
+        type: selectedTab,
+        widgetId
+      })
       const response = await downloadReport({ payload, apiIdentifier, params });
       openFile(response, selectedTab, format);
       setIsDownloadingReport(false);
@@ -658,7 +658,6 @@ const Reports = ({
     if (!selectedTab) return
     console.log("Search params in reports", globalFilters)
 
-    // const filters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
     const {
       [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
       [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
@@ -674,11 +673,9 @@ const Reports = ({
       subAccountId !== prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
       clientId !== prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
       campaignId !== prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-      jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
-      selectedTab !== prev?.selectedTab
+      jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
     )
     if (shouldClear) {
-      // setLookFilters(filters)
       setAdvancedFilters([])
     }
     if (date) {
@@ -690,7 +687,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [globalFilters, selectedTab, selectedDate]);
+  }, [globalFilters, selectedDate]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
@@ -711,8 +708,6 @@ const Reports = ({
     const prev = prevFilters.current;
     if (!!prev?.selectedTab && (selectedTab !== prev?.selectedTab && !globalFilters[LOOKER_FILTER_KEYS.FILTER_ID])) {
       setAdvancedFilters([])
-      // const globalFilters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
-      // setLookFilters(globalFilters)
     }
     const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(globalFilters[LOOKER_FILTER_KEYS.FILTER_ID], views, globalFilters)
     if (hasGlobalFiltersChanged) {
@@ -724,15 +719,6 @@ const Reports = ({
         if (!!advancedFilters?.length) {
           const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
           setAdvancedFilters(parsed)
-          // const globalFilters = getLookerFiltersFromParams({ filters: params, type: selectedTab })
-          // const advancedFiltersMap = advancedFilters.reduce((acc, item) => {
-          //   const [key, value] = Object.entries(item)[0]
-          //   return {
-          //     ...acc,
-          //     [key]: value
-          //   }
-          // }, {})
-          // setLookFilters({ ...globalFilters, ...advancedFiltersMap })
         }
       }
     }
@@ -742,17 +728,13 @@ const Reports = ({
   }, [selectedTab, views, globalFilters, advancedFilterOptions])
 
   useEffect(() => {
-    setColumnSelections(null)
-    setPage(1)
-  }, [selectedTab])
-
-  useEffect(() => {
     if (!selectedTab || !!isInitialColumnsSet) return
     const hasSelectedTabBeenUpdated = (() => {
       const tab = REPORTS_TABS.find(item => item.title === selectedTab)
-      if (!window.location.href.includes(tab.redirect)) return false
+      if (!location?.pathname?.includes(tab.redirect)) return false
       return true
     })()
+
     if (!hasSelectedTabBeenUpdated) {
       return
     }
@@ -772,7 +754,6 @@ const Reports = ({
         .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
       const defaultMetrics = config.DEFAULT_COLUMNS.metrics
       const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
-
       setColumnSelections({
         dimensions: defaultDimensions,
         metrics: defaultMetrics,
@@ -787,31 +768,21 @@ const Reports = ({
     dimensions,
     conversionMetricsStatus,
     conversionMetrics,
-    publisherFilter
+    publisherFilter,
+    location
   ])
 
   useEffect(() => {
     if (!!location.state) {
-      setLocationState(location.state)
-    }
-  }, [advancedFilterOptions, location.state])
-
-  useEffect(() => {
-    if (locationState && !!advancedFilterOptions) {
-      const opt = advancedFilterOptions.find(item => item.name === locationState.key)
+      const opt = advancedFilterOptions.find(item => item.name === location.state.key)
       if (!!opt) {
-        // setLookFilters(lf => ({
-        //   ...lf,
-        //   ...{ [opt.field]: locationState.value }
-        // }))
         setAdvancedFilters(af => [
           ...af,
-          ...[locationState]
+          ...[location.state]
         ])
       }
-      setLocationState(null)
     }
-  }, [locationState, advancedFilterOptions, setLocationState])
+  }, [location.state, advancedFilterOptions])
 
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)

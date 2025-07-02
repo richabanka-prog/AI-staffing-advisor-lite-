@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import { JobPerformanceContainer } from './styles';
@@ -11,7 +12,8 @@ import { useFetchReportData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
 import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
 import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
-import { buildApi } from './apiHelpers';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
+import { useGlobalDataStore } from '../../../stores/global';
 
 const JOB_REQ_ID_KEY = "job_performance.job_ref_number"
 const EXPANSIONS_COLUMN = "No of expansions"
@@ -29,6 +31,13 @@ const JobPerformanceReport = ({
 }) => {
   let [searchParams] = useSearchParams();
 
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     status
@@ -37,6 +46,7 @@ const JobPerformanceReport = ({
       filters,
       columns: columnSelections,
       advancedFilters,
+      widgetId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
 

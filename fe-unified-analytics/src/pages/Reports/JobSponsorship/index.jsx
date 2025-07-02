@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from "react";
+import { useShallow } from 'zustand/react/shallow';
 
 import { JobSponsorshipContainer } from "./styles";
 
@@ -9,7 +10,8 @@ import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppR
 import { useFetchReportData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
 import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
-import { buildApi } from "./apiHelpers";
+import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
+import { useGlobalDataStore } from "../../../stores/global";
 
 const JobSponsorshipReport = ({
   filters,
@@ -21,6 +23,13 @@ const JobSponsorshipReport = ({
   onLoad,
   onDownload,
 }) => {
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
+
   const {
     data: { data: { data: data = [] } = {} } = {},
     status
@@ -29,6 +38,7 @@ const JobSponsorshipReport = ({
       filters,
       columns: columnSelections,
       advancedFilters,
+      widgetId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
 

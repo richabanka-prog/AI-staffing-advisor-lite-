@@ -170,7 +170,6 @@ function MainApp() {
     hierarchy,
     views,
     weekStartForAccounts,
-    apiDashboards,
     setApiDashboards,
     setApiDurationTimer,
     setIsFirstLoad,
@@ -189,7 +188,8 @@ function MainApp() {
     setIsDemoDashboard,
     setDetailedInsightsFigmaLinks,
     setFilterWidgetApiKey,
-    setCanUpdatePredictiveAnalyticsSettings
+    setCanUpdatePredictiveAnalyticsSettings,
+    setReports
   } = useGlobalDataStore();
 
   const {
@@ -370,6 +370,7 @@ function MainApp() {
       setApiDashboards(userMetadata?.apiDashboards || {})
       setFilterWidgetApiKey(userMetadata?.filterWidgetApiKey || "")
       setCanUpdatePredictiveAnalyticsSettings(userMetadata?.canUpdatePredictiveAnalyticsSettings || false)
+      setReports(userMetadata?.reports || [])
     }
     if (
       !!userMetadata &&
