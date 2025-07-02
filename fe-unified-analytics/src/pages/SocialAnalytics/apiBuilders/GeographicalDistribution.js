@@ -132,25 +132,9 @@ export const geographicDistributionConfig = {
       "diffKey": "Conversions Diff"
     },
     {
-      "metricKey": "CTR (%)",
-      "display": "CTR",
-      "diffKey": "CTR Diff",
-      "type": "percentage"
-    },
-    {
       "metricKey": "Total Spend",
       "display": "Spend",
       "diffKey": "Spend Diff"
-    },
-    {
-      "metricKey": "CPC",
-      "display": "CPC",
-      "diffKey": "CPC Diff"
-    },
-    {
-      "metricKey": "CPM",
-      "display": "CPM",
-      "diffKey": "CPM Diff"
     },
   ],
   "lookerFilters": [
