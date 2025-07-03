@@ -192,7 +192,7 @@ export const CAREER_SITE_IDENTIFIERS = {
     productTitle: CAREER_SITE_PRODUCT_TITLE,
     productText: CAREER_SITE_PRODUCT_TEXT
   },
-  isActive: (location) => location.pathname.includes(CAREER_SITE_ROUTE),
+  isActive: (location) => location.pathname === CAREER_SITE_ROUTE,
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey)
@@ -221,7 +221,7 @@ export const CRM_IDENTIFIERS = {
     productTitle: CRM_PRODUCT_TITLE,
     productText: CRM_PRODUCT_TEXT
   },
-  isActive: (location) => location.pathname.includes(CRM_ROUTE),
+  isActive: (location) => location.pathname === CRM_ROUTE,
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)

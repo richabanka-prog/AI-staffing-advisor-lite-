@@ -56,6 +56,9 @@ const CareerSiteReport = ({
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>
           }
+          if (typeof cell.getValue() === "string" && item.type === "url") {
+            return <div style={{ wordBreak: "break-word", whiteSpace: "normal", minWidth: "400px" }}>{formatted}</div>
+          }
           return formatted
         },
         sortingFn: item.sortingFn || "alphanumeric"

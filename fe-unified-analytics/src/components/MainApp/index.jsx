@@ -128,6 +128,7 @@ import CampaignManager from "../../pages/CampaignMargin";
 import PredictiveAnalytics from "../../pages/PredictiveAnalytics";
 import { TooltipProvider } from "../../pages/CampaignMargin/components/ui/tooltip";
 import { Toaster } from "../../pages/CampaignMargin/components/ui/toaster";
+import Reports from "../../pages/Reports";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -316,7 +317,11 @@ function MainApp() {
                 : { ...selected, ...MARKET_INSIGHTS_IDENTIFIERS }
               : selected
           );
-        } else if (selected?.title !== currentProduct?.title) {
+        }
+        else if (selected?.display !== currentProduct?.display) {
+          setCurrentProduct(selected);
+        }
+        else if (selected?.title !== currentProduct?.title) {
           setCurrentProduct(selected);
         }
       }
@@ -937,6 +942,9 @@ function MainApp() {
                 />
               }
             />
+            <Route path="reports/*" element={<Reports
+              onAdvancedFilterChange={onAdvancedFilterChange}
+            />} />
             <Route
               path={`${PROGRAMMATIC_ROUTE}/*`}
               element={

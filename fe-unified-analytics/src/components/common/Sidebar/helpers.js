@@ -3,6 +3,8 @@ import {
   CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, ADECCO_ACCOUNT_ID, ADECCO_SUBACCOUNT_ID, ADECCO_CLIENT_ID
 } from "../../../constants/AppConstants"
 import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, PREDICTIVE_ANALYTICS_ROUTE, REPORTS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../../constants/AppRoutes"
+import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
+import { CAREER_SITE_ROUTE, CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, PROGRAMMATIC_ROUTE, REPORTS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
   {
@@ -26,7 +28,7 @@ const SECTIONS = [
         isLocked: false
       },
       {
-        ...PROGRAMMATIC_IDENTIFIERS,
+        // ...PROGRAMMATIC_IDENTIFIERS,
         title: "Reports",
         route: REPORTS_ROUTE,
         icon: "reports",
@@ -61,19 +63,41 @@ const SECTIONS = [
       }
     ]
   }
-]
+] 
 
-export const getSections = (customDashboards, products, filters) => {
-  if (!products?.length) return SECTIONS
+export const getSections = (customDashboards, products) => {
+  const reportIdentifiers = location.pathname.includes(PROGRAMMATIC_ROUTE)
+    ? PROGRAMMATIC_IDENTIFIERS
+    : location.pathname.includes(CAREER_SITE_ROUTE)
+      ? CAREER_SITE_IDENTIFIERS
+      : CRM_IDENTIFIERS;
+
+  const reportsOption = {
+    ...reportIdentifiers,
+    ...SECTIONS[1].options[1]
+  };
+
+  if (!products?.length) {
+    return [
+      SECTIONS[0],
+      {
+        ...SECTIONS[1],
+        options: [
+          SECTIONS[1].options[0],
+          reportsOption,
+          SECTIONS[1].options[2]
+        ]
+      }
+    ]
+  }
+
   const customDbs = { ...SECTIONS[1].options[0], expandableOptions: customDashboards }
-
   const doesCSExist = products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey)
   const doesJSExist = products.find(item => item.productKey === JOB_SITE_IDENTIFIERS.productKey)
   const doesSAExist = products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
   const doesProgrammaticExist = products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
   const doesCRMExist = products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
   const doesPAExist = products.find(item => item.productKey === PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey)
-
   const csJsOption = (!!doesCSExist && !!doesJSExist) ?
     CAREER_AND_JOB_SITE_IDENTIFIERS : (!!doesCSExist ? CAREER_SITE_IDENTIFIERS : (!!doesJSExist ? JOB_SITE_IDENTIFIERS : CAREER_SITE_IDENTIFIERS))
 
@@ -108,7 +132,8 @@ export const getSections = (customDashboards, products, filters) => {
     {
       ...SECTIONS[1], options: [
         ...(!!customDashboards?.length ? [customDbs] : []),
-        ...(!!filteredOtherSection?.length ? filteredOtherSection.slice(1) : [])
+        reportsOption,
+        ...(!!filteredOtherSection?.length ? filteredOtherSection.slice(2) : [])
       ]
     }
   ]
