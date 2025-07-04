@@ -119,6 +119,7 @@ export const TOTAL_STATS_GLOBAL_FILTERS = {
 export const CAREER_SITE_GLOBAL_FILTERS = {
   ACCOUNT_ID: `${CAREER_SITE_VIEW}.account_id`,
   SUB_ACCOUNT_ID: `${CAREER_SITE_VIEW}.sub_account_id`,
+  SITE_ID: `${CAREER_SITE_VIEW}.website_id`,
   DATE: `${CAREER_SITE_VIEW}.event_date_filter`
 }
 

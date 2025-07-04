@@ -127,6 +127,7 @@ export const getLookerFiltersFromParams = ({
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
     [LOOKER_FILTER_KEYS.DATE]: date = "this month",
     [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: exchangeVisibility = EXCHANGE_VISIBILITY_VALUES.CLOSE
@@ -139,6 +140,7 @@ export const getLookerFiltersFromParams = ({
     [globalFiltersMap.CLIENT_ID]: clientId,
     [globalFiltersMap.CAMPAIGN_ID]: campaignId,
     [globalFiltersMap.JOB_GROUP_ID]: jobGroupId,
+    [globalFiltersMap.SITE_ID]: siteId,
     ...(!!globalFiltersMap.CURRENCY_RATE && { [globalFiltersMap.CURRENCY_RATE]: currency }),
     [globalFiltersMap.DATE]: date,
     ...(!!globalFiltersMap.EXCHANGE_VISIBILITY && { [globalFiltersMap.EXCHANGE_VISIBILITY]: exchangeVisibility }),

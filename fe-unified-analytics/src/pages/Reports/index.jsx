@@ -646,6 +646,7 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+      [LOOKER_FILTER_KEYS.SITE_ID]: siteId,
       [LOOKER_FILTER_KEYS.DATE]: date,
     } = params || {};
 
@@ -656,6 +657,7 @@ const Reports = ({
       clientId !== prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
       campaignId !== prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
       jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+      siteId !== prev?.[LOOKER_FILTER_KEYS.SITE_ID] ||
       selectedTab !== prev?.selectedTab
     )
     if (shouldClear) {

@@ -92,6 +92,7 @@ export const buildCareerSiteReportPayload = (filters, columns, type = CAREER_SIT
      "filters": {
        [filterMap.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
        [filterMap.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
+       [filterMap.SITE_ID]: filters?.[filterMap.SITE_ID] || "",
        ...(!!filterMap?.CURRENCY_RATE && { [filterMap.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "" }),
        [filterMap.DATE]: filters?.[filterMap.DATE] || "this month",
      },
@@ -120,6 +121,7 @@ export const parseLookerFilters = (filters, columns, advancedFilters) => {
    const payload = {
      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[filterMap.ACCOUNT_ID] || "",
      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[filterMap.SUB_ACCOUNT_ID] || "",
+     [LOOKER_FILTER_KEYS.SITE_ID]: filters?.[filterMap.SITE_ID] || "",
      [LOOKER_FILTER_KEYS.DATE]: filters?.[filterMap.DATE] || "this month",
      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters?.[filterMap.CURRENCY_RATE] || "",
      ...parseColumnsForFields(columns, config.ADDITIONAL_FIELDS_IN_API),
