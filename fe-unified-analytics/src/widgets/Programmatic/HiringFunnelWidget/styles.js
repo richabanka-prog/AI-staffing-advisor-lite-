@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;

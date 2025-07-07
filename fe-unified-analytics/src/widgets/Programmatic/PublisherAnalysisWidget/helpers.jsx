@@ -185,13 +185,13 @@ export const constructChart = (
   return {
     chart: {
       type: "variablepie",
-      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
+      height: getChartHeight(uiConfig?.width, config, 160, 180, 250),
       width:
         !!uiConfig &&
           !!uiConfig.width &&
           uiConfig.width < DEVICE_SIZES_PX.MOBILE
           ? window.innerHeight / 2
-          : 200,
+          : 250,
     },
     credits: {
       enabled: false,

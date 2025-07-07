@@ -4,7 +4,7 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 export const TimeDistributionContainer = styled.div`
   background: #ffffff;
   position: relative;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;

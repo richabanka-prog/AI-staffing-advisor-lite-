@@ -8,7 +8,7 @@ export const JobCompensationContainer = styled.div`
   gap: 0.8rem;
   height: 100%;
   flex: 1;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
 `;
 
 export const Header = styled.div`

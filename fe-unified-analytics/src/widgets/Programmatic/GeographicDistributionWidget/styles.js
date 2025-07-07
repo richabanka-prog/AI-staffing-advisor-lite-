@@ -3,11 +3,11 @@ import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
-  padding: 1rem;
   display: flex;
   flex-direction: column;
   height: 100%;
   flex: 1;
+  padding: 1rem 1.5rem;
 `;
 
 export const Header = styled.div`
@@ -81,7 +81,7 @@ export const CheckNoLocationText = styled.div`
 export const ContentContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
   gap: 2rem;
 `
-export const ChartContainer = styled.div``;
+export const ChartContainer = styled.div`
+`;

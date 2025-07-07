@@ -139,7 +139,7 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 180, 210, 280),
+      height: getChartHeight(uiConfig?.width, config, 180, 210, 300),
       panning: true,
       panKey: "shift",
       zoomType: "x",
@@ -212,6 +212,7 @@ export const constructChart = ({
           categories: sortedData.map((item) => !!valueKey2 ? item[config?.xAxisKey] : item[filters?.dimensions?.[0]]),
         }),
         tickLength: 0.8,
+        lineColor: 'red',
         labels: {
           useHTML: timeFilter?.display === "Weekly",
           formatter: function () {
@@ -228,8 +229,8 @@ export const constructChart = ({
             return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
           },
         },
-        lineColor: "#929AAF",
-        lineWidth: 2,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
       },
     ],
     yAxis: [

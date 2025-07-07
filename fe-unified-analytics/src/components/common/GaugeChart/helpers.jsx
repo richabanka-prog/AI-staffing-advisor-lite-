@@ -17,7 +17,7 @@ export const constructChart = (value, width, height) => {
       plotBackgroundImage: null,
       plotBorderWidth: 0,
       plotShadow: false,
-      height: 180,
+      height: height || 140,
       ...(!!width && {
         height: 130,
         spacingBottom: 0,
@@ -111,7 +111,7 @@ export const constructChart = (value, width, height) => {
     plotOptions: {
       gauge: {
         dataLabels: {
-          y: 0,
+          y: -1,
           borderWidth: 0,
           useHTML: true,
           formatter: function () {

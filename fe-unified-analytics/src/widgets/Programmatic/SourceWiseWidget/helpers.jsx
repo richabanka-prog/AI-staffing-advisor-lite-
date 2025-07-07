@@ -76,6 +76,9 @@ export const constructChartOptions = ({
       ...(timeFilter?.display === "Weekly" && {
         tickInterval: TICK_INTERVAL_PER_WEEK,
       }),
+      tickLength: 0.8,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
       labels: {
         style: {
           color: "#777777",

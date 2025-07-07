@@ -8,7 +8,7 @@ export const PublisherAnalysisContainer = styled.div`
   flex-direction: column;
   height: 100%;
   flex: 1;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
 `;
 export const Header = styled.div`
   display: flex;
@@ -37,6 +37,7 @@ export const Body = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 1.5rem;
 
   .chart-container {
     position: relative;

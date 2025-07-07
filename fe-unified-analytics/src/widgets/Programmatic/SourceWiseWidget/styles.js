@@ -8,7 +8,7 @@ export const SourceWiseContainer = styled.div`
   gap: 1rem;
   height: 100%;
   flex: 1;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
 `;
 export const Header = styled.div`
   display: flex;
