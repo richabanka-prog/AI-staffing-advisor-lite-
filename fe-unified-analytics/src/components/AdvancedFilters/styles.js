@@ -20,7 +20,7 @@ export const AdvancedFilterContainer = styled.div`
     top: 130%;
     max-width: 20rem;
     min-width: 18rem;
-    z-index: 2;
+    z-index: 5;
   }
 
   .Multiselect {
@@ -28,7 +28,7 @@ export const AdvancedFilterContainer = styled.div`
     top: 130%;
     max-width: 20rem;
     min-width: 18rem;
-    z-index: 2;
+    z-index: 5;
     background-color: #FFFFFF;
   }
 

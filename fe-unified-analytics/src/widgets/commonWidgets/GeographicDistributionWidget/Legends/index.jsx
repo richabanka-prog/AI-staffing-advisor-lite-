@@ -21,8 +21,6 @@ const Legends = ({ data, config, metricFilter, countryFilter }) => {
 
   const totalData = getTotalData(data, config, metricFilter, countryFilter);
 
-  console.log({legendData});
-
   return (
     <LegendsContainer>
       <Header>

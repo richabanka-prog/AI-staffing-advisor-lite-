@@ -22,7 +22,7 @@ export const getColumns = (config, data, selectedFilter) => {
         return selectedFilter?.entity?.value
       }
       if (NUMBER_TYPES.includes(col.type)) {
-        return <RightAlign>{col.title}</RightAlign>
+        return <RightAlign style={{ paddingRight: "1.2rem" }}>{col.title}</RightAlign>
       }
       return col.title
     },

@@ -188,7 +188,7 @@ const GeographicDistributionWidget = ({
         setIsLoading(true);
         if (config.optionSelection) {
           if (!!filter) {
-            const normalisedData = normaliseData({ data, filter })
+            const normalisedData = normaliseData({ data: currentData, filter })
             res = await constructDemographicChart({
               data: normalisedData,
               config,
@@ -199,7 +199,7 @@ const GeographicDistributionWidget = ({
           }
         } else if (!!filters) {
           res = await constructDemographicChart({
-            data,
+            data: currentData,
             config,
             filters,
             country: selectedCountry.display,
@@ -208,7 +208,7 @@ const GeographicDistributionWidget = ({
         }
         else if (!!config?.metric) {
           res = await constructDemographicChart({
-            data,
+            data: currentData,
             config,
             metric: config?.metric,
             country: selectedCountry.display,
@@ -356,7 +356,7 @@ const GeographicDistributionWidget = ({
                   />
                 </ChartContainer>
                 <Legends
-                  data={normaliseData({ data, filter })}
+                  data={normaliseData({ data: currentData, filter })}
                   config={config}
                   countryFilter={selectedCountry}
                   metricFilter={filter}
