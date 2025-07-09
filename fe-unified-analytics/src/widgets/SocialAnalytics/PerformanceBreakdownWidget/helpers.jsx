@@ -22,12 +22,17 @@ export const getColumns = (config, data, selectedFilter) => {
         return selectedFilter?.entity?.value
       }
       if (NUMBER_TYPES.includes(col.type)) {
-        return <RightAlign style={{ paddingRight: "1.2rem" }}>{col.title}</RightAlign>
+        return <RightAlign>{col.title}</RightAlign>
       }
       return col.title
     },
-    accessorFn: (row) => row[col.key],
-    id: `${JSON.stringify(col)}`,
+    accessorFn: (row) => {
+      if (col.key.includes("$$")) {
+        return row[selectedFilter?.entity?.value];
+      }
+      return row[col.key];
+    },
+    id: col.key.includes("$$") ? selectedFilter?.entity?.value || `${JSON.stringify(col)}` : `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
       if (col.key.includes("$$")) {

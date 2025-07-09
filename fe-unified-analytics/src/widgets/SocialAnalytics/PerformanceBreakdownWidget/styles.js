@@ -36,7 +36,7 @@ export const TableContainer = styled.div`
   border-top: none;
 
   ${ThContainer} {
-    padding: 0.6rem 1rem;
+    padding: 0.6rem 0.5rem 0.6rem 1rem;
   }
 `;
 export const RightAlign = styled.div`

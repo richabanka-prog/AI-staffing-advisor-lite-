@@ -77,7 +77,6 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Performance breakdown by",
   "optionSelection": true,
-  "sorting": false,
   "columns": [
     {
       "title": "$$1",

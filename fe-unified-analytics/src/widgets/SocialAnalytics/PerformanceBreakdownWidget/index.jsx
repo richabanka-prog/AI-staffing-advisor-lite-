@@ -108,7 +108,6 @@ const PerformanceBreakdown = ({
                 setPageCount(count)
                 setPage(1)
               }}
-              sortingEnabled={config?.sorting}
             />
           </TableContainer>
         )
