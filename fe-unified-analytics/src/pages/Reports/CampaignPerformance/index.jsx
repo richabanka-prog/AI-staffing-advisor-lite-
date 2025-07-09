@@ -39,7 +39,7 @@ const CampaignPerformanceReport = ({
       filters,
       columns: columnSelections,
       advancedFilterOptions,
-      widgetId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
 

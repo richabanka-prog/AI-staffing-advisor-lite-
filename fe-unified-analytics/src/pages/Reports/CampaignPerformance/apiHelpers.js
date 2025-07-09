@@ -72,7 +72,7 @@ export const buildApi = ({
   filters,
   columns,
   advancedFilterOptions,
-  widgetId
+  reportId
 }) => {
   const doesFiltersExist = !!Object.entries(filters || {})?.length
   const doesColumnsExist = !!(columns?.dimensions?.length && columns?.metrics?.length)
@@ -90,7 +90,7 @@ export const buildApi = ({
 
   return {
     queryKey,
-    apiIdentifier: widgetId,
+    apiIdentifier: reportId,
     enabled: true,
     payload
   }

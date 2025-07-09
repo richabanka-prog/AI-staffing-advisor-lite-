@@ -140,7 +140,8 @@ import {
 import {
   buildPayloadForDownload,
   buildConversionMetricsPayload,
-  REPORTS_API_CONFIG_MAP
+  REPORTS_API_CONFIG_MAP,
+  getReportId
 } from "./apiHelpers"
 
 import Mixpanel from '../../services/MixPanel';
@@ -631,13 +632,13 @@ const Reports = ({
       }
       const params = { format }
       const config = REPORTS_API_CONFIG_MAP[selectedTab]
-      const widgetId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
+      const reportId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
       const { payload, apiIdentifier } = buildPayloadForDownload({
         filters: combinedFilters,
         columns: columnsSelected,
         advancedFilterOptions,
         type: selectedTab,
-        widgetId
+        reportId
       })
       const response = await downloadReport({ payload, apiIdentifier, params });
       openFile(response, selectedTab, format);

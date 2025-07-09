@@ -41,6 +41,19 @@ export const useScheduleReport = () => {
   );
 }
 
+export const useScheduleReportForReports = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    ({ payload, type }) => type === "once" ? scheduleReportOnce(payload) : scheduleReport(payload),
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['schedules']);
+      }
+    }
+  );
+}
+
 export const useEditScheduleReport = () => {
   const queryClient = useQueryClient();
 

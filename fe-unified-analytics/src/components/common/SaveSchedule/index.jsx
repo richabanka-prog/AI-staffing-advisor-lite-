@@ -58,6 +58,7 @@ const SaveOrSchedule = ({
   filters,
   schedule,
   mode,
+  reportId,
   onClose
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -222,7 +223,15 @@ const SaveOrSchedule = ({
     try {
       if (!!payload) {
         let { once, filters_string, ...body } = payload
-        const queryPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions, models)
+        const queryPayload = buildPayloadForDownload({
+          filters,
+          columns: columnSelections,
+          advancedFilterOptions,
+          type: selectedTab,
+          reportId
+        })
+        console.log({ queryPayload, once, filters_string, body, filters, reportId })
+        return
         const queryRes = await createQuery(queryPayload)
         if (!!queryRes?.data) {
           const { id: queryId, slug: querySlug } = queryRes.data

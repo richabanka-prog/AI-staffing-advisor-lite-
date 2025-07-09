@@ -414,3 +414,27 @@ export const postFeedback = (payload) => {
     },
   });
 };
+
+export const scheduleReportForReports = ({ reportId, payload }) => {
+  return unifiedServiceClient.post(`/scheduled_plans/reports/${reportId}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const editScheduledReportForReports = ({ scheduleId, payload }) => {
+  return unifiedServiceClient.patch(`/scheduled_plans/${scheduleId}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const deleteScheduledReportForReports = (scheduleId) => {
+  return unifiedServiceClient.delete(`/scheduled_plans/${scheduleId}`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+}

@@ -46,7 +46,7 @@ const JobPerformanceReport = ({
       filters,
       columns: columnSelections,
       advancedFilters,
-      widgetId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
 
