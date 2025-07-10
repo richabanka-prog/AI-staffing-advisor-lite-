@@ -19,10 +19,10 @@ export const REPORT_FORMAT_OPTIONS = [
     name: "CSV",
     value: "csv"
   },
-  {
-    name: "XLS",
-    value: "xlsx"
-  }
+  // {
+  //   name: "XLS",
+  //   value: "xlsx"
+  // }
 ]
 
 const ReportDownloadForm = ({

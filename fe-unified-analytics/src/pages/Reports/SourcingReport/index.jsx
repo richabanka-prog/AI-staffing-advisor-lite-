@@ -12,7 +12,12 @@ import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers"
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
-import sampleData from "../hca_sample_data.json"
+import mainData from "../hca_sample_data.json"
+import inProgressData from "../in_progress_report.json"
+import scheduledHiresData from "../scheduled_hires_report.json"
+import weeklyData from "../weekly_report.json"
+import monthlyData from "../monthly_report.json"
+import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const SourcingReport = ({
   lookFilters,
@@ -26,19 +31,22 @@ const SourcingReport = ({
   onLoad,
   onDownload
 }) => {
-
-  // const { models } = useGlobalDataStore(useShallow((state) => ({
-  //   models: state.models,
-  // })))
-  const data = sampleData
-
-  // const {
-  //   data: { data = [] } = {},
-  //   status
-  // } = useFetchCampaignPerformanceData(
-  //   buildPayload(lookFilters, columnSelections, advancedFilters, CAMPAIGN_REPORT_TITLE, models),
-  //   parseLookerFilters(lookFilters, columnSelections, advancedFilters)
-  // );
+  const { views, } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        views: state.views,
+      }))
+    );
+  const data = useMemo(() => {
+    const filterId = lookFilters?.[LOOKER_FILTER_KEYS.FILTER_ID]
+    if (!filterId) return mainData
+    const view = views.find((view) => view.filterId === filterId)
+    if (view?.name.toLocaleLowerCase().includes("in progress")) return inProgressData
+    if (view?.name.toLocaleLowerCase().includes("scheduled hires")) return scheduledHiresData
+    if (view?.name.toLocaleLowerCase().includes("weekly")) return weeklyData
+    if (view?.name.toLocaleLowerCase().includes("monthly")) return monthlyData
+    return []
+  }, [lookFilters, views])
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
@@ -46,8 +54,6 @@ const SourcingReport = ({
     const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[CAMPAIGN_REPORT_TITLE].CURRENCY_KEY)
 
     const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
-
-    console.log({ columnSelections, dimensions, metrics })
 
     if (!dimensions?.length && !metrics?.length) return []
 
