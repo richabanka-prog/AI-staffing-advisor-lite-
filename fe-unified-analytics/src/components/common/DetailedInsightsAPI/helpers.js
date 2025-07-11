@@ -33,10 +33,10 @@ export const DOWNLOAD_FORMAT_OPTIONS = [
     name: "Markdown",
     value: "md"
   },
-  {
-    name: "PNG (Image of visualisation)",
-    value: "png"
-  },
+  // {
+  //   name: "PNG (Image of visualisation)",
+  //   value: "png"
+  // },
 ]
 
 export const DETAILED_INSIGHTS_CONFIG_MAP = {
