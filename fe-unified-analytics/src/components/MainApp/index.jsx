@@ -124,6 +124,8 @@ import { useFetchRoadmapFeatures } from "../../api/roadmap";
 import StaffingAnalytics from "../../pages/StaffingAnalytics";
 import SocialAnalytics from "../../pages/SocialAnalytics";
 import CampaignManager from "../../pages/CampaignMargin";
+import { TooltipProvider } from "../../pages/CampaignMargin/components/ui/tooltip";
+import { Toaster } from "../../pages/CampaignMargin/components/ui/toaster";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -870,7 +872,12 @@ function MainApp() {
             />
             <Route
               path={CAMPAIGN_MARGIN_ROUTE}
-              element={<CampaignManager />}
+              element={
+                <TooltipProvider>
+                  <Toaster/>
+                  <CampaignManager />
+                </TooltipProvider>
+              }
             />
             <Route
               path={CAREER_SITE_ROUTE}

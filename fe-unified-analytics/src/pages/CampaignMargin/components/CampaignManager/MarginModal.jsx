@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, Calendar, X } from "lucide-react";
+import { AlertTriangle, Calendar } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "../../components/ui/dialog";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
@@ -37,7 +37,8 @@ export function MarginModal({ open, onOpenChange, selectedCampaigns, onSave }) {
     return selectedCampaigns.filter(campaign => {
       if (!campaign?.margins) return false;
       return campaign?.margins.some(margin => {
-        const startDateStr = format(margin.startDate, "yyyy-MM-dd");
+        const startDate = new Date(margin.startDate);
+        const startDateStr = format(startDate, "yyyy-MM-dd");
         return startDateStr >= effectiveDateStr
       });
     });

@@ -62,7 +62,7 @@ const CampaignManager = () => {
     });
   }, [campaigns, filters]);
 
-  const { mutate: updateMargin, isPending: isUpdatingMargin } = useUpdateCampaignsMargin({
+  const { mutate: updateMargin , isLoading: isUpdatingMargin } = useUpdateCampaignsMargin({
     onSuccess: () => {
       toast({
         title: "Success",
@@ -71,7 +71,7 @@ const CampaignManager = () => {
       setSelectedCampaigns([]);
     }
   });
-  const { mutate: addCampaign, isPending: isAddingCampaign } = useAddCampaign({
+  const { mutate: addCampaign , isLoading: isAddingCampaign } = useAddCampaign({
     onSuccess: () => {
       toast({
         title: "Success",
@@ -124,6 +124,7 @@ const CampaignManager = () => {
           campaigns={filteredCampaigns}
           selectedCampaigns={selectedCampaigns}
           onSelectionChange={setSelectedCampaigns}
+          isLoading={isLoading || isUpdatingMargin || isAddingCampaign}
         />
       </div>
 

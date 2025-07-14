@@ -2,8 +2,9 @@ import { useState, useMemo } from "react";
 import { ChevronUp, ChevronDown } from "lucide-react";
 import { Checkbox } from "../../components/ui/checkbox";
 import { format } from "date-fns";
+import Loader from "../../../../components/common/Loader";
 
-export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange }) {
+export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange, isLoading }) {
   const [sortField, setSortField] = useState("name");
   const [sortDirection, setSortDirection] = useState("asc");
 
@@ -96,7 +97,15 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange 
             </tr>
           </thead>
           <tbody className="bg-background divide-y divide-table-border">
-            {sortedCampaigns.map((campaign) => {
+            {isLoading ? (
+              <tr>
+                <td colSpan="4" className="text-center py-8" style={{ height: "50vh" }}>
+                  <div className="flex items-center justify-center h-full">
+                    <Loader size="small" />
+                  </div>
+                </td>
+              </tr>
+            ) : sortedCampaigns.map((campaign) => {
               const currentMargin = campaign?.currentMargin || null;
               const lastModified = campaign?.lastModifiedAt ? new Date(campaign.lastModifiedAt) : null;
               const isSelected = selectedCampaigns.some(
@@ -139,7 +148,7 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange 
         </table>
       </div>
       
-      {campaigns.length === 0 && (
+      {campaigns.length === 0 && !isLoading && (
         <div className="text-center py-12 text-muted-foreground">
           No campaigns match your current filters.
         </div>
