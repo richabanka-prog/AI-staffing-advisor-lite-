@@ -90,36 +90,39 @@ const CampaignManager = () => {
   }, [filteredCampaigns]);
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="bg-card border-b border-border px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground">Campaign Margin Manager</h1>
-            <p className="text-muted-foreground">Manage margins for social media campaigns</p>
-          </div>
-          <Button 
-            onClick={() => setShowAddCampaignModal(true)}
-            className="bg-primary hover:bg-primary-hover text-primary-foreground"
-          >
-            <Plus className="mr-2 h-4 w-4" />
-            Add New Campaign
-          </Button>
-          <div className="text-sm text-muted-foreground">
-            {filteredCampaigns.length} of {campaigns.length} campaigns
+    <div className="h-screen bg-background overflow-y-auto">
+      {/* Sticky Container for Header + Filter Bar */}
+      <div className="sticky top-0 z-5 bg-background">
+        {/* Header */}
+        <div className="bg-card border-b border-border px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-foreground">Campaign Margin Manager</h1>
+              <p className="text-muted-foreground">Manage margins for social media campaigns</p>
+            </div>
+            <Button 
+              onClick={() => setShowAddCampaignModal(true)}
+              className="bg-primary hover:bg-primary-hover text-primary-foreground"
+            >
+              <Plus className="mr-2 h-4 w-4" />
+              Add New Campaign
+            </Button>
+            <div className="text-sm text-muted-foreground">
+              {filteredCampaigns.length} of {campaigns.length} campaigns
+            </div>
           </div>
         </div>
+
+        {/* Filter Bar */}
+        <FilterBar 
+          campaigns={campaigns}
+          filters={filters} 
+          onFiltersChange={setFilters} 
+        />
       </div>
 
-      {/* Filter Bar */}
-      <FilterBar 
-        campaigns={campaigns}
-        filters={filters} 
-        onFiltersChange={setFilters} 
-      />
-
       {/* Main Content */}
-      <div className="p-6">
+      <div className="p-6 pb-32">
         <CampaignTable
           campaigns={filteredCampaigns}
           selectedCampaigns={selectedCampaigns}
