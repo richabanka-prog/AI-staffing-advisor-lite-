@@ -52,6 +52,7 @@ export const Row = styled.div`
   & > * {
     width: 100%;
     min-height: 350px;
+    ${({ index }) => index === 0 && "max-height: 350px;"}
     height: 100%;
   }
 

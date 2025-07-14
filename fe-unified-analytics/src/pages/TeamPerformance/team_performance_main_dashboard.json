@@ -102,27 +102,50 @@
         "title": "Average candidates per sourcer",
         "value": 24,
         "icon": "live-jobs"
+      },
+      "time_to_source": {
+        "title": "Average time to source",
+        "value": "19 days",
+        "icon": "calendar"
       }
     },
     "insight": "Our 40 sourcers are averaging 24 candidates sourced per person this month. Nursing and allied health teams are carrying the heaviest loads, but we're seeing good momentum in pharmacy and radiology."
   },
   "sourcing_summary": {
-    "sourced_vs_target": {
-      "title": "Candidates sourced vs target",
-      "current_month": "905/955",
-      "diff": -15,
-      "icon": "profile-square"
-    },
     "candidates_outreached": {
       "title": "Candidates outreached",
-      "current_month": "3,335",
-      "diff": 180,
+      "current_month": "3,335/4,980",
+      "diff": 245,
+      "icon": "profile-square"
+    },
+    "candidates_sourced": {
+      "title": "Candidates sourced",
+      "current_month": "905/955",
+      "diff": 12,
       "icon": "hires"
     },
-    "time_to_source": {
-      "title": "Average time to source",
-      "current_month": "19 days",
-      "diff": 2,
+    "recruiter_phone_screening": {
+      "title": "Recruiter phone screening",
+      "current_month": "620/720",
+      "diff": -20,
+      "icon": "calendar"
+    },
+    "hiring_manager_interview": {
+      "title": "Hiring manager interview",
+      "current_month": "460/530",
+      "diff": 45,
+      "icon": "calendar"
+    },
+    "offers_made": {
+      "title": "Offers made",
+      "current_month": "123/221",
+      "diff": -7,
+      "icon": "calendar"
+    },
+    "hired": {
+      "title": "Hired",
+      "current_month": "60/189",
+      "diff": 5,
       "icon": "calendar"
     }
   },

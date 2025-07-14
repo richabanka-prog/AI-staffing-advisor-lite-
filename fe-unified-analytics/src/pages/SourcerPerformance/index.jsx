@@ -18,19 +18,14 @@ const SourcerPerformance = () => {
       />
       <ContentContainer>
         {
-          !!WIDGETS?.length && WIDGETS.map(row => (
-            <Row key={row[0]?.widgetId}>
+          !!WIDGETS?.length && WIDGETS.map((row, index) => (
+            <Row key={row[0]?.widgetId} index={index}>
               {
                 row.map(widget => (
                   <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                     <widget.Component
                       data={widget.data}
                       config={widget.config}
-                    // filters={{ sort: "High sourcing volume" }}
-                    // onFilterChange={handleFilterChange}
-                    // onGlobalFilterChange={handleGlobalFilterChange}
-                    // onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
-                    // onDownload={() => handleOnDownload(widget.widgetId)}
                     />
                   </SkeletonContainer>
                 ))

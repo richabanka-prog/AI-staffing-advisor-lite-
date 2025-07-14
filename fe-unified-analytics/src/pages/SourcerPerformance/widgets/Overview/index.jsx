@@ -22,7 +22,7 @@ import Title from "../../../../components/common/Title";
 const OverviewWidget = ({ data }) => {
 
   const parsedData = useMemo(() => {
-    return Object.entries(data.data).map(([key, value]) => {
+    return Object.entries(data).map(([key, value]) => {
       return {
         title: value.title,
         value: value.current_month,
@@ -35,7 +35,7 @@ const OverviewWidget = ({ data }) => {
   return (
     <OverviewWidgetContainer>
       <Header>
-        <Title text="Overview" />
+        <Title text="Sourcing performance vs goal" />
       </Header>
       <Body>
         <StatsContainer>

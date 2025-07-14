@@ -76,8 +76,8 @@ const TeamPerformance = () => {
       </FiltersContainer>
       <ContentContainer>
         {
-          !!widgets?.length && widgets.map(row => (
-            <Row key={row[0]?.widgetId}>
+          !!widgets?.length && widgets.map((row, index) => (
+            <Row key={row[0]?.widgetId} index={index}>
               {
                 row.map(widget => (
                   <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>

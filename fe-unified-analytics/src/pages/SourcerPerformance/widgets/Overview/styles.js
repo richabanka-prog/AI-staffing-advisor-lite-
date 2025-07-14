@@ -4,7 +4,6 @@ export const OverviewWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  overflow: auto;
   height: 100%;
   flex: 1;
   gap: 1rem;
@@ -22,6 +21,8 @@ export const Body = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
+  height: 100%;
+  overflow: auto;
 `;
 
 export const StatsContainer = styled.div`

@@ -103,27 +103,50 @@
         "title": "Average candidates per sourcer",
         "value": 16,
         "icon": "live-jobs"
+      },
+      "time_to_source": {
+        "title": "Average time to source",
+        "value": "19 days",
+        "icon": "calendar"
       }
     },
     "insight": "Our 8 physician-focused sourcers are averaging 16 candidates sourced per person this month. Emergency medicine and cardiology specialists leading volume while specialty competition remains challenging."
   },
   "sourcing_summary": {
-    "sourced_vs_target": {
-      "title": "Candidates sourced vs target",
-      "current_month": "130/150",
-      "diff": -5,
-      "icon": "profile-square"
-    },
     "candidates_outreached": {
       "title": "Candidates outreached",
-      "current_month": 520,
-      "diff": 35,
+      "current_month": "520/750",
+      "diff": 245,
+      "icon": "profile-square"
+    },
+    "candidates_sourced": {
+      "title": "Candidates sourced",
+      "current_month": "130/150",
+      "diff": 12,
       "icon": "hires"
     },
-    "time_to_source": {
-      "title": "Average time to source",
-      "current_month": "24 days",
-      "diff": 3,
+    "recruiter_phone_screening": {
+      "title": "Recruiter phone screening",
+      "current_month": "90/110",
+      "diff": -20,
+      "icon": "calendar"
+    },
+    "hiring_manager_interview": {
+      "title": "Hiring manager interview",
+      "current_month": "65/85",
+      "diff": 45,
+      "icon": "calendar"
+    },
+    "offers_made": {
+      "title": "Offers made",
+      "current_month": "18/32",
+      "diff": -7,
+      "icon": "calendar"
+    },
+    "hired": {
+      "title": "Hired",
+      "current_month": "9/27",
+      "diff": 5,
       "icon": "calendar"
     }
   },

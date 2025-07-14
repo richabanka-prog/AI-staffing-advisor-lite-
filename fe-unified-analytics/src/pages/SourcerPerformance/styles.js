@@ -26,9 +26,11 @@ export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
 
+
   & > * {
     width: 100%;
     min-height: 350px;
+    ${({ index }) => index === 0 && "max-height: 350px;"}
     height: 100%;
   }
 `;
@@ -41,14 +43,4 @@ export const SkeletonContainer = styled.div`
   overflow: hidden;
   background-color: #ffffff;
   min-height: 350px;
-
-  ${Body} {
-    flex: 1;
-  }
-  ${StatsContainer} {
-    flex: 1;
-  }
-  ${Stat} {
-    flex: 1;
-  }
 `;

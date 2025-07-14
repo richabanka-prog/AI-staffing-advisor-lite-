@@ -22,12 +22,15 @@ export const Body = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
+  height: 100%;
+  overflow: auto;
 `;
 
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
+  overflow: auto;
 `;
 
 export const Stat = styled.div`

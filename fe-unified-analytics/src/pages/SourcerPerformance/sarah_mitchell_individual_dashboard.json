@@ -5,117 +5,41 @@
         "currency": "USD"
     },
     "overview": {
-        "dropdowns": [
-            "This month",
-            "Last month",
-            "Quarter‑to‑date"
-        ],
-        "data": {
-            "sourced_vs_target": {
-                "title": "Sourced vs target",
-                "current_month": "22/25 (88%)",
-                "diff": 3,
-                "icon": "profile-square",
-                "monthly_series": [
-                    {
-                        "month": "2025-01",
-                        "sourced": 18,
-                        "target": 22
-                    },
-                    {
-                        "month": "2025-02",
-                        "sourced": 21,
-                        "target": 24
-                    },
-                    {
-                        "month": "2025-03",
-                        "sourced": 19,
-                        "target": 23
-                    },
-                    {
-                        "month": "2025-04",
-                        "sourced": 24,
-                        "target": 26
-                    },
-                    {
-                        "month": "2025-05",
-                        "sourced": 20,
-                        "target": 24
-                    },
-                    {
-                        "month": "2025-06",
-                        "sourced": 22,
-                        "target": 25
-                    }
-                ],
-                "insight": "Sourcing is at 88% of the monthly goal. Historically, hitting 20+ sourced candidates by day 20 correlates with 95% target attainment. You're at 22 today and performing well above team average."
-            },
-            "candidates_outreached": {
-                "title": "Candidates outreached",
-                "current_month": 75,
-                "diff": 8,
-                "icon": "hires",
-                "monthly_series": [
-                    {
-                        "month": "2025-01",
-                        "outreached": 68
-                    },
-                    {
-                        "month": "2025-02",
-                        "outreached": 72
-                    },
-                    {
-                        "month": "2025-03",
-                        "outreached": 71
-                    },
-                    {
-                        "month": "2025-04",
-                        "outreached": 78
-                    },
-                    {
-                        "month": "2025-05",
-                        "outreached": 67
-                    },
-                    {
-                        "month": "2025-06",
-                        "outreached": 75
-                    }
-                ],
-                "insight": "Outreach volume (75) is 12% above the 6-month average (71.8). Your conversion rate remains strong in the competitive physician market."
-            },
-            "time_to_source": {
-                "title": "Time to source",
-                "current_month": 22,
-                "icon": "calendar",
-                "diff": -1,
-                "monthly_series": [
-                    {
-                        "month": "2025-01",
-                        "days": 25
-                    },
-                    {
-                        "month": "2025-02",
-                        "days": 23
-                    },
-                    {
-                        "month": "2025-03",
-                        "days": 24
-                    },
-                    {
-                        "month": "2025-04",
-                        "days": 21
-                    },
-                    {
-                        "month": "2025-05",
-                        "days": 23
-                    },
-                    {
-                        "month": "2025-06",
-                        "days": 22
-                    }
-                ],
-                "insight": "Average time-to-source is 22 days, 2 days faster than the 6-month median (24 days) and 2 days faster than the physician market benchmark (24 days). Strong performance in emergency medicine roles."
-            }
+        "candidates_outreached": {
+            "title": "Candidates outreached",
+            "current_month": "75/87",
+            "diff": 245,
+            "icon": "profile-square"
+        },
+        "candidates_sourced": {
+            "title": "Candidates sourced",
+            "current_month": "22/25",
+            "diff": 12,
+            "icon": "hires"
+        },
+        "recruiter_phone_screening": {
+            "title": "Recruiter phone screening",
+            "current_month": "11/21",
+            "diff": -20,
+            "icon": "calendar"
+        },
+        "hiring_manager_interview": {
+            "title": "Hiring manager interview",
+            "current_month": "10/17",
+            "diff": 45,
+            "icon": "calendar"
+        },
+        "offers_made": {
+            "title": "Offers made",
+            "current_month": "5/7",
+            "diff": -7,
+            "icon": "calendar"
+        },
+        "hired": {
+            "title": "Hired",
+            "current_month": "4/6",
+            "diff": 5,
+            "icon": "calendar"
         }
     },
     "quality_and_engagement": {
