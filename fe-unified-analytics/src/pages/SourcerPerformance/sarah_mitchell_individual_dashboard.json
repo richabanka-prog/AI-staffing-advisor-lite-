@@ -18,7 +18,7 @@
             "icon": "profile-round"
         },
         "recruiter_phone_screening": {
-            "title": "Recruiter phone screening",
+            "title": "Recruiter phone screens",
             "current_month": "11/21",
             "diff": -20,
             "icon": "phone-outgoing"
@@ -36,14 +36,14 @@
             "icon": "fill-rate"
         },
         "hired": {
-            "title": "Hired",
+            "title": "Hires",
             "current_month": "4/6",
             "diff": 5,
             "icon": "jobs"
         },
         "time_to_source": {
             "title": "Time to source",
-            "current_month": "4/6",
+            "current_month": "22 days",
             "diff": 5,
             "icon": "calendar-purple"
         }

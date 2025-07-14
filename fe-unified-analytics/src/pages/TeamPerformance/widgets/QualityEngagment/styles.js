@@ -12,7 +12,7 @@ export const Container = styled.div`
 export const MetricsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 2rem;
   width: 100%;
   padding-left: 1rem;
 `;
@@ -20,7 +20,7 @@ export const MetricsContainer = styled.div`
 export const MetricSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 `;
 
 export const MetricLabel = styled.div`

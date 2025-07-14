@@ -106,8 +106,8 @@
       },
       "time_to_source": {
         "title": "Average time to source",
-        "value": "19 days",
-        "icon": "giftbox"
+        "value": "26 days",
+        "icon": "calendar-fill"
       }
     },
     "insight": "Bottom 10 sourcers are averaging 13 candidates sourced per person this month, significantly below team average. Focus needed on outreach volume, messaging optimization, and pipeline management skills."
@@ -126,7 +126,7 @@
       "icon": "profile-round"
     },
     "recruiter_phone_screening": {
-      "title": "Recruiter phone screening",
+      "title": "Recruiter phone screens",
       "current_month": "103/140",
       "diff": -20,
       "icon": "phone-outgoing"
@@ -144,7 +144,7 @@
       "icon": "fill-rate"
     },
     "hired": {
-      "title": "Hired",
+      "title": "Hires",
       "current_month": "26/36",
       "diff": 5,
       "icon": "jobs"

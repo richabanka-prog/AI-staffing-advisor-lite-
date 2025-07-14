@@ -106,8 +106,8 @@
       },
       "time_to_source": {
         "title": "Average time to source",
-        "value": "19 days",
-        "icon": "giftbox"
+        "value": "22 days",
+        "icon": "calendar-fill"
       }
     },
     "insight": "Our 16 specialized sourcers are averaging 36 candidates sourced per person this month on hard-to-fill positions. ICU and specialty physician roles driving the complexity with extended search cycles."
@@ -126,7 +126,7 @@
       "icon": "profile-round"
     },
     "recruiter_phone_screening": {
-      "title": "Recruiter phone screening",
+      "title": "Recruiter phone screens",
       "current_month": "455/495",
       "diff": -20,
       "icon": "phone-outgoing"
@@ -144,7 +144,7 @@
       "icon": "fill-rate"
     },
     "hired": {
-      "title": "Hired",
+      "title": "Hires",
       "current_month": "37/137",
       "diff": 5,
       "icon": "jobs"
