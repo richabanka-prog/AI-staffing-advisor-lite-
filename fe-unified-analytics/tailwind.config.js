@@ -1,8 +1,8 @@
+// import "tailwindcss";
+
 export default {
 	darkMode: ["class"],
-	content: [
-      "./src/pages/CampaignMargin/**/*.{js,jsx,ts,tsx}",
-    ],
+	content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
 	prefix: "",
 	theme: {
 		container: {

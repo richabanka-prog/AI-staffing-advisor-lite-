@@ -2,13 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    /* Professional dashboard palette */
     --background: 0 0% 98%;
     --foreground: 210 15% 20%;
 
@@ -18,25 +13,20 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 210 15% 20%;
 
-    /* Primary: Professional blue */
     --primary: 213 94% 68%;
     --primary-foreground: 0 0% 100%;
     --primary-hover: 213 94% 60%;
 
-    /* Secondary: Light gray for subtle elements */
     --secondary: 210 20% 96%;
     --secondary-foreground: 210 15% 35%;
 
-    /* Muted: Subtle backgrounds and text */
     --muted: 210 20% 95%;
     --muted-foreground: 210 15% 50%;
 
-    /* Accent: Action blue for interactive elements */
     --accent: 213 94% 68%;
     --accent-foreground: 0 0% 100%;
     --accent-hover: 213 94% 60%;
 
-    /* Status colors */
     --success: 142 76% 36%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
@@ -44,16 +34,13 @@ All colors MUST be HSL.
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Data table specific */
     --table-header: 210 25% 92%;
     --table-row-hover: 213 94% 97%;
     --table-border: 210 20% 90%;
-    
-    /* Filter bar */
+
     --filter-bg: 0 0% 100%;
     --filter-border: 210 20% 88%;
-    
-    /* Chip colors */
+
     --chip-bg: 213 94% 95%;
     --chip-text: 213 94% 40%;
     --chip-border: 213 94% 85%;
@@ -122,10 +109,10 @@ All colors MUST be HSL.
 
 @layer base {
   * {
-    @reference border-border;
+    @apply border-border;
   }
 
   body {
-    @reference bg-background text-foreground;
+    @apply bg-background text-foreground;
   }
 }
