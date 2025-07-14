@@ -107,6 +107,7 @@ import {
   MEDIA_PLANNER_ROUTE,
   STAFFING_ANALYTICS_ROUTE,
   SOCIAL_ANALYTICS_ROUTE,
+  CAMPAIGN_MARGIN_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -122,6 +123,7 @@ import { getSections } from "../common/Sidebar/helpers";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
 import StaffingAnalytics from "../../pages/StaffingAnalytics";
 import SocialAnalytics from "../../pages/SocialAnalytics";
+import CampaignManager from "../../pages/CampaignMargin";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -865,6 +867,10 @@ function MainApp() {
             <Route
               path={SOCIAL_ANALYTICS_ROUTE}
               element={<SocialAnalytics />}
+            />
+            <Route
+              path={CAMPAIGN_MARGIN_ROUTE}
+              element={<CampaignManager />}
             />
             <Route
               path={CAREER_SITE_ROUTE}
