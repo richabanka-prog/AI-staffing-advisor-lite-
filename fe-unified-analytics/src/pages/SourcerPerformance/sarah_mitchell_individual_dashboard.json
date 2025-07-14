@@ -44,7 +44,7 @@
         "time_to_source": {
             "title": "Time to source",
             "current_month": "22 days",
-            "diff": 5,
+            "diff": -5,
             "icon": "calendar-purple"
         }
     },

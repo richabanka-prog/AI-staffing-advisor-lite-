@@ -48,7 +48,7 @@ const OverviewWidget = ({ data }) => {
                     <Label>{item.title}</Label>
                     <CalulatedInfo>
                       <Icon name={item.diff > 0 ? "greenUp" : "redDown"} />
-                      <Description>{Math.abs(item.diff)} from last month</Description>
+                      <Description>{`${Math.abs(item.diff)} ${item?.title === "Time to source" ? " days " : ""} from last month`}</Description>
                     </CalulatedInfo>
                   </StatTitle>
                 </StatDescription>
