@@ -103,28 +103,51 @@
         "title": "Average candidates per sourcer",
         "value": 36,
         "icon": "live-jobs"
+      },
+      "time_to_source": {
+        "title": "Average time to source",
+        "value": "19 days",
+        "icon": "giftbox"
       }
     },
     "insight": "Our 16 specialized sourcers are averaging 36 candidates sourced per person this month on hard-to-fill positions. ICU and specialty physician roles driving the complexity with extended search cycles."
   },
   "sourcing_summary": {
-    "sourced_vs_target": {
-      "title": "Candidates sourced vs target",
-      "current_month": "575/625",
-      "diff": -12,
-      "icon": "profile-square"
-    },
     "candidates_outreached": {
       "title": "Candidates outreached",
-      "current_month": "2,180",
-      "diff": 85,
+      "current_month": "2,180/3,245",
+      "diff": 245,
       "icon": "hires"
     },
-    "time_to_source": {
-      "title": "Average time to source",
-      "current_month": "22 days",
-      "diff": 4,
-      "icon": "calendar"
+    "candidates_sourced": {
+      "title": "Candidates sourced",
+      "current_month": "575/625",
+      "diff": 12,
+      "icon": "profile-round"
+    },
+    "recruiter_phone_screening": {
+      "title": "Recruiter phone screening",
+      "current_month": "455/495",
+      "diff": -20,
+      "icon": "phone-outgoing"
+    },
+    "hiring_manager_interview": {
+      "title": "Hiring manager interview",
+      "current_month": "335/390",
+      "diff": 45,
+      "icon": "laptop"
+    },
+    "offers_made": {
+      "title": "Offers made",
+      "current_month": "82/165",
+      "diff": -7,
+      "icon": "fill-rate"
+    },
+    "hired": {
+      "title": "Hired",
+      "current_month": "37/137",
+      "diff": 5,
+      "icon": "jobs"
     }
   },
   "quality_and_engagement": {

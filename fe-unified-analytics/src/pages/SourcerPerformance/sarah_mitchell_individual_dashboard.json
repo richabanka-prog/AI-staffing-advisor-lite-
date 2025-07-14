@@ -9,37 +9,43 @@
             "title": "Candidates outreached",
             "current_month": "75/87",
             "diff": 245,
-            "icon": "profile-square"
+            "icon": "hires"
         },
         "candidates_sourced": {
             "title": "Candidates sourced",
             "current_month": "22/25",
             "diff": 12,
-            "icon": "hires"
+            "icon": "profile-round"
         },
         "recruiter_phone_screening": {
             "title": "Recruiter phone screening",
             "current_month": "11/21",
             "diff": -20,
-            "icon": "calendar"
+            "icon": "phone-outgoing"
         },
         "hiring_manager_interview": {
             "title": "Hiring manager interview",
             "current_month": "10/17",
             "diff": 45,
-            "icon": "calendar"
+            "icon": "laptop"
         },
         "offers_made": {
             "title": "Offers made",
             "current_month": "5/7",
             "diff": -7,
-            "icon": "calendar"
+            "icon": "fill-rate"
         },
         "hired": {
             "title": "Hired",
             "current_month": "4/6",
             "diff": 5,
-            "icon": "calendar"
+            "icon": "jobs"
+        },
+        "time_to_source": {
+            "title": "Time to source",
+            "current_month": "4/6",
+            "diff": 5,
+            "icon": "calendar-purple"
         }
     },
     "quality_and_engagement": {
