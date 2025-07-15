@@ -33,19 +33,19 @@ const CampaignManager = () => {
       const segments = campaign.campaign.split('|').map(s => s.trim());
 
       // Segment filters
-      if (filters.segment1 !== "all" && (!segments[0] || segments[0] !== filters.segment1)) {
+      if (filters.segment1 !== "all" && (!segments[3] || segments[3] !== filters.segment1)) {
         return false;
       }
-      if (filters.segment2 !== "all" && (!segments[1] || segments[1] !== filters.segment2)) {
+      if (filters.segment2 !== "all" && (!segments[4] || segments[4] !== filters.segment2)) {
         return false;
       }
-      if (filters.segment3 !== "all" && (!segments[2] || segments[2] !== filters.segment3)) {
+      if (filters.segment3 !== "all" && (!segments[5] || segments[5] !== filters.segment3)) {
         return false;
       }
-      if (filters.segment4 !== "all" && (!segments[3] || segments[3] !== filters.segment4)) {
+      if (filters.segment4 !== "all" && (!segments[6] || segments[6] !== filters.segment4)) {
         return false;
       }
-      if (filters.segment5 !== "all" && (!segments[4] || segments[4] !== filters.segment5)) {
+      if (filters.segment5 !== "all" && (!segments[7] || segments[7] !== filters.segment5)) {
         return false;
       }
 

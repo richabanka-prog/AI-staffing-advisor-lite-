@@ -11,8 +11,9 @@ export function FilterBar({ campaigns, filters, onFiltersChange }) {
     campaigns?.forEach((campaign) => {
       const campaignSegments = campaign?.campaign?.split('|').map(s => s.trim());
       campaignSegments.forEach((segment, index) => {
-        if (index < 5 && segment) {
-          segments[index].add(segment);
+        if (index > 2 && segment) {
+          console.log(index, segment);
+          segments[index-3]?.add(segment);
         }
       });
     });
