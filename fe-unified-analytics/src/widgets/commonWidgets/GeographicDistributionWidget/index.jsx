@@ -356,7 +356,7 @@ const GeographicDistributionWidget = ({
                   />
                 </ChartContainer>
                 <Legends
-                  data={normaliseData({ data: currentData, filter })}
+                  data={normaliseData({ data, filter })}
                   config={config}
                   countryFilter={selectedCountry}
                   metricFilter={filter}
