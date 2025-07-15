@@ -118,7 +118,7 @@ export const DownloadContainer = styled.div`
 `;
 
 export const DropdownContainer = styled.div`
-  z-index: 1000;
+  z-index: 4;
   display: flex;
   align-items: center;
   gap: 1rem;
