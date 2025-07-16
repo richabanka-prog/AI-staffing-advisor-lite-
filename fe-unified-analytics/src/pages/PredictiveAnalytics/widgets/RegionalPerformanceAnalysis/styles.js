@@ -17,16 +17,27 @@ export const Header = styled.div`
   width: 100%;
 `;
 
-export const MetricsContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 33px;
+  gap: 1rem;
 `;
 
-export const MetricHeader = styled.div`
+export const MetricsContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+`;
+
+export const Metrics = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.5rem;
+`;
+
+export const Dropdowns = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `;
 
 export const MetricLabel = styled.div`

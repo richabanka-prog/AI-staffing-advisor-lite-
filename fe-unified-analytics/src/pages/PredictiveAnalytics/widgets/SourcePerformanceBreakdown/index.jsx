@@ -25,12 +25,22 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
+const DATA = [
+  { source: "All sources", "Time to fill": 23.5, "Fill probability": 2.8, "Risk score": 3.5 },
+  { source: "Joveo", "Time to fill": 23.5, "Fill probability": 2.8, "Risk score": 3.5 },
+  { source: "Non Joveo", "Time to fill": 24.5, "Fill probability": 2.9, "Risk score": 3.6 },
+]
+
 const SourcePerformanceBreakdown = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "Sourced-to-screened conversion", display: "Sourced-to-screen conversion" });
+  const [selectedMetrics, setSelectedMetrics] = useState([
+    { key: "All sources", display: "All sources" },
+    { key: "Time to fill", display: "Time to fill" },
+  ]);
 
   const series = [{
-    name: selectedMetric.display,
-    data: data.data.map(item => item[selectedMetric.key]),
+    name: selectedMetrics[0].display,
+    // data: data.data.map(item => item[selectedMetrics[0].key]),
+    data: [23.5, 24.5],
     showInLegend: false,
   }]
 
@@ -44,11 +54,12 @@ const SourcePerformanceBreakdown = ({ data }) => {
       text: null,
     },
     xAxis: {
-      categories: data.data.map(item => item.Department),
+      // categories: data.data.map(item => item.Department),
+      categories: ["Joveo", "Non Joveo"],
     },
     yAxis: {
       title: {
-        text: `${selectedMetric.display} (%)`,
+        text: `${selectedMetrics[0].display} (%)`,
       },
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
@@ -91,35 +102,35 @@ const SourcePerformanceBreakdown = ({ data }) => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Sourced-to-screened conversion", display: "Sourced-to-screen conversion" },
-            { key: "Sourced-to-interview conversion", display: "Sourced-to-interview conversion" },
-            { key: "Sourced-to-offer conversion", display: "Sourced-to-offer conversion" }
+            { key: "All sources", display: "All sources" },
+            { key: "Joveo", display: "Joveo" },
+            { key: "Non Joveo", display: "Non Joveo" }
           ]}
-          selected={selectedMetric}
-          onChange={(option) => setSelectedMetric(option)}
+          selected={selectedMetrics[0]}
+          onChange={(option) => setSelectedMetrics(metrics => [option, metrics[1]])}
           customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
         />
-        {/* <Dropdown
+        <Dropdown
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Sourced-to-screen conversion", display: "Sourced-to-screen conversion" },
-            { key: "Sourced-to-interview conversion", display: "Sourced-to-interview conversion" },
-            { key: "Sourced-to-offer conversion", display: "Sourced-to-offer conversion" }
+            { key: "Time to fill", display: "Time to fill" },
+            { key: "Fill probability", display: "Fill probability" },
+            { key: "Risk score", display: "Risk score" }
           ]}
-          selected={selectedMetric}
-          onChange={(option) => setSelectedMetric(option)}
+          selected={selectedMetrics[1]}
+          onChange={(option) => setSelectedMetrics(metrics => [metrics[0], option])}
           customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-        /> */}
+        />
       </Header>
 
       <MetricsContainer>
         <MetricHeader>
-          <MetricLabel>{data.summary.title}</MetricLabel>
-          <MetricValue>{data.summary.value}</MetricValue>
+          <MetricLabel>Avg time to fill for all sources</MetricLabel>
+          <MetricValue>23.5 days</MetricValue>
           <ChangeIndicator>
-            <Icon name={data.summary.changeIcon} />
-            <span>{data.summary.change}</span>
+            <Icon name="greenDown" />
+            <span>2 days from last month</span>
           </ChangeIndicator>
         </MetricHeader>
 

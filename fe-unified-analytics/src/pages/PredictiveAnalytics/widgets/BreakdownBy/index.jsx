@@ -56,6 +56,7 @@ const BreakdownBy = ({ data }) => {
             selected={selectedMetric}
             onChange={(option) => setSelectedMetric(option)}
             customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            style={{ zIndex: 2 }}
           />
         </TitleContainer>
         <PerformanceFilters
