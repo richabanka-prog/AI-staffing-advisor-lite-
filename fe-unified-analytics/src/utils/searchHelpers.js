@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../constants/AppConstants";
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../constants/AppConstants";
 
 const searchProgrammatic = (hierarchy, filters) => {
   let {
@@ -368,6 +368,80 @@ const searchJobSite = (hierarchy, filters) => {
   return null;
 }
 
+const searchSocialAnalytics = (hierarchy, filters) => {
+  let {
+    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+  } = filters || {};
+  if (!!accountId && !!hierarchy) {
+    for (const account of hierarchy) {
+      if (!!accountId && account.id !== accountId) continue;
+      if (!subAccountId) {
+        if (!!clientId) {
+          const subAccount = account.subAccounts?.find(item => item.clients?.some(client => client?.id === clientId));
+          if (!!subAccount) {
+            const client = subAccount?.clients?.find(client => client?.id === clientId);
+            if (!!client) {
+              return {
+                id: {
+                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                  [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+                },
+                name: {
+                  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+                  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+                  [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+                },
+              };
+            }
+          }
+        }
+        return {
+          id: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+          },
+          name: {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+          },
+        };
+      }
+      for (const subAccount of account.subAccounts) {
+        if (!!subAccountId && subAccount.id !== subAccountId) continue;
+        if (!clientId) {
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+            },
+          };
+        }
+        for (const client of subAccount.clients) {
+          if (!!clientId && client.id !== clientId) continue
+          return {
+            id: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+            },
+            name: {
+              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [LOOKER_FILTER_KEYS.CLIENT_ID]: client.name,
+            },
+          };
+        }
+      }
+    }
+  }
+  return null;
+}
+
 export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_IDENTIFIERS) => {
   if (!product?.productKey || !hierarchy) return []
 
@@ -384,6 +458,8 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
       return searchUnifiedView(hierarchyData, filters)
     case JOB_SITE_IDENTIFIERS.productKey:
       return searchJobSite(hierarchyData, filters)
+    case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
+      return searchSocialAnalytics(hierarchyData, filters)
     default:
       return []
   }
@@ -432,6 +508,14 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
         searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
       entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SITE_ID] ? "Site" :
+        !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+          !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      break
+    case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
+      entityName = searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.CLIENT_ID] ? "Client" :
         !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
           !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break

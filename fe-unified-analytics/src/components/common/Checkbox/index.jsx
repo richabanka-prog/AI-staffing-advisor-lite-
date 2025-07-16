@@ -10,9 +10,11 @@ const Checkbox = ({
   onClick,
   disabled,
   isPreSelected = false,
+  customCheckboxContainerStyle,
+  disabledTextColor = "#CBD5E0",
 }) => {
   return (
-    <CheckboxContainer isPreSelected={isPreSelected} htmlFor={id} onClick={(e) => {
+    <CheckboxContainer style={customCheckboxContainerStyle} isPreSelected={isPreSelected} htmlFor={id} onClick={(e) => {
       if (onClick) onClick(e)
     }}>
       <input
@@ -23,7 +25,7 @@ const Checkbox = ({
         onChange={onChange}
       />
       <Label htmlFor={id} disabled={disabled} />
-      <span htmlFor={id}>{label}</span>
+      <span style={{color: disabled ? disabledTextColor : "inherit"}} htmlFor={id}>{label}</span>
     </CheckboxContainer>
   );
 };

@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
 import { searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers"
 
 export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) => {
@@ -108,6 +108,27 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
       } else {
         selection.productFilterTitle = "Sites"
         selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID] || "All sites"
+      }
+      break
+    }
+    case SOCIAL_ANALYTICS_IDENTIFIERS.productKey: {
+      const resultsToShow = { ...results }
+      if (resultsToShow?.name) {
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+      }
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else if (!!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+        selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+      } else {
+        selection.productFilterTitle = "Clients"
+        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
       }
       break
     }

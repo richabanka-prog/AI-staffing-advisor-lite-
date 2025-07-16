@@ -4,7 +4,7 @@ import { devices } from '../../../constants/AppConstants';
 export const DatepickerContainer = styled.div`
 
     .react-datepicker-popper {
-      z-index: 2;
+      z-index: 5;
     }
 
     .Datepicker {

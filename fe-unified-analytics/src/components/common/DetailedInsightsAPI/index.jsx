@@ -32,6 +32,7 @@ import { downloadWidget } from '../../../services/apis';
 import Mixpanel from '../../../services/MixPanel';
 import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
+import { PROGRAMMATIC_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const DetailedInsightsAPI = ({
   filters,
@@ -177,7 +178,7 @@ const DetailedInsightsAPI = ({
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
         const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions })
         const params = { format }
-        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey })
         parseDownloadedFile({ response, format, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)

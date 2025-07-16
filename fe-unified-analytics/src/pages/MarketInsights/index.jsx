@@ -29,7 +29,7 @@ import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import PremiumFeature from "../../components/common/PremiumFeature";
 import Loader from "../../components/common/Loader";
 import Tab from "../../components/common/Tab";
-import Locked from "./Locked";
+import Locked from "../../components/common/Locked";
 import CountryFilter from "./CountryFilter";
 
 import {

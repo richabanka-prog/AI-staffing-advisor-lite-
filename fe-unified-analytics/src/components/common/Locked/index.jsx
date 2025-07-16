@@ -14,7 +14,8 @@ const COMPETITOR_INSIGHTS_BANNER = "Competitor_insights.png"
 
 const Locked = ({
   title,
-  texts
+  texts,
+  imageUrl = COMPETITOR_INSIGHTS_BANNER
 }) => {
   return (
     <LockedContainer>
@@ -31,7 +32,7 @@ const Locked = ({
         </TextContainer>
       }
       <ImageContainer>
-        <img src={getImageUrl(COMPETITOR_INSIGHTS_BANNER)} alt="competitor insights" />
+        <img src={getImageUrl(imageUrl)} alt="competitor insights" />
       </ImageContainer>
     </LockedContainer>
   );

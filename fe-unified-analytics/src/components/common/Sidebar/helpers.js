@@ -1,5 +1,5 @@
 import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
-import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE } from "../../../constants/AppRoutes"
+import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
   {
@@ -38,6 +38,14 @@ const SECTIONS = [
         icon: "market-insights",
         modelKey: "marketInsights",
         isActive: (location) => location.pathname.includes(MARKET_INSIGHTS_ROUTE),
+        isLocked: false
+      },
+      {
+        ...PROGRAMMATIC_IDENTIFIERS,
+        title: "Social analytics",
+        route: SOCIAL_ANALYTICS_ROUTE,
+        icon: "social-analytics",
+        isActive: (location) => location.pathname.includes(SOCIAL_ANALYTICS_ROUTE),
         isLocked: false
       }
     ]
