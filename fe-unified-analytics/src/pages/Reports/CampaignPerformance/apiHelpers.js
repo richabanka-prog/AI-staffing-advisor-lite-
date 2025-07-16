@@ -15,7 +15,7 @@ const buildQueryKey = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
 
@@ -42,7 +42,7 @@ const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
 

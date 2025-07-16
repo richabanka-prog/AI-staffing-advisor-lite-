@@ -309,34 +309,27 @@ export const getScheduledReports = (params) => {
   });
 };
 
-export const scheduleReport = (payload) => {
-  return lookerApiClient.post("scheduled_plans", payload, {
+export const scheduleReport = ({ reportId, payload }) => {
+  const url = reportId ? `scheduled_plans/reports/${reportId}` : "scheduled_plans"
+  return unifiedServiceClient.post(url, payload, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
-export const scheduleReportOnce = (payload) => {
-  return lookerApiClient.post("scheduled_plans/run_once", payload, {
-    headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
 export const editScheduledReport = ({ scheduleId, payload }) => {
-  return lookerApiClient.patch(`scheduled_plans/${scheduleId}`, payload, {
+  return unifiedServiceClient.patch(`scheduled_plans/${scheduleId}`, payload, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
 export const deleteScheduledReport = (scheduleId) => {
-  return lookerApiClient.delete(`scheduled_plans/${scheduleId}`, {
+  return unifiedServiceClient.delete(`scheduled_plans/${scheduleId}`, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 }

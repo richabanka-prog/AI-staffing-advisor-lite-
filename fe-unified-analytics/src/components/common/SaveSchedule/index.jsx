@@ -222,7 +222,6 @@ const SaveOrSchedule = ({
   const handleScheduleCreateForReports = async (payload) => {
     try {
       if (!!payload) {
-        let { once, filters_string, ...body } = payload
         const queryPayload = buildPayloadForDownload({
           filters,
           columns: columnSelections,
@@ -230,22 +229,17 @@ const SaveOrSchedule = ({
           type: selectedTab,
           reportId
         })
-        console.log({ queryPayload, once, filters_string, body, filters, reportId })
-        return
-        const queryRes = await createQuery(queryPayload)
-        if (!!queryRes?.data) {
-          const { id: queryId, slug: querySlug } = queryRes.data
-          await createLookerQueryMap({
-            queryId, querySlug
-          })
-          body = { ...body, query_id: queryId }
-          await scheduleReport({ payload: body, type: once ? "once" : "" })
+        const schedulePayload = {
+          reportRequest: queryPayload.payload,
+          schedulePlan: payload
         }
+        await scheduleReport({ payload: schedulePayload, reportId })
         alert("Report scheduled successfully")
         toggleScheduleModal(false)
         Mixpanel.trackEvent("Report Scheduled", {
-          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+          Frequency: getStateFromCronExpression(payload.crontab)?.recurrence?.name,
         });
+        return
       }
     } catch (e) {
       console.log("Error when scheduling", e)
@@ -256,14 +250,13 @@ const SaveOrSchedule = ({
   const handleScheduleCreateForDb = async (payload) => {
     try {
       if (!!payload) {
-        let { once, ...body } = payload;
         const lookml_dashboard_id = `${globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]}_report`;
-        body = { ...body, lookml_dashboard_id };
-        await scheduleReport({ payload: body, type: once ? "once" : "" });
+        const schedulePayload = { ...payload, lookml_dashboard_id };
+        await scheduleReport({ payload: schedulePayload });
         alert("Report scheduled successfully");
         toggleScheduleModal(false);
         Mixpanel.trackEvent("Report Scheduled", {
-          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+          Frequency: getStateFromCronExpression(payload.crontab)?.recurrence?.name,
         });
       }
     } catch (e) {

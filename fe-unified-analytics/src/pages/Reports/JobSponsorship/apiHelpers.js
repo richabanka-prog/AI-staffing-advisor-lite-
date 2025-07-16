@@ -9,13 +9,13 @@ const ADDITIONAL_FILTERS = [
 ]
 
 const buildQueryKey = ({
-  advancedFilters,
+  advancedFilterOptions,
   filters,
   columns
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilters.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
 
@@ -37,12 +37,12 @@ const buildQueryKey = ({
 
 const buildPayload = ({
   filters,
-  advancedFilters,
+  advancedFilterOptions,
   columns
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilters.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
 
@@ -70,7 +70,7 @@ const buildPayload = ({
 export const buildApi = ({
   filters,
   columns,
-  advancedFilters,
+  advancedFilterOptions,
   reportId
 }) => {
   const doesFiltersExist = Object.entries(filters || {})?.length
@@ -83,8 +83,8 @@ export const buildApi = ({
   }
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
 
-  const payload = buildPayload({ filters: filtersWithoutDb, advancedFilters, columns })
-  const queryKey = buildQueryKey({ filters: filtersWithoutDb, advancedFilters, columns })
+  const payload = buildPayload({ filters: filtersWithoutDb, advancedFilterOptions, columns })
+  const queryKey = buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, columns })
 
   return {
     queryKey,

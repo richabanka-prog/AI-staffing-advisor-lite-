@@ -21,7 +21,7 @@ const EXPANSIONS_JOB_REQ_ID_FILTER_TITLE = "Original Req ID"
 
 const JobPerformanceReport = ({
   filters,
-  advancedFilters,
+  advancedFilterOptions,
   columnSelections,
   page,
   onPageCountChange,
@@ -45,7 +45,7 @@ const JobPerformanceReport = ({
     buildApi({
       filters,
       columns: columnSelections,
-      advancedFilters,
+      advancedFilterOptions,
       reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )

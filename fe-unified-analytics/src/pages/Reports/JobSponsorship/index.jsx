@@ -15,7 +15,7 @@ import { useGlobalDataStore } from "../../../stores/global";
 
 const JobSponsorshipReport = ({
   filters,
-  advancedFilters,
+  advancedFilterOptions,
   columnSelections,
   page,
   onPageCountChange,
@@ -37,7 +37,7 @@ const JobSponsorshipReport = ({
     buildApi({
       filters,
       columns: columnSelections,
-      advancedFilters,
+      advancedFilterOptions,
       reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )

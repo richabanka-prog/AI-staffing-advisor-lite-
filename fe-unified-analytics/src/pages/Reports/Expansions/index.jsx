@@ -16,7 +16,7 @@ import { useGlobalDataStore } from '../../../stores/global';
 
 const ExpansionsReport = ({
   filters,
-  advancedFilters,
+  advancedFilterOptions,
   columnSelections,
   page,
   onPageCountChange,
@@ -38,7 +38,7 @@ const ExpansionsReport = ({
     buildApi({
       filters,
       columns: columnSelections,
-      advancedFilters,
+      advancedFilterOptions,
       reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
