@@ -6,7 +6,8 @@ import {
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
-  JOB_SITE_IDENTIFIERS
+  JOB_SITE_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS
 } from "../../constants/AppConstants";
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }]
@@ -256,6 +257,13 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
         [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
       };
+    case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
+      return {
+        ...navFilters,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+      };
     default:
       return ""
   }
@@ -286,6 +294,10 @@ export const getCurrentEntity = (globalFilters, product) => {
       if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
       return LOOKER_FILTER_KEYS.SITE_ID
+    case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
+      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
+      if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
+      return LOOKER_FILTER_KEYS.CLIENT_ID
     default:
       return ""
   }

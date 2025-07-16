@@ -1,0 +1,194 @@
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getCurrencyKey,
+} from "../../../../utils/helpers";
+
+export const getTitle = (column, metricFilter) => {
+  if (column.filterType === "metricFilter" && column.display === "dynamicTitle") {
+    return metricFilter.display;
+  }
+  return column.display;
+}
+
+const getPercentageValue = (str) => {
+  if (!str) return null; 
+  if (typeof str === "number") return str*100;
+  const cleaned = str.replace("%", "");
+  const value = parseInt(cleaned, 10);
+  return isNaN(value) ? null : value;
+};
+
+const getDesciptionFields = (value, column, metricFilter) => {
+  if (value === 0) {
+    return {
+      description: "No change",
+    };
+  } else if (value === "N/A") {
+    return {
+      description: "No data available",
+    };
+  } else if (!!value) {
+    const percentageValue = column?.diffType === "percentage" ? getPercentageValue(value) : value;
+    const img = percentageValue >= 0 ? "greenUp" : "redDown";
+    return {
+      diffIcon: img,
+      description:
+        column?.diffType === "percentage"
+          ? `${formatNumberThousandSeparatedWithoutCurrency(
+            Math.abs(percentageValue),
+            "standard",
+            1,
+            2
+          )}%`
+          : `${formatNumberThousandSeparatedWithoutCurrency(
+            Math.abs(percentageValue),
+            "standard",
+            0,
+            0
+          )}`,
+    };
+  }
+  return {
+    description: "N/A",
+  };
+};
+
+export const getDataValue = (dataItem, column, metricFilter, isPercentage = false) => {
+  if (column.filterType === "metricFilter") {
+    const metricKey = column.metricKey;
+    const isPercentageKey = metricFilter?.type === "percentage"
+    if (isPercentageKey) {
+      return (!isPercentage ? dataItem[`${metricFilter[metricKey]}_converted`] : dataItem[metricFilter[metricKey]]);
+    }
+    return dataItem[metricFilter[metricKey]]
+  }
+  return dataItem[column.metricKey] || 0;
+};
+
+const getDescription = (value, column, metricFilter) => {
+  if (column.type === "string") {
+    return {
+      description: value,
+    };
+  }
+  if (column.type === "number") {
+    if (typeof value !== "number" && !!value) return { description: value }
+    const formatted = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)
+    return {
+      description: `${formatted}${metricFilter?.type === "percentage" ? "%" : ""}`,
+    };
+  }
+  if (column.type === "diff") {
+    return getDesciptionFields(value, column, metricFilter);
+  }
+};
+
+export const filterData = (data, config, metricFilter, countryFilter) => {
+  if (!data?.length || !config || !metricFilter || !countryFilter) return [];
+  const countryData = data.filter(
+    (item) => item[config.countryKey] === countryFilter.display
+  );
+  const sorted = countryData.sort(
+    (a, b) =>
+      b[metricFilter.metricKey] -
+      a[metricFilter.metricKey]
+  );
+  const currentSorted = config?.isPrevCurrent
+    ? sorted.filter(
+      (item) =>
+        item[config?.prevCurrentKey] ===
+        "Current"
+    )
+    : sorted;
+  const filteredData = currentSorted.filter(item => !!item[config.hcKey] && !!item[config.stateKey]);
+  return filteredData;
+}
+
+const getTotalProgressValue = (data, config, metricFilter, countryFilter) => {
+  const filteredData = filterData(data, config, metricFilter, countryFilter);
+  const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);
+
+  const progressValue = filteredData.reduce((acc, item) => {
+    return acc + getDataValue(item, progressValueColumn, metricFilter,);
+  }, 0);
+  return progressValue;
+}
+
+export const getTotalData = (data, config, metricFilter, countryFilter) => {
+  const filteredData = filterData(data, config, metricFilter, countryFilter);
+  const totalProgressValue = getTotalProgressValue(filteredData, config, metricFilter, countryFilter);
+  const totalData = config?.legendsTableColumns.map((column) => {
+    if (column.type === "string") {
+      // For string columns
+      return {
+        description: "Total",
+        width: column.columnWidth,
+        textAlign: column.textAlign,
+      };
+    }
+    if (column.type === "diff") {
+      const countryData = data.filter(item => item?.[config.countryKey] === countryFilter.display);
+      const currentData = countryData.filter(item => item?.[config.prevCurrentKey] === "Current");
+      const previousData = countryData.filter(item => item?.[config.prevCurrentKey] === "Previous");
+      const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);
+      const current = currentData.reduce((acc, item) => {
+        return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
+      }, 0);
+      const previous = previousData.reduce((acc, item) => {
+        return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
+      }, 0);
+      const diffValue = previous !== 0 ? (current - previous) / previous : null;
+      return {
+        width: column.columnWidth,
+        textAlign: column.textAlign,
+        ...getDescription(diffValue, column),
+      };
+    }
+    else {
+      // For number columns
+      const totalValue = filteredData.reduce((acc, item) => {
+        return acc + (getDataValue(item, column, metricFilter) || 0);
+      }, 0);
+      return {
+        width: column.columnWidth,
+        textAlign: column.textAlign,
+        ...getDescription(totalValue, column, metricFilter),
+      };
+    }
+  });
+  return [
+    {
+      rowData: totalData,
+      progressValue: 100,
+    },
+  ];
+}
+
+export const parseLegendData = ({
+  data,
+  config,
+  metricFilter,
+  countryFilter,
+}) => {
+  const filteredData = filterData(data, config, metricFilter, countryFilter);
+  const totalProgressValue = getTotalProgressValue(filteredData, config, metricFilter, countryFilter);
+
+  const legendData = filteredData.map((item) => {
+    const rowData = config?.legendsTableColumns.map((column) => {
+      const value = getDataValue(item, column, metricFilter, true);
+      return {
+        width: column.columnWidth,
+        textAlign: column.textAlign,
+        ...getDescription(value, column, metricFilter),
+      };
+    });
+    const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);
+    const progressValue = getDataValue(item, progressValueColumn, metricFilter) / totalProgressValue * 100;
+    return {
+      rowData,
+      progressValue
+    };
+  });
+  return legendData;
+};

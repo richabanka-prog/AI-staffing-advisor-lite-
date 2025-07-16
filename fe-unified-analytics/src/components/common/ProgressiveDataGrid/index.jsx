@@ -19,14 +19,12 @@ const ProgressiveDataGrid = ({ data, color }) => {
           <StatContainer>
             <LabelContainer>
               {dataObj?.rowData?.map((row) => {
-                if(row?.description){
                   return <LabelTextContainer style={{width: row.width}}>
                     <LabelContainer style={{justifyContent : row.textAlign === "right" ? "flex-end" : "flex-start"}}>
                       {row?.diffIcon && <Icon name={row.diffIcon} />}
-                      <LabelText className="LabelText">{row.description}</LabelText>
+                      <LabelText className="LabelText">{row?.description || ""}</LabelText>
                     </LabelContainer>
                   </LabelTextContainer>
-                }
               })}
             </LabelContainer>
             <ProgressBarContainer>

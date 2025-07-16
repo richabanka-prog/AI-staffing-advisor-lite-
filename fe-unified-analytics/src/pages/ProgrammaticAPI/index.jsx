@@ -21,7 +21,7 @@ import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers"
 import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
-import { DASHBOARD_MAP } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
@@ -122,7 +122,7 @@ const ProgrammaticAPI = ({
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
         const payload = widget.buildPayload({ filters, advancedFilterOptions })
         const params = { format: opt }
-        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey })
         parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)

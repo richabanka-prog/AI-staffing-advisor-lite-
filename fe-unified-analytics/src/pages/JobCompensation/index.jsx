@@ -54,7 +54,7 @@ import {
   parseDownloadedFile,
   processVsData,
 } from "./helpers";
-import { LOOKER_FILTER_KEYS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER, WIDGET_IDENTIFIER_COMPENSATION_VS } from "./apiBuilder";
 import { useFetchWidgetData } from "../../api/detailedInsights";
@@ -237,7 +237,7 @@ const JobCompensation = () => {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
         const payload = widget.buildPayload({ filters: combinedFilters })
         const params = { format }
-        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params })
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey })
         parseDownloadedFile({ response, format, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)

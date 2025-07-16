@@ -36,8 +36,8 @@ export const getUserMetadata = () => {
   });
 };
 
-export const getWidgetData = ({ payload, apiIdentifier, params, suffix }) => {
-  return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`, payload, {
+export const getWidgetData = ({ productId, payload, apiIdentifier, params, suffix }) => {
+  return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
@@ -45,13 +45,33 @@ export const getWidgetData = ({ payload, apiIdentifier, params, suffix }) => {
   });
 };
 
-export const downloadWidget = ({ payload, apiIdentifier, params }) => {
-  return unifiedServiceClient.post(`/programmatic/widgets/${apiIdentifier}/reports`, payload, {
+export const downloadWidget = ({ payload, apiIdentifier, params, productId }) => {
+  return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}/reports`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
     responseType: "blob",
     params
+  });
+};
+
+export const getSocialAnalyticsCampaigns = (clientId) => {
+  return unifiedServiceClient.get(`/social-analytics/clients/${clientId}/campaign-mapping`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const getSocialAnalyticsSuggestions = ({
+  accountId,
+  subaccountId,
+  clientId
+}) => {
+  return unifiedServiceClient.get(`/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/segment-suggestions`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
   });
 };
 

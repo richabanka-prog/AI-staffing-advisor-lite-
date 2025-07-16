@@ -106,6 +106,8 @@ import {
   MEDIA_PLANNER_ROUTE_IDENTIFIER,
   MEDIA_PLANNER_ROUTE,
   STAFFING_ANALYTICS_ROUTE,
+  SOCIAL_ANALYTICS_ROUTE,
+  CAMPAIGN_MARGIN_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -120,6 +122,10 @@ import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
 import StaffingAnalytics from "../../pages/StaffingAnalytics";
+import SocialAnalytics from "../../pages/SocialAnalytics";
+import CampaignManager from "../../pages/CampaignMargin";
+import { TooltipProvider } from "../../pages/CampaignMargin/components/ui/tooltip";
+import { Toaster } from "../../pages/CampaignMargin/components/ui/toaster";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -859,6 +865,19 @@ function MainApp() {
             <Route
               path={`${MARKET_INSIGHTS_ROUTE}/*`}
               element={<MarketInsights />}
+            />
+            <Route
+              path={SOCIAL_ANALYTICS_ROUTE}
+              element={<SocialAnalytics />}
+            />
+            <Route
+              path={CAMPAIGN_MARGIN_ROUTE}
+              element={
+                <TooltipProvider>
+                  <Toaster/>
+                  <CampaignManager />
+                </TooltipProvider>
+              }
             />
             <Route
               path={CAREER_SITE_ROUTE}

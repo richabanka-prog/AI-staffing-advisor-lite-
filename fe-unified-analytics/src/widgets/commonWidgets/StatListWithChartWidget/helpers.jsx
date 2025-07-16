@@ -1,0 +1,224 @@
+import { renderToStaticMarkup } from "react-dom/server";
+
+import ChartTooltip from "../../../components/common/ChartTooltip";
+
+import {
+  convertNegativePercentageToPositive,
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getChartHeight,
+  getCurrencyKey,
+} from "../../../utils/helpers";
+import { formatDateForWidget } from "../../../utils/dateHelpers";
+
+const gradient = {
+  linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+  stops: [
+    [0, "#F57850"],
+    [1, "#89CB8C"],
+  ],
+};
+
+const getDesciptionFields = (item, config) => {
+  if (item.diffValue === 0) {
+    return {
+      description: "No change from previous period"
+    }
+  } else if (item.diffValue === "N/A") {
+    return {
+      description: ""
+    }
+  } else if (!!item.diffValue) {
+    const isNormalDiff = config?.diffType === "normal"
+    const img = item.diffValue >= 0 ? (isNormalDiff ? "greenUp" : "redUp") : (isNormalDiff ? "redDown" : "greenDown")
+    return {
+      diffIcon: img,
+      description: `${convertNegativePercentageToPositive(
+        item.diffPercentage
+      )} from previous period`
+    }
+  }
+}
+
+const getDiffValue = (data, config, metric) => {
+  const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return 0
+  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
+  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length
+  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
+  return isNaN(diff) ? "N/A" : diff
+}
+
+const getDiffPercentage = (data, config, metric) => {
+  const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return "N/A"
+  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
+  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length
+  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
+  const diffPercentage = (diff / prevAvg) * 100
+  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
+}
+
+const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
+  if (!data?.length || !config) return "";
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return "N/A";
+
+
+  // parsetype: sum, average
+  let parsed = null
+  if (dataMap?.parseType === "sum") {
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0)
+  }
+  if (dataMap?.parseType === "average") {
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+  }
+  // type: number, currency
+
+  if (dataMap?.type === "number") {
+    return formatNumberThousandSeparatedWithoutCurrency(parsed)
+  }
+  if (dataMap?.type === "currency") {
+    return formatUAData({
+      value: parsed,
+      currency,
+      column: dataMap?.key
+    })
+  }
+}
+
+export const parseData = (data, config, uiConfig) => {
+  const currency = getCurrencyKey(data)
+  if (!data?.length || !config) return null;
+
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return null
+  const parsedData = config?.dataConfig.map((item) => {
+    const fields = {
+      title: item?.title || "",
+      value: parseValueForCurrent(data, config, item, currency) || "N/A",
+      icon: item?.icon || "",
+      diff: getDiffValue(data, config, item),
+      diffValue: getDiffValue(data, config, item),
+      diffPercentage: getDiffPercentage(data, config, item),
+    }
+    const chart = constructChart(data, config, item, uiConfig)
+    return {
+      ...fields,
+      ...getDesciptionFields(fields, item),
+      chart
+    }
+  });
+  return parsedData
+};
+
+const isDataNull = ({ data, config }) => {
+  if (!data?.length || !config) return true
+  if (data?.every(item => !item[config?.key])) return true
+
+  return false
+}
+
+export const constructChart = (data, config, dataMap, uiConfig) => {
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return null
+  const isNull = isDataNull({ data, config: dataMap })
+  if (isNull) return null;
+
+  const currency = getCurrencyKey(data)
+
+  return {
+    "chart": {
+      "type": "areaspline",
+      "height": getChartHeight(uiConfig?.width, config, 70, 70, 70),
+      "width": 120,
+    },
+    "credits": {
+      "enabled": false
+    },
+    "title": {
+      "text": ""
+    },
+    "yAxis": {
+      min: 0,
+      "title": {
+        "enabled": false
+      },
+      "visible": false,
+      "labels": {
+        "enabled": false
+      }
+    },
+    "xAxis": [
+      {
+        "type": "datetime",
+        "tickLength": 0.8,
+        labels: {
+          enabled: false
+        },
+        "visible": false,
+      }
+    ],
+    tooltip: {
+      enabled: true,
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      outside: true,
+      formatter: function () {
+        const value = formatUAData({
+          value: this.y,
+          currency,
+          column: dataMap.title,
+          type: "compact",
+        });
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={formatDateForWidget(this.x)}
+            label={dataMap.title}
+            value={value}
+          />
+        );
+      },
+    },
+    "legend": {
+      "enabled": false
+    },
+    "plotOptions": {
+      "spline": {
+        "marker": {
+          "enabled": false
+        }
+      },
+      "series": {
+        "label": {
+          "enabled": false
+        }
+      }
+    },
+    "series": [
+      {
+        "name": "Conversion percentage",
+        "type": "areaspline",
+        "data": current.map(item => ({
+          x: Date.parse(item[config.xAxisKey]),
+          y: parseFloat(item[dataMap.key])
+        })),
+        "color": gradient,
+        "fillOpacity": 0.3,
+        "lineWidth": 2,
+        "marker": {
+          "enabled": false
+        },
+        fillColor: {
+          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+          stops: [
+            [0, 'rgba(255, 0, 0, 0.3)'],
+            [1, 'rgba(0, 255, 0, 0)']
+          ]
+        },
+      }
+    ]
+  }
+};

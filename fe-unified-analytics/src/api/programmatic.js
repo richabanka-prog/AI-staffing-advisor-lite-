@@ -23,6 +23,7 @@ export const useFetchProgrammaticWidgetsData = (apis) => {
   return useQueries(apis.map(api => ({
     queryKey: api.queryKey,
     queryFn: () => getWidgetData({
+      productId: 'programmatic',
       payload: api.payload,
       apiIdentifier: api.apiIdentifier,
       params: {

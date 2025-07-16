@@ -14,7 +14,8 @@ import {
   COMMON_GLOBAL_FILTERS,
   JOB_SITE_IDENTIFIERS,
   MARKET_INSIGHTS_IDENTIFIERS,
-  COMPETITOR_INSIGHTS_IDENTIFIERS
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
@@ -41,6 +42,7 @@ export const processHierarchyData = (hierarchyData, products) => {
     [CRM_IDENTIFIERS.productKey]: [],
     [UNIFIED_VIEW_IDENTIFIERS.productKey]: [],
     [JOB_SITE_IDENTIFIERS.productKey]: [],
+    [SOCIAL_ANALYTICS_IDENTIFIERS.productKey]: [],
   }
 
   const programmatic = hierarchyData.find(item => item.data.config.url.includes(PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey))
@@ -48,6 +50,7 @@ export const processHierarchyData = (hierarchyData, products) => {
   const crm = hierarchyData.find(item => item.data.config.url.includes(CRM_IDENTIFIERS.apiIdentifierKey))
   const unifiedView = hierarchyData.find(item => item.data.config.url.includes(UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey))
   const jobSite = hierarchyData.find(item => item.data.config.url.includes(JOB_SITE_IDENTIFIERS.apiIdentifierKey))
+  const socialAnalytics = hierarchyData.find(item => item.data.config.url.includes(SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey))
 
   if (programmatic?.data?.data?.data?.length) {
     processed[PROGRAMMATIC_IDENTIFIERS.productKey] = programmatic.data.data.data
@@ -67,6 +70,10 @@ export const processHierarchyData = (hierarchyData, products) => {
 
   if (jobSite?.data?.data?.data?.length) {
     processed[JOB_SITE_IDENTIFIERS.productKey] = jobSite.data.data.data
+  }
+
+  if (socialAnalytics?.data?.data?.data?.length) {
+    processed[SOCIAL_ANALYTICS_IDENTIFIERS.productKey] = socialAnalytics.data.data.data
   }
 
   return processed
