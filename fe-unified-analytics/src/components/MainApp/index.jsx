@@ -108,6 +108,7 @@ import {
   STAFFING_ANALYTICS_ROUTE,
   SOCIAL_ANALYTICS_ROUTE,
   CAMPAIGN_MARGIN_ROUTE,
+  PREDICTIVE_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -124,6 +125,7 @@ import { useFetchRoadmapFeatures } from "../../api/roadmap";
 import StaffingAnalytics from "../../pages/StaffingAnalytics";
 import SocialAnalytics from "../../pages/SocialAnalytics";
 import CampaignManager from "../../pages/CampaignMargin";
+import PredictiveAnalytics from "../../pages/PredictiveAnalytics";
 import { TooltipProvider } from "../../pages/CampaignMargin/components/ui/tooltip";
 import { Toaster } from "../../pages/CampaignMargin/components/ui/toaster";
 
@@ -871,10 +873,14 @@ function MainApp() {
               element={<SocialAnalytics />}
             />
             <Route
+              path={PREDICTIVE_ANALYTICS_ROUTE}
+              element={<PredictiveAnalytics />}
+            />
+            <Route
               path={CAMPAIGN_MARGIN_ROUTE}
               element={
                 <TooltipProvider>
-                  <Toaster/>
+                  <Toaster />
                   <CampaignManager />
                 </TooltipProvider>
               }

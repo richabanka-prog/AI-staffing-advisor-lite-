@@ -20,6 +20,8 @@ export const JOB_SITE_ROUTE_IDENTIFIER = "job-site"
 export const JOB_SITE_ROUTE = `/${JOB_SITE_ROUTE_IDENTIFIER}`
 export const ROADMAP_ROUTE_IDENTIFIER = "roadmap"
 export const ROADMAP_ROUTE = `/${ROADMAP_ROUTE_IDENTIFIER}`
+export const PREDICTIVE_ANALYTICS_ROUTE_IDENTIFIER = "predictive-analytics"
+export const PREDICTIVE_ANALYTICS_ROUTE = `/${PREDICTIVE_ANALYTICS_ROUTE_IDENTIFIER}`
 
 
 export const REPORTS_ROUTE_IDENTIFIER = "reports"
