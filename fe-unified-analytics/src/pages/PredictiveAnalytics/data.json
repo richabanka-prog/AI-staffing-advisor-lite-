@@ -1,0 +1,324 @@
+{
+  "metadata": {
+    "industry": "Healthcare",
+    "generated_on": "2025-06-20T10:02:59.748195Z",
+    "currency": "USD"
+  },
+  "overview": {
+    "data": [
+      {
+        "title": "Total active jobs",
+        "value": "2,395",
+        "icon": "demand",
+        "change": "2 from last month",
+        "changeIcon": "greenUp"
+      },
+      {
+        "title": "Average candidates per sourcer",
+        "value": 24,
+        "icon": "live-jobs",
+        "change": "2 from last month",
+        "changeIcon": "greenUp"
+      }
+    ]
+  },
+  "time_probability": {
+    "data": [
+      {
+        "title": "Avg time to fill",
+        "value": "23.5 days",
+        "icon": "demand",
+        "change": "2 days from last month",
+        "changeIcon": "greenUp"
+      },
+      {
+        "title": "Fill probability",
+        "value": "2.8%",
+        "icon": "live-jobs",
+        "change": "2% from last month",
+        "changeIcon": "greenUp"
+      }
+    ]
+  },
+  "source_performance_breakdown": {
+    "summary": {
+      "title": "Avg time to fill for all sources",
+      "value": "23.5 days",
+      "change": "2 days from last month",
+      "changeIcon": "greenDown"
+    },
+    "data": [
+      {
+        "Department": "Administration",
+        "Sourced-to-screened conversion": 72,
+        "Sourced-to-interview conversion": 65,
+        "Sourced-to-offer conversion": 58
+      },
+      {
+        "Department": "Nursing",
+        "Sourced-to-screened conversion": 68,
+        "Sourced-to-interview conversion": 61,
+        "Sourced-to-offer conversion": 54
+      },
+      {
+        "Department": "Pharmacy",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 51
+      },
+      {
+        "Department": "Radiology",
+        "Sourced-to-screened conversion": 62,
+        "Sourced-to-interview conversion": 54,
+        "Sourced-to-offer conversion": 47
+      },
+      {
+        "Department": "Medical Technologists",
+        "Sourced-to-screened conversion": 61,
+        "Sourced-to-interview conversion": 53,
+        "Sourced-to-offer conversion": 46
+      },
+      {
+        "Department": "Dietary",
+        "Sourced-to-screened conversion": 60,
+        "Sourced-to-interview conversion": 52,
+        "Sourced-to-offer conversion": 45
+      },
+      {
+        "Department": "Occupational Therapy",
+        "Sourced-to-screened conversion": 58,
+        "Sourced-to-interview conversion": 50,
+        "Sourced-to-offer conversion": 43
+      },
+      {
+        "Department": "Laboratory",
+        "Sourced-to-screened conversion": 55,
+        "Sourced-to-interview conversion": 47,
+        "Sourced-to-offer conversion": 40
+      },
+      {
+        "Department": "Respiratory Therapy",
+        "Sourced-to-screened conversion": 54,
+        "Sourced-to-interview conversion": 46,
+        "Sourced-to-offer conversion": 39
+      },
+      {
+        "Department": "Physicians",
+        "Sourced-to-screened conversion": 48,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 33
+      }
+    ]
+  },
+  "regional_performance_analysis": {
+    "summary": {
+      "title": "Avg time to fill for all sources",
+      "value": "23.5 days",
+      "change": "2 days from last month",
+      "changeIcon": "greenDown"
+    },
+    "data": [
+      {
+        "Department": "Administration",
+        "Sourced-to-screened conversion": 72,
+        "Sourced-to-interview conversion": 65,
+        "Sourced-to-offer conversion": 58
+      },
+      {
+        "Department": "Nursing",
+        "Sourced-to-screened conversion": 68,
+        "Sourced-to-interview conversion": 61,
+        "Sourced-to-offer conversion": 54
+      },
+      {
+        "Department": "Pharmacy",
+        "Sourced-to-screened conversion": 65,
+        "Sourced-to-interview conversion": 58,
+        "Sourced-to-offer conversion": 51
+      },
+      {
+        "Department": "Radiology",
+        "Sourced-to-screened conversion": 62,
+        "Sourced-to-interview conversion": 54,
+        "Sourced-to-offer conversion": 47
+      },
+      {
+        "Department": "Medical Technologists",
+        "Sourced-to-screened conversion": 61,
+        "Sourced-to-interview conversion": 53,
+        "Sourced-to-offer conversion": 46
+      },
+      {
+        "Department": "Dietary",
+        "Sourced-to-screened conversion": 60,
+        "Sourced-to-interview conversion": 52,
+        "Sourced-to-offer conversion": 45
+      },
+      {
+        "Department": "Occupational Therapy",
+        "Sourced-to-screened conversion": 58,
+        "Sourced-to-interview conversion": 50,
+        "Sourced-to-offer conversion": 43
+      },
+      {
+        "Department": "Laboratory",
+        "Sourced-to-screened conversion": 55,
+        "Sourced-to-interview conversion": 47,
+        "Sourced-to-offer conversion": 40
+      },
+      {
+        "Department": "Respiratory Therapy",
+        "Sourced-to-screened conversion": 54,
+        "Sourced-to-interview conversion": 46,
+        "Sourced-to-offer conversion": 39
+      },
+      {
+        "Department": "Physicians",
+        "Sourced-to-screened conversion": 48,
+        "Sourced-to-interview conversion": 40,
+        "Sourced-to-offer conversion": 33
+      }
+    ]
+  },
+  "breakdown_by": {
+    "filters": [
+      "High risk",
+      "High time to fill",
+      "Low fill probability"
+    ],
+    "columns": [
+      "Department",
+      "Open requisitions",
+      "Outreached",
+      "Candidates sourced",
+      "Avg time to source (days)",
+      "Qualified pipeline ratio",
+      "Engagement score",
+      "Email/SMS sent",
+      "Open rate",
+      "Response rate"
+    ],
+    "rows": [
+      [
+        "Dietary",
+        25,
+        80,
+        20,
+        12,
+        "60%",
+        83,
+        80,
+        "40%",
+        "31%"
+      ],
+      [
+        "Occupational Therapy",
+        50,
+        180,
+        45,
+        20,
+        "58%",
+        81,
+        180,
+        "42%",
+        "32%"
+      ],
+      [
+        "Laboratory",
+        75,
+        260,
+        65,
+        22,
+        "55%",
+        82,
+        260,
+        "42%",
+        "31%"
+      ],
+      [
+        "Respiratory Therapy",
+        75,
+        280,
+        70,
+        21,
+        "54%",
+        80,
+        280,
+        "40%",
+        "30%"
+      ],
+      [
+        "Pharmacy",
+        75,
+        280,
+        80,
+        15,
+        "65%",
+        86,
+        280,
+        "48%",
+        "34%"
+      ],
+      [
+        "Radiology",
+        75,
+        300,
+        85,
+        17,
+        "62%",
+        85,
+        300,
+        "45%",
+        "32%"
+      ],
+      [
+        "Administration",
+        90,
+        285,
+        95,
+        14,
+        "72%",
+        89,
+        285,
+        "50%",
+        "34%"
+      ],
+      [
+        "Medical Technologists",
+        100,
+        380,
+        95,
+        18,
+        "61%",
+        84,
+        380,
+        "44%",
+        "32%"
+      ],
+      [
+        "Physicians",
+        150,
+        520,
+        130,
+        24,
+        "48%",
+        80,
+        520,
+        "42%",
+        "30%"
+      ],
+      [
+        "Nursing",
+        240,
+        770,
+        220,
+        16,
+        "68%",
+        87,
+        770,
+        "45%",
+        "33%"
+      ]
+    ]
+  }
+}

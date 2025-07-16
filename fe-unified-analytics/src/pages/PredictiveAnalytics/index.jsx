@@ -7,7 +7,7 @@ import {
 
 import Subheader from "../../components/common/Subheader";
 
-// import { WIDGETS } from "./helpers";
+import { WIDGETS } from "./helpers";
 
 const PredictiveAnalytics = () => {
   return (
@@ -17,7 +17,7 @@ const PredictiveAnalytics = () => {
         showSaveSchedule={false}
       />
       <ContentContainer>
-        {/* {
+        {
           !!WIDGETS?.length && WIDGETS.map((row, index) => (
             <Row key={row[0]?.widgetId} index={index}>
               {
@@ -32,7 +32,7 @@ const PredictiveAnalytics = () => {
               }
             </Row>
           ))
-        } */}
+        }
       </ContentContainer>
     </PredictiveAnalyticsContainer>
   );
