@@ -252,6 +252,8 @@ const AdvancedFilters = ({
     }
   };
 
+  if (!filters?.length) return null
+
   return (
     <AdvancedFilterContainer className={className}>
       <Icon name="filter" alt="filter" className="FilterIcon" />
