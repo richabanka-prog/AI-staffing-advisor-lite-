@@ -40,7 +40,7 @@ RUN apt-get update
 RUN npm ci
 COPY ./ /usr/src/app
 
-RUN node --max_old_space_size=4096 ./node_modules/vite/bin/vite.js
+RUN export NODE_OPTIONS=--max-old-space-size=4096
 
 RUN npm run build
 
