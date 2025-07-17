@@ -14,8 +14,8 @@
         "changeIcon": "greenUp"
       },
       {
-        "title": "Average candidates per sourcer",
-        "value": 24,
+        "title": "Risky positions",
+        "value": "678 (28.3%)",
         "icon": "warning",
         "change": "2 from last month",
         "changeIcon": "greenUp"

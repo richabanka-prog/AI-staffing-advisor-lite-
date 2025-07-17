@@ -94,7 +94,7 @@ export const RecommendationCard = styled.div`
   padding: 1rem;
   background: #FCFCFF;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.5rem;
   box-shadow: 0 1px 2px rgba(16, 30, 54, 0.04);
 `;

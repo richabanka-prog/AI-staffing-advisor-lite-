@@ -20,6 +20,13 @@ const tabs = [
   { title: 'Impacted Jobs' },
 ]
 
+const ICON_MAP = {
+  "Critical": "critical",
+  "Conversion drop": "trend-down-yellow",
+  "Quick wins": "check-circle",
+  "Proactive": "proactive",
+}
+
 const DetailedInsights = ({
   data,
   onClose
@@ -30,8 +37,8 @@ const DetailedInsights = ({
     <DetailedInsightsContainer>
       <Header>
         <TitleContainer>
-          <IconContainer type={data.type}>
-            <Icon name={data.icon} />
+          <IconContainer type={data.tags}>
+            <Icon name={ICON_MAP[data.tags]} />
           </IconContainer>
           <TitleSubtitle>
             <Title>{data.title}</Title>
@@ -51,8 +58,8 @@ const DetailedInsights = ({
           </Tab>
         ))}
       </TabsContainer>
-      {activeTab.title === 'Summary' && <Summary />}
-      {activeTab.title === 'Impacted Jobs' && <ImpactedJobs />}
+      {activeTab.title === 'Summary' && <Summary data={data} />}
+      {activeTab.title === 'Impacted Jobs' && <ImpactedJobs insight={data} />}
     </DetailedInsightsContainer>
   );
 };

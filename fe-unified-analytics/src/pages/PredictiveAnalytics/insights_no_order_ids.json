@@ -1,0 +1,569 @@
+[
+  {
+    "id": 1,
+    "title": "Critical: 23% of jobs are high-risk with 0.73 difficulty score",
+    "description": "High prevalence of difficult-to-fill positions indicates systemic recruitment challenges. Average fill probability is only 3.0% for high-risk jobs.",
+    "category": "Risk Management",
+    "priority": "high",
+    "dimension": "Risk Analysis",
+    "dimension_value": "23% High Risk",
+    "what_happened": "1892 jobs (23%) are HIGH_RISK or VERY_HIGH_RISK with 0.73 average difficulty",
+    "why_happened": "Market competition, uncompetitive salaries, rare skillsets, or undesirable locations",
+    "business_impact": "Addressing high-risk jobs could improve fill rates by 47% and reduce time-to-fill",
+    "created_at": "2025-07-16T20:34:37.600435",
+    "recommendations": [
+      {
+        "actions": [
+          "Increase salary by 10-15% for 1892 high-risk jobs to boost fill rate by 15%.",
+          "Renegotiate client terms for 1892 jobs to reduce fill time by 5 days.",
+          "Partner with local trade schools to increase sourcing by 25% for high-risk roles.",
+          "Assign senior recruiters to 1892 high-risk jobs to improve conversion rates."
+        ],
+        "expected_outcome": "Reduce high-risk job count by 30% within 2 weeks, improving fill rate and revenue."
+      }
+    ],
+    "tags": [
+      "Critical"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Immediate Action Required: 401 VERY_HIGH_RISK jobs need escalation",
+    "description": "Jobs with difficulty scores up to 0.94 require specialized attention and client negotiation.",
+    "category": "Risk Escalation",
+    "priority": "high",
+    "dimension": "Risk Analysis",
+    "dimension_value": "401 VERY_HIGH_RISK",
+    "what_happened": "401 jobs with VERY_HIGH_RISK labels and difficulty scores up to 0.94",
+    "why_happened": "Extremely challenging requirements, uncompetitive compensation, or market shortages",
+    "business_impact": "Preventing these jobs from failing could save 3970 potential placements",
+    "created_at": "2025-07-16T20:34:37.602929",
+    "recommendations": [
+      {
+        "actions": [
+          "Increase salary by 15% for 401 very high-risk jobs to reduce time-to-fill by 7 days.",
+          "Schedule urgent client meetings to renegotiate requirements for 401 jobs.",
+          "Allocate specialized recruiters to these positions to improve fill probability by 20%.",
+          "Use headhunting and referral programs to source rare skillsets for these jobs."
+        ],
+        "expected_outcome": "Prevent 3970 potential placement losses and reduce average fill time."
+      }
+    ],
+    "tags": [
+      "Critical"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Funnel Breakdown: 3523 jobs have <10% fill probability",
+    "description": "Significant portion of jobs face recruitment barriers, indicating process inefficiencies or market challenges.",
+    "category": "Process Optimization",
+    "priority": "high",
+    "dimension": "Funnel Analysis",
+    "dimension_value": "3523 Low Probability",
+    "what_happened": "3523 jobs (42%) have <10% fill probability",
+    "why_happened": "Insufficient candidate engagement, uncompetitive offerings, or slow recruitment processes",
+    "business_impact": "Improving funnel efficiency could increase fill rates by 15-25%",
+    "created_at": "2025-07-16T20:34:37.604403",
+    "recommendations": [
+      {
+        "actions": [
+          "Automate candidate engagement for 3523 low-probability jobs to increase fill probability by 20%.",
+          "Reduce screening-to-interview time by 3 days for 3523 jobs.",
+          "Revise job requirements for 500 hardest-to-fill jobs to expand candidate pool by 15%.",
+          "Launch targeted sourcing campaigns for 3523 jobs with <10% fill probability."
+        ],
+        "expected_outcome": "Increase fill probability by 20% for low-probability jobs and reduce average fill time by 5 days."
+      }
+    ],
+    "tags": [
+      "Conversion drop"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Critical Funnel Issue: 2794 jobs have <5% fill probability",
+    "description": "These jobs average 19 days to fill, indicating severe recruitment challenges.",
+    "category": "Process Optimization",
+    "priority": "high",
+    "dimension": "Funnel Analysis",
+    "dimension_value": "2794 Very Low Probability",
+    "what_happened": "2794 jobs with <5% fill probability and 19 days average time-to-fill",
+    "why_happened": "Severe market challenges, uncompetitive compensation, or process inefficiencies",
+    "business_impact": "Addressing these jobs could prevent 20711 potential losses",
+    "created_at": "2025-07-16T20:34:37.604560",
+    "recommendations": [
+      {
+        "actions": [
+          "Schedule urgent client consultations for 2794 jobs to adjust requirements and increase fill probability by 25%.",
+          "Increase salary offers by 10% for 2794 jobs to reduce time-to-fill by 4 days.",
+          "Deploy aggressive sourcing campaigns to double candidate pipeline for these jobs.",
+          "Implement weekly progress reviews for all jobs with <5% fill probability."
+        ],
+        "expected_outcome": "Prevent 20711 potential placement losses and improve fill rates."
+      }
+    ],
+    "tags": [
+      "Conversion drop"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Time-to-Fill Challenge: 450 jobs take >30 days to fill",
+    "description": "Average time-to-fill is 13.8 days, with 450 jobs taking over 30 days.",
+    "category": "Time Optimization",
+    "priority": "high",
+    "dimension": "Time-to-Fill Analysis",
+    "dimension_value": "450 Long Fill Jobs",
+    "what_happened": "450 jobs (5%) take >30 days to fill",
+    "why_happened": "Complex requirements, uncompetitive compensation, or inefficient processes",
+    "business_impact": "Reducing time-to-fill by 20% could improve revenue by $4,500,000",
+    "created_at": "2025-07-16T20:34:37.605807",
+    "recommendations": [
+      {
+        "actions": [
+          "Automate screening for 450 jobs to reduce time-to-fill by 5 days.",
+          "Increase sourcing efforts by 20% for long-fill jobs to expand candidate pool.",
+          "Set up weekly progress reviews for all jobs taking >30 days to fill.",
+          "Revise job requirements for 100 hardest-to-fill jobs to reduce fill time by 7 days."
+        ],
+        "expected_outcome": "Reduce average time-to-fill by 20% for 450 jobs and increase revenue by $4,500,000."
+      }
+    ],
+    "tags": [
+      "Critical"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Regional Performance Alert: Adecco Affiliated has 10.5% fill rate",
+    "description": "Region Adecco Affiliated shows poor performance with low fill rates and high time-to-fill.",
+    "category": "Regional Performance",
+    "priority": "medium",
+    "dimension": "Hierarchy Analysis",
+    "dimension_value": "Adecco Affiliated",
+    "what_happened": "Region Adecco Affiliated has 10.5% fill rate and 19.0 days time-to-fill",
+    "why_happened": "Market conditions, recruiter capacity, or client relationships in this region",
+    "business_impact": "Improving Adecco Affiliated performance could increase regional revenue by 25%",
+    "created_at": "2025-07-16T20:34:37.608776",
+    "recommendations": [
+      {
+        "actions": [
+          "Allocate 15% more recruiters to Adecco Affiliated to increase fill rate by 10%.",
+          "Launch region-specific sourcing campaigns to reduce time-to-fill by 5 days.",
+          "Conduct client relationship reviews for all major accounts in Adecco Affiliated.",
+          "Implement monthly performance tracking for Adecco Affiliated recruiters."
+        ],
+        "expected_outcome": "Increase fill rate by 15% in Adecco Affiliated region and reduce average fill time by 4 days."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Client Performance Alert: 603 MANUFACTURING has 11.4% fill rate",
+    "description": "Client 603 MANUFACTURING shows poor performance with 8 total positions.",
+    "category": "Client Relationship",
+    "priority": "medium",
+    "dimension": "Client Analysis",
+    "dimension_value": "603 MANUFACTURING",
+    "what_happened": "Client 603 MANUFACTURING has 11.4% fill rate across 8 positions",
+    "why_happened": "Client requirements, compensation, or relationship issues",
+    "business_impact": "Improving 603 MANUFACTURING performance could generate $400,000 additional revenue",
+    "created_at": "2025-07-16T20:34:37.611767",
+    "recommendations": [
+      {
+        "actions": [
+          "Schedule quarterly business reviews with 603 MANUFACTURING to align on hiring goals.",
+          "Recommend salary increases of 10% for underperforming roles to boost fill rate by 15%.",
+          "Implement dedicated account management for 603 MANUFACTURING to reduce time-to-fill by 5 days.",
+          "Provide client-specific market insights to improve job requirements and candidate fit."
+        ],
+        "expected_outcome": "Increase fill rate by 20% for 603 MANUFACTURING and reduce average fill time by 4 days."
+      }
+    ],
+    "tags": [
+      "Client/Recruiter issue"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Revenue Opportunity: $2,442,234,918 potential revenue improvement",
+    "description": "Current fill rate of 21.4% represents significant revenue opportunity.",
+    "category": "Revenue Optimization",
+    "priority": "high",
+    "dimension": "Business Outcomes",
+    "dimension_value": "$2,442,234,918 Opportunity",
+    "what_happened": "Current fill rate of 21.4% across 62157 positions",
+    "why_happened": "Process inefficiencies, market challenges, or resource constraints",
+    "business_impact": "Improving fill rate by 10% could generate $244,223,492 additional revenue",
+    "created_at": "2025-07-16T20:34:37.613699",
+    "recommendations": [
+      {
+        "actions": [
+          "Increase recruiter incentives by 20% for high-priority jobs to boost fill rate by 10%.",
+          "Automate candidate engagement for all open jobs to reduce time-to-fill by 3 days.",
+          "Invest in advanced sourcing tools to expand candidate pool by 15%.",
+          "Launch targeted training programs to improve recruiter efficiency by 10%."
+        ],
+        "expected_outcome": "Increase fill rate by 10% to generate $244,223,492 additional revenue and reduce average fill time."
+      }
+    ],
+    "tags": [
+      "Quick wins"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Quick Win Opportunity: 538 jobs have 75.4% fill probability",
+    "description": "High-probability jobs that can be prioritized for immediate revenue impact.",
+    "category": "Revenue Optimization",
+    "priority": "high",
+    "dimension": "Quick Wins",
+    "dimension_value": "538 jobs",
+    "what_happened": "538 jobs show high fill probability and fast time-to-fill.",
+    "why_happened": "Competitive compensation, strong market demand, and good job descriptions.",
+    "business_impact": "Potential $543,300,000 revenue if filled within 30 days.",
+    "created_at": "2025-07-16T20:34:37.614174",
+    "recommendations": [
+      {
+        "actions": [
+          "Assign 10% more recruiters to 538 quick-win jobs to close 50% within 5 days.",
+          "Expedite screening and candidate processing to fill 405 jobs in under 2 weeks.",
+          "Offer fast-track incentives for recruiters who fill these jobs within 7 days.",
+          "Highlight high-probability jobs in daily standups to ensure focus and accountability."
+        ],
+        "expected_outcome": "Fill 405 jobs (75%) within 30 days, generating $543,300,000 revenue."
+      }
+    ],
+    "tags": [
+      "Quick wins"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "High Withdrawal Rate: Administrative has 350.4% withdrawal rate",
+    "description": "Category Administrative shows high candidate withdrawal rates.",
+    "category": "Candidate Experience",
+    "priority": "medium",
+    "dimension": "Withdrawal Analysis",
+    "dimension_value": "Administrative",
+    "what_happened": "350.4% of candidates withdrew from Administrative jobs",
+    "why_happened": "Poor candidate experience, long processes, or better offers elsewhere",
+    "business_impact": "Reducing withdrawals in Administrative could improve fill rates by 15%",
+    "created_at": "2025-07-16T20:34:37.615563",
+    "recommendations": [
+      {
+        "actions": [
+          "Shorten interview cycles by 2 days for Administrative jobs to reduce withdrawals by 30%.",
+          "Implement candidate feedback surveys for all Administrative submissions.",
+          "Offer retention incentives for candidates in long-fill roles to reduce drop-off by 20%.",
+          "Streamline communication with candidates to improve experience and reduce withdrawals."
+        ],
+        "expected_outcome": "Reduce withdrawal rate by 50% in Administrative and increase fill rate by 10%."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Client Intelligence: !PRE-SCREEN PAY ONLY CORP USE ONLY represents $1,450,000 opportunity",
+    "description": "High-value client !PRE-SCREEN PAY ONLY CORP USE ONLY has significant improvement potential.",
+    "category": "Client Intelligence",
+    "priority": "high",
+    "dimension": "Client Analysis",
+    "dimension_value": "!PRE-SCREEN PAY ONLY CORP USE ONLY",
+    "what_happened": "Client !PRE-SCREEN PAY ONLY CORP USE ONLY has 33.3% fill rate across 29 positions",
+    "why_happened": "Client relationship issues, process inefficiencies, or market challenges",
+    "business_impact": "Improving !PRE-SCREEN PAY ONLY CORP USE ONLY performance could generate $435,000 additional revenue",
+    "created_at": "2025-07-16T20:34:37.618597",
+    "recommendations": [
+      {
+        "actions": [
+          "Assign dedicated account manager to !PRE-SCREEN PAY ONLY CORP USE ONLY to improve fill rate by 15%.",
+          "Conduct client needs assessment to identify and resolve bottlenecks for !PRE-SCREEN PAY ONLY CORP USE ONLY.",
+          "Develop customized recruitment strategies for !PRE-SCREEN PAY ONLY CORP USE ONLY to reduce time-to-fill by 5 days.",
+          "Implement quarterly performance reviews to ensure continuous improvement."
+        ],
+        "expected_outcome": "Increase fill rate by 30% for !PRE-SCREEN PAY ONLY CORP USE ONLY and reduce average fill time by 4 days."
+      }
+    ],
+    "tags": [
+      "Client/Recruiter issue"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Order Quality Alert: 396 low-quality orders identified",
+    "description": "Orders with high difficulty and low fill probability may need review.",
+    "category": "Order Quality",
+    "priority": "medium",
+    "dimension": "Quality Analysis",
+    "dimension_value": "396 Orders",
+    "what_happened": "396 orders have high difficulty and low fill probability",
+    "why_happened": "Unrealistic requirements, poor job descriptions, or market mismatches",
+    "business_impact": "Improving order quality could increase overall fill rates by 10%",
+    "created_at": "2025-07-16T20:34:37.620118",
+    "recommendations": [
+      {
+        "actions": [
+          "Review and revise job requirements for 396 low-quality orders to improve fill probability by 15%.",
+          "Implement order quality scoring for all new orders to reduce low-quality submissions by 20%.",
+          "Provide recruiter training on writing effective job descriptions for these orders.",
+          "Set up approval gates for all orders with DIFFICULTY_SCORE > 0.8."
+        ],
+        "expected_outcome": "Improve fill rates by 10% through better order quality and reduce time-to-fill by 3 days."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Sourcing Strategy Alert: 4059 jobs have poor sourcing efficiency",
+    "description": "Jobs with low sourced-to-submission conversion rates need sourcing strategy review.",
+    "category": "Sourcing Strategy",
+    "priority": "medium",
+    "dimension": "Sourcing Analysis",
+    "dimension_value": "4059 Jobs",
+    "what_happened": "4059 jobs have low sourced-to-submission conversion",
+    "why_happened": "Poor sourcing quality, wrong channels, or inefficient processes",
+    "business_impact": "Improving sourcing efficiency could increase submissions by 30%",
+    "created_at": "2025-07-16T20:34:37.620838",
+    "recommendations": [
+      {
+        "actions": [
+          "Switch 30% of sourcing budget to top-performing channels for 4059 jobs.",
+          "Implement candidate targeting improvements to increase submissions by 25% for these jobs.",
+          "Provide sourcing training to recruiters handling low-efficiency jobs to improve conversion.",
+          "Track and report sourcing efficiency metrics monthly for all jobs with <20% conversion."
+        ],
+        "expected_outcome": "Increase sourced-to-submission conversion by 30% for 4059 jobs and reduce time-to-fill by 4 days."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Redeployment Opportunity: 331 high-probability open jobs",
+    "description": "Open jobs with high fill probability represent immediate redeployment opportunities.",
+    "category": "Redeployment",
+    "priority": "high",
+    "dimension": "Opportunity Analysis",
+    "dimension_value": "331 Jobs",
+    "what_happened": "331 open jobs have >70% fill probability",
+    "why_happened": "Strong market demand, good job descriptions, or competitive compensation",
+    "business_impact": "Filling these jobs could generate $11,585,000 revenue",
+    "created_at": "2025-07-16T20:34:37.622170",
+    "recommendations": [
+      {
+        "actions": [
+          "Assign top recruiters to 331 high-probability jobs to fill 70% within 30 days.",
+          "Expedite candidate processing for these roles to reduce time-to-fill by 5 days.",
+          "Provide premium sourcing tools to recruiters working on these jobs.",
+          "Set up daily progress tracking for all high-probability open jobs."
+        ],
+        "expected_outcome": "Fill 231 jobs within 30 days and increase revenue."
+      }
+    ],
+    "tags": [
+      "Critical"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Geographic Challenge: Adecco Affiliated has 0.62 difficulty score",
+    "description": "Region Adecco Affiliated shows high difficulty with low fill rates.",
+    "category": "Geographic Strategy",
+    "priority": "medium",
+    "dimension": "Geographic Analysis",
+    "dimension_value": "Adecco Affiliated",
+    "what_happened": "Region Adecco Affiliated has 0.62 difficulty and 10.5% fill rate",
+    "why_happened": "Market conditions, talent shortages, or competitive landscape in this region",
+    "business_impact": "Improving Adecco Affiliated performance could generate $20,390,000 additional revenue",
+    "created_at": "2025-07-16T20:34:37.623828",
+    "recommendations": [
+      {
+        "actions": [
+          "Conduct market analysis for Adecco Affiliated to identify talent shortages and adjust sourcing.",
+          "Increase salary offers by 8% for jobs in Adecco Affiliated to improve fill rate by 10%.",
+          "Implement region-specific training for recruiters to reduce time-to-fill by 4 days.",
+          "Partner with local organizations to expand candidate pool in Adecco Affiliated."
+        ],
+        "expected_outcome": "Increase fill rate by 15% in Adecco Affiliated region and reduce average fill time by 3 days."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Salary Competitiveness Alert: 397 jobs may have compensation issues",
+    "description": "Jobs with very low fill rates and high difficulty likely have uncompetitive compensation.",
+    "category": "Compensation Strategy",
+    "priority": "high",
+    "dimension": "Salary Analysis",
+    "dimension_value": "397 Jobs",
+    "what_happened": "397 jobs have <15% fill rate with >0.8 difficulty",
+    "why_happened": "Uncompetitive salaries, poor benefits, or below-market compensation",
+    "business_impact": "Improving compensation could increase fill rates by 25% for these jobs",
+    "created_at": "2025-07-16T20:34:37.624453",
+    "recommendations": [
+      {
+        "actions": [
+          "Conduct comprehensive market compensation analysis",
+          "Review and adjust salary ranges for affected jobs",
+          "Improve benefits and perks packages",
+          "Implement performance-based compensation structures"
+        ],
+        "expected_outcome": "Increase fill rates by 25% for 397 jobs"
+      }
+    ],
+    "tags": [
+      "Compensation issue"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Job Category Alert: Administrative has 19.7% fill rate",
+    "description": "Category Administrative shows poor performance across 1783 positions.",
+    "category": "Category Strategy",
+    "priority": "medium",
+    "dimension": "Category Analysis",
+    "dimension_value": "Administrative",
+    "what_happened": "Category Administrative has 19.7% fill rate with 0.47 difficulty",
+    "why_happened": "Skill shortages, high competition, or uncompetitive offerings in this category",
+    "business_impact": "Improving Administrative performance could generate $26,745,000 additional revenue",
+    "created_at": "2025-07-16T20:34:37.625751",
+    "recommendations": [
+      {
+        "actions": [
+          "Increase salary offers by 10% for Administrative jobs to boost fill rate by 15%.",
+          "Launch specialized recruiter training for Administrative jobs.",
+          "Partner with industry groups to expand candidate pool for Administrative.",
+          "Implement category-specific sourcing campaigns to reduce time-to-fill by 3 days."
+        ],
+        "expected_outcome": "Increase fill rate by 20% in Administrative category and reduce average fill time by 3 days."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Regional Performance Alert: Adecco Affiliated has 10.5% fill rate",
+    "description": "High-volume region Adecco Affiliated shows poor performance with 2039 positions.",
+    "category": "Regional Performance",
+    "priority": "high",
+    "dimension": "Regional Analysis",
+    "dimension_value": "Adecco Affiliated",
+    "what_happened": "Region Adecco Affiliated has 10.5% fill rate across 2039 positions",
+    "why_happened": "Regional market conditions, recruiter capacity, or process inefficiencies",
+    "business_impact": "Improving Adecco Affiliated performance could generate $25,487,500 additional revenue",
+    "created_at": "2025-07-16T20:34:37.627392",
+    "recommendations": [
+      {
+        "actions": [
+          "Allocate 15% more recruiters to Adecco Affiliated to increase fill rate by 10%.",
+          "Launch region-specific sourcing campaigns to reduce time-to-fill by 5 days.",
+          "Conduct client relationship reviews for all major accounts in Adecco Affiliated.",
+          "Implement monthly performance tracking for Adecco Affiliated recruiters."
+        ],
+        "expected_outcome": "Increase fill rate by 20% in Adecco Affiliated region and reduce average fill time by 4 days."
+      }
+    ],
+    "tags": [
+      "Critical"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Subbrand Performance Alert: Adecco Financial Staffing has 11.0% fill rate",
+    "description": "Subbrand Adecco Financial Staffing shows poor performance with 1025 positions.",
+    "category": "Subbrand Performance",
+    "priority": "medium",
+    "dimension": "Subbrand Analysis",
+    "dimension_value": "Adecco Financial Staffing",
+    "what_happened": "Subbrand Adecco Financial Staffing has 11.0% fill rate with 0.59 difficulty",
+    "why_happened": "Subbrand-specific challenges, market positioning, or process issues",
+    "business_impact": "Improving Adecco Financial Staffing performance could generate $15,375,000 additional revenue",
+    "created_at": "2025-07-16T20:34:37.629025",
+    "recommendations": [
+      {
+        "actions": [
+          "Audit subbrand processes for Adecco Financial Staffing to identify inefficiencies and reduce fill time by 4 days.",
+          "Pilot specialized recruiter training for Adecco Financial Staffing jobs to boost fill rate by 10%.",
+          "Revise subbrand messaging to attract 15% more candidates for Adecco Financial Staffing jobs.",
+          "Implement subbrand-specific sourcing strategies to improve fill probability."
+        ],
+        "expected_outcome": "Increase fill rate by 25% for Adecco Financial Staffing subbrand and reduce average fill time by 3 days."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Cost Center Alert: 20001.0 has 16.9% fill rate",
+    "description": "Cost center 20001.0 shows poor performance with 372.0 positions.",
+    "category": "Cost Center Alert",
+    "priority": "medium",
+    "dimension": "Cost Center Analysis",
+    "dimension_value": 20001.0,
+    "what_happened": "Cost center 20001.0 has 16.9% fill rate with 0.67 difficulty",
+    "why_happened": "Cost center-specific challenges, budget constraints, or process inefficiencies",
+    "business_impact": "Improving 20001.0 performance could generate $5,580,000 additional revenue",
+    "created_at": "2025-07-16T20:34:37.630767",
+    "recommendations": [
+      {
+        "actions": [
+          "Review cost center budget and reallocate 10% more resources to 20001.0.",
+          "Optimize cost center-specific processes to reduce time-to-fill by 5 days.",
+          "Implement cost center performance metrics and track monthly for 20001.0.",
+          "Provide targeted recruiter training for 20001.0 jobs to boost fill rate by 10%."
+        ],
+        "expected_outcome": "Increase fill rate by 20% for 20001.0 cost center and reduce average fill time by 4 days."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Branch Operations Alert: 020001 Branch - New York NY has 16.9% fill rate",
+    "description": "Branch 020001 Branch - New York NY shows poor performance with 372 positions.",
+    "category": "Branch Operations",
+    "priority": "medium",
+    "dimension": "Branch Analysis",
+    "dimension_value": "020001 Branch - New York NY",
+    "what_happened": "Branch 020001 Branch - New York NY has 16.9% fill rate with 0.67 difficulty",
+    "why_happened": "Branch-specific challenges, local market conditions, or operational issues",
+    "business_impact": "Improving 020001 Branch - New York NY performance could generate $4,650,000 additional revenue",
+    "created_at": "2025-07-16T20:34:37.632473",
+    "recommendations": [
+      {
+        "actions": [
+          "Conduct branch performance review for 020001 Branch - New York NY and reallocate 10% more recruiters.",
+          "Implement branch-specific improvement initiatives to reduce time-to-fill by 5 days.",
+          "Provide additional recruiter training and support for 020001 Branch - New York NY jobs.",
+          "Review local market strategies to attract 15% more candidates for 020001 Branch - New York NY jobs."
+        ],
+        "expected_outcome": "Increase fill rate by 20% for 020001 Branch - New York NY branch and reduce average fill time by 4 days."
+      }
+    ],
+    "tags": [
+      "Strategic opportunity"
+    ]
+  }
+]

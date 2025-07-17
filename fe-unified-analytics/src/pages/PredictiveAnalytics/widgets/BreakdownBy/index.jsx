@@ -37,6 +37,8 @@ const BreakdownBy = ({ data }) => {
       setSortSelection(ss => ss || data.filters[0]);
   }, [data?.filters?.length]);
 
+  console.log({ data })
+
   return (
     <BreakdownByContainer>
       <Header>
@@ -69,7 +71,7 @@ const BreakdownBy = ({ data }) => {
         !!columns?.length && (
           <TableContainer>
             <DataTable
-              data={data?.rows || []}
+              data={data || []}
               columns={columns}
               headerOptionsEnabled={false}
               page={page}

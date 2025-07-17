@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { renderToStaticMarkup } from "react-dom/server";
@@ -39,14 +39,113 @@ const DATA = [
 ]
 
 const RegionalPerformanceAnalysis = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "Time to fill", display: "Time to fill" });
+  const [selectedMetric, setSelectedMetric] = useState({ key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", suffix: "days" });
   const [selectedRegion, setSelectedRegion] = useState({ key: "All regions", display: "All regions" });
-  const [selectedCostCenters, setSelectedCostCenters] = useState({ key: "Cost centers", display: "Cost centers" });
-  const [selectedBranch, setSelectedBranch] = useState({ key: "Branch", display: "Branch" });
+  const [selectedSubBrand, setSelectedSubBrand] = useState({ key: "All sub-brands", display: "All sub-brands" });
+  const [selectedCostCenters, setSelectedCostCenters] = useState({ key: "All cost centers", display: "All cost centers" });
+  const [selectedBranch, setSelectedBranch] = useState({ key: "All branches", display: "All branches" });
+
+  const regions = useMemo(() => {
+    const allRegions = { key: "All regions", display: "All regions" }
+    const regions = [...new Set(data.map(item => item.REGION))]
+    return [allRegions, ...regions.map(region => ({ key: region, display: region }))]
+  }, [data])
+
+  const subBrands = useMemo(() => {
+    const all = { key: "All sub-brands", display: "All sub-brands" }
+    if (selectedRegion.key === "All regions") return [all]
+    const regionData = data.filter(item => item.REGION === selectedRegion.key)
+    const subBrands = [...new Set(regionData.map(item => item.SUBBRAND))]
+    return [all, ...subBrands.map(subBrand => ({ key: subBrand, display: subBrand }))]
+  }, [data, selectedRegion])
+
+  const costCenters = useMemo(() => {
+    const all = { key: "All cost centers", display: "All cost centers" }
+    if (selectedSubBrand.key === "All sub-brands") return [all]
+    const regionData = data.filter(item => item.REGION === selectedRegion.key)
+    const subBrandData = regionData.filter(item => item.SUBBRAND === selectedSubBrand.key)
+    const costCenters = [...new Set(subBrandData.map(item => item.COST_CENTER))]
+    return [all, ...costCenters.map(costCenter => ({ key: costCenter, display: costCenter }))]
+  }, [data, selectedSubBrand, selectedRegion])
+
+  const branches = useMemo(() => {
+    const all = { key: "All branches", display: "All branches" }
+    if (selectedCostCenters.key === "All cost centers") return [all]
+    const regionData = data.filter(item => item.REGION === selectedRegion.key)
+    const subBrandData = regionData.filter(item => item.SUBBRAND === selectedSubBrand.key)
+    const costCenterData = subBrandData.filter(item => item.COST_CENTER === selectedCostCenters.key)
+    const branches = [...new Set(costCenterData.map(item => item.BRANCH_NAME))]
+    return [all, ...branches.map(branch => ({ key: branch, display: branch }))]
+  }, [data, selectedCostCenters, selectedSubBrand, selectedRegion])
+
+  const filteredData = useMemo(() => {
+    let filtered = data
+    if (selectedRegion.key === "All regions") {
+      const categories = [...new Set(filtered.map(item => item.REGION))]
+      return categories.reduce((acc, category) => ({
+        ...acc,
+        [category]: {
+          [selectedMetric.key]: selectedMetric.type === "average"
+            ? filtered.filter(item => item.REGION === category).reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / filtered.filter(item => item.REGION === category).length
+            : filtered.filter(item => item.REGION === category).reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / filtered.filter(item => item.REGION === category).length,
+        }
+      }), {})
+    }
+    filtered = filtered.filter(item => item.REGION === selectedRegion.key)
+    if (selectedSubBrand.key === "All sub-brands") {
+      const categories = [...new Set(filtered.map(item => item.SUBBRAND))]
+      return categories.reduce((acc, category) => ({
+        ...acc,
+        [category]: {
+          [selectedMetric.key]: selectedMetric.type === "average"
+            ? filtered.filter(item => item.SUBBRAND === category).reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / filtered.filter(item => item.SUBBRAND === category).length
+            : filtered.filter(item => item.SUBBRAND === category).reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / filtered.filter(item => item.SUBBRAND === category).length,
+        }
+      }), {})
+    }
+    filtered = filtered.filter(item => item.SUBBRAND === selectedSubBrand.key)
+    if (selectedCostCenters.key === "All cost centers") {
+      const categories = [...new Set(filtered.map(item => item.COST_CENTER))]
+      return categories.reduce((acc, category) => ({
+        ...acc,
+        [category]: {
+          [selectedMetric.key]: selectedMetric.type === "average"
+            ? filtered.filter(item => item.COST_CENTER === category).reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / filtered.filter(item => item.COST_CENTER === category).length
+            : filtered.filter(item => item.COST_CENTER === category).reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / filtered.filter(item => item.COST_CENTER === category).length,
+        }
+      }), {})
+    }
+    filtered = filtered.filter(item => item.COST_CENTER === selectedCostCenters.key)
+    if (selectedBranch.key === "All branches") {
+      const categories = [...new Set(filtered.map(item => item.BRANCH_NAME))]
+      return categories.reduce((acc, category) => ({
+        ...acc,
+        [category]: {
+          [selectedMetric.key]: selectedMetric.type === "average"
+            ? filtered.filter(item => item.BRANCH_NAME === category).reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / filtered.filter(item => item.BRANCH_NAME === category).length
+            : filtered.filter(item => item.BRANCH_NAME === category).reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / filtered.filter(item => item.BRANCH_NAME === category).length,
+        }
+      }), {})
+    }
+    filtered = filtered.filter(item => item.BRANCH_NAME === selectedBranch.key)
+    const categories = [...new Set(filtered.map(item => item.BRANCH_NAME))]
+    return categories.reduce((acc, category) => ({
+      ...acc,
+      [category]: {
+        [selectedMetric.key]: selectedMetric.type === "average"
+          ? filtered.filter(item => item.BRANCH_NAME === category).reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / filtered.filter(item => item.BRANCH_NAME === category).length
+          : filtered.filter(item => item.BRANCH_NAME === category).reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / filtered.filter(item => item.BRANCH_NAME === category).length,
+      }
+    }), {})
+  }, [data, selectedRegion, selectedSubBrand, selectedCostCenters, selectedBranch, selectedMetric])
+
+  const categories = useMemo(() => {
+    return Object.keys(filteredData)
+  }, [filteredData, selectedRegion, selectedSubBrand, selectedCostCenters, selectedBranch])
 
   const series = [{
     name: selectedMetric.display,
-    data: DATA.map(item => item[selectedMetric.key]),
+    data: Object.values(filteredData).map(item => item[selectedMetric.key]),
     showInLegend: false,
   }]
 
@@ -60,7 +159,7 @@ const RegionalPerformanceAnalysis = ({ data }) => {
       text: null,
     },
     xAxis: {
-      categories: DATA.map(item => item.region),
+      categories
     },
     yAxis: {
       title: {
@@ -87,7 +186,7 @@ const RegionalPerformanceAnalysis = ({ data }) => {
           <ChartTooltip
             title={this.x}
             label={this.series.name}
-            value={this.y.toString()}
+            value={this.y.toFixed(2)}
           />
         );
       },
@@ -97,6 +196,18 @@ const RegionalPerformanceAnalysis = ({ data }) => {
     },
   };
 
+  const metricValue = useMemo(() => {
+    return Object.values(filteredData).reduce((acc, item) => acc + item[selectedMetric.key], 0) / Object.values(filteredData).length
+  }, [filteredData, selectedMetric])
+
+  const lastSelectedLevel = useMemo(() => {
+    if (selectedBranch.key !== "All branches") return `${selectedBranch.display} branch`
+    if (selectedCostCenters.key !== "All cost centers") return `${selectedCostCenters.display} cost center`
+    if (selectedSubBrand.key !== "All sub-brands") return `${selectedSubBrand.display} sub-brand`
+    if (selectedRegion.key !== "All regions") return `${selectedRegion.display} region`
+    return "All regions"
+  }, [selectedBranch, selectedCostCenters, selectedSubBrand, selectedRegion])
+
   return (
     <RegionalPerformanceAnalysisContainer>
       <Header>
@@ -105,33 +216,21 @@ const RegionalPerformanceAnalysis = ({ data }) => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Time to fill", display: "Time to fill" },
-            { key: "Fill probability", display: "Fill probability" },
-            { key: "Risk score", display: "Risk score" }
+            { key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", suffix: "days" },
+            { key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED", display: "Fill probability", type: "percentage", suffix: "%" },
+            { key: "NORMALIZED_TTF_RISK_SCORE", display: "Risk score", type: "percentage", suffix: "%" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
           customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
         />
-        {/* <Dropdown
-          idKey="display"
-          valueKey="display"
-          options={[
-            { key: "Sourced-to-screen conversion", display: "Sourced-to-screen conversion" },
-            { key: "Sourced-to-interview conversion", display: "Sourced-to-interview conversion" },
-            { key: "Sourced-to-offer conversion", display: "Sourced-to-offer conversion" }
-          ]}
-          selected={selectedMetric}
-          onChange={(option) => setSelectedMetric(option)}
-          customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-        /> */}
       </Header>
 
       <Body>
         <MetricsContainer>
           <Metrics>
-            <MetricLabel>Avg time to fill for all regions</MetricLabel>
-            <MetricValue>23.5 days</MetricValue>
+            <MetricLabel>Avg {selectedMetric.display} for all {lastSelectedLevel}</MetricLabel>
+            <MetricValue>{metricValue.toFixed(2)} {selectedMetric.suffix}</MetricValue>
             {/* <ChangeIndicator>
             <Icon name="greenDown" />
             <span>{data.summary.change}</span>
@@ -141,13 +240,7 @@ const RegionalPerformanceAnalysis = ({ data }) => {
             <Dropdown
               idKey="display"
               valueKey="display"
-              options={[
-                { key: "All regions", display: "All regions" },
-                { key: "East", display: "East" },
-                { key: "West", display: "West" },
-                { key: "PDS US", display: "PDS US" },
-                { key: "Puerto Rico", display: "Puerto Rico" },
-              ]}
+              options={regions}
               selected={selectedRegion}
               onChange={(option) => setSelectedRegion(option)}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
@@ -155,11 +248,17 @@ const RegionalPerformanceAnalysis = ({ data }) => {
             <Dropdown
               idKey="display"
               valueKey="display"
-              options={[
-                { key: "Cost centers", display: "Cost centers" },
-                { key: "Cost center 1", display: "Cost center 1" },
-                { key: "Cost center 2", display: "Cost center 2" },
-              ]}
+              options={subBrands}
+              disabled={selectedRegion.key === "All regions"}
+              selected={selectedSubBrand}
+              onChange={(option) => setSelectedSubBrand(option)}
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            />
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={costCenters}
+              disabled={selectedSubBrand.key === "All sub-brands"}
               selected={selectedCostCenters}
               onChange={(option) => setSelectedCostCenters(option)}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
@@ -167,11 +266,8 @@ const RegionalPerformanceAnalysis = ({ data }) => {
             <Dropdown
               idKey="display"
               valueKey="display"
-              options={[
-                { key: "Branch", display: "Branch" },
-                { key: "Branch 1", display: "Branch 1" },
-                { key: "Branch 2", display: "Branch 2" },
-              ]}
+              options={branches}
+              disabled={selectedCostCenters.key == "All cost centers"}
               selected={selectedBranch}
               onChange={(option) => setSelectedBranch(option)}
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}

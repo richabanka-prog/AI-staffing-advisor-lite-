@@ -6,6 +6,8 @@ import BreakdownBy from "./widgets/BreakdownBy";
 import JobTypeBreakdown from "./widgets/JobTypeBreakdown";
 import InsightsRecommendations from "./widgets/InsightsRecommendations";
 
+import { parseData } from "./dataParsers";
+
 import data from "./data.json";
 
 export const WIDGETS = [
@@ -17,7 +19,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: OverviewWidget,
-      data: data.overview
+      data: parseData("overview")
     },
     {
       widgetId: "time-probability",
@@ -26,7 +28,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: TimeProbability,
-      data: data.time_probability
+      data: parseData("time-probability")
     },
     {
       widgetId: "source-performance-breakdown",
@@ -35,7 +37,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: SourcePerformanceBreakdown,
-      data: data.source_performance_breakdown
+      data: parseData("source-performance-breakdown")
     },
     {
       widgetId: "insights-recommendations",
@@ -44,7 +46,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: InsightsRecommendations,
-      data: data.insights_recommendations
+      data: parseData("insights-recommendations")
     },
   ],
   [
@@ -55,7 +57,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: JobTypeBreakdown,
-      data: data.job_type_breakdown
+      data: parseData("job-type-breakdown")
     },
   ],
   [
@@ -66,7 +68,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: RegionalPerformanceAnalysis,
-      data: data.regional_performance_analysis
+      data: parseData("regional-performance-analysis")
     },
   ],
   [
@@ -77,7 +79,7 @@ export const WIDGETS = [
         height: 1,
       },
       Component: BreakdownBy,
-      data: data.breakdown_by
+      data: parseData("breakdown-by")
     },
   ],
 ]

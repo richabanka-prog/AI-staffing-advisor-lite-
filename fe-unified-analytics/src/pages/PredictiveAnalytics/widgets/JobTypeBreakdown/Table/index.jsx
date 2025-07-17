@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 
 import {
   LegendsContainer,
@@ -30,7 +30,7 @@ const DATA = [
   }
 ]
 
-const Legends = ({ data, config, metricFilter, countryFilter }) => {
+const Legends = ({ data, filter }) => {
   // const legendData = parseLegendData({
   //   data,
   //   config,
@@ -40,11 +40,36 @@ const Legends = ({ data, config, metricFilter, countryFilter }) => {
 
   // const totalData = getTotalData(data, config, metricFilter, countryFilter);
 
+  const columns = useMemo(() => {
+    const metricColumn = filter.column || filter.display
+    return [
+      "JOB TYPE",
+      metricColumn,
+      // "TREND"
+    ]
+  }, [data])
+
+  const rows = useMemo(() => {
+    const categories = [...new Set(data.map(item => item.ORDER_TYPE))]
+    return categories.map((category) => {
+      const categoryData = data.filter(item => item.ORDER_TYPE === category)
+      const metricValue = filter.type === "average"
+        ? categoryData.reduce((acc, item) => acc + parseFloat(item[filter.key]), 0) / categoryData.length
+        : categoryData.reduce((acc, item) => acc + (parseFloat(item[filter.key]) * 100), 0) / categoryData.length
+      return {
+        title: category,
+        value: `${metricValue.toFixed(2)} ${filter.suffix}`,
+        trend: 2,
+        trendIcon: "greenUp"
+      }
+    })
+  }, [data, filter])
+
   return (
     <LegendsContainer>
       <Header>
         {
-          COLUMNS.map((column, index) => (
+          columns.map((column, index) => (
             <Title
               key={column}
               style={{ width: index === 0 ? "40%" : "10rem" }}
@@ -56,15 +81,15 @@ const Legends = ({ data, config, metricFilter, countryFilter }) => {
       </Header>
       <Body>
         {
-          DATA.map((item) => {
+          rows.map((item) => {
             return (
               <Row>
-                <LabelText style={{ width: "40%" }}>{item.title}</LabelText>
+                <LabelText style={{ width: "70%" }}>{item.title}</LabelText>
                 <LabelText style={{ width: "10rem" }}>{item.value}</LabelText>
-                <LabelText style={{ width: "10rem" }}>
+                {/* <LabelText style={{ width: "10rem" }}>
                   <Icon name={item.trendIcon} />
                   {item.trend}
-                </LabelText>
+                </LabelText> */}
               </Row>
             )
           })

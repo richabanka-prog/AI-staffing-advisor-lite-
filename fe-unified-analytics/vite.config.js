@@ -1,11 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-// import tailwindcss from '@tailwindcss/vite'
 import tailwindcss from 'tailwindcss'
-
+import dsv from '@rollup/plugin-dsv'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), dsv()],
   build: {
     outDir: "build",
     commonjsOptions: { transformMixedEsModules: true },

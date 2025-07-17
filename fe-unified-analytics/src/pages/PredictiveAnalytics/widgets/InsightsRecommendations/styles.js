@@ -34,6 +34,8 @@ export const TabsRow = styled.div`
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
+  max-width: 30vw;
+  padding-bottom: 1rem;
 `;
 
 export const Tab = styled.button`
@@ -89,9 +91,9 @@ export const CardIcon = styled.div`
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  ${({ type }) => type === 'critical' && css`background: #FFEBEE;`}
-  ${({ type }) => type === 'conversion' && css`background: #FFF3E0;`}
-  ${({ type }) => type === 'quick' && css`background: #E8F5E9;`}
+  ${({ type }) => type === 'Critical' && css`background: #FFEBEE;`}
+  ${({ type }) => type === 'Conversion drop' && css`background: #FFF3E0;`}
+  ${({ type }) => type === 'Quick wins' && css`background: #E8F5E9;`}
 `;
 
 export const CardContent = styled.div`
@@ -122,16 +124,16 @@ export const CardTag = styled.div`
   font-weight: 500;
   align-self: flex-start;
   background: ${({ color }) => {
-    if (color === 'red') return '#FFEBEE';
-    if (color === 'orange') return '#FFF3E0';
-    if (color === 'green') return '#E8F5E9';
+    if (color === 'Critical') return '#FFEBEE';
+    if (color === 'Conversion drop') return '#FFF3E0';
+    if (color === 'Quick wins') return '#E8F5E9';
     return '#F4F8FF';
   }
   };
   color: ${({ color }) => {
-    if (color === 'red') return '#D32F2F';
-    if (color === 'orange') return '#F57C00';
-    if (color === 'green') return '#388E3C';
+    if (color === 'Critical') return '#D32F2F';
+    if (color === 'Conversion drop') return '#F57C00';
+    if (color === 'Quick wins') return '#388E3C';
     return '#3B5BDB';
   }
   };

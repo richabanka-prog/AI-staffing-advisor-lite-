@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Container,
   Header,
@@ -67,15 +67,41 @@ const CARDS = [
     tagColor: 'orange',
   },
 ];
+const ICON_MAP = {
+  "Critical": "critical",
+  "Conversion drop": "trend-down-yellow",
+  "Quick wins": "check-circle",
+  "Proactive": "proactive",
+}
 
 const InsightsRecommendations = ({
+  data,
   onDetailedInsights
 }) => {
-  const [selectedTab, setSelectedTab] = useState('all');
+  const [selectedTab, setSelectedTab] = useState('All');
 
-  const filteredCards = selectedTab === 'all'
-    ? CARDS
-    : CARDS.filter(card => card.type === selectedTab || card.tag.toLowerCase().replace(/ /g, '') === selectedTab);
+  const tabs = useMemo(() => {
+    const all = {
+      label: "All",
+      key: "All",
+      count: data.length
+    }
+    const others = []
+    data.forEach(insight => {
+      const tag = insight.tags
+      if (!others.some(other => other.label === tag)) {
+        others.push({ label: tag, key: tag, count: 1 })
+      } else {
+        others.find(other => other.label === tag).count++
+      }
+    })
+    return [all, ...others]
+  }, [data])
+
+  const filteredInsights = useMemo(() => {
+    if (selectedTab === "All") return data
+    return data.filter(insight => insight.tags.includes(selectedTab))
+  }, [data, selectedTab])
 
   return (
     <Container>
@@ -87,7 +113,7 @@ const InsightsRecommendations = ({
         </InfoContainer>
       </Header>
       <TabsRow>
-        {TABS.map(tab => (
+        {tabs.map(tab => (
           <Tab
             key={tab.key}
             selected={selectedTab === tab.key}
@@ -99,15 +125,15 @@ const InsightsRecommendations = ({
         ))}
       </TabsRow>
       <CardList>
-        {filteredCards.map((card, idx) => (
+        {filteredInsights.map((insight, idx) => (
           <Card key={idx}>
-            <CardIcon type={card.type}>
-              <Icon name={card.icon} />
+            <CardIcon type={insight.tags}>
+              <Icon name={ICON_MAP[insight.tags]} />
             </CardIcon>
-            <CardContent onClick={() => onDetailedInsights(card)}>
-              <CardTitle>{card.title}</CardTitle>
-              <CardDescription>{card.description}</CardDescription>
-              <CardTag color={card.tagColor}>{card.tag}</CardTag>
+            <CardContent onClick={() => onDetailedInsights(insight)}>
+              <CardTitle>{insight.title}</CardTitle>
+              <CardDescription>{insight.description}</CardDescription>
+              <CardTag color={insight.tags}>{insight.tags}</CardTag>
             </CardContent>
             <Icon name="arrow-right" />
           </Card>

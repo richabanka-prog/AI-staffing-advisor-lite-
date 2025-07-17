@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { renderToStaticMarkup } from "react-dom/server";
@@ -25,24 +25,54 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const DATA = [
-  { source: "All sources", "Time to fill": 23.5, "Fill probability": 2.8, "Risk score": 3.5 },
-  { source: "Joveo", "Time to fill": 23.5, "Fill probability": 2.8, "Risk score": 3.5 },
-  { source: "Non Joveo", "Time to fill": 24.5, "Fill probability": 2.9, "Risk score": 3.6 },
-]
-
 const SourcePerformanceBreakdown = ({ data }) => {
-  const [selectedMetrics, setSelectedMetrics] = useState([
-    { key: "All sources", display: "All sources" },
-    { key: "Time to fill", display: "Time to fill" },
-  ]);
+  const [selectedSource, setSelectedSource] = useState({ key: "All sources", display: "All sources" })
+  const [selectedMetric, setSelectedMetric] = useState({ key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", suffix: "days" })
 
-  const series = [{
-    name: selectedMetrics[0].display,
-    // data: data.data.map(item => item[selectedMetrics[0].key]),
-    data: [23.5, 24.5],
-    showInLegend: false,
-  }]
+  const filteredData = useMemo(() => {
+    if (selectedSource.key === "All sources") {
+      const joveo = data.filter(item => item.SOURCE_TYPE === "Joveo")
+      const nonJoveo = data.filter(item => item.SOURCE_TYPE !== "Joveo")
+
+      const all = {
+        "Joveo": {
+          [selectedMetric.key]: selectedMetric.type === "average"
+            ? joveo.reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / joveo.length
+            : joveo.reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / joveo.length,
+        },
+        "Non Joveo": {
+          [selectedMetric.key]: selectedMetric.type === "average"
+            ? nonJoveo.reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / nonJoveo.length
+            : nonJoveo.reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / nonJoveo.length,
+        }
+      }
+      return all
+    } else {
+      const sourceTypeRows = data.filter(item => item.SOURCE_TYPE === selectedSource.key)
+      const categories = [...new Set(sourceTypeRows.map(item => item.SOURCE))]
+      return categories.reduce((acc, category) => ({
+        ...acc,
+        [category]: {
+          [selectedMetric.key]: selectedMetric.type === "average"
+            ? sourceTypeRows.filter(item => item.SOURCE === category).reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / sourceTypeRows.filter(item => item.SOURCE === category).length
+            : sourceTypeRows.filter(item => item.SOURCE === category).reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / sourceTypeRows.filter(item => item.SOURCE === category).length,
+        }
+      }), {})
+    }
+
+  }, [data, selectedSource, selectedMetric])
+
+  const categories = useMemo(() => {
+    return Object.keys(filteredData)
+  }, [filteredData])
+
+  const series = useMemo(() => {
+    return [{
+      name: selectedMetric.display,
+      data: Object.values(filteredData).map(item => item[selectedMetric.key]),
+      showInLegend: false,
+    }]
+  }, [filteredData, selectedMetric, selectedSource])
 
   const chartOptions = {
     chart: {
@@ -54,18 +84,15 @@ const SourcePerformanceBreakdown = ({ data }) => {
       text: null,
     },
     xAxis: {
-      // categories: data.data.map(item => item.Department),
-      categories: ["Joveo", "Non Joveo"],
+      categories,
     },
     yAxis: {
       title: {
-        text: `${selectedMetrics[0].display} (%)`,
+        text: `${selectedMetric.display}`,
       },
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
       gridLineDashStyle: 'ShortDash',
-      max: 100,
-      tickInterval: 20,
     },
     plotOptions: {
       column: {
@@ -84,7 +111,7 @@ const SourcePerformanceBreakdown = ({ data }) => {
           <ChartTooltip
             title={this.x}
             label={this.series.name}
-            value={this.y.toString()}
+            value={this.y.toFixed(2)}
           />
         );
       },
@@ -93,6 +120,10 @@ const SourcePerformanceBreakdown = ({ data }) => {
       enabled: false,
     },
   };
+
+  const metricValue = useMemo(() => {
+    return Object.values(filteredData).reduce((acc, item) => acc + item[selectedMetric.key], 0) / Object.values(filteredData).length
+  }, [filteredData, selectedSource, selectedMetric])
 
   return (
     <SourcePerformanceBreakdownContainer>
@@ -106,28 +137,28 @@ const SourcePerformanceBreakdown = ({ data }) => {
             { key: "Joveo", display: "Joveo" },
             { key: "Non Joveo", display: "Non Joveo" }
           ]}
-          selected={selectedMetrics[0]}
-          onChange={(option) => setSelectedMetrics(metrics => [option, metrics[1]])}
+          selected={selectedSource}
+          onChange={(option) => setSelectedSource(option)}
           customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
         />
         <Dropdown
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Time to fill", display: "Time to fill" },
-            { key: "Fill probability", display: "Fill probability" },
-            { key: "Risk score", display: "Risk score" }
+            { key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", suffix: "days" },
+            { key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED", display: "Fill probability", type: "percentage", suffix: "%" },
+            { key: "NORMALIZED_TTF_RISK_SCORE", display: "Risk score", type: "percentage", suffix: "%" }
           ]}
-          selected={selectedMetrics[1]}
-          onChange={(option) => setSelectedMetrics(metrics => [metrics[0], option])}
+          selected={selectedMetric}
+          onChange={(option) => setSelectedMetric(option)}
           customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
         />
       </Header>
 
       <MetricsContainer>
         <MetricHeader>
-          <MetricLabel>Avg time to fill for all sources</MetricLabel>
-          <MetricValue>23.5 days</MetricValue>
+          <MetricLabel>Avg {selectedMetric?.display} for {selectedSource?.display}</MetricLabel>
+          <MetricValue>{metricValue?.toFixed(2)} {selectedMetric?.suffix}</MetricValue>
           <ChangeIndicator>
             <Icon name="greenDown" />
             <span>2 days from last month</span>

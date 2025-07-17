@@ -3,12 +3,26 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/
 import { RightAlign, CardTag } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../../constants/AppConstants";
 
+const COLUMNS = [
+  { display: "Job Title", key: "ORDER_TITLE" },
+  { display: "Risk score", key: "NORMALIZED_TTF_RISK_SCORE" },
+  { display: "Job type", key: "ORDER_TYPE" },
+  { display: "Location", key: "ORDER_CITY" },
+  { display: "Days open", key: "TIME_ELAPSED" },
+  { display: "Time to fill", key: "AVG_FILL_TIME_CATEGORY" },
+  { display: "Fill probability (%)", key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED" },
+  { display: "Recruiter", key: "RECRUITER_OWNER_EMAIL" },
+  // { display: "Source", key: "REGION" },
+  // { display: "Stage", key: "ORDER_STATUS" },
+  // { display: "Best recruiter match", key: "RECRUITER_OWNER_EMAIL" },
+]
+
 export const getColumns = (data) => {
-  if (!data || !data?.columns) return [];
-  return data.columns.map((col, index) => ({
-    header: col,
-    accessorFn: (row) => row[col],
-    id: `${JSON.stringify(col)}`,
+  if (!data) return [];
+  return COLUMNS.map((col, index) => ({
+    header: col.display,
+    accessorFn: (row) => row[col.key],
+    id: `${JSON.stringify(col.key)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
       if (col === "Risk Score") return <CardTag color="red">{cell.getValue()}</CardTag>

@@ -1,5 +1,4 @@
-
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { renderToStaticMarkup } from "react-dom/server";
@@ -22,6 +21,13 @@ const DATA = Array.from({ length: 50 }, (_, i) => {
   return 250 * Math.exp(-(x * x) / 2); // Standard normal distribution formula
 });
 
+const normalise = (data, filter) => {
+  const categories = [...new Set(data.map(item => item.ORDER_TYPE))]
+  const firstCategory = categories[0]
+  const firstCategoryData = data.filter(item => item.ORDER_TYPE === firstCategory).map(item => parseFloat(item[filter.key]))
+  console.log({ firstCategoryData, filter })
+}
+
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
   right: "auto",
@@ -29,7 +35,7 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const JobTypeBreakdown = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "Time to fill", display: "Time to fill" });
+  const [selectedMetric, setSelectedMetric] = useState({ key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" });
 
   const series = [{
     name: selectedMetric.display,
@@ -56,8 +62,6 @@ const JobTypeBreakdown = ({ data }) => {
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
       gridLineDashStyle: 'ShortDash',
-      // max: 100,
-      // tickInterval: 20,
     },
     plotOptions: {
       column: {
@@ -86,6 +90,14 @@ const JobTypeBreakdown = ({ data }) => {
     },
   };
 
+  const categories = useMemo(() => {
+    return [...new Set(data.map(item => item.ORDER_TYPE))]
+  }, [data])
+
+  const distribution = normalise(data, selectedMetric)
+
+  console.log({ categories })
+
   return (
     <JobTypeBreakdownContainer>
       <Header>
@@ -94,9 +106,9 @@ const JobTypeBreakdown = ({ data }) => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "Time to fill", display: "Time to fill" },
-            { key: "Fill probability", display: "Fill probability" },
-            { key: "Risk score", display: "Risk score" }
+            { key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" },
+            { key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED", display: "Fill probability", type: "percentage", column: "Fill probability (%)", suffix: "%" },
+            { key: "NORMALIZED_TTF_RISK_SCORE", display: "Risk score", type: "percentage", column: "Risk score (%)", suffix: "%" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -104,7 +116,7 @@ const JobTypeBreakdown = ({ data }) => {
         />
       </Header>
       <Body>
-        <Table />
+        <Table data={data} filter={selectedMetric} />
         <ChartContainer>
           <HighchartsReact highcharts={Highcharts} options={chartOptions} />
         </ChartContainer>
