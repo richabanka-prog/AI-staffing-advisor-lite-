@@ -2,7 +2,7 @@ import { useQuery, useQueries } from "react-query";
 
 import { getEntityCount, getWidgetData } from "../services/apis";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants";
 
 
 export const useFetchEntityCountSummary = ({ payload, pageType }) => {
@@ -23,7 +23,7 @@ export const useFetchProgrammaticWidgetsData = (apis) => {
   return useQueries(apis.map(api => ({
     queryKey: api.queryKey,
     queryFn: () => getWidgetData({
-      productId: 'programmatic',
+      productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
       payload: api.payload,
       apiIdentifier: api.apiIdentifier,
       params: {
@@ -40,6 +40,7 @@ export const useFetchProgrammaticWidgetData = (api) => {
   return useQuery(
     api.queryKey,
     () => getWidgetData({
+      productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
       payload: api.payload,
       apiIdentifier: api.apiIdentifier,
       params: {
