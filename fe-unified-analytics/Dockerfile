@@ -40,6 +40,8 @@ RUN apt-get update
 RUN npm ci
 COPY ./ /usr/src/app
 
+RUN node --max_old_space_size=4096 ./node_modules/vite/bin/vite.js
+
 RUN npm run build
 
 ### STAGE 2: Production Environment ###
