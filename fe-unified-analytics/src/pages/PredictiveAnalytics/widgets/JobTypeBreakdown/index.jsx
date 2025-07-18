@@ -92,10 +92,6 @@ const JobTypeBreakdown = ({ data }) => {
     },
   };
 
-  const categories = useMemo(() => {
-    return [...new Set(data.map(item => item.ORDER_TYPE))]
-  }, [data])
-
   return (
     <JobTypeBreakdownContainer>
       <Header>
