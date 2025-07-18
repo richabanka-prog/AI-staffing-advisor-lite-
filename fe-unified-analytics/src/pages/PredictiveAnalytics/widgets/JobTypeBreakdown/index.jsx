@@ -16,16 +16,16 @@ import Dropdown from '../../../../components/common/Dropdown';
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 import Table from './Table';
 
-const DATA = Array.from({ length: 50 }, (_, i) => {
-  const x = (i - 25) / 8; // Center and scale x values
-  return 250 * Math.exp(-(x * x) / 2); // Standard normal distribution formula
-});
-
 const normalise = (data, filter) => {
   const categories = [...new Set(data.map(item => item.ORDER_TYPE))]
   const firstCategory = categories[0]
-  const firstCategoryData = data.filter(item => item.ORDER_TYPE === firstCategory).map(item => parseFloat(item[filter.key]))
-  console.log({ firstCategoryData, filter })
+  const firstCategoryData = data.filter(item => item.ORDER_TYPE === firstCategory).map(item => +parseFloat(item[filter.key]).toFixed(2))
+  const sortedData = firstCategoryData.sort((a, b) => a - b)
+  const frequencyMap = sortedData.reduce((acc, num) => {
+    acc[num] = (acc[num] || 0) + 1;
+    return acc;
+  }, {});
+  return frequencyMap
 }
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
@@ -37,9 +37,11 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 const JobTypeBreakdown = ({ data }) => {
   const [selectedMetric, setSelectedMetric] = useState({ key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" });
 
+  const distribution = useMemo(() => normalise(data, selectedMetric), [data, selectedMetric])
+
   const series = [{
     name: selectedMetric.display,
-    data: DATA,
+    data: Object.values(distribution),
     showInLegend: false,
   }]
 
@@ -53,7 +55,7 @@ const JobTypeBreakdown = ({ data }) => {
       text: null,
     },
     xAxis: {
-      categories: DATA.map((_, index) => index.toString()),
+      categories: Object.keys(distribution).map((item) => item.toString()),
     },
     yAxis: {
       title: {
@@ -93,10 +95,6 @@ const JobTypeBreakdown = ({ data }) => {
   const categories = useMemo(() => {
     return [...new Set(data.map(item => item.ORDER_TYPE))]
   }, [data])
-
-  const distribution = normalise(data, selectedMetric)
-
-  console.log({ categories })
 
   return (
     <JobTypeBreakdownContainer>
