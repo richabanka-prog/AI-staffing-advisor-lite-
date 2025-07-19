@@ -274,6 +274,12 @@ export const constructChart = ({
           style: {
             color: "#777777",
           },
+          formatter: function () {
+            const val = this.value;
+            if (val >= 1000000) return (val / 1000000) + 'M';
+            if (val >= 1000) return (val / 1000) + 'k';
+            return val;
+          }
         },
       },
       ...(!!displayKey2
@@ -287,6 +293,12 @@ export const constructChart = ({
               style: {
                 color: "#777777",
               },
+            },
+            formatter: function () {
+              const val = this.value;
+              if (val >= 1000000) return (val / 1000000) + 'M';
+              if (val >= 1000) return (val / 1000) + 'k';
+              return val;
             },
             opposite: true,
           },

@@ -17,6 +17,7 @@ import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../u
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
 const TICK_INTERVAL_PER_WEEK = 24 * 3600 * 1000 * 7
+const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
 
 export const TIME_OPTIONS = [
   { key: "Daily", display: "Daily" },
@@ -103,6 +104,17 @@ export const constructChartOptions = ({
       },
       min: 0,
       opposite: true,
+      labels: {
+        style: {
+          color: "#777777",
+        },
+        formatter: function () {
+          const val = this.value;
+          if (val >= 1000000) return (val / 1000000) + 'M';
+          if (val >= 1000) return (val / 1000) + 'k';
+          return val;
+        },
+      },
     },
     tooltip: {
       shared: true,
