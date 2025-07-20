@@ -5,11 +5,11 @@ import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../../constants/AppConsta
 
 const COLUMNS = [
   { display: "Job Title", key: "ORDER_TITLE" },
-  { display: "Risk score", key: "NORMALIZED_TTF_RISK_SCORE" },
+  { display: "Risk score", key: "DIFFICULTY_SCORE" },
   { display: "Job type", key: "ORDER_TYPE" },
   { display: "Location", key: "ORDER_CITY" },
   { display: "Days open", key: "TIME_ELAPSED" },
-  { display: "Time to fill", key: "AVG_FILL_TIME_CATEGORY" },
+  { display: "Time to fill", key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED" },
   { display: "Fill probability (%)", key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED" },
   { display: "Recruiter", key: "RECRUITER_OWNER_EMAIL" },
   // { display: "Source", key: "REGION" },

@@ -35,7 +35,7 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const JobTypeBreakdown = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" });
+  const [selectedMetric, setSelectedMetric] = useState({ key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" });
 
   const distribution = useMemo(() => normalise(data, selectedMetric), [data, selectedMetric])
 
@@ -92,6 +92,8 @@ const JobTypeBreakdown = ({ data }) => {
     },
   };
 
+  console.log({ data })
+
   return (
     <JobTypeBreakdownContainer>
       <Header>
@@ -100,9 +102,9 @@ const JobTypeBreakdown = ({ data }) => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" },
+            { key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" },
             { key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED", display: "Fill probability", type: "percentage", column: "Fill probability (%)", suffix: "%" },
-            { key: "NORMALIZED_TTF_RISK_SCORE", display: "Risk score", type: "percentage", column: "Risk score (%)", suffix: "%" }
+            { key: "DIFFICULTY_SCORE", display: "Risk score", type: "percentage", column: "Risk score (%)", suffix: "%" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}

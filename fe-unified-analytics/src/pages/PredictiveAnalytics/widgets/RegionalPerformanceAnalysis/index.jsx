@@ -39,7 +39,7 @@ const DATA = [
 ]
 
 const RegionalPerformanceAnalysis = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", suffix: "days" });
+  const [selectedMetric, setSelectedMetric] = useState({ key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", suffix: "days" });
   const [selectedRegion, setSelectedRegion] = useState({ key: "All regions", display: "All regions" });
   const [selectedSubBrand, setSelectedSubBrand] = useState({ key: "All sub-brands", display: "All sub-brands" });
   const [selectedCostCenters, setSelectedCostCenters] = useState({ key: "All cost centers", display: "All cost centers" });
@@ -216,9 +216,9 @@ const RegionalPerformanceAnalysis = ({ data }) => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "AVG_FILL_TIME_CATEGORY", display: "Time to fill", type: "average", suffix: "days" },
+            { key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", suffix: "days" },
             { key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED", display: "Fill probability", type: "percentage", suffix: "%" },
-            { key: "NORMALIZED_TTF_RISK_SCORE", display: "Risk score", type: "percentage", suffix: "%" }
+            { key: "DIFFICULTY_SCORE", display: "Risk score", type: "percentage", suffix: "%" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}

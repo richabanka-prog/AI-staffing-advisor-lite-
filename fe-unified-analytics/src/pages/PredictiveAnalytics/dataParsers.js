@@ -28,7 +28,7 @@ export const parseData = (type) => {
       }
     }
     case "time-probability": {
-      const avgTimeToFill = data.reduce((acc, item) => acc + parseFloat(item.AVG_FILL_TIME_CATEGORY), 0) / data.length
+      const avgTimeToFill = data.reduce((acc, item) => acc + parseFloat(item.NEXT_HIRE_TIME_TO_FILL_PREDICTED), 0) / data.length
       const fillProbability = data.reduce((acc, item) => acc + (parseFloat(item.NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED) * 100), 0) / data.length
       return {
         "data": [

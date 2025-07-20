@@ -11,8 +11,8 @@ const COLUMNS = [
   { display: "Job type", key: "ORDER_TYPE" },
   { display: "Stage", key: "ORDER_STATUS" },
   { display: "Days open", key: "TIME_ELAPSED" },
-  { display: "Risk score", key: "NORMALIZED_TTF_RISK_SCORE" },
-  { display: "Time to fill", key: "AVG_FILL_TIME_CATEGORY" },
+  { display: "Risk score", key: "DIFFICULTY_SCORE" },
+  { display: "Time to fill", key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED" },
   { display: "Fill probability (%)", key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED" },
   { display: "Best recruiter match", key: "RECRUITER_OWNER_EMAIL" },
 ]
