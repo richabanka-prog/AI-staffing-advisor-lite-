@@ -452,7 +452,18 @@ const Reports = ({
   }, [selectedTab, publisherFilter, cifFields, UTMTags])
 
   const columnsSelected = useMemo(() => {
-    const metricKeys = getColumnMetrics()
+    if (!hasMetricsLoaded) return columnSelections
+    let metricKeys = campaignMetricKeys
+    if (selectedTab === CAMPAIGN_REPORT_TITLE) metricKeys = campaignMetricKeys;
+    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) metricKeys = jobPerformanceMetricKeys;
+    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) metricKeys = jobSponsorshipMetricKeys;
+    if (selectedTab === EXPANSIONS_REPORT_TITLE) metricKeys = expansionsMetricKeys;
+    if (selectedTab === EVENT_REPORT_TITLE) metricKeys = eventMetricKeys;
+    if (selectedTab === TOTAL_STATS_REPORT_TITLE) metricKeys = totalStatsMetricKeys
+
+    const updatedMetrics = metricKeys
+      .filter(item => item.title !== "Goals")
+      .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media Spend") }) : item)
 
     if (!metricKeys?.length) return columnSelections
     if (!dimensions?.length) return columnSelections
@@ -470,13 +481,18 @@ const Reports = ({
       }
     }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
-    let selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
+    let selectedMetrics = parseColumnSelected(updatedMetrics, columnSelections, "metrics")
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
       order: parseColumnOrder({ dimensions: selectedDimensions, metrics: selectedMetrics, order: columnSelections?.order })
     }
-  }, [columnSelections, selectedTab, dimensions, getColumnMetrics, publisherFilter])
+  }, [
+    columnSelections, selectedTab, dimensions, publisherFilter,
+    campaignMetricKeys, jobPerformanceMetricKeys, jobSponsorshipMetricKeys, expansionsMetricKeys,
+    eventMetricKeys, totalStatsMetricKeys,
+    hasMetricsLoaded
+  ])
 
   const advancedFilterOptions = useMemo(() => {
     if (!selectedTab) return []
@@ -661,15 +677,63 @@ const Reports = ({
       return
     }
 
+
     if (!hasMetricsLoaded) return
 
-    const metrics = getColumnMetrics()
+    let newMetrics = campaignMetricKeys
+    if (selectedTab === CAMPAIGN_REPORT_TITLE) newMetrics = campaignMetricKeys;
+    if (selectedTab === JOB_PERFORMANCE_REPORT_TITLE) newMetrics = jobPerformanceMetricKeys;
+    if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) newMetrics = jobSponsorshipMetricKeys;
+    if (selectedTab === EXPANSIONS_REPORT_TITLE) newMetrics = expansionsMetricKeys;
+    if (selectedTab === EVENT_REPORT_TITLE) newMetrics = eventMetricKeys;
+    if (selectedTab === TOTAL_STATS_REPORT_TITLE) newMetrics = totalStatsMetricKeys
+
+    const updatedMetrics = newMetrics
+      .filter(item => item.title !== "Goals")
+      .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media Spend") }) : item)
 
     const filterId = globalFilters[LOOKER_FILTER_KEYS.FILTER_ID]
-    const columnsFromView = getColumnsFromFilters({ filterId, views, dimensions, metrics })
-    if (columnsFromView?.dimensions?.length && columnsFromView?.metrics?.length) {
-      setColumnSelections(columnsFromView)
-      toggleInitialColumnsSet(true)
+    if (!!filterId) {
+      const columnsFromView = getColumnsFromFilters({ filterId, views, dimensions, metrics: updatedMetrics })
+      if (columnsFromView?.dimensions?.length && columnsFromView?.metrics?.length) {
+        setColumnSelections(columnsFromView)
+        toggleInitialColumnsSet(true)
+      }
+    } else {
+      setColumnSelections(cols => {
+        if (!cols) {
+          const config = REPORTS_CONFIG_MAP[selectedTab]
+          const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
+            .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
+          const defaultMetrics = config.DEFAULT_COLUMNS.metrics
+          const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
+          return {
+            dimensions: defaultDimensions,
+            metrics: defaultMetrics,
+            order
+          }
+        }
+        const updatedColumns = {
+          dimensions: cols.dimensions,
+          metrics: cols.metrics.map(item => ({
+            ...item,
+            options: item.options.map(opt => {
+              const option = updatedMetrics.flatMap(item => item.options).find(o => o.name === opt.name)
+              return { ...option }
+            })
+          })),
+          order: cols.order.map(item => ({
+            ...item,
+            options: item.options.map(opt => {
+              const allOptions = [...dimensions, ...updatedMetrics].flatMap(item => item.options)
+              const option = allOptions.find(o => o.name === opt.name)
+              return { ...option }
+            })
+          })),
+        }
+        toggleInitialColumnsSet(true)
+        return updatedColumns
+      })
     }
   }, [
     selectedTab,
@@ -678,7 +742,14 @@ const Reports = ({
     isInitialColumnsSet,
     dimensions,
     hasMetricsLoaded,
-    getColumnMetrics
+    publisherFilter,
+    setColumnSelections,
+    campaignMetricKeys,
+    jobPerformanceMetricKeys,
+    jobSponsorshipMetricKeys,
+    expansionsMetricKeys,
+    eventMetricKeys,
+    totalStatsMetricKeys
   ])
 
   useEffect(() => {
@@ -759,6 +830,9 @@ const Reports = ({
       eventMetricKeys
     })
     toggleMetricsLoaded(hasMetricsLoaded)
+    if (!hasMetricsLoaded) {
+      toggleInitialColumnsSet(false)
+    }
   }, [
     selectedTab,
     campaignMetricsStatus,
