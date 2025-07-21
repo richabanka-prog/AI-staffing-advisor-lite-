@@ -276,7 +276,7 @@ export const constructChart = ({
           },
           formatter: function () {
             const val = this.value;
-            return formatNumberThousandSeparatedWithoutCurrency(val, "compact", 0, 0);
+            return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
           }
         },
       },
@@ -291,10 +291,10 @@ export const constructChart = ({
               style: {
                 color: "#777777",
               },
-            },
-            formatter: function () {
-              const val = this.value;
-              return formatNumberThousandSeparatedWithoutCurrency(val, "compact", 0, 0);
+              formatter: function () {
+                const val = this.value;
+                return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+              },
             },
             opposite: true,
           },
