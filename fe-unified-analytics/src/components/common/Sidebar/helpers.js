@@ -86,7 +86,7 @@ export const getSections = (customDashboards, products) => {
     {
       ...SECTIONS[1], options: [
         ...(!!customDashboards?.length ? [customDbs] : []),
-        ...filteredOtherSection.slice(1)
+        ...(!!filteredOtherSection?.length ? filteredOtherSection.slice(1) : [])
       ]
     }
   ]
