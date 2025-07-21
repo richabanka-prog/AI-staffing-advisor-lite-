@@ -1,4 +1,4 @@
-import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants"
+import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../../constants/AppConstants"
 import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
@@ -59,6 +59,8 @@ export const getSections = (customDashboards, products) => {
   const doesCSExist = products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey)
   const doesJSExist = products.find(item => item.productKey === JOB_SITE_IDENTIFIERS.productKey)
   const doesSAExist = products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
+  const doesProgrammaticExist = products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
+  const doesCRMExist = products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
 
   const csJsOption = (!!doesCSExist && !!doesJSExist) ?
     CAREER_AND_JOB_SITE_IDENTIFIERS : (!!doesCSExist ? CAREER_SITE_IDENTIFIERS : (!!doesJSExist ? JOB_SITE_IDENTIFIERS : CAREER_SITE_IDENTIFIERS))
@@ -71,6 +73,7 @@ export const getSections = (customDashboards, products) => {
 
   const filteredOtherSection = SECTIONS[1].options.filter(item => {
     if (item.title === "Social analytics" && !doesSAExist) return false
+    if (item.title === "Reports" && (!doesProgrammaticExist && !doesCRMExist && !doesCSExist)) return false
     return true
   })
 
