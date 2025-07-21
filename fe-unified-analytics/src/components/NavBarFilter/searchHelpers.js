@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
 import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
 const searchViews = (views, searchValue, product, dashboards) => {
@@ -222,6 +222,49 @@ const searchJobSite = (hierarchyData, searchValue, filters) => {
   return results.map(item => ({ ...item, product: CAREER_SITE_IDENTIFIERS }))
 }
 
+const searchSocialAnalytics = (hierarchyData, searchValue, filters) => {
+  let results = []
+
+  for (const account of hierarchyData) {
+    const isValidAccount = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === account.id
+    if (isValidAccount) {
+      const filters = {
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id
+      }
+      // results.push({ name: account.name, value: new URLSearchParams(filters).toString() })
+    }
+    if (!isValidAccount && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) continue
+    const subAccounts = account.subAccounts
+    if (!!subAccounts?.length) {
+      for (const subAccount of subAccounts) {
+        const isValidSubAccount = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === subAccount.id
+        if (isValidSubAccount) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+          }
+          // results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
+        }
+        if (!isValidSubAccount && !!filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) continue
+        const clients = subAccount.clients
+        if (!!clients?.length) {
+          for (const client of clients) {
+            if (client.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [LOOKER_FILTER_KEYS.CLIENT_ID]: client.id,
+              }
+              results.push({ name: client.name, value: new URLSearchParams(filters).toString() })
+            }
+          }
+        }
+      }
+    }
+  }
+  return results.map(item => ({ ...item, product: SOCIAL_ANALYTICS_IDENTIFIERS }))
+}
+
 export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue = "", product, dashboards, filters }) => {
   if (!product?.productKey || !hierarchyData) return []
 
@@ -241,6 +284,8 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
       return [...results, ...searchUnifiedView(hierarchy, searchValue, filters)]
     case JOB_SITE_IDENTIFIERS.productKey:
       return [...results, ...searchJobSite(hierarchy, searchValue, filters)]
+    case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
+      return [...results, ...searchSocialAnalytics(hierarchy, searchValue, filters)]
     default:
       return results
   }

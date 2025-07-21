@@ -7,7 +7,8 @@ import {
   getChartHeight,
   getCurrencyKey,
   getFormattedDate,
-  getYAxisLabel
+  getYAxisLabel,
+  formatNumberThousandSeparatedWithoutCurrency
 } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
@@ -109,10 +110,8 @@ export const constructChartOptions = ({
         },
         formatter: function () {
           const val = this.value;
-          if (val >= 1000000) return (val / 1000000) + 'M';
-          if (val >= 1000) return (val / 1000) + 'k';
-          return val;
-        },
+          return formatNumberThousandSeparatedWithoutCurrency(val, "compact", 0, 0);
+        }
       },
     },
     tooltip: {
