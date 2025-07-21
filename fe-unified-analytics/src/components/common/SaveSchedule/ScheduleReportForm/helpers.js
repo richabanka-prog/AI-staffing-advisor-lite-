@@ -5,6 +5,44 @@ export const REPORTS_NOTE_TEXT = "This view will be emailed as a CSV file, with 
 
 export const FREQUENCY_OPTIONS = ["Daily", "Weekly", "Monthly", "Send now"]
 
+export const DATE_RANGE_OPTIONS = [
+  {
+    id: "ld",
+    name: "Last day",
+    frequencyOptions: ["Daily", "Send now"]
+  },
+  {
+    id: "tw",
+    name: "This week",
+    frequencyOptions: ["Daily", "Weekly", "Send now"]
+  },
+  {
+    id: "lw",
+    name: "Last week",
+    frequencyOptions: ["Weekly", "Send now"]
+  },
+  {
+    id: "l7d",
+    name: "Last 7 days",
+    frequencyOptions: ["Daily", "Weekly", "Send now"]
+  },
+  {
+    id: "tm",
+    name: "This month",
+    frequencyOptions: ["Daily", "Weekly", "Monthly", "Send now"]
+  },
+  {
+    id: "lm",
+    name: "Last month",
+    frequencyOptions: ["Send now"]
+  },
+  {
+    id: "l30d",
+    name: "Last 30 days",
+    frequencyOptions: ["Daily", "Weekly", "Monthly", "Send now"]
+  }
+]
+
 export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 export const TIMINGS = ["00:00", "01:00", "02:00", "03:00", "04:00", "05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"]

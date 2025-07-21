@@ -14,7 +14,9 @@ import {
   TextBox,
   Selections,
   FrequencyContainer,
-  FiltersContainer
+  FiltersContainer,
+  ScheduleReportInfoContainer,
+  InfoText
 } from "./styles"
 
 import Icon from '../../Icon';
@@ -44,7 +46,8 @@ import {
   getStateFromCronExpression,
   MAIN_DB_NOTE_TEXT,
   REPORTS_NOTE_TEXT,
-  FILTERS_TO_HIDE
+  FILTERS_TO_HIDE,
+  DATE_RANGE_OPTIONS
 } from './helpers';
 import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../../helpers/commonHelper';
@@ -79,11 +82,12 @@ const ScheduleReportForm = ({
   const [formState, setFormState] = useState({
     name: "",
     selectionText: "",
+    dateRange: DATE_RANGE_OPTIONS[0],
     frequency: {
       day: { name: DAYS[0], id: DAYS[0] },
       date: { name: DATES[0], id: DATES[0] },
       time: { name: TIMINGS[0], id: TIMINGS[0] },
-      recurrence: { name: FREQUENCY_OPTIONS[0], id: FREQUENCY_OPTIONS[0] }
+      recurrence: { name: DATE_RANGE_OPTIONS[0].frequencyOptions[0], id: DATE_RANGE_OPTIONS[0].id }
     },
     destination: DESTINATION_OPTIONS[0],
     format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
@@ -124,6 +128,24 @@ const ScheduleReportForm = ({
       </FiltersContainer>
     )
   }, [advancedFilters])
+
+  const getInfoText = () => {
+    const dateRange = formState.dateRange?.name.toLowerCase();
+    const frequency = formState.frequency.recurrence?.name.toLowerCase();
+    const day = formState.frequency.recurrence.name === FREQUENCY_OPTIONS[1] ? formState.frequency.day?.name.toLowerCase() : null;
+    const date = formState.frequency.recurrence.name === FREQUENCY_OPTIONS[2] ? formState.frequency.date?.name.toLowerCase() : null;
+    const time = formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] ? formState.frequency.time?.name.toLowerCase() : null;
+
+    if (day) {
+      return `You will receive ${dateRange} report ${frequency} on ${day} at ${time}`;
+    }
+    else if (date) {
+      return `You will receive ${dateRange} report ${frequency} on ${date} at ${time}`;
+    }
+    else {
+      return `You will receive ${dateRange} report ${frequency} at ${time}`;
+    }
+  }
 
   const handleSubmit = () => {
     const params = Object.fromEntries([...searchParams])
@@ -262,13 +284,33 @@ const ScheduleReportForm = ({
               </InputContainer>
             )
           }
+          <InputContainer>
+            <Label>Use data from <span style={{ color: "red" }}>&nbsp;*</span></Label>
+            <Dropdown
+              options={DATE_RANGE_OPTIONS}
+              selected={formState.dateRange}
+              valueKey="name"
+              className="DownloadSchedule__dropdown"
+              onChange={(opt) => {
+                setFormState(form => ({
+                  ...form,
+                  dateRange: opt,
+                  frequency: {
+                    ...form.frequency,
+                    recurrence: { name: opt.frequencyOptions[0], id: opt.id }
+                  }
+                }));
+              }}
+              dropdownButtonStyle={{ width: "100%" }}
+            />
+          </InputContainer>
         </Inputs>
         <Selections>
           <FrequencyContainer>
             <InputContainer>
               <Label>Frequency</Label>
               <Dropdown
-                options={FREQUENCY_OPTIONS.map(item => ({ name: item, id: item }))}
+                options={formState.dateRange?.frequencyOptions?.map(item => ({ name: item, id: item }))}
                 selected={formState.frequency.recurrence}
                 valueKey="name"
                 className="DownloadSchedule__dropdown"
@@ -389,6 +431,10 @@ const ScheduleReportForm = ({
             />
           </InputContainer> */}
         </Selections>
+        <ScheduleReportInfoContainer>
+          <Icon name="info" width="14" height="14" />
+          <InfoText>{getInfoText()}</InfoText>
+        </ScheduleReportInfoContainer>
       </Body>
       <Footer>
         <Button
