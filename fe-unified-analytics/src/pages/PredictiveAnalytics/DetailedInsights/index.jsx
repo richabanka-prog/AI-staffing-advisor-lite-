@@ -11,7 +11,7 @@ import {
   Tab,
 } from "./styles";
 
-import Summary from "./Summary";
+// import Summary from "./Summary";
 import ImpactedJobs from "./ImpactedJobs";
 import Icon from "../../../components/common/Icon";
 
@@ -58,7 +58,7 @@ const DetailedInsights = ({
           </Tab>
         ))}
       </TabsContainer>
-      {activeTab.title === 'Summary' && <Summary data={data} />}
+      {/* {activeTab.title === 'Summary' && <Summary data={data} />} */}
       {activeTab.title === 'Impacted Jobs' && <ImpactedJobs insight={data} />}
     </DetailedInsightsContainer>
   );

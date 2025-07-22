@@ -1,99 +1,94 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   PredictiveAnalyticsContainer,
-  ContentContainer,
-  Row,
-  SkeletonContainer,
-  FirstRow,
-  FirstRowCol0,
-  FirstRow00,
-  FirstRowCol1,
-  Dialog,
+  FiltersContainer,
+  TabsContainer,
+  Tab,
 } from "./styles";
 
+import Analytics from "./pages/Analytics";
+import InsightsRecommendations from "./pages/InsightsRecommendations";
+import DetailedInsights from "./pages/DetailedInsights";
 import Subheader from "../../components/common/Subheader";
-import Modal from "../../components/common/Modal";
-import DetailedInsights from "./DetailedInsights";
+import AdvancedFilters from "./components/AdvancedFilters";
 
-import { WIDGETS } from "./helpers";
+import { getAdvancedFilterOptions } from "./helpers";
+
+import data from "./predictions.csv";
+import sourcerData from "./predictions_with_source.csv";
+import insightsData from "./insights_and_recommendations.json";
+
+const tabs = [
+  { title: 'Analytics' },
+  { title: 'Insights and recommendations' },
+]
 
 const PredictiveAnalytics = () => {
+  const [advancedFilters, setAdvancedFilters] = useState([]);
+  const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [insightSelected, setInsightSelected] = useState(null);
   const [isDetailedInsightsOpen, toggleDetailedInsights] = useState(false);
-  const [detailedInsightsData, setDetailedInsightsData] = useState(null);
+
+  const advancedFilterOptions = useMemo(() => {
+    return getAdvancedFilterOptions()
+  }, [])
 
   return (
     <PredictiveAnalyticsContainer>
-      <Subheader
-        title="Predictive Analytics"
-        showSaveSchedule={false}
-      />
-      <ContentContainer>
-        <FirstRow style={{ maxHeight: '800px' }}>
-          <FirstRowCol0>
-            <FirstRow00>
-              {
-                WIDGETS?.[0]?.slice(0, 2)?.map(widget => (
-                  <SkeletonContainer style={{ flex: widget.widgetPosition.width, maxHeight: '300px', minHeight: '300px' }} key={widget.widgetId}>
-                    <widget.Component
-                      data={widget.data}
-                      config={widget.config}
-                    />
-                  </SkeletonContainer>
-                ))
-              }
-            </FirstRow00>
-            {
-              WIDGETS?.[0]?.slice(2, 3)?.map(widget => (
-                <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: '300px' }} key={widget.widgetId}>
-                  <widget.Component
-                    data={widget.data}
-                    config={widget.config}
-                  />
-                </SkeletonContainer>
-              ))
-            }
-          </FirstRowCol0>
-          <FirstRowCol1 style={{ maxHeight: '800px' }}>
-            {
-              WIDGETS?.[0]?.slice(3)?.map(widget => (
-                <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                  <widget.Component
-                    data={widget.data}
-                    config={widget.config}
-                    onDetailedInsights={(data) => {
-                      toggleDetailedInsights(true)
-                      setDetailedInsightsData(data)
-                    }}
-                  />
-                </SkeletonContainer>
-              ))
-            }
-          </FirstRowCol1>
-        </FirstRow>
-        {
-          !!WIDGETS?.slice(1)?.length && WIDGETS.slice(1).map((row, index) => (
-            <Row key={row[0]?.widgetId} index={index}>
-              {
-                row.map(widget => (
-                  <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                    <widget.Component
-                      data={widget.data}
-                      config={widget.config}
-                    />
-                  </SkeletonContainer>
-                ))
-              }
-            </Row>
-          ))
-        }
-      </ContentContainer>
+      {
+        !isDetailedInsightsOpen && (
+          <>
+            <Subheader
+              title="Predictive Analytics"
+              showSaveSchedule={false}
+              showDatepicker={false}
+            />
+            <FiltersContainer>
+              <AdvancedFilters
+                filters={advancedFilterOptions}
+                data={data}
+                sourcerData={sourcerData}
+                className="PredictiveAnalyticsFilters"
+                disabled={false}
+                value={advancedFilters}
+                fetchSuggestionsFromParent={false}
+                onChange={setAdvancedFilters}
+              />
+            </FiltersContainer>
+            <TabsContainer>
+              {tabs.map((tab, index) => (
+                <Tab
+                  key={tab.title}
+                  isActive={activeTab.title === tab.title}
+                  onClick={() => setActiveTab(tab)}
+                >
+                  {tab?.title}
+                </Tab>
+              ))}
+            </TabsContainer>
+            {activeTab.title === tabs[0].title && <Analytics filters={advancedFilters} />}
+            {activeTab.title === tabs[1].title && (
+              <InsightsRecommendations
+                data={insightsData}
+                onDetailedInsights={(insight) => {
+                  setInsightSelected(insight)
+                  toggleDetailedInsights(true)
+                }}
+              />
+            )}
+          </>
+        )
+      }
       {
         isDetailedInsightsOpen && (
-          <Modal onClose={() => toggleDetailedInsights(false)}>
-            <Dialog>
-              <DetailedInsights data={detailedInsightsData} onClose={() => toggleDetailedInsights(false)} />
-            </Dialog>
-          </Modal>
+          <DetailedInsights
+            data={insightSelected}
+            onClose={() => {
+              toggleDetailedInsights(false)
+              setInsightSelected(null)
+              setActiveTab(tabs[1])
+            }}
+          />
         )
       }
     </PredictiveAnalyticsContainer>

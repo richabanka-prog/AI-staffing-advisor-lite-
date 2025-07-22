@@ -56,7 +56,7 @@ const SearchFilter = ({
         />
       </DropdownSearch>
       <DropdownOptions>
-        {filteredOptions.length > 0 ? (
+        {filteredOptions?.length > 0 ? (
           filteredOptions.map((option) => (
             <Option
               key={JSON.stringify(option)}

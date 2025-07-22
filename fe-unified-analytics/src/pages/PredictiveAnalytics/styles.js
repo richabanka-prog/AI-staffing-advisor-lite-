@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const PredictiveAnalyticsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
   flex: 1;
   overflow-x: hidden;
   overflow-y: auto;
@@ -12,68 +12,24 @@ export const PredictiveAnalyticsContainer = styled.div`
   padding-bottom: 0;
 `;
 
-export const ContentContainer = styled.div`
+export const FiltersContainer = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  flex: 1;
-  height: 100%;
-  padding-bottom: 2rem;
-  overflow-y: auto;
-`;
-export const FirstRow = styled.div`
-  display: flex;
-  gap: 1.5rem;
 `
-export const FirstRowCol0 = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  flex: 3;
-`
-export const FirstRowCol1 = styled.div`
-  flex: 2;
-`
-export const FirstRow00 = styled.div`
-  display: flex;
-  gap: 1.5rem;
-`
-export const Row = styled.div`
-  display: flex;
-  gap: 1.5rem;
 
-
-  & > * {
-    width: 100%;
-    min-height: 350px;
-    height: 100%;
-  }
+export const TabsContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 1rem;
 `;
 
-export const SkeletonContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  border-radius: 1rem;
-  overflow: hidden;
-  background-color: #ffffff;
-  min-height: 350px;
+export const Tab = styled.button`
+  font-size: 14px;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
+  font-weight: ${props => props.isActive ? '600' : '400'};
+  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : 'none'};
 `;
-export const Dialog = styled.div`
-  height: 100vh;
-  background: #FFFFFF;
-  width: 70vw;
-  animation: slideInFromRight 0.3s ease-out;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
-
-  @keyframes slideInFromRight {
-    0% {
-      transform: translateX(100%);
-    }
-    100% {
-      transform: translateX(0);
-    }
-  }
-`
