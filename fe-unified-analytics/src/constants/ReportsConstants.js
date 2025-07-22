@@ -130,14 +130,14 @@ export const CRM_GLOBAL_FILTERS = {
 }
 
 export const REPORTS_TABS = [
-  { title: CAMPAIGN_REPORT_TITLE, redirect: CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: `/reports/${CAMPAIGN_PERFORMANCE_REPORT_ROUTE}`, group: "Programmatic" },
-  { title: JOB_PERFORMANCE_REPORT_TITLE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: `/reports/${JOB_PERFORMANCE_REPORT_ROUTE}`, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT, group: "Programmatic" },
-  { title: JOB_SPONSORSHIP_REPORT_TITLE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: `/reports/${JOB_SPONSORSHIP_REPORT_ROUTE}`, group: "Programmatic" },
-  { title: EXPANSIONS_REPORT_TITLE, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: `/reports/${EXPANSIONS_REPORT_ROUTE}`, disabledText: EXPANSIONS_REPORT_DISABLED_TEXT, group: "Programmatic" },
-  { title: EVENT_REPORT_TITLE, redirect: EVENT_REPORT_ROUTE_IDENTIFIER, route: `/reports/${EVENT_REPORT_ROUTE}`, disabledText: EVENT_REPORT_DISABLED_TEXT, group: "Programmatic" },
-  { title: TOTAL_STATS_REPORT_TITLE, redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER, route: `/reports/${TOTAL_STATS_REPORT_ROUTE}`, disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT, group: "Programmatic" },
-  // { title: CAREER_SITE_REPORT_TITLE, redirect: CAREER_SITE_REPORT_ROUTE_IDENTIFIER, route: `/reports/${CAREER_SITE_REPORT_ROUTE}`, group: "Career Site" },
-  { title: CRM_REPORT_TITLE, redirect: CRM_REPORT_ROUTE_IDENTIFIER, route: `/reports/${CRM_REPORT_ROUTE}`, group: "CRM" }
+  { title: CAMPAIGN_REPORT_TITLE, redirect: CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: `/reports/${CAMPAIGN_PERFORMANCE_REPORT_ROUTE}`, group: "Programmatic", productKey: "PROGRAMMATIC" },
+  { title: JOB_PERFORMANCE_REPORT_TITLE, redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER, route: `/reports/${JOB_PERFORMANCE_REPORT_ROUTE}`, disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT, group: "Programmatic", productKey: "PROGRAMMATIC" },
+  { title: JOB_SPONSORSHIP_REPORT_TITLE, redirect: JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER, route: `/reports/${JOB_SPONSORSHIP_REPORT_ROUTE}`, group: "Programmatic" , productKey: "PROGRAMMATIC"},
+  { title: EXPANSIONS_REPORT_TITLE, redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER, route: `/reports/${EXPANSIONS_REPORT_ROUTE}`, disabledText: EXPANSIONS_REPORT_DISABLED_TEXT, group: "Programmatic" , productKey: "PROGRAMMATIC"},
+  { title: EVENT_REPORT_TITLE, redirect: EVENT_REPORT_ROUTE_IDENTIFIER, route: `/reports/${EVENT_REPORT_ROUTE}`, disabledText: EVENT_REPORT_DISABLED_TEXT, group: "Programmatic", productKey: "PROGRAMMATIC" },
+  { title: TOTAL_STATS_REPORT_TITLE, redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER, route: `/reports/${TOTAL_STATS_REPORT_ROUTE}`, disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT, group: "Programmatic", productKey: "PROGRAMMATIC" },
+  { title: CAREER_SITE_REPORT_TITLE, redirect: CAREER_SITE_REPORT_ROUTE_IDENTIFIER, route: `/reports/${CAREER_SITE_REPORT_ROUTE}`, group: "Career Site", productKey: "CS" },
+  { title: CRM_REPORT_TITLE, redirect: CRM_REPORT_ROUTE_IDENTIFIER, route: `/reports/${CRM_REPORT_ROUTE}`, group: "CRM", productKey: "CRM" }
 ]
 
 export const CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS = [

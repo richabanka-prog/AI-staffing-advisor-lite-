@@ -621,13 +621,10 @@ const Reports = ({
 
   const tabs = useMemo(() => {
     return REPORTS_TABS.filter(item => {
-      if((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)){
+      if(!products.some((p)=> p.productKey === item.productKey)){
         return false;
       }
-      if(item.title === CAREER_SITE_REPORT_TITLE && !products.some((item)=> item.productKey === "CS")){
-        return false;
-      }
-      if(item.title === CRM_REPORT_TITLE && !products.some((item)=> item.productKey === "CRM")){
+      if ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)) {
         return false;
       }
       return true;
