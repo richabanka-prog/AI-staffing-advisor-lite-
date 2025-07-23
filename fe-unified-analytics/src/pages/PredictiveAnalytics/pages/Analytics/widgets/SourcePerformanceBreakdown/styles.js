@@ -13,14 +13,30 @@ export const SourcePerformanceBreakdownContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
   width: 100%;
+  border-bottom: 1px solid #E2E8F0;
+`;
+export const TabsContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+`;
+
+export const Tab = styled.button`
+  font-size: 14px;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
+  font-weight: ${props => props.isActive ? '600' : '400'};
+  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : 'none'};
 `;
 
 export const MetricsContainer = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 33px;
+  align-items: center;
+  gap: 5rem;
 `;
 
 export const MetricHeader = styled.div`

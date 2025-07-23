@@ -1,16 +1,15 @@
 import data from "../../predictions_v2.csv"
-import sourceData from "../../predictions_with_source.csv"
-import insightsData from "../../insights_and_recommendations.json"
+import sourceData from "../../predictions_with_source_v2.csv"
+import insightsData from "../../insights_and_recommendations_v2.json"
+import insightsOverviewData from "../../insights_overview.json"
 
 export const parseData = (type, filters) => {
-  console.log({ type, filters })
   let filteredData = data
   let filteredSourceData = sourceData
   if (filters?.length) {
     filteredData = data.filter(item => filters?.every(filter => item[filter.field] === filter.value))
     filteredSourceData = sourceData.filter(item => filters?.every(filter => item[filter.field] === filter.value))
   }
-  console.log({ filteredData, filteredSourceData })
 
   switch (type) {
     case "overview": {
@@ -58,17 +57,26 @@ export const parseData = (type, filters) => {
         ]
       }
     }
-    case "insights-recommendations": {
-      return insightsData
+    case "insights-overview": {
+      return insightsOverviewData
+    }
+    case "top-health": {
+      return filteredData
     }
     case "source-performance-breakdown": {
+      return filteredSourceData
+    }
+    case "heatmap": {
       return filteredSourceData
     }
     case "breakdown-by": {
       return filteredData
     }
-    case "hiring-funnel": {
+    case "scatter-plot": {
       return filteredData
+    }
+    case "hiring-funnel": {
+      return filteredSourceData
     }
     case "regional-performance-analysis": {
       return filteredData

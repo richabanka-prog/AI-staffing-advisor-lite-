@@ -12,15 +12,10 @@ export const PredictiveAnalyticsContainer = styled.div`
   padding-bottom: 0;
 `;
 
-export const FiltersContainer = styled.div`
-  display: flex;
-`
-
 export const TabsContainer = styled.div`
   display: flex;
   gap: 1rem;
   border-bottom: 1px solid #E2E8F0;
-  margin-bottom: 1rem;
 `;
 
 export const Tab = styled.button`

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { renderToStaticMarkup } from "react-dom/server";
@@ -16,18 +16,6 @@ import Dropdown from '../../../../../../components/common/Dropdown';
 import ChartTooltip from '../../../../../../components/common/ChartTooltip';
 import Table from './Table';
 
-const normalise = (data, filter) => {
-  const categories = [...new Set(data.map(item => item.ORDER_TYPE))]
-  const firstCategory = categories[0]
-  const firstCategoryData = data.filter(item => item.ORDER_TYPE === firstCategory).map(item => +parseFloat(item[filter.key]).toFixed(2))
-  const sortedData = firstCategoryData.sort((a, b) => a - b)
-  const frequencyMap = sortedData.reduce((acc, num) => {
-    acc[num] = (acc[num] || 0) + 1;
-    return acc;
-  }, {});
-  return frequencyMap
-}
-
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
   right: "auto",
@@ -35,15 +23,21 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 };
 
 const JobTypeBreakdown = ({ data }) => {
-  const [selectedMetric, setSelectedMetric] = useState({ key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" });
+  const [selectedDimension, setSelectedDimension] = useState({ key: "ORDER_TYPE", display: "Job type", type: "average", column: "Avg time to fill (days)", suffix: "days" });
+  const [selectedMetric, setSelectedMetric] = useState({ key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days", labelKey: "NEXT_HIRE_TIME_TO_FILL_LABEL" });
+  const [selectedRow, setSelectedRow] = useState(null);
 
-  const distribution = useMemo(() => normalise(data, selectedMetric), [data, selectedMetric])
+  const categories = useMemo(() => {
+    return [...new Set(data.map(item => item[selectedMetric.labelKey]))].filter(Boolean)
+  }, [data, selectedMetric, selectedDimension])
 
-  const series = [{
-    name: selectedMetric.display,
-    data: Object.values(distribution),
-    showInLegend: false,
-  }]
+  const series = useMemo(() => {
+    const filteredData = data.filter(item => item[selectedDimension.key] === selectedRow)
+    return [{
+      name: selectedMetric.display,
+      data: categories.map(category => filteredData.filter(item => item[selectedMetric.labelKey] === category).length)
+    }]
+  }, [categories, data, selectedMetric, selectedDimension, selectedRow])
 
   const chartOptions = {
     chart: {
@@ -55,7 +49,7 @@ const JobTypeBreakdown = ({ data }) => {
       text: null,
     },
     xAxis: {
-      categories: Object.keys(distribution).map((item) => item.toString()),
+      categories,
     },
     yAxis: {
       title: {
@@ -68,7 +62,6 @@ const JobTypeBreakdown = ({ data }) => {
     plotOptions: {
       column: {
         borderRadius: 5,
-        pointWidth: 16,
         color: '#6E78D9',
       },
     },
@@ -76,7 +69,6 @@ const JobTypeBreakdown = ({ data }) => {
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
-      shared: true,
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip
@@ -90,9 +82,15 @@ const JobTypeBreakdown = ({ data }) => {
     credits: {
       enabled: false,
     },
+    legend: {
+      enabled: false,
+    },
   };
 
-  console.log({ data })
+  useEffect(() => {
+    const dimensions = [...new Set(data.map(item => item[selectedDimension.key]))]
+    setSelectedRow(dimensions[0])
+  }, [selectedDimension.key, selectedMetric.key]);
 
   return (
     <JobTypeBreakdownContainer>
@@ -102,9 +100,20 @@ const JobTypeBreakdown = ({ data }) => {
           idKey="display"
           valueKey="display"
           options={[
-            { key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days" },
-            { key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED", display: "Fill probability", type: "percentage", column: "Fill probability (%)", suffix: "%" },
-            { key: "DIFFICULTY_SCORE", display: "Risk score", type: "percentage", column: "Risk score (%)", suffix: "%" }
+            { key: "ORDER_TYPE", display: "Job type", type: "average", column: "Avg time to fill (days)", suffix: "days" },
+            { key: "ORDER_CATEGORY", display: "Job category", type: "average", column: "Avg time to fill (days)", suffix: "days" }
+          ]}
+          selected={selectedDimension}
+          onChange={(option) => setSelectedDimension(option)}
+          customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+        />
+        <Dropdown
+          idKey="display"
+          valueKey="display"
+          options={[
+            { key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", column: "Avg time to fill (days)", suffix: "days", labelKey: "NEXT_HIRE_TIME_TO_FILL_LABEL" },
+            { key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED", display: "Fill probability", type: "percentage", column: "Fill probability (%)", suffix: "%", labelKey: "NEXT_HIRE_FILLED_IN_30_DAYS_LABEL" },
+            { key: "DIFFICULTY_SCORE", display: "Risk score", type: "percentage", column: "Risk score (%)", suffix: "%", labelKey: "RISK_GROUP_LABEL" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -112,7 +121,13 @@ const JobTypeBreakdown = ({ data }) => {
         />
       </Header>
       <Body>
-        <Table data={data} filter={selectedMetric} />
+        <Table
+          data={data}
+          metric={selectedMetric}
+          dimension={selectedDimension}
+          selectedRow={selectedRow}
+          onRowSelect={setSelectedRow}
+        />
         <ChartContainer>
           <HighchartsReact highcharts={Highcharts} options={chartOptions} />
         </ChartContainer>

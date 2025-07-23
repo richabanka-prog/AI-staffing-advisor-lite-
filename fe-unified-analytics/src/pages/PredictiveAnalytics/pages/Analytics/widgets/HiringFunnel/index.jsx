@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import {
   HiringFunnelContainer,
@@ -8,6 +9,7 @@ import {
   Stats,
   StatsContainer,
   Value,
+  StatTitle,
 } from "./styles";
 
 import Title from "../../../../../../components/common/Title";
@@ -16,11 +18,13 @@ import WidgetEmptyState from "../../../../../../components/common/WidgetEmptySta
 import Tooltip from "../../../../../../components/common/Tooltip";
 import Chart from "../../../../../../components/common/Chart";
 import Dropdown from "../../../../../../components/common/Dropdown";
+import ChartTooltip from "../../../../../../components/common/ChartTooltip";
 
 import {
   constructFunnelChart,
   parseFunnelData,
 } from "./helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../../../utils/helpers";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -28,72 +32,116 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const DATA = [
-  {
-    "Metric": "Sourced",
-    "SortBy": 0,
-    "Values": 161450,
-    "Conversion from previous state": null,
-    "Drop from previous state": null
-  },
-  {
-    "Metric": "Submissions",
-    "SortBy": 1,
-    "Values": 127657,
-    "Conversion from previous state": "0%",
-    "Drop from previous state": "100%"
-  },
-  {
-    "Metric": "Screening",
-    "SortBy": 2,
-    "Values": 56074,
-    "Conversion from previous state": "801057.14%",
-    "Drop from previous state": "No Drop"
-  },
-  {
-    "Metric": "Interviews",
-    "SortBy": 3,
-    "Values": 29999,
-    "Conversion from previous state": "0.18%",
-    "Drop from previous state": "99.82%"
-  },
-  {
-    "Metric": "Hires",
-    "SortBy": 3,
-    "Values": 9999,
-    "Conversion from previous state": "0.18%",
-    "Drop from previous state": "99.82%"
-  }
+const SPONSORED_FIELDS = [
+  { key: "JOVEO_CLICKS", display: "Clicks" },
+  { key: "JOVEO_APPLIES", display: "Applies" },
+  { key: "SOURCED_COUNT", display: "Sourced" },
+  { key: "SUBMISSION_COUNT", display: "Submissions" },
+  { key: "SCREENING_COUNT", display: "Screening" },
+  { key: "INTERVIEW_COUNT", display: "Interviews" },
+  { key: "ONBOARDING_COUNT", display: "Hires" },
 ]
 
-const CONFIG = {
-  "showTitle": true,
-  "showLogScale": false,
-  "title": "Hiring funnel",
-  "viewMore": true,
-  "dataConfig": { "titleKey": "Metric", "statKey": "Values", "conversionKey": "Conversion from previous state", "dropKey": "Drop from previous state" },
-  "viewMoreDisabled": false
-}
+const NON_SPONSORED_FIELDS = [
+  { key: "SOURCED_COUNT", display: "Sourced" },
+  { key: "SUBMISSION_COUNT", display: "Submissions" },
+  { key: "SCREENING_COUNT", display: "Screening" },
+  { key: "INTERVIEW_COUNT", display: "Interviews" },
+  { key: "ONBOARDING_COUNT", display: "Hires" },
+]
 
 const HiringFunnelWidget = ({
   data,
 }) => {
   const [selectedMetric, setSelectedMetric] = useState({ key: "ALL_SOURCES", display: "All sources" });
 
-  const chartData = useMemo(() => {
-    if (!!data?.length) {
-      const parsed = parseFunnelData(data, selectedMetric);
-      const stats = parsed.stats;
-      const options = constructFunnelChart(parsed.parsedData);
+  const stats = useMemo(() => {
+    if (selectedMetric.key === "Joveo") {
+      return SPONSORED_FIELDS.map(category => ({
+        name: category.display,
+        value: data.reduce((acc, item) => acc + (parseFloat(item[category.key]) || 0), 0)
+      }))
+    } else {
+      return NON_SPONSORED_FIELDS.map(category => ({
+        name: category.display,
+        value: data.reduce((acc, item) => acc + (parseFloat(item[category.key]) || 0), 0)
+      }))
+    }
+  }, [data, selectedMetric])
 
-      return {
-        stats,
-        options,
-      };
+  const categories = useMemo(() => {
+    if (selectedMetric.key === "Joveo") {
+      return SPONSORED_FIELDS.map(field => field.display)
+    } else {
+      return NON_SPONSORED_FIELDS.map(field => field.display)
     }
 
-    return null;
-  }, [data, selectedMetric]);
+  }, [data, selectedMetric])
+
+  const series = useMemo(() => {
+    if (selectedMetric.key === "Joveo") {
+      return [{
+        name: selectedMetric.display,
+        data: SPONSORED_FIELDS.map(category => data.reduce((acc, item) => acc + (parseFloat(item[category.key]) || 0), 0))
+      }]
+    } else {
+      return [{
+        name: selectedMetric.display,
+        data: NON_SPONSORED_FIELDS.map(category => data.reduce((acc, item) => acc + (parseFloat(item[category.key]) || 0), 0))
+      }]
+    }
+  }, [data, selectedMetric])
+
+  const chartOptions = {
+    chart: {
+      type: 'bar',
+      height: stats.length * 50,
+      backgroundColor: 'transparent',
+    },
+    title: {
+      text: null,
+    },
+    xAxis: {
+      categories
+    },
+    yAxis: {
+      title: {
+        text: "",
+      },
+      gridLineWidth: 0.5,
+      gridLineColor: '#E0E0E0',
+      gridLineDashStyle: 'ShortDash',
+    },
+    plotOptions: {
+      bar: {
+        borderRadius: 5,
+        pointWidth: 30,
+        pointPadding: 0,
+        color: '#6E78D9',
+      },
+    },
+    series,
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      shared: true,
+      formatter: function () {
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={this.x}
+            label={this.series.name}
+            value={this.y.toFixed(2)}
+          />
+        );
+      },
+    },
+    credits: {
+      enabled: false,
+    },
+    legend: {
+      enabled: false,
+    },
+  };
 
   return (
     <HiringFunnelContainer>
@@ -104,8 +152,8 @@ const HiringFunnelWidget = ({
           valueKey="display"
           options={[
             { key: "ALL_SOURCES", display: "All sources" },
-            { key: "SPONSORED", display: "Sponsored" },
-            { key: "NON_SPONSORED", display: "Non sponsored" }
+            { key: "Joveo", display: "Sponsored" },
+            { key: "Non Joveo", display: "Non sponsored" }
           ]}
           selected={selectedMetric}
           onChange={(option) => setSelectedMetric(option)}
@@ -114,38 +162,37 @@ const HiringFunnelWidget = ({
       </Header>
       <Body>
         {
-          !!chartData?.stats?.length && (
+          !!chartOptions && (
+            <div style={{ flex: 3 }}>
+              <Chart options={chartOptions} />
+            </div>
+          )
+        }
+        {
+          !!stats?.length && (
             <StatsContainer>
               {
-                !!chartData?.stats && (
-                  chartData.stats.map((stat, index, self) => (
-                    <Stats key={stat.title}>
-                      <Tooltip text={stat.title} position="bottom">
-                        <Title
-                          title={stat.title}
-                          text={stat.title}
-                        />
-                      </Tooltip>
-                      {stat.value !== 0 ? (
-                        <>
-                          <Value>{stat.value.toLocaleString("en-US")}</Value>
-                          {index !== 0 ? <Stat>{stat.drop}</Stat> : null}
-                        </>
-                      ) : (
-                        <EmptyText text="No data" style={{ width: "max-content" }} />
-                      )}
-                    </Stats>
-                  ))
-                )
+                stats.map((stat, index, self) => (
+                  <Stats key={stat.name}>
+                    <Tooltip text={stat.name} position="bottom">
+                      <StatTitle>{stat.name}</StatTitle>
+                    </Tooltip>
+                    {stat.value !== 0 ? (
+                      <>
+                        <Value>{formatNumberThousandSeparatedWithoutCurrency(stat.value, "compact")}</Value>
+                        {/* {index !== 0 ? <Stat>{stat.drop}</Stat> : null} */}
+                      </>
+                    ) : (
+                      <EmptyText text="No data" style={{ width: "max-content" }} />
+                    )}
+                  </Stats>
+                ))
               }
             </StatsContainer>
           )
         }
         {
-          !!chartData?.options && <Chart options={chartData.options} />
-        }
-        {
-          !chartData && <WidgetEmptyState />
+          !chartOptions && <WidgetEmptyState />
         }
       </Body>
     </HiringFunnelContainer>

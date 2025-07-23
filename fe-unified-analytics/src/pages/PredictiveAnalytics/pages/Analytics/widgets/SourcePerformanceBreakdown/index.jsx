@@ -12,6 +12,8 @@ import {
   MetricValue,
   ChangeIndicator,
   ChartContainer,
+  TabsContainer,
+  Tab,
 } from './styles';
 
 import Title from '../../../../../../components/common/Title';
@@ -25,64 +27,42 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
+const tabs = [
+  { title: "Sponsored", key: "Joveo", },
+  { title: "Non sponsored", key: "Non Joveo" },
+]
+
+const SPONSORED_METRICS = [
+  { key: "JOVEO_CLICKS", display: "Clicks" },
+  { key: "JOVEO_APPLIES", display: "Applies" },
+  { key: "JOVEO_SPEND", display: "Spend" }
+]
+
 const SourcePerformanceBreakdown = ({ data }) => {
-  const [selectedSource, setSelectedSource] = useState({ key: "All sources", display: "All sources" })
+  const [activeTab, setActiveTab] = useState(tabs[0]);
   const [selectedMetric, setSelectedMetric] = useState({ key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", suffix: "days" })
 
   const filteredData = useMemo(() => {
-    if (selectedSource.key === "All sources") {
-      const sponsored = data.filter(item => item.SOURCE_TYPE === "Joveo")
-      const nonSponsored = data.filter(item => item.SOURCE_TYPE === "Non Joveo")
-
-      const all = {
-        "Sponsored": {
-          [selectedMetric.key]: selectedMetric.type === "average"
-            ? sponsored.reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / sponsored.length
-            : sponsored.reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / sponsored.length,
-        },
-        "Non sponsored": {
-          [selectedMetric.key]: selectedMetric.type === "average"
-            ? nonSponsored.reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / nonSponsored.length
-            : nonSponsored.reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / nonSponsored.length,
-        }
-      }
-      return all
-    } else if (selectedSource.key === "Sponsored") {
-      const sourceTypeRows = data.filter(item => item.SOURCE_TYPE === "Joveo")
-      const categories = [...new Set(sourceTypeRows.map(item => item.SOURCE))]
-      return categories.reduce((acc, category) => ({
-        ...acc,
-        [category]: {
-          [selectedMetric.key]: selectedMetric.type === "average"
-            ? sourceTypeRows.filter(item => item.SOURCE === category).reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / sourceTypeRows.filter(item => item.SOURCE === category).length
-            : sourceTypeRows.filter(item => item.SOURCE === category).reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / sourceTypeRows.filter(item => item.SOURCE === category).length,
-        }
-      }), {})
-    }
-    const nonSponsoredRows = data.filter(item => item.SOURCE_TYPE === "Non Joveo")
-    const categories = [...new Set(nonSponsoredRows.map(item => item.SOURCE))]
-    return categories.reduce((acc, category) => ({
-      ...acc,
-      [category]: {
-        [selectedMetric.key]: selectedMetric.type === "average"
-          ? nonSponsoredRows.filter(item => item.SOURCE === category).reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / nonSponsoredRows.filter(item => item.SOURCE === category).length
-          : nonSponsoredRows.filter(item => item.SOURCE === category).reduce((acc, item) => acc + (parseFloat(item[selectedMetric.key]) * 100), 0) / nonSponsoredRows.filter(item => item.SOURCE === category).length,
-      }
-    }), {})
-
-  }, [data, selectedSource, selectedMetric])
+    return data.filter(item => item.SOURCE_TYPE === activeTab.key)
+  }, [data, activeTab])
 
   const categories = useMemo(() => {
-    return Object.keys(filteredData)
-  }, [filteredData])
+    if (activeTab.key === tabs[0].key) {
+      return [...new Set(filteredData.map(item => item.JOVEO_PUBLISHER_FAMILY))].filter(Boolean)
+    }
+    return [...new Set(filteredData.map(item => item.SOURCE))].filter(Boolean)
+  }, [filteredData, activeTab.title])
 
   const series = useMemo(() => {
+    const sourceKey = activeTab.key === tabs[0].key ? "JOVEO_PUBLISHER_FAMILY" : "SOURCE"
     return [{
       name: selectedMetric.display,
-      data: Object.values(filteredData).map(item => item[selectedMetric.key]),
-      showInLegend: false,
+      data: categories
+        .map(category => filteredData.filter(item => item[sourceKey] === category)
+          .reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / filteredData.filter(item => item[sourceKey] === category).length)
+        .map(item => selectedMetric.type === "average" ? Math.ceil(item) : (+item * 100)),
     }]
-  }, [filteredData, selectedMetric, selectedSource])
+  }, [filteredData, selectedMetric, categories])
 
   const chartOptions = {
     chart: {
@@ -129,28 +109,47 @@ const SourcePerformanceBreakdown = ({ data }) => {
     credits: {
       enabled: false,
     },
+    legend: {
+      enabled: false,
+    },
   };
 
-  const metricValue = useMemo(() => {
-    return Object.values(filteredData).reduce((acc, item) => acc + item[selectedMetric.key], 0) / Object.values(filteredData).length
-  }, [filteredData, selectedSource, selectedMetric])
+  const metrics = useMemo(() => {
+    if (activeTab.key === tabs[0].key) {
+      return [
+        {
+          name: selectedMetric.display,
+          value: ((filteredData.reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / filteredData.length) * 100).toFixed(2),
+        },
+        ...SPONSORED_METRICS.map(metric => ({
+          name: metric.display,
+          value: ((filteredData.reduce((acc, item) => acc + (parseFloat(item[metric.key]) || 0), 0))),
+        })),
+      ]
+    }
+    return [
+      {
+        name: selectedMetric.display,
+        value: ((filteredData.reduce((acc, item) => acc + parseFloat(item[selectedMetric.key]), 0) / filteredData.length) * 100).toFixed(2),
+      },
+    ]
+  }, [activeTab, selectedMetric, filteredData])
 
   return (
     <SourcePerformanceBreakdownContainer>
       <Header>
-        <Title text="Source performance breakdown" />
-        <Dropdown
-          idKey="display"
-          valueKey="display"
-          options={[
-            { key: "All sources", display: "All sources" },
-            { key: "Sponsored", display: "Sponsored" },
-            { key: "Non sponsored", display: "Non sponsored" }
-          ]}
-          selected={selectedSource}
-          onChange={(option) => setSelectedSource(option)}
-          customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-        />
+        {/* <Title text="Source performance breakdown" /> */}
+        <TabsContainer>
+          {tabs.map((tab) => (
+            <Tab
+              key={tab.title}
+              isActive={activeTab.title === tab.title}
+              onClick={() => setActiveTab(tab)}
+            >
+              {tab?.title}
+            </Tab>
+          ))}
+        </TabsContainer>
         <Dropdown
           idKey="display"
           valueKey="display"
@@ -166,20 +165,19 @@ const SourcePerformanceBreakdown = ({ data }) => {
       </Header>
 
       <MetricsContainer>
-        <MetricHeader>
-          <MetricLabel>Avg {selectedMetric?.display} for {selectedSource?.display}</MetricLabel>
-          <MetricValue>{selectedMetric?.suffix === "days" ? Math.ceil(metricValue) : metricValue?.toFixed(2)} {selectedMetric?.suffix}</MetricValue>
-          <ChangeIndicator>
-            <Icon name="greenDown" />
-            <span>2 days from last month</span>
-          </ChangeIndicator>
-        </MetricHeader>
-
-        <ChartContainer>
-          <HighchartsReact highcharts={Highcharts} options={chartOptions} />
-        </ChartContainer>
-
+        {
+          metrics.map(item => (
+            <MetricHeader key={item.name}>
+              <MetricLabel>{item.name}</MetricLabel>
+              <MetricValue>{typeof item.value === "number" ? Math.ceil(item.value).toLocaleString() : `${item.value}%`}</MetricValue>
+            </MetricHeader>
+          ))
+        }
       </MetricsContainer>
+      <ChartContainer>
+        <HighchartsReact highcharts={Highcharts} options={chartOptions} />
+      </ChartContainer>
+
 
     </SourcePerformanceBreakdownContainer>
   );

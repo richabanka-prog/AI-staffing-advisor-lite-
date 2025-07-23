@@ -27,17 +27,6 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const DATA = [
-  { region: "All regions", "Time to fill": 20 },
-  { region: "East", "Time to fill": 21.5 },
-  { region: "West", "Time to fill": 32.5 },
-  { region: "PDS US", "Time to fill": 25.5 },
-  { region: "Puerto Rico", "Time to fill": 26.5 },
-  { region: "Centralised delivery", "Time to fill": 22.5 },
-  { region: "Adecco search", "Time to fill": 28.5 },
-  { region: "MSP Partnership", "Time to fill": 25.5 },
-]
-
 const RegionalPerformanceAnalysis = ({ data }) => {
   const [selectedMetric, setSelectedMetric] = useState({ key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", suffix: "days" });
   const [selectedRegion, setSelectedRegion] = useState({ key: "All regions", display: "All regions" });

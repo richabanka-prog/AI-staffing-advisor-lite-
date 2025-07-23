@@ -18,10 +18,14 @@ const AdvancedFilters = ({
   filters,
   data,
   sourcerData,
+  insightsData,
+  clientsData,
+  costCentresData,
   className,
   disabled,
   value,
   onChange,
+  type = "analytics"
 }) => {
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
@@ -36,6 +40,21 @@ const AdvancedFilters = ({
   }, [currentFilter, data, sourcerData])
 
   const handleFilterSelection = (option) => {
+    if (["Sponsored", "Non sponsored"].includes(option.name)) {
+      onChange([
+        ...selectedFilters,
+        {
+          key: "Source type",
+          matcher: "is",
+          value: option.name,
+          field: option.field
+        }
+      ])
+      toggleExtendedFilters(false)
+      toggleFilterSelection(false)
+      return
+    }
+
     setCurrentFilter(option)
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
@@ -102,7 +121,6 @@ const AdvancedFilters = ({
                 if (!disabled) {
                   toggleFilterSelection(true)
                   setClickedLabelIndex(selectedFilters?.length)
-                  setClickedLabel(null);
                   Mixpanel.trackEvent(`${selectedFilters?.length >= 1 ? "More" : "Add"} Filters Clicked`, {
                     'Screen name': getScreenName()
                   })

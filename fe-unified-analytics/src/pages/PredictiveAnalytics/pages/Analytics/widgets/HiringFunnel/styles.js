@@ -16,15 +16,18 @@ export const Header = styled.div`
 `;
 export const Body = styled.div`
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `;
 export const StatsContainer = styled.div`
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
-  margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
-  overflow: auto;
-  padding-bottom: 1rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  height: 300px;
+  overflow-y: auto;
 `;
 
 export const Stats = styled.div`
@@ -34,17 +37,22 @@ export const Stats = styled.div`
   padding-left: 1rem;
   padding-right: 1rem;
   flex: 1 1 0%;
-  gap: 0.3rem;
+  /* gap: 0.3rem; */
   border-right: 1px solid rgb(226, 232, 240);
   text-align: left;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
   }
 `;
+export const StatTitle = styled.span`
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+`;
 export const Value = styled.span`
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 600;
-  color: #252f3f;
+  color: #252F3F;
   width: max-content;
   word-break: break-all;
 `;

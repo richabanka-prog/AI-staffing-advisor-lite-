@@ -36,9 +36,7 @@ export const IconContainer = styled.div`
   width: 40px;
   height: 40px;
   border-radius: 0.8rem;
-  ${({ type }) => type === 'Critical' && css`background: #FFEBEE;`}
-  ${({ type }) => type === 'Conversion drop' && css`background: #FFF3E0;`}
-  ${({ type }) => type === 'Quick wins' && css`background: #E8F5E9;`}
+  background: ${({ bgColor }) => bgColor};
 `
 export const TitleSubtitle = styled.div`
   display: flex;

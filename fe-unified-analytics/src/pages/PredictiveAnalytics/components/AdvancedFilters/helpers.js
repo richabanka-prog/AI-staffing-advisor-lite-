@@ -3,7 +3,6 @@ export const getFilterOptions = ({
   data,
   sourcerData
 }) => {
-  console.log({ filter, data, sourcerData })
   switch (filter?.name) {
     case "Job type": {
       const jobTypes = [...new Set(data?.map(item => item[filter?.field]))].map(item => ({ id: item, name: item, key: filter?.field }))

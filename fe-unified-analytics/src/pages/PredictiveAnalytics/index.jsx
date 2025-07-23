@@ -1,7 +1,6 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import {
   PredictiveAnalyticsContainer,
-  FiltersContainer,
   TabsContainer,
   Tab,
 } from "./styles";
@@ -10,16 +9,9 @@ import Analytics from "./pages/Analytics";
 import InsightsRecommendations from "./pages/InsightsRecommendations";
 import DetailedInsights from "./pages/DetailedInsights";
 import Subheader from "../../components/common/Subheader";
-import AdvancedFilters from "./components/AdvancedFilters";
-
-import { getAdvancedFilterOptions } from "./helpers";
-
-import data from "./predictions.csv";
-import sourcerData from "./predictions_with_source.csv";
-import insightsData from "./insights_and_recommendations.json";
 
 const tabs = [
-  { title: 'Analytics' },
+  { title: 'Predictive Analytics' },
   { title: 'Insights and recommendations' },
 ]
 
@@ -28,10 +20,7 @@ const PredictiveAnalytics = () => {
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const [insightSelected, setInsightSelected] = useState(null);
   const [isDetailedInsightsOpen, toggleDetailedInsights] = useState(false);
-
-  const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions()
-  }, [])
+  const [insightData, setInsightData] = useState(null);
 
   return (
     <PredictiveAnalyticsContainer>
@@ -43,18 +32,6 @@ const PredictiveAnalytics = () => {
               showSaveSchedule={false}
               showDatepicker={false}
             />
-            <FiltersContainer>
-              <AdvancedFilters
-                filters={advancedFilterOptions}
-                data={data}
-                sourcerData={sourcerData}
-                className="PredictiveAnalyticsFilters"
-                disabled={false}
-                value={advancedFilters}
-                fetchSuggestionsFromParent={false}
-                onChange={setAdvancedFilters}
-              />
-            </FiltersContainer>
             <TabsContainer>
               {tabs.map((tab, index) => (
                 <Tab
@@ -66,10 +43,13 @@ const PredictiveAnalytics = () => {
                 </Tab>
               ))}
             </TabsContainer>
-            {activeTab.title === tabs[0].title && <Analytics filters={advancedFilters} />}
+            {activeTab.title === tabs[0].title && <Analytics filters={advancedFilters} onDetailedInsights={(d) => {
+              setActiveTab(tabs[1])
+              setInsightData(d)
+            }} />}
             {activeTab.title === tabs[1].title && (
               <InsightsRecommendations
-                data={insightsData}
+                insight={insightData}
                 onDetailedInsights={(insight) => {
                   setInsightSelected(insight)
                   toggleDetailedInsights(true)

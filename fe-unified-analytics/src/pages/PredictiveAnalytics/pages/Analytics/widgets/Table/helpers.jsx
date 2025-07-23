@@ -2,6 +2,7 @@ import React from "react";
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency } from "../../../../../../utils/helpers";
 import { FillProbability, JobTitle, JobTitleSubText, JobTitleText, Progress, ProgressBar, RightAlign, Tag, TextContainer } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../../../../constants/AppConstants";
+import Funnel from "./Funnel";
 
 const COLUMNS = [
   { display: "Risk level", key: "RISK_GROUP_LABEL" },
@@ -10,7 +11,7 @@ const COLUMNS = [
   { display: "Days open", key: "TIME_ELAPSED" },
   { display: "Time to fill", key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", size: 150 },
   { display: "Fill probability (%)", key: "NEXT_HIRE_FILLED_IN_30_DAYS_PREDICTED" },
-  // { display: "Source", key: "REGION" },
+  { display: "Funnel", key: "SOURCE_NAME", size: 500 },
   { display: "Job type", key: "ORDER_TYPE" },
   { display: "Campaign", key: "CAMPAIGN_NAME", size: 250 },
   { display: "Job group", key: "JOB_GROUP_NAME", size: 250 },
@@ -63,8 +64,12 @@ export const getColumns = (data) => {
           </ProgressBar>
         </FillProbability>
       }
+      if (col.display === "Funnel") {
+        const row = cell.row.original;
+        return <Funnel data={row} />
+      }
       if (col.display === "Spend") {
-        return formatNumberThousandSeparated(parseFloat(cell.getValue()), "usd", "standard", 0, 2)
+        return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), "usd", "standard", 0, 2)
       }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(
@@ -72,6 +77,7 @@ export const getColumns = (data) => {
         )}`
         return <RightAlign>{formatted}</RightAlign>;
       }
+      if (!formatted) return "N/A"
       return formatted;
     },
     sortingFn: "alphanumeric",

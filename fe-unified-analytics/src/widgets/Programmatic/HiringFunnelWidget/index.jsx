@@ -61,6 +61,8 @@ const HiringFunnelWidget = ({
     return null;
   }, [data, config, filters?.sortOrder]);
 
+  console.log({ chartData })
+
   return (
     <HiringFunnelContainer>
       <Header>

@@ -7,7 +7,8 @@ import {
   DropdownOptions,
   Option,
   OptionText,
-  EmptySearchResult
+  EmptySearchResult,
+  ExpandableOption,
 } from './styles'
 
 import Icon from "../Icon"
@@ -24,6 +25,7 @@ const SearchFilter = ({
   ...props
 }) => {
   const [searchValue, setSearchValue] = useState("")
+  const [isExpanded, setIsExpanded] = useState(false)
   const wrapperRef = useRef(null)
 
   const filteredOptions = useMemo(() => {
@@ -60,9 +62,59 @@ const SearchFilter = ({
           filteredOptions.map((option) => (
             <Option
               key={JSON.stringify(option)}
-              onClick={() => handleOptionClick(option)}
+              onClick={() => {
+                if (option?.expandable) {
+                  console.log("expandable")
+                  setIsExpanded(!isExpanded)
+                } else {
+                  handleOptionClick(option)
+                }
+              }}
             >
               <OptionText>{option[valueKey]}</OptionText>
+              {
+                !!option?.expandable && (
+                  <Icon name="arrow-right" />
+                )
+              }
+              {isExpanded && option?.expandable && (
+                <ExpandableOption
+                  style={{
+                    position: 'fixed',
+                    left: wrapperRef.current
+                      ? wrapperRef.current.getBoundingClientRect().right + 8
+                      : '0px',
+                    top: wrapperRef.current
+                      ? wrapperRef.current.getBoundingClientRect().top
+                      : '0px',
+                    maxWidth: '10rem',
+                    background: '#fff',
+                    zIndex: 9999,
+                    height: '110px',
+                    boxShadow: '0px 5px 5px 0px #00000033',
+                    boxShadow: '0px 3px 14px 0px #0000001F',
+                    boxShadow: '0px 8px 10px 0px #00000024',
+                  }}
+                >
+                  <DropdownOptions style={{ maxHeight: '16rem', overflowY: 'auto' }}>
+                    {option?.options?.length > 0 ? (
+                      option.options.map((opt) => (
+                        <Option
+                          key={JSON.stringify(opt)}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            handleOptionClick(opt)
+                          }}
+                        >
+                          <OptionText>{opt[valueKey]}</OptionText>
+                        </Option>
+                      ))
+                    ) : (
+                      <EmptySearchResult>No results found</EmptySearchResult>
+                    )}
+                  </DropdownOptions>
+                </ExpandableOption>
+              )}
             </Option>
           ))
         ) : (

@@ -1,34 +1,32 @@
 import styled, { css } from 'styled-components';
 
 export const Container = styled.div`
-  background: #FFFFFF;
-  padding: 16px 24px;
   display: flex;
   flex-direction: column;
   gap: 20px;
   flex: 1;
   height: 100%;
-  /* border: 1.5px solid #B9A9F7; */
-  border-radius: 1rem;
   overflow: auto;
 `;
 
 export const Header = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 1rem;
   width: 100%;
 `;
-export const InfoContainer = styled.div`
+
+export const FiltersContainer = styled.div`
   display: flex;
   align-items: center;
-  color: #4A5568;
-  font-size: 0.8rem;
-  font-weight: 400;
+  justify-content: space-between;
+  gap: 1rem;
+`;
 
-  span {
-    font-style: italic;
-  }
+export const RightContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `;
 
 export const TabsRow = styled.div`
@@ -38,18 +36,18 @@ export const TabsRow = styled.div`
 
 export const Tab = styled.button`
   background: none;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   color: #3D4759;
-  padding: 2px 12px;
+  padding: 4px 12px;
   border-radius: 100px;
   border: 1px solid #E2E8F0;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
   white-space: nowrap;
     ${({ selected }) => selected && css`
-      background:#E8EAF6;
-      color: #3B5BDB;
+      background:#C5CAE9;
+      color: #303F9F;
       font-weight: 600;
     `}
     .tab-count {
@@ -60,12 +58,16 @@ export const Tab = styled.button`
 `;
 
 export const CardList = styled.div`
+  background: #FFFFFF;
+  padding: 1rem;
+  border-radius: 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   flex: 1;
   height: 100%;
-  overflow-y: auto;
+  /* overflow-y: auto; */
+  border: 1px solid #E2E8F0;
 `;
 
 export const Card = styled.div`
@@ -89,9 +91,7 @@ export const CardIcon = styled.div`
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  ${({ type }) => type === 'Critical' && css`background: #FFEBEE;`}
-  ${({ type }) => type === 'Conversion drop' && css`background: #FFF3E0;`}
-  ${({ type }) => type === 'Quick wins' && css`background: #E8F5E9;`}
+  background: ${({ bgColor }) => bgColor};
 `;
 
 export const CardContent = styled.div`
@@ -102,37 +102,30 @@ export const CardContent = styled.div`
 `;
 
 export const CardTitle = styled.div`
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
   color: #3D4759;
 `;
 
 export const CardDescription = styled.div`
-  font-size: 12px;
+  font-size: 14px;
   color: #3D4759;
   font-weight: 400;
 `;
 
 export const CardTag = styled.div`
   display: inline-block;
-  margin-top: 6px;
   padding: 2px 10px;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
   align-self: flex-start;
-  background: ${({ color }) => {
-    if (color === 'Critical') return '#FFEBEE';
-    if (color === 'Conversion drop') return '#FFF3E0';
-    if (color === 'Quick wins') return '#E8F5E9';
-    return '#F4F8FF';
-  }
-  };
-  color: ${({ color }) => {
-    if (color === 'Critical') return '#D32F2F';
-    if (color === 'Conversion drop') return '#F57C00';
-    if (color === 'Quick wins') return '#388E3C';
-    return '#3B5BDB';
-  }
-  };
+  background: ${({ bgColor }) => bgColor};
+  color: ${({ color }) => color};
+`;
+
+export const InfoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
 `;

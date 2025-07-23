@@ -1,3 +1,5 @@
+import { useState, useMemo } from "react";
+
 import {
   AnalyticsContainer,
   Row,
@@ -6,20 +8,45 @@ import {
   FirstRowCol1,
   FirstRow00,
   SkeletonContainer,
+  FiltersContainer,
 } from "./styles";
 
-import { WIDGETS } from "./helpers";
-import { parseData } from "./dataParsers";
+import AdvancedFilters from "../../components/AdvancedFilters";
 
-const Analytics = ({ filters }) => {
+import { WIDGETS, getAdvancedFilterOptions } from "./helpers";
+import { parseData } from "./dataParsers";
+import data from "../../predictions_v2.csv";
+import sourcerData from "../../predictions_with_source_v2.csv";
+
+const Analytics = ({ filters, onDetailedInsights }) => {
+  const [advancedFilters, setAdvancedFilters] = useState([]);
+
+  const advancedFilterOptions = useMemo(() => {
+    return getAdvancedFilterOptions()
+  }, [])
+
   return (
     <AnalyticsContainer>
-      <FirstRow style={{ maxHeight: '800px' }}>
+      <FiltersContainer>
+        <AdvancedFilters
+          filters={advancedFilterOptions}
+          data={data}
+          sourcerData={sourcerData}
+          className="PredictiveAnalyticsFilters"
+          disabled={false}
+          value={advancedFilters}
+          fetchSuggestionsFromParent={false}
+          onChange={setAdvancedFilters}
+        />
+      </FiltersContainer>
+      <FirstRow
+      // style={{ maxHeight: '875px' }}
+      >
         <FirstRowCol0>
           <FirstRow00>
             {
               WIDGETS?.[0]?.slice(0, 2)?.map(widget => (
-                <SkeletonContainer style={{ flex: widget.widgetPosition.width, maxHeight: '300px', minHeight: '300px' }} key={widget.widgetId}>
+                <SkeletonContainer style={{ flex: widget.widgetPosition.width, maxHeight: '250px', minHeight: '250px' }} key={widget.widgetId}>
                   <widget.Component
                     data={parseData(widget.widgetId, filters)}
                     config={widget.config}
@@ -34,22 +61,21 @@ const Analytics = ({ filters }) => {
                 <widget.Component
                   data={parseData(widget.widgetId, filters)}
                   config={widget.config}
+                  onDetailedInsights={onDetailedInsights}
                 />
               </SkeletonContainer>
             ))
           }
         </FirstRowCol0>
-        <FirstRowCol1 style={{ maxHeight: '800px' }}>
+        <FirstRowCol1
+          style={{ maxHeight: '875px' }}
+        >
           {
             WIDGETS?.[0]?.slice(3)?.map(widget => (
               <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                 <widget.Component
                   data={parseData(widget.widgetId, filters)}
                   config={widget.config}
-                  onDetailedInsights={(data) => {
-                    toggleDetailedInsights(true)
-                    setDetailedInsightsData(data)
-                  }}
                 />
               </SkeletonContainer>
             ))

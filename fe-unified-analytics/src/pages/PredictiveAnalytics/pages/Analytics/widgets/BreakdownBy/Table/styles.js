@@ -27,6 +27,8 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
+  max-height: 10rem;
+  overflow-y: auto;
 `
 export const Footer = styled.div`
   display: flex;
@@ -59,13 +61,20 @@ export const Row = styled.div`
   gap: 1rem;
   padding: 0.5rem;
   border-bottom: 1px solid #F1F1F1;
+  cursor: ${({ isActive }) => isActive ? "pointer" : "default"};
+  background-color: ${({ isActive }) => isActive ? "#E4E8FF5E" : "#ffffff"};
+
+  &:hover {
+    background-color: ${({ isActive }) => isActive ? "#E4E8FF5E" : "#F1F1F1"};
+    transform: scale(1.01);
+  }
 `
 
 export const LabelText = styled.div`
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  color: #374151;
+  color: ${({ isActive }) => isActive ? "#303F9F" : "#374151"};
   font-size: 0.8rem;
-  font-weight: 400;
+  font-weight: ${({ isActive }) => isActive ? 600 : 400};
 `;

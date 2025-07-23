@@ -9,6 +9,10 @@ export const AnalyticsContainer = styled.div`
   padding-bottom: 2rem;
   overflow-y: auto;
 `;
+
+export const FiltersContainer = styled.div`
+  display: flex;
+`
 export const FirstRow = styled.div`
   display: flex;
   gap: 1.5rem;

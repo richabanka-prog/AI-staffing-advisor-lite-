@@ -33,6 +33,7 @@ import ImpactedJobs from './ImpactedJobs';
 import Table from '../Analytics/widgets/Table';
 
 import tableData from '../../predictions_v2.csv';
+import { INSIGHT_TAG_MAP } from '../../constants';
 
 const ICON_MAP = {
   "Critical": "critical",
@@ -50,8 +51,8 @@ const DetailedInsights = ({ data, onClose }) => {
           <BackText>Back to insights</BackText>
         </BackContainer>
         <TitleContainer>
-          <IconContainer type={data.tags}>
-            <Icon name={ICON_MAP[data.tags]} />
+          <IconContainer bgColor={INSIGHT_TAG_MAP[data.tags]?.bgColor}>
+            <Icon name={INSIGHT_TAG_MAP[data.tags]?.icon || ICON_MAP[data.tags]} />
           </IconContainer>
           <TitleSubtitle>
             <Title>{data.title}</Title>
@@ -105,13 +106,13 @@ const DetailedInsights = ({ data, onClose }) => {
           </RecommendationCard>
         ))}
       </RecommendationsSection>
-      <RecommendationsSection>
+      <Section>
         <RecommendationsTitle>Expected outcome</RecommendationsTitle>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <RecommendationIcon><Icon name="check-circle" /></RecommendationIcon>
           <RecommendationText>{data.recommendations.expected_outcome}</RecommendationText>
         </div>
-      </RecommendationsSection>
+      </Section>
       {/* <ImpactedJobs insight={data} /> */}
       <Table data={tableData} />
     </DetailedInsightsContainer>

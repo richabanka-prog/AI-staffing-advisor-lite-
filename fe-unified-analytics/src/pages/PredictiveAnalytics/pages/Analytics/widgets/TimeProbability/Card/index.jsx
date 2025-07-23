@@ -26,8 +26,8 @@ const Card = ({
         <Title>{title}</Title>
         <Value>{value}</Value>
         <Change>
-          <Icon name={changeIcon} />
-          <span>{change}</span>
+          {/* <Icon name={changeIcon} /> */}
+          {/* <span>{change}</span> */}
         </Change>
       </StatsContainer>
     </CardContainer>

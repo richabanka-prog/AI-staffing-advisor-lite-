@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 export const SearchFilterContainer = styled.div`
   border-radius: 0.5rem;
-  overflow: hidden;
+  /* overflow: hidden; */
   box-shadow: 0px 5px 5px 0px #00000033;
   box-shadow: 0px 3px 14px 0px #0000001F;
   box-shadow: 0px 8px 10px 0px #00000024;
@@ -42,9 +42,8 @@ export const DropdownOptions = styled.ul`
   list-style: none;
   padding: 0;
   max-height: 16rem;
-  overflow: scroll;
+  overflow-y: scroll;
   background-color: #FFFFFF;
-  /* border-radius: 0.5rem; */
 `;
 
 export const Option = styled.li`
@@ -56,10 +55,24 @@ export const Option = styled.li`
   font-size: 0.9rem;
   font-weight: 400;
   color: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow-x: visible;
 
   &:hover {
     background-color: #edf2f7;
   }
+`;
+export const ExpandableOption = styled.div`
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 8;
+  /* width: 24px; */
 `;
 export const EmptySearchResult = styled.p`
   padding: 0.5rem;
