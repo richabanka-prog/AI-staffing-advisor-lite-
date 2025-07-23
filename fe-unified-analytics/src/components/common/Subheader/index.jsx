@@ -124,7 +124,7 @@ const Subheader = ({
             {
               !!entity && (
                 <Text>
-                  Showing analytics for {entityType} <strong>{entity}</strong>
+                  Showing analytics for {entityType?.toLowerCase()} <strong>{entity}</strong>
                 </Text>
               )
             }

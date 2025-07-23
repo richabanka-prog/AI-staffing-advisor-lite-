@@ -30,7 +30,8 @@ const DataTable = ({
   sortingEnabled = true,
   onPageCountChange,
   onPinnedColumnsChange,
-  tableContainerStyle = {}
+  tableContainerStyle = {},
+  tableAdditionalWidth = 0
 }) => {
   // const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -213,7 +214,7 @@ const DataTable = ({
       <table
         {...{
           style: {
-            width: table.getCenterTotalSize(),
+            width: table.getCenterTotalSize() + tableAdditionalWidth,
             border: "none",
           },
         }}

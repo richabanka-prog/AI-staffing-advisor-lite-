@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { Legend, LegendLabel } from "./styles";
 
@@ -236,7 +236,7 @@ export const constructChart = ({
     ],
     yAxis: [
       {
-        min: scale1 === "logarithmic" ? isRatio ? 1 : 100 : 0,
+        min: scale1 === "logarithmic" ? isRatio ? 1 : 1 : 0,
         type: scale1,
         title: {
           text: getYAxisLabel(displayKey1, currencyKey),
@@ -246,12 +246,16 @@ export const constructChart = ({
           style: {
             color: "#777777",
           },
+          formatter: function () {
+            const val = this.value;
+            return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+          },
         },
       },
       ...(!!displayKey2
         ? [
           {
-            min: scale2 === "logarithmic" ? isRatio ? 1 : 100 : 0,
+            min: scale2 === "logarithmic" ? isRatio ? 1 : 1 : 0,
             type: scale2,
             title: {
               text: getYAxisLabel(displayKey2, currencyKey),
@@ -260,6 +264,10 @@ export const constructChart = ({
             labels: {
               style: {
                 color: "#777777",
+              },
+              formatter: function () {
+                const val = this.value;
+                return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
               },
             },
             opposite: true,

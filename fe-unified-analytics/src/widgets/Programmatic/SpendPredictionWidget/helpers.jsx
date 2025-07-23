@@ -15,6 +15,7 @@ import {
   getCurrencySign,
   formatUAData,
   getChartHeight,
+  formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
@@ -320,6 +321,10 @@ export const constructChart = ({
           fontStyle: "normal",
           fontWeight: "400",
           fontSize: "0.8rem",
+        },
+        formatter: function () {
+          const val = this.value;
+          return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
         },
       },
       plotLines: !!filters?.shouldDisplayBudget

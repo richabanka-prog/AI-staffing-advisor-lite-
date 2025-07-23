@@ -303,7 +303,7 @@ export const SOCIAL_ANALYTICS_IDENTIFIERS = {
   productKey: "SOCIAL_ANALYTICS",
   apiIdentifierKey: "social-analytics",
   display: "Social analytics",
-  dashboardMapIdentifierKey: "socialAnalytics",
+  dashboardMapIdentifierKey: "social",
   route: SOCIAL_ANALYTICS_ROUTE,
   icon: "social-analytics",
   modelKey: "socialAnalytics",

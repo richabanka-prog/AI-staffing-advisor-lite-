@@ -7,7 +7,8 @@ import {
   getChartHeight,
   getCurrencyKey,
   getFormattedDate,
-  getYAxisLabel
+  getYAxisLabel,
+  formatNumberThousandSeparatedWithoutCurrency
 } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { CURRENCY_KEY_TO_SIGN_MAP, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
@@ -103,6 +104,15 @@ export const constructChartOptions = ({
       },
       min: 0,
       opposite: true,
+      labels: {
+        style: {
+          color: "#777777",
+        },
+        formatter: function () {
+          const val = this.value;
+          return formatNumberThousandSeparatedWithoutCurrency(val, "compact", 0, 0);
+        }
+      },
     },
     tooltip: {
       shared: true,
