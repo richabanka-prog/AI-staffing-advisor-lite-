@@ -82,17 +82,19 @@ const getDescription = (value, column, metricFilter, currencyKey = CURRENCY_KEYS
     };
   }
   if (column.type === "dynamic") {
-    const currentMetricType = metricFilter?.type
+    if (typeof value !== "number" && !!value) {
+      return { description: value };
+    }
+  
+    const currentMetricType = metricFilter?.type;
     if (currentMetricType === "number") {
-      if (typeof value !== "number" && !!value) return { description: value }
-      const formatted = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)
+      const formatted = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
       return {
         description: `${formatted}${metricFilter?.type === "percentage" ? "%" : ""}`,
       };
     }
     if (currentMetricType === "currency") {
-      if (typeof value !== "number" && !!value) return { description: value }
-      const formatted = formatNumberThousandSeparated(value, currencyKey, "standard", 0, 0)
+      const formatted = formatNumberThousandSeparated(value, currencyKey, "standard", 0, 0);
       return {
         description: formatted,
       };
