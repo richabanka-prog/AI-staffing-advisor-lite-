@@ -1,4 +1,6 @@
+import { CURRENCY_KEYS } from "../../../../constants/AppConstants";
 import {
+  formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
   getCurrencyKey,
@@ -66,7 +68,7 @@ export const getDataValue = (dataItem, column, metricFilter, isPercentage = fals
   return dataItem[column.metricKey] || 0;
 };
 
-const getDescription = (value, column, metricFilter) => {
+const getDescription = (value, column, metricFilter, currencyKey = CURRENCY_KEYS.DOLLAR) => {
   if (column.type === "string") {
     return {
       description: value,
@@ -78,6 +80,25 @@ const getDescription = (value, column, metricFilter) => {
     return {
       description: `${formatted}${metricFilter?.type === "percentage" ? "%" : ""}`,
     };
+  }
+  if (column.type === "dynamic") {
+    if (typeof value !== "number" && !!value) {
+      return { description: value };
+    }
+  
+    const currentMetricType = metricFilter?.type;
+    if (currentMetricType === "number") {
+      const formatted = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
+      return {
+        description: `${formatted}${metricFilter?.type === "percentage" ? "%" : ""}`,
+      };
+    }
+    if (currentMetricType === "currency") {
+      const formatted = formatNumberThousandSeparated(value, currencyKey, "standard", 0, 0);
+      return {
+        description: formatted,
+      };
+    }
   }
   if (column.type === "diff") {
     return getDesciptionFields(value, column, metricFilter);
@@ -118,6 +139,8 @@ const getTotalProgressValue = (data, config, metricFilter, countryFilter) => {
 export const getTotalData = (data, config, metricFilter, countryFilter) => {
   const filteredData = filterData(data, config, metricFilter, countryFilter);
   const totalProgressValue = getTotalProgressValue(filteredData, config, metricFilter, countryFilter);
+  const currencyKey = getCurrencyKey(data);
+
   const totalData = config?.legendsTableColumns.map((column) => {
     if (column.type === "string") {
       // For string columns
@@ -153,7 +176,7 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,
-        ...getDescription(totalValue, column, metricFilter),
+        ...getDescription(totalValue, column, metricFilter, currencyKey),
       };
     }
   });
@@ -173,6 +196,7 @@ export const parseLegendData = ({
 }) => {
   const filteredData = filterData(data, config, metricFilter, countryFilter);
   const totalProgressValue = getTotalProgressValue(filteredData, config, metricFilter, countryFilter);
+  const currencyKey = getCurrencyKey(data);
 
   const legendData = filteredData.map((item) => {
     const rowData = config?.legendsTableColumns.map((column) => {
@@ -180,7 +204,7 @@ export const parseLegendData = ({
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,
-        ...getDescription(value, column, metricFilter),
+        ...getDescription(value, column, metricFilter, currencyKey),
       };
     });
     const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);

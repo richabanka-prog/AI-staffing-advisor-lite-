@@ -110,6 +110,7 @@ const DropdownWithSearch = ({
               type="text"
               placeholder="Search"
               onChange={handleSearchInputChange}
+              value={searchValue}
               />
             </SearchBarContainer>
             {filteredOptions.map((option) => (

@@ -100,7 +100,7 @@ export const geographicDistributionConfig = {
       "filterType": "metricFilter",
       "metricKey": "metricKey",
       "isProgressValue": true,
-      "type": "number",
+      "type": "dynamic",
       "columnWidth": "30%",
       "textAlign": "right"
     },
@@ -119,22 +119,26 @@ export const geographicDistributionConfig = {
     {
       "metricKey": "Impressions",
       "display": "Impressions",
-      "diffKey": "Impressions Diff"
+      "diffKey": "Impressions Diff",
+      "type": "number"
     },
     {
       "metricKey": "Clicks",
       "display": "Clicks",
-      "diffKey": "Clicks Diff"
+      "diffKey": "Clicks Diff",
+      "type": "number"
     },
     {
       "metricKey": "Conversions",
       "display": "Conversions",
-      "diffKey": "Conversions Diff"
+      "diffKey": "Conversions Diff",
+      "type": "number"
     },
     {
       "metricKey": "Total Spend",
       "display": "Spend",
-      "diffKey": "Spend Diff"
+      "diffKey": "Spend Diff",
+      "type": "currency"
     },
   ],
   "lookerFilters": [
