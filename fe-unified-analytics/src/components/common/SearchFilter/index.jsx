@@ -92,8 +92,8 @@ const SearchFilter = ({
                     zIndex: 9999,
                     height: '110px',
                     boxShadow: '0px 5px 5px 0px #00000033',
-                    boxShadow: '0px 3px 14px 0px #0000001F',
-                    boxShadow: '0px 8px 10px 0px #00000024',
+                    // boxShadow: '0px 3px 14px 0px #0000001F',
+                    // boxShadow: '0px 8px 10px 0px #00000024',
                   }}
                 >
                   <DropdownOptions style={{ maxHeight: '16rem', overflowY: 'auto' }}>

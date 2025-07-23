@@ -17,8 +17,7 @@ const COMPLETE_DATA_COLORS = [
   "#C5E08C",
 ];
 
-const Funnel = ({ data }) => {
-  console.log({ funnelData: data })
+const Funnel = ({ data, source }) => {
   const chartOptions = {
     "chart": {
       "height": 120,
@@ -72,14 +71,26 @@ const Funnel = ({ data }) => {
       {
         "type": "areaspline",
         "data": [
-          {
-            "y": parseInt(data.JOVEO_CLICKS) || 0,
-            "name": "Clicks"
-          },
-          {
-            "y": parseInt(data.JOVEO_APPLIES) || 0,
-            "name": "Applies"
-          },
+          ...(source === "Sponsored" ? [
+            {
+              "y": parseInt(data.JOVEO_CLICKS) || 0,
+              "name": "Clicks"
+            }
+          ] : []),
+          ...(source === "Sponsored" ? [
+            {
+              "y": parseInt(data.JOVEO_APPLIES) || 0,
+              "name": "Applies"
+            }
+          ] : []),
+          // {
+          //   "y": parseInt(data.JOVEO_CLICKS) || 0,
+          //   "name": "Clicks"
+          // },
+          // {
+          //   "y": parseInt(data.JOVEO_APPLIES) || 0,
+          //   "name": "Applies"
+          // },
           {
             "y": parseInt(data.SOURCED_COUNT) || 0,
             "name": "Sourced"
@@ -128,8 +139,6 @@ const Funnel = ({ data }) => {
       }
     ]
   }
-
-  console.log({ chartOptions })
 
   return (
     <FunnelContainer>

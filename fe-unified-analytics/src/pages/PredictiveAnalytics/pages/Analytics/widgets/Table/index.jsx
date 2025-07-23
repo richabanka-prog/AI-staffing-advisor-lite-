@@ -23,7 +23,7 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
-const BreakdownBy = ({ data }) => {
+const BreakdownBy = ({ data, source }) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState({ key: "jobs", display: "Jobs" });
   const [page, setPage] = useState(1)
@@ -31,13 +31,16 @@ const BreakdownBy = ({ data }) => {
   const [searchText, setSearchText] = useState("")
 
   const columns = useMemo(() => {
-    return getColumns(data);
-  }, [data]);
+    return getColumns(data, source);
+  }, [data, source]);
 
   useEffect(() => {
     if (!!data?.filters?.length)
       setSortSelection(ss => ss || data.filters[0]);
   }, [data?.filters?.length]);
+
+  const filteredData = source === "Sponsored" ? data.filter(item => !!item.JOVEO_CLICKS) : data
+
 
   return (
     <BreakdownByContainer>
@@ -77,7 +80,7 @@ const BreakdownBy = ({ data }) => {
         !!columns?.length && (
           <TableContainer>
             <DataTable
-              data={data || []}
+              data={filteredData || []}
               columns={columns}
               headerOptionsEnabled={false}
               page={page}

@@ -19,7 +19,7 @@ const COLUMNS = [
   { display: "Recruiter", key: "RECRUITER_OWNER_EMAIL" },
 ]
 
-export const getColumns = (data) => {
+export const getColumns = (data, source) => {
   if (!data) return [];
   return COLUMNS.map((col, index) => ({
     header: col.display,
@@ -66,7 +66,7 @@ export const getColumns = (data) => {
       }
       if (col.display === "Funnel") {
         const row = cell.row.original;
-        return <Funnel data={row} />
+        return <Funnel data={row} source={source} />
       }
       if (col.display === "Spend") {
         return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), "usd", "standard", 0, 2)

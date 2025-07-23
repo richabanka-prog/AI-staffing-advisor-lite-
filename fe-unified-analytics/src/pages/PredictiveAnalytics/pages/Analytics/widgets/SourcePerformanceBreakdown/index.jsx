@@ -38,7 +38,7 @@ const SPONSORED_METRICS = [
   { key: "JOVEO_SPEND", display: "Spend" }
 ]
 
-const SourcePerformanceBreakdown = ({ data }) => {
+const SourcePerformanceBreakdown = ({ data, onSourceChange }) => {
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const [selectedMetric, setSelectedMetric] = useState({ key: "NEXT_HIRE_TIME_TO_FILL_PREDICTED", display: "Time to fill", type: "average", suffix: "days" })
 
@@ -144,7 +144,10 @@ const SourcePerformanceBreakdown = ({ data }) => {
             <Tab
               key={tab.title}
               isActive={activeTab.title === tab.title}
-              onClick={() => setActiveTab(tab)}
+              onClick={() => {
+                setActiveTab(tab)
+                onSourceChange(tab.title)
+              }}
             >
               {tab?.title}
             </Tab>

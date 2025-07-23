@@ -3,7 +3,7 @@ import sourceData from "../../predictions_with_source_v2.csv"
 import insightsData from "../../insights_and_recommendations_v2.json"
 import insightsOverviewData from "../../insights_overview.json"
 
-export const parseData = (type, filters) => {
+export const parseData = (type, filters, source) => {
   let filteredData = data
   let filteredSourceData = sourceData
   if (filters?.length) {
@@ -82,7 +82,7 @@ export const parseData = (type, filters) => {
       return filteredData
     }
     case "table": {
-      return filteredData
+      return source === "Sponsored" ? filteredData : filteredSourceData
     }
   }
 }

@@ -19,8 +19,6 @@ export const getClientChart = (data) => {
     .sort((a, b) => insightsData.filter(insight => insight.entity === b).length - insightsData.filter(insight => insight.entity === a).length)
     .slice(0, 5);
 
-  console.log({ top5Categories })
-
   const chart = {
     chart: {
       type: 'bar',
@@ -49,6 +47,7 @@ export const getClientChart = (data) => {
       title: {
         enabled: false,
       },
+      min: 0,
       zIndex: 1,
       gridLineWidth: 0,
     },
@@ -59,12 +58,6 @@ export const getClientChart = (data) => {
       type: "category",
       categories: top5Categories,
       gridLineWidth: 0,
-    },
-    yAxis: {
-      min: 0,
-      title: {
-        text: ''
-      }
     },
     legend: {
       enabled: false
@@ -101,8 +94,6 @@ export const getCostCenterChart = (data) => {
     .sort((a, b) => insightsData.filter(insight => insight.entity === b).length - insightsData.filter(insight => insight.entity === a).length)
     .slice(0, 5);
 
-  console.log({ top5Categories })
-
   const chart = {
     chart: {
       type: 'bar',
@@ -132,6 +123,8 @@ export const getCostCenterChart = (data) => {
         enabled: false,
       },
       zIndex: 1,
+      min: 0,
+
       gridLineWidth: 0,
     },
     xAxis: {
@@ -141,12 +134,6 @@ export const getCostCenterChart = (data) => {
       type: "category",
       categories: top5Categories,
       gridLineWidth: 0,
-    },
-    yAxis: {
-      min: 0,
-      title: {
-        text: ''
-      }
     },
     legend: {
       enabled: false

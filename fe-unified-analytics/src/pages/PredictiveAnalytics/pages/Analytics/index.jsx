@@ -20,6 +20,7 @@ import sourcerData from "../../predictions_with_source_v2.csv";
 
 const Analytics = ({ filters, onDetailedInsights }) => {
   const [advancedFilters, setAdvancedFilters] = useState([]);
+  const [source, setSource] = useState("Sponsored");
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions()
@@ -89,8 +90,10 @@ const Analytics = ({ filters, onDetailedInsights }) => {
               row.map(widget => (
                 <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                   <widget.Component
-                    data={parseData(widget.widgetId, filters)}
+                    data={parseData(widget.widgetId, filters, source)}
                     config={widget.config}
+                    onSourceChange={setSource}
+                    source={source}
                   />
                 </SkeletonContainer>
               ))

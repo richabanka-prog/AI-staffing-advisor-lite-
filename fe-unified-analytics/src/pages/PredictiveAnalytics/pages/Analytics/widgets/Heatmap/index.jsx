@@ -131,13 +131,6 @@ const Heatmap = ({ data }) => {
           );
         },
       },
-      yAxis: {
-        title: {
-          enabled: false,
-        },
-        zIndex: 1,
-        gridLineWidth: 0,
-      },
       xAxis: {
         title: {
           enabled: false,
@@ -147,11 +140,13 @@ const Heatmap = ({ data }) => {
         gridLineWidth: 0,
       },
       yAxis: {
+        title: {
+          enabled: false,
+        },
         min: 0,
         max: 100,
-        title: {
-          text: ''
-        }
+        zIndex: 1,
+        gridLineWidth: 0,
       },
       legend: {
         enabled: false
