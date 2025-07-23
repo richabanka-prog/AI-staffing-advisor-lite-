@@ -29,15 +29,14 @@ import Locked from "../../components/common/Locked";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { SOCIAL_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
-import { buildPayload, getAdvancedFilterOptions, getLocalFilters, getOrderedWidgets } from "./helpers";
+import { buildPayload, getAdvancedFilterOptions, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { useFetchCampaigns, useFetchSocialAnalyticsWidgetData, useFetchSocialAnalyticsWidgetsData, useFetchSuggestions } from "../../api/socialAnalytics";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { parseFilterExpressions } from "../../utils/helpers";
+import { useFetchCampaigns, useFetchSocialAnalyticsWidgetData, useFetchSocialAnalyticsWidgetsData, useFetchSuggestions } from "../../api/socialAnalytics";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../services/apis";
-import { parseDownloadedFile } from "./helpers";
-import { parseFilterExpressions } from "../../utils/helpers";
 import { WIDGET_IDENTIFIER as PERFORMANCE_WIDGET_IDENTIFIER, processTotalData } from "./apiBuilders/Performance";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png"

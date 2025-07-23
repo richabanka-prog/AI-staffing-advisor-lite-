@@ -11,6 +11,7 @@ import {
   formatUAData,
   getYAxisLabel,
   getChartHeight,
+  formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
 import { DATE_OPTIONS } from "../../../constants/AppConstants";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
@@ -175,6 +176,15 @@ export const constructChart = ({
       min: 0,
       title: {
         text: getYAxisLabel(selectedOption.display, currencyKey),
+      },
+      labels: {
+        style: {
+          color: "#777777",
+        },
+        formatter: function () {
+          const val = this.value;
+          return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+        },
       },
     },
     tooltip: {

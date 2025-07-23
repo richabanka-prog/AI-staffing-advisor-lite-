@@ -108,6 +108,7 @@ const PerformanceBreakdown = ({
                 setPageCount(count)
                 setPage(1)
               }}
+              tableAdditionalWidth={100}
             />
           </TableContainer>
         )

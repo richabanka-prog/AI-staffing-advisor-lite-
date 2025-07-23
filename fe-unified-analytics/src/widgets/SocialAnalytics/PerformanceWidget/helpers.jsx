@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { Legend, LegendLabel } from "./styles";
 
@@ -274,6 +274,10 @@ export const constructChart = ({
           style: {
             color: "#777777",
           },
+          formatter: function () {
+            const val = this.value;
+            return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
+          }
         },
       },
       ...(!!displayKey2
@@ -286,6 +290,10 @@ export const constructChart = ({
             labels: {
               style: {
                 color: "#777777",
+              },
+              formatter: function () {
+                const val = this.value;
+                return formatNumberThousandSeparatedWithoutCurrency(val, "compact");
               },
             },
             opposite: true,
