@@ -35,5 +35,4 @@ export const StatsContainer = styled.div`
   justify-content: center;
   flex: 1;
   height: 100%;
-  overflow-y: scroll;
 `;

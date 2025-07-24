@@ -57,3 +57,10 @@ export const Description = styled.h4`
       ? "max-content"
       : "auto"};
 `;
+
+export const TooltipText = styled.div`
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #fff;
+`;

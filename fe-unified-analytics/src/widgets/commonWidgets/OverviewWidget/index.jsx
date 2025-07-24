@@ -14,12 +14,14 @@ import {
   CalulatedInfo,
   DescriptionIcon,
   Description,
+  TooltipText,
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Title from "../../../components/common/Title";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import Tooltip from "../../../components/common/Tooltip";
 
 import { parseOverviewData, getStats } from "./helpers";
 
@@ -79,9 +81,13 @@ const OverviewWidget = ({
                       </StatTitle>
                     </StatDescription>
                     <StatValue>
-                      {
+                      {!!item?.actualValue ? (
+                        <Tooltip text={<TooltipText>{item?.actualValue}</TooltipText>} position="left">
+                          {item?.value || <EmptyData>No data</EmptyData>}
+                        </Tooltip>
+                      ) : (
                         item?.value || <EmptyData>No data</EmptyData>
-                      }
+                      )}
                     </StatValue>
                   </Stat>
                 ))
