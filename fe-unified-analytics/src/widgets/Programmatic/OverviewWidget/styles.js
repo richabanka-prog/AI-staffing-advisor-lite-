@@ -96,3 +96,10 @@ export const Description = styled.span`
   font-size: 0.75rem;
   line-height: 0.9rem;
 `;
+
+export const TooltipText = styled.div`
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #fff;
+`;

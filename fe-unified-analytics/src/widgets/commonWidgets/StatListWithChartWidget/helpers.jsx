@@ -4,6 +4,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import {
   convertNegativePercentageToPositive,
+  formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
   getChartHeight,
@@ -61,6 +62,35 @@ const getDiffPercentage = (data, config, metric) => {
   return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
 }
 
+const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
+  if (!data?.length || !config) return "";
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return "N/A";
+
+  // parsetype: sum, average
+  let parsed = null
+  if (dataMap?.parseType === "sum") {
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0)
+  }
+  if (dataMap?.parseType === "average") {
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+  }
+  // type: number, currency
+  if (dataMap?.type === "number") {
+    return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0 , 2);
+  }
+  if (dataMap?.type === "currency") {
+    return formatNumberThousandSeparated(
+      parsed,
+      currency,
+      "standard",
+      0,
+      2
+    )
+  }
+  
+}
+
 const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (!data?.length || !config) return "";
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
@@ -99,6 +129,7 @@ export const parseData = (data, config, uiConfig) => {
     const fields = {
       title: item?.title || "",
       value: parseValueForCurrent(data, config, item, currency) || "N/A",
+      actualValue: getActualValueForCurrent(data, config, item, currency) || "N/A",
       icon: item?.icon || "",
       diff: getDiffValue(data, config, item),
       diffValue: getDiffValue(data, config, item),

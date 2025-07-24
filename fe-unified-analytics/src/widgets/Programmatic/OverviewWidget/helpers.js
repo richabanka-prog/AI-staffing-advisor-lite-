@@ -1,6 +1,6 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
 import { UNITS_CONFIG } from "../../../constants/Units";
-import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { convertNegativePercentageToPositive, formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, parseCurrency } from "../../../utils/helpers";
 
 const getDesciptionFields = (item) => {
   if (item.diffValue === 0) {
@@ -25,6 +25,60 @@ const getDesciptionFields = (item) => {
   }
 }
 
+const getActualValue = ({
+  value,
+  currency = "usd",
+  column,
+  placeholder = "N/A",
+  type = "standard",
+  minDecimalNo = 0,
+  maxDecimal = 2,
+}) => {
+  if (!value && value !== 0) return placeholder;
+  if (typeof value === "string") return value;
+  if (!column) return value;
+
+  if (column === "annualCompensation") {
+    return formatNumberThousandSeparated(
+      value,
+      parseCurrency(currency),
+      type,
+      minDecimalNo,
+      maxDecimal
+    );
+  }
+
+  const unit = UNITS_CONFIG.find((item) =>
+    column.toLocaleLowerCase().includes(item.name)
+  )?.type;
+
+  switch (unit) {
+    case "currency": {
+      return formatNumberThousandSeparated(
+        value,
+        parseCurrency(currency),
+        type,
+        minDecimalNo,
+        maxDecimal
+      );
+    }
+    case "percentage": {
+      return `${formatNumberThousandSeparatedWithoutCurrency(
+        value,
+        type,
+        minDecimalNo
+      )}%`;
+    }
+    default: {
+      return formatNumberThousandSeparatedWithoutCurrency(
+        value,
+        type,
+        minDecimalNo
+      );
+    }
+  }
+};
+
 export const parseOverviewData = (data, config) => {
   const currencyKey = getCurrencyKey([data]);
   return config?.metrics?.map(item => {
@@ -32,6 +86,12 @@ export const parseOverviewData = (data, config) => {
       title: item?.title || "",
       diffValue: data[item?.diffKey],
       diff: data[item?.diffKey] || "No change from previous period",
+      actualValue: getActualValue({
+        column: item.metricKey,
+        value: data[item?.metricKey],
+        currency: currencyKey,
+        minDecimalNo: 2,
+      }),
       value: formatUAData({
         column: item.metricKey,
         value: data[item?.metricKey],

@@ -53,12 +53,14 @@ const StatListWithChartWidget = ({
                   icon={item.icon}
                   title={item.title}
                   value={item.value}
+                  actualValue={item.actualValue}
                   description={item.description}
                   key={index}
                   diffIcon={item.diffIcon || null}
                   iconHeight={config?.iconHeight}
                   iconWidth={config?.iconWidth}
                   titleAtTop
+                  showActualValueOnHover={true}
                 />
               </StatsContainer>
               <Chart options={item.chart} />
