@@ -9,15 +9,18 @@ import {
   LabelContainer,
   LabelText,
   Value,
+  TooltipText
 } from "./styles";
 
 import Icon from "../Icon";
 import EmptyText from "../EmptyText";
+import Tooltip from "../Tooltip";
 
 const StatsCard = ({
   icon,
   title,
   value,
+  actualValue = null,
   label,
   description,
   screenWidth,
@@ -25,22 +28,40 @@ const StatsCard = ({
   iconHeight = 16,
   iconWidth = 16,
   titleAtTop = false,
+  showActualValueOnHover = false
 }) => {
+  const valueElement = <Value screenWidth={screenWidth}>{value}</Value>;
+
+  const tooltipText = <TooltipText>{actualValue}</TooltipText>;
+
+  const valueToRender =
+    (showActualValueOnHover && actualValue) ? (
+      <Tooltip text={tooltipText} position="right">
+        <Value screenWidth={screenWidth}>{value}</Value>
+      </Tooltip>
+    ) : (
+      valueElement
+    );
+
   return (
     <StatsCardContainer>
       {!!icon && (
         <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
       )}
       <StatsContainer>
-        {
-          !!titleAtTop ? <Title screenWidth={screenWidth}>{title}</Title> : <Value screenWidth={screenWidth}>{value}</Value>
-        }
+        {!!titleAtTop ? (
+          <Title screenWidth={screenWidth}>{title}</Title>
+        ) : (
+          valueToRender
+        )}
         {!!value || !!description ? (
           <>
             <ValueLabelContainer>
-              {
-                !!titleAtTop ? <Value screenWidth={screenWidth}>{value}</Value> : <Title screenWidth={screenWidth}>{title}</Title>
-              }
+              {!!titleAtTop ? (
+                valueToRender
+              ) : (
+                <Title screenWidth={screenWidth}>{title}</Title>
+              )}
               {!!label && (
                 <LabelContainer>
                   <LabelText>{label}</LabelText>
