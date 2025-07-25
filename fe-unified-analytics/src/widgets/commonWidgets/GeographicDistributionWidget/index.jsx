@@ -12,7 +12,10 @@ import {
   CountryFilterContainer,
   ContentContainer,
   ChartContainer,
-  DetailedInsightsContainer
+  InfoContainer,
+  Arrow,
+  InfoTextContainer,
+  TitleTextContainer
 } from "./styles";
 
 import {
@@ -27,11 +30,11 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Loader from "../../../components/common/Loader";
 import TabFilter from "../../../components/common/TabFilter";
-import DetailedInsights from "../../../components/common/DetailedInsights";
-import Legends from "./Legends";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import Icon from "../../../components/common/Icon";
 
+import Legends from "./Legends";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmatic/GeographicDistribution";
@@ -56,6 +59,8 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   minWidth: "7rem"
 };
 
+const GEOGRAPHIC_DISTRIBUTION_INFO_TEXT = "Based on campaigns providing location data";
+
 const GeographicDistributionWidget = ({
   data,
   config,
@@ -67,6 +72,7 @@ const GeographicDistributionWidget = ({
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isInfoHovering, toggleHovering] = useState(false);
 
   const countriesList = useMemo(
     () => getCountriesList(data, config?.countryKey),
@@ -237,10 +243,27 @@ const GeographicDistributionWidget = ({
     <GeographicDistributionContainer>
       <Header>
         <TitleContainer>
-
-          {
-            !!config?.showTitle && <Title text={config?.title || ""} />
-          }
+          <TitleTextContainer>
+            {
+              !!config?.showTitle && <Title text={config?.title || ""} />
+            }
+            <InfoContainer>
+              <Icon
+                name="info"
+                className="InfoIcon"
+                onMouseEnter={() => toggleHovering(true)}
+                onMouseLeave={() => toggleHovering(false)}
+              />
+              {isInfoHovering && (
+                <>
+                  <InfoTextContainer screenWidth={uiConfig?.width}>
+                    {GEOGRAPHIC_DISTRIBUTION_INFO_TEXT}
+                  </InfoTextContainer>
+                  <Arrow />
+                </>
+              )}
+            </InfoContainer>
+          </TitleTextContainer>
           {
             !!config?.optionSelection && (
               <Dropdown

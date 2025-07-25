@@ -41,7 +41,7 @@ const SECTIONS = [
         isLocked: false
       },
       {
-        ...PROGRAMMATIC_IDENTIFIERS,
+        ...SOCIAL_ANALYTICS_IDENTIFIERS,
         title: "Social analytics",
         route: SOCIAL_ANALYTICS_ROUTE,
         icon: "social-analytics",
