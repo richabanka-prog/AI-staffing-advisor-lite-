@@ -6,13 +6,27 @@ export const AnalyticsContainer = styled.div`
   gap: 1.5rem;
   flex: 1;
   height: 100%;
-  padding-bottom: 2rem;
-  overflow-y: auto;
 `;
 
 export const FiltersContainer = styled.div`
   display: flex;
 `
+export const ContentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  height: 100%;
+  flex: 1;
+  overflow-y: scroll;
+`
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
 export const FirstRow = styled.div`
   display: flex;
   gap: 1.5rem;
@@ -69,3 +83,11 @@ export const Dialog = styled.div`
     }
   }
 `
+export const LoadingContainer = styled.div`
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  background-color: #ffffff;
+`;

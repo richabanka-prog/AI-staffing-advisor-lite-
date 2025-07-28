@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import {
   PredictiveAnalyticsContainer,
   TabsContainer,
@@ -16,7 +17,6 @@ const tabs = [
 ]
 
 const PredictiveAnalytics = () => {
-  const [advancedFilters, setAdvancedFilters] = useState([]);
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const [insightSelected, setInsightSelected] = useState(null);
   const [isDetailedInsightsOpen, toggleDetailedInsights] = useState(false);
@@ -30,32 +30,41 @@ const PredictiveAnalytics = () => {
             <Subheader
               title="Predictive Analytics"
               showSaveSchedule={false}
-              showDatepicker={false}
             />
             <TabsContainer>
-              {tabs.map((tab, index) => (
-                <Tab
-                  key={tab.title}
-                  isActive={activeTab.title === tab.title}
-                  onClick={() => setActiveTab(tab)}
-                >
-                  {tab?.title}
-                </Tab>
-              ))}
+              {
+                tabs.map((tab, index) => (
+                  <Tab
+                    key={tab.title}
+                    isActive={activeTab.title === tab.title}
+                    onClick={() => setActiveTab(tab)}
+                  >
+                    {tab?.title}
+                  </Tab>
+                ))
+              }
             </TabsContainer>
-            {activeTab.title === tabs[0].title && <Analytics filters={advancedFilters} onDetailedInsights={(d) => {
-              setActiveTab(tabs[1])
-              setInsightData(d)
-            }} />}
-            {activeTab.title === tabs[1].title && (
-              <InsightsRecommendations
-                insight={insightData}
-                onDetailedInsights={(insight) => {
-                  setInsightSelected(insight)
-                  toggleDetailedInsights(true)
-                }}
-              />
-            )}
+            {
+              activeTab.title === tabs[0].title && (
+                <Analytics
+                  onDetailedInsights={(d) => {
+                    setActiveTab(tabs[1])
+                    setInsightData(d)
+                  }}
+                />
+              )
+            }
+            {
+              activeTab.title === tabs[1].title && (
+                <InsightsRecommendations
+                  insight={insightData}
+                  onDetailedInsights={(insight) => {
+                    setInsightSelected(insight)
+                    toggleDetailedInsights(true)
+                  }}
+                />
+              )
+            }
           </>
         )
       }

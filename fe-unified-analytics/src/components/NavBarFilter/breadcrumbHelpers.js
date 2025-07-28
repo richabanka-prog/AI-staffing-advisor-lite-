@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
 import { searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers"
 
 export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) => {
@@ -411,6 +411,12 @@ export const getSelectionText = (hierarchy, globalFilters, product) => {
     case JOB_SITE_IDENTIFIERS.productKey:
       productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SITE_ID] ||
         "All sites"
+      break
+    case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
+      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+        filterDetails?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
+        filterDetails?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+        "All clients"
       break
     default:
       productSelection = ""
