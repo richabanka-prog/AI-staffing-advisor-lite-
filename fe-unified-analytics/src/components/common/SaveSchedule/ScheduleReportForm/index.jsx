@@ -47,13 +47,15 @@ import {
   MAIN_DB_NOTE_TEXT,
   REPORTS_NOTE_TEXT,
   FILTERS_TO_HIDE,
-  DATE_RANGE_OPTIONS
+  DATE_RANGE_OPTIONS,
+  getDateRangeFromSchedule
 } from './helpers';
 import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../../helpers/commonHelper';
 import { searchHierarchyData } from '../../../../utils/searchHelpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';
+import { useFetchLookerQueryMap, useFetchQuery } from '../../../../api/schedules';
 
 const ScheduleReportForm = ({
   schedule,
@@ -67,7 +69,7 @@ const ScheduleReportForm = ({
   onClose,
   onSubmit
 }) => {
-  let [searchParams] = useSearchParams()
+  let [searchParams] = useSearchParams();
 
   const { hierarchy, dashboards, products } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
@@ -79,6 +81,17 @@ const ScheduleReportForm = ({
     currentProduct: state.currentProduct,
   })))
 
+  const {
+    data: { data: lookerQueryMap = [] } = {},
+    isLoading: isLookerQueryMapLoading
+  } = useFetchLookerQueryMap()
+
+  const querySlug = lookerQueryMap?.find(item => item.queryId === schedule?.query_id)?.querySlug
+
+  const {
+    data: { data: query = {} } = {},
+  } = useFetchQuery(querySlug)
+
   const [formState, setFormState] = useState({
     name: "",
     selectionText: "",
@@ -87,7 +100,7 @@ const ScheduleReportForm = ({
       day: { name: DAYS[0], id: DAYS[0] },
       date: { name: DATES[0], id: DATES[0] },
       time: { name: TIMINGS[0], id: TIMINGS[0] },
-      recurrence: { name: DATE_RANGE_OPTIONS[0].frequencyOptions[0], id: DATE_RANGE_OPTIONS[0].id }
+      recurrence: { name: DATE_RANGE_OPTIONS[0].frequencyOptions[0], id: DATE_RANGE_OPTIONS[0].frequencyOptions[0] }
     },
     destination: DESTINATION_OPTIONS[0],
     format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
@@ -154,6 +167,8 @@ const ScheduleReportForm = ({
     const otherFilters = {
       ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
       ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
+      ...(!!params[LOOKER_FILTER_KEYS.DATE] && { [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value }),
+      ...(!!params[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] && { [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: formState?.dateRange?.value })
     }
     const advancedFiltersMap = advancedFilters?.reduce((acc, item) => ({
       ...acc,
@@ -215,6 +230,7 @@ const ScheduleReportForm = ({
         frequency: {
           ...getStateFromCronExpression(schedule.crontab)
         },
+        dateRange: getDateRangeFromSchedule(schedule, query),
         destination: DESTINATION_OPTIONS.find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.type) || DESTINATION_OPTIONS[0],
         format: [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.format) || DB_FORMAT_OPTIONS[0]
       })

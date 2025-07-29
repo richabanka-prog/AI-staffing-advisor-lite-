@@ -223,6 +223,7 @@ const SaveOrSchedule = ({
       if (!!payload) {
         const config = REPORTS_API_CONFIG_MAP[selectedTab]
         const reportId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
+        const date = filters_string.split("&")?.find(item => item.startsWith(LOOKER_FILTER_KEYS.DATE))?.split("=")[1]
         const reportRequest = buildPayloadForDownload({
           filters,
           columns: columnSelections,

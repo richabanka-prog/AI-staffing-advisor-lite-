@@ -1,4 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
+import { REPORTS_CONFIG_MAP } from "../../../../constants/ReportsConstants"
 
 export const MAIN_DB_NOTE_TEXT = "This view will be emailed as a PNG file, with all the filters applied throughout the main dashboard."
 export const REPORTS_NOTE_TEXT = "This view will be emailed as a CSV file, with all the filters applied throughout reports."
@@ -9,36 +10,43 @@ export const DATE_RANGE_OPTIONS = [
   {
     id: "ld",
     name: "Last day",
+    value: "last day",
     frequencyOptions: ["Daily", "Send now"]
   },
   {
     id: "tw",
     name: "This week",
+    value: "this week",
     frequencyOptions: ["Daily", "Weekly", "Send now"]
   },
   {
     id: "lw",
     name: "Last week",
+    value: "last week",
     frequencyOptions: ["Weekly", "Send now"]
   },
   {
     id: "l7d",
     name: "Last 7 days",
+    value: "7 days",
     frequencyOptions: ["Daily", "Weekly", "Send now"]
   },
   {
     id: "tm",
     name: "This month",
+    value: "this month",
     frequencyOptions: ["Daily", "Weekly", "Monthly", "Send now"]
   },
   {
     id: "lm",
     name: "Last month",
+    value: "last month",
     frequencyOptions: ["Send now"]
   },
   {
     id: "l30d",
     name: "Last 30 days",
+    value: "30 days",
     frequencyOptions: ["Daily", "Weekly", "Monthly", "Send now"]
   }
 ]
@@ -168,5 +176,22 @@ export const getStateFromCronExpression = (cron) => {
       day: { name: DAYS[0], id: DAYS[0] },
       date: { name: DATES[0], id: DATES[0] }
     }
+  }
+}
+
+
+export const getDateRangeFromSchedule = (schedule, query) => {
+  const { filters_string , query_id} = schedule;
+  if (!!filters_string) {
+    const dateRangeOptionId = filters_string.split("&")?.find(item => item.startsWith(LOOKER_FILTER_KEYS.DATE))?.split("=")[1]?.replace(/\+/g, " ");
+    const dateRangeOption = DATE_RANGE_OPTIONS.find(item => item.value === dateRangeOptionId)
+    return dateRangeOption
+  }
+  if(!!query_id && !!query) {
+    const { filters, view } = query
+    const filterMap = Object.values(REPORTS_CONFIG_MAP).find(item => item.VIEW === view)?.GLOBAL_FILTERS
+    const dateRangeOptionId = filters?.[filterMap.DATE]?.replace(/\+/g, " ");
+    const dateRangeOption = DATE_RANGE_OPTIONS.find(item => item.value === dateRangeOptionId)
+    return dateRangeOption
   }
 }
