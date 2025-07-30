@@ -32,7 +32,7 @@ const getDesciptionFields = (value, column, metricFilter) => {
     };
   } else if (!!value) {
     const percentageValue = column?.diffType === "percentage" ? getPercentageValue(value) : value;
-    const img = percentageValue >= 0 ? "greenUp" : "redDown";
+    const img = percentageValue >= 0 ? (metricFilter?.type === "currency" ? "redUp" : "greenUp") : (metricFilter?.type === "currency" ? "greenDown" : "redDown");
     return {
       diffIcon: img,
       description:
