@@ -46,7 +46,7 @@ export const parseOverviewData = (data, config) => {
         column: item.metricKey,
         value: data[item?.metricKey],
         currency: currencyKey,
-        minDecimalNo: 2,
+        minDecimalNo: item?.showDecimal ? 2 : 0,
       }),
       actualValue: data[item?.metricKey],
       icon: item?.icon || item.title.toLowerCase()
