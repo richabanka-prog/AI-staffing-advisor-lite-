@@ -167,8 +167,7 @@ const ScheduleReportForm = ({
     const otherFilters = {
       ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
       ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
-      ...(!!params[LOOKER_FILTER_KEYS.DATE] && { [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value }),
-      ...(!!params[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] && { [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: formState?.dateRange?.value })
+      ...({ [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value }),
     }
     const advancedFiltersMap = advancedFilters?.reduce((acc, item) => ({
       ...acc,
@@ -180,7 +179,18 @@ const ScheduleReportForm = ({
       ...advancedFiltersMap,
       ...otherFilters
     }
-    const filters_string = !!schedule ? schedule.filters_string : `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`
+    const filters_string = !!schedule && !!schedule.filters_string
+      ? (() => {
+          const params = new URLSearchParams(
+            schedule.filters_string.startsWith("?")
+              ? schedule.filters_string.slice(1)
+              : schedule.filters_string
+          );
+          params.set(LOOKER_FILTER_KEYS.DATE, formState?.dateRange?.value);
+          return `?${params.toString()}`;
+        })()
+      : `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`;
+
     const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
     const username = getItemFromLocalStorage("username")
 
