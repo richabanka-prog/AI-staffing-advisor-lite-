@@ -1,78 +1,131 @@
-import OverviewWidget from "./widgets/Overview";
-import TimeProbability from "./widgets/TimeProbability";
-import SourcePerformanceBreakdown from "./widgets/SourcePerformanceBreakdown";
-import RegionalPerformanceAnalysis from "./widgets/RegionalPerformanceAnalysis";
-import BreakdownBy from "./widgets/BreakdownBy";
-import Table from "./widgets/Table";
-import TopHealth from "./widgets/TopHealth";
-import HiringFunnel from "./widgets/HiringFunnel";
-import Heatmap from "./widgets/Heatmap";
-import InsightsOverview from "./widgets/InsightsOverview";
-import ScatterPlot from "./widgets/ScatterPlot";
-
-import { parseData } from "./dataParsers";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { RISK_LABEL_MAP } from "../../constants";
 import {
-  OVERVIEW_CONFIG_MAP,
+  ACTIVE_JOBS_CONFIG_MAP,
+  RISKY_POSITIONS_CONFIG_MAP,
+  TIME_TO_FILL_CONFIG_MAP,
+  FILL_PROBABILITY_CONFIG_MAP,
   PERFORMANCE_ANALYSIS_CONFIG_MAP,
-  TIME_PROBABILITY_CONFIG_MAP,
   SOURCE_PERFORMANCE_CONFIG_MAP,
   BREAKDOWN_BY_CONFIG_MAP,
-  TOP_HEALTH_CONFIG_MAP,
-  INSIGHTS_RECOMMENDATIONS_CONFIG_MAP,
-  HEALTH_DISTRIBUTION_CONFIG_MAP,
-  BREAKDOWN_TABLE_CONFIG_MAP
+  BREAKDOWN_TABLE_CONFIG_MAP,
+  HIRING_FUNNEL_CONFIG_MAP,
 } from "./apiBuilders";
 
 const WIDGET_LOCAL_FILTERS = {
-  campaignOverviewBy: "Segment 1",
-  campaignOverviewSegment: "Segment 1",
-  compareBy: "campaign",
-  performanceBy: "campaign",
-  performancePeriod: "day",
-  performanceBreakdownBy: "",
-  performanceBreakdownSegment: ""
+  breakdownByDimension: "job^_type",
+  breakdownByMetric: "risk",
+  performanceAnalysisDimension: "region",
+  sourcePerformanceType: "Sponsored",
+  hiringFunnelSourceType: "Sponsored",
+  tableSourceType: "Sponsored"
 }
 
 export const WIDGETS_CONFIG_MAP = {
-  [OVERVIEW_CONFIG_MAP.identifierKey]: OVERVIEW_CONFIG_MAP,
-  [TIME_PROBABILITY_CONFIG_MAP.identifierKey]: TIME_PROBABILITY_CONFIG_MAP,
+  [ACTIVE_JOBS_CONFIG_MAP.identifierKey]: ACTIVE_JOBS_CONFIG_MAP,
+  [RISKY_POSITIONS_CONFIG_MAP.identifierKey]: RISKY_POSITIONS_CONFIG_MAP,
+  [TIME_TO_FILL_CONFIG_MAP.identifierKey]: TIME_TO_FILL_CONFIG_MAP,
+  [FILL_PROBABILITY_CONFIG_MAP.identifierKey]: FILL_PROBABILITY_CONFIG_MAP,
   [PERFORMANCE_ANALYSIS_CONFIG_MAP.identifierKey]: PERFORMANCE_ANALYSIS_CONFIG_MAP,
   [SOURCE_PERFORMANCE_CONFIG_MAP.identifierKey]: SOURCE_PERFORMANCE_CONFIG_MAP,
   [BREAKDOWN_BY_CONFIG_MAP.identifierKey]: BREAKDOWN_BY_CONFIG_MAP,
-  [TOP_HEALTH_CONFIG_MAP.identifierKey]: TOP_HEALTH_CONFIG_MAP,
-  [INSIGHTS_RECOMMENDATIONS_CONFIG_MAP.identifierKey]: INSIGHTS_RECOMMENDATIONS_CONFIG_MAP,
-  [HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey]: HEALTH_DISTRIBUTION_CONFIG_MAP,
   [BREAKDOWN_TABLE_CONFIG_MAP.identifierKey]: BREAKDOWN_TABLE_CONFIG_MAP,
+  [HIRING_FUNNEL_CONFIG_MAP.identifierKey]: HIRING_FUNNEL_CONFIG_MAP,
 }
 
-export const getAdvancedFilterOptions = () => [
-  { id: 1, name: "Job type", field: "ORDER_TYPE" },
-  {
-    id: 9, name: "Source type", field: "ORDER_TYPE", expandable: true, options: [
-      { id: 1, name: "Sponsored", field: "ORDER_TYPE" },
-      { id: 2, name: "Non sponsored", field: "ORDER_TYPE" },
-    ]
-  },
-  { id: 2, name: "Source name", field: "SOURCE" },
-  { id: 3, name: "Region", field: "REGION" },
-  { id: 4, name: "Cost centre", field: "COST_CENTER" },
-  { id: 5, name: "Branch", field: "BRANCH_NAME" },
-  { id: 6, name: "Location", field: "ORDER_CITY" },
-  { id: 7, name: "Client", field: "jobgroupName" },
-  { id: 8, name: "Recruiter", field: "RECRUITER_OWNER_EMAIL" },
-  { id: 10, name: "Risk level", field: "JOB_GROUP_NAME" },
-  { id: 11, name: "Fill probability", field: "ORDER_TITLE" },
-  { id: 12, name: "Time to fill", field: "ORDER_DESCRIPTION" },
-];
+export const getAdvancedFilterOptions = (suggestions) => {
+  if (!suggestions) return []
+  return [
+    {
+      id: 7,
+      name: "Client",
+      field: "client",
+      options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client" })) || []
+    },
+    {
+      id: 4,
+      name: "Cost centre",
+      field: "costCenter",
+      options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter" })) || []
+    },
+    {
+      id: 1,
+      name: "Job type",
+      field: "jobType",
+      options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType" })) || []
+    },
+    {
+      id: 9,
+      name: "Source type",
+      field: "sourceType",
+      options: ["Sponsored", "Non sponsored"].map(item => ({ id: item, name: item, key: "sourceType" }))
+    },
+    {
+      id: 2,
+      name: "Source name",
+      field: "sourceName",
+      options: suggestions?.["Source"]?.map(item => ({ id: item, name: item, key: "sourceName" })) || []
+    },
+    {
+      id: 3,
+      name: "Region",
+      field: "region",
+      options: suggestions?.["Region"]?.map(item => ({ id: item, name: item, key: "region" })) || []
+    },
+    {
+      id: 5,
+      name: "Branch",
+      field: "branch",
+      options: suggestions?.["Branch"]?.map(item => ({ id: item, name: item, key: "branch" })) || []
+    },
+    {
+      id: 8,
+      name: "Recruiter",
+      field: "recruiter",
+      options: suggestions?.["Recruiter"]?.map(item => ({ id: item, name: item, key: "recruiter" })) || []
+    },
+    {
+      id: 10,
+      name: "Risk level",
+      field: "riskScore",
+      options: Object.keys(RISK_LABEL_MAP).map(item => ({ id: item, name: item, key: "riskScore" }))
+    },
+    {
+      id: 11,
+      name: "Fill probability",
+      field: "fillProbability",
+      options: ["EXTERMLY POSSIBLE", "HIGLY POSSIBLE", "SLIGHTLY POSSIBLE", "POSSIBLE", "DOUBTFUL"].map(item => ({ id: item, name: item, key: "fillProbability" }))
+    },
+    {
+      id: 12,
+      name: "Time to fill",
+      field: "timeToFill",
+      options: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"].map(item => ({ id: item, name: item, key: "timeToFill" }))
+    },
+    {
+      id: 6,
+      name: "Zip",
+      field: "zip",
+      options: suggestions?.["Job Zip"]?.map(item => ({ id: item, name: item, key: "zip" })) || []
+    },
+    {
+      id: 13,
+      name: "City",
+      field: "city",
+      options: suggestions?.["Job City"]?.map(item => ({ id: item, name: item, key: "city" })) || []
+    },
+    {
+      id: 14,
+      name: "State",
+      field: "state",
+      options: suggestions?.["Job State"]?.map(item => ({ id: item, name: item, key: "state" })) || []
+    }
+  ]
+}
 
 export const getLocalFilters = (campaigns) => {
   return {
     ...WIDGET_LOCAL_FILTERS,
-    campaigns,
-    campaignOverviewBy: campaigns?.length ? campaigns[0]?.key : "",
-    campaignOverviewSegment: campaigns?.length ? campaigns[0]?.value : "",
-    performanceBreakdownBy: "campaign",
-    performanceBreakdownSegment: "Campaign",
   }
 }
 
@@ -99,12 +152,11 @@ export const getOrderedWidgets = (widgets) => {
         .filter(widget => widget.widgetPosition.row === row)
         .map(widget => {
           const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+
           return {
             ...widget,
             ...WIDGETS_CONFIG_MAP[map],
             widgetId: widget.widgetId,
-            // config: JSON.parse(widget.widgetConfig || "{}")
-            // config: map?.config || {}
           }
         })
       return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
@@ -119,8 +171,17 @@ export const buildPayload = ({
   enabled = true,
   suffix = ""
 }) => {
-  const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget) => {
+    if (!enabled) {
+      return {
+        queryKey: null,
+        payload: null,
+        apiIdentifier: widget?.widgetId,
+        enabled,
+        suffix
+      }
+    }
+    const { dashboardId, filterId, ...filtersWithoutDb } = filters
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, suffix })
 
@@ -136,118 +197,12 @@ export const buildPayload = ({
   return payload;
 }
 
-export const WIDGETS = [
-  [
-    {
-      widgetId: "overview",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: OverviewWidget,
-      data: parseData("overview")
-    },
-    {
-      widgetId: "time-probability",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: TimeProbability,
-      data: parseData("time-probability")
-    },
-    {
-      widgetId: "insights-overview",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: InsightsOverview,
-      data: parseData("insights-overview")
-    },
-    {
-      widgetId: "top-health",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: TopHealth,
-      data: parseData("top-health")
-    },
-  ],
-  [
-    {
-      widgetId: "heatmap",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: Heatmap,
-      data: parseData("heatmap")
-    },
-  ],
-  [
-    {
-      widgetId: "breakdown-by",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: BreakdownBy,
-      data: parseData("breakdown-by")
-    },
-  ],
-  [
-    {
-      widgetId: "scatter-plot",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: ScatterPlot,
-      data: parseData("scatter-plot")
-    },
-  ],
-  // [
-  //   {
-  //     widgetId: "regional-performance-analysis",
-  //     widgetPosition: {
-  //       width: 1,
-  //       height: 1,
-  //     },
-  //     Component: RegionalPerformanceAnalysis,
-  //     data: parseData("regional-performance-analysis")
-  //   },
-  // ],
-  [
-    {
-      widgetId: "source-performance-breakdown",
-      widgetPosition: {
-        width: 3,
-        height: 1,
-      },
-      Component: SourcePerformanceBreakdown,
-      data: parseData("source-performance-breakdown")
-    },
-    {
-      widgetId: "hiring-funnel",
-      widgetPosition: {
-        width: 2,
-        height: 1,
-      },
-      Component: HiringFunnel,
-      data: parseData("hiring-funnel")
-    },
-  ],
-  [
-    {
-      widgetId: "table",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: Table,
-      data: parseData("table")
-    },
-  ],
-]
+export const buildSuggestionsPayload = ({ filters }) => {
+  return {
+    filters: {
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+    }
+  }
+}

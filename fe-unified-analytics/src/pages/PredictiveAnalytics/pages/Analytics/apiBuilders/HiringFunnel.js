@@ -1,7 +1,8 @@
-import HiringFunnel from "../../../../../widgets/PredicticeAnalytics/HiringFunnel";
+import HiringFunnel from "../../../../../widgets/PredicticeAnalytics/analytics/HiringFunnel";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "hiringFunnelSourceType", localKey: "sourceType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -10,7 +11,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_hiring_funnel"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -36,7 +37,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -73,41 +74,25 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Time & Probability",
-  "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": false,
-  "diffType": "normal",
-  "metrics": [
+  "title": "Hiring funnel",
+  "titleKey": "Metric",
+  "statKey": "Values",
+  "dropKey": "Drop from previous state",
+  withdrawsKey: "Withdrawns",
+  options: [
     {
-      "title": "Impressions",
-      "metricKey": "Impressions",
-      "icon": "eye-outlined",
-      "diffKey": "Impressions Diff",
-      "showDecimal": false
+      "key": "Sponsored",
+      "display": "Sponsored"
     },
     {
-      "title": "Clicks",
-      "metricKey": "Clicks",
-      "icon": "clicks-outlined",
-      "diffKey": "Clicks Diff",
-      "showDecimal": false
+      "key": "Non sponsored",
+      "display": "Non sponsored"
     },
-    {
-      "title": "Conversions",
-      "metricKey": "Conversions",
-      "icon": "cpc-orange",
-      "diffKey": "Conversions Diff",
-      "showDecimal": false
-    },
-    {
-      "title": "CTR",
-      "metricKey": "CTR (%)",
-      "icon": "hires-blue",
-      "diffKey": "CTR Diff",
-      "showDecimal": false,
-      "type": "percentage"
-    },
-  ]
+  ],
+  filterTargets: [
+    { globalKey: "hiringFunnelSourceType", localKey: "source" },
+  ],
+  sourceUpdateKey: "hiringFunnelSourceType"
 }
 
 export const HIRING_FUNNEL_CONFIG_MAP = {

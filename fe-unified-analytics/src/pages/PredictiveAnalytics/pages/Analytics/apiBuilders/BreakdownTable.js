@@ -1,16 +1,17 @@
-import BreakdownTable from "../../../../../widgets/PredicticeAnalytics/BreakdownTable";
+import BreakdownTable from "../../../../../widgets/PredicticeAnalytics/analytics/BreakdownTable";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "tableSourceType", localKey: "sourceType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "predictive_analytics_breakdown_table"
+const WIDGET_IDENTIFIER = "predictive_analytics_job_performance_table"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -36,7 +37,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -72,41 +73,8 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Time & Probability",
-  "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": false,
-  "diffType": "normal",
-  "metrics": [
-    {
-      "title": "Impressions",
-      "metricKey": "Impressions",
-      "icon": "eye-outlined",
-      "diffKey": "Impressions Diff",
-      "showDecimal": false
-    },
-    {
-      "title": "Clicks",
-      "metricKey": "Clicks",
-      "icon": "clicks-outlined",
-      "diffKey": "Clicks Diff",
-      "showDecimal": false
-    },
-    {
-      "title": "Conversions",
-      "metricKey": "Conversions",
-      "icon": "cpc-orange",
-      "diffKey": "Conversions Diff",
-      "showDecimal": false
-    },
-    {
-      "title": "CTR",
-      "metricKey": "CTR (%)",
-      "icon": "hires-blue",
-      "diffKey": "CTR Diff",
-      "showDecimal": false,
-      "type": "percentage"
-    },
+  filterTargets: [
+    { globalKey: "tableSourceType", localKey: "source" },
   ]
 }
 

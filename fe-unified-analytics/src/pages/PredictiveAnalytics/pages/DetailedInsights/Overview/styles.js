@@ -1,0 +1,60 @@
+import styled from 'styled-components';
+import { ProgressBarListContainer } from '../../../../../components/common/ProgressBarList/styles';
+
+export const OverviewContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  flex: ${props => props.fullRow ? "0" : "1"};
+  height: 100%;
+  max-height: ${props => props.fullRow ? "auto" : "60vh"};
+  flex-direction: ${props => props.fullRow ? "column" : "row"};
+`;
+export const EmptyContainer = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+  min-height: 60vh;
+`;
+export const WidgetContainer = styled.div`
+  flex: ${props => props.fullRow ? "0" : "2"};
+`
+export const Sections = styled.div`
+  flex: ${props => props.fullRow ? "0" : "1"};
+  display: flex;
+  gap: 1rem;
+  flex-direction: ${props => props.fullRow ? "row" : "column"};
+`
+
+export const Section = styled.div`
+  background: #fff;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: calc(30vh - 0.5rem);
+  flex: 1;
+`;
+
+export const SectionHeader = styled.div`
+  display: flex;
+  align-items: center;
+`
+export const SectionBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+
+  ${ProgressBarListContainer} {
+    max-height: calc(100% - 2rem);
+    overflow: auto;
+    padding-right: 1rem;
+  }
+`
+export const ChartContainer = styled.div`
+`

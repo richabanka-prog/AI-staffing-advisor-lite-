@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 import {
   isAfter,
@@ -10,10 +10,6 @@ import {
 import {
   AnalyticsContainer,
   Row,
-  FirstRow,
-  FirstRowCol0,
-  FirstRowCol1,
-  FirstRow00,
   SkeletonContainer,
   FiltersContainer,
   LoadingContainer,
@@ -26,20 +22,18 @@ import AdvancedFilters from "../../components/AdvancedFilters";
 import Loader from "../../../../components/common/Loader";
 
 import {
-  WIDGETS,
   buildPayload,
   getAdvancedFilterOptions,
+  getLocalFilters,
   getOrderedWidgets,
+  buildSuggestionsPayload,
 } from "./helpers";
-import { parseData } from "./dataParsers";
-import data from "../../predictions_v2.csv";
-import sourcerData from "../../predictions_with_source_v2.csv";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import { parseFilterExpressions } from "../../../../utils/helpers";
-import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
+import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
 
 const Analytics = ({ onDetailedInsights }) => {
   const {
@@ -66,13 +60,19 @@ const Analytics = ({ onDetailedInsights }) => {
 
   const [localFilters, setLocalFilters] = useState(null)
   const [advancedFilters, setAdvancedFilters] = useState([]);
-  const [source, setSource] = useState("Sponsored");
+
+  const {
+    data: { data: suggestions = [] } = {},
+    isLoading: isSuggestionsLoading
+  } =
+    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions()
-  }, [])
+    return getAdvancedFilterOptions(suggestions)
+  }, [JSON.stringify(suggestions)])
 
   const combinedFilters = useMemo(() => {
+    if (!localFilters) return null
     let useOldNewTable = "OLD"
     const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
@@ -85,14 +85,14 @@ const Analytics = ({ onDetailedInsights }) => {
     const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
 
     const combined = advancedFilters
-      ?.map((item) => ({
-        ...item,
-        ...advancedFilterOptions.find((i) => i.name === item.key),
-      }))
+      // ?.map((item) => ({
+      //   ...item,
+      //   ...advancedFilterOptions.find((i) => i.name === item.key),
+      // }))
       ?.reduce(
         (acc, item) => ({
           ...acc,
-          ...parseFilterExpressions(item, advancedFilterOptions),
+          [item.field]: item.value,
         }),
         {}
       );
@@ -134,7 +134,7 @@ const Analytics = ({ onDetailedInsights }) => {
     filters: combinedFilters,
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    enabled: !isLoading && !!combinedFilters,
   }));
 
   const loaders = useMemo(() => {
@@ -160,8 +160,26 @@ const Analytics = ({ onDetailedInsights }) => {
     return widgetData
   }, [apiResponse, widgets])
 
-  const Load = (flex = "1", key) => (
-    <LoadingContainer style={{ flex }} key={key}>
+  const handleFilterChange = (filters) => {
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      setLocalFilters(lf => ({ ...lf, ...final }))
+    } else {
+      setLocalFilters(lf => ({
+        ...lf,
+        [filters.field]: filters.value
+      }))
+    }
+  }
+
+  useEffect(() => {
+    if (!!apiDashboards?.predictiveAnalytics?.main?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
+    }
+  }, [apiDashboards])
+
+  const Load = (flex = "1", key, styles = {}) => (
+    <LoadingContainer style={{ flex, ...styles }} key={key}>
       <WidgetLoader />
     </LoadingContainer>
   )
@@ -171,8 +189,6 @@ const Analytics = ({ onDetailedInsights }) => {
       <FiltersContainer>
         <AdvancedFilters
           filters={advancedFilterOptions}
-          data={data}
-          sourcerData={sourcerData}
           className="PredictiveAnalyticsFilters"
           disabled={false}
           value={advancedFilters}
@@ -182,67 +198,20 @@ const Analytics = ({ onDetailedInsights }) => {
       </FiltersContainer>
       <ContentContainer>
         {
-          (!isLoading && !!WIDGETS?.length) && (
+          (!isLoading && !!widgets?.length) && (
             <>
-              <FirstRow>
-                <FirstRowCol0>
-                  <FirstRow00>
-                    {
-                      WIDGETS?.[0]?.slice(0, 2)?.map(widget => (
-                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer style={{ flex: widget.widgetPosition.width, maxHeight: '250px', minHeight: '250px' }} key={widget.widgetId}>
-                            <widget.Component
-                              data={parseData(widget.widgetId, combinedFilters)}
-                              config={widget.config}
-                            />
-                          </SkeletonContainer>
-                        )
-                      ))
-                    }
-                  </FirstRow00>
-                  {
-                    WIDGETS?.[0]?.slice(2, 3)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: '300px' }} key={widget.widgetId}>
-                          <widget.Component
-                            data={parseData(widget.widgetId, combinedFilters)}
-                            config={widget.config}
-                            onDetailedInsights={onDetailedInsights}
-                          />
-                        </SkeletonContainer>
-                      )
-                    ))
-                  }
-                </FirstRowCol0>
-                <FirstRowCol1
-                  style={{ maxHeight: '875px' }}
-                >
-                  {
-                    WIDGETS?.[0]?.slice(3)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                          <widget.Component
-                            data={parseData(widget.widgetId, combinedFilters)}
-                            config={widget.config}
-                          />
-                        </SkeletonContainer>
-                      )
-                    ))
-                  }
-                </FirstRowCol1>
-              </FirstRow>
               {
-                !!WIDGETS?.slice(1)?.length && WIDGETS.slice(1).map((row, index) => (
+                !!widgets?.length && widgets.map((row, index) => (
                   <Row key={row[0]?.widgetId} index={index}>
                     {
                       row.map(widget => (
                         loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
                           <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
-                              data={parseData(widget.widgetId, combinedFilters, source)}
-                              config={widget.config}
-                              onSourceChange={setSource}
-                              source={source}
+                              data={widgetDataMap[widget.widgetId]}
+                              config={configs[widget.widgetId]}
+                              filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
+                              onFilterChange={handleFilterChange}
                             />
                           </SkeletonContainer>
                         )

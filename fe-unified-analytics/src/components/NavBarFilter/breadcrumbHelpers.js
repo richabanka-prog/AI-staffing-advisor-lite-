@@ -132,6 +132,27 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
       }
       break
     }
+    case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey: {
+      const resultsToShow = { ...results }
+      if (resultsToShow?.name) {
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+      }
+      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+        if (!!view) {
+          selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+          selection.productFilterSelection = view
+        }
+      } else if (!!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+        selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+      } else {
+        selection.productFilterTitle = "Clients"
+        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+      }
+      break
+    }
     default: {
       selection.productFilterTitle = "Saved views"
       selection.productFilterSelection = "No view selected"

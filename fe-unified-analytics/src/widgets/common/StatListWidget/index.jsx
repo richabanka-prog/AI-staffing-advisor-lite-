@@ -11,6 +11,8 @@ import Title from "../../../components/common/Title";
 import Card from "./Card";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
+import { parseStatList } from "./helpers";
+
 const StatListWidget = ({
   data,
   config
@@ -18,12 +20,12 @@ const StatListWidget = ({
   const metrics = useMemo(() => {
     if (!data?.length || !config) return []
     return parseStatList({ data, config })
-  }, [data])
+  }, [data, config])
 
   const orientation = "vertical";
 
   return (
-    <StatListWidgetContainer isEmpty={!breakdownData?.length}>
+    <StatListWidgetContainer isEmpty={!metrics?.length}>
       <Header>
         <Title text={config?.title || ""} />
       </Header>
@@ -33,7 +35,7 @@ const StatListWidget = ({
             orientation={orientation}
           >
             {
-              breakdownData.map((item, index) => (
+              metrics.map((item, index) => (
                 <Card
                   key={index}
                   icon={item.icon}
@@ -51,7 +53,7 @@ const StatListWidget = ({
         )
       }
       {
-        !breakdownData?.length && <WidgetEmptyState />
+        !metrics?.length && <WidgetEmptyState />
       }
     </StatListWidgetContainer>
   );

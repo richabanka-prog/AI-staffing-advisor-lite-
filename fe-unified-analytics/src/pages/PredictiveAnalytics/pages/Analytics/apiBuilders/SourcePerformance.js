@@ -1,7 +1,8 @@
-import SourcePerformance from "../../../../../widgets/PredicticeAnalytics/SourcePerformance";
+import SourcePerformance from "../../../../../widgets/PredicticeAnalytics/analytics/SourcePerformance";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "sourcePerformanceType", localKey: "sourceType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -10,7 +11,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_source_performance"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -36,7 +37,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -72,42 +73,20 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const CONFIG = {
-  "showTitle": true,
-  "title": "Overview",
-  "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": false,
-  "diffType": "normal",
-  "metrics": [
-    {
-      "title": "Impressions",
-      "metricKey": "Impressions",
-      "icon": "eye-outlined",
-      "diffKey": "Impressions Diff",
-      "showDecimal": false
-    },
-    {
-      "title": "Clicks",
-      "metricKey": "Clicks",
-      "icon": "clicks-outlined",
-      "diffKey": "Clicks Diff",
-      "showDecimal": false
-    },
-    {
-      "title": "Conversions",
-      "metricKey": "Conversions",
-      "icon": "cpc-orange",
-      "diffKey": "Conversions Diff",
-      "showDecimal": false
-    },
-    {
-      "title": "CTR",
-      "metricKey": "CTR (%)",
-      "icon": "hires-blue",
-      "diffKey": "CTR Diff",
-      "showDecimal": false,
-      "type": "percentage"
-    },
-  ]
+  clicksKey: "Clicks",
+  appliesKey: "Applies",
+  spendKey: "Total Spend",
+  sourceKey: "Source",
+  "options": [
+    { "key": "Average Time to Fill(in days)", "display": "Time to fill", type: "average", suffix: "days", label: "Avg time to fill" },
+    { "key": "Fill Probability", "display": "Fill probability", type: "percentage", suffix: "%", label: "Avg fill probability" },
+    { "key": "Risk Score", "display": "Risk score", type: "percentage", suffix: "%", label: "Avg risk score" }
+  ],
+  filterTargets: [
+    { globalKey: "sourcePerformanceType", localKey: "source" },
+  ],
+  sourceUpdateKey: "sourcePerformanceType",
+  tableSourceUpdateKey: "tableSourceType"
 }
 
 export const SOURCE_PERFORMANCE_CONFIG_MAP = {
@@ -116,6 +95,6 @@ export const SOURCE_PERFORMANCE_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: SourcePerformance,
-  downloadedFileName: "Source performance s",
+  downloadedFileName: "Source performance",
   config: CONFIG
 }

@@ -4,16 +4,21 @@ import {
   PredictiveAnalyticsContainer,
   TabsContainer,
   Tab,
+  Body,
 } from "./styles";
 
 import Analytics from "./pages/Analytics";
 import InsightsRecommendations from "./pages/InsightsRecommendations";
 import DetailedInsights from "./pages/DetailedInsights";
+import Settings from "./pages/Settings";
 import Subheader from "../../components/common/Subheader";
+import Overview from "./pages/Overview";
 
 const tabs = [
+  { title: "Overview" },
   { title: 'Predictive Analytics' },
   { title: 'Insights and recommendations' },
+  { title: 'Settings' },
 ]
 
 const PredictiveAnalytics = () => {
@@ -44,27 +49,44 @@ const PredictiveAnalytics = () => {
                 ))
               }
             </TabsContainer>
-            {
-              activeTab.title === tabs[0].title && (
-                <Analytics
-                  onDetailedInsights={(d) => {
-                    setActiveTab(tabs[1])
-                    setInsightData(d)
-                  }}
-                />
-              )
-            }
-            {
-              activeTab.title === tabs[1].title && (
-                <InsightsRecommendations
-                  insight={insightData}
-                  onDetailedInsights={(insight) => {
-                    setInsightSelected(insight)
-                    toggleDetailedInsights(true)
-                  }}
-                />
-              )
-            }
+            <Body>
+              {
+                activeTab.title === tabs[0].title && (
+                  <Overview
+                    onDetailedInsights={(d) => {
+                      setActiveTab(tabs[1])
+                      setInsightData(d)
+                    }}
+                  />
+                )
+              }
+              {
+                activeTab.title === tabs[1].title && (
+                  <Analytics
+                    onDetailedInsights={(d) => {
+                      setActiveTab(tabs[1])
+                      setInsightData(d)
+                    }}
+                  />
+                )
+              }
+              {
+                activeTab.title === tabs[2].title && (
+                  <InsightsRecommendations
+                    insight={insightData}
+                    onDetailedInsights={(insight) => {
+                      setInsightSelected(insight)
+                      toggleDetailedInsights(true)
+                    }}
+                  />
+                )
+              }
+              {
+                activeTab.title === tabs[3].title && (
+                  <Settings />
+                )
+              }
+            </Body>
           </>
         )
       }
@@ -75,7 +97,7 @@ const PredictiveAnalytics = () => {
             onClose={() => {
               toggleDetailedInsights(false)
               setInsightSelected(null)
-              setActiveTab(tabs[1])
+              setActiveTab(tabs[2])
             }}
           />
         )

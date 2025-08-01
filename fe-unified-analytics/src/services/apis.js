@@ -75,6 +75,24 @@ export const getSocialAnalyticsSuggestions = ({
   });
 };
 
+export const getPredictiveAnalyticsInsightsAndRecommendations = (payload, params) => {
+  return unifiedServiceClient.post(`/predictive-analytics/insights-and-recommendations`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
+export const getPredictiveAnalyticsSuggestions = (payload, params) => {
+  return unifiedServiceClient.post(`/predictive-analytics/suggestions`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
 export const getLookerEmbeddedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {

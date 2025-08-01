@@ -5,11 +5,13 @@ import Heat from "highcharts/modules/heatmap";
 import HSMap from "highcharts/modules/map";
 import HighchartsSankey from "highcharts/modules/sankey";
 import variablePie from "highcharts/modules/variable-pie";
+import highcharts3d from "highcharts/highcharts-3d";
 
 Heat(Highcharts);
 HSMap(Highcharts);
 HighchartsSankey(Highcharts);
 variablePie(Highcharts);
+highcharts3d(Highcharts);
 
 const Chart = ({
   options,

@@ -1,9 +1,9 @@
-export { OVERVIEW_CONFIG_MAP } from "./Overview";
-export { TIME_PROBABILITY_CONFIG_MAP } from "./TimeProbability";
+export { ACTIVE_JOBS_CONFIG_MAP } from "./ActiveJobs";
+export { RISKY_POSITIONS_CONFIG_MAP } from "./RiskyPositions";
+export { TIME_TO_FILL_CONFIG_MAP } from "./TimeToFill";
+export { FILL_PROBABILITY_CONFIG_MAP } from "./FillProbability";
 export { PERFORMANCE_ANALYSIS_CONFIG_MAP } from "./PerformanceAnalysis";
 export { SOURCE_PERFORMANCE_CONFIG_MAP } from "./SourcePerformance";
 export { BREAKDOWN_BY_CONFIG_MAP } from "./BreakdownBy";
-export { TOP_HEALTH_CONFIG_MAP } from "./TopHealth";
-export { INSIGHTS_RECOMMENDATIONS_CONFIG_MAP } from "./InsightsRecommendations";
-export { HEALTH_DISTRIBUTION_CONFIG_MAP } from "./HealthDistribution";
 export { BREAKDOWN_TABLE_CONFIG_MAP } from "./BreakdownTable";
+export { HIRING_FUNNEL_CONFIG_MAP } from "./HiringFunnel";

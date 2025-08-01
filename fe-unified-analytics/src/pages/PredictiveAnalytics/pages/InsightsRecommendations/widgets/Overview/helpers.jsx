@@ -2,8 +2,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../../components/common/ChartTooltip";
 
-import insightsData from "../../../../insights_all_entities.json"
-
 const LEGENDS = [
   { label: "High priority", color: "#EF9A9A", key: "high" },
   { label: "Medium priority", color: "#FFC296", key: "medium" },
@@ -11,18 +9,21 @@ const LEGENDS = [
 ]
 
 export const getClientChart = (data) => {
-  const categories = insightsData
-    .filter(insight => insight.category === "client")
-    .map(insight => insight.entity);
+  const categories = [...new Set(data
+    .filter(insight => insight.Category === "client")
+    .map(insight => insight.Entity))];
 
-  const top5Categories = [...categories]
-    .sort((a, b) => insightsData.filter(insight => insight.entity === b).length - insightsData.filter(insight => insight.entity === a).length)
-    .slice(0, 5);
+  const sortedCategories = [...categories]
+    .sort((a, b) => data.filter(insight => insight.Entity === b).length - data.filter(insight => insight.Entity === a).length)
 
   const chart = {
     chart: {
       type: 'bar',
       height: 300,
+      scrollablePlotArea: {
+        minHeight: sortedCategories?.length * 30,
+        opacity: 1
+      }
     },
     credits: {
       enabled: false,
@@ -50,14 +51,17 @@ export const getClientChart = (data) => {
       min: 0,
       zIndex: 1,
       gridLineWidth: 0,
+      allowDecimals: false
     },
     xAxis: {
       title: {
         enabled: false,
       },
       type: "category",
-      categories: top5Categories,
+      categories: sortedCategories,
       gridLineWidth: 0,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
     },
     legend: {
       enabled: false
@@ -68,7 +72,7 @@ export const getClientChart = (data) => {
       },
       bar: {
         borderRadius: '6px',
-        pointWidth: 30,
+        pointWidth: 20,
         states: {
           inactive: {
             enabled: false
@@ -76,9 +80,9 @@ export const getClientChart = (data) => {
         }
       }
     },
-    series: LEGENDS.map(legend => ({
+    series: LEGENDS.reverse().map(legend => ({
       name: legend.label,
-      data: top5Categories.map(category => insightsData.filter(insight => insight.entity === category && insight.priority === legend.key).length),
+      data: sortedCategories.map(category => data.filter(insight => insight.Entity === category && insight.Priority === legend.key).length),
       color: legend.color,
     }))
   }
@@ -86,18 +90,22 @@ export const getClientChart = (data) => {
   return chart;
 }
 export const getCostCenterChart = (data) => {
-  const categories = insightsData
-    .filter(insight => insight.category === "cost_center")
-    .map(insight => insight.entity);
+  const categories = [...new Set(data
+    .filter(insight => insight.Category === "cost_center")
+    .map(insight => insight.Entity))];
 
-  const top5Categories = [...categories]
-    .sort((a, b) => insightsData.filter(insight => insight.entity === b).length - insightsData.filter(insight => insight.entity === a).length)
-    .slice(0, 5);
+
+  const sortedCategories = [...categories]
+    .sort((a, b) => data.filter(insight => insight.Entity === b).length - data.filter(insight => insight.Entity === a).length)
 
   const chart = {
     chart: {
       type: 'bar',
       height: 300,
+      scrollablePlotArea: {
+        minHeight: sortedCategories?.length * 30,
+        opacity: 1
+      }
     },
     credits: {
       enabled: false,
@@ -124,16 +132,19 @@ export const getCostCenterChart = (data) => {
       },
       zIndex: 1,
       min: 0,
-
+      lineWidth: 0,
       gridLineWidth: 0,
+      allowDecimals: false
     },
     xAxis: {
       title: {
         enabled: false,
       },
       type: "category",
-      categories: top5Categories,
+      categories: sortedCategories,
       gridLineWidth: 0,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
     },
     legend: {
       enabled: false
@@ -144,7 +155,7 @@ export const getCostCenterChart = (data) => {
       },
       bar: {
         borderRadius: '6px',
-        pointWidth: 30,
+        pointWidth: 20,
         states: {
           inactive: {
             enabled: false
@@ -154,7 +165,7 @@ export const getCostCenterChart = (data) => {
     },
     series: LEGENDS.map(legend => ({
       name: legend.label,
-      data: top5Categories.map(category => insightsData.filter(insight => insight.entity === category && insight.priority === legend.key).length),
+      data: sortedCategories.map(category => data.filter(insight => insight.Entity === category && insight.Priority === legend.key).length),
       color: legend.color,
     }))
   }

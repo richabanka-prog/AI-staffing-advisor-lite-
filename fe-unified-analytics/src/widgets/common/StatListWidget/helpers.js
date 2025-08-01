@@ -1,11 +1,23 @@
+import { formatPredictiveMetrics } from "../../../utils/predictiveAnalyticsFormatters"
+
 export const parseStatList = ({
   data,
   config
 }) => {
-  return data.data.map((item) => {
-    return {
-      title: item.title,
-      value: item.value,
-    }
-  })
+  if (!data?.length || !config) return []
+  if (config?.parseFromPrevCurrent) {
+    const current = data.find(item => item[config?.prevCurrentKey] === "Current")
+    if (!current) return []
+    const metrics = config?.metrics?.map(metric => {
+      let value = current[metric.key]
+      if (!value) return null
+      value = formatPredictiveMetrics({ value, column: metric.title })
+      return {
+        title: metric.title,
+        value: value,
+        icon: metric.icon,
+      }
+    })
+    return metrics
+  }
 }

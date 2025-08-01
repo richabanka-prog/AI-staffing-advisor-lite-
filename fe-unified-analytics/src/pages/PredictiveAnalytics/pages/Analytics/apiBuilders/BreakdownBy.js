@@ -1,7 +1,9 @@
-import TopHealth from "../../../../../widgets/PredicticeAnalytics/TopHealth";
+import BreakdownBy from "../../../../../widgets/PredicticeAnalytics/analytics/BreakdownBy";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "breakdownByDimension", localKey: "breakdownParam" },
+  { globalKey: "breakdownByMetric", localKey: "breakdownValueParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -10,7 +12,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_breakdown_by"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -36,7 +38,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -73,41 +75,51 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Time & Probability",
-  "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": false,
-  "diffType": "normal",
-  "metrics": [
+  "title": "Breakdown by",
+  // titleKey: "Job type",
+  labelKey: "Breakdown Labels",
+  jobsKey: "Total Active Jobs",
+  "dimensionOptions": [
     {
-      "title": "Impressions",
-      "metricKey": "Impressions",
-      "icon": "eye-outlined",
-      "diffKey": "Impressions Diff",
-      "showDecimal": false
+      "key": "job^_type",
+      "display": "Job type",
+      column: "Job type"
     },
     {
-      "title": "Clicks",
-      "metricKey": "Clicks",
-      "icon": "clicks-outlined",
-      "diffKey": "Clicks Diff",
-      "showDecimal": false
+      "key": "job^_category",
+      "display": "Job category",
+      column: "Job category"
+    },
+  ],
+  "metricOptions": [
+    {
+      "key": "time^_to^_fill",
+      "display": "Time to fill",
+      type: "days",
+      suffix: "days",
+      column: "Time to fill",
     },
     {
-      "title": "Conversions",
-      "metricKey": "Conversions",
-      "icon": "cpc-orange",
-      "diffKey": "Conversions Diff",
-      "showDecimal": false
+      "key": "fill^_probability",
+      "display": "Fill probability",
+      type: "percentage",
+      column: "Fill Probability",
+      label: "Fill Probability (%)"
     },
     {
-      "title": "CTR",
-      "metricKey": "CTR (%)",
-      "icon": "hires-blue",
-      "diffKey": "CTR Diff",
-      "showDecimal": false,
-      "type": "percentage"
-    },
-  ]
+      "key": "risk",
+      "display": "Risk score",
+      type: "percentage",
+      column: "Risk",
+      label: "Risk (%)"
+    }
+  ],
+  filterTargets: [
+    { globalKey: "breakdownByDimension", localKey: "dimension" },
+    { globalKey: "breakdownByMetric", localKey: "metric" },
+  ],
+  dimensionUpdateKey: "breakdownByDimension",
+  metricUpdateKey: "breakdownByMetric"
 }
 
 export const BREAKDOWN_BY_CONFIG_MAP = {
@@ -115,7 +127,7 @@ export const BREAKDOWN_BY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: TopHealth,
+  Component: BreakdownBy,
   downloadedFileName: "Breakdown by",
   config: CONFIG
 }

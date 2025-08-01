@@ -53,7 +53,6 @@ export const processHierarchyData = (hierarchyData, products) => {
   const jobSite = hierarchyData.find(item => item.data.config.url.includes(JOB_SITE_IDENTIFIERS.apiIdentifierKey))
   const socialAnalytics = hierarchyData.find(item => item.data.config.url.includes(SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey))
   const predictiveAnalytics = hierarchyData.find(item => item.data.config.url.includes(PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey))
-  console.log({ predictiveAnalytics })
 
   if (programmatic?.data?.data?.data?.length) {
     processed[PROGRAMMATIC_IDENTIFIERS.productKey] = programmatic.data.data.data

@@ -1,0 +1,140 @@
+import React, { useState, useMemo, useEffect } from 'react';
+
+import {
+  BreakdownByContainer,
+  Header,
+  Body,
+  ChartContainer,
+} from './styles';
+
+import Title from '../../../../components/common/Title';
+import Dropdown from '../../../../components/common/Dropdown';
+import Table from './Table';
+import Chart from '../../../../components/common/Chart';
+import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
+
+import { constructChart } from './helpers';
+
+const CUSTOM_OPTIONS_CONTAINER_STYLE = {
+  left: 0,
+  right: "auto",
+  maxHeight: "30vh",
+};
+
+const BreakdownBy = ({
+  data,
+  config,
+  filters,
+  onFilterChange
+}) => {
+  const [selectedDimension, setSelectedDimension] = useState(null);
+  const [selectedMetric, setSelectedMetric] = useState(null);
+  const [selectedRow, setSelectedRow] = useState(null);
+
+  const chartOptions = useMemo(() => {
+    if (!selectedDimension || !selectedMetric || !data?.length || !config || !selectedRow) return null
+    return constructChart({
+      data,
+      config,
+      dimension: selectedDimension,
+      metric: selectedMetric,
+      entity: selectedRow
+    })
+  }, [data, config, selectedDimension, selectedMetric, selectedRow])
+
+  const handleFilterChange = ({ option, type }) => {
+    if (type === "dimension") {
+      onFilterChange({
+        field: config.dimensionUpdateKey,
+        value: option.key
+      })
+    } else if (type === "metric") {
+      onFilterChange({
+        field: config.metricUpdateKey,
+        value: option.key
+      })
+    }
+  }
+
+  useEffect(() => {
+    if (!!selectedDimension) {
+      const dimensions = [...new Set(data.map(item => item[selectedDimension?.column]))]
+      setSelectedRow(dimensions[0])
+    }
+  }, [selectedDimension?.column, data]);
+
+  useEffect(() => {
+    if (!!filters?.dimension) {
+      if (config?.dimensionOptions?.length) {
+        const option = config?.dimensionOptions?.find(o => o.key === filters?.dimension)
+        setSelectedDimension(option || null)
+      }
+    }
+    if (!!filters?.metric) {
+      if (config?.metricOptions?.length) {
+        const option = config?.metricOptions?.find(o => o.key === filters?.metric)
+        setSelectedMetric(option || null)
+      }
+    }
+  }, [JSON.stringify(filters), JSON.stringify(config)])
+
+  return (
+    <BreakdownByContainer isEmpty={!data?.length || !chartOptions}>
+      <Header>
+        <Title text={config?.title || ""} />
+        {
+          !!config?.dimensionOptions?.length && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.dimensionOptions || []}
+              selected={selectedDimension}
+              onChange={(option) => handleFilterChange({ option, type: "dimension" })}
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            />
+          )
+        }
+        {
+          !!config?.metricOptions?.length && (
+            <Dropdown
+              idKey="display"
+              valueKey="display"
+              options={config?.metricOptions || []}
+              selected={selectedMetric}
+              onChange={(option) => handleFilterChange({ option, type: "metric" })}
+              customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+            />
+          )
+        }
+      </Header>
+      <Body>
+        {
+          (!!data?.length && selectedDimension && selectedMetric) && (
+            <Table
+              data={data}
+              config={config}
+              metric={selectedMetric}
+              dimension={selectedDimension}
+              selectedRow={selectedRow}
+              onRowSelect={setSelectedRow}
+            />
+          )
+        }
+        {
+          !!chartOptions && (
+            <ChartContainer>
+              <Chart options={chartOptions} />
+            </ChartContainer>
+          )
+        }
+        {
+          !data?.length && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
+    </BreakdownByContainer>
+  );
+};
+
+export default BreakdownBy;

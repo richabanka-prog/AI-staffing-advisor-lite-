@@ -12,20 +12,13 @@ import Icon from '../../../../components/common/Icon';
 
 import Mixpanel from '../../../../services/MixPanel';
 import { getScreenName } from '../../../../utils/helpers';
-import { getFilterOptions } from './helpers';
 
 const AdvancedFilters = ({
   filters,
-  data,
-  sourcerData,
-  insightsData,
-  clientsData,
-  costCentresData,
   className,
   disabled,
   value,
   onChange,
-  type = "analytics"
 }) => {
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
   const [isExtendedFiltersOpen, toggleExtendedFilters] = useState(false)
@@ -35,25 +28,21 @@ const AdvancedFilters = ({
 
   const containerRef = useRef(null)
 
-  const filterOptions = useMemo(() => {
-    return getFilterOptions({ filter: currentFilter, data, sourcerData })
-  }, [currentFilter, data, sourcerData])
-
   const handleFilterSelection = (option) => {
-    if (["Sponsored", "Non sponsored"].includes(option.name)) {
-      onChange([
-        ...selectedFilters,
-        {
-          key: "Source type",
-          matcher: "is",
-          value: option.name,
-          field: option.field
-        }
-      ])
-      toggleExtendedFilters(false)
-      toggleFilterSelection(false)
-      return
-    }
+    // if (["Sponsored", "Non sponsored"].includes(option.name)) {
+    //   onChange([
+    //     ...selectedFilters,
+    //     {
+    //       key: "Source type",
+    //       matcher: "is",
+    //       value: option.name,
+    //       field: option.field
+    //     }
+    //   ])
+    //   toggleExtendedFilters(false)
+    //   toggleFilterSelection(false)
+    //   return
+    // }
 
     setCurrentFilter(option)
     toggleFilterSelection(false)
@@ -145,9 +134,9 @@ const AdvancedFilters = ({
           )
         }
         {
-          isExtendedFiltersOpen && (
+          (isExtendedFiltersOpen && !!currentFilter) && (
             <SearchFilter
-              options={filterOptions}
+              options={currentFilter?.options || []}
               style={{ left: getPosition() }}
               idKey="id"
               valueKey="name"

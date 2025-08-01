@@ -25,64 +25,77 @@ export const PRIORITY_COLOR_MAP = {
   "high": {
     bgColor: "#FFEBEE",
     color: "#D32F2F",
-    label: "High priority"
+    label: "High priority",
+    order: 1
   },
   "medium": {
     bgColor: "#FFF3E0",
     color: "#F57C00",
-    label: "Medium priority"
+    label: "Medium priority",
+    order: 2
   },
   "low": {
     bgColor: "#E2E8F0",
     color: "#3D4759",
-    label: "Low priority"
+    label: "Low priority",
+    order: 3
   }
 }
 
 export const RISK_LABEL_MAP = {
   "VERY_HIGH_RISK": {
-    label: "Very high risk"
+    label: "Very high risk",
+    color: "#B42318",
+    bgColor: "#FEF3F2"
   },
   "HIGH_RISK": {
-    label: "High risk"
+    label: "High risk",
+    color: "#B42318",
+    bgColor: "#FEF3F2"
   },
   "MEDIUM_RISK": {
-    label: "Medium risk"
+    label: "Medium risk",
+    color: "#B54708",
+    bgColor: "#FFFAEB"
   },
   "LOW_RISK": {
-    label: "Low risk"
+    label: "Low risk",
+    bgColor: "#ECFDF3",
+    color: "#027A48"
   },
   "VERY_LOW_RISK": {
-    label: "Very low risk"
+    label: "Very low risk",
+    bgColor: "#ECFDF3",
+    color: "#027A48"
   }
 }
 
 export const INSIGHT_TAG_MAP = {
-  "quick_win": {
+  "Quick Win": {
     bgColor: "#E8F5E9",
     color: "#D32F2F",
     label: "Quick wins",
     icon: "check-circle"
   },
-  "risk": {
+  "Risk": {
     bgColor: "#FFEBEE",
     color: "#FFEBEE",
     label: "Risk",
     icon: "critical"
   },
-  "funnel_bottleneck": {
+  "Funnel Bottleneck": {
     bgColor: "#FFF3E0",
     color: "#D32F2F",
     label: "Funnel bottleneck",
     icon: "funnel-yellow"
   },
-  "withdrawal": {
+  "Withdrawal": {
     bgColor: "#E6F0FF",
     color: "#D32F2F",
     label: "Withdrawal",
     icon: "back-blue-curved"
   },
-  "recruiter_overload": {
+  "Recruiter Overload": {
     bgColor: "#E8EAF6",
     color: "#D32F2F",
     label: "Recruiter overload",

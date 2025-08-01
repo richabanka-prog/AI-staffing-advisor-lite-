@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import Title from "../../../../../../components/common/Title";
 import Chart from "../../../../../../components/common/Chart";
 
@@ -25,8 +27,8 @@ const LEGENDS = [
 ]
 
 const Overview = ({ data }) => {
-  const clientChart = getClientChart(data);
-  const costCenterChart = getCostCenterChart(data);
+  const clientChart = useMemo(() => getClientChart(data), [JSON.stringify(data)]);
+  const costCenterChart = useMemo(() => getCostCenterChart(data), [JSON.stringify(data)]);
 
   return (
     <Container>

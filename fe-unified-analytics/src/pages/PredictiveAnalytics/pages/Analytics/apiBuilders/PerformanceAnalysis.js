@@ -1,7 +1,8 @@
-import PerformanceAnalysis from "../../../../../widgets/PredicticeAnalytics/PerformanceAnalysis";
+import PerformanceAnalysis from "../../../../../widgets/PredicticeAnalytics/analytics/PerformanceAnalysis";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "performanceAnalysisDimension", localKey: "performanceParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -10,7 +11,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_performance_analysis_by"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -36,7 +37,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...advancedFilterOptions?.map((item) => item.field),
     "date"
   ]
 
@@ -73,41 +74,32 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Overview",
-  "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": false,
-  "diffType": "normal",
-  "metrics": [
+  "title": "Performance analysis by",
+  timeToFillKey: "Average Time to Fill(in days)",
+  fillProbabilityKey: "Fill Probability",
+  riskScoreKey: "Risk Score",
+  noOfJobsKey: "Total Jobs",
+  "options": [
     {
-      "title": "Impressions",
-      "metricKey": "Impressions",
-      "icon": "eye-outlined",
-      "diffKey": "Impressions Diff",
-      "showDecimal": false
+      "key": "region",
+      "display": "Region",
+      column: "Region"
     },
     {
-      "title": "Clicks",
-      "metricKey": "Clicks",
-      "icon": "clicks-outlined",
-      "diffKey": "Clicks Diff",
-      "showDecimal": false
+      "key": "cost^_center",
+      "display": "Cost center",
+      column: "Cost Center"
     },
     {
-      "title": "Conversions",
-      "metricKey": "Conversions",
-      "icon": "cpc-orange",
-      "diffKey": "Conversions Diff",
-      "showDecimal": false
-    },
-    {
-      "title": "CTR",
-      "metricKey": "CTR (%)",
-      "icon": "hires-blue",
-      "diffKey": "CTR Diff",
-      "showDecimal": false,
-      "type": "percentage"
-    },
-  ]
+      "key": "branch",
+      "display": "Branch",
+      column: "Branch"
+    }
+  ],
+  filterTargets: [
+    { globalKey: "performanceAnalysisDimension", localKey: "dimension" },
+  ],
+  dimensionUpdateKey: "performanceAnalysisDimension"
 }
 
 export const PERFORMANCE_ANALYSIS_CONFIG_MAP = {

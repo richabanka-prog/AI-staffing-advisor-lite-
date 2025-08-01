@@ -1,15 +1,14 @@
 import styled from "styled-components";
 
 export const PredictiveAnalyticsContainer = styled.div`
+  width: 100%;
+  height: calc(100vh - 3.5rem);
+  padding: 2rem;
+  padding-bottom: 0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  flex: 1;
   overflow-x: hidden;
-  overflow-y: auto;
-  height: 100%;
-  padding: 2rem;
-  padding-bottom: 0;
 `;
 
 export const TabsContainer = styled.div`
@@ -28,3 +27,9 @@ export const Tab = styled.button`
   font-weight: ${props => props.isActive ? '600' : '400'};
   border-bottom: ${props => props.isActive ? '2px solid #303F9F' : 'none'};
 `;
+
+export const Body = styled.div`
+  height: 100%;
+  flex: 1;
+  overflow: auto;
+`

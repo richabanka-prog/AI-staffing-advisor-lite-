@@ -224,8 +224,8 @@ const DataTable = ({
             <tr key={headerGroup.id}>
               {headerGroup.headers.map((header, index, headers) => (
                 <th
+                  key={header.id}
                   {...{
-                    key: header.id,
                     colSpan: header.colSpan,
                     style: {
                       border: "1px solid #EDF2F7",
@@ -268,8 +268,8 @@ const DataTable = ({
                 <tr key={row.id}>
                   {row.getVisibleCells().map((cell, index, self) => (
                     <Td
+                      key={cell.id}
                       {...{
-                        key: cell.id,
                         style: {
                           width: cell.column.getSize(),
                           // left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),

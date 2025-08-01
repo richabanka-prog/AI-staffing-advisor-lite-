@@ -1,4 +1,6 @@
 import React from 'react';
+import { useShallow } from "zustand/react/shallow";
+
 import {
   DetailedInsightsContainer,
   Header,
@@ -26,14 +28,18 @@ import {
   RecommendationText,
   TextContainer,
   SectionContent,
+  Body,
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
-import ImpactedJobs from './ImpactedJobs';
-import Table from '../Analytics/widgets/Table';
+import ImpactedJobs from '../../../../widgets/PredicticeAnalytics/detailedInsights/ImpactedJobsTable';
+import Overview from './Overview';
 
-import tableData from '../../predictions_v2.csv';
 import { INSIGHT_TAG_MAP } from '../../constants';
+import { useFetchPredictiveAnalyticsWidgetData } from '../../../../api/predictiveAnalytics';
+import { buildPayload } from './helpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
+import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
 
 const ICON_MAP = {
   "Critical": "critical",
@@ -43,6 +49,41 @@ const ICON_MAP = {
 }
 
 const DetailedInsights = ({ data, onClose }) => {
+  const {
+    apiDashboards,
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      apiDashboards: state.apiDashboards,
+    }))
+  );
+
+  const {
+    globalFilters,
+  } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
+
+  const {
+    data: { data: { data: table = [] } = {} } = {},
+    // isLoading: isDetailedInsightsLoading
+  } =
+    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+      widgetId: "predictive_analytics_table_nested_pre_prod",
+      filters: {
+        entityId: data.ID,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      }
+    }));
+
+  const tag = JSON.parse(data.Tags)[0]
+  const clientOrderMap = JSON.parse(data["Client Order Map"])
+  const jobCategoriesAffected = JSON.parse(data["Job Categories Affeted"])
+  const whatHappened = data["What Happened"]
+  const whyHappened = JSON.parse(data["Why Happened"])
+  const recommendations = JSON.parse(data["Recommendations"])
+
   return (
     <DetailedInsightsContainer>
       <Header>
@@ -51,70 +92,75 @@ const DetailedInsights = ({ data, onClose }) => {
           <BackText>Back to insights</BackText>
         </BackContainer>
         <TitleContainer>
-          <IconContainer bgColor={INSIGHT_TAG_MAP[data.tags]?.bgColor}>
-            <Icon name={INSIGHT_TAG_MAP[data.tags]?.icon || ICON_MAP[data.tags]} />
+          <IconContainer bgColor={INSIGHT_TAG_MAP[tag]?.bgColor}>
+            <Icon name={INSIGHT_TAG_MAP[tag]?.icon || ICON_MAP[tag]} />
           </IconContainer>
           <TitleSubtitle>
-            <Title>{data.title}</Title>
-            <Subtitle>{data.description}</Subtitle>
+            <Title>{data.Title}</Title>
+            <Subtitle>{data.Description}</Subtitle>
           </TitleSubtitle>
         </TitleContainer>
       </Header>
-      <TopRow>
-        <TopCol>
-          <Icon name="building" />
-          <TextContainer>
-            <TopLabel>Clients</TopLabel>
-            <TopValue>{Object.keys(data.client_order_map).length} Active Clients Affected</TopValue>
-          </TextContainer>
-        </TopCol>
-        <span style={{ width: '1px', height: '50%', background: '#E2E8F0' }} />
-        <TopCol>
-          <Icon name="building" />
-          <TextContainer>
-            <TopLabel>Job category</TopLabel>
-            <TopValue>{data.job_categories_affected.length} Job categories affected</TopValue>
-          </TextContainer>
-        </TopCol>
-      </TopRow>
-      <Section>
-        <SectionContent>
-          <SectionTitle>What happened:</SectionTitle>
-          <SectionText>{data.what_happened}</SectionText>
-        </SectionContent>
-        <SectionContent>
-          <SectionTitle>Why it happened:</SectionTitle>
-          <SectionText>Perfect storm of factors:</SectionText>
-          <List>
-            {
-              data.why_happened.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))
-            }
-          </List>
-        </SectionContent>
-      </Section>
-      <RecommendationsSection>
-        <RecommendationsTitle>Recommendations</RecommendationsTitle>
-        {data.recommendations.actions.map((rec, idx) => (
-          <RecommendationCard key={idx}>
-            <RecommendationIcon><Icon name="ai" /></RecommendationIcon>
-            <RecommendationContent>
-              <RecommendationTitle>{rec}</RecommendationTitle>
-              {/* <RecommendationText>{rec.text}</RecommendationText> */}
-            </RecommendationContent>
-          </RecommendationCard>
-        ))}
-      </RecommendationsSection>
-      <Section>
-        <RecommendationsTitle>Expected outcome</RecommendationsTitle>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <RecommendationIcon><Icon name="check-circle" /></RecommendationIcon>
-          <RecommendationText>{data.recommendations.expected_outcome}</RecommendationText>
-        </div>
-      </Section>
-      {/* <ImpactedJobs insight={data} /> */}
-      <Table data={tableData} />
+      <Body>
+        <Overview insight={data} />
+        <TopRow>
+          <TopCol>
+            <Icon name="building" />
+            <TextContainer>
+              <TopLabel>Clients</TopLabel>
+              <TopValue>{Object.keys(clientOrderMap).length} Active Clients Affected</TopValue>
+            </TextContainer>
+          </TopCol>
+          <span style={{ width: '1px', height: '50%', background: '#E2E8F0' }} />
+          <TopCol>
+            <Icon name="building" />
+            <TextContainer>
+              <TopLabel>Job category</TopLabel>
+              <TopValue>{Object.keys(jobCategoriesAffected).length} Job categories affected</TopValue>
+            </TextContainer>
+          </TopCol>
+        </TopRow>
+        <Section>
+          <SectionContent>
+            <SectionTitle>What happened:</SectionTitle>
+            <SectionText>{whatHappened}</SectionText>
+          </SectionContent>
+          <SectionContent>
+            <SectionTitle>Why it happened:</SectionTitle>
+            <SectionText>Perfect storm of factors:</SectionText>
+            <List>
+              {
+                whyHappened.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))
+              }
+            </List>
+          </SectionContent>
+        </Section>
+        <RecommendationsSection>
+          <RecommendationsTitle>Recommendations</RecommendationsTitle>
+          {
+            recommendations.actions.map((rec, idx) => (
+              <RecommendationCard key={idx}>
+                <RecommendationIcon><Icon name="ai" /></RecommendationIcon>
+                <RecommendationContent>
+                  <RecommendationTitle>{rec.action}</RecommendationTitle>
+                  {/* <RecommendationText>{rec.text}</RecommendationText> */}
+                </RecommendationContent>
+              </RecommendationCard>
+            ))
+          }
+        </RecommendationsSection>
+        <Section>
+          <RecommendationsTitle>Expected outcome</RecommendationsTitle>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <RecommendationIcon><Icon name="check-circle" /></RecommendationIcon>
+            <RecommendationText>{recommendations.expected_outcome}</RecommendationText>
+          </div>
+        </Section>
+        <ImpactedJobs data={table} config={{}} />
+        {/* <Table data={tableData} /> */}
+      </Body>
     </DetailedInsightsContainer>
   );
 };

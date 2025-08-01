@@ -32,6 +32,7 @@ export const RightContainer = styled.div`
 export const TabsRow = styled.div`
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 `;
 
 export const Tab = styled.button`
@@ -55,6 +56,24 @@ export const Tab = styled.button`
     font-size: 13px;
     margin-left: 2px;
   }
+`;
+
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+export const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  height: 100%;
+  min-height: 60vh;
 `;
 
 export const CardList = styled.div`
