@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { OptionText } from "../../../../components/common/SearchFilter/styles";
 
 export const AdvancedFilterContainer = styled.div`
   display: flex;
@@ -32,6 +33,10 @@ export const AdvancedFilterContainer = styled.div`
 
   .FilterIcon {
     padding-top: 0.6rem;
+  }
+
+  ${OptionText} {
+    text-transform: capitalize;
   }
 `
 export const FilterContainer = styled.div`

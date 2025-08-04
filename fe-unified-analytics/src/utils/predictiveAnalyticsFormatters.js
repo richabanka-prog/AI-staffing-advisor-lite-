@@ -12,5 +12,8 @@ export const formatPredictiveMetrics = ({ value, column, type }) => {
   if (column.toLocaleLowerCase().includes("withdrawal")) {
     return `${Math.ceil(value * 100)}%`
   }
+  if (column.toLocaleLowerCase().includes("health")) {
+    return `${Math.ceil(value * 100)}%`
+  }
   return value.toLocaleString()
 }

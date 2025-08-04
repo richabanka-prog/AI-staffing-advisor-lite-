@@ -29,21 +29,6 @@ const AdvancedFilters = ({
   const containerRef = useRef(null)
 
   const handleFilterSelection = (option) => {
-    // if (["Sponsored", "Non sponsored"].includes(option.name)) {
-    //   onChange([
-    //     ...selectedFilters,
-    //     {
-    //       key: "Source type",
-    //       matcher: "is",
-    //       value: option.name,
-    //       field: option.field
-    //     }
-    //   ])
-    //   toggleExtendedFilters(false)
-    //   toggleFilterSelection(false)
-    //   return
-    // }
-
     setCurrentFilter(option)
     toggleFilterSelection(false)
     toggleExtendedFilters(true)

@@ -12,13 +12,17 @@ import {
   ChartContainer,
   TabsContainer,
   Tab,
+  LegendsContainer,
+  Legend,
+  Bullet,
+  LegendText,
 } from './styles';
 
 import Dropdown from '../../../../components/common/Dropdown';
 import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
-import { constructChart, parseMetrics, TABS } from './helpers';
+import { constructChart, parseMetrics, TABS, constructLegends } from './helpers';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -44,6 +48,11 @@ const SourcePerformanceBreakdown = ({
     if (!data?.length || !config) return null
     return constructChart({ data, config, metric: selectedMetric, type: activeTab.title })
   }, [data, config, selectedMetric, activeTab.title])
+
+  const legends = useMemo(() => {
+    if (!selectedMetric) return []
+    return constructLegends({ metric: selectedMetric })
+  }, [selectedMetric])
 
   const handleTabChange = (tab) => {
     onFilterChange([
@@ -119,6 +128,16 @@ const SourcePerformanceBreakdown = ({
                   <Chart options={chartOptions} />
                 </div>
               </ChartContainer>
+              <LegendsContainer>
+                {
+                  legends.map((legend, idx) => (
+                    <Legend key={idx}>
+                      <Bullet color={legend.color} />
+                      <LegendText>{legend.label}</LegendText>
+                    </Legend>
+                  ))
+                }
+              </LegendsContainer>
             </>
           )
         }

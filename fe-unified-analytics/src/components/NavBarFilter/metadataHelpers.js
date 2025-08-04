@@ -499,8 +499,6 @@ const getPredictiveAnalyticsMetadata = ({
   accountOptions,
   subAccountOptions,
   clientOptions,
-  campaignOptions,
-  jobGroupOptions,
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
@@ -517,8 +515,6 @@ const getPredictiveAnalyticsMetadata = ({
           [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
         })
         setSearchValue("")
         if (!!opt) {
@@ -537,8 +533,6 @@ const getPredictiveAnalyticsMetadata = ({
           ...nf,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
         }))
         setSearchValue("")
         if (!!opt) {
@@ -552,8 +546,6 @@ const getPredictiveAnalyticsMetadata = ({
           ...nf,
           [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
         }))
       }
     },
@@ -567,8 +559,6 @@ const getPredictiveAnalyticsMetadata = ({
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.CLIENT_ID]: opt,
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
         }))
         setSearchValue("")
         if (!!opt) {
@@ -581,8 +571,6 @@ const getPredictiveAnalyticsMetadata = ({
         setNavFilters(nf => ({
           ...nf,
           [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-          [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-          [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
         }))
       }
     },

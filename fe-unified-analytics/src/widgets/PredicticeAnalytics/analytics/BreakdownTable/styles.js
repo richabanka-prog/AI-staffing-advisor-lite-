@@ -85,6 +85,7 @@ export const JobTitleSubText = styled.div`
   font-size: 14px;
   color: #475467;
   font-weight: 400;
+  text-transform: capitalize;
 `;
 export const FillProbability = styled.div`
   display: flex;

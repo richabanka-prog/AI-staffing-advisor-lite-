@@ -231,12 +231,12 @@ const Overview = ({
                   }
                 </Row>
                 <Row
-                  style={{ maxHeight: "60vh" }}
+                  style={{ maxHeight: "max(60vh, 600px)" }}
                 >
                   {
                     widgets?.[1]?.map(widget => (
                       loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, flex: "1" }} key={widget.widgetId}>
+                        <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
                             config={configs[widget.widgetId]}

@@ -11,6 +11,7 @@ export const ContentContainer = styled.div`
   display: flex;
   gap: 1.5rem;
   padding-bottom: 2rem;
+  flex: 1;
 `
 export const EmptyContainer = styled.div`
   width: 100%;

@@ -82,10 +82,12 @@ export const constructChart = ({
   config,
   dimension,
   metric,
+  search = "",
   onFilterChange
 }) => {
   if (!data?.length || !config || !dimension || !metric) return null;
-  const categories = [...new Set(data.map((item) => item[dimension.column]))].filter(Boolean).slice(0, 50);
+  const filteredCategories = data.filter((item) => item[dimension.column].toLowerCase().includes(search.toLowerCase()))
+  const categories = [...new Set(filteredCategories.map((item) => item[dimension.column]))].slice(0, 50);
   const grouped = categories.reduce((acc, category) => {
     const categoryEntries = data.filter((item) => (item[dimension.column] === category));
     return {
@@ -145,6 +147,7 @@ export const constructChart = ({
       type: "category",
       categories,
       gridLineWidth: 0,
+      lineWidth: 0,
       labels: {
         useHTML: true,
         formatter: function () {

@@ -145,6 +145,7 @@ export const constructChart = ({
       type: "category",
       categories,
       gridLineWidth: 0,
+      lineWidth: 0,
       labels: {
         useHTML: true,
         formatter: function () {

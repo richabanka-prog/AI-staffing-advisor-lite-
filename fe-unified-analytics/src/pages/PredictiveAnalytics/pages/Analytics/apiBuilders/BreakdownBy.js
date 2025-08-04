@@ -118,6 +118,7 @@ export const CONFIG = {
       type: "days",
       suffix: "days",
       column: "Time to fill",
+      label: "Time to fill (days)"
     },
     {
       "key": "fill^_probability",

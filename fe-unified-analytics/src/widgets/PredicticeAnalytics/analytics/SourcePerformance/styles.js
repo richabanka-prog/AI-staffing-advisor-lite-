@@ -4,7 +4,6 @@ export const SourcePerformanceBreakdownContainer = styled.div`
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 12px;
-  padding: 16px 24px;
   display: flex;
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "20px"};
@@ -14,9 +13,10 @@ export const SourcePerformanceBreakdownContainer = styled.div`
 
 export const Header = styled.div`
   display: flex;
-  align-items: center;
   justify-content: space-between;
   width: 100%;
+  padding: 0.5rem 1rem;
+  padding-bottom: 0;
   border-bottom: 1px solid #E2E8F0;
 `;
 export const TabsContainer = styled.div`
@@ -27,6 +27,7 @@ export const TabsContainer = styled.div`
 export const Tab = styled.button`
   font-size: 14px;
   padding: 0.5rem 0;
+  padding-bottom: 1rem;
   border: none;
   background: none;
   cursor: pointer;
@@ -41,6 +42,7 @@ export const Body = styled.div`
   gap: 1rem;
   flex: 1;
   height: 100%;
+  padding: 1rem;
 `;
 export const MetricsContainer = styled.div`
   display: flex;
@@ -83,4 +85,28 @@ export const ChartContainer = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
+`;
+
+export const LegendsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  align-self: center;
+  justify-self: center;
+`;
+export const Legend = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+export const Bullet = styled.div`
+  width: 10px;
+  height: 5px;
+  border-radius: 4px;
+  background-color: ${({ color }) => color};
+`;
+export const LegendText = styled.div`
+  font-size: 14px;
+  font-weight: 400;
+  color: #718096;
 `;

@@ -8,6 +8,8 @@ export const RecruiterOverloadEntityDistributionChartWidgetContainer = styled.di
   background: #ffffff;
   height: 100%;
   flex: 1;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
 `;
 export const Header = styled.div`
   width: 100%;

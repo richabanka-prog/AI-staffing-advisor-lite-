@@ -68,11 +68,12 @@ export const getColumns = ({ data, config, source }) => {
       if (col.display === "Fill probability (%)") {
         const row = cell.row.original;
         const fillProbability = parseInt(cell.getValue() * 100);
-        const probablityLabel = row["Fill Probability Label"]
+        const probablityLabel = row["Fill Probability Label"].toLocaleLowerCase()
         const color = (() => {
-          if (fillProbability < 20) return "#D32F2F"
-          if (fillProbability < 50) return "#FFCC80"
-          if (fillProbability < 85) return "#85CB8B"
+          if (fillProbability <= 20) return "#D32F2F"
+          if (fillProbability <= 40) return "#FFCC80"
+          if (fillProbability <= 60) return "#85CB8B"
+          if (fillProbability <= 80) return "#388E3C"
           return "#388E3C"
         })()
         return <FillProbability>

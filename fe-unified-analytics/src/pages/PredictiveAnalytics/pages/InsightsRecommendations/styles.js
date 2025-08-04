@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components';
+import { Base } from '../../../../components/common/Switch/styles';
 
 export const Container = styled.div`
   display: flex;
@@ -27,6 +28,10 @@ export const RightContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+
+  ${Base} {
+    background-color: #C5CAE9;
+  }
 `;
 
 export const TabsRow = styled.div`

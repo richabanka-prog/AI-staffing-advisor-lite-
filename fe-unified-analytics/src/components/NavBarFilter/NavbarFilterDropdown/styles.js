@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
+import { ButtonContainer } from "../../common/Button/styles";
 
 export const NavbarFilterDropdownContainer = styled.div`
   background-color: #FFFFFF;
@@ -52,6 +53,10 @@ export const Header = styled.div`
 export const HeaderFilterContainer = styled.div`
   display: flex;
   gap: 1rem;
+
+  ${ButtonContainer} {
+    white-space: nowrap;
+  }
 `
 export const SearchHeaderContainer = styled.div`
   display: flex;

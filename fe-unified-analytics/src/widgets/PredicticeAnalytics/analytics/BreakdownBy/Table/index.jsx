@@ -29,13 +29,14 @@ const Legends = ({
   }, [data, metric, dimension])
 
   const rows = useMemo(() => {
-    const categories = [...new Set(data.map(item => item[dimension.column]))]
+    if (!data?.length || !metric?.column || !dimension?.column) return []
+    const categories = [...new Set(data.map(item => item[dimension.column]))].filter(Boolean)
     return categories.map((category) => {
       const categoryData = data.filter(item => item[dimension.column] === category)
       const metricValue = categoryData.reduce((acc, item) => acc + parseFloat(item[metric?.column]), 0) / categoryData.length
       return {
         title: category,
-        value: formatPredictiveMetrics({ value: metricValue, column: metric.display }),
+        value: isNaN(metricValue) ? "" : formatPredictiveMetrics({ value: metricValue, column: metric.display }),
         trend: 2,
         trendIcon: "greenUp"
       }

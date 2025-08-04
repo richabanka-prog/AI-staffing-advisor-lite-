@@ -34,6 +34,11 @@ const TopHealth = ({
     return parseTopHealthEntities({ data, config })
   }, [data, config])
 
+  const handleCardClick = (client) => {
+    const actualClient = data.find(item => item[config.titleKey].toLocaleLowerCase() === client.title.toLocaleLowerCase())
+    onFilterChange({ [config.clientFilterKey]: actualClient[config.titleKey] })
+  }
+
   return (
     <TopHealthContainer>
       <Header>
@@ -52,7 +57,7 @@ const TopHealth = ({
             <CardList>
               {
                 clients.map((client, index) => (
-                  <Card key={client.title} onClick={() => onFilterChange({ [config.clientFilterKey]: client.title })}>
+                  <Card key={client.title} onClick={() => handleCardClick(client)}>
                     <CardHeader>
                       <CardTitle style={{ flex: 2 }}>{client.title}</CardTitle>
                       <MetricsContainer>

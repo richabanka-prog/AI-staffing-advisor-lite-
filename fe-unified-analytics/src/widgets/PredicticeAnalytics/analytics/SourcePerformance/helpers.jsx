@@ -190,3 +190,11 @@ export const constructChart = ({ data, config, metric, type }) => {
 
   return chartOptions
 }
+
+export const constructLegends = ({ metric }) => {
+  if (!metric) return []
+  return [
+    { label: metric?.display, color: "#525DC2" },
+    { label: "Spend", color: "#82B2F9" },
+  ]
+}
