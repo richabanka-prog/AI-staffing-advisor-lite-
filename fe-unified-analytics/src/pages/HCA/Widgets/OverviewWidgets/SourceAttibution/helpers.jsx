@@ -23,8 +23,6 @@ export const constructChartOptions = ({
   const colors = config.colors;
   const currencyKey = "USD";
 
-  console.log({selectedMetric})
-
   return {
     chart: {
       type: "bar",

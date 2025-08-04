@@ -3,8 +3,10 @@ import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../../uti
 import { ColumnHeader, Link, RightAlign, TextBold } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../../../constants/AppConstants";
 import Icon from "../../../../../components/common/Icon";
+import TextWithTooltip from "../TextWithTooltip";
+import { HCA_TABS } from "../../../constants";
 
-export const getColumns = (data) => {
+export const getColumns = (data, setScrollToBottom, setSelectedTab) => {
    if (!data || !data?.columns) return [];
  
    return data.columns.map((col, index) => {
@@ -21,10 +23,16 @@ export const getColumns = (data) => {
              return <TextBold>{value}</TextBold>;
 
            case "link":
-            return <Link>
-            <Icon name="globe" />
+            return <Link onClick={() => {
+              setSelectedTab(HCA_TABS[3])
+              setScrollToBottom(true)
+            }}>
+            <Icon name="globe"  />
             {value}
             </Link>
+
+          case "textWithTooltip":
+            return <TextWithTooltip value={value} />
  
            case "progressBar":
              return (

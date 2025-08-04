@@ -42,7 +42,7 @@ export const SUMMARY_WIDGET = [
       {
         widgetId: "campaign-summary",
         widgetPosition: {
-          width: 1.5,
+          width: 2,
           height: 0.5,
         },
         Component: SummaryWidget,
@@ -51,7 +51,7 @@ export const SUMMARY_WIDGET = [
       {
         widgetId: "event-summary",
         widgetPosition: {
-          width: 1.5,
+          width: 2,
           height: 0.5,
         },
         Component: SummaryWidget,
@@ -60,7 +60,7 @@ export const SUMMARY_WIDGET = [
       {
         widgetId: "landing-page-summary",
         widgetPosition: {
-          width: 1.5,
+          width: 3,
           height: 0.5,
         },
         Component: SummaryWidget,

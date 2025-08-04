@@ -1,7 +1,7 @@
 import { EVENTS_INSIGHT_WIDGETS, EVENTS_TABLE_WIDGETS, EVENTS_WIDGETS } from "./helpers"
 import { InsightsContainer, Row, SkeletonContainer, ContentContainer, InsightRow, InsightTitle } from "./styles"
 
-export const EventsPage = () => {
+export const EventsPage = ({setSelectedTab, setScrollToBottom}) => {
    return (
       <ContentContainer>
       {!!EVENTS_WIDGETS?.length &&
@@ -44,7 +44,7 @@ export const EventsPage = () => {
                 style={{ flex: widget.widgetPosition.width }}
                 key={widget.widgetId}
             >
-              <widget.Component data={widget.data}/>
+              <widget.Component data={widget.data} setScrollToBottom={setScrollToBottom} setSelectedTab={setSelectedTab}/>
               </SkeletonContainer>
             ))}
           </Row>

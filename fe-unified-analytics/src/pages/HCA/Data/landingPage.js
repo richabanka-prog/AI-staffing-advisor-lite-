@@ -511,7 +511,7 @@ export const HiringFunnelData = [
    showSubtitle: true,
    title: "Priority Alert for Your Facilities",
    subTitle: `
-    Medical City Dallas: 12 nursing positions no qualified apps in 7 days. 
+    <span style="color: #6B7280; font-weight: 600; font-size: 14px;">Medical City Dallas: 12 nursing positions no qualified apps in 7 days.</span> 
     Houston Methodist: 8 lab tech positions no apps in 14 days.
    Early hard-to-fill indicators - consider targeted event campaign.`,
    colors: ["#59CEE0", "#649EF5", "#7681E8", "#A0AEC0"],
@@ -547,8 +547,9 @@ export const YourFacilityPagesPerformanceConfig = {
   subTitleHeading: "Optimization Insights",
   colors: ["#6E78D9"],
   subTitle: `
-    <span>Your 142 facility pages: 3.7% conversion vs 2.8% team average. Houston Methodist 
-    leads: 18,947 visits, 4.2% conversion. Medical City Dallas (3.8%) and HCA Florida (3.1%) showing solid performance.</span>`,
+    <span>Your 142 facility pages: 3.7% conversion vs 2.8% team average. Houston Methodist leads: 18,947 visits, 4.2% conversion.
+    <span style="color: #6B7280; font-weight: 600; font-size: 14px;">Medical City Dallas (3.8%) and HCA Florida (3.1%) showing solid performance.</span>
+    </span>`,
   valueKey: "Cost",
   barWidth: 20,
   columnKey: "Division",
@@ -578,8 +579,8 @@ export const TrafficSourceSearchPerformanceConfig = {
   colors: ["#6E78D9"],
   barWidth: 20,
   subTitle: `
-    Houston Methodist ranks #1 for "nursing jobs houston": 
-    2,347 organic visits monthly. 67% total traffic is organic with strong nursing keywords. 
+    <span style="color: #6B7280; font-weight: 600; font-size: 14px;">Houston Methodist ranks #1 for "nursing jobs houston": 
+    2,347 organic visits monthly.</span> 67% total traffic is organic with strong nursing keywords. 
     Dallas maintains #2 ranking, Florida needs content optimization.`,
   valueKey: "Cost",
   columnKey: "Division",

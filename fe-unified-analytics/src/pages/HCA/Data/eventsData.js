@@ -675,7 +675,7 @@ export const EventsDistributionConfig = {
     "#59CEE0",
     "#7CE0F0",
     "#85CB8B",
-    "A0AEC0",
+    "#A0AEC0",
   ],
   compareChartColors: ["#6E78D9", "#649EF5"],
   optionSelection: true,

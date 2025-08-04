@@ -19,7 +19,7 @@ import DropdownWithMultiSelect from "../../../../../components/common/DropdownWi
 import Title from "../../../../../components/common/Title";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
 
-import { constructChart, constructPieChart, getLegend, getLegendOption } from "./helpers";
+import { constructChart, constructPieChart, getLegend, getLegendOption, getOthers } from "./helpers";
 
 const EventsDistributionWidget = ({ data, config }) => {
   const [selectedFilter, setSelectedFilter] = useState(null);
@@ -37,7 +37,6 @@ const EventsDistributionWidget = ({ data, config }) => {
     if (!!data && !!config) {
       if (!!config?.optionSelection && !selectedFilter) return null;
       const filteredData = data?.[selectedFilter?.value];
-
       const options = constructChart({
         data: filteredData,
         config,
@@ -52,7 +51,8 @@ const EventsDistributionWidget = ({ data, config }) => {
   const pieChartOptions = useMemo(() => {
     if (!!data && !!config) {
       const filteredData = data?.[selectedFilter?.value];
-      return constructPieChart({ data: filteredData, selectedFilter, config });
+      const newData = filteredData && filteredData?.length > 7 ? getOthers(filteredData) : filteredData;
+      return constructPieChart({ data: newData, selectedFilter, config });
     }
     return null;
   }, [data, config, selectedFilter]);
@@ -92,7 +92,8 @@ const EventsDistributionWidget = ({ data, config }) => {
               selected={selectedFilter}
               onChange={(options) => handleFilterChange({ options })}
               style={{
-               marginRight: "1rem"
+               marginRight: "1rem",
+               zIndex: 5
             }}
             />
           )}
@@ -108,7 +109,7 @@ const EventsDistributionWidget = ({ data, config }) => {
             style={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
+              justifyContent: "start",
               marginBottom: "2rem",
             }}
           >

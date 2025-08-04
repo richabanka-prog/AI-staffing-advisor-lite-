@@ -11,7 +11,7 @@ export const constructAreaChart = ({ data, config }) => {
     chart: {
       type: "areaspline",
       height: 250,
-      width: 450,
+      width: 530,
     },
     title: {
       text: null,
@@ -98,7 +98,7 @@ export const constructAreaChart = ({ data, config }) => {
          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
          stops: [
            [0, `${config?.colors[0]}`],
-           [1, 'rgba(0, 255, 0, 0)']
+           [1, 'rgba(56, 142, 60, 0)']
          ]
        },
       },

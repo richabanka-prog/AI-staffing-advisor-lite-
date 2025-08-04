@@ -10,8 +10,7 @@ import {
   getCurrencyKey,
   getYAxisLabel,
 } from "../../../../../utils/helpers";
-import { Legend, LegendLabel } from "./styles";
-import zIndex from "@mui/material/styles/zIndex";
+import { CountText, Legend, LegendLabel, SubInnerText } from "./styles";
 
 const COLORS = [
   "#7681E8",
@@ -27,6 +26,36 @@ const COLORS = [
 ];
 const COLUMN_COLOR = "#6E78D9";
 const LINE_COLOR = "#30388D80";
+
+export const getOthers = (data) => {
+  const firstSeven = data.slice(0, 7);
+  const others = data.slice(7);
+
+    const othersSummary = others.reduce((acc, division) => {
+      acc.applications += division.applications;
+      acc.rsvps += division.rsvps;
+      acc.leads += division.leads;
+      acc.hires += division.hires;
+      acc.costPerRsvp += division.costPerRsvp;
+      acc.costPerLead += division.costPerLead;
+      acc.eventsCount += division.eventsCount;
+      return acc;
+    }, {
+      name: "Others",
+      applications: 0,
+      rsvps: 0,
+      leads: 0,
+      hires: 0,
+      costPerRsvp: 0,
+      costPerLead: 0,
+      eventsCount: 0
+    });
+  
+    othersSummary.costPerRsvp /= others.length;
+    othersSummary.costPerLead /= others.length;
+  
+  return [...firstSeven, othersSummary];
+}
 
 export const getLegendOption = (selectedOptions) => {
   if (
@@ -149,7 +178,7 @@ export const constructChart = ({
   return {
     chart: {
       height: 300,
-      width: 800,
+      width: 700,
       panning: true,
       panKey: "shift",
       zoomType: "x",
@@ -222,6 +251,7 @@ export const constructChart = ({
         categories: data.map((item) => item[xAxisKey]),
         tickLength: 0.8,
         labels: {
+          zIndex: 2,
           style: {
             fontSize: "12px",
             color: "#777777",
@@ -240,9 +270,9 @@ export const constructChart = ({
           enabled: true,
         },
         labels: {
+          zIndex: 2,
           style: {
             color: "#777777",
-            zIndex: 2,
           },
           formatter: function () {
             const val = this.value;
@@ -303,12 +333,15 @@ export const constructChart = ({
 export const constructPieChart = ({ data, selectedFilter, config }) => {
    if (!data?.length || !config) return null;
    const colors = config.colors;
+
+   const total = data.reduce((acc, item) => acc + item[config.eventsCountKey], 0);
  
    return {
      chart: {
        type: "pie",
        height: 400,
-       width: 400,
+       width: 500,
+       spacing: [10, 60, 10, 0],
      },
      credits: {
        enabled: false,
@@ -316,6 +349,22 @@ export const constructPieChart = ({ data, selectedFilter, config }) => {
      title: {
        text: null,
      },
+     subtitle: {
+      useHTML: true,
+      text: renderToStaticMarkup(
+        <div>
+          <SubInnerText>{`Total events`}</SubInnerText>
+          <CountText>{formatNumberThousandSeparatedWithoutCurrency(total, "compact")}</CountText>
+        </div>),
+      floating: true,
+      verticalAlign: "middle",
+      y: 10,
+      style: {
+        width: '200px',
+        wordWrap: 'break-word',
+        overflowWrap: 'break-word'
+      }
+    },
      tooltip: {
        useHTML: true,
        enabled: true,
@@ -336,13 +385,13 @@ export const constructPieChart = ({ data, selectedFilter, config }) => {
              formatter: function () {
                return `<p style="word-wrap: break-word;">
                          <p style="font-size: 12px; font-weight: 500; color: #777777;">${this.key}</div>
-                         <p style="font-size: 12px; font-weight: 500; color: #777777;">${this.y}</div>
+                         <p style="font-size: 12px; font-weight: 500; color: #777777;">(${this.y})</div>
                        </p>`;
              },
            },
          ],
          size: "60%",
-         innerSize: "50%",
+         innerSize: "60%",
        },
      },
      series: [{

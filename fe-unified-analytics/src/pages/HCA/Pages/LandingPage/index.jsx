@@ -1,10 +1,24 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { LANDING_PAGE_INSIGHT_WIDGETS, LANDING_PAGE_TABLE_WIDGETS, LANDING_PAGE_WIDGETS } from './helpers'
 import { ContentContainer, InsightRow, InsightsContainer, InsightTitle, Row, SkeletonContainer } from './styles'
 
-const LandingPage = () => {
+const LandingPage = ({scrollToBottom, setScrollToBottom}) => {
+  
+  useEffect(() => {
+    if(scrollToBottom) {
+      const contentContainer = document.querySelector('.content-container');
+      if (contentContainer) {
+        contentContainer.scrollTo({
+          top: contentContainer.scrollHeight - 750,
+          behavior: 'smooth'
+        });
+      }
+    }
+    setScrollToBottom(false);
+  }, [scrollToBottom])
+
   return (
-   <ContentContainer>
+   <ContentContainer className="content-container">
       {!!LANDING_PAGE_WIDGETS?.length &&
         LANDING_PAGE_WIDGETS.map((row, index) => (
           <Row key={row[0]?.widgetId} index={index}>

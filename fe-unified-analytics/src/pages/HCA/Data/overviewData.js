@@ -1043,7 +1043,16 @@ export const CrossDivisionConfig = {
 
 export const BreadownByTableData = {
   title: "Breakdown by",
-  filters: ["Division", "Hospital"],
+  filters: [
+    {
+      key: "Division",
+      title: "Division",
+    },
+    {
+      key: "Hospitals",
+      title: "Hospitals",
+    }
+  ],
   columns: [
     {
       key: "Division",
@@ -1075,7 +1084,7 @@ export const BreadownByTableData = {
     },
     {
       key: "Critical Roles",
-      type: "text",
+      type: "textWithTooltip",
     },
   ],
   rows: [
@@ -1127,7 +1136,7 @@ export const BreadownByTableData = {
       "Critical",
       876,
       "44 Days",
-      "Pharmacy Techs, RNs...",
+      "Pharmacy Techs, Imagin Techs, ICU RNs, MED/Surg RNs",
     ],
   ],
 };

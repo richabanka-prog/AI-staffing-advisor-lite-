@@ -114,9 +114,27 @@ export const ContentContainer = styled.div`
   flex-direction: ${(props) =>
     props.orientation === "horizontal" ? "row" : "column"};
   align-items: center;
-  gap: 2.5rem;
+  gap: 1.5rem;
   justify-content: space-evenly;
   flex: 1;
+  width: 100%;
+`;
+
+export const SubInnerText = styled.div`
+  color: #3D4759;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px; /* 166.667% */
+`;
+
+export const CountText = styled.div`
+  color: #252F3F;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
 `;
 
 export const CompareContainer = styled.div`

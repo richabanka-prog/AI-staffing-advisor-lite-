@@ -691,6 +691,24 @@ export const ActiveCampaignPerformanceSummaryConfig = {
 
 export const CampaignBreakdownTableData = {
    title: "Campaign Breakdown",
+   filters: [
+    {
+      key: "All Campaigns",
+      title: "All Campaigns",
+    },
+    {
+      key: "Sourcing Campaigns",
+      title: "Sourcing Campaigns",
+    },
+    {
+      key: "Hospital Closure Campaigns",
+      title: "Hospital Closure Campaigns",
+    },
+    {
+      key: "Programmatic Campaigns",
+      title: "Programmatic Campaigns",
+    }
+   ],
    columns: [
      {
        key: "Campaign Name",

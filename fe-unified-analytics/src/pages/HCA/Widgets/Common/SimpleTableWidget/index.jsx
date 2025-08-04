@@ -12,20 +12,40 @@ import DataTable from "../../../../../components/common/DataTable";
 import Pagination from "../../../../../components/common/Pagination";
 
 import { getColumns } from "./helpers";
+import Dropdown from "../../../../../components/common/Dropdown";
 
-const SimpleTableWidget = ({ data }) => {
-  const [sortSelection, setSortSelection] = useState(null);
+const SimpleTableWidget = ({ data, setScrollToBottom, setSelectedTab }) => {
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
-
+  const [selectedFilter, setSelectedFilter] = useState(null)
   const columns = useMemo(() => {
-    return getColumns(data);
+    return getColumns(data, setScrollToBottom, setSelectedTab);
   }, [data]);
+
+  const handleFilterChange = (option) => {
+    setSelectedFilter(option)
+  }
+
+  useEffect(() => {
+    if( !!data && !!data?.filters) {
+      setSelectedFilter(data?.filters[0])
+    }
+  }, [data])
 
   return (
     <SimpleTableWidgetContainer>
       <Header >
         <Title text={data?.title} />
+        {data?.filters && 
+          <Dropdown
+            options={data?.filters}
+            onChange={handleFilterChange}
+            selected={selectedFilter}
+            placeholder="Select filter"
+            idKey="key"
+            valueKey="title"
+            style={{zIndex: 5 }}
+        />}
       </Header>
       {
         !!columns?.length && (

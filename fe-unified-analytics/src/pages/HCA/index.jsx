@@ -2,9 +2,10 @@ import React, { useEffect, useState } from "react";
 import { css } from "styled-components";
 import Subheader from "../../components/common/Subheader";
 import Tab from "../../components/common/Tab";
-import { HCA_TABS } from "./constants";
+import { HCA_ADVANCED_FILTERS, HCA_TABS } from "./constants";
 import OverviewPage from "./Pages/Overview";
 import {
+  FiltersContainer,
    HCAContainer,
    HeaderContainer,
    TabsContainer
@@ -12,6 +13,7 @@ import {
 import CampaignsPage from "./Pages/Campaigns";
 import EventsPage from "./Pages/Events";
 import LandingPage from "./Pages/LandingPage";
+import AdvancedFilters from "./Widgets/AdvancedFilters";
 
 const TAB_CUSTOM_STYLES = (props) => css`
     background: ${props.active ? "#303F9F" : "#FFFFFF"};
@@ -27,6 +29,7 @@ const TAB_CUSTOM_STYLES = (props) => css`
     &:hover {
       background: ${props.active ? "#303F9F" : "#F5F5F5"};
       color: ${props.active ? "#FFFFFF" : "#4B5563"};
+      border-bottom: none;
     }
     &:last-child {
       border-right: none;
@@ -35,12 +38,12 @@ const TAB_CUSTOM_STYLES = (props) => css`
 
 const HCA = () => {
   const [selectedTab, setSelectedTab] = useState(null);
+  const [advancedFilters, setAdvancedFilters] = useState([]);
+  const [scrollToBottom, setScrollToBottom] = useState(false);
 
   useEffect(() => {
     setSelectedTab(HCA_TABS[0]);
   }, []);
-
-  console.log({selectedTab});
 
   return (
     <HCAContainer>
@@ -58,10 +61,18 @@ const HCA = () => {
           />
         </TabsContainer>
       </HeaderContainer>
+      <FiltersContainer>
+        <AdvancedFilters
+          tab={selectedTab?.key}
+          onChange={setAdvancedFilters}
+          value={advancedFilters}
+          disabled={false}
+        />
+      </FiltersContainer>
       {!!selectedTab && selectedTab?.title === "Overview" && <OverviewPage setSelectedTab={setSelectedTab}/>}
       {!!selectedTab && selectedTab?.title === "Campaigns" && <CampaignsPage />}
-      {!!selectedTab && selectedTab?.title === "Events" && <EventsPage />}
-      {!!selectedTab && selectedTab?.title === "Landing pages" && <LandingPage />}
+      {!!selectedTab && selectedTab?.title === "Events" && <EventsPage setSelectedTab={setSelectedTab} setScrollToBottom={setScrollToBottom}/>}
+      {!!selectedTab && selectedTab?.title === "Landing pages" && <LandingPage scrollToBottom={scrollToBottom} setScrollToBottom={setScrollToBottom} />}
     </HCAContainer>
   );
 };

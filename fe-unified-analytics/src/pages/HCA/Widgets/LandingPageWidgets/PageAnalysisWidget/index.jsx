@@ -29,7 +29,7 @@ const PageAnalysisWidget = ({data}) => {
           </PageCount>
           </RiskInfo>
           <ProgressBarContainer>
-            <ProgressBar color={item.color} width={item.count * 10} />
+            <ProgressBar color={item.color} width={item.count + 10} />
           </ProgressBarContainer>
           <RiskDescription>{item.description}</RiskDescription>
         </RiskLevel>
