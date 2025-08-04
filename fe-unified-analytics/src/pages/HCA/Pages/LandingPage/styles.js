@@ -81,29 +81,9 @@ export const InsightTitle = styled.div`
 export const InsightsContainer = styled.div`
   display: flex;
   gap: 1.5rem;
-  /* flex-direction: column; */
-  /* padding-bottom: 2rem; */
   height: 100%;
   width: 100%;
-  flex: 1; // Allow the container to use remaining space
-  /* overflow-x: auto; // Allow horizontal scrolling
-  overflow-y: hidden; */
-
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
-  
-  &::-webkit-scrollbar {
-    height: 6px;
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.3);
-    border-radius: 3px;
-  }
+  flex: 1;
 `;
 
 export const InsightRow = styled.div`
