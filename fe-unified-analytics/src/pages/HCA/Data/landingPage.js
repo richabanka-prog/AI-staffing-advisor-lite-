@@ -10,11 +10,11 @@ export const OverviewData = [
   },
   {
     "Prev Current": "Current",
-    ActivePages: 32,
-    "ActivePages Diff": 245,
-    OrphanedPages: 28,
-    "OrphanedPages Diff": 16,
-    OpenWorkfrontTickets: 57,
+    ActivePages: 142,
+    "ActivePages Diff": 34,
+    OrphanedPages: 78,
+    "OrphanedPages Diff": 23,
+    OpenWorkfrontTickets: 46,
     "OpenWorkfrontTickets Diff": 12,
   },
 ];
@@ -60,100 +60,100 @@ export const PerformanceOverviewData = [
   {
     "Prev Current": "Previous",
     Date: "2025-07-18",
-    "Total Visits": 2145,
-    "Total Visitors": 1,
-    "Avg Time Spent": 134,
+    "Total Visits": 34567,
+    "Total Visitors": 28734,
+    "Avg Time Spent": 187,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-19",
-    "Total Visits": 2801,
-    "Total Visitors": 2,
-    "Avg Time Spent": 200,
+    "Total Visits": 37821,
+    "Total Visitors": 31245,
+    "Avg Time Spent": 201,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-20",
-    "Total Visits": 2838,
-    "Total Visitors": 2,
-    "Avg Time Spent": 142,
+    "Total Visits": 35983,
+    "Total Visitors": 29876,
+    "Avg Time Spent": 195,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-21",
-    "Total Visits": 3198,
-    "Total Visitors": 2,
-    "Avg Time Spent": 118,
+    "Total Visits": 41234,
+    "Total Visitors": 33567,
+    "Avg Time Spent": 178,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-22",
-    "Total Visits": 3649,
-    "Total Visitors": 2,
-    "Avg Time Spent": 101,
+    "Total Visits": 39654,
+    "Total Visitors": 32198,
+    "Avg Time Spent": 189,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-23",
-    "Total Visits": 4118,
-    "Total Visitors": 2,
-    "Avg Time Spent": 158,
+    "Total Visits": 43876,
+    "Total Visitors": 35987,
+    "Avg Time Spent": 206,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-24",
-    "Total Visits": 4873,
-    "Total Visitors": 2023,
-    "Avg Time Spent": 152,
+    "Total Visits": 46321,
+    "Total Visitors": 37654,
+    "Avg Time Spent": 198,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-25",
-    "Total Visits": 5784,
-    "Total Visitors": 3,
-    "Avg Time Spent": 156,
+    "Total Visits": 49876,
+    "Total Visitors": 40123,
+    "Avg Time Spent": 213,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-26",
-    "Total Visits": 5266,
-    "Total Visitors": 2,
-    "Avg Time Spent": 150,
+    "Total Visits": 47234,
+    "Total Visitors": 38567,
+    "Avg Time Spent": 192,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-27",
-    "Total Visits": 5831,
-    "Total Visitors": 2200,
-    "Avg Time Spent": 172,
+    "Total Visits": 51234,
+    "Total Visitors": 41876,
+    "Avg Time Spent": 218,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-28",
-    "Total Visits": 5811,
-    "Total Visitors": 212,
-    "Avg Time Spent": 187,
+    "Total Visits": 48765,
+    "Total Visitors": 39234,
+    "Avg Time Spent": 205,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-29",
-    "Total Visits": 4419,
-    "Total Visitors": 23,
-    "Avg Time Spent": 147,
+    "Total Visits": 45123,
+    "Total Visitors": 36789,
+    "Avg Time Spent": 186,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-30",
-    "Total Visits": 1398,
-    "Total Visitors": 200,
-    "Avg Time Spent": 466,
+    "Total Visits": 52678,
+    "Total Visitors": 42567,
+    "Avg Time Spent": 224,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-31",
-    "Total Visits": 700,
-    "Total Visitors": 213,
-    "Avg Time Spent": 117,
+    "Total Visits": 38945,
+    "Total Visitors": 31234,
+    "Avg Time Spent": 179,
   },
 ];
 
@@ -197,23 +197,23 @@ export const PerformanceOverviewConfig = {
 export const WorkfrontData = [
   {
     Status: "Open",
-    Value: 12,
-    "Value Percent": 35,
+    Value: 20,
+    "Value Percent": 43,
   },
   {
     Status: "In Progress",
-    Value: 8,
-    "Value Percent": 25,
+    Value: 14,
+    "Value Percent": 30,
   },
   {
     Status: "Completed",
-    Value: 5,
-    "Value Percent": 25,
+    Value: 8,
+    "Value Percent": 18,
   },
   {
     Status: "Overdue",
-    Value: 8,
-    "Value Percent": 15,
+    Value: 4,
+    "Value Percent": 9,
   },
 ];
 
@@ -222,7 +222,7 @@ export const WorkfrontConfig = {
   showSubtitle: true,
   title: "Workfront Tickets",
   subTitle:
-    "On average, a candidate engagement specialist handles 24 tickets, with 8 exceeding this average.",
+    "Landing page tickets: 46 total across specialists. Page optimization and content updates represent 25% of total workload.",
   optionSelection: true,
   colors: ["#525DC2", "#FDD835", "#4CAF50", "#E35141"],
   valueKey: "Value",
@@ -234,19 +234,19 @@ export const OrphanedPageData = [
   {
     riskLevel: "High Risk - Safe to Remove",
     description: "No traffic or engagement for 90+ days",
-    count: 8,
+    count: 47,
     color: "#D32F2F", // Red
   },
   {
     riskLevel: "Medium Risk - Consider Removing",
     description: "No traffic for 30-90 days, may have seasonal value",
-    count: 3,
+    count: 23,
     color: "#F57C00", // Orange
   },
   {
     riskLevel: "Low Risk - Recently Created",
     description: "Created recently but not yet attached to campaigns",
-    count: 1,
+    count: 8,
     color: "#4350A5", // Blue
   },
 ];
@@ -254,48 +254,48 @@ export const OrphanedPageData = [
 export const SourceAttributionData = [
   {
     title: "Google Ads",
-    Applications: 94,
-    RSVPs: 104,
-    Leads: 98,
-    Hires: 36,
-    "Cost per RSVP": 118,
-    "Cost per Lead": 128,
+    Applications: 2876,
+    RSVPs: 4567,
+    Leads: 2987,
+    Hires: 378,
+    "Cost per RSVP": 42,
+    "Cost per Lead": 68,
   },
   {
     title: "Search",
-    Applications: 156,
-    RSVPs: 142,
-    Leads: 133,
-    Hires: 42,
-    "Cost per RSVP": 89,
-    "Cost per Lead": 95,
+    Applications: 4234,
+    RSVPs: 6789,
+    Leads: 4456,
+    Hires: 567,
+    "Cost per RSVP": 28,
+    "Cost per Lead": 43,
   },
   {
     title: "LinkedIn (Slots)",
-    Applications: 78,
-    RSVPs: 89,
-    Leads: 82,
-    Hires: 28,
-    "Cost per RSVP": 145,
-    "Cost per Lead": 158,
+    Applications: 3234,
+    RSVPs: 5987,
+    Leads: 3789,
+    Hires: 487,
+    "Cost per RSVP": 38,
+    "Cost per Lead": 61,
   },
   {
     title: "Meta Ads",
-    Applications: 203,
-    RSVPs: 187,
-    Leads: 195,
-    Hires: 67,
-    "Cost per RSVP": 67,
-    "Cost per Lead": 64,
+    Applications: 4567,
+    RSVPs: 8234,
+    Leads: 5123,
+    Hires: 679,
+    "Cost per RSVP": 31,
+    "Cost per Lead": 52,
   },
   {
     title: "Others",
-    Applications: 45,
-    RSVPs: 52,
-    Leads: 48,
-    Hires: 19,
-    "Cost per RSVP": 234,
-    "Cost per Lead": 253,
+    Applications: 1987,
+    RSVPs: 3456,
+    Leads: 2134,
+    Hires: 267,
+    "Cost per RSVP": 47,
+    "Cost per Lead": 74,
   },
 ];
 
@@ -335,32 +335,32 @@ export const SourceAttributionConfig = {
 
 export const NewVisitorsByKeywordData = [
   {
-    title: "Medical center",
-    value: 6500, // ~65% of total
+    title: "HCA Healthcare jobs",
+    value: 18750, // ~65% of total
   },
   {
-    title: "Healthcare job",
-    value: 1200, // ~12% of total
+    title: "Houston nursing jobs",
+    value: 3456, // ~12% of total
   },
   {
-    title: "Scranton jobs",
-    value: 1100, // ~11% of total
+    title: "Dallas hospital careers",
+    value: 3167, // ~11% of total
   },
   {
-    title: "Healthcare jobs",
-    value: 600, // ~6% of total
+    title: "Florida healthcare jobs",
+    value: 1728, // ~6% of total
   },
   {
-    title: "Nursing",
-    value: 250, // ~2.5% of total
+    title: "Texas medical center",
+    value: 720, // ~2.5% of total
   },
   {
-    title: "Physician",
-    value: 150, // ~1.5% of total
+    title: "HCA nurse careers",
+    value: 432, // ~1.5% of total
   },
   {
-    title: "Therapist jobs",
-    value: 100, // ~1% of total
+    title: "Tennessee hospital jobs",
+    value: 288, // ~1% of total
   },
 ];
 
@@ -383,36 +383,36 @@ export const NewVisitorsByKeywordConfig = {
 
 export const ApplyConversionRateByKeywordData = [
   {
-    keyword: "Nursing",
+    keyword: "HCA nurse careers",
+    conversionRate: 0.71,
+  },
+  {
+    keyword: "Houston nursing jobs",
+    conversionRate: 0.58,
+  },
+  {
+    keyword: "HCA Healthcare jobs",
     conversionRate: 0.49,
   },
   {
-    keyword: "Health care",
-    conversionRate: 0.35,
+    keyword: "Dallas hospital careers",
+    conversionRate: 0.42,
   },
   {
-    keyword: "Medical center",
-    conversionRate: 0.69,
+    keyword: "Florida healthcare jobs",
+    conversionRate: 0.38,
   },
   {
-    keyword: "Therapist job",
-    conversionRate: 0.35,
+    keyword: "Texas medical center",
+    conversionRate: 0.34,
   },
   {
-    keyword: "Therapist job",
-    conversionRate: 0.49,
+    keyword: "Tennessee hospital jobs",
+    conversionRate: 0.28,
   },
   {
-    keyword: "Therapist job",
-    conversionRate: 0.18,
-  },
-  {
-    keyword: "Therapist job",
-    conversionRate: 0.26,
-  },
-  {
-    keyword: "Therapist job",
-    conversionRate: 0.1,
+    keyword: "Virginia health careers",
+    conversionRate: 0.22,
   },
 ];
 
@@ -435,44 +435,44 @@ export const HiringFunnelData = [
    {
      Metric: "Visits",
      SortBy: 0,
-     Values: 22000,
+     Values: 127000,
      "Conversion from previous state": null,
      "Drop from previous state": null,
    },
    {
      Metric: "Leads",
      SortBy: 1,
-     Values: 8000,
-     "Conversion from previous state": "36.36%",
-     "Drop from previous state": "64%",
+     Values: 31767,
+     "Conversion from previous state": "25.0%",
+     "Drop from previous state": "75%",
    },
    {
      Metric: "Application start",
      SortBy: 2,
-     Values: 1123,
-     "Conversion from previous state": "14.04%",
-     "Drop from previous state": "86%",
+     Values: 18561,
+     "Conversion from previous state": "58.4%",
+     "Drop from previous state": "42%",
    },
    {
      Metric: "Application finish",
      SortBy: 3,
-     Values: 445,
-     "Conversion from previous state": "39.63%",
-     "Drop from previous state": "60%",
+     Values: 12489,
+     "Conversion from previous state": "67.3%",
+     "Drop from previous state": "33%",
    },
    {
      Metric: "Interview",
      SortBy: 4,
-     Values: 248,
-     "Conversion from previous state": "55.73%",
-     "Drop from previous state": "44%",
+     Values: 2498,
+     "Conversion from previous state": "20.0%",
+     "Drop from previous state": "80%",
    },
    {
      Metric: "Hire",
      SortBy: 5,
-     Values: 198,
-     "Conversion from previous state": "79.84%",
-     "Drop from previous state": "20%",
+     Values: 2634,
+     "Conversion from previous state": "10.5%",
+     "Drop from previous state": "89%",
    },
  ];
  
@@ -494,15 +494,15 @@ export const HiringFunnelData = [
  export const PriorityAlertData = [
    {
      Name: "Healthy",
-     Value: 87,
+     Value: 134,
    },
    {
      Name: "Medium Priority",
-     Value: 12,
+     Value: 42,
    },
    {
      Name: "High Priority",
-     Value: 13,
+     Value: 34,
    }
  ];
  
@@ -511,8 +511,8 @@ export const HiringFunnelData = [
    showSubtitle: true,
    title: "Priority Alert for Your Facilities",
    subTitle: `
-    Tampa General: 3 nursing positions no qualified apps in 7 days. 
-    Orlando Medical: 2 lab tech positions no apps in 14 days.
+    Medical City Dallas: 12 nursing positions no qualified apps in 7 days. 
+    Houston Methodist: 8 lab tech positions no apps in 14 days.
    Early hard-to-fill indicators - consider targeted event campaign.`,
    colors: ["#59CEE0", "#649EF5", "#7681E8", "#A0AEC0"],
    valueKey: "Value",
@@ -523,20 +523,20 @@ export const HiringFunnelData = [
 
 export const YourFacilityPagesPerformanceData = [
   {
-    Division: "Tampa Event",
-    Cost: 200,
+    Division: "Houston Methodist",
+    Cost: 4.2,
   },
   {
-    Division: "Orlando HTF",
-    Cost: 180,
+    Division: "Medical City Dallas",
+    Cost: 3.8,
   },
   {
-    Division: "Miami Brand",
-    Cost: 140,
+    Division: "HCA Florida",
+    Cost: 3.1,
   },
   {
     Division: "Team Average",
-    Cost: 100,
+    Cost: 2.8,
   }
 ];
 
@@ -547,8 +547,8 @@ export const YourFacilityPagesPerformanceConfig = {
   subTitleHeading: "Optimization Insights",
   colors: ["#6E78D9"],
   subTitle: `
-    <span>Your 12 facility pages: 3.7% conversion vs 2.8% team average. Tampa General 
-    leads: 8,947 visits, 4.2% conversion. Orlando (3.1%) and Miami (2.4%) showing solid performance.</span>`,
+    <span>Your 142 facility pages: 3.7% conversion vs 2.8% team average. Houston Methodist 
+    leads: 18,947 visits, 4.2% conversion. Medical City Dallas (3.8%) and HCA Florida (3.1%) showing solid performance.</span>`,
   valueKey: "Cost",
   barWidth: 20,
   columnKey: "Division",
@@ -557,16 +557,16 @@ export const YourFacilityPagesPerformanceConfig = {
 
 export const TrafficSourceSearchPerformanceData = [
   {
-    Division: "Tampa Event",
-    Cost: 200,
+    Division: "Houston Methodist",
+    Cost: 2347,
   },
   {
-    Division: "Orlando HTF",
-    Cost: 180,
+    Division: "Medical City Dallas",
+    Cost: 1987,
   },
   {
-    Division: "Miami Brand",
-    Cost: 100,
+    Division: "HCA Florida",
+    Cost: 1456,
   },
 ];
 
@@ -578,9 +578,9 @@ export const TrafficSourceSearchPerformanceConfig = {
   colors: ["#6E78D9"],
   barWidth: 20,
   subTitle: `
-    Tampa ranks 1 for "nursing jobs tampa": 
+    Houston Methodist ranks #1 for "nursing jobs houston": 
     2,347 organic visits monthly. 67% total traffic is organic with strong nursing keywords. 
-    Orlando maintain 2 ranking, Miami needs content optimization.`,
+    Dallas maintains #2 ranking, Florida needs content optimization.`,
   valueKey: "Cost",
   columnKey: "Division",
   orientation: "horizontal",
@@ -623,15 +623,15 @@ export const LandingPageBreakdownData = {
      },
    ],
    rows: [
-     ["/radianthealth", 134, 42, "2m : 3s", "Online", 34, 98, 51],
-     ["/healinghands", 216, 40, "4m : 10s", "Hiring", 32, 70, 88],
-     ["/breatheeasy", 92, 35, "$93", "Mixer", 28, 85, 82],
-     ["/nightingale", 187, 30, "$68", "Hiring", 24, 88, 63],
-     ["/precisionmedicine", 63, 27, "$71", "Online", 22, 76, 69],
-     ["/apothecary", 115, 25, "$47", "Online", 20, 82, 77],
-     ["/labinnovation", 168, 23, "$59", "Hiring", 18, 95, 55],
-     ["/nourishthrive", 79, 22, "$84", "Online", 17, 78, 66],
-     ["/stethoscope", 142, 20, "$95", "Mixer", 16, 90, 58],
-     ["/motionsfunction", 81, 18, "$76", "Mixer", 15, 73, 91],
+     ["/nursing-careers", 18947, 14234, "4m : 12s", "Online", 267, 187, 8],
+     ["/healthcare-opportunities", 15678, 12456, "3m : 45s", "Hiring", 234, 142, 6],
+     ["/rn-opportunities", 12345, 9876, "3m : 28s", "Mixer", 189, 123, 5],
+     ["/medical-careers", 16789, 13234, "4m : 01s", "Hiring", 298, 168, 7],
+     ["/health-unite", 9876, 7654, "2m : 56s", "Online", 156, 108, 4],
+     ["/virginia-health", 13456, 10789, "3m : 34s", "Online", 223, 154, 6],
+     ["/tennessee-health", 11234, 8967, "3m : 17s", "Hiring", 198, 132, 5],
+     ["/south-atlantic-health", 17456, 14123, "4m : 23s", "Online", 334, 198, 8],
+     ["/texas-regional", 8765, 6987, "2m : 48s", "Mixer", 134, 89, 3],
+     ["/florida-coastal", 7543, 5876, "2m : 35s", "Mixer", 112, 76, 3],
    ],
  };
