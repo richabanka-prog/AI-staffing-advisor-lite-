@@ -81,8 +81,28 @@ export const CONFIG = {
   jobsKey: "Total Active Jobs",
   "dimensionOptions": [
     {
-      "key": "job^_type",
-      "display": "Job type",
+      key: "client",
+      display: "Client",
+      column: "Client",
+    },
+    {
+      key: "cost^_center",
+      display: "Cost center",
+      column: "Cost center",
+    },
+    {
+      key: "region",
+      display: "Region",
+      column: "Region",
+    },
+    {
+      key: "branch",
+      display: "Branch",
+      column: "Branch",
+    },
+    {
+      key: "job^_type",
+      display: "Job type",
       column: "Job type"
     },
     {
@@ -112,6 +132,13 @@ export const CONFIG = {
       type: "percentage",
       column: "Risk",
       label: "Risk (%)"
+    },
+    {
+      "key": "overall^_health",
+      "display": "Overall health",
+      type: "percentage",
+      column: "Overall health",
+      label: "Overall health (%)"
     }
   ],
   filterTargets: [

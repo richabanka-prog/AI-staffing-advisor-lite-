@@ -97,11 +97,13 @@ export const constructSections = ({ insight }) => {
   if (!insight) return []
   const tag = JSON.parse(insight.Tags)?.[0]
   const category = insight?.Category
+  const entity = category === "client" ? "cost centers" : "clients"
+  const entityHeader = `${tag} orders by ${entity}`
   const jobCategoriesProgressList = constructCategoriesProgressBarList({ insight })
   const categorySection = (
     <Section>
       <SectionHeader>
-        <Title text={`${tag} jobs by categories`} />
+        <Title text={`${tag} orders by categories`} />
       </SectionHeader>
       <SectionBody>
         <ProgressBarList data={jobCategoriesProgressList} />
@@ -111,7 +113,7 @@ export const constructSections = ({ insight }) => {
   switch (tag) {
     case "Recruiter Overload": {
       return [
-        <RecruiterOverloadEntityDistributionChartWidget data={insight} config={{ title: `Overloaded open orders across ${category.replace("_", " ")}` }} />,
+        <RecruiterOverloadEntityDistributionChartWidget data={insight} config={{ title: `Overloaded open orders across ${entity}` }} />,
         categorySection
       ]
     }
@@ -120,7 +122,7 @@ export const constructSections = ({ insight }) => {
       const entitySection = (
         <Section>
           <SectionHeader>
-            <Title text={`${tag} jobs by categories`} />
+            <Title text={entityHeader} />
           </SectionHeader>
           <SectionBody>
             <ProgressBarList data={entityProgressBarList} />

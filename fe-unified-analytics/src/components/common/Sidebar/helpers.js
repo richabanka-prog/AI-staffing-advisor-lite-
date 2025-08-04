@@ -1,5 +1,9 @@
-import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../../constants/AppConstants"
+import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../../constants/AppConstants"
 import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, PREDICTIVE_ANALYTICS_ROUTE, REPORTS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../../constants/AppRoutes"
+
+const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
+const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
+const ADECCO_CLIENT_ID = "5362df53-ad63-4c7a-9be1-f2b33fc83e74"
 
 const SECTIONS = [
   {
@@ -60,7 +64,7 @@ const SECTIONS = [
   }
 ]
 
-export const getSections = (customDashboards, products) => {
+export const getSections = (customDashboards, products, filters) => {
   if (!products?.length) return SECTIONS
   const customDbs = { ...SECTIONS[1].options[0], expandableOptions: customDashboards }
 
@@ -69,6 +73,7 @@ export const getSections = (customDashboards, products) => {
   const doesSAExist = products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
   const doesProgrammaticExist = products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
   const doesCRMExist = products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
+  const doesPAExist = products.find(item => item.productKey === PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey)
 
   const csJsOption = (!!doesCSExist && !!doesJSExist) ?
     CAREER_AND_JOB_SITE_IDENTIFIERS : (!!doesCSExist ? CAREER_SITE_IDENTIFIERS : (!!doesJSExist ? JOB_SITE_IDENTIFIERS : CAREER_SITE_IDENTIFIERS))
@@ -82,6 +87,14 @@ export const getSections = (customDashboards, products) => {
   const filteredOtherSection = SECTIONS[1].options.filter(item => {
     if (item.title === "Social analytics" && !doesSAExist) return false
     if (item.title === "Reports" && (!doesProgrammaticExist && !doesCRMExist && !doesCSExist)) return false
+    if (item.title === "Predictive analytics") {
+      if (!doesPAExist) return false
+      const accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+      const subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+      const clientId = filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+      if (accountId !== ADECCO_ACCOUNT_ID || subAccountId !== ADECCO_SUBACCOUNT_ID || clientId !== ADECCO_CLIENT_ID) return false
+      return true
+    }
     return true
   })
 

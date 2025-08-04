@@ -64,15 +64,13 @@ const Overview = ({ insight }) => {
       }
     }));
 
-  console.log({ insight })
-
   return (
     <OverviewContainer fullRow={!!overviewWidget?.fullRow}>
       {
         !isDetailedInsightsLoading && !!analytics?.length && (
           <>
             <WidgetContainer fullRow={!!overviewWidget?.fullRow}>
-              <overviewWidget.Component data={analytics} config={overviewWidget.config} />
+              <overviewWidget.Component data={analytics} config={overviewWidget.config} insight={insight} />
             </WidgetContainer>
             <Sections fullRow={!!overviewWidget?.fullRow}>
               {

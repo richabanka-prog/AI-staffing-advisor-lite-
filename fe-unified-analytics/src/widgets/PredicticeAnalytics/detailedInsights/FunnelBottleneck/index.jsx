@@ -18,6 +18,8 @@ import {
   ValueContainer,
   DropContainer,
   OverallValue,
+  InfoContainer,
+  Arrow,
 } from './styles';
 
 import Title from '../../../../components/common/Title';
@@ -25,18 +27,20 @@ import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 import Icon from '../../../../components/common/Icon';
 
-import { constructChart, constructStats, LEGENDS } from './helpers';
+import { BOTTLENECK_MESSAGE, constructChart, constructStats, LEGENDS } from './helpers';
 
 const FunnelBottleneck = ({
   data,
+  insight,
   config,
 }) => {
   const [chartWidth, setChartWidth] = useState(0)
+  const [isInfoHovering, toggleHovering] = useState(true)
 
   const stats = useMemo(() => {
     if (!data?.length || !config) return null
-    return constructStats({ data, config })
-  }, [data, config])
+    return constructStats({ data, config, insight })
+  }, [data, config, insight])
 
   const chartOptions = useMemo(() => {
     if (!data?.length || !config) return null
@@ -44,8 +48,6 @@ const FunnelBottleneck = ({
   }, [data, config])
 
   const statWidth = (chartWidth / stats?.length)
-
-  console.log({ data })
 
   return (
     <FunnelBottleneckContainer isEmpty={!data?.length || !chartOptions}>
@@ -61,7 +63,20 @@ const FunnelBottleneck = ({
             <StatsContainer style={{ width: `${chartWidth}px` }}>
               {
                 stats.map((stat, index, self) => (
-                  <Stats key={stat.title} style={{ width: `${statWidth}px` }}>
+                  <Stats
+                    key={stat.title}
+                    style={{ width: `${statWidth}px` }}
+                    onMouseEnter={() => {
+                      if (stat.isBottleneck) {
+                        toggleHovering(true)
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (stat.isBottleneck) {
+                        toggleHovering(false)
+                      }
+                    }}
+                  >
                     <Title
                       title={stat.title}
                       text={stat.title}
@@ -70,21 +85,41 @@ const FunnelBottleneck = ({
                         wordBreak: "break-all",
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
+                        color: stat.isBottleneck ? "#D32F2F" : "#374151",
+                        cursor: stat.isBottleneck ? "pointer" : "default",
                       }}
                     />
+                    {
+                      isInfoHovering && stat.isBottleneck && (
+                        <>
+                          <InfoContainer isFirst={index === 0} isLast={index === self.length - 1}>
+                            {`The ${stat.title} ${BOTTLENECK_MESSAGE} ${stat.title} issue`}
+                          </InfoContainer>
+                          {/* <Arrow /> */}
+                        </>
+                      )
+                    }
                     <ValueContainer>
-                      <Value>{stat.value.toLocaleString("en-US")}</Value>
-                      <DropContainer>
-                        <Icon name="redDown" />
-                        <Drop>{stat.drop}</Drop>
-                      </DropContainer>
+                      <Value>{stat.value}</Value>
+                      {
+                        !!stat?.drop && (
+                          <DropContainer>
+                            <Icon name="redDown" />
+                            <Drop>{stat.drop}</Drop>
+                          </DropContainer>
+                        )
+                      }
                     </ValueContainer>
                     <ValueContainer>
-                      <OverallValue>{stat.overallValue.toLocaleString("en-US")}</OverallValue>
-                      <DropContainer>
-                        <Icon name="redDown" />
-                        <Drop>{stat.overallDrop}</Drop>
-                      </DropContainer>
+                      <OverallValue>{stat.overallValue}</OverallValue>
+                      {
+                        !!stat?.overallDrop && (
+                          <DropContainer>
+                            <Icon name="redDown" />
+                            <Drop>{stat.overallDrop}</Drop>
+                          </DropContainer>
+                        )
+                      }
                     </ValueContainer>
                   </Stats>
                 ))

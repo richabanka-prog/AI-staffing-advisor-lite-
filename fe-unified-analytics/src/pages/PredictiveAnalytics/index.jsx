@@ -132,46 +132,6 @@ const PredictiveAnalytics = () => {
                 />
                 <Route path="*" element={<Navigate to="/404" />} />
               </Routes>
-
-
-
-
-              {/* {
-                activeTab.title === tabs[0].title && (
-                  <Overview
-                    onDetailedInsights={(d) => {
-                      setActiveTab(tabs[1])
-                      setInsightData(d)
-                    }}
-                  />
-                )
-              } */}
-              {/* {
-                activeTab.title === tabs[1].title && (
-                  <Analytics
-                    onDetailedInsights={(d) => {
-                      setActiveTab(tabs[1])
-                      setInsightData(d)
-                    }}
-                  />
-                )
-              }
-              {
-                activeTab.title === tabs[2].title && (
-                  <InsightsRecommendations
-                    insight={insightData}
-                    onDetailedInsights={(insight) => {
-                      setInsightSelected(insight)
-                      toggleDetailedInsights(true)
-                    }}
-                  />
-                )
-              } */}
-              {/* {
-                activeTab.title === tabs[3].title && (
-                  <Settings />
-                )
-              } */}
             </Body>
           </>
         )

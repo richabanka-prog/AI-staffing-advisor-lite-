@@ -13,9 +13,9 @@ import {
 } from "./apiBuilders";
 
 const WIDGET_LOCAL_FILTERS = {
-  breakdownByDimension: "job^_type",
+  breakdownByDimension: "client",
   breakdownByMetric: "risk",
-  performanceAnalysisDimension: "region",
+  performanceAnalysisDimension: "client",
   sourcePerformanceType: "Sponsored",
   hiringFunnelSourceType: "Sponsored",
   tableSourceType: "Sponsored"

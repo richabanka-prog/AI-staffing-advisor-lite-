@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 import { formatPredictiveMetrics } from '../../../../utils/predictiveAnalyticsFormatters';
+import { WidgetLabelText } from '../../../../pages/PredictiveAnalytics/styles';
 
 export const PLOT_LEGENDS = [
   { label: "Average withdrawal rate", color: "#82B2F9" },
@@ -35,6 +36,16 @@ export const constructChart = ({ data, config }) => {
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       tickLength: 0,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>
+              {this.value.toLocaleLowerCase()}
+            </WidgetLabelText>
+          )
+        }
+      }
     },
     yAxis: {
       title: {

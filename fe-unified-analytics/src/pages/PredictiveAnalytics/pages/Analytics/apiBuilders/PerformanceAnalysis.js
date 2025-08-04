@@ -81,6 +81,11 @@ export const CONFIG = {
   noOfJobsKey: "Total Jobs",
   "options": [
     {
+      "key": "client",
+      "display": "Client",
+      column: "Client"
+    },
+    {
       "key": "region",
       "display": "Region",
       column: "Region"
@@ -94,7 +99,17 @@ export const CONFIG = {
       "key": "branch",
       "display": "Branch",
       column: "Branch"
-    }
+    },
+    {
+      key: "job^_type",
+      display: "Job type",
+      column: "Job type"
+    },
+    {
+      "key": "job^_category",
+      "display": "Job category",
+      column: "Job category"
+    },
   ],
   filterTargets: [
     { globalKey: "performanceAnalysisDimension", localKey: "dimension" },

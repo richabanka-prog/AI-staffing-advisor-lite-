@@ -111,8 +111,6 @@ const Analytics = ({
     advancedFilterOptions,
   ]);
 
-  console.log({ combinedFilters, filters, advancedFilters, advancedFilterOptions })
-
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {

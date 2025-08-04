@@ -300,7 +300,7 @@ function MainApp() {
           return;
         }
       } else {
-        const sections = [...getSections(additionalDashboards)];
+        const sections = [...getSections(additionalDashboards, products, globalFilters)];
         const selected = sections
           .flatMap((item) => item.options)
           .find((item) => {

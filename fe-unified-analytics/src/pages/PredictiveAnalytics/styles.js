@@ -8,7 +8,6 @@ export const PredictiveAnalyticsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  overflow-x: hidden;
 `;
 
 export const TabsContainer = styled.div`
@@ -33,4 +32,12 @@ export const Body = styled.div`
   flex: 1;
   overflow: auto;
   padding-top: 1rem;
+`
+
+export const WidgetLabelText = styled.p`
+  color: #718096;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: capitalize;
+  font-family: "San Francisco";
 `

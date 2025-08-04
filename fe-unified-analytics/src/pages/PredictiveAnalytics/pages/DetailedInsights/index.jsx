@@ -158,8 +158,9 @@ const DetailedInsights = ({ data, onClose }) => {
             <RecommendationText>{recommendations.expected_outcome}</RecommendationText>
           </div>
         </Section>
-        <ImpactedJobs data={table} config={{}} />
-        {/* <Table data={tableData} /> */}
+        <div style={{ height: '100%' }}>
+          <ImpactedJobs data={table} config={{}} />
+        </div>
       </Body>
     </DetailedInsightsContainer>
   );

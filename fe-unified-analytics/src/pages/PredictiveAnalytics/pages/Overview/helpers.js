@@ -9,9 +9,9 @@ import {
 
 const WIDGET_LOCAL_FILTERS = {
   healthType: "job",
-  jobHealthDimension: "job^_category",
+  jobHealthDimension: "client",
   jobHealthMetric: "risk",
-  regionHealthDimension: "cost^_center",
+  regionHealthDimension: "client",
   regionHealthMetric: "risk",
 }
 

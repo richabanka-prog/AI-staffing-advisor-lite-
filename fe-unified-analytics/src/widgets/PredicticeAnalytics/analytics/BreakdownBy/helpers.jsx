@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
+import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
 
 export const constructChart = ({
   data,
@@ -36,6 +37,16 @@ export const constructChart = ({
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       tickLength: 0,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>
+              {this.value.toLocaleLowerCase()}
+            </WidgetLabelText>
+          )
+        }
+      }
     },
     yAxis: {
       title: {

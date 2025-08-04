@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
+import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
 
 const COLORS = [
   {
@@ -78,9 +79,9 @@ const RISK_ORDER = [
 
 const getCategories = ({ data, config, dimension, type }) => {
   if (type === "job") {
-    return [...new Set(data.map((item) => item[dimension.column]))].filter(Boolean);
+    return [...new Set(data.map((item) => item[dimension.column]))].filter(Boolean).slice(0, 50);
   } else {
-    return [...new Set(data.map((item) => item[config?.titleKey]))].filter(Boolean);
+    return [...new Set(data.map((item) => item[config?.titleKey]))].filter(Boolean).slice(0, 50);
   }
 }
 
@@ -193,6 +194,16 @@ export const constructChart = ({
       type: "category",
       categories,
       gridLineWidth: 0,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>
+              {this.value.toLocaleLowerCase()}
+            </WidgetLabelText>
+          )
+        }
+      }
     },
     yAxis: {
       title: {
@@ -202,6 +213,16 @@ export const constructChart = ({
       max: 100,
       zIndex: 1,
       gridLineWidth: 0,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>
+              {this.value}
+            </WidgetLabelText>
+          )
+        }
+      }
     },
     legend: {
       enabled: false

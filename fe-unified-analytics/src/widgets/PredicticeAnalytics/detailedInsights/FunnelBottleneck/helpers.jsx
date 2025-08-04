@@ -9,14 +9,29 @@ export const LEGENDS = [
   { label: "Positions without funnel bottleneck", color: "#C5CAE9" },
 ]
 
-export const constructStats = ({ data, config }) => {
-  return data.map((item) => ({
-    title: item[config.labelKey],
-    value: item[config.valueKey],
-    drop: !!item[config.dropKey] ? item[config.dropKey] : null,
-    overallValue: item[config.overallValueKey],
-    overallDrop: !!item[config.overallDropKey] ? item[config.overallDropKey] : null,
-  }))
+export const BOTTLENECK_MESSAGE = " stage shows the largest drop-off compared to healthy jobs, indicating a potential "
+
+const STAGE_MAP = {
+  "sourcing": "Sourced",
+  "submission": "Submissions",
+  "interview": "Interview",
+  "offer": "Offer",
+  "hired": "Hired",
+}
+
+export const constructStats = ({ data, config, insight }) => {
+  return data.map((item) => {
+    const bottleneckStage = insight?.["Dimension Value"]
+    const title = STAGE_MAP[bottleneckStage]
+    return {
+      title: item[config.labelKey],
+      value: formatNumberThousandSeparatedWithoutCurrency(item[config.valueKey], "compact"),
+      drop: !!item[config.dropKey] ? item[config.dropKey] : null,
+      overallValue: formatNumberThousandSeparatedWithoutCurrency(item[config.overallValueKey], "compact"),
+      overallDrop: !!item[config.overallDropKey] ? item[config.overallDropKey] : null,
+      isBottleneck: item[config.labelKey] === title,
+    }
+  })
 }
 
 const getSeriesData = (data, config) => {

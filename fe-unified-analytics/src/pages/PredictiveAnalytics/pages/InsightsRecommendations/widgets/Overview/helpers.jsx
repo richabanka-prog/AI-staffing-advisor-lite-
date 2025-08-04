@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../../../components/common/ChartTooltip";
+import { WidgetLabelText } from "../../../../styles";
 
 const LEGENDS = [
   { label: "High priority", color: "#EF9A9A", key: "high" },
@@ -62,6 +63,16 @@ export const getClientChart = (data, config, onFilterChange) => {
       gridLineWidth: 0,
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>
+              {this.value.toLocaleLowerCase()}
+            </WidgetLabelText>
+          )
+        }
+      }
     },
     legend: {
       enabled: false
@@ -154,6 +165,16 @@ export const getCostCenterChart = (data, config, onFilterChange) => {
       gridLineWidth: 0,
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>
+              {this.value.toLocaleLowerCase()}
+            </WidgetLabelText>
+          )
+        }
+      }
     },
     legend: {
       enabled: false

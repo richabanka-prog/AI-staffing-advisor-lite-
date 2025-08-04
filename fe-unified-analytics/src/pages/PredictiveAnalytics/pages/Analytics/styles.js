@@ -17,7 +17,7 @@ export const ContentContainer = styled.div`
   padding-bottom: 2rem;
   height: 100%;
   flex: 1;
-  overflow-y: auto;
+  overflow: auto;
 `
 export const EmptyContainer = styled.div`
   width: 100%;

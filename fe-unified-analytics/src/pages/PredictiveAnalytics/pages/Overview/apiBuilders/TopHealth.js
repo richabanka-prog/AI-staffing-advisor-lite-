@@ -76,6 +76,8 @@ export const CONFIG = {
   fillProbabilityKey: "Fill Probability",
   riskyJobsKey: "Risky Positions",
   healthStatusKey: "Client Health Status",
+  totalJobsKey: "Total Jobs",
+  healthExplanationKey: "Client Health Explanation",
   clientFilterKey: "client"
 }
 

@@ -8,8 +8,8 @@ export const ImpactedJobsContainer = styled.div`
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
-  height: 100%;
-  overflow: auto;
+  /* height: 100%; */
+  /* overflow: auto; */
   flex: 1;
 
   ${SearchBoxContainer} {

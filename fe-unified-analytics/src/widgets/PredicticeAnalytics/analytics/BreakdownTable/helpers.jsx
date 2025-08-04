@@ -22,6 +22,7 @@ import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFo
 const COLUMNS = [
   { display: "Risk level", key: "Risk Group Label" },
   { display: "Job title", key: "Job Title", size: 250 },
+  { display: "Job status", key: "Job Status", size: 250 },
   { display: "Location", key: "Location", size: 250 },
   { display: "Days open", key: "Days Open", size: 150 },
   { display: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },

@@ -9,5 +9,5 @@ export const TABS = [
   { title: "Overview", route: PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER },
   { title: 'Analytics', route: PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER },
   { title: 'Insights and recommendations', route: PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER },
-  { title: 'Settings', route: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER },
+  // { title: 'Settings', route: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER },
 ]

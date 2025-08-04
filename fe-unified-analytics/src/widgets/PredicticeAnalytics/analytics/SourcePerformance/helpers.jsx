@@ -4,6 +4,7 @@ import ChartTooltip from "../../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency, formatUAData } from "../../../../utils/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
+import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
 
 export const TABS = [
   { title: "Sponsored", key: "Sponsored" },
@@ -81,6 +82,16 @@ export const constructChart = ({ data, config, metric, type }) => {
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       tickLength: 0,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>
+              {this.value.toLocaleLowerCase()}
+            </WidgetLabelText>
+          )
+        }
+      }
     },
     yAxis: [
       {
