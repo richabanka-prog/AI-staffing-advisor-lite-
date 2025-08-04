@@ -38,7 +38,7 @@ export const constructPieChart = ({ data, config }) => {
     chart: {
       type: "pie",
       height: 250,
-      width: 250,
+      width: 240,
     },
     credits: {
       enabled: false,

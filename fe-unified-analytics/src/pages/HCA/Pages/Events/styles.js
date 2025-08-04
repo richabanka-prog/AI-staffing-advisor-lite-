@@ -110,10 +110,12 @@ export const InsightTitle = styled.div`
 export const InsightRow = styled.div`
   display: flex;
   gap: 1.5rem;
+  overflow-x: scroll;
   /* max-width: fit-content(10em); */
   & > * {
     width: 100%;
     min-height: 350px;
     height: 100%;
+    min-width: 33vw;
   }
 `;
