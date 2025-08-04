@@ -76,6 +76,7 @@ export const CONFIG = {
   fillProbabilityKey: "Fill Probability",
   riskyJobsKey: "Risky Positions",
   healthStatusKey: "Client Health Status",
+  clientFilterKey: "client"
 }
 
 export const TOP_HEALTH_CONFIG_MAP = {

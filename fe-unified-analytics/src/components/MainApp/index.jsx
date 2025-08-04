@@ -873,7 +873,7 @@ function MainApp() {
               element={<SocialAnalytics />}
             />
             <Route
-              path={PREDICTIVE_ANALYTICS_ROUTE}
+              path={`${PREDICTIVE_ANALYTICS_ROUTE}/*`}
               element={<PredictiveAnalytics />}
             />
             <Route

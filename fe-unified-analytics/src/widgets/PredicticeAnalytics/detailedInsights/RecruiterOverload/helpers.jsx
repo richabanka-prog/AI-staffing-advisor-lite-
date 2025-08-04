@@ -12,7 +12,7 @@ export const LEGENDS = [
 export const constructChart = ({ data, config }) => {
   if (!data?.length || !config) return null;
 
-  const categories = [...new Set(data.reverse().map(item => item[config.labelKey]))].filter(Boolean)
+  const categories = [...new Set(data.map(item => item[config.labelKey]))].filter(Boolean)
 
   const series = [
     {

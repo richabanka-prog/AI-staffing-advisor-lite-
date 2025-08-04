@@ -80,9 +80,9 @@ export const CONFIG = {
     { key: "cost^_center", display: "Cost center", column: "Cost center" },
   ],
   metricOptions: [
-    { key: "time^_to^_fill", display: "Time to fill", column: "Average time to fill", order: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"] },
-    { key: "fill^_probability", display: "Fill probability", column: "Fill probability", order: ["EXTERMLY POSSIBLE", "HIGLY POSSIBLE", "SLIGHTLY POSSIBLE", "POSSIBLE", "DOUBTFUL"] },
-    { key: "risk", display: "Risk score", column: "Risk", order: ["VERY_LOW_RISK", "LOW_RISK", "MEDIUM_RISK", "HIGH_RISK", "VERY_HIGH_RISK"] },
+    { key: "time^_to^_fill", display: "Time to fill", column: "Average time to fill", filterKey: "timeToFill", order: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"] },
+    { key: "fill^_probability", display: "Fill probability", column: "Fill probability", filterKey: "fillProbability", order: ["EXTERMLY POSSIBLE", "HIGLY POSSIBLE", "SLIGHTLY POSSIBLE", "POSSIBLE", "DOUBTFUL"] },
+    { key: "risk", display: "Risk score", column: "Risk", filterKey: "riskScore", order: ["VERY_LOW_RISK", "LOW_RISK", "MEDIUM_RISK", "HIGH_RISK", "VERY_HIGH_RISK"] },
     // { key: "overall^_health", display: "Overall health", column: "Overall health" },
   ],
   filterTargets: [
@@ -92,7 +92,8 @@ export const CONFIG = {
   ],
   dimensionUpdateKey: "regionHealthDimension",
   metricUpdateKey: "regionHealthMetric",
-  typeUpdateKey: "healthType"
+  typeUpdateKey: "healthType",
+  filterKey: "region"
 }
 
 export const REGION_HEALTH_DISTRIBUTION_CONFIG_MAP = {

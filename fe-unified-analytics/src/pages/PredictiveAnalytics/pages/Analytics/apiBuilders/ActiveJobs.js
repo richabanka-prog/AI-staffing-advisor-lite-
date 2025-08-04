@@ -40,6 +40,8 @@ export const buildPayload = ({
     "date"
   ]
 
+  console.log({ filters, advancedFilterOptions })
+
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
       acc[key] = filters[key]

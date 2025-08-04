@@ -45,6 +45,8 @@ const FunnelBottleneck = ({
 
   const statWidth = (chartWidth / stats?.length)
 
+  console.log({ data })
+
   return (
     <FunnelBottleneckContainer isEmpty={!data?.length || !chartOptions}>
       <Header>

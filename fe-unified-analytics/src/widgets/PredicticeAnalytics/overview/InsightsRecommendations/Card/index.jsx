@@ -60,7 +60,7 @@ const Card = ({
           recommendations.map(action => (
             <Action key={action.action}>
               <Icon name="info" />
-              <Description>{action.action}</Description>
+              <Description style={{ fontWeight: "500" }}>{action.action}</Description>
             </Action>
           ))
         }

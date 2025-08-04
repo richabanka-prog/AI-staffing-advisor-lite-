@@ -21,7 +21,6 @@ export const constructChart = ({ data, config }) => {
   if (!data?.length || !config) return null
   const categories = [...new Set(data.map(item => item[config.labelKey]))]
 
-
   const series = LEGENDS.map((legend) => {
     const name = legend.label
     const seriesData = categories.map(category => {

@@ -78,7 +78,7 @@ export const CONFIG = {
   parseFromPrevCurrent: true,
   "iconHeight": 24,
   "iconWidth": 24,
-  "icon": "CRM__hire",
+  "icon": "warning",
   "key": "Risky Positions",
   dateKey: "Effective Posted Date",
   type: "number"

@@ -56,12 +56,12 @@ export const Header = styled.div`
   align-items: center;
 `
 export const Title = styled.span`
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 600;
   color: #3D4759;
 `;
 export const Description = styled.span`
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   color: #3D4759;
 `

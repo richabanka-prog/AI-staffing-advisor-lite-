@@ -13,18 +13,18 @@ export const getAdvancedFilterOptions = (type, suggestions) => {
       },
       {
         id: 4,
-        name: "Cost centre",
-        field: "costCenter",
-        options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter" })) || []
+        name: "Priority",
+        field: "priority",
+        options: Object.keys(PRIORITY_COLOR_MAP).map(item => ({ id: item, name: item, key: "priority" })) || []
       },
     ]
   }
   return [
     {
       id: 7,
-      name: "Client",
-      field: "client",
-      options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client" })) || []
+      name: "Cost center",
+      field: "costCenter",
+      options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter" })) || []
     },
     {
       id: 4,
@@ -57,18 +57,25 @@ export const buildInsightsPayload = ({ filters }) => {
   }
 }
 
-export const filterInsights = ({ insights, advancedFilters, selectedView, selectedTab, sortOnPriority }) => {
+export const filterInsights = ({ insights, advancedFilters, selectedView, sortOnPriority }) => {
   let results = [...insights]
 
   results = results.filter(insight => insight.Category === selectedView.key)
 
   advancedFilters.forEach(filter => {
-    results = results.filter(insight => insight[filter.field] === filter.value)
+    results = results.filter(insight => {
+      if (filter.field === "priority") {
+        return insight.Priority === filter.value
+      }
+      if (filter.field === "client") {
+        return insight.Category === "client" && insight.Entity === filter.value
+      }
+      if (filter.field === "costCenter") {
+        return insight.Category === "cost_center" && insight.Entity === filter.value
+      }
+      return insight[filter.field] === filter.value
+    })
   })
-
-  if (selectedTab !== "All") {
-    results = results.filter(insight => JSON.parse(insight.Tags).includes(selectedTab))
-  }
 
   if (sortOnPriority) {
     results = results.sort((a, b) => {

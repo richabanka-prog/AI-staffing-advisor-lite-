@@ -27,7 +27,7 @@ const InsightsRecommendations = ({
             <InfoText>Powered by AI</InfoText>
           </div>
         </InfoContainer>
-        <ViewAllContainer>
+        <ViewAllContainer onClick={() => onDetailedInsights()}>
           View all
           <Icon name="blueLeft" />
         </ViewAllContainer>

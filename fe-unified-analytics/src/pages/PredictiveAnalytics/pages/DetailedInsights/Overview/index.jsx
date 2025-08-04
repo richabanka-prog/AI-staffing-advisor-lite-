@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import { useShallow } from "zustand/react/shallow";
 
 import {
   OverviewContainer,
-  Section,
+  // Section,
   SectionHeader,
   SectionBody,
   WidgetContainer,
@@ -18,8 +18,7 @@ import WidgetEmptyState from '../../../../../components/common/WidgetEmptyState'
 
 import {
   getOverviewWidget,
-  constructEntityProgressBarList,
-  constructCategoriesProgressBarList
+  constructSections
 } from './helpers';
 import { useFetchPredictiveAnalyticsWidgetData } from '../../../../../api/predictiveAnalytics';
 import { buildPayload } from './helpers';
@@ -48,6 +47,11 @@ const Overview = ({ insight }) => {
     return getOverviewWidget({ dashboards: apiDashboards, insight })
   }, [apiDashboards, insight])
 
+  const sections = useMemo(() => {
+    if (!insight) return []
+    return constructSections({ insight })
+  }, [insight])
+
   const {
     data: { data: { data: analytics = [] } = {} } = {},
     isLoading: isDetailedInsightsLoading
@@ -60,15 +64,7 @@ const Overview = ({ insight }) => {
       }
     }));
 
-  const entityProgressList = useMemo(() => {
-    if (!insight) return []
-    return constructEntityProgressBarList({ insight })
-  }, [insight])
-
-  const categoriesProgressList = useMemo(() => {
-    if (!insight) return []
-    return constructCategoriesProgressBarList({ insight })
-  }, [insight])
+  console.log({ insight })
 
   return (
     <OverviewContainer fullRow={!!overviewWidget?.fullRow}>
@@ -79,22 +75,13 @@ const Overview = ({ insight }) => {
               <overviewWidget.Component data={analytics} config={overviewWidget.config} />
             </WidgetContainer>
             <Sections fullRow={!!overviewWidget?.fullRow}>
-              <Section>
-                <SectionHeader>
-                  <Title text={`Quick wins jobs by ${insight.Category === "client" ? "cost center" : "client"}`} />
-                </SectionHeader>
-                <SectionBody>
-                  <ProgressBarList data={entityProgressList} />
-                </SectionBody>
-              </Section>
-              <Section>
-                <SectionHeader>
-                  <Title text="Quick wins jobs by categories" />
-                </SectionHeader>
-                <SectionBody>
-                  <ProgressBarList data={categoriesProgressList} />
-                </SectionBody>
-              </Section>
+              {
+                sections?.map((Section, index) => (
+                  <Fragment key={index}>
+                    {Section}
+                  </Fragment>
+                ))
+              }
             </Sections>
           </>
         )

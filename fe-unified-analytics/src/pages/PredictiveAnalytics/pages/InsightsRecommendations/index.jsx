@@ -87,11 +87,10 @@ const InsightsRecommendations = ({
       insights,
       advancedFilters,
       selectedView,
-      selectedTab,
       sortOnPriority
     })
     return filtered
-  }, [insights, selectedTab, advancedFilters, selectedView, sortOnPriority])
+  }, [insights, advancedFilters, selectedView, sortOnPriority])
 
   const tabs = useMemo(() => {
     if (!filteredInsights?.length) return []
@@ -111,14 +110,37 @@ const InsightsRecommendations = ({
     return [all, ...tags]
   }, [filteredInsights])
 
+  const insightsByTab = useMemo(() => {
+    if (!filteredInsights?.length) return []
+    if (selectedTab !== "All") {
+      return filteredInsights.filter(insight => JSON.parse(insight.Tags).includes(selectedTab))
+    }
+    return filteredInsights
+  }, [filteredInsights, selectedTab])
+
   const handleViewSelection = (option) => {
     setSelectedView(option)
     setAdvancedFilters([])
   }
 
+  const handleFilterChange = (filters) => {
+    setAdvancedFilters([
+      ...advancedFilters,
+      ...advancedFilterOptions
+        .filter(filter => Object.keys(filters).includes(filter.field))
+        .map(filter => ({
+          key: filter.name,
+          matcher: "is",
+          value: filters[filter.field],
+          field: filter.field
+        })),
+    ])
+  }
+
   useEffect(() => {
     if (insight) {
-      setSelectedTab(insight.tag)
+      const tag = JSON.parse(insight.Tags)[0]
+      setSelectedTab(tag)
     }
   }, [insight])
 
@@ -127,7 +149,7 @@ const InsightsRecommendations = ({
       {
         (!isInsightsLoading && !!insights?.length) && (
           <>
-            <Overview data={insights} />
+            <Overview data={insights} config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter" }} onFilterChange={handleFilterChange} />
             <Header>
               <FiltersContainer>
                 <AdvancedFilters
@@ -188,10 +210,10 @@ const InsightsRecommendations = ({
       }
       <Body>
         {
-          !!filteredInsights?.length && (
+          !!insightsByTab?.length && (
             <CardList>
               {
-                filteredInsights.map((insight) => (
+                insightsByTab.map((insight) => (
                   <Card key={insight?.Title}>
                     <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
                       <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />

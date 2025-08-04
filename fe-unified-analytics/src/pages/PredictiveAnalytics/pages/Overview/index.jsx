@@ -35,7 +35,10 @@ import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
 
-const Overview = ({ onDetailedInsights }) => {
+const Overview = ({
+  onDetailedInsights,
+  onFilterChange
+}) => {
   const {
     hierarchy,
     products,
@@ -74,7 +77,7 @@ const Overview = ({ onDetailedInsights }) => {
 
     return {
       ...filters,
-      date: dateGlobal,
+      date: "last 6 months",
       useOldNewTable,
       weekStartDay: String(weekStart),
       ...localFilters,
@@ -186,6 +189,7 @@ const Overview = ({ onDetailedInsights }) => {
                             config={configs[widget.widgetId]}
                             filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
                             onFilterChange={handleFilterChange}
+                            onGlobalFilterChange={onFilterChange}
                           />
                         </SkeletonContainer>
                       )
@@ -202,6 +206,7 @@ const Overview = ({ onDetailedInsights }) => {
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
                             config={configs[widget.widgetId]}
+                            onFilterChange={onFilterChange}
                           />
                         </SkeletonContainer>
                       )

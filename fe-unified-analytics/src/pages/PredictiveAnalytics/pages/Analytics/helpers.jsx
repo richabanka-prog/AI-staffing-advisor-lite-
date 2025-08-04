@@ -49,6 +49,12 @@ export const getAdvancedFilterOptions = (suggestions) => {
       options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter" })) || []
     },
     {
+      id: 14,
+      name: "Job category",
+      field: "jobCategory",
+      options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType" })) || []
+    },
+    {
       id: 1,
       name: "Job type",
       field: "jobType",

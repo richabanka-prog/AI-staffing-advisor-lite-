@@ -84,9 +84,8 @@ export const CardList = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
-  height: 100%;
-  /* overflow-y: auto; */
   border: 1px solid #E2E8F0;
+
 `;
 
 export const Card = styled.div`

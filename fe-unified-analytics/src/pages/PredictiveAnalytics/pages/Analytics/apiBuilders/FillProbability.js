@@ -78,7 +78,7 @@ export const CONFIG = {
   parseFromPrevCurrent: true,
   "iconHeight": 24,
   "iconWidth": 24,
-  "icon": "CRM__hire",
+  "icon": "target",
   "key": "Fill Probability",
   dateKey: "Effective Posted Date",
   type: "average"

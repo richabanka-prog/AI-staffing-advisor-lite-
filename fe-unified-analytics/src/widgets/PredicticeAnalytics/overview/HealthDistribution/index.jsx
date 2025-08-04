@@ -35,7 +35,8 @@ const HealthDistribution = ({
   data,
   config,
   filters,
-  onFilterChange
+  onFilterChange,
+  onGlobalFilterChange
 }) => {
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const [selectedDimension, setSelectedDimension] = useState(null);
@@ -43,8 +44,15 @@ const HealthDistribution = ({
 
   const chartOptions = useMemo(() => {
     if (!data?.length || !config || !selectedDimension || !selectedMetric) return null;
-    return constructChart({ data, config, dimension: selectedDimension, metric: selectedMetric, type: filters?.type })
-  }, [data, config, selectedDimension, selectedMetric, filters])
+    return constructChart({
+      data,
+      config,
+      dimension: selectedDimension,
+      metric: selectedMetric,
+      type: filters?.type,
+      onFilterChange: onGlobalFilterChange
+    })
+  }, [data, config, selectedDimension, selectedMetric, filters, onGlobalFilterChange])
 
   const handleFilterChange = ({ option, type }) => {
     if (type === "dimension") {

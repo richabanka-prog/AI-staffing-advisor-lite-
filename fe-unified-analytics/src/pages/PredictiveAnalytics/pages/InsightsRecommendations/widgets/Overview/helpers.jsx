@@ -8,7 +8,7 @@ const LEGENDS = [
   { label: "Low priority", color: "#C5E08C", key: "low" },
 ]
 
-export const getClientChart = (data) => {
+export const getClientChart = (data, config, onFilterChange) => {
   const categories = [...new Set(data
     .filter(insight => insight.Category === "client")
     .map(insight => insight.Entity))];
@@ -73,9 +73,18 @@ export const getClientChart = (data) => {
       bar: {
         borderRadius: '6px',
         pointWidth: 20,
+        cursor: "pointer",
         states: {
           inactive: {
             enabled: false
+          }
+        },
+        events: {
+          click: (e) => {
+            console.log({ e: e.point })
+            onFilterChange({
+              [config.clientFilterKey]: e.point.category
+            })
           }
         }
       }
@@ -89,7 +98,7 @@ export const getClientChart = (data) => {
 
   return chart;
 }
-export const getCostCenterChart = (data) => {
+export const getCostCenterChart = (data, config, onFilterChange) => {
   const categories = [...new Set(data
     .filter(insight => insight.Category === "cost_center")
     .map(insight => insight.Entity))];
@@ -156,9 +165,18 @@ export const getCostCenterChart = (data) => {
       bar: {
         borderRadius: '6px',
         pointWidth: 20,
+        cursor: "pointer",
         states: {
           inactive: {
             enabled: false
+          }
+        },
+        events: {
+          click: (e) => {
+            console.log({ e: e.point })
+            onFilterChange({
+              [config.costCenterFilterKey]: e.point.category
+            })
           }
         }
       }

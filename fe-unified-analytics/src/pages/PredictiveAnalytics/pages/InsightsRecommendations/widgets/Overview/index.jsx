@@ -26,9 +26,9 @@ const LEGENDS = [
   { label: "Low priority", color: "#C5E08C" },
 ]
 
-const Overview = ({ data }) => {
-  const clientChart = useMemo(() => getClientChart(data), [JSON.stringify(data)]);
-  const costCenterChart = useMemo(() => getCostCenterChart(data), [JSON.stringify(data)]);
+const Overview = ({ data, config, onFilterChange }) => {
+  const clientChart = useMemo(() => getClientChart(data, config, onFilterChange), [JSON.stringify(data)]);
+  const costCenterChart = useMemo(() => getCostCenterChart(data, config, onFilterChange), [JSON.stringify(data)]);
 
   return (
     <Container>

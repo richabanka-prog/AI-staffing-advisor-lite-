@@ -1,5 +1,5 @@
-import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../../constants/AppConstants"
-import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../../constants/AppRoutes"
+import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../../constants/AppConstants"
+import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, PREDICTIVE_ANALYTICS_ROUTE, REPORTS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
   {
@@ -46,6 +46,14 @@ const SECTIONS = [
         route: SOCIAL_ANALYTICS_ROUTE,
         icon: "social-analytics",
         isActive: (location) => location.pathname.includes(SOCIAL_ANALYTICS_ROUTE),
+        isLocked: false
+      },
+      {
+        ...PREDICTIVE_ANALYTICS_IDENTIFIERS,
+        title: "Predictive analytics",
+        route: PREDICTIVE_ANALYTICS_ROUTE,
+        icon: "social-analytics",
+        isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE),
         isLocked: false
       }
     ]

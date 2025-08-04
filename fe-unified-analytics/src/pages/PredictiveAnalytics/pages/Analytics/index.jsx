@@ -35,7 +35,9 @@ import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import { parseFilterExpressions } from "../../../../utils/helpers";
 import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
 
-const Analytics = ({ onDetailedInsights }) => {
+const Analytics = ({
+  filters
+}) => {
   const {
     hierarchy,
     products,
@@ -82,13 +84,9 @@ const Analytics = ({ onDetailedInsights }) => {
         useOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
+    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...rest } = globalFilters
 
     const combined = advancedFilters
-      // ?.map((item) => ({
-      //   ...item,
-      //   ...advancedFilterOptions.find((i) => i.name === item.key),
-      // }))
       ?.reduce(
         (acc, item) => ({
           ...acc,
@@ -98,12 +96,12 @@ const Analytics = ({ onDetailedInsights }) => {
       );
 
     return {
-      ...filters,
-      date: dateGlobal,
+      ...rest,
+      date: "last 6 months",
       useOldNewTable,
       weekStartDay: String(weekStart),
       ...localFilters,
-      ...combined
+      ...combined,
     };
   }, [
     globalFilters,
@@ -112,6 +110,8 @@ const Analytics = ({ onDetailedInsights }) => {
     advancedFilters,
     advancedFilterOptions,
   ]);
+
+  console.log({ combinedFilters, filters, advancedFilters, advancedFilterOptions })
 
   const isLoading = !products?.length || !hierarchy;
 
@@ -177,6 +177,21 @@ const Analytics = ({ onDetailedInsights }) => {
       setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
     }
   }, [apiDashboards])
+
+  useEffect(() => {
+    if (filters) {
+      const keys = Object.keys(filters)
+      const advancedFilters = advancedFilterOptions
+        ?.filter(item => keys.includes(item.field))
+        ?.map(item => ({
+          key: item.name,
+          matcher: "is",
+          value: filters[item.field],
+          field: item.field
+        }))
+      setAdvancedFilters(advancedFilters)
+    }
+  }, [filters, advancedFilterOptions])
 
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>

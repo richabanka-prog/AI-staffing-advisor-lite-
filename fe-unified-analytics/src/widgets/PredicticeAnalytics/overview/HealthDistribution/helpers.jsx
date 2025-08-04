@@ -133,7 +133,14 @@ const getSeries = ({ data, config, dimension, metric, type, categories, grouped 
   return series;
 }
 
-export const constructChart = ({ data, config, dimension, metric, type }) => {
+export const constructChart = ({
+  data,
+  config,
+  dimension,
+  metric,
+  type,
+  onFilterChange
+}) => {
   if (!data?.length || !config || !dimension || !metric) return null;
   const categories = getCategories({ data, config, dimension, type });
   const grouped = getGroupedData({ data, config, dimension, type, categories });
@@ -211,6 +218,14 @@ export const constructChart = ({ data, config, dimension, metric, type }) => {
         states: {
           inactive: {
             enabled: false
+          }
+        },
+        events: {
+          click: (e) => {
+            onFilterChange({
+              [dimension?.filterKey || config?.filterKey]: e.point.category,
+              [metric.filterKey]: e.point.series.name
+            })
           }
         }
       }

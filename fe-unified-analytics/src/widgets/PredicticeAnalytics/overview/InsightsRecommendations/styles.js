@@ -22,7 +22,7 @@ export const InfoContainer = styled.div`
   gap: 0.5rem;
 `;
 export const InfoText = styled.span`
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   color: #4A5568;
 `;

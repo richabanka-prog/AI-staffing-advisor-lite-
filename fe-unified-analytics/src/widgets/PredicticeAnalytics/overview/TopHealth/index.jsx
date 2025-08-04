@@ -26,7 +26,8 @@ import { HEALTH_ICON_MAP } from '../../../../pages/PredictiveAnalytics/constants
 
 const TopHealth = ({
   data,
-  config
+  config,
+  onFilterChange
 }) => {
   const clients = useMemo(() => {
     if (!data?.length || !config) return []
@@ -50,28 +51,28 @@ const TopHealth = ({
           !!clients?.length && (
             <CardList>
               {
-                clients.map(client => (
-                  <Card key={client.title}>
+                clients.map((client, index) => (
+                  <Card key={client.title} onClick={() => onFilterChange({ [config.clientFilterKey]: client.title })}>
                     <CardHeader>
-                      <CardTitle>{client.title}</CardTitle>
-                      <CardTag
-                        bgColor={HEALTH_ICON_MAP[client.healthStatus].bgColor}
-                        color={HEALTH_ICON_MAP[client.healthStatus].color}
-                      >{client.healthStatus}</CardTag>
+                      <CardTitle style={{ flex: 2 }}>{client.title}</CardTitle>
+                      <MetricsContainer>
+                        {
+                          client.metrics.map((metric, index) => (
+                            <CardContent key={metric.title}>
+                              <CardValueContainer>
+                                <Icon name={metric.icon} style={{ marginTop: index === 2 ? "-3px" : "0px" }} />
+                                <CardValue>{metric.value}</CardValue>
+                              </CardValueContainer>
+                              {/* <CardDescription>{metric.title}</CardDescription> */}
+                            </CardContent>
+                          ))
+                        }
+                      </MetricsContainer>
                     </CardHeader>
-                    <MetricsContainer>
-                      {
-                        client.metrics.map((metric, index) => (
-                          <CardContent key={metric.title}>
-                            <CardValueContainer>
-                              <Icon name={metric.icon} style={{ marginTop: index === 2 ? "-3px" : "0px" }} />
-                              <CardValue>{metric.value}</CardValue>
-                            </CardValueContainer>
-                            {/* <CardDescription>{metric.title}</CardDescription> */}
-                          </CardContent>
-                        ))
-                      }
-                    </MetricsContainer>
+                    <CardTag
+                      bgColor={HEALTH_ICON_MAP[client.healthStatus].bgColor}
+                      color={HEALTH_ICON_MAP[client.healthStatus].color}
+                    >{client.healthStatus}</CardTag>
                   </Card>
                 ))
               }

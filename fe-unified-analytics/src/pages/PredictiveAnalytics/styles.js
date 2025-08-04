@@ -32,4 +32,5 @@ export const Body = styled.div`
   height: 100%;
   flex: 1;
   overflow: auto;
+  padding-top: 1rem;
 `

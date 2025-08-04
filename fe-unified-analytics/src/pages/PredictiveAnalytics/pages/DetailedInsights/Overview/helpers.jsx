@@ -1,3 +1,12 @@
+import {
+  Section,
+  SectionHeader,
+  SectionBody,
+} from "./styles"
+
+import Title from "../../../../../components/common/Title"
+import ProgressBarList from "../../../../../components/common/ProgressBarList"
+
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants"
 import {
   QUICK_WINS_CONFIG_MAP,
@@ -6,6 +15,7 @@ import {
   FUNNEL_BOTTLENECK_CONFIG_MAP,
   RECRUITER_OVERLOAD_CONFIG_MAP
 } from "./apiBuilders"
+import RecruiterOverloadEntityDistributionChartWidget from "../../../../../widgets/PredicticeAnalytics/detailedInsights/RecruiterOverloadEntityDistribution"
 
 export const CONFIG = {
   "showTitle": true,
@@ -81,4 +91,47 @@ export const constructCategoriesProgressBarList = ({ insight }) => {
   }))
 
   return progressBarList.sort((a, b) => b.value - a.value)
+}
+
+export const constructSections = ({ insight }) => {
+  if (!insight) return []
+  const tag = JSON.parse(insight.Tags)?.[0]
+  const category = insight?.Category
+  const jobCategoriesProgressList = constructCategoriesProgressBarList({ insight })
+  const categorySection = (
+    <Section>
+      <SectionHeader>
+        <Title text={`${tag} jobs by categories`} />
+      </SectionHeader>
+      <SectionBody>
+        <ProgressBarList data={jobCategoriesProgressList} />
+      </SectionBody>
+    </Section>
+  )
+  switch (tag) {
+    case "Recruiter Overload": {
+      return [
+        <RecruiterOverloadEntityDistributionChartWidget data={insight} config={{ title: `Overloaded open orders across ${category.replace("_", " ")}` }} />,
+        categorySection
+      ]
+    }
+    default: {
+      const entityProgressBarList = constructEntityProgressBarList({ insight })
+      const entitySection = (
+        <Section>
+          <SectionHeader>
+            <Title text={`${tag} jobs by categories`} />
+          </SectionHeader>
+          <SectionBody>
+            <ProgressBarList data={entityProgressBarList} />
+          </SectionBody>
+        </Section>
+      )
+      return [
+        entitySection,
+        categorySection,
+      ]
+    }
+
+  }
 }

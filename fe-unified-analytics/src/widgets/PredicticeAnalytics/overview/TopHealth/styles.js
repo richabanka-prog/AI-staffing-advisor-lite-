@@ -52,15 +52,23 @@ export const CardList = styled.div`
   flex: 1;
   height: 100%;
   overflow-y: auto;
+  padding: 0 0.1rem;
 `;
 
 export const Card = styled.div`
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.5rem;
   border-radius: 12px;
   border: 1px solid #F1F1F1;
-  padding: 1rem;
   box-shadow: 0 1px 2px rgba(16, 30, 54, 0.04);
+  cursor: pointer;
+
+  &:hover {
+    border: 1.5px solid #E2E8F0;
+    transform: scale(1.01);
+    box-shadow: 0 5px 10px rgba(16, 30, 54, 0.04);
+  }
 `;
 
 export const MetricsContainer = styled.div`
@@ -92,18 +100,21 @@ export const CardDescription = styled.div`
 export const CardTag = styled.div`
   display: inline-block;
   margin-top: 6px;
-  padding: 2px 10px;
-  border-radius: 8px;
-  font-size: 12px;
+  padding: 0.5rem 1rem;
+  /* border-radius: 8px; */
+  font-size: 14px;
   font-weight: 500;
-  align-self: flex-start;
+  /* align-self: flex-start; */
   background: ${({ bgColor }) => bgColor};
   color: ${({ color }) => color};
+  flex: 1;
+  width: 100%;
 `;
 export const CardHeader = styled.div`
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   /* gap: 0.5rem; */
+  padding: 1rem;
   flex: 2;
   justify-content: center;
 `;
