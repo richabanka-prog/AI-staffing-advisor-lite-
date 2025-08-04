@@ -124,7 +124,6 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
-import StaffingAnalytics from "../../pages/StaffingAnalytics";
 import SocialAnalytics from "../../pages/SocialAnalytics";
 import CampaignManager from "../../pages/CampaignMargin";
 import PredictiveAnalytics from "../../pages/PredictiveAnalytics";
