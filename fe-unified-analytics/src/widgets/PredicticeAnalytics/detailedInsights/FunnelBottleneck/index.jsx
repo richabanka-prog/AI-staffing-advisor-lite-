@@ -35,7 +35,7 @@ const FunnelBottleneck = ({
   config,
 }) => {
   const [chartWidth, setChartWidth] = useState(0)
-  const [isInfoHovering, toggleHovering] = useState(true)
+  const [isInfoHovering, toggleHovering] = useState(false)
 
   const stats = useMemo(() => {
     if (!data?.length || !config) return null

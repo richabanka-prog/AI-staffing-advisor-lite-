@@ -71,8 +71,9 @@ const TopHealth = ({
                     </CardHeader>
                     <CardTag
                       bgColor={HEALTH_ICON_MAP[client.healthStatus].bgColor}
-                      color={HEALTH_ICON_MAP[client.healthStatus].color}
-                    >{client.healthExplanation}</CardTag>
+                      color={HEALTH_ICON_MAP[client.healthStatus].color}>
+                      {client.healthExplanation}
+                    </CardTag>
                   </Card>
                 ))
               }

@@ -38,12 +38,12 @@ export const Row = styled.div`
   }
 
   &:first-child {
-    max-height: 180px;
-    min-height: 200px;
+    max-height: 10vh;
+    min-height: 12vh;
 
     & > * {
-      max-height: 180px;
-      min-height: 200px;
+      max-height: 12vh;
+      min-height: 12vh;
     }
   }
 `;

@@ -44,6 +44,7 @@ export const Body = styled.div`
   gap: 1rem;
   flex: 1;
   height: 100%;
+  overflow-y: auto;
 `;
 export const CardList = styled.div`
   display: flex;
@@ -51,7 +52,7 @@ export const CardList = styled.div`
   gap: 1rem;
   flex: 1;
   height: 100%;
-  overflow-y: auto;
+  /* overflow-y: auto; */
   padding: 0 0.1rem;
 `;
 

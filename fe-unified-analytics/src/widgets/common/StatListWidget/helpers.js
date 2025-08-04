@@ -20,4 +20,15 @@ export const parseStatList = ({
     })
     return metrics
   }
+  const metrics = config?.metrics?.map(metric => {
+    let value = data?.[0]?.[metric.key]
+    if (!value) return null
+    value = formatPredictiveMetrics({ value, column: metric.title })
+    return {
+      title: metric.title,
+      value: value,
+      icon: metric.icon,
+    }
+  })
+  return metrics
 }

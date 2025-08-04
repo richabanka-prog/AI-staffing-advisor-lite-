@@ -42,18 +42,6 @@ const Card = ({
       </Header>
       <SubtitleContainer>
         <Description>{insight.Description}</Description>
-        <LabelsContainer>
-          <Label>
-            <Icon name="people" height={24} width={24} />
-            <Description style={{ whiteSpace: "nowrap" }}>Clients affected: </Description>
-            <Title>{clients}</Title>
-          </Label>
-          <Label>
-            <Icon name="building" height={16} width={16} />
-            <Description style={{ whiteSpace: "nowrap" }}>Cost centres affected: </Description>
-            <Title>{costCenters}</Title>
-          </Label>
-        </LabelsContainer>
       </SubtitleContainer>
       <Actions>
         {
@@ -65,6 +53,18 @@ const Card = ({
           ))
         }
       </Actions>
+      <LabelsContainer>
+        <Label>
+          <Icon name="people" height={24} width={24} />
+          <Description style={{ whiteSpace: "nowrap" }}>Clients affected: </Description>
+          <Title>{clients}</Title>
+        </Label>
+        <Label>
+          <Icon name="building" height={16} width={16} />
+          <Description style={{ whiteSpace: "nowrap" }}>Cost centres affected: </Description>
+          <Title>{costCenters}</Title>
+        </Label>
+      </LabelsContainer>
     </CardContainer>
   );
 }

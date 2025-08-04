@@ -15,6 +15,7 @@ export const Header = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
 `;
 export const InfoContainer = styled.div`
   display: flex;
@@ -25,6 +26,7 @@ export const InfoText = styled.span`
   font-size: 14px;
   font-weight: 400;
   color: #4A5568;
+  white-space: nowrap;
 `;
 export const ViewAllContainer = styled.div`
   display: flex;
@@ -33,6 +35,7 @@ export const ViewAllContainer = styled.div`
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
 
   &:hover {
     transform: scale(1.05);
@@ -48,4 +51,5 @@ export const Body = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
+  overflow-y: auto;
 `

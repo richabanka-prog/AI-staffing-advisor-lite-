@@ -77,75 +77,32 @@ const RISK_ORDER = [
   "VERY_LOW_RISK"
 ]
 
-const getCategories = ({ data, config, dimension, type }) => {
-  if (type === "job") {
-    return [...new Set(data.map((item) => item[dimension.column]))].filter(Boolean).slice(0, 50);
-  } else {
-    return [...new Set(data.map((item) => item[config?.titleKey]))].filter(Boolean).slice(0, 50);
-  }
-}
-
-const getGroupedData = ({ data, config, dimension, type, categories }) => {
-  if (type === "job") {
-    const grouped = categories.reduce((acc, category) => {
-      const categoryEntries = data.filter((item) => (item[dimension.column] === category));
-      return {
-        ...acc,
-        [category]: categoryEntries
-      }
-    }, {})
-    return grouped;
-  } else {
-    const grouped = categories.reduce((acc, category) => {
-      const categoryEntries = data.filter((item) => (item[config?.titleKey] === category));
-      return {
-        ...acc,
-        [category]: categoryEntries
-      }
-    }, {})
-    return grouped;
-  }
-}
-
-const getSeries = ({ data, config, dimension, metric, type, categories, grouped }) => {
-  if (type === "job") {
-    const series = [...metric?.order].map((label, index) => ({
-      name: RISK_LABEL_MAP[label]?.label || label,
-      data: categories.map((category) => {
-        const categoryEntries = grouped[category];
-        const metricEntry = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
-        const total = categoryEntries.reduce((acc, item) => acc + item[config.countKey], 0);
-        return metricEntry > 0 ? (metricEntry / total) * 100 : 0
-      }),
-      color: [...COLORS].reverse()[index],
-    }));
-    return series;
-  }
-  const series = [...metric?.order].map((label, index) => ({
-    name: RISK_LABEL_MAP[label]?.label || label,
-    data: categories.map((category) => {
-      const categoryEntries = grouped[category];
-      const metricEntry = categoryEntries.find((item) => item[config.labelKey] === label)?.[dimension?.column] || 0;
-      const total = categoryEntries.reduce((acc, item) => acc + item[dimension?.column], 0);
-      return metricEntry > 0 ? (metricEntry / total) * 100 : 0
-    }),
-    color: [...COLORS].reverse()[index],
-  }));
-  return series;
-}
-
 export const constructChart = ({
   data,
   config,
   dimension,
   metric,
-  type,
   onFilterChange
 }) => {
   if (!data?.length || !config || !dimension || !metric) return null;
-  const categories = getCategories({ data, config, dimension, type });
-  const grouped = getGroupedData({ data, config, dimension, type, categories });
-  const series = getSeries({ data, config, dimension, metric, type, categories, grouped });
+  const categories = [...new Set(data.map((item) => item[dimension.column]))].filter(Boolean).slice(0, 50);
+  const grouped = categories.reduce((acc, category) => {
+    const categoryEntries = data.filter((item) => (item[dimension.column] === category));
+    return {
+      ...acc,
+      [category]: categoryEntries
+    }
+  }, {})
+  const series = [...metric?.order].map((label, index) => ({
+    name: RISK_LABEL_MAP[label]?.label || label,
+    data: categories.map((category) => {
+      const categoryEntries = grouped[category];
+      const metricEntry = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
+      const total = categoryEntries.reduce((acc, item) => acc + item[config.countKey], 0);
+      return metricEntry > 0 ? (metricEntry / total) * 100 : 0
+    }),
+    color: [...COLORS].reverse()[index],
+  }));
 
   const chartOptions = {
     chart: {
@@ -169,13 +126,7 @@ export const constructChart = ({
         const category = this.x
         const categoryEntries = grouped[category];
         const label = Object.entries(RISK_LABEL_MAP).find(([key, value]) => value.label === this.series.name)?.[0] || this.series.name
-        const metricValue = (() => {
-          if (type === "job") {
-            return categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
-          } else {
-            return categoryEntries.find((item) => item[config.labelKey] === label)?.[dimension?.column] || 0;
-          }
-        })()
+        const metricValue = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
         const value = `${metricValue} (${Math.ceil(this.y)}%)`
 
         return renderToStaticMarkup(

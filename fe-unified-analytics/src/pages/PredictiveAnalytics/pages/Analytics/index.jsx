@@ -97,7 +97,7 @@ const Analytics = ({
 
     return {
       ...rest,
-      date: "last 6 months",
+      // date: "last 6 months",
       useOldNewTable,
       weekStartDay: String(weekStart),
       ...localFilters,

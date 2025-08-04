@@ -8,7 +8,6 @@ import {
 } from "./apiBuilders";
 
 const WIDGET_LOCAL_FILTERS = {
-  healthType: "job",
   jobHealthDimension: "client",
   jobHealthMetric: "risk",
   regionHealthDimension: "client",
@@ -29,8 +28,8 @@ export const getLocalFilters = () => {
   }
 }
 
-export const getOrderedWidgets = (widgets, type) => {
-  if (!widgets?.length || !type) return []
+export const getOrderedWidgets = (widgets) => {
+  if (!widgets?.length) return []
   const orderedWidgets = [
     ...new Set(widgets.map(widget => widget.widgetPosition.row))
   ]
@@ -38,11 +37,11 @@ export const getOrderedWidgets = (widgets, type) => {
     .map(row => {
       const columns = widgets
         .filter(widget => widget.widgetPosition.row === row)
-        .filter(widget => {
-          if (widget.widgetId.startsWith(JOB_HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey)) return type === "job"
-          if (widget.widgetId.startsWith(REGION_HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey)) return type === "region"
-          return true
-        })
+        // .filter(widget => {
+        //   if (widget.widgetId.startsWith(JOB_HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey)) return type === "job"
+        //   if (widget.widgetId.startsWith(REGION_HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey)) return type === "region"
+        //   return true
+        // })
         .map(widget => {
           const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
 

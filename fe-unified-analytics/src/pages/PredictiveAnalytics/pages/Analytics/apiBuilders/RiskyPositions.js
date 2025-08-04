@@ -74,8 +74,6 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Risky Positions",
-  prevCurrentKey: "Prev Current",
-  parseFromPrevCurrent: true,
   "iconHeight": 24,
   "iconWidth": 24,
   "icon": "warning",

@@ -5,7 +5,7 @@ export const OverviewContainer = styled.div`
   display: flex;
   gap: 1rem;
   flex: ${props => props.fullRow ? "0" : "1"};
-  height: 100%;
+  /* height: 100%; */
   max-height: ${props => props.fullRow ? "auto" : "60vh"};
   flex-direction: ${props => props.fullRow ? "column" : "row"};
 `;

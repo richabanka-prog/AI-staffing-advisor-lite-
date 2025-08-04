@@ -40,8 +40,6 @@ export const buildPayload = ({
     "date"
   ]
 
-  console.log({ filters, advancedFilterOptions })
-
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
       acc[key] = filters[key]
@@ -76,8 +74,6 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Total Active Jobs",
-  prevCurrentKey: "Prev Current",
-  parseFromPrevCurrent: true,
   "iconHeight": 24,
   "iconWidth": 24,
   "icon": "CRM__hire",

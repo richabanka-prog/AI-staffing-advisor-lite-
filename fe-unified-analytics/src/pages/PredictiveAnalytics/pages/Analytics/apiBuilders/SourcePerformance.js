@@ -76,7 +76,7 @@ export const CONFIG = {
   clicksKey: "Clicks",
   appliesKey: "Applies",
   spendKey: "Total Spend",
-  sourceKey: "Source",
+  sourceKey: "Publisher Family",
   "options": [
     { "key": "Average Time to Fill(in days)", "display": "Time to fill", type: "average", suffix: "days", label: "Avg time to fill" },
     { "key": "Fill Probability", "display": "Fill probability", type: "percentage", suffix: "%", label: "Avg fill probability" },

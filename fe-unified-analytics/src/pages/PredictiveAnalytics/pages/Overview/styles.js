@@ -7,17 +7,10 @@ export const OverviewContainer = styled.div`
   flex: 1;
   height: 100%;
 `;
-export const FiltersContainer = styled.div`
-  display: flex;
-`
 export const ContentContainer = styled.div`
   display: flex;
-  flex-direction: column;
   gap: 1.5rem;
   padding-bottom: 2rem;
-  height: 100%;
-  flex: 1;
-  overflow-y: auto;
 `
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -27,6 +20,20 @@ export const EmptyContainer = styled.div`
   flex: 1;
   height: 100%;
 `;
+export const Col0 = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 3;
+  height: 100%;
+`
+export const Col1 = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 2;
+  height: 100%;
+`
 export const FirstRow = styled.div`
   display: flex;
   gap: 1.5rem;
@@ -51,7 +58,7 @@ export const Row = styled.div`
   & > * {
     width: 100%;
     min-height: 350px;
-    height: 100%;
+    /* height: 100%; */
   }
 `;
 

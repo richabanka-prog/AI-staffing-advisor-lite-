@@ -122,4 +122,18 @@ export const parseStat = ({
       chart
     }
   }
+  const value = (() => {
+    if (config?.type === "number") {
+      return formatPredictiveMetrics({ value: data.reduce((acc, item) => acc + parseFloat(item[config?.key]), 0), column: config?.title })
+    }
+    if (config?.type === "average") {
+      return formatPredictiveMetrics({ value: data.reduce((acc, item) => acc + parseFloat(item[config?.key]), 0) / data.length, column: config?.title })
+    }
+  })()
+
+  const chart = constructChart(data, config)
+  return {
+    value,
+    chart
+  }
 }

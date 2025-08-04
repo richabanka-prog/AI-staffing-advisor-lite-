@@ -93,7 +93,7 @@ export const CONFIG = {
     {
       "key": "cost^_center",
       "display": "Cost center",
-      column: "Cost Center"
+      column: "Cost center"
     },
     {
       "key": "branch",

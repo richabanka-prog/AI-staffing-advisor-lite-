@@ -93,20 +93,20 @@ export const getAdvancedFilterOptions = (suggestions) => {
     {
       id: 10,
       name: "Risk level",
-      field: "riskScore",
-      options: Object.keys(RISK_LABEL_MAP).map(item => ({ id: item, name: item, key: "riskScore" }))
+      field: "riskGroupLabel",
+      options: Object.values(RISK_LABEL_MAP).map(item => ({ id: item.label, name: item.label, key: "riskGroupLabel" }))
     },
     {
       id: 11,
       name: "Fill probability",
-      field: "fillProbability",
-      options: ["EXTERMLY POSSIBLE", "HIGLY POSSIBLE", "SLIGHTLY POSSIBLE", "POSSIBLE", "DOUBTFUL"].map(item => ({ id: item, name: item, key: "fillProbability" }))
+      field: "fillProbabilityLabel",
+      options: ["Extremely Possible", "Highly Possible", "Slightly Possible", "Possible", "Doubful"].map(item => ({ id: item, name: item, key: "fillProbabilityLabel" }))
     },
     {
       id: 12,
       name: "Time to fill",
-      field: "timeToFill",
-      options: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"].map(item => ({ id: item, name: item, key: "timeToFill" }))
+      field: "timeToFillLabel",
+      options: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel" }))
     },
     {
       id: 6,

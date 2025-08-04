@@ -1,4 +1,4 @@
-import HealthDistribution from "../../../../../widgets/PredicticeAnalytics/overview/HealthDistribution";
+import RegionHealthDistribution from "../../../../../widgets/PredicticeAnalytics/overview/RegionHealthDistribution";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -71,6 +71,7 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const CONFIG = {
+  title: "Region Health Distribution by",
   titleKey: "Region",
   labelKey: "Region Labels",
   scoreKey: "Region Scores",
@@ -83,7 +84,7 @@ export const CONFIG = {
     { key: "time^_to^_fill", display: "Time to fill", column: "Average time to fill", filterKey: "timeToFill", order: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"] },
     { key: "fill^_probability", display: "Fill probability", column: "Fill probability", filterKey: "fillProbability", order: ["EXTERMLY POSSIBLE", "HIGLY POSSIBLE", "SLIGHTLY POSSIBLE", "POSSIBLE", "DOUBTFUL"] },
     { key: "risk", display: "Risk score", column: "Risk", filterKey: "riskScore", order: ["VERY_LOW_RISK", "LOW_RISK", "MEDIUM_RISK", "HIGH_RISK", "VERY_HIGH_RISK"] },
-    // { key: "overall^_health", display: "Overall health", column: "Overall health" },
+    { key: "overall^_health", display: "Overall health", column: "Overall health" },
   ],
   filterTargets: [
     { globalKey: "healthType", localKey: "type" },
@@ -92,7 +93,6 @@ export const CONFIG = {
   ],
   dimensionUpdateKey: "regionHealthDimension",
   metricUpdateKey: "regionHealthMetric",
-  typeUpdateKey: "healthType",
   filterKey: "region"
 }
 
@@ -101,7 +101,7 @@ export const REGION_HEALTH_DISTRIBUTION_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: HealthDistribution,
+  Component: RegionHealthDistribution,
   downloadedFileName: "Region health distribution",
   config: CONFIG
 }

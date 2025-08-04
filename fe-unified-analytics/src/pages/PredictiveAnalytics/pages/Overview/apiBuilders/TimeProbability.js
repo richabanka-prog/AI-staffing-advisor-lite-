@@ -71,8 +71,6 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Time & Probability",
-  prevCurrentKey: "Prev Current",
-  parseFromPrevCurrent: true,
   "iconHeight": 24,
   "iconWidth": 24,
   "metrics": [
