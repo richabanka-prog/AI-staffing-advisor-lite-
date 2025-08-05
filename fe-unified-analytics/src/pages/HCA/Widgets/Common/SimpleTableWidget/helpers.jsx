@@ -39,7 +39,7 @@ export const getColumns = (data, setScrollToBottom, setSelectedTab) => {
                <div style={{ display: "flex", alignItems: "start", flexDirection: "column" , gap: "8px" }}>
                  <span style={{ marginRight: "8px", fontWeight: "500" }}>{value}</span>
                  <div style={{
-                   width: '60px',
+                   width: '100%',
                    height: '8px',
                    background: '#e0e0e0',
                    borderRadius: '4px',
@@ -68,10 +68,14 @@ export const getColumns = (data, setScrollToBottom, setSelectedTab) => {
                   fontWeight: "500",
                   lineHeight: "18px",
              };
- 
              if (value === "On-Track") chipStyle.background = "#E8F5E9" ,chipStyle.color = "#388E3C";
              else if (value === "Behind") chipStyle.background = "#FFF3E0" ,chipStyle.color = "#F57C00";
              else if (value === "Critical") chipStyle.background = "#FFEBEE" ,chipStyle.color = "#D32F2F";
+
+             if(col.key === "Open") chipStyle.background = "#E4E8FF" ,chipStyle.color = "#3D5AFE";
+             else if(col.key === "In Progress") chipStyle.background = "#FFF3E0" ,chipStyle.color = "#F57C00";
+             else if(col.key === "Completed") chipStyle.background = "#E8F5E9" ,chipStyle.color = "#388E3C";
+             else if(col.key === "Overdue") chipStyle.background = "#FFEBEE" ,chipStyle.color = "#D32F2F";
  
              return <div style={chipStyle}>{value}</div>;
  

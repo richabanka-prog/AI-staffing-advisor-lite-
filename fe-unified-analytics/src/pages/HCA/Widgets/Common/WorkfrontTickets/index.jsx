@@ -12,6 +12,8 @@ import {
   Label,
   LegendContent,
   Subtitle,
+  DetailedInsightsContainer,
+  Footer,
 } from "./styles";
 
 import Title from "../../../../../components/common/Title";
@@ -19,12 +21,13 @@ import Chart from "../../../../../components/common/Chart";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
 
 import { constructChart, getLegends } from "./helpers";
+import DetailedInsights from "../../../../../components/common/DetailedInsights";
+import Modal from "../../../../../components/common/Modal";
+import Dialog from "../../../../../components/common/Dialog";
+import WorkfrontDetailedInsight from "./WorkfrontDetailedInsight";
 
-const WorkfrontTicketsWidget = ({
-  config,
-  data
-}) => {
-
+const WorkfrontTicketsWidget = ({ config, data }) => {
+  const [detailedInsightsOpen, toggleDetailedInsights] = useState(false);
   const chartOptions = useMemo(() => {
     if (!data?.length || !config) return null;
     return constructChart({ data, config });
@@ -32,14 +35,16 @@ const WorkfrontTicketsWidget = ({
 
   const legends = getLegends({ data, config });
 
-  const orientation = config?.orientation || "horizontal"
+  const orientation = config?.orientation || "horizontal";
 
   return (
     <CampaignOverviewWidgetContainer isEmpty={!data?.length || !chartOptions}>
       <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
-          {!!config?.showSubtitle && <Subtitle>{config?.subTitle || ""}</Subtitle>}
+          {!!config?.showSubtitle && (
+            <Subtitle>{config?.subTitle || ""}</Subtitle>
+          )}
         </TitleContainer>
       </Header>
       {!!chartOptions && !!data?.length && (
@@ -61,8 +66,22 @@ const WorkfrontTicketsWidget = ({
           </LegendsContainer>
         </ContentContainer>
       )}
-      {(!data?.length || !chartOptions) && (
-        <WidgetEmptyState />
+      {(!data?.length || !chartOptions) && <WidgetEmptyState />}
+      <Footer>
+        <DetailedInsightsContainer
+          onClick={() => {
+            toggleDetailedInsights(true);
+          }}
+        >
+          <DetailedInsights disabled={false} />
+        </DetailedInsightsContainer>
+      </Footer>
+      {detailedInsightsOpen && (
+        <Modal onClose={() => toggleDetailedInsights(false)}>
+          <Dialog title="Workfront Analysis" subtitle="Detailed insights into ticket distribution and performance across recruiters, divisions, and hospitals" onClose={() => toggleDetailedInsights(false)}>
+            <WorkfrontDetailedInsight />
+          </Dialog>
+        </Modal>
       )}
     </CampaignOverviewWidgetContainer>
   );

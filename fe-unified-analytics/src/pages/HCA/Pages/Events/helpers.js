@@ -54,6 +54,18 @@ export const EVENTS_WIDGETS = [
        config: EventsDistributionConfig,
      }
    ],
+   [
+    {
+      widgetId: "hiring-funnel",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: HiringFunnelWidget,
+      data: HiringFunnelData,
+      config: HiringFunnelConfig,
+    },
+  ],
  ];
 
  export const EVENTS_INSIGHT_WIDGETS = [

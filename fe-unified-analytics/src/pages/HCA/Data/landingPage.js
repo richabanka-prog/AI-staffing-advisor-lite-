@@ -187,7 +187,7 @@ export const PerformanceOverviewConfig = {
       title: "Avg Time Spent",
       key: "Avg Time Spent",
       type: "time",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "average",
     },
   ],
@@ -220,7 +220,7 @@ export const WorkfrontData = [
 export const WorkfrontConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Workfront Tickets",
+  title: "Workfront tickets",
   subTitle:
     "Landing page tickets: 46 total across specialists. Page optimization and content updates represent 25% of total workload.",
   optionSelection: true,
@@ -301,7 +301,7 @@ export const SourceAttributionData = [
 
 export const SourceAttributionConfig = {
   showTitle: true,
-  title: "Source Attribution",
+  title: "Source attribution",
   optionSelection: true,
   colors: ["#4DCFE1", "#649EF5", "#7681E8", "#9FA6B2", "#C5E08C"],
   metricOptions: [
@@ -366,7 +366,7 @@ export const NewVisitorsByKeywordData = [
 
 export const NewVisitorsByKeywordConfig = {
   showTitle: true,
-  title: "New Visitors by Keyword",
+  title: "New visitors by keyword",
   optionSelection: false,
   colors: [
     "#5C6BC0",
@@ -419,8 +419,8 @@ export const ApplyConversionRateByKeywordData = [
 export const ApplyConversionRateByKeywordConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Apply Conversion Rate by Keyword",
-  subTitleHeading: "Optimization Insights",
+  title: "Apply conversion rate by keyword",
+  subTitleHeading: "Optimization insights",
   colors: ["#6E78D9"],
   valueKey: "conversionRate",
   columnKey: "keyword",
@@ -479,7 +479,7 @@ export const HiringFunnelData = [
  export const HiringFunnelConfig = {
    showTitle: true,
    showLogScale: false,
-   title: "Landing Page Hiring funnel",
+   title: "Landing page hiring funnel",
    viewMore: true,
    dataConfig: {
      titleKey: "Metric",
@@ -509,7 +509,7 @@ export const HiringFunnelData = [
  export const PriorityAlertConfig = {
    showTitle: true,
    showSubtitle: true,
-   title: "Priority Alert for Your Facilities",
+   title: "Priority alert for your facilities",
    subTitle: `
     <span style="color: #6B7280; font-weight: 600; font-size: 14px;">Medical City Dallas: 12 nursing positions no qualified apps in 7 days.</span> 
     Houston Methodist: 8 lab tech positions no apps in 14 days.
@@ -543,8 +543,8 @@ export const YourFacilityPagesPerformanceData = [
 export const YourFacilityPagesPerformanceConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Your Facility Pages Performance",
-  subTitleHeading: "Optimization Insights",
+  title: "Your facility pages performance",
+  subTitleHeading: "Optimization insights",
   colors: ["#6E78D9"],
   subTitle: `
     <span>Your 142 facility pages: 3.7% conversion vs 2.8% team average. Houston Methodist leads: 18,947 visits, 4.2% conversion.
@@ -574,8 +574,8 @@ export const TrafficSourceSearchPerformanceData = [
 export const TrafficSourceSearchPerformanceConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Traffic Source & Search Performance",
-  subTitleHeading: "Optimization Insights",
+  title: "Traffic source & search performance",
+  subTitleHeading: "Optimization insights",
   colors: ["#6E78D9"],
   barWidth: 20,
   subTitle: `
@@ -588,7 +588,7 @@ export const TrafficSourceSearchPerformanceConfig = {
 };
 
 export const LandingPageBreakdownData = {
-   title: "Landing Page Breakdown",
+   title: "Landing page breakdown",
    columns: [
      {
        key: "Landing page",

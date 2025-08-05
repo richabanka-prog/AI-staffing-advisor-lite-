@@ -28,8 +28,8 @@ const COLUMN_COLOR = "#6E78D9";
 const LINE_COLOR = "#30388D80";
 
 export const getOthers = (data) => {
-  const firstSeven = data.slice(0, 7);
-  const others = data.slice(7);
+  const firstSeven = data.slice(0, 10);
+  const others = data.slice(10);
 
     const othersSummary = others.reduce((acc, division) => {
       acc.applications += division.applications;
@@ -373,7 +373,7 @@ export const constructPieChart = ({ data, selectedFilter, config }) => {
          const name = this.key;
          const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
          return renderToStaticMarkup(
-           <ChartTooltip label={name} value={value} />
+           <ChartTooltip title={name} value={value} />
          );
        },
      },

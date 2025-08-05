@@ -57,7 +57,7 @@ export const constructAreaChart = ({ data, config }) => {
         });
 
         return renderToStaticMarkup(
-          <ChartTooltip label={categoryName} value={value} />
+          <ChartTooltip title={categoryName} value={value} />
         );
       },
     },
@@ -97,8 +97,8 @@ export const constructAreaChart = ({ data, config }) => {
         fillColor: {
          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
          stops: [
-           [0, `${config?.colors[0]}`],
-           [1, 'rgba(56, 142, 60, 0)']
+          [0, 'rgba(56, 142, 60, 0.16)'],
+          [1, 'rgba(56, 142, 60, 0.04)']
          ]
        },
       },

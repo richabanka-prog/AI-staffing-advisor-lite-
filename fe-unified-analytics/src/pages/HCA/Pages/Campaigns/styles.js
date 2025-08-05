@@ -34,7 +34,7 @@ export const Row = styled.div`
   }
 
   &:first-child {
-    max-height: 360px;
+    max-height: 420px;
   }
 `;
 

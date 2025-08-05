@@ -41,6 +41,7 @@ export const LegendsContainer = styled.div`
   gap: 0.5rem;
   max-height: 220px;
   overflow: auto;
+  max-width: 200px;
 `;
 export const Legend = styled.div`
   display: flex;

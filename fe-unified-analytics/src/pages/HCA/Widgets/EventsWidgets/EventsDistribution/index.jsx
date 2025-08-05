@@ -51,7 +51,7 @@ const EventsDistributionWidget = ({ data, config }) => {
   const pieChartOptions = useMemo(() => {
     if (!!data && !!config) {
       const filteredData = data?.[selectedFilter?.value];
-      const newData = filteredData && filteredData?.length > 7 ? getOthers(filteredData) : filteredData;
+      const newData = filteredData && filteredData?.length > 10 ? getOthers(filteredData) : filteredData;
       return constructPieChart({ data: newData, selectedFilter, config });
     }
     return null;

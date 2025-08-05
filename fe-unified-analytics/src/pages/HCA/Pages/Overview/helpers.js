@@ -173,7 +173,7 @@ export const INSIGHT_WIDGETS = [
     {
       widgetId: "cross-division-budget-optimization",
       widgetPosition: {
-         width: "45rem",
+        width: "45rem",
         height: 1,
       },
       Component: InsightBarChartWidget,

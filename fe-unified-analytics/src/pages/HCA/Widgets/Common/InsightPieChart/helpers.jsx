@@ -54,7 +54,7 @@ export const constructPieChart = ({ data, config }) => {
         const name = this.key;
         const value = formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
         return renderToStaticMarkup(
-          <ChartTooltip label={name} value={value} />
+          <ChartTooltip title={name} value={value} />
         );
       },
     },
@@ -65,7 +65,7 @@ export const constructPieChart = ({ data, config }) => {
             enabled: false,
           },
         ],
-        size: "100%",
+        size: "80%",
         innerSize: "50%",
       },
     },

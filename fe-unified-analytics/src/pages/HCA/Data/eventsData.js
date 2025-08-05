@@ -199,28 +199,28 @@ export const PerformanceOverviewConfig = {
       title: "Total RSVPs",
       key: "Total RSVPs",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
     {
       title: "Total Attendees",
       key: "Total Attendees",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "average",
     },
     {
       title: "Applications",
       key: "Applications",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
     {
       title: "Hires",
       key: "Hires",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
   ],
@@ -253,7 +253,7 @@ export const WorkfrontData = [
 export const WorkfrontConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Workfront Tickets",
+  title: "Workfront tickets",
   subTitle:
     "Events-related tickets: 63 total across 13 specialists. Event planning and execution represent 34% of total workload.",
   optionSelection: true,
@@ -664,7 +664,7 @@ export const EventsDistributionData = {
 
 export const EventsDistributionConfig = {
   showTitle: true,
-  title: "Event Distribution",
+  title: "Event distribution",
   xAxisKey: "name",
   eventsCountKey: "eventsCount",
   colors: [
@@ -674,7 +674,10 @@ export const EventsDistributionConfig = {
     "#83B2F9",
     "#59CEE0",
     "#7CE0F0",
+    "#8DDCA0",
     "#85CB8B",
+    "#C5E08C",
+    "#F2D280",
     "#A0AEC0",
   ],
   compareChartColors: ["#6E78D9", "#649EF5"],
@@ -784,7 +787,7 @@ export const HiringFunnelData = [
  export const HiringFunnelConfig = {
    showTitle: true,
    showLogScale: false,
-   title: "Event Hiring Funnel",
+   title: "Event hiring funnel",
    viewMore: true,
    dataConfig: {
      titleKey: "Metric",
@@ -823,7 +826,7 @@ export const HiringFunnelData = [
  export const SourcePerformanceInsightConfig = {
    showTitle: true,
    showSubtitle: true,
-   title: "Source Performance for your Houston Event",
+   title: "Source performance for your Houston event",
    colors: ["#6E78D9"],
    barWidth: 20,
    subTitle: `
@@ -849,7 +852,7 @@ export const HiringFunnelData = [
  export const TampaEventROIInsightConfig = {
    showTitle: true,
    showSubtitle: true,
-   title: "Houston Event ROI Projection & Optimization",
+   title: "Houston event ROI projection & optimization",
    colors: ["#83B2F9","#6E78D9"],
    barWidth: 20,
    subTitle: `
@@ -886,7 +889,7 @@ export const HiringFunnelData = [
  export const EventPerformanceMomentumInsightConfig = {
    showTitle: true,
    showSubtitle: true,
-   title: "Your Event Performance Momentum",
+   title: "Your event performance momentum",
    colors: ["#388E3C"],
    subTitle: `
      <span><span style="color: #6B7280; font-weight: 600; font-size: 14px;">Houston event (Aug 15)</span> shows strong momentum: 
@@ -898,7 +901,7 @@ export const HiringFunnelData = [
  };
 
  export const EventBreakdownTableData = {
-   title: "Event Breakdown",
+   title: "Event breakdown",
    columns: [
      {
        key: "Event Name",

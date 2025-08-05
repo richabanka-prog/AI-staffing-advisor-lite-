@@ -34,7 +34,7 @@ export const Row = styled.div`
   }
 
   &:first-child {
-    max-height: 360px;
+    max-height: 400px;
   }
 `;
 
@@ -91,13 +91,6 @@ export const InsightRow = styled.div`
   display: flex;
   gap: 1.5rem;
   overflow-x: scroll;
-  & > * {
-    width: 100%;
-    min-height: 350px;
-    height: 100%;
-    min-width: 33vw;
-  }
-
   & > * {
     width: 100%;
     min-height: 350px;

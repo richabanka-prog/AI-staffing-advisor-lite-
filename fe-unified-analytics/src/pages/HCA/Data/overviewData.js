@@ -23,7 +23,7 @@ export const EventSummaryData = [
     id: "events",
     columns: [
       {
-        key: "Active Campaigns",
+        key: "Active Events",
         type: "number",
         value: 67,
       },
@@ -235,21 +235,21 @@ export const PerformanceOverviewConfig = {
       title: "Total Attendees",
       key: "Total Attendees",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
     {
       title: "Applications",
       key: "Applications",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
     {
       title: "Hires",
       key: "Hires",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
   ],
@@ -282,7 +282,7 @@ export const WorkfrontData = [
 export const WorkfrontConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Workfront Tickets",
+  title: "Workfront tickets",
   subTitle:
     "On average, a candidate engagement specialist handles 14 tickets, with 5 specialists exceeding this average by 35%.",
   optionSelection: true,
@@ -581,7 +581,7 @@ export const SourceAttributionData = [
 
 export const SourceAttributionConfig = {
   showTitle: true,
-  title: "Source Attribution",
+  title: "Source attribution",
   optionSelection: true,
   metricOptions: [
     {
@@ -911,7 +911,7 @@ export const DivisionPerformanceAlertConfig = {
   showTitle: true,
   showSubtitle: true,
   width: "200px",
-  title: "Division Performance Alert",
+  title: "Division performance alert",
   subTitle:
     "Texas Division is 325 hires behind target, followed by Florida (145) and Gulf Coast (144)",
   subTitleHeading: "5 of 14 Divisions Below Q3 Hiring Target",
@@ -943,9 +943,9 @@ export const CESTeamResourceData = [
 export const CESTeamResourceConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "CES Team Resource Allocation",
+  title: "CES team resource allocation",
   subTitle: `
-    <span style="color: #6b7280; font-weight: 600; font-size: 14px;">3 CES Specialists</span> 
+    <span style="color: #6b7280; font-weight: 600; font-size: 14px;">3 CES specialists</span> 
     managing 52% more active campaigns than team average. 
     <span style="color: #e53935; font-weight: 500; font-size: 14px;">Sarah Martinez (23)</span>, 
     <span style="color: #e53935; font-weight: 500; font-size: 14px;">Michael Chen (19)</span>, and 
@@ -982,8 +982,8 @@ export const HardToFillData = [
 export const HardToFillConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Hard-to-Fill Prediction Alert",
-  subTitleHeading: "Early Indicators",
+  title: "Hard-to-fill prediction alert",
+  subTitleHeading: "Early indicators",
   subTitle: `
   <span style="color: #6b7280; font-weight: 600; font-size: 14px;">11 divisions</span> 
   show early indicators for 

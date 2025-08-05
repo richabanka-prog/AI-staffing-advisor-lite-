@@ -91,6 +91,16 @@ export const SubInnerText = styled.div`
   line-height: 1.2;
 `;
 
+export const DetailedInsightsContainer = styled.div`
+  position: relative;
+`;
+
+export const Footer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+`;
+
 export const Value = styled.p`
   color: #3d4759;
   font-size: 16px;

@@ -14,7 +14,7 @@ import Pagination from "../../../../../components/common/Pagination";
 import { getColumns } from "./helpers";
 import Dropdown from "../../../../../components/common/Dropdown";
 
-const SimpleTableWidget = ({ data, setScrollToBottom, setSelectedTab }) => {
+const SimpleTableWidget = ({ data, setScrollToBottom = () => {}, setSelectedTab = () => {} , style = {} }) => {
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
   const [selectedFilter, setSelectedFilter] = useState(null)
@@ -33,7 +33,7 @@ const SimpleTableWidget = ({ data, setScrollToBottom, setSelectedTab }) => {
   }, [data])
 
   return (
-    <SimpleTableWidgetContainer>
+    <SimpleTableWidgetContainer style={style}>
       <Header >
         <Title text={data?.title} />
         {data?.filters && 

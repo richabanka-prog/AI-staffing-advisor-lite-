@@ -56,7 +56,7 @@ export const constructBarChart = ({ data, config }) => {
         });
 
         return renderToStaticMarkup(
-          <ChartTooltip label={categoryName} value={value} />
+          <ChartTooltip title={categoryName} value={value} />
         );
       },
     },

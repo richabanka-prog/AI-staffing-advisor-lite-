@@ -135,7 +135,7 @@ const getSeriesData = (data, config) => {
       },
     });
   }
-
+  console.log({ seriesData });
   return seriesData;
 };
 

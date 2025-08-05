@@ -211,28 +211,28 @@ export const PerformanceOverviewConfig = {
       title: "Total Visitors",
       key: "Total Visitors",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
     {
       title: "Total Leads",
       key: "Total Leads",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
     {
       title: "Applications",
       key: "Applications",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
     {
       title: "Hires",
       key: "Hires",
       type: "number",
-      diffType: "reverse",
+      diffType: "normal",
       parseType: "sum",
     },
   ],
@@ -265,7 +265,7 @@ export const WorkfrontData = [
 export const WorkfrontConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Workfront Tickets",
+  title: "Workfront tickets",
   subTitle:
     "Campaign-related tickets: 77 total across specialists. Social media, programmatic, and brand campaigns represent 41% of total workload.",
   optionSelection: true,
@@ -352,7 +352,7 @@ export const PerformanceData = [
 
 export const PerformanceConfig = {
   showTitle: true,
-  title: "Campaign Performance",
+  title: "Campaign performance",
   optionSelection: true,
   metricOptions: [
     {
@@ -590,7 +590,7 @@ export const HiringFunnelData = [
 export const HiringFunnelConfig = {
   showTitle: true,
   showLogScale: false,
-  title: "Campaign Hiring funnel",
+  title: "Campaign hiring funnel",
   viewMore: true,
   dataConfig: {
     titleKey: "Metric",
@@ -616,7 +616,7 @@ export const YourCampaignAttributionData = [
  export const YourCampaignAttributionConfig = {
    showTitle: true,
    showSubtitle: true,
-   title: "Your Campaign Attribution Performance",
+   title: "Your campaign attribution performance",
    subTitle: `
      89% of your campaigns have complete BID tracking vs <span style="color: #6b7280; font-weight: 600; font-size: 14px;">68% team average</span>. 
      Strong Facebook/LinkedIn tracking across Houston and Dallas portfolios. Better attribution enables superior optimization vs team benchmark.
@@ -647,8 +647,8 @@ export const YourSourceBudgetEfficiencyData = [
 export const YourSourceBudgetEfficiencyConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Your Source Budget Efficiency",
-  subTitleHeading: "Optimization Insights",
+  title: "Your source budget efficiency",
+  subTitleHeading: "Optimization insights",
   colors: ["#6E78D9"],
   subTitle: `
     <span>Your Facebook campaigns <span style="color: #6B7280; font-weight: 600; font-size: 14px;">33% more efficient</span> than LinkedIn for nursing. 
@@ -677,8 +677,8 @@ export const ActiveCampaignPerformanceSummaryData = [
 export const ActiveCampaignPerformanceSummaryConfig = {
   showTitle: true,
   showSubtitle: true,
-  title: "Active Campaign Performance Summary",
-  subTitleHeading: "Optimization Insights",
+  title: "Active campaign performance summary",
+  subTitleHeading: "Optimization insights",
   colors: ["#6E78D9"],
   subTitle: `
     <span style="color: #6B7280; font-weight: 600; font-size: 14px;">84 campaigns active with solid performance.</span><span>
@@ -690,7 +690,7 @@ export const ActiveCampaignPerformanceSummaryConfig = {
 };
 
 export const CampaignBreakdownTableData = {
-   title: "Campaign Breakdown",
+   title: "Campaign breakdown",
    filters: [
     {
       key: "All Campaigns",
