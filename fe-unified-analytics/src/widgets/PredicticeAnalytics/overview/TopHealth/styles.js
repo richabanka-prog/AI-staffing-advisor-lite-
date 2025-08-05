@@ -9,7 +9,6 @@ export const TopHealthContainer = styled.div`
   flex: 1;
   height: 100%;
   border-radius: 1rem;
-  /* border: 1.5px solid rgb(185, 169, 247); */
 `;
 
 export const Header = styled.div`
@@ -36,6 +35,7 @@ export const ColumnHeader = styled.div`
   &:first-child {
     text-align: left;
     flex: 2;
+    padding-left: 1rem;
   }
 `;
 export const Body = styled.div`
@@ -52,7 +52,6 @@ export const CardList = styled.div`
   gap: 1rem;
   flex: 1;
   height: 100%;
-  /* overflow-y: auto; */
   padding: 0 0.1rem;
 `;
 

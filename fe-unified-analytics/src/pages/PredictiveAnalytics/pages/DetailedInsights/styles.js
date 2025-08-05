@@ -25,6 +25,7 @@ export const Body = styled.div`
 export const BackContainer = styled.div`
   display: flex;
   align-items: center;
+  align-self: baseline;
   gap: 0.5rem;
   cursor: pointer;
 `

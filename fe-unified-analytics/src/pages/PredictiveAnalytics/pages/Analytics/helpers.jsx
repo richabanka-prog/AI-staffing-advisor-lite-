@@ -44,7 +44,7 @@ export const getAdvancedFilterOptions = (suggestions) => {
     },
     {
       id: 4,
-      name: "Cost centre",
+      name: "Cost center",
       field: "costCenter",
       options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter" })) || []
     },
@@ -106,7 +106,13 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 12,
       name: "Time to fill",
       field: "timeToFillLabel",
-      options: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel" }))
+      options: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel" }))
+    },
+    {
+      id: 15,
+      name: "Overall health",
+      field: "overallHealthLabel",
+      options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "overallHealthLabel" }))
     },
     {
       id: 6,

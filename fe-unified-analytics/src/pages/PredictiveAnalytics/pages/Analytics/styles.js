@@ -6,6 +6,8 @@ export const AnalyticsContainer = styled.div`
   gap: 1.5rem;
   flex: 1;
   height: 100%;
+  /* padding-bottom: 2rem; */
+  /* overflow-y: auto; */
 `;
 export const FiltersContainer = styled.div`
   display: flex;
@@ -17,7 +19,7 @@ export const ContentContainer = styled.div`
   padding-bottom: 2rem;
   height: 100%;
   flex: 1;
-  overflow: auto;
+  overflow-y: auto;
 `
 export const EmptyContainer = styled.div`
   width: 100%;

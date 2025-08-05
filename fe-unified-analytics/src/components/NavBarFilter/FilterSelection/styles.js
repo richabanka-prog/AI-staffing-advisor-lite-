@@ -4,18 +4,18 @@ export const FilterSelectionContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  width: ${props => props.isCurrentLevel ? "20vw" : "14vw"};
+  width: ${props => props.isCurrentLevel ? "max(20vw, 300px)" : "max(14vw, 220px)"};
   min-width: 12vw;
   padding-bottom: 0;
   transition: width 0.2s linear;
   border-bottom: 1px solid #E2E6F1;
 
   &:only-child {
-    width: 25vw;
+    width: max(25vw, 300px);
   }
 
   @media screen and (max-width: 1100px) {
-    width: ${props => props.isCurrentLevel ? "30vw" : "15vw"};
+    width: ${props => props.isCurrentLevel ? "max(30vw, 300px)" : "max(15vw, 150px)"};
   }
 `
 export const Title = styled.span`

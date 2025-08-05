@@ -191,6 +191,7 @@ const Analytics = ({
     }
   }, [filters, advancedFilterOptions])
 
+
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>
       <WidgetLoader />
@@ -202,7 +203,6 @@ const Analytics = ({
       <FiltersContainer>
         <AdvancedFilters
           filters={advancedFilterOptions}
-          className="PredictiveAnalyticsFilters"
           disabled={false}
           value={advancedFilters}
           fetchSuggestionsFromParent={false}

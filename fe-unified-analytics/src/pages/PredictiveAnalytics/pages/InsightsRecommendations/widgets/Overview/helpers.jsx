@@ -4,9 +4,9 @@ import ChartTooltip from "../../../../../../components/common/ChartTooltip";
 import { WidgetLabelText } from "../../../../styles";
 
 const LEGENDS = [
-  { label: "High priority", color: "#EF9A9A", key: "high" },
-  { label: "Medium priority", color: "#FFC296", key: "medium" },
-  { label: "Low priority", color: "#C5E08C", key: "low" },
+  { label: "High priority", color: "#7681E8", key: "high" },
+  { label: "Medium priority", color: "#ADB4F1", key: "medium" },
+  { label: "Low priority", color: "#D6D9F8", key: "low" },
 ]
 
 export const getClientChart = (data, config, onFilterChange) => {
@@ -15,7 +15,11 @@ export const getClientChart = (data, config, onFilterChange) => {
     .map(insight => insight.Entity))];
 
   const sortedCategories = [...categories]
-    .sort((a, b) => data.filter(insight => insight.Entity === b).length - data.filter(insight => insight.Entity === a).length)
+    .sort((a, b) => {
+      const aCount = data.filter(insight => insight.Entity === a && insight.Priority === "high").length
+      const bCount = data.filter(insight => insight.Entity === b && insight.Priority === "high").length
+      return bCount - aCount
+    })
 
   const chart = {
     chart: {
@@ -51,7 +55,7 @@ export const getClientChart = (data, config, onFilterChange) => {
       },
       min: 0,
       zIndex: 1,
-      gridLineWidth: 0,
+      gridLineWidth: 1,
       allowDecimals: false
     },
     xAxis: {
@@ -114,9 +118,12 @@ export const getCostCenterChart = (data, config, onFilterChange) => {
     .filter(insight => insight.Category === "cost_center")
     .map(insight => insight.Entity))];
 
-
   const sortedCategories = [...categories]
-    .sort((a, b) => data.filter(insight => insight.Entity === b).length - data.filter(insight => insight.Entity === a).length)
+    .sort((a, b) => {
+      const aCount = data.filter(insight => insight.Entity === a && insight.Priority === "high").length
+      const bCount = data.filter(insight => insight.Entity === b && insight.Priority === "high").length
+      return bCount - aCount
+    })
 
   const chart = {
     chart: {

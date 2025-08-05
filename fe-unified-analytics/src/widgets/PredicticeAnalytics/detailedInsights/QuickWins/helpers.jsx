@@ -4,44 +4,28 @@ import ChartTooltip from '../../../../components/common/ChartTooltip';
 
 import { formatPredictiveMetrics } from '../../../../utils/predictiveAnalyticsFormatters';
 
-export const LEGENDS = [
-  { label: "Very high risk", color: "#FB5C5B", key: "VERY_HIGH_RISK" },
-  { label: "High risk", color: "#FC8170", key: "HIGH_RISK" },
-  { label: "Medium risk", color: "#FFBF94", key: "MEDIUM_RISK" },
-  { label: "Low risk", color: "#A6F0AC", key: "LOW_RISK" },
-  { label: "Very low risk", color: "#85CB8B", key: "VERY_LOW_RISK" },
-]
-
 export const PLOT_LEGENDS = [
   { label: "Average time to fill", color: "#7681E8" },
   { label: "Average fill probability", color: "#82B2F9" },
 ]
 
-export const constructChart = ({ data, config }) => {
-  if (!data?.length || !config) return null
+export const constructChart = ({ data, config, insight }) => {
+  if (!data?.length || !config || !insight) return null
   const categories = [...new Set(data.map(item => item[config.labelKey]))]
 
-  const series = LEGENDS.map((legend) => {
+  const orderIds = JSON.parse(insight?.["Order Ids"]).map(id => id.toString())
+  const series = config.legends.map((legend) => {
     const name = legend.label
     const seriesData = categories.map(category => {
       const entry = data.find(item => item[config.labelKey] === category)
       const avgTimeToFill = entry[config.timeToFillKey]
       const fillProbability = entry[config.fillProbabilityKey]
-      const avgRiskScore = entry[config.riskScoreKey]
-      const label = (() => {
-        if (avgRiskScore > 0.8) {
-          return "Very high risk"
-        } else if (avgRiskScore > 0.6) {
-          return "High risk"
-        } else if (avgRiskScore > 0.4) {
-          return "Medium risk"
-        } else if (avgRiskScore > 0.2) {
-          return "Low risk"
-        } else {
-          return "Very low risk"
+      const color = (() => {
+        if (orderIds.includes(entry["Job ID"])) {
+          return config.legends.find(l => l.label === "High risk orders").color
         }
+        return config.legends.find(l => l.label === "Non high risk orders").color
       })()
-      const color = LEGENDS.find(l => l.label === label).color
       return { x: avgTimeToFill, y: fillProbability, name: category, color, marker: { radius: 6, opacity: 0.5 } }
     })
     return { name, data: seriesData, marker: { symbol: 'circle' } }

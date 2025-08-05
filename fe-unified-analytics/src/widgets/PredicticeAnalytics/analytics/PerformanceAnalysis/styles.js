@@ -33,7 +33,7 @@ export const LegendItem = styled.div`
   gap: 4px;
 `;
 export const LegendLabel = styled.span`
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   color: #718096;
 `;

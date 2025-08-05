@@ -110,7 +110,7 @@ const JobHealthDistribution = ({
           }
         </TitleContainer>
         <SearchBox
-          placeholder={`Search ${selectedDimension?.display.toLocaleLowerCase()}s`}
+          placeholder={selectedDimension?.placeholder || `Search ${selectedDimension?.display.toLocaleLowerCase()}s`}
           value={searchText}
           onChange={setSearchText}
         />

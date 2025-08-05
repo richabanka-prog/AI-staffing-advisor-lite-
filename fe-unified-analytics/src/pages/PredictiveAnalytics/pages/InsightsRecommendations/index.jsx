@@ -166,7 +166,7 @@ const InsightsRecommendations = ({
                     valueKey="display"
                     options={[
                       { key: "client", display: "Client", },
-                      { key: "cost_center", display: "Cost centre", }
+                      { key: "cost_center", display: "Cost center", }
                     ]}
                     selected={selectedView}
                     onChange={handleViewSelection}
@@ -214,11 +214,11 @@ const InsightsRecommendations = ({
             <CardList>
               {
                 insightsByTab.map((insight) => (
-                  <Card key={insight?.Title}>
+                  <Card key={insight?.Title} onClick={() => onDetailedInsights(insight)}>
                     <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
                       <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
                     </CardIcon>
-                    <CardContent onClick={() => onDetailedInsights(insight)}>
+                    <CardContent>
                       <CardTitle>{insight.Title}</CardTitle>
                       <CardDescription>{insight.Description}</CardDescription>
                       <InfoContainer>

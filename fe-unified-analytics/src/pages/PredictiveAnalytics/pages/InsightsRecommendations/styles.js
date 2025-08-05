@@ -28,6 +28,7 @@ export const RightContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+  padding-right: 1rem;
 
   ${Base} {
     background-color: #C5CAE9;

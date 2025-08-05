@@ -61,7 +61,7 @@ const Card = ({
         </Label>
         <Label>
           <Icon name="building" height={16} width={16} />
-          <Description style={{ whiteSpace: "nowrap" }}>Cost centres affected: </Description>
+          <Description style={{ whiteSpace: "nowrap" }}>Cost centers affected: </Description>
           <Title>{costCenters}</Title>
         </Label>
       </LabelsContainer>

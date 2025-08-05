@@ -10,7 +10,7 @@ export const AdvancedFilterContainer = styled.div`
   .SearchFilter {
     position: absolute;
     top: 130%;
-    min-width: 10rem;
+    min-width: 12rem;
     z-index: 5;
   }
 

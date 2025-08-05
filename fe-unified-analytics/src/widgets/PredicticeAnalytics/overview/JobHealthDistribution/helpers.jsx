@@ -69,13 +69,13 @@ const COLORS = [
   }
 ]
 
-const RISK_ORDER = [
-  "VERY_HIGH_RISK",
-  "HIGH_RISK",
-  "MEDIUM_RISK",
-  "LOW_RISK",
-  "VERY_LOW_RISK"
-]
+// const COLORS = [
+//   "#D6D9F8",
+//   "#C8CDF6",
+//   "#ADB4F1",
+//   "#919AEC",
+//   "#7681E8",
+// ]
 
 export const constructChart = ({
   data,
@@ -86,8 +86,8 @@ export const constructChart = ({
   onFilterChange
 }) => {
   if (!data?.length || !config || !dimension || !metric) return null;
-  const filteredCategories = data.filter((item) => item[dimension.column].toLowerCase().includes(search.toLowerCase()))
-  const categories = [...new Set(filteredCategories.map((item) => item[dimension.column]))].slice(0, 50);
+  const filteredCategories = data.filter((item) => item[dimension.column]?.toLowerCase().includes(search.toLowerCase()))
+  const categories = [...new Set(filteredCategories.map((item) => item[dimension.column]))].slice(0, 100);
   const grouped = categories.reduce((acc, category) => {
     const categoryEntries = data.filter((item) => (item[dimension.column] === category));
     return {
@@ -103,13 +103,13 @@ export const constructChart = ({
       const total = categoryEntries.reduce((acc, item) => acc + item[config.countKey], 0);
       return metricEntry > 0 ? (metricEntry / total) * 100 : 0
     }),
-    color: [...COLORS].reverse()[index],
+    color: [...COLORS.reverse()][index],
   }));
 
   const chartOptions = {
     chart: {
       type: 'bar',
-      height: 300,
+      height: 350,
       scrollablePlotArea: {
         minHeight: series?.[0]?.data?.length > 10 ? series?.[0]?.data?.length * 30 : 350,
         opacity: 1

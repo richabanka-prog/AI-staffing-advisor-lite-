@@ -35,15 +35,27 @@ const AdvancedFilters = ({
   }
 
   const handleExtendedFilterSelection = (filter) => {
-    onChange([
-      ...selectedFilters,
-      {
-        key: currentFilter.name,
-        matcher: "is",
-        value: filter.name,
-        field: filter.key
-      }
-    ])
+    const others = selectedFilters.filter(item => item.field !== filter.key)
+    const doesExist = selectedFilters.find(item => item.field === filter.key)
+    if (!!doesExist) {
+      onChange([
+        ...others,
+        {
+          ...doesExist,
+          value: filter.name,
+        }
+      ])
+    } else {
+      onChange([
+        ...selectedFilters,
+        {
+          key: currentFilter.name,
+          matcher: "is",
+          value: filter.name,
+          field: filter.key
+        }
+      ])
+    }
     toggleExtendedFilters(false)
   }
 
@@ -55,7 +67,6 @@ const AdvancedFilters = ({
   const handleLabelClick = (item, index) => {
     toggleExtendedFilters(!isExtendedFiltersOpen)
     setClickedLabelIndex(index)
-    setClickedLabel(item)
     setCurrentFilter(filters?.find(i => i.name === item.key))
   }
 
@@ -126,7 +137,7 @@ const AdvancedFilters = ({
               idKey="id"
               valueKey="name"
               className="SearchFilter"
-              placeholder={`Search ${currentFilter?.name}`}
+              placeholder={`Search ${currentFilter?.name.toLocaleLowerCase()}`}
               onSelect={handleExtendedFilterSelection}
               onClose={() => toggleExtendedFilters(false)}
             />

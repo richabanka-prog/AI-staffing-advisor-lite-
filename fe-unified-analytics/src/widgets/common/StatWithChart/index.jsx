@@ -43,9 +43,9 @@ const StatWithChartWidget = ({
           )
         }
       </Body>
-      {
+      {/* {
         (!data?.length) && <WidgetEmptyState />
-      }
+      } */}
     </StatWithChartWidgetContainer>
   );
 };

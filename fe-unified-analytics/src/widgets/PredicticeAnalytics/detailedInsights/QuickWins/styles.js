@@ -56,6 +56,7 @@ export const ChartContainer = styled.div`
 export const LabelLegends = styled.div`
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
 `;
 export const PlotlineLegends = styled.div`

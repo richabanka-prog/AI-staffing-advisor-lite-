@@ -20,7 +20,11 @@ export const QUICK_WINS_CONFIG_MAP = {
     const category = insight?.Category
     return {
       ...CONFIG,
-      title: category === "client" ? "Client job performance" : "Cost center job performance"
+      title: category === "client" ? "Client job performance" : "Cost center job performance",
+      legends: [
+        { label: "Quick wins orders", color: "#FB5C5B", key: "HIGH_RISK" },
+        { label: "Non quick wins orders", color: "#A0AEC0", key: "NON_HIGH_RISK" },
+      ]
     }
   }
 }

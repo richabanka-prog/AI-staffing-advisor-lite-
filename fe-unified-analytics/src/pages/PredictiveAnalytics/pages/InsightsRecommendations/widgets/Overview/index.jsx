@@ -21,9 +21,9 @@ import {
 import { getClientChart, getCostCenterChart } from "./helpers";
 
 const LEGENDS = [
-  { label: "High priority", color: "#EF9A9A" },
-  { label: "Medium priority", color: "#FFC296" },
-  { label: "Low priority", color: "#C5E08C" },
+  { label: "High priority", color: "#7681E8" },
+  { label: "Medium priority", color: "#ADB4F1" },
+  { label: "Low priority", color: "#D6D9F8" },
 ]
 
 const Overview = ({ data, config, onFilterChange }) => {

@@ -20,16 +20,17 @@ import Title from '../../../../components/common/Title';
 import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
-import { constructChart, LEGENDS, PLOT_LEGENDS } from './helpers';
+import { constructChart, PLOT_LEGENDS } from './helpers';
 
 const QuickWins = ({
   data,
+  insight,
   config,
 }) => {
   const chartOptions = useMemo(() => {
     if (!data?.length || !config) return null
-    return constructChart({ data, config })
-  }, [data, config])
+    return constructChart({ data, config, insight })
+  }, [data, config, insight])
 
   return (
     <QuickWinsContainer isEmpty={!data?.length || !chartOptions}>
@@ -54,7 +55,7 @@ const QuickWins = ({
             <LegendsContainer>
               <LabelLegends>
                 {
-                  LEGENDS.map(legend => (
+                  config.legends.map(legend => (
                     <LegendItem key={legend.key}>
                       <Bullet color={legend.color} />
                       <LegendLabel>{legend.label}</LegendLabel>

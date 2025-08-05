@@ -50,14 +50,6 @@ const ICON_MAP = {
 
 const DetailedInsights = ({ data, onClose }) => {
   const {
-    apiDashboards,
-  } = useGlobalDataStore(
-    useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-    }))
-  );
-
-  const {
     globalFilters,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
@@ -79,10 +71,20 @@ const DetailedInsights = ({ data, onClose }) => {
 
   const tag = JSON.parse(data.Tags)[0]
   const clientOrderMap = JSON.parse(data["Client Order Map"])
+  const costCenterOrderMap = JSON.parse(data["Cost Center Order Map"])
   const jobCategoriesAffected = JSON.parse(data["Job Categories Affeted"])
   const whatHappened = data["What Happened"]
   const whyHappened = JSON.parse(data["Why Happened"])
   const recommendations = JSON.parse(data["Recommendations"])
+
+  const entityAffected = (() => {
+    const entity = data.Category
+    if (entity === "client") {
+      return `${Object.keys(costCenterOrderMap).length} active cost centers affected`
+    } else {
+      return `${Object.keys(clientOrderMap).length} clients affected`
+    }
+  })()
 
   return (
     <DetailedInsightsContainer>
@@ -107,8 +109,8 @@ const DetailedInsights = ({ data, onClose }) => {
           <TopCol>
             <Icon name="building" />
             <TextContainer>
-              <TopLabel>Clients</TopLabel>
-              <TopValue>{Object.keys(clientOrderMap).length} Active Clients Affected</TopValue>
+              <TopLabel>{data.Category === "client" ? "Cost centers" : "Clients"}</TopLabel>
+              <TopValue>{entityAffected}</TopValue>
             </TextContainer>
           </TopCol>
           <span style={{ width: '1px', height: '50%', background: '#E2E8F0' }} />

@@ -40,7 +40,8 @@ export const Footer = styled.div`
 export const Legend = styled.div`
   /* width: 20%; */
   /* height: 2rem; */
-  background: linear-gradient(90deg, #FA5959 0%, #FEC296 50.34%, #85CB8B 100%);
+  /* background: linear-gradient(90deg, #FA5959 0%, #FEC296 50.34%, #85CB8B 100%); */
+  background: linear-gradient(90deg, #7781E8 0%, #D6D9F8 100%);
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;

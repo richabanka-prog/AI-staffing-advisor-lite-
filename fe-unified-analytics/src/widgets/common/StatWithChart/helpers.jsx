@@ -124,10 +124,14 @@ export const parseStat = ({
   }
   const value = (() => {
     if (config?.type === "number") {
-      return formatPredictiveMetrics({ value: data.reduce((acc, item) => acc + parseFloat(item[config?.key]), 0), column: config?.title })
+      const value = data.reduce((acc, item) => acc + parseFloat(item?.[config?.key]) || 0, 0)
+      if (!value) return "N/A"
+      return formatPredictiveMetrics({ value, column: config?.title })
     }
     if (config?.type === "average") {
-      return formatPredictiveMetrics({ value: data.reduce((acc, item) => acc + parseFloat(item[config?.key]), 0) / data.length, column: config?.title })
+      const value = data.reduce((acc, item) => acc + parseFloat(item?.[config?.key] || 0), 0) / data.length
+      if (!value) return "N/A"
+      return formatPredictiveMetrics({ value, column: config?.title })
     }
   })()
 
