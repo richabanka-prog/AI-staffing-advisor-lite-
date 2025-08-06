@@ -84,31 +84,37 @@ export const CONFIG = {
       key: "client",
       display: "Client",
       column: "Client",
+      placeholder: "Search clients"
     },
     {
       key: "cost^_center",
       display: "Cost center",
       column: "Cost center",
+      placeholder: "Search cost centers"
     },
     {
       key: "region",
       display: "Region",
       column: "Region",
+      placeholder: "Search regions"
     },
     {
       key: "branch",
       display: "Branch",
       column: "Branch",
+      placeholder: "Search branches"
     },
     {
       key: "job^_type",
       display: "Job type",
-      column: "Job type"
+      column: "Job type",
+      placeholder: "Search job types"
     },
     {
       "key": "job^_category",
       "display": "Job category",
-      column: "Job category"
+      column: "Job category",
+      placeholder: "Search job categories"
     },
   ],
   "metricOptions": [

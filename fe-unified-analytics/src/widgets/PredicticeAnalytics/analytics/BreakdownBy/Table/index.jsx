@@ -18,6 +18,7 @@ const Legends = ({
   dimension,
   selectedRow,
   onRowSelect,
+  searchText = "",
 }) => {
 
   const columns = useMemo(() => {
@@ -30,7 +31,7 @@ const Legends = ({
 
   const rows = useMemo(() => {
     if (!data?.length || !metric?.column || !dimension?.column) return []
-    const categories = [...new Set(data.map(item => item[dimension.column]))].filter(Boolean)
+    const categories = [...new Set(data.map(item => item[dimension.column]))].filter(Boolean).filter(category => category.toLocaleLowerCase().includes(searchText?.toLocaleLowerCase()))
     return categories.map((category) => {
       const categoryData = data.filter(item => item[dimension.column] === category)
       const metricValue = categoryData.reduce((acc, item) => acc + parseFloat(item[metric?.column]), 0) / categoryData.length
@@ -42,7 +43,7 @@ const Legends = ({
         trendIcon: "greenUp"
       }
     })
-  }, [data, metric, dimension])
+  }, [data, metric, dimension, searchText])
 
   return (
     <LegendsContainer>

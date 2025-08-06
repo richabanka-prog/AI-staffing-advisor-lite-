@@ -1,5 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
-import { RISK_LABEL_MAP } from "../../constants";
+import { FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../constants";
 import {
   ACTIVE_JOBS_CONFIG_MAP,
   RISKY_POSITIONS_CONFIG_MAP,
@@ -14,7 +14,7 @@ import {
 
 const WIDGET_LOCAL_FILTERS = {
   breakdownByDimension: "client",
-  breakdownByMetric: "risk",
+  breakdownByMetric: "overall^_health",
   performanceAnalysisDimension: "client",
   sourcePerformanceType: "Sponsored",
   hiringFunnelSourceType: "Sponsored",
@@ -94,13 +94,13 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 10,
       name: "Risk level",
       field: "riskGroupLabel",
-      options: Object.values(RISK_LABEL_MAP).map(item => ({ id: item.label, name: item.label, key: "riskGroupLabel", label: item.label.toLowerCase() }))
+      options: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase() }))
     },
     {
       id: 11,
       name: "Fill probability",
       field: "fillProbabilityLabel",
-      options: ["Extremely Possible", "Highly Possible", "Slightly Possible", "Possible", "Doubful"].map(item => ({ id: item, name: item, key: "fillProbabilityLabel", label: item.toLowerCase() }))
+      options: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "fillProbabilityLabel", label: value.label.toLowerCase() }))
     },
     {
       id: 12,

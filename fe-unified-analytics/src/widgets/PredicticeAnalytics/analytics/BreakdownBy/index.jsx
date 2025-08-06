@@ -6,6 +6,7 @@ import {
   Body,
   ChartContainer,
   ChartInfoContainer,
+  TableContainer,
 } from './styles';
 
 import Title from '../../../../components/common/Title';
@@ -15,6 +16,7 @@ import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
 import { constructChart } from './helpers';
+import SearchBox from '../../../../components/common/SearchBox';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -31,6 +33,7 @@ const BreakdownBy = ({
   const [selectedDimension, setSelectedDimension] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [selectedRow, setSelectedRow] = useState(null);
+  const [searchText, setSearchText] = useState("");
 
   const chartOptions = useMemo(() => {
     if (!selectedDimension || !selectedMetric || !data?.length || !config || !selectedRow) return null
@@ -111,14 +114,22 @@ const BreakdownBy = ({
       <Body>
         {
           (!!data?.length && selectedDimension && selectedMetric) && (
-            <Table
-              data={data}
-              config={config}
-              metric={selectedMetric}
-              dimension={selectedDimension}
-              selectedRow={selectedRow}
-              onRowSelect={setSelectedRow}
-            />
+            <TableContainer>
+              <SearchBox
+                placeholder={selectedDimension?.placeholder}
+                value={searchText}
+                onChange={setSearchText}
+              />
+              <Table
+                data={data}
+                config={config}
+                metric={selectedMetric}
+                dimension={selectedDimension}
+                selectedRow={selectedRow}
+                searchText={searchText}
+                onRowSelect={setSelectedRow}
+              />
+            </TableContainer>
           )
         }
         {

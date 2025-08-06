@@ -9,8 +9,10 @@ const COLORS = [
   "#649EF5",
   "#82B2F9",
   "#59CEE0",
+  "#7CE0F0",
   "#47BAFB",
-  "#47BAFB"
+  "#85CB8B",
+  "#47BAFB",
 ]
 
 const isStageValid = (stage, config, index) => {

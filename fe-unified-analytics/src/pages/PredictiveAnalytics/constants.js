@@ -70,6 +70,34 @@ export const RISK_LABEL_MAP = {
   }
 }
 
+export const FILL_PROBABILITY_LABEL_MAP = {
+  "POSSIBLE": {
+    label: "Possible",
+    color: "#B42318",
+    bgColor: "#FEF3F2"
+  },
+  "SLIGHTLY POSSIBLE": {
+    label: "Slightly possible",
+    color: "#B42318",
+    bgColor: "#FEF3F2"
+  },
+  "DOUBTFUL": {
+    label: "Doubful",
+    color: "#B54708",
+    bgColor: "#FFFAEB"
+  },
+  "HIGLY POSSIBLE": {
+    label: "Highly possible",
+    bgColor: "#ECFDF3",
+    color: "#027A48"
+  },
+  "EXTERMLY POSSIBLE": {
+    label: "Extremely possible",
+    bgColor: "#ECFDF3",
+    color: "#027A48"
+  }
+}
+
 export const INSIGHT_TAG_MAP = {
   "Quick Win": {
     bgColor: "#E8F5E9",

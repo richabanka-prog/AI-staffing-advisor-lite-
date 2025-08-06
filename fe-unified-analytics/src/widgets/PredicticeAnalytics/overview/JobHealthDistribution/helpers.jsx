@@ -112,7 +112,7 @@ export const constructChart = ({
       type: 'bar',
       height: 350,
       scrollablePlotArea: {
-        minHeight: series?.[0]?.data?.length > 10 ? series?.[0]?.data?.length * 30 : 350,
+        minHeight: series?.[0]?.data?.length > 10 ? series?.[0]?.data?.length * 30 : 360,
         opacity: 1
       }
     },
@@ -135,7 +135,7 @@ export const constructChart = ({
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.x.toLocaleLowerCase().charAt(0).toUpperCase() + this.x.toLocaleLowerCase().slice(1)}
-            label={this.series.name}
+            label={this.series.name.toLocaleLowerCase().charAt(0).toUpperCase() + this.series.name.toLocaleLowerCase().slice(1)}
             value={value}
           />
         );

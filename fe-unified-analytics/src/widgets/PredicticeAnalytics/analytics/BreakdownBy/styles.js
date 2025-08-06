@@ -20,7 +20,6 @@ export const Header = styled.div`
 `;
 export const Body = styled.div`
   display: flex;
-  align-items: center;
   gap: 2rem;
   flex: 1;
   height: 100%;
@@ -40,4 +39,10 @@ export const ChartInfoContainer = styled.div`
   color: #3D4759;
   font-size: 14px;
   font-weight: 400;
+`;
+
+export const TableContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 `;

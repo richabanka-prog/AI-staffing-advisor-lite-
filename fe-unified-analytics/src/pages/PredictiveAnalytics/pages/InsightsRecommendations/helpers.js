@@ -9,13 +9,13 @@ export const getAdvancedFilterOptions = (type, suggestions) => {
         id: 7,
         name: "Client",
         field: "client",
-        options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client" })) || []
+        options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
       },
       {
         id: 4,
         name: "Priority",
         field: "priority",
-        options: Object.keys(PRIORITY_COLOR_MAP).map(item => ({ id: item, name: item, key: "priority" })) || []
+        options: Object.keys(PRIORITY_COLOR_MAP).map(item => ({ id: item, name: item, key: "priority", label: item.toLowerCase() })) || []
       },
     ]
   }
@@ -24,13 +24,13 @@ export const getAdvancedFilterOptions = (type, suggestions) => {
       id: 7,
       name: "Cost center",
       field: "costCenter",
-      options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter" })) || []
+      options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
     },
     {
       id: 4,
       name: "Priority",
       field: "priority",
-      options: Object.keys(PRIORITY_COLOR_MAP).map(item => ({ id: item, name: item, key: "priority" })) || []
+      options: Object.keys(PRIORITY_COLOR_MAP).map(item => ({ id: item, name: item, key: "priority", label: item.toLowerCase() })) || []
     },
   ]
 };

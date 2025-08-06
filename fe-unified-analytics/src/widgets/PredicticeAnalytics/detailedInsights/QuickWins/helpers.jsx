@@ -95,7 +95,7 @@ export const constructChart = ({ data, config, insight }) => {
     },
     plotOptions: {
       scatter: {
-        opacity: 0.2,
+        opacity: 0.3,
         marker: {
           symbol: 'circle',
           states: {

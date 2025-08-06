@@ -10,6 +10,7 @@ import {
 import DataTable from "../../../../components/common/DataTable";
 import Pagination from "../../../../components/common/Pagination";
 import SearchBox from "../../../../components/common/SearchBox";
+import Title from "../../../../components/common/Title";
 
 import { getColumns } from "./helpers";
 
@@ -30,11 +31,12 @@ const BreakdownTable = ({
   return (
     <BreakdownTableContainer>
       <Header>
+        <Title text={config?.title || "Breakdown table"} />
         <SearchBox
-          placeholder={"Search jobs"}
+          placeholder={"Search orders"}
           value={searchText}
           onChange={setSearchText}
-          searchBoxContainerStyle={{ padding: "0.5rem 1rem" }}
+          searchBoxContainerStyle={{ padding: "0.5rem 1rem", width: "50%" }}
         />
       </Header>
       {

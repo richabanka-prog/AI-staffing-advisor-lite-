@@ -132,7 +132,8 @@ const InsightsRecommendations = ({
           key: filter.name,
           matcher: "is",
           value: filters[filter.field],
-          field: filter.field
+          field: filter.field,
+          label: filters[filter.field].toLocaleLowerCase()
         })),
     ])
   }
@@ -140,16 +141,21 @@ const InsightsRecommendations = ({
   useEffect(() => {
     if (insight) {
       const tag = JSON.parse(insight.Tags)[0]
-      setSelectedTab(tag)
+      if (tabs.find(t => t.key === tag)) {
+        setSelectedTab(tag)
+        return
+      } else {
+        setSelectedTab("All")
+      }
     }
-  }, [insight])
+  }, [insight, tabs])
 
   return (
     <Container>
       {
         (!isInsightsLoading && !!insights?.length) && (
           <>
-            <Overview data={insights} config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter" }} onFilterChange={handleFilterChange} />
+            <Overview data={insights} config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }} onFilterChange={handleFilterChange} />
             <Header>
               <FiltersContainer>
                 <AdvancedFilters

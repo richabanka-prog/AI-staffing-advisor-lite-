@@ -101,9 +101,9 @@ export const getClientChart = (data, config, onFilterChange) => {
         },
         events: {
           click: (e) => {
-            console.log({ e: e.point })
             onFilterChange({
-              [config.clientFilterKey]: e.point.category
+              [config.clientFilterKey]: e.point.category,
+              [config.priorityFilterKey]: e.point.series.name.split(" ")[0].toLowerCase()
             })
           }
         }
@@ -213,7 +213,8 @@ export const getCostCenterChart = (data, config, onFilterChange) => {
           click: (e) => {
             console.log({ e: e.point })
             onFilterChange({
-              [config.costCenterFilterKey]: e.point.category
+              [config.costCenterFilterKey]: e.point.category,
+              [config.priorityFilterKey]: e.point.series.name.split(" ")[0].toLowerCase()
             })
           }
         }

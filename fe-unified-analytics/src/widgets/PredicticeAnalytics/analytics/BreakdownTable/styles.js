@@ -8,19 +8,20 @@ export const BreakdownTableContainer = styled.div`
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
+  gap: 1rem;
   /* height: 100%;
   overflow: auto; */
   flex: 1;
 
   ${SearchBoxContainer} {
-    flex: 1;
-    width: 100%;
+    width: 50%;
   }
 `;
 export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 2rem;
 `;
 export const TitleContainer = styled.div`
   display: flex;

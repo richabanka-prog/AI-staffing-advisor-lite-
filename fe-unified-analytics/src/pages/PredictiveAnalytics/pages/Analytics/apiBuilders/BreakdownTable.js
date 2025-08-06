@@ -2,7 +2,7 @@ import BreakdownTable from "../../../../../widgets/PredicticeAnalytics/analytics
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "tableSourceType", localKey: "sourceType" },
+  // { globalKey: "tableSourceType", localKey: "sourceType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -73,6 +73,7 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const CONFIG = {
+  title: "Orders breakdown",
   filterTargets: [
     { globalKey: "tableSourceType", localKey: "source" },
   ]
