@@ -80,7 +80,8 @@ export const CONFIG = {
   "options": [
     { "key": "Average Time to Fill(in days)", "display": "Time to fill", type: "average", suffix: "days", label: "Avg time to fill" },
     { "key": "Fill Probability", "display": "Fill probability", type: "percentage", suffix: "%", label: "Avg fill probability" },
-    { "key": "Risk Score", "display": "Risk score", type: "percentage", suffix: "%", label: "Avg risk score" }
+    { "key": "Risk Score", "display": "Risk score", type: "percentage", suffix: "%", label: "Avg risk score" },
+    { "key": "Overall Health", "display": "Overall health", type: "percentage", suffix: "%", label: "Avg overall health" }
   ],
   filterTargets: [
     { globalKey: "sourcePerformanceType", localKey: "source" },
