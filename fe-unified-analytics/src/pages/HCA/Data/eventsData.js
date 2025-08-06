@@ -798,8 +798,7 @@ export const HiringFunnelData = [
      conversionKey: "Conversion from previous state",
      dropKey: "Drop from previous state",
    },
-   viewMoreDisabled: false,
-   showLogScale: true,
+   viewMoreDisabled: false
  };
 
  

@@ -662,7 +662,6 @@ export const HiringFunnelData = [
 
 export const HiringFunnelConfig = {
   showTitle: true,
-  showLogScale: false,
   title: "Hiring funnel",
   viewMore: true,
   dataConfig: {
@@ -672,7 +671,7 @@ export const HiringFunnelConfig = {
     dropKey: "Drop from previous state",
   },
   viewMoreDisabled: false,
-  showLogScale: true,
+  showLogScale: false,
 };
 
 export const BreakdownByData = [

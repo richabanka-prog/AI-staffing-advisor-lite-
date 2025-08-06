@@ -7,7 +7,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey,
 } from "../../../../../utils/helpers";
-import { InnerText, SubInnerText, Text, TextContainer, Title, TooltipContainer } from "./styles";
+import { InnerText, SubInnerText } from "./styles";
 
 const isDataEmpty = ({ data, filter }) => {
   if (!data?.length || !filter) return true;

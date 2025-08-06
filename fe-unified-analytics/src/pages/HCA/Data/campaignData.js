@@ -661,7 +661,6 @@ export const HiringFunnelData = [
 
 export const HiringFunnelConfig = {
   showTitle: true,
-  showLogScale: false,
   title: "Campaign hiring funnel",
   viewMore: true,
   dataConfig: {
@@ -671,7 +670,7 @@ export const HiringFunnelConfig = {
     dropKey: "Drop from previous state",
   },
   viewMoreDisabled: false,
-  showLogScale: true,
+  showLogScale: false,
 };
 
 export const YourCampaignAttributionData = [
@@ -764,10 +763,10 @@ export const ActiveCampaignPerformanceSummaryConfig = {
 export const CampaignBreakdownTableData = {
    title: "Campaign breakdown",
    filters: [
-    {
-      key: "All Campaigns",
-      title: "All Campaigns",
-    },
+     {
+       key: "Programmatic Campaigns",
+       title: "Programmatic Campaigns",
+     },
     {
       key: "Sourcing Campaigns",
       title: "Sourcing Campaigns",
@@ -776,10 +775,6 @@ export const CampaignBreakdownTableData = {
       key: "Hospital Closure Campaigns",
       title: "Hospital Closure Campaigns",
     },
-    {
-      key: "Programmatic Campaigns",
-      title: "Programmatic Campaigns",
-    }
    ],
    columns: [
      {
@@ -842,10 +837,10 @@ export const CampaignBreakdownTableData = {
        key: "Cost (Per Source)",
        type: "currency",
      },
-     {
-       key: "Campaigns",
-       type: "number",
-     },
+    //  {
+    //    key: "Campaigns",
+    //    type: "number",
+    //  },
    ],
    rows: [
      ["TX Nursing Summit", 187, "$2,456", 1389, 767, 2156, 987, 260, "$1.77", "$1.14", "$2.49", "$2.49", "3.04%", "3.78%", "$34", 8],

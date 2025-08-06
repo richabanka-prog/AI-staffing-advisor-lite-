@@ -491,7 +491,7 @@ export const HiringFunnelData = [
      dropKey: "Drop from previous state",
    },
    viewMoreDisabled: false,
-   showLogScale: true,
+   showLogScale: false,
  };
 
  export const PriorityAlertData = [

@@ -65,18 +65,14 @@ const getSeriesData = (data, config) => {
     ...data.map((item) => ({
       y:
         item.value === 0
-          ? config?.showLogScale
-            ? 0.02
-            : item.value
+          ? 1
           : item.value,
       name: item.name,
     })),
     {
       y:
         data[data.length - 1].value === 0
-          ? config?.showLogScale
-            ? 0.02
-            : data[data.length - 1].value
+          ? 1
           : data[data.length - 1].value,
       name: data[data.length - 1].name,
     },
