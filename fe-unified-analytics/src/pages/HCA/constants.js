@@ -48,6 +48,10 @@ export const HCA_ADVANCED_FILTERS = {
       {
          title: "Event Type",
          key: "event_type"
+      },
+      {
+         title: "Event Name",
+         key: "event_name"
       }
    ],
    "landing-pages": [

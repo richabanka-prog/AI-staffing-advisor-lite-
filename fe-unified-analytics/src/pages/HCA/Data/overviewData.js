@@ -11,7 +11,7 @@ export const CampaignSummaryData = [
       {
         key: "Open Tickets",
         type: "number",
-        value: 156,
+        value: 33,
       }
     ]
   }
@@ -25,12 +25,12 @@ export const EventSummaryData = [
       {
         key: "Active Events",
         type: "number",
-        value: 67,
+        value: 164,
       },
       {
         key: "Open Tickets",
         type: "number",
-        value: 89,
+        value: 27,
       }
     ]
   }
@@ -54,7 +54,7 @@ export const LandingPageSummaryData = [
       {
         key: "Open Tickets",
         type: "number",
-        value: 23,
+        value: 20,
       }
     ]
   }
@@ -76,7 +76,7 @@ export const OverviewData = [
     "TotalDivisions Diff": -2,
     TotalHospitals: 190,
     "TotalHospitals Diff": 5,
-    TotalCES: 13,
+    TotalCES: 23,
     "TotalCES Diff": 1,
   },
 ];
@@ -95,7 +95,8 @@ export const OverviewConfig = {
       diffKey: "TotalDivisions Diff",
       showDecimal: false,
       showDiffIcon: true,
-      diffSuffixText: "behind hiring target"
+      diffSuffixText: "behind hiring target",
+      isNormalDiff: true,
     },
     {
       title: "Total Hospitals",
@@ -104,7 +105,8 @@ export const OverviewConfig = {
       diffKey: "TotalHospitals Diff",
       showDiffIcon: true,
       showDecimal: false,
-      diffSuffixText: "new facilities added"
+      diffSuffixText: "new facilities added",
+      isNormalDiff: true,
     },
     {
       title: "Total CES",
@@ -113,7 +115,8 @@ export const OverviewConfig = {
       diffKey: "TotalCES Diff",
       showDecimal: false,
       showDiffIcon: false,
-      diffSuffixText: "new specialist hired"
+      diffSuffixText: "new specialist hired",
+      isNormalDiff: true,
     },
   ],
 };
@@ -123,42 +126,42 @@ export const PerformanceOverviewData = [
     "Prev Current": "Previous",
     Date: "2025-07-18",
     "Total Attendees": 1845,
-    Applications: 2134,
+    Applications: 1134,
     Hires: 298,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-19",
     "Total Attendees": 2201,
-    Applications: 2456,
+    Applications: 1456,
     Hires: 312,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-20",
     "Total Attendees": 1967,
-    Applications: 2287,
+    Applications: 1287,
     Hires: 289,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-21",
     "Total Attendees": 2134,
-    Applications: 2698,
+    Applications: 1698,
     Hires: 334,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-22",
     "Total Attendees": 2389,
-    Applications: 2143,
+    Applications: 1143,
     Hires: 278,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-23",
     "Total Attendees": 2876,
-    Applications: 3124,
+    Applications: 1124,
     Hires: 398,
   },
   {
@@ -172,50 +175,50 @@ export const PerformanceOverviewData = [
     "Prev Current": "Current",
     Date: "2025-07-25",
     "Total Attendees": 3421,
-    Applications: 3456,
-    Hires: 412,
+    Applications: 1773,
+    Hires: 380,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-26",
     "Total Attendees": 2967,
-    Applications: 3298,
-    Hires: 389,
+    Applications: 1692,
+    Hires: 359,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-27",
     "Total Attendees": 3234,
-    Applications: 3567,
-    Hires: 423,
+    Applications: 1830,
+    Hires: 390,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-28",
     "Total Attendees": 3187,
-    Applications: 3789,
-    Hires: 445,
+    Applications: 1944,
+    Hires: 410,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-29",
     "Total Attendees": 2876,
-    Applications: 3234,
-    Hires: 387,
+    Applications: 1659,
+    Hires: 357,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-30",
     "Total Attendees": 1567,
-    Applications: 4123,
-    Hires: 489,
+    Applications: 2115,
+    Hires: 451,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-31",
     "Total Attendees": 987,
-    Applications: 2876,
-    Hires: 312,
+    Applications: 1476,
+    Hires: 287,
   },
 ];
 
@@ -913,7 +916,7 @@ export const DivisionPerformanceAlertConfig = {
   width: "200px",
   title: "Division performance alert",
   subTitle:
-    "Texas Division is 325 hires behind target, followed by Florida (145) and Gulf Coast (144)",
+    "Texas Division is 325 hires behind target, followed by Florida (145) and Gulf Coast (144), consider starting new campaigns and plan for events to fill this defecit.",
   subTitleHeading: "5 of 14 Divisions Below Q3 Hiring Target",
   colors: ["#3f51b5", "#2196f3"],
   valueKeys: ["Target", "Current"],

@@ -33,15 +33,17 @@ export const OverviewConfig = {
       diffKey: "ActiveEvents Diff",
       showDecimal: false,
       showDiffIcon: true,
+      isNormalDiff: true,
     },
     {
-      title: "ActiveLanding Pages",
+      title: "Active Landing Pages",
       metricKey: "LandingPages",
       icon: "jobs",
       diffKey: "LandingPages Diff",
       showDecimal: false,
       diffType: "percentage",
       showDiffIcon: true,
+      isNormalDiff: true,
     },
     {
       title: "Open Workfront Tickets",
@@ -50,6 +52,7 @@ export const OverviewConfig = {
       diffKey: "OpenWorkfrontTickets Diff",
       showDecimal: false,
       showDiffIcon: true,
+      isNormalDiff: true,
     },
   ],
 };
@@ -207,7 +210,7 @@ export const PerformanceOverviewConfig = {
       key: "Total Attendees",
       type: "number",
       diffType: "normal",
-      parseType: "average",
+      parseType: "sum",
     },
     {
       title: "Applications",

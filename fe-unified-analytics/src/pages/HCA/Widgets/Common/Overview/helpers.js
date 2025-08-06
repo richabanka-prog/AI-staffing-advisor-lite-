@@ -14,7 +14,8 @@ const getDesciptionFields = (item) => {
       description: "No change from previous period"
     }
   } else if (!!item.diffValue) {
-    const img = item.diffValue >= 0 ? getIconUrl("greenUp") : getIconUrl("redDown")
+    const isNormalDiff = item?.isNormalDiff
+    const img = item.diffValue >= 0 ? (isNormalDiff ? getIconUrl("greenUp") : getIconUrl("redUp")) : (isNormalDiff ? getIconUrl("redDown") : getIconUrl("greenDown"))
     if(item.diffType === "percentage") {
       return {
         descriptionImgSrc: img,
@@ -54,7 +55,8 @@ export const parseOverviewData = (data, config) => {
         minDecimalNo: item?.showDecimal ? 2 : 0,
       }),
       actualValue: data[item?.metricKey],
-      icon: item?.icon || item.title.toLowerCase()
+      icon: item?.icon || item.title.toLowerCase(),
+      isNormalDiff: item?.isNormalDiff
     }
     return {
       ...fields,

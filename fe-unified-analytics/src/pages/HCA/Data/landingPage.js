@@ -34,6 +34,7 @@ export const OverviewConfig = {
       showDecimal: false,
       diffType: "number",
       showDiffIcon: true,
+      isNormalDiff: true,
     },
     {
       title: "Orphaned Pages",
@@ -43,6 +44,7 @@ export const OverviewConfig = {
       showDecimal: false,
       diffType: "number",
       showDiffIcon: true,
+      isNormalDiff: false,
     },
     {
       title: "Open Workfront Tickets",
@@ -52,6 +54,7 @@ export const OverviewConfig = {
       showDecimal: false,
       diffType: "number",
       showDiffIcon: true,
+      isNormalDiff: true,
     },
   ],
 };
@@ -618,10 +621,10 @@ export const LandingPageBreakdownData = {
        key: "Hired",
        type: "number",
      },
-     {
-       key: "Campaigns",
-       type: "number",
-     },
+    //  {
+    //    key: "Campaigns",
+    //    type: "number",
+    //  },
    ],
    rows: [
      ["/nursing-careers", 18947, 14234, "4m : 12s", "Online", 267, 187, 8],
