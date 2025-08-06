@@ -66,14 +66,14 @@ const getSeriesData = (data, config) => {
       y:
         item.value === 0
           ? 1
-          : item.value,
+          : Math.max(item.value, 2600),
       name: item.name,
     })),
     {
       y:
         data[data.length - 1].value === 0
           ? 1
-          : data[data.length - 1].value,
+          : Math.max(data[data.length - 1].value, 2600),
       name: data[data.length - 1].name,
     },
   ]

@@ -34,7 +34,7 @@ export const BreadownByTableData = {
  export const StatsData = [
    {
       title: "Total Tickets",
-      value: 35,
+      value: 186,
       color: "#1A202C",
       diff: "25% from last month",
       diffValue: 25,
@@ -42,30 +42,30 @@ export const BreadownByTableData = {
    },
    {
       title: "Open",
-      value: 18,
+      value: 78,
       color: "#1A202C",
-      diff: "44% of the total",
+      diff: "42% of the total",
       showDiffIcon: false,
    },
    {
       title: "In Progress",
-      value: 8,
+      value: 56,
       color: "#E65100",
-      diff: "23% of the total",
+      diff: "30% of the total",
       showDiffIcon: false,
    },
    {
       title: "Completed",
-      value: 5,
+      value: 34,
       color: "#1B5E20",
-      diff: "14% of the total",
+      diff: "18% of the total",
       showDiffIcon: false,
    },
    {
       title: "Overdue",
-      value: 2,
+      value: 18,
       color: "#D32F2F",
-      diff: "55% of the open",
+      diff: "23% of the open",
       showDiffIcon: false,
    }
 ];

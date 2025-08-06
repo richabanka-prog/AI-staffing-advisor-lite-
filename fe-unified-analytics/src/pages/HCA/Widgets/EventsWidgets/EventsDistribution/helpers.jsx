@@ -178,7 +178,7 @@ export const constructChart = ({
   return {
     chart: {
       height: 300,
-      width: 700,
+      width: 600,
       panning: true,
       panKey: "shift",
       zoomType: "x",
@@ -340,8 +340,9 @@ export const constructPieChart = ({ data, selectedFilter, config }) => {
      chart: {
        type: "pie",
        height: 400,
-       width: 500,
-       spacing: [10, 60, 10, 0],
+       width: 600,
+      //  spacing: [10, 140, 10, 0],
+       spacing: [0, 0, 0, 0],
      },
      credits: {
        enabled: false,

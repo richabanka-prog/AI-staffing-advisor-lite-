@@ -29,7 +29,7 @@ export const OverviewConfig = {
     {
       title: "Active Pages",
       metricKey: "ActivePages",
-      icon: "spend",
+      icon: "clicks-outlined",
       diffKey: "ActivePages Diff",
       showDecimal: false,
       diffType: "number",
@@ -39,7 +39,7 @@ export const OverviewConfig = {
     {
       title: "Orphaned Pages",
       metricKey: "OrphanedPages",
-      icon: "jobs",
+      icon: "calendar-round-green",
       diffKey: "OrphanedPages Diff",
       showDecimal: false,
       diffType: "number",
@@ -63,99 +63,99 @@ export const PerformanceOverviewData = [
   {
     "Prev Current": "Previous",
     Date: "2025-07-18",
-    "Total Visits": 34567,
-    "Total Visitors": 28734,
+    "Total Visits": 1500,
+    "Unique Visitors": 8500,
     "Avg Time Spent": 187,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-19",
-    "Total Visits": 37821,
-    "Total Visitors": 31245,
+    "Total Visits": 3800,
+    "Unique Visitors": 9200,
     "Avg Time Spent": 201,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-20",
-    "Total Visits": 35983,
-    "Total Visitors": 29876,
+    "Total Visits": 13200,
+    "Unique Visitors": 900,
     "Avg Time Spent": 195,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-21",
-    "Total Visits": 41234,
-    "Total Visitors": 33567,
+    "Total Visits": 14500,
+    "Unique Visitors": 800,
     "Avg Time Spent": 178,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-22",
-    "Total Visits": 39654,
-    "Total Visitors": 32198,
+    "Total Visits": 14100,
+    "Unique Visitors": 9500,
     "Avg Time Spent": 189,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-23",
-    "Total Visits": 43876,
-    "Total Visitors": 35987,
+    "Total Visits": 15200,
+    "Unique Visitors": 10200,
     "Avg Time Spent": 206,
   },
   {
     "Prev Current": "Previous",
     Date: "2025-07-24",
-    "Total Visits": 46321,
-    "Total Visitors": 37654,
+    "Total Visits": 15800,
+    "Unique Visitors": 10600,
     "Avg Time Spent": 198,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-25",
-    "Total Visits": 49876,
-    "Total Visitors": 40123,
+    "Total Visits": 13200,
+    "Unique Visitors": 8142,
     "Avg Time Spent": 213,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-26",
-    "Total Visits": 47234,
-    "Total Visitors": 38567,
+    "Total Visits": 12800,
+    "Unique Visitors": 7890,
     "Avg Time Spent": 192,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-27",
-    "Total Visits": 51234,
-    "Total Visitors": 41876,
+    "Total Visits": 13800,
+    "Unique Visitors": 8520,
     "Avg Time Spent": 218,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-28",
-    "Total Visits": 48765,
-    "Total Visitors": 39234,
+    "Total Visits": 13100,
+    "Unique Visitors": 8090,
     "Avg Time Spent": 205,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-29",
-    "Total Visits": 45123,
-    "Total Visitors": 36789,
+    "Total Visits": 12200,
+    "Unique Visitors": 7530,
     "Avg Time Spent": 186,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-30",
-    "Total Visits": 52678,
-    "Total Visitors": 42567,
+    "Total Visits": 14200,
+    "Unique Visitors": 8760,
     "Avg Time Spent": 224,
   },
   {
     "Prev Current": "Current",
     Date: "2025-07-31",
-    "Total Visits": 38945,
-    "Total Visitors": 31234,
+    "Total Visits": 11267,
+    "Unique Visitors": 8110,
     "Avg Time Spent": 179,
   },
 ];
@@ -180,8 +180,8 @@ export const PerformanceOverviewConfig = {
       parseType: "sum",
     },
     {
-      title: "Total Visitors",
-      key: "Total Visitors",
+      title: "Unique Visitors",
+      key: "Unique Visitors",
       type: "number",
       diffType: "normal",
       parseType: "sum",
@@ -433,96 +433,95 @@ export const ApplyConversionRateByKeywordConfig = {
   yAxisLabel: "Rate (%)",
 };
 
-
 export const HiringFunnelData = [
-   {
-     Metric: "Visits",
-     SortBy: 0,
-     Values: 127000,
-     "Conversion from previous state": null,
-     "Drop from previous state": null,
-   },
-   {
-     Metric: "Leads",
-     SortBy: 1,
-     Values: 31767,
-     "Conversion from previous state": "25.0%",
-     "Drop from previous state": "75%",
-   },
-   {
-     Metric: "Application start",
-     SortBy: 2,
-     Values: 18561,
-     "Conversion from previous state": "58.4%",
-     "Drop from previous state": "42%",
-   },
-   {
-     Metric: "Application finish",
-     SortBy: 3,
-     Values: 12489,
-     "Conversion from previous state": "67.3%",
-     "Drop from previous state": "33%",
-   },
-   {
-     Metric: "Interview",
-     SortBy: 4,
-     Values: 2498,
-     "Conversion from previous state": "20.0%",
-     "Drop from previous state": "80%",
-   },
-   {
-     Metric: "Hire",
-     SortBy: 5,
-     Values: 2634,
-     "Conversion from previous state": "10.5%",
-     "Drop from previous state": "89%",
-   },
- ];
- 
- export const HiringFunnelConfig = {
-   showTitle: true,
-   showLogScale: false,
-   title: "Landing page hiring funnel",
-   viewMore: true,
-   dataConfig: {
-     titleKey: "Metric",
-     statKey: "Values",
-     conversionKey: "Conversion from previous state",
-     dropKey: "Drop from previous state",
-   },
-   viewMoreDisabled: false,
-   showLogScale: false,
- };
+  {
+    Metric: "Visits",
+    SortBy: 0,
+    Values: 57042,
+    "Conversion from previous state": null,
+    "Drop from previous state": null,
+  },
+  {
+    Metric: "Leads",
+    SortBy: 1,
+    Values: 31767,
+    "Conversion from previous state": "25.0%",
+    "Drop from previous state": "50%",
+  },
+  {
+    Metric: "Application start",
+    SortBy: 2,
+    Values: 18561,
+    "Conversion from previous state": "58.4%",
+    "Drop from previous state": "42%",
+  },
+  {
+    Metric: "Application finish",
+    SortBy: 3,
+    Values: 12489,
+    "Conversion from previous state": "67.3%",
+    "Drop from previous state": "33%",
+  },
+  {
+    Metric: "Interview",
+    SortBy: 4,
+    Values: 6498,
+    "Conversion from previous state": "20.0%",
+    "Drop from previous state": "48%",
+  },
+  {
+    Metric: "Hire",
+    SortBy: 5,
+    Values: 2634,
+    "Conversion from previous state": "10.6%",
+    "Drop from previous state": "59%",
+  },
+];
 
- export const PriorityAlertData = [
-   {
-     Name: "Healthy",
-     Value: 134,
-   },
-   {
-     Name: "Medium Priority",
-     Value: 42,
-   },
-   {
-     Name: "High Priority",
-     Value: 34,
-   }
- ];
- 
- export const PriorityAlertConfig = {
-   showTitle: true,
-   showSubtitle: true,
-   title: "Priority alert for your facilities",
-   subTitle: `
+export const HiringFunnelConfig = {
+  showTitle: true,
+  showLogScale: false,
+  title: "Landing page hiring funnel",
+  viewMore: true,
+  dataConfig: {
+    titleKey: "Metric",
+    statKey: "Values",
+    conversionKey: "Conversion from previous state",
+    dropKey: "Drop from previous state",
+  },
+  viewMoreDisabled: false,
+  showLogScale: false,
+};
+
+export const PriorityAlertData = [
+  {
+    Name: "Healthy",
+    Value: 134,
+  },
+  {
+    Name: "Medium Priority",
+    Value: 42,
+  },
+  {
+    Name: "High Priority",
+    Value: 34,
+  },
+];
+
+export const PriorityAlertConfig = {
+  showTitle: true,
+  showSubtitle: true,
+  title: "Priority alert for your facilities",
+  subTitle: `
     <span style="color: #6B7280; font-weight: 600; font-size: 14px;">Medical City Dallas: 12 nursing positions no qualified apps in 7 days.</span> 
     Houston Methodist: 8 lab tech positions no apps in 14 days.
    Early hard-to-fill indicators - consider targeted event campaign.`,
-   colors: ["#59CEE0", "#649EF5", "#7681E8", "#A0AEC0"],
-   valueKey: "Value",
-   columnKey: "Name",
-   width: "200px",
-   orientation: "horizontal",
- };
+  colors: ["#59CEE0", "#649EF5", "#7681E8", "#A0AEC0"],
+  valueKey: "Value",
+  columnKey: "Name",
+  width: "200px",
+  orientation: "horizontal",
+};
 
 export const YourFacilityPagesPerformanceData = [
   {
@@ -540,7 +539,7 @@ export const YourFacilityPagesPerformanceData = [
   {
     Division: "Team Average",
     Cost: 2.8,
-  }
+  },
 ];
 
 export const YourFacilityPagesPerformanceConfig = {
@@ -591,51 +590,60 @@ export const TrafficSourceSearchPerformanceConfig = {
 };
 
 export const LandingPageBreakdownData = {
-   title: "Landing page breakdown",
-   columns: [
-     {
-       key: "Landing page",
-       type: "link",
-     },
-     {
-       key: "Total visitors",
-       type: "number",
-     },
-     {
-       key: "Unique Visitors",
-       type: "number",
-     },
-     {
-       key: "Average time spent",
-       type: "duration",
-     },
-     {
-       key: "Type",
-       type: "text",
-     },
-     {
-       key: "Interviewed",
-       type: "number",
-     },
-     {
-       key: "Hired",
-       type: "number",
-     },
+  title: "Landing page breakdown",
+  columns: [
+    {
+      key: "Landing page",
+      type: "link",
+    },
+    {
+      key: "Total visitors",
+      type: "number",
+    },
+    {
+      key: "Unique Visitors",
+      type: "number",
+    },
+    {
+      key: "Average time spent",
+      type: "duration",
+    },
+    {
+      key: "Type",
+      type: "text",
+    },
+    {
+      key: "Interviewed",
+      type: "number",
+    },
+    {
+      key: "Hired",
+      type: "number",
+    },
     //  {
     //    key: "Campaigns",
     //    type: "number",
     //  },
-   ],
-   rows: [
-     ["/nursing-careers", 18947, 14234, "4m : 12s", "Online", 267, 187, 8],
-     ["/healthcare-opportunities", 15678, 12456, "3m : 45s", "Hiring", 234, 142, 6],
-     ["/rn-opportunities", 12345, 9876, "3m : 28s", "Mixer", 189, 123, 5],
-     ["/medical-careers", 16789, 13234, "4m : 01s", "Hiring", 298, 168, 7],
-     ["/health-unite", 9876, 7654, "2m : 56s", "Online", 156, 108, 4],
-     ["/virginia-health", 13456, 10789, "3m : 34s", "Online", 223, 154, 6],
-     ["/tennessee-health", 11234, 8967, "3m : 17s", "Hiring", 198, 132, 5],
-     ["/south-atlantic-health", 17456, 14123, "4m : 23s", "Online", 334, 198, 8],
-     ["/texas-regional", 8765, 6987, "2m : 48s", "Mixer", 134, 89, 3],
-     ["/florida-coastal", 7543, 5876, "2m : 35s", "Mixer", 112, 76, 3],
-   ],
- };
+  ],
+  rows: [
+    ["/nursing-careers", 18947, 14234, "4m : 12s", "Online", 267, 187, 8],
+    [
+      "/healthcare-opportunities",
+      15678,
+      12456,
+      "3m : 45s",
+      "Hiring",
+      234,
+      142,
+      6,
+    ],
+    ["/rn-opportunities", 12345, 9876, "3m : 28s", "Mixer", 189, 123, 5],
+    ["/medical-careers", 16789, 13234, "4m : 01s", "Hiring", 298, 168, 7],
+    ["/health-unite", 9876, 7654, "2m : 56s", "Online", 156, 108, 4],
+    ["/virginia-health", 13456, 10789, "3m : 34s", "Online", 223, 154, 6],
+    ["/tennessee-health", 11234, 8967, "3m : 17s", "Hiring", 198, 132, 5],
+    ["/south-atlantic-health", 17456, 14123, "4m : 23s", "Online", 334, 198, 8],
+    ["/texas-regional", 8765, 6987, "2m : 48s", "Mixer", 134, 89, 3],
+    ["/florida-coastal", 7543, 5876, "2m : 35s", "Mixer", 112, 76, 3],
+  ],
+};
