@@ -4,6 +4,7 @@ import { TooltipContainer, TooltipContent, TooltipTarget, Box, ValueText } from 
 
 const TextWithTooltip = ({
 	value,
+   tooltipText = value,
    position = "top"
 }) => {
 	const [isHovering, toggleHovering] = useState(false);
@@ -37,7 +38,7 @@ const TextWithTooltip = ({
 				{
 					isHovering && (
 						<TooltipContent className={`content-${position}`}>
-							<Box className={`box-${position}`}>{value}</Box>
+							<Box className={`box-${position}`} dangerouslySetInnerHTML={{ __html: tooltipText }} />
 						</TooltipContent>
 					)
 				}

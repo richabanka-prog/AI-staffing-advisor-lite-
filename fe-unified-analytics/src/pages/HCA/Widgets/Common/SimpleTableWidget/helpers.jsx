@@ -1,5 +1,4 @@
 import React from "react";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../../utils/helpers";
 import { ColumnHeader, Link, RightAlign, TextBold } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../../../constants/AppConstants";
 import Icon from "../../../../../components/common/Icon";
@@ -21,6 +20,9 @@ export const getColumns = (data, setScrollToBottom, setSelectedTab) => {
          switch (col.type) {
            case "textBold":
              return <TextBold>{value}</TextBold>;
+
+           case "currencyWithTooltip":
+            return <TextWithTooltip value={value} tooltipText={col.tooltipText} />
 
            case "link":
             return <Link onClick={() => {

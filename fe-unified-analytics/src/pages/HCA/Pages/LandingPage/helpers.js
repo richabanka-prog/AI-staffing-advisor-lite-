@@ -30,6 +30,7 @@ import PerformanceOverviewWidget from "../../Widgets/Common/PerformanceOverview"
 import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import WorkfrontTicketsWidget from "../../Widgets/Common/WorkfrontTickets";
 import ApplyConversionRateWidget from "../../Widgets/LandingPageWidgets/ApplyConversionRate";
+import LandingPageTableWidget from "../../Widgets/LandingPageWidgets/LandingPageTableWidget";
 import NewVisitorsByKeywordWidget from "../../Widgets/LandingPageWidgets/NewVisitorsByKeyword";
 import PageAnalysisWidget from "../../Widgets/LandingPageWidgets/PageAnalysisWidget";
 import SourceAttributionWidget from "../../Widgets/LandingPageWidgets/SourceAttributionWidget";
@@ -167,7 +168,7 @@ export const LANDING_PAGE_TABLE_WIDGETS = [
         width: "50em",
         height: 1,
       },
-      Component: SimpleTableWidget,
+      Component: LandingPageTableWidget,
       data: LandingPageBreakdownData,
     },
   ],

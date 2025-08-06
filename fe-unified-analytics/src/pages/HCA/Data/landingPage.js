@@ -591,6 +591,16 @@ export const TrafficSourceSearchPerformanceConfig = {
 
 export const LandingPageBreakdownData = {
   title: "Landing page breakdown",
+  filters: [
+    {
+      key: "All Pages",
+      title: "All Pages",
+    },
+    {
+      key: "Orphaned Pages",
+      title: "Orphaned Pages",
+    },
+  ],
   columns: [
     {
       key: "Landing page",
@@ -601,7 +611,7 @@ export const LandingPageBreakdownData = {
       type: "number",
     },
     {
-      key: "Unique Visitors",
+      key: "Unique visitors",
       type: "number",
     },
     {
@@ -625,25 +635,50 @@ export const LandingPageBreakdownData = {
     //    type: "number",
     //  },
   ],
-  rows: [
-    ["/nursing-careers", 18947, 14234, "4m : 12s", "Online", 267, 187, 8],
-    [
-      "/healthcare-opportunities",
-      15678,
-      12456,
-      "3m : 45s",
-      "Hiring",
-      234,
-      142,
-      6,
+  rows: {
+    "All Pages": [
+      ["/nursing-careers", 18947, 14234, "4m : 12s", "Online", 267, 187, 8],
+      [
+        "/healthcare-opportunities",
+        15678,
+        12456,
+        "3m : 45s",
+        "Hiring",
+        234,
+        142,
+        6,
+      ],
+      ["/rn-opportunities", 12345, 9876, "3m : 28s", "Mixer", 189, 123, 5],
+      ["/medical-careers", 16789, 13234, "4m : 01s", "Hiring", 298, 168, 7],
+      ["/health-unite", 9876, 7654, "2m : 56s", "Online", 156, 108, 4],
+      ["/virginia-health", 13456, 10789, "3m : 34s", "Online", 223, 154, 6],
+      ["/tennessee-health", 11234, 8967, "3m : 17s", "Hiring", 198, 132, 5],
+      [
+        "/south-atlantic-health",
+        17456,
+        14123,
+        "4m : 23s",
+        "Online",
+        334,
+        198,
+        8,
+      ],
+      ["/texas-regional", 8765, 6987, "2m : 48s", "Mixer", 134, 89, 3],
+      ["/florida-coastal", 7543, 5876, "2m : 35s", "Mixer", 112, 76, 3],
     ],
-    ["/rn-opportunities", 12345, 9876, "3m : 28s", "Mixer", 189, 123, 5],
-    ["/medical-careers", 16789, 13234, "4m : 01s", "Hiring", 298, 168, 7],
-    ["/health-unite", 9876, 7654, "2m : 56s", "Online", 156, 108, 4],
-    ["/virginia-health", 13456, 10789, "3m : 34s", "Online", 223, 154, 6],
-    ["/tennessee-health", 11234, 8967, "3m : 17s", "Hiring", 198, 132, 5],
-    ["/south-atlantic-health", 17456, 14123, "4m : 23s", "Online", 334, 198, 8],
-    ["/texas-regional", 8765, 6987, "2m : 48s", "Mixer", 134, 89, 3],
-    ["/florida-coastal", 7543, 5876, "2m : 35s", "Mixer", 112, 76, 3],
-  ],
+    "Orphaned Pages": [
+      ["/covid-heroes-campaign-2020", 0, 0, "0m : 0s", "Online", 0, 0],
+      ["/winter-nursing-fair-2021", 3, 2, "1m : 12s", "Hiring", 0, 0],
+      ["/summer-internship-2020", 1, 1, "0m : 34s", "Online", 0, 0],
+      ["/holiday-healthcare-mixer-2021", 5, 4, "1m : 45s", "Mixer", 0, 0],
+      ["/spring-graduate-program-2022", 0, 0, "0m : 0s", "Hiring", 0, 0],
+      ["/back-to-work-initiative-2020", 2, 1, "0m : 58s", "Online", 0, 0],
+      ["/veteran-healthcare-week-2021", 4, 3, "1m : 28s", "Hiring", 0, 0],
+      ["/pharmacy-tech-drive-2020", 0, 0, "0m : 0s", "Online", 0, 0],
+      ["/mental-health-awareness-2022", 1, 1, "2m : 15s", "Mixer", 0, 0],
+      ["/october-recruitment-blitz-2021", 3, 3, "1m : 03s", "Hiring", 0, 0],
+      ["/diversity-hiring-summit-2020", 0, 0, "0m : 0s", "Online", 0, 0],
+      ["/travel-nurse-special-2021", 2, 2, "0m : 47s", "Online", 0, 0],
+    ],
+  },
 };

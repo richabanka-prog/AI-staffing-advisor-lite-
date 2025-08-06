@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { LANDING_PAGE_INSIGHT_WIDGETS, LANDING_PAGE_TABLE_WIDGETS, LANDING_PAGE_WIDGETS } from './helpers'
 import { ContentContainer, InsightRow, InsightsContainer, InsightTitle, Row, SkeletonContainer } from './styles'
 
 const LandingPage = ({scrollToBottom, setScrollToBottom}) => {
+  const [changeFilter, setChangeFilter] = useState(false)
   
   useEffect(() => {
     if(scrollToBottom) {
@@ -27,7 +28,7 @@ const LandingPage = ({scrollToBottom, setScrollToBottom}) => {
                 style={{ flex: widget.widgetPosition.width }}
                 key={widget.widgetId}
               >
-                <widget.Component data={widget.data} config={widget.config} />
+                <widget.Component data={widget.data} config={widget.config} setChangeFilter={setChangeFilter} setScrollToBottom={setScrollToBottom}/>
               </SkeletonContainer>
             ))}
           </Row>
@@ -59,7 +60,7 @@ const LandingPage = ({scrollToBottom, setScrollToBottom}) => {
                 style={{ flex: widget.widgetPosition.width }}
                 key={widget.widgetId}
             >
-              <widget.Component data={widget.data}/>
+              <widget.Component data={widget.data} changeFilter={changeFilter} setChangeFilter={setChangeFilter}/>
               </SkeletonContainer>
             ))}
           </Row>

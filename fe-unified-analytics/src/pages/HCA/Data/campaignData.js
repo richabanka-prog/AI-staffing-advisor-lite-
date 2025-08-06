@@ -778,35 +778,35 @@ export const CampaignBreakdownTableData = {
    ],
    columns: [
      {
-       key: "Campaign Name",
+       key: "Campaign name",
        type: "textBold",
      },
      {
-       key: "Active Jobs",
+       key: "Active jobs",
        type: "number",
      },
      {
-       key: "Actual Spend",
+       key: "Actual spend",
        type: "currency",
      },
      {
-       key: "Paid Click",
+       key: "Paid clicks",
        type: "number",
      },
      {
-       key: "Unpaid Click",
+       key: "Unpaid clicks",
        type: "number",
      },
      {
-       key: "Total Clicks",
+       key: "Total clicks",
        type: "number",
      },
      {
-       key: "Paid Applies",
+       key: "Paid applies",
        type: "number",
      },
      {
-       key: "Unpaid Applies",
+       key: "Unpaid applies",
        type: "number",
      },
      {
@@ -826,15 +826,15 @@ export const CampaignBreakdownTableData = {
        type: "currency",
      },
      {
-       key: "Paid Click Rate %",
+       key: "Paid click rate %",
        type: "percentage",
      },
      {
-       key: "Total Click Rate %",
+       key: "Total click rate %",
        type: "percentage",
      },
      {
-       key: "Cost (Per Source)",
+       key: "Cost (per source)",
        type: "currency",
      },
     //  {

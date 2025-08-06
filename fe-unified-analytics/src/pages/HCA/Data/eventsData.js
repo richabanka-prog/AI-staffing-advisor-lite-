@@ -906,7 +906,7 @@ export const HiringFunnelData = [
    title: "Event breakdown",
    columns: [
      {
-       key: "Event Name",
+       key: "Event name",
        type: "textBold",
      },
      {
@@ -922,8 +922,9 @@ export const HiringFunnelData = [
        type: "text",
      },
      {
-       key: "Cost (Per Source)",
-       type: "currency",
+       key: "Average cost (per source)",
+       type: "currencyWithTooltip",
+       tooltipText: "Facebook Ads $52<br>Indeed hiring Events $34<br>LinkedIn Ads $16" 
      },
      {
        key: "Attended",
