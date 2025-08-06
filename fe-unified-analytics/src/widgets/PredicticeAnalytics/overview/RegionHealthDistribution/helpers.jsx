@@ -101,7 +101,8 @@ export const constructChart = ({
       const total = categoryEntries.reduce((acc, item) => acc + item[dimension?.column], 0);
       return metricEntry > 0 ? (metricEntry / total) * 100 : 0
     }),
-    color: [...COLORS].reverse()[index],
+    color: [...COLORS].reverse()[metric?.order?.indexOf(label)],
+
   }));
 
   const chartOptions = {
@@ -131,7 +132,7 @@ export const constructChart = ({
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.x}
+            title={this.x.toLocaleLowerCase().charAt(0).toUpperCase() + this.x.toLocaleLowerCase().slice(1)}
             label={this.series.name}
             value={value}
           />

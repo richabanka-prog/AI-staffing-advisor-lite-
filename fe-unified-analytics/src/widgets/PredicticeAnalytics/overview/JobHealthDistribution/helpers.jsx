@@ -87,6 +87,7 @@ export const constructChart = ({
 }) => {
   if (!data?.length || !config || !dimension || !metric) return null;
   const filteredCategories = data.filter((item) => item[dimension.column]?.toLowerCase().includes(search.toLowerCase()))
+  if (!filteredCategories?.length) return null;
   const categories = [...new Set(filteredCategories.map((item) => item[dimension.column]))].slice(0, 100);
   const grouped = categories.reduce((acc, category) => {
     const categoryEntries = data.filter((item) => (item[dimension.column] === category));
@@ -103,7 +104,7 @@ export const constructChart = ({
       const total = categoryEntries.reduce((acc, item) => acc + item[config.countKey], 0);
       return metricEntry > 0 ? (metricEntry / total) * 100 : 0
     }),
-    color: [...COLORS.reverse()][index],
+    color: [...COLORS].reverse()[metric?.order?.indexOf(label)],
   }));
 
   const chartOptions = {
@@ -133,7 +134,7 @@ export const constructChart = ({
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.x}
+            title={this.x.toLocaleLowerCase().charAt(0).toUpperCase() + this.x.toLocaleLowerCase().slice(1)}
             label={this.series.name}
             value={value}
           />

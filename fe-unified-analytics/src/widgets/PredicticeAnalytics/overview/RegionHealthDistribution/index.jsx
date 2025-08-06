@@ -139,7 +139,7 @@ const RegionHealthDistribution = ({
         {
           !!chartOptions && (
             <Footer>
-              <Legend>{`${RISK_LABEL_MAP[selectedMetric.order[0]]?.label || selectedMetric.order[0]} to ${RISK_LABEL_MAP[selectedMetric.order[selectedMetric.order.length - 1]]?.label || selectedMetric.order[selectedMetric.order.length - 1]} ->`}</Legend>
+              <Legend>{`${RISK_LABEL_MAP[selectedMetric.order.at(-1)]?.label || selectedMetric.order.at(-1)} to ${RISK_LABEL_MAP[selectedMetric.order.at(0)]?.label || selectedMetric.order.at(0)} ->`}</Legend>
             </Footer>
           )
         }

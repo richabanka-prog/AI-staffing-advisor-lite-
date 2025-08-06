@@ -32,7 +32,6 @@ import {
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
-import { parseFilterExpressions } from "../../../../utils/helpers";
 import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
 
 const Analytics = ({
@@ -178,6 +177,7 @@ const Analytics = ({
 
   useEffect(() => {
     if (filters) {
+      console.log({ filters, advancedFilterOptions })
       const keys = Object.keys(filters)
       const advancedFilters = advancedFilterOptions
         ?.filter(item => keys.includes(item.field))
@@ -185,12 +185,12 @@ const Analytics = ({
           key: item.name,
           matcher: "is",
           value: filters[item.field],
-          field: item.field
+          field: item.field,
+          label: filters[item.field].toLocaleLowerCase()
         }))
       setAdvancedFilters(advancedFilters)
     }
   }, [filters, advancedFilterOptions])
-
 
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>

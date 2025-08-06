@@ -90,7 +90,7 @@ export const constructChart = ({ data, config, dimension }) => {
         ]
         return renderToStaticMarkup(
           <ChartTooltip
-            title={title}
+            title={title.toLocaleLowerCase().charAt(0).toUpperCase() + title.toLocaleLowerCase().slice(1)}
             multiSeriesList={multiSeriesList}
           />
         );

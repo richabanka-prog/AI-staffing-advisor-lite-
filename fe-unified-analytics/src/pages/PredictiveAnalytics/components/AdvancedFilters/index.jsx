@@ -52,7 +52,8 @@ const AdvancedFilters = ({
           key: currentFilter.name,
           matcher: "is",
           value: filter.name,
-          field: filter.key
+          field: filter.key,
+          label: filter.label
         }
       ])
     }
@@ -90,7 +91,7 @@ const AdvancedFilters = ({
             <FilterLabel
               key={item.key}
               label={`${item.key} ${item.matcher}`}
-              text={item.value}
+              text={item.label}
               disabled={disabled}
               onClick={() => handleLabelClick(item, index)}
               onRemove={() => handleRemoveFilter(item)}

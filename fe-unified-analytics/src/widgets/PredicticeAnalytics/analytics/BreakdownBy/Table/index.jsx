@@ -36,6 +36,7 @@ const Legends = ({
       const metricValue = categoryData.reduce((acc, item) => acc + parseFloat(item[metric?.column]), 0) / categoryData.length
       return {
         title: category,
+        display: category.toLocaleLowerCase().charAt(0).toUpperCase() + category.toLocaleLowerCase().slice(1),
         value: isNaN(metricValue) ? "" : formatPredictiveMetrics({ value: metricValue, column: metric.display }),
         trend: 2,
         trendIcon: "greenUp"
@@ -66,7 +67,7 @@ const Legends = ({
                 onClick={() => onRowSelect(item.title)}
                 isActive={selectedRow === item.title}
               >
-                <LabelText style={{ width: "70%" }} isActive={selectedRow === item.title}>{item.title}</LabelText>
+                <LabelText style={{ width: "70%" }} isActive={selectedRow === item.title}>{item.display}</LabelText>
                 <LabelText style={{ width: "10rem" }} isActive={selectedRow === item.title}>{item.value}</LabelText>
                 {/* <LabelText style={{ width: "10rem" }}>
                   <Icon name={item.trendIcon} />
