@@ -91,7 +91,7 @@ export const OverviewConfig = {
     {
       title: "Total Divisions",
       metricKey: "TotalDivisions",
-      icon: "spend",
+      icon: "division",
       diffKey: "TotalDivisions Diff",
       showDecimal: false,
       showDiffIcon: true,
@@ -101,7 +101,7 @@ export const OverviewConfig = {
     {
       title: "Total Hospitals",
       metricKey: "TotalHospitals",
-      icon: "clicks-outlined",
+      icon: "hospitals",
       diffKey: "TotalHospitals Diff",
       showDiffIcon: true,
       showDecimal: false,
