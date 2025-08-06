@@ -93,9 +93,9 @@ const HiringFunnelWidget = ({
       </Header>
       <Body>
         {
-          (!!data?.length && withdraws) && (
+          (!!data?.length) && (
             <InfoContainer>
-              Total application withdraws :
+              Total application withdrawals :
               <InfoValue>{withdraws?.toLocaleString()}</InfoValue>
             </InfoContainer>
           )

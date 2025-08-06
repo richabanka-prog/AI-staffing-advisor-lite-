@@ -13,14 +13,17 @@ const COLORS = [
   "#47BAFB"
 ]
 
-const isStageValid = (stage, config) => {
-  return stage[config.titleKey] !== config.withdrawsKey && !!stage?.[config.statKey]
+const isStageValid = (stage, config, index) => {
+  if ([0, 1].includes(index)) {
+    return stage[config.titleKey] !== config.withdrawsKey && !!stage?.[config.statKey]
+  }
+  return stage[config.titleKey] !== config.withdrawsKey
 }
 
 export const constructChart = ({ data, config }) => {
   if (!data?.length || !config) return null
 
-  const categories = [...new Set(data.filter(item => isStageValid(item, config)).map(item => item[config.titleKey]))].filter(Boolean)
+  const categories = [...new Set(data.filter((item, index) => isStageValid(item, config, index)).map(item => item[config.titleKey]))].filter(Boolean)
   const series = [{
     name: config.title,
     data: categories.map((category, index) => ({

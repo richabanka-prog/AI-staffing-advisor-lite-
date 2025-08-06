@@ -10,12 +10,12 @@ const COLORS = [
     linearGradient: {
       x1: 0,
       x2: 0,
-      y1: 1,
-      y2: 0
+      y1: 0,
+      y2: 1
     },
     stops: [
-      [0, '#FA5959'],
-      [1, '#FC8372']
+      [0, '#FC8372'],
+      [1, '#FA5959'],
     ]
   },
   {
@@ -27,44 +27,44 @@ const COLORS = [
       y2: 1
     },
     stops: [
-      [0, '#FC8372'],
-      [1, '#FEAE8A']
-    ]
-  },
-  {
-    linearGradient: {
-      x1: 0,
-      x2: 0,
-      y1: 1,
-      y2: 0
-    },
-    stops: [
       [0, '#FEAE8A'],
-      [1, '#D5C592']
+      [1, '#FC8372'],
     ]
   },
   {
     linearGradient: {
       x1: 0,
       x2: 0,
-      y1: 1,
-      y2: 0
+      y1: 0,
+      y2: 1
     },
     stops: [
       [0, '#D5C592'],
-      [1, '#9DC98D']
+      [1, '#FEAE8A'],
     ]
   },
   {
     linearGradient: {
       x1: 0,
       x2: 0,
-      y1: 1,
-      y2: 0
+      y1: 0,
+      y2: 1
     },
     stops: [
+      [1, '#9DC98D'],
+      [0, '#D5C592'],
+    ]
+  },
+  {
+    linearGradient: {
+      x1: 0,
+      x2: 0,
+      y1: 0,
+      y2: 1
+    },
+    stops: [
+      [1, '#85CB8B'],
       [0, '#9DC98D'],
-      [1, '#85CB8B']
     ]
   }
 ]

@@ -78,12 +78,12 @@ export const CONFIG = {
   scoreKey: "Job Scores",
   countKey: "Total Jobs",
   dimensionOptions: [
-    { key: "client", display: "Client", column: "Client", filterKey: "client", placeholder: "Select clients" },
-    { key: "cost^_center", display: "Cost center", column: "Cost center", filterKey: "costCenter", placeholder: "Select cost centers" },
-    { key: "job^_category", display: "Job Category", column: "Job category", filterKey: "jobCategory", placeholder: "Select job categories" },
-    { key: "job^_type", display: "Job type", column: "Job type", filterKey: "jobType", placeholder: "Select job types" },
-    { key: "region", display: "Region", column: "Region", filterKey: "region", placeholder: "Select regions" },
-    { key: "branch", display: "Branch", column: "Branch", filterKey: "branch", placeholder: "Select branches" },
+    { key: "client", display: "Client", column: "Client", filterKey: "client", placeholder: "Search clients" },
+    { key: "cost^_center", display: "Cost center", column: "Cost center", filterKey: "costCenter", placeholder: "Search cost centers" },
+    { key: "job^_category", display: "Job Category", column: "Job category", filterKey: "jobCategory", placeholder: "Search job categories" },
+    { key: "job^_type", display: "Job type", column: "Job type", filterKey: "jobType", placeholder: "Search job types" },
+    { key: "region", display: "Region", column: "Region", filterKey: "region", placeholder: "Search regions" },
+    { key: "branch", display: "Branch", column: "Branch", filterKey: "branch", placeholder: "Search branches" },
   ],
   metricOptions: [
     { key: "time^_to^_fill", display: "Time to fill", column: "Time to fill", filterKey: "timeToFillLabel", order: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"] },
