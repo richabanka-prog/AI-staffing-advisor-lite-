@@ -127,7 +127,7 @@ export const constructChart = ({ data, config, onLoad }) => {
       legend: {
         enabled: false,
       },
-      type: "logarithmic",
+      // type: "logarithmic",
     },
     legend: {
       enabled: false,

@@ -44,6 +44,7 @@ export const Bullet = styled.div`
   height: 10px;
   border-radius: 50%;
   background-color: ${props => props.color};
+  opacity: 0.5;
 `;
 export const Body = styled.div`
   display: flex;

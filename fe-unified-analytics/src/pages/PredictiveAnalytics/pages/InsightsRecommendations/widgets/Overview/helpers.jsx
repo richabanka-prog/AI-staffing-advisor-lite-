@@ -16,9 +16,14 @@ export const getClientChart = (data, config, onFilterChange) => {
 
   const sortedCategories = [...categories]
     .sort((a, b) => {
-      const aCount = data.filter(insight => insight.Entity === a && insight.Priority === "high").length
-      const bCount = data.filter(insight => insight.Entity === b && insight.Priority === "high").length
-      return bCount - aCount
+      const aScore = data.filter(insight => insight.Entity === a).reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0)
+      const bScore = data.filter(insight => insight.Entity === b).reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0)
+      if (aScore === bScore) {
+        const aLength = data.filter(insight => insight.Entity === a).length
+        const bLength = data.filter(insight => insight.Entity === b).length
+        return bLength - aLength
+      }
+      return bScore - aScore
     })
 
   const chart = {
@@ -120,9 +125,14 @@ export const getCostCenterChart = (data, config, onFilterChange) => {
 
   const sortedCategories = [...categories]
     .sort((a, b) => {
-      const aCount = data.filter(insight => insight.Entity === a && insight.Priority === "high").length
-      const bCount = data.filter(insight => insight.Entity === b && insight.Priority === "high").length
-      return bCount - aCount
+      const aScore = data.filter(insight => insight.Entity === a).reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0)
+      const bScore = data.filter(insight => insight.Entity === b).reduce((acc, insight) => acc + parseFloat(insight["Priority score"] || 0), 0)
+      if (aScore === bScore) {
+        const aLength = data.filter(insight => insight.Entity === a).length
+        const bLength = data.filter(insight => insight.Entity === b).length
+        return bLength - aLength
+      }
+      return bScore - aScore
     })
 
   const chart = {

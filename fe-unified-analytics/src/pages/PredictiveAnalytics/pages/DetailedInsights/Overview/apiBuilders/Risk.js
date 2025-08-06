@@ -24,7 +24,9 @@ export const RISK_CONFIG_MAP = {
       legends: [
         { label: "High risk orders", color: "#FB5C5B", key: "HIGH_RISK" },
         { label: "Non high risk orders", color: "#A0AEC0", key: "NON_HIGH_RISK" },
-      ]
+      ],
+      affectedColor: "#FB5C5B",
+      nonAffectedColor: "#A0AEC0"
     }
   }
 }

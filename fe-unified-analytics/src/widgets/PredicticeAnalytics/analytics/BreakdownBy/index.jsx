@@ -5,6 +5,7 @@ import {
   Header,
   Body,
   ChartContainer,
+  ChartInfoContainer,
 } from './styles';
 
 import Title from '../../../../components/common/Title';
@@ -122,9 +123,12 @@ const BreakdownBy = ({
         }
         {
           !!chartOptions && (
-            <ChartContainer>
-              <Chart options={chartOptions} />
-            </ChartContainer>
+            <ChartInfoContainer>
+              <span style={{ alignSelf: "center" }}>Showing data for {selectedDimension?.display} : <strong>{selectedRow}</strong></span>
+              <ChartContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+            </ChartInfoContainer>
           )
         }
         {

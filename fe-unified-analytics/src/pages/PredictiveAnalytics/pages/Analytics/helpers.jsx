@@ -40,97 +40,97 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 7,
       name: "Client",
       field: "client",
-      options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client" })) || []
+      options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
     },
     {
       id: 4,
       name: "Cost center",
       field: "costCenter",
-      options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter" })) || []
+      options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
     },
     {
       id: 14,
       name: "Job category",
       field: "jobCategory",
-      options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType" })) || []
+      options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
     },
     {
       id: 1,
       name: "Job type",
       field: "jobType",
-      options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType" })) || []
+      options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
     },
     {
       id: 9,
       name: "Source type",
       field: "sourceType",
-      options: ["Sponsored", "Non sponsored"].map(item => ({ id: item, name: item, key: "sourceType" }))
+      options: ["Sponsored", "Non sponsored"].map(item => ({ id: item, name: item, key: "sourceType", label: item.toLowerCase() }))
     },
     {
       id: 2,
       name: "Source name",
       field: "sourceName",
-      options: suggestions?.["Source"]?.map(item => ({ id: item, name: item, key: "sourceName" })) || []
+      options: suggestions?.["Source"]?.map(item => ({ id: item, name: item, key: "sourceName", label: item.toLowerCase() })) || []
     },
     {
       id: 3,
       name: "Region",
       field: "region",
-      options: suggestions?.["Region"]?.map(item => ({ id: item, name: item, key: "region" })) || []
+      options: suggestions?.["Region"]?.map(item => ({ id: item, name: item, key: "region", label: item.toLowerCase() })) || []
     },
     {
       id: 5,
       name: "Branch",
       field: "branch",
-      options: suggestions?.["Branch"]?.map(item => ({ id: item, name: item, key: "branch" })) || []
+      options: suggestions?.["Branch"]?.map(item => ({ id: item, name: item, key: "branch", label: item.toLowerCase() })) || []
     },
     {
       id: 8,
       name: "Recruiter",
       field: "recruiter",
-      options: suggestions?.["Recruiter"]?.map(item => ({ id: item, name: item, key: "recruiter" })) || []
+      options: suggestions?.["Recruiter"]?.map(item => ({ id: item, name: item, key: "recruiter", label: item.toLowerCase() })) || []
     },
     {
       id: 10,
       name: "Risk level",
       field: "riskGroupLabel",
-      options: Object.values(RISK_LABEL_MAP).map(item => ({ id: item.label, name: item.label, key: "riskGroupLabel" }))
+      options: Object.values(RISK_LABEL_MAP).map(item => ({ id: item.label, name: item.label, key: "riskGroupLabel", label: item.label.toLowerCase() }))
     },
     {
       id: 11,
       name: "Fill probability",
       field: "fillProbabilityLabel",
-      options: ["Extremely Possible", "Highly Possible", "Slightly Possible", "Possible", "Doubful"].map(item => ({ id: item, name: item, key: "fillProbabilityLabel" }))
+      options: ["Extremely Possible", "Highly Possible", "Slightly Possible", "Possible", "Doubful"].map(item => ({ id: item, name: item, key: "fillProbabilityLabel", label: item.toLowerCase() }))
     },
     {
       id: 12,
       name: "Time to fill",
       field: "timeToFillLabel",
-      options: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel" }))
+      options: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() }))
     },
     {
       id: 15,
       name: "Overall health",
       field: "overallHealthLabel",
-      options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "overallHealthLabel" }))
+      options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "overallHealthLabel", label: item.toLowerCase() }))
     },
     {
       id: 6,
       name: "Zip",
       field: "zip",
-      options: suggestions?.["Job Zip"]?.map(item => ({ id: item, name: item, key: "zip" })) || []
+      options: suggestions?.["Job Zip"]?.map(item => ({ id: item, name: item, key: "zip", label: item.toLowerCase() })) || []
     },
     {
       id: 13,
       name: "City",
       field: "city",
-      options: suggestions?.["Job City"]?.map(item => ({ id: item, name: item, key: "city" })) || []
+      options: suggestions?.["Job City"]?.map(item => ({ id: item, name: item, key: "city", label: item.toLowerCase() })) || []
     },
     {
       id: 14,
       name: "State",
       field: "state",
-      options: suggestions?.["Job State"]?.map(item => ({ id: item, name: item, key: "state" })) || []
+      options: suggestions?.["Job State"]?.map(item => ({ id: item, name: item, key: "state", label: item.toLowerCase() })) || []
     }
   ]
 }

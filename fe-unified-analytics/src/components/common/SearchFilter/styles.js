@@ -82,7 +82,7 @@ export const EmptySearchResult = styled.p`
   align-items: center;
   color: #9fa6b2;
 `;
-export const OptionText = styled.div`
+export const OptionText = styled.p`
   display: flex;
   align-items: center;
   word-break: break-all;

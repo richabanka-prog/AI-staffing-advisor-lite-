@@ -22,9 +22,9 @@ export const constructChart = ({ data, config, insight }) => {
       const fillProbability = entry[config.fillProbabilityKey]
       const color = (() => {
         if (orderIds.includes(entry["Job ID"])) {
-          return config.legends.find(l => l.label === "High risk orders").color
+          return config.affectedColor
         }
-        return config.legends.find(l => l.label === "Non high risk orders").color
+        return config.nonAffectedColor
       })()
       return { x: avgTimeToFill, y: fillProbability, name: category, color, marker: { radius: 6, opacity: 0.5 } }
     })
@@ -97,7 +97,6 @@ export const constructChart = ({ data, config, insight }) => {
       scatter: {
         opacity: 0.2,
         marker: {
-          // radius: 2.5,
           symbol: 'circle',
           states: {
             hover: {

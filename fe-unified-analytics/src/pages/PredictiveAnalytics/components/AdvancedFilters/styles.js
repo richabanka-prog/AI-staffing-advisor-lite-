@@ -14,23 +14,6 @@ export const AdvancedFilterContainer = styled.div`
     z-index: 5;
   }
 
-  .ExtendedFilter {
-    position: absolute;
-    top: 130%;
-    max-width: 20rem;
-    min-width: 18rem;
-    z-index: 5;
-  }
-
-  .Multiselect {
-    position: absolute;
-    top: 130%;
-    max-width: 20rem;
-    min-width: 18rem;
-    z-index: 5;
-    background-color: #FFFFFF;
-  }
-
   .FilterIcon {
     padding-top: 0.6rem;
   }

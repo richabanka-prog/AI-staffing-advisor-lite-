@@ -31,3 +31,13 @@ export const ChartContainer = styled.div`
   display: flex;
   flex-direction: column;
 `;
+
+export const ChartInfoContainer = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #3D4759;
+  font-size: 14px;
+  font-weight: 400;
+`;
