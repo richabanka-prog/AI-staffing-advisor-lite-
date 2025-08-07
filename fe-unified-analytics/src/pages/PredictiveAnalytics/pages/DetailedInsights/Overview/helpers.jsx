@@ -111,12 +111,14 @@ export const constructSections = ({ insight }) => {
     </Section>
   )
   switch (tag) {
-    case "Recruiter Overload": {
-      return [
-        <RecruiterOverloadEntityDistributionChartWidget data={insight} config={{ title: `Overloaded open orders across ${entity}` }} />,
-        categorySection
-      ]
-    }
+    // case "Recruiter Overload": {
+    //   const entityProgressBarList = constructEntityProgressBarList({ insight })
+    //   return [
+    //     // <RecruiterOverloadEntityDistributionChartWidget data={insight} config={{ title: `Overloaded open orders across ${entity}` }} />,
+
+    //     categorySection
+    //   ]
+    // }
     default: {
       const entityProgressBarList = constructEntityProgressBarList({ insight })
       const entitySection = (

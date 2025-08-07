@@ -48,7 +48,7 @@ const RegionHealthDistribution = ({
       type: filters?.type,
       onFilterChange: onGlobalFilterChange
     })
-  }, [data, config, selectedDimension, selectedMetric, filters, onGlobalFilterChange])
+  }, [JSON.stringify(data), JSON.stringify(config), JSON.stringify(selectedDimension), JSON.stringify(selectedMetric), JSON.stringify(filters), onGlobalFilterChange])
 
   const handleFilterChange = ({ option, type }) => {
     if (type === "dimension") {

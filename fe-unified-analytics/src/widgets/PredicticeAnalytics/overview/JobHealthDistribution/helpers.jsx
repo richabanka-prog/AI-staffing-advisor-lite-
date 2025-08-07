@@ -198,9 +198,10 @@ export const constructChart = ({
         },
         events: {
           click: (e) => {
+            const metricFilter = Object.entries(RISK_LABEL_MAP).find(([key, value]) => value.label === e.point.series.name)?.[0] || e.point.series.name
             onFilterChange({
               [dimension?.filterKey || config?.filterKey]: e.point.category,
-              [metric.filterKey]: e.point.series.name
+              [metric.filterKey]: metricFilter
             })
           }
         }

@@ -168,6 +168,13 @@ const InsightsRecommendations = ({
     }
   }, [insights])
 
+  useEffect(() => {
+    const doesTabExist = tabs.find(tab => tab.key === selectedTab)
+    if (!!filteredInsights?.length && !doesTabExist) {
+      setSelectedTab("All")
+    }
+  }, [JSON.stringify(filteredInsights), tabs, selectedTab])
+
   return (
     <Container>
       {

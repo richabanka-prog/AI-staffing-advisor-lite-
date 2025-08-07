@@ -33,8 +33,8 @@ const Withdrawal = ({ data, config }) => {
           {
             PLOT_LEGENDS.map(legend => (
               <LegendItem key={legend.label}>
-                <Bullet color={legend.color} />
-                <Bullet color={legend.color} />
+                {/* <Bullet color={legend.color} />
+                <Bullet color={legend.color} /> */}
                 <LegendLabel>{legend.label}</LegendLabel>
                 <LegendValue>{formatPredictiveMetrics({ value: data?.[0]?.[config.entityWithdrawalKey], column: "withdrawal" })}</LegendValue>
               </LegendItem>

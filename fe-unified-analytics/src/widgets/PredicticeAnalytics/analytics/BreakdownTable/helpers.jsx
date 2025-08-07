@@ -55,7 +55,7 @@ export const getColumns = ({ data, config, source }) => {
         return (
           <JobTitle>
             <JobTitleText>{`${row["Job Title"]},`}</JobTitleText>
-            <JobTitleSubText>{row["Job Company"].toLocaleLowerCase().charAt(0).toUpperCase() + row["Job Company"].toLocaleLowerCase().slice(1)}</JobTitleSubText>
+            <JobTitleSubText>{row["Job Category"].toLocaleLowerCase().charAt(0).toUpperCase() + row["Job Category"].toLocaleLowerCase().slice(1)}</JobTitleSubText>
           </JobTitle>
         )
       }

@@ -77,8 +77,8 @@ export const CONFIG = {
   scoreKey: "Region Scores",
   countKey: "Region Metric Count",
   dimensionOptions: [
-    { key: "client", display: "Client", column: "Client" },
-    { key: "cost^_center", display: "Cost center", column: "Cost center" },
+    { key: "client", display: "Client", column: "Client", filterKey: "client", placeholder: "Search clients" },
+    { key: "cost^_center", display: "Cost center", column: "Cost center", filterKey: "costCenter", placeholder: "Search cost centers" },
   ],
   metricOptions: [
     { key: "time^_to^_fill", display: "Time to fill", column: "Average time to fill", filterKey: "timeToFillLabel", order: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More then 2 Months"] },

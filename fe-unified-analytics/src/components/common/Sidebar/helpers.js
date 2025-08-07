@@ -90,8 +90,7 @@ export const getSections = (customDashboards, products, filters) => {
       if (!doesPAExist) return false
       const accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
       const subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
-      const clientId = filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
-      // if (accountId !== ADECCO_ACCOUNT_ID || subAccountId !== ADECCO_SUBACCOUNT_ID || clientId !== ADECCO_CLIENT_ID) return false
+      if (accountId !== ADECCO_ACCOUNT_ID || subAccountId !== ADECCO_SUBACCOUNT_ID) return false
       return true
     }
     return true
