@@ -73,7 +73,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Total Active Jobs",
+  "title": "Total Active Orders",
   "iconHeight": 24,
   "iconWidth": 24,
   "icon": "CRM__hire",

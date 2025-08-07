@@ -4,7 +4,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_job_performance_nested"
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Client job performance",
+  "title": "Client order performance",
   labelKey: "Job Title",
   timeToFillKey: "Average Time to Fill(in days)",
   fillProbabilityKey: "Fill Probability",
@@ -20,7 +20,7 @@ export const RISK_CONFIG_MAP = {
     const category = insight?.Category
     return {
       ...CONFIG,
-      title: category === "client" ? "Client job performance" : "Cost center job performance",
+      title: category === "client" ? "Client order performance" : "Cost center order performance",
       legends: [
         { label: "High risk orders", color: "#FB5C5B", key: "HIGH_RISK" },
         { label: "Non high risk orders", color: "#A0AEC0", key: "NON_HIGH_RISK" },

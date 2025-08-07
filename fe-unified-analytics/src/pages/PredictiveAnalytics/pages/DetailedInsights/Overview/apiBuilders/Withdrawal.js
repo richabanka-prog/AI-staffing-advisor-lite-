@@ -4,7 +4,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_withdrawal_insight_nested"
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Withdrawal rate across jobs",
+  "title": "Withdrawal rate across orders",
   labelKey: "Withdrawal Percent",
   countKey: "Job Count",
   entityWithdrawalKey: "Entity Withdrawal Rate",

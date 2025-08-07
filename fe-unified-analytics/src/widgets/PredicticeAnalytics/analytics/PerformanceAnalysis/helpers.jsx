@@ -82,7 +82,7 @@ export const constructChart = ({ data, config, dimension }) => {
       shared: true,
       formatter: function () {
         const entry = data.find(item => item[dimension.column] === this.key)
-        const title = `${this.key} (${entry[config.noOfJobsKey]} jobs)`
+        const title = `${this.key} (${entry[config.noOfJobsKey]} orders)`
         const multiSeriesList = [
           { label: "Time to fill", value: formatPredictiveMetrics({ value: entry[config.timeToFillKey], column: "Time to fill" }) },
           { label: "Fill probability", value: formatPredictiveMetrics({ value: entry[config.fillProbabilityKey], column: "Fill probability" }) },

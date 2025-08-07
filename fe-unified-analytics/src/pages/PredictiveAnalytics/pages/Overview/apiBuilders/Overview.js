@@ -75,7 +75,7 @@ export const CONFIG = {
   "iconWidth": 24,
   "metrics": [
     {
-      "title": "Total active jobs",
+      "title": "Total active orders",
       "icon": "CRM__hire",
       "key": "Total Active Jobs",
       "type": "number"

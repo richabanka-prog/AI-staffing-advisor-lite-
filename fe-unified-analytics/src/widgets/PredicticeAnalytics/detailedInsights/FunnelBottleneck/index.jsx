@@ -54,7 +54,7 @@ const FunnelBottleneck = ({
       <Header>
         <TitleContainer>
           <Title text={config?.title || ""} />
-          <Subtitle>This chart compares the average funnel metrics for jobs with funnel bottlenecks against those without.</Subtitle>
+          <Subtitle>This chart compares the average funnel metrics for orders with funnel bottlenecks against those without.</Subtitle>
         </TitleContainer>
       </Header>
       <Body>

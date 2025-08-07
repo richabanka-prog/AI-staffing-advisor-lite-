@@ -72,7 +72,7 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 export const CONFIG = {
-  title: "Job Health Distribution by",
+  title: "Order Health Distribution by",
   titleKey: "Job Health Metrics",
   labelKey: "Job Labels",
   scoreKey: "Job Scores",

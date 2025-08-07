@@ -18,7 +18,7 @@ export const constructChart = ({ data, config }) => {
 
   const innerText = (
     <InnerText>
-      <InnerTextLabel>Total jobs:</InnerTextLabel>
+      <InnerTextLabel>Total orders:</InnerTextLabel>
       {total.toLocaleString()}
     </InnerText>
   )

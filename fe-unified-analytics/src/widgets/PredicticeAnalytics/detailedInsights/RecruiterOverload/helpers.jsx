@@ -92,7 +92,7 @@ export const constructChart = ({ data, config }) => {
           <ChartTooltip
             title={this.series.name}
             label={this.x}
-            value={`${this.y.toString()} jobs`}
+            value={`${this.y.toString()} orders`}
           />
         );
       },

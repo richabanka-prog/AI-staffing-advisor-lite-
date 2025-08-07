@@ -19,7 +19,7 @@ import RecruiterOverloadEntityDistributionChartWidget from "../../../../../widge
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Client job performance",
+  "title": "Client order performance",
   labelKey: "Job Title",
   timeToFillKey: "Average Time to Fill(in days)",
   fillProbabilityKey: "Fill Probability",

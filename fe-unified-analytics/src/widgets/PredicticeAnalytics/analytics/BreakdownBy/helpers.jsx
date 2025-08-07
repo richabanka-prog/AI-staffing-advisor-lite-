@@ -50,7 +50,7 @@ export const constructChart = ({
     },
     yAxis: {
       title: {
-        text: "No of jobs",
+        text: "No of orders",
       },
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
@@ -71,7 +71,7 @@ export const constructChart = ({
           <ChartTooltip
             title={this.series.name}
             label={this.x}
-            value={`${this.y.toString()} jobs`}
+            value={`${this.y.toString()} orders`}
           />
         );
       },

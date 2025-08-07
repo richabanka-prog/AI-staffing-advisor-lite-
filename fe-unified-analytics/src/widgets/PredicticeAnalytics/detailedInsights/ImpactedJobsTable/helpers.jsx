@@ -7,16 +7,16 @@ import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFo
 
 const COLUMNS = [
   { display: "Risk level", key: "Risk Group Label" },
-  { display: "Job title", key: "Job Title", size: 300 },
+  { display: "Order title", key: "Job Title", size: 300 },
   { display: "Location", key: "Location", size: 250 },
   { display: "Days open", key: "Days Open", size: 150 },
   { display: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
   { display: "Fill probability (%)", key: "Fill Probability", size: 150 },
   { display: "Funnel", key: "Job Type", size: 250 },
   { display: "Withdrawals", key: "Withdrawns" },
-  { display: "Job type", key: "Job Type" },
+  { display: "Order type", key: "Job Type" },
   { display: "Campaign", key: "Campaign Name", size: 250 },
-  { display: "Job group", key: "Job Group", size: 250 },
+  { display: "Order group", key: "Job Group", size: 250 },
   { display: "Spend", key: "Total Spend" },
   { display: "Recruiter", key: "Recruiter" },
 ]

@@ -35,7 +35,6 @@ const RegionHealthDistribution = ({
   onFilterChange,
   onGlobalFilterChange
 }) => {
-  const [activeTab, setActiveTab] = useState(tabs[0]);
   const [selectedDimension, setSelectedDimension] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
 
@@ -65,21 +64,7 @@ const RegionHealthDistribution = ({
     }
   }
 
-  const handleTabChange = (tab) => {
-    onFilterChange({
-      field: config.typeUpdateKey,
-      value: tab.key
-    })
-  }
-
   useEffect(() => {
-    if (!!filters?.type) {
-      if (filters.type === "job") {
-        setActiveTab(tabs[0])
-      } else {
-        setActiveTab(tabs[1])
-      }
-    }
     if (!!filters?.dimension) {
       if (config?.dimensionOptions?.length) {
         const option = config?.dimensionOptions?.find(o => o.key === filters?.dimension)

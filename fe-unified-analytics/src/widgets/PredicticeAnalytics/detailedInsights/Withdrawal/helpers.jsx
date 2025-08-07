@@ -31,7 +31,7 @@ export const constructChart = ({ data, config }) => {
     xAxis: {
       categories,
       title: {
-        text: "Jobs",
+        text: "Withdrawal rate (%)",
       },
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
@@ -49,7 +49,7 @@ export const constructChart = ({ data, config }) => {
     },
     yAxis: {
       title: {
-        text: "Withdrawal rate (%)",
+        text: "No of orders",
       },
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
@@ -78,7 +78,7 @@ export const constructChart = ({ data, config }) => {
           <ChartTooltip
             title={this.series.name}
             label={this.x}
-            value={`${this.y.toString()} jobs`}
+            value={`${this.y.toString()} orders`}
           />
         );
       },

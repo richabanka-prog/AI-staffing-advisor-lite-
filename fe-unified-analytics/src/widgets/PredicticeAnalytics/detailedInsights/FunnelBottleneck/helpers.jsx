@@ -9,7 +9,7 @@ export const LEGENDS = [
   { label: "Positions without funnel bottleneck", color: "#C5CAE9" },
 ]
 
-export const BOTTLENECK_MESSAGE = " stage shows the largest drop-off compared to healthy jobs, indicating a potential "
+export const BOTTLENECK_MESSAGE = " stage shows the largest drop-off compared to healthy orders, indicating a potential "
 
 const STAGE_MAP = {
   "sourcing": "Sourced",

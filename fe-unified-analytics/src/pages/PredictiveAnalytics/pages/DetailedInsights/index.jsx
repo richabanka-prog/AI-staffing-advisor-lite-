@@ -117,8 +117,8 @@ const DetailedInsights = ({ data, onClose }) => {
           <TopCol>
             <Icon name="building" />
             <TextContainer>
-              <TopLabel>Job category</TopLabel>
-              <TopValue>{Object.keys(jobCategoriesAffected).length} Job categories affected</TopValue>
+              <TopLabel>Order category</TopLabel>
+              <TopValue>{Object.keys(jobCategoriesAffected).length} Order categories affected</TopValue>
             </TextContainer>
           </TopCol>
         </TopRow>

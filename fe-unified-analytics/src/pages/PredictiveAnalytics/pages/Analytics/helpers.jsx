@@ -61,6 +61,18 @@ export const getAdvancedFilterOptions = (suggestions) => {
       options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
     },
     {
+      id: 13,
+      name: "Campaign",
+      field: "campaign",
+      options: suggestions?.["Campaign"]?.map(item => ({ id: item, name: item, key: "campaign", label: item.toLowerCase() })) || []
+    },
+    {
+      id: 16,
+      name: "Job group",
+      field: "jobGroup",
+      options: suggestions?.["Job Group"]?.map(item => ({ id: item, name: item, key: "jobGroup", label: item.toLowerCase() })) || []
+    },
+    {
       id: 9,
       name: "Source type",
       field: "sourceType",
@@ -111,8 +123,8 @@ export const getAdvancedFilterOptions = (suggestions) => {
     {
       id: 15,
       name: "Overall health",
-      field: "overallHealthLabel",
-      options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "overallHealthLabel", label: item.toLowerCase() }))
+      field: "healthStatus",
+      options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
     },
     {
       id: 6,
