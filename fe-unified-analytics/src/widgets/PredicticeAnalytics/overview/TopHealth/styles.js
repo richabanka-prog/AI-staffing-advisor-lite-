@@ -90,6 +90,9 @@ export const CardTitle = styled.div`
   font-weight: 500;
   color: #3D4759;
   text-transform: capitalize;
+  white-space: break-spaces;
+  word-break: break-word;
+  padding-right: 1rem;
 `;
 
 export const CardDescription = styled.div`

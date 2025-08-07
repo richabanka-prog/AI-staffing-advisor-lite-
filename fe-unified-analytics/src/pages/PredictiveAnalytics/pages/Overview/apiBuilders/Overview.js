@@ -81,7 +81,7 @@ export const CONFIG = {
       "type": "number"
     },
     {
-      "title": "Risky positions",
+      "title": "Risky orders",
       "icon": "warning",
       "key": "Risky Positions",
       "type": "number"

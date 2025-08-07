@@ -5,8 +5,8 @@ import ChartTooltip from '../../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../../utils/helpers';
 
 export const LEGENDS = [
-  { label: "Positions with funnel bottleneck", color: "#7681E8" },
-  { label: "Positions without funnel bottleneck", color: "#C5CAE9" },
+  { label: "Orders with funnel bottleneck", color: "#7681E8" },
+  { label: "Orders without funnel bottleneck", color: "#C5CAE9" },
 ]
 
 export const BOTTLENECK_MESSAGE = " stage shows the largest drop-off compared to healthy orders, indicating a potential "
@@ -141,11 +141,11 @@ export const constructChart = ({ data, config, onLoad }) => {
         const [entry, overall] = this.points
         const multiSeriesList = [
           {
-            label: "Bottleneck positions avg",
+            label: "Bottleneck orders average",
             value: formatNumberThousandSeparatedWithoutCurrency(entry.y === 0.02 ? 0 : entry.y),
           },
           {
-            label: "Healthy positions avg",
+            label: "Healthy orders average",
             value: formatNumberThousandSeparatedWithoutCurrency(overall.y === 0.02 ? 0 : overall.y),
           },
         ]

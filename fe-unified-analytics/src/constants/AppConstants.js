@@ -48,6 +48,10 @@ export const DEFAULT_COUNTRY_MAP_AMAZON = [
   }
 ]
 
+export const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
+export const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
+export const ADECCO_CLIENT_ID = "5362df53-ad63-4c7a-9be1-f2b33fc83e74"
+
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
 export const STRING_SEPARATOR = "$$$"

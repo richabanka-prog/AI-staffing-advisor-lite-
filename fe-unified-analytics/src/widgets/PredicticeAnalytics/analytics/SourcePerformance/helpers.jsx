@@ -42,8 +42,8 @@ export const parseMetrics = ({ data, config, metric, type }) => {
   }
   return [
     {
-      name: metric.display,
-      value: ((data.reduce((acc, item) => acc + parseFloat(item[metric.key]), 0) / data.length)).toFixed(2),
+      name: metric.label,
+      value: formatPredictiveMetrics({ value: (data.reduce((acc, item) => acc + parseFloat(item[metric.key]), 0) / data.length), column: metric.display }),
     },
   ]
 }

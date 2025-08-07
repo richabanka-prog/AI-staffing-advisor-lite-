@@ -23,7 +23,7 @@ export const constructChart = ({
   const chartOptions = {
     chart: {
       type: 'column',
-      height: 280,
+      height: 300,
       backgroundColor: 'transparent',
     },
     title: {

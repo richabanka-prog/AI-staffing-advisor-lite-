@@ -13,7 +13,7 @@ export const METRICS = [
   },
   {
     icon: "warning",
-    title: "Risky positions",
+    title: "Risky orders",
     key: "riskyJobsKey",
   },
 ]
@@ -35,7 +35,7 @@ export const parseTopHealthEntities = ({ data, config }) => {
           icon: item.icon,
         })),
         {
-          title: "Risky positions",
+          title: "Risky orders",
           value: riskyJobs,
           icon: "warning",
         }

@@ -1,15 +1,23 @@
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { PRIORITY_COLOR_MAP } from "../../constants";
 
-export const getAdvancedFilterOptions = (type, suggestions) => {
+export const getAdvancedFilterOptions = (type, suggestions, insights) => {
   if (!suggestions) return []
   if (type === "client") {
+    const clientsInInsights = (() => {
+      if (!insights) return []
+      const clients = suggestions?.["Client"]
+      const clientInsights = insights.filter(insight => insight.Category === "client")
+      const filtered = clients
+        ?.filter(item => clientInsights.some(insight => insight.Entity === item))
+      return filtered
+    })()
     return [
       {
         id: 7,
         name: "Client",
         field: "client",
-        options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
+        options: clientsInInsights?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
       },
       {
         id: 4,
@@ -19,12 +27,20 @@ export const getAdvancedFilterOptions = (type, suggestions) => {
       },
     ]
   }
+  const costCentersInInsights = (() => {
+    if (!insights) return []
+    const costCenters = suggestions?.["Cost Center"]
+    const costCenterInsights = insights.filter(insight => insight.Category === "cost_center")
+    const filtered = costCenters
+      ?.filter(item => costCenterInsights.some(insight => insight.Entity === item))
+    return filtered
+  })()
   return [
     {
       id: 7,
       name: "Cost center",
       field: "costCenter",
-      options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
+      options: costCentersInInsights?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
     },
     {
       id: 4,
@@ -60,7 +76,9 @@ export const buildInsightsPayload = ({ filters }) => {
 export const filterInsights = ({ insights, advancedFilters, selectedView, sortOnPriority }) => {
   let results = [...insights]
 
-  results = results.filter(insight => insight.Category === selectedView.key)
+
+  const key = selectedView.key === "client" ? "client" : "cost_center"
+  results = results.filter(insight => insight["Category"] === key)
 
   advancedFilters.forEach(filter => {
     results = results.filter(insight => {
@@ -68,10 +86,10 @@ export const filterInsights = ({ insights, advancedFilters, selectedView, sortOn
         return insight.Priority === filter.value
       }
       if (filter.field === "client") {
-        return insight.Category === "client" && insight.Entity === filter.value
+        return insight.Entity === filter.value
       }
       if (filter.field === "costCenter") {
-        return insight.Category === "cost_center" && insight.Entity === filter.value
+        return insight.Entity === filter.value
       }
       return insight[filter.field] === filter.value
     })

@@ -43,6 +43,7 @@ const AdvancedFilters = ({
         {
           ...doesExist,
           value: filter.name,
+          label: filter.label
         }
       ])
     } else {

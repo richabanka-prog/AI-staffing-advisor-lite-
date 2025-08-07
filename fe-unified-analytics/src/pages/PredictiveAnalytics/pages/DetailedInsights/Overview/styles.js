@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { ProgressBarListContainer } from '../../../../../components/common/ProgressBarList/styles';
+import { LabelText, ProgressBarListContainer } from '../../../../../components/common/ProgressBarList/styles';
 
 export const OverviewContainer = styled.div`
   display: flex;
@@ -37,6 +37,10 @@ export const Section = styled.div`
   gap: 1rem;
   max-height: calc(30vh - 0.5rem);
   flex: 1;
+
+  ${LabelText} {
+    text-transform: capitalize;
+  }
 `;
 
 export const SectionHeader = styled.div`

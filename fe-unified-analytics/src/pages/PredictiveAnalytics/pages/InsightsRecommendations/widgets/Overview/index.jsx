@@ -27,8 +27,8 @@ const LEGENDS = [
 ]
 
 const Overview = ({ data, config, onFilterChange }) => {
-  const clientChart = useMemo(() => getClientChart(data, config, onFilterChange), [JSON.stringify(data)]);
-  const costCenterChart = useMemo(() => getCostCenterChart(data, config, onFilterChange), [JSON.stringify(data)]);
+  const clientChart = useMemo(() => getClientChart(data, config, onFilterChange), [JSON.stringify(data), onFilterChange]);
+  const costCenterChart = useMemo(() => getCostCenterChart(data, config, onFilterChange), [JSON.stringify(data), onFilterChange]);
 
   return (
     <Container>

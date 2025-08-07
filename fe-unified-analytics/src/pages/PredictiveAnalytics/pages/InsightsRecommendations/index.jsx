@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import format from 'date-fns/format';
 import { useShallow } from "zustand/react/shallow";
 
@@ -62,7 +62,7 @@ const InsightsRecommendations = ({
 
   const [selectedTab, setSelectedTab] = useState('All');
   const [advancedFilters, setAdvancedFilters] = useState([]);
-  const [selectedView, setSelectedView] = useState({ key: "client", display: "Client" });
+  const [selectedView, setSelectedView] = useState(null);
   const [sortOnPriority, setSortOnPriority] = useState(true);
 
   const {
@@ -79,10 +79,12 @@ const InsightsRecommendations = ({
   );
 
   const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions(selectedView.key, suggestions)
-  }, [selectedView.key, suggestions])
+    if (!selectedView) return []
+    return getAdvancedFilterOptions(selectedView.key, suggestions, insights)
+  }, [selectedView?.key, suggestions, insights])
 
   const filteredInsights = useMemo(() => {
+    if (!selectedView) return []
     const filtered = filterInsights({
       insights,
       advancedFilters,
@@ -124,9 +126,19 @@ const InsightsRecommendations = ({
   }
 
   const handleFilterChange = (filters) => {
+    const view = selectedView.key
+    let newView = view
+
+    if (view === "client" && filters.costCenter) {
+      setSelectedView({ key: "costCenter", display: "Cost center" })
+      newView = "costCenter"
+    } else if (view === "costCenter" && filters.client) {
+      setSelectedView({ key: "client", display: "Client" })
+      newView = "client"
+    }
+    const updatedAdvancedFilterOptions = getAdvancedFilterOptions(newView, suggestions)
     setAdvancedFilters([
-      ...advancedFilters,
-      ...advancedFilterOptions
+      ...updatedAdvancedFilterOptions
         .filter(filter => Object.keys(filters).includes(filter.field))
         .map(filter => ({
           key: filter.name,
@@ -150,12 +162,22 @@ const InsightsRecommendations = ({
     }
   }, [insight, tabs])
 
+  useEffect(() => {
+    if (insights?.length) {
+      setSelectedView(sv => !sv ? { key: "client", display: "Client" } : sv)
+    }
+  }, [insights])
+
   return (
     <Container>
       {
         (!isInsightsLoading && !!insights?.length) && (
           <>
-            <Overview data={insights} config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }} onFilterChange={handleFilterChange} />
+            <Overview
+              data={insights}
+              config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
+              onFilterChange={handleFilterChange}
+            />
             <Header>
               <FiltersContainer>
                 <AdvancedFilters
@@ -172,7 +194,7 @@ const InsightsRecommendations = ({
                     valueKey="display"
                     options={[
                       { key: "client", display: "Client", },
-                      { key: "cost_center", display: "Cost center", }
+                      { key: "costCenter", display: "Cost center", }
                     ]}
                     selected={selectedView}
                     onChange={handleViewSelection}

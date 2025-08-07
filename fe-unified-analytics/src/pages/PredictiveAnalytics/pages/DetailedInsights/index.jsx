@@ -76,6 +76,7 @@ const DetailedInsights = ({ data, onClose }) => {
   const whatHappened = data["What Happened"]
   const whyHappened = JSON.parse(data["Why Happened"])
   const recommendations = JSON.parse(data["Recommendations"])
+  const orders = JSON.parse(data["Order Ids"])
 
   const entityAffected = (() => {
     const entity = data.Category
@@ -119,6 +120,13 @@ const DetailedInsights = ({ data, onClose }) => {
             <TextContainer>
               <TopLabel>Order category</TopLabel>
               <TopValue>{Object.keys(jobCategoriesAffected).length} Order categories affected</TopValue>
+            </TextContainer>
+          </TopCol>
+          <TopCol>
+            <Icon name="CRM__hire" />
+            <TextContainer>
+              <TopLabel>Orders</TopLabel>
+              <TopValue>{orders?.length} Orders affected</TopValue>
             </TextContainer>
           </TopCol>
         </TopRow>

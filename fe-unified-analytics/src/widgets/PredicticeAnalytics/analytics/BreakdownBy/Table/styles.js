@@ -27,7 +27,7 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-height: 10rem;
+  max-height: 14rem;
   overflow-y: auto;
 `
 export const Footer = styled.div`

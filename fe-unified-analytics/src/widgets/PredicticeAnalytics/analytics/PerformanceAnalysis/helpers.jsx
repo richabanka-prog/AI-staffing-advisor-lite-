@@ -46,7 +46,7 @@ export const constructChart = ({ data, config, dimension }) => {
   const chartOptions = {
     chart: {
       type: 'bubble',
-      height: 300,
+      height: 320,
     },
     title: {
       text: ''

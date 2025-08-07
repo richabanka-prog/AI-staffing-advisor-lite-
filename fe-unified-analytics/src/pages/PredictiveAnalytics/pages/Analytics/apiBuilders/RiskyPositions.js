@@ -73,7 +73,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Risky Positions",
+  "title": "Risky Orders",
   "iconHeight": 24,
   "iconWidth": 24,
   "icon": "warning",

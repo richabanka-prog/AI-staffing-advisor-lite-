@@ -60,7 +60,7 @@ export const getClientChart = (data, config, onFilterChange) => {
       },
       min: 0,
       zIndex: 1,
-      gridLineWidth: 1,
+      gridLineWidth: 0,
       allowDecimals: false
     },
     xAxis: {
@@ -71,7 +71,7 @@ export const getClientChart = (data, config, onFilterChange) => {
       categories: sortedCategories,
       gridLineWidth: 0,
       lineColor: "rgba(0, 0, 0, 0.12)",
-      lineWidth: 1,
+      lineWidth: 0,
       labels: {
         useHTML: true,
         formatter: function () {
@@ -181,7 +181,7 @@ export const getCostCenterChart = (data, config, onFilterChange) => {
       categories: sortedCategories,
       gridLineWidth: 0,
       lineColor: "rgba(0, 0, 0, 0.12)",
-      lineWidth: 1,
+      lineWidth: 0,
       labels: {
         useHTML: true,
         formatter: function () {
@@ -211,7 +211,6 @@ export const getCostCenterChart = (data, config, onFilterChange) => {
         },
         events: {
           click: (e) => {
-            console.log({ e: e.point })
             onFilterChange({
               [config.costCenterFilterKey]: e.point.category,
               [config.priorityFilterKey]: e.point.series.name.split(" ")[0].toLowerCase()

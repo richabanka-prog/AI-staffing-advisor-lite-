@@ -4,7 +4,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_funnel_bottleneck_nested"
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Bottlenecked vs healthy positions funnel",
+  "title": "Bottlenecked vs healthy orders funnel",
   labelKey: "Funnel Metric",
   valueKey: "Funnel Value",
   dropKey: "Drop from previous state",

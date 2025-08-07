@@ -59,6 +59,8 @@ export const constructChart = ({ data, config, insight }) => {
       title: {
         text: "Fill probability (%)"
       },
+      min: 0,
+      max: 1,
       labels: {
         formatter: function () {
           return formatPredictiveMetrics({ value: this.value, column: "Fill probability" }).replace("%", "")

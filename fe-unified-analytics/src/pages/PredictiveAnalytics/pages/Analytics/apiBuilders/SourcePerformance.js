@@ -78,7 +78,7 @@ export const CONFIG = {
   spendKey: "Total Spend",
   sourceKey: "Publisher Family",
   "options": [
-    { "key": "Health Score", "display": "Overall health", type: "percentage", suffix: "%", label: "Avg overall health" },
+    { "key": "Health Score", "display": "Overall health", type: "percentage", suffix: "%", label: "Avg health score" },
     { "key": "Average Time to Fill(in days)", "display": "Time to fill", type: "average", suffix: "days", label: "Avg time to fill" },
     { "key": "Fill Probability", "display": "Fill probability", type: "percentage", suffix: "%", label: "Avg fill probability" },
     { "key": "Risk Score", "display": "Risk score", type: "percentage", suffix: "%", label: "Avg risk score" },

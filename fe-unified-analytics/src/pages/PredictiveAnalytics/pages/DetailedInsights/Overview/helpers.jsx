@@ -69,7 +69,7 @@ export const constructEntityProgressBarList = ({ insight }) => {
   const total = Object.values(entities).reduce((acc, curr) => acc + curr, 0)
 
   const progressBarList = Object.keys(entities).map(entity => ({
-    name: entity,
+    name: entity.toLocaleLowerCase(),
     value: (entities[entity] / total) * 100,
     displayValue: entities[entity],
     color: "#649EF5"

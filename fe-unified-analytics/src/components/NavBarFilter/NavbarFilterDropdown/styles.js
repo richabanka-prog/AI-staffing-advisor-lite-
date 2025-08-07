@@ -11,10 +11,10 @@ export const NavbarFilterDropdownContainer = styled.div`
   display: flex;
   flex-direction: column;
   min-width: 27vw;
-  width: ${props => props.type === "medium" ? "calc(48vw + 2.4rem)" : props.type === "small" ? "max(calc(22vw + 2.4rem),350px)" : "51vw"};
+  width: ${props => props.type === "medium" ? "calc(48vw + 2.4rem)" : props.type === "small" ? "max(calc(22vw + 2.4rem),350px)" : "max(51vw, 800px)"};
   padding: 1.2rem;
   gap: 2rem;
-  z-index: 3;
+  z-index: 4;
   position: absolute;
   left: 0;
   top: 3.5rem;

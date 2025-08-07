@@ -54,14 +54,14 @@ export const constructChart = ({ data, config }) => {
       gridLineWidth: 0.5,
       gridLineColor: '#E0E0E0',
       gridLineDashStyle: 'ShortDash',
-      plotLines: [
-        {
-          color: "#82B2F9",
-          dashStyle: "ShortDash",
-          value: data?.[0]?.[config.entityWithdrawalKey],
-          width: 2,
-        },
-      ]
+      // plotLines: [
+      //   {
+      //     color: "#82B2F9",
+      //     dashStyle: "ShortDash",
+      //     value: data?.[0]?.[config.entityWithdrawalKey],
+      //     width: 2,
+      //   },
+      // ]
     },
     plotOptions: {
       column: {

@@ -102,7 +102,7 @@ const NavbarFilterDropdown = ({
 
   const dropdownType = (() => {
     switch (currentProduct?.productKey) {
-      case PROGRAMMATIC_IDENTIFIERS.productKey: return "medium"
+      case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
       case CAREER_SITE_IDENTIFIERS.productKey: return "small"
       case CRM_IDENTIFIERS.productKey: return "small"
       case UNIFIED_VIEW_IDENTIFIERS.productKey: return "small"
