@@ -106,7 +106,7 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 10,
       name: "Risk level",
       field: "riskGroupLabel",
-      options: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase() }))
+      options: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase().replace("_", " ") }))
     },
     {
       id: 11,

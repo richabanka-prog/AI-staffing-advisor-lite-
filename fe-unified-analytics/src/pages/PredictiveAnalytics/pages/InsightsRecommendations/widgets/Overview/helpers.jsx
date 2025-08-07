@@ -29,7 +29,7 @@ export const getClientChart = (data, config, onFilterChange) => {
   const chart = {
     chart: {
       type: 'bar',
-      height: 300,
+      height: 280,
       scrollablePlotArea: {
         minHeight: sortedCategories?.length * 30,
         opacity: 1

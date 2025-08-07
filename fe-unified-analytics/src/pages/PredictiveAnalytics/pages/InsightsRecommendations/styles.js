@@ -6,7 +6,7 @@ export const Container = styled.div`
   flex-direction: column;
   gap: 20px;
   flex: 1;
-  height: 100%;
+  height: calc(100% - 7rem);
   overflow: auto;
 `;
 

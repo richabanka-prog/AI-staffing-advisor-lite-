@@ -154,7 +154,7 @@ const PredictiveAnalytics = () => {
               {
                 !isAdecco && (
                   <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100%" }}>
-                    <h1>Predictive analytics is not available for this account</h1>
+                    <h1>Predictive analytics is not available for this account/client</h1>
                   </div>
                 )
               }

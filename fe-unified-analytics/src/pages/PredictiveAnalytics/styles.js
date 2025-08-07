@@ -30,7 +30,7 @@ export const Tab = styled.button`
 export const Body = styled.div`
   height: 100%;
   flex: 1;
-  overflow: auto;
+  /* overflow: auto; */
   padding-top: 1rem;
 `
 

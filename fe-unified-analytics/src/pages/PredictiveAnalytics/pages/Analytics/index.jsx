@@ -177,17 +177,21 @@ const Analytics = ({
 
   useEffect(() => {
     if (filters) {
-      console.log({ filters, advancedFilterOptions })
+      if (!advancedFilterOptions?.length) return
       const keys = Object.keys(filters)
+      const values = Object.values(filters)
       const advancedFilters = advancedFilterOptions
-        ?.filter(item => keys.includes(item.field))
-        ?.map(item => ({
-          key: item.name,
-          matcher: "is",
-          value: filters[item.field],
-          field: item.field,
-          label: filters[item.field].toLocaleLowerCase()
-        }))
+        ?.filter(item => keys.includes(item.field) && !!item?.options?.length)
+        ?.map(item => {
+          const option = item.options?.find(option => values.includes(option.id))
+          return {
+            key: item.name,
+            matcher: "is",
+            value: option?.name,
+            field: item.field,
+            label: option?.label || option?.name.toLocaleLowerCase()
+          }
+        })
       setAdvancedFilters(advancedFilters)
     }
   }, [filters, advancedFilterOptions])

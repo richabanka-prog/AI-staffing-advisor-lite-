@@ -5,8 +5,8 @@ export const AnalyticsContainer = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   flex: 1;
-  height: 100%;
-  /* padding-bottom: 2rem; */
+  height: calc(100% - 5rem);
+  /* padding-bottom: rem; */
   /* overflow-y: auto; */
 `;
 export const FiltersContainer = styled.div`

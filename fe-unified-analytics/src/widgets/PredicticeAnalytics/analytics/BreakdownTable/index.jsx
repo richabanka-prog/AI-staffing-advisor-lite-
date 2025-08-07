@@ -23,6 +23,11 @@ const BreakdownTable = ({
   const [pageCount, setPageCount] = useState(0)
   const [searchText, setSearchText] = useState("")
 
+  const filteredData = useMemo(() => {
+    if (!searchText) return data
+    return data.filter(item => item?.["Job Title"]?.toLowerCase().includes(searchText.toLowerCase()) || item?.["Job Category"]?.toLowerCase().includes(searchText.toLowerCase()))
+  }, [data, searchText])
+
   const columns = useMemo(() => {
     if (!config) return []
     return getColumns({ data, config, source: filters?.source });
@@ -43,11 +48,10 @@ const BreakdownTable = ({
         !!columns?.length && (
           <TableContainer>
             <DataTable
-              data={data || []}
+              data={filteredData || []}
               columns={columns}
               headerOptionsEnabled={false}
               page={page}
-              searchText={searchText}
               onPageCountChange={(count) => {
                 setPageCount(count)
                 setPage(1)

@@ -167,7 +167,7 @@ const Overview = ({
                   {
                     widgets?.[0]?.slice(2, 4)?.map(widget => (
                       loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '25vh' }) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: "25vh", maxHeight: "25vh" }} key={widget.widgetId}>
+                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: "25vh" }} key={widget.widgetId}>
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
                             config={configs[widget.widgetId]}

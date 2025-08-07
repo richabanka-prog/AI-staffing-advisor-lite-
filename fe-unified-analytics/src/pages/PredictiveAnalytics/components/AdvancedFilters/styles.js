@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { OptionText } from "../../../../components/common/SearchFilter/styles";
 import { Text } from "../../../../components/common/FilterLabel/styles";
+import { Box } from "../../../../components/common/Tooltip/styles";
 
 export const AdvancedFilterContainer = styled.div`
   display: flex;
@@ -24,6 +25,10 @@ export const AdvancedFilterContainer = styled.div`
   }
 
   ${Text} {
+    text-transform: capitalize;
+  }
+
+  ${Box} {
     text-transform: capitalize;
   }
 `

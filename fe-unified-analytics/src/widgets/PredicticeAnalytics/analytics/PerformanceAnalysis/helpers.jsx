@@ -58,11 +58,11 @@ export const constructChart = ({ data, config, dimension }) => {
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       tickLength: 0,
-      labels: {
-        formatter: function () {
-          return formatPredictiveMetrics({ value: this.value, column: "Time to fill" }).replace("days", "")
-        },
-      }
+      // labels: {
+      //   formatter: function () {
+      //     return formatPredictiveMetrics({ value: this.value, column: "Time to fill" }).replace("days", "")
+      //   },
+      // }
     },
     yAxis: {
       title: {

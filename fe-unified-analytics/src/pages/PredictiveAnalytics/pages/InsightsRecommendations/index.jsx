@@ -102,8 +102,12 @@ const InsightsRecommendations = ({
       count: filteredInsights.length
     }
     const uniqueTags = [...new Set(filteredInsights.flatMap(insight => JSON.parse(insight.Tags)))]
+    const mainTags = Object.entries(INSIGHT_TAG_MAP).slice(0, 5).reduce((acc, item) => {
+      acc[item[0]] = item[1]
+      return acc
+    }, {})
     const tags = uniqueTags
-      .filter(tag => !!INSIGHT_TAG_MAP[tag])
+      .filter(tag => !!mainTags?.[tag])
       .map(tag => ({
         label: tag,
         key: tag,

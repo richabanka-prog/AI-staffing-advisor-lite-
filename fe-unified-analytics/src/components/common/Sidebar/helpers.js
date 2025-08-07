@@ -55,7 +55,7 @@ const SECTIONS = [
         ...PREDICTIVE_ANALYTICS_IDENTIFIERS,
         title: "Predictive analytics",
         route: PREDICTIVE_ANALYTICS_ROUTE,
-        icon: "social-analytics",
+        icon: "predictive-analytics",
         isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE),
         isLocked: false
       }

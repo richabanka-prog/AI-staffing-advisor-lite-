@@ -5,7 +5,8 @@ export const OverviewContainer = styled.div`
   flex-direction: column;
   gap: 1.5rem;
   flex: 1;
-  height: 100%;
+  height: calc(100% - 5rem);
+  overflow-y: auto;
 `;
 export const ContentContainer = styled.div`
   display: flex;

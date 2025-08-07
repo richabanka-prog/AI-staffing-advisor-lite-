@@ -37,6 +37,11 @@ export const Section = styled.div`
   gap: 1rem;
   max-height: calc(30vh - 0.5rem);
   flex: 1;
+  min-width: 220px;
+
+  @media (max-width: 1300px) {
+    max-height: calc(31vh);
+  }
 
   ${LabelText} {
     text-transform: capitalize;
