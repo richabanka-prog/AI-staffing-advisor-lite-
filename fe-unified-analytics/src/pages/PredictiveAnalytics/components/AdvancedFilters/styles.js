@@ -37,7 +37,8 @@ export const FilterContainer = styled.div`
   align-items: center;
   gap: 0.5rem;
   position: relative;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
+  width: 100%;
 `
 export const MoreFilter = styled.span`
   font-size: 1rem;
@@ -72,7 +73,7 @@ export const Sections = styled.div`
   position: absolute;
   top: 130%;
   min-width: 12rem;
-  /* width: 40vw; */
+  /* width: max-content; */
   z-index: 12;
   background-color: #fff;
   border: 1px solid #E2E8F0;

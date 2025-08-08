@@ -60,7 +60,8 @@ export const constructChart = ({ data, config, dimension }) => {
       tickLength: 0,
       labels: {
         formatter: function () {
-          return this.value.toLocaleString()
+          const value = Number(Number(this.value).toFixed(2));
+          return value
         },
       }
     },

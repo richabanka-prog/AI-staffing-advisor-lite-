@@ -162,12 +162,14 @@ const Overview = ({
         {
           (!isLoading && !!widgets?.length) && (
             <>
-              <Col0>
+              <Col0
+                style={{ maxHeight: "calc(155vh + 5rem)" }}
+              >
                 <FirstRow>
                   {
                     widgets?.[0]?.slice(2, 4)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '25vh' }) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: "25vh" }} key={widget.widgetId}>
+                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '300px' }) : (
+                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: "300px" }} key={widget.widgetId}>
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
                             config={configs[widget.widgetId]}
@@ -180,8 +182,8 @@ const Overview = ({
                 <Row>
                   {
                     widgets?.[0]?.slice(1, 2)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '60vh' }) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: '60vh' }} key={widget.widgetId}>
+                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '600px' }) : (
+                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: '500px' }} key={widget.widgetId}>
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
                             config={configs[widget.widgetId]}
@@ -197,8 +199,8 @@ const Overview = ({
                 <Row>
                   {
                     widgets?.[0]?.slice(0, 1)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '60vh' }) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: '60vh' }} key={widget.widgetId}>
+                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '600px' }) : (
+                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: '500px' }} key={widget.widgetId}>
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
                             config={configs[widget.widgetId]}
@@ -212,13 +214,16 @@ const Overview = ({
                   }
                 </Row>
               </Col0>
-              <Col1>
+              <Col1
+                style={{ maxHeight: "1400px" }}
+              >
                 <Row
-                  style={{ maxHeight: "60vh" }}
+                  // style={{ height: "50%" }}
+                  style={{ maxHeight: "650px" }}
                 >
                   {
                     widgets?.[0]?.slice(4)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '70vh' }) : (
+                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
                         <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
@@ -231,7 +236,8 @@ const Overview = ({
                   }
                 </Row>
                 <Row
-                  style={{ maxHeight: "max(70vh, 700px)" }}
+                  style={{ maxHeight: "680px" }}
+                // style={{ height: "50%" }}
                 >
                   {
                     widgets?.[1]?.map(widget => (

@@ -5,6 +5,13 @@ export const SectionContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  position: absolute;
+  top: 130%;
+  left: 0;
+  width: 100%;
+  z-index: 12;
+  background-color: #fff;
+  border: 1px solid #E2E8F0;
 `;
 export const Header = styled.div`
   display: flex;
