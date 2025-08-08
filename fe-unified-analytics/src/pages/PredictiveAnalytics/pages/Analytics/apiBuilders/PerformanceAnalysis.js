@@ -1,0 +1,128 @@
+import PerformanceAnalysis from "../../../../../widgets/PredicticeAnalytics/analytics/PerformanceAnalysis";
+import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+
+const ADDITIONAL_FILTERS = [
+  { globalKey: "performanceAnalysisDimension", localKey: "performanceParam" },
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
+
+const WIDGET_IDENTIFIER = "predictive_analytics_performance_analysis_by"
+
+export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.field),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [WIDGET_IDENTIFIER, filterMap]
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions
+}) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.field),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return {
+    filters: filterMap,
+  }
+}
+
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  return filterProps
+}
+
+export const CONFIG = {
+  "showTitle": true,
+  "title": "Performance analysis by",
+  timeToFillKey: "Average Time to Fill(in days)",
+  fillProbabilityKey: "Fill Probability",
+  riskScoreKey: "Risk Score",
+  noOfJobsKey: "Total Jobs",
+  "options": [
+    {
+      "key": "client",
+      "display": "Client",
+      column: "Client"
+    },
+    {
+      "key": "region",
+      "display": "Region",
+      column: "Region"
+    },
+    {
+      "key": "cost^_center",
+      "display": "Cost center",
+      column: "Cost center"
+    },
+    {
+      "key": "branch",
+      "display": "Branch",
+      column: "Branch"
+    },
+    {
+      key: "job^_type",
+      display: "Job type",
+      column: "Job type"
+    },
+    {
+      "key": "job^_category",
+      "display": "Job category",
+      column: "Job category"
+    },
+  ],
+  filterTargets: [
+    { globalKey: "performanceAnalysisDimension", localKey: "dimension" },
+  ],
+  dimensionUpdateKey: "performanceAnalysisDimension"
+}
+
+export const PERFORMANCE_ANALYSIS_CONFIG_MAP = {
+  buildFilterProps,
+  buildPayload,
+  buildQueryKey,
+  identifierKey: WIDGET_IDENTIFIER,
+  Component: PerformanceAnalysis,
+  downloadedFileName: "Performance analysis by",
+  config: CONFIG
+}

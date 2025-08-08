@@ -1,5 +1,8 @@
-import { CAREER_AND_JOB_SITE_IDENTIFIERS, CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../../constants/AppConstants"
-import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../../constants/AppRoutes"
+import {
+  CAREER_AND_JOB_SITE_IDENTIFIERS,
+  CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, ADECCO_ACCOUNT_ID, ADECCO_SUBACCOUNT_ID, ADECCO_CLIENT_ID
+} from "../../../constants/AppConstants"
+import { CUSTOM_DASHBOARDS_ROUTE, MARKET_INSIGHTS_ROUTE, PREDICTIVE_ANALYTICS_ROUTE, REPORTS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
   {
@@ -47,12 +50,20 @@ const SECTIONS = [
         icon: "social-analytics",
         isActive: (location) => location.pathname.includes(SOCIAL_ANALYTICS_ROUTE),
         isLocked: false
+      },
+      {
+        ...PREDICTIVE_ANALYTICS_IDENTIFIERS,
+        title: "Predictive analytics",
+        route: PREDICTIVE_ANALYTICS_ROUTE,
+        icon: "predictive-analytics",
+        isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE),
+        isLocked: false
       }
     ]
   }
 ]
 
-export const getSections = (customDashboards, products) => {
+export const getSections = (customDashboards, products, filters) => {
   if (!products?.length) return SECTIONS
   const customDbs = { ...SECTIONS[1].options[0], expandableOptions: customDashboards }
 
@@ -61,6 +72,7 @@ export const getSections = (customDashboards, products) => {
   const doesSAExist = products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
   const doesProgrammaticExist = products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
   const doesCRMExist = products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
+  const doesPAExist = products.find(item => item.productKey === PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey)
 
   const csJsOption = (!!doesCSExist && !!doesJSExist) ?
     CAREER_AND_JOB_SITE_IDENTIFIERS : (!!doesCSExist ? CAREER_SITE_IDENTIFIERS : (!!doesJSExist ? JOB_SITE_IDENTIFIERS : CAREER_SITE_IDENTIFIERS))
@@ -74,6 +86,13 @@ export const getSections = (customDashboards, products) => {
   const filteredOtherSection = SECTIONS[1].options.filter(item => {
     if (item.title === "Social analytics" && !doesSAExist) return false
     if (item.title === "Reports" && (!doesProgrammaticExist && !doesCRMExist && !doesCSExist)) return false
+    if (item.title === "Predictive analytics") {
+      if (!doesPAExist) return false
+      const accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+      const subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+      if (accountId !== ADECCO_ACCOUNT_ID || subAccountId !== ADECCO_SUBACCOUNT_ID) return false
+      return true
+    }
     return true
   })
 

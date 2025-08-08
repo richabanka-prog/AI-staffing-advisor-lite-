@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
+import { ButtonContainer } from "../../common/Button/styles";
 
 export const NavbarFilterDropdownContainer = styled.div`
   background-color: #FFFFFF;
@@ -10,10 +11,10 @@ export const NavbarFilterDropdownContainer = styled.div`
   display: flex;
   flex-direction: column;
   min-width: 27vw;
-  width: ${props => props.type === "medium" ? "calc(48vw + 2.4rem)" : props.type === "small" ? "calc(20vw + 2.4rem)" : "51vw"};
+  width: ${props => props.type === "medium" ? "calc(48vw + 2.4rem)" : props.type === "small" ? "max(calc(22vw + 2.4rem),350px)" : "max(51vw, 800px)"};
   padding: 1.2rem;
   gap: 2rem;
-  z-index: 3;
+  z-index: 4;
   position: absolute;
   left: 0;
   top: 3.5rem;
@@ -35,6 +36,7 @@ export const NavbarFilterDropdownContainer = styled.div`
   .NavbarFilterDropdown__search {
     background-color: #F7FAFC;
     border: 1px solid #E2E6F1;
+    width: 100%;
   }
 
   @media screen and ${devices.mobile} {
@@ -47,11 +49,15 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: ${props => props.isSearching ? "flex-start" : "space-between"};
-  gap: ${props => props.isSearching ? "1rem" : ""};
+  gap: ${props => props.isSearching ? "1rem" : "1rem"};
 `
 export const HeaderFilterContainer = styled.div`
   display: flex;
   gap: 1rem;
+
+  ${ButtonContainer} {
+    white-space: nowrap;
+  }
 `
 export const SearchHeaderContainer = styled.div`
   display: flex;

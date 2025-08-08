@@ -11,6 +11,7 @@ export const TooltipContainer = styled.span`
 export const Title = styled.div`
     color: rgb(194,194,194);
     font-size: 0.9rem;
+    text-transform: capitalize;
 `;
 export const TextContainer = styled.div`
     display: flex;

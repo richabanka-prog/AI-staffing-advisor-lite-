@@ -1,0 +1,155 @@
+import styled, { css } from 'styled-components';
+import { Base } from '../../../../components/common/Switch/styles';
+
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  height: calc(100% - 7rem);
+  overflow: auto;
+`;
+
+export const Header = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+`;
+
+export const FiltersContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+`;
+
+export const RightContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1rem;
+
+  ${Base} {
+    background-color: #C5CAE9;
+  }
+`;
+
+export const TabsRow = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+`;
+
+export const Tab = styled.button`
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3D4759;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+    ${({ selected }) => selected && css`
+      background:#C5CAE9;
+      color: #303F9F;
+      font-weight: 600;
+    `}
+    .tab-count {
+    color: #B0B0B0;
+    font-size: 13px;
+    margin-left: 2px;
+  }
+`;
+
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+export const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  height: 100%;
+  min-height: 60vh;
+`;
+
+export const CardList = styled.div`
+  background: #FFFFFF;
+  padding: 1rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  border: 1px solid #E2E8F0;
+
+`;
+
+export const Card = styled.div`
+  display: flex;
+  align-items: flex - start;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #F1F1F1;
+  padding: 1rem;
+  gap: 1rem;
+  box-shadow: 0 1px 2px rgba(16, 30, 54, 0.04);
+  position: relative;
+  cursor: pointer;
+`;
+
+export const CardIcon = styled.div`
+  width: 36px;
+  height: 36px;
+  border-radius: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: ${({ bgColor }) => bgColor};
+`;
+
+export const CardContent = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+`;
+
+export const CardTitle = styled.div`
+  font-size: 16px;
+  font-weight: 600;
+  color: #3D4759;
+`;
+
+export const CardDescription = styled.div`
+  font-size: 14px;
+  color: #3D4759;
+  font-weight: 400;
+`;
+
+export const CardTag = styled.div`
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  align-self: flex-start;
+  background: ${({ bgColor }) => bgColor};
+  color: ${({ color }) => color};
+`;
+
+export const InfoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;

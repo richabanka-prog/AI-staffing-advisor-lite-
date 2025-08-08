@@ -53,11 +53,12 @@ const Sidebar = ({
     }))
   );
 
-  const { currentProduct, setEmbedUrl } =
+  const { currentProduct, setEmbedUrl, globalFilters } =
     useGlobalFiltersStore(
       useShallow((state) => ({
         currentProduct: state.currentProduct,
         setEmbedUrl: state.setEmbedUrl,
+        globalFilters: state.globalFilters,
       }))
     );
 
@@ -69,7 +70,7 @@ const Sidebar = ({
     return isHovering;
   }, [expanded, isHovering]);
 
-  const sections = getSections(dashboardList, products);
+  const sections = getSections(dashboardList, products, globalFilters);
 
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {

@@ -10,6 +10,7 @@ export const OptionContainer = styled.div`
   cursor: pointer;
   border-radius: 0.4rem;
   position: relative;
+  height: 3rem;
 
   &:hover {
     background-color: ${props => !props.active ? "#EDF2F7" : "#E4E8FF"};
