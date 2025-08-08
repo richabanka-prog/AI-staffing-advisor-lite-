@@ -12,7 +12,6 @@ export const PLOT_LEGENDS = [
 export const constructChart = ({ data, config, insight }) => {
   if (!data?.length || !config || !insight) return null
   const categories = [...new Set(data.map(item => item[config.labelKey]))]
-  console.log({ categories })
 
   const orderIds = JSON.parse(insight?.["Order Ids"]).map(id => id.toString())
   const series = config.legends.map((legend) => {
@@ -53,6 +52,12 @@ export const constructChart = ({ data, config, insight }) => {
           dashStyle: "ShortDash",
           value: data?.[0]?.[config.entityAvgTimeToFillKey],
           width: 2,
+          label: {
+            text: `Average time to fill: ${formatPredictiveMetrics({ value: data?.[0]?.[config.entityAvgTimeToFillKey], column: "Time to fill" })}`,
+            style: {
+              fontSize: "12px",
+            }
+          }
         },
       ]
     },
@@ -73,6 +78,12 @@ export const constructChart = ({ data, config, insight }) => {
           dashStyle: "ShortDash",
           value: data?.[0]?.[config.entityFillProbabilityKey],
           width: 2,
+          label: {
+            text: `Average fill probability: ${formatPredictiveMetrics({ value: data?.[0]?.[config.entityFillProbabilityKey], column: "Fill probability" })}`,
+            style: {
+              fontSize: "12px",
+            }
+          }
         },
       ]
     },

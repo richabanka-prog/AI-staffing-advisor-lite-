@@ -27,6 +27,7 @@ import {
   getLocalFilters,
   getOrderedWidgets,
   buildSuggestionsPayload,
+  getAdvancedFilterSections,
 } from "./helpers";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
@@ -70,6 +71,10 @@ const Analytics = ({
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions(suggestions)
+  }, [JSON.stringify(suggestions)])
+
+  const advancedFilterSections = useMemo(() => {
+    return getAdvancedFilterSections(suggestions)
   }, [JSON.stringify(suggestions)])
 
   const combinedFilters = useMemo(() => {
@@ -207,10 +212,12 @@ const Analytics = ({
       <FiltersContainer>
         <AdvancedFilters
           filters={advancedFilterOptions}
+          sections={advancedFilterSections}
           disabled={false}
           value={advancedFilters}
           fetchSuggestionsFromParent={false}
           onChange={setAdvancedFilters}
+          sectionView={false}
         />
       </FiltersContainer>
       <ContentContainer>

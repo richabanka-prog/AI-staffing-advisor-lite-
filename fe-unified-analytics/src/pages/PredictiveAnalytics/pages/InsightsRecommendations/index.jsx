@@ -129,7 +129,7 @@ const InsightsRecommendations = ({
     setAdvancedFilters([])
   }
 
-  const handleFilterChange = (filters) => {
+  const handleFilterChange = useCallback((filters) => {
     const view = selectedView.key
     let newView = view
 
@@ -152,7 +152,7 @@ const InsightsRecommendations = ({
           label: filters[filter.field].toLocaleLowerCase()
         })),
     ])
-  }
+  }, [selectedView, suggestions])
 
   useEffect(() => {
     if (insight) {

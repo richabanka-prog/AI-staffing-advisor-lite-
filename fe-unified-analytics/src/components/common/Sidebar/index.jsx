@@ -151,6 +151,8 @@ const Sidebar = ({
   const isSMPViewUser =
     checkJoveoUserfromEmail() || checkJoveoDemoUserFromEmail();
 
+  console.log({ sections })
+
   return (
     <SidebarContainer
       isExpanded={shouldSidebarExpand}

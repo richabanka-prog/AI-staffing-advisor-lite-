@@ -121,7 +121,7 @@ export const INSIGHT_TAG_MAP = {
     bgColor: "#E6F0FF",
     color: "#D32F2F",
     label: "Withdrawal",
-    icon: "back-blue-curved"
+    icon: "file-input"
   },
   "Recruiter Overload": {
     bgColor: "#E8EAF6",

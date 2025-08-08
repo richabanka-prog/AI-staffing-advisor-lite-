@@ -77,6 +77,7 @@ const DetailedInsights = ({ data, onClose }) => {
   const whyHappened = JSON.parse(data["Why Happened"])
   const recommendations = JSON.parse(data["Recommendations"])
   const orders = JSON.parse(data["Order Ids"])
+  const totalOrders = data?.["Total Orders"]
 
   const entityAffected = (() => {
     const entity = data.Category
@@ -119,14 +120,15 @@ const DetailedInsights = ({ data, onClose }) => {
             <Icon name="building" />
             <TextContainer>
               <TopLabel>Order categories</TopLabel>
-              <TopValue>{Object.keys(jobCategoriesAffected).length} Order categories affected</TopValue>
+              <TopValue>{Object.keys(jobCategoriesAffected).length} order categories affected</TopValue>
             </TextContainer>
           </TopCol>
+          <span style={{ width: '1px', height: '50%', background: '#E2E8F0' }} />
           <TopCol>
             <Icon name="CRM__hire" />
             <TextContainer>
               <TopLabel>Orders</TopLabel>
-              <TopValue>{orders?.length} Orders affected</TopValue>
+              <TopValue>{orders?.length} orders affected {totalOrders ? `(out of ${totalOrders})` : ""}</TopValue>
             </TextContainer>
           </TopCol>
         </TopRow>

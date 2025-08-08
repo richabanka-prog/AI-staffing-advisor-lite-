@@ -118,7 +118,13 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 12,
       name: "Time to fill",
       field: "timeToFillLabel",
-      options: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() }))
+      options: [
+        { value: "1 Week", label: "0-7 days" },
+        { value: "2 Weeks", label: "7-15 days" },
+        { value: "1 Month", label: "15-30 days" },
+        { value: "2 Months", label: "30-60 days" },
+        { value: "More than 2 Months", label: "More than 60 days" }
+      ].map(item => ({ id: item.value, name: item.value, key: "timeToFillLabel", label: item.label.toLowerCase() }))
     },
     {
       id: 15,
@@ -144,6 +150,151 @@ export const getAdvancedFilterOptions = (suggestions) => {
       field: "state",
       options: suggestions?.["Job State"]?.map(item => ({ id: item, name: item, key: "state", label: item.toLowerCase() })) || []
     }
+  ]
+}
+
+export const getAdvancedFilterSections = (suggestions) => {
+  const advancedFilterOptions = getAdvancedFilterOptions(suggestions)
+  return [
+    {
+      title: "Client details",
+      options: [
+        {
+          "title": "Client",
+          "id": "client",
+          field: "client"
+        }
+      ]
+    },
+    {
+      title: "Location",
+      options: [
+        {
+          "title": "Cost center",
+          "id": "cost_center",
+          field: "costCenter",
+        },
+        {
+          "title": "Region",
+          "id": "region",
+          field: "region"
+        },
+        {
+          "title": "Branch",
+          "id": "branch",
+          field: "branch"
+        },
+        {
+          "title": "State",
+          "id": "state",
+          field: "state"
+        },
+        {
+          "title": "City",
+          "id": "city",
+          field: "city"
+        },
+        {
+          "title": "Zip",
+          "id": "zip",
+          field: "zip"
+        }
+      ]
+    },
+    {
+      title: "Source",
+      "expandable": true,
+      options: [
+        {
+          "title": "Source type",
+          "id": "source_type",
+          field: "sourceType",
+          "expandable": true,
+          "expandableOptions": [
+            {
+              "name": "Sponsored",
+              "id": "sponsored",
+              key: "sourceType",
+              label: "sponsored"
+            },
+            {
+              "name": "Non sponsored",
+              "id": "Non sponsored",
+              key: "sourceType",
+              label: "non sponsored"
+            },
+          ]
+        },
+        {
+          "title": "Source name",
+          "id": "source_name",
+          field: "sourceName",
+        },
+      ]
+    },
+    {
+      title: "Job details",
+      options: [
+        {
+          "title": "Job type",
+          "id": "job_type",
+          field: "jobType",
+        },
+        {
+          "title": "Job category",
+          "id": "job_category",
+          field: "jobCategory",
+        },
+        {
+          "title": "Campaign",
+          "id": "campaign",
+          field: "campaign",
+        },
+        {
+          "title": "Job group",
+          "id": "job_group",
+          field: "jobGroup",
+        },
+        {
+          "title": "Recruiter",
+          "id": "recruiter",
+          field: "recruiter",
+        },
+      ]
+    },
+    {
+      title: "Metrics",
+      options: [
+        {
+          "title": "Risk level",
+          "id": "risk_level",
+          "expandable": true,
+          field: "riskGroupLabel",
+          "expandableOptions": Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase().replace("_", " ") }))
+        },
+        {
+          "title": "Fill probability",
+          "id": "fill_probability",
+          field: "fillProbabilityLabel",
+          expandable: true,
+          expandableOptions: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "fillProbabilityLabel", label: value.label.toLowerCase() }))
+        },
+        {
+          "title": "Time to fill",
+          "id": "time_to_fill",
+          field: "timeToFillLabel",
+          expandable: true,
+          expandableOptions: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() }))
+        },
+        {
+          "title": "Overall health",
+          "id": "overall_health",
+          field: "healthStatus",
+          expandable: true,
+          expandableOptions: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
+        }
+      ]
+    },
   ]
 }
 

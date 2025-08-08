@@ -4,6 +4,8 @@ import {
   AdvancedFilterContainer,
   MoreFilter,
   FilterContainer,
+  Sections,
+  ClearFilters,
 } from './styles'
 
 import FilterLabel from '../../../../components/common/FilterLabel';
@@ -12,12 +14,16 @@ import Icon from '../../../../components/common/Icon';
 
 import Mixpanel from '../../../../services/MixPanel';
 import { getScreenName } from '../../../../utils/helpers';
+import Section from './Section';
+import useOnClickOutside from '../../../../utils/useOnClickOutside';
 
 const AdvancedFilters = ({
   filters,
+  sections,
   className,
   disabled,
   value,
+  sectionView = false,
   onChange,
 }) => {
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
@@ -26,7 +32,12 @@ const AdvancedFilters = ({
   const [selectedFilters, setSelectedFilters] = useState([])
   const [clickedLabelIndex, setClickedLabelIndex] = useState(0)
 
+
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [isHovering, toggleHovering] = useState(false);
+
   const containerRef = useRef(null)
+  const sectionsRef = useRef(null)
 
   const handleFilterSelection = (option) => {
     setCurrentFilter(option)
@@ -34,7 +45,8 @@ const AdvancedFilters = ({
     toggleExtendedFilters(true)
   }
 
-  const handleExtendedFilterSelection = (filter) => {
+  const handleExtendedFilterSelection = (filter, cf) => {
+    console.log({ filter, cf })
     const others = selectedFilters.filter(item => item.field !== filter.key)
     const doesExist = selectedFilters.find(item => item.field === filter.key)
     if (!!doesExist) {
@@ -50,7 +62,7 @@ const AdvancedFilters = ({
       onChange([
         ...selectedFilters,
         {
-          key: currentFilter.name,
+          key: currentFilter?.name || cf?.name,
           matcher: "is",
           value: filter.name,
           field: filter.key,
@@ -77,9 +89,32 @@ const AdvancedFilters = ({
     return `${nodes?.[clickedLabelIndex]?.offsetLeft}px`
   }
 
+  const handleSectionSelection = (section) => {
+    console.log({ section })
+    const filter = filters?.find(i => i.field === section.field)
+    console.log({ filter })
+    toggleFilterSelection(false)
+    toggleExtendedFilters(true)
+    setCurrentFilter(filter)
+  }
+
+  const handleExpandedOptionSelection = (opt, text) => {
+    console.log({ opt, text, filters })
+    const filter = filters?.find(i => i.name === text)
+    console.log({ filter })
+    handleExtendedFilterSelection(opt, filter)
+    toggleFilterSelection(false)
+    toggleExtendedFilters(false)
+  }
+
   useEffect(() => {
     setSelectedFilters(value)
   }, [value])
+
+  useOnClickOutside(sectionsRef, () => {
+    toggleFilterSelection(false)
+    toggleExtendedFilters(false)
+  })
 
   if (!filters?.length) return null
 
@@ -118,7 +153,31 @@ const AdvancedFilters = ({
           )
         }
         {
-          isFilterSelectionOpen && (
+          (!!selectedFilters?.length) && (
+            <ClearFilters onClick={() => onChange([])}>Clear all</ClearFilters>
+          )
+        }
+        {
+          (isFilterSelectionOpen && sectionView) && (
+            <Sections ref={sectionsRef}>
+              {
+                sections?.map((section) => (
+                  <Section
+                    key={section.title}
+                    title={section.title}
+                    options={section.options}
+                    active={selectedOption}
+                    expanded={true}
+                    onChange={handleSectionSelection}
+                    onSelectExpandedOption={handleExpandedOptionSelection}
+                  />
+                ))
+              }
+            </Sections>
+          )
+        }
+        {
+          (isFilterSelectionOpen && !sectionView) && (
             <SearchFilter
               options={filters.filter(item => !selectedFilters?.find(i => i.key === item.name))}
               style={{ left: getPosition() }}
