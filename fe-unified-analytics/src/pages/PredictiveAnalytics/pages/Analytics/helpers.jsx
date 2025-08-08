@@ -52,7 +52,7 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 14,
       name: "Job category",
       field: "jobCategory",
-      options: suggestions?.["Job Category"]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
+      options: suggestions?.["Job Category"]?.map(item => ({ id: item, name: item, key: "jobCategory", label: item.toLowerCase() })) || []
     },
     {
       id: 1,
