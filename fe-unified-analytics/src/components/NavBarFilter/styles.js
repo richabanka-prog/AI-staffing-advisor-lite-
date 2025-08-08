@@ -22,7 +22,7 @@ export const NavbarFilterContainer = styled.div`
   }
 
   .AccountsDropdown {
-    z-index: 3;
+    z-index: 5;
     position: absolute;
     left: 0;
     top: 3.5rem;
