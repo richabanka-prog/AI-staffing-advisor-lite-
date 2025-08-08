@@ -86,6 +86,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@rollup/plugin-dsv": "^3.0.5",
     "@vitejs/plugin-react": "^4.2.1",
     "eslint": "^8.57.0",
     "eslint-plugin-react": "^7.34.1",

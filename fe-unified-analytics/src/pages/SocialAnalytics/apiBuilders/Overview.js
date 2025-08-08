@@ -1,4 +1,4 @@
-import OverviewWidget from "../../../widgets/commonWidgets/OverviewWidget";
+import OverviewWidget from "../../../widgets/common/OverviewWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

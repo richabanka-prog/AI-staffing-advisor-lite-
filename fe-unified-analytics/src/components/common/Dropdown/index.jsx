@@ -24,6 +24,7 @@ const Dropdown = ({
   dropdownButtonStyle = {},
   style,
   uiConfig,
+  disabled = false
 }) => {
   const [isDropdownActive, toggleDropdown] = useState(false);
   const wrapperRef = useRef(null);
@@ -61,8 +62,10 @@ const Dropdown = ({
     >
       {showSelected && (
         <Button
+          disabled={disabled}
           active={isDropdownActive}
           onClick={() => {
+            if (disabled) return;
             if (isDropdownActive) {
               onClose();
             }

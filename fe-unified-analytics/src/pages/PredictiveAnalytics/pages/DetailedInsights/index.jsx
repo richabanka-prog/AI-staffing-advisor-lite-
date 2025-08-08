@@ -1,0 +1,181 @@
+import React from 'react';
+import { useShallow } from "zustand/react/shallow";
+
+import {
+  DetailedInsightsContainer,
+  Header,
+  BackContainer,
+  BackText,
+  TitleContainer,
+  IconContainer,
+  TitleSubtitle,
+  Title,
+  Subtitle,
+  TopRow,
+  TopCol,
+  TopLabel,
+  TopValue,
+  Section,
+  SectionTitle,
+  SectionText,
+  List,
+  RecommendationsSection,
+  RecommendationsTitle,
+  RecommendationCard,
+  RecommendationIcon,
+  RecommendationContent,
+  RecommendationTitle,
+  RecommendationText,
+  TextContainer,
+  SectionContent,
+  Body,
+} from './styles';
+
+import Icon from '../../../../components/common/Icon';
+import ImpactedJobs from '../../../../widgets/PredicticeAnalytics/detailedInsights/ImpactedJobsTable';
+import Overview from './Overview';
+
+import { INSIGHT_TAG_MAP } from '../../constants';
+import { useFetchPredictiveAnalyticsWidgetData } from '../../../../api/predictiveAnalytics';
+import { buildPayload } from './helpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
+import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
+
+const ICON_MAP = {
+  "Critical": "critical",
+  "Conversion drop": "trend-down-yellow",
+  "Quick wins": "check-circle",
+  "Proactive": "proactive",
+}
+
+const DetailedInsights = ({ data, onClose }) => {
+  const {
+    globalFilters,
+  } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
+
+  const {
+    data: { data: { data: table = [] } = {} } = {},
+    // isLoading: isDetailedInsightsLoading
+  } =
+    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+      widgetId: "predictive_analytics_table_nested_pre_prod",
+      filters: {
+        entityId: data.ID,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      }
+    }));
+
+  const tag = JSON.parse(data.Tags)[0]
+  const clientOrderMap = JSON.parse(data["Client Order Map"])
+  const costCenterOrderMap = JSON.parse(data["Cost Center Order Map"])
+  const jobCategoriesAffected = JSON.parse(data["Job Categories Affeted"])
+  const whatHappened = data["What Happened"]
+  const whyHappened = JSON.parse(data["Why Happened"])
+  const recommendations = JSON.parse(data["Recommendations"])
+  const orders = JSON.parse(data["Order Ids"])
+  const totalOrders = data?.["Total Orders"]
+
+  const entityAffected = (() => {
+    const entity = data.Category
+    if (entity === "client") {
+      return `${Object.keys(costCenterOrderMap).length} active cost centers affected`
+    } else {
+      return `${Object.keys(clientOrderMap).length} clients affected`
+    }
+  })()
+
+  return (
+    <DetailedInsightsContainer>
+      <Header>
+        <BackContainer onClick={onClose}>
+          <Icon name="arrow-circle-left" />
+          <BackText>Back to insights</BackText>
+        </BackContainer>
+        <TitleContainer>
+          <IconContainer bgColor={INSIGHT_TAG_MAP[tag]?.bgColor}>
+            <Icon name={INSIGHT_TAG_MAP[tag]?.icon || ICON_MAP[tag]} />
+          </IconContainer>
+          <TitleSubtitle>
+            <Title>{data.Title}</Title>
+            <Subtitle>{data.Description}</Subtitle>
+          </TitleSubtitle>
+        </TitleContainer>
+      </Header>
+      <Body>
+        <Overview insight={data} />
+        <TopRow>
+          <TopCol>
+            <Icon name="building" />
+            <TextContainer>
+              <TopLabel>{data.Category === "client" ? "Cost centers" : "Clients"}</TopLabel>
+              <TopValue>{entityAffected}</TopValue>
+            </TextContainer>
+          </TopCol>
+          <span style={{ width: '1px', height: '50%', background: '#E2E8F0' }} />
+          <TopCol>
+            <Icon name="building" />
+            <TextContainer>
+              <TopLabel>Order categories</TopLabel>
+              <TopValue>{Object.keys(jobCategoriesAffected).length} order categories affected</TopValue>
+            </TextContainer>
+          </TopCol>
+          <span style={{ width: '1px', height: '50%', background: '#E2E8F0' }} />
+          <TopCol>
+            <Icon name="CRM__hire" />
+            <TextContainer>
+              <TopLabel>Orders</TopLabel>
+              <TopValue>{orders?.length} orders affected {totalOrders ? `(out of ${totalOrders})` : ""}</TopValue>
+            </TextContainer>
+          </TopCol>
+        </TopRow>
+        <Section>
+          <SectionContent>
+            <SectionTitle>What happened:</SectionTitle>
+            <SectionText>{whatHappened}</SectionText>
+          </SectionContent>
+          <SectionContent>
+            <SectionTitle>Why it happened:</SectionTitle>
+            <SectionText>Perfect storm of factors:</SectionText>
+            <List>
+              {
+                whyHappened.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))
+              }
+            </List>
+          </SectionContent>
+        </Section>
+        <RecommendationsSection>
+          <RecommendationsTitle>Recommendations</RecommendationsTitle>
+          {
+            recommendations.actions.map((rec, idx) => (
+              <RecommendationCard key={idx}>
+                <RecommendationIcon><Icon name="ai" /></RecommendationIcon>
+                <RecommendationContent>
+                  <RecommendationTitle>{rec.action}</RecommendationTitle>
+                  {/* <RecommendationText>{rec.text}</RecommendationText> */}
+                </RecommendationContent>
+              </RecommendationCard>
+            ))
+          }
+        </RecommendationsSection>
+        <Section>
+          <RecommendationsTitle>Expected outcome</RecommendationsTitle>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <RecommendationIcon><Icon name="check-circle" /></RecommendationIcon>
+            <RecommendationText>{recommendations.expected_outcome}</RecommendationText>
+          </div>
+        </Section>
+        <div style={{ height: '100%' }}>
+          <ImpactedJobs data={table} config={{}} />
+        </div>
+      </Body>
+    </DetailedInsightsContainer>
+  );
+};
+
+export default DetailedInsights;

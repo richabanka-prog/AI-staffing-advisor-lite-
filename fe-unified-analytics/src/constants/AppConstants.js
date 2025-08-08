@@ -30,7 +30,8 @@ import {
   COMPETITOR_INSIGHTS_ROUTE,
   JOB_COMPENSATION_ROUTE,
   STAFFING_ANALYTICS_ROUTE,
-  SOCIAL_ANALYTICS_ROUTE
+  SOCIAL_ANALYTICS_ROUTE,
+  PREDICTIVE_ANALYTICS_ROUTE
 } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
@@ -46,6 +47,10 @@ export const DEFAULT_COUNTRY_MAP_AMAZON = [
     defaultCountry: "Brazil"
   }
 ]
+
+export const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
+export const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
+export const ADECCO_CLIENT_ID = "5362df53-ad63-4c7a-9be1-f2b33fc83e74"
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
@@ -314,6 +319,19 @@ export const SOCIAL_ANALYTICS_IDENTIFIERS = {
   ],
 }
 
+export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
+  productKey: "PREDICTIVE_ANALYTICS",
+  apiIdentifierKey: "predictive-analytics",
+  display: "Predictive analytics",
+  route: PREDICTIVE_ANALYTICS_ROUTE,
+  icon: "predictive-analytics",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID
+  ],
+}
+
 export const PRODUCTS_MAP = {
   [PROGRAMMATIC_IDENTIFIERS.productKey]: {
     id: PROGRAMMATIC_IDENTIFIERS.productKey,
@@ -338,6 +356,10 @@ export const PRODUCTS_MAP = {
   [SOCIAL_ANALYTICS_IDENTIFIERS.productKey]: {
     id: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
     ...SOCIAL_ANALYTICS_IDENTIFIERS
+  },
+  [PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey]: {
+    id: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    ...PREDICTIVE_ANALYTICS_IDENTIFIERS
   },
 }
 

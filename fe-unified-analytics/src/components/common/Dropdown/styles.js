@@ -17,7 +17,8 @@ export const Button = styled.button`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 500;
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+  opacity: ${props => props.disabled ? 0.5 : 1};
   min-width: 100px;
 
   img {

@@ -7,7 +7,8 @@ import {
   CRM_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
-  SOCIAL_ANALYTICS_IDENTIFIERS
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS
 } from "../../constants/AppConstants";
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }]
@@ -211,6 +212,8 @@ export const getCurrentLevel = (navFilters, product) => {
       return DROPDOWN_ENTITY.ACCOUNTS
     case JOB_SITE_IDENTIFIERS.productKey:
       return DROPDOWN_ENTITY.SITES
+    case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
+      return DROPDOWN_ENTITY.CLIENT
     default:
       return ""
   }
@@ -258,6 +261,13 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
         [LOOKER_FILTER_KEYS.SITE_ID]: globalFilters[LOOKER_FILTER_KEYS.SITE_ID] || "",
       };
     case SOCIAL_ANALYTICS_IDENTIFIERS.productKey:
+      return {
+        ...navFilters,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+      };
+    case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
       return {
         ...navFilters,
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",

@@ -1,0 +1,53 @@
+import {
+  InsightsRecommendationsContainer,
+  Header,
+  InfoContainer,
+  InfoText,
+  Body,
+  ViewAllContainer,
+} from "./styles";
+
+import Title from '../../../../components/common/Title';
+import Icon from '../../../../components/common/Icon';
+import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
+import Card from './Card';
+
+const InsightsRecommendations = ({
+  data,
+  config,
+  onDetailedInsights
+}) => {
+  return (
+    <InsightsRecommendationsContainer>
+      <Header>
+        <InfoContainer>
+          <Title text={config?.title || ""} />
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <Icon name="ai" />
+            <InfoText>Powered by AI</InfoText>
+          </div>
+        </InfoContainer>
+        <ViewAllContainer onClick={() => onDetailedInsights()}>
+          View all
+          <Icon name="blueLeft" />
+        </ViewAllContainer>
+      </Header>
+      <Body>
+        {
+          !!data?.length && data.map(insight => (
+            <Card
+              key={insight.Title}
+              onClick={() => onDetailedInsights(insight)}
+              insight={insight}
+            />
+          ))
+        }
+        {
+          !data?.length && <WidgetEmptyState />
+        }
+      </Body>
+    </InsightsRecommendationsContainer>
+  );
+}
+
+export default InsightsRecommendations;

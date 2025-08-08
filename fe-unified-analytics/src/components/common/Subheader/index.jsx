@@ -37,6 +37,7 @@ const Subheader = ({
   showWelcomeText = false,
   filtersDisabled = false,
   showSaveSchedule = true,
+  showDatepicker = true,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -141,12 +142,16 @@ const Subheader = ({
             />
           )
         }
-        <Datepicker
-          selected={selectedDate}
-          className="Datepicker__mobile"
-          onChange={onDateChange}
-          disabled={filtersDisabled}
-        />
+        {
+          showDatepicker && (
+            <Datepicker
+              selected={selectedDate}
+              className="Datepicker__mobile"
+              onChange={onDateChange}
+              disabled={filtersDisabled}
+            />
+          )
+        }
       </SaveScheduleContainer>
     </SubheaderContainer>
   );
