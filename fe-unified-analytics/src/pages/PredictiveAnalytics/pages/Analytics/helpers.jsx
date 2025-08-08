@@ -37,85 +37,85 @@ export const getAdvancedFilterOptions = (suggestions) => {
   if (!suggestions) return []
   return [
     {
-      id: 7,
+      id: 1,
       name: "Client",
       field: "client",
       options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
     },
     {
-      id: 4,
+      id: 2,
       name: "Cost center",
       field: "costCenter",
       options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
     },
     {
-      id: 14,
+      id: 3,
       name: "Job category",
       field: "jobCategory",
-      options: suggestions?.["Job Category"]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
+      options: suggestions?.["Job Category"]?.map(item => ({ id: item, name: item, key: "jobCategory", label: item.toLowerCase() })) || []
     },
     {
-      id: 1,
+      id: 4,
       name: "Job type",
       field: "jobType",
       options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
     },
     {
-      id: 13,
+      id: 5,
       name: "Campaign",
       field: "campaign",
       options: suggestions?.["Campaign"]?.map(item => ({ id: item, name: item, key: "campaign", label: item.toLowerCase() })) || []
     },
     {
-      id: 16,
+      id: 6,
       name: "Job group",
       field: "jobGroup",
       options: suggestions?.["Job Group"]?.map(item => ({ id: item, name: item, key: "jobGroup", label: item.toLowerCase() })) || []
     },
     {
-      id: 9,
+      id: 7,
       name: "Source type",
       field: "sourceType",
       options: ["Sponsored", "Non sponsored"].map(item => ({ id: item, name: item, key: "sourceType", label: item.toLowerCase() }))
     },
     {
-      id: 2,
+      id: 8,
       name: "Source name",
       field: "sourceName",
       options: suggestions?.["Source"]?.map(item => ({ id: item, name: item, key: "sourceName", label: item.toLowerCase() })) || []
     },
     {
-      id: 3,
+      id: 9,
       name: "Region",
       field: "region",
       options: suggestions?.["Region"]?.map(item => ({ id: item, name: item, key: "region", label: item.toLowerCase() })) || []
     },
     {
-      id: 5,
+      id: 10,
       name: "Branch",
       field: "branch",
       options: suggestions?.["Branch"]?.map(item => ({ id: item, name: item, key: "branch", label: item.toLowerCase() })) || []
     },
     {
-      id: 8,
+      id: 11,
       name: "Recruiter",
       field: "recruiter",
       options: suggestions?.["Recruiter"]?.map(item => ({ id: item, name: item, key: "recruiter", label: item.toLowerCase() })) || []
     },
     {
-      id: 10,
+      id: 12,
       name: "Risk level",
       field: "riskGroupLabel",
       options: Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase().replace("_", " ") }))
     },
     {
-      id: 11,
+      id: 13,
       name: "Fill probability",
       field: "fillProbabilityLabel",
       options: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "fillProbabilityLabel", label: value.label.toLowerCase() }))
     },
     {
-      id: 12,
+      id: 14,
       name: "Time to fill",
       field: "timeToFillLabel",
       options: [
@@ -133,19 +133,19 @@ export const getAdvancedFilterOptions = (suggestions) => {
       options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
     },
     {
-      id: 6,
+      id: 16,
       name: "Zip",
       field: "zip",
       options: suggestions?.["Job Zip"]?.map(item => ({ id: item, name: item, key: "zip", label: item.toLowerCase() })) || []
     },
     {
-      id: 13,
+      id: 17,
       name: "City",
       field: "city",
       options: suggestions?.["Job City"]?.map(item => ({ id: item, name: item, key: "city", label: item.toLowerCase() })) || []
     },
     {
-      id: 14,
+      id: 18,
       name: "State",
       field: "state",
       options: suggestions?.["Job State"]?.map(item => ({ id: item, name: item, key: "state", label: item.toLowerCase() })) || []
