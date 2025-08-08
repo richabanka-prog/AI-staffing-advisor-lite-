@@ -34,7 +34,13 @@ const Legends = ({
     const categories = [...new Set(data.map(item => item[dimension.column]))].filter(Boolean).filter(category => category.toLocaleLowerCase().includes(searchText?.toLocaleLowerCase()))
     return categories.map((category) => {
       const categoryData = data.filter(item => item[dimension.column] === category)
-      const metricValue = categoryData.reduce((acc, item) => acc + parseFloat(item[metric?.column]), 0) / categoryData.length
+      const totalJobs = categoryData.reduce((acc, item) => acc + parseFloat(item[config.jobsKey]), 0)
+      const totalMetricValue = categoryData.reduce((acc, item) => {
+        const jobs = item[config.jobsKey]
+        const metricValue = parseFloat(item[metric?.column])
+        return acc + (metricValue * jobs)
+      }, 0)
+      const metricValue = totalJobs > 0 ? totalMetricValue / totalJobs : 0
       return {
         title: category,
         display: category.toLocaleLowerCase().charAt(0).toUpperCase() + category.toLocaleLowerCase().slice(1),

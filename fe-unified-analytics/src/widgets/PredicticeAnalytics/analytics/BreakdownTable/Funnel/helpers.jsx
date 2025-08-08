@@ -126,7 +126,6 @@ export const constructChart = ({ data, source }) => {
       followPointer: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        console.log("this", this)
         const value = formatNumberThousandSeparatedWithoutCurrency(this.y === 0.02 ? 0 : this.y)
         return renderToStaticMarkup(
           <ChartTooltip

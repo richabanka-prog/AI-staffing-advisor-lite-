@@ -70,10 +70,11 @@ export const getColumns = ({ data, config, source }) => {
         const fillProbability = parseInt(cell.getValue() * 100);
         const probablityLabel = row["Fill Probability Label"].toLocaleLowerCase()
         const color = (() => {
-          if (fillProbability <= 20) return "#D32F2F"
-          if (fillProbability <= 40) return "#FFCC80"
-          if (fillProbability <= 60) return "#85CB8B"
-          if (fillProbability <= 80) return "#388E3C"
+          if (probablityLabel === "extremely possible") return "#388E3C"
+          if (probablityLabel === "highly possible") return "#85CB8B"
+          if (probablityLabel === "slightly possible") return "#FFCC80"
+          if (probablityLabel === "possible") return "#e97a11"
+          if (probablityLabel === "doubtful") return "#D32F2F"
           return "#388E3C"
         })()
         return <FillProbability>

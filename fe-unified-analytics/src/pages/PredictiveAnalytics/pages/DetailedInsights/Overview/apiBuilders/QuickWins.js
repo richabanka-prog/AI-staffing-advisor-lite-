@@ -5,7 +5,8 @@ const WIDGET_IDENTIFIER = "predictive_analytics_job_performance_nested"
 export const CONFIG = {
   "showTitle": true,
   "title": "Client job performance",
-  labelKey: "Job Title",
+  labelKey: "Job ID",
+  titleKey: "Job Title",
   timeToFillKey: "Average Time to Fill(in days)",
   fillProbabilityKey: "Fill Probability",
   riskScoreKey: "Risk Score",

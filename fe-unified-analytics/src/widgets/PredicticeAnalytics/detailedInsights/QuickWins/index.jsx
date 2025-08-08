@@ -32,6 +32,8 @@ const QuickWins = ({
     return constructChart({ data, config, insight })
   }, [data, config, insight])
 
+  console.log({ chartOptions })
+
   return (
     <QuickWinsContainer isEmpty={!data?.length || !chartOptions}>
       <Header>

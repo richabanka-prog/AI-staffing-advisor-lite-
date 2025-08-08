@@ -12,6 +12,7 @@ export const PLOT_LEGENDS = [
 export const constructChart = ({ data, config, insight }) => {
   if (!data?.length || !config || !insight) return null
   const categories = [...new Set(data.map(item => item[config.labelKey]))]
+  console.log({ categories })
 
   const orderIds = JSON.parse(insight?.["Order Ids"]).map(id => id.toString())
   const series = config.legends.map((legend) => {
@@ -81,7 +82,7 @@ export const constructChart = ({ data, config, insight }) => {
       shared: true,
       formatter: function () {
         const entry = data.find(item => item[config.labelKey] === this.key)
-        const title = this.key
+        const title = entry[config.titleKey] || this.key
         const multiSeriesList = [
           { label: "Time to fill", value: formatPredictiveMetrics({ value: entry[config.timeToFillKey], column: "Time to fill" }) },
           { label: "Fill probability", value: formatPredictiveMetrics({ value: entry[config.fillProbabilityKey], column: "Fill probability" }) },
