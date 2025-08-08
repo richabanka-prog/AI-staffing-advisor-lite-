@@ -145,7 +145,7 @@ export const getAdvancedFilterOptions = (suggestions) => {
       options: suggestions?.["Job City"]?.map(item => ({ id: item, name: item, key: "city", label: item.toLowerCase() })) || []
     },
     {
-      id: 14,
+      id: 19,
       name: "State",
       field: "state",
       options: suggestions?.["Job State"]?.map(item => ({ id: item, name: item, key: "state", label: item.toLowerCase() })) || []
