@@ -81,7 +81,7 @@ const SECTIONS = [
   }
 ]
 
-export const getSections = (customDashboards, products) => {
+export const getSections = (customDashboards, products, filters) => {
   const reportIdentifiers = location.pathname.includes(PROGRAMMATIC_ROUTE)
     ? PROGRAMMATIC_IDENTIFIERS
     : location.pathname.includes(CAREER_SITE_ROUTE)
