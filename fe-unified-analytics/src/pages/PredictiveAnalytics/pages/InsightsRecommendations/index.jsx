@@ -173,7 +173,12 @@ const InsightsRecommendations = ({
     if (insights?.length && !selectedView) {
       const savedView = sessionStorage.getItem('insightsSelectedView');
       if (savedView) {
-        setSelectedView(JSON.parse(savedView));
+        try {
+          setSelectedView(JSON.parse(savedView));
+        } catch (error) {
+          console.error("Failed to parse saved view from sessionStorage:", error);
+          setSelectedView({ key: "client", display: "Client" });
+        }
       } else {
         setSelectedView({ key: "client", display: "Client" });
       }
