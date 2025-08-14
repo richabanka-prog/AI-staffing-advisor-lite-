@@ -123,6 +123,7 @@ const Analytics = ({
     localFilters,
     weekStart,
     advancedFilters,
+    combinedFilters,
     advancedFilterOptions,
     selectedDate
   ]);
@@ -175,15 +176,7 @@ const Analytics = ({
   }, [apiResponse, widgets])
 
   const handleFilterChange = (filters) => {
-    if (Array.isArray(filters)) {
-      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
-      setLocalFilters(lf => ({ ...lf, ...final }))
-    } else {
-      setLocalFilters(lf => ({
-        ...lf,
-        [filters.field]: filters.value
-      }))
-    }
+    updateLocalFilters(filters);
   }
 
   const onDateChange = (date, option) => {
@@ -219,12 +212,6 @@ const Analytics = ({
   };
 
   useEffect(() => {
-    if (!!apiDashboards?.predictiveAnalytics?.main?.length) {
-      setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
-    }
-  }, [apiDashboards])
-
-  useEffect(() => {
     if (filters) {
       if (!advancedFilterOptions?.length) return
       const keys = Object.keys(filters)
@@ -241,9 +228,9 @@ const Analytics = ({
             label: option?.label || option?.name.toLocaleLowerCase()
           }
         })
-      setAdvancedFilters(advancedFilters)
+      updateAdvancedFilters(advancedFilters)
     }
-  }, [filters, advancedFilterOptions])
+  }, [filters, advancedFilterOptions, updateAdvancedFilters])
 
   useEffect(() => {
     if (!!globalFilters) {

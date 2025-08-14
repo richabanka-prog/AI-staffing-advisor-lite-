@@ -150,58 +150,58 @@ const PredictiveAnalytics = () => {
             <Body>
               {
                 (isAdecco || isAMS) && (
-                  <Routes>
-                    <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
-                      <Overview
-                        onDetailedInsights={(insight) => {
-                          if (insight) {
-                            setInsightData(insight)
-                          }
-                          const params = Object.fromEntries([...searchParams]);
-                          const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                          const route = TABS.find(t => t.title === "Insights and recommendations")?.route;
-                          navigate({
-                            pathname: route,
-                            search: urlSearchParams,
-                          });
-                        }}
-                        onFilterChange={(filters) => {
-                          setLocalFilters(filters)
-                          const params = Object.fromEntries([...searchParams]);
-                          const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                          const route = TABS.find(t => t.title === "Analytics")?.route;
-                          navigate({
-                            pathname: route,
-                            search: urlSearchParams,
-                          });
-                        }}
+                    <Routes>
+                      <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
+                        <Overview
+                          onDetailedInsights={(insight) => {
+                            if (insight) {
+                              setInsightData(insight)
+                            }
+                            const params = Object.fromEntries([...searchParams]);
+                            const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                            const route = TABS.find(t => t.title === "Insights and recommendations")?.route;
+                            navigate({
+                              pathname: route,
+                              search: urlSearchParams,
+                            });
+                          }}
+                          onFilterChange={(filters) => {
+                            setLocalFilters(filters)
+                            const params = Object.fromEntries([...searchParams]);
+                            const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                            const route = TABS.find(t => t.title === "Analytics")?.route;
+                            navigate({
+                              pathname: route,
+                              search: urlSearchParams,
+                            });
+                          }}
+                        />
+                      } />
+                      <Route path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER} element={
+                        <Analytics
+                          filters={localFilters}
+                        />
+                      } />
+                      <Route path={PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER} element={
+                        <InsightsRecommendations
+                          insight={insightData}
+                          onDetailedInsights={(insight) => {
+                            setInsightSelected(insight)
+                            toggleDetailedInsights(true)
+                          }}
+                        />
+                      } />
+                      <Route path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER} element={
+                        <Settings />
+                      } />
+                      <Route
+                        path={""}
+                        element={
+                          <Nav to={`${PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE}?${createSearchParams(Object.fromEntries([...searchParams])).toString()}`} />
+                        }
                       />
-                    } />
-                    <Route path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER} element={
-                      <Analytics
-                        filters={localFilters}
-                      />
-                    } />
-                    <Route path={PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER} element={
-                      <InsightsRecommendations
-                        insight={insightData}
-                        onDetailedInsights={(insight) => {
-                          setInsightSelected(insight)
-                          toggleDetailedInsights(true)
-                        }}
-                      />
-                    } />
-                    {/* <Route path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER} element={
-                      <Settings />
-                    } /> */}
-                    <Route
-                      path={""}
-                      element={
-                        <Nav to={`${PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE}?${createSearchParams(Object.fromEntries([...searchParams])).toString()}`} />
-                      }
-                    />
-                    <Route path="*" element={<Navigate to="/404" />} />
-                  </Routes>
+                      <Route path="*" element={<Navigate to="/404" />} />
+                    </Routes>
                 )
               }
               {
