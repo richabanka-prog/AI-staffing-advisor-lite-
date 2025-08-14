@@ -63,7 +63,7 @@ const QuickWins = ({
                   ))
                 }
               </LabelLegends>
-              <PlotlineLegends>
+              {/* <PlotlineLegends>
                 {
                   PLOT_LEGENDS.map(legend => (
                     <PlotlineLegend key={legend.label}>
@@ -73,7 +73,7 @@ const QuickWins = ({
                     </PlotlineLegend>
                   ))
                 }
-              </PlotlineLegends>
+              </PlotlineLegends> */}
             </LegendsContainer>
           )
         }

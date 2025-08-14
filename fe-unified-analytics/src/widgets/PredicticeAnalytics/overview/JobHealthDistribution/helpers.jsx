@@ -153,7 +153,7 @@ export const constructChart = ({
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>
+            <WidgetLabelText style={{ width: "150px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {this.value.toLocaleLowerCase()}
             </WidgetLabelText>
           )

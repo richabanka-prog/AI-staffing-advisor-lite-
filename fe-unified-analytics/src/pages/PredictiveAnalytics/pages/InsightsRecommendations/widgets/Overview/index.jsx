@@ -36,7 +36,7 @@ const Overview = ({ data, config, onFilterChange }) => {
         <Title text="Insight distribution across clients and cost centers" />
       </Header>
       <Content>
-        <Section>
+        <Section className="border border-gray-200">
           <SectionHeader>Clients</SectionHeader>
           <Body>
             <ChartContainer>
@@ -44,7 +44,7 @@ const Overview = ({ data, config, onFilterChange }) => {
             </ChartContainer>
           </Body>
         </Section>
-        <Section>
+        <Section className="border border-gray-200">
           <SectionHeader>Cost centers</SectionHeader>
           <Body>
             <ChartContainer>

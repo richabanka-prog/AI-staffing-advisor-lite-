@@ -11,9 +11,11 @@ export const CardContainer = styled.div`
   flex: 1;
   /* min-width: 300px; */
   cursor: pointer;
+  transition: all 0.1s ease-in-out;
+  margin: 4px;
 
   &:hover {
-    border: 1.5px solid #E2E8F0;
+    border: 2px solid #E2E8F0;
     transform: scale(1.01);
     box-shadow: 0 5px 10px rgba(16, 30, 54, 0.04);
   }

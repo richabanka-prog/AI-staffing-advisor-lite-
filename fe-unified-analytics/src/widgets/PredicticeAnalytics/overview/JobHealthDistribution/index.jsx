@@ -17,7 +17,39 @@ import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
 import SearchBox from "../../../../components/common/SearchBox";
-import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
+import { RISK_LABEL_MAP, FILL_PROBABILITY_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
+
+// Helper function to get proper label from either risk or probability maps
+const getLabel = (value) => {
+  if (!value) return value;
+  
+  let label = value;
+  
+  // Check RISK_LABEL_MAP first
+  if (RISK_LABEL_MAP[value]) {
+    label = RISK_LABEL_MAP[value].label;
+  }
+  // Check FILL_PROBABILITY_LABEL_MAP
+  else if (FILL_PROBABILITY_LABEL_MAP[value]) {
+    label = FILL_PROBABILITY_LABEL_MAP[value].label;
+  }
+  
+  // Format: capitalize first letter of last two words
+  const words = label.split(' ');
+  if (words.length >= 2) {
+    const lastTwoWords = words.slice(-2);
+    const otherWords = words.slice(0, -2);
+    
+    const formattedLastTwo = lastTwoWords.map(word => 
+      word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+    );
+    
+    return [...otherWords, ...formattedLastTwo].join(' ');
+  } else {
+    // If only one word, just capitalize first letter
+    return label.charAt(0).toUpperCase() + label.slice(1).toLowerCase();
+  }
+};
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -129,7 +161,7 @@ const JobHealthDistribution = ({
         {
           !!chartOptions && (
             <Footer>
-              <Legend>{`${RISK_LABEL_MAP[selectedMetric.order.at(-1)]?.label || selectedMetric.order.at(-1)} to ${RISK_LABEL_MAP[selectedMetric.order.at(0)]?.label || selectedMetric.order.at(0)} ->`}</Legend>
+              <Legend>{`${getLabel(selectedMetric.order.at(-1))} to ${getLabel(selectedMetric.order.at(0))} ->`}</Legend>
             </Footer>
           )
         }

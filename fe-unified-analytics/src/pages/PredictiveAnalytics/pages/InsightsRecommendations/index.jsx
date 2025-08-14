@@ -170,8 +170,13 @@ const InsightsRecommendations = ({
   }, [insightFromOverview, JSON.stringify(tabs)])
 
   useEffect(() => {
-    if (insights?.length) {
-      setSelectedView(sv => !sv ? { key: "client", display: "Client" } : sv)
+    if (insights?.length && !selectedView) {
+      const savedView = sessionStorage.getItem('insightsSelectedView');
+      if (savedView) {
+        setSelectedView(JSON.parse(savedView));
+      } else {
+        setSelectedView({ key: "client", display: "Client" });
+      }
     }
   }, [insights])
 

@@ -25,7 +25,7 @@ export const Section = styled.div`
 export const SectionHeader = styled.div`
   font-size: 16px;
   font-weight: 600;
-  border-right: 1px solid #E2E8F0;
+  /* border-right: 1px solid #E2E8F0; */
   background: #F7FAFC;
   padding: 0.5rem 1.5rem;
   text-transform: uppercase;

@@ -45,7 +45,7 @@ const TopHealth = ({
         <Title text={config?.title || ""} />
       </Header>
       <Body>
-        <ColumnHeaders>
+        <ColumnHeaders style={{ position: "sticky", top: 0, zIndex: 10 }}>
           {
             !!clients?.length && ["Client", ...METRICS.map(metric => metric.title)].map(title => (
               <ColumnHeader key={title}>{title}</ColumnHeader>

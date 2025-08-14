@@ -53,7 +53,7 @@ export const constructChart = ({ data, config, insight }) => {
           value: data?.[0]?.[config.entityAvgTimeToFillKey],
           width: 2,
           label: {
-            text: `Average time to fill: ${formatPredictiveMetrics({ value: data?.[0]?.[config.entityAvgTimeToFillKey], column: "Time to fill" })}`,
+            text: `Avg. time to fill: ${formatPredictiveMetrics({ value: data?.[0]?.[config.entityAvgTimeToFillKey], column: "Time to fill" })}`,
             style: {
               fontSize: "12px",
             }
@@ -79,10 +79,12 @@ export const constructChart = ({ data, config, insight }) => {
           value: data?.[0]?.[config.entityFillProbabilityKey],
           width: 2,
           label: {
-            text: `Average fill probability: ${formatPredictiveMetrics({ value: data?.[0]?.[config.entityFillProbabilityKey], column: "Fill probability" })}`,
+            text: `Avg. fill probability: ${formatPredictiveMetrics({ value: data?.[0]?.[config.entityFillProbabilityKey], column: "Fill probability" })}`,
             style: {
               fontSize: "12px",
-            }
+            },
+            align: "right",
+            x: 0,
           }
         },
       ]
