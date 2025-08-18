@@ -154,14 +154,12 @@ export const getAdvancedFilterOptions = (suggestions) => {
 }
 
 export const getAdvancedFilterSections = (suggestions) => {
-  const advancedFilterOptions = getAdvancedFilterOptions(suggestions)
   return [
     {
       title: "Client details",
       options: [
         {
           "title": "Client",
-          "id": "client",
           field: "client"
         }
       ]
@@ -171,32 +169,26 @@ export const getAdvancedFilterSections = (suggestions) => {
       options: [
         {
           "title": "Cost center",
-          "id": "cost_center",
           field: "costCenter",
         },
         {
           "title": "Region",
-          "id": "region",
           field: "region"
         },
         {
           "title": "Branch",
-          "id": "branch",
           field: "branch"
         },
         {
           "title": "State",
-          "id": "state",
           field: "state"
         },
         {
           "title": "City",
-          "id": "city",
           field: "city"
         },
         {
           "title": "Zip",
-          "id": "zip",
           field: "zip"
         }
       ]
@@ -207,19 +199,16 @@ export const getAdvancedFilterSections = (suggestions) => {
       options: [
         {
           "title": "Source type",
-          "id": "source_type",
           field: "sourceType",
           "expandable": true,
           "expandableOptions": [
             {
               "name": "Sponsored",
-              "id": "sponsored",
               key: "sourceType",
               label: "sponsored"
             },
             {
               "name": "Non sponsored",
-              "id": "Non sponsored",
               key: "sourceType",
               label: "non sponsored"
             },
@@ -227,7 +216,6 @@ export const getAdvancedFilterSections = (suggestions) => {
         },
         {
           "title": "Source name",
-          "id": "source_name",
           field: "sourceName",
         },
       ]
@@ -237,27 +225,22 @@ export const getAdvancedFilterSections = (suggestions) => {
       options: [
         {
           "title": "Job type",
-          "id": "job_type",
           field: "jobType",
         },
         {
           "title": "Job category",
-          "id": "job_category",
           field: "jobCategory",
         },
         {
           "title": "Campaign",
-          "id": "campaign",
           field: "campaign",
         },
         {
           "title": "Job group",
-          "id": "job_group",
           field: "jobGroup",
         },
         {
           "title": "Recruiter",
-          "id": "recruiter",
           field: "recruiter",
         },
       ]
@@ -267,28 +250,24 @@ export const getAdvancedFilterSections = (suggestions) => {
       options: [
         {
           "title": "Risk level",
-          "id": "risk_level",
           "expandable": true,
           field: "riskGroupLabel",
           "expandableOptions": Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase().replace("_", " ") }))
         },
         {
           "title": "Fill probability",
-          "id": "fill_probability",
           field: "fillProbabilityLabel",
           expandable: true,
           expandableOptions: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "fillProbabilityLabel", label: value.label.toLowerCase() }))
         },
         {
           "title": "Time to fill",
-          "id": "time_to_fill",
           field: "timeToFillLabel",
           expandable: true,
           expandableOptions: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() }))
         },
         {
           "title": "Overall health",
-          "id": "overall_health",
           field: "healthStatus",
           expandable: true,
           expandableOptions: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))

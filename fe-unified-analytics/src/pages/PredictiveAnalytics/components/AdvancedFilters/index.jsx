@@ -46,7 +46,6 @@ const AdvancedFilters = ({
   }
 
   const handleExtendedFilterSelection = (filter, cf) => {
-    console.log({ filter, cf })
     const others = selectedFilters.filter(item => item.field !== filter.key)
     const doesExist = selectedFilters.find(item => item.field === filter.key)
     if (!!doesExist) {
@@ -90,18 +89,14 @@ const AdvancedFilters = ({
   }
 
   const handleSectionSelection = (section) => {
-    console.log({ section })
     const filter = filters?.find(i => i.field === section.field)
-    console.log({ filter })
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
     setCurrentFilter(filter)
   }
 
   const handleExpandedOptionSelection = (opt, text) => {
-    console.log({ opt, text, filters })
     const filter = filters?.find(i => i.name === text)
-    console.log({ filter })
     handleExtendedFilterSelection(opt, filter)
     toggleFilterSelection(false)
     toggleExtendedFilters(false)
@@ -159,21 +154,26 @@ const AdvancedFilters = ({
         }
         {
           (isFilterSelectionOpen && sectionView) && (
-            <Sections ref={sectionsRef}>
-              {
-                sections?.map((section) => (
-                  <Section
-                    key={section.title}
-                    title={section.title}
-                    options={section.options}
-                    active={selectedOption}
-                    expanded={true}
-                    onChange={handleSectionSelection}
-                    onSelectExpandedOption={handleExpandedOptionSelection}
-                  />
-                ))
-              }
-            </Sections>
+            <div style={{ height: "max(30vh, 500px)", position: "absolute", top: "130%", zIndex: 12, width: "25rem", overflow: "auto", scrollbarWidth: "none" }}>
+              <div style={{ height: "100%" }}>
+                <Sections ref={sectionsRef}>
+                  {
+                    sections?.map((section, index) => (
+                      <Section
+                        key={section.title}
+                        index={index}
+                        title={section.title}
+                        options={section.options}
+                        active={selectedOption}
+                        expanded={true}
+                        onChange={handleSectionSelection}
+                        onSelectExpandedOption={handleExpandedOptionSelection}
+                      />
+                    ))
+                  }
+                </Sections>
+              </div>
+            </div>
           )
         }
         {
@@ -205,7 +205,7 @@ const AdvancedFilters = ({
           )
         }
       </FilterContainer>
-    </AdvancedFilterContainer>
+    </AdvancedFilterContainer >
   );
 }
 

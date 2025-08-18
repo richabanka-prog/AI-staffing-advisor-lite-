@@ -11,6 +11,7 @@ import {
 import Option from './Option';
 
 const Section = ({
+  index,
   title,
   options,
   active,
@@ -31,6 +32,7 @@ const Section = ({
           !!options?.length && (
             options.map(option => (
               <Option
+                index={index}
                 key={option.title}
                 // icon={option.icon}
                 // hoverIcon={`${option.icon}-active`}

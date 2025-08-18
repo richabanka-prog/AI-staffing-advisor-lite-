@@ -70,15 +70,15 @@ export const Sections = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  position: absolute;
-  top: 130%;
+  /* position: absolute;
+  top: 130%; */
   min-width: 12rem;
-  /* width: max-content; */
-  z-index: 12;
+  width: max-content;
+  /* z-index: 12; */
   background-color: #fff;
   border: 1px solid #E2E8F0;
   border-radius: 0.4rem;
   padding: 1rem 0;
-  max-height: 20rem;
-  overflow-y: auto;
+  /* max-height: 20rem; */
+  /* overflow-y: auto; */
 `

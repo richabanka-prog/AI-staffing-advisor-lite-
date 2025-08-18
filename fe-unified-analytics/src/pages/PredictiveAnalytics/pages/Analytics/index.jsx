@@ -217,7 +217,7 @@ const Analytics = ({
           value={advancedFilters}
           fetchSuggestionsFromParent={false}
           onChange={setAdvancedFilters}
-          sectionView={false}
+          sectionView={true}
         />
       </FiltersContainer>
       <ContentContainer>
