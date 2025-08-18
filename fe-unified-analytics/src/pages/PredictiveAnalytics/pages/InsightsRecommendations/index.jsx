@@ -64,6 +64,7 @@ const InsightsRecommendations = ({
   const [advancedFilters, setAdvancedFilters] = useState([]);
   const [selectedView, setSelectedView] = useState(null);
   const [sortOnPriority, setSortOnPriority] = useState(true);
+  const [insightFromOverview, setInsightFromOverview] = useState(null);
 
   const {
     data: { data: suggestions = [] } = {},
@@ -106,12 +107,12 @@ const InsightsRecommendations = ({
       acc[item[0]] = item[1]
       return acc
     }, {})
-    const tags = uniqueTags
-      .filter(tag => !!mainTags?.[tag])
+    const tags = Object.entries(mainTags)
+      .filter(tag => !!uniqueTags?.includes(tag[0]))
       .map(tag => ({
-        label: tag,
-        key: tag,
-        count: filteredInsights.filter(insight => insight.Tags.includes(tag)).length
+        label: tag[1].label,
+        key: tag[0],
+        count: filteredInsights.filter(insight => insight.Tags.includes(tag[0])).length
       }))
     return [all, ...tags]
   }, [filteredInsights])
@@ -127,6 +128,7 @@ const InsightsRecommendations = ({
   const handleViewSelection = (option) => {
     setSelectedView(option)
     setAdvancedFilters([])
+    setInsightFromOverview(null)
   }
 
   const handleFilterChange = useCallback((filters) => {
@@ -152,11 +154,12 @@ const InsightsRecommendations = ({
           label: filters[filter.field].toLocaleLowerCase()
         })),
     ])
+    setInsightFromOverview(null)
   }, [selectedView, suggestions])
 
   useEffect(() => {
-    if (insight) {
-      const tag = JSON.parse(insight.Tags)[0]
+    if (insightFromOverview) {
+      const tag = JSON.parse(insightFromOverview.Tags)[0]
       if (tabs.find(t => t.key === tag)) {
         setSelectedTab(tag)
         return
@@ -164,7 +167,7 @@ const InsightsRecommendations = ({
         setSelectedTab("All")
       }
     }
-  }, [insight, tabs])
+  }, [insightFromOverview, JSON.stringify(tabs)])
 
   useEffect(() => {
     if (insights?.length) {
@@ -178,6 +181,12 @@ const InsightsRecommendations = ({
       setSelectedTab("All")
     }
   }, [JSON.stringify(filteredInsights), tabs, selectedTab])
+
+  useEffect(() => {
+    if (insight) {
+      setInsightFromOverview(insight)
+    }
+  }, [JSON.stringify(insight)])
 
   return (
     <Container>
@@ -197,7 +206,10 @@ const InsightsRecommendations = ({
                   disabled={false}
                   value={advancedFilters}
                   fetchSuggestionsFromParent={false}
-                  onChange={setAdvancedFilters}
+                  onChange={(filters) => {
+                    setAdvancedFilters(filters)
+                    setInsightFromOverview(null)
+                  }}
                 />
                 <RightContainer>
                   <Dropdown
