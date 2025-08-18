@@ -59,7 +59,7 @@ export const SectionBody = styled.div`
   height: 100%;
 
   ${ProgressBarListContainer} {
-    max-height: calc(100% - 2rem);
+    max-height: ${props => props.length > 3 ? "calc(100% - 2rem)" : "100%"};
     overflow: auto;
     padding-right: 1rem;
   }

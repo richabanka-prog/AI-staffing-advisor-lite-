@@ -14,6 +14,7 @@ import {
   TabsContainer,
   Tab,
   Body,
+  EmptyContainer,
 } from "./styles";
 
 import Analytics from "./pages/Analytics";
@@ -33,7 +34,14 @@ import {
 } from "../../constants/AppRoutes";
 import { TABS } from "./helpers";
 import { useGlobalFiltersStore } from "../../stores/global";
-import { ADECCO_ACCOUNT_ID, ADECCO_SUBACCOUNT_ID, ADECCO_CLIENT_ID } from "../../constants/AppConstants";
+import {
+  ADECCO_ACCOUNT_ID,
+  ADECCO_SUBACCOUNT_ID,
+  ADECCO_CLIENT_ID,
+  AMS_ACCOUNT_ID,
+  AMS_SUBACCOUNT_ID,
+  AMS_CLIENT_ID
+} from "../../constants/AppConstants";
 
 const PredictiveAnalytics = () => {
   let [searchParams] = useSearchParams();
@@ -59,7 +67,11 @@ const PredictiveAnalytics = () => {
   }, [window.location.pathname]);
 
   const isAdecco = useMemo(() => {
-    return globalFilters?.accountId === ADECCO_ACCOUNT_ID && globalFilters?.subAccountId === ADECCO_SUBACCOUNT_ID && globalFilters?.clientId === ADECCO_CLIENT_ID
+    return globalFilters?.accountId === ADECCO_ACCOUNT_ID && globalFilters?.subAccountId === ADECCO_SUBACCOUNT_ID && ADECCO_CLIENT_ID.includes(globalFilters?.clientId)
+  }, [globalFilters])
+
+  const isAMS = useMemo(() => {
+    return globalFilters?.accountId === AMS_ACCOUNT_ID && globalFilters?.subAccountId === AMS_SUBACCOUNT_ID && AMS_CLIENT_ID.includes(globalFilters?.clientId)
   }, [globalFilters])
 
   return (
@@ -95,8 +107,7 @@ const PredictiveAnalytics = () => {
             </TabsContainer>
             <Body>
               {
-                isAdecco && (
-
+                (isAdecco || isAMS) && (
                   <Routes>
                     <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
                       <Overview
@@ -152,10 +163,10 @@ const PredictiveAnalytics = () => {
                 )
               }
               {
-                !isAdecco && (
-                  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100%" }}>
+                !isAdecco && !isAMS && (
+                  <EmptyContainer>
                     <h1>Predictive analytics is not available for this account/client</h1>
-                  </div>
+                  </EmptyContainer>
                 )
               }
             </Body>

@@ -105,7 +105,7 @@ export const constructSections = ({ insight }) => {
       <SectionHeader>
         <Title text={`${tag} orders by categories`} />
       </SectionHeader>
-      <SectionBody>
+      <SectionBody length={jobCategoriesProgressList.length}>
         <ProgressBarList data={jobCategoriesProgressList} />
       </SectionBody>
     </Section>
@@ -121,12 +121,13 @@ export const constructSections = ({ insight }) => {
     // }
     default: {
       const entityProgressBarList = constructEntityProgressBarList({ insight })
+      console.log({ entityProgressBarList, jobCategoriesProgressList })
       const entitySection = (
         <Section>
           <SectionHeader>
             <Title text={entityHeader} />
           </SectionHeader>
-          <SectionBody>
+          <SectionBody length={entityProgressBarList.length}>
             <ProgressBarList data={entityProgressBarList} />
           </SectionBody>
         </Section>

@@ -50,7 +50,10 @@ export const DEFAULT_COUNTRY_MAP_AMAZON = [
 
 export const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
 export const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
-export const ADECCO_CLIENT_ID = "5362df53-ad63-4c7a-9be1-f2b33fc83e74"
+export const ADECCO_CLIENT_ID = ["5362df53-ad63-4c7a-9be1-f2b33fc83e74", "78a64614-9ca3-4b42-824c-4aac37237984"]
+export const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35"
+export const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
+export const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
