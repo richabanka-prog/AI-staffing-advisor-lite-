@@ -61,7 +61,7 @@ const AdvancedFilters = ({
       onChange([
         ...selectedFilters,
         {
-          key: currentFilter?.name || cf?.name,
+          key: cf?.name || currentFilter?.name,
           matcher: "is",
           value: filter.name,
           field: filter.key,
