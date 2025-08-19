@@ -4,7 +4,6 @@ export const PerformanceAnalysisContainer = styled.div`
   background-color: #fff;
   border-radius: 8px;
   padding: 16px 24px;
-  border: 1px solid #e0e0e0;
   width: 100%;
   height: 100%;
   flex: 1;

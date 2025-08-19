@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -14,29 +14,30 @@ import {
 
 import {
   AnalyticsContainer,
-  Row,
-  SkeletonContainer,
-  FiltersContainer,
-  LoadingContainer,
   ContentContainer,
   EmptyContainer,
+  FiltersContainer,
+  LoadingContainer,
+  Row,
+  SkeletonContainer,
 } from "./styles";
 
+import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import AdvancedFilters from "../../components/AdvancedFilters";
-import Loader from "../../../../components/common/Loader";
 import Datepicker from "../../../../components/common/Datepicker";
 
 import {
   buildPayload,
-  getAdvancedFilterOptions,
-  getLocalFilters,
-  getOrderedWidgets,
   buildSuggestionsPayload,
+  getAdvancedFilterOptions,
   getAdvancedFilterSections,
   getWidgetConfigBasedOnDate,
+  getLocalFilters,
+  getOrderedWidgets
 } from "./helpers";
 
+import { useFetchPredictiveAnalyticsSuggestions, useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
@@ -123,7 +124,6 @@ const Analytics = ({
     localFilters,
     weekStart,
     advancedFilters,
-    combinedFilters,
     advancedFilterOptions,
     selectedDate
   ]);
@@ -176,7 +176,15 @@ const Analytics = ({
   }, [apiResponse, widgets])
 
   const handleFilterChange = (filters) => {
-    updateLocalFilters(filters);
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      setLocalFilters(lf => ({ ...lf, ...final }))
+    } else {
+      setLocalFilters(lf => ({
+        ...lf,
+        [filters.field]: filters.value
+      }))
+    }
   }
 
   const onDateChange = (date, option) => {
@@ -212,6 +220,12 @@ const Analytics = ({
   };
 
   useEffect(() => {
+    if (!!apiDashboards?.predictiveAnalytics?.main?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
+    }
+  }, [apiDashboards])
+
+  useEffect(() => {
     if (filters) {
       if (!advancedFilterOptions?.length) return
       const keys = Object.keys(filters)
@@ -228,9 +242,9 @@ const Analytics = ({
             label: option?.label || option?.name.toLocaleLowerCase()
           }
         })
-      updateAdvancedFilters(advancedFilters)
+      setAdvancedFilters(advancedFilters)
     }
-  }, [filters, advancedFilterOptions, updateAdvancedFilters])
+  }, [filters, advancedFilterOptions])
 
   useEffect(() => {
     if (!!globalFilters) {

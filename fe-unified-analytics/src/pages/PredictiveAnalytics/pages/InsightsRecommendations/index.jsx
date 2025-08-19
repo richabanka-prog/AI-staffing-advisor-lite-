@@ -50,7 +50,9 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 
 const InsightsRecommendations = ({
   insight,
-  onDetailedInsights
+  onDetailedInsights,
+  selectedView,
+  onSelectedViewChange
 }) => {
   const {
     globalFilters,
@@ -62,7 +64,6 @@ const InsightsRecommendations = ({
 
   const [selectedTab, setSelectedTab] = useState('All');
   const [advancedFilters, setAdvancedFilters] = useState([]);
-  const [selectedView, setSelectedView] = useState(null);
   const [sortOnPriority, setSortOnPriority] = useState(true);
   const [insightFromOverview, setInsightFromOverview] = useState(null);
 
@@ -126,7 +127,7 @@ const InsightsRecommendations = ({
   }, [filteredInsights, selectedTab])
 
   const handleViewSelection = (option) => {
-    setSelectedView(option)
+    onSelectedViewChange(option)
     setAdvancedFilters([])
     setInsightFromOverview(null)
   }
@@ -136,10 +137,10 @@ const InsightsRecommendations = ({
     let newView = view
 
     if (view === "client" && filters.costCenter) {
-      setSelectedView({ key: "costCenter", display: "Cost center" })
+      onSelectedViewChange({ key: "costCenter", display: "Cost center" })
       newView = "costCenter"
     } else if (view === "costCenter" && filters.client) {
-      setSelectedView({ key: "client", display: "Client" })
+      onSelectedViewChange({ key: "client", display: "Client" })
       newView = "client"
     }
     const updatedAdvancedFilterOptions = getAdvancedFilterOptions(newView, suggestions)
@@ -170,18 +171,8 @@ const InsightsRecommendations = ({
   }, [insightFromOverview, JSON.stringify(tabs)])
 
   useEffect(() => {
-    if (insights?.length && !selectedView) {
-      const savedView = sessionStorage.getItem('insightsSelectedView');
-      if (savedView) {
-        try {
-          setSelectedView(JSON.parse(savedView));
-        } catch (error) {
-          console.error("Failed to parse saved view from sessionStorage:", error);
-          setSelectedView({ key: "client", display: "Client" });
-        }
-      } else {
-        setSelectedView({ key: "client", display: "Client" });
-      }
+    if (insights?.length) {
+      onSelectedViewChange(sv => !sv ? { key: "client", display: "Client" } : sv)
     }
   }, [insights])
 

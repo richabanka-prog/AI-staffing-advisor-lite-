@@ -14,7 +14,8 @@ import Funnel from "./Funnel";
 
 import {
   formatNumberThousandSeparated,
-  formatNumberThousandSeparatedWithoutCurrency
+  formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey
 } from "../../../../utils/helpers";
 import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
@@ -37,6 +38,7 @@ const COLUMNS = [
 ]
 
 export const getColumns = ({ data, config, source }) => {
+  const currencyKey = getCurrencyKey(data);
   return COLUMNS.map((col, index) => ({
     header: col.display,
     accessorFn: (row) => row[col.key],
@@ -91,7 +93,7 @@ export const getColumns = ({ data, config, source }) => {
         return <Funnel data={row} source={source} />
       }
       if (col.display === "Spend") {
-        return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), "usd", "standard", 0, 2)
+        return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), currencyKey , "standard", 0, 2)
       }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(

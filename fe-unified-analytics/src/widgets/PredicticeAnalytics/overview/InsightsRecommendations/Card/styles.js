@@ -15,7 +15,7 @@ export const CardContainer = styled.div`
   margin: 4px;
 
   &:hover {
-    border: 2px solid #E2E8F0;
+    border: 1px solid #E2E8F0;
     transform: scale(1.01);
     box-shadow: 0 5px 10px rgba(16, 30, 54, 0.04);
   }

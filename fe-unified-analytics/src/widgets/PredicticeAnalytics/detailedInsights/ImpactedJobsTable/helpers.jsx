@@ -1,5 +1,5 @@
 import React from "react";
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/helpers";
+import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../../utils/helpers";
 import { FillProbability, JobTitle, JobTitleSubText, JobTitleText, Progress, ProgressBar, RightAlign, Tag, TextContainer } from "./styles";
 import Funnel from "./Funnel";
 import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
@@ -27,6 +27,7 @@ const COLUMNS = [
 ]
 
 export const getColumns = (data, source) => {
+  const currencyKey = getCurrencyKey(data);
   return COLUMNS.map((col, index) => ({
     header: col.display,
     accessorFn: (row) => row[col.key],
@@ -79,7 +80,7 @@ export const getColumns = (data, source) => {
         return <Funnel data={row} source={source} />
       }
       if (col.display === "Spend") {
-        return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), "usd", "standard", 0, 2)
+        return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), currencyKey, "standard", 0, 2)
       }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(

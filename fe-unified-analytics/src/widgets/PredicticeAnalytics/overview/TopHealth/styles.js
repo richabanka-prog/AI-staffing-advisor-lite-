@@ -65,6 +65,7 @@ export const Card = styled.div`
   border: 1px solid #F1F1F1;
   box-shadow: 0 1px 2px rgba(16, 30, 54, 0.04);
   cursor: pointer;
+  margin:4px;
 
   &:hover {
     border: 1.5px solid #E2E8F0;
@@ -107,7 +108,7 @@ export const CardTag = styled.div`
   display: inline-block;
   margin-top: 6px;
   padding: 0.5rem 1rem;
-  /* border-radius: 8px; */
+  border-radius: 0 0 8px 8px;
   font-size: 14px;
   font-weight: 500;
   /* align-self: flex-start; */

@@ -21,6 +21,7 @@ export const Section = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
+  border: 1px solid #E2E8F0;
 `;
 export const SectionHeader = styled.div`
   font-size: 16px;
