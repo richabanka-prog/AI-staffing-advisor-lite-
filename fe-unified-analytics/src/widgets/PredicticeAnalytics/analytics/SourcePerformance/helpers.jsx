@@ -51,6 +51,7 @@ export const parseMetrics = ({ data, config, metric, type }) => {
 
 export const constructChart = ({ data, config, metric, type }) => {
   if (!data?.length || !config || !metric) return null
+  const currencyKey = getCurrencyKey(data);
 
   const categories = [...new Set(data.map(item => item[config.sourceKey]))].filter(Boolean)
 
@@ -167,7 +168,7 @@ export const constructChart = ({ data, config, metric, type }) => {
             value: formatUAData({
               column: spendLabel,
               value: spendValue,
-              currency: "usd",
+              currency: currencyKey,
               type: "standard",
             }),
           },
