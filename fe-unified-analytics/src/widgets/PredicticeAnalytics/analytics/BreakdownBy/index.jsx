@@ -135,7 +135,7 @@ const BreakdownBy = ({
         {
           !!chartOptions && (
             <ChartInfoContainer>
-              <span style={{ alignSelf: "center" }}>Showing data for {selectedDimension?.display} : <strong>{selectedRow.toLocaleLowerCase().charAt(0).toUpperCase() + selectedRow.toLocaleLowerCase().slice(1)}</strong></span>
+              <span style={{ alignSelf: "center" }}>Showing data for {selectedDimension?.display} : <strong style={{ textTransform: "capitalize" }}>{selectedRow.toLocaleLowerCase().charAt(0).toUpperCase() + selectedRow.toLocaleLowerCase().slice(1)}</strong></span>
               <ChartContainer>
                 <Chart options={chartOptions} />
               </ChartContainer>

@@ -16,6 +16,7 @@ import Mixpanel from '../../../../services/MixPanel';
 import { getScreenName } from '../../../../utils/helpers';
 // import Section from './Section';
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
+import Section from './Section';
 
 const AdvancedFilters = ({
   filters,

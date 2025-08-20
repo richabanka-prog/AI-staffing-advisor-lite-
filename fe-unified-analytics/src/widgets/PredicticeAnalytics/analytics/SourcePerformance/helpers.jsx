@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData } from "../../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey } from "../../../../utils/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
 
@@ -14,6 +14,7 @@ export const TABS = [
 const LINE_CHART_COLOR = "#82B2F9"
 
 export const parseMetrics = ({ data, config, metric, type }) => {
+  const currencyKey = getCurrencyKey(data);
   if (!data?.length || !config || !metric) return []
   if (type === TABS[0].title) {
     return [
@@ -33,7 +34,7 @@ export const parseMetrics = ({ data, config, metric, type }) => {
         name: "Spend",
         value: formatUAData({
           value: (data.reduce((acc, item) => acc + parseFloat(item[config.spendKey]), 0)),
-          currency: "usd",
+          currency: currencyKey,
           column: "Spend",
           type: "standard",
         }),
