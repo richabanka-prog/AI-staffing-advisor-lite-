@@ -25,7 +25,7 @@ const Checkbox = ({
         onChange={onChange}
       />
       <Label htmlFor={id} disabled={disabled} />
-      <span style={{color: disabled ? disabledTextColor : "inherit"}} htmlFor={id}>{label}</span>
+      {label && <span style={{ color: disabled ? disabledTextColor : "inherit" }} htmlFor={id}>{label}</span>}
     </CheckboxContainer>
   );
 };

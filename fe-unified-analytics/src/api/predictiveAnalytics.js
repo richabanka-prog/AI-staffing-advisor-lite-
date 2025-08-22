@@ -1,7 +1,7 @@
 import { useQueries, useQuery } from "react-query"
-import { getPredictiveAnalyticsInsightsAndRecommendations, getPredictiveAnalyticsSuggestions, getWidgetData } from "../services/apis"
+import { getPredictiveAnalyticsClientSettings, getPredictiveAnalyticsInsightsAndRecommendations, getPredictiveAnalyticsSuggestions, getWidgetData } from "../services/apis"
 import { getItemFromLocalStorage } from "../helpers/commonHelper"
-import { ACCESS_TOKEN_LS_KEY, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
+import { ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 
 export const useFetchPredictiveAnalyticsWidgetsData = (apis) => {
   return useQueries(apis?.map(api => ({
@@ -62,6 +62,18 @@ export const useFetchPredictiveAnalyticsSuggestions = (payload) => {
       staleTime: Infinity,
       retry: 1,
       enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!payload,
+    }
+  );
+};
+
+export const useFetchPredictiveAnalyticsClientSettings = (params) => {
+  return useQuery(
+    ["predictive-analytics-settings", { params }],
+    () => getPredictiveAnalyticsClientSettings(params),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!params?.[LOOKER_FILTER_KEYS.CLIENT_ID],
     }
   );
 };

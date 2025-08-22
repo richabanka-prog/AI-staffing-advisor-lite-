@@ -16,7 +16,6 @@ import {
 } from "./styles";
 
 const RiskScoreThresholds = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
   const [riskRanges, setRiskRanges] = useState([
     { id: 1, label: "Very low risk", color: "#d4edda", from: 0, to: 0.2 },
     { id: 2, label: "Low risk", color: "#d4edda", from: 0.2, to: 0.4 },
@@ -89,37 +88,8 @@ const RiskScoreThresholds = () => {
     }
   }, [dragging]);
 
-  if (isCollapsed) {
-    return (
-      <RiskScoreCard>
-        <RiskScoreHeader>
-          <RiskScoreTitle>
-            <span role="img" aria-label="warning">⚠️</span>
-            Risk score thresholds
-          </RiskScoreTitle>
-          <CollapseButton onClick={() => setIsCollapsed(false)}>
-            ▼
-          </CollapseButton>
-        </RiskScoreHeader>
-      </RiskScoreCard>
-    );
-  }
-
   return (
     <RiskScoreCard>
-      <RiskScoreHeader>
-        <RiskScoreTitle>
-          <span role="img" aria-label="warning">⚠️</span>
-          Risk score thresholds
-        </RiskScoreTitle>
-        <CollapseButton onClick={() => setIsCollapsed(true)}>
-          ▲
-        </CollapseButton>
-      </RiskScoreHeader>
-
-      <RiskScoreDescription>
-        Configure the value ranges for each risk score band (0.0 - 1.0 scale)
-      </RiskScoreDescription>
 
       {riskRanges.map((range, index) => (
         <RiskScoreRow key={range.id}>

@@ -1,9 +1,12 @@
 import styled from "styled-components";
 
 export const SettingsContainer = styled.div`
-  padding: 24px;
-  background-color: #f8f9fa;
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  height: calc(100% - 5rem);
+  overflow-y: auto;
 `;
 
 export const SettingsCard = styled.div`
