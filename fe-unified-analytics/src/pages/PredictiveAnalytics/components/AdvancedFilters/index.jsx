@@ -219,28 +219,28 @@ const AdvancedFilters = ({
         }
         {
           (isFilterSelectionOpen && !sectionView) && (
-            // <SearchFilter
-            //   options={filters.filter(item => !selectedFilters?.find(i => i.key === item.name))}
-            //   style={{ left: getPosition() }}
-            //   idKey="id"
-            //   valueKey="name"
-            //   className="SearchFilter"
-            //   placeholder="Search filter"
-            //   onSelect={handleFilterSelection}
-            //   onClose={() => toggleFilterSelection(false)}
-            // />
-            <Sections ref={sectionsRef}>
-              {
-                sections?.map((section) => (
-                  <SectionComponent
-                    key={section.title}
-                    title={section.title}
-                    options={section.options}
-                    onOptionClick={handleFilterSelection}
-                  />
-                ))
-              }
-            </Sections>
+            <SearchFilter
+              options={filters.filter(item => !selectedFilters?.find(i => i.key === item.name))}
+              style={{ left: getPosition() }}
+              idKey="id"
+              valueKey="name"
+              className="SearchFilter"
+              placeholder="Search filter"
+              onSelect={handleFilterSelection}
+              onClose={() => toggleFilterSelection(false)}
+            />
+            // <Sections ref={sectionsRef}>
+            //   {
+            //     sections?.map((section) => (
+            //       <SectionComponent
+            //         key={section.title}
+            //         title={section.title}
+            //         options={section.options}
+            //         onOptionClick={handleFilterSelection}
+            //       />
+            //     ))
+            //   }
+            // </Sections>
           )
         }
         {
