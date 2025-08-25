@@ -41,7 +41,8 @@ import {
   ADECCO_CLIENT_ID,
   AMS_ACCOUNT_ID,
   AMS_SUBACCOUNT_ID,
-  AMS_CLIENT_ID
+  AMS_CLIENT_ID,
+  KELLY_CLIENT_ID
 } from "../../constants/AppConstants";
 
 const PredictiveAnalytics = () => {
@@ -90,6 +91,10 @@ const PredictiveAnalytics = () => {
   const isSettings = useMemo(() => {
     return window.location.pathname.split("/").pop() === PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER
   }, [window.location.pathname])
+  
+  const isKelly = useMemo(() => {
+    return KELLY_CLIENT_ID.includes(globalFilters?.clientId)
+  }, [globalFilters])
 
   return (
     <PredictiveAnalyticsContainer>
@@ -151,7 +156,7 @@ const PredictiveAnalytics = () => {
             </TabsContainer>
             <Body>
               {
-                (isAdecco || isAMS) && (
+                (isAdecco || isAMS || isKelly) && (
                     <Routes>
                       <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
                         <Overview
