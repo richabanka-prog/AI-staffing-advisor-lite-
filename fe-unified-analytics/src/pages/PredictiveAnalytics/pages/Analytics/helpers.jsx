@@ -215,10 +215,10 @@ export const getAdvancedFilterSections = (suggestions) => {
             },
           ]
         },
-        {
-          "title": "Source name",
-          field: "sourceName",
-        },
+        // {
+        //   "title": "Source name",
+        //   field: "sourceName",
+        // },
       ]
     },
     {
