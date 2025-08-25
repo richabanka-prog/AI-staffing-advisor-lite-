@@ -216,7 +216,7 @@ const PredictiveAnalytics = () => {
                 )
               }
               {
-                !isAdecco && !isAMS && (
+                !isAdecco && !isAMS && !isKelly && (
                   <EmptyContainer>
                     <h1>Predictive analytics is not available for this account/client</h1>
                   </EmptyContainer>
