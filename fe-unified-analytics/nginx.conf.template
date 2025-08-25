@@ -72,10 +72,7 @@ server {
     set ${DOLLAR}fna_location_service_endpoint http://${FNA_LOCATION_SERVICE_URL}:${FNA_LOCATION_SERVICE_PORT};
     set ${DOLLAR}fna_location_service_endpoint_host ${FNA_LOCATION_SERVICE_URL};
 
-    set ${DOLLAR}media_planner_endpoint https://${SALES_MEDIA_PLANNER_LOCATION_SERVICE_URL}:443;
-    set ${DOLLAR}media_planner_endpoint_host ${SALES_MEDIA_PLANNER_LOCATION_SERVICE_URL};
-
-    set ${DOLLAR}conversational_service_endpoint http://conversational-analytics-service.prod.joveo.com;
+    set ${DOLLAR}conversational_service_endpoint https://conversational-analytics-service.prod.joveo.com;
     set ${DOLLAR}conversational_service_endpoint_host conversational-analytics-service.prod.joveo.com;
 
     set ${DOLLAR}ds_location_endpoint http://${DS_LOCATION_SERVICE_URL}:${DS_LOCATION_SERVICE_PORT};
