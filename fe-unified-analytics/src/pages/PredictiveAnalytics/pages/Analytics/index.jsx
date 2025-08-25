@@ -44,7 +44,9 @@ import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHe
 import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
 
 const Analytics = ({
-  filters
+  filters,
+  advancedFilters,
+  onAdvancedFiltersChange
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -71,7 +73,6 @@ const Analytics = ({
   );
 
   const [localFilters, setLocalFilters] = useState(null)
-  const [advancedFilters, setAdvancedFilters] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
 
   const {
@@ -242,9 +243,9 @@ const Analytics = ({
             label: option?.label || option?.name.toLocaleLowerCase()
           }
         })
-      setAdvancedFilters(advancedFilters)
+      onAdvancedFiltersChange(advancedFilters)
     }
-  }, [filters, advancedFilterOptions])
+  }, [filters, advancedFilterOptions, onAdvancedFiltersChange])
 
   useEffect(() => {
     if (!!globalFilters) {
@@ -275,7 +276,7 @@ const Analytics = ({
           disabled={false}
           value={advancedFilters}
           fetchSuggestionsFromParent={false}
-          onChange={setAdvancedFilters}
+          onChange={onAdvancedFiltersChange}
           sectionView={true}
         />
         <Datepicker
@@ -301,6 +302,7 @@ const Analytics = ({
                               config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate)}
                               filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
                               onFilterChange={handleFilterChange}
+                              advancedFilters={advancedFilters}
                             />
                           </SkeletonContainer>
                         )

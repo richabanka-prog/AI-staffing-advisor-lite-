@@ -70,6 +70,7 @@ const PredictiveAnalytics = () => {
   const [insightData, setInsightData] = useState(null);
   const [localFilters, setLocalFilters] = useState(null);
   const [selectedView, toggleSelectedView] = useState(null);
+  const [analyticsAdvancedFilters, setAnalyticsAdvancedFilters] = useState([]);
 
   useEffect(() => {
     const tab = TABS.find(tab => tab.route === window.location.pathname.split("/").pop());
@@ -181,6 +182,8 @@ const PredictiveAnalytics = () => {
                       <Route path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER} element={
                         <Analytics
                           filters={localFilters}
+                          advancedFilters={analyticsAdvancedFilters}
+                          onAdvancedFiltersChange={setAnalyticsAdvancedFilters}
                         />
                       } />
                       <Route path={PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER} element={
