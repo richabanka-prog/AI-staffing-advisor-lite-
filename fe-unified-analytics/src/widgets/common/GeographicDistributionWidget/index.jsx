@@ -75,7 +75,7 @@ const GeographicDistributionWidget = ({
   const [isInfoHovering, toggleHovering] = useState(false);
 
   const countriesList = useMemo(
-    () => getCountriesList(data, config?.countryKey),
+    () => getCountriesList(data, config),
     [data, config?.countryKey]
   );
   const [selectedCountry, setSelectedCountry] = useState(null);
