@@ -19,10 +19,25 @@ export const BreakdownTableContainer = styled.div`
 `;
 export const Header = styled.div`
   display: flex;
+  align-items: start;
+  /* justify-content: space-between; */
+  gap: 20px;
+  flex-direction: column;
+`;
+
+export const SubHeaderContainer = styled.div`
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  width: 100%;
 `;
+
+export const ButtonsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
+
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;

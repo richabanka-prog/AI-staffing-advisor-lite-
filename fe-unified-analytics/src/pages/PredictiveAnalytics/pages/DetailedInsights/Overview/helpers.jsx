@@ -93,7 +93,7 @@ export const constructCategoriesProgressBarList = ({ insight }) => {
   return progressBarList.sort((a, b) => b.value - a.value)
 }
 
-export const constructSections = ({ insight }) => {
+export const constructSections = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   if (!insight) return []
   const tag = JSON.parse(insight.Tags)?.[0]
   const category = insight?.Category
@@ -106,7 +106,11 @@ export const constructSections = ({ insight }) => {
         <Title text={`${tag} orders by categories`} />
       </SectionHeader>
       <SectionBody length={jobCategoriesProgressList.length}>
-        <ProgressBarList data={jobCategoriesProgressList} />
+        <ProgressBarList 
+          data={jobCategoriesProgressList} 
+          onSearchTableTextChange={onSearchTableTextChange}
+          setShouldScrollToTable={setShouldScrollToTable}
+        />
       </SectionBody>
     </Section>
   )
@@ -119,7 +123,11 @@ export const constructSections = ({ insight }) => {
             <Title text={entityHeader} />
           </SectionHeader>
           <SectionBody length={entityProgressBarList.length}>
-            <ProgressBarList data={entityProgressBarList} />
+            <ProgressBarList 
+              data={entityProgressBarList} 
+              onSearchTableTextChange={onSearchTableTextChange}
+              setShouldScrollToTable={setShouldScrollToTable}
+            />
           </SectionBody>
         </Section>
       )

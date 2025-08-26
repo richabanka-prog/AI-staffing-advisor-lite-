@@ -8,11 +8,18 @@ import {
   StatContainer,
 } from "./styles";
 
-const ProgressBarList = ({ data }) => {
+const ProgressBarList = ({ data, onSearchTableTextChange, setShouldScrollToTable }) => {
+  const handleStatContainerClick = (name) => {
+    onSearchTableTextChange(name);
+    if (setShouldScrollToTable) {
+      setShouldScrollToTable(true); // Only set scroll when clicked from StatContainer
+    }
+  };
+
   return (
     <ProgressBarListContainer>
       {data.map((dataObj) => (
-        <StatContainer key={dataObj.name}>
+        <StatContainer key={dataObj.name} onClick={() => handleStatContainerClick(dataObj.name)}>
           <LabelContainer>
             <LabelText>{dataObj.name}</LabelText>
             <LabelText>{dataObj.displayValue || dataObj.value}</LabelText>

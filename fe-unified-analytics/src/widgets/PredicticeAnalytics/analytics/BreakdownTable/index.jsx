@@ -1,10 +1,12 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 
 import {
   BreakdownTableContainer,
+  ButtonsContainer,
   Header,
-  TableContainer,
   PaginationContainer,
+  SubHeaderContainer,
+  TableContainer,
 } from "./styles";
 
 import DataTable from "../../../../components/common/DataTable";
@@ -12,16 +14,27 @@ import Pagination from "../../../../components/common/Pagination";
 import SearchBox from "../../../../components/common/SearchBox";
 import Title from "../../../../components/common/Title";
 
-import { getColumns } from "./helpers";
+import ColumnSelection from "../../../../components/ColumnSelection";
+import Icon from "../../../../components/common/Icon";
+import Modal from "../../../../components/common/Modal";
+import { parseColumnOrder } from "../../../../pages/Reports/helpers";
+import DownloadReport from "./DownloadReport";
+import { BREAKDOWN_TABLE_COLUMN_DEFAULTS, BREAKDOWN_TABLE_DEFAULT_SELECTIONS, getColumnsFromSelections } from "./helpers";
 
 const BreakdownTable = ({
   data,
   config,
-  filters
+  filters,
+  combinedFilters,
+  advancedFilters,
+  advancedFiltersOptions
 }) => {
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
   const [searchText, setSearchText] = useState("")
+  const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
+  const [isDownloadReportOpen, toggleDownloadReport] = useState(false)
+  const [columnSelections, setColumnSelections] = useState(BREAKDOWN_TABLE_DEFAULT_SELECTIONS)
 
   const filteredData = useMemo(() => {
     if (!searchText) return data
@@ -30,19 +43,52 @@ const BreakdownTable = ({
 
   const columns = useMemo(() => {
     if (!config) return []
-    return getColumns({ data, config, source: filters?.source });
-  }, [data, config, filters?.source]);
+    return getColumnsFromSelections({ data, config, source: filters?.source, selections: columnSelections });
+  }, [data, config, filters?.source, columnSelections]);
+
+  const columnsSelected = useMemo(() => {
+    if (!columnSelections) {
+      const defaultDimensions = BREAKDOWN_TABLE_COLUMN_DEFAULTS.dimensions
+      let defaultMetrics = BREAKDOWN_TABLE_COLUMN_DEFAULTS.metrics.map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
+
+      return {
+        dimensions: defaultDimensions,
+        metrics: defaultMetrics,
+        order: parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
+      }
+    }
+    const selectedDimensions = BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions
+    let selectedMetrics = BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics
+    return {
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics,
+      order: parseColumnOrder({ dimensions: selectedDimensions, metrics: selectedMetrics, order: columnSelections?.order })
+    }
+  }, [columnSelections])
+
+
+  const handleColumnSelection = (selections) => {
+    setColumnSelections(selections);
+    toggleColumnSelection(false);
+  };
+
 
   return (
     <BreakdownTableContainer>
       <Header>
         <Title text={config?.title || "Breakdown table"} />
-        <SearchBox
-          placeholder={"Search orders"}
-          value={searchText}
-          onChange={setSearchText}
-          searchBoxContainerStyle={{ padding: "0.5rem 1rem", width: "50%" }}
-        />
+        <SubHeaderContainer>
+          <SearchBox
+            placeholder={"Search by order title, order id, category, etc"}
+            value={searchText}
+            onChange={setSearchText}
+            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "30%" }}
+          />
+          <ButtonsContainer>
+            <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{cursor: "pointer"}}/>
+            <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{cursor: "pointer"}}/>
+          </ButtonsContainer>
+        </SubHeaderContainer>
       </Header>
       {
         !!columns?.length && (
@@ -71,6 +117,34 @@ const BreakdownTable = ({
           </PaginationContainer>
         )
       }
+      {
+        isDownloadReportOpen && (
+          <Modal position="center" className="DownloadReportModal" onClose={toggleDownloadReport} modalDialogStyle={{ height: "100vh"}}>
+            <DownloadReport 
+              onClose={() => toggleDownloadReport(false)} 
+              filters={combinedFilters} 
+              advancedFilters={advancedFilters}
+              advancedFiltersOptions={advancedFiltersOptions}
+              widgetId="predictive_analytics_job_performance_table_pre_prod"
+            />
+          </Modal>
+        )
+      }
+      {
+        isColumnSelectionOpen && (
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection} modalDialogStyle={{ height: "100vh"}}>
+            <ColumnSelection
+              dimensions={BREAKDOWN_TABLE_COLUMN_DEFAULTS.dimensions}
+              metrics={BREAKDOWN_TABLE_COLUMN_DEFAULTS.metrics}
+              selections={columnsSelected}
+              onSubmit={handleColumnSelection}
+              onClose={() => {
+                toggleColumnSelection(false)
+              }} />
+          </Modal>
+        )
+      }
+      
     </BreakdownTableContainer>
   );
 };

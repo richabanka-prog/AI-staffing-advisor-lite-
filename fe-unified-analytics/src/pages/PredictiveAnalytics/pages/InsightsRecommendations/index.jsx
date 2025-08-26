@@ -52,7 +52,9 @@ const InsightsRecommendations = ({
   insight,
   onDetailedInsights,
   selectedView,
-  onSelectedViewChange
+  onSelectedViewChange,
+  onAdvancedFiltersChange,
+  advancedFilters
 }) => {
   const {
     globalFilters,
@@ -63,7 +65,6 @@ const InsightsRecommendations = ({
   );
 
   const [selectedTab, setSelectedTab] = useState('All');
-  const [advancedFilters, setAdvancedFilters] = useState([]);
   const [sortOnPriority, setSortOnPriority] = useState(true);
   const [insightFromOverview, setInsightFromOverview] = useState(null);
 
@@ -128,7 +129,7 @@ const InsightsRecommendations = ({
 
   const handleViewSelection = (option) => {
     onSelectedViewChange(option)
-    setAdvancedFilters([])
+    onAdvancedFiltersChange([])
     setInsightFromOverview(null)
   }
 
@@ -144,7 +145,7 @@ const InsightsRecommendations = ({
       newView = "client"
     }
     const updatedAdvancedFilterOptions = getAdvancedFilterOptions(newView, suggestions)
-    setAdvancedFilters([
+    onAdvancedFiltersChange([
       ...updatedAdvancedFilterOptions
         .filter(filter => Object.keys(filters).includes(filter.field))
         .map(filter => ({
@@ -194,6 +195,17 @@ const InsightsRecommendations = ({
       {
         (!isInsightsLoading && !!insights?.length) && (
           <>
+            <AdvancedFilters
+              filters={advancedFilterOptions}
+              className="PredictiveAnalyticsFilters"
+              disabled={false}
+              value={advancedFilters}
+              fetchSuggestionsFromParent={false}
+              onChange={(filters) => {
+                onAdvancedFiltersChange(filters)
+                setInsightFromOverview(null)
+              }}
+            />
             <Overview
               data={insights}
               config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
@@ -201,17 +213,24 @@ const InsightsRecommendations = ({
             />
             <Header>
               <FiltersContainer>
-                <AdvancedFilters
-                  filters={advancedFilterOptions}
-                  className="PredictiveAnalyticsFilters"
-                  disabled={false}
-                  value={advancedFilters}
-                  fetchSuggestionsFromParent={false}
-                  onChange={(filters) => {
-                    setAdvancedFilters(filters)
-                    setInsightFromOverview(null)
-                  }}
-                />
+                {
+                  !!tabs?.length && (
+                    <TabsRow>
+                      {
+                        tabs.map(tab => (
+                          <Tab
+                            key={tab.key}
+                            selected={selectedTab === tab.key}
+                            onClick={() => setSelectedTab(tab.key)}
+                          >
+                            {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                            {` (${tab.count})`}
+                          </Tab>
+                        ))
+                      }
+                    </TabsRow>
+                  )
+                }
                 <RightContainer>
                   <Dropdown
                     idKey="display"
@@ -238,24 +257,6 @@ const InsightsRecommendations = ({
                   />
                 </RightContainer>
               </FiltersContainer>
-              {
-                !!tabs?.length && (
-                  <TabsRow>
-                    {
-                      tabs.map(tab => (
-                        <Tab
-                          key={tab.key}
-                          selected={selectedTab === tab.key}
-                          onClick={() => setSelectedTab(tab.key)}
-                        >
-                          {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
-                          {` (${tab.count})`}
-                        </Tab>
-                      ))
-                    }
-                  </TabsRow>
-                )
-              }
             </Header>
           </>
         )

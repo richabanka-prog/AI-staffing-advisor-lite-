@@ -17,11 +17,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  ${SearchBoxContainer} {
-    /* flex: 1; */
-    /* width: 100%; */
-  }
+  width: 100%;
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -110,4 +106,24 @@ export const Progress = styled.div`
   width: ${props => props.width}%;
   background-color: ${props => props.color};
   border-radius: 12px;
+`;
+
+export const SubHeaderContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  
+  /* Ensure SearchBox can have custom width */
+  ${SearchBoxContainer} {
+    flex: 0 0 auto; /* Don't grow or shrink, use natural size */
+  }
+`;
+
+export const ButtonsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `;

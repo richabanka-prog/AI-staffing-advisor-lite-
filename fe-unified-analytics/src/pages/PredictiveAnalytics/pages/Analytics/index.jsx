@@ -1,16 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
-import { useSearchParams } from "react-router-dom";
 import {
   endOfMonth,
   endOfWeek,
   isAfter,
   isSameDay,
+  parse,
   startOfMonth,
-  subMonths,
   startOfWeek,
-  parse
+  subMonths
 } from "date-fns";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   AnalyticsContainer,
@@ -22,26 +22,25 @@ import {
   SkeletonContainer,
 } from "./styles";
 
+import Datepicker from "../../../../components/common/Datepicker";
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import AdvancedFilters from "../../components/AdvancedFilters";
-import Datepicker from "../../../../components/common/Datepicker";
 
 import {
   buildPayload,
   buildSuggestionsPayload,
   getAdvancedFilterOptions,
   getAdvancedFilterSections,
-  getWidgetConfigBasedOnDate,
   getLocalFilters,
-  getOrderedWidgets
+  getOrderedWidgets,
+  getWidgetConfigBasedOnDate
 } from "./helpers";
 
 import { useFetchPredictiveAnalyticsSuggestions, useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
-import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
 
 const Analytics = ({
   filters,
@@ -303,6 +302,8 @@ const Analytics = ({
                               filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
                               onFilterChange={handleFilterChange}
                               advancedFilters={advancedFilters}
+                              advancedFiltersOptions={advancedFilterOptions}
+                              combinedFilters={combinedFilters}
                             />
                           </SkeletonContainer>
                         )

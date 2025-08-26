@@ -6,62 +6,134 @@ import {
   TitleContainer,
   TableContainer,
   PaginationContainer,
+  SubHeaderContainer,
+  ButtonsContainer,
 } from "./styles";
 
 import DataTable from "../../../../components/common/DataTable";
 import Pagination from "../../../../components/common/Pagination";
 import SearchBox from "../../../../components/common/SearchBox";
-import PerformanceFilters from "./PerformanceFilters";
+import Title from "../../../../components/common/Title";
+import Icon from "../../../../components/common/Icon";
+import Modal from "../../../../components/common/Modal";
+import ColumnSelection from "../../../../components/ColumnSelection";
+import PerformanceFilters from "./PerformanceFilters"
 
-import { getColumns, JOB_FILTERS } from "./helpers";
+import { 
+  getColumnsFromSelections, 
+  IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS, 
+  IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS, 
+  JOB_FILTERS
+} from "./helpers";
+import DownloadReport from "../ImpactedJobsTable/DownloadReport";
+import { parseColumnOrder } from "../../../../pages/Reports/helpers";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { useGlobalFiltersStore } from "../../../../stores/global";
+import { useShallow } from "zustand/react/shallow";
 
 const ImpactedJobs = ({
   data,
   config,
-  insight,
-  filters
+  searchedTableText,
+  setSearchedTableText,
+  insight
 }) => {
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
-  const [searchText, setSearchText] = useState("")
+  const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
+  const [isDownloadReportOpen, toggleDownloadReport] = useState(false)
+  const [columnSelections, setColumnSelections] = useState(IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS)
   const [selectedFilter, setSelectedFilter] = useState(null)
 
+  const {
+    globalFilters,
+  } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
+
   const filteredData = useMemo(() => {
+    let ordersBy = []
     if (!!selectedFilter && insight && !!data?.length) {
       if (selectedFilter?.key === JOB_FILTERS[0].key) {
         const orderIds = JSON.parse(insight?.["Order Ids"])?.map(item => item?.toString())
         const impacted = data?.filter(item => orderIds?.includes(item["Job ID"]))
-        return impacted
+        ordersBy = impacted
       } else {
-        return data
+        ordersBy = data
       }
     }
-    return []
-  }, [data, insight, selectedFilter])
+    if (!searchedTableText) return ordersBy
+    return ordersBy.filter(item => 
+      item?.["Job Title"]?.toLowerCase().includes(searchedTableText.toLowerCase()) || 
+      item?.["Job Category"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
+      item?.["Location"]?.toLowerCase().includes(searchedTableText.toLowerCase())
+    )
+  }, [data, searchedTableText, selectedFilter, insight])
 
   const columns = useMemo(() => {
     if (!config) return []
-    return getColumns(filteredData, config);
-  }, [filteredData, config]);
+    return getColumnsFromSelections({ data: filteredData, source: config, selections: columnSelections });
+  }, [filteredData, config, columnSelections]);
 
-  useEffect(() => {
-    setSelectedFilter(sf => !sf ? JOB_FILTERS[0] : sf)
-  }, [])
+  const columnsSelected = useMemo(() => {
+    if (!columnSelections) {
+      const defaultDimensions = IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS.dimensions
+      let defaultMetrics = IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS.metrics.map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
+
+      return {
+        dimensions: defaultDimensions,
+        metrics: defaultMetrics,
+        order: parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
+      }
+    }
+    const selectedDimensions = IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.dimensions
+    let selectedMetrics = IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.metrics
+    return {
+      dimensions: selectedDimensions,
+      metrics: selectedMetrics,
+      order: parseColumnOrder({ 
+        dimensions: selectedDimensions, 
+        metrics: selectedMetrics, 
+        order: columnSelections?.order 
+      })
+    }
+  }, [columnSelections])
+
+  const handleColumnSelection = (selections) => {
+    setColumnSelections(selections);
+    toggleColumnSelection(false);
+  };
+
+  const filters = useMemo(() => {
+    return {
+      entityId: data.ID,
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: globalFilters[LOOKER_FILTER_KEYS.CURRENCY_RATE]
+    }
+  }, [data, globalFilters])
 
   return (
     <ImpactedJobsContainer>
       <Header>
-        <SearchBox
-          placeholder={"Search orders"}
-          value={searchText}
-          onChange={setSearchText}
-          searchBoxContainerStyle={{ padding: "0.5rem 1rem" }}
-        />
-        <PerformanceFilters
-          options={JOB_FILTERS}
-          selected={selectedFilter}
-          onChange={setSelectedFilter}
-        />
+        <SubHeaderContainer>
+          <SearchBox
+            placeholder={"Search by order title, location, category, etc"}
+            value={searchedTableText}
+            onChange={setSearchedTableText}
+            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "30%" }}
+          />
+          <PerformanceFilters
+            options={JOB_FILTERS}
+            selected={selectedFilter}
+            onChange={setSelectedFilter}
+          />
+          <ButtonsContainer>
+            <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{cursor: "pointer"}}/>
+            <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{cursor: "pointer"}}/>
+          </ButtonsContainer>
+        </SubHeaderContainer>
       </Header>
       {
         !!columns?.length && (
@@ -71,7 +143,6 @@ const ImpactedJobs = ({
               columns={columns}
               headerOptionsEnabled={false}
               page={page}
-              searchText={searchText}
               onPageCountChange={(count) => {
                 setPageCount(count)
                 setPage(1)
@@ -89,6 +160,31 @@ const ImpactedJobs = ({
               onPageChange={setPage}
             />
           </PaginationContainer>
+        )
+      }
+      {
+        isDownloadReportOpen && (
+          <Modal position="center" className="DownloadReportModal" onClose={toggleDownloadReport} modalDialogStyle={{ height: "100vh"}}>
+            <DownloadReport 
+              filters={filters}
+              onClose={() => toggleDownloadReport(false)} 
+              widgetId="predictive_analytics_table_nested_pre_prod"
+            />
+          </Modal>
+        )
+      }
+      {
+        isColumnSelectionOpen && (
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection} modalDialogStyle={{ height: "100vh"}}>
+            <ColumnSelection
+              dimensions={IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS.dimensions}
+              metrics={IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS.metrics}
+              selections={columnsSelected}
+              onSubmit={handleColumnSelection}
+              onClose={() => {
+                toggleColumnSelection(false)
+              }} />
+          </Modal>
         )
       }
     </ImpactedJobsContainer>

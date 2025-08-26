@@ -12,6 +12,7 @@ export const StatContainer = styled.div`
   flex-direction: column;
   gap: 0.3rem;
   flex: 1;
+  cursor: pointer;
 `;
 export const LabelContainer = styled.div`
   display: flex;

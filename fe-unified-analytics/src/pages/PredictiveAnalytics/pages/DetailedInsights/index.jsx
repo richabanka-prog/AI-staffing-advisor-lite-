@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState, useRef, useCallback, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -51,6 +51,10 @@ const ICON_MAP = {
 }
 
 const DetailedInsights = ({ data, onClose }) => {
+  const [searchedTableText, setSearchedTableText] = useState("")
+  const [shouldScrollToTable, setShouldScrollToTable] = useState(false)
+  const tableRef = useRef(null);
+
   const {
     apiDashboards,
   } = useGlobalDataStore(
@@ -109,6 +113,21 @@ const DetailedInsights = ({ data, onClose }) => {
     }
   })()
 
+  // Single handler for search text changes
+  const handleSearchTableTextChange = useCallback((searchText) => {
+    setSearchedTableText(searchText);
+  }, []);
+
+  useEffect(() => {
+    if (shouldScrollToTable && tableRef.current) {
+      tableRef.current.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'end' 
+      });
+      setShouldScrollToTable(false);
+    }
+  }, [shouldScrollToTable]);
+
   return (
     <DetailedInsightsContainer>
       <Header>
@@ -127,29 +146,45 @@ const DetailedInsights = ({ data, onClose }) => {
         </TitleContainer>
       </Header>
       <Body>
-        <Overview insight={data} />
+        <Overview
+          insight={data}
+          onSearchTableTextChange={handleSearchTableTextChange}
+          setShouldScrollToTable={setShouldScrollToTable} // Pass the scroll state setter
+        />
         <TopRow>
           <TopCol>
             <Icon name="building" />
             <TextContainer>
-              <TopLabel>{data.Category === "client" ? "Cost centers" : "Clients"}</TopLabel>
+              <TopLabel>
+                {data.Category === "client" ? "Cost centers" : "Clients"}
+              </TopLabel>
               <TopValue>{entityAffected}</TopValue>
             </TextContainer>
           </TopCol>
-          <span style={{ width: '1px', height: '50%', background: '#E2E8F0' }} />
+          <span
+            style={{ width: "1px", height: "50%", background: "#E2E8F0" }}
+          />
           <TopCol>
             <Icon name="building" />
             <TextContainer>
               <TopLabel>Order categories</TopLabel>
-              <TopValue>{Object.keys(jobCategoriesAffected).length} order categories affected</TopValue>
+              <TopValue>
+                {Object.keys(jobCategoriesAffected).length} order categories
+                affected
+              </TopValue>
             </TextContainer>
           </TopCol>
-          <span style={{ width: '1px', height: '50%', background: '#E2E8F0' }} />
+          <span
+            style={{ width: "1px", height: "50%", background: "#E2E8F0" }}
+          />
           <TopCol>
             <Icon name="CRM__hire" />
             <TextContainer>
               <TopLabel>Orders</TopLabel>
-              <TopValue>{orders?.length} orders affected {totalOrders ? `(out of ${totalOrders})` : ""}</TopValue>
+              <TopValue>
+                {orders?.length} orders affected{" "}
+                {totalOrders ? `(out of ${totalOrders})` : ""}
+              </TopValue>
             </TextContainer>
           </TopCol>
         </TopRow>
@@ -162,45 +197,51 @@ const DetailedInsights = ({ data, onClose }) => {
             <SectionTitle>Why it happened:</SectionTitle>
             <SectionText>Perfect storm of factors:</SectionText>
             <List>
-              {
-                whyHappened.map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))
-              }
+              {whyHappened.map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
             </List>
           </SectionContent>
         </Section>
         <RecommendationsSection>
           <RecommendationsTitle>Recommendations</RecommendationsTitle>
-          {
-            recommendations.actions.map((rec, idx) => (
-              <RecommendationCard key={idx}>
-                <RecommendationIcon><Icon name="ai" /></RecommendationIcon>
-                <RecommendationContent>
-                  <RecommendationTitle>{rec.action}</RecommendationTitle>
-                  {/* <RecommendationText>{rec.text}</RecommendationText> */}
-                </RecommendationContent>
-              </RecommendationCard>
-            ))
-          }
+          {recommendations.actions.map((rec, idx) => (
+            <RecommendationCard key={idx}>
+              <RecommendationIcon>
+                <Icon name="ai" />
+              </RecommendationIcon>
+              <RecommendationContent>
+                <RecommendationTitle>{rec.action}</RecommendationTitle>
+                {/* <RecommendationText>{rec.text}</RecommendationText> */}
+              </RecommendationContent>
+            </RecommendationCard>
+          ))}
         </RecommendationsSection>
         <Section>
           <RecommendationsTitle>Expected outcome</RecommendationsTitle>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <RecommendationIcon><Icon name="check-circle" /></RecommendationIcon>
-            <RecommendationText>{recommendations.expected_outcome}</RecommendationText>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <RecommendationIcon>
+              <Icon name="check-circle" />
+            </RecommendationIcon>
+            <RecommendationText>
+              {recommendations.expected_outcome}
+            </RecommendationText>
           </div>
         </Section>
-        <div style={{ height: '100%' }}>
-          {
-            !!isDetailedInsightsTableLoading ? (
-              <EmptyContainer>
-                <Loader size="medium" />
-              </EmptyContainer>
-            ) : (
-              <ImpactedJobs data={table} config={{}} insight={data} />
-            )
-          }
+        <div style={{ height: "100%" }}>
+          {!!isDetailedInsightsTableLoading ? (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          ) : (
+            <ImpactedJobs
+              data={table}
+              config={{}}
+              searchedTableText={searchedTableText}
+              setSearchedTableText={handleSearchTableTextChange}
+              insight={data}
+            />
+          )}
         </div>
       </Body>
     </DetailedInsightsContainer>

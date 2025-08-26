@@ -27,7 +27,7 @@ import { buildPayload } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../../stores/global';
 import { LOOKER_FILTER_KEYS } from '../../../../../constants/AppConstants';
 
-const Overview = ({ insight }) => {
+const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   const {
     apiDashboards,
   } = useGlobalDataStore(
@@ -56,8 +56,8 @@ const Overview = ({ insight }) => {
 
   const sections = useMemo(() => {
     if (!insight) return []
-    return constructSections({ insight })
-  }, [insight])
+    return constructSections({ insight, onSearchTableTextChange, setShouldScrollToTable })
+  }, [insight, onSearchTableTextChange, setShouldScrollToTable])
 
   const {
     data: { data: { data: analytics = [] } = {} } = {},
