@@ -9,12 +9,36 @@ import { Button } from "./components/ui/button";
 import { useToast } from "./hooks/use-toast";
 import { useAddCampaign, useFetchCampaigns, useUpdateCampaignsMargin } from "./api/hooks";
 import "./index.css";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useShallow } from "zustand/react/shallow";
+import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
+import Locked from "../../components/common/Locked";
+
+const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png";
 
 const CampaignManager = () => {
   const { toast } = useToast();
   const [selectedCampaigns, setSelectedCampaigns] = useState([]);
   const [showMarginModal, setShowMarginModal] = useState(false);
   const [showAddCampaignModal, setShowAddCampaignModal] = useState(false);
+
+  const {
+    hierarchy,
+    products,
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      hierarchy: state.hierarchy,
+      products: state.products,
+    }))
+  );
+
+  const {
+    globalFilters,
+  } = useGlobalFiltersStore(
+    useShallow((state) => ({
+      globalFilters: state.globalFilters,
+    }))
+  );
   
   const [filters, setFilters] = useState({
     segment1: "all",
@@ -25,7 +49,10 @@ const CampaignManager = () => {
     marginStatus: "all"
   });
 
-  const { data: campaignsResponse, isLoading } = useFetchCampaigns();
+  const { data: campaignsResponse, isLoading } = useFetchCampaigns({
+    clientId: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID], // Pass actual clientId, not boolean
+    enabled: !!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] // Only enable when clientId exists
+  });
   const campaigns = campaignsResponse?.data || [];
 
   const filteredCampaigns = useMemo(() => {
@@ -79,8 +106,10 @@ const CampaignManager = () => {
         className: "bg-success text-success-foreground border-success"
       });
       setSelectedCampaigns([]);
-    }
+    },
   });
+
+
 
   useEffect(() => {
     const updatedSelectedCampaigns = selectedCampaigns.filter(campaign => 
@@ -88,6 +117,24 @@ const CampaignManager = () => {
     );
     setSelectedCampaigns(updatedSelectedCampaigns);
   }, [filteredCampaigns]);
+
+  const userEmail = localStorage.getItem(EMAIL_LS_KEY);
+
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !userEmail.endsWith("@joveo.com") ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+    !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
+    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+
+  if (isLocked && !isLoading) {
+    return (
+      <Locked
+        title="Select a specific client to view Campaign Margin App"
+        imageUrl={SOCIAL_ANALYTICS_BANNER}
+      />
+    )
+  }
 
   return (
     <div className="h-screen bg-background overflow-y-auto">
@@ -150,6 +197,7 @@ const CampaignManager = () => {
         open={showAddCampaignModal}
         onOpenChange={setShowAddCampaignModal}
         onSave={addCampaign}
+        clientId={globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]}
       />
     </div>
   );

@@ -1,8 +1,8 @@
 import { ACCESS_TOKEN_LS_KEY } from "../../../constants/AppConstants";
 import { unifiedServiceClient } from "../../../helpers/axiosClient";
 
-export const fetchCampaigns = () => {
-   return unifiedServiceClient.get("social/campaigns", { 
+export const fetchCampaigns = (clientId) => {
+   return unifiedServiceClient.get(`social/clients/${clientId}/campaigns`, { 
       headers: {
          accessToken: localStorage.getItem(ACCESS_TOKEN_LS_KEY),
       },
@@ -22,9 +22,9 @@ export const updateCampaignsMargin = (payload) => {
    });
 };
 
-export const addCampaign = (payload) => {
+export const addCampaign = (payload, clientId) => {
    const { campaign, margin, effective_date } = payload;
-   return unifiedServiceClient.post("social/campaigns", {
+   return unifiedServiceClient.post(`social/clients/${clientId}/campaigns`, {
       "campaign" : campaign,
       "margin" : margin,
       "effectiveDate" : effective_date,
