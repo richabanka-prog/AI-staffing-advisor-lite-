@@ -23,10 +23,10 @@ import {
   getColumnsFromSelections, 
   IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS, 
   IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS, 
-  JOB_FILTERS
+  JOB_FILTERS,
+  parseColumnOrderByColumns
 } from "./helpers";
 import DownloadReport from "../ImpactedJobsTable/DownloadReport";
-import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalFiltersStore } from "../../../../stores/global";
 import { useShallow } from "zustand/react/shallow";
@@ -85,7 +85,7 @@ const ImpactedJobs = ({
       return {
         dimensions: defaultDimensions,
         metrics: defaultMetrics,
-        order: parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
+        order: parseColumnOrderByColumns({ dimensions: defaultDimensions, metrics: defaultMetrics })
       }
     }
     const selectedDimensions = IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.dimensions
@@ -93,7 +93,7 @@ const ImpactedJobs = ({
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
-      order: parseColumnOrder({ 
+      order: parseColumnOrderByColumns({ 
         dimensions: selectedDimensions, 
         metrics: selectedMetrics, 
         order: columnSelections?.order 

@@ -26,6 +26,7 @@ import Datepicker from "../../../../components/common/Datepicker";
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import AdvancedFilters from "../../components/AdvancedFilters";
+import SourceAndFunnelWidget from "../../../../widgets/PredicticeAnalytics/analytics/SourceAndFunnel";
 
 import {
   buildPayload,
@@ -266,6 +267,34 @@ const Analytics = ({
     </LoadingContainer>
   )
 
+  const sourceAndFunnelWidget = useMemo(() => {
+    const sourceWidget = widgets[3]?.find(widget => 
+      widget.widgetId.startsWith('predictive_analytics_source_performance')
+    );
+    const funnelWidget = widgets[3]?.find(widget => 
+      widget.widgetId.startsWith('predictive_analytics_hiring_funnel')
+    );
+
+    if (!sourceWidget || !funnelWidget) return null;
+
+    const dataSource = widgetDataMap[sourceWidget.widgetId] || [];
+    const dataFunnel = widgetDataMap[funnelWidget.widgetId] || [];
+    const configSource = configs[sourceWidget.widgetId];
+    const configFunnel = configs[funnelWidget.widgetId];
+
+    return (
+      <SourceAndFunnelWidget
+        dataSource={dataSource}
+        dataFunnel={dataFunnel}
+        configSource={configSource}
+        configFunnel={configFunnel}
+        filters={!!sourceWidget?.buildFilterProps ? sourceWidget?.buildFilterProps({ filters: combinedFilters, config: configs[sourceWidget.widgetId] }) : null}
+        onFilterChange={handleFilterChange}
+      />
+    );
+  }, [widgets, widgetDataMap, configs, combinedFilters, handleFilterChange]);
+
+
   return (
     <AnalyticsContainer>
       <FiltersContainer>
@@ -290,7 +319,45 @@ const Analytics = ({
           (!isLoading && !!widgets?.length) && (
             <>
               {
-                !!widgets?.length && widgets.map((row, index) => (
+                !!widgets?.length && [...widgets.slice(0,3)].map((row, index) => (
+                  <Row key={row[0]?.widgetId} index={index}>
+                    {
+                      row.map(widget => (
+                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
+                          <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                            <widget.Component
+                              data={widgetDataMap[widget.widgetId]}
+                              config={configs[widget.widgetId]}
+                              filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
+                              onFilterChange={handleFilterChange}
+                              advancedFilters={advancedFilters}
+                              advancedFiltersOptions={advancedFilterOptions}
+                              combinedFilters={combinedFilters}
+                            />
+                          </SkeletonContainer>
+                        )
+                      ))
+                    }
+                  </Row>
+                ))
+              }
+              {
+                !!widgets[3]?.length && (
+                  <Row>
+                    {
+                      // Check if any widget in row 3 is loading
+                      widgets[3]?.some(widget => loaders[widget.widgetId]) ? 
+                        Load("1", "source-funnel-combined") : (
+                        <SkeletonContainer style={{ flex: "1" }}>
+                          {sourceAndFunnelWidget}
+                        </SkeletonContainer>
+                      )
+                    }
+                  </Row>
+                )
+              }
+              {
+                !!widgets?.length && [...widgets.slice(4)]?.map((row, index) => (
                   <Row key={row[0]?.widgetId} index={index}>
                     {
                       row.map(widget => (

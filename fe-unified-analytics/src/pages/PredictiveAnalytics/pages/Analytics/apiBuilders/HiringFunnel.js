@@ -2,7 +2,7 @@ import HiringFunnel from "../../../../../widgets/PredicticeAnalytics/analytics/H
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "hiringFunnelSourceType", localKey: "sourceType" },
+  { globalKey: "sourceAndFunnelSourceType", localKey: "sourceType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -60,6 +60,7 @@ export const buildPayload = ({
 }
 
 export const buildFilterProps = ({ filters, config }) => {
+  if (!filters) return {}
   const filterTargets = config?.filterTargets || []
 
   const filterProps = filterTargets.reduce((acc, item) => {
@@ -90,9 +91,9 @@ export const CONFIG = {
     },
   ],
   filterTargets: [
-    { globalKey: "hiringFunnelSourceType", localKey: "source" },
+    { globalKey: "sourceAndFunnelSourceType", localKey: "source" },
   ],
-  sourceUpdateKey: "hiringFunnelSourceType"
+  sourceUpdateKey: "sourceAndFunnelSourceType"
 }
 
 export const HIRING_FUNNEL_CONFIG_MAP = {

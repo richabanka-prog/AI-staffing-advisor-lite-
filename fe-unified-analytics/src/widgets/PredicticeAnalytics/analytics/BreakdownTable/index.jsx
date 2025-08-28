@@ -13,13 +13,12 @@ import DataTable from "../../../../components/common/DataTable";
 import Pagination from "../../../../components/common/Pagination";
 import SearchBox from "../../../../components/common/SearchBox";
 import Title from "../../../../components/common/Title";
-
 import ColumnSelection from "../../../../components/ColumnSelection";
 import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
-import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import DownloadReport from "./DownloadReport";
-import { BREAKDOWN_TABLE_COLUMN_DEFAULTS, BREAKDOWN_TABLE_DEFAULT_SELECTIONS, getColumnsFromSelections } from "./helpers";
+
+import { BREAKDOWN_TABLE_COLUMN_DEFAULTS, BREAKDOWN_TABLE_DEFAULT_SELECTIONS, getColumnsFromSelections, parseColumnOrderByColumns } from "./helpers";
 
 const BreakdownTable = ({
   data,
@@ -54,7 +53,7 @@ const BreakdownTable = ({
       return {
         dimensions: defaultDimensions,
         metrics: defaultMetrics,
-        order: parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
+        order: parseColumnOrderByColumns({ dimensions: defaultDimensions, metrics: defaultMetrics, order: columnSelections?.order })
       }
     }
     const selectedDimensions = BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions
@@ -62,7 +61,7 @@ const BreakdownTable = ({
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
-      order: parseColumnOrder({ dimensions: selectedDimensions, metrics: selectedMetrics, order: columnSelections?.order })
+      order: parseColumnOrderByColumns({ dimensions: selectedDimensions, metrics: selectedMetrics, order: columnSelections?.order })
     }
   }, [columnSelections])
 

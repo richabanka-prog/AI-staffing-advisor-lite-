@@ -1,0 +1,419 @@
+import { renderToStaticMarkup } from "react-dom/server";
+
+import ChartTooltip from "../../../../components/common/ChartTooltip";
+import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
+
+const COLORS = [
+  "#525DC2",
+  "#7681E8",
+  "#649EF5",
+  "#82B2F9",
+  "#59CEE0",
+  "#7CE0F0",
+  "#47BAFB",
+  "#85CB8B",
+  "#B3D4FC",
+];
+
+import {
+  formatNumberThousandSeparatedWithoutCurrency,
+  formatUAData,
+  getCurrencyKey,
+} from "../../../../utils/helpers";
+import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
+import { DropdownLegend, DropdownLegendLabel } from "./styles";
+
+export const TABS = [
+  { title: "Sponsored", key: "Sponsored" },
+  { title: "Non sponsored", key: "Non sponsored" },
+  { title: "All Sources", key: "" },
+];
+
+const LINE_CHART_COLOR = "#82B2F9";
+
+const isStageValid = (stage, config, index) => {
+  if ([0, 1].includes(index)) {
+    return (
+      stage[config.titleKey] !== config.withdrawsKey &&
+      !!stage?.[config.statKey]
+    );
+  }
+  return stage[config.titleKey] !== config.withdrawsKey;
+};
+
+export const getLegendOption = (selectedOptions) => {
+  if (
+    !selectedOptions ||
+    !Array.isArray(selectedOptions) ||
+    selectedOptions.length < 2
+  ) {
+    return "Please select 2 options";
+  }
+
+  const [option1, option2] = selectedOptions;
+  const legend1 = option1.display;
+  const legend2 = option2.display;
+
+  return (
+    <DropdownLegend>
+      <div>
+        <span className="l1" />
+        {legend1}
+      </div>
+      <span>vs</span>
+      <div>
+        <span className="l2" />
+        {legend2}
+      </div>
+    </DropdownLegend>
+  );
+};
+
+export const getLegend = (selected) => {
+  const [displayKey1, displayKey2] = selected.map((option) => option.display);
+
+  return (
+    <DropdownLegend space="wide">
+      <div>
+        <span className="l1" />
+        <DropdownLegendLabel>{displayKey1}</DropdownLegendLabel>
+      </div>
+      <div>
+        <span className="l2" />
+        <DropdownLegendLabel>{displayKey2}</DropdownLegendLabel>
+      </div>
+    </DropdownLegend>
+  );
+};
+
+export const constructSourceLegends = ({ selectedFilters }) => {
+   if (!selectedFilters) return [];
+   return [
+     { label: selectedFilters[0]?.display, color: "#525DC2" },
+     { label: selectedFilters[1]?.display, color: "#82B2F9" },
+   ];
+ };
+
+export const constructFunnelStats = ({ data, config }) => {
+  if (!data?.length || !config) return null;
+
+  const stats = data
+    .filter((item) => isStageValid(item, config))
+    .map((item) => ({
+      name: item[config.titleKey],
+      value: item[config.statKey],
+      drop: item[config.dropKey],
+    }));
+
+  return stats;
+};
+
+export const parseMetrics = ({ data, config, filters, type }) => {
+  const currencyKey = getCurrencyKey(data);
+  if (!data?.length || !config || !filters) return [];
+  console.log({filters});
+  return [
+    {
+      name: filters[0].key === "Total Spend" ? "Total Spend" : filters[0].label,
+      value: formatPredictiveMetrics({
+        value: filters[0].key === "Total Spend" ?  
+          data.reduce(
+            (acc, item) => acc + parseFloat(item[filters[0].key]),
+            0
+          ) : data.reduce(
+            (acc, item) => acc + parseFloat(item[filters[0].key]),
+            0
+          ) / data.length,
+        column: filters[0].display,
+        currencyKey,
+        type,
+      }),
+    },
+    {
+      name: filters[1].key === "Total Spend" ? "Total Spend" : filters[1].label,
+      value: formatPredictiveMetrics({
+         value: filters[1].key === "Total Spend" ?  
+           data.reduce(
+             (acc, item) => acc + parseFloat(item[filters[1].key]),
+             0
+           ) : data.reduce(
+             (acc, item) => acc + parseFloat(item[filters[1].key]),
+             0
+           ) / data.length,
+         column: filters[1].display,
+         currencyKey,
+         type,
+       }),
+    },
+  ];
+};
+
+export const constructFunnelChart = ({ data, config }) => {
+   if (!data?.length || !config) return null;
+ 
+   const categories = [
+     ...new Set(
+       data
+         .filter((item, index) => isStageValid(item, config, index))
+         .map((item) => item[config.titleKey])
+     ),
+   ].filter(Boolean);
+   const series = [
+     {
+       name: config.title,
+       data: categories.map((category, index) => ({
+         y: data.find((item) => item[config.titleKey] === category)?.[
+           config.statKey
+         ],
+         color: COLORS[index % COLORS.length],
+       })),
+     },
+   ];
+ 
+   const chartOptions = {
+     chart: {
+       type: "bar",
+       height: categories.length * 50,
+       backgroundColor: "transparent",
+       options3d: {
+         enabled: true,
+         viewDistance: 10,
+       },
+       animation: false,
+     },
+     title: {
+       text: null,
+     },
+     xAxis: {
+       categories,
+       gridLineWidth: 0,
+       labels: {
+         useHTML: true,
+         formatter: function () {
+           return renderToStaticMarkup(
+             <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+           );
+         },
+       },
+     },
+     yAxis: {
+       title: {
+         text: "",
+       },
+       labels: {
+         enabled: false,
+       },
+       gridLineWidth: 0,
+     },
+     plotOptions: {
+       bar: {
+         borderRadius: 4,
+         pointWidth: 50,
+         pointPadding: 0.1,
+         depth: 100,
+         // groupZPadding: 20,
+         states: {
+           hover: {
+             brightness: 0.1,
+           },
+           inactive: {
+             opacity: 1,
+           },
+         },
+       },
+     },
+     series,
+     tooltip: {
+       useHTML: true,
+       backgroundColor: "rgba(31, 31, 31, 0.9)",
+       shared: true,
+       formatter: function () {
+         return renderToStaticMarkup(
+           <ChartTooltip label={this.x} value={this.y.toLocaleString()} />
+         );
+       },
+     },
+     credits: {
+       enabled: false,
+     },
+     legend: {
+       enabled: false,
+     },
+   };
+ 
+   return chartOptions;
+ };
+
+export const constructSourceChart = ({ data, config, filters }) => {
+  if (!data?.length || !config || !filters) return null;
+  const currencyKey = getCurrencyKey(data);
+
+  const [valueKey1, valueKey2] = filters.map((filter) => filter.key);
+  const [displayKey1, displayKey2] = filters.map((filter) => filter.display);
+
+  const categories = [
+    ...new Set(data.map((item) => item[config.sourceKey])),
+  ].filter(Boolean);
+
+  let series = [];
+
+  series.push({
+    type: "column",
+    name: displayKey1,
+    yAxis: 0,
+    data: categories.map(
+      (category) =>
+        data.find((item) => item[config.sourceKey] === category)?.[valueKey1] ||
+        0
+    ),
+  });
+
+  series.push({
+    type: "spline",
+    name: displayKey2,
+    color: LINE_CHART_COLOR,
+    yAxis: 1,
+    data: categories.map(
+      (category) =>
+        data.find((item) => item[config.sourceKey] === category)?.[valueKey2] ||
+        0
+    ),
+  });
+
+  //   if (type === TABS[0].title) {
+  //     series.push({
+  //       name: "Spend",
+  //       type: "spline",
+  //       color: LINE_CHART_COLOR,
+  //       yAxis: 1,
+  //       data: categories.map(category => data.find(item => item[config.sourceKey] === category)?.[config.spendKey] || 0)
+  //     });
+  //   }
+
+  const chartOptions = {
+    chart: {
+      height: 280,
+      backgroundColor: "transparent",
+    },
+    title: {
+      text: null,
+    },
+    xAxis: {
+      categories,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
+      tickLength: 0,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+          );
+        },
+      },
+    },
+    yAxis: [
+      {
+        title: {
+          text: `${displayKey1} ${
+            filters[0].suffix ? `(${filters[0].suffix})` : ""
+          }`,
+        },
+        gridLineWidth: 0.5,
+        gridLineColor: "#E0E0E0",
+        gridLineDashStyle: "ShortDash",
+        labels: {
+          formatter: function () {
+            return formatPredictiveMetrics({
+              value: this.value,
+              column: displayKey1,
+              currencyKey,
+            }).replace("%", "");
+          },
+        },
+      },
+      ...(displayKey2
+        ? [
+            {
+              min: 0,
+              title: {
+                text: `${displayKey2} ${
+                  filters[1].suffix ? `(${filters[1].suffix})` : ""
+                }`,
+              },
+              labels: {
+                style: {
+                  color: "#777777",
+                },
+                formatter: function () {
+                  const val = this.value;
+                  return formatPredictiveMetrics({
+                    value: val,
+                    column: displayKey2,
+                    currencyKey,
+                  }).replace("%", "");
+                },
+              },
+              opposite: true,
+            },
+          ]
+        : []),
+    ],
+    plotOptions: {
+      column: {
+        borderRadius: 5,
+        pointWidth: 16,
+        color: "#6E78D9",
+      },
+    },
+    series,
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      shared: true,
+      formatter: function () {
+        // Find the data point for the current category (this.x)
+        const categoryData = data.find(
+          (item) => item[config.sourceKey] === this.x
+        );
+
+        if (!categoryData) return "";
+
+        // Get values for both metrics from the data
+        const value1 = categoryData[valueKey1] || 0;
+        const value2 = categoryData[valueKey2] || 0;
+
+        const multiSeriesList = [
+          {
+            label: displayKey1,
+            value: formatPredictiveMetrics({
+              value: value1,
+              column: displayKey1,
+              currencyKey,
+            }),
+          },
+          {
+            label: displayKey2,
+            value: formatPredictiveMetrics({
+              value: value2,
+              column: displayKey2,
+              currencyKey,
+            }),
+          },
+        ];
+
+        return renderToStaticMarkup(
+          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
+        );
+      },
+    },
+    credits: {
+      enabled: false,
+    },
+    legend: {
+      enabled: false,
+    },
+  };
+
+  return chartOptions;
+};

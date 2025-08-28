@@ -20,7 +20,7 @@ const COLUMNS = [
   { display: "Fill probability (%)", key: "Fill Probability", size: 150 },
   { display: "Funnel", key: "Job Type", size: 250 },
   { display: "Withdrawals", key: "Withdrawns" },
-  { display: "Order type", key: "Job Type" },
+  // { display: "Order type", key: "Job Type" },
   { display: "Campaign", key: "Campaign Name", size: 250 },
   { display: "Order group", key: "Job Group", size: 250 },
   { display: "Spend", key: "Total Spend" },
@@ -148,7 +148,7 @@ export const getColumnsFromSelections = ({ data, source, selections }) => {
   const columnsSelected = {
     dimensions,
     metrics,
-    order: parseColumnOrder({ dimensions, metrics, order: selections?.order })
+    order: parseColumnOrderByColumns({ dimensions, metrics, order: selections?.order })
   };
   
   const selectedColumns = columnsSelected.order?.length 
@@ -307,4 +307,37 @@ export const getColumns = (data, source) => {
     sortingFn: "alphanumeric",
     size: col.size || 80,
   }));
+};
+
+export const parseColumnOrderByColumns = ({ dimensions, metrics, order, columnsReference = COLUMNS }) => {
+  const MAX_FREEZE_LENGTH = 4;
+  if (order?.length && order[0].options.length <= MAX_FREEZE_LENGTH) return order;
+
+  const allAvailableOptions = [
+    ...dimensions.flatMap(dim => dim.options),
+    ...metrics.flatMap(metric => metric.options)
+  ];
+
+  const availableOptionsMap = allAvailableOptions.reduce((acc, option) => {
+    acc[option.key] = option;
+    return acc;
+  }, {});
+
+  const orderedOptions = columnsReference
+    .map(col => availableOptionsMap[col.key])
+    .filter(Boolean);
+
+  const pinnedOptions = orderedOptions.slice(0, MAX_FREEZE_LENGTH);
+  const scrollableOptions = orderedOptions.slice(MAX_FREEZE_LENGTH);
+
+  return [
+    {
+      title: "Pinned columns (Max 4)",
+      options: pinnedOptions
+    },
+    {
+      title: "Scrollable columns",
+      options: scrollableOptions
+    }
+  ];
 };

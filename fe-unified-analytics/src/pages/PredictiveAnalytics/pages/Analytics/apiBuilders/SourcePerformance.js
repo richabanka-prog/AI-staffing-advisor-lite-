@@ -2,7 +2,7 @@ import SourcePerformance from "../../../../../widgets/PredicticeAnalytics/analyt
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "sourcePerformanceType", localKey: "sourceType" },
+  { globalKey: "sourceAndFunnelSourceType", localKey: "sourceType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -60,6 +60,7 @@ export const buildPayload = ({
 }
 
 export const buildFilterProps = ({ filters, config }) => {
+  if (!filters) return {}
   const filterTargets = config?.filterTargets || []
 
   const filterProps = filterTargets.reduce((acc, item) => {
@@ -75,6 +76,8 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   clicksKey: "Clicks",
   appliesKey: "Applies",
+  "showTitle": true,
+  "title": "Compare sources by",
   spendKey: "Total Spend",
   sourceKey: "Publisher Family",
   "options": [
@@ -82,11 +85,12 @@ export const CONFIG = {
     { "key": "Average Time to Fill(in days)", "display": "Time to fill", type: "average", suffix: "days", label: "Avg time to fill" },
     { "key": "Fill Probability", "display": "Fill probability", type: "percentage", suffix: "%", label: "Avg fill probability" },
     { "key": "Risk Score", "display": "Risk score", type: "percentage", suffix: "%", label: "Avg risk score" },
+    { "key": "Total Spend", "display": "Spend", type: "currency", suffix: "", label: "Avg spend" },
   ],
   filterTargets: [
-    { globalKey: "sourcePerformanceType", localKey: "source" },
+    { globalKey: "sourceAndFunnelSourceType", localKey: "source" },
   ],
-  sourceUpdateKey: "sourcePerformanceType",
+  sourceUpdateKey: "sourceAndFunnelSourceType",
   tableSourceUpdateKey: "tableSourceType"
 }
 
