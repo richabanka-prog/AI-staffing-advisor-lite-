@@ -95,21 +95,30 @@ export const costOverviewConfig = {
       "key": "CPC",
       "type": "currency",
       "diffType": "reverse",
-      "parseType": "average"
+      "parseType": "calculate",
+      "numKey": "Total Spend",
+      "denKey": "Clicks",
+      "multiplyValue": 1
     },
     {
       "title": "Cost per Conversion",
       "key": "Cost per Conversion",
       "type": "currency",
       "diffType": "reverse",
-      "parseType": "average"
+      "parseType": "calculate",
+      "numKey": "Total Spend",
+      "denKey": "Conversions",
+      "multiplyValue": 1
     },
     {
       "title": "CPM",
       "key": "CPM",
       "type": "currency",
       "diffType": "reverse",
-      "parseType": "average"
+      "parseType": "calculate",
+      "numKey": "Total Spend",
+      "denKey": "Impressions",
+      "multiplyValue": 1000
     }
   ],
   "orientation": "vertical"
