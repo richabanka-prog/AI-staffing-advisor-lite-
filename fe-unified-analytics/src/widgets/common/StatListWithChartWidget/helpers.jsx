@@ -41,10 +41,22 @@ const getDesciptionFields = (item, config) => {
   }
 }
 
+const calculateAggregatedValue = (data, dataMap) => {
+  const numKeySum = data.reduce((acc, item) => acc + item[dataMap?.numKey], 0)
+  const denKeySum = data.reduce((acc, item) => acc + item[dataMap?.denKey], 0)
+  return denKeySum > 0 ? numKeySum / denKeySum * dataMap?.multiplyValue : "N/A"
+}
+
 const getDiffValue = (data, config, metric) => {
   const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return 0
+  if (metric?.parseType === "calculate") {
+    const prevValue = calculateAggregatedValue(prev, metric)
+    const currentValue = calculateAggregatedValue(current, metric)
+    const diff = parseFloat(currentValue) - parseFloat(prevValue)
+    return isNaN(diff) ? "N/A" : diff
+  }
   const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
   const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length
   const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
@@ -55,6 +67,13 @@ const getDiffPercentage = (data, config, metric) => {
   const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return "N/A"
+  if (metric?.parseType === "calculate") {
+    const prevValue = calculateAggregatedValue(prev, metric)
+    const currentValue = calculateAggregatedValue(current, metric)
+    const diff = parseFloat(currentValue) - parseFloat(prevValue)
+    const diffPercentage = (diff / prevValue) * 100
+    return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
+  }
   const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
   const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length
   const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
@@ -74,6 +93,9 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   }
   if (dataMap?.parseType === "average") {
     parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+  }
+  if (dataMap?.parseType === "calculate") {
+    parsed = calculateAggregatedValue(current, dataMap)
   }
   // type: number, currency
   if (dataMap?.type === "number") {
@@ -105,6 +127,9 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (dataMap?.parseType === "average") {
     parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
   }
+  if (dataMap?.parseType === "calculate") {
+    parsed = calculateAggregatedValue(current, dataMap)
+  } 
   // type: number, currency
 
   if (dataMap?.type === "number") {

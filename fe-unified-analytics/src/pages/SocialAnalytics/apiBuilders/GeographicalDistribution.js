@@ -101,7 +101,7 @@ export const geographicDistributionConfig = {
       "metricKey": "metricKey",
       "isProgressValue": true,
       "type": "dynamic",
-      "columnWidth": "30%",
+      "columnWidth": "20%",
       "textAlign": "right"
     },
     {
@@ -111,7 +111,7 @@ export const geographicDistributionConfig = {
       "diffType": "percentage",
       "type": "diff",
       "isProgressValue": true,
-      "columnWidth": "30%",
+      "columnWidth": "40%",
       "textAlign": "right"
     }
   ],
