@@ -127,3 +127,22 @@ export const Progress = styled.div`
   background-color: ${props => props.color};
   border-radius: 12px;
 `;
+
+export const HeaderTitle = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: start;
+`;
+export const HeaderTitleText = styled.div`
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  line-height: 20px;
+`;
+export const HeaderTitleSubText = styled.div`
+  font-size: 12px;
+  color: #3D4759;
+  font-weight: 500;
+  line-height: 18px;
+`;

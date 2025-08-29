@@ -34,16 +34,22 @@ const BreakdownTable = ({
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
   const [isDownloadReportOpen, toggleDownloadReport] = useState(false)
   const [columnSelections, setColumnSelections] = useState(BREAKDOWN_TABLE_DEFAULT_SELECTIONS)
+  const [showBackfill, setShowBackfill] = useState(false)
 
   const filteredData = useMemo(() => {
-    if (!searchText) return data
-    return data.filter(item => item?.["Job Title"]?.toLowerCase().includes(searchText.toLowerCase()) || item?.["Job Category"]?.toLowerCase().includes(searchText.toLowerCase()))
-  }, [data, searchText])
+    if (!searchText) return data;
+    return data.filter(
+      (item) =>
+        item?.["Job Title"]?.toLowerCase().includes(searchText.toLowerCase()) ||
+        item?.["Job Category"]?.toLowerCase().includes(searchText.toLowerCase()) ||
+        item?.["Job ID"]?.toLowerCase().includes(searchText.toLowerCase())
+    );
+  }, [data, searchText]);
 
   const columns = useMemo(() => {
     if (!config) return []
-    return getColumnsFromSelections({ data, config, source: filters?.source, selections: columnSelections });
-  }, [data, config, filters?.source, columnSelections]);
+    return getColumnsFromSelections({ data, config, source: filters?.source, selections: columnSelections, showBackfill, toggleBackfill: setShowBackfill });
+  }, [data, config, filters?.source, columnSelections, showBackfill]);
 
   const columnsSelected = useMemo(() => {
     if (!columnSelections) {
