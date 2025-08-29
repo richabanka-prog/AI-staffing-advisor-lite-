@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { LabelText, ProgressBarListContainer } from '../../../../../components/common/ProgressBarList/styles';
+import { LabelText, ProgressBarListContainer } from '../../../../../widgets/PredicticeAnalytics/detailedInsights/ClickableProgressBarList/styles';
 
 export const OverviewContainer = styled.div`
   display: flex;
