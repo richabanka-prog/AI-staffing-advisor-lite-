@@ -14,7 +14,6 @@ import {
 
 import Title from '../../../../../components/common/Title';
 import Loader from '../../../../../components/common/Loader';
-import ProgressBarList from '../../../../../components/common/ProgressBarList';
 import WidgetEmptyState from '../../../../../components/common/WidgetEmptyState';
 
 import {

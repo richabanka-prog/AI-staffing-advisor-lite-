@@ -5,7 +5,7 @@ import {
 } from "./styles"
 
 import Title from "../../../../../components/common/Title"
-import ProgressBarList from "../../../../../components/common/ProgressBarList"
+import ClickableProgressBarList from "../../../../../widgets/PredicticeAnalytics/detailedInsights/ClickableProgressBarList"
 
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants"
 import {
@@ -106,7 +106,7 @@ export const constructSections = ({ insight, onSearchTableTextChange, setShouldS
         <Title text={`${tag} orders by categories`} />
       </SectionHeader>
       <SectionBody length={jobCategoriesProgressList.length}>
-        <ProgressBarList 
+        <ClickableProgressBarList 
           data={jobCategoriesProgressList} 
           onSearchTableTextChange={onSearchTableTextChange}
           setShouldScrollToTable={setShouldScrollToTable}
@@ -123,7 +123,7 @@ export const constructSections = ({ insight, onSearchTableTextChange, setShouldS
             <Title text={entityHeader} />
           </SectionHeader>
           <SectionBody length={entityProgressBarList.length}>
-            <ProgressBarList 
+            <ClickableProgressBarList 
               data={entityProgressBarList} 
               onSearchTableTextChange={onSearchTableTextChange}
               setShouldScrollToTable={setShouldScrollToTable}
