@@ -1,5 +1,5 @@
-import { useQueries, useQuery } from "react-query"
-import { getPredictiveAnalyticsClientSettings, getPredictiveAnalyticsInsightsAndRecommendations, getPredictiveAnalyticsSuggestions, getWidgetData } from "../services/apis"
+import { useQueries, useQuery, useMutation, useQueryClient } from "react-query"
+import { getPredictiveAnalyticsClientSettings, getPredictiveAnalyticsInsightsAndRecommendations, getPredictiveAnalyticsSuggestions, getWidgetData, updatePredictiveAnalyticsSettings } from "../services/apis"
 import { getItemFromLocalStorage } from "../helpers/commonHelper"
 import { ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 
@@ -75,5 +75,18 @@ export const useFetchPredictiveAnalyticsClientSettings = (params) => {
       retry: 1,
       enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!params?.[LOOKER_FILTER_KEYS.CLIENT_ID],
     }
+  );
+};
+
+export const useUpdatePredictiveAnalyticsSettings = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    updatePredictiveAnalyticsSettings,
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries('predictive-analytics-settings');
+      },
+    },
   );
 };

@@ -2,6 +2,7 @@ import PerformanceAnalysis from "../../../../../widgets/PredicticeAnalytics/anal
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "performanceAnalysisDimension", localKey: "performanceParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]

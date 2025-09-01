@@ -1,24 +1,29 @@
 export const HEALTH_ICON_MAP = {
-  "Critical": {
-    bgColor: "#FFEBEE",
-    color: "#D32F2F"
-  },
-  "Poor": {
-    bgColor: "#FFEBEE",
-    color: "#D32F2F"
-  },
-  "Fair": {
-    bgColor: "#FFF3E0",
-    color: "#F57C00"
+  "Excellent": {
+    label: "Excellent",
+    bgColor: "#DFFFE2",
+    color: "#1B5E20"
   },
   "Good": {
+    label: "Good",
+    bgColor: "#E8F5E9",
+    color: "#388E3C"
+  },
+  "Fair": {
+    label: "Fair",
     bgColor: "#FFF3E0",
     color: "#F57C00"
   },
-  "Excellent": {
-    bgColor: "#ECFDF3",
-    color: "#027A48"
-  }
+  "Poor": {
+    label: "Poor",
+    bgColor: "#FFF2F4",
+    color: "#F85555"
+  },
+  "Critical": {
+    label: "Critical",
+    bgColor: "#FFEBEE",
+    color: "#D32F2F"
+  },
 }
 
 export const PRIORITY_COLOR_MAP = {
@@ -45,57 +50,57 @@ export const PRIORITY_COLOR_MAP = {
 export const RISK_LABEL_MAP = {
   "VERY_HIGH_RISK": {
     label: "Very high risk",
-    color: "#B42318",
-    bgColor: "#FEF3F2"
+    color: "#D32F2F",
+    bgColor: "#FFEBEE"
   },
   "HIGH_RISK": {
     label: "High risk",
-    color: "#B42318",
-    bgColor: "#FEF3F2"
+    color: "#F85555",
+    bgColor: "#FFF2F4"
   },
   "MEDIUM_RISK": {
     label: "Medium risk",
-    color: "#B54708",
-    bgColor: "#FFFAEB"
+    color: "#F57C00",
+    bgColor: "#FFF3E0"
   },
   "LOW_RISK": {
     label: "Low risk",
-    bgColor: "#ECFDF3",
-    color: "#027A48"
+    bgColor: "#E8F5E9",
+    color: "#388E3C"
   },
   "VERY_LOW_RISK": {
     label: "Very low risk",
-    bgColor: "#ECFDF3",
-    color: "#027A48"
+    bgColor: "#DFFFE2",
+    color: "#1B5E20"
   }
 }
 
 export const FILL_PROBABILITY_LABEL_MAP = {
+  "EXTREMELY POSSIBLE": {
+    label: "Extremely possible",
+    bgColor: "#DFFFE2",
+    color: "#1B5E20"
+  },
+  "HIGHLY POSSIBLE": {
+    label: "Highly possible",
+    bgColor: "#E8F5E9",
+    color: "#388E3C"
+  },
   "POSSIBLE": {
     label: "Possible",
-    color: "#B42318",
-    bgColor: "#FEF3F2"
+    color: "#F57C00",
+    bgColor: "#FFF3E0"
   },
   "SLIGHTLY POSSIBLE": {
     label: "Slightly possible",
-    color: "#B42318",
-    bgColor: "#FEF3F2"
+    color: "#F85555",
+    bgColor: "#FFF2F4"
   },
   "DOUBTFUL": {
     label: "Doubful",
-    color: "#B54708",
-    bgColor: "#FFFAEB"
+    color: "#D32F2F",
+    bgColor: "#FFEBEE"
   },
-  "HIGLY POSSIBLE": {
-    label: "Highly possible",
-    bgColor: "#ECFDF3",
-    color: "#027A48"
-  },
-  "EXTERMLY POSSIBLE": {
-    label: "Extremely possible",
-    bgColor: "#ECFDF3",
-    color: "#027A48"
-  }
 }
 
 export const INSIGHT_TAG_MAP = {

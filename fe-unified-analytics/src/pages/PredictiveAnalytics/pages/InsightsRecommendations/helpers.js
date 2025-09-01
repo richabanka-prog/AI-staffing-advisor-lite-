@@ -6,7 +6,7 @@ export const getAdvancedFilterOptions = (type, suggestions, insights) => {
   if (type === "client") {
     const clientsInInsights = (() => {
       if (!insights) return []
-      const clients = suggestions?.["Client"]
+      const clients = suggestions?.["client"]
       const clientInsights = insights.filter(insight => insight.Category === "client")
       const filtered = clients
         ?.filter(item => clientInsights.some(insight => insight.Entity === item))
@@ -29,7 +29,7 @@ export const getAdvancedFilterOptions = (type, suggestions, insights) => {
   }
   const costCentersInInsights = (() => {
     if (!insights) return []
-    const costCenters = suggestions?.["Cost Center"]
+    const costCenters = suggestions?.["costCenter"]
     const costCenterInsights = insights.filter(insight => insight.Category === "cost_center")
     const filtered = costCenters
       ?.filter(item => costCenterInsights.some(insight => insight.Entity === item))

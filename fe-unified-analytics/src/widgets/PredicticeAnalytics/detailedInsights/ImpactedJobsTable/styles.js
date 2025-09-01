@@ -7,20 +7,21 @@ export const ImpactedJobsContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   padding: 1.5rem;
   /* height: 100%; */
   /* overflow: auto; */
   flex: 1;
-
-  ${SearchBoxContainer} {
-    flex: 1;
-    width: 100%;
-  }
 `;
 export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  ${SearchBoxContainer} {
+    /* flex: 1; */
+    /* width: 100%; */
+  }
 `;
 export const TitleContainer = styled.div`
   display: flex;

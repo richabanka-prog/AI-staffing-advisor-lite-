@@ -176,7 +176,8 @@ function MainApp() {
     setWeekStartForAccounts,
     setIsDemoDashboard,
     setDetailedInsightsFigmaLinks,
-    setFilterWidgetApiKey
+    setFilterWidgetApiKey,
+    setCanUpdatePredictiveAnalyticsSettings
   } = useGlobalDataStore();
 
   const {
@@ -348,6 +349,7 @@ function MainApp() {
       setDetailedInsightsFigmaLinks(userMetadata?.detailedInsightsFigmaLinks || {});
       setApiDashboards(userMetadata?.apiDashboards || {})
       setFilterWidgetApiKey(userMetadata?.filterWidgetApiKey || "")
+      setCanUpdatePredictiveAnalyticsSettings(userMetadata?.canUpdatePredictiveAnalyticsSettings || false)
     }
     if (
       !!userMetadata &&

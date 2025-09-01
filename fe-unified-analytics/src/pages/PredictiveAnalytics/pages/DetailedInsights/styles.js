@@ -175,3 +175,12 @@ export const RecommendationText = styled.div`
   color: #3D4759;
   font-weight: 400;
 `;
+export const EmptyContainer = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+  min-height: 40vh;
+`;

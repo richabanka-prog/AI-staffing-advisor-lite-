@@ -29,6 +29,7 @@ import {
   TextContainer,
   SectionContent,
   Body,
+  EmptyContainer
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
@@ -40,6 +41,7 @@ import { useFetchPredictiveAnalyticsWidgetData } from '../../../../api/predictiv
 import { buildPayload, getDetailedInsightsTableWidgetId } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
+import Loader from '../../../../components/common/Loader';
 
 const ICON_MAP = {
   "Critical": "critical",
@@ -49,6 +51,14 @@ const ICON_MAP = {
 }
 
 const DetailedInsights = ({ data, onClose }) => {
+  const {
+    apiDashboards,
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      apiDashboards: state.apiDashboards,
+    }))
+  );
+
   const {
     globalFilters,
   } = useGlobalFiltersStore(
@@ -67,7 +77,7 @@ const DetailedInsights = ({ data, onClose }) => {
 
   const {
     data: { data: { data: table = [] } = {} } = {},
-    // isLoading: isDetailedInsightsLoading
+    isLoading: isDetailedInsightsTableLoading
   } =
     useFetchPredictiveAnalyticsWidgetData(buildPayload({
       widgetId: getDetailedInsightsTableWidgetId(apiDashboards),
@@ -182,7 +192,15 @@ const DetailedInsights = ({ data, onClose }) => {
           </div>
         </Section>
         <div style={{ height: '100%' }}>
-          <ImpactedJobs data={table} config={{}} />
+          {
+            !!isDetailedInsightsTableLoading ? (
+              <EmptyContainer>
+                <Loader size="medium" />
+              </EmptyContainer>
+            ) : (
+              <ImpactedJobs data={table} config={{}} insight={data} />
+            )
+          }
         </div>
       </Body>
     </DetailedInsightsContainer>

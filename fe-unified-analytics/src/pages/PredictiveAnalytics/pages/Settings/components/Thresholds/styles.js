@@ -1,64 +1,18 @@
 import styled from "styled-components";
 
-export const RiskScoreCard = styled.div`
+export const ThresholdContainer = styled.div`
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 24px;
-  margin-bottom: 24px;
 `;
 
-export const RiskScoreHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-`;
-
-export const RiskScoreTitle = styled.h2`
-  font-size: 18px;
-  font-weight: 600;
-  color: #1a202c;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-`;
-
-export const RiskScoreDescription = styled.p`
-  font-size: 14px;
-  color: #718096;
-  margin: 0 0 24px 0;
-  line-height: 1.5;
-`;
-
-export const CollapseButton = styled.button`
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 4px;
-  color: #718096;
-  font-size: 12px;
-  
-  &:hover {
-    background-color: #f7fafc;
-  }
-`;
-
-export const RiskScoreRow = styled.div`
+export const Row = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 16px 0;
-  border-bottom: 1px solid #e2e8f0;
-  
-  &:last-child {
-    border-bottom: none;
-  }
 `;
 
-export const RiskLabel = styled.span`
+export const Label = styled.span`
   display: inline-block;
   padding: 4px 12px;
   border-radius: 16px;
@@ -80,7 +34,7 @@ export const RangeInputs = styled.div`
 export const RangeInput = styled.input`
   width: 60px;
   padding: 6px 8px;
-  border: 1px solid #e2e8f0;
+  border: ${props => props.error ? "1px solid #D32F2F" : "1px solid #e2e8f0"};
   border-radius: 4px;
   font-size: 14px;
   text-align: center;
@@ -93,12 +47,13 @@ export const RangeInput = styled.input`
   
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+
+    /* -webkit-appearance: none; */
+    margin-left: 0.1rem;
   }
   
   &[type=number] {
-    -moz-appearance: textfield;
+    /* -moz-appearance: textfield; */
   }
 `;
 
@@ -113,7 +68,7 @@ export const RangeSlider = styled.div`
 export const SliderTrack = styled.div`
   position: relative;
   width: 100%;
-  height: 4px;
+  height: 8px;
   background-color: #e2e8f0;
   border-radius: 2px;
 `;
@@ -121,7 +76,7 @@ export const SliderTrack = styled.div`
 export const SliderRange = styled.div`
   position: absolute;
   height: 100%;
-  background-color: #3182ce;
+  background-color: #303F9F;
   border-radius: 2px;
   pointer-events: none;
 `;
@@ -131,7 +86,7 @@ export const SliderHandle = styled.div`
   width: 16px;
   height: 16px;
   background-color: white;
-  border: 2px solid #3182ce;
+  border: 2px solid #303F9F;
   border-radius: 50%;
   cursor: pointer;
   transform: translateX(-50%);
@@ -145,4 +100,17 @@ export const SliderHandle = styled.div`
   &:active {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   }
-`; 
+`;
+
+export const ErrorBanner = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #3D4759;
+  font-size: 14px;
+  font-weight: 400;
+  border: 1px solid #EF9A9A;
+  background-color: #FFEBEE;
+  padding: 12px 16px;
+  border-radius: 4px;
+`

@@ -4,10 +4,15 @@ import { LabelText, ProgressBarListContainer } from '../../../../../components/c
 export const OverviewContainer = styled.div`
   display: flex;
   gap: 1rem;
-  flex: ${props => props.fullRow ? "0" : "1"};
-  /* height: 100%; */
-  flex-direction: ${props => props.fullRow ? "column" : "row"};
+  flex: 1;
+  flex-direction: column;
 `;
+export const OverviewWrapper = styled.div`
+  display: flex;
+  gap: 1rem;
+  flex: ${props => props.fullRow ? "0" : "1"};
+  flex-direction: ${props => props.fullRow ? "column" : "row"};
+`
 export const EmptyContainer = styled.div`
   width: 100%;
   display: flex;

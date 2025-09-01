@@ -19,6 +19,7 @@ export const DatepickerContainer = styled.div`
       justify-content: flex-end;
       position: relative;
       min-width: 720px;
+      min-height: 22rem;
 
       .WeekSelection {
         position: absolute;

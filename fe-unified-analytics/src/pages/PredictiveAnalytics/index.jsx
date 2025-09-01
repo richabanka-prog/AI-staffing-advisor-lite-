@@ -24,6 +24,7 @@ import Settings from "./pages/Settings";
 import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
+import Icon from "../../components/common/Icon";
 
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
@@ -33,7 +34,7 @@ import {
   PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { TABS } from "./helpers";
-import { useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
 import {
   ADECCO_ACCOUNT_ID,
   ADECCO_SUBACCOUNT_ID,
@@ -46,6 +47,14 @@ import {
 const PredictiveAnalytics = () => {
   let [searchParams] = useSearchParams();
   const navigate = useNavigate();
+
+  const {
+    canUpdatePredictiveAnalyticsSettings
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      canUpdatePredictiveAnalyticsSettings: state.canUpdatePredictiveAnalyticsSettings,
+    }))
+  );
 
   const {
     globalFilters,
@@ -63,7 +72,9 @@ const PredictiveAnalytics = () => {
 
   useEffect(() => {
     const tab = TABS.find(tab => tab.route === window.location.pathname.split("/").pop());
-    setActiveTab(tab);
+    if (tab) {
+      setActiveTab(tab);
+    }
   }, [window.location.pathname]);
 
   const isAdecco = useMemo(() => {
@@ -74,10 +85,14 @@ const PredictiveAnalytics = () => {
     return globalFilters?.accountId === AMS_ACCOUNT_ID && globalFilters?.subAccountId === AMS_SUBACCOUNT_ID && AMS_CLIENT_ID.includes(globalFilters?.clientId)
   }, [globalFilters])
 
+  const isSettings = useMemo(() => {
+    return window.location.pathname.split("/").pop() === PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER
+  }, [window.location.pathname])
+
   return (
     <PredictiveAnalyticsContainer>
       {
-        !isDetailedInsightsOpen && (
+        (!isDetailedInsightsOpen && !isSettings) && (
           <>
             <Subheader
               title="Predictive Analytics"
@@ -103,6 +118,33 @@ const PredictiveAnalytics = () => {
                     {tab?.title}
                   </Tab>
                 ))
+              }
+              {
+                !!canUpdatePredictiveAnalyticsSettings && (
+                  <Tab
+                    style={{
+                      marginLeft: "auto",
+                    }}
+                    isActive={isSettings}
+                    onClick={() => {
+                      const params = Object.fromEntries([...searchParams]);
+                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                      navigate({
+                        pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+                        search: urlSearchParams,
+                      });
+                    }}
+                  >
+                    <div style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.5rem",
+                    }}>
+                      <Icon name="settings-filled" height={16} width={16} />
+                      Settings
+                    </div>
+                  </Tab>
+                )
               }
             </TabsContainer>
             <Body>
@@ -149,9 +191,9 @@ const PredictiveAnalytics = () => {
                         }}
                       />
                     } />
-                    <Route path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER} element={
+                    {/* <Route path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER} element={
                       <Settings />
-                    } />
+                    } /> */}
                     <Route
                       path={""}
                       element={
@@ -184,6 +226,18 @@ const PredictiveAnalytics = () => {
           />
         )
       }
+      <Routes>
+        <Route path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER} element={
+          <Settings onClose={() => {
+            const params = Object.fromEntries([...searchParams]);
+            const urlSearchParams = "?" + new URLSearchParams(params).toString();
+            navigate({
+              pathname: activeTab?.route || PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER,
+              search: urlSearchParams,
+            });
+          }} />
+        } />
+      </Routes>
     </PredictiveAnalyticsContainer>
   );
 }

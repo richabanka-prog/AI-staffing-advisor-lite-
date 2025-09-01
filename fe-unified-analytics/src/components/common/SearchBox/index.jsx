@@ -13,7 +13,8 @@ const SearchBox = ({
   clearIcon = false,
   className,
   onChange,
-  searchBoxContainerStyle = {}
+  searchBoxContainerStyle = {},
+  ...props
 }) => {
   const inputRef = useRef(null)
 
@@ -30,7 +31,7 @@ const SearchBox = ({
   }, [])
 
   return (
-    <SearchBoxContainer className={className} style={searchBoxContainerStyle}>
+    <SearchBoxContainer className={className} style={searchBoxContainerStyle} {...props}>
       <Icon name="search" className="SearchImg" />
       <SearchInput
         ref={inputRef}

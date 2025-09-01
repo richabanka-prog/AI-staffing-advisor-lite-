@@ -16,14 +16,20 @@ const gradient = {
 const constructChart = (data, config) => {
   if (!data?.length || !config) return null;
 
-  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
-  if (!current?.length) return null
+  const parsedData = (() => {
+    if (config?.parseFromPrevCurrent && !config?.timelineView) {
+      return data.filter(item => item[config?.prevCurrentKey] === "Current")
+    }
+    return data
+  })()
+
+  if (!parsedData?.length) return null
+  const sortedData = parsedData.sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
 
   return {
     "chart": {
       "type": "area",
-      "height": 90,
-      // width: 100
+      "height": 120,
     },
     "credits": {
       "enabled": false
@@ -87,7 +93,7 @@ const constructChart = (data, config) => {
     "series": [
       {
         "name": config?.title,
-        "data": current.map(item => ({
+        "data": sortedData.map(item => ({
           x: Date.parse(item[config.dateKey]),
           y: parseFloat(item[config.key])
         })),
@@ -97,47 +103,117 @@ const constructChart = (data, config) => {
   }
 };
 
-
+const parseDiff = (data, config) => {
+  if (!!config?.parseFromPrevCurrent && !config?.timelineView) {
+    const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+    const previous = data.filter(item => item[config?.prevCurrentKey] === "Previous")
+    if (!current?.length || !previous?.length) return null
+    const currentValue = (() => {
+      let val = current.reduce((acc, item) => acc + parseFloat(item?.[config?.key]) || 0, 0)
+      if (config?.type === "average") {
+        val = val / current.length
+      }
+      return val
+    })()
+    const previousValue = (() => {
+      let val = previous.reduce((acc, item) => acc + parseFloat(item?.[config?.key]) || 0, 0)
+      if (config?.type === "average") {
+        val = val / previous.length
+      }
+      return val
+    })()
+    const diff = currentValue - previousValue
+    const icon = (() => {
+      if (config?.diffType === "normal" || !config?.diffType) {
+        return diff > 0 ? "greenUp" : "redDown"
+      }
+      return diff > 0 ? "redUp" : "greenDown"
+    })()
+    return {
+      value: Math.abs(Math.round(diff)),
+      icon
+    }
+  } else if (!!config?.timelineView) {
+    if (!data?.length || !config) return null
+    const sortedData = data.sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
+    const currentValue = parseFloat(sortedData?.at(-1)?.[config?.key])
+    const previousValue = parseFloat(sortedData?.[0]?.[config?.key])
+    const diff = currentValue - previousValue
+    const icon = (() => {
+      if (config?.diffType === "normal" || !config?.diffType) {
+        return diff > 0 ? "greenUp" : "redDown"
+      }
+      return diff > 0 ? "redUp" : "greenDown"
+    })()
+    return {
+      value: Math.abs(Math.round(diff)),
+      icon
+    }
+  }
+}
 
 export const parseStat = ({
   data,
   config
 }) => {
   if (!data?.length || !config) return null
-  if (config?.parseFromPrevCurrent) {
+
+  if (config?.parseFromPrevCurrent && !config?.timelineView) {
     const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
     if (!current?.length) return null
     const value = (() => {
+      const val = current.reduce((acc, item) => acc + parseFloat(item?.[config?.key]) || 0, 0)
       if (config?.type === "number") {
-        return formatPredictiveMetrics({ value: current.reduce((acc, item) => acc + parseFloat(item[config?.key]), 0), column: config?.title })
+        return formatPredictiveMetrics({ value: val, column: config?.title })
       }
       if (config?.type === "average") {
-        return formatPredictiveMetrics({ value: current.reduce((acc, item) => acc + parseFloat(item[config?.key]), 0) / current.length, column: config?.title })
+        return formatPredictiveMetrics({ value: val / current.length, column: config?.title })
       }
     })()
 
     const chart = constructChart(data, config)
+    const diff = parseDiff(data, config)
     return {
       value,
-      chart
+      chart,
+      diff
     }
-  }
-  const value = (() => {
-    if (config?.type === "number") {
-      const value = data.reduce((acc, item) => acc + parseFloat(item?.[config?.key]) || 0, 0)
-      if (!value) return "N/A"
-      return formatPredictiveMetrics({ value, column: config?.title })
+  } else if (!!config?.timelineView) {
+    const sortedData = data.sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
+    const last = sortedData?.at(-1)
+    const value = (() => {
+      const val = parseFloat(last?.[config?.key])
+      if (!val) return "N/A"
+      return formatPredictiveMetrics({ value: val, column: config?.title })
+    })()
+    console.log({ last, value, config })
+    const chart = constructChart(sortedData, config)
+    const diff = parseDiff(sortedData, config)
+    return {
+      value,
+      chart,
+      diff
     }
-    if (config?.type === "average") {
-      const value = data.reduce((acc, item) => acc + parseFloat(item?.[config?.key] || 0), 0) / data.length
-      if (!value) return "N/A"
-      return formatPredictiveMetrics({ value, column: config?.title })
-    }
-  })()
+  } else {
+    const value = (() => {
+      if (config?.type === "number") {
+        const value = data.reduce((acc, item) => acc + parseFloat(item?.[config?.key]) || 0, 0)
+        if (!value) return "N/A"
+        return formatPredictiveMetrics({ value, column: config?.title })
+      }
+      if (config?.type === "average") {
+        const value = Math.round(data.reduce((acc, item) => acc + parseFloat(item?.[config?.key] || 0), 0) / data.length)
+        if (!value) return "N/A"
+        return formatPredictiveMetrics({ value, column: config?.title })
+      }
+    })()
 
-  const chart = constructChart(data, config)
-  return {
-    value,
-    chart
+    const chart = constructChart(data, config)
+    const diff = parseDiff(data, config)
+    return {
+      value,
+      chart,
+      diff
+    }
   }
 }

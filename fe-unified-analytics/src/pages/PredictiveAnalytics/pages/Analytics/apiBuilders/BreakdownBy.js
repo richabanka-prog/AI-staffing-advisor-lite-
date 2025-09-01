@@ -2,6 +2,7 @@ import BreakdownBy from "../../../../../widgets/PredicticeAnalytics/analytics/Br
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "breakdownByDimension", localKey: "breakdownParam" },
   { globalKey: "breakdownByMetric", localKey: "breakdownValueParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -79,6 +80,9 @@ export const CONFIG = {
   // titleKey: "Job type",
   labelKey: "Breakdown Labels",
   jobsKey: "Total Active Jobs",
+  dateKey: "Event Date",
+  prevCurrentKey: "Prev Current",
+  parseFromPrevCurrent: true,
   "dimensionOptions": [
     {
       key: "client",

@@ -11,6 +11,13 @@ export const AnalyticsContainer = styled.div`
 `;
 export const FiltersContainer = styled.div`
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .Predictive__Datepicker {
+    
+  }
+
 `
 export const ContentContainer = styled.div`
   display: flex;
@@ -40,12 +47,12 @@ export const Row = styled.div`
   }
 
   &:first-child {
-    max-height: 10vh;
-    min-height: 12vh;
+    max-height: 250px;
+    min-height: 250px;
 
     & > * {
-      max-height: 12vh;
-      min-height: 12vh;
+      max-height: 250px;
+      min-height: 250px;
     }
   }
 `;

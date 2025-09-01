@@ -14,9 +14,9 @@ import Dropdown from '../../../../components/common/Dropdown';
 import Table from './Table';
 import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
+import SearchBox from '../../../../components/common/SearchBox';
 
 import { constructChart } from './helpers';
-import SearchBox from '../../../../components/common/SearchBox';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,

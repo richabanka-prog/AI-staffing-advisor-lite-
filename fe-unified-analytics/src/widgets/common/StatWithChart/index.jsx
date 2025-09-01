@@ -8,6 +8,7 @@ import {
   Title,
   Value,
   ChartContainer,
+  Change
 } from "./styles";
 
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
@@ -23,7 +24,7 @@ const StatWithChartWidget = ({
   const stat = useMemo(() => {
     if (!data?.length || !config) return null
     return parseStat({ data, config })
-  }, [data, config])
+  }, [JSON.stringify(data), JSON.stringify(config)])
 
   return (
     <StatWithChartWidgetContainer isEmpty={!stat}>
@@ -33,6 +34,14 @@ const StatWithChartWidget = ({
           <TitleContainer>
             <Title>{config?.title || ""}</Title>
             <Value>{stat?.value || "N/A"}</Value>
+            {
+              !!stat?.diff && (
+                <Change>
+                  <Icon name={stat.diff.icon} />
+                  {stat.diff.value} from previous period
+                </Change>
+              )
+            }
           </TitleContainer>
         </StatContainer>
         {

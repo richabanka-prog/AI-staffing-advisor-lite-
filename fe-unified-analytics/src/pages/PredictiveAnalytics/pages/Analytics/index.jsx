@@ -1,10 +1,15 @@
 import { useState, useMemo, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
+import { useSearchParams } from "react-router-dom";
 import {
+  endOfMonth,
+  endOfWeek,
   isAfter,
   isSameDay,
   startOfMonth,
-  subMonths
+  subMonths,
+  startOfWeek,
+  parse
 } from "date-fns";
 
 import {
@@ -20,6 +25,7 @@ import {
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import Loader from "../../../../components/common/Loader";
+import Datepicker from "../../../../components/common/Datepicker";
 
 import {
   buildPayload,
@@ -28,16 +34,19 @@ import {
   getOrderedWidgets,
   buildSuggestionsPayload,
   getAdvancedFilterSections,
+  getWidgetConfigBasedOnDate,
 } from "./helpers";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
-import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
 
 const Analytics = ({
   filters
 }) => {
+  let [searchParams, setSearchParams] = useSearchParams();
+
   const {
     hierarchy,
     products,
@@ -62,12 +71,13 @@ const Analytics = ({
 
   const [localFilters, setLocalFilters] = useState(null)
   const [advancedFilters, setAdvancedFilters] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(null);
 
   const {
     data: { data: suggestions = [] } = {},
     isLoading: isSuggestionsLoading
   } =
-    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
+    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters, advancedFilters }));
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions(suggestions)
@@ -101,7 +111,8 @@ const Analytics = ({
 
     return {
       ...rest,
-      // date: "last 6 months",
+      date,
+      upToDateParam: isSameDay(selectedDate[0], selectedDate[1]) ? "yes" : "no",
       useOldNewTable,
       weekStartDay: String(weekStart),
       ...localFilters,
@@ -113,6 +124,7 @@ const Analytics = ({
     weekStart,
     advancedFilters,
     advancedFilterOptions,
+    selectedDate
   ]);
 
   const isLoading = !products?.length || !hierarchy;
@@ -174,6 +186,38 @@ const Analytics = ({
     }
   }
 
+  const onDateChange = (date, option) => {
+    let toEndDate = date;
+    if (option.key === "this month") {
+      const start = startOfMonth(new Date());
+      const end = endOfMonth(new Date());
+      toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
+    }
+    if (option.key === "week") {
+      const THIS_WEEK = `${formatDate(
+        startOfWeek(new Date(), { weekStartsOn: weekStart }),
+        "start"
+      )} to ${formatDate(new Date(), "end")}`
+
+      if (date === THIS_WEEK) {
+        toEndDate = `${formatDate(
+          startOfWeek(new Date(), { weekStartsOn: weekStart }),
+          "start"
+        )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: weekStart }), "end")}`
+      }
+    }
+    if (option.key === "custom") {
+      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
+      if (date === dateOption.getDateFilterString()) {
+      }
+    }
+    setSearchParams({
+      ...Object.fromEntries([...searchParams]),
+      Date: date,
+      dateProjectedSpend: toEndDate,
+    });
+  };
+
   useEffect(() => {
     if (!!apiDashboards?.predictiveAnalytics?.main?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
@@ -201,6 +245,20 @@ const Analytics = ({
     }
   }, [filters, advancedFilterOptions])
 
+  useEffect(() => {
+    if (!!globalFilters) {
+      const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
+      if (date) {
+        const [d1, d2] = date.split(" to ");
+        const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
+        const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
+        setSelectedDate([start, end]);
+      } else {
+        setSelectedDate(null);
+      }
+    }
+  }, [globalFilters]);
+
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>
       <WidgetLoader />
@@ -219,6 +277,12 @@ const Analytics = ({
           onChange={setAdvancedFilters}
           sectionView={true}
         />
+        <Datepicker
+          selected={selectedDate}
+          className="Predictive__Datepicker"
+          showLatestOption={true}
+          onChange={onDateChange}
+        />
       </FiltersContainer>
       <ContentContainer>
         {
@@ -233,7 +297,7 @@ const Analytics = ({
                           <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
-                              config={configs[widget.widgetId]}
+                              config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate)}
                               filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
                               onFilterChange={handleFilterChange}
                             />

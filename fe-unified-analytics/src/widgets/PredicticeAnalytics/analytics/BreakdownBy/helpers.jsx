@@ -2,6 +2,106 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
+import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
+
+export const constructTrendChart = ({
+  data,
+  config,
+  dimension,
+  metric,
+  entity
+}) => {
+  if (!data?.length || !config || !dimension || !metric || !entity) return null
+
+  const filteredData = data.filter(item => item[dimension?.column] === entity)
+  const categories = [...new Set(filteredData.map(item => item[config?.dateKey]))].filter(Boolean)
+  const labels = [...new Set(filteredData.map(item => item[config?.labelKey]))].filter(Boolean)
+
+  const series = labels?.map(label => ({
+    name: label,
+    data: categories.map(category => filteredData.find(item => item[config.dateKey] === category && item[config?.labelKey] === label)?.[config.jobsKey] || 0),
+    marker: {
+      enabled: false
+    },
+  }))
+
+  const chartOptions = {
+    chart: {
+      type: 'line',
+      height: 300,
+      backgroundColor: 'transparent',
+    },
+    title: {
+      text: null,
+    },
+    xAxis: {
+      title: {
+        text: metric?.label || metric?.display,
+      },
+      categories,
+      type: "datetime",
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
+      tickLength: 0,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          const d = parseDateToCurrentTimezone(this.value);
+          const day = d.getUTCDate();
+          const month = d.toLocaleDateString("en-US", {
+            month: "short",
+            timeZone: "UTC",
+          });
+          return `${day} ${month}`;
+        }
+      },
+    },
+    yAxis: {
+      title: {
+        text: "No of orders",
+      },
+      gridLineWidth: 0.5,
+      gridLineColor: '#E0E0E0',
+      gridLineDashStyle: 'ShortDash',
+    },
+    plotOptions: {
+      column: {
+        borderRadius: 5,
+        color: '#6E78D9',
+      },
+    },
+    series,
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      formatter: function () {
+        return renderToStaticMarkup(
+          <ChartTooltip
+            title={this.series.name}
+            label={this.x}
+            value={`${this.y.toString()} orders`}
+          />
+        );
+      },
+    },
+    credits: {
+      enabled: false,
+    },
+    legend: {
+      symbolHeight: 8,
+      symbolWidth: 25,
+      symbolRadius: 2,
+      itemStyle: {
+        color: "#718096",
+        fontSize: "14px",
+        fontWeight: "normal",
+        textOverflow: "ellipsis",
+        fontFamily: "San Francisco",
+      },
+    },
+  }
+  return chartOptions
+}
 
 export const constructChart = ({
   data,
@@ -11,6 +111,10 @@ export const constructChart = ({
   entity
 }) => {
   if (!data?.length || !config || !dimension || !metric || !entity) return null
+
+  if (!!config?.parseFromPrevCurrent && !config?.timelineView) {
+    return constructTrendChart({ data, config, dimension, metric, entity })
+  }
 
   const filteredData = data.filter(item => item[dimension?.column] === entity)
   const categories = [...new Set(filteredData.map(item => item[config?.labelKey]))].filter(Boolean)

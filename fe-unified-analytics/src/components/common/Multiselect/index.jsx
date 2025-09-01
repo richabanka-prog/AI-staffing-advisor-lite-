@@ -28,6 +28,7 @@ const MultiSelect = ({
   displayKey = "name",
   valueKey = "value",
   className = "",
+  max,
   onSubmit,
   onClose,
   ...props
@@ -95,13 +96,14 @@ const MultiSelect = ({
       </Header>
       <Body>
         <Options isPublisher={PUBLISHER_FILTERS.includes(title)}>
-          {options.length > 0 ? (
+          {options?.length > 0 ? (
             options.map((option) => (
               <CheckboxContainer key={JSON.stringify(option)}>
                 <Checkbox
                   key={option[idKey]}
                   id={option[idKey]}
                   label={option[displayKey]}
+                  disabled={max && selectedOptions.length >= max && !selectedOptions.find(s => s[idKey] === option[idKey])}
                   checked={!!selectedOptions?.find(s => s[idKey] === option[idKey])}
                   onChange={() => handleOnChange(option)}
                 />

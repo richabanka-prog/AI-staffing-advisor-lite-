@@ -85,7 +85,7 @@ export const getPredictiveAnalyticsInsightsAndRecommendations = (payload, params
 };
 
 export const getPredictiveAnalyticsSuggestions = (payload, params) => {
-  return unifiedServiceClient.post(`/predictive-analytics/suggestions`, payload, {
+  return unifiedServiceClient.post(`/predictive-analytics/suggestions/v2`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
@@ -99,6 +99,14 @@ export const getPredictiveAnalyticsClientSettings = (params) => {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
     params
+  });
+};
+
+export const updatePredictiveAnalyticsSettings = ({ payload, params }) => {
+  return unifiedServiceClient.post(`/predictive-analytics/clients/${params?.[LOOKER_FILTER_KEYS.CLIENT_ID]}/settings`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
   });
 };
 

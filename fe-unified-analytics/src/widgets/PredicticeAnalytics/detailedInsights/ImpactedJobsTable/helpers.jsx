@@ -5,6 +5,11 @@ import Funnel from "./Funnel";
 import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 
+export const JOB_FILTERS = [
+  { key: "Impacted orders", display: "Impacted orders" },
+  { key: "All orders", display: "All orders" }
+]
+
 const COLUMNS = [
   { display: "Risk level", key: "Risk Group Label" },
   { display: "Order title", key: "Job Title", size: 300 },

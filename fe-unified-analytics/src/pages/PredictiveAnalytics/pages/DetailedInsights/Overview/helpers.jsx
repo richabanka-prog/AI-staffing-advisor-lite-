@@ -13,20 +13,9 @@ import {
   RISK_CONFIG_MAP,
   WITHDRAWAL_CONFIG_MAP,
   FUNNEL_BOTTLENECK_CONFIG_MAP,
-  RECRUITER_OVERLOAD_CONFIG_MAP
+  RECRUITER_OVERLOAD_CONFIG_MAP,
+  TIMELINE_CONFIG_MAP
 } from "./apiBuilders"
-import RecruiterOverloadEntityDistributionChartWidget from "../../../../../widgets/PredicticeAnalytics/detailedInsights/RecruiterOverloadEntityDistribution"
-
-export const CONFIG = {
-  "showTitle": true,
-  "title": "Client order performance",
-  labelKey: "Job Title",
-  timeToFillKey: "Average Time to Fill(in days)",
-  fillProbabilityKey: "Fill Probability",
-  riskScoreKey: "Risk Score",
-  entityAvgTimeToFillKey: "Entity Average Time to Fill(in days)",
-  entityFillProbabilityKey: "Entity Fill Probability",
-}
 
 export const WIDGETS_CONFIG_MAP = {
   "Quick Win": QUICK_WINS_CONFIG_MAP,
@@ -34,6 +23,7 @@ export const WIDGETS_CONFIG_MAP = {
   "Withdrawal": WITHDRAWAL_CONFIG_MAP,
   "Funnel Bottleneck": FUNNEL_BOTTLENECK_CONFIG_MAP,
   "Recruiter Overload": RECRUITER_OVERLOAD_CONFIG_MAP,
+  "Timeline": TIMELINE_CONFIG_MAP
 }
 
 
@@ -45,6 +35,16 @@ export const getOverviewWidget = ({ dashboards, insight }) => {
     ...detailedInsightsWidget,
     ...WIDGETS_CONFIG_MAP[tag],
     config: WIDGETS_CONFIG_MAP[tag]?.config || WIDGETS_CONFIG_MAP[tag].getConfig(insight)
+  }
+}
+
+export const getTimelineWidget = ({ dashboards }) => {
+  const detailedInsightsDashboards = dashboards.predictiveAnalytics.nestedDashboard
+  const timelineWidget = detailedInsightsDashboards.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey))
+  return {
+    ...timelineWidget,
+    ...WIDGETS_CONFIG_MAP["Timeline"],
+    config: WIDGETS_CONFIG_MAP["Timeline"]?.config
   }
 }
 
@@ -111,17 +111,8 @@ export const constructSections = ({ insight }) => {
     </Section>
   )
   switch (tag) {
-    // case "Recruiter Overload": {
-    //   const entityProgressBarList = constructEntityProgressBarList({ insight })
-    //   return [
-    //     // <RecruiterOverloadEntityDistributionChartWidget data={insight} config={{ title: `Overloaded open orders across ${entity}` }} />,
-
-    //     categorySection
-    //   ]
-    // }
     default: {
       const entityProgressBarList = constructEntityProgressBarList({ insight })
-      console.log({ entityProgressBarList, jobCategoriesProgressList })
       const entitySection = (
         <Section>
           <SectionHeader>
