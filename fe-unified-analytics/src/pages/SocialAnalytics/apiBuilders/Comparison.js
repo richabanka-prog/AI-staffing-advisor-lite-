@@ -129,7 +129,7 @@ export const compareWidgetConfig = {
         },
         {
           "display": "Conversion Rate",
-          "key": "Conversion Rate",
+          "key": "Conversion Rate (%)",
           "type": "percentage"
         },
         {

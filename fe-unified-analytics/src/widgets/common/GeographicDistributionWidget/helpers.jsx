@@ -270,14 +270,20 @@ export const constructDemographicChart = async ({
   };
 };
 
-export const getCountriesList = (data, countryKey) => {
+export const getCountriesList = (data, config) => {
+  const countryKey = config?.countryKey;
   if (!data || data.length === 0 || !countryKey) {
     return [];
   }
 
-  const countriesList = data
+  const currentData = getCurrentData(data, config);
+  if (!currentData?.length ) {
+    return [];
+  }
+
+  const countriesList = currentData
     .reduce((acc, curr) => {
-      const countryValue = curr[countryKey];
+      const countryValue = curr[countryKey] || curr[config.stateKey];
       if (!!countryValue && !acc.includes(countryValue)) {
         acc.push(countryValue);
       }

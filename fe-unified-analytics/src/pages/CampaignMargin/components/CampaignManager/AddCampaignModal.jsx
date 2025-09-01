@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/pop
 import { Calendar as CalendarComponent } from "../../components/ui/calendar";
 import { format } from "date-fns";
 
-export function AddCampaignModal({ open, onOpenChange, onSave }) {
+export function AddCampaignModal({ open, onOpenChange, onSave, clientId }) {
   const [campaignName, setCampaignName] = useState("");
   const [marginPct, setMarginPct] = useState("");
   const [effectiveDate, setEffectiveDate] = useState(new Date());
@@ -46,7 +46,8 @@ export function AddCampaignModal({ open, onOpenChange, onSave }) {
     onSave({
       campaign: campaignName.trim(),
       margin: margin,
-      effective_date: dateStr
+      effective_date: dateStr,
+      clientId: clientId 
     });
 
     // Reset form
