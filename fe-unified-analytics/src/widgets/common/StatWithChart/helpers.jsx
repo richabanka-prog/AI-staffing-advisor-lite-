@@ -167,7 +167,7 @@ export const parseStat = ({
         return formatPredictiveMetrics({ value: Math.round(val), column: config?.title })
       }
       if (config?.type === "average") {
-        return formatPredictiveMetrics({ value: Math.round(val / current.length), column: config?.title })
+        return formatPredictiveMetrics({ value: val / current.length, column: config?.title })
       }
     })()
 
@@ -203,7 +203,7 @@ export const parseStat = ({
       if (config?.type === "average") {
         const value = Math.round(data.reduce((acc, item) => acc + parseFloat(item?.[config?.key] || 0), 0) / data.length)
         if (!value) return "N/A"
-        return formatPredictiveMetrics({ value: Math.round(value), column: config?.title })
+        return formatPredictiveMetrics({ value: value, column: config?.title })
       }
     })()
 

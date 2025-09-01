@@ -56,14 +56,6 @@ const DetailedInsights = ({ data, onClose }) => {
   const tableRef = useRef(null);
 
   const {
-    apiDashboards,
-  } = useGlobalDataStore(
-    useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-    }))
-  );
-
-  const {
     globalFilters,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
@@ -120,9 +112,9 @@ const DetailedInsights = ({ data, onClose }) => {
 
   useEffect(() => {
     if (shouldScrollToTable && tableRef.current) {
-      tableRef.current.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'end' 
+      tableRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'end'
       });
       setShouldScrollToTable(false);
     }

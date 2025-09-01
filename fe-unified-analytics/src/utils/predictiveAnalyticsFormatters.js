@@ -20,7 +20,7 @@ export const formatPredictiveMetrics = ({ value, column, type = "standard", curr
   if (column.toLocaleLowerCase().includes("Clicks")) {
     return value.toLocaleString()
   }
-  if(column.toLocaleLowerCase().includes("spend")) {
+  if (column.toLocaleLowerCase().includes("spend")) {
     return formatUAData({
       value,
       currency: currencyKey,
@@ -28,5 +28,5 @@ export const formatPredictiveMetrics = ({ value, column, type = "standard", curr
       type: type,
     })
   }
-  return value.toLocaleString()
+  return Math.round(value).toLocaleString()
 }
