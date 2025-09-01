@@ -164,10 +164,10 @@ export const parseStat = ({
     const value = (() => {
       const val = current.reduce((acc, item) => acc + parseFloat(item?.[config?.key]) || 0, 0)
       if (config?.type === "number") {
-        return formatPredictiveMetrics({ value: val, column: config?.title })
+        return formatPredictiveMetrics({ value: Math.round(val), column: config?.title })
       }
       if (config?.type === "average") {
-        return formatPredictiveMetrics({ value: val / current.length, column: config?.title })
+        return formatPredictiveMetrics({ value: Math.round(val / current.length), column: config?.title })
       }
     })()
 
@@ -184,9 +184,8 @@ export const parseStat = ({
     const value = (() => {
       const val = parseFloat(last?.[config?.key])
       if (!val) return "N/A"
-      return formatPredictiveMetrics({ value: val, column: config?.title })
+      return formatPredictiveMetrics({ value: Math.round(val), column: config?.title })
     })()
-    console.log({ last, value, config })
     const chart = constructChart(sortedData, config)
     const diff = parseDiff(sortedData, config)
     return {
@@ -199,12 +198,12 @@ export const parseStat = ({
       if (config?.type === "number") {
         const value = data.reduce((acc, item) => acc + parseFloat(item?.[config?.key]) || 0, 0)
         if (!value) return "N/A"
-        return formatPredictiveMetrics({ value, column: config?.title })
+        return formatPredictiveMetrics({ value: Math.round(value), column: config?.title })
       }
       if (config?.type === "average") {
         const value = Math.round(data.reduce((acc, item) => acc + parseFloat(item?.[config?.key] || 0), 0) / data.length)
         if (!value) return "N/A"
-        return formatPredictiveMetrics({ value, column: config?.title })
+        return formatPredictiveMetrics({ value: Math.round(value), column: config?.title })
       }
     })()
 

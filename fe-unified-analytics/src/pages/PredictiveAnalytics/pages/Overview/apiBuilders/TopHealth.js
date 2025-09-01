@@ -2,6 +2,7 @@ import TopHealth from "../../../../../widgets/PredicticeAnalytics/overview/TopHe
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "topEntityType", localKey: "entityType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -71,14 +72,19 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Top 10 clients health",
-  titleKey: "Top Clients",
+  titleKey: "Top Entity",
   timeToFillKey: "Average Time to Fill(in days)",
   fillProbabilityKey: "Fill Probability",
   riskyJobsKey: "Risky Positions",
-  healthStatusKey: "Client Health Status",
+  healthStatusKey: "Health Status",
   totalJobsKey: "Total Jobs",
-  healthExplanationKey: "Client Health Explanation",
-  clientFilterKey: "client"
+  healthExplanationKey: "Health Explanation",
+  filterTargets: [
+    { globalKey: "topEntityType", localKey: "type" },
+  ],
+  typeUpdateKey: "topEntityType",
+  clientFilterKey: "client",
+  costCenterFilterKey: "costCenter"
 }
 
 export const TOP_HEALTH_CONFIG_MAP = {

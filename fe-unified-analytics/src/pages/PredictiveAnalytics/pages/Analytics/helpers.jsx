@@ -34,7 +34,7 @@ export const WIDGETS_CONFIG_MAP = {
 }
 
 export const getAdvancedFilterOptions = (suggestions) => {
-  if (!suggestions) return []
+  if (!Object.keys(suggestions || {})?.length) return []
   return [
     {
       id: 1,
@@ -153,7 +153,7 @@ export const getAdvancedFilterOptions = (suggestions) => {
   ]
 }
 
-export const getAdvancedFilterSections = (suggestions) => {
+export const getAdvancedFilterSections = () => {
   return [
     {
       title: "Client details",
@@ -358,6 +358,7 @@ export const buildSuggestionsPayload = ({ filters, advancedFilters }) => {
 }
 
 export const getWidgetConfigBasedOnDate = (config, date) => {
+  console.log({ date })
   if (isSameDay(date[0], date[1])) {
     return {
       ...config,

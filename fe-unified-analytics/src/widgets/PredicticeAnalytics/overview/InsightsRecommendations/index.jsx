@@ -36,7 +36,7 @@ const InsightsRecommendations = ({
         {
           !!data?.length && data.map(insight => (
             <Card
-              key={insight.Title}
+              key={JSON.stringify(insight)}
               onClick={() => onDetailedInsights(insight)}
               insight={insight}
             />

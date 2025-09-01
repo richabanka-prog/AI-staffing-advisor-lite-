@@ -1,5 +1,10 @@
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters"
 
+export const TABS = [
+  { title: "Top 10 client\'s health", filterKey: "client", columnHeader: "Client", updateKey: "clientFilterKey" },
+  { title: 'Top 10 cost center\'s health', filterKey: "cost^_center", columnHeader: "Cost center", updateKey: "costCenterFilterKey" },
+]
+
 export const METRICS = [
   {
     icon: "calendar-filled",

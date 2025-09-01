@@ -44,7 +44,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/gl
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 
 const Analytics = ({
-  filters,
+  // filters,
   advancedFilters,
   onAdvancedFiltersChange
 }) => {
@@ -76,7 +76,7 @@ const Analytics = ({
   const [selectedDate, setSelectedDate] = useState(null);
 
   const {
-    data: { data: suggestions = [] } = {},
+    data: { data: suggestions = {} } = {},
     isLoading: isSuggestionsLoading
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters, advancedFilters }));
@@ -125,7 +125,6 @@ const Analytics = ({
     localFilters,
     weekStart,
     advancedFilters,
-    advancedFilterOptions,
     selectedDate
   ]);
 
@@ -227,27 +226,6 @@ const Analytics = ({
   }, [apiDashboards])
 
   useEffect(() => {
-    if (filters) {
-      if (!advancedFilterOptions?.length) return
-      const keys = Object.keys(filters)
-      const values = Object.values(filters)
-      const advancedFilters = advancedFilterOptions
-        ?.filter(item => keys.includes(item.field) && !!item?.options?.length)
-        ?.map(item => {
-          const option = item.options?.find(option => values.includes(option.id))
-          return {
-            key: item.name,
-            matcher: "is",
-            value: option?.name,
-            field: item.field,
-            label: option?.label || option?.name.toLocaleLowerCase()
-          }
-        })
-      onAdvancedFiltersChange(advancedFilters)
-    }
-  }, [filters, advancedFilterOptions, onAdvancedFiltersChange])
-
-  useEffect(() => {
     if (!!globalFilters) {
       const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
       if (date) {
@@ -268,10 +246,10 @@ const Analytics = ({
   )
 
   const sourceAndFunnelWidget = useMemo(() => {
-    const sourceWidget = widgets[3]?.find(widget => 
+    const sourceWidget = widgets[3]?.find(widget =>
       widget.widgetId.startsWith('predictive_analytics_source_performance')
     );
-    const funnelWidget = widgets[3]?.find(widget => 
+    const funnelWidget = widgets[3]?.find(widget =>
       widget.widgetId.startsWith('predictive_analytics_hiring_funnel')
     );
 
@@ -318,7 +296,7 @@ const Analytics = ({
           (!isLoading && !!widgets?.length) && (
             <>
               {
-                !!widgets?.length && [...widgets.slice(0,3)].map((row, index) => (
+                !!widgets?.length && [...widgets.slice(0, 3)].map((row, index) => (
                   <Row key={row[0]?.widgetId} index={index}>
                     {
                       row.map(widget => (
@@ -326,7 +304,7 @@ const Analytics = ({
                           <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
-                              config={configs[widget.widgetId]}
+                              config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate)}
                               filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
                               onFilterChange={handleFilterChange}
                               advancedFilters={advancedFilters}
@@ -345,12 +323,12 @@ const Analytics = ({
                   <Row>
                     {
                       // Check if any widget in row 3 is loading
-                      widgets[3]?.some(widget => loaders[widget.widgetId]) ? 
+                      widgets[3]?.some(widget => loaders[widget.widgetId]) ?
                         Load("1", "source-funnel-combined") : (
-                        <SkeletonContainer style={{ flex: "1" }}>
-                          {sourceAndFunnelWidget}
-                        </SkeletonContainer>
-                      )
+                          <SkeletonContainer style={{ flex: "1" }}>
+                            {sourceAndFunnelWidget}
+                          </SkeletonContainer>
+                        )
                     }
                   </Row>
                 )

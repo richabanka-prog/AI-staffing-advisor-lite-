@@ -22,9 +22,9 @@ import { RISK_LABEL_MAP, FILL_PROBABILITY_LABEL_MAP } from "../../../../pages/Pr
 // Helper function to get proper label from either risk or probability maps
 const getLabel = (value) => {
   if (!value) return value;
-  
+
   let label = value;
-  
+
   // Check RISK_LABEL_MAP first
   if (RISK_LABEL_MAP[value]) {
     label = RISK_LABEL_MAP[value].label;
@@ -33,17 +33,17 @@ const getLabel = (value) => {
   else if (FILL_PROBABILITY_LABEL_MAP[value]) {
     label = FILL_PROBABILITY_LABEL_MAP[value].label;
   }
-  
+
   // Format: capitalize first letter of last two words
   const words = label.split(' ');
   if (words.length >= 2) {
     const lastTwoWords = words.slice(-2);
     const otherWords = words.slice(0, -2);
-    
-    const formattedLastTwo = lastTwoWords.map(word => 
+
+    const formattedLastTwo = lastTwoWords.map(word =>
       word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
     );
-    
+
     return [...otherWords, ...formattedLastTwo].join(' ');
   } else {
     // If only one word, just capitalize first letter

@@ -113,7 +113,7 @@ const AdvancedFilters = ({
     toggleExtendedFilters(false)
   })
 
-  if (!filters?.length) return null
+  // if (!filters?.length) return null
 
   return (
     <AdvancedFilterContainer className={className}>
