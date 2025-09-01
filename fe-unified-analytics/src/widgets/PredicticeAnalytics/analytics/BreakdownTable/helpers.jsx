@@ -165,8 +165,14 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
   ]
 }
 
+export const parsePinnedColumns = (columns) => {
+  if (!columns?.order?.length) return []
+  return columns.order?.[0].options
+    .map(item => ({ ...item}))
+    .map(item => JSON.stringify(item))
+}
 
-// Helper function to get columns based on selected dimensions and metrics
+
 export const getColumnsFromSelections = ({ data, config, source, selections, showBackfill, toggleBackfill }) => {
   const currencyKey = getCurrencyKey(data);
 
@@ -204,8 +210,9 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
         </HeaderTitle>
       ) : col.name,
     accessorFn: (row) => row[col.key],
-    id: `${JSON.stringify(col)}${index}`,
+    id: JSON.stringify(col),
     backgroundColor: "#F9FAFB",
+    size: col.size || 150,
     cell: (cell) => {
       let formatted = cell.getValue();
       if (col.name === "Risk level") {

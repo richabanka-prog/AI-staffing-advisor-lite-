@@ -176,8 +176,9 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
       </HeaderTitle>
     ) : col.name,
     accessorFn: (row) => row[col.key],
-    id: `${JSON.stringify(col)}${index}`,
+    id: JSON.stringify(col),
     backgroundColor: "#F9FAFB",
+    size: col.size || 150,
     cell: (cell) => {
       let formatted = cell.getValue();
       if (col.name === "Risk level") {
@@ -286,3 +287,10 @@ export const parseColumnOrderByColumns = ({ dimensions, metrics, order, columnsR
     }
   ];
 };
+
+export const parsePinnedColumns = (columns) => {
+  if (!columns?.order?.length) return []
+  return columns.order?.[0].options
+    .map(item => ({ ...item}))
+    .map(item => JSON.stringify(item))
+}

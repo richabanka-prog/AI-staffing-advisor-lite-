@@ -18,7 +18,7 @@ import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
 import DownloadReport from "./DownloadReport";
 
-import { BREAKDOWN_TABLE_COLUMN_DEFAULTS, BREAKDOWN_TABLE_DEFAULT_SELECTIONS, getColumnsFromSelections, parseColumnOrderByColumns } from "./helpers";
+import { BREAKDOWN_TABLE_COLUMN_DEFAULTS, BREAKDOWN_TABLE_DEFAULT_SELECTIONS, getColumnsFromSelections, parseColumnOrderByColumns, parsePinnedColumns } from "./helpers";
 
 const BreakdownTable = ({
   data,
@@ -35,6 +35,7 @@ const BreakdownTable = ({
   const [isDownloadReportOpen, toggleDownloadReport] = useState(false)
   const [columnSelections, setColumnSelections] = useState(BREAKDOWN_TABLE_DEFAULT_SELECTIONS)
   const [showBackfill, setShowBackfill] = useState(false)
+  const [pinnedColumns, setPinnedColumns] = useState([])
 
   const filteredData = useMemo(() => {
     if (!searchText) return data;
@@ -62,8 +63,9 @@ const BreakdownTable = ({
         order: parseColumnOrderByColumns({ dimensions: defaultDimensions, metrics: defaultMetrics, order: columnSelections?.order })
       }
     }
-    const selectedDimensions = BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions
-    let selectedMetrics = BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics
+    // Use the actual columnSelections instead of defaults
+    const selectedDimensions = columnSelections.dimensions || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions
+    let selectedMetrics = columnSelections.metrics || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
@@ -107,6 +109,8 @@ const BreakdownTable = ({
                 setPageCount(count)
                 setPage(1)
               }}
+              pinnedColumns={parsePinnedColumns(columnsSelected)}
+              onPinnedColumnsChange={setPinnedColumns}
             />
           </TableContainer>
         )

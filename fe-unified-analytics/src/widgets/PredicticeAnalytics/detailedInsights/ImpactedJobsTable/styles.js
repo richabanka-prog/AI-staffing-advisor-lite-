@@ -122,6 +122,12 @@ export const SubHeaderContainer = styled.div`
   }
 `;
 
+export const PerformanceButtonContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
+
 export const ButtonsContainer = styled.div`
   display: flex;
   align-items: center;

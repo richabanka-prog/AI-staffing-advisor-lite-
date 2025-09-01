@@ -8,6 +8,7 @@ import {
   PaginationContainer,
   SubHeaderContainer,
   ButtonsContainer,
+  PerformanceButtonContainer,
 } from "./styles";
 
 import DataTable from "../../../../components/common/DataTable";
@@ -24,7 +25,8 @@ import {
   IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS, 
   IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS, 
   JOB_FILTERS,
-  parseColumnOrderByColumns
+  parseColumnOrderByColumns,
+  parsePinnedColumns
 } from "./helpers";
 import DownloadReport from "../ImpactedJobsTable/DownloadReport";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
@@ -45,7 +47,8 @@ const ImpactedJobs = ({
   const [columnSelections, setColumnSelections] = useState(IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS)
   const [selectedFilter, setSelectedFilter] = useState(null)
   const [showBackfill, toggleBackfill] = useState(false)
-
+  const [pinnedColumns, setPinnedColumns] = useState([])
+  
   const {
     globalFilters,
   } = useGlobalFiltersStore(
@@ -126,15 +129,17 @@ const ImpactedJobs = ({
             onChange={setSearchedTableText}
             searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "30%" }}
           />
-          <PerformanceFilters
-            options={JOB_FILTERS}
-            selected={selectedFilter}
-            onChange={setSelectedFilter}
-          />
-          <ButtonsContainer>
-            <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{cursor: "pointer"}}/>
-            <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{cursor: "pointer"}}/>
-          </ButtonsContainer>
+          <PerformanceButtonContainer>
+            <PerformanceFilters
+              options={JOB_FILTERS}
+              selected={selectedFilter}
+              onChange={setSelectedFilter}
+            />
+            <ButtonsContainer>
+              <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{cursor: "pointer"}}/>
+              <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{cursor: "pointer"}}/>
+            </ButtonsContainer>
+          </PerformanceButtonContainer>
         </SubHeaderContainer>
       </Header>
       {
@@ -149,6 +154,8 @@ const ImpactedJobs = ({
                 setPageCount(count)
                 setPage(1)
               }}
+              pinnedColumns={parsePinnedColumns(columnsSelected)}
+              onPinnedColumnsChange={setPinnedColumns}
             />
           </TableContainer>
         )
