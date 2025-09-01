@@ -1,5 +1,12 @@
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
 
+const DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER = "predictive_analytics_table_nested"
+
+export const getDetailedInsightsTableWidgetId = (dashboards) => {
+  const predictiveDbs = dashboards?.predictiveAnalytics?.nestedDashboard
+  return predictiveDbs?.find(item => item?.widgetId.startsWith(DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER))?.widgetId || ""
+}
+
 export const buildPayload = ({
   filters,
   widgetId

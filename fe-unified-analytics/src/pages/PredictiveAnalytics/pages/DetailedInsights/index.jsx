@@ -37,7 +37,7 @@ import Overview from './Overview';
 
 import { INSIGHT_TAG_MAP } from '../../constants';
 import { useFetchPredictiveAnalyticsWidgetData } from '../../../../api/predictiveAnalytics';
-import { buildPayload } from './helpers';
+import { buildPayload, getDetailedInsightsTableWidgetId } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
 
@@ -58,14 +58,25 @@ const DetailedInsights = ({ data, onClose }) => {
   );
 
   const {
+    apiDashboards,
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      apiDashboards: state.apiDashboards,
+    }))
+  );
+
+  const {
     data: { data: { data: table = [] } = {} } = {},
     // isLoading: isDetailedInsightsLoading
   } =
     useFetchPredictiveAnalyticsWidgetData(buildPayload({
-      widgetId: "predictive_analytics_table_nested_pre_prod",
+      widgetId: getDetailedInsightsTableWidgetId(apiDashboards),
       filters: {
         entityId: data.ID,
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: globalFilters[LOOKER_FILTER_KEYS.CURRENCY_RATE]
       }
     }));
 
