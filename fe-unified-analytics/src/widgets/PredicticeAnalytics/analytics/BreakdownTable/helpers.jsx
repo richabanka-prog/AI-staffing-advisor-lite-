@@ -229,7 +229,7 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
       if (col.name === "Time to fill") {
         return formatPredictiveMetrics({ value: cell.getValue(), column: col.name})
       }
-      if (col.name === "Fill probability (%)") {
+      if (col.name === "Fill probability") {
         const row = cell.row.original;
         const fillProbability = parseInt(cell.getValue() * 100);
         const probablityLabel = row["Fill Probability Label"].toLocaleLowerCase()

@@ -113,45 +113,6 @@ const AdvancedFilters = ({
     toggleExtendedFilters(false)
   })
 
-  // New Section Component
-  const SectionComponent = ({ title, options, onOptionClick }) => (
-    <div style={{ marginBottom: '0px', paddingLeft: '10px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
-        <h4 style={{ margin: 0, marginRight: '10px', fontSize: '10px', fontWeight: '500', color: '#718096', lineHeight: '16px' }}>{title}</h4>
-        <div style={{ flex: 1, height: '1px', backgroundColor: '#e0e0e0' }}></div>
-      </div>
-             <div style={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
-         {options?.map((option, index) => (
-           <button
-             key={index}
-             onClick={() => onOptionClick(option)}
-             style={{
-               padding: '10px',
-               backgroundColor: 'white',
-               cursor: 'pointer',
-               fontSize: '14px',
-               width: '100%',
-               textAlign: 'left',
-               transition: 'all 0.2s ease',
-               lineHeight: '20px',
-               color: '#3D4759'
-             }}
-             onMouseEnter={(e) => {
-               e.target.style.backgroundColor = '#f5f5f5';
-               e.target.style.borderColor = '#b0b0b0';
-             }}
-             onMouseLeave={(e) => {
-               e.target.style.backgroundColor = 'white';
-               e.target.style.borderColor = '#d0d0d0';
-             }}
-           >
-             {option.label || option.name || option.title || option.field || JSON.stringify(option)}
-           </button>
-         ))}
-       </div>
-    </div>
-  );
-
   if (!filters?.length) return null
 
   return (
@@ -229,18 +190,6 @@ const AdvancedFilters = ({
               onSelect={handleFilterSelection}
               onClose={() => toggleFilterSelection(false)}
             />
-            // <Sections ref={sectionsRef}>
-            //   {
-            //     sections?.map((section) => (
-            //       <SectionComponent
-            //         key={section.title}
-            //         title={section.title}
-            //         options={section.options}
-            //         onOptionClick={handleFilterSelection}
-            //       />
-            //     ))
-            //   }
-            // </Sections>
           )
         }
         {

@@ -1,10 +1,11 @@
 import React from "react";
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../../utils/helpers";
-import { FillProbability, JobTitle, JobTitleSubText, JobTitleText, Progress, ProgressBar, RightAlign, Tag, TextContainer } from "./styles";
+import { FillProbability, HeaderTitle, HeaderTitleSubText, HeaderTitleText, JobTitle, JobTitleSubText, JobTitleText, Progress, ProgressBar, RightAlign, Tag, TextContainer } from "./styles";
 import Funnel from "./Funnel";
 import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { parseColumnOrder } from "../../../../pages/Reports/helpers";
+import FunnelHeader from "./FunnelHeader";
 
 export const JOB_FILTERS = [
   { key: "Impacted orders", display: "Impacted orders" },
@@ -138,7 +139,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
 }
 
 // Helper function to get columns based on selected dimensions and metrics
-export const getColumnsFromSelections = ({ data, source, selections }) => {
+export const getColumnsFromSelections = ({ data, source, selections, showBackfill, toggleBackfill }) => {
   const currencyKey = getCurrencyKey(data);
 
   const dimensions = selections?.dimensions || IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.dimensions;
@@ -159,7 +160,21 @@ export const getColumnsFromSelections = ({ data, source, selections }) => {
       ];
   
   return selectedColumns.map((col, index) => ({
-    header: col.name,
+    header: col.name === "Funnel" 
+    ? (headerProps) => (
+        <FunnelHeader 
+          onToggleBackfill={toggleBackfill} 
+          showBackfill={showBackfill} 
+          headerProps={headerProps}
+          header={col.name}
+        />
+      )
+    : col.name === "Order title" ? () => (
+      <HeaderTitle>
+        <HeaderTitleText>{`${col.name}`}</HeaderTitleText>
+        <HeaderTitleSubText>Order id</HeaderTitleSubText>
+      </HeaderTitle>
+    ) : col.name,
     accessorFn: (row) => row[col.key],
     id: `${JSON.stringify(col)}${index}`,
     backgroundColor: "#F9FAFB",
@@ -235,76 +250,6 @@ export const getColumnsFromSelections = ({ data, source, selections }) => {
       
       return 0;
     },
-    size: col.size || 80,
-  }));
-};
-
-export const getColumns = (data, source) => {
-  const currencyKey = getCurrencyKey(data);
-  return COLUMNS.map((col, index) => ({
-    header: col.display,
-    accessorFn: (row) => row[col.key],
-    id: `${JSON.stringify(col)}${index}`,
-    backgroundColor: "#F9FAFB",
-    cell: (cell) => {
-      let formatted = cell.getValue();
-      if (col.display === "Risk level") {
-        return <Tag
-          bgColor={RISK_LABEL_MAP[formatted]?.bgColor}
-          color={RISK_LABEL_MAP[formatted]?.color}
-        >{RISK_LABEL_MAP[formatted]?.label || formatted}</Tag>
-      }
-      if (col.display === "Order title") {
-        const row = cell.row.original;
-        return (
-          <JobTitle>
-            <JobTitleText>{`${row["Job Title"]},`}</JobTitleText>
-            <JobTitleSubText>{row["Job Category"]?.toLocaleLowerCase().charAt(0).toUpperCase() + row["Job Category"]?.toLocaleLowerCase().slice(1)}</JobTitleSubText>
-          </JobTitle>
-        )
-      }
-      if (col.display === "Location") {
-        return <JobTitleSubText>{formatted}</JobTitleSubText>
-      }
-      if (col.display === "Time to fill") {
-        return formatPredictiveMetrics({ value: cell.getValue(), column: col.display })
-      }
-      if (col.display === "Fill probability (%)") {
-        const row = cell.row.original;
-        const fillProbability = parseInt(cell.getValue() * 100);
-        const probablityLabel = row["Fill Probability Label"]
-        const color = (() => {
-          if (fillProbability < 20) return "#D32F2F"
-          if (fillProbability < 50) return "#FFCC80"
-          if (fillProbability < 85) return "#85CB8B"
-          return "#388E3C"
-        })()
-        return <FillProbability>
-          <TextContainer>
-            <JobTitleText>{fillProbability}%</JobTitleText> | <JobTitleSubText style={{ whiteSpace: "nowrap" }}>{probablityLabel}</JobTitleSubText>
-          </TextContainer>
-          <ProgressBar>
-            <Progress width={fillProbability} color={color} />
-          </ProgressBar>
-        </FillProbability>
-      }
-      if (col.display === "Funnel") {
-        const row = cell.row.original;
-        return <Funnel data={row} source={source} />
-      }
-      if (col.display === "Spend") {
-        return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), currencyKey, "standard", 0, 2)
-      }
-      if (typeof formatted === "number") {
-        formatted = `${formatNumberThousandSeparatedWithoutCurrency(
-          cell.getValue()
-        )}`
-        return <RightAlign>{formatted}</RightAlign>;
-      }
-      if (!formatted) return "N/A"
-      return formatted;
-    },
-    sortingFn: "alphanumeric",
     size: col.size || 80,
   }));
 };

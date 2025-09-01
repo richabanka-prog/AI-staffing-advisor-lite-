@@ -1,53 +1,98 @@
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { PRIORITY_COLOR_MAP } from "../../constants";
 
-export const getAdvancedFilterOptions = (type, suggestions, insights) => {
+export const getAdvancedFilterOptions = (suggestions, insights, advancedFilters = []) => {
   if (!suggestions) return []
-  if (type === "client") {
-    const clientsInInsights = (() => {
-      if (!insights) return []
-      const clients = suggestions?.["client"]
-      const clientInsights = insights.filter(insight => insight.Category === "client")
-      const filtered = clients
-        ?.filter(item => clientInsights.some(insight => insight.Entity === item))
-      return filtered
-    })()
-    return [
-      {
-        id: 7,
-        name: "Client",
-        field: "client",
-        options: clientsInInsights?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
-      },
-      {
-        id: 4,
-        name: "Priority",
-        field: "priority",
-        options: Object.keys(PRIORITY_COLOR_MAP).map(item => ({ id: item, name: item, key: "priority", label: item.toLowerCase() })) || []
-      },
-    ]
-  }
-  const costCentersInInsights = (() => {
-    if (!insights) return []
-    const costCenters = suggestions?.["costCenter"]
+  if (!insights) return []
+  
+  const clientFilter = advancedFilters.find(filter => filter.field === "client");
+  const costCenterFilter = advancedFilters.find(filter => filter.field === "costCenter");
+  
+  const allClientsInInsights = (() => {
+    const clients = suggestions?.["Client"]
+    const clientInsights = insights.filter(insight => insight.Category === "client")
+    return clients?.filter(item => clientInsights.some(insight => insight.Entity === item)) || []
+  })();
+  
+  const allCostCentersInInsights = (() => {
+    const costCenters = suggestions?.["Cost Center"]
     const costCenterInsights = insights.filter(insight => insight.Category === "cost_center")
-    const filtered = costCenters
-      ?.filter(item => costCenterInsights.some(insight => insight.Entity === item))
-    return filtered
-  })()
+    return costCenters?.filter(item => costCenterInsights.some(insight => insight.Entity === item)) || []
+  })();
+
+  let filteredClientsInInsights = allClientsInInsights;
+  if (costCenterFilter) {
+    const costCenterInsight = insights.find(insight => 
+      insight.Category === "cost_center" && insight.Entity === costCenterFilter.value
+    );
+    
+    if (costCenterInsight?.["Client Order Map"]) {
+      const clientOrderMap = parseOrderMap(costCenterInsight["Client Order Map"]);
+      const allowedClients = Object.keys(clientOrderMap);
+      filteredClientsInInsights = allClientsInInsights.filter(client => 
+        allowedClients.some(allowedClient => 
+          allowedClient.toLowerCase() === client.toLowerCase()
+        )
+      );
+    } else {
+      filteredClientsInInsights = [];
+    }
+  }
+
+  let filteredCostCentersInInsights = allCostCentersInInsights;
+  if (clientFilter) {
+    const clientInsight = insights.find(insight => 
+      insight.Category === "client" && 
+      insight.Entity.toLowerCase() === clientFilter.value.toLowerCase()
+    );
+    
+    if (clientInsight?.["Cost Center Order Map"]) {
+      const costCenterOrderMap = parseOrderMap(clientInsight["Cost Center Order Map"]);
+      const allowedCostCenters = Object.keys(costCenterOrderMap);
+      filteredCostCentersInInsights = allCostCentersInInsights.filter(costCenter => 
+        allowedCostCenters.some(allowedCostCenter => 
+          allowedCostCenter.toLowerCase() === costCenter.toLowerCase()
+        )
+      );
+    } else {
+      filteredCostCentersInInsights = [];
+    }
+  }
+
   return [
     {
       id: 7,
+      name: "Client",
+      field: "client",
+      options: filteredClientsInInsights.map(item => ({ 
+        id: item, 
+        name: item, 
+        key: "client", 
+        label: item.toLowerCase() 
+      }))
+    },
+    {
+      id: 8,
       name: "Cost center",
       field: "costCenter",
-      options: costCentersInInsights?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
+      options: filteredCostCentersInInsights.map(item => ({ 
+        id: item, 
+        name: item, 
+        key: "costCenter", 
+        label: item.toLowerCase() 
+      }))
     },
     {
       id: 4,
       name: "Priority",
       field: "priority",
-      options: Object.keys(PRIORITY_COLOR_MAP).map(item => ({ id: item, name: item, key: "priority", label: item.toLowerCase() })) || []
-    },
+      options: Object.keys(PRIORITY_COLOR_MAP).map(item => ({ 
+        id: item, 
+        name: item, 
+        key: "priority", 
+        label: item.toLowerCase() 
+      }))
+    }
   ]
 };
 
@@ -73,36 +118,106 @@ export const buildInsightsPayload = ({ filters }) => {
   }
 }
 
+const parseOrderMap = (orderMapString) => {
+  try {
+    return JSON.parse(orderMapString);
+  } catch (error) {
+    console.error("Error parsing order map:", error);
+    return {};
+  }
+};
+
+const getRelatedEntities = (insights, filter, selectedView) => {
+  if (filter.field === "client" && selectedView.key === "costCenter") {
+    const clientInsight = insights.find(insight => 
+      insight.Category === "client" && 
+      insight.Entity.toLowerCase() === filter.value.toLowerCase()
+    );
+    
+    if (clientInsight?.["Cost Center Order Map"]) {
+      const costCenterOrderMap = parseOrderMap(clientInsight["Cost Center Order Map"]);
+      return Object.keys(costCenterOrderMap);
+    }
+    return [];
+  }
+  
+  if (filter.field === "costCenter" && selectedView.key === "client") {
+    const costCenterInsight = insights.find(insight => 
+      insight.Category === "cost_center" && 
+      insight.Entity === filter.value
+    );
+    
+    if (costCenterInsight?.["Client Order Map"]) {
+      const clientOrderMap = parseOrderMap(costCenterInsight["Client Order Map"]);
+      return Object.keys(clientOrderMap);
+    }
+    return [];
+  }
+  
+  return [];
+};
+
 export const filterInsights = ({ insights, advancedFilters, selectedView, sortOnPriority }) => {
-  let results = [...insights]
-
-
-  const key = selectedView.key === "client" ? "client" : "cost_center"
-  results = results.filter(insight => insight["Category"] === key)
-
+  let results = [...insights];
+  
+  const categoryKey = selectedView.key === "client" ? "client" : "cost_center";
+  results = results.filter(insight => insight.Category === categoryKey);
+  
   advancedFilters.forEach(filter => {
-    results = results.filter(insight => {
-      if (filter.field === "priority") {
-        return insight.Priority === filter.value
+    if (filter.field === "priority") {
+      results = results.filter(insight => insight.Priority === filter.value);
+      return;
+    }
+    
+    if (filter.field === "client") {
+      if (selectedView.key === "client") {
+        results = results.filter(insight => 
+          insight.Entity.toLowerCase() === filter.value.toLowerCase()
+        );
+      } else if (selectedView.key === "costCenter") {
+        const relatedCostCenters = getRelatedEntities(insights, filter, selectedView);
+        if (relatedCostCenters.length > 0) {
+          results = results.filter(insight => 
+            relatedCostCenters.some(costCenter => 
+              costCenter.toLowerCase() === insight.Entity.toLowerCase()
+            )
+          );
+        } else {
+          results = [];
+        }
       }
-      if (filter.field === "client") {
-        return insight.Entity === filter.value
+      return;
+    }
+    
+    if (filter.field === "costCenter") {
+      if (selectedView.key === "costCenter") {
+        results = results.filter(insight => insight.Entity === filter.value);
+      } else if (selectedView.key === "client") {
+        const relatedClients = getRelatedEntities(insights, filter, selectedView);
+        if (relatedClients.length > 0) {
+          results = results.filter(insight => 
+            relatedClients.some(client => 
+              client.toLowerCase() === insight.Entity.toLowerCase()
+            )
+          );
+        } else {
+          results = [];
+        }
       }
-      if (filter.field === "costCenter") {
-        return insight.Entity === filter.value
-      }
-      return insight[filter.field] === filter.value
-    })
-  })
-
+      return;
+    }
+    
+    results = results.filter(insight => insight[filter.field] === filter.value);
+  });
+  
   if (sortOnPriority) {
     results = results.sort((a, b) => {
-      return PRIORITY_COLOR_MAP[a.Priority].order - PRIORITY_COLOR_MAP[b.Priority].order
-    })
+      return PRIORITY_COLOR_MAP[a.Priority].order - PRIORITY_COLOR_MAP[b.Priority].order;
+    });
   }
-
-  return results
-}
+  
+  return results;
+};
 
 export const buildSuggestionsPayload = ({ filters }) => {
   return {

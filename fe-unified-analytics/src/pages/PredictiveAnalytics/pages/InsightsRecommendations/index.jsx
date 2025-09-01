@@ -82,9 +82,8 @@ const InsightsRecommendations = ({
   );
 
   const advancedFilterOptions = useMemo(() => {
-    if (!selectedView) return []
-    return getAdvancedFilterOptions(selectedView.key, suggestions, insights)
-  }, [selectedView?.key, suggestions, insights])
+    return getAdvancedFilterOptions(suggestions, insights, advancedFilters)
+  }, [suggestions, insights, advancedFilters])
 
   const filteredInsights = useMemo(() => {
     if (!selectedView) return []
@@ -128,10 +127,9 @@ const InsightsRecommendations = ({
   }, [filteredInsights, selectedTab])
 
   const handleViewSelection = (option) => {
-    onSelectedViewChange(option)
-    onAdvancedFiltersChange([])
-    setInsightFromOverview(null)
-  }
+    onSelectedViewChange(option);
+    setInsightFromOverview(null);
+  };
 
   const handleFilterChange = useCallback((filters) => {
     const view = selectedView.key
@@ -144,7 +142,9 @@ const InsightsRecommendations = ({
       onSelectedViewChange({ key: "client", display: "Client" })
       newView = "client"
     }
-    const updatedAdvancedFilterOptions = getAdvancedFilterOptions(newView, suggestions)
+    
+    const updatedAdvancedFilterOptions = getAdvancedFilterOptions(suggestions, insights, advancedFilters)
+    
     onAdvancedFiltersChange([
       ...updatedAdvancedFilterOptions
         .filter(filter => Object.keys(filters).includes(filter.field))
@@ -157,7 +157,7 @@ const InsightsRecommendations = ({
         })),
     ])
     setInsightFromOverview(null)
-  }, [selectedView, suggestions])
+  }, [selectedView, suggestions, insights, advancedFilters])
 
   useEffect(() => {
     if (insightFromOverview) {
@@ -209,6 +209,7 @@ const InsightsRecommendations = ({
             <Overview
               data={insights}
               config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
+              filters={advancedFilters}
               onFilterChange={handleFilterChange}
             />
             <Header>

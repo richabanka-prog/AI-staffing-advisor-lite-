@@ -294,7 +294,6 @@ const Analytics = ({
     );
   }, [widgets, widgetDataMap, configs, combinedFilters, handleFilterChange]);
 
-
   return (
     <AnalyticsContainer>
       <FiltersContainer>

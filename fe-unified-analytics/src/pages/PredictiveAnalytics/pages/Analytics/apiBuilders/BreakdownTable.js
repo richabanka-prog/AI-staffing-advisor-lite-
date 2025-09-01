@@ -2,7 +2,7 @@ import BreakdownTable from "../../../../../widgets/PredicticeAnalytics/analytics
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  // { globalKey: "tableSourceType", localKey: "sourceType" },
+  { globalKey: "sourceType", localKey: "sourceType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 

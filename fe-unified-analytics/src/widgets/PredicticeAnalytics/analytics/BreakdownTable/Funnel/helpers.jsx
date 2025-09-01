@@ -94,14 +94,14 @@ const getSeriesData = (data, source, showBackfill) => {
   const backfillStages = source !== "Sponsored" ? BACKFILL_FUNNEL_STAGES.slice(2) : BACKFILL_FUNNEL_STAGES;
 
   const backfillEntries = backfillStages.map((stage, index) => ({
-    y: data?.[stage.key] || 0.02,
+    y: data?.[stage.key] || 0,
     name: stage.label,
     color: GREY_COLOR,
     isBackfill: true
   }));
 
   const mainEntries = stages.map((stage, index) => ({
-    y: data?.[stage.key] || 0.02,
+    y: data?.[stage.key] || 0,
     name: stage.label,
     color: COLORS[index % COLORS.length],
     isBackfill: false

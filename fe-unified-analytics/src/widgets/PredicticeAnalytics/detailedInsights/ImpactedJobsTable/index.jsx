@@ -44,6 +44,7 @@ const ImpactedJobs = ({
   const [isDownloadReportOpen, toggleDownloadReport] = useState(false)
   const [columnSelections, setColumnSelections] = useState(IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS)
   const [selectedFilter, setSelectedFilter] = useState(null)
+  const [showBackfill, toggleBackfill] = useState(false)
 
   const {
     globalFilters,
@@ -68,13 +69,14 @@ const ImpactedJobs = ({
     return ordersBy.filter(item => 
       item?.["Job Title"]?.toLowerCase().includes(searchedTableText.toLowerCase()) || 
       item?.["Job Category"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Location"]?.toLowerCase().includes(searchedTableText.toLowerCase())
+      item?.["Location"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
+      item?.["Job ID"]?.toLowerCase().includes(searchedTableText.toLowerCase())
     )
   }, [data, searchedTableText, selectedFilter, insight])
 
   const columns = useMemo(() => {
     if (!config) return []
-    return getColumnsFromSelections({ data: filteredData, source: config, selections: columnSelections });
+    return getColumnsFromSelections({ data: filteredData, source: config, selections: columnSelections, showBackfill, toggleBackfill });
   }, [filteredData, config, columnSelections]);
 
   const columnsSelected = useMemo(() => {
@@ -119,7 +121,7 @@ const ImpactedJobs = ({
       <Header>
         <SubHeaderContainer>
           <SearchBox
-            placeholder={"Search by order title, location, category, etc"}
+            placeholder={"Search by order title, order id, location, category, etc"}
             value={searchedTableText}
             onChange={setSearchedTableText}
             searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "30%" }}
