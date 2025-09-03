@@ -36,7 +36,7 @@ export const constructTrendChart = ({
     },
     xAxis: {
       title: {
-        text: metric?.label || metric?.display,
+        text: "",
       },
       categories,
       type: "datetime",

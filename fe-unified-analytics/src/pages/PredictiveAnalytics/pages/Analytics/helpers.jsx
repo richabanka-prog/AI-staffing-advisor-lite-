@@ -11,6 +11,7 @@ import {
   BREAKDOWN_BY_CONFIG_MAP,
   BREAKDOWN_TABLE_CONFIG_MAP,
   HIRING_FUNNEL_CONFIG_MAP,
+  ACTIVE_RECRUITERS_CONFIG_MAP,
 } from "./apiBuilders";
 
 const WIDGET_LOCAL_FILTERS = {
@@ -31,6 +32,7 @@ export const WIDGETS_CONFIG_MAP = {
   [BREAKDOWN_BY_CONFIG_MAP.identifierKey]: BREAKDOWN_BY_CONFIG_MAP,
   [BREAKDOWN_TABLE_CONFIG_MAP.identifierKey]: BREAKDOWN_TABLE_CONFIG_MAP,
   [HIRING_FUNNEL_CONFIG_MAP.identifierKey]: HIRING_FUNNEL_CONFIG_MAP,
+  [ACTIVE_RECRUITERS_CONFIG_MAP.identifierKey]: ACTIVE_RECRUITERS_CONFIG_MAP,
 }
 
 export const getAdvancedFilterOptions = (suggestions) => {
@@ -40,37 +42,37 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 1,
       name: "Client",
       field: "client",
-      options: suggestions?.["client"]?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["client"])]?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
     },
     {
       id: 2,
       name: "Cost center",
       field: "costCenter",
-      options: suggestions?.["costCenter"]?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["costCenter"])]?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
     },
     {
       id: 3,
       name: "Job category",
       field: "jobCategory",
-      options: suggestions?.["jobCategory"]?.map(item => ({ id: item, name: item, key: "jobCategory", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["jobCategory"])]?.map(item => ({ id: item, name: item, key: "jobCategory", label: item.toLowerCase() })) || []
     },
     {
       id: 4,
       name: "Job type",
       field: "jobType",
-      options: suggestions?.["jobType"]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["jobType"])]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
     },
     {
       id: 5,
       name: "Campaign",
       field: "campaign",
-      options: suggestions?.["campaign"]?.map(item => ({ id: item, name: item, key: "campaign", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["campaign"])]?.map(item => ({ id: item, name: item, key: "campaign", label: item.toLowerCase() })) || []
     },
     {
       id: 6,
       name: "Job group",
       field: "jobGroup",
-      options: suggestions?.["jobGroup"]?.map(item => ({ id: item, name: item, key: "jobGroup", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["jobGroup"])]?.map(item => ({ id: item, name: item, key: "jobGroup", label: item.toLowerCase() })) || []
     },
     {
       id: 7,
@@ -82,25 +84,25 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 8,
       name: "Source name",
       field: "sourceName",
-      options: suggestions?.["source"]?.map(item => ({ id: item, name: item, key: "sourceName", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["source"])]?.map(item => ({ id: item, name: item, key: "sourceName", label: item.toLowerCase() })) || []
     },
     {
       id: 9,
       name: "Region",
       field: "region",
-      options: suggestions?.["region"]?.map(item => ({ id: item, name: item, key: "region", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["region"])]?.map(item => ({ id: item, name: item, key: "region", label: item.toLowerCase() })) || []
     },
     {
       id: 10,
       name: "Branch",
       field: "branch",
-      options: suggestions?.["branch"]?.map(item => ({ id: item, name: item, key: "branch", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["branch"])]?.map(item => ({ id: item, name: item, key: "branch", label: item.toLowerCase() })) || []
     },
     {
       id: 11,
       name: "Recruiter",
       field: "recruiter",
-      options: suggestions?.["recruiter"]?.map(item => ({ id: item, name: item, key: "recruiter", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["recruiter"])]?.map(item => ({ id: item, name: item, key: "recruiter", label: item.toLowerCase() })) || []
     },
     {
       id: 12,
@@ -136,19 +138,19 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 16,
       name: "Zip",
       field: "zip",
-      options: suggestions?.["jobZip"]?.map(item => ({ id: item, name: item, key: "zip", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["jobZip"])]?.map(item => ({ id: item, name: item, key: "zip", label: item.toLowerCase() })) || []
     },
     {
       id: 17,
       name: "City",
       field: "city",
-      options: suggestions?.["jobCity"]?.map(item => ({ id: item, name: item, key: "city", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["jobCity"])]?.map(item => ({ id: item, name: item, key: "city", label: item.toLowerCase() })) || []
     },
     {
       id: 18,
       name: "State",
       field: "state",
-      options: suggestions?.["jobState"]?.map(item => ({ id: item, name: item, key: "state", label: item.toLowerCase() })) || []
+      options: [...new Set(suggestions?.["jobState"])]?.map(item => ({ id: item, name: item, key: "state", label: item.toLowerCase() })) || []
     }
   ]
 }
@@ -357,8 +359,18 @@ export const buildSuggestionsPayload = ({ filters, advancedFilters }) => {
   }
 }
 
+export const buildDateRangePayload = ({ filters }) => {
+  return {
+    filters: {
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID],
+    }
+  }
+}
+
 export const getWidgetConfigBasedOnDate = (config, date) => {
-  console.log({ date })
   if (isSameDay(date[0], date[1])) {
     return {
       ...config,

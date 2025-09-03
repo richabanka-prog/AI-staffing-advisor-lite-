@@ -27,6 +27,8 @@ const Datepicker = ({
   disabled = false,
   className = "",
   showLatestOption = false,
+  minDate = null,
+  maxDate = null,
   onChange
 }) => {
   const { weekStart } = useGlobalDataStore(
@@ -314,7 +316,8 @@ const Datepicker = ({
                 selectsRange={dateOption?.key !== 'today' && dateOption?.key !== 'yesterday' && dateOption?.key !== 'latest'}
                 startDate={dateRange?.[0]}
                 endDate={dateRange?.[1]}
-                maxDate={new Date()}
+                minDate={minDate || null}
+                maxDate={maxDate || new Date()}
                 calendarStartDay={weekStart}
                 onChange={(d) => {
                   const selectsRange = dateOption?.key !== 'today' && dateOption?.key !== 'yesterday' && dateOption?.key !== 'latest';

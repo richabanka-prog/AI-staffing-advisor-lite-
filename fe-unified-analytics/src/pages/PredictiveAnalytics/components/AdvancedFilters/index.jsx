@@ -156,7 +156,7 @@ const AdvancedFilters = ({
         }
         {
           (isFilterSelectionOpen && sectionView) && (
-            <div style={{ height: "max(30vh, 500px)", position: "absolute", top: "130%", zIndex: 12, width: "25rem", overflow: "auto", scrollbarWidth: "none" }}>
+            <div style={{ height: "max(30vh, 400px)", position: "absolute", top: "130%", zIndex: 12, width: "25rem", overflow: "auto", scrollbarWidth: "none" }}>
               <div style={{ height: "100%" }}>
                 <Sections ref={sectionsRef}>
                   {

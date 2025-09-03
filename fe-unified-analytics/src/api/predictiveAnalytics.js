@@ -1,5 +1,12 @@
 import { useQueries, useQuery, useMutation, useQueryClient } from "react-query"
-import { getPredictiveAnalyticsClientSettings, getPredictiveAnalyticsInsightsAndRecommendations, getPredictiveAnalyticsSuggestions, getWidgetData, updatePredictiveAnalyticsSettings } from "../services/apis"
+import {
+  getPredictiveAnalyticsClientSettings,
+  getPredictiveAnalyticsInsightsAndRecommendations,
+  getPredictiveAnalyticsSuggestions,
+  getWidgetData,
+  updatePredictiveAnalyticsSettings,
+  getPredictiveAnalyticsDateRange
+} from "../services/apis"
 import { getItemFromLocalStorage } from "../helpers/commonHelper"
 import { ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 
@@ -88,5 +95,17 @@ export const useUpdatePredictiveAnalyticsSettings = () => {
         queryClient.invalidateQueries('predictive-analytics-settings');
       },
     },
+  );
+};
+
+export const useFetchPredictiveAnalyticsDateRange = (payload) => {
+  return useQuery(
+    ["predictive-analytics-date", { payload }],
+    () => getPredictiveAnalyticsDateRange(payload),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!payload,
+    }
   );
 };

@@ -29,6 +29,7 @@ import AdvancedFilters from "../../components/AdvancedFilters";
 import SourceAndFunnelWidget from "../../../../widgets/PredicticeAnalytics/analytics/SourceAndFunnel";
 
 import {
+  buildDateRangePayload,
   buildPayload,
   buildSuggestionsPayload,
   getAdvancedFilterOptions,
@@ -38,13 +39,12 @@ import {
   getWidgetConfigBasedOnDate
 } from "./helpers";
 
-import { useFetchPredictiveAnalyticsSuggestions, useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
+import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions, useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 
 const Analytics = ({
-  // filters,
   advancedFilters,
   onAdvancedFiltersChange
 }) => {
@@ -74,12 +74,25 @@ const Analytics = ({
 
   const [localFilters, setLocalFilters] = useState(null)
   const [selectedDate, setSelectedDate] = useState(null);
+  const [dateRange, setDateRange] = useState(null);
 
   const {
     data: { data: suggestions = {} } = {},
     isLoading: isSuggestionsLoading
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters, advancedFilters }));
+
+  const {
+    data: { data: clientDateRange = [
+      {
+        "Client ID": "5362df53-ad63-4c7a-9be1-f2b33fc83e74",
+        "Max Date": "2025-08-20",
+        "Min Date": "2025-07-21"
+      }
+    ] } = {},
+    isLoading: isDateRangeLoading
+  } =
+    useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions(suggestions)
@@ -239,6 +252,12 @@ const Analytics = ({
     }
   }, [globalFilters]);
 
+  useEffect(() => {
+    if (!!clientDateRange?.length) {
+      setDateRange([clientDateRange[0]?.["Min Date"], clientDateRange[0]?.["Max Date"]]);
+    }
+  }, [JSON.stringify(clientDateRange)]);
+
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>
       <WidgetLoader />
@@ -288,6 +307,8 @@ const Analytics = ({
           selected={selectedDate}
           className="Predictive__Datepicker"
           showLatestOption={true}
+          minDate={parseDateToCurrentTimezone(dateRange?.[0])}
+          maxDate={parseDateToCurrentTimezone(dateRange?.[1])}
           onChange={onDateChange}
         />
       </FiltersContainer>

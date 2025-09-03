@@ -16,6 +16,7 @@ export const Header = styled.div`
 export const WidgetsBodyContainer = styled.div`
   display: flex;
   gap: 1rem;
+  flex: 1;
 `;
 
 export const Body = styled.div`

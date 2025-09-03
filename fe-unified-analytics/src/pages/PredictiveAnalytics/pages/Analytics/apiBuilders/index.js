@@ -7,3 +7,4 @@ export { SOURCE_PERFORMANCE_CONFIG_MAP } from "./SourcePerformance";
 export { BREAKDOWN_BY_CONFIG_MAP } from "./BreakdownBy";
 export { BREAKDOWN_TABLE_CONFIG_MAP } from "./BreakdownTable";
 export { HIRING_FUNNEL_CONFIG_MAP } from "./HiringFunnel";
+export { ACTIVE_RECRUITERS_CONFIG_MAP } from "./ActiveRecruiters";
