@@ -69,6 +69,7 @@ export const useFetchPredictiveAnalyticsSuggestions = (payload) => {
       staleTime: Infinity,
       retry: 1,
       enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!payload,
+      keepPreviousData: true
     }
   );
 };

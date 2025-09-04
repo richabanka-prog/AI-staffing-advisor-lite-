@@ -15,7 +15,7 @@ export const JOB_FILTERS = [
 const COLUMNS = [
   { display: "Risk level", key: "Risk Group Label" },
   { display: "Order title", key: "Job Title", size: 300 },
-  { display: "Location", key: "Location", size: 250 },
+  { display: "Location", key: "Location", size: 150 },
   { display: "Days open", key: "Days Open", size: 150 },
   { display: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
   { display: "Fill probability (%)", key: "Fill Probability", size: 150 },
@@ -192,7 +192,7 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
         return (
           <JobTitle>
             <JobTitleText>{`${row["Job Title"]},`}</JobTitleText>
-            <JobTitleSubText>{row["Job Category"]?.toLocaleLowerCase().charAt(0).toUpperCase() + row["Job Category"]?.toLocaleLowerCase().slice(1)}</JobTitleSubText>
+            <JobTitleSubText>{`${row["Job ID"]}`}</JobTitleSubText>
           </JobTitle>
         )
       }

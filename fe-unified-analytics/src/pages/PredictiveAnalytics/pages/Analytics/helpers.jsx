@@ -128,12 +128,12 @@ export const getAdvancedFilterOptions = (suggestions) => {
         { value: "More than 2 Months", label: "More than 60 days" }
       ].map(item => ({ id: item.value, name: item.value, key: "timeToFillLabel", label: item.label.toLowerCase() }))
     },
-    {
-      id: 15,
-      name: "Overall health",
-      field: "healthStatus",
-      options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
-    },
+    // {
+    //   id: 15,
+    //   name: "Overall health",
+    //   field: "healthStatus",
+    //   options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
+    // },
     {
       id: 16,
       name: "Zip",
@@ -268,12 +268,12 @@ export const getAdvancedFilterSections = () => {
           expandable: true,
           expandableOptions: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() }))
         },
-        {
-          "title": "Overall health",
-          field: "healthStatus",
-          expandable: true,
-          expandableOptions: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
-        }
+        // {
+        //   "title": "Overall health",
+        //   field: "healthStatus",
+        //   expandable: true,
+        //   expandableOptions: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
+        // }
       ]
     },
   ]

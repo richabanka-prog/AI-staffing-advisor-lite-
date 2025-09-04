@@ -217,7 +217,6 @@ const PredictiveAnalytics = () => {
                         // filters={localFilters}
                         advancedFilters={analyticsAdvancedFilters}
                         onAdvancedFiltersChange={(filters) => {
-                          console.log({ advFilters: filters })
                           setAnalyticsAdvancedFilters(filters)
                           // setLocalFilters(filters?.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {}))
                         }}

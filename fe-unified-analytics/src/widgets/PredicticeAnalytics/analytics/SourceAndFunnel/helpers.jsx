@@ -87,12 +87,12 @@ export const getLegend = (selected) => {
 };
 
 export const constructSourceLegends = ({ selectedFilters }) => {
-   if (!selectedFilters) return [];
-   return [
-     { label: selectedFilters[0]?.display, color: "#525DC2" },
-     { label: selectedFilters[1]?.display, color: "#82B2F9" },
-   ];
- };
+  if (!selectedFilters) return [];
+  return [
+    { label: selectedFilters[0]?.display, color: "#525DC2" },
+    { label: selectedFilters[1]?.display, color: "#82B2F9" },
+  ];
+};
 
 export const constructFunnelStats = ({ data, config }) => {
   if (!data?.length || !config) return null;
@@ -111,12 +111,12 @@ export const constructFunnelStats = ({ data, config }) => {
 export const parseMetrics = ({ data, config, filters, type }) => {
   const currencyKey = getCurrencyKey(data);
   if (!data?.length || !config || !filters) return [];
-  console.log({filters});
+
   return [
     {
       name: filters[0].key === "Total Spend" ? "Total Spend" : filters[0].label,
       value: formatPredictiveMetrics({
-        value: filters[0].key === "Total Spend" ?  
+        value: filters[0].key === "Total Spend" ?
           data.reduce(
             (acc, item) => acc + parseFloat(item[filters[0].key]),
             0
@@ -132,117 +132,117 @@ export const parseMetrics = ({ data, config, filters, type }) => {
     {
       name: filters[1].key === "Total Spend" ? "Total Spend" : filters[1].label,
       value: formatPredictiveMetrics({
-         value: filters[1].key === "Total Spend" ?  
-           data.reduce(
-             (acc, item) => acc + parseFloat(item[filters[1].key]),
-             0
-           ) : data.reduce(
-             (acc, item) => acc + parseFloat(item[filters[1].key]),
-             0
-           ) / data.length,
-         column: filters[1].display,
-         currencyKey,
-         type,
-       }),
+        value: filters[1].key === "Total Spend" ?
+          data.reduce(
+            (acc, item) => acc + parseFloat(item[filters[1].key]),
+            0
+          ) : data.reduce(
+            (acc, item) => acc + parseFloat(item[filters[1].key]),
+            0
+          ) / data.length,
+        column: filters[1].display,
+        currencyKey,
+        type,
+      }),
     },
   ];
 };
 
 export const constructFunnelChart = ({ data, config }) => {
-   if (!data?.length || !config) return null;
- 
-   const categories = [
-     ...new Set(
-       data
-         .filter((item, index) => isStageValid(item, config, index))
-         .map((item) => item[config.titleKey])
-     ),
-   ].filter(Boolean);
-   const series = [
-     {
-       name: config.title,
-       data: categories.map((category, index) => ({
-         y: data.find((item) => item[config.titleKey] === category)?.[
-           config.statKey
-         ],
-         color: COLORS[index % COLORS.length],
-       })),
-     },
-   ];
- 
-   const chartOptions = {
-     chart: {
-       type: "bar",
-       height: categories.length * 50,
-       backgroundColor: "transparent",
-       options3d: {
-         enabled: true,
-         viewDistance: 10,
-       },
-       animation: false,
-     },
-     title: {
-       text: null,
-     },
-     xAxis: {
-       categories,
-       gridLineWidth: 0,
-       labels: {
-         useHTML: true,
-         formatter: function () {
-           return renderToStaticMarkup(
-             <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
-           );
-         },
-       },
-     },
-     yAxis: {
-       title: {
-         text: "",
-       },
-       labels: {
-         enabled: false,
-       },
-       gridLineWidth: 0,
-     },
-     plotOptions: {
-       bar: {
-         borderRadius: 4,
-         pointWidth: 50,
-         pointPadding: 0.1,
-         depth: 100,
-         // groupZPadding: 20,
-         states: {
-           hover: {
-             brightness: 0.1,
-           },
-           inactive: {
-             opacity: 1,
-           },
-         },
-       },
-     },
-     series,
-     tooltip: {
-       useHTML: true,
-       backgroundColor: "rgba(31, 31, 31, 0.9)",
-       shared: true,
-       formatter: function () {
-         return renderToStaticMarkup(
-           <ChartTooltip label={this.x} value={this.y.toLocaleString()} />
-         );
-       },
-     },
-     credits: {
-       enabled: false,
-     },
-     legend: {
-       enabled: false,
-     },
-   };
- 
-   return chartOptions;
- };
+  if (!data?.length || !config) return null;
+
+  const categories = [
+    ...new Set(
+      data
+        .filter((item, index) => isStageValid(item, config, index))
+        .map((item) => item[config.titleKey])
+    ),
+  ].filter(Boolean);
+  const series = [
+    {
+      name: config.title,
+      data: categories.map((category, index) => ({
+        y: data.find((item) => item[config.titleKey] === category)?.[
+          config.statKey
+        ],
+        color: COLORS[index % COLORS.length],
+      })),
+    },
+  ];
+
+  const chartOptions = {
+    chart: {
+      type: "bar",
+      height: categories.length * 50,
+      backgroundColor: "transparent",
+      options3d: {
+        enabled: true,
+        viewDistance: 10,
+      },
+      animation: false,
+    },
+    title: {
+      text: null,
+    },
+    xAxis: {
+      categories,
+      gridLineWidth: 0,
+      labels: {
+        useHTML: true,
+        formatter: function () {
+          return renderToStaticMarkup(
+            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+          );
+        },
+      },
+    },
+    yAxis: {
+      title: {
+        text: "",
+      },
+      labels: {
+        enabled: false,
+      },
+      gridLineWidth: 0,
+    },
+    plotOptions: {
+      bar: {
+        borderRadius: 4,
+        pointWidth: 50,
+        pointPadding: 0.1,
+        depth: 100,
+        // groupZPadding: 20,
+        states: {
+          hover: {
+            brightness: 0.1,
+          },
+          inactive: {
+            opacity: 1,
+          },
+        },
+      },
+    },
+    series,
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      shared: true,
+      formatter: function () {
+        return renderToStaticMarkup(
+          <ChartTooltip label={this.x} value={this.y.toLocaleString()} />
+        );
+      },
+    },
+    credits: {
+      enabled: false,
+    },
+    legend: {
+      enabled: false,
+    },
+  };
+
+  return chartOptions;
+};
 
 export const constructSourceChart = ({ data, config, filters }) => {
   if (!data?.length || !config || !filters) return null;
@@ -315,9 +315,8 @@ export const constructSourceChart = ({ data, config, filters }) => {
     yAxis: [
       {
         title: {
-          text: `${displayKey1} ${
-            filters[0].suffix ? `(${filters[0].suffix})` : ""
-          }`,
+          text: `${displayKey1} ${filters[0].suffix ? `(${filters[0].suffix})` : ""
+            }`,
         },
         gridLineWidth: 0.5,
         gridLineColor: "#E0E0E0",
@@ -334,29 +333,28 @@ export const constructSourceChart = ({ data, config, filters }) => {
       },
       ...(displayKey2
         ? [
-            {
-              min: 0,
-              title: {
-                text: `${displayKey2} ${
-                  filters[1].suffix ? `(${filters[1].suffix})` : ""
+          {
+            min: 0,
+            title: {
+              text: `${displayKey2} ${filters[1].suffix ? `(${filters[1].suffix})` : ""
                 }`,
-              },
-              labels: {
-                style: {
-                  color: "#777777",
-                },
-                formatter: function () {
-                  const val = this.value;
-                  return formatPredictiveMetrics({
-                    value: val,
-                    column: displayKey2,
-                    currencyKey,
-                  }).replace("%", "");
-                },
-              },
-              opposite: true,
             },
-          ]
+            labels: {
+              style: {
+                color: "#777777",
+              },
+              formatter: function () {
+                const val = this.value;
+                return formatPredictiveMetrics({
+                  value: val,
+                  column: displayKey2,
+                  currencyKey,
+                }).replace("%", "");
+              },
+            },
+            opposite: true,
+          },
+        ]
         : []),
     ],
     plotOptions: {

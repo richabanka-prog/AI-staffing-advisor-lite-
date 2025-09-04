@@ -76,9 +76,9 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Hiring funnel",
-  "titleKey": "Metric",
-  "statKey": "Values",
-  "dropKey": "Drop from previous state",
+  "titleKey": "Funnel Stage",
+  "statKey": "Original Values",
+  "dropKey": "Original value drop from previous state",
   withdrawsKey: "Withdrawns",
   options: [
     {

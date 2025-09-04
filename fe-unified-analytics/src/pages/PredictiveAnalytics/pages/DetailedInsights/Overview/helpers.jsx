@@ -58,7 +58,7 @@ export const buildPayload = ({
     queryKey,
     payload,
     apiIdentifier: widgetId,
-    enabled: !!filters?.entityId && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    enabled: !!filters?.insightId && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
   }
 }
 
@@ -106,8 +106,8 @@ export const constructSections = ({ insight, onSearchTableTextChange, setShouldS
         <Title text={`${tag} orders by categories`} />
       </SectionHeader>
       <SectionBody length={jobCategoriesProgressList.length}>
-        <ClickableProgressBarList 
-          data={jobCategoriesProgressList} 
+        <ClickableProgressBarList
+          data={jobCategoriesProgressList}
           onSearchTableTextChange={onSearchTableTextChange}
           setShouldScrollToTable={setShouldScrollToTable}
         />
@@ -123,8 +123,8 @@ export const constructSections = ({ insight, onSearchTableTextChange, setShouldS
             <Title text={entityHeader} />
           </SectionHeader>
           <SectionBody length={entityProgressBarList.length}>
-            <ClickableProgressBarList 
-              data={entityProgressBarList} 
+            <ClickableProgressBarList
+              data={entityProgressBarList}
               onSearchTableTextChange={onSearchTableTextChange}
               setShouldScrollToTable={setShouldScrollToTable}
             />

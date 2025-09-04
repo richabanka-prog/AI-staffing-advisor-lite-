@@ -13,9 +13,10 @@ export const FiltersContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 
   .Predictive__Datepicker {
-    
+    white-space: nowrap;
   }
 
 `

@@ -131,29 +131,31 @@ const AdvancedFilters = ({
             />
           ))
         }
-        {
-          (selectedFilters?.length !== filters?.length) && (
-            <MoreFilter
-              active={isFilterSelectionOpen || isExtendedFiltersOpen}
-              disabled={disabled}
-              onClick={() => {
-                if (!disabled) {
-                  toggleFilterSelection(true)
-                  setClickedLabelIndex(selectedFilters?.length)
-                  Mixpanel.trackEvent(`${selectedFilters?.length >= 1 ? "More" : "Add"} Filters Clicked`, {
-                    'Screen name': getScreenName()
-                  })
-                }
-              }}>
-              + {selectedFilters?.length >= 1 ? "More" : "Add"} filters
-            </MoreFilter>
-          )
-        }
-        {
-          (!!selectedFilters?.length) && (
-            <ClearFilters onClick={() => onChange([])}>Clear all</ClearFilters>
-          )
-        }
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          {
+            (selectedFilters?.length !== filters?.length) && (
+              <MoreFilter
+                active={isFilterSelectionOpen || isExtendedFiltersOpen}
+                disabled={disabled}
+                onClick={() => {
+                  if (!disabled) {
+                    toggleFilterSelection(true)
+                    setClickedLabelIndex(selectedFilters?.length)
+                    Mixpanel.trackEvent(`${selectedFilters?.length >= 1 ? "More" : "Add"} Filters Clicked`, {
+                      'Screen name': getScreenName()
+                    })
+                  }
+                }}>
+                + {selectedFilters?.length >= 1 ? "More" : "Add"} filters
+              </MoreFilter>
+            )
+          }
+          {
+            (!!selectedFilters?.length) && (
+              <ClearFilters onClick={() => onChange([])}>Clear all</ClearFilters>
+            )
+          }
+        </div>
         {
           (isFilterSelectionOpen && sectionView) && (
             <div style={{ height: "max(30vh, 400px)", position: "absolute", top: "130%", zIndex: 12, width: "25rem", overflow: "auto", scrollbarWidth: "none" }}>

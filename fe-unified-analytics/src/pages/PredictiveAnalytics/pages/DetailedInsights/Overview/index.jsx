@@ -65,7 +65,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
     useFetchPredictiveAnalyticsWidgetData(buildPayload({
       widgetId: overviewWidget?.widgetId,
       filters: {
-        entityId: insight.ID,
+        insightId: insight.ID,
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
@@ -79,7 +79,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
     useFetchPredictiveAnalyticsWidgetData(buildPayload({
       widgetId: timelineWidget?.widgetId,
       filters: {
-        entityId: insight.ID,
+        insightId: insight.ID,
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],

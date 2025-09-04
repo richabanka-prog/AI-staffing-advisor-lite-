@@ -78,7 +78,7 @@ const DetailedInsights = ({ data, onClose }) => {
     useFetchPredictiveAnalyticsWidgetData(buildPayload({
       widgetId: getDetailedInsightsTableWidgetId(apiDashboards),
       filters: {
-        entityId: data.ID,
+        insightId: data.ID,
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],

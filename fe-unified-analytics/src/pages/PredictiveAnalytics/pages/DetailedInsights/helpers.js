@@ -17,6 +17,6 @@ export const buildPayload = ({
     queryKey,
     payload,
     apiIdentifier: widgetId,
-    enabled: !!filters?.entityId && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    enabled: !!filters?.insightId && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
   }
 }

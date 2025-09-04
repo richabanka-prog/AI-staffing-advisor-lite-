@@ -160,7 +160,7 @@ const Analytics = ({
 
   const apiResponse = useFetchPredictiveAnalyticsWidgetsData(buildPayload({
     filters: combinedFilters,
-    advancedFilterOptions,
+    advancedFilterOptions: advancedFilterOptions?.filter(item => ({ field: item.field })),
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading && !!combinedFilters,
   }));

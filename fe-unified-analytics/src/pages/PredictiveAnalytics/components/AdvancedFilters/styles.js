@@ -37,7 +37,7 @@ export const FilterContainer = styled.div`
   align-items: center;
   gap: 0.5rem;
   position: relative;
-  /* flex-wrap: wrap; */
+  flex-wrap: wrap;
   width: 100%;
 `
 export const MoreFilter = styled.span`
@@ -48,6 +48,7 @@ export const MoreFilter = styled.span`
   padding: 0.5rem 0.8rem;
   border-radius: 0.4rem;
   background-color: ${props => props.active ? "#EBEDFF" : "initial"};
+  white-space: nowrap;
 
   &:hover {
     background: #EBEDFF;
@@ -59,6 +60,7 @@ export const ClearFilters = styled.div`
   font-weight: 500;
   padding: 0.5rem 0.8rem;
   color: #C62828;
+  white-space: nowrap;
 
   &:hover {
     border-radius: 0.4rem;
