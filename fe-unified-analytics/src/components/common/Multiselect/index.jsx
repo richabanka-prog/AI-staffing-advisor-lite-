@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import {
@@ -29,6 +29,7 @@ const MultiSelect = ({
   valueKey = "value",
   className = "",
   max,
+  showSelectedAtTop = false,
   onSubmit,
   onClose,
   ...props
@@ -37,13 +38,22 @@ const MultiSelect = ({
 
   const wrapperRef = useRef(null);
 
+  const sortedOptions = useMemo(() => {
+    if (!!showSelectedAtTop) {
+      const selectedOptions = options.filter(item => selected.find(s => s[idKey] === item[idKey]))
+      const unselectedOptions = options.filter(item => !selected.find(s => s[idKey] === item[idKey]))
+      return [...selectedOptions, ...unselectedOptions]
+    }
+    return options
+  }, [options, selected, showSelectedAtTop])
+
   const handleOnChange = (option) => {
     if (option[displayKey] === "All") {
       const doesExist = selectedOptions.find(item => item[displayKey] === option[displayKey])
       if (!!doesExist) {
         setSelectedOptions([])
       } else {
-        setSelectedOptions(options)
+        setSelectedOptions(sortedOptions)
       }
     } else {
       const doesExist = selectedOptions.find(item => item[idKey] === option[idKey])
@@ -65,24 +75,22 @@ const MultiSelect = ({
   }
 
   useEffect(() => {
-    if (!!options?.length) {
-      if (selected?.find(item => item.name === "All")) {
-        setSelectedOptions(options)
-      } else {
-        setSelectedOptions(selected || [])
-      }
+    if (selected?.find(item => item.name === "All")) {
+      setSelectedOptions(options)
+    } else {
+      setSelectedOptions(selected || [])
     }
-  }, [selected, options]);
+  }, [JSON.stringify(selected)]);
 
   useEffect(() => {
-    if (options?.find(item => item.name === "All")) {
-      if (!selectedOptions?.find(item => item.name === "All") && selectedOptions.length === options.length - 1) {
-        setSelectedOptions(options)
-      } else if (selectedOptions?.find(item => item.name === "All") && selectedOptions.length === options.length - 1) {
+    if (sortedOptions?.find(item => item.name === "All")) {
+      if (!selectedOptions?.find(item => item.name === "All") && selectedOptions.length === sortedOptions.length - 1) {
+        setSelectedOptions(sortedOptions)
+      } else if (selectedOptions?.find(item => item.name === "All") && selectedOptions.length === sortedOptions.length - 1) {
         setSelectedOptions(so => so.filter(item => item[displayKey] !== "All"))
       }
     }
-  }, [selectedOptions, options])
+  }, [selectedOptions, sortedOptions])
 
   useOnClickOutside(wrapperRef, () => {
     onClose()
@@ -96,8 +104,8 @@ const MultiSelect = ({
       </Header>
       <Body>
         <Options isPublisher={PUBLISHER_FILTERS.includes(title)}>
-          {options?.length > 0 ? (
-            options.map((option) => (
+          {sortedOptions?.length > 0 ? (
+            sortedOptions.map((option) => (
               <CheckboxContainer key={JSON.stringify(option)}>
                 <Checkbox
                   key={option[idKey]}

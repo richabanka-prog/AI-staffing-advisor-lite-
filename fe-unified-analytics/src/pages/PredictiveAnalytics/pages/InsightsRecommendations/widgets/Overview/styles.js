@@ -38,7 +38,9 @@ export const SectionHeader = styled.div`
 export const Body = styled.div`
   display: flex;
   flex: 1;
+  height: 100%;
   padding-right: 2rem;
+  min-height: 10rem;
 `;
 export const Footer = styled.div`
   display: flex;

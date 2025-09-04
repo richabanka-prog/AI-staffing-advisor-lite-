@@ -29,6 +29,7 @@ import FunnelHeader from "./FunnelHeader";
 const COLUMNS = [
   { name: "Order title", key: "Job Title", size: 250 },
   { name: "Risk level", key: "Risk Group Label", size: 100 },
+  { name: "Order category", key: "Job Category", size: 200 },
   { name: "Order status", key: "Job Status", size: 250 },
   { name: "Location", key: "Location", size: 250 },
   { name: "Days open", key: "Days Open", size: 250 },
@@ -37,7 +38,7 @@ const COLUMNS = [
   { name: "Funnel", key: "Job Type", size: 250 },
   { name: "Withdrawals", key: "Withdrawns", size: 150 },
   // { name: "Order type", key: "Job Type", size: 150 },
-  { name: "Campaign", key: "Campaign Name", size: 150},
+  { name: "Campaign", key: "Campaign Name", size: 150 },
   { name: "Order group", key: "Job Group", size: 250 },
   { name: "Spend", key: "Total Spend", size: 100 },
   { name: "Recruiter", key: "Recruiter", size: 150 },
@@ -70,7 +71,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
       ]
     },
     {
-      title: "Recruiter metric",
+      title: "Recruiter details",
       options: [
         { name: "Recruiter assigned", key: "Recruiter", size: 200 },
         // Best recruiter match not available in API data
@@ -115,6 +116,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
       title: "Order details",
       options: [
         { name: "Order title", key: "Job Title", size: 250 },
+        { name: "Order category", key: "Job Category", size: 200 },
         { name: "Order status", key: "Job Status", size: 150 },
         { name: "Order group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
@@ -127,7 +129,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
       ]
     },
     {
-      title: "Recruiter metric",
+      title: "Recruiter details",
       options: [
         { name: "Recruiter assigned", key: "Recruiter", size: 200 },
       ]
@@ -160,7 +162,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
       options: [
         { name: "Spend", key: "Total Spend", size: 120 },
       ]
-    
+
     }
   ]
 }
@@ -168,7 +170,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
 export const parsePinnedColumns = (columns) => {
   if (!columns?.order?.length) return []
   return columns.order?.[0].options
-    .map(item => ({ ...item}))
+    .map(item => ({ ...item }))
     .map(item => JSON.stringify(item))
 }
 
@@ -177,36 +179,36 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
   const currencyKey = getCurrencyKey(data);
 
   const dimensions = selections?.dimensions || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.dimensions;
-  
+
   const metrics = selections?.metrics || BREAKDOWN_TABLE_DEFAULT_SELECTIONS.metrics;
-  
+
   const columnsSelected = {
     dimensions,
     metrics,
-    order: parseColumnOrderByColumns({ dimensions, metrics, order: selections?.order})
+    order: parseColumnOrderByColumns({ dimensions, metrics, order: selections?.order })
   };
-  
-  const selectedColumns = columnsSelected.order?.length 
+
+  const selectedColumns = columnsSelected.order?.length
     ? columnsSelected.order.flatMap(orderGroup => orderGroup.options || [])
     : [
-        ...dimensions.flatMap(dim => dim.options) || [],
-        ...metrics.flatMap(metric => metric.options) || []
-      ];
-  
+      ...dimensions.flatMap(dim => dim.options) || [],
+      ...metrics.flatMap(metric => metric.options) || []
+    ];
+
   return selectedColumns.map((col, index) => ({
-    header: col.name === "Funnel" 
+    header: col.name === "Funnel"
       ? (headerProps) => (
-          <FunnelHeader 
-            onToggleBackfill={toggleBackfill} 
-            showBackfill={showBackfill} 
-            headerProps={headerProps}
-            header={col.name}
-          />
-        )
+        <FunnelHeader
+          onToggleBackfill={toggleBackfill}
+          showBackfill={showBackfill}
+          headerProps={headerProps}
+          header={col.name}
+        />
+      )
       : col.name === "Order title" ? () => (
         <HeaderTitle>
           <HeaderTitleText>{`${col.name}`}</HeaderTitleText>
-          <HeaderTitleSubText>Order id</HeaderTitleSubText>
+          <HeaderTitleSubText>Order ID</HeaderTitleSubText>
         </HeaderTitle>
       ) : col.name,
     accessorFn: (row) => row[col.key],
@@ -230,11 +232,14 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
           </JobTitle>
         )
       }
+      if (col.name === "Order category") {
+        return <JobTitleSubText>{formatted?.toLocaleLowerCase().charAt(0).toUpperCase() + formatted?.toLocaleLowerCase().slice(1)}</JobTitleSubText>
+      }
       if (col.name === "Location") {
         return <JobTitleSubText>{formatted}</JobTitleSubText>
       }
       if (col.name === "Time to fill") {
-        return formatPredictiveMetrics({ value: cell.getValue(), column: col.name})
+        return formatPredictiveMetrics({ value: cell.getValue(), column: col.name })
       }
       if (col.name === "Fill probability") {
         const row = cell.row.original;
@@ -262,7 +267,7 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
         return <Funnel data={row} source={source} showBackfill={showBackfill} />
       }
       if (col.name === "Spend") {
-        return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), currencyKey , "standard", 0, 2)
+        return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), currencyKey, "standard", 0, 2)
       }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(
@@ -276,15 +281,15 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
     sortType: (rowA, rowB, columnId) => {
       const a = rowA.original[columnId];
       const b = rowB.original[columnId];
-      
+
       if (typeof a === 'number' && typeof b === 'number') {
         return a - b;
       }
-      
+
       if (typeof a === 'string' && typeof b === 'string') {
         return a.localeCompare(b);
       }
-      
+
       return 0;
     }
   }));

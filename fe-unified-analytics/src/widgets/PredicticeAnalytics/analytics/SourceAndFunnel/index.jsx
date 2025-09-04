@@ -71,8 +71,8 @@ const tabOptionsStyle = () => {
       props.active
         ? "2px solid #283593"
         : props.disabled
-        ? "none"
-        : "2px solid #FFFFFF"};
+          ? "none"
+          : "2px solid #FFFFFF"};
   `;
 };
 
@@ -235,7 +235,7 @@ const SourceAndFunnelWidget = ({
           <WidgetHeaderContainer>
             <Title text={configFunnel?.title || ""} />
             <Tooltip
-              text="The funnel shows the cumulative performance at each stage for the full lifecycle of your jobs."
+              text="The funnel shows the cumulative performance at each stage for the full lifecycle of your orders."
               position="right"
             >
               <Icon name="info" width={20} height={20} />

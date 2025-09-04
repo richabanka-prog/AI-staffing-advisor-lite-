@@ -34,32 +34,39 @@ const getFileName = () => {
   return fileName;
 }
 
-const DownloadReport = ({ onClose, filters, advancedFilters, advancedFiltersOptions, widgetId }) => {
+const DownloadReport = ({
+  filters,
+  advancedFilters,
+  advancedFiltersOptions,
+  widgetId,
+  source,
+  onClose,
+}) => {
   const [formData, setFormData] = useState({
     fileFormat: "csv",
-    dataSelection: "appliedFilters", 
+    dataSelection: "appliedFilters",
     fileName: getFileName(),
   });
   const [isDownloading, setIsDownloading] = useState(false);
 
   const advancedFilterSelection = useMemo(() => {
-   if (!advancedFilters?.length) return <TextBox>None</TextBox>
+    if (!advancedFilters?.length) return <TextBox>None</TextBox>
 
-   return (
-     <FiltersContainer>
-       {
-         advancedFilters?.map((item) => (
-           <FilterLabel
-             key={item.key}
-             label={`${item.key} ${item.matcher}`}
-             text={item.value.split(STRING_SEPARATOR).join(", ")}
-             disabled={true}
-           />
-         ))
-       }
-     </FiltersContainer>
-   )
- }, [advancedFilters])
+    return (
+      <FiltersContainer>
+        {
+          advancedFilters?.map((item) => (
+            <FilterLabel
+              key={item.key}
+              label={`${item.key} ${item.matcher}`}
+              text={item.label.split(STRING_SEPARATOR).join(", ")}
+              disabled={true}
+            />
+          ))
+        }
+      </FiltersContainer>
+    )
+  }, [advancedFilters])
 
   const handleInputChange = (field, value) => {
     setFormData((prev) => ({
@@ -83,7 +90,7 @@ const DownloadReport = ({ onClose, filters, advancedFilters, advancedFiltersOpti
       <Body>
         <FormSection>
           <SectionTitle>Label</SectionTitle>
-          <TextInput value={formData.fileName} disabled={true} onChange={(e) => handleInputChange("fileName", e.target.value)}/>
+          <TextInput value={formData.fileName} disabled={true} onChange={(e) => handleInputChange("fileName", e.target.value)} />
         </FormSection>
 
         <FormSection style={{ gap: "0.75rem" }}>
@@ -120,30 +127,30 @@ const DownloadReport = ({ onClose, filters, advancedFilters, advancedFiltersOpti
           <FormSection style={{ gap: "0.75rem" }}>
             <SectionTitle>Choose row data selection</SectionTitle>
             <RadioGroup>
-            <RadioOption>
-              <RadioInput
-                type="radio"
-                name="dataSelection"
-                value="appliedFilters"
-                checked={formData.dataSelection === "appliedFilters"}
-                onChange={(e) =>
-                  handleInputChange("dataSelection", e.target.value)
-                }
-              />
-              <RadioLabel>Download with applied filters</RadioLabel>
-            </RadioOption>
-            <RadioOption>
-              <RadioInput
-                type="radio"
-                name="dataSelection"
-                value="allData"
-                checked={formData.dataSelection === "allData"}
-                onChange={(e) =>
-                  handleInputChange("dataSelection", e.target.value)
-                }
-              />
-              <RadioLabel>Download entire table</RadioLabel>
-            </RadioOption>
+              <RadioOption>
+                <RadioInput
+                  type="radio"
+                  name="dataSelection"
+                  value="appliedFilters"
+                  checked={formData.dataSelection === "appliedFilters"}
+                  onChange={(e) =>
+                    handleInputChange("dataSelection", e.target.value)
+                  }
+                />
+                <RadioLabel>Download with applied filters</RadioLabel>
+              </RadioOption>
+              <RadioOption>
+                <RadioInput
+                  type="radio"
+                  name="dataSelection"
+                  value="allData"
+                  checked={formData.dataSelection === "allData"}
+                  onChange={(e) =>
+                    handleInputChange("dataSelection", e.target.value)
+                  }
+                />
+                <RadioLabel>Download entire table</RadioLabel>
+              </RadioOption>
             </RadioGroup>
           </FormSection>
         )}
@@ -158,13 +165,13 @@ const DownloadReport = ({ onClose, filters, advancedFilters, advancedFiltersOpti
         )}
       </Body>
       <Footer>
-         <Button
+        <Button
           text="Cancel"
           onClick={onClose}
           style={{
             padding: "0.5rem 1rem"
           }}
-         />
+        />
         <Button
           text={`${isDownloading ? "Downloading" : "Download"}`}
           icon={isDownloading ? "loading" : ""}

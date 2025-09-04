@@ -142,9 +142,9 @@ const InsightsRecommendations = ({
       onSelectedViewChange({ key: "client", display: "Client" })
       newView = "client"
     }
-    
+
     const updatedAdvancedFilterOptions = getAdvancedFilterOptions(suggestions, insights, advancedFilters)
-    
+
     onAdvancedFiltersChange([
       ...updatedAdvancedFilterOptions
         .filter(filter => Object.keys(filters).includes(filter.field))

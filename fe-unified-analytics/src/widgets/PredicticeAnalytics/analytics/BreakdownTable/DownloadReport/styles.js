@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../../../../constants/AppConstants";
-import { FilterLabelContainer } from "../../../../../components/common/FilterLabel/styles";
+import { FilterLabelContainer, Text } from "../../../../../components/common/FilterLabel/styles";
 
 export const DownloadReportContainer = styled.div`
   background-color: #FFFFFF;
@@ -104,6 +104,10 @@ export const FiltersContainer = styled.div`
     background: #E2E8F0;
     border-radius: 10rem;
     cursor: default;
+  }
+
+  ${Text} {
+    text-transform: capitalize;
   }
 `
 

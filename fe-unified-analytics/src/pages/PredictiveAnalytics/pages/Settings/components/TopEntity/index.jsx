@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 
 import {
@@ -17,6 +17,7 @@ import EmptyText from '../../../../../../components/common/EmptyText';
 import Icon from '../../../../../../components/common/Icon';
 import SearchBox from "../../../../../../components/common/SearchBox";
 import MultiSelect from "../../../../../../components/common/Multiselect";
+import useOnClickOutside from "../../../../../../utils/useOnClickOutside";
 
 const TopEntity = ({
   type = "client",
@@ -28,10 +29,15 @@ const TopEntity = ({
   const [isMultiSelectOpen, toggleMultiSelect] = useState(false)
   const [selectedOptions, setSelectedOptions] = useState([])
 
+  const wrapperRef = useRef(null)
+
   const entityKey = type === "client" ? "client" : "costCenter"
 
   const multiSelectOptions = useMemo(() => {
-    return suggestions?.[entityKey]?.filter(item => item.toLowerCase().includes(searchText.toLowerCase())).map(item => ({ id: item, name: item }))
+    return [...new Set(suggestions?.[entityKey])]
+      ?.filter(Boolean)
+      ?.filter(item => item.toLowerCase().includes(searchText.toLowerCase()))
+      ?.map(item => ({ id: item, name: item }))
   }, [searchText, JSON.stringify(suggestions), entityKey])
 
   const onReorder = (result) => {
@@ -53,8 +59,15 @@ const TopEntity = ({
   }
 
   useEffect(() => {
+    console.log("setting selected options value")
     setSelectedOptions(value?.map(item => ({ id: item, name: item })))
-  }, [value, multiSelectOptions])
+  }, [JSON.stringify(value)])
+
+  useOnClickOutside(wrapperRef, () => {
+    if (isMultiSelectOpen) {
+      toggleMultiSelect(false)
+    }
+  });
 
   const label = type === "client" ? "clients" : "cost centers"
 
@@ -64,24 +77,33 @@ const TopEntity = ({
         <Title>
           Select {label}(max 10)
         </Title>
-        <SearchBox
-          placeholder={`Search ${label}`}
-          value={searchText}
-          onChange={(value) => setSearchText(value)}
-          onClick={() => toggleMultiSelect(!isMultiSelectOpen)}
-        />
-        {
-          isMultiSelectOpen && (
-            <MultiSelect
-              options={multiSelectOptions}
-              selected={selectedOptions}
-              max={10}
-              className="EntityMultiSelect"
-              onSubmit={handleMultiSelectChange}
-              onClose={() => toggleMultiSelect(false)}
-            />
-          )
-        }
+        <div ref={wrapperRef} >
+          <SearchBox
+            placeholder={`Search ${label}`}
+            value={searchText}
+            clearIcon={true}
+            autoFocus={false}
+            onChange={setSearchText}
+            onClick={() => {
+              if (!isMultiSelectOpen) {
+                toggleMultiSelect(true)
+              }
+            }}
+          />
+          {
+            isMultiSelectOpen && (
+              <MultiSelect
+                options={multiSelectOptions}
+                selected={selectedOptions}
+                max={10}
+                showSelectedAtTop={true}
+                className="EntityMultiSelect"
+                onSubmit={handleMultiSelectChange}
+                onClose={() => { }}
+              />
+            )
+          }
+        </div>
       </Header>
       <Body>
         <DragDropContext onDragEnd={onReorder}>

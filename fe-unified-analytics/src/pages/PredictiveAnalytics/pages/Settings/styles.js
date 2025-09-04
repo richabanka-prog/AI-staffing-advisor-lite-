@@ -75,6 +75,7 @@ export const Content = styled.div`
   flex: 1;
   height: 100%;
   overflow: auto;
+  padding-bottom: 1.5rem;
 `
 export const Section = styled.div`
   display: flex;

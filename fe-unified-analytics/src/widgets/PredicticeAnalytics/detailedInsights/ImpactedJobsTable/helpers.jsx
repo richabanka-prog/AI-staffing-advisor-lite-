@@ -143,38 +143,38 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
   const currencyKey = getCurrencyKey(data);
 
   const dimensions = selections?.dimensions || IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.dimensions;
-  
+
   const metrics = selections?.metrics || IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS.metrics;
-  
+
   const columnsSelected = {
     dimensions,
     metrics,
     order: parseColumnOrderByColumns({ dimensions, metrics, order: selections?.order })
   };
-  
-  const selectedColumns = columnsSelected.order?.length 
+
+  const selectedColumns = columnsSelected.order?.length
     ? columnsSelected.order.flatMap(orderGroup => orderGroup.options || [])
     : [
-        ...dimensions.flatMap(dim => dim.options) || [],
-        ...metrics.flatMap(metric => metric.options) || []
-      ];
-  
+      ...dimensions.flatMap(dim => dim.options) || [],
+      ...metrics.flatMap(metric => metric.options) || []
+    ];
+
   return selectedColumns.map((col, index) => ({
-    header: col.name === "Funnel" 
-    ? (headerProps) => (
-        <FunnelHeader 
-          onToggleBackfill={toggleBackfill} 
-          showBackfill={showBackfill} 
+    header: col.name === "Funnel"
+      ? (headerProps) => (
+        <FunnelHeader
+          onToggleBackfill={toggleBackfill}
+          showBackfill={showBackfill}
           headerProps={headerProps}
           header={col.name}
         />
       )
-    : col.name === "Order title" ? () => (
-      <HeaderTitle>
-        <HeaderTitleText>{`${col.name}`}</HeaderTitleText>
-        <HeaderTitleSubText>Order id</HeaderTitleSubText>
-      </HeaderTitle>
-    ) : col.name,
+      : col.name === "Order title" ? () => (
+        <HeaderTitle>
+          <HeaderTitleText>{`${col.name}`}</HeaderTitleText>
+          <HeaderTitleSubText>Order id</HeaderTitleSubText>
+        </HeaderTitle>
+      ) : col.name,
     accessorFn: (row) => row[col.key],
     id: JSON.stringify(col),
     backgroundColor: "#F9FAFB",
@@ -240,18 +240,17 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
     sortType: (rowA, rowB, columnId) => {
       const a = rowA.original[columnId];
       const b = rowB.original[columnId];
-      
+
       if (typeof a === 'number' && typeof b === 'number') {
         return a - b;
       }
-      
+
       if (typeof a === 'string' && typeof b === 'string') {
         return a.localeCompare(b);
       }
-      
+
       return 0;
     },
-    size: col.size || 80,
   }));
 };
 
@@ -291,6 +290,6 @@ export const parseColumnOrderByColumns = ({ dimensions, metrics, order, columnsR
 export const parsePinnedColumns = (columns) => {
   if (!columns?.order?.length) return []
   return columns.order?.[0].options
-    .map(item => ({ ...item}))
+    .map(item => ({ ...item }))
     .map(item => JSON.stringify(item))
 }

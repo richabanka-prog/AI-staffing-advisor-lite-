@@ -29,18 +29,16 @@ const Withdrawal = ({ data, config }) => {
     <WithdrawalContainer>
       <Header>
         <Title text={config.title || ""} />
-        <LegendsContainer>
-          {
-            PLOT_LEGENDS.map(legend => (
-              <LegendItem key={legend.label}>
-                {/* <Bullet color={legend.color} />
-                <Bullet color={legend.color} /> */}
-                <LegendLabel>{legend.label}</LegendLabel>
+        {
+          !!data?.[0]?.[config.entityWithdrawalKey] && (
+            <LegendsContainer>
+              <LegendItem>
+                <LegendLabel>Average withdrawal rate</LegendLabel>
                 <LegendValue>{formatPredictiveMetrics({ value: data?.[0]?.[config.entityWithdrawalKey], column: "withdrawal" })}</LegendValue>
               </LegendItem>
-            ))
-          }
-        </LegendsContainer>
+            </LegendsContainer>
+          )
+        }
       </Header>
       <Body>
         {

@@ -13,7 +13,9 @@ export const constructTrendChart = ({
 }) => {
   if (!data?.length || !config || !dimension || !metric || !entity) return null
 
-  const filteredData = data.filter(item => item[dimension?.column] === entity)
+  const filteredData = data
+    .filter(item => item[dimension?.column] === entity)
+    .sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
   const categories = [...new Set(filteredData.map(item => item[config?.dateKey]))].filter(Boolean)
   const labels = [...new Set(filteredData.map(item => item[config?.labelKey]))].filter(Boolean)
 

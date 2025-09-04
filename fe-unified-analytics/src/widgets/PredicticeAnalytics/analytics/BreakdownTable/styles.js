@@ -14,7 +14,7 @@ export const BreakdownTableContainer = styled.div`
   flex: 1;
 
   ${SearchBoxContainer} {
-    width: 50%;
+    width: 80%;
   }
 `;
 export const Header = styled.div`

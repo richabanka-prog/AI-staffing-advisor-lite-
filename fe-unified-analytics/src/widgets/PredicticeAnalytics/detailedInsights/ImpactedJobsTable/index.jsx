@@ -20,10 +20,10 @@ import Modal from "../../../../components/common/Modal";
 import ColumnSelection from "../../../../components/ColumnSelection";
 import PerformanceFilters from "./PerformanceFilters"
 
-import { 
-  getColumnsFromSelections, 
-  IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS, 
-  IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS, 
+import {
+  getColumnsFromSelections,
+  IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS,
+  IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS,
   JOB_FILTERS,
   parseColumnOrderByColumns,
   parsePinnedColumns
@@ -48,7 +48,7 @@ const ImpactedJobs = ({
   const [selectedFilter, setSelectedFilter] = useState(null)
   const [showBackfill, toggleBackfill] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
-  
+
   const {
     globalFilters,
   } = useGlobalFiltersStore(
@@ -69,8 +69,8 @@ const ImpactedJobs = ({
       }
     }
     if (!searchedTableText) return ordersBy
-    return ordersBy.filter(item => 
-      item?.["Job Title"]?.toLowerCase().includes(searchedTableText.toLowerCase()) || 
+    return ordersBy.filter(item =>
+      item?.["Job Title"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
       item?.["Job Category"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
       item?.["Location"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
       item?.["Job ID"]?.toLowerCase().includes(searchedTableText.toLowerCase())
@@ -98,10 +98,10 @@ const ImpactedJobs = ({
     return {
       dimensions: selectedDimensions,
       metrics: selectedMetrics,
-      order: parseColumnOrderByColumns({ 
-        dimensions: selectedDimensions, 
-        metrics: selectedMetrics, 
-        order: columnSelections?.order 
+      order: parseColumnOrderByColumns({
+        dimensions: selectedDimensions,
+        metrics: selectedMetrics,
+        order: columnSelections?.order
       })
     }
   }, [columnSelections])
@@ -119,6 +119,10 @@ const ImpactedJobs = ({
     }
   }, [data, globalFilters])
 
+  useEffect(() => {
+    setSelectedFilter(JOB_FILTERS[0])
+  }, [])
+
   return (
     <ImpactedJobsContainer>
       <Header>
@@ -126,8 +130,10 @@ const ImpactedJobs = ({
           <SearchBox
             placeholder={"Search by order title, order id, location, category, etc"}
             value={searchedTableText}
+            clearIcon={true}
+            autoFocus={false}
             onChange={setSearchedTableText}
-            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "30%" }}
+            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
           />
           <PerformanceButtonContainer>
             <PerformanceFilters
@@ -136,8 +142,8 @@ const ImpactedJobs = ({
               onChange={setSelectedFilter}
             />
             <ButtonsContainer>
-              <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{cursor: "pointer"}}/>
-              <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{cursor: "pointer"}}/>
+              <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{ cursor: "pointer" }} />
+              <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{ cursor: "pointer" }} />
             </ButtonsContainer>
           </PerformanceButtonContainer>
         </SubHeaderContainer>
@@ -173,10 +179,10 @@ const ImpactedJobs = ({
       }
       {
         isDownloadReportOpen && (
-          <Modal position="center" className="DownloadReportModal" onClose={toggleDownloadReport} modalDialogStyle={{ height: "100vh"}}>
-            <DownloadReport 
+          <Modal position="center" className="DownloadReportModal" onClose={toggleDownloadReport} modalDialogStyle={{ height: "100vh" }}>
+            <DownloadReport
               filters={filters}
-              onClose={() => toggleDownloadReport(false)} 
+              onClose={() => toggleDownloadReport(false)}
               widgetId="predictive_analytics_table_nested_pre_prod"
             />
           </Modal>
@@ -184,7 +190,7 @@ const ImpactedJobs = ({
       }
       {
         isColumnSelectionOpen && (
-          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection} modalDialogStyle={{ height: "100vh"}}>
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection} modalDialogStyle={{ height: "100vh" }}>
             <ColumnSelection
               dimensions={IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS.dimensions}
               metrics={IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS.metrics}

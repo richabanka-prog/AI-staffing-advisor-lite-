@@ -273,7 +273,8 @@ const DataTable = ({
                         style: {
                           width: cell.column.getSize(),
                           // left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
-                          position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static"
+                          position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static",
+                          zIndex: columns.find(col => col.id === cell.column.id)?.isPinned ? "2" : "1"
                         },
                         isPinned: columns.find(col => col.id === cell.column.id)?.isPinned,
                         isLast: index === (self.length - 1)

@@ -23,7 +23,8 @@ const constructChart = (data, config) => {
     return data
   })()
 
-  if (!parsedData?.length) return null
+  const isEmpty = parsedData?.every(item => !item[config?.key])
+  if (!parsedData?.length || isEmpty) return null
   const sortedData = parsedData.sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
 
   return {

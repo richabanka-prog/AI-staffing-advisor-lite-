@@ -88,12 +88,14 @@ const BreakdownTable = ({
           <SearchBox
             placeholder={"Search by order title, order id, category, etc"}
             value={searchText}
+            autoFocus={false}
+            clearIcon={true}
             onChange={setSearchText}
-            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "30%" }}
+            searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
           />
           <ButtonsContainer>
-            <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{cursor: "pointer"}}/>
-            <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{cursor: "pointer"}}/>
+            <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{ cursor: "pointer" }} />
+            <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{ cursor: "pointer" }} />
           </ButtonsContainer>
         </SubHeaderContainer>
       </Header>
@@ -128,10 +130,10 @@ const BreakdownTable = ({
       }
       {
         isDownloadReportOpen && (
-          <Modal position="center" className="DownloadReportModal" onClose={toggleDownloadReport} modalDialogStyle={{ height: "100vh"}}>
-            <DownloadReport 
-              onClose={() => toggleDownloadReport(false)} 
-              filters={combinedFilters} 
+          <Modal position="center" className="DownloadReportModal" onClose={toggleDownloadReport} modalDialogStyle={{ height: "100vh" }}>
+            <DownloadReport
+              onClose={() => toggleDownloadReport(false)}
+              filters={combinedFilters}
               advancedFilters={advancedFilters}
               advancedFiltersOptions={advancedFiltersOptions}
               widgetId="predictive_analytics_job_performance_table_pre_prod"
@@ -141,7 +143,7 @@ const BreakdownTable = ({
       }
       {
         isColumnSelectionOpen && (
-          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection} modalDialogStyle={{ height: "100vh"}}>
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection} modalDialogStyle={{ height: "100vh" }}>
             <ColumnSelection
               dimensions={BREAKDOWN_TABLE_COLUMN_DEFAULTS.dimensions}
               metrics={BREAKDOWN_TABLE_COLUMN_DEFAULTS.metrics}
@@ -153,7 +155,7 @@ const BreakdownTable = ({
           </Modal>
         )
       }
-      
+
     </BreakdownTableContainer>
   );
 };

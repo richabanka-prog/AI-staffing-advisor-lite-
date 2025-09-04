@@ -18,6 +18,8 @@ import {
   Content,
 } from "./styles";
 
+import WidgetEmptyState from "../../../../../../components/common/WidgetEmptyState";
+
 import { getClientChart, getCostCenterChart } from "./helpers";
 
 const LEGENDS = [
@@ -39,17 +41,35 @@ const Overview = ({ data, config, filters, onFilterChange }) => {
         <Section style={{ borderLeft: "none" }}>
           <SectionHeader>Clients</SectionHeader>
           <Body>
-            <ChartContainer>
-              <Chart options={clientChart} />
-            </ChartContainer>
+            {
+              !!clientChart && (
+                <ChartContainer>
+                  <Chart options={clientChart} />
+                </ChartContainer>
+              )
+            }
+            {
+              !clientChart && (
+                <WidgetEmptyState />
+              )
+            }
           </Body>
         </Section>
         <Section style={{ borderLeft: "none", borderRight: "none" }}>
           <SectionHeader>Cost centers</SectionHeader>
           <Body>
-            <ChartContainer>
-              <Chart options={costCenterChart} />
-            </ChartContainer>
+            {
+              !!costCenterChart && (
+                <ChartContainer>
+                  <Chart options={costCenterChart} />
+                </ChartContainer>
+              )
+            }
+            {
+              !costCenterChart && (
+                <WidgetEmptyState />
+              )
+            }
           </Body>
         </Section>
       </Content>

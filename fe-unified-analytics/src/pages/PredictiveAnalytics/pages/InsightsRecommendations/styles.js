@@ -27,8 +27,10 @@ export const FiltersContainer = styled.div`
 export const RightContainer = styled.div`
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 1rem;
   padding-right: 1rem;
+  flex: 1;
 
   ${Base} {
     background-color: #C5CAE9;

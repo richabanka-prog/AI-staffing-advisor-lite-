@@ -23,20 +23,20 @@ const parseOrderMap = (orderMapString, errorContext) => {
   }
 };
 
-const filterByCategory = (data, category, targetValue) => 
-  data.filter(insight => 
-    insight.Category !== category || 
+const filterByCategory = (data, category, targetValue) =>
+  data.filter(insight =>
+    insight.Category !== category ||
     insight.Entity.toLowerCase() === targetValue.toLowerCase()
   );
 
-const filterByPriority = (data, priorityValue) => 
-  data.filter(insight => 
+const filterByPriority = (data, priorityValue) =>
+  data.filter(insight =>
     insight.Priority.toLowerCase() === priorityValue.toLowerCase()
   );
 
 const getClientsFilteredData = (data, filters) => {
   if (!filters?.length) return data;
-  
+
   let filteredData = data;
   const clientFilter = findFilter(filters, ["Client", "client"]);
   const costCenterFilter = findFilter(filters, ["Cost center", "costCenter"]);
@@ -48,29 +48,29 @@ const getClientsFilteredData = (data, filters) => {
 
   if (costCenterFilter) {
     if (!clientFilter) {
-      const costCenterInsight = data.find(insight => 
+      const costCenterInsight = data.find(insight =>
         insight.Category === "cost_center" && insight.Entity === costCenterFilter.value
       );
 
       if (costCenterInsight?.["Client Order Map"]) {
         const allowedClients = Object.keys(parseOrderMap(costCenterInsight["Client Order Map"], "Client Order Map"));
-        filteredData = filteredData.filter(insight => 
-          insight.Category !== "client" || 
+        filteredData = filteredData.filter(insight =>
+          insight.Category !== "client" ||
           allowedClients.some(client => client.toLowerCase() === insight.Entity.toLowerCase())
         );
       }
     } else {
-      const clientInsight = data.find(insight => 
-        insight.Category === "client" && 
+      const clientInsight = data.find(insight =>
+        insight.Category === "client" &&
         insight.Entity.toLowerCase() === clientFilter.value.toLowerCase()
       );
 
       if (clientInsight?.["Cost Center Order Map"]) {
         const allowedCostCenters = Object.keys(parseOrderMap(clientInsight["Cost Center Order Map"], "Cost Center Order Map"));
-        const isCostCenterValid = allowedCostCenters.some(costCenter => 
+        const isCostCenterValid = allowedCostCenters.some(costCenter =>
           costCenter.toLowerCase() === costCenterFilter.value.toLowerCase()
         );
-        
+
         if (!isCostCenterValid) {
           filteredData = filteredData.filter(insight => insight.Category !== "client");
         }
@@ -87,7 +87,7 @@ const getClientsFilteredData = (data, filters) => {
 
 const getCostCenterFilteredData = (data, filters) => {
   if (!filters?.length) return data;
-  
+
   let filteredData = data;
   const clientFilter = findFilter(filters, ["Client", "client"]);
   const costCenterFilter = findFilter(filters, ["Cost center", "costCenter"]);
@@ -99,23 +99,23 @@ const getCostCenterFilteredData = (data, filters) => {
 
   if (clientFilter) {
     if (!costCenterFilter) {
-      const clientInsight = data.find(insight => 
-        insight.Category === "client" && 
+      const clientInsight = data.find(insight =>
+        insight.Category === "client" &&
         insight.Entity.toLowerCase() === clientFilter.value.toLowerCase()
       );
 
       if (clientInsight?.["Cost Center Order Map"]) {
         const allowedCostCenters = Object.keys(parseOrderMap(clientInsight["Cost Center Order Map"], "Cost Center Order Map"));
-        filteredData = filteredData.filter(insight => 
-          insight.Category !== "cost_center" || 
-          allowedCostCenters.some(costCenter => 
+        filteredData = filteredData.filter(insight =>
+          insight.Category !== "cost_center" ||
+          allowedCostCenters.some(costCenter =>
             costCenter.toLowerCase() === insight.Entity.toLowerCase()
           )
         );
       }
     } else {
-      filteredData = filteredData.filter(insight => 
-        insight.Category !== "cost_center" || 
+      filteredData = filteredData.filter(insight =>
+        insight.Category !== "cost_center" ||
         insight.Entity.toLowerCase() === costCenterFilter.value.toLowerCase()
       );
     }
@@ -129,15 +129,15 @@ const getCostCenterFilteredData = (data, filters) => {
 };
 
 const getFilteredLegends = (filters) => {
-  const hasPriorityFilter = filters && filters.some(filter => 
+  const hasPriorityFilter = filters && filters.some(filter =>
     filter.key === "Priority" || filter.field === "priority"
   );
 
   if (hasPriorityFilter) {
-    const priorityFilter = filters.find(filter => 
+    const priorityFilter = filters.find(filter =>
       filter.key === "Priority" || filter.field === "priority"
     );
-    return LEGENDS.filter(legend => 
+    return LEGENDS.filter(legend =>
       legend.key.toLowerCase() === priorityFilter.value.toLowerCase()
     );
   }
@@ -146,6 +146,8 @@ const getFilteredLegends = (filters) => {
 };
 
 export const getClientChart = (data, config, filters, onFilterChange) => {
+  if (!data?.length || !config) return null;
+
   const filteredData = getClientsFilteredData(data, filters);
   const categories = [...new Set(filteredData
     .filter(insight => insight.Category === "client")
@@ -164,6 +166,8 @@ export const getClientChart = (data, config, filters, onFilterChange) => {
       }
       return bScore - aScore
     })
+
+  if (!sortedCategories?.length) return null;
 
   const chart = {
     chart: {
@@ -259,6 +263,8 @@ export const getClientChart = (data, config, filters, onFilterChange) => {
 }
 
 export const getCostCenterChart = (data, config, filters, onFilterChange) => {
+  if (!data?.length || !config) return null;
+
   const filteredData = getCostCenterFilteredData(data, filters);
   const categories = [...new Set(filteredData
     .filter(insight => insight.Category === "cost_center")
@@ -277,6 +283,7 @@ export const getCostCenterChart = (data, config, filters, onFilterChange) => {
       }
       return bScore - aScore
     })
+  if (!sortedCategories?.length) return null;
 
   const chart = {
     chart: {
