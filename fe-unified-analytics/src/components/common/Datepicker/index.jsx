@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import DatePicker from 'react-datepicker';
-import { isSameDay, format, compareAsc, endOfToday, startOfDay, startOfToday } from 'date-fns';
+import { isSameDay, format, compareAsc, endOfToday, startOfDay, startOfToday, endOfDay, isBefore, isAfter } from 'date-fns';
 import { useShallow } from "zustand/react/shallow";
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -17,6 +17,8 @@ import { getScreenName } from '../../../utils/helpers';
 import { useGlobalDataStore } from "../../../stores/global";
 import { getWeekOptionsForYear } from './helpers';
 import { formatDate } from '../../../utils/dateHelpers';
+
+const BANNER_TEXT = "Showing the latest snapshot available as of Jun 23. To analyze trends, select a different date range."
 
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
@@ -56,18 +58,18 @@ const Datepicker = ({
         key: "latest",
         display: "Up to latest data",
         getDateRange: () => {
-          return [startOfToday(), endOfToday()];
+          return [startOfDay(maxDate), endOfDay(maxDate)];
         },
         getDateFilterString: () => {
-          return `${formatDate(startOfToday(), "start")} to ${formatDate(
-            endOfToday(),
+          return `${formatDate(startOfDay(maxDate), "start")} to ${formatDate(
+            endOfDay(maxDate),
             "end"
           )}`;
         },
       },
       ...DATE_OPTIONS.slice(1)
     ]
-  }, [showLatestOption])
+  }, [showLatestOption, maxDate])
 
   const onOptionChange = (opt) => {
     if (opt.key === "week") {
@@ -108,6 +110,13 @@ const Datepicker = ({
   }
 
   const isValid = useMemo(() => {
+    if (!!minDate && !!maxDate) {
+      const isMinValid = (isSameDay(dateRange?.[0], minDate) || isAfter(dateRange?.[0], minDate)) && (isSameDay(dateRange?.[0], maxDate) || isBefore(dateRange?.[0], maxDate))
+      const isMaxValid = (isSameDay(dateRange?.[1], maxDate) || isBefore(dateRange?.[1], maxDate)) && (isSameDay(dateRange?.[1], minDate) || isAfter(dateRange?.[1], minDate))
+      if (!isMinValid || !isMaxValid) {
+        return false
+      }
+    }
     if (!!dateOption) {
       if (dateOption.key === 'custom') {
         return dateRange?.every(item => item != null)
@@ -115,7 +124,7 @@ const Datepicker = ({
       return true;
     }
     return false
-  }, [dateRange, dateOption]);
+  }, [dateRange, dateOption, minDate, maxDate]);
 
   const weeks = getWeekOptionsForYear(weekStart)
 

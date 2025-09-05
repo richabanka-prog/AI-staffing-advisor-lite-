@@ -214,7 +214,7 @@ const Settings = ({
               onError={setError}
             />
           </Accordian>
-          <Accordian
+          {/* <Accordian
             title="Health status Thresholds"
             icon="chart-in-box"
             subtitle="Configure score breakpoints for each health status(0.0 to 1.0)"
@@ -227,7 +227,7 @@ const Settings = ({
               }}
               onError={setError}
             />
-          </Accordian>
+          </Accordian> */}
           <Section ref={insightsRef}>
             Insights<Line />
           </Section>

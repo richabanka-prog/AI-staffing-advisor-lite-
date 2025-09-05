@@ -220,11 +220,6 @@ const Analytics = ({
         )} to ${formatDate(endOfWeek(new Date(), { weekStartsOn: weekStart }), "end")}`
       }
     }
-    if (option.key === "custom") {
-      const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
-      if (date === dateOption.getDateFilterString()) {
-      }
-    }
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
       Date: date,

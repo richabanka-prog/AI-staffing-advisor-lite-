@@ -439,3 +439,15 @@ export const CalendarButton = styled.button`
     font-size: 1.1rem;
   }
 `;
+
+export const Banner = styled.div`
+  border: 1px solid #90CAF9;
+  background-color: #E3F2FD;
+  padding: 0.8rem;
+  border-radius: 0.4rem;
+  display: flex;
+  gap: 0.5rem;
+  color: #3D4759;
+  font-weight: 400;
+  font-size: 0.8rem;
+`;

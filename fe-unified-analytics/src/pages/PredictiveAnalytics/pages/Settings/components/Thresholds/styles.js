@@ -41,7 +41,7 @@ export const RangeInput = styled.input`
   
   &:focus {
     outline: none;
-    border-color: #3182ce;
+    border-color: ${props => props.error ? "#D32F2F" : "#3182ce"};
     box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
   }
   

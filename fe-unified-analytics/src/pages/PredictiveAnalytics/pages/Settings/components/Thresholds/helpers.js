@@ -33,7 +33,7 @@ export const validateRange = (ranges) => {
       }
     } else {
       const prev = ranges[index - 1]
-      if (range.min < prev.max) {
+      if (range.min !== prev.max) {
         return {
           id: range.id, field: "min", message: "Min should be same as max of previous stage"
         }
@@ -45,7 +45,11 @@ export const validateRange = (ranges) => {
         }
         break
       }
-      // if (range.max)
+      if (range.min > range.max) {
+        return {
+          id: range.id, field: "min", message: "Min should be less than max"
+        }
+      }
     }
   }
   return null
