@@ -137,20 +137,20 @@ export const CONFIG = {
       column: "Fill Probability",
       label: "Fill Probability (%)"
     },
-    // {
-    //   "key": "risk",
-    //   "display": "Risk score",
-    //   type: "percentage",
-    //   column: "Risk",
-    //   label: "Risk (%)"
-    // },
     {
-      "key": "overall^_health",
-      "display": "Overall health",
+      "key": "risk",
+      "display": "Risk score",
       type: "percentage",
-      column: "Overall health",
-      label: "Overall health (%)"
-    }
+      column: "Risk",
+      label: "Risk (%)"
+    },
+    // {
+    //   "key": "overall^_health",
+    //   "display": "Overall health",
+    //   type: "percentage",
+    //   column: "Overall health",
+    //   label: "Overall health (%)"
+    // }
   ],
   filterTargets: [
     { globalKey: "breakdownByDimension", localKey: "dimension" },

@@ -16,7 +16,7 @@ import {
 
 const WIDGET_LOCAL_FILTERS = {
   breakdownByDimension: "client",
-  breakdownByMetric: "overall^_health",
+  breakdownByMetric: "risk",
   performanceAnalysisDimension: "client",
   sourceAndFunnelSourceType: "Sponsored",
   tableSourceType: "Sponsored"

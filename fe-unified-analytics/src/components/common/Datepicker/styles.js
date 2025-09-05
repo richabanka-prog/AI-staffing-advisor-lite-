@@ -45,6 +45,7 @@ export const DatepickerContainer = styled.div`
       }
 
       .react-datepicker__month-container {
+        margin-top: 5rem;
 
         .react-datepicker__week {
           display: flex;
@@ -145,7 +146,7 @@ export const DatepickerContainer = styled.div`
         }
       }
       .react-datepicker__navigation {
-        top: 20px;
+        top: 90px;
       }
       .react-datepicker__navigation--previous {
         left: 25.5%;
@@ -450,4 +451,9 @@ export const Banner = styled.div`
   color: #3D4759;
   font-weight: 400;
   font-size: 0.8rem;
+  position: absolute;
+  top: 4%;
+  left: 13rem;
+  max-width: 30rem;
+  white-space: normal;
 `;

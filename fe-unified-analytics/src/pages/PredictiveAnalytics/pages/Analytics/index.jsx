@@ -338,7 +338,6 @@ const Analytics = ({
                 !!widgets[3]?.length && (
                   <Row>
                     {
-                      // Check if any widget in row 3 is loading
                       widgets[3]?.some(widget => loaders[widget.widgetId]) ?
                         Load("1", "source-funnel-combined") : (
                           <SkeletonContainer style={{ flex: "1" }}>

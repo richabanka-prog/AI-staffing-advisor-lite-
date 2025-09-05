@@ -15,6 +15,7 @@ export const constructTrendChart = ({
 
   const filteredData = data
     .filter(item => item[dimension?.column] === entity)
+    .filter(item => item[config?.prevCurrentKey] === "Current")
     .sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
   const categories = [...new Set(filteredData.map(item => item[config?.dateKey]))].filter(Boolean)
   const labels = [...new Set(filteredData.map(item => item[config?.labelKey]))].filter(Boolean)
@@ -54,7 +55,11 @@ export const constructTrendChart = ({
             month: "short",
             timeZone: "UTC",
           });
-          return `${day} ${month}`;
+          return renderToStaticMarkup(
+            <WidgetLabelText style={{ maxWidth: "150px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "right" }}>
+              {`${day} ${month}`}
+            </WidgetLabelText>
+          )
         }
       },
     },

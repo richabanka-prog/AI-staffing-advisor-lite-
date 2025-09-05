@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import DatePicker from 'react-datepicker';
-import { isSameDay, format, compareAsc, endOfToday, startOfDay, startOfToday, endOfDay, isBefore, isAfter } from 'date-fns';
+import { isSameDay, format, compareAsc, endOfToday, startOfDay, startOfToday, endOfDay, isBefore, isAfter, isValid as isValidDate } from 'date-fns';
 import { useShallow } from "zustand/react/shallow";
 import 'react-datepicker/dist/react-datepicker.css';
 
-import { DatepickerContainer, OptionsContainer, ButtonsContainer, CalendarButton, Option } from './styles';
+import { DatepickerContainer, OptionsContainer, ButtonsContainer, CalendarButton, Option, Banner } from './styles';
 
 import Icon from "../Icon"
 import CustomInput from "./CustomInput"
@@ -18,7 +18,7 @@ import { useGlobalDataStore } from "../../../stores/global";
 import { getWeekOptionsForYear } from './helpers';
 import { formatDate } from '../../../utils/dateHelpers';
 
-const BANNER_TEXT = "Showing the latest snapshot available as of Jun 23. To analyze trends, select a different date range."
+const BANNER_TEXT = ["Showing the latest snapshot available as of", ". To analyze trends, select a different date range."]
 
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
@@ -381,6 +381,13 @@ const Datepicker = ({
                           toggleWeekOption(false)
                         }}
                       />
+                    )
+                  }
+                  {
+                    !!showLatestOption && (
+                      <Banner>
+                        {`${BANNER_TEXT[0]} ${isValidDate(maxDate) ? format(maxDate, "dd MMM yyyy") : ""}${BANNER_TEXT[1]}`}
+                      </Banner>
                     )
                   }
                   <ButtonsContainer>

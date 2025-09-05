@@ -10,9 +10,9 @@ import {
 const WIDGET_LOCAL_FILTERS = {
   topEntityType: "client",
   jobHealthDimension: "client",
-  jobHealthMetric: "time^_to^_fill",
+  jobHealthMetric: "risk",
   regionHealthDimension: "client",
-  regionHealthMetric: "time^_to^_fill",
+  regionHealthMetric: "risk",
 }
 
 export const WIDGETS_CONFIG_MAP = {

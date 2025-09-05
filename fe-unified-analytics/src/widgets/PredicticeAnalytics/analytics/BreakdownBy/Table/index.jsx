@@ -45,10 +45,12 @@ const Legends = ({
         title: category,
         display: category.toLocaleLowerCase().charAt(0).toUpperCase() + category.toLocaleLowerCase().slice(1),
         value: isNaN(metricValue) ? "" : formatPredictiveMetrics({ value: metricValue, column: metric.display }),
+        rawValue: isNaN(metricValue) ? 0 : metricValue,
         trend: 2,
         trendIcon: "greenUp"
       }
     })
+      .sort((a, b) => b.rawValue - a.rawValue)
   }, [data, metric, dimension, searchText])
 
   return (

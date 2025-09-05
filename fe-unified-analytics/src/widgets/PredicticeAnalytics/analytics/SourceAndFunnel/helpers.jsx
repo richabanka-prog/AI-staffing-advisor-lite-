@@ -160,6 +160,15 @@ export const constructFunnelChart = ({ data, config }) => {
   ].filter(Boolean);
   const series = [
     {
+      name: "Backfill",
+      data: categories.map((category) => ({
+        y: data.find((item) => item[config.titleKey] === category)?.[
+          config.backfillStatKey
+        ],
+        color: "#CBD5E0",
+      })),
+    },
+    {
       name: config.title,
       data: categories.map((category, index) => ({
         y: data.find((item) => item[config.titleKey] === category)?.[
@@ -173,7 +182,11 @@ export const constructFunnelChart = ({ data, config }) => {
   const chartOptions = {
     chart: {
       type: "bar",
-      height: categories.length * 50,
+      height: 300,
+      scrollablePlotArea: {
+        minHeight: series?.[0]?.data?.length * 50,
+        opacity: 1
+      },
       backgroundColor: "transparent",
       options3d: {
         enabled: true,
@@ -211,6 +224,7 @@ export const constructFunnelChart = ({ data, config }) => {
         pointWidth: 50,
         pointPadding: 0.1,
         depth: 100,
+        stacking: "normal",
         // groupZPadding: 20,
         states: {
           hover: {
@@ -228,8 +242,19 @@ export const constructFunnelChart = ({ data, config }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
+        const [p1, p2] = this.points
+        const multiSeriesList = [
+          {
+            label: "Normal",
+            value: p1.y.toLocaleString()
+          },
+          {
+            label: "Backfill",
+            value: p2.y.toLocaleString()
+          },
+        ];
         return renderToStaticMarkup(
-          <ChartTooltip label={this.x} value={this.y.toLocaleString()} />
+          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
         );
       },
     },
