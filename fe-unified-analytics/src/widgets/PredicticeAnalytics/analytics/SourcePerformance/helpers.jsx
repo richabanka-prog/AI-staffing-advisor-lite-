@@ -75,6 +75,10 @@ export const constructChart = ({ data, config, metric, type }) => {
     chart: {
       height: 280,
       backgroundColor: 'transparent',
+      scrollablePlotArea: {
+        minWidth: data.length * 50,
+        scrollPositionX: 0,
+      },
     },
     title: {
       text: null,
@@ -85,15 +89,21 @@ export const constructChart = ({ data, config, metric, type }) => {
       lineWidth: 1,
       tickLength: 0,
       labels: {
-        useHTML: true,
-        formatter: function () {
-          return renderToStaticMarkup(
-            <WidgetLabelText>
-              {this.value.toLocaleLowerCase()}
-            </WidgetLabelText>
-          )
-        }
-      }
+        style: {
+          fontSize: "12px",
+          color: "#777777",
+        },
+      },
+      // labels: {
+      //   useHTML: true,
+      //   formatter: function () {
+      //     return renderToStaticMarkup(
+      //       <WidgetLabelText>
+      //         {this.value.toLocaleLowerCase()}
+      //       </WidgetLabelText>
+      //     )
+      //   }
+      // }
     },
     yAxis: [
       {

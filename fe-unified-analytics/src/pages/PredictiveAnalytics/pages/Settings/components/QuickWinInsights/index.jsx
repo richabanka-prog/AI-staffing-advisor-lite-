@@ -12,16 +12,21 @@ import {
   RiskLevelSelect,
   Option,
   Label,
+  ErrorBanner
 } from "./styles";
 
+import Icon from "../../../../../../components/common/Icon";
 import Checkbox from "../../../../../../components/common/Checkbox";
 
 import { RISK_LABEL_MAP } from "../../../../constants";
+import { validateQuickWinInsights } from "./helpers";
 
 const QuickWinInsights = ({
   value,
-  onChange
+  onChange,
+  onError
 }) => {
+  const [errorMessage, setErrorMessage] = useState(null)
   const [quickWins, setQuickWins] = useState({
     fillProbabilityRequired: 90,
     maximumTimeToFill: 7,
@@ -31,20 +36,41 @@ const QuickWinInsights = ({
 
   useEffect(() => {
     setQuickWins(qw => ({
-      fillProbabilityRequired: value?.fillProbabilityRequired || qw?.fillProbabilityRequired,
-      maximumTimeToFill: value?.maximumTimeToFill || qw?.maximumTimeToFill,
-      minimumPercentageOfJobs: value?.minimumPercentageOfJobs || qw?.minimumPercentageOfJobs,
+      fillProbabilityRequired: value?.fillProbabilityRequired || "",
+      maximumTimeToFill: value?.maximumTimeToFill || "",
+      minimumPercentageOfJobs: value?.minimumPercentageOfJobs || "",
       allowedRiskLevels: value?.allowedRiskLevels || []
     }))
   }, [value])
 
+  useEffect(() => {
+    setErrorMessage(validateQuickWinInsights(quickWins))
+  }, [JSON.stringify(quickWins), setErrorMessage])
+
+  useEffect(() => {
+    if (errorMessage) {
+      onError(true)
+    } else {
+      onError(false)
+    }
+  }, [errorMessage])
+
   return (
     <QuickWinInsightsContainer>
+      {
+        errorMessage && (
+          <ErrorBanner>
+            <Icon name="warning-filled-red" />
+            {errorMessage?.message}
+          </ErrorBanner>
+        )
+      }
       <Section>
         <Text>Fill probability required for a order to be quick win</Text>
         <InputContainer>
           <Input
             type="number"
+            step="1"
             min="0"
             max="100"
             value={quickWins?.fillProbabilityRequired}

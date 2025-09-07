@@ -112,10 +112,7 @@ const DetailedInsights = ({ data, onClose }) => {
 
   useEffect(() => {
     if (shouldScrollToTable && tableRef.current) {
-      tableRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'end'
-      });
+      tableRef.current.parentNode.scrollTo({ top: tableRef.current.offsetTop - tableRef.current.parentNode.offsetTop, behavior: "smooth" })
       setShouldScrollToTable(false);
     }
   }, [shouldScrollToTable]);
@@ -220,7 +217,7 @@ const DetailedInsights = ({ data, onClose }) => {
             </RecommendationText>
           </div>
         </Section>
-        <div style={{ height: "100%" }}>
+        <div style={{ height: "100%" }} ref={tableRef}>
           {!!isDetailedInsightsTableLoading ? (
             <EmptyContainer>
               <Loader size="medium" />

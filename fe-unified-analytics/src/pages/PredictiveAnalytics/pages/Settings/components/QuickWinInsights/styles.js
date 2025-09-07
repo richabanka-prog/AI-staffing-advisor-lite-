@@ -68,3 +68,16 @@ export const Label = styled.div`
   padding: 0.2rem 0.8rem;
   border-radius: 12px;
 `;
+
+export const ErrorBanner = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #3D4759;
+  font-size: 14px;
+  font-weight: 400;
+  border: 1px solid #EF9A9A;
+  background-color: #FFEBEE;
+  padding: 12px 16px;
+  border-radius: 4px;
+`

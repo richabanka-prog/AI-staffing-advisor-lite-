@@ -123,7 +123,14 @@ const parseDiff = (data, config) => {
       }
       return val
     })()
-    const diff = currentValue - previousValue
+    if (isNaN(previousValue) || isNaN(currentValue)) return null
+    if (previousValue === 0 && currentValue === 0) return null
+    if (previousValue === currentValue) {
+      return {
+        value: "No change from previous period",
+      }
+    }
+    const diff = (currentValue - previousValue) / previousValue * 100
     const icon = (() => {
       if (config?.diffType === "normal" || !config?.diffType) {
         return diff > 0 ? "greenUp" : "redDown"
@@ -131,7 +138,7 @@ const parseDiff = (data, config) => {
       return diff > 0 ? "redUp" : "greenDown"
     })()
     return {
-      value: Math.abs(Math.round(diff)),
+      value: Math.abs(Math.round(diff)) + "%",
       icon
     }
   } else if (!!config?.timelineView) {
@@ -139,7 +146,14 @@ const parseDiff = (data, config) => {
     const sortedData = data.sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
     const currentValue = parseFloat(sortedData?.at(-1)?.[config?.key])
     const previousValue = parseFloat(sortedData?.[0]?.[config?.key])
-    const diff = currentValue - previousValue
+    if (isNaN(previousValue) || isNaN(currentValue)) return null
+    if (previousValue === 0 && currentValue === 0) return null
+    if (previousValue === currentValue) {
+      return {
+        value: "No change from previous period",
+      }
+    }
+    const diff = (currentValue - previousValue) / previousValue * 100
     const icon = (() => {
       if (config?.diffType === "normal" || !config?.diffType) {
         return diff > 0 ? "greenUp" : "redDown"
@@ -147,7 +161,7 @@ const parseDiff = (data, config) => {
       return diff > 0 ? "redUp" : "greenDown"
     })()
     return {
-      value: Math.abs(Math.round(diff)),
+      value: Math.abs(Math.round(diff)) + "%",
       icon
     }
   }
@@ -185,7 +199,7 @@ export const parseStat = ({
     const value = (() => {
       const val = parseFloat(last?.[config?.key])
       if (!val) return "N/A"
-      return formatPredictiveMetrics({ value: Math.round(val), column: config?.title })
+      return formatPredictiveMetrics({ value: val, column: config?.title })
     })()
     const chart = constructChart(sortedData, config)
     const diff = parseDiff(sortedData, config)

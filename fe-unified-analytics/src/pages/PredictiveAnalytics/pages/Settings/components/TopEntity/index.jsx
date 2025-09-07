@@ -59,7 +59,6 @@ const TopEntity = ({
   }
 
   useEffect(() => {
-    console.log("setting selected options value")
     setSelectedOptions(value?.map(item => ({ id: item, name: item })))
   }, [JSON.stringify(value)])
 

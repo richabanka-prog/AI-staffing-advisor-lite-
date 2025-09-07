@@ -28,6 +28,8 @@ import {
   WidgetHeaderContainer,
   TabsContainer,
   Divider,
+  IContainer,
+  Arrow,
 } from "./styles";
 
 import Title from "../../../../components/common/Title";
@@ -44,9 +46,11 @@ import {
   constructFunnelStats,
   constructSourceChart,
   constructSourceLegends,
+  DATE_RANGE_FUNNEL_INFO_TEXT,
   getLegendOption,
   parseMetrics,
   TABS,
+  UP_TO_DATE_FUNNEL_INFO_TEXT,
 } from "./helpers";
 import {
   formatNumberThousandSeparatedWithoutCurrency,
@@ -54,6 +58,7 @@ import {
 } from "../../../../utils/helpers";
 import DropdownWithMultiSelect from "../../../../components/common/DropdownWithMultiSelect";
 import { css } from "styled-components";
+import Checkbox from "../../../../components/common/Checkbox";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -87,11 +92,13 @@ const SourceAndFunnelWidget = ({
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [selectedFilters, setSelectedFilters] = useState(null);
   const [activeTab, setActiveTab] = useState(TABS[0]);
+  const [showBackfill, toggleBackfill] = useState(false);
+  const [isInfoHovering, toggleHovering] = useState(false);
 
   const funnelChartOptions = useMemo(() => {
     if (!dataFunnel?.length || !configFunnel) return null;
-    return constructFunnelChart({ data: dataFunnel, config: configFunnel });
-  }, [dataFunnel, configFunnel]);
+    return constructFunnelChart({ data: dataFunnel, config: configFunnel, showBackfill });
+  }, [dataFunnel, configFunnel, showBackfill]);
 
   const funnelStats = useMemo(() => {
     if (!dataFunnel?.length || !configFunnel) return null;
@@ -233,13 +240,31 @@ const SourceAndFunnelWidget = ({
         <Separator />
         <Body>
           <WidgetHeaderContainer>
-            <Title text={configFunnel?.title || ""} />
-            <Tooltip
-              text="The funnel shows the cumulative performance at each stage for the full lifecycle of your orders."
-              position="right"
-            >
-              <Icon name="info" width={20} height={20} />
-            </Tooltip>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              <Title text={configFunnel?.title || ""} />
+              <Icon
+                name="info"
+                width={20}
+                height={20}
+                onMouseEnter={() => toggleHovering(true)}
+                onMouseLeave={() => toggleHovering(false)}
+              />
+              {
+                isInfoHovering && (
+                  <>
+                    <IContainer>
+                      {filters?.upToDateParam === "yes" ? UP_TO_DATE_FUNNEL_INFO_TEXT : DATE_RANGE_FUNNEL_INFO_TEXT}
+                    </IContainer>
+                    <Arrow />
+                  </>
+                )
+              }
+            </div>
+            <Checkbox
+              label="Show backfill"
+              checked={showBackfill}
+              onChange={() => toggleBackfill(!showBackfill)}
+            />
           </WidgetHeaderContainer>
           {!!dataFunnel?.length && (
             <InfoContainer>

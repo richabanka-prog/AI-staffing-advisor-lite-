@@ -6,12 +6,19 @@ import {
   Text,
   InputContainer,
   Input,
+  ErrorBanner
 } from "./styles";
+
+import Icon from "../../../../../../components/common/Icon";
+
+import { validateRecruiterOverloadInsights } from "./helpers";
 
 const RecruiterOverloadInsights = ({
   value,
-  onChange
+  onChange,
+  onError
 }) => {
+  const [errorMessage, setErrorMessage] = useState(null)
   const [recruiterInsights, setRecruiterInsights] = useState({
     numberOfJobsToFlagPotentialOverload: 2,
     numberOfJobsRequiredForOverloadAnalysis: 20,
@@ -20,14 +27,34 @@ const RecruiterOverloadInsights = ({
 
   useEffect(() => {
     setRecruiterInsights(ri => ({
-      numberOfJobsToFlagPotentialOverload: value?.numberOfJobsToFlagPotentialOverload || ri?.numberOfJobsToFlagPotentialOverload,
-      numberOfJobsRequiredForOverloadAnalysis: value?.numberOfJobsRequiredForOverloadAnalysis || ri?.numberOfJobsRequiredForOverloadAnalysis,
-      minimumPercentageOfHighRisk: value?.minimumPercentageOfHighRisk || ri?.minimumPercentageOfHighRisk
+      numberOfJobsToFlagPotentialOverload: value?.numberOfJobsToFlagPotentialOverload || "",
+      numberOfJobsRequiredForOverloadAnalysis: value?.numberOfJobsRequiredForOverloadAnalysis || "",
+      minimumPercentageOfHighRisk: value?.minimumPercentageOfHighRisk || ""
     }))
   }, [value])
 
+  useEffect(() => {
+    setErrorMessage(validateRecruiterOverloadInsights(recruiterInsights))
+  }, [JSON.stringify(recruiterInsights), setErrorMessage])
+
+  useEffect(() => {
+    if (errorMessage) {
+      onError(true)
+    } else {
+      onError(false)
+    }
+  }, [errorMessage])
+
   return (
     <RecruiterOverloadInsightsContainer>
+      {
+        errorMessage && (
+          <ErrorBanner>
+            <Icon name="warning-filled-red" />
+            {errorMessage?.message}
+          </ErrorBanner>
+        )
+      }
       <Section>
         <Text>Number of orders per recruiter to flag potential overload</Text>
         <InputContainer>

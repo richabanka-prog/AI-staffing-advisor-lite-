@@ -1,4 +1,7 @@
-import { eachWeekOfInterval, endOfWeek, format, getWeek, isFuture, startOfYear } from "date-fns"
+import { eachWeekOfInterval, endOfWeek, format, getWeek, isFuture, startOfYear, isValid as isValidDate } from "date-fns"
+
+const BANNER_TEXT_LATEST = ["Showing the latest snapshot available as of", ". To analyze trends, select a different date range."]
+const BANNER_TEXT_RANGE = ["Analytics is available from ", "to", ". Select a range to see analytics."]
 
 export const getWeekOptionsForYear = (weekStartsOn) => {
   const yearStart = startOfYear(new Date())
@@ -19,4 +22,11 @@ export const getWeekOptionsForYear = (weekStartsOn) => {
     }
   })
   return weekRanges
+}
+
+export const getBannerText = ({ minDate, maxDate, dateOption }) => {
+  if (dateOption?.key === 'latest') {
+    return `${BANNER_TEXT_LATEST[0]} ${isValidDate(maxDate) ? format(maxDate, "dd MMM yyyy") : ""}${BANNER_TEXT_LATEST[1]}`
+  }
+  return `${BANNER_TEXT_RANGE[0]} ${isValidDate(minDate) ? format(minDate, "dd MMM yyyy") : ""}${BANNER_TEXT_RANGE[1]} ${isValidDate(maxDate) ? format(maxDate, "dd MMM yyyy") : ""}${BANNER_TEXT_RANGE[2]}`
 }

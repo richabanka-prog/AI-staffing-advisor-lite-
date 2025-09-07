@@ -146,7 +146,7 @@ export const DatepickerContainer = styled.div`
         }
       }
       .react-datepicker__navigation {
-        top: 90px;
+        top: 6.5rem;
       }
       .react-datepicker__navigation--previous {
         left: 25.5%;

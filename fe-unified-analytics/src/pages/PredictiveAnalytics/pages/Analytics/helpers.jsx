@@ -35,44 +35,54 @@ export const WIDGETS_CONFIG_MAP = {
   [ACTIVE_RECRUITERS_CONFIG_MAP.identifierKey]: ACTIVE_RECRUITERS_CONFIG_MAP,
 }
 
-export const getAdvancedFilterOptions = (suggestions) => {
+const getOptions = ({ field, suggestions, allSuggestions, advancedFilters }) => {
+  const doesFilterExist = advancedFilters?.some(filter => filter.field === field)
+  const isFirstFilter = advancedFilters?.findIndex(filter => filter.field === field) === 0
+  if (doesFilterExist && isFirstFilter) {
+    return [...new Set(allSuggestions?.[field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
+  }
+  return [...new Set(suggestions?.[field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
+}
+
+
+export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advancedFilters }) => {
   if (!Object.keys(suggestions || {})?.length) return []
   return [
     {
       id: 1,
       name: "Client",
       field: "client",
-      options: [...new Set(suggestions?.["client"])]?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "client", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 2,
       name: "Cost center",
       field: "costCenter",
-      options: [...new Set(suggestions?.["costCenter"])]?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "costCenter", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 3,
       name: "Job category",
       field: "jobCategory",
-      options: [...new Set(suggestions?.["jobCategory"])]?.map(item => ({ id: item, name: item, key: "jobCategory", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobCategory", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 4,
       name: "Job type",
       field: "jobType",
-      options: [...new Set(suggestions?.["jobType"])]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobType", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 5,
       name: "Campaign",
       field: "campaign",
-      options: [...new Set(suggestions?.["campaign"])]?.map(item => ({ id: item, name: item, key: "campaign", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "campaign", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 6,
       name: "Job group",
       field: "jobGroup",
-      options: [...new Set(suggestions?.["jobGroup"])]?.map(item => ({ id: item, name: item, key: "jobGroup", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobGroup", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 7,
@@ -84,25 +94,25 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 8,
       name: "Source name",
       field: "sourceName",
-      options: [...new Set(suggestions?.["source"])]?.map(item => ({ id: item, name: item, key: "sourceName", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "source", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 9,
       name: "Region",
       field: "region",
-      options: [...new Set(suggestions?.["region"])]?.map(item => ({ id: item, name: item, key: "region", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "region", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 10,
       name: "Branch",
       field: "branch",
-      options: [...new Set(suggestions?.["branch"])]?.map(item => ({ id: item, name: item, key: "branch", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "branch", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 11,
       name: "Recruiter",
       field: "recruiter",
-      options: [...new Set(suggestions?.["recruiter"])]?.map(item => ({ id: item, name: item, key: "recruiter", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "recruiter", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 12,
@@ -138,25 +148,25 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 16,
       name: "Zip",
       field: "zip",
-      options: [...new Set(suggestions?.["jobZip"])]?.map(item => ({ id: item, name: item, key: "zip", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobZip", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 17,
       name: "City",
       field: "city",
-      options: [...new Set(suggestions?.["jobCity"])]?.map(item => ({ id: item, name: item, key: "city", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobCity", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 18,
       name: "State",
       field: "state",
-      options: [...new Set(suggestions?.["jobState"])]?.map(item => ({ id: item, name: item, key: "state", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobState", suggestions, allSuggestions, advancedFilters })
     }
   ]
 }
 
-export const getAdvancedFilterSections = () => {
-  return [
+export const getAdvancedFilterSections = ({ advancedFilters }) => {
+  const sections = [
     {
       title: "Client details",
       options: [
@@ -277,6 +287,18 @@ export const getAdvancedFilterSections = () => {
       ]
     },
   ]
+  if (!advancedFilters?.length) return sections
+  return sections
+    .filter(section => {
+      const isFilterValid = section.options.every(option => advancedFilters.some(filter => filter.field === option.field))
+      return !isFilterValid
+    })
+    .map(filter => {
+      return {
+        ...filter,
+        options: filter.options.filter(option => !advancedFilters.some(filter => filter.field === option.field))
+      }
+    })
 }
 
 export const getLocalFilters = (campaigns) => {
@@ -341,6 +363,7 @@ export const buildPayload = ({
 }
 
 export const buildSuggestionsPayload = ({ filters, advancedFilters }) => {
+  if (!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null
   const advFilters = advancedFilters
     ?.reduce(
       (acc, item) => ({

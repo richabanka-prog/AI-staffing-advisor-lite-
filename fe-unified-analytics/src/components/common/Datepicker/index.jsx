@@ -15,10 +15,8 @@ import { DATE_OPTIONS, DEVICE_SIZES_PX } from '../../../constants/AppConstants'
 import Mixpanel from '../../../services/MixPanel';
 import { getScreenName } from '../../../utils/helpers';
 import { useGlobalDataStore } from "../../../stores/global";
-import { getWeekOptionsForYear } from './helpers';
+import { getWeekOptionsForYear, getBannerText } from './helpers';
 import { formatDate } from '../../../utils/dateHelpers';
-
-const BANNER_TEXT = ["Showing the latest snapshot available as of", ". To analyze trends, select a different date range."]
 
 const getFormattedDate = (range) => {
   return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
@@ -386,7 +384,7 @@ const Datepicker = ({
                   {
                     !!showLatestOption && (
                       <Banner>
-                        {`${BANNER_TEXT[0]} ${isValidDate(maxDate) ? format(maxDate, "dd MMM yyyy") : ""}${BANNER_TEXT[1]}`}
+                        {getBannerText({ minDate, maxDate, dateOption })}
                       </Banner>
                     )
                   }

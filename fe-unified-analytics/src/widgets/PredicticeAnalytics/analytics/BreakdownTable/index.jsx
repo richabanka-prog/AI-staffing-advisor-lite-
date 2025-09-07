@@ -79,7 +79,6 @@ const BreakdownTable = ({
     toggleColumnSelection(false);
   };
 
-
   return (
     <BreakdownTableContainer>
       <Header>

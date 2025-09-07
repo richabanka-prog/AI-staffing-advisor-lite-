@@ -16,8 +16,6 @@ const COLORS = [
 ];
 
 import {
-  formatNumberThousandSeparatedWithoutCurrency,
-  formatUAData,
   getCurrencyKey,
 } from "../../../../utils/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
@@ -28,6 +26,9 @@ export const TABS = [
   { title: "Non sponsored", key: "Non sponsored" },
   { title: "All Sources", key: "" },
 ];
+
+export const UP_TO_DATE_FUNNEL_INFO_TEXT = "The funnel shows the cumulative performance at each stage for the full lifecycle of your jobs."
+export const DATE_RANGE_FUNNEL_INFO_TEXT = "The funnel shows the performance at each stage for the date range selected above."
 
 const LINE_CHART_COLOR = "#82B2F9";
 
@@ -148,7 +149,7 @@ export const parseMetrics = ({ data, config, filters, type }) => {
   ];
 };
 
-export const constructFunnelChart = ({ data, config }) => {
+export const constructFunnelChart = ({ data, config, showBackfill }) => {
   if (!data?.length || !config) return null;
 
   const categories = [
@@ -159,15 +160,18 @@ export const constructFunnelChart = ({ data, config }) => {
     ),
   ].filter(Boolean);
   const series = [
-    {
-      name: "Backfill",
-      data: categories.map((category) => ({
-        y: data.find((item) => item[config.titleKey] === category)?.[
-          config.backfillStatKey
-        ],
-        color: "#CBD5E0",
-      })),
-    },
+    ...(showBackfill ? [
+      {
+        name: "Backfill",
+        data: categories.map((category) => {
+          const item = data.find((item) => item[config.titleKey] === category)
+          return {
+            y: item?.[config.backfillStatKey] - item?.[config.statKey],
+            color: "#CBD5E0",
+          }
+        }),
+      },
+    ] : []),
     {
       name: config.title,
       data: categories.map((category, index) => ({
@@ -242,20 +246,25 @@ export const constructFunnelChart = ({ data, config }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
-        const [p1, p2] = this.points
-        const multiSeriesList = [
-          {
-            label: "Normal",
-            value: p1.y.toLocaleString()
-          },
-          {
-            label: "Backfill",
-            value: p2.y.toLocaleString()
-          },
-        ];
+        if (showBackfill) {
+          const [p1, p2] = this.points
+          const multiSeriesList = [
+            {
+              label: "Normal",
+              value: p1.y.toLocaleString()
+            },
+            {
+              label: "Backfill",
+              value: p2.y.toLocaleString()
+            },
+          ];
+          return renderToStaticMarkup(
+            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
+          );
+        }
         return renderToStaticMarkup(
-          <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
-        );
+          <ChartTooltip label={this.x} value={this.y.toLocaleString()} />
+        )
       },
     },
     credits: {
@@ -305,20 +314,17 @@ export const constructSourceChart = ({ data, config, filters }) => {
     ),
   });
 
-  //   if (type === TABS[0].title) {
-  //     series.push({
-  //       name: "Spend",
-  //       type: "spline",
-  //       color: LINE_CHART_COLOR,
-  //       yAxis: 1,
-  //       data: categories.map(category => data.find(item => item[config.sourceKey] === category)?.[config.spendKey] || 0)
-  //     });
-  //   }
-
   const chartOptions = {
     chart: {
       height: 280,
       backgroundColor: "transparent",
+      panning: true,
+      panKey: "shift",
+      zoomType: "x",
+      scrollablePlotArea: {
+        minWidth: data.length * 100,
+        scrollPositionX: 0,
+      },
     },
     title: {
       text: null,
@@ -330,9 +336,10 @@ export const constructSourceChart = ({ data, config, filters }) => {
       tickLength: 0,
       labels: {
         useHTML: true,
+        rotation: 0,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+            <WidgetLabelText style={{ whiteSpace: "break-spaces" }}>{this.value.toLocaleLowerCase()}</WidgetLabelText>
           );
         },
       },

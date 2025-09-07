@@ -78,9 +78,13 @@ const Analytics = ({
 
   const {
     data: { data: suggestions = {} } = {},
-    isLoading: isSuggestionsLoading
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters, advancedFilters }));
+
+  const {
+    data: { data: allSuggestions = {} } = {},
+  } =
+    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   const {
     data: { data: clientDateRange = [
@@ -95,12 +99,12 @@ const Analytics = ({
     useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
 
   const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions(suggestions)
-  }, [JSON.stringify(suggestions)])
+    return getAdvancedFilterOptions({ suggestions, allSuggestions, advancedFilters })
+  }, [JSON.stringify(suggestions), JSON.stringify(allSuggestions), advancedFilters])
 
   const advancedFilterSections = useMemo(() => {
-    return getAdvancedFilterSections(suggestions)
-  }, [JSON.stringify(suggestions)])
+    return getAdvancedFilterSections({ advancedFilters })
+  }, [advancedFilters])
 
   const combinedFilters = useMemo(() => {
     if (!localFilters) return null

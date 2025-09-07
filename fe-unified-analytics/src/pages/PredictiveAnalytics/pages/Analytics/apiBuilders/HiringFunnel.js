@@ -3,6 +3,7 @@ import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "sourceAndFunnelSourceType", localKey: "sourceType" },
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 

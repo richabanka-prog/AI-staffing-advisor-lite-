@@ -11,7 +11,7 @@ const Checkbox = ({
   disabled,
   isPreSelected = false,
   customCheckboxContainerStyle,
-  disabledTextColor = "#CBD5E0",
+  disabledTextColor = "#676b6f",
 }) => {
   return (
     <CheckboxContainer style={customCheckboxContainerStyle} isPreSelected={isPreSelected} htmlFor={id} onClick={(e) => {

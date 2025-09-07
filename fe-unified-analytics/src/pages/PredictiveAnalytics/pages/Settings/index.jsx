@@ -29,6 +29,7 @@ import RecruiterOverloadInsights from "./components/RecruiterOverloadInsights";
 import QuickWinInsights from "./components/QuickWinInsights";
 import Thresholds from "./components/Thresholds";
 import TopEntity from "./components/TopEntity";
+import { alert } from "../../../../components/common/Toast";
 
 import { useGlobalFiltersStore } from "../../../../stores/global";
 import { useFetchPredictiveAnalyticsClientSettings, useFetchPredictiveAnalyticsSuggestions, useUpdatePredictiveAnalyticsSettings } from "../../../../api/predictiveAnalytics";
@@ -59,8 +60,18 @@ const Settings = ({
     withdrawalInsights: {},
     recruiterOverloadInsights: {}
   })
+  const [error, setError] = useState({
+    clients: false,
+    costCenters: false,
+    riskScore: false,
+    fillProbability: false,
+    healthStatus: false,
+    quickWinsInsights: false,
+    riskInsights: false,
+    withdrawalInsights: false,
+    recruiterOverloadInsights: false
+  })
   const [selectedNav, setSelectedNav] = useState(SETTINGS_NAV_ITEMS[0]);
-  const [error, setError] = useState(null)
   const clientsRef = useRef(null);
   const costCentersRef = useRef(null);
   const thresholdsRef = useRef(null);
@@ -110,12 +121,19 @@ const Settings = ({
   }
 
   const handleSubmit = async () => {
-    await updateSettings({
-      payload: settingsObj,
-      params: {
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
-      }
-    })
+    try {
+      await updateSettings({
+        payload: settingsObj,
+        params: {
+          [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+        }
+      })
+      alert("Settings saved successfully")
+    } catch (error) {
+      const { message } = error;
+      console.error("Error when saving settings", message);
+      alert("Error in saving settings", "error")
+    }
   }
 
   useEffect(() => {
@@ -197,7 +215,7 @@ const Settings = ({
               onChange={(riskScore) => {
                 setSettings(set => ({ ...set, riskScore }))
               }}
-              onError={setError}
+              onError={(error) => setError(set => ({ ...set, riskScore: error }))}
             />
           </Accordian>
           <Accordian
@@ -211,7 +229,7 @@ const Settings = ({
               onChange={(fillProbability) => {
                 setSettings(set => ({ ...set, fillProbability }))
               }}
-              onError={setError}
+              onError={(error) => setError(set => ({ ...set, fillProbability: error }))}
             />
           </Accordian>
           {/* <Accordian
@@ -240,7 +258,9 @@ const Settings = ({
               value={settingsObj?.quickWinsInsights}
               onChange={(quickWinsInsights) => {
                 setSettings(set => ({ ...set, quickWinsInsights }))
-              }} />
+              }}
+              onError={(error) => setError(set => ({ ...set, quickWinsInsights: error }))}
+            />
           </Accordian>
           <Accordian
             title="Risk insights"
@@ -252,6 +272,7 @@ const Settings = ({
               onChange={(riskInsights) => {
                 setSettings(set => ({ ...set, riskInsights }))
               }}
+              onError={(error) => setError(set => ({ ...set, riskInsights: error }))}
             />
           </Accordian>
           <Accordian
@@ -264,6 +285,7 @@ const Settings = ({
               onChange={(withdrawalInsights) => {
                 setSettings(set => ({ ...set, withdrawalInsights }))
               }}
+              onError={(error) => setError(set => ({ ...set, withdrawalInsights: error }))}
             />
           </Accordian>
           <Accordian
@@ -276,6 +298,7 @@ const Settings = ({
               onChange={(recruiterOverloadInsights) => {
                 setSettings(set => ({ ...set, recruiterOverloadInsights }))
               }}
+              onError={(error) => setError(set => ({ ...set, recruiterOverloadInsights: error }))}
             />
           </Accordian>
         </Content>
@@ -288,7 +311,12 @@ const Settings = ({
               <Button text="Discard" onClick={() => {
                 setSettings(settings)
               }} />
-              <Button text="Save changes" type="submit" disabled={error} onClick={handleSubmit} />
+              <Button
+                text="Save changes"
+                type="submit"
+                disabled={Object.values(error).some(error => error)}
+                onClick={handleSubmit}
+              />
             </ButtonsContainer>
           </Footer>
         )

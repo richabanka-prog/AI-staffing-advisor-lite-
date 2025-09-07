@@ -35,3 +35,16 @@ export const Input = styled.input`
   font-weight: 400;
   color: #3D4759;
 `;
+
+export const ErrorBanner = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #3D4759;
+  font-size: 14px;
+  font-weight: 400;
+  border: 1px solid #EF9A9A;
+  background-color: #FFEBEE;
+  padding: 12px 16px;
+  border-radius: 4px;
+`

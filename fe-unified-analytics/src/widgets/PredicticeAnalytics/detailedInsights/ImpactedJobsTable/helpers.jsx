@@ -26,6 +26,7 @@ const COLUMNS = [
   { display: "Order group", key: "Job Group", size: 250 },
   { display: "Spend", key: "Total Spend" },
   { display: "Recruiter", key: "Recruiter" },
+  { name: "Risk explanation", key: "Risk Explanation", size: 150 },
 ]
 
 export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
@@ -57,6 +58,7 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
       title: "Risk",
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
+        { name: "Risk explanation", key: "Risk Explanation", size: 250 },
       ]
     },
     {
@@ -227,6 +229,17 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
       }
       if (col.name === "Spend") {
         return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), currencyKey, "standard", 0, 2)
+      }
+      if (col.name === "Risk explanation") {
+        const row = cell.row.original;
+        const explanations = JSON.parse(row["Risk Explanation"])
+        return <JobTitle>
+          {
+            explanations.map((explanation, index) => (
+              <JobTitleText key={explanation}>{`${index + 1}. ${explanation}`}</JobTitleText>
+            ))
+          }
+        </JobTitle>
       }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(

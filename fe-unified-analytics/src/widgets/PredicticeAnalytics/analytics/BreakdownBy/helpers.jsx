@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
-import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
+import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 
 export const constructTrendChart = ({
   data,
@@ -17,12 +17,16 @@ export const constructTrendChart = ({
     .filter(item => item[dimension?.column] === entity)
     .filter(item => item[config?.prevCurrentKey] === "Current")
     .sort((a, b) => new Date(a[config?.dateKey]) - new Date(b[config?.dateKey]))
-  const categories = [...new Set(filteredData.map(item => item[config?.dateKey]))].filter(Boolean)
   const labels = [...new Set(filteredData.map(item => item[config?.labelKey]))].filter(Boolean)
 
   const series = labels?.map(label => ({
     name: label,
-    data: categories.map(category => filteredData.find(item => item[config.dateKey] === category && item[config?.labelKey] === label)?.[config.jobsKey] || 0),
+    data: filteredData
+      .filter(item => item[config?.labelKey] === label)
+      .map(item => ({
+        x: Date.parse(item[config.dateKey]),
+        y: item?.[config.jobsKey] || 0,
+      })),
     marker: {
       enabled: false
     },
@@ -41,7 +45,7 @@ export const constructTrendChart = ({
       title: {
         text: "",
       },
-      categories,
+      // categories,
       type: "datetime",
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
@@ -49,7 +53,7 @@ export const constructTrendChart = ({
       labels: {
         useHTML: true,
         formatter: function () {
-          const d = parseDateToCurrentTimezone(this.value);
+          const d = parseDateToCurrentTimezone(this.value, "T");
           const day = d.getUTCDate();
           const month = d.toLocaleDateString("en-US", {
             month: "short",
@@ -82,10 +86,11 @@ export const constructTrendChart = ({
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
+        const formattedDate = formatDateForWidget(this.x)
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.series.name}
-            label={this.x}
+            label={formattedDate}
             value={`${this.y.toString()} orders`}
           />
         );

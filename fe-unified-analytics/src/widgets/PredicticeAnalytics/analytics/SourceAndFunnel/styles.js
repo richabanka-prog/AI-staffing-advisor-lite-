@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { CheckboxContainer } from "../../../../components/common/Checkbox/styles";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
@@ -160,7 +161,13 @@ export const Separator = styled.div`
 export const WidgetHeaderContainer = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  position: relative;
+
+  ${CheckboxContainer} {
+    gap: 0;
+  }
 `;
 
 export const DropdownLegend = styled.span`
@@ -213,4 +220,31 @@ export const Divider = styled.div`
   width: 100%;
   height: 1px;
   background-color: #E0E0E0;
+`;
+
+export const IContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 2rem;
+  left: 1rem;
+  width: 20rem;
+  padding: 1rem 1.2rem;
+  z-index: 2;
+  background-color: #ffffff;
+`;
+export const Arrow = styled.div`
+  position: absolute;
+  top: 1.4rem;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
 `;

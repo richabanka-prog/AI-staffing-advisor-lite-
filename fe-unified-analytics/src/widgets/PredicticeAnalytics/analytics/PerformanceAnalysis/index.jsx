@@ -92,7 +92,7 @@ const PerformanceAnalysis = ({
           )
         }
         {
-          !chartOptions && <WidgetEmptyState />
+          (!chartOptions && !data?.length) && <WidgetEmptyState />
         }
       </Body>
     </PerformanceAnalysisContainer>

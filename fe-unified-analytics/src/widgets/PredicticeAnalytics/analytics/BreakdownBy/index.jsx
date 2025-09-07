@@ -44,7 +44,13 @@ const BreakdownBy = ({
       metric: selectedMetric,
       entity: selectedRow
     })
-  }, [data, config, selectedDimension, selectedMetric, selectedRow])
+  }, [
+    JSON.stringify(data),
+    JSON.stringify(config),
+    JSON.stringify(selectedDimension),
+    JSON.stringify(selectedMetric),
+    JSON.stringify(selectedRow)
+  ])
 
   const handleFilterChange = ({ option, type }) => {
     if (type === "dimension") {

@@ -26,7 +26,7 @@ const Thresholds = ({
   const sliderRefs = useRef({});
 
   const handleRangeChange = (id, field, value) => {
-    const numValue = parseFloat(value);
+    const numValue = value === "" ? "" : parseFloat(value);
     if (isNaN(numValue)) return;
 
     const newVal = ranges.map(range =>
@@ -151,7 +151,7 @@ const Thresholds = ({
                   max="1"
                   value={range.min}
                   error={errorMessage?.id === range?.id && errorMessage?.field == "min"}
-                  onChange={(e) => handleRangeChange(range.id, 'min', parseFloat(e.target.value))}
+                  onChange={(e) => handleRangeChange(range.id, 'min', e.target.value)}
                 />
                 <span>to</span>
                 <RangeInput
@@ -161,7 +161,7 @@ const Thresholds = ({
                   max="1"
                   value={range.max}
                   error={errorMessage?.id === range?.id && errorMessage?.field == "max"}
-                  onChange={(e) => handleRangeChange(range.id, 'max', parseFloat(e.target.value))}
+                  onChange={(e) => handleRangeChange(range.id, 'max', e.target.value)}
                 />
               </RangeInputs>
             </div>
@@ -171,12 +171,12 @@ const Thresholds = ({
               >
                 <SliderRange
                   style={{
-                    left: `${range.min * 100}%`,
+                    left: `${Math.max(0, range.min) * 100}%`,
                     width: `${(Math.min(range.max, 1) - Math.max(0, range.min)) * 100}%`
                   }}
                 />
                 <SliderHandle
-                  style={{ left: `${range.min * 100}%` }}
+                  style={{ left: `${range?.min <= 1 ? range.min * 100 : 100}%` }}
                   onMouseDown={(e) => handleMouseDown(e, range.id, 'start')}
                 />
                 <SliderHandle

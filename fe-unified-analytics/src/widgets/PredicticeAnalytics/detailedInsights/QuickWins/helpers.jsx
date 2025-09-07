@@ -26,7 +26,7 @@ export const constructChart = ({ data, config, insight }) => {
         }
         return config.nonAffectedColor
       })()
-      return { x: avgTimeToFill, y: fillProbability, name: category, color, marker: { radius: 6, opacity: 0.5 } }
+      return { x: avgTimeToFill, y: fillProbability, name: category, color, marker: { radius: 6, opacity: config?.opacity || 0.5 } }
     })
     return { name, data: seriesData, marker: { symbol: 'circle' } }
   })

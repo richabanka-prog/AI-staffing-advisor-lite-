@@ -90,32 +90,65 @@ const GREY_COLOR = "#D3D3D3";
 const getSeriesData = (data, source, showBackfill) => {
   if (!data || !source) return null
 
-  const stages = source !== "Sponsored" ? FUNNEL_STAGES.slice(2) : FUNNEL_STAGES
-  const backfillStages = source !== "Sponsored" ? BACKFILL_FUNNEL_STAGES.slice(2) : BACKFILL_FUNNEL_STAGES;
+  let allStages = []
 
-  // Create backfill entries
-  const backfillEntries = backfillStages.map((stage, index) => ({
-    y: data?.[stage.key] || 0,
-    name: stage.label,
+  try {
+    allStages = JSON.parse(data?.["Funnel Stages"])
+  } catch (error) {
+    console.error("Error when parsing funnel stages", error)
+    return null
+  }
+  const stagesKeys = Object.keys(allStages).filter(key => !key?.startsWith("Original"))
+  const funnelStages = stagesKeys.reduce((acc, key) => {
+    const total = parseFloat(allStages?.[key] || 0)
+    const original = parseFloat(allStages?.[`Original ${key}`] || 0)
+    const backfill = total - original
+    acc[key] = {
+      total,
+      original,
+      backfill,
+    }
+    return acc
+  }, {})
+
+  const backfillEntries = Object.keys(funnelStages).map((key) => ({
+    y: funnelStages[key].backfill,
+    name: key,
     color: GREY_COLOR,
     isBackfill: true
-  }));
+  }))
 
-  // Create main entries
-  const mainEntries = stages.map((stage, index) => ({
-    y: data?.[stage.key] || 0,
-    name: stage.label,
+  const originalEntries = Object.keys(funnelStages).map((key, index) => ({
+    y: funnelStages[key].original,
+    name: key,
     color: COLORS[index % COLORS.length],
     isBackfill: false
-  }));
+  }))
+
+  // const stages = source !== "Sponsored" ? FUNNEL_STAGES.slice(2) : FUNNEL_STAGES
+  // const backfillStages = source !== "Sponsored" ? BACKFILL_FUNNEL_STAGES.slice(2) : BACKFILL_FUNNEL_STAGES;
+
+  // const backfillEntries = backfillStages.map((stage, index) => ({
+  //   y: data?.[stage.key] || 0,
+  //   name: stage.label,
+  //   color: GREY_COLOR,
+  //   isBackfill: true
+  // }));
+
+  // const mainEntries = stages.map((stage, index) => ({
+  //   y: data?.[stage.key] || 0,
+  //   name: stage.label,
+  //   color: COLORS[index % COLORS.length],
+  //   isBackfill: false
+  // }));
 
   let seriesData = [
     {
-      name: 'Main Data',
-      data: mainEntries,
+      name: 'Original',
+      data: originalEntries,
       type: 'areaspline',
       zoneAxis: "x",
-      zones: stages.map((_, index) => ({
+      zones: stagesKeys.map((_, index) => ({
         value: index + 1,
         color: COLORS[index % COLORS.length],
       })),
@@ -129,11 +162,11 @@ const getSeriesData = (data, source, showBackfill) => {
 
   if (showBackfill) {
     seriesData.unshift({
-      name: 'Backfill Data',
+      name: 'Backfill',
       data: backfillEntries,
       type: 'areaspline',
       zoneAxis: "x",
-      zones: backfillStages.map((_, index) => ({
+      zones: stagesKeys.map((_, index) => ({
         value: index + 1,
         color: GREY_COLOR,
       })),
@@ -184,14 +217,31 @@ export const constructChart = ({ data, source, showBackfill }) => {
     tooltip: {
       useHTML: true,
       followPointer: true,
+      shared: showBackfill,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y === 0.02 ? 0 : this.y)
+        if (!showBackfill) {
+          const value = formatNumberThousandSeparatedWithoutCurrency(this.y === 0.02 ? 0 : this.y)
+          return renderToStaticMarkup(
+            <ChartTooltip
+              label={this.key}
+              value={value}
+            />
+          );
+        }
+        const [p1, p2] = this.points
+        const multiSeriesList = [
+          {
+            label: "Original",
+            value: p2.y.toLocaleString()
+          },
+          {
+            label: "Backfill",
+            value: p1.y.toLocaleString()
+          },
+        ]
         return renderToStaticMarkup(
-          <ChartTooltip
-            label={this.key}
-            value={value}
-          />
+          <ChartTooltip title={this.key} multiSeriesList={multiSeriesList} />
         );
       },
     },

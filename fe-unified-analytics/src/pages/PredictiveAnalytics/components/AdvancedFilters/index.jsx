@@ -51,13 +51,16 @@ const AdvancedFilters = ({
     const others = selectedFilters.filter(item => item.field !== filter.key)
     const doesExist = selectedFilters.find(item => item.field === filter.key)
     if (!!doesExist) {
+      const entry = {
+        ...doesExist,
+        value: filter.name,
+        label: filter.label
+      }
+      const index = selectedFilters.findIndex(item => item.field === filter.key)
       onChange([
-        ...others,
-        {
-          ...doesExist,
-          value: filter.name,
-          label: filter.label
-        }
+        ...selectedFilters.slice(0, index),
+        entry,
+        ...selectedFilters.slice(index + 1),
       ])
     } else {
       onChange([
