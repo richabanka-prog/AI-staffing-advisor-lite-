@@ -8,6 +8,10 @@ import {
   createSearchParams,
   useNavigate
 } from "react-router-dom";
+import {
+  startOfDay,
+  endOfDay,
+} from "date-fns";
 
 import {
   PredictiveAnalyticsContainer,
@@ -42,13 +46,15 @@ import {
   AMS_ACCOUNT_ID,
   AMS_SUBACCOUNT_ID,
   AMS_CLIENT_ID,
-  KELLY_CLIENT_ID
+  KELLY_CLIENT_ID,
+  LOOKER_FILTER_KEYS
 } from "../../constants/AppConstants";
-import { useFetchPredictiveAnalyticsSuggestions } from "../../api/predictiveAnalytics";
-import { buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
+import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions } from "../../api/predictiveAnalytics";
+import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
+import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 const PredictiveAnalytics = () => {
-  let [searchParams] = useSearchParams();
+  let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const {
@@ -82,6 +88,18 @@ const PredictiveAnalytics = () => {
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
+  const {
+    data: { data: clientDateRange = [
+      {
+        "Client ID": "5362df53-ad63-4c7a-9be1-f2b33fc83e74",
+        "Max Date": "2025-08-20",
+        "Min Date": "2025-07-21"
+      }
+    ] } = {},
+    isLoading: isDateRangeLoading
+  } =
+    useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
+
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions({ suggestions, allSuggestions: suggestions, advancedFilters: analyticsAdvancedFilters })
   }, [JSON.stringify(suggestions), JSON.stringify(analyticsAdvancedFilters)])
@@ -108,6 +126,26 @@ const PredictiveAnalytics = () => {
   const isKelly = useMemo(() => {
     return KELLY_CLIENT_ID.includes(globalFilters?.clientId)
   }, [globalFilters])
+
+  useEffect(() => {
+    if (!!clientDateRange?.length) {
+      const maxDate = parseDateToCurrentTimezone(clientDateRange?.[0]?.["Max Date"])
+      console.log({ maxDate, clientDateRange })
+      const dateString = `${formatDate(startOfDay(maxDate), "start")} to ${formatDate(
+        endOfDay(maxDate),
+        "end"
+      )}`
+      console.log({ dateString })
+      console.log("setting search params", dateString)
+      setTimeout(() => {
+        setSearchParams(sp => ({
+          ...Object.fromEntries([...sp]),
+          [LOOKER_FILTER_KEYS.DATE]: dateString,
+          [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateString,
+        }));
+      }, 10)
+    }
+  }, [JSON.stringify(clientDateRange)])
 
   return (
     <PredictiveAnalyticsContainer>

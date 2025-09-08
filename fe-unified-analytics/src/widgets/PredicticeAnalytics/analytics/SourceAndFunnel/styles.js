@@ -100,7 +100,7 @@ export const Stat = styled.span`
 export const DropContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.5rem;
 `;
 
 export const LegendsContainer = styled.div`

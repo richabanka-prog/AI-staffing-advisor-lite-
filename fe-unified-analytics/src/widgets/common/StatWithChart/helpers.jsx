@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatPredictiveMetrics } from "../../../utils/predictiveAnalyticsFormatters"
+import { formatPredictiveMetrics, formatPredictiveMetricsRaw } from "../../../utils/predictiveAnalyticsFormatters"
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers"
 
 const gradient = {
@@ -138,7 +138,7 @@ const parseDiff = (data, config) => {
       return diff > 0 ? "redUp" : "greenDown"
     })()
     return {
-      value: Math.abs(Math.round(diff)) + "% from previous period",
+      value: (diff < 1 ? Math.abs(diff).toFixed(2).toLocaleString() : Math.abs(Math.round(diff))) + "% from previous period",
       icon
     }
   } else if (!!config?.timelineView) {
@@ -160,8 +160,9 @@ const parseDiff = (data, config) => {
       }
       return diff > 0 ? "redUp" : "greenDown"
     })()
+
     return {
-      value: Math.abs(Math.round(diff)) + "% from previous period",
+      value: (diff < 1 ? Math.abs(diff).toFixed(2).toLocaleString() : Math.abs(Math.round(diff))) + "% from previous period",
       icon
     }
   }

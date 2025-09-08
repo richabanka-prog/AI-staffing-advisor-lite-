@@ -241,6 +241,11 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
           }
         </JobTitle>
       }
+      if (col.name === "Withdrawals") {
+        const row = cell.row.original;
+        const explanations = JSON.parse(row["Funnel Stages"])
+        return explanations?.["Original Withdrawn"] || "0"
+      }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(
           cell.getValue()

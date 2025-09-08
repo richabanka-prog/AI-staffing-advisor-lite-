@@ -45,7 +45,7 @@ export const DatepickerContainer = styled.div`
       }
 
       .react-datepicker__month-container {
-        margin-top: 5rem;
+        margin-top: ${props => props.showLatestOption ? "5rem" : "0"};
 
         .react-datepicker__week {
           display: flex;
@@ -146,7 +146,7 @@ export const DatepickerContainer = styled.div`
         }
       }
       .react-datepicker__navigation {
-        top: 6.5rem;
+        top: ${props => props.showLatestOption ? "6.5rem" : "20px"};
       }
       .react-datepicker__navigation--previous {
         left: 25.5%;

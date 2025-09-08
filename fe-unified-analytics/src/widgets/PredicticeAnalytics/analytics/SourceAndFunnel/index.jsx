@@ -264,8 +264,10 @@ const SourceAndFunnelWidget = ({
             <Checkbox
               label="Show backfill"
               checked={showBackfill}
-              onChange={() => toggleBackfill(!showBackfill)}
-              onClick={() => toggleBackfill(!showBackfill)}
+              onClick={(e) => {
+                toggleBackfill(!showBackfill)
+                e.stopPropagation()
+              }}
             />
           </WidgetHeaderContainer>
           {!!dataFunnel?.length && (
@@ -283,38 +285,38 @@ const SourceAndFunnelWidget = ({
                     <Chart options={funnelChartOptions} />
                   </ChartContainer>
                 )}
-                {!!funnelStats?.length && !!funnelChartOptions && (
-                  <StatsContainer
-                    style={{ height: `${funnelChartOptions?.chart?.height}px` }}
-                  >
-                    {funnelStats.map((stat, index, self) => (
-                      <Stats key={stat.name}>
-                        {/* <Tooltip text={stat.name} position="bottom"> */}
-                        <StatTitle>{stat.name}</StatTitle>
-                        {/* </Tooltip> */}
-                        {stat.value !== 0 ? (
-                          <StatContainer>
-                            <Value>
-                              {formatNumberThousandSeparatedWithoutCurrency(
-                                stat.value,
-                                "compact"
-                              )}
-                            </Value>
-                            <DropContainer>
-                              {!!stat?.drop && <Icon name="redDown" />}
-                              <Stat>{stat.drop}</Stat>
-                            </DropContainer>
-                          </StatContainer>
-                        ) : (
-                          <EmptyText
-                            text="No data"
-                            style={{ width: "max-content" }}
-                          />
-                        )}
-                      </Stats>
-                    ))}
-                  </StatsContainer>
-                )}
+                {/* {
+                  !!funnelStats?.length && !!funnelChartOptions && (
+                    <StatsContainer
+                      style={{ height: `${funnelChartOptions?.chart?.height}px` }}
+                    >
+                      {funnelStats.map((stat, index, self) => (
+                        <Stats key={stat.name}>
+                          <StatTitle>{stat.name}</StatTitle>
+                          {stat.value !== 0 ? (
+                            <StatContainer>
+                              <Value>
+                                {formatNumberThousandSeparatedWithoutCurrency(
+                                  stat.value,
+                                  "compact"
+                                )}
+                              </Value>
+                              <DropContainer>
+                                {!!stat?.drop && <Icon name="redDown" />}
+                                <Stat>{stat.drop}</Stat>
+                              </DropContainer>
+                            </StatContainer>
+                          ) : (
+                            <EmptyText
+                              text="No data"
+                              style={{ width: "max-content" }}
+                            />
+                          )}
+                        </Stats>
+                      ))}
+                    </StatsContainer>
+                  )
+                } */}
               </Content>
             )}
           {!funnelChartOptions && <WidgetEmptyState />}

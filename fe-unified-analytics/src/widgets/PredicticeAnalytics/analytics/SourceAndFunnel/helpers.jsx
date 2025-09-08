@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../components/common/ChartTooltip";
 import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
+import Icon from "../../../../components/common/Icon";
 
 const COLORS = [
   "#525DC2",
@@ -16,10 +17,11 @@ const COLORS = [
 ];
 
 import {
+  formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey,
 } from "../../../../utils/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
-import { DropdownLegend, DropdownLegendLabel } from "./styles";
+import { DropContainer, DropdownLegend, DropdownLegendLabel, StatContainer, Value, Stat } from "./styles";
 
 export const TABS = [
   { title: "Sponsored", key: "Sponsored" },
@@ -27,7 +29,7 @@ export const TABS = [
   { title: "All Sources", key: "" },
 ];
 
-export const UP_TO_DATE_FUNNEL_INFO_TEXT = "The funnel shows the cumulative performance at each stage for the full lifecycle of your jobs."
+export const UP_TO_DATE_FUNNEL_INFO_TEXT = "The funnel shows the cumulative performance at each stage for the full lifecycle of your orders."
 export const DATE_RANGE_FUNNEL_INFO_TEXT = "The funnel shows the performance at each stage for the date range selected above."
 
 const LINE_CHART_COLOR = "#82B2F9";
@@ -238,6 +240,26 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
             opacity: 1,
           },
         },
+        dataLabels: {
+          enabled: true,
+          // inside: false,
+          x: 10,
+          useHtml: true,
+          formatter: function () {
+            const entry = data?.find((item) => item[config.titleKey] === this.x)
+            return renderToStaticMarkup(
+              <StatContainer>
+                <Value>
+                  {formatNumberThousandSeparatedWithoutCurrency(entry?.[config.backfillStatKey], "compact")}
+                </Value>
+                <DropContainer>
+                  {!!entry?.[config.backfillDropKey] && <Icon name="redDown" />}
+                  <Stat>{entry?.[config.backfillDropKey]}</Stat>
+                </DropContainer>
+              </StatContainer>
+            )
+          }
+        }
       },
     },
     series,
@@ -250,7 +272,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
           const [p1, p2] = this.points
           const multiSeriesList = [
             {
-              label: "Normal",
+              label: "Original",
               value: p1.y.toLocaleString()
             },
             {

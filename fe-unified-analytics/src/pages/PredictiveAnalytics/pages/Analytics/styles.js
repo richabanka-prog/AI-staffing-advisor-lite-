@@ -11,7 +11,7 @@ export const AnalyticsContainer = styled.div`
 `;
 export const FiltersContainer = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
 

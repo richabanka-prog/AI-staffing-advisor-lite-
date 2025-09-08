@@ -212,7 +212,7 @@ const Datepicker = ({
   }, [window.innerWidth])
 
   return (
-    <DatepickerContainer className={className}>
+    <DatepickerContainer className={className} showLatestOption={showLatestOption}>
       {
         isMobileView ? (
           <>

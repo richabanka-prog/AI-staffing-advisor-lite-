@@ -1,7 +1,7 @@
 import { eachWeekOfInterval, endOfWeek, format, getWeek, isFuture, startOfYear, isValid as isValidDate } from "date-fns"
 
 const BANNER_TEXT_LATEST = ["Showing the latest snapshot available as of", ". To analyze trends, select a different date range."]
-const BANNER_TEXT_RANGE = ["Analytics is available from ", "to", ". Select a range to see analytics."]
+const BANNER_TEXT_RANGE = ["Analytics is available from ", " to ", ". Select a range to see analytics."]
 
 export const getWeekOptionsForYear = (weekStartsOn) => {
   const yearStart = startOfYear(new Date())

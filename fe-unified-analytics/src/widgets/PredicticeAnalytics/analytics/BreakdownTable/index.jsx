@@ -7,6 +7,7 @@ import {
   PaginationContainer,
   SubHeaderContainer,
   TableContainer,
+  Note,
 } from "./styles";
 
 import DataTable from "../../../../components/common/DataTable";
@@ -85,7 +86,7 @@ const BreakdownTable = ({
         <Title text={config?.title || "Breakdown table"} />
         <SubHeaderContainer>
           <SearchBox
-            placeholder={"Search by order title, order id, category, etc"}
+            placeholder={"Search by order title, order id"}
             value={searchText}
             autoFocus={false}
             clearIcon={true}
@@ -119,6 +120,10 @@ const BreakdownTable = ({
       {
         (pageCount > 1 && !!data?.length) && (
           <PaginationContainer>
+            <Note>
+              <strong>Note : </strong>
+              {`Showing the first 5000 records. Download the report to see all records.`}
+            </Note>
             <Pagination
               pageCount={pageCount}
               currentPage={page}

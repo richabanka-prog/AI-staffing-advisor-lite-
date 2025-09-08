@@ -285,7 +285,7 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
       if (col.name === "Withdrawals") {
         const row = cell.row.original;
         const explanations = JSON.parse(row["Funnel Stages"])
-        return <JobTitleText>{explanations?.["Original Withdrawn"] || "0"}</JobTitleText>
+        return explanations?.["Original Withdrawn"] || "0"
       }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(

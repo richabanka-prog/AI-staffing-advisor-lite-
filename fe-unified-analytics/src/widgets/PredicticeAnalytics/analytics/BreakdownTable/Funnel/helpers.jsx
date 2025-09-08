@@ -94,14 +94,16 @@ const getSeriesData = (data, source, showBackfill) => {
   // const backfillStages = source !== "Sponsored" ? BACKFILL_FUNNEL_STAGES.slice(2) : BACKFILL_FUNNEL_STAGES;
 
   let allStages = []
+  let order = []
 
   try {
     allStages = JSON.parse(data?.["Funnel Stages"])
+    order = JSON.parse(data?.["Funnel Stages Order"])
   } catch (error) {
     console.error("Error when parsing funnel stages", error)
     return null
   }
-  const stagesKeys = Object.keys(allStages).filter(key => !key?.startsWith("Original"))
+  const stagesKeys = Object.keys(order).sort((a, b) => order[a] - order[b]).filter(key => !key?.startsWith("Withdrawn"))
   const funnelStages = stagesKeys.reduce((acc, key) => {
     const total = parseFloat(allStages?.[key] || 0)
     const original = parseFloat(allStages?.[`Original ${key}`] || 0)
@@ -115,7 +117,7 @@ const getSeriesData = (data, source, showBackfill) => {
   }, {})
 
   const backfillEntries = Object.keys(funnelStages).map((key) => ({
-    y: funnelStages[key].backfill,
+    y: funnelStages[key].total,
     name: key,
     color: GREY_COLOR,
     isBackfill: true
