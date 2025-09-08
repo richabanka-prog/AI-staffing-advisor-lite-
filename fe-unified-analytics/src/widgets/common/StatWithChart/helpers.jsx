@@ -138,7 +138,7 @@ const parseDiff = (data, config) => {
       return diff > 0 ? "redUp" : "greenDown"
     })()
     return {
-      value: Math.abs(Math.round(diff)) + "%",
+      value: Math.abs(Math.round(diff)) + "% from previous period",
       icon
     }
   } else if (!!config?.timelineView) {
@@ -161,7 +161,7 @@ const parseDiff = (data, config) => {
       return diff > 0 ? "redUp" : "greenDown"
     })()
     return {
-      value: Math.abs(Math.round(diff)) + "%",
+      value: Math.abs(Math.round(diff)) + "% from previous period",
       icon
     }
   }

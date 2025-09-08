@@ -38,10 +38,14 @@ export const Value = styled.h2`
 `;
 export const Change = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.25rem;
   color: #718096;
   font-size: 0.8rem;
   font-weight: 400;
+
+  img {
+    margin-top: 0.4rem;
+  }
 `;
 export const ChartContainer = styled.div``
