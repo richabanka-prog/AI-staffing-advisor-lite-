@@ -91,9 +91,12 @@ const getSeriesData = (data, source, showBackfill) => {
   if (!data || !source) return null
 
   let allStages = []
+  let order = []
 
   try {
     allStages = JSON.parse(data?.["Funnel Stages"])
+    order = JSON.parse(data?.["Funnel Stages Order"])
+
   } catch (error) {
     console.error("Error when parsing funnel stages", error)
     return null

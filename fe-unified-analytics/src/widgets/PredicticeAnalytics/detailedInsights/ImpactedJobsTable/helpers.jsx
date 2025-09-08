@@ -154,7 +154,7 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
     order: parseColumnOrderByColumns({ dimensions, metrics, order: selections?.order })
   };
 
-  const selectedColumns = columnsSelected.order?.length
+  const selectedColumns = !!columnsSelected?.order?.length
     ? columnsSelected.order.flatMap(orderGroup => orderGroup.options || [])
     : [
       ...dimensions.flatMap(dim => dim.options) || [],
