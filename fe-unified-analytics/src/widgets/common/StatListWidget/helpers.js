@@ -10,7 +10,9 @@ export const parseStatList = ({
     if (!current) return []
     const metrics = config?.metrics?.map(metric => {
       let value = current[metric.key]
-      if (!value) return null
+      if (!value) {
+        value = "N/A"
+      }
       value = formatPredictiveMetrics({ value, column: metric.title })
       return {
         title: metric.title,
@@ -22,7 +24,9 @@ export const parseStatList = ({
   }
   const metrics = config?.metrics?.map(metric => {
     let value = data?.[0]?.[metric.key]
-    if (!value) return null
+    if (!value) {
+      value = "N/A"
+    }
     value = formatPredictiveMetrics({ value, column: metric.title })
     return {
       title: metric.title,

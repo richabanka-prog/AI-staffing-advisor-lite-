@@ -291,7 +291,7 @@ const Analytics = ({
     );
   }, [widgets, widgetDataMap, configs, combinedFilters, handleFilterChange]);
 
-  console.log({ dateRange, selectedDate })
+  console.log({ dateRange, selectedDate, clientDateRange })
 
   return (
     <AnalyticsContainer>
