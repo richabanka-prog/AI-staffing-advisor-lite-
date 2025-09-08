@@ -127,6 +127,10 @@ const PredictiveAnalytics = () => {
     return KELLY_CLIENT_ID.includes(globalFilters?.clientId)
   }, [globalFilters])
 
+  const isDemo = useMemo(() => {
+    return ["83939934-7213-456c-9afb-6275252bc907"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+  }, [globalFilters])
+
   useEffect(() => {
     console.log("clientDateRange", clientDateRange)
     if (!!clientDateRange?.length) {
@@ -208,7 +212,7 @@ const PredictiveAnalytics = () => {
             </TabsContainer>
             <Body>
               {
-                (isAdecco || isAMS || isKelly) && (
+                (isAdecco || isAMS || isKelly || isDemo) && (
                   <Routes>
                     <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
                       <Overview

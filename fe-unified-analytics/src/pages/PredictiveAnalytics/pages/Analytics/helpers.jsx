@@ -383,6 +383,7 @@ export const buildSuggestionsPayload = ({ filters, advancedFilters }) => {
 }
 
 export const buildDateRangePayload = ({ filters }) => {
+  if (!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null
   return {
     filters: {
       [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
