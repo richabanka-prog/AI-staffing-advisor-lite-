@@ -89,13 +89,7 @@ const PredictiveAnalytics = () => {
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   const {
-    data: { data: clientDateRange = [
-      {
-        "Client ID": "5362df53-ad63-4c7a-9be1-f2b33fc83e74",
-        "Max Date": "2025-08-20",
-        "Min Date": "2025-07-21"
-      }
-    ] } = {},
+    data: { data: { data: clientDateRange = [] } = {} } = {},
     isLoading: isDateRangeLoading
   } =
     useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
