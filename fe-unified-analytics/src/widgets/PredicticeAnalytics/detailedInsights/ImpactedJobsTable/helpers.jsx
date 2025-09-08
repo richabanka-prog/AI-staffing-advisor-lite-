@@ -269,6 +269,7 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
 
       return 0;
     },
+    sortingFn: col.name === "Withdrawals" ? "withdrawnSortingFn" : "alphanumeric"
   }));
 };
 
