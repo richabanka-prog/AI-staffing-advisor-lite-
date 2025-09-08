@@ -55,7 +55,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
         { name: "Order status", key: "Job Status", size: 150 },
         { name: "Order group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
-        { name: "Source", key: "Job Company", size: 200 },
+        // { name: "Source", key: "Job Company", size: 200 },
       ]
     },
     {

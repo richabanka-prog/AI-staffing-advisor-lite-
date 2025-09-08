@@ -80,7 +80,7 @@ const ImpactedJobs = ({
   const columns = useMemo(() => {
     if (!config) return []
     return getColumnsFromSelections({ data: filteredData, source: config, selections: columnSelections, showBackfill, toggleBackfill });
-  }, [filteredData, config, columnSelections]);
+  }, [filteredData, config, columnSelections, showBackfill, toggleBackfill]);
 
   const columnsSelected = useMemo(() => {
     if (!columnSelections) {
