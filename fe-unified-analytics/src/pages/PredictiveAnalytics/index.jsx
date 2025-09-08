@@ -128,6 +128,7 @@ const PredictiveAnalytics = () => {
   }, [globalFilters])
 
   useEffect(() => {
+    console.log("clientDateRange", clientDateRange)
     if (!!clientDateRange?.length) {
       const maxDate = parseDateToCurrentTimezone(clientDateRange?.[0]?.["Max Date"])
       console.log({ maxDate, clientDateRange })
