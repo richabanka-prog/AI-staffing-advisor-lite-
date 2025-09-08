@@ -92,6 +92,13 @@ const DataTable = ({
           console.error('Error parsing date:', error);
           return 0;
         }
+      },
+      withdrawnSortingFn: (rowA, rowB, columnId) => {
+        const rowAStages = JSON.parse(rowA.original["Funnel Stages"])
+        const rowBStages = JSON.parse(rowB.original["Funnel Stages"])
+        const exp1 = rowAStages?.["Original Withdrawn"] || 0
+        const exp2 = rowBStages?.["Original Withdrawn"] || 0
+        return exp1 - exp2
       }
     }
   });

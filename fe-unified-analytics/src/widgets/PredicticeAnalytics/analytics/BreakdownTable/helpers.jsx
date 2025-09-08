@@ -285,7 +285,7 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
       if (col.name === "Withdrawals") {
         const row = cell.row.original;
         const explanations = JSON.parse(row["Funnel Stages"])
-        return explanations?.["Original Withdrawn"] || "0"
+        return explanations?.["Original Withdrawn"] || "N/A"
       }
       if (typeof formatted === "number") {
         formatted = `${formatNumberThousandSeparatedWithoutCurrency(
@@ -309,7 +309,8 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
       }
 
       return 0;
-    }
+    },
+    sortingFn: col.name === "Withdrawals" ? "withdrawnSortingFn" : "alphanumeric"
   }));
 };
 

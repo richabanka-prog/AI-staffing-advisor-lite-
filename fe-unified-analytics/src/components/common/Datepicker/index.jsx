@@ -148,14 +148,12 @@ const Datepicker = ({
       const option = dateOptions.find((item) => {
         if (!!item?.getDateRange) {
           const dr = item.getDateRange();
-          console.log({ dr, selected, item })
           const d1Match = dr?.[0] && isSameDay(dr[0], selected[0])
           const d2Match = dr?.[1] ? isSameDay(dr[1], selected[1]) : true;
           return d1Match && d2Match;
         }
         return false
       })
-      console.log({ option, selected })
       if (option) {
         setDateOption(option);
         setWeekOptions([])
@@ -212,8 +210,6 @@ const Datepicker = ({
       toggleMobileView(false)
     }
   }, [window.innerWidth])
-
-  console.log({ dateRange, dateOptions: dateOptions?.[0]?.getDateRange(), maxDate })
 
   return (
     <DatepickerContainer className={className} showLatestOption={showLatestOption}>

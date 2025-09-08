@@ -12,7 +12,8 @@ export const StatWithChartWidgetContainer = styled.div`
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  justify-content: space-between;
+  /* gap: 1rem; */
 `;
 export const StatContainer = styled.div`
   display: flex;

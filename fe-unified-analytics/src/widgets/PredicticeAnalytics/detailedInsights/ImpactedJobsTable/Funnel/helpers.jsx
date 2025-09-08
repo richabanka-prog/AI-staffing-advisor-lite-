@@ -101,6 +101,8 @@ const getSeriesData = (data, source, showBackfill) => {
     console.error("Error when parsing funnel stages", error)
     return null
   }
+
+  console.log({ allStages, order, showBackfill })
   const stagesKeys = Object.keys(order).sort((a, b) => order[a] - order[b]).filter(key => !key?.startsWith("Withdrawn"))
   const funnelStages = stagesKeys.reduce((acc, key) => {
     const total = parseFloat(allStages?.[key] || 0)

@@ -148,6 +148,7 @@ export const CardTag = styled.div`
   align-self: flex-start;
   background: ${({ bgColor }) => bgColor};
   color: ${({ color }) => color};
+  white-space: nowrap;
 `;
 
 export const InfoContainer = styled.div`

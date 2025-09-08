@@ -130,7 +130,7 @@ const parseDiff = (data, config) => {
         value: "No change from previous period",
       }
     }
-    const diff = (currentValue - previousValue) / previousValue * 100
+    const diff = ((currentValue - previousValue) / previousValue) * 100
     const icon = (() => {
       if (config?.diffType === "normal" || !config?.diffType) {
         return diff > 0 ? "greenUp" : "redDown"
@@ -153,7 +153,7 @@ const parseDiff = (data, config) => {
         value: "No change from previous period",
       }
     }
-    const diff = (currentValue - previousValue) / previousValue * 100
+    const diff = ((currentValue - previousValue) / previousValue) * 100
     const icon = (() => {
       if (config?.diffType === "normal" || !config?.diffType) {
         return diff > 0 ? "greenUp" : "redDown"

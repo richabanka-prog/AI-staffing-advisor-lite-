@@ -174,7 +174,7 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
       : col.name === "Order title" ? () => (
         <HeaderTitle>
           <HeaderTitleText>{`${col.name}`}</HeaderTitleText>
-          <HeaderTitleSubText>Order id</HeaderTitleSubText>
+          <HeaderTitleSubText>Order ID</HeaderTitleSubText>
         </HeaderTitle>
       ) : col.name,
     accessorFn: (row) => row[col.key],
@@ -193,7 +193,7 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
         const row = cell.row.original;
         return (
           <JobTitle>
-            <JobTitleText>{`${row["Job Title"]},`}</JobTitleText>
+            <JobTitleText>{`${row["Job Title"]}`}</JobTitleText>
             <JobTitleSubText>{`${row["Job ID"]}`}</JobTitleSubText>
           </JobTitle>
         )
@@ -225,7 +225,7 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
       }
       if (col.name === "Funnel") {
         const row = cell.row.original;
-        return <Funnel data={row} source={source} />
+        return <Funnel data={row} source={source} showBackfill={showBackfill} />
       }
       if (col.name === "Spend") {
         return formatNumberThousandSeparated(parseFloat(cell.getValue() || 0), currencyKey, "standard", 0, 2)

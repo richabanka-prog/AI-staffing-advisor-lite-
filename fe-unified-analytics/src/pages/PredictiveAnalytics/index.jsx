@@ -126,16 +126,12 @@ const PredictiveAnalytics = () => {
   }, [globalFilters])
 
   useEffect(() => {
-    console.log("clientDateRange", clientDateRange)
     if (!!clientDateRange?.length) {
       const maxDate = parseDateToCurrentTimezone(clientDateRange?.[0]?.["Max Date"])
-      console.log({ maxDate, clientDateRange })
       const dateString = `${formatDate(startOfDay(maxDate), "start")} to ${formatDate(
         endOfDay(maxDate),
         "end"
       )}`
-      console.log({ dateString })
-      console.log("setting search params", dateString)
       setTimeout(() => {
         setSearchParams(sp => ({
           ...Object.fromEntries([...sp]),
