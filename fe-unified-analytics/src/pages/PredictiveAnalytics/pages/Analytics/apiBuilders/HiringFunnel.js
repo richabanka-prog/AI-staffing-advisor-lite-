@@ -82,7 +82,7 @@ export const CONFIG = {
   "dropKey": "Original value drop from previous state",
   "backfillStatKey": "Total Values",
   "backfillDropKey": "Total value drop from previous state",
-  withdrawsKey: "Withdrawns",
+  withdrawsKey: "Withdrawn",
   options: [
     {
       "key": "Sponsored",

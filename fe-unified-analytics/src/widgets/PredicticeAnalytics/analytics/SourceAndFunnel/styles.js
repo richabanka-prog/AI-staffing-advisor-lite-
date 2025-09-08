@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { CheckboxContainer } from "../../../../components/common/Checkbox/styles";
+import { DropdownContainer } from "../../../../components/common/DropdownWithMultiSelect/styles";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
@@ -167,6 +168,10 @@ export const WidgetHeaderContainer = styled.div`
 
   ${CheckboxContainer} {
     gap: 0;
+  }
+
+  ${DropdownContainer} {
+    z-index: 4;
   }
 `;
 

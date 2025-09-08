@@ -10,7 +10,7 @@ export const validateRecruiterOverloadInsights = (recruiterOverloadInsights) => 
       id: "numberOfJobsRequiredForOverloadAnalysis", field: "numberOfJobsRequiredForOverloadAnalysis", message: "Minimum number of orders a recruiter must have for overload analysis must be greater than 0"
     }
   }
-  if (parseFloat(minimumPercentageOfHighRisk) > 100 || parseFloat(minimumPercentageOfHighRisk) < 0) {
+  if (!minimumPercentageOfHighRisk || parseFloat(minimumPercentageOfHighRisk) > 100 || parseFloat(minimumPercentageOfHighRisk) < 0) {
     return {
       id: "minimumPercentageOfHighRisk", field: "minimumPercentageOfHighRisk", message: "Minimum percentage of high risk orders must be less than or equal to 100"
     }

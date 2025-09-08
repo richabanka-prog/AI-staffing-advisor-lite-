@@ -201,6 +201,7 @@ const SourceAndFunnelWidget = ({
               onChange={handleSourceFilterChange}
               customOptionsContainerStyle={{
                 padding: "4px",
+                zIndex: "4"
               }}
               customOptionStyle={{
                 gap: "0",
@@ -264,6 +265,7 @@ const SourceAndFunnelWidget = ({
               label="Show backfill"
               checked={showBackfill}
               onChange={() => toggleBackfill(!showBackfill)}
+              onClick={() => toggleBackfill(!showBackfill)}
             />
           </WidgetHeaderContainer>
           {!!dataFunnel?.length && (
@@ -287,9 +289,9 @@ const SourceAndFunnelWidget = ({
                   >
                     {funnelStats.map((stat, index, self) => (
                       <Stats key={stat.name}>
-                        <Tooltip text={stat.name} position="bottom">
-                          <StatTitle>{stat.name}</StatTitle>
-                        </Tooltip>
+                        {/* <Tooltip text={stat.name} position="bottom"> */}
+                        <StatTitle>{stat.name}</StatTitle>
+                        {/* </Tooltip> */}
                         {stat.value !== 0 ? (
                           <StatContainer>
                             <Value>

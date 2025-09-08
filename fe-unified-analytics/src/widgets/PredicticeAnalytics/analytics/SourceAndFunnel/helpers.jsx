@@ -189,7 +189,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
       height: 300,
       scrollablePlotArea: {
         minHeight: series?.[0]?.data?.length * 50,
-        opacity: 1
+        opacity: 1,
       },
       backgroundColor: "transparent",
       options3d: {
@@ -324,6 +324,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
       scrollablePlotArea: {
         minWidth: data.length * 100,
         scrollPositionX: 0,
+        opacity: 1
       },
     },
     title: {

@@ -1,11 +1,11 @@
 export const validateQuickWinInsights = (quickWins) => {
   const { fillProbabilityRequired, minimumPercentageOfJobs, maximumTimeToFill, allowedRiskLevels } = quickWins
-  if (parseFloat(fillProbabilityRequired) > 100 || parseFloat(fillProbabilityRequired) < 0) {
+  if (!fillProbabilityRequired || parseFloat(fillProbabilityRequired) > 100 || parseFloat(fillProbabilityRequired) < 0) {
     return {
       id: "fillProbabilityRequired", field: "fillProbabilityRequired", message: "Fill probability required must be less than or equal to 100"
     }
   }
-  if (parseFloat(minimumPercentageOfJobs) > 100 || parseFloat(minimumPercentageOfJobs) < 0) {
+  if (!minimumPercentageOfJobs || parseFloat(minimumPercentageOfJobs) > 100 || parseFloat(minimumPercentageOfJobs) < 0) {
     return {
       id: "minimumPercentageOfJobs", field: "minimumPercentageOfJobs", message: "Minimum percentage of jobs must be less than or equal to 100"
     }

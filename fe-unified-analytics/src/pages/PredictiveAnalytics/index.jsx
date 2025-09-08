@@ -83,8 +83,8 @@ const PredictiveAnalytics = () => {
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions(suggestions)
-  }, [JSON.stringify(suggestions)])
+    return getAdvancedFilterOptions({ suggestions, allSuggestions: suggestions, advancedFilters: analyticsAdvancedFilters })
+  }, [JSON.stringify(suggestions), JSON.stringify(analyticsAdvancedFilters)])
 
   useEffect(() => {
     const tab = TABS.find(tab => tab.route === window.location.pathname.split("/").pop());
