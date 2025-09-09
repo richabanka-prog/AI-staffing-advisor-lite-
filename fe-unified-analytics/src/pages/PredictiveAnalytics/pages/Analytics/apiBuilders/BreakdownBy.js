@@ -77,9 +77,8 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Breakdown by",
-  // titleKey: "Job type",
   labelKey: "Breakdown Labels",
-  jobsKey: "Total Active Jobs",
+  jobsKey: "Total Active Orders",
   dateKey: "Event Date",
   prevCurrentKey: "Prev Current",
   parseFromPrevCurrent: true,

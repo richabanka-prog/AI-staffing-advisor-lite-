@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatPredictiveMetrics, formatPredictiveMetricsRaw } from "../../../utils/predictiveAnalyticsFormatters"
+import { formatPredictiveMetrics } from "../../../utils/predictiveAnalyticsFormatters"
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers"
 
 const gradient = {

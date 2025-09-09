@@ -322,6 +322,7 @@ export const Button = styled.button`
     align-items: center;
     gap: 0.9rem;
     cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+    white-space: nowrap;
 
     &:hover {
       box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
@@ -332,6 +333,11 @@ export const Button = styled.button`
     @media screen and ${devices.mobile} {
         width: 100%
     }
+`;
+
+export const IconContainer = styled.div`
+  min-width: 16px;
+  min-height: 16px;
 `;
 
 export const Label = styled.div`

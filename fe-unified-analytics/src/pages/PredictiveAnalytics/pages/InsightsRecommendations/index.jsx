@@ -19,6 +19,7 @@ import {
   InfoContainer,
   EmptyContainer,
   Body,
+  TopHeader,
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
@@ -192,77 +193,77 @@ const InsightsRecommendations = ({
 
   return (
     <Container>
-      {
-        (!isInsightsLoading && !!insights?.length) && (
-          <>
-            <AdvancedFilters
-              filters={advancedFilterOptions}
-              className="PredictiveAnalyticsFilters"
-              disabled={false}
-              value={advancedFilters}
-              fetchSuggestionsFromParent={false}
-              onChange={(filters) => {
-                onAdvancedFiltersChange(filters)
-                setInsightFromOverview(null)
-              }}
-            />
-            <Overview
-              data={insights}
-              config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
-              filters={advancedFilters}
-              onFilterChange={handleFilterChange}
-            />
-            <Header>
-              <FiltersContainer>
-                {
-                  !!tabs?.length && (
-                    <TabsRow>
-                      {
-                        tabs.map(tab => (
-                          <Tab
-                            key={tab.key}
-                            selected={selectedTab === tab.key}
-                            onClick={() => setSelectedTab(tab.key)}
-                          >
-                            {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
-                            {` (${tab.count})`}
-                          </Tab>
-                        ))
-                      }
-                    </TabsRow>
-                  )
-                }
-                <RightContainer>
-                  <Dropdown
-                    idKey="display"
-                    valueKey="display"
-                    options={[
-                      { key: "client", display: "Client", },
-                      { key: "costCenter", display: "Cost center", }
-                    ]}
-                    selected={selectedView}
-                    onChange={handleViewSelection}
-                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                    displayFormatter={(value) => <div style={{ display: "flex", alignItems: "center", gap: "4px", background: "#E8EAF6", padding: "4px 8px", borderRadius: "12px", color: "#303F9F" }}>View by : {value}</div>}
-                    dropdownButtonStyle={{
-                      background: "#E8EAF6",
-                      color: "#303F9F",
-                      padding: "4px 8px",
-                      fontSize: "14px",
-                    }}
-                  />
-                  <Switch
-                    value={sortOnPriority}
-                    label="Sort on priority"
-                    onChange={() => setSortOnPriority(!sortOnPriority)}
-                  />
-                </RightContainer>
-              </FiltersContainer>
-            </Header>
-          </>
-        )
-      }
+      <TopHeader>
+        <AdvancedFilters
+          filters={advancedFilterOptions}
+          disabled={false}
+          value={advancedFilters}
+          onChange={(filters) => {
+            onAdvancedFiltersChange(filters)
+            setInsightFromOverview(null)
+          }}
+        />
+      </TopHeader>
       <Body>
+        {
+          (!isInsightsLoading && !!insights?.length) && (
+            <>
+              <Overview
+                data={insights}
+                config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
+                filters={advancedFilters}
+                onFilterChange={handleFilterChange}
+              />
+              <Header>
+                <FiltersContainer>
+                  {
+                    !!tabs?.length && (
+                      <TabsRow>
+                        {
+                          tabs.map(tab => (
+                            <Tab
+                              key={tab.key}
+                              selected={selectedTab === tab.key}
+                              onClick={() => setSelectedTab(tab.key)}
+                            >
+                              {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                              {` (${tab.count})`}
+                            </Tab>
+                          ))
+                        }
+                      </TabsRow>
+                    )
+                  }
+                  <RightContainer>
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={[
+                        { key: "client", display: "Client", },
+                        { key: "costCenter", display: "Cost center", }
+                      ]}
+                      selected={selectedView}
+                      onChange={handleViewSelection}
+                      customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                      displayFormatter={(value) => <div style={{ display: "flex", alignItems: "center", gap: "4px", background: "#E8EAF6", padding: "4px 8px", borderRadius: "12px", color: "#303F9F" }}>View by : {value}</div>}
+                      dropdownButtonStyle={{
+                        background: "#E8EAF6",
+                        color: "#303F9F",
+                        padding: "4px 8px",
+                        fontSize: "14px",
+                      }}
+                    />
+                    <Switch
+                      value={sortOnPriority}
+                      label="Sort on priority"
+                      onChange={() => setSortOnPriority(!sortOnPriority)}
+                    />
+                  </RightContainer>
+                </FiltersContainer>
+              </Header>
+            </>
+          )
+        }
         {
           !!insightsByTab?.length && (
             <CardList>

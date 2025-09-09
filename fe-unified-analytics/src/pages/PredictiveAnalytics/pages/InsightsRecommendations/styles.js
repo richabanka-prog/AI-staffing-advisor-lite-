@@ -7,7 +7,9 @@ export const Container = styled.div`
   gap: 20px;
   flex: 1;
   height: calc(100% - 7rem);
-  overflow: auto;
+`;
+export const TopHeader = styled.div`
+  
 `;
 
 export const Header = styled.div`
@@ -82,6 +84,7 @@ export const Body = styled.div`
   flex: 1;
   height: 100%;
   min-height: 60vh;
+  overflow-y: auto;
 `;
 
 export const CardList = styled.div`

@@ -47,7 +47,7 @@ const COLUMNS = [
   { name: "Withdrawals", key: "Withdrawns", size: 150 },
   // { name: "Order type", key: "Job Type", size: 150 },
   { name: "Campaign", key: "Campaign Name", size: 150 },
-  { name: "Order group", key: "Job Group", size: 250 },
+  { name: "Job group", key: "Job Group", size: 250 },
   { name: "Spend", key: "Total Spend", size: 100 },
   { name: "Recruiter", key: "Recruiter", size: 150 },
   { name: "Risk explanation", key: "Risk Explanation", size: 150 },
@@ -61,7 +61,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
         { name: "Order title", key: "Job Title", size: 250 },
         { name: "Order category", key: "Job Category", size: 200 },
         { name: "Order status", key: "Job Status", size: 150 },
-        { name: "Order group", key: "Job Group", size: 200 },
+        { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
         // { name: "Source", key: "Job Company", size: 200 },
       ]
@@ -128,7 +128,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
         { name: "Order title", key: "Job Title", size: 250 },
         { name: "Order category", key: "Job Category", size: 200 },
         { name: "Order status", key: "Job Status", size: 150 },
-        { name: "Order group", key: "Job Group", size: 200 },
+        { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
       ]
     },

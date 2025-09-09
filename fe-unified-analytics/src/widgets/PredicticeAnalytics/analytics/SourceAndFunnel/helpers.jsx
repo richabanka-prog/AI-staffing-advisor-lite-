@@ -358,13 +358,12 @@ export const constructSourceChart = ({ data, config, filters }) => {
   const chartOptions = {
     chart: {
       height: 280,
-      backgroundColor: "transparent",
       panning: true,
       panKey: "shift",
       zoomType: "x",
       scrollablePlotArea: {
         minWidth: data.length * 100,
-        scrollPositionX: 0,
+        scrollPositionX: 1,
         opacity: 1
       },
     },
@@ -381,7 +380,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
         rotation: 0,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText style={{ whiteSpace: "break-spaces" }}>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+            <WidgetLabelText style={{ whiteSpace: "break-spaces", maxWidth: "100px" }}>{this.value.toLocaleLowerCase()}</WidgetLabelText>
           );
         },
       },
@@ -396,13 +395,14 @@ export const constructSourceChart = ({ data, config, filters }) => {
         gridLineColor: "#E0E0E0",
         gridLineDashStyle: "ShortDash",
         labels: {
-          formatter: function () {
-            return formatPredictiveMetrics({
-              value: this.value,
-              column: displayKey1,
-              currencyKey,
-            }).replace("%", "");
-          },
+          enabled: true
+          // formatter: function () {
+          //   return formatPredictiveMetrics({
+          //     value: this.value,
+          //     column: displayKey1,
+          //     currencyKey,
+          //   }).replace("%", "");
+          // },
         },
       },
       ...(displayKey2

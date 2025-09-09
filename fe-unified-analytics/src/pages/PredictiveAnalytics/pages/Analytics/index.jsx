@@ -122,10 +122,21 @@ const Analytics = ({
         {}
       );
 
+    const maxDate = parseDateToCurrentTimezone(clientDateRange[0]?.["Max Date"])
+    const upToDateParam = (
+      isSameDay(
+        maxDate,
+        selectedDate[0]
+      ) && isSameDay(
+        maxDate,
+        selectedDate[1]
+      )
+    ) ? "yes" : "no"
+
     return {
       ...rest,
       date,
-      upToDateParam: isSameDay(selectedDate[0], selectedDate[1]) ? "yes" : "no",
+      upToDateParam,
       useOldNewTable,
       weekStartDay: String(weekStart),
       ...localFilters,
@@ -136,7 +147,8 @@ const Analytics = ({
     localFilters,
     weekStart,
     advancedFilters,
-    selectedDate
+    selectedDate,
+    JSON.stringify(clientDateRange)
   ]);
 
   const isLoading = !products?.length || !hierarchy;
@@ -292,7 +304,6 @@ const Analytics = ({
           sections={advancedFilterSections}
           disabled={false}
           value={advancedFilters}
-          fetchSuggestionsFromParent={false}
           onChange={onAdvancedFiltersChange}
           sectionView={true}
         />

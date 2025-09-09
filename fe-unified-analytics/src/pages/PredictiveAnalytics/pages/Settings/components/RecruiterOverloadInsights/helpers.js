@@ -15,6 +15,11 @@ export const validateRecruiterOverloadInsights = (recruiterOverloadInsights) => 
       id: "numberOfJobsRequiredForOverloadAnalysis", field: "numberOfJobsRequiredForOverloadAnalysis", message: "Minimum number of orders a recruiter must have for overload analysis cannot be empty"
     }
   }
+  if (numberOfJobsRequiredForOverloadAnalysis % 1 !== 0) {
+    return {
+      id: "numberOfJobsRequiredForOverloadAnalysis", field: "numberOfJobsRequiredForOverloadAnalysis", message: "Minimum number of orders a recruiter must have for overload analysis cannot be a decimal"
+    }
+  }
   if (parseFloat(numberOfJobsRequiredForOverloadAnalysis) <= 0) {
     return {
       id: "numberOfJobsRequiredForOverloadAnalysis", field: "numberOfJobsRequiredForOverloadAnalysis", message: "Minimum number of orders a recruiter must have for overload analysis must be greater than 0"

@@ -168,6 +168,8 @@ export const WidgetHeaderContainer = styled.div`
 
   ${CheckboxContainer} {
     gap: 0;
+    font-size: 16px;
+    font-family: 'San Francisco';
   }
 
   ${DropdownContainer} {

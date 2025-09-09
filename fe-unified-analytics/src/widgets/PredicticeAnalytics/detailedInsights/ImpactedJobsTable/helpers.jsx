@@ -23,7 +23,7 @@ const COLUMNS = [
   { display: "Withdrawals", key: "Withdrawns" },
   // { display: "Order type", key: "Job Type" },
   { display: "Campaign", key: "Campaign Name", size: 250 },
-  { display: "Order group", key: "Job Group", size: 250 },
+  { display: "Job group", key: "Job Group", size: 250 },
   { display: "Spend", key: "Total Spend" },
   { display: "Recruiter", key: "Recruiter" },
   { name: "Risk explanation", key: "Risk Explanation", size: 150 },
@@ -36,7 +36,7 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
       options: [
         { name: "Order title", key: "Job Title", size: 300 },
         { name: "Order category", key: "Job Category", size: 200 },
-        { name: "Order group", key: "Job Group", size: 250 },
+        { name: "Job group", key: "Job Group", size: 250 },
         { name: "Campaign", key: "Campaign Name", size: 250 },
       ]
     },
@@ -92,7 +92,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
       title: "Order details",
       options: [
         { name: "Order title", key: "Job Title", size: 300 },
-        { name: "Order group", key: "Job Group", size: 250 },
+        { name: "Job group", key: "Job Group", size: 250 },
         { name: "Campaign", key: "Campaign Name", size: 250 },
       ]
     },
@@ -206,7 +206,7 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
       }
       if (col.name === "Fill probability (%)") {
         const row = cell.row.original;
-        const fillProbability = parseInt(cell.getValue() * 100);
+        const fillProbability = parseFloat(cell.getValue() * 100);
         const probablityLabel = row["Fill Probability Label"]
         const color = (() => {
           if (fillProbability < 20) return "#D32F2F"
