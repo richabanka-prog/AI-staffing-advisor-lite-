@@ -25,6 +25,14 @@ import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { useState } from "react";
 import FunnelHeader from "./FunnelHeader";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+
+const ADDITIONAL_FILTERS = [
+  { globalKey: "sourceType", localKey: "sourceType" },
+  { globalKey: "searchText", localKey: "searchFilter" },
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
 
 const COLUMNS = [
   { name: "Order title", key: "Job Title", size: 250 },
@@ -346,3 +354,41 @@ export const parseColumnOrderByColumns = ({ dimensions, metrics, order, columnsR
     }
   ];
 };
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions,
+  widgetId,
+  searchText,
+  enabled = true
+}) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.field),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  const payload = {
+    filters: { ...filterMap, searchFilter: searchText },
+  }
+
+  return {
+    queryKey: [widgetId, filters, searchText],
+    payload,
+    apiIdentifier: widgetId,
+    enabled: !!enabled && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+  }
+}

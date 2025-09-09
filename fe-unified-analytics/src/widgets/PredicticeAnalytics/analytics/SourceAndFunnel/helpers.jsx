@@ -172,23 +172,63 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
             color: "#CBD5E0",
           }
         }),
+        dataLabels: {
+          enabled: true,
+          useHTML: true,
+          inside: false,
+          x: 10,
+          formatter: function () {
+            const entry = data?.find((item) => item[config.titleKey] === this.x)
+            const key = showBackfill ? config.backfillStatKey : config.statKey
+            return renderToStaticMarkup(
+              <StatContainer>
+                <Value>
+                  {formatNumberThousandSeparatedWithoutCurrency(entry?.[key], "compact")}
+                </Value>
+                <DropContainer>
+                  {!!entry?.[config.backfillDropKey] && <Icon name="redDown" />}
+                  <Stat>{entry?.[config.backfillDropKey]}</Stat>
+                </DropContainer>
+              </StatContainer>
+            )
+          }
+        }
       },
     ] : []),
     {
-      name: config.title,
+      name: "Original",
       data: categories.map((category, index) => ({
-        y: data.find((item) => item[config.titleKey] === category)?.[
-          config.statKey
-        ],
+        y: data.find((item) => item[config.titleKey] === category)?.[config.statKey],
         color: COLORS[index % COLORS.length],
       })),
+      dataLabels: {
+        enabled: !showBackfill,
+        useHTML: true,
+        inside: false,
+        x: 10,
+        formatter: function () {
+          const entry = data?.find((item) => item[config.titleKey] === this.x)
+          const key = config.statKey
+          return renderToStaticMarkup(
+            <StatContainer>
+              <Value>
+                {formatNumberThousandSeparatedWithoutCurrency(entry?.[key], "compact")}
+              </Value>
+              <DropContainer>
+                {!!entry?.[config.dropKey] && <Icon name="redDown" />}
+                <Stat>{entry?.[config.dropKey]}</Stat>
+              </DropContainer>
+            </StatContainer>
+          )
+        }
+      }
     },
   ];
 
   const chartOptions = {
     chart: {
       type: "bar",
-      height: 300,
+      height: 320,
       scrollablePlotArea: {
         minHeight: series?.[0]?.data?.length * 50,
         opacity: 1,
@@ -231,7 +271,6 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
         pointPadding: 0.1,
         depth: 100,
         stacking: "normal",
-        // groupZPadding: 20,
         states: {
           hover: {
             brightness: 0.1,
@@ -240,26 +279,6 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
             opacity: 1,
           },
         },
-        dataLabels: {
-          enabled: true,
-          // inside: false,
-          x: 10,
-          useHtml: true,
-          formatter: function () {
-            const entry = data?.find((item) => item[config.titleKey] === this.x)
-            return renderToStaticMarkup(
-              <StatContainer>
-                <Value>
-                  {formatNumberThousandSeparatedWithoutCurrency(entry?.[config.backfillStatKey], "compact")}
-                </Value>
-                <DropContainer>
-                  {!!entry?.[config.backfillDropKey] && <Icon name="redDown" />}
-                  <Stat>{entry?.[config.backfillDropKey]}</Stat>
-                </DropContainer>
-              </StatContainer>
-            )
-          }
-        }
       },
     },
     series,
@@ -273,11 +292,11 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
           const multiSeriesList = [
             {
               label: "Original",
-              value: p1.y.toLocaleString()
+              value: p2.y.toLocaleString()
             },
             {
               label: "Backfill",
-              value: p2.y.toLocaleString()
+              value: p1.y.toLocaleString()
             },
           ];
           return renderToStaticMarkup(
@@ -295,7 +314,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
     legend: {
       enabled: false,
     },
-  };
+  }
 
   return chartOptions;
 };

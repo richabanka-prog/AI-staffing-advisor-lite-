@@ -15,6 +15,7 @@ import { EmptyContainer, TableContainer, Thead } from './styles'
 import Th from "../Th";
 import Td from "../Td";
 import EmptyText from '../EmptyText';
+import Loader from '../Loader';
 
 import { DATE_SORT_TYPES } from '../../../constants/ReportsConstants';
 
@@ -31,7 +32,8 @@ const DataTable = ({
   onPageCountChange,
   onPinnedColumnsChange,
   tableContainerStyle = {},
-  tableAdditionalWidth = 0
+  tableAdditionalWidth = 0,
+  isLoading = false
 }) => {
   // const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -259,7 +261,18 @@ const DataTable = ({
         </Thead>
         <tbody>
           {
-            !table.getRowModel().rows.length && (
+            (!!isLoading && !table.getRowModel().rows.length) && (
+              <tr>
+                <td colSpan={columns.length}>
+                  <EmptyContainer>
+                    <Loader size="small" />
+                  </EmptyContainer>
+                </td>
+              </tr>
+            )
+          }
+          {
+            (!table.getRowModel().rows.length && !isLoading) && (
               <tr>
                 <td colSpan={columns.length}>
                   <EmptyContainer>

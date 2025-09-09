@@ -35,13 +35,13 @@ export const WIDGETS_CONFIG_MAP = {
   [ACTIVE_RECRUITERS_CONFIG_MAP.identifierKey]: ACTIVE_RECRUITERS_CONFIG_MAP,
 }
 
-const getOptions = ({ field, suggestions, allSuggestions, advancedFilters }) => {
+const getOptions = ({ field, parseField, suggestions, allSuggestions, advancedFilters }) => {
   const doesFilterExist = advancedFilters?.some(filter => filter.field === field)
   const isFirstFilter = advancedFilters?.findIndex(filter => filter.field === field) === 0
   if (doesFilterExist && isFirstFilter) {
-    return [...new Set(allSuggestions?.[field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
+    return [...new Set(allSuggestions?.[parseField || field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
   }
-  return [...new Set(suggestions?.[field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
+  return [...new Set(suggestions?.[parseField || field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
 }
 
 
@@ -94,7 +94,7 @@ export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advanced
       id: 8,
       name: "Source name",
       field: "sourceName",
-      options: getOptions({ field: "source", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "source", parseField: "sourceName", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 9,
@@ -148,19 +148,19 @@ export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advanced
       id: 16,
       name: "Zip",
       field: "zip",
-      options: getOptions({ field: "jobZip", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "zip", parseField: "jobZip", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 17,
       name: "City",
       field: "city",
-      options: getOptions({ field: "jobCity", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "city", parseField: "jobCity", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 18,
       name: "State",
       field: "state",
-      options: getOptions({ field: "jobState", suggestions, allSuggestions, advancedFilters })
+      options: getOptions({ field: "state", parseField: "jobState", suggestions, allSuggestions, advancedFilters })
     }
   ]
 }
@@ -233,14 +233,14 @@ export const getAdvancedFilterSections = ({ advancedFilters }) => {
       ]
     },
     {
-      title: "Job details",
+      title: "Order details",
       options: [
         {
-          "title": "Job type",
+          "title": "Order type",
           field: "jobType",
         },
         {
-          "title": "Job category",
+          "title": "Order category",
           field: "jobCategory",
         },
         {

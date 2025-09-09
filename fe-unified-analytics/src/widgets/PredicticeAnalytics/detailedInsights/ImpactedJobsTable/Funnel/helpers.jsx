@@ -241,7 +241,7 @@ export const constructChart = ({ data, source, showBackfill }) => {
           },
           {
             label: "Backfill",
-            value: p1.y.toLocaleString()
+            value: (p1.y - p2.y).toLocaleString()
           },
         ]
         return renderToStaticMarkup(

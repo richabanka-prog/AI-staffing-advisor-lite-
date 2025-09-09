@@ -23,6 +23,7 @@ export const Header = styled.div`
   /* justify-content: space-between; */
   gap: 20px;
   flex-direction: column;
+  position: relative;
 `;
 
 export const SubHeaderContainer = styled.div`
@@ -151,3 +152,29 @@ export const Note = styled.p`
   font-weight: 400;
   color: #6A7185;
 `
+export const InfoContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 2rem;
+  left: 1rem;
+  width: 20rem;
+  padding: 1rem 1.2rem;
+  z-index: 2;
+  background-color: #ffffff;
+`;
+export const Arrow = styled.div`
+  position: absolute;
+  top: 1.4rem;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
+`;

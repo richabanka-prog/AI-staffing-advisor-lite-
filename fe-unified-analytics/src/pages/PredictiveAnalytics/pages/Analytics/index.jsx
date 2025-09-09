@@ -361,6 +361,7 @@ const Analytics = ({
                               advancedFilters={advancedFilters}
                               advancedFiltersOptions={advancedFilterOptions}
                               combinedFilters={combinedFilters}
+                              widgetId={widget.widgetId}
                             />
                           </SkeletonContainer>
                         )

@@ -124,6 +124,7 @@ const parseDiff = (data, config) => {
       return val
     })()
     if (isNaN(previousValue) || isNaN(currentValue)) return null
+    if (previousValue === 0) return null
     if (previousValue === 0 && currentValue === 0) return null
     if (previousValue === currentValue) {
       return {
@@ -147,6 +148,7 @@ const parseDiff = (data, config) => {
     const currentValue = parseFloat(sortedData?.at(-1)?.[config?.key])
     const previousValue = parseFloat(sortedData?.[0]?.[config?.key])
     if (isNaN(previousValue) || isNaN(currentValue)) return null
+    if (previousValue === 0) return null
     if (previousValue === 0 && currentValue === 0) return null
     if (previousValue === currentValue) {
       return {

@@ -157,7 +157,7 @@ const JobHealthDistribution = ({
           )
         }
         {
-          (!chartOptions && !data?.length) && <WidgetEmptyState />
+          (!chartOptions || !data?.length) && <WidgetEmptyState />
         }
         {
           !!chartOptions && (

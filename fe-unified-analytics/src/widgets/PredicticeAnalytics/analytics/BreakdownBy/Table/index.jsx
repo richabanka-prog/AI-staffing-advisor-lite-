@@ -41,7 +41,6 @@ const Legends = ({
         return acc + (metricValue * jobs)
       }, 0)
       const metricValue = totalJobs > 0 ? totalMetricValue / totalJobs : 0
-      console.log({ totalJobs, totalMetricValue, metricValue })
       return {
         title: category,
         display: category.toLocaleLowerCase().charAt(0).toUpperCase() + category.toLocaleLowerCase().slice(1),

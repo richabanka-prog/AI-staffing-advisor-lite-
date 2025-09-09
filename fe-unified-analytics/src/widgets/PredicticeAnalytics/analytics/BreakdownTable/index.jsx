@@ -1,13 +1,16 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 
 import {
   BreakdownTableContainer,
   ButtonsContainer,
   Header,
+  TitleContainer,
   PaginationContainer,
   SubHeaderContainer,
   TableContainer,
   Note,
+  InfoContainer,
+  Arrow
 } from "./styles";
 
 import DataTable from "../../../../components/common/DataTable";
@@ -19,7 +22,15 @@ import Icon from "../../../../components/common/Icon";
 import Modal from "../../../../components/common/Modal";
 import DownloadReport from "./DownloadReport";
 
-import { BREAKDOWN_TABLE_COLUMN_DEFAULTS, BREAKDOWN_TABLE_DEFAULT_SELECTIONS, getColumnsFromSelections, parseColumnOrderByColumns, parsePinnedColumns } from "./helpers";
+import {
+  BREAKDOWN_TABLE_COLUMN_DEFAULTS,
+  BREAKDOWN_TABLE_DEFAULT_SELECTIONS,
+  getColumnsFromSelections,
+  parseColumnOrderByColumns,
+  parsePinnedColumns,
+  buildPayload
+} from "./helpers";
+import { useFetchPredictiveAnalyticsWidgetData } from "../../../../api/predictiveAnalytics";
 
 const BreakdownTable = ({
   data,
@@ -27,7 +38,8 @@ const BreakdownTable = ({
   filters,
   combinedFilters,
   advancedFilters,
-  advancedFiltersOptions
+  advancedFiltersOptions,
+  widgetId
 }) => {
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
@@ -37,16 +49,33 @@ const BreakdownTable = ({
   const [columnSelections, setColumnSelections] = useState(BREAKDOWN_TABLE_DEFAULT_SELECTIONS)
   const [showBackfill, setShowBackfill] = useState(false)
   const [pinnedColumns, setPinnedColumns] = useState([])
+  const [searchApiEnabled, toggleSearchApi] = useState(false)
+  const [isInfoHovering, toggleHovering] = useState(false)
+
+  const {
+    data: { data: { data: table = [] } = {} } = {},
+    isLoading: isDetailedInsightsTableLoading
+  } =
+    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+      widgetId,
+      advancedFilterOptions: advancedFiltersOptions,
+      filters: combinedFilters,
+      enabled: searchApiEnabled,
+      searchText
+    }));
 
   const filteredData = useMemo(() => {
     if (!searchText) return data;
-    return data.filter(
+    const localResults = data.filter(
       (item) =>
         item?.["Job Title"]?.toLowerCase().includes(searchText.toLowerCase()) ||
         item?.["Job Category"]?.toLowerCase().includes(searchText.toLowerCase()) ||
         item?.["Job ID"]?.toLowerCase().includes(searchText.toLowerCase())
     );
-  }, [data, searchText]);
+    if (!localResults?.length) return table;
+    return localResults;
+  }, [JSON.stringify(data), searchText, JSON.stringify(table)]);
+
 
   const columns = useMemo(() => {
     if (!config) return []
@@ -74,6 +103,13 @@ const BreakdownTable = ({
     }
   }, [columnSelections])
 
+  useEffect(() => {
+    if (!!searchText && !filteredData?.length) {
+      toggleSearchApi(true)
+    } else {
+      toggleSearchApi(false)
+    }
+  }, [searchText, JSON.stringify(filteredData)])
 
   const handleColumnSelection = (selections) => {
     setColumnSelections(selections);
@@ -83,7 +119,25 @@ const BreakdownTable = ({
   return (
     <BreakdownTableContainer>
       <Header>
-        <Title text={config?.title || "Breakdown table"} />
+        <TitleContainer>
+          <Title text={config?.title || "Breakdown table"} />
+          <Icon
+            name="info"
+            className="InfoIcon"
+            onMouseEnter={() => toggleHovering(true)}
+            onMouseLeave={() => toggleHovering(false)}
+          />
+          {
+            isInfoHovering && (
+              <>
+                <InfoContainer >
+                  Table is not affected by the date filter. Only the latest orders are shown.
+                </InfoContainer>
+                <Arrow />
+              </>
+            )
+          }
+        </TitleContainer>
         <SubHeaderContainer>
           <SearchBox
             placeholder={"Search by order title, order id"}
@@ -107,6 +161,7 @@ const BreakdownTable = ({
               columns={columns}
               headerOptionsEnabled={false}
               page={page}
+              isLoading={isDetailedInsightsTableLoading}
               onPageCountChange={(count) => {
                 setPageCount(count)
                 setPage(1)
@@ -122,7 +177,7 @@ const BreakdownTable = ({
           <PaginationContainer>
             <Note>
               <strong>Note : </strong>
-              {`Showing the first 5000 records. Download the report to see all records.`}
+              {`Showing the first 500 records. Download the report to see all records.`}
             </Note>
             <Pagination
               pageCount={pageCount}

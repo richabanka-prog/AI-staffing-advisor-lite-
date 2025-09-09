@@ -52,7 +52,6 @@ const DownloadReport = ({
   const advancedFilterSelection = useMemo(() => {
     if (!advancedFilters?.length) return <TextBox>None</TextBox>
 
-    console.log({ advancedFilters })
     return (
       <FiltersContainer>
         {
