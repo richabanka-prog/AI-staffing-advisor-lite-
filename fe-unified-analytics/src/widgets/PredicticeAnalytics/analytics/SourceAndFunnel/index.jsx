@@ -165,7 +165,7 @@ const SourceAndFunnelWidget = ({
       const tab = TABS?.find((o) => o.key === filters?.source);
       setActiveTab(tab || TABS[2]);
     } else {
-      setActiveTab(TABS[2]);
+      setActiveTab(TABS[0]);
     }
   }, [JSON.stringify(filters)]);
 

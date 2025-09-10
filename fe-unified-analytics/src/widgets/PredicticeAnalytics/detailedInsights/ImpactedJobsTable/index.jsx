@@ -72,6 +72,7 @@ const ImpactedJobs = ({
     return ordersBy.filter(item =>
       item?.["Job Title"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
       item?.["Job Category"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
+      item?.["Job Company"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
       item?.["Location"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
       item?.["Job ID"]?.toLowerCase().includes(searchedTableText.toLowerCase())
     )

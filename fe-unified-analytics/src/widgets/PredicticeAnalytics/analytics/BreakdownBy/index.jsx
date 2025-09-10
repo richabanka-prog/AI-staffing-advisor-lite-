@@ -124,6 +124,7 @@ const BreakdownBy = ({
               <SearchBox
                 placeholder={selectedDimension?.placeholder}
                 value={searchText}
+                autoFocus={false}
                 onChange={setSearchText}
               />
               <Table

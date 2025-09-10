@@ -71,7 +71,7 @@ export const constructChart = (data, config) => {
     plotOptions: {
       line: {
         marker: {
-          enabled: false,
+          enabled: data?.length === 1,
         },
       },
       series: {

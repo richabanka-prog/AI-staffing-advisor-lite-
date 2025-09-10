@@ -459,7 +459,7 @@ export const Banner = styled.div`
   font-size: 0.8rem;
   position: absolute;
   top: 4%;
-  left: 13rem;
+  left: 12rem;
   max-width: 30rem;
   white-space: normal;
 `;

@@ -2,6 +2,7 @@ import {
   Section,
   SectionHeader,
   SectionBody,
+  Subtitle,
 } from "./styles"
 
 import Title from "../../../../../components/common/Title"
@@ -99,11 +100,13 @@ export const constructSections = ({ insight, onSearchTableTextChange, setShouldS
   const category = insight?.Category
   const entity = category === "client" ? "cost centers" : "clients"
   const entityHeader = `${tag} orders by ${entity}`
+  const entitySubheader = `Click on a ${entity} to see its orders details below`
   const jobCategoriesProgressList = constructCategoriesProgressBarList({ insight })
   const categorySection = (
     <Section>
       <SectionHeader>
         <Title text={`${tag} orders by categories`} />
+        <Subtitle>Click on a category to see its orders details below</Subtitle>
       </SectionHeader>
       <SectionBody length={jobCategoriesProgressList.length}>
         <ClickableProgressBarList
@@ -121,6 +124,7 @@ export const constructSections = ({ insight, onSearchTableTextChange, setShouldS
         <Section>
           <SectionHeader>
             <Title text={entityHeader} />
+            <Subtitle>{entitySubheader}</Subtitle>
           </SectionHeader>
           <SectionBody length={entityProgressBarList.length}>
             <ClickableProgressBarList

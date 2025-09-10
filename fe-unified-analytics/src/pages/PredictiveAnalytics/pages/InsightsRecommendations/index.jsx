@@ -20,6 +20,9 @@ import {
   EmptyContainer,
   Body,
   TopHeader,
+  TangibleHeader,
+  TangibleTitle,
+  CardWrapper
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
@@ -268,36 +271,54 @@ const InsightsRecommendations = ({
           !!insightsByTab?.length && (
             <CardList>
               {
-                insightsByTab.map((insight) => (
-                  <Card key={insight?.Title} onClick={() => onDetailedInsights(insight)}>
-                    <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
-                      <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
-                    </CardIcon>
-                    <CardContent>
-                      <CardTitle>{insight.Title}</CardTitle>
-                      <CardDescription>{insight.Description}</CardDescription>
-                      <InfoContainer>
-                        {/* <CardDescription style={{ color: "#718096", fontSize: "12px" }}>{format(new Date(insight["Created Date"]), "PP")}</CardDescription> */}
-                        {
-                          JSON.parse(insight.Tags).map((tag) => (
-                            <CardTag
-                              key={tag}
-                              bgColor="#E2E8F0"
-                              color="#3D4759"
-                            >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
-                          ))
-                        }
-                      </InfoContainer>
-                    </CardContent>
-                    <RightContainer>
-                      <CardTag
-                        bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
-                        color={PRIORITY_COLOR_MAP[insight.Priority]?.color}
-                      >{PRIORITY_COLOR_MAP[insight.Priority]?.label || insight.Priority}</CardTag>
-                      <Icon name="arrow-right" style={{ alignSelf: "flex-start" }} />
-                    </RightContainer>
-                  </Card>
-                ))
+                insightsByTab.map((insight) => {
+                  const recommendations = JSON.parse(insight?.Recommendations || "[]")
+                  const isTangible = recommendations?.actions?.some(recommendation => recommendation.action_type === "Tangible")
+                  return (
+                    <Card
+                      key={insight?.Title}
+                      onClick={() => onDetailedInsights(insight)}
+                      isTangible={isTangible}
+                    >
+                      {
+                        isTangible && (
+                          <TangibleHeader>
+                            <Icon name="lightning" />
+                            <TangibleTitle>Immediate fix</TangibleTitle>
+                          </TangibleHeader>
+                        )
+                      }
+                      <CardWrapper>
+                        <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
+                          <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
+                        </CardIcon>
+                        <CardContent>
+                          <CardTitle>{insight.Title}</CardTitle>
+                          <CardDescription>{insight.Description}</CardDescription>
+                          <InfoContainer>
+                            {/* <CardDescription style={{ color: "#718096", fontSize: "12px" }}>{format(new Date(insight["Created Date"]), "PP")}</CardDescription> */}
+                            {
+                              JSON.parse(insight.Tags).map((tag) => (
+                                <CardTag
+                                  key={tag}
+                                  bgColor="#E2E8F0"
+                                  color="#3D4759"
+                                >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
+                              ))
+                            }
+                          </InfoContainer>
+                        </CardContent>
+                        <RightContainer>
+                          <CardTag
+                            bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
+                            color={PRIORITY_COLOR_MAP[insight.Priority]?.color}
+                          >{PRIORITY_COLOR_MAP[insight.Priority]?.label || insight.Priority}</CardTag>
+                          <Icon name="arrow-right" style={{ alignSelf: "flex-start" }} />
+                        </RightContainer>
+                      </CardWrapper>
+                    </Card>
+                  )
+                })
               }
             </CardList>
           )

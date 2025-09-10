@@ -24,9 +24,9 @@ import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFo
 import { DropContainer, DropdownLegend, DropdownLegendLabel, StatContainer, Value, Stat } from "./styles";
 
 export const TABS = [
+  { title: "All Sources", key: "" },
   { title: "Sponsored", key: "Sponsored" },
   { title: "Non sponsored", key: "Non sponsored" },
-  { title: "All Sources", key: "" },
 ];
 
 export const UP_TO_DATE_FUNNEL_INFO_TEXT = "The funnel shows the cumulative performance at each stage for the full lifecycle of your orders."

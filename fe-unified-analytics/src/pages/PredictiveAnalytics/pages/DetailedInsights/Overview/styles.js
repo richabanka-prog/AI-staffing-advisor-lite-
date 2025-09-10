@@ -55,13 +55,19 @@ export const Section = styled.div`
 
 export const SectionHeader = styled.div`
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  /* gap: 0.5rem; */
+`
+export const Subtitle = styled.div`
+  font-size: 12px;
+  font-weight: 400;
+  color: #718096;
 `
 export const SectionBody = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  height: 100%;
+  height: calc(100% - 1rem);
 
   ${ProgressBarListContainer} {
     max-height: ${props => props.length > 3 ? "calc(100% - 2rem)" : "100%"};

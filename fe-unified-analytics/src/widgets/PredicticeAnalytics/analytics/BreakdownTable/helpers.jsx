@@ -20,7 +20,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey
 } from "../../../../utils/helpers";
-import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
+import { FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
 import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { useState } from "react";
@@ -39,6 +39,7 @@ const COLUMNS = [
   { name: "Risk level", key: "Risk Group Label", size: 100 },
   { name: "Order category", key: "Job Category", size: 200 },
   { name: "Order status", key: "Job Status", size: 250 },
+  { name: "Client", key: "Job Company", size: 100 },
   { name: "Location", key: "Location", size: 250 },
   { name: "Days open", key: "Days Open", size: 250 },
   { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
@@ -63,14 +64,12 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
         { name: "Order status", key: "Job Status", size: 150 },
         { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
-        // { name: "Source", key: "Job Company", size: 200 },
       ]
     },
     {
       title: "Organisational details",
       options: [
         { name: "Client", key: "Job Company", size: 200 },
-        // Cost center not available in API data
       ]
     },
     {
@@ -83,7 +82,6 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
       title: "Recruiter details",
       options: [
         { name: "Recruiter assigned", key: "Recruiter", size: 200 },
-        // Best recruiter match not available in API data
       ]
     }
   ],
@@ -133,6 +131,12 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
       ]
     },
     {
+      title: "Organisational details",
+      options: [
+        { name: "Client", key: "Job Company", size: 200 },
+      ]
+    },
+    {
       title: "Location details",
       options: [
         { name: "Location", key: "Location", size: 250 },
@@ -150,12 +154,13 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
       title: "Risk",
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
+        { name: "Risk explanation", key: "Risk Explanation", size: 250 },
       ]
     },
     {
       title: "Time metrics",
       options: [
-        { name: "Days open", key: "Days Open", size: 250 },
+        { name: "Days open", key: "Days Open", size: 100 },
         { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
         { name: "Fill probability", key: "Fill Probability", size: 180 },
       ]
@@ -228,9 +233,10 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
     cell: (cell) => {
       let formatted = cell.getValue();
       if (col.name === "Risk level") {
+        const key = Object.entries(RISK_LABEL_MAP).find(([key, item]) => item.label === formatted)?.[0]
         return <Tag
-          bgColor={RISK_LABEL_MAP[formatted]?.bgColor}
-          color={RISK_LABEL_MAP[formatted]?.color}
+          bgColor={RISK_LABEL_MAP[key]?.bgColor}
+          color={RISK_LABEL_MAP[key]?.color}
         >{RISK_LABEL_MAP[formatted]?.label || formatted}</Tag>
       }
       if (col.name === "Order title") {
@@ -254,18 +260,14 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
       if (col.name === "Fill probability") {
         const row = cell.row.original;
         const fillProbability = parseInt(cell.getValue() * 100);
-        const probablityLabel = row["Fill Probability Label"].toLocaleLowerCase()
+        const probablityLabel = row["Fill Probability Label"]
         const color = (() => {
-          if (probablityLabel === "extremely possible") return "#388E3C"
-          if (probablityLabel === "highly possible") return "#85CB8B"
-          if (probablityLabel === "slightly possible") return "#FFCC80"
-          if (probablityLabel === "possible") return "#e97a11"
-          if (probablityLabel === "doubtful") return "#D32F2F"
-          return "#388E3C"
+          const key = Object.entries(FILL_PROBABILITY_LABEL_MAP).find(([key, item]) => item.label === probablityLabel)?.[0]
+          return FILL_PROBABILITY_LABEL_MAP[key]?.color
         })()
         return <FillProbability>
           <TextContainer>
-            <JobTitleText>{fillProbability}%</JobTitleText> | <JobTitleSubText style={{ whiteSpace: "nowrap" }}>{probablityLabel}</JobTitleSubText>
+            <JobTitleText>{formatPredictiveMetrics({ value: cell.getValue(), column: col.name })}</JobTitleText> | <JobTitleSubText style={{ whiteSpace: "nowrap" }}>{probablityLabel}</JobTitleSubText>
           </TextContainer>
           <ProgressBar>
             <Progress width={fillProbability} color={color} />

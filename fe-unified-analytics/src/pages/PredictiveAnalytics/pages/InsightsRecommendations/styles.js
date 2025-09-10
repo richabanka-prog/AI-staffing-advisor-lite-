@@ -101,17 +101,24 @@ export const CardList = styled.div`
 
 export const Card = styled.div`
   display: flex;
-  align-items: flex - start;
+  flex-direction: ${({ isTangible }) => isTangible ? "column" : "row"};
+  align-items: flex-start;
   background: #fff;
   border-radius: 12px;
   border: 1px solid #F1F1F1;
-  padding: 1rem;
   gap: 1rem;
   box-shadow: 0 1px 2px rgba(16, 30, 54, 0.04);
   position: relative;
   cursor: pointer;
 `;
-
+export const CardWrapper = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1;
+  padding: 1rem;
+  width: 100%;
+`;
 export const CardIcon = styled.div`
   width: 36px;
   height: 36px;
@@ -158,4 +165,24 @@ export const InfoContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
+`;
+
+export const TangibleHeader = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #E4E8FF;
+  padding: 0.5rem;
+  border-radius: 12px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  flex: 1;
+  width: 100%;
+`;
+
+export const TangibleTitle = styled.span`
+  font-size: 14px;
+  font-weight: 500;
+  color: #3D4759;
 `;

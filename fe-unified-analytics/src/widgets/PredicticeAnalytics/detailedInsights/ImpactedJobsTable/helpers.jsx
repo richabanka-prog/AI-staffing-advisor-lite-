@@ -2,7 +2,7 @@ import React from "react";
 import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../../utils/helpers";
 import { FillProbability, HeaderTitle, HeaderTitleSubText, HeaderTitleText, JobTitle, JobTitleSubText, JobTitleText, Progress, ProgressBar, RightAlign, Tag, TextContainer } from "./styles";
 import Funnel from "./Funnel";
-import { RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
+import { FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import FunnelHeader from "./FunnelHeader";
@@ -16,6 +16,7 @@ const COLUMNS = [
   { display: "Risk level", key: "Risk Group Label" },
   { display: "Order title", key: "Job Title", size: 300 },
   { display: "Location", key: "Location", size: 150 },
+  { display: "Order category", key: "Job Category", size: 200 },
   { display: "Days open", key: "Days Open", size: 150 },
   { display: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
   { display: "Fill probability (%)", key: "Fill Probability", size: 150 },
@@ -58,14 +59,14 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
       title: "Risk",
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
-        { name: "Risk explanation", key: "Risk Explanation", size: 250 },
+        { name: "Risk explanation", key: "Risk Explanation", size: 300 },
       ]
     },
     {
       title: "Time metrics",
       options: [
         { name: "Days open", key: "Days Open", size: 150 },
-        { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
+        { name: "Time to fill", key: "Average Time to Fill(in days)", size: 100 },
         { name: "Fill probability (%)", key: "Fill Probability", size: 150 },
       ]
     },
@@ -73,7 +74,7 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
       title: "Funnel details",
       options: [
         { name: "Funnel", key: "Job Type", size: 250 },
-        { name: "Withdrawals", key: "Withdrawns", size: 150 },
+        { name: "Withdrawals", key: "Withdrawns", size: 100 },
       ]
     },
     {
@@ -92,6 +93,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
       title: "Order details",
       options: [
         { name: "Order title", key: "Job Title", size: 300 },
+        { name: "Order category", key: "Job Category", size: 150 },
         { name: "Job group", key: "Job Group", size: 250 },
         { name: "Campaign", key: "Campaign Name", size: 250 },
       ]
@@ -114,6 +116,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
       title: "Risk",
       options: [
         { name: "Risk level", key: "Risk Group Label", size: 150 },
+        { name: "Risk explanation", key: "Risk Explanation", size: 300 },
       ]
     },
     {
@@ -128,7 +131,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
       title: "Funnel details",
       options: [
         { name: "Funnel", key: "Job Type", size: 250 },
-        { name: "Withdrawals", key: "Withdrawns", size: 150 },
+        { name: "Withdrawals", key: "Withdrawns", size: 100 },
       ]
     },
     {
@@ -209,14 +212,12 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
         const fillProbability = parseFloat(cell.getValue() * 100);
         const probablityLabel = row["Fill Probability Label"]
         const color = (() => {
-          if (fillProbability < 20) return "#D32F2F"
-          if (fillProbability < 50) return "#FFCC80"
-          if (fillProbability < 85) return "#85CB8B"
-          return "#388E3C"
+          const key = Object.entries(FILL_PROBABILITY_LABEL_MAP).find(([key, item]) => item.label === probablityLabel)?.[0]
+          return FILL_PROBABILITY_LABEL_MAP[key]?.color
         })()
         return <FillProbability>
           <TextContainer>
-            <JobTitleText>{fillProbability}%</JobTitleText> | <JobTitleSubText style={{ whiteSpace: "nowrap" }}>{probablityLabel}</JobTitleSubText>
+            <JobTitleText>{formatPredictiveMetrics({ value: cell.getValue(), column: col.name })}</JobTitleText> | <JobTitleSubText style={{ whiteSpace: "nowrap" }}>{probablityLabel}</JobTitleSubText>
           </TextContainer>
           <ProgressBar>
             <Progress width={fillProbability} color={color} />

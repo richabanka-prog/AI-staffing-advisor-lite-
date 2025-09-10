@@ -109,15 +109,14 @@ export const constructChart = ({
     }
   }, {})
   const series = [...metric?.order].map((label, index) => ({
-    name: RISK_LABEL_MAP[label]?.label || label,
+    name: label,
     data: categories.map((category) => {
       const categoryEntries = grouped[category];
-      const metricEntry = categoryEntries.find((item) => item[config.labelKey] === label)?.[dimension?.column] || 0;
-      const total = categoryEntries.reduce((acc, item) => acc + item[dimension?.column], 0);
+      const metricEntry = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
+      const total = categoryEntries.reduce((acc, item) => acc + item[config.countKey], 0);
       return metricEntry > 0 ? (metricEntry / total) * 100 : 0
     }),
     color: [...COLORS].reverse()[metric?.order?.indexOf(label)],
-
   }));
 
   const chartOptions = {
@@ -141,8 +140,8 @@ export const constructChart = ({
       formatter: function () {
         const category = this.x
         const categoryEntries = grouped[category];
-        const label = Object.entries(RISK_LABEL_MAP).find(([key, value]) => value.label === this.series.name)?.[0] || this.series.name
-        const metricValue = categoryEntries.find((item) => item[config.labelKey] === label)?.[dimension?.column] || 0;
+        const label = metric?.order.find(([key, value]) => value.label === this.series.name)?.[0] || this.series.name
+        const metricValue = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
         const value = `${metricValue} (${Math.ceil(this.y)}%)`
 
         return renderToStaticMarkup(

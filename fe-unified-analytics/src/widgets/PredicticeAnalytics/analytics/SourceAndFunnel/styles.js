@@ -170,6 +170,11 @@ export const WidgetHeaderContainer = styled.div`
     gap: 0;
     font-size: 16px;
     font-family: 'San Francisco';
+
+    span {
+      color: #303F9F !important;
+      font-weight: 500;
+    }
   }
 
   ${DropdownContainer} {

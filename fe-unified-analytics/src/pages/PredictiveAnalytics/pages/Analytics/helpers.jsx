@@ -18,7 +18,7 @@ const WIDGET_LOCAL_FILTERS = {
   breakdownByDimension: "client",
   breakdownByMetric: "risk",
   performanceAnalysisDimension: "client",
-  sourceAndFunnelSourceType: "Sponsored",
+  sourceAndFunnelSourceType: "",
   tableSourceType: "Sponsored"
 }
 
