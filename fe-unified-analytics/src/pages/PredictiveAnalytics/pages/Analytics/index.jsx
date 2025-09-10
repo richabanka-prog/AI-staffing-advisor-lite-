@@ -263,6 +263,13 @@ const Analytics = ({
     }
   }, [JSON.stringify(clientDateRange)]);
 
+  useEffect(() => {
+    const doesSourceExist = advancedFilters?.find(filter => filter.field === "sourceType")
+    if (!!doesSourceExist) {
+      setLocalFilters(lf => ({ ...lf, sourceAndFunnelSourceType: doesSourceExist.value }))
+    }
+  }, [advancedFilters])
+
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>
       <WidgetLoader />
