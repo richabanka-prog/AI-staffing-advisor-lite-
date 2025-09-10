@@ -14,13 +14,13 @@ export const JOB_FILTERS = [
 
 const COLUMNS = [
   { display: "Risk level", key: "Risk Group Label" },
-  { display: "Order title", key: "Job Title", size: 300 },
-  { display: "Location", key: "Location", size: 150 },
-  { display: "Order category", key: "Job Category", size: 200 },
+  { display: "Order title", key: "Order Title", size: 300 },
+  { display: "Location", key: "Order Location", size: 150 },
+  { display: "Order category", key: "Order Category", size: 200 },
   { display: "Days open", key: "Days Open", size: 150 },
   { display: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
   { display: "Fill probability (%)", key: "Fill Probability", size: 150 },
-  { display: "Funnel", key: "Job Type", size: 250 },
+  { display: "Funnel", key: "Order Type", size: 250 },
   { display: "Withdrawals", key: "Withdrawns" },
   // { display: "Order type", key: "Job Type" },
   { display: "Campaign", key: "Campaign Name", size: 250 },
@@ -35,8 +35,8 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Order details",
       options: [
-        { name: "Order title", key: "Job Title", size: 300 },
-        { name: "Order category", key: "Job Category", size: 200 },
+        { name: "Order title", key: "Order Title", size: 300 },
+        { name: "Order category", key: "Order Category", size: 200 },
         { name: "Job group", key: "Job Group", size: 250 },
         { name: "Campaign", key: "Campaign Name", size: 250 },
       ]
@@ -44,7 +44,7 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Location details",
       options: [
-        { name: "Location", key: "Location", size: 250 },
+        { name: "Location", key: "Order Location", size: 250 },
       ]
     },
     {
@@ -73,7 +73,7 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Funnel details",
       options: [
-        { name: "Funnel", key: "Job Type", size: 250 },
+        { name: "Funnel", key: "Order Type", size: 250 },
         { name: "Withdrawals", key: "Withdrawns", size: 100 },
       ]
     },
@@ -92,8 +92,8 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Order details",
       options: [
-        { name: "Order title", key: "Job Title", size: 300 },
-        { name: "Order category", key: "Job Category", size: 150 },
+        { name: "Order title", key: "Order Title", size: 300 },
+        { name: "Order category", key: "Order Category", size: 150 },
         { name: "Job group", key: "Job Group", size: 250 },
         { name: "Campaign", key: "Campaign Name", size: 250 },
       ]
@@ -101,7 +101,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Location details",
       options: [
-        { name: "Location", key: "Location", size: 250 },
+        { name: "Location", key: "Order Location", size: 250 },
       ]
     },
     {
@@ -130,7 +130,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Funnel details",
       options: [
-        { name: "Funnel", key: "Job Type", size: 250 },
+        { name: "Funnel", key: "Order Type", size: 250 },
         { name: "Withdrawals", key: "Withdrawns", size: 100 },
       ]
     },
@@ -196,8 +196,8 @@ export const getColumnsFromSelections = ({ data, source, selections, showBackfil
         const row = cell.row.original;
         return (
           <JobTitle>
-            <JobTitleText>{`${row["Job Title"]}`}</JobTitleText>
-            <JobTitleSubText>{`${row["Job ID"]}`}</JobTitleSubText>
+            <JobTitleText>{`${row["Order Title"]}`}</JobTitleText>
+            <JobTitleSubText>{`${row["Order ID"]}`}</JobTitleSubText>
           </JobTitle>
         )
       }

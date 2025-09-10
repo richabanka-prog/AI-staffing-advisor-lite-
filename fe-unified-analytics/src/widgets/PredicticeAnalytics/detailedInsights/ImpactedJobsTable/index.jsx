@@ -62,7 +62,7 @@ const ImpactedJobs = ({
     if (!!selectedFilter && insight && !!data?.length) {
       if (selectedFilter?.key === JOB_FILTERS[0].key) {
         const orderIds = JSON.parse(insight?.["Order Ids"])?.map(item => item?.toString())
-        const impacted = data?.filter(item => orderIds?.includes(item["Job ID"]))
+        const impacted = data?.filter(item => orderIds?.includes(item["Order ID"]))
         ordersBy = impacted
       } else {
         ordersBy = data
@@ -70,11 +70,12 @@ const ImpactedJobs = ({
     }
     if (!searchedTableText) return ordersBy
     return ordersBy.filter(item =>
-      item?.["Job Title"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Job Category"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Job Company"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Location"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
-      item?.["Job ID"]?.toLowerCase().includes(searchedTableText.toLowerCase())
+      item?.["Order Title"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
+      item?.["Order Category"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
+      item?.["Order Company"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
+      item?.["Order Location"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
+      item?.["Order ID"]?.toLowerCase().includes(searchedTableText.toLowerCase()) ||
+      item?.["Cost Center"]?.toLowerCase().includes(searchedTableText.toLowerCase())
     )
   }, [data, searchedTableText, selectedFilter, insight])
 
