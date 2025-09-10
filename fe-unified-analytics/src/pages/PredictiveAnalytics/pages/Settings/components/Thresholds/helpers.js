@@ -31,6 +31,13 @@ export const validateRange = (ranges) => {
         }
         break
       }
+      const prev = ranges[index - 1]
+      if (range.min !== prev.max) {
+        return {
+          id: range.id, field: "min", message: "Min should be same as max of previous stage"
+        }
+        break
+      }
     } else {
       const prev = ranges[index - 1]
       if (range.min !== prev.max) {

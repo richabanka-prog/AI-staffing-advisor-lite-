@@ -83,7 +83,8 @@ export const CONFIG = {
   prevCurrentKey: "Prev Current",
   parseFromPrevCurrent: true,
   type: "average",
-  diffType: "normal"
+  diffType: "normal",
+  dynamicTitle: true
 }
 
 export const FILL_PROBABILITY_CONFIG_MAP = {

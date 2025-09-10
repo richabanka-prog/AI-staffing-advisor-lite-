@@ -74,7 +74,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Avg Time to Fill",
+  "title": "Average Time to Fill",
   "iconHeight": 24,
   "iconWidth": 24,
   "icon": "calendar-filled",
@@ -83,7 +83,8 @@ export const CONFIG = {
   prevCurrentKey: "Prev Current",
   parseFromPrevCurrent: true,
   type: "average",
-  diffType: "reverse"
+  diffType: "reverse",
+  // dynamicTitle: true
 }
 
 export const TIME_TO_FILL_CONFIG_MAP = {

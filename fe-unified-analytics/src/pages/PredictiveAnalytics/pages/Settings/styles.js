@@ -143,7 +143,9 @@ export const Footer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 0 1rem 1rem;
+  padding: 2rem 3rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
 
   ${ButtonContainer} {
     padding: 0.3rem 0.5rem;

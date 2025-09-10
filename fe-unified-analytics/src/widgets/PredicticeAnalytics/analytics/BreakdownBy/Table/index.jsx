@@ -7,9 +7,11 @@ import {
   Body,
   LabelText,
   Row,
+  EmptyContainer,
 } from "./styles";
 
 import { formatPredictiveMetrics } from "../../../../../utils/predictiveAnalyticsFormatters";
+import EmptyText from "../../../../../components/common/EmptyText";
 
 const Legends = ({
   data,
@@ -69,7 +71,7 @@ const Legends = ({
       </Header>
       <Body>
         {
-          rows.map((item) => {
+          !!rows?.length && rows.map((item) => {
             return (
               <Row
                 key={item.title}
@@ -85,6 +87,13 @@ const Legends = ({
               </Row>
             )
           })
+        }
+        {
+          !rows?.length && (
+            <EmptyContainer>
+              <EmptyText />
+            </EmptyContainer>
+          )
         }
       </Body>
     </LegendsContainer>

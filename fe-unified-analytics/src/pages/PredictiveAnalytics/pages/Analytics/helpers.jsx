@@ -13,6 +13,7 @@ import {
   HIRING_FUNNEL_CONFIG_MAP,
   ACTIVE_RECRUITERS_CONFIG_MAP,
 } from "./apiBuilders";
+import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 
 const WIDGET_LOCAL_FILTERS = {
   breakdownByDimension: "client",
@@ -62,13 +63,13 @@ export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advanced
     },
     {
       id: 3,
-      name: "Job category",
+      name: "Order category",
       field: "jobCategory",
       options: getOptions({ field: "jobCategory", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 4,
-      name: "Job type",
+      name: "Order type",
       field: "jobType",
       options: getOptions({ field: "jobType", suggestions, allSuggestions, advancedFilters })
     },
@@ -394,12 +395,26 @@ export const buildDateRangePayload = ({ filters }) => {
   }
 }
 
-export const getWidgetConfigBasedOnDate = (config, date) => {
-  if (isSameDay(date[0], date[1])) {
+export const getWidgetConfigBasedOnDate = (config, date, clientDateRange) => {
+  const maxDate = parseDateToCurrentTimezone(clientDateRange[0]?.["Max Date"])
+
+  const upToDateParam = (
+    isSameDay(
+      maxDate,
+      date[0]
+    ) && isSameDay(
+      maxDate,
+      date[1]
+    )
+  )
+  if (upToDateParam) {
     return {
       ...config,
       timelineView: true
     }
   }
-  return config
+  return {
+    ...config,
+    title: config?.dynamicTitle ? `Average ${config?.title?.replace("Total", "")}` : config?.title,
+  }
 }

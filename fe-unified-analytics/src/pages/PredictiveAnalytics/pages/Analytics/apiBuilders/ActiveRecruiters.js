@@ -84,6 +84,7 @@ export const CONFIG = {
   parseFromPrevCurrent: true,
   type: "average",
   diffType: "normal",
+  dynamicTitle: true
 }
 
 export const ACTIVE_RECRUITERS_CONFIG_MAP = {

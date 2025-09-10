@@ -29,7 +29,10 @@ export const Title = styled.h4`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 500;
-  width: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: ${props => props.maxWidth ? `${props.maxWidth}px` : "100%"};
 `;
 export const Value = styled.h2`
   color: #3D4759;

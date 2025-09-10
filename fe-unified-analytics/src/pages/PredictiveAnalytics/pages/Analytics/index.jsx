@@ -330,7 +330,7 @@ const Analytics = ({
                           <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
-                              config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate)}
+                              config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate, clientDateRange)}
                               filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
                               onFilterChange={handleFilterChange}
                               advancedFilters={advancedFilters}
@@ -367,7 +367,7 @@ const Analytics = ({
                           <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
-                              config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate)}
+                              config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate, clientDateRange)}
                               filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
                               onFilterChange={handleFilterChange}
                               advancedFilters={advancedFilters}

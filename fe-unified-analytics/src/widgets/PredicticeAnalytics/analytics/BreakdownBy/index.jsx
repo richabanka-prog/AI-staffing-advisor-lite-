@@ -68,10 +68,25 @@ const BreakdownBy = ({
 
   useEffect(() => {
     if (!!selectedDimension) {
-      const dimensions = [...new Set(data.map(item => item[selectedDimension?.column]))]
-      setSelectedRow(dimensions[0])
+      const categories = [...new Set(data.map(item => item[selectedDimension?.column]))].filter(Boolean)
+      const sortedCategories = categories.map((category) => {
+        const categoryData = data.filter(item => item[selectedDimension?.column] === category)
+        const totalJobs = categoryData.reduce((acc, item) => acc + parseFloat(item[config.jobsKey]), 0)
+        const totalMetricValue = categoryData.reduce((acc, item) => {
+          const jobs = item[config.jobsKey]
+          const metricValue = parseFloat(item[selectedMetric?.column])
+          return acc + (metricValue * jobs)
+        }, 0)
+        const metricValue = totalJobs > 0 ? totalMetricValue / totalJobs : 0
+        return {
+          title: category,
+          rawValue: isNaN(metricValue) ? 0 : metricValue,
+        }
+      })
+        .sort((a, b) => b.rawValue - a.rawValue)
+      setSelectedRow(sortedCategories?.[0]?.title || "")
     }
-  }, [selectedDimension?.column, data]);
+  }, [selectedDimension?.column, data, config, selectedMetric?.column]);
 
   useEffect(() => {
     if (!!filters?.dimension) {

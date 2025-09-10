@@ -193,7 +193,7 @@ export const parseStat = ({
     const diff = parseDiff(data, config)
     return {
       value,
-      chart,
+      chart: current?.length > 1 ? chart : null,
       diff
     }
   } else if (!!config?.timelineView) {

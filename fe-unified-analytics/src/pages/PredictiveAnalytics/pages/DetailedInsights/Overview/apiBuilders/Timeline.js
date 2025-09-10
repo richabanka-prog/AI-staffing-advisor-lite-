@@ -4,7 +4,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_affected_orders_nested"
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Affected orders over time",
+  "title": "Affected orders per day",
   xAxisKey: "Event Date",
   yAxisKey: "Affected Orders",
   color: "#525DC2",

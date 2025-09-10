@@ -169,6 +169,7 @@ const AdvancedFilters = ({
                       <Section
                         key={section.title}
                         index={index}
+                        totalOptions={sections?.length}
                         title={section.title}
                         options={section.options}
                         active={selectedOption}

@@ -186,3 +186,16 @@ export const TangibleTitle = styled.span`
   font-weight: 500;
   color: #3D4759;
 `;
+
+export const ImmediateTag = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid #C5CAE9;
+  font-size: 12px;
+  font-weight: 500;
+  background: #E8EAF663;
+  color: #303F9F;
+  white-space: nowrap;
+`

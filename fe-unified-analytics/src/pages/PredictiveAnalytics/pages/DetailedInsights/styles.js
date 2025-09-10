@@ -184,6 +184,8 @@ export const ImmediateFix = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  white-space: nowrap;
+  padding-left: 1rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;

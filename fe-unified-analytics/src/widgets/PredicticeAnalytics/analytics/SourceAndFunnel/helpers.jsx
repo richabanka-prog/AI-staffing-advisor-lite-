@@ -363,7 +363,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
       zoomType: "x",
       scrollablePlotArea: {
         minWidth: data.length * 100,
-        scrollPositionX: 1,
+        // scrollPositionX: 1,
         opacity: 1
       },
     },
@@ -380,7 +380,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
         rotation: 0,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText style={{ whiteSpace: "break-spaces", maxWidth: "100px" }}>{this.value.toLocaleLowerCase()}</WidgetLabelText>
+            <WidgetLabelText style={{ whiteSpace: "break-spaces", maxWidth: "100px", padding: "0 0.8rem" }}>{this.value.toLocaleLowerCase()}</WidgetLabelText>
           );
         },
       },

@@ -22,7 +22,8 @@ import {
   TopHeader,
   TangibleHeader,
   TangibleTitle,
-  CardWrapper
+  CardWrapper,
+  ImmediateTag
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
@@ -280,14 +281,14 @@ const InsightsRecommendations = ({
                       onClick={() => onDetailedInsights(insight)}
                       isTangible={isTangible}
                     >
-                      {
+                      {/* {
                         isTangible && (
                           <TangibleHeader>
                             <Icon name="lightning" />
                             <TangibleTitle>Immediate fix</TangibleTitle>
                           </TangibleHeader>
                         )
-                      }
+                      } */}
                       <CardWrapper>
                         <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
                           <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
@@ -305,6 +306,15 @@ const InsightsRecommendations = ({
                                   color="#3D4759"
                                 >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
                               ))
+                            }
+                            {
+                              isTangible && (
+                                <ImmediateTag>
+                                  <Icon name="lightning" height={12} width={12} />
+                                  Immediate fix
+                                  {/* <TangibleTitle></TangibleTitle> */}
+                                </ImmediateTag>
+                              )
                             }
                           </InfoContainer>
                         </CardContent>

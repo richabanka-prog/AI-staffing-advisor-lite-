@@ -306,7 +306,7 @@ const Settings = ({
       {
         hasSettingsChanged && (
           <Footer>
-            <FooterText>You have unsaved changes. Don’t forget to save your changes!</FooterText>
+            <FooterText>You have unsaved changes. Save now and updates may take up to 30 mins to reflect.</FooterText>
             <ButtonsContainer>
               <Button text="Discard" onClick={() => {
                 setSettings(settings)

@@ -23,7 +23,7 @@ export const constructChart = ({ data, config, dimension }) => {
       const avgTimeToFill = entry[config.timeToFillKey]
       const fillProbability = entry[config.fillProbabilityKey]
       const label = entry[config.labelKey]
-      const color = LEGENDS.find(l => l.label === label).color
+      const color = LEGENDS.find(l => l.label === label)?.color
       const noOfJobs = entry[config.noOfJobsKey]
       return { x: avgTimeToFill, y: fillProbability, z: noOfJobs, name: category, color }
     })
