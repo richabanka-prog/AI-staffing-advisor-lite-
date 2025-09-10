@@ -53,7 +53,6 @@ export const constructChart = ({ data, config }) => {
           color: "#718096",
           fontSize: "12px",
           fontWeight: 400,
-          textTransform: "capitalize",
           fontFamily: "San Francisco",
         }
       }

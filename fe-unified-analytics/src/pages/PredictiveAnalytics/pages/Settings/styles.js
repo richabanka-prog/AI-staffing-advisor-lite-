@@ -68,6 +68,15 @@ export const Body = styled.div`
   height: 100%;
   overflow: auto;
 `
+export const EmptyContainer = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+  min-height: 60vh;
+`
 export const Content = styled.div`
   display: flex;
   flex-direction: column;

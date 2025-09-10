@@ -153,7 +153,7 @@ export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advanced
     },
     {
       id: 17,
-      name: "City",
+      name: "Location",
       field: "city",
       options: getOptions({ field: "city", parseField: "jobCity", suggestions, allSuggestions, advancedFilters })
     },
@@ -197,7 +197,7 @@ export const getAdvancedFilterSections = ({ advancedFilters }) => {
           field: "state"
         },
         {
-          "title": "City",
+          "title": "Location",
           field: "city"
         },
         {

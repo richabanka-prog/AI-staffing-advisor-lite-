@@ -61,10 +61,10 @@ export const useFetchInsightsAndRecommendations = (api) => {
   )
 };
 
-export const useFetchPredictiveAnalyticsSuggestions = (payload) => {
+export const useFetchPredictiveAnalyticsSuggestions = (payload, params) => {
   return useQuery(
-    ["predictive-analytics-suggestions", { payload }],
-    () => getPredictiveAnalyticsSuggestions(payload),
+    ["predictive-analytics-suggestions", { payload, params }],
+    () => getPredictiveAnalyticsSuggestions(payload, params),
     {
       staleTime: Infinity,
       retry: 1,

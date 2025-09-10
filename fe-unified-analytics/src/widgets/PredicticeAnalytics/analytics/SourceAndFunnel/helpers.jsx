@@ -120,13 +120,8 @@ export const parseMetrics = ({ data, config, filters, type }) => {
       name: filters[0].key === "Total Spend" ? "Total Spend" : filters[0].label,
       value: formatPredictiveMetrics({
         value: filters[0].key === "Total Spend" ?
-          data.reduce(
-            (acc, item) => acc + parseFloat(item[filters[0].key]),
-            0
-          ) : data.reduce(
-            (acc, item) => acc + parseFloat(item[filters[0].key]),
-            0
-          ) / data.length,
+          data.reduce((acc, item) => acc + parseFloat(item[filters[0].key] || 0), 0)
+          : data.reduce((acc, item) => acc + parseFloat(item[filters[0].key] || 0), 0) / data.length,
         column: filters[0].display,
         currencyKey,
         type,
@@ -136,13 +131,8 @@ export const parseMetrics = ({ data, config, filters, type }) => {
       name: filters[1].key === "Total Spend" ? "Total Spend" : filters[1].label,
       value: formatPredictiveMetrics({
         value: filters[1].key === "Total Spend" ?
-          data.reduce(
-            (acc, item) => acc + parseFloat(item[filters[1].key]),
-            0
-          ) : data.reduce(
-            (acc, item) => acc + parseFloat(item[filters[1].key]),
-            0
-          ) / data.length,
+          data.reduce((acc, item) => acc + parseFloat(item[filters[1].key] || 0), 0
+          ) : data.reduce((acc, item) => acc + parseFloat(item[filters[1].key] || 0), 0) / data.length,
         column: filters[1].display,
         currencyKey,
         type,

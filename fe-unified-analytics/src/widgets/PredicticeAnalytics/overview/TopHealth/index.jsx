@@ -73,7 +73,7 @@ const TopHealth = ({
       <Body>
         <ColumnHeaders style={{ position: "sticky", top: 0, zIndex: 10 }}>
           {
-            !!entities?.length && [activeTab?.columnHeader, ...METRICS.map(metric => metric.title)].map(title => (
+            (!!entities?.length && !!activeTab) && [activeTab?.columnHeader, ...METRICS.map(metric => metric.title)].map(title => (
               <ColumnHeader key={title}>{title}</ColumnHeader>
             ))
           }
@@ -89,7 +89,7 @@ const TopHealth = ({
                       <MetricsContainer>
                         {
                           client.metrics.map((metric, index) => (
-                            <CardContent key={metric.title}>
+                            <CardContent key={metric?.title}>
                               <CardValueContainer>
                                 <Icon name={metric.icon} style={{ marginTop: index === 2 ? "-3px" : "0px" }} />
                                 <CardValue>{metric.value}</CardValue>
