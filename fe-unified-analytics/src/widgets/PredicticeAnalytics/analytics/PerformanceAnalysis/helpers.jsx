@@ -22,20 +22,7 @@ export const constructChart = ({ data, config, dimension }) => {
       const entry = data.find(item => item[dimension.column] === category)
       const avgTimeToFill = entry[config.timeToFillKey]
       const fillProbability = entry[config.fillProbabilityKey]
-      const avgRiskScore = entry[config.riskScoreKey]
-      const label = (() => {
-        if (avgRiskScore > 0.8) {
-          return "Very high risk"
-        } else if (avgRiskScore > 0.6) {
-          return "High risk"
-        } else if (avgRiskScore > 0.4) {
-          return "Medium risk"
-        } else if (avgRiskScore > 0.2) {
-          return "Low risk"
-        } else {
-          return "Very low risk"
-        }
-      })()
+      const label = entry[config.labelKey]
       const color = LEGENDS.find(l => l.label === label).color
       const noOfJobs = entry[config.noOfJobsKey]
       return { x: avgTimeToFill, y: fillProbability, z: noOfJobs, name: category, color }

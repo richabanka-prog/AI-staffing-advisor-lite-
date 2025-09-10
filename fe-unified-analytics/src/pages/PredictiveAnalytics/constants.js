@@ -48,27 +48,27 @@ export const PRIORITY_COLOR_MAP = {
 }
 
 export const RISK_LABEL_MAP = {
-  "VERY_HIGH_RISK": {
+  "Very high risk": {
     label: "Very high risk",
     color: "#D32F2F",
     bgColor: "#FFEBEE"
   },
-  "HIGH_RISK": {
+  "High risk": {
     label: "High risk",
     color: "#F85555",
     bgColor: "#FFF2F4"
   },
-  "MEDIUM_RISK": {
+  "Medium risk": {
     label: "Medium risk",
     color: "#F57C00",
     bgColor: "#FFF3E0"
   },
-  "LOW_RISK": {
+  "Low risk": {
     label: "Low risk",
     bgColor: "#E8F5E9",
     color: "#388E3C"
   },
-  "VERY_LOW_RISK": {
+  "Very low risk": {
     label: "Very low risk",
     bgColor: "#DFFFE2",
     color: "#1B5E20"
@@ -76,27 +76,27 @@ export const RISK_LABEL_MAP = {
 }
 
 export const FILL_PROBABILITY_LABEL_MAP = {
-  "EXTREMELY POSSIBLE": {
+  "Extremely possible": {
     label: "Extremely possible",
     bgColor: "#DFFFE2",
     color: "#1B5E20"
   },
-  "HIGHLY POSSIBLE": {
+  "Highly possible": {
     label: "Highly possible",
     bgColor: "#E8F5E9",
     color: "#388E3C"
   },
-  "POSSIBLE": {
+  "Possible": {
     label: "Possible",
     color: "#F57C00",
     bgColor: "#FFF3E0"
   },
-  "SLIGHTLY POSSIBLE": {
+  "Slightly possible": {
     label: "Slightly possible",
     color: "#F85555",
     bgColor: "#FFF2F4"
   },
-  "DOUBTFUL": {
+  "Doubful": {
     label: "Doubful",
     color: "#D32F2F",
     bgColor: "#FFEBEE"

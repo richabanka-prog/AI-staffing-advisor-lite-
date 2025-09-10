@@ -5,6 +5,11 @@ export const validateRecruiterOverloadInsights = (recruiterOverloadInsights) => 
       id: "numberOfJobsToFlagPotentialOverload", field: "numberOfJobsToFlagPotentialOverload", message: "Number of orders per recruiter to flag potential overload cannot be empty"
     }
   }
+  if (numberOfJobsToFlagPotentialOverload % 1 !== 0) {
+    return {
+      id: "numberOfJobsToFlagPotentialOverload", field: "numberOfJobsToFlagPotentialOverload", message: "Number of orders per recruiter to flag potential overload cannot be a decimal"
+    }
+  }
   if (parseFloat(numberOfJobsToFlagPotentialOverload) <= 0) {
     return {
       id: "numberOfJobsToFlagPotentialOverload", field: "numberOfJobsToFlagPotentialOverload", message: "Number of orders per recruiter to flag potential overload must be greater than 0"

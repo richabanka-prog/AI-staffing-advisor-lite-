@@ -29,7 +29,8 @@ import {
   TextContainer,
   SectionContent,
   Body,
-  EmptyContainer
+  EmptyContainer,
+  ImmediateFix
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
@@ -202,6 +203,14 @@ const DetailedInsights = ({ data, onClose }) => {
               <RecommendationContent>
                 <RecommendationTitle>{rec.action}</RecommendationTitle>
                 {/* <RecommendationText>{rec.text}</RecommendationText> */}
+                {
+                  rec.action_type === "Tangible" && (
+                    <ImmediateFix>
+                      <Icon name="lightning" />
+                      Immediate fix
+                    </ImmediateFix>
+                  )
+                }
               </RecommendationContent>
             </RecommendationCard>
           ))}

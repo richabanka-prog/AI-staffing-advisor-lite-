@@ -296,7 +296,7 @@ const InsightsRecommendations = ({
                           <CardTitle>{insight.Title}</CardTitle>
                           <CardDescription>{insight.Description}</CardDescription>
                           <InfoContainer>
-                            {/* <CardDescription style={{ color: "#718096", fontSize: "12px" }}>{format(new Date(insight["Created Date"]), "PP")}</CardDescription> */}
+                            <CardDescription style={{ color: "#718096", fontSize: "12px", whiteSpace: "nowrap" }}>{format(new Date(insight["Insight Date"]), "PP")}</CardDescription>
                             {
                               JSON.parse(insight.Tags).map((tag) => (
                                 <CardTag
@@ -308,7 +308,7 @@ const InsightsRecommendations = ({
                             }
                           </InfoContainer>
                         </CardContent>
-                        <RightContainer>
+                        <RightContainer style={{ flex: "0" }}>
                           <CardTag
                             bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
                             color={PRIORITY_COLOR_MAP[insight.Priority]?.color}

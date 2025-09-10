@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 
 import {
   EmptyContainer,
@@ -105,58 +105,40 @@ const TopEntity = ({
         </div>
       </Header>
       <Body>
-        <DragDropContext onDragEnd={onReorder}>
-          <SectionContainer>
-            <Droppable
-              key={type}
-              droppableId={type}
-            >
-              {
-                (provided) => (
-                  <Section
-                    ref={provided.innerRef}
-                    {...provided.droppableProps}
-                  >
-                    {
-                      !!selectedOptions?.length && selectedOptions?.map((item, index) => (
-                        <Draggable
-                          key={item.id}
-                          draggableId={item?.id}
-                          index={index}
+        <DragDropContext onDragEnd={onReorder} id="droppable" autoScrollerOptions={{
+          disabled: true
+        }}>
+          <Droppable droppableId="droppable">
+            {(provided, snapshot) => (
+              <Section
+                {...provided.droppableProps}
+                ref={provided.innerRef}
+              >
+                {selectedOptions.map((item, index) => (
+                  <Draggable key={item.id} draggableId={item.id} index={index}>
+                    {(provided, snapshot) => {
+                      return (
+                        <Option
+                          ref={provided.innerRef}
+                          {...provided.draggableProps}
+                          {...provided.dragHandleProps}
                         >
-                          {
-                            (provided) => (
-                              <Option
-                                ref={provided.innerRef}
-                                {...provided.draggableProps}
-                                {...provided.dragHandleProps}
-                              >
-                                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                                  <OrderNo>
-                                    {index + 1}
-                                  </OrderNo>
-                                  {item.name || ""}
-                                </div>
-                                <Icon name="activeDragAndDrop" />
-                              </Option>
-                            )
-                          }
-                        </Draggable>
-                      ))
-                    }
-                    {
-                      !selectedOptions?.length && (
-                        <EmptyContainer>
-                          <EmptyText text={`No ${label} selected`} />
-                        </EmptyContainer>
+                          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                            <OrderNo>
+                              {index + 1}
+                            </OrderNo>
+                            {item.name || ""}
+                          </div>
+                          <Icon name="activeDragAndDrop" />
+                        </Option>
                       )
-                    }
-                    {provided.placeholder}
-                  </Section>
-                )
-              }
-            </Droppable>
-          </SectionContainer>
+                    }}
+                  </Draggable>
+                ))}
+                {provided.placeholder}
+              </Section>
+            )}
+          </Droppable>
         </DragDropContext>
       </Body>
     </TopEntityContainer>

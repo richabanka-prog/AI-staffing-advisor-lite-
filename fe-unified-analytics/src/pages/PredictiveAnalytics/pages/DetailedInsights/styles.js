@@ -161,7 +161,9 @@ export const RecommendationIcon = styled.div`
 
 export const RecommendationContent = styled.div`
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 `;
 
 export const RecommendationTitle = styled.div`
@@ -174,6 +176,14 @@ export const RecommendationText = styled.div`
   font-size: 14px;
   color: #3D4759;
   font-weight: 400;
+`;
+export const ImmediateFix = styled.div`
+  font-size: 14px;
+  font-weight: 500;
+  color: #3D4759;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;

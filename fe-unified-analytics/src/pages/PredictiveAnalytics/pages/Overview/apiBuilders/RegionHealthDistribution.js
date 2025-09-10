@@ -12,7 +12,6 @@ const WIDGET_IDENTIFIER = "predictive_analytics_region_health_distribution_by"
 export const buildQueryKey = ({ filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -36,7 +35,6 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {

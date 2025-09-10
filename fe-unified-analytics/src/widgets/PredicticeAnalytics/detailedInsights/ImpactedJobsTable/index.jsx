@@ -120,6 +120,15 @@ const ImpactedJobs = ({
     }
   }, [data, globalFilters])
 
+  const tableFilters = useMemo(() => {
+    if (!data?.length || !insight) return JOB_FILTERS
+    const insightOrders = JSON.parse(insight?.["Order Ids"])
+    return JOB_FILTERS.map(filter => ({
+      ...filter,
+      count: filter.key === "Impacted orders" ? insightOrders.length : data.length
+    }))
+  }, [data, globalFilters])
+
   useEffect(() => {
     setSelectedFilter(JOB_FILTERS[0])
   }, [])
@@ -138,7 +147,7 @@ const ImpactedJobs = ({
           />
           <PerformanceButtonContainer>
             <PerformanceFilters
-              options={JOB_FILTERS}
+              options={tableFilters}
               selected={selectedFilter}
               onChange={setSelectedFilter}
             />

@@ -53,6 +53,7 @@ export const Section = styled.div`
   gap: 1rem;
   padding: 0.5rem;
   flex: 1;
+  height: 100%;
 `;
 export const Option = styled.div`
   display: flex;

@@ -71,11 +71,14 @@ const Overview = ({
         useOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
+    const {
+      [LOOKER_FILTER_KEYS.DATE]: dateGlobal,
+      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateProjectedSpendGlobal,
+      ...filters
+    } = globalFilters
 
     return {
       ...filters,
-      // date: "last 6 months",
       useOldNewTable,
       weekStartDay: String(weekStart),
       ...localFilters,

@@ -14,7 +14,7 @@ const PerformanceFilters = ({ onChange, options, selected }) => {
               onChange(filter);
             }}
           >
-            <Text>{filter.display}</Text>
+            <Text>{`${filter.display} (${filter.count})`}</Text>
           </Filter>
         ))}
     </PerformanceFiltersContainer>

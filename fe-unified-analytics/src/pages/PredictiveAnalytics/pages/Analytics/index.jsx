@@ -311,6 +311,7 @@ const Analytics = ({
           selected={selectedDate}
           className="Predictive__Datepicker"
           showLatestOption={true}
+          disabled={Object.values(loaders).some(loader => !!loader)}
           minDate={parseDateToCurrentTimezone(dateRange?.[0])}
           maxDate={parseDateToCurrentTimezone(dateRange?.[1])}
           onChange={onDateChange}
