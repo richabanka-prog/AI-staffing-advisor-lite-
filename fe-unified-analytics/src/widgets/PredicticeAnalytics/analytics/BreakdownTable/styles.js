@@ -42,7 +42,9 @@ export const ButtonsContainer = styled.div`
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  width: 100%;
 `;
 
 export const TableContainer = styled.div`
@@ -177,4 +179,9 @@ export const Arrow = styled.div`
   border-right: 10px solid transparent;
   border-top: 10px solid #e2e8f0;
   transform: rotateZ(180deg);
+`;
+export const InfoText = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #718096;
 `;

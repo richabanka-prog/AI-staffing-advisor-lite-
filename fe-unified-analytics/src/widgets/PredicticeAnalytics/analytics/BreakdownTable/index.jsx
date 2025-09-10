@@ -10,7 +10,8 @@ import {
   TableContainer,
   Note,
   InfoContainer,
-  Arrow
+  Arrow,
+  InfoText
 } from "./styles";
 
 import DataTable from "../../../../components/common/DataTable";
@@ -116,27 +117,19 @@ const BreakdownTable = ({
     toggleColumnSelection(false);
   };
 
+  const totalRows = data?.[0]?.["Row Count"] || 0
+
   return (
     <BreakdownTableContainer>
       <Header>
         <TitleContainer>
           <Title text={config?.title || "Breakdown table"} />
-          <Icon
-            name="info"
-            className="InfoIcon"
-            onMouseEnter={() => toggleHovering(true)}
-            onMouseLeave={() => toggleHovering(false)}
-          />
-          {
-            isInfoHovering && (
-              <>
-                <InfoContainer >
-                  Table is not affected by the date filter. Only the latest orders are shown.
-                </InfoContainer>
-                <Arrow />
-              </>
-            )
-          }
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <Icon name="info" />
+            <InfoText >
+              Table shows the latest order data up to today and is not affected by date filters
+            </InfoText>
+          </div>
         </TitleContainer>
         <SubHeaderContainer>
           <SearchBox
@@ -177,7 +170,7 @@ const BreakdownTable = ({
           <PaginationContainer>
             <Note>
               <strong>Note : </strong>
-              {`Showing the first 500 records. Download the report to see all records.`}
+              {`Showing the first ${totalRows > 500 ? 500 : totalRows} out of ${totalRows} records. Download the report to see all records.`}
             </Note>
             <Pagination
               pageCount={pageCount}

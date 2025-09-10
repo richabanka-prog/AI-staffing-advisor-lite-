@@ -37,14 +37,14 @@ const ADDITIONAL_FILTERS = [
 const COLUMNS = [
   { name: "Order title", key: "Job Title", size: 250 },
   { name: "Risk level", key: "Risk Group Label", size: 100 },
-  { name: "Order category", key: "Job Category", size: 200 },
-  { name: "Order status", key: "Job Status", size: 250 },
-  { name: "Client", key: "Job Company", size: 100 },
-  { name: "Location", key: "Location", size: 250 },
+  { name: "Order category", key: "Order Category", size: 200 },
+  { name: "Order status", key: "Order Status", size: 250 },
+  { name: "Client", key: "Order Company", size: 100 },
+  { name: "Location", key: "Order Location", size: 250 },
   { name: "Days open", key: "Days Open", size: 250 },
   { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
   { name: "Fill probability (%)", key: "Fill Probability", size: 180 },
-  { name: "Funnel", key: "Job Type", size: 250 },
+  { name: "Funnel", key: "Order Type", size: 250 },
   { name: "Withdrawals", key: "Withdrawns", size: 150 },
   // { name: "Order type", key: "Job Type", size: 150 },
   { name: "Campaign", key: "Campaign Name", size: 150 },
@@ -59,9 +59,9 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Order details",
       options: [
-        { name: "Order title", key: "Job Title", size: 250 },
-        { name: "Order category", key: "Job Category", size: 200 },
-        { name: "Order status", key: "Job Status", size: 150 },
+        { name: "Order title", key: "Order Title", size: 250 },
+        { name: "Order category", key: "Order Category", size: 200 },
+        { name: "Order status", key: "Order Status", size: 150 },
         { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
       ]
@@ -69,13 +69,13 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Organisational details",
       options: [
-        { name: "Client", key: "Job Company", size: 200 },
+        { name: "Client", key: "Order Company", size: 200 },
       ]
     },
     {
       title: "Location details",
       options: [
-        { name: "Location", key: "Location", size: 250 },
+        { name: "Location", key: "Order Location", size: 250 },
       ]
     },
     {
@@ -123,9 +123,9 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Order details",
       options: [
-        { name: "Order title", key: "Job Title", size: 250 },
-        { name: "Order category", key: "Job Category", size: 200 },
-        { name: "Order status", key: "Job Status", size: 150 },
+        { name: "Order title", key: "Order Title", size: 250 },
+        { name: "Order category", key: "Order Category", size: 200 },
+        { name: "Order status", key: "Order Status", size: 150 },
         { name: "Job group", key: "Job Group", size: 200 },
         { name: "Campaign", key: "Campaign Name", size: 150 },
       ]
@@ -133,13 +133,13 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Organisational details",
       options: [
-        { name: "Client", key: "Job Company", size: 200 },
+        { name: "Client", key: "Order Company", size: 200 },
       ]
     },
     {
       title: "Location details",
       options: [
-        { name: "Location", key: "Location", size: 250 },
+        { name: "Location", key: "Order Location", size: 250 },
       ]
     },
     {
@@ -168,7 +168,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Funnel details",
       options: [
-        { name: "Funnel", key: "Job Type", size: 120 },
+        { name: "Funnel", key: "Order Type", size: 120 },
         { name: "Withdrawals", key: "Withdrawns", size: 150 },
       ]
     },
@@ -243,8 +243,8 @@ export const getColumnsFromSelections = ({ data, config, source, selections, sho
         const row = cell.row.original;
         return (
           <JobTitle>
-            <JobTitleText>{`${row["Job Title"]}`}</JobTitleText>
-            <JobTitleSubText>{`${row["Job ID"]}`}</JobTitleSubText>
+            <JobTitleText>{`${row["Order Title"]}`}</JobTitleText>
+            <JobTitleSubText>{`${row["Order ID"]}`}</JobTitleSubText>
           </JobTitle>
         )
       }
