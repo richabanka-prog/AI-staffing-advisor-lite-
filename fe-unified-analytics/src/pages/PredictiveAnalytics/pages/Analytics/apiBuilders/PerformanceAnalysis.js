@@ -80,7 +80,7 @@ export const CONFIG = {
   fillProbabilityKey: "Fill Probability",
   riskScoreKey: "Risk Score",
   noOfJobsKey: "Total Jobs",
-  labelKey: "Risk Group Label",
+  labelKey: "Entity Risk Label",
   "options": [
     {
       "key": "client",
