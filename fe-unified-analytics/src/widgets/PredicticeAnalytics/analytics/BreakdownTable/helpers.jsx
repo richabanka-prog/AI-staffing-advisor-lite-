@@ -35,11 +35,15 @@ const ADDITIONAL_FILTERS = [
 ]
 
 const COLUMNS = [
-  { name: "Order title", key: "Job Title", size: 250 },
+  { name: "Order title", key: "Order Title", size: 250 },
   { name: "Risk level", key: "Risk Group Label", size: 100 },
   { name: "Order category", key: "Order Category", size: 200 },
   { name: "Order status", key: "Order Status", size: 250 },
-  { name: "Client", key: "Order Company", size: 100 },
+  { name: "Order Company", key: "Order Company", size: 100 },
+  { name: "Cost Center", key: "Cost Center", size: 100 },
+  { name: "Region", key: "Region", size: 100 },
+  { name: "Branch", key: "Branch", size: 100 },
+  { name: "Sub brand", key: "Sub brand", size: 100 },
   { name: "Location", key: "Order Location", size: 250 },
   { name: "Days open", key: "Days Open", size: 250 },
   { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
@@ -69,7 +73,11 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Organisational details",
       options: [
-        { name: "Client", key: "Order Company", size: 200 },
+        { name: "Order Company", key: "Order Company", size: 200 },
+        { name: "Cost Center", key: "Cost Center", size: 100 },
+        { name: "Region", key: "Region", size: 100 },
+        { name: "Branch", key: "Branch", size: 100 },
+        { name: "Sub brand", key: "Sub brand", size: 100 },
       ]
     },
     {
@@ -133,7 +141,12 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Organisational details",
       options: [
-        { name: "Client", key: "Order Company", size: 200 },
+        { name: "Order Company", key: "Order Company", size: 200 },
+        { name: "Cost Center", key: "Cost Center", size: 100 },
+        { name: "Region", key: "Region", size: 100 },
+        { name: "Branch", key: "Branch", size: 100 },
+        { name: "Sub brand", key: "Sub brand", size: 100 },
+
       ]
     },
     {

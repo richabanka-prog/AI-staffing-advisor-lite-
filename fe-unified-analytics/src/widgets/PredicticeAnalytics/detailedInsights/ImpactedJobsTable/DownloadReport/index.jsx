@@ -34,7 +34,7 @@ const getFileName = () => {
   return fileName;
 }
 
-const DownloadReport = ({ onClose, widgetId, filters }) => {
+const DownloadReport = ({ onClose, widgetId, filters, insight }) => {
   const [formData, setFormData] = useState({
     fileFormat: "csv",
     fileName: getFileName(),
@@ -63,7 +63,7 @@ const DownloadReport = ({ onClose, widgetId, filters }) => {
       <Body>
         <FormSection>
           <SectionTitle>Label</SectionTitle>
-          <TextInput value={formData.fileName} disabled={true} onChange={(e) => handleInputChange("fileName", e.target.value)}/>
+          <TextInput value={formData.fileName} disabled={true} onChange={(e) => handleInputChange("fileName", e.target.value)} />
         </FormSection>
 
         <FormSection style={{ gap: "0.75rem" }}>
@@ -98,13 +98,13 @@ const DownloadReport = ({ onClose, widgetId, filters }) => {
 
       </Body>
       <Footer>
-         <Button
+        <Button
           text="Cancel"
           onClick={onClose}
           style={{
             padding: "0.5rem 1rem"
           }}
-         />
+        />
         <Button
           text={`${isDownloading ? "Downloading" : "Download"}`}
           icon={isDownloading ? "loading" : ""}
@@ -115,7 +115,8 @@ const DownloadReport = ({ onClose, widgetId, filters }) => {
             onClose,
             setIsDownloading,
             widgetId,
-            filters
+            filters,
+            insight
           })}
           disabled={isDownloading}
         />

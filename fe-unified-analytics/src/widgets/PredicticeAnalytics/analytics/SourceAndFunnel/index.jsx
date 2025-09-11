@@ -197,7 +197,7 @@ const SourceAndFunnelWidget = ({
               valueKey="display"
               selected={selectedFilters}
               options={configSource?.options}
-              displayFormatter={() => getLegendOption(selectedFilters)}
+              displayFormatter={(_, isHovering) => getLegendOption(selectedFilters, isHovering)}
               onChange={handleSourceFilterChange}
               customOptionsContainerStyle={{
                 padding: "4px",
@@ -273,7 +273,7 @@ const SourceAndFunnelWidget = ({
           {!!dataFunnel?.length && (
             <InfoContainer>
               Total application withdrawals :
-              <InfoValue>{withdraws?.toLocaleString()}</InfoValue>
+              <InfoValue>{withdraws ? withdraws?.toLocaleString() : 0}</InfoValue>
             </InfoContainer>
           )}
           {!!dataFunnel?.length &&
@@ -285,38 +285,6 @@ const SourceAndFunnelWidget = ({
                     <Chart options={funnelChartOptions} />
                   </ChartContainer>
                 )}
-                {/* {
-                  !!funnelStats?.length && !!funnelChartOptions && (
-                    <StatsContainer
-                      style={{ height: `${funnelChartOptions?.chart?.height}px` }}
-                    >
-                      {funnelStats.map((stat, index, self) => (
-                        <Stats key={stat.name}>
-                          <StatTitle>{stat.name}</StatTitle>
-                          {stat.value !== 0 ? (
-                            <StatContainer>
-                              <Value>
-                                {formatNumberThousandSeparatedWithoutCurrency(
-                                  stat.value,
-                                  "compact"
-                                )}
-                              </Value>
-                              <DropContainer>
-                                {!!stat?.drop && <Icon name="redDown" />}
-                                <Stat>{stat.drop}</Stat>
-                              </DropContainer>
-                            </StatContainer>
-                          ) : (
-                            <EmptyText
-                              text="No data"
-                              style={{ width: "max-content" }}
-                            />
-                          )}
-                        </Stats>
-                      ))}
-                    </StatsContainer>
-                  )
-                } */}
               </Content>
             )}
           {!funnelChartOptions && <WidgetEmptyState />}

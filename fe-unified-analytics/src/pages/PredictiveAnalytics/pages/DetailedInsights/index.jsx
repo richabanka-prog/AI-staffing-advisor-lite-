@@ -80,6 +80,7 @@ const DetailedInsights = ({ data, onClose }) => {
       widgetId: getDetailedInsightsTableWidgetId(apiDashboards),
       filters: {
         insightId: data.ID,
+        orderParam: "all^_orders",
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],

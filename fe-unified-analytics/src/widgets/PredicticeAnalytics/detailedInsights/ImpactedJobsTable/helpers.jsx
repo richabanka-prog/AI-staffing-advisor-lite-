@@ -15,8 +15,14 @@ export const JOB_FILTERS = [
 const COLUMNS = [
   { display: "Risk level", key: "Risk Group Label" },
   { display: "Order title", key: "Order Title", size: 300 },
+  { name: "Order category", key: "Order Category", size: 200 },
+  { name: "Order status", key: "Order Status", size: 250 },
+  { name: "Order Company", key: "Order Company", size: 100 },
+  { name: "Cost Center", key: "Cost Center", size: 100 },
+  { name: "Region", key: "Region", size: 100 },
+  { name: "Branch", key: "Branch", size: 100 },
+  { name: "Sub brand", key: "Sub brand", size: 100 },
   { display: "Location", key: "Order Location", size: 150 },
-  { display: "Order category", key: "Order Category", size: 200 },
   { display: "Days open", key: "Days Open", size: 150 },
   { display: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
   { display: "Fill probability (%)", key: "Fill Probability", size: 150 },
@@ -37,14 +43,25 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
       options: [
         { name: "Order title", key: "Order Title", size: 300 },
         { name: "Order category", key: "Order Category", size: 200 },
-        { name: "Job group", key: "Job Group", size: 250 },
-        { name: "Campaign", key: "Campaign Name", size: 250 },
+        { name: "Order status", key: "Order Status", size: 150 },
+        { name: "Job group", key: "Job Group", size: 150 },
+        { name: "Campaign", key: "Campaign Name", size: 150 },
       ]
     },
     {
       title: "Location details",
       options: [
         { name: "Location", key: "Order Location", size: 250 },
+      ]
+    },
+    {
+      title: "Organisational details",
+      options: [
+        { name: "Order Company", key: "Order Company", size: 200 },
+        { name: "Cost Center", key: "Cost Center", size: 100 },
+        { name: "Region", key: "Region", size: 100 },
+        { name: "Branch", key: "Branch", size: 100 },
+        { name: "Sub brand", key: "Sub brand", size: 100 },
       ]
     },
     {
@@ -93,15 +110,26 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
       title: "Order details",
       options: [
         { name: "Order title", key: "Order Title", size: 300 },
-        { name: "Order category", key: "Order Category", size: 150 },
-        { name: "Job group", key: "Job Group", size: 250 },
-        { name: "Campaign", key: "Campaign Name", size: 250 },
+        { name: "Order category", key: "Order Category", size: 200 },
+        { name: "Order status", key: "Order Status", size: 150 },
+        { name: "Job group", key: "Job Group", size: 150 },
+        { name: "Campaign", key: "Campaign Name", size: 150 },
       ]
     },
     {
       title: "Location details",
       options: [
         { name: "Location", key: "Order Location", size: 250 },
+      ]
+    },
+    {
+      title: "Organisational details",
+      options: [
+        { name: "Order Company", key: "Order Company", size: 200 },
+        { name: "Cost Center", key: "Cost Center", size: 100 },
+        { name: "Region", key: "Region", size: 100 },
+        { name: "Branch", key: "Branch", size: 100 },
+        { name: "Sub brand", key: "Sub brand", size: 100 },
       ]
     },
     {

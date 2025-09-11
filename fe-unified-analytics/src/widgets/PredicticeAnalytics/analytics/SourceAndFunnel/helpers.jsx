@@ -44,7 +44,7 @@ const isStageValid = (stage, config, index) => {
   return stage[config.titleKey] !== config.withdrawsKey;
 };
 
-export const getLegendOption = (selectedOptions) => {
+export const getLegendOption = (selectedOptions, isHovering) => {
   if (
     !selectedOptions ||
     !Array.isArray(selectedOptions) ||
@@ -151,6 +151,9 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
         .map((item) => item[config.titleKey])
     ),
   ].filter(Boolean);
+
+  if (!categories?.length) return null;
+
   const series = [
     ...(showBackfill ? [
       {
@@ -229,6 +232,7 @@ export const constructFunnelChart = ({ data, config, showBackfill }) => {
         viewDistance: 10,
       },
       animation: false,
+      paddingRight: 30
     },
     title: {
       text: null,

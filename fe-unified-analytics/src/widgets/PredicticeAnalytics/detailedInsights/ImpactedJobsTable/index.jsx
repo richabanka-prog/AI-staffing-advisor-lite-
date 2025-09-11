@@ -113,20 +113,12 @@ const ImpactedJobs = ({
     toggleColumnSelection(false);
   };
 
-  const filters = useMemo(() => {
-    return {
-      entityId: data.ID,
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: globalFilters[LOOKER_FILTER_KEYS.CURRENCY_RATE]
-    }
-  }, [data, globalFilters])
-
   const tableFilters = useMemo(() => {
     if (!data?.length || !insight) return JOB_FILTERS
     const insightOrders = JSON.parse(insight?.["Order Ids"])
     return JOB_FILTERS.map(filter => ({
       ...filter,
-      count: filter.key === "Impacted orders" ? insightOrders.length : data.length
+      count: filter.key === "Impacted orders" ? insightOrders?.length || 0 : data?.length || 0
     }))
   }, [data, globalFilters])
 
@@ -192,7 +184,8 @@ const ImpactedJobs = ({
         isDownloadReportOpen && (
           <Modal position="center" className="DownloadReportModal" onClose={toggleDownloadReport} modalDialogStyle={{ height: "100vh" }}>
             <DownloadReport
-              filters={filters}
+              filters={globalFilters}
+              insight={insight}
               onClose={() => toggleDownloadReport(false)}
               widgetId="predictive_analytics_table_nested_pre_prod"
             />

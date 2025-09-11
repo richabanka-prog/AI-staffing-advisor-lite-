@@ -2,81 +2,79 @@ import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 import { downloadPredictiveAnalyticsTableReport } from "../../../../../services/apis";
 
 export const downloadCSV = async (csvData, selectedTab, format) => {
-   const href = window.URL.createObjectURL(csvData.data);
-   const link = document.createElement('a');
-   link.href = href;
-   link.setAttribute('download', `${selectedTab} report ${getCurrentFormattedDate()}.${format}`)
-   document.body.appendChild(link);
-   link.click();
-   document.body.removeChild(link);
- };
+  const href = window.URL.createObjectURL(csvData.data);
+  const link = document.createElement('a');
+  link.href = href;
+  link.setAttribute('download', `${selectedTab} report ${getCurrentFormattedDate()}.${format}`)
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
 
 export const getCurrentFormattedDate = () => {
-   const currentDate = new Date();
-   const monthNames = [
-     "Jan",
-     "Feb",
-     "Mar",
-     "Apr",
-     "May",
-     "Jun",
-     "Jul",
-     "Aug",
-     "Sep",
-     "Oct",
-     "Nov",
-     "Dec",
-   ];
- 
-   const day = String(currentDate.getDate()).padStart(2, "0");
-   const month = monthNames[currentDate.getMonth()];
-   const year = currentDate.getFullYear();
- 
-   return `${day}-${month}-${year}`;
- }
+  const currentDate = new Date();
+  const monthNames = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
 
- export const buildPayload = ({
-   filters,
- }) => {
-   let keys = [
-     ...Object.values(LOOKER_FILTER_KEYS),
-     "date"
-   ]
+  const day = String(currentDate.getDate()).padStart(2, "0");
+  const month = monthNames[currentDate.getMonth()];
+  const year = currentDate.getFullYear();
 
-   const filterMap = keys.reduce((acc, key) => {
-     if (filters[key]) {
-       acc[key] = filters[key]
-     }
-     return acc
-   }, {})
+  return `${day}-${month}-${year}`;
+}
 
-   return {
-     filters: filterMap,
-   }
- }
+export const buildPayload = ({
+  filters,
+  insight
+}) => {
+  return {
+    filters: {
+      insightId: insight.ID,
+      orderParam: "affected^_orders",
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: filters[LOOKER_FILTER_KEYS.CLIENT_ID],
+      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE]
+    }
+  }
+}
 
- export const handleDownload = async ({
-   formData,
-   onClose,
-   setIsDownloading,
-   widgetId,
-   filters
- }) => {
-   try {
-     setIsDownloading(true);
-     const payload = buildPayload({
-      filters
-     });
+export const handleDownload = async ({
+  formData,
+  onClose,
+  setIsDownloading,
+  widgetId,
+  filters,
+  insight
+}) => {
+  try {
+    setIsDownloading(true);
+    const payload = buildPayload({
+      filters,
+      insight
+    });
 
-     const response = await downloadPredictiveAnalyticsTableReport(payload, widgetId, formData.fileFormat === "xlsx" ? "xlsx" : "csv")
+    const response = await downloadPredictiveAnalyticsTableReport(payload, widgetId, formData.fileFormat === "xlsx" ? "xlsx" : "csv")
 
-     const format = formData.fileFormat === "xlsx" ? "xlsx" : "csv";
-     downloadCSV(response, formData.fileName, format);
-     
-     onClose();
-   } catch (error) {
-     console.error("Error downloading report:", error);
-   } finally {
-     setIsDownloading(false);
-   }
- };
+    const format = formData.fileFormat === "xlsx" ? "xlsx" : "csv";
+    downloadCSV(response, formData.fileName, format);
+
+    onClose();
+  } catch (error) {
+    console.error("Error downloading report:", error);
+  } finally {
+    setIsDownloading(false);
+  }
+};

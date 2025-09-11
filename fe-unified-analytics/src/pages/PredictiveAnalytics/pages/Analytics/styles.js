@@ -26,6 +26,7 @@ export const ContentContainer = styled.div`
   height: 100%;
   flex: 1;
   overflow-y: auto;
+  scrollbar-width: thin;
 `
 export const EmptyContainer = styled.div`
   width: 100%;
