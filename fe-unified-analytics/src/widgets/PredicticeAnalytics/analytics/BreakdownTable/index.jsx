@@ -127,7 +127,7 @@ const BreakdownTable = ({
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <Icon name="info" />
             <InfoText >
-              Table shows the latest order data up to today and is not affected by date filters
+              Table shows the latest order data and is not affected by date filters
             </InfoText>
           </div>
         </TitleContainer>

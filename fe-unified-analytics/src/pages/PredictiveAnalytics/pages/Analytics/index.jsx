@@ -117,7 +117,7 @@ const Analytics = ({
       ?.reduce(
         (acc, item) => ({
           ...acc,
-          [item.field]: item.value,
+          [item.field]: item.value.replace(",", "^,"),
         }),
         {}
       );

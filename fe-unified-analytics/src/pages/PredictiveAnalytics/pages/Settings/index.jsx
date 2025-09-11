@@ -95,7 +95,7 @@ const Settings = ({
     useFetchPredictiveAnalyticsSuggestions(
       buildSuggestionsPayload({ filters: globalFilters }),
       {
-        isSettings: true
+        isSetting: true
       }
     );
 
