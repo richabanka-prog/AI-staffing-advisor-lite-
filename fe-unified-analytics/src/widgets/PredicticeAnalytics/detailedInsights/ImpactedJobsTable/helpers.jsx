@@ -21,7 +21,7 @@ const COLUMNS = [
   { name: "Cost Center", key: "Cost Center", size: 100 },
   { name: "Region", key: "Region", size: 100 },
   { name: "Branch", key: "Branch", size: 100 },
-  { name: "Sub brand", key: "Sub brand", size: 100 },
+  { name: "Sub brand", key: "Subbrand", size: 100 },
   { display: "Location", key: "Order Location", size: 150 },
   { display: "Days open", key: "Days Open", size: 150 },
   { display: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
@@ -61,7 +61,7 @@ export const IMPACTED_JOBS_TABLE_COLUMN_DEFAULTS = {
         { name: "Cost Center", key: "Cost Center", size: 100 },
         { name: "Region", key: "Region", size: 100 },
         { name: "Branch", key: "Branch", size: 100 },
-        { name: "Sub brand", key: "Sub brand", size: 100 },
+        { name: "Sub brand", key: "Subbrand", size: 100 },
       ]
     },
     {
@@ -129,7 +129,7 @@ export const IMPACTED_JOBS_TABLE_DEFAULT_SELECTIONS = {
         { name: "Cost Center", key: "Cost Center", size: 100 },
         { name: "Region", key: "Region", size: 100 },
         { name: "Branch", key: "Branch", size: 100 },
-        { name: "Sub brand", key: "Sub brand", size: 100 },
+        { name: "Sub brand", key: "Subbrand", size: 100 },
       ]
     },
     {
