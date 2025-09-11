@@ -20,7 +20,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey,
 } from "../../../../utils/helpers";
-import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
+import { formatPredictiveMetrics, formatPredictiveMetricsRaw } from "../../../../utils/predictiveAnalyticsFormatters";
 import { DropContainer, DropdownLegend, DropdownLegendLabel, StatContainer, Value, Stat } from "./styles";
 
 export const TABS = [
@@ -391,11 +391,13 @@ export const constructSourceChart = ({ data, config, filters }) => {
         labels: {
           enabled: true,
           formatter: function () {
-            return formatPredictiveMetrics({
-              value: this.value,
+            const val = this.value;
+            const formatted = formatPredictiveMetricsRaw({
+              value: val,
               column: displayKey1,
               currencyKey,
-            }).replace("%", "");
+            });
+            return formatted;
           },
         },
       },
@@ -413,11 +415,11 @@ export const constructSourceChart = ({ data, config, filters }) => {
               },
               formatter: function () {
                 const val = this.value;
-                const formatted = formatPredictiveMetrics({
+                const formatted = formatPredictiveMetricsRaw({
                   value: val,
                   column: displayKey2,
                   currencyKey,
-                }).replace("%", "");
+                });
                 return formatted;
               },
             },
@@ -439,14 +441,12 @@ export const constructSourceChart = ({ data, config, filters }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
-        // Find the data point for the current category (this.x)
         const categoryData = data.find(
           (item) => item[config.sourceKey] === this.x
         );
 
         if (!categoryData) return "";
 
-        // Get values for both metrics from the data
         const value1 = categoryData[valueKey1] || 0;
         const value2 = categoryData[valueKey2] || 0;
 

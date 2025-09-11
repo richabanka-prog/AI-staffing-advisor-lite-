@@ -89,7 +89,7 @@ export const constructTrendChart = ({
         const formattedDate = formatDateForWidget(this.x)
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.series.name}
+            title={`${metric.display} ${this.series.name}`}
             label={formattedDate}
             value={`${this.y.toString()} orders`}
           />
