@@ -32,8 +32,6 @@ const QuickWins = ({
     return constructChart({ data, config, insight })
   }, [data, config, insight])
 
-  console.log({ chartOptions })
-
   return (
     <QuickWinsContainer isEmpty={!data?.length || !chartOptions}>
       <Header>
@@ -65,7 +63,7 @@ const QuickWins = ({
                   ))
                 }
               </LabelLegends>
-              <PlotlineLegends>
+              {/* <PlotlineLegends>
                 {
                   PLOT_LEGENDS.map(legend => (
                     <PlotlineLegend key={legend.label}>
@@ -75,7 +73,7 @@ const QuickWins = ({
                     </PlotlineLegend>
                   ))
                 }
-              </PlotlineLegends>
+              </PlotlineLegends> */}
             </LegendsContainer>
           )
         }

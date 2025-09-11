@@ -15,8 +15,7 @@ import Tooltip from '../../../../../../components/common/Tooltip';
 import { CUSTOM_DASHBOARDS_ROUTE } from '../../../../../../constants/AppRoutes';
 
 const Option = ({
-  icon,
-  hoverIcon,
+  expandPosition,
   text,
   active = false,
   expandable = false,
@@ -46,6 +45,9 @@ const Option = ({
           isExpanded && (
             <TextContainer>
               <Text active={active}>{text}</Text>
+              {
+                (!!expandable && !!expandableOptions?.length) && <Icon name="chevron-down" />
+              }
             </TextContainer>
           )
         }
@@ -54,10 +56,10 @@ const Option = ({
         }
         {
           (!!expandable && !!expandableOptions?.length && isHovering) && (
-            <DropdownDiv>
+            <DropdownDiv expandPosition={expandPosition}>
               {expandableOptions.map((opt) => (
                 <DashboardDiv
-                  key={opt.id}
+                  key={opt.name || opt.label}
                   selected={opt.isActive}
                   onClick={() => {
                     onSelectExpandedOption(opt, text)

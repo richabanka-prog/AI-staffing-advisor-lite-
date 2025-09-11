@@ -14,9 +14,9 @@ import Dropdown from '../../../../components/common/Dropdown';
 import Table from './Table';
 import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
+import SearchBox from '../../../../components/common/SearchBox';
 
 import { constructChart } from './helpers';
-import SearchBox from '../../../../components/common/SearchBox';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -44,7 +44,13 @@ const BreakdownBy = ({
       metric: selectedMetric,
       entity: selectedRow
     })
-  }, [data, config, selectedDimension, selectedMetric, selectedRow])
+  }, [
+    JSON.stringify(data),
+    JSON.stringify(config),
+    JSON.stringify(selectedDimension),
+    JSON.stringify(selectedMetric),
+    JSON.stringify(selectedRow)
+  ])
 
   const handleFilterChange = ({ option, type }) => {
     if (type === "dimension") {
@@ -62,10 +68,25 @@ const BreakdownBy = ({
 
   useEffect(() => {
     if (!!selectedDimension) {
-      const dimensions = [...new Set(data.map(item => item[selectedDimension?.column]))]
-      setSelectedRow(dimensions[0])
+      const categories = [...new Set(data.map(item => item[selectedDimension?.column]))].filter(Boolean)
+      const sortedCategories = categories.map((category) => {
+        const categoryData = data.filter(item => item[selectedDimension?.column] === category)
+        const totalJobs = categoryData.reduce((acc, item) => acc + parseFloat(item[config.jobsKey]), 0)
+        const totalMetricValue = categoryData.reduce((acc, item) => {
+          const jobs = item[config.jobsKey]
+          const metricValue = parseFloat(item[selectedMetric?.column])
+          return acc + (metricValue * jobs)
+        }, 0)
+        const metricValue = totalJobs > 0 ? totalMetricValue / totalJobs : 0
+        return {
+          title: category,
+          rawValue: isNaN(metricValue) ? 0 : metricValue,
+        }
+      })
+        .sort((a, b) => b.rawValue - a.rawValue)
+      setSelectedRow(sortedCategories?.[0]?.title || "")
     }
-  }, [selectedDimension?.column, data]);
+  }, [selectedDimension?.column, data, config, selectedMetric?.column]);
 
   useEffect(() => {
     if (!!filters?.dimension) {
@@ -118,6 +139,7 @@ const BreakdownBy = ({
               <SearchBox
                 placeholder={selectedDimension?.placeholder}
                 value={searchText}
+                autoFocus={false}
                 onChange={setSearchText}
               />
               <Table
@@ -135,7 +157,7 @@ const BreakdownBy = ({
         {
           !!chartOptions && (
             <ChartInfoContainer>
-              <span style={{ alignSelf: "center" }}>Showing data for {selectedDimension?.display} : <strong>{selectedRow.toLocaleLowerCase().charAt(0).toUpperCase() + selectedRow.toLocaleLowerCase().slice(1)}</strong></span>
+              <span style={{ alignSelf: "center" }}>Showing data for {selectedDimension?.display} : <strong style={{ textTransform: "capitalize" }}>{selectedRow.toLocaleLowerCase().charAt(0).toUpperCase() + selectedRow.toLocaleLowerCase().slice(1)}</strong></span>
               <ChartContainer>
                 <Chart options={chartOptions} />
               </ChartContainer>

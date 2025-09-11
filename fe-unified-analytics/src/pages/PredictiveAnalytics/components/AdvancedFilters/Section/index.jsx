@@ -11,6 +11,8 @@ import {
 import Option from './Option';
 
 const Section = ({
+  index,
+  totalOptions,
   title,
   options,
   active,
@@ -18,6 +20,12 @@ const Section = ({
   onSelectExpandedOption,
   onChange
 }) => {
+  const expandPosition = (() => {
+    if (totalOptions - index <= 2) {
+      return "top"
+    }
+    return "bottom"
+  })()
   return (
     <SectionContainer>
       <Header>
@@ -32,8 +40,7 @@ const Section = ({
             options.map(option => (
               <Option
                 key={option.title}
-                // icon={option.icon}
-                // hoverIcon={`${option.icon}-active`}
+                expandPosition={expandPosition}
                 text={option.title}
                 active={option?.title === active?.title}
                 expandable={!!option?.expandable}

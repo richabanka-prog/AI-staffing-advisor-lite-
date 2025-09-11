@@ -1,8 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
-import { formatPredictiveMetrics } from '../../../../utils/predictiveAnalyticsFormatters';
-import { WidgetLabelText } from '../../../../pages/PredictiveAnalytics/styles';
 
 export const LEGENDS = [
   { label: "Risky orders", color: "#EF9A9A" },
@@ -50,13 +48,12 @@ export const constructChart = ({ data, config }) => {
       lineWidth: 1,
       tickLength: 0,
       labels: {
-        useHTML: true,
-        formatter: function () {
-          return renderToStaticMarkup(
-            <WidgetLabelText>
-              {this.value.toLocaleLowerCase()}
-            </WidgetLabelText>
-          )
+        enabled: true,
+        style: {
+          color: "#718096",
+          fontSize: "12px",
+          fontWeight: 400,
+          fontFamily: "San Francisco",
         }
       }
     },
@@ -85,8 +82,11 @@ export const constructChart = ({ data, config }) => {
     },
     series,
     tooltip: {
+      backgroundColor: "rgba(31, 31, 31, 1)",
       useHTML: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      style: {
+        zIndex: 101
+      },
       formatter: function () {
         return renderToStaticMarkup(
           <ChartTooltip

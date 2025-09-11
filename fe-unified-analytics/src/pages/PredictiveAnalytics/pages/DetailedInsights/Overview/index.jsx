@@ -9,23 +9,24 @@ import {
   WidgetContainer,
   Sections,
   EmptyContainer,
+  OverviewWrapper,
 } from './styles';
 
 import Title from '../../../../../components/common/Title';
 import Loader from '../../../../../components/common/Loader';
-import ProgressBarList from '../../../../../components/common/ProgressBarList';
 import WidgetEmptyState from '../../../../../components/common/WidgetEmptyState';
 
 import {
   getOverviewWidget,
-  constructSections
+  constructSections,
+  getTimelineWidget
 } from './helpers';
 import { useFetchPredictiveAnalyticsWidgetData } from '../../../../../api/predictiveAnalytics';
 import { buildPayload } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../../stores/global';
 import { LOOKER_FILTER_KEYS } from '../../../../../constants/AppConstants';
 
-const Overview = ({ insight }) => {
+const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   const {
     apiDashboards,
   } = useGlobalDataStore(
@@ -47,10 +48,15 @@ const Overview = ({ insight }) => {
     return getOverviewWidget({ dashboards: apiDashboards, insight })
   }, [apiDashboards, insight])
 
+  const timelineWidget = useMemo(() => {
+    if (!apiDashboards || !insight) return null
+    return getTimelineWidget({ dashboards: apiDashboards })
+  })
+
   const sections = useMemo(() => {
     if (!insight) return []
-    return constructSections({ insight })
-  }, [insight])
+    return constructSections({ insight, onSearchTableTextChange, setShouldScrollToTable })
+  }, [insight, onSearchTableTextChange, setShouldScrollToTable])
 
   const {
     data: { data: { data: analytics = [] } = {} } = {},
@@ -59,16 +65,32 @@ const Overview = ({ insight }) => {
     useFetchPredictiveAnalyticsWidgetData(buildPayload({
       widgetId: overviewWidget?.widgetId,
       filters: {
-        entityId: insight.ID,
+        insightId: insight.ID,
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+      }
+    }));
+
+  const {
+    data: { data: { data: timeline = [] } = {} } = {},
+    isLoading: isTimelineLoading
+  } =
+    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+      widgetId: timelineWidget?.widgetId,
+      filters: {
+        insightId: insight.ID,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
       }
     }));
 
   return (
-    <OverviewContainer fullRow={!!overviewWidget?.fullRow}>
+    <OverviewContainer>
       {
-        !isDetailedInsightsLoading && !!analytics?.length && (
-          <>
+        (!isDetailedInsightsLoading && !isTimelineLoading && !!analytics?.length) && (
+          <OverviewWrapper fullRow={!!overviewWidget?.fullRow}>
             <WidgetContainer fullRow={!!overviewWidget?.fullRow}>
               <overviewWidget.Component data={analytics} config={overviewWidget.config} insight={insight} />
             </WidgetContainer>
@@ -81,7 +103,12 @@ const Overview = ({ insight }) => {
                 ))
               }
             </Sections>
-          </>
+          </OverviewWrapper>
+        )
+      }
+      {
+        (!isTimelineLoading && !isDetailedInsightsLoading && !!timeline?.length) && (
+          <timelineWidget.Component data={timeline} config={timelineWidget?.config} />
         )
       }
       {

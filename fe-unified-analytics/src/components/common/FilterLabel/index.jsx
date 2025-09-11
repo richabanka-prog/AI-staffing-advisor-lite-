@@ -21,6 +21,7 @@ const FilterLabel = ({
 
   const labelText = useMemo(() => {
     const split = text?.split(STRING_SEPARATOR)
+    if (!split?.length) return ""
     let finalString = ""
     for (let i = 0; i < split.length; i++) {
       if ((finalString.length + split[i].length) >= 10) {
@@ -49,7 +50,7 @@ const FilterLabel = ({
       onMouseLeave={() => toggleHovering(false)}
     >
       <Text bold>{label}</Text>
-      <Tooltip text={text.replaceAll(STRING_SEPARATOR, ", ")}>
+      <Tooltip text={text?.replaceAll(STRING_SEPARATOR, ", ")}>
         <Text>{labelText}</Text>
       </Tooltip>
       <RemoveContainer show={!disabled && isHovering} onClick={(e) => {

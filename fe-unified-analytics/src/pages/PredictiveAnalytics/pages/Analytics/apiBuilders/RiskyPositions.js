@@ -2,6 +2,7 @@ import StatWithChartWidget from "../../../../../widgets/common/StatWithChart";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -78,8 +79,12 @@ export const CONFIG = {
   "iconWidth": 24,
   "icon": "warning",
   "key": "Risky Positions",
-  dateKey: "Effective Posted Date",
-  type: "number"
+  dateKey: "Event Date",
+  prevCurrentKey: "Prev Current",
+  parseFromPrevCurrent: true,
+  type: "average",
+  diffType: "reverse",
+  dynamicTitle: true
 }
 
 export const RISKY_POSITIONS_CONFIG_MAP = {

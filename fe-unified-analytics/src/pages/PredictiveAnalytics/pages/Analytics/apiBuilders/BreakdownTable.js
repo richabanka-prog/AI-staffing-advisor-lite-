@@ -2,7 +2,8 @@ import BreakdownTable from "../../../../../widgets/PredicticeAnalytics/analytics
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  // { globalKey: "tableSourceType", localKey: "sourceType" },
+  { globalKey: "sourceType", localKey: "sourceType" },
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -10,9 +11,8 @@ const WIDGET_IDENTIFIER = "predictive_analytics_job_performance_table"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(LOOKER_FILTER_KEYS).filter((key) => ![LOOKER_FILTER_KEYS.DATE, LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND].includes(key)),
     ...advancedFilterOptions?.map((item) => item.field),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {

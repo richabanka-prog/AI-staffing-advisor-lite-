@@ -1,13 +1,14 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   TopHealthContainer,
   Header,
+  TabsContainer,
+  Tab,
   Body,
   CardList,
   Card,
   CardContent,
   CardTitle,
-  CardDescription,
   CardTag,
   CardHeader,
   CardValueContainer,
@@ -18,57 +19,81 @@ import {
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
-import Title from '../../../../components/common/Title';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
-import { METRICS, parseTopHealthEntities } from './helpers';
+import { METRICS, parseTopHealthEntities, TABS } from './helpers';
 import { HEALTH_ICON_MAP } from '../../../../pages/PredictiveAnalytics/constants';
 
 const TopHealth = ({
   data,
   config,
-  onFilterChange
+  filters,
+  onFilterChange,
+  onGlobalFilterChange
 }) => {
-  const clients = useMemo(() => {
+  const [activeTab, setActiveTab] = useState(null)
+
+  const entities = useMemo(() => {
     if (!data?.length || !config) return []
     return parseTopHealthEntities({ data, config })
   }, [data, config])
 
-  const handleCardClick = (client) => {
-    const actualClient = data.find(item => item[config.titleKey].toLocaleLowerCase() === client.title.toLocaleLowerCase())
-    onFilterChange({ [config.clientFilterKey]: actualClient[config.titleKey] })
+  const handleCardClick = (entity) => {
+    const actualEntity = data.find(item => item[config.titleKey].toLocaleLowerCase() === entity.title.toLocaleLowerCase())
+    onGlobalFilterChange({ [config[activeTab.updateKey]]: actualEntity[config.titleKey] })
   }
+
+  useEffect(() => {
+    const entityType = filters?.type
+    setActiveTab(TABS.find(item => item.filterKey === entityType))
+  }, [JSON.stringify(filters)])
 
   return (
     <TopHealthContainer>
       <Header>
-        <Title text={config?.title || ""} />
+        <TabsContainer>
+          {
+            TABS.map((tab) => (
+              <Tab
+                key={tab.title}
+                isActive={activeTab?.title === tab.title}
+                onClick={() => {
+                  onFilterChange({
+                    field: config.typeUpdateKey,
+                    value: tab.filterKey
+                  })
+                }}
+              >
+                {tab?.title}
+              </Tab>
+            ))
+          }
+        </TabsContainer>
       </Header>
       <Body>
-        <ColumnHeaders>
+        <ColumnHeaders style={{ position: "sticky", top: 0, zIndex: 10 }}>
           {
-            !!clients?.length && ["Client", ...METRICS.map(metric => metric.title)].map(title => (
+            (!!entities?.length && !!activeTab) && [activeTab?.columnHeader, ...METRICS.map(metric => metric.title)].map(title => (
               <ColumnHeader key={title}>{title}</ColumnHeader>
             ))
           }
         </ColumnHeaders>
         {
-          !!clients?.length && (
+          !!entities?.length && (
             <CardList>
               {
-                clients.map((client, index) => (
+                entities.map((client, index) => (
                   <Card key={client.title} onClick={() => handleCardClick(client)}>
                     <CardHeader>
                       <CardTitle style={{ flex: 2 }}>{client.title}</CardTitle>
                       <MetricsContainer>
                         {
                           client.metrics.map((metric, index) => (
-                            <CardContent key={metric.title}>
+                            <CardContent key={metric?.title}>
                               <CardValueContainer>
                                 <Icon name={metric.icon} style={{ marginTop: index === 2 ? "-3px" : "0px" }} />
                                 <CardValue>{metric.value}</CardValue>
                               </CardValueContainer>
-                              {/* <CardDescription>{metric.title}</CardDescription> */}
                             </CardContent>
                           ))
                         }
@@ -86,7 +111,7 @@ const TopHealth = ({
           )
         }
         {
-          !clients?.length && <WidgetEmptyState />
+          !entities?.length && <WidgetEmptyState />
         }
       </Body>
     </TopHealthContainer>

@@ -26,6 +26,18 @@ export const Text = styled.p`
   white-space: nowrap;
 `
 export const TextContainer = styled.div`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  img {
+    width: 1.2rem;
+    height: 1.2rem;
+    transform: rotate(270deg);
+  }
+
   @keyframes fadeIn {
     0% {
       opacity: 0;
@@ -39,7 +51,8 @@ export const TextContainer = styled.div`
 export const DropdownDiv = styled.div`
   position: absolute;
   left: calc(100% + 0rem);
-  top: 0;
+  top: ${props => props.expandPosition === "bottom" ? "0" : "auto"};
+  bottom: ${props => props.expandPosition === "top" ? 0 : "auto"};
   border-radius: 6px;
   border: var(--State, 1px) solid var(--Neutral-300, #e2e6f1);
   opacity: var(--State, 1);

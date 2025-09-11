@@ -7,20 +7,17 @@ export const ImpactedJobsContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   padding: 1.5rem;
   /* height: 100%; */
   /* overflow: auto; */
   flex: 1;
-
-  ${SearchBoxContainer} {
-    flex: 1;
-    width: 100%;
-  }
 `;
 export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -109,4 +106,49 @@ export const Progress = styled.div`
   width: ${props => props.width}%;
   background-color: ${props => props.color};
   border-radius: 12px;
+`;
+
+export const SubHeaderContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  
+  /* Ensure SearchBox can have custom width */
+  ${SearchBoxContainer} {
+    flex: 0 0 auto; /* Don't grow or shrink, use natural size */
+  }
+`;
+
+export const PerformanceButtonContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
+
+export const ButtonsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
+
+export const HeaderTitle = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: start;
+`;
+export const HeaderTitleText = styled.div`
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  line-height: 20px;
+`;
+export const HeaderTitleSubText = styled.div`
+  font-size: 12px;
+  color: #3D4759;
+  font-weight: 500;
+  line-height: 18px;
 `;

@@ -77,4 +77,5 @@ export const LabelText = styled.div`
   color: ${({ isActive }) => isActive ? "#303F9F" : "#374151"};
   font-size: 0.8rem;
   font-weight: ${({ isActive }) => isActive ? 600 : 400};
+  text-transform: capitalize;
 `;

@@ -8,12 +8,17 @@ import {
   createSearchParams,
   useNavigate
 } from "react-router-dom";
+import {
+  startOfDay,
+  endOfDay,
+} from "date-fns";
 
 import {
   PredictiveAnalyticsContainer,
   TabsContainer,
   Tab,
   Body,
+  EmptyContainer,
 } from "./styles";
 
 import Analytics from "./pages/Analytics";
@@ -23,6 +28,7 @@ import Settings from "./pages/Settings";
 import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
+import Icon from "../../components/common/Icon";
 
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
@@ -32,12 +38,32 @@ import {
   PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { TABS } from "./helpers";
-import { useGlobalFiltersStore } from "../../stores/global";
-import { ADECCO_ACCOUNT_ID, ADECCO_SUBACCOUNT_ID, ADECCO_CLIENT_ID } from "../../constants/AppConstants";
+import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
+import {
+  ADECCO_ACCOUNT_ID,
+  ADECCO_SUBACCOUNT_ID,
+  ADECCO_CLIENT_ID,
+  AMS_ACCOUNT_ID,
+  AMS_SUBACCOUNT_ID,
+  AMS_CLIENT_ID,
+  KELLY_CLIENT_ID,
+  LOOKER_FILTER_KEYS
+} from "../../constants/AppConstants";
+import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions } from "../../api/predictiveAnalytics";
+import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
+import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 const PredictiveAnalytics = () => {
-  let [searchParams] = useSearchParams();
+  let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+
+  const {
+    canUpdatePredictiveAnalyticsSettings
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      canUpdatePredictiveAnalyticsSettings: state.canUpdatePredictiveAnalyticsSettings,
+    }))
+  );
 
   const {
     globalFilters,
@@ -51,21 +77,75 @@ const PredictiveAnalytics = () => {
   const [insightSelected, setInsightSelected] = useState(null);
   const [isDetailedInsightsOpen, toggleDetailedInsights] = useState(false);
   const [insightData, setInsightData] = useState(null);
-  const [localFilters, setLocalFilters] = useState(null)
+  const [localFilters, setLocalFilters] = useState(null);
+  const [selectedView, toggleSelectedView] = useState(null);
+  const [analyticsAdvancedFilters, setAnalyticsAdvancedFilters] = useState([]);
+  const [insightsAdvancedFilters, setInsightsAdvancedFilters] = useState([]);
+
+  const {
+    data: { data: suggestions = {} } = {},
+    isLoading: isSuggestionsLoading
+  } =
+    useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
+
+  const {
+    data: { data: { data: clientDateRange = [] } = {} } = {},
+    isLoading: isDateRangeLoading
+  } =
+    useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
+
+  const advancedFilterOptions = useMemo(() => {
+    return getAdvancedFilterOptions({ suggestions, allSuggestions: suggestions, advancedFilters: analyticsAdvancedFilters })
+  }, [JSON.stringify(suggestions), JSON.stringify(analyticsAdvancedFilters)])
 
   useEffect(() => {
     const tab = TABS.find(tab => tab.route === window.location.pathname.split("/").pop());
-    setActiveTab(tab);
+    if (tab) {
+      setActiveTab(tab);
+    }
   }, [window.location.pathname]);
 
   const isAdecco = useMemo(() => {
-    return globalFilters?.accountId === ADECCO_ACCOUNT_ID && globalFilters?.subAccountId === ADECCO_SUBACCOUNT_ID && globalFilters?.clientId === ADECCO_CLIENT_ID
+    return globalFilters?.accountId === ADECCO_ACCOUNT_ID && globalFilters?.subAccountId === ADECCO_SUBACCOUNT_ID && ADECCO_CLIENT_ID.includes(globalFilters?.clientId)
   }, [globalFilters])
+
+  const isAMS = useMemo(() => {
+    return globalFilters?.accountId === AMS_ACCOUNT_ID && globalFilters?.subAccountId === AMS_SUBACCOUNT_ID && AMS_CLIENT_ID.includes(globalFilters?.clientId)
+  }, [globalFilters])
+
+  const isSettings = useMemo(() => {
+    return window.location.pathname.split("/").pop() === PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER
+  }, [window.location.pathname])
+
+  const isKelly = useMemo(() => {
+    return KELLY_CLIENT_ID.includes(globalFilters?.clientId)
+  }, [globalFilters])
+
+  const isDemo = useMemo(() => {
+    return ["83939934-7213-456c-9afb-6275252bc907"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+  }, [globalFilters])
+
+  useEffect(() => {
+    if (!!clientDateRange?.length) {
+      const maxDate = parseDateToCurrentTimezone(clientDateRange?.[0]?.["Max Date"])
+      const dateString = `${formatDate(startOfDay(maxDate), "start")} to ${formatDate(
+        endOfDay(maxDate),
+        "end"
+      )}`
+      setTimeout(() => {
+        setSearchParams(sp => ({
+          ...Object.fromEntries([...sp]),
+          [LOOKER_FILTER_KEYS.DATE]: dateString,
+          [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateString,
+        }));
+      }, 10)
+    }
+  }, [JSON.stringify(clientDateRange)])
 
   return (
     <PredictiveAnalyticsContainer>
       {
-        !isDetailedInsightsOpen && (
+        (!isDetailedInsightsOpen && !isSettings) && (
           <>
             <Subheader
               title="Predictive Analytics"
@@ -92,11 +172,37 @@ const PredictiveAnalytics = () => {
                   </Tab>
                 ))
               }
+              {
+                !!canUpdatePredictiveAnalyticsSettings && (
+                  <Tab
+                    style={{
+                      marginLeft: "auto",
+                    }}
+                    isActive={isSettings}
+                    onClick={() => {
+                      const params = Object.fromEntries([...searchParams]);
+                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                      navigate({
+                        pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+                        search: urlSearchParams,
+                      });
+                    }}
+                  >
+                    <div style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.5rem",
+                    }}>
+                      <Icon name="settings-filled" height={16} width={16} />
+                      Settings
+                    </div>
+                  </Tab>
+                )
+              }
             </TabsContainer>
             <Body>
               {
-                isAdecco && (
-
+                (isAdecco || isAMS || isKelly || isDemo) && (
                   <Routes>
                     <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
                       <Overview
@@ -114,6 +220,21 @@ const PredictiveAnalytics = () => {
                         }}
                         onFilterChange={(filters) => {
                           setLocalFilters(filters)
+                          const keys = Object.keys(filters)
+                          const values = Object.values(filters)
+                          const advancedFilters = advancedFilterOptions
+                            ?.filter(item => keys.includes(item.field) && !!item?.options?.length)
+                            ?.map(item => {
+                              const option = item.options?.find(option => values.includes(option.id))
+                              return {
+                                key: item.name,
+                                matcher: "is",
+                                value: option?.name,
+                                field: item.field,
+                                label: option?.label || option?.name.toLocaleLowerCase()
+                              }
+                            })
+                          setAnalyticsAdvancedFilters(advancedFilters)
                           const params = Object.fromEntries([...searchParams]);
                           const urlSearchParams = "?" + new URLSearchParams(params).toString();
                           const route = TABS.find(t => t.title === "Analytics")?.route;
@@ -126,7 +247,12 @@ const PredictiveAnalytics = () => {
                     } />
                     <Route path={PREDICTIVE_ANALYTICS_ANALYTICS_ROUTE_IDENTIFIER} element={
                       <Analytics
-                        filters={localFilters}
+                        // filters={localFilters}
+                        advancedFilters={analyticsAdvancedFilters}
+                        onAdvancedFiltersChange={(filters) => {
+                          setAnalyticsAdvancedFilters(filters)
+                          // setLocalFilters(filters?.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {}))
+                        }}
                       />
                     } />
                     <Route path={PREDICTIVE_ANALYTICS_INSIGHTS_RECOMMENDATIONS_ROUTE_IDENTIFIER} element={
@@ -136,6 +262,10 @@ const PredictiveAnalytics = () => {
                           setInsightSelected(insight)
                           toggleDetailedInsights(true)
                         }}
+                        selectedView={selectedView}
+                        onSelectedViewChange={toggleSelectedView}
+                        onAdvancedFiltersChange={setInsightsAdvancedFilters}
+                        advancedFilters={insightsAdvancedFilters}
                       />
                     } />
                     <Route path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER} element={
@@ -152,10 +282,10 @@ const PredictiveAnalytics = () => {
                 )
               }
               {
-                !isAdecco && (
-                  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100%" }}>
+                !isAdecco && !isAMS && !isKelly && (
+                  <EmptyContainer>
                     <h1>Predictive analytics is not available for this account/client</h1>
-                  </div>
+                  </EmptyContainer>
                 )
               }
             </Body>
@@ -173,6 +303,18 @@ const PredictiveAnalytics = () => {
           />
         )
       }
+      <Routes>
+        <Route path={PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER} element={
+          <Settings onClose={() => {
+            const params = Object.fromEntries([...searchParams]);
+            const urlSearchParams = "?" + new URLSearchParams(params).toString();
+            navigate({
+              pathname: activeTab?.route || PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER,
+              search: urlSearchParams,
+            });
+          }} />
+        } />
+      </Routes>
     </PredictiveAnalyticsContainer>
   );
 }

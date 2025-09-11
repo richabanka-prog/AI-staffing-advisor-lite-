@@ -75,7 +75,7 @@ const ColumnSelection = ({
         .flatMap(item => item.options)
         .filter(item => !colOrder[1]?.options?.find(opt => opt.key === item.key))
         .find(item => !colOrder[0]?.options?.find(opt => opt.key === item.key))
-      const removed = [...colOrder[0].options, ...colOrder[1].options].find(item => !selected.find(opt => opt.key === item.key))
+      const removed = [...colOrder[0]?.options || [], ...colOrder[1]?.options || []].find(item => !selected.find(opt => opt.key === item.key))
       let newOrder = [
         {
           title: COLUMN_ORDER[0].title,

@@ -12,7 +12,8 @@ export const StatWithChartWidgetContainer = styled.div`
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  justify-content: space-between;
+  /* gap: 1rem; */
 `;
 export const StatContainer = styled.div`
   display: flex;
@@ -28,7 +29,10 @@ export const Title = styled.h4`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 500;
-  width: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: ${props => props.maxWidth ? `${props.maxWidth}px` : "100%"};
 `;
 export const Value = styled.h2`
   color: #3D4759;
@@ -38,10 +42,14 @@ export const Value = styled.h2`
 `;
 export const Change = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.25rem;
   color: #718096;
   font-size: 0.8rem;
   font-weight: 400;
+
+  img {
+    margin-top: 0.4rem;
+  }
 `;
 export const ChartContainer = styled.div``

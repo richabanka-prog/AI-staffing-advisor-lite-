@@ -37,7 +37,7 @@ export const FilterContainer = styled.div`
   align-items: center;
   gap: 0.5rem;
   position: relative;
-  /* flex-wrap: wrap; */
+  flex-wrap: wrap;
   width: 100%;
 `
 export const MoreFilter = styled.span`
@@ -48,6 +48,7 @@ export const MoreFilter = styled.span`
   padding: 0.5rem 0.8rem;
   border-radius: 0.4rem;
   background-color: ${props => props.active ? "#EBEDFF" : "initial"};
+  white-space: nowrap;
 
   &:hover {
     background: #EBEDFF;
@@ -59,6 +60,7 @@ export const ClearFilters = styled.div`
   font-weight: 500;
   padding: 0.5rem 0.8rem;
   color: #C62828;
+  white-space: nowrap;
 
   &:hover {
     border-radius: 0.4rem;
@@ -70,15 +72,10 @@ export const Sections = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  position: absolute;
-  top: 130%;
   min-width: 12rem;
-  /* width: max-content; */
-  z-index: 12;
+  width: max-content;
   background-color: #fff;
   border: 1px solid #E2E8F0;
   border-radius: 0.4rem;
   padding: 1rem 0;
-  max-height: 20rem;
-  overflow-y: auto;
 `

@@ -71,11 +71,14 @@ const Overview = ({
         useOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
+    const {
+      [LOOKER_FILTER_KEYS.DATE]: dateGlobal,
+      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateProjectedSpendGlobal,
+      ...filters
+    } = globalFilters
 
     return {
       ...filters,
-      // date: "last 6 months",
       useOldNewTable,
       weekStartDay: String(weekStart),
       ...localFilters,
@@ -228,7 +231,9 @@ const Overview = ({
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
                             config={configs[widget.widgetId]}
-                            onFilterChange={onFilterChange}
+                            filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
+                            onFilterChange={handleFilterChange}
+                            onGlobalFilterChange={onFilterChange}
                           />
                         </SkeletonContainer>
                       )

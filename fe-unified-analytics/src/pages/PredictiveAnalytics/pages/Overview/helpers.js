@@ -8,10 +8,11 @@ import {
 } from "./apiBuilders";
 
 const WIDGET_LOCAL_FILTERS = {
+  topEntityType: "client",
   jobHealthDimension: "client",
-  jobHealthMetric: "overall^_health",
+  jobHealthMetric: "risk",
   regionHealthDimension: "client",
-  regionHealthMetric: "overall^_health",
+  regionHealthMetric: "risk",
 }
 
 export const WIDGETS_CONFIG_MAP = {

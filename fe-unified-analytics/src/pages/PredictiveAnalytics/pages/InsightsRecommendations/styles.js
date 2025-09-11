@@ -7,7 +7,9 @@ export const Container = styled.div`
   gap: 20px;
   flex: 1;
   height: calc(100% - 7rem);
-  overflow: auto;
+`;
+export const TopHeader = styled.div`
+  
 `;
 
 export const Header = styled.div`
@@ -27,8 +29,10 @@ export const FiltersContainer = styled.div`
 export const RightContainer = styled.div`
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 1rem;
   padding-right: 1rem;
+  flex: 1;
 
   ${Base} {
     background-color: #C5CAE9;
@@ -80,6 +84,7 @@ export const Body = styled.div`
   flex: 1;
   height: 100%;
   min-height: 60vh;
+  overflow-y: auto;
 `;
 
 export const CardList = styled.div`
@@ -96,17 +101,24 @@ export const CardList = styled.div`
 
 export const Card = styled.div`
   display: flex;
-  align-items: flex - start;
+  flex-direction: ${({ isTangible }) => isTangible ? "column" : "row"};
+  align-items: flex-start;
   background: #fff;
   border-radius: 12px;
   border: 1px solid #F1F1F1;
-  padding: 1rem;
   gap: 1rem;
   box-shadow: 0 1px 2px rgba(16, 30, 54, 0.04);
   position: relative;
   cursor: pointer;
 `;
-
+export const CardWrapper = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1;
+  padding: 1rem;
+  width: 100%;
+`;
 export const CardIcon = styled.div`
   width: 36px;
   height: 36px;
@@ -146,6 +158,7 @@ export const CardTag = styled.div`
   align-self: flex-start;
   background: ${({ bgColor }) => bgColor};
   color: ${({ color }) => color};
+  white-space: nowrap;
 `;
 
 export const InfoContainer = styled.div`
@@ -153,3 +166,36 @@ export const InfoContainer = styled.div`
   align-items: center;
   gap: 8px;
 `;
+
+export const TangibleHeader = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #E4E8FF;
+  padding: 0.5rem;
+  border-radius: 12px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  flex: 1;
+  width: 100%;
+`;
+
+export const TangibleTitle = styled.span`
+  font-size: 14px;
+  font-weight: 500;
+  color: #3D4759;
+`;
+
+export const ImmediateTag = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid #C5CAE9;
+  font-size: 12px;
+  font-weight: 500;
+  background: #E8EAF663;
+  color: #303F9F;
+  white-space: nowrap;
+`

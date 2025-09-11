@@ -2,7 +2,6 @@ import styled from 'styled-components';
 
 export const SourcePerformanceBreakdownContainer = styled.div`
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
   border-radius: 12px;
   display: flex;
   flex-direction: column;

@@ -2,6 +2,7 @@ import TopHealth from "../../../../../widgets/PredicticeAnalytics/overview/TopHe
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "topEntityType", localKey: "entityType" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -10,7 +11,6 @@ const WIDGET_IDENTIFIER = "predictive_analytics_top_clients_health"
 export const buildQueryKey = ({ filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -34,7 +34,6 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -71,14 +70,19 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Top 10 clients health",
-  titleKey: "Top Clients",
+  titleKey: "Top Entity",
   timeToFillKey: "Average Time to Fill(in days)",
   fillProbabilityKey: "Fill Probability",
   riskyJobsKey: "Risky Positions",
-  healthStatusKey: "Client Health Status",
+  healthStatusKey: "Health Status",
   totalJobsKey: "Total Jobs",
-  healthExplanationKey: "Client Health Explanation",
-  clientFilterKey: "client"
+  healthExplanationKey: "Health Explanation",
+  filterTargets: [
+    { globalKey: "topEntityType", localKey: "type" },
+  ],
+  typeUpdateKey: "topEntityType",
+  clientFilterKey: "client",
+  costCenterFilterKey: "costCenter"
 }
 
 export const TOP_HEALTH_CONFIG_MAP = {

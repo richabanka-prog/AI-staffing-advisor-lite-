@@ -1,4 +1,4 @@
-import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants";
+import { REFRESH_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../constants/AppConstants";
 import {
   userClient,
   unifiedAnalyticsClient,
@@ -85,11 +85,47 @@ export const getPredictiveAnalyticsInsightsAndRecommendations = (payload, params
 };
 
 export const getPredictiveAnalyticsSuggestions = (payload, params) => {
-  return unifiedServiceClient.post(`/predictive-analytics/suggestions`, payload, {
+  return unifiedServiceClient.post(`/predictive-analytics/suggestions/v2`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
     params
+  });
+};
+
+export const getPredictiveAnalyticsClientSettings = (params) => {
+  return unifiedServiceClient.get(`/predictive-analytics/clients/${params?.[LOOKER_FILTER_KEYS.CLIENT_ID]}/settings`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
+export const updatePredictiveAnalyticsSettings = ({ payload, params }) => {
+  return unifiedServiceClient.post(`/predictive-analytics/clients/${params?.[LOOKER_FILTER_KEYS.CLIENT_ID]}/settings`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
+export const getPredictiveAnalyticsDateRange = (payload, params) => {
+  return unifiedServiceClient.post(`/predictive-analytics/date-range`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
+export const downloadPredictiveAnalyticsTableReport = (payload, widgetId, format) => {
+  return unifiedServiceClient.post(`/predictive-analytics/widgets/${widgetId}/reports?format=${format}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    responseType: "blob",
   });
 };
 

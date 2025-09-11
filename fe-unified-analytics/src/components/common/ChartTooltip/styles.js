@@ -7,6 +7,7 @@ export const TooltipContainer = styled.span`
     flex-direction: column;
     gap: 0.5rem;
     font-family: 'San Francisco' !important;
+    z-index: 103;
 `;
 export const Title = styled.div`
     color: rgb(194,194,194);
