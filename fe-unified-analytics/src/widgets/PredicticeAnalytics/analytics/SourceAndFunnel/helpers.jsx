@@ -397,7 +397,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
               column: displayKey1,
               currencyKey,
             });
-            return formatted;
+            return formatted.toLocaleString();
           },
         },
       },
@@ -420,7 +420,7 @@ export const constructSourceChart = ({ data, config, filters }) => {
                   column: displayKey2,
                   currencyKey,
                 });
-                return formatted;
+                return formatted.toLocaleString();
               },
             },
             opposite: true,
