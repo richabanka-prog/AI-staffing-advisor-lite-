@@ -37,12 +37,13 @@ export const getCurrentFormattedDate = () => {
 
 export const buildPayload = ({
   filters,
-  insight
+  insight,
+  type
 }) => {
   return {
     filters: {
       insightId: insight.ID,
-      orderParam: "affected^_orders",
+      orderParam: type.downloadKey,
       [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
       [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
       [LOOKER_FILTER_KEYS.CLIENT_ID]: filters[LOOKER_FILTER_KEYS.CLIENT_ID],
@@ -57,13 +58,15 @@ export const handleDownload = async ({
   setIsDownloading,
   widgetId,
   filters,
-  insight
+  insight,
+  type
 }) => {
   try {
     setIsDownloading(true);
     const payload = buildPayload({
       filters,
-      insight
+      insight,
+      type
     });
 
     const response = await downloadPredictiveAnalyticsTableReport(payload, widgetId, formData.fileFormat === "xlsx" ? "xlsx" : "csv")

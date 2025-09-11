@@ -8,8 +8,8 @@ import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import FunnelHeader from "./FunnelHeader";
 
 export const JOB_FILTERS = [
-  { key: "Impacted orders", display: "Impacted orders" },
-  { key: "All orders", display: "All orders" }
+  { key: "Impacted orders", display: "Impacted orders", downloadKey: "affected^_orders" },
+  { key: "All orders", display: "All orders", downloadKey: "all^_orders" }
 ]
 
 const COLUMNS = [

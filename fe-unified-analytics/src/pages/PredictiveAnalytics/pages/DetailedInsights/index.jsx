@@ -239,6 +239,7 @@ const DetailedInsights = ({ data, onClose }) => {
               searchedTableText={searchedTableText}
               setSearchedTableText={handleSearchTableTextChange}
               insight={data}
+              widgetId={getDetailedInsightsTableWidgetId(apiDashboards)}
             />
           )}
         </div>

@@ -173,7 +173,7 @@ export const WidgetHeaderContainer = styled.div`
     font-family: 'San Francisco';
 
     span {
-      color: #303F9F !important;
+      color: ${props => props.funnel ? "#303F9F" : "initial"} !important;
       font-weight: 500;
     }
   }

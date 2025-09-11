@@ -38,7 +38,8 @@ const ImpactedJobs = ({
   config,
   searchedTableText,
   setSearchedTableText,
-  insight
+  insight,
+  widgetId
 }) => {
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
@@ -187,7 +188,8 @@ const ImpactedJobs = ({
               filters={globalFilters}
               insight={insight}
               onClose={() => toggleDownloadReport(false)}
-              widgetId="predictive_analytics_table_nested_pre_prod"
+              type={selectedFilter}
+              widgetId={widgetId}
             />
           </Modal>
         )

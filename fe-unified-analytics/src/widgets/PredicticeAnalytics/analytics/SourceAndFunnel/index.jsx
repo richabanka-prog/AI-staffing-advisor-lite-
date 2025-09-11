@@ -240,7 +240,7 @@ const SourceAndFunnelWidget = ({
         </Body>
         <Separator />
         <Body>
-          <WidgetHeaderContainer>
+          <WidgetHeaderContainer funnel={true}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <Title text={configFunnel?.title || ""} />
               <Icon

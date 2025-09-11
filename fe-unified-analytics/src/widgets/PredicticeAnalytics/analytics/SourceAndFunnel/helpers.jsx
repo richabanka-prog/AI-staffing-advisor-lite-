@@ -389,14 +389,14 @@ export const constructSourceChart = ({ data, config, filters }) => {
         gridLineColor: "#E0E0E0",
         gridLineDashStyle: "ShortDash",
         labels: {
-          enabled: true
-          // formatter: function () {
-          //   return formatPredictiveMetrics({
-          //     value: this.value,
-          //     column: displayKey1,
-          //     currencyKey,
-          //   }).replace("%", "");
-          // },
+          enabled: true,
+          formatter: function () {
+            return formatPredictiveMetrics({
+              value: this.value,
+              column: displayKey1,
+              currencyKey,
+            }).replace("%", "");
+          },
         },
       },
       ...(displayKey2
@@ -413,11 +413,12 @@ export const constructSourceChart = ({ data, config, filters }) => {
               },
               formatter: function () {
                 const val = this.value;
-                return formatPredictiveMetrics({
+                const formatted = formatPredictiveMetrics({
                   value: val,
                   column: displayKey2,
                   currencyKey,
                 }).replace("%", "");
+                return formatted;
               },
             },
             opposite: true,
