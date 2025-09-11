@@ -92,7 +92,7 @@ const getCookie = (cname) => {
 };
 
 export const redirectToAccountApp = () => {
-  const redirectURL = `${window.location.origin}`;
+  const redirectURL = `${window.location.href}`;
 
   const url = `${getAccountAppUrl()}/validate?redirect=${redirectURL}&productId=${UA_PRODUCT_ID}`;
   window.location.href = url;
@@ -115,14 +115,14 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
+  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.href
     }&productId=${UA_PRODUCT_ID}&invalidate=true`;
   window.location.href = url;
 };
 
 export const logoutAndValidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.origin
+  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.href
     }&productId=${UA_PRODUCT_ID}&logoutAndValidate=true`;
   window.location.href = url;
 };
