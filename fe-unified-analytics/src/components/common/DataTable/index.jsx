@@ -15,6 +15,7 @@ import { EmptyContainer, TableContainer, Thead } from './styles'
 import Th from "../Th";
 import Td from "../Td";
 import EmptyText from '../EmptyText';
+import Loader from '../Loader';
 
 import { DATE_SORT_TYPES } from '../../../constants/ReportsConstants';
 
@@ -31,7 +32,8 @@ const DataTable = ({
   onPageCountChange,
   onPinnedColumnsChange,
   tableContainerStyle = {},
-  tableAdditionalWidth = 0
+  tableAdditionalWidth = 0,
+  isLoading = false
 }) => {
   // const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -92,6 +94,13 @@ const DataTable = ({
           console.error('Error parsing date:', error);
           return 0;
         }
+      },
+      withdrawnSortingFn: (rowA, rowB, columnId) => {
+        const rowAStages = JSON.parse(rowA.original["Funnel Stages"])
+        const rowBStages = JSON.parse(rowB.original["Funnel Stages"])
+        const exp1 = rowAStages?.["Original Withdrawn"] || 0
+        const exp2 = rowBStages?.["Original Withdrawn"] || 0
+        return exp1 - exp2
       }
     }
   });
@@ -252,7 +261,18 @@ const DataTable = ({
         </Thead>
         <tbody>
           {
-            !table.getRowModel().rows.length && (
+            (!!isLoading && !table.getRowModel().rows.length) && (
+              <tr>
+                <td colSpan={columns.length}>
+                  <EmptyContainer>
+                    <Loader size="small" />
+                  </EmptyContainer>
+                </td>
+              </tr>
+            )
+          }
+          {
+            (!table.getRowModel().rows.length && !isLoading) && (
               <tr>
                 <td colSpan={columns.length}>
                   <EmptyContainer>
@@ -273,7 +293,8 @@ const DataTable = ({
                         style: {
                           width: cell.column.getSize(),
                           // left: getLeftStickyPos(columns.findIndex(col => col.id === cell.column.id), row, "cell"),
-                          position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static"
+                          position: columns.find(col => col.id === cell.column.id)?.isPinned ? "sticky" : "static",
+                          zIndex: columns.find(col => col.id === cell.column.id)?.isPinned ? "2" : "1"
                         },
                         isPinned: columns.find(col => col.id === cell.column.id)?.isPinned,
                         isLast: index === (self.length - 1)

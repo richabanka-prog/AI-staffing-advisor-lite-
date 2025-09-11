@@ -126,11 +126,11 @@ const DropdownWithMultiSelect = ({
             )
           ) : (
             <Tooltip text={displayValue} position="bottom">
-              {typeof displayFormatter(displayValue) === "string"
+              {typeof displayFormatter(displayValue, true) === "string"
                 ? displayValue.length > 25
                   ? `${displayValue.substring(0, 25)}...`
                   : displayValue
-                : displayFormatter(displayValue)}
+                : displayFormatter(displayValue, true)}
             </Tooltip>
           )}
           <Icon name="arrow-down-solid" />

@@ -19,6 +19,11 @@ import {
   InfoContainer,
   EmptyContainer,
   Body,
+  TopHeader,
+  TangibleHeader,
+  TangibleTitle,
+  CardWrapper,
+  ImmediateTag
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
@@ -50,7 +55,11 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
 
 const InsightsRecommendations = ({
   insight,
-  onDetailedInsights
+  onDetailedInsights,
+  selectedView,
+  onSelectedViewChange,
+  onAdvancedFiltersChange,
+  advancedFilters
 }) => {
   const {
     globalFilters,
@@ -61,9 +70,8 @@ const InsightsRecommendations = ({
   );
 
   const [selectedTab, setSelectedTab] = useState('All');
-  const [advancedFilters, setAdvancedFilters] = useState([]);
-  const [selectedView, setSelectedView] = useState(null);
   const [sortOnPriority, setSortOnPriority] = useState(true);
+  const [insightFromOverview, setInsightFromOverview] = useState(null);
 
   const {
     data: { data: suggestions = [] } = {},
@@ -79,9 +87,8 @@ const InsightsRecommendations = ({
   );
 
   const advancedFilterOptions = useMemo(() => {
-    if (!selectedView) return []
-    return getAdvancedFilterOptions(selectedView.key, suggestions, insights)
-  }, [selectedView?.key, suggestions, insights])
+    return getAdvancedFilterOptions(suggestions, insights, advancedFilters)
+  }, [suggestions, insights, advancedFilters])
 
   const filteredInsights = useMemo(() => {
     if (!selectedView) return []
@@ -106,12 +113,12 @@ const InsightsRecommendations = ({
       acc[item[0]] = item[1]
       return acc
     }, {})
-    const tags = uniqueTags
-      .filter(tag => !!mainTags?.[tag])
+    const tags = Object.entries(mainTags)
+      .filter(tag => !!uniqueTags?.includes(tag[0]))
       .map(tag => ({
-        label: tag,
-        key: tag,
-        count: filteredInsights.filter(insight => insight.Tags.includes(tag)).length
+        label: tag[1].label,
+        key: tag[0],
+        count: filteredInsights.filter(insight => insight.Tags.includes(tag[0])).length
       }))
     return [all, ...tags]
   }, [filteredInsights])
@@ -125,23 +132,25 @@ const InsightsRecommendations = ({
   }, [filteredInsights, selectedTab])
 
   const handleViewSelection = (option) => {
-    setSelectedView(option)
-    setAdvancedFilters([])
-  }
+    onSelectedViewChange(option);
+    setInsightFromOverview(null);
+  };
 
   const handleFilterChange = useCallback((filters) => {
     const view = selectedView.key
     let newView = view
 
     if (view === "client" && filters.costCenter) {
-      setSelectedView({ key: "costCenter", display: "Cost center" })
+      onSelectedViewChange({ key: "costCenter", display: "Cost center" })
       newView = "costCenter"
     } else if (view === "costCenter" && filters.client) {
-      setSelectedView({ key: "client", display: "Client" })
+      onSelectedViewChange({ key: "client", display: "Client" })
       newView = "client"
     }
-    const updatedAdvancedFilterOptions = getAdvancedFilterOptions(newView, suggestions)
-    setAdvancedFilters([
+
+    const updatedAdvancedFilterOptions = getAdvancedFilterOptions(suggestions, insights, advancedFilters)
+
+    onAdvancedFiltersChange([
       ...updatedAdvancedFilterOptions
         .filter(filter => Object.keys(filters).includes(filter.field))
         .map(filter => ({
@@ -152,11 +161,12 @@ const InsightsRecommendations = ({
           label: filters[filter.field].toLocaleLowerCase()
         })),
     ])
-  }, [selectedView, suggestions])
+    setInsightFromOverview(null)
+  }, [selectedView, suggestions, insights, advancedFilters])
 
   useEffect(() => {
-    if (insight) {
-      const tag = JSON.parse(insight.Tags)[0]
+    if (insightFromOverview) {
+      const tag = JSON.parse(insightFromOverview.Tags)[0]
       if (tabs.find(t => t.key === tag)) {
         setSelectedTab(tag)
         return
@@ -164,11 +174,11 @@ const InsightsRecommendations = ({
         setSelectedTab("All")
       }
     }
-  }, [insight, tabs])
+  }, [insightFromOverview, JSON.stringify(tabs)])
 
   useEffect(() => {
     if (insights?.length) {
-      setSelectedView(sv => !sv ? { key: "client", display: "Client" } : sv)
+      onSelectedViewChange(sv => !sv ? { key: "client", display: "Client" } : sv)
     }
   }, [insights])
 
@@ -179,109 +189,146 @@ const InsightsRecommendations = ({
     }
   }, [JSON.stringify(filteredInsights), tabs, selectedTab])
 
+  useEffect(() => {
+    if (insight) {
+      setInsightFromOverview(insight)
+    }
+  }, [JSON.stringify(insight)])
+
   return (
     <Container>
-      {
-        (!isInsightsLoading && !!insights?.length) && (
-          <>
-            <Overview
-              data={insights}
-              config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
-              onFilterChange={handleFilterChange}
-            />
-            <Header>
-              <FiltersContainer>
-                <AdvancedFilters
-                  filters={advancedFilterOptions}
-                  className="PredictiveAnalyticsFilters"
-                  disabled={false}
-                  value={advancedFilters}
-                  fetchSuggestionsFromParent={false}
-                  onChange={setAdvancedFilters}
-                />
-                <RightContainer>
-                  <Dropdown
-                    idKey="display"
-                    valueKey="display"
-                    options={[
-                      { key: "client", display: "Client", },
-                      { key: "costCenter", display: "Cost center", }
-                    ]}
-                    selected={selectedView}
-                    onChange={handleViewSelection}
-                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                    displayFormatter={(value) => <div style={{ display: "flex", alignItems: "center", gap: "4px", background: "#E8EAF6", padding: "4px 8px", borderRadius: "12px", color: "#303F9F" }}>View by : {value}</div>}
-                    dropdownButtonStyle={{
-                      background: "#E8EAF6",
-                      color: "#303F9F",
-                      padding: "4px 8px",
-                      fontSize: "14px",
-                    }}
-                  />
-                  <Switch
-                    value={sortOnPriority}
-                    label="Sort on priority"
-                    onChange={() => setSortOnPriority(!sortOnPriority)}
-                  />
-                </RightContainer>
-              </FiltersContainer>
-              {
-                !!tabs?.length && (
-                  <TabsRow>
-                    {
-                      tabs.map(tab => (
-                        <Tab
-                          key={tab.key}
-                          selected={selectedTab === tab.key}
-                          onClick={() => setSelectedTab(tab.key)}
-                        >
-                          {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
-                          {` (${tab.count})`}
-                        </Tab>
-                      ))
-                    }
-                  </TabsRow>
-                )
-              }
-            </Header>
-          </>
-        )
-      }
+      <TopHeader>
+        <AdvancedFilters
+          filters={advancedFilterOptions}
+          disabled={false}
+          value={advancedFilters}
+          onChange={(filters) => {
+            onAdvancedFiltersChange(filters)
+            setInsightFromOverview(null)
+          }}
+        />
+      </TopHeader>
       <Body>
+        {
+          (!isInsightsLoading && !!insights?.length) && (
+            <>
+              <Overview
+                data={insights}
+                config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
+                filters={advancedFilters}
+                onFilterChange={handleFilterChange}
+              />
+              <Header>
+                <FiltersContainer>
+                  {
+                    !!tabs?.length && (
+                      <TabsRow>
+                        {
+                          tabs.map(tab => (
+                            <Tab
+                              key={tab.key}
+                              selected={selectedTab === tab.key}
+                              onClick={() => setSelectedTab(tab.key)}
+                            >
+                              {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                              {` (${tab.count})`}
+                            </Tab>
+                          ))
+                        }
+                      </TabsRow>
+                    )
+                  }
+                  <RightContainer>
+                    <Dropdown
+                      idKey="display"
+                      valueKey="display"
+                      options={[
+                        { key: "client", display: "Client", },
+                        { key: "costCenter", display: "Cost center", }
+                      ]}
+                      selected={selectedView}
+                      onChange={handleViewSelection}
+                      customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                      displayFormatter={(value) => <div style={{ display: "flex", alignItems: "center", gap: "4px", background: "#E8EAF6", padding: "4px 8px", borderRadius: "12px", color: "#303F9F" }}>View by : {value}</div>}
+                      dropdownButtonStyle={{
+                        background: "#E8EAF6",
+                        color: "#303F9F",
+                        padding: "4px 8px",
+                        fontSize: "14px",
+                      }}
+                    />
+                    <Switch
+                      value={sortOnPriority}
+                      label="Sort on priority"
+                      onChange={() => setSortOnPriority(!sortOnPriority)}
+                    />
+                  </RightContainer>
+                </FiltersContainer>
+              </Header>
+            </>
+          )
+        }
         {
           !!insightsByTab?.length && (
             <CardList>
               {
-                insightsByTab.map((insight) => (
-                  <Card key={insight?.Title} onClick={() => onDetailedInsights(insight)}>
-                    <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
-                      <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
-                    </CardIcon>
-                    <CardContent>
-                      <CardTitle>{insight.Title}</CardTitle>
-                      <CardDescription>{insight.Description}</CardDescription>
-                      <InfoContainer>
-                        {/* <CardDescription style={{ color: "#718096", fontSize: "12px" }}>{format(new Date(insight["Created Date"]), "PP")}</CardDescription> */}
-                        {
-                          JSON.parse(insight.Tags).map((tag) => (
-                            <CardTag
-                              key={tag}
-                              bgColor="#E2E8F0"
-                              color="#3D4759"
-                            >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
-                          ))
-                        }
-                      </InfoContainer>
-                    </CardContent>
-                    <RightContainer>
-                      <CardTag
-                        bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
-                        color={PRIORITY_COLOR_MAP[insight.Priority]?.color}
-                      >{PRIORITY_COLOR_MAP[insight.Priority]?.label || insight.Priority}</CardTag>
-                      <Icon name="arrow-right" style={{ alignSelf: "flex-start" }} />
-                    </RightContainer>
-                  </Card>
-                ))
+                insightsByTab.map((insight) => {
+                  const recommendations = JSON.parse(insight?.Recommendations || "[]")
+                  const isTangible = recommendations?.actions?.some(recommendation => recommendation.action_type === "Tangible")
+                  return (
+                    <Card
+                      key={insight?.Title}
+                      onClick={() => onDetailedInsights(insight)}
+                      isTangible={isTangible}
+                    >
+                      {/* {
+                        isTangible && (
+                          <TangibleHeader>
+                            <Icon name="lightning" />
+                            <TangibleTitle>Immediate fix</TangibleTitle>
+                          </TangibleHeader>
+                        )
+                      } */}
+                      <CardWrapper>
+                        <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
+                          <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
+                        </CardIcon>
+                        <CardContent>
+                          <CardTitle>{insight.Title}</CardTitle>
+                          <CardDescription>{insight.Description}</CardDescription>
+                          <InfoContainer>
+                            <CardDescription style={{ color: "#718096", fontSize: "12px", whiteSpace: "nowrap" }}>{format(new Date(insight["Insight Date"]), "PP")}</CardDescription>
+                            {
+                              JSON.parse(insight.Tags).map((tag) => (
+                                <CardTag
+                                  key={tag}
+                                  bgColor="#E2E8F0"
+                                  color="#3D4759"
+                                >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
+                              ))
+                            }
+                            {
+                              isTangible && (
+                                <ImmediateTag>
+                                  <Icon name="lightning" height={12} width={12} />
+                                  Immediate fix
+                                  {/* <TangibleTitle></TangibleTitle> */}
+                                </ImmediateTag>
+                              )
+                            }
+                          </InfoContainer>
+                        </CardContent>
+                        <RightContainer style={{ flex: "0" }}>
+                          <CardTag
+                            bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
+                            color={PRIORITY_COLOR_MAP[insight.Priority]?.color}
+                          >{PRIORITY_COLOR_MAP[insight.Priority]?.label || insight.Priority}</CardTag>
+                          <Icon name="arrow-right" style={{ alignSelf: "flex-start" }} />
+                        </RightContainer>
+                      </CardWrapper>
+                    </Card>
+                  )
+                })
               }
             </CardList>
           )

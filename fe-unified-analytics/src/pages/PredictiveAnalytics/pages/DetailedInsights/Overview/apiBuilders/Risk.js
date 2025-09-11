@@ -27,7 +27,8 @@ export const RISK_CONFIG_MAP = {
         { label: "Non high risk orders", color: "#A0AEC0", key: "NON_HIGH_RISK" },
       ],
       affectedColor: "#FB5C5B",
-      nonAffectedColor: "#A0AEC0"
+      nonAffectedColor: "#A0AEC0",
+      opacity: 0.3
     }
   }
 }

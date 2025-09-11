@@ -18,6 +18,8 @@ import {
   Content,
 } from "./styles";
 
+import WidgetEmptyState from "../../../../../../components/common/WidgetEmptyState";
+
 import { getClientChart, getCostCenterChart } from "./helpers";
 
 const LEGENDS = [
@@ -26,9 +28,9 @@ const LEGENDS = [
   { label: "Low priority", color: "#D6D9F8" },
 ]
 
-const Overview = ({ data, config, onFilterChange }) => {
-  const clientChart = useMemo(() => getClientChart(data, config, onFilterChange), [JSON.stringify(data), onFilterChange]);
-  const costCenterChart = useMemo(() => getCostCenterChart(data, config, onFilterChange), [JSON.stringify(data), onFilterChange]);
+const Overview = ({ data, config, filters, onFilterChange }) => {
+  const clientChart = useMemo(() => getClientChart(data, config, filters, onFilterChange), [JSON.stringify(data), filters, onFilterChange]);
+  const costCenterChart = useMemo(() => getCostCenterChart(data, config, filters, onFilterChange), [JSON.stringify(data), filters, onFilterChange]);
 
   return (
     <Container>
@@ -36,20 +38,38 @@ const Overview = ({ data, config, onFilterChange }) => {
         <Title text="Insight distribution across clients and cost centers" />
       </Header>
       <Content>
-        <Section>
+        <Section style={{ borderLeft: "none" }}>
           <SectionHeader>Clients</SectionHeader>
           <Body>
-            <ChartContainer>
-              <Chart options={clientChart} />
-            </ChartContainer>
+            {
+              !!clientChart && (
+                <ChartContainer>
+                  <Chart options={clientChart} />
+                </ChartContainer>
+              )
+            }
+            {
+              !clientChart && (
+                <WidgetEmptyState />
+              )
+            }
           </Body>
         </Section>
-        <Section>
+        <Section style={{ borderLeft: "none", borderRight: "none" }}>
           <SectionHeader>Cost centers</SectionHeader>
           <Body>
-            <ChartContainer>
-              <Chart options={costCenterChart} />
-            </ChartContainer>
+            {
+              !!costCenterChart && (
+                <ChartContainer>
+                  <Chart options={costCenterChart} />
+                </ChartContainer>
+              )
+            }
+            {
+              !costCenterChart && (
+                <WidgetEmptyState />
+              )
+            }
           </Body>
         </Section>
       </Content>

@@ -86,9 +86,24 @@ export const constructChart = ({
   onFilterChange
 }) => {
   if (!data?.length || !config || !dimension || !metric) return null;
-  const filteredCategories = data.filter((item) => item[dimension.column]?.toLowerCase().includes(search.toLowerCase()))
+  const filteredCategories = data
+    .filter((item) => item[dimension.column]?.toLowerCase().includes(search.toLowerCase()))
   if (!filteredCategories?.length) return null;
-  const categories = [...new Set(filteredCategories.map((item) => item[dimension.column]))].slice(0, 100);
+  const categories = [...new Set(filteredCategories.map((item) => item[dimension.column]))]
+    .slice(0, 100)
+    .sort((a, b) => {
+      const aEntries = data.filter((item) => (item[dimension.column] === a));
+      const bEntries = data.filter((item) => (item[dimension.column] === b));
+      const aWeightedAvg = aEntries.reduce((acc, item) => {
+        const metricValue = item[config.countKey] * item[metric?.column]
+        return acc + metricValue
+      }, 0) / aEntries.reduce((acc, item) => acc + item[config.countKey], 0);
+      const bWeightedAvg = bEntries.reduce((acc, item) => {
+        const metricValue = item[config.countKey] * item[metric?.column]
+        return acc + metricValue
+      }, 0) / bEntries.reduce((acc, item) => acc + item[config.countKey], 0);
+      return bWeightedAvg - aWeightedAvg;
+    })
   const grouped = categories.reduce((acc, category) => {
     const categoryEntries = data.filter((item) => (item[dimension.column] === category));
     return {
@@ -102,6 +117,10 @@ export const constructChart = ({
       const categoryEntries = grouped[category];
       const metricEntry = categoryEntries.find((item) => item[config.labelKey] === label)?.[config.countKey] || 0;
       const total = categoryEntries.reduce((acc, item) => acc + item[config.countKey], 0);
+      const weightedAvg = categoryEntries.reduce((acc, item) => {
+        const metricValue = item[config.countKey] * item[metric?.column]
+        return acc + metricValue
+      }, 0) / total
       return metricEntry > 0 ? (metricEntry / total) * 100 : 0
     }),
     color: [...COLORS].reverse()[metric?.order?.indexOf(label)],
@@ -153,7 +172,7 @@ export const constructChart = ({
         useHTML: true,
         formatter: function () {
           return renderToStaticMarkup(
-            <WidgetLabelText>
+            <WidgetLabelText style={{ maxWidth: "150px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textAlign: "right" }}>
               {this.value.toLocaleLowerCase()}
             </WidgetLabelText>
           )

@@ -1,3 +1,4 @@
+import { isSameDay } from "date-fns";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../constants";
 import {
@@ -10,14 +11,15 @@ import {
   BREAKDOWN_BY_CONFIG_MAP,
   BREAKDOWN_TABLE_CONFIG_MAP,
   HIRING_FUNNEL_CONFIG_MAP,
+  ACTIVE_RECRUITERS_CONFIG_MAP,
 } from "./apiBuilders";
+import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 
 const WIDGET_LOCAL_FILTERS = {
   breakdownByDimension: "client",
-  breakdownByMetric: "overall^_health",
+  breakdownByMetric: "risk",
   performanceAnalysisDimension: "client",
-  sourcePerformanceType: "Sponsored",
-  hiringFunnelSourceType: "Sponsored",
+  sourceAndFunnelSourceType: "",
   tableSourceType: "Sponsored"
 }
 
@@ -31,46 +33,57 @@ export const WIDGETS_CONFIG_MAP = {
   [BREAKDOWN_BY_CONFIG_MAP.identifierKey]: BREAKDOWN_BY_CONFIG_MAP,
   [BREAKDOWN_TABLE_CONFIG_MAP.identifierKey]: BREAKDOWN_TABLE_CONFIG_MAP,
   [HIRING_FUNNEL_CONFIG_MAP.identifierKey]: HIRING_FUNNEL_CONFIG_MAP,
+  [ACTIVE_RECRUITERS_CONFIG_MAP.identifierKey]: ACTIVE_RECRUITERS_CONFIG_MAP,
 }
 
-export const getAdvancedFilterOptions = (suggestions) => {
-  if (!suggestions) return []
+const getOptions = ({ field, parseField, suggestions, allSuggestions, advancedFilters }) => {
+  const doesFilterExist = advancedFilters?.some(filter => filter.field === field)
+  const isFirstFilter = advancedFilters?.findIndex(filter => filter.field === field) === 0
+  if (doesFilterExist && isFirstFilter) {
+    return [...new Set(allSuggestions?.[parseField || field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
+  }
+  return [...new Set(suggestions?.[parseField || field])]?.map(item => ({ id: item, name: item, key: field, label: item.toLowerCase() })) || []
+}
+
+
+export const getAdvancedFilterOptions = ({ suggestions, allSuggestions, advancedFilters }) => {
+  if (!Object.keys(suggestions || {})?.length) return []
   return [
     {
       id: 1,
       name: "Client",
       field: "client",
-      options: suggestions?.["Client"]?.map(item => ({ id: item, name: item, key: "client", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "client", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 2,
       name: "Cost center",
       field: "costCenter",
-      options: suggestions?.["Cost Center"]?.map(item => ({ id: item, name: item, key: "costCenter", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "costCenter", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 3,
-      name: "Job category",
+      name: "Order category",
       field: "jobCategory",
-      options: suggestions?.["Job Category"]?.map(item => ({ id: item, name: item, key: "jobCategory", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobCategory", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 4,
-      name: "Job type",
+      name: "Order type",
       field: "jobType",
-      options: suggestions?.["Job Type"]?.map(item => ({ id: item, name: item, key: "jobType", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobType", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 5,
       name: "Campaign",
       field: "campaign",
-      options: suggestions?.["Campaign"]?.map(item => ({ id: item, name: item, key: "campaign", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "campaign", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 6,
       name: "Job group",
       field: "jobGroup",
-      options: suggestions?.["Job Group"]?.map(item => ({ id: item, name: item, key: "jobGroup", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "jobGroup", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 7,
@@ -82,25 +95,25 @@ export const getAdvancedFilterOptions = (suggestions) => {
       id: 8,
       name: "Source name",
       field: "sourceName",
-      options: suggestions?.["Source"]?.map(item => ({ id: item, name: item, key: "sourceName", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "source", parseField: "sourceName", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 9,
       name: "Region",
       field: "region",
-      options: suggestions?.["Region"]?.map(item => ({ id: item, name: item, key: "region", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "region", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 10,
       name: "Branch",
       field: "branch",
-      options: suggestions?.["Branch"]?.map(item => ({ id: item, name: item, key: "branch", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "branch", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 11,
       name: "Recruiter",
       field: "recruiter",
-      options: suggestions?.["Recruiter"]?.map(item => ({ id: item, name: item, key: "recruiter", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "recruiter", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 12,
@@ -126,42 +139,40 @@ export const getAdvancedFilterOptions = (suggestions) => {
         { value: "More than 2 Months", label: "More than 60 days" }
       ].map(item => ({ id: item.value, name: item.value, key: "timeToFillLabel", label: item.label.toLowerCase() }))
     },
-    {
-      id: 15,
-      name: "Overall health",
-      field: "healthStatus",
-      options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
-    },
+    // {
+    //   id: 15,
+    //   name: "Overall health",
+    //   field: "healthStatus",
+    //   options: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
+    // },
     {
       id: 16,
       name: "Zip",
       field: "zip",
-      options: suggestions?.["Job Zip"]?.map(item => ({ id: item, name: item, key: "zip", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "zip", parseField: "jobZip", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 17,
-      name: "City",
+      name: "Location",
       field: "city",
-      options: suggestions?.["Job City"]?.map(item => ({ id: item, name: item, key: "city", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "city", parseField: "jobCity", suggestions, allSuggestions, advancedFilters })
     },
     {
       id: 18,
       name: "State",
       field: "state",
-      options: suggestions?.["Job State"]?.map(item => ({ id: item, name: item, key: "state", label: item.toLowerCase() })) || []
+      options: getOptions({ field: "state", parseField: "jobState", suggestions, allSuggestions, advancedFilters })
     }
   ]
 }
 
-export const getAdvancedFilterSections = (suggestions) => {
-  const advancedFilterOptions = getAdvancedFilterOptions(suggestions)
-  return [
+export const getAdvancedFilterSections = ({ advancedFilters }) => {
+  const sections = [
     {
       title: "Client details",
       options: [
         {
           "title": "Client",
-          "id": "client",
           field: "client"
         }
       ]
@@ -171,32 +182,26 @@ export const getAdvancedFilterSections = (suggestions) => {
       options: [
         {
           "title": "Cost center",
-          "id": "cost_center",
           field: "costCenter",
         },
         {
           "title": "Region",
-          "id": "region",
           field: "region"
         },
         {
           "title": "Branch",
-          "id": "branch",
           field: "branch"
         },
         {
           "title": "State",
-          "id": "state",
           field: "state"
         },
         {
-          "title": "City",
-          "id": "city",
+          "title": "Location",
           field: "city"
         },
         {
           "title": "Zip",
-          "id": "zip",
           field: "zip"
         }
       ]
@@ -207,57 +212,48 @@ export const getAdvancedFilterSections = (suggestions) => {
       options: [
         {
           "title": "Source type",
-          "id": "source_type",
           field: "sourceType",
           "expandable": true,
           "expandableOptions": [
             {
               "name": "Sponsored",
-              "id": "sponsored",
               key: "sourceType",
               label: "sponsored"
             },
             {
               "name": "Non sponsored",
-              "id": "Non sponsored",
               key: "sourceType",
               label: "non sponsored"
             },
           ]
         },
-        {
-          "title": "Source name",
-          "id": "source_name",
-          field: "sourceName",
-        },
+        // {
+        //   "title": "Source name",
+        //   field: "sourceName",
+        // },
       ]
     },
     {
-      title: "Job details",
+      title: "Order details",
       options: [
         {
-          "title": "Job type",
-          "id": "job_type",
+          "title": "Order type",
           field: "jobType",
         },
         {
-          "title": "Job category",
-          "id": "job_category",
+          "title": "Order category",
           field: "jobCategory",
         },
         {
           "title": "Campaign",
-          "id": "campaign",
           field: "campaign",
         },
         {
           "title": "Job group",
-          "id": "job_group",
           field: "jobGroup",
         },
         {
           "title": "Recruiter",
-          "id": "recruiter",
           field: "recruiter",
         },
       ]
@@ -267,35 +263,43 @@ export const getAdvancedFilterSections = (suggestions) => {
       options: [
         {
           "title": "Risk level",
-          "id": "risk_level",
           "expandable": true,
           field: "riskGroupLabel",
           "expandableOptions": Object.entries(RISK_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "riskGroupLabel", label: value.label.toLowerCase().replace("_", " ") }))
         },
         {
           "title": "Fill probability",
-          "id": "fill_probability",
           field: "fillProbabilityLabel",
           expandable: true,
           expandableOptions: Object.entries(FILL_PROBABILITY_LABEL_MAP).map(([key, value]) => ({ id: key, name: key, key: "fillProbabilityLabel", label: value.label.toLowerCase() }))
         },
         {
           "title": "Time to fill",
-          "id": "time_to_fill",
           field: "timeToFillLabel",
           expandable: true,
           expandableOptions: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"].map(item => ({ id: item, name: item, key: "timeToFillLabel", label: item.toLowerCase() }))
         },
-        {
-          "title": "Overall health",
-          "id": "overall_health",
-          field: "healthStatus",
-          expandable: true,
-          expandableOptions: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
-        }
+        // {
+        //   "title": "Overall health",
+        //   field: "healthStatus",
+        //   expandable: true,
+        //   expandableOptions: ["Excellent", "Good", "Fair", "Poor", "Critical"].map(item => ({ id: item, name: item, key: "healthStatus", label: item.toLowerCase() }))
+        // }
       ]
     },
   ]
+  if (!advancedFilters?.length) return sections
+  return sections
+    .filter(section => {
+      const isFilterValid = section.options.every(option => advancedFilters.some(filter => filter.field === option.field))
+      return !isFilterValid
+    })
+    .map(filter => {
+      return {
+        ...filter,
+        options: filter.options.filter(option => !advancedFilters.some(filter => filter.field === option.field))
+      }
+    })
 }
 
 export const getLocalFilters = (campaigns) => {
@@ -303,19 +307,6 @@ export const getLocalFilters = (campaigns) => {
     ...WIDGET_LOCAL_FILTERS,
   }
 }
-
-// export const getAdvancedFilterOptions = (campaigns) => {
-//   if (!campaigns?.length) return []
-//   const options = campaigns.map((item) => ({
-//     id: item.key,
-//     name: item.value,
-//     enabled: true,
-//     field: item.key,
-//     key: item.key,
-//     filter: item.key,
-//   }))
-//   return options
-// }
 
 export const getOrderedWidgets = (widgets) => {
   const orderedWidgets = [
@@ -372,12 +363,58 @@ export const buildPayload = ({
   return payload;
 }
 
-export const buildSuggestionsPayload = ({ filters }) => {
+export const buildSuggestionsPayload = ({ filters, advancedFilters }) => {
+  if (!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null
+  const advFilters = advancedFilters
+    ?.reduce(
+      (acc, item) => ({
+        ...acc,
+        [item.field]: item.value,
+      }),
+      {}
+    );
   return {
     filters: {
       [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
       [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+      ...advFilters
     }
+  }
+}
+
+export const buildDateRangePayload = ({ filters }) => {
+  if (!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null
+  return {
+    filters: {
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID],
+    }
+  }
+}
+
+export const getWidgetConfigBasedOnDate = (config, date, clientDateRange) => {
+  const maxDate = parseDateToCurrentTimezone(clientDateRange[0]?.["Max Date"])
+
+  const upToDateParam = (
+    isSameDay(
+      maxDate,
+      date[0]
+    ) && isSameDay(
+      maxDate,
+      date[1]
+    )
+  )
+  if (upToDateParam) {
+    return {
+      ...config,
+      timelineView: true
+    }
+  }
+  return {
+    ...config,
+    title: config?.dynamicTitle ? `Average ${config?.title?.replace("Total", "")}` : config?.title,
   }
 }

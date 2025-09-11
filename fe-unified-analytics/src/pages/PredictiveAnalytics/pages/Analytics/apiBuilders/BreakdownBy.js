@@ -2,6 +2,7 @@ import BreakdownBy from "../../../../../widgets/PredicticeAnalytics/analytics/Br
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "breakdownByDimension", localKey: "breakdownParam" },
   { globalKey: "breakdownByMetric", localKey: "breakdownValueParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -76,9 +77,11 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Breakdown by",
-  // titleKey: "Job type",
   labelKey: "Breakdown Labels",
-  jobsKey: "Total Active Jobs",
+  jobsKey: "Total Active Orders",
+  dateKey: "Event Date",
+  prevCurrentKey: "Prev Current",
+  parseFromPrevCurrent: true,
   "dimensionOptions": [
     {
       key: "client",
@@ -140,13 +143,13 @@ export const CONFIG = {
       column: "Risk",
       label: "Risk (%)"
     },
-    {
-      "key": "overall^_health",
-      "display": "Overall health",
-      type: "percentage",
-      column: "Overall health",
-      label: "Overall health (%)"
-    }
+    // {
+    //   "key": "overall^_health",
+    //   "display": "Overall health",
+    //   type: "percentage",
+    //   column: "Overall health",
+    //   label: "Overall health (%)"
+    // }
   ],
   filterTargets: [
     { globalKey: "breakdownByDimension", localKey: "dimension" },

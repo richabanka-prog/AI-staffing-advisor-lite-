@@ -1,14 +1,19 @@
 import React, { forwardRef } from 'react';
 
-import { Button, Label } from '../styles';
+import { Button, Label, IconContainer } from '../styles';
 
 import Icon from "../../Icon"
 
 const CustomInput = forwardRef(({ value, label, disabled, onClick }, ref) => (
   <Button onClick={onClick} ref={ref} disabled={disabled}>
-    <Icon name="calendar" />
+    <IconContainer>
+      <Icon name="calendar" height={16} width={16} />
+    </IconContainer>
     {label && <Label>{label}</Label>}
-    {value || 'Please select a date'}
+    <span>
+
+      {value || 'Please select a date'}
+    </span>
   </Button>
 ));
 

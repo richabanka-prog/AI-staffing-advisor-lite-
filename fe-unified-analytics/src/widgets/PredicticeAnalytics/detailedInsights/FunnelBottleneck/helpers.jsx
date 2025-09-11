@@ -11,25 +11,25 @@ export const LEGENDS = [
 
 export const BOTTLENECK_MESSAGE = " stage shows the largest drop-off compared to healthy orders, indicating a potential "
 
-const STAGE_MAP = {
-  "sourcing": "Sourced",
-  "submission": "Submissions",
-  "interview": "Interview",
-  "offer": "Offer",
-  "hired": "Hired",
-}
+// const STAGE_MAP = {
+//   "sourcing": "Sourced",
+//   "submission": "Submissions",
+//   "interview": "Interview",
+//   "offer": "Offer",
+//   "hired": "Hired",
+//   "confirmed": "Confirmed",
+// }
 
 export const constructStats = ({ data, config, insight }) => {
   return data.map((item) => {
     const bottleneckStage = insight?.["Dimension Value"]
-    const title = STAGE_MAP[bottleneckStage]
     return {
       title: item[config.labelKey],
       value: formatNumberThousandSeparatedWithoutCurrency(item[config.valueKey], "compact"),
       drop: !!item[config.dropKey] ? item[config.dropKey] : null,
       overallValue: formatNumberThousandSeparatedWithoutCurrency(item[config.overallValueKey], "compact"),
       overallDrop: !!item[config.overallDropKey] ? item[config.overallDropKey] : null,
-      isBottleneck: item[config.labelKey] === title,
+      isBottleneck: item[config.labelKey] === bottleneckStage,
     }
   })
 }

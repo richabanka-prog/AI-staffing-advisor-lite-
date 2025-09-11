@@ -2,10 +2,11 @@ import {
   Section,
   SectionHeader,
   SectionBody,
+  Subtitle,
 } from "./styles"
 
 import Title from "../../../../../components/common/Title"
-import ProgressBarList from "../../../../../components/common/ProgressBarList"
+import ClickableProgressBarList from "../../../../../widgets/PredicticeAnalytics/detailedInsights/ClickableProgressBarList"
 
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants"
 import {
@@ -13,20 +14,9 @@ import {
   RISK_CONFIG_MAP,
   WITHDRAWAL_CONFIG_MAP,
   FUNNEL_BOTTLENECK_CONFIG_MAP,
-  RECRUITER_OVERLOAD_CONFIG_MAP
+  RECRUITER_OVERLOAD_CONFIG_MAP,
+  TIMELINE_CONFIG_MAP
 } from "./apiBuilders"
-import RecruiterOverloadEntityDistributionChartWidget from "../../../../../widgets/PredicticeAnalytics/detailedInsights/RecruiterOverloadEntityDistribution"
-
-export const CONFIG = {
-  "showTitle": true,
-  "title": "Client order performance",
-  labelKey: "Job Title",
-  timeToFillKey: "Average Time to Fill(in days)",
-  fillProbabilityKey: "Fill Probability",
-  riskScoreKey: "Risk Score",
-  entityAvgTimeToFillKey: "Entity Average Time to Fill(in days)",
-  entityFillProbabilityKey: "Entity Fill Probability",
-}
 
 export const WIDGETS_CONFIG_MAP = {
   "Quick Win": QUICK_WINS_CONFIG_MAP,
@@ -34,6 +24,7 @@ export const WIDGETS_CONFIG_MAP = {
   "Withdrawal": WITHDRAWAL_CONFIG_MAP,
   "Funnel Bottleneck": FUNNEL_BOTTLENECK_CONFIG_MAP,
   "Recruiter Overload": RECRUITER_OVERLOAD_CONFIG_MAP,
+  "Timeline": TIMELINE_CONFIG_MAP
 }
 
 
@@ -48,6 +39,16 @@ export const getOverviewWidget = ({ dashboards, insight }) => {
   }
 }
 
+export const getTimelineWidget = ({ dashboards }) => {
+  const detailedInsightsDashboards = dashboards.predictiveAnalytics.nestedDashboard
+  const timelineWidget = detailedInsightsDashboards.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey))
+  return {
+    ...timelineWidget,
+    ...WIDGETS_CONFIG_MAP["Timeline"],
+    config: WIDGETS_CONFIG_MAP["Timeline"]?.config
+  }
+}
+
 export const buildPayload = ({
   filters,
   widgetId
@@ -58,7 +59,7 @@ export const buildPayload = ({
     queryKey,
     payload,
     apiIdentifier: widgetId,
-    enabled: !!filters?.entityId && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    enabled: !!filters?.insightId && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
   }
 }
 
@@ -93,41 +94,44 @@ export const constructCategoriesProgressBarList = ({ insight }) => {
   return progressBarList.sort((a, b) => b.value - a.value)
 }
 
-export const constructSections = ({ insight }) => {
+export const constructSections = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   if (!insight) return []
   const tag = JSON.parse(insight.Tags)?.[0]
   const category = insight?.Category
   const entity = category === "client" ? "cost centers" : "clients"
   const entityHeader = `${tag} orders by ${entity}`
+  const entitySubheader = `Click on a ${entity} to see its orders details below`
   const jobCategoriesProgressList = constructCategoriesProgressBarList({ insight })
   const categorySection = (
     <Section>
       <SectionHeader>
         <Title text={`${tag} orders by categories`} />
+        <Subtitle>Click on a category to see its orders details below</Subtitle>
       </SectionHeader>
-      <SectionBody>
-        <ProgressBarList data={jobCategoriesProgressList} />
+      <SectionBody length={jobCategoriesProgressList.length}>
+        <ClickableProgressBarList
+          data={jobCategoriesProgressList}
+          onSearchTableTextChange={onSearchTableTextChange}
+          setShouldScrollToTable={setShouldScrollToTable}
+        />
       </SectionBody>
     </Section>
   )
   switch (tag) {
-    // case "Recruiter Overload": {
-    //   const entityProgressBarList = constructEntityProgressBarList({ insight })
-    //   return [
-    //     // <RecruiterOverloadEntityDistributionChartWidget data={insight} config={{ title: `Overloaded open orders across ${entity}` }} />,
-
-    //     categorySection
-    //   ]
-    // }
     default: {
       const entityProgressBarList = constructEntityProgressBarList({ insight })
       const entitySection = (
         <Section>
           <SectionHeader>
             <Title text={entityHeader} />
+            <Subtitle>{entitySubheader}</Subtitle>
           </SectionHeader>
-          <SectionBody>
-            <ProgressBarList data={entityProgressBarList} />
+          <SectionBody length={entityProgressBarList.length}>
+            <ClickableProgressBarList
+              data={entityProgressBarList}
+              onSearchTableTextChange={onSearchTableTextChange}
+              setShouldScrollToTable={setShouldScrollToTable}
+            />
           </SectionBody>
         </Section>
       )

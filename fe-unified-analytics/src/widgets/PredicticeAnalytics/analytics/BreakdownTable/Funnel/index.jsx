@@ -11,11 +11,12 @@ import { constructChart } from './helpers';
 const Funnel = ({
   data,
   source,
+  showBackfill,
 }) => {
   const chartOptions = useMemo(() => {
     if (!data || !source) return null
-    return constructChart({ data, source })
-  }, [data, source])
+    return constructChart({ data, source, showBackfill })
+  }, [data, source, showBackfill])
 
   return (
     <FunnelContainer>

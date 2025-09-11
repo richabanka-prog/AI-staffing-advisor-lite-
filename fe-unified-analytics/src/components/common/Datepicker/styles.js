@@ -19,6 +19,7 @@ export const DatepickerContainer = styled.div`
       justify-content: flex-end;
       position: relative;
       min-width: 720px;
+      min-height: 22rem;
 
       .WeekSelection {
         position: absolute;
@@ -44,6 +45,7 @@ export const DatepickerContainer = styled.div`
       }
 
       .react-datepicker__month-container {
+        margin-top: ${props => props.showLatestOption ? "5rem" : "0"};
 
         .react-datepicker__week {
           display: flex;
@@ -144,7 +146,7 @@ export const DatepickerContainer = styled.div`
         }
       }
       .react-datepicker__navigation {
-        top: 20px;
+        top: ${props => props.showLatestOption ? "6.5rem" : "20px"};
       }
       .react-datepicker__navigation--previous {
         left: 25.5%;
@@ -320,6 +322,7 @@ export const Button = styled.button`
     align-items: center;
     gap: 0.9rem;
     cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
+    white-space: nowrap;
 
     &:hover {
       box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
@@ -330,6 +333,11 @@ export const Button = styled.button`
     @media screen and ${devices.mobile} {
         width: 100%
     }
+`;
+
+export const IconContainer = styled.div`
+  min-width: 16px;
+  min-height: 16px;
 `;
 
 export const Label = styled.div`
@@ -437,4 +445,21 @@ export const CalendarButton = styled.button`
     flex: 1;
     font-size: 1.1rem;
   }
+`;
+
+export const Banner = styled.div`
+  border: 1px solid #90CAF9;
+  background-color: #E3F2FD;
+  padding: 0.8rem;
+  border-radius: 0.4rem;
+  display: flex;
+  gap: 0.5rem;
+  color: #3D4759;
+  font-weight: 400;
+  font-size: 0.8rem;
+  position: absolute;
+  top: 4%;
+  left: 12rem;
+  max-width: 30rem;
+  white-space: normal;
 `;

@@ -11,14 +11,16 @@ const SearchBox = ({
   placeholder,
   value,
   clearIcon = false,
+  autoFocus = true,
   className,
   onChange,
-  searchBoxContainerStyle = {}
+  searchBoxContainerStyle = {},
+  ...props
 }) => {
   const inputRef = useRef(null)
 
   useEffect(() => {
-    if (!!inputRef?.current) {
+    if (!!inputRef?.current && autoFocus) {
       inputRef.current?.addEventListener('focus', () => {
         setTimeout(() => {
           if (!!inputRef?.current) {
@@ -27,10 +29,10 @@ const SearchBox = ({
         }, 300);
       });
     }
-  }, [])
+  }, [autoFocus])
 
   return (
-    <SearchBoxContainer className={className} style={searchBoxContainerStyle}>
+    <SearchBoxContainer className={className} style={searchBoxContainerStyle} {...props}>
       <Icon name="search" className="SearchImg" />
       <SearchInput
         ref={inputRef}

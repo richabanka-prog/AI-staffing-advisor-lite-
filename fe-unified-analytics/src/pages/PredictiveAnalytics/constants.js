@@ -1,24 +1,29 @@
 export const HEALTH_ICON_MAP = {
-  "Critical": {
-    bgColor: "#FFEBEE",
-    color: "#D32F2F"
-  },
-  "Poor": {
-    bgColor: "#FFEBEE",
-    color: "#D32F2F"
-  },
-  "Fair": {
-    bgColor: "#FFF3E0",
-    color: "#F57C00"
+  "Excellent": {
+    label: "Excellent",
+    bgColor: "#DFFFE2",
+    color: "#1B5E20"
   },
   "Good": {
+    label: "Good",
+    bgColor: "#E8F5E9",
+    color: "#388E3C"
+  },
+  "Fair": {
+    label: "Fair",
     bgColor: "#FFF3E0",
     color: "#F57C00"
   },
-  "Excellent": {
-    bgColor: "#ECFDF3",
-    color: "#027A48"
-  }
+  "Poor": {
+    label: "Poor",
+    bgColor: "#FFF2F4",
+    color: "#F85555"
+  },
+  "Critical": {
+    label: "Critical",
+    bgColor: "#FFEBEE",
+    color: "#D32F2F"
+  },
 }
 
 export const PRIORITY_COLOR_MAP = {
@@ -43,59 +48,59 @@ export const PRIORITY_COLOR_MAP = {
 }
 
 export const RISK_LABEL_MAP = {
-  "VERY_HIGH_RISK": {
+  "Very high risk": {
     label: "Very high risk",
-    color: "#B42318",
-    bgColor: "#FEF3F2"
+    color: "#D32F2F",
+    bgColor: "#FFEBEE"
   },
-  "HIGH_RISK": {
+  "High risk": {
     label: "High risk",
-    color: "#B42318",
-    bgColor: "#FEF3F2"
+    color: "#F85555",
+    bgColor: "#FFF2F4"
   },
-  "MEDIUM_RISK": {
+  "Medium risk": {
     label: "Medium risk",
-    color: "#B54708",
-    bgColor: "#FFFAEB"
+    color: "#F57C00",
+    bgColor: "#FFF3E0"
   },
-  "LOW_RISK": {
+  "Low risk": {
     label: "Low risk",
-    bgColor: "#ECFDF3",
-    color: "#027A48"
+    bgColor: "#E8F5E9",
+    color: "#388E3C"
   },
-  "VERY_LOW_RISK": {
+  "Very low risk": {
     label: "Very low risk",
-    bgColor: "#ECFDF3",
-    color: "#027A48"
+    bgColor: "#DFFFE2",
+    color: "#1B5E20"
   }
 }
 
 export const FILL_PROBABILITY_LABEL_MAP = {
-  "POSSIBLE": {
-    label: "Possible",
-    color: "#B42318",
-    bgColor: "#FEF3F2"
-  },
-  "SLIGHTLY POSSIBLE": {
-    label: "Slightly possible",
-    color: "#B42318",
-    bgColor: "#FEF3F2"
-  },
-  "DOUBTFUL": {
-    label: "Doubful",
-    color: "#B54708",
-    bgColor: "#FFFAEB"
-  },
-  "HIGLY POSSIBLE": {
-    label: "Highly possible",
-    bgColor: "#ECFDF3",
-    color: "#027A48"
-  },
-  "EXTERMLY POSSIBLE": {
+  "Extremely possible": {
     label: "Extremely possible",
-    bgColor: "#ECFDF3",
-    color: "#027A48"
-  }
+    bgColor: "#DFFFE2",
+    color: "#1B5E20"
+  },
+  "Highly possible": {
+    label: "Highly possible",
+    bgColor: "#E8F5E9",
+    color: "#388E3C"
+  },
+  "Possible": {
+    label: "Possible",
+    color: "#F57C00",
+    bgColor: "#FFF3E0"
+  },
+  "Slightly possible": {
+    label: "Slightly possible",
+    color: "#F85555",
+    bgColor: "#FFF2F4"
+  },
+  "Doubful": {
+    label: "Doubful",
+    color: "#D32F2F",
+    bgColor: "#FFEBEE"
+  },
 }
 
 export const INSIGHT_TAG_MAP = {

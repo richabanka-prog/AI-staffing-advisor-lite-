@@ -41,3 +41,10 @@ export const WidgetLabelText = styled.p`
   text-transform: capitalize;
   font-family: "San Francisco";
 `
+
+export const EmptyContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+`

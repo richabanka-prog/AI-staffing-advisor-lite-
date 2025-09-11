@@ -14,8 +14,9 @@ import Icon from '../../../../components/common/Icon';
 
 import Mixpanel from '../../../../services/MixPanel';
 import { getScreenName } from '../../../../utils/helpers';
-import Section from './Section';
+// import Section from './Section';
 import useOnClickOutside from '../../../../utils/useOnClickOutside';
+import Section from './Section';
 
 const AdvancedFilters = ({
   filters,
@@ -40,29 +41,32 @@ const AdvancedFilters = ({
   const sectionsRef = useRef(null)
 
   const handleFilterSelection = (option) => {
-    setCurrentFilter(option)
+    const filteredOption = filters.find(op => op.field === option.field);
+    setCurrentFilter(filteredOption);
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
   }
 
   const handleExtendedFilterSelection = (filter, cf) => {
-    console.log({ filter, cf })
     const others = selectedFilters.filter(item => item.field !== filter.key)
     const doesExist = selectedFilters.find(item => item.field === filter.key)
     if (!!doesExist) {
+      const entry = {
+        ...doesExist,
+        value: filter.name,
+        label: filter.label
+      }
+      const index = selectedFilters.findIndex(item => item.field === filter.key)
       onChange([
-        ...others,
-        {
-          ...doesExist,
-          value: filter.name,
-          label: filter.label
-        }
+        ...selectedFilters.slice(0, index),
+        entry,
+        ...selectedFilters.slice(index + 1),
       ])
     } else {
       onChange([
         ...selectedFilters,
         {
-          key: currentFilter?.name || cf?.name,
+          key: cf?.name || currentFilter?.name,
           matcher: "is",
           value: filter.name,
           field: filter.key,
@@ -90,18 +94,14 @@ const AdvancedFilters = ({
   }
 
   const handleSectionSelection = (section) => {
-    console.log({ section })
     const filter = filters?.find(i => i.field === section.field)
-    console.log({ filter })
     toggleFilterSelection(false)
     toggleExtendedFilters(true)
     setCurrentFilter(filter)
   }
 
   const handleExpandedOptionSelection = (opt, text) => {
-    console.log({ opt, text, filters })
     const filter = filters?.find(i => i.name === text)
-    console.log({ filter })
     handleExtendedFilterSelection(opt, filter)
     toggleFilterSelection(false)
     toggleExtendedFilters(false)
@@ -116,7 +116,7 @@ const AdvancedFilters = ({
     toggleExtendedFilters(false)
   })
 
-  if (!filters?.length) return null
+  // if (!filters?.length) return null
 
   return (
     <AdvancedFilterContainer className={className}>
@@ -134,46 +134,54 @@ const AdvancedFilters = ({
             />
           ))
         }
-        {
-          (selectedFilters?.length !== filters?.length) && (
-            <MoreFilter
-              active={isFilterSelectionOpen || isExtendedFiltersOpen}
-              disabled={disabled}
-              onClick={() => {
-                if (!disabled) {
-                  toggleFilterSelection(true)
-                  setClickedLabelIndex(selectedFilters?.length)
-                  Mixpanel.trackEvent(`${selectedFilters?.length >= 1 ? "More" : "Add"} Filters Clicked`, {
-                    'Screen name': getScreenName()
-                  })
-                }
-              }}>
-              + {selectedFilters?.length >= 1 ? "More" : "Add"} filters
-            </MoreFilter>
-          )
-        }
-        {
-          (!!selectedFilters?.length) && (
-            <ClearFilters onClick={() => onChange([])}>Clear all</ClearFilters>
-          )
-        }
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          {
+            (selectedFilters?.length !== filters?.length) && (
+              <MoreFilter
+                active={isFilterSelectionOpen || isExtendedFiltersOpen}
+                disabled={disabled}
+                onClick={() => {
+                  if (!disabled) {
+                    toggleFilterSelection(true)
+                    setClickedLabelIndex(selectedFilters?.length)
+                    Mixpanel.trackEvent(`${selectedFilters?.length >= 1 ? "More" : "Add"} Filters Clicked`, {
+                      'Screen name': getScreenName()
+                    })
+                  }
+                }}>
+                + {selectedFilters?.length >= 1 ? "More" : "Add"} filters
+              </MoreFilter>
+            )
+          }
+          {
+            (!!selectedFilters?.length) && (
+              <ClearFilters onClick={() => onChange([])}>Clear all</ClearFilters>
+            )
+          }
+        </div>
         {
           (isFilterSelectionOpen && sectionView) && (
-            <Sections ref={sectionsRef}>
-              {
-                sections?.map((section) => (
-                  <Section
-                    key={section.title}
-                    title={section.title}
-                    options={section.options}
-                    active={selectedOption}
-                    expanded={true}
-                    onChange={handleSectionSelection}
-                    onSelectExpandedOption={handleExpandedOptionSelection}
-                  />
-                ))
-              }
-            </Sections>
+            <div style={{ height: "max(30vh, 400px)", position: "absolute", top: "130%", zIndex: 12, width: "25rem", overflow: "auto", scrollbarWidth: "none" }}>
+              <div style={{ height: "100%" }}>
+                <Sections ref={sectionsRef}>
+                  {
+                    sections?.map((section, index) => (
+                      <Section
+                        key={section.title}
+                        index={index}
+                        totalOptions={sections?.length}
+                        title={section.title}
+                        options={section.options}
+                        active={selectedOption}
+                        expanded={true}
+                        onChange={handleSectionSelection}
+                        onSelectExpandedOption={handleExpandedOptionSelection}
+                      />
+                    ))
+                  }
+                </Sections>
+              </div>
+            </div>
           )
         }
         {
@@ -205,7 +213,7 @@ const AdvancedFilters = ({
           )
         }
       </FilterContainer>
-    </AdvancedFilterContainer>
+    </AdvancedFilterContainer >
   );
 }
 

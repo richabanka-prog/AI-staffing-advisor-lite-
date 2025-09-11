@@ -6,11 +6,17 @@ export const AnalyticsContainer = styled.div`
   gap: 1.5rem;
   flex: 1;
   height: calc(100% - 5rem);
-  /* padding-bottom: rem; */
-  /* overflow-y: auto; */
 `;
 export const FiltersContainer = styled.div`
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+
+  .Predictive__Datepicker {
+    white-space: nowrap;
+  }
+
 `
 export const ContentContainer = styled.div`
   display: flex;
@@ -20,6 +26,7 @@ export const ContentContainer = styled.div`
   height: 100%;
   flex: 1;
   overflow-y: auto;
+  scrollbar-width: thin;
 `
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -40,12 +47,12 @@ export const Row = styled.div`
   }
 
   &:first-child {
-    max-height: 10vh;
-    min-height: 12vh;
+    max-height: 250px;
+    min-height: 250px;
 
     & > * {
-      max-height: 12vh;
-      min-height: 12vh;
+      max-height: 250px;
+      min-height: 250px;
     }
   }
 `;

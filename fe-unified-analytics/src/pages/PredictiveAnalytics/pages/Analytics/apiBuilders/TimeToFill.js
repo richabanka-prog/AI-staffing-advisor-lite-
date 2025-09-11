@@ -2,6 +2,7 @@ import StatWithChartWidget from "../../../../../widgets/common/StatWithChart";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -73,13 +74,17 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Avg Time to Fill",
+  "title": "Average Time to Fill",
   "iconHeight": 24,
   "iconWidth": 24,
   "icon": "calendar-filled",
   "key": "Average Time to Fill(in days)",
-  dateKey: "Effective Posted Date",
-  type: "average"
+  dateKey: "Event Date",
+  prevCurrentKey: "Prev Current",
+  parseFromPrevCurrent: true,
+  type: "average",
+  diffType: "reverse",
+  // dynamicTitle: true
 }
 
 export const TIME_TO_FILL_CONFIG_MAP = {

@@ -1,7 +1,14 @@
-import { useQueries, useQuery } from "react-query"
-import { getPredictiveAnalyticsInsightsAndRecommendations, getPredictiveAnalyticsSuggestions, getWidgetData } from "../services/apis"
+import { useQueries, useQuery, useMutation, useQueryClient } from "react-query"
+import {
+  getPredictiveAnalyticsClientSettings,
+  getPredictiveAnalyticsInsightsAndRecommendations,
+  getPredictiveAnalyticsSuggestions,
+  getWidgetData,
+  updatePredictiveAnalyticsSettings,
+  getPredictiveAnalyticsDateRange
+} from "../services/apis"
 import { getItemFromLocalStorage } from "../helpers/commonHelper"
-import { ACCESS_TOKEN_LS_KEY, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
+import { ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 
 export const useFetchPredictiveAnalyticsWidgetsData = (apis) => {
   return useQueries(apis?.map(api => ({
@@ -54,10 +61,48 @@ export const useFetchInsightsAndRecommendations = (api) => {
   )
 };
 
-export const useFetchPredictiveAnalyticsSuggestions = (payload) => {
+export const useFetchPredictiveAnalyticsSuggestions = (payload, params) => {
   return useQuery(
-    ["predictive-analytics-suggestions", { payload }],
-    () => getPredictiveAnalyticsSuggestions(payload),
+    ["predictive-analytics-suggestions", { payload, params }],
+    () => getPredictiveAnalyticsSuggestions(payload, params),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!payload,
+      keepPreviousData: true
+    }
+  );
+};
+
+export const useFetchPredictiveAnalyticsClientSettings = (params) => {
+  return useQuery(
+    ["predictive-analytics-settings", { params }],
+    () => getPredictiveAnalyticsClientSettings(params),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!params?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+    }
+  );
+};
+
+export const useUpdatePredictiveAnalyticsSettings = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    updatePredictiveAnalyticsSettings,
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries('predictive-analytics-settings');
+      },
+    },
+  );
+};
+
+export const useFetchPredictiveAnalyticsDateRange = (payload) => {
+  return useQuery(
+    ["predictive-analytics-date", { payload }],
+    () => getPredictiveAnalyticsDateRange(payload),
     {
       staleTime: Infinity,
       retry: 1,

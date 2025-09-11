@@ -7,9 +7,11 @@ import {
   Body,
   LabelText,
   Row,
+  EmptyContainer,
 } from "./styles";
 
 import { formatPredictiveMetrics } from "../../../../../utils/predictiveAnalyticsFormatters";
+import EmptyText from "../../../../../components/common/EmptyText";
 
 const Legends = ({
   data,
@@ -45,10 +47,12 @@ const Legends = ({
         title: category,
         display: category.toLocaleLowerCase().charAt(0).toUpperCase() + category.toLocaleLowerCase().slice(1),
         value: isNaN(metricValue) ? "" : formatPredictiveMetrics({ value: metricValue, column: metric.display }),
+        rawValue: isNaN(metricValue) ? 0 : metricValue,
         trend: 2,
         trendIcon: "greenUp"
       }
     })
+      .sort((a, b) => b.rawValue - a.rawValue)
   }, [data, metric, dimension, searchText])
 
   return (
@@ -67,7 +71,7 @@ const Legends = ({
       </Header>
       <Body>
         {
-          rows.map((item) => {
+          !!rows?.length && rows.map((item) => {
             return (
               <Row
                 key={item.title}
@@ -83,6 +87,13 @@ const Legends = ({
               </Row>
             )
           })
+        }
+        {
+          !rows?.length && (
+            <EmptyContainer>
+              <EmptyText />
+            </EmptyContainer>
+          )
         }
       </Body>
     </LegendsContainer>

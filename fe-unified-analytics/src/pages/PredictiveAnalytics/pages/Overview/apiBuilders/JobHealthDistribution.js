@@ -13,7 +13,6 @@ const WIDGET_IDENTIFIER = "predictive_analytics_job_health_distribution_by"
 export const buildQueryKey = ({ filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -37,7 +36,6 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -87,9 +85,9 @@ export const CONFIG = {
   ],
   metricOptions: [
     { key: "time^_to^_fill", display: "Time to fill", column: "Time to fill", filterKey: "timeToFillLabel", order: ["1 Week", "2 Weeks", "1 Month", "2 Months", "More than 2 Months"] },
-    { key: "fill^_probability", display: "Fill probability", column: "Fill probability", filterKey: "fillProbabilityLabel", order: ["EXTREMELY POSSIBLE", "HIGHLY POSSIBLE", "SLIGHTLY POSSIBLE", "POSSIBLE", "DOUBTFUL"] },
-    { key: "risk", display: "Risk score", column: "Risk", filterKey: "riskGroupLabel", order: ["VERY_LOW_RISK", "LOW_RISK", "MEDIUM_RISK", "HIGH_RISK", "VERY_HIGH_RISK"] },
-    { key: "overall^_health", display: "Overall health", column: "Overall health", filterKey: "healthStatus", order: ["Excellent", "Good", "Fair", "Poor", "Critical"] },
+    { key: "fill^_probability", display: "Fill probability", column: "Fill probability", filterKey: "fillProbabilityLabel", order: ["Extremely possible", "Highly possible", "Slightly possible", "Possible", "Doubful"] },
+    { key: "risk", display: "Risk score", column: "Risk", filterKey: "riskGroupLabel", order: ["Very low risk", "Low risk", "Medium risk", "High risk", "Very high risk"] },
+    // { key: "overall^_health", display: "Overall health", column: "Overall health", filterKey: "healthStatus", order: ["Excellent", "Good", "Fair", "Poor", "Critical"] },
   ],
   filterTargets: [
     { globalKey: "jobHealthDimension", localKey: "dimension" },

@@ -2,7 +2,8 @@ import HiringFunnel from "../../../../../widgets/PredicticeAnalytics/analytics/H
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "hiringFunnelSourceType", localKey: "sourceType" },
+  { globalKey: "sourceAndFunnelSourceType", localKey: "sourceType" },
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -60,6 +61,7 @@ export const buildPayload = ({
 }
 
 export const buildFilterProps = ({ filters, config }) => {
+  if (!filters) return {}
   const filterTargets = config?.filterTargets || []
 
   const filterProps = filterTargets.reduce((acc, item) => {
@@ -75,10 +77,12 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Hiring funnel",
-  "titleKey": "Metric",
-  "statKey": "Values",
-  "dropKey": "Drop from previous state",
-  withdrawsKey: "Withdrawns",
+  "titleKey": "Funnel Stage",
+  "statKey": "Original Values",
+  "dropKey": "Original value drop from previous state",
+  "backfillStatKey": "Total Values",
+  "backfillDropKey": "Total value drop from previous state",
+  withdrawsKey: "Withdrawn",
   options: [
     {
       "key": "Sponsored",
@@ -90,9 +94,9 @@ export const CONFIG = {
     },
   ],
   filterTargets: [
-    { globalKey: "hiringFunnelSourceType", localKey: "source" },
+    { globalKey: "sourceAndFunnelSourceType", localKey: "source" },
   ],
-  sourceUpdateKey: "hiringFunnelSourceType"
+  sourceUpdateKey: "sourceAndFunnelSourceType"
 }
 
 export const HIRING_FUNNEL_CONFIG_MAP = {

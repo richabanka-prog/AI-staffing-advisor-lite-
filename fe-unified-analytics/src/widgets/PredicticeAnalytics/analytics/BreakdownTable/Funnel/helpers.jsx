@@ -50,39 +50,134 @@ const FUNNEL_STAGES = [
   },
 ]
 
-const getSeriesData = (data, source) => {
+const BACKFILL_FUNNEL_STAGES = [
+  {
+    label: "Clicks Backfill",
+    key: "Clicks Backfill",
+  },
+  {
+    label: "Applies Backfill",
+    key: "Applies Backfill",
+  },
+  {
+    label: "Sourced Backfill",
+    key: "Sourced Backfill",
+  },
+  {
+    label: "Interviews Backfill",
+    key: "Interviews Backfill",
+  },
+  {
+    label: "Submissions Backfill",
+    key: "Submissions Backfill",
+  },
+  {
+    label: "Offered Backfill",
+    key: "Offered Backfill",
+  },
+  {
+    label: "Onboardings Backfill",
+    key: "Onboardings Backfill",
+  },
+  {
+    label: "Starts Backfill",
+    key: "Starts Backfill",
+  },
+]
+
+const GREY_COLOR = "#D3D3D3"; // Grey color for backfill stages
+
+const getSeriesData = (data, source, showBackfill) => {
   if (!data || !source) return null
 
-  const stages = source !== "Sponsored" ? FUNNEL_STAGES.slice(2) : FUNNEL_STAGES
+  // const stages = source !== "Sponsored" ? FUNNEL_STAGES.slice(2) : FUNNEL_STAGES
+  // const backfillStages = source !== "Sponsored" ? BACKFILL_FUNNEL_STAGES.slice(2) : BACKFILL_FUNNEL_STAGES;
 
-  const entries = [
-    ...stages.map((stage, index) => ({
-      y: data?.[stage.key] || 0,
-      name: stage.label,
-      color: COLORS[index % COLORS.length]
-    })),
-    {
-      y: data[stages[stages.length - 1].key] === 0 ? 0.02 : data[stages[stages.length - 1].key],
-      name: stages[stages.length - 1].label,
-      color: COLORS[(stages.length - 1) % COLORS.length]
-    },
-  ]
+  let allStages = []
+  let order = []
 
-  const seriesData = [
+  try {
+    allStages = JSON.parse(data?.["Funnel Stages"])
+    order = JSON.parse(data?.["Funnel Stages Order"])
+  } catch (error) {
+    console.error("Error when parsing funnel stages", error)
+    return null
+  }
+  const stagesKeys = Object.keys(order).sort((a, b) => order[a] - order[b]).filter(key => !key?.startsWith("Withdrawn"))
+  const funnelStages = stagesKeys.reduce((acc, key) => {
+    const total = parseFloat(allStages?.[key] || 0)
+    const original = parseFloat(allStages?.[`Original ${key}`] || 0)
+    const backfill = total - original
+    acc[key] = {
+      total,
+      original,
+      backfill,
+    }
+    return acc
+  }, {})
+
+  const backfillEntries = Object.keys(funnelStages).map((key) => ({
+    y: funnelStages[key].total,
+    name: key,
+    color: GREY_COLOR,
+    isBackfill: true
+  }))
+
+  const originalEntries = Object.keys(funnelStages).map((key, index) => ({
+    y: funnelStages[key].original,
+    name: key,
+    color: COLORS[index % COLORS.length],
+    isBackfill: false
+  }))
+
+  // const backfillEntries = backfillStages.map((stage, index) => ({
+  //   y: data?.[stage.key] || 0,
+  //   name: stage.label,
+  //   color: GREY_COLOR,
+  //   isBackfill: true
+  // }));
+
+  // const mainEntries = stages.map((stage, index) => ({
+  //   y: data?.[stage.key] || 0,
+  //   name: stage.label,
+  //   color: COLORS[index % COLORS.length],
+  //   isBackfill: false
+  // }));
+
+  let seriesData = [
     {
-      data: entries,
+      name: 'Original',
+      data: originalEntries,
+      type: 'areaspline',
       zoneAxis: "x",
-      zones: stages.map((_, index) => ({
+      zones: stagesKeys.map((_, index) => ({
         value: index + 1,
         color: COLORS[index % COLORS.length],
       })),
+      showInLegend: false,
+      marker: {
+        enabled: false,
+        symbol: 'circle',
+      },
     },
   ];
 
+  if (showBackfill) {
+    seriesData.unshift({
+      name: 'Backfill Data',
+      data: backfillEntries,
+      type: 'areaspline',
+      zoneAxis: "x",
+      zones: stagesKeys.map((_, index) => ({
+        value: index + 1,
+        color: GREY_COLOR,
+      })),
+    })
+  }
   return seriesData;
 };
 
-export const constructChart = ({ data, source }) => {
+export const constructChart = ({ data, source, showBackfill }) => {
   if (!data || !source) return null
 
   const chartOptions = {
@@ -104,11 +199,6 @@ export const constructChart = ({ data, source }) => {
       labels: {
         enabled: false,
       },
-      // lineWidth: 0,
-      // tickLength: 0,
-      // minPadding: 0,
-      // maxPadding: 0,
-      // gridLineWidth: 0,
     },
     yAxis: {
       visible: false,
@@ -116,7 +206,6 @@ export const constructChart = ({ data, source }) => {
       legend: {
         enabled: false,
       },
-      // type: "logarithmic",
     },
     legend: {
       enabled: false,
@@ -124,14 +213,31 @@ export const constructChart = ({ data, source }) => {
     tooltip: {
       useHTML: true,
       followPointer: true,
+      shared: showBackfill,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const value = formatNumberThousandSeparatedWithoutCurrency(this.y === 0.02 ? 0 : this.y)
+        if (!showBackfill) {
+          const value = formatNumberThousandSeparatedWithoutCurrency(this.y === 0.02 ? 0 : this.y)
+          return renderToStaticMarkup(
+            <ChartTooltip
+              label={this.key}
+              value={value}
+            />
+          );
+        }
+        const [p1, p2] = this.points
+        const multiSeriesList = [
+          {
+            label: "Original",
+            value: p2.y.toLocaleString()
+          },
+          {
+            label: "Backfill",
+            value: (p1.y - p2.y).toLocaleString()
+          },
+        ]
         return renderToStaticMarkup(
-          <ChartTooltip
-            label={this.key}
-            value={value}
-          />
+          <ChartTooltip title={this.key} multiSeriesList={multiSeriesList} />
         );
       },
     },
@@ -145,7 +251,7 @@ export const constructChart = ({ data, source }) => {
         },
       },
     },
-    series: getSeriesData(data, source),
+    series: getSeriesData(data, source, showBackfill),
   };
 
   return chartOptions

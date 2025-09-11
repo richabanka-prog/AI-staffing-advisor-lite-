@@ -2,7 +2,6 @@ import styled from 'styled-components';
 
 export const TopHealthContainer = styled.div`
   background: #FFFFFF;
-  padding: 16px 24px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -16,6 +15,25 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
   width: 100%;
+`;
+export const TabsContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid #E2E8F0;
+  flex: 1;
+  width: 100%;
+  padding: 0.5rem 0.8rem 0 0.8rem;
+`;
+
+export const Tab = styled.button`
+  font-size: 14px;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
+  font-weight: ${props => props.isActive ? '600' : '400'};
+  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : 'none'};
 `;
 
 export const ColumnHeaders = styled.div`
@@ -44,7 +62,8 @@ export const Body = styled.div`
   gap: 1rem;
   flex: 1;
   height: 100%;
-  overflow-y: auto;
+  padding: 16px;
+  /* overflow-y: auto; */
 `;
 export const CardList = styled.div`
   display: flex;
@@ -53,6 +72,8 @@ export const CardList = styled.div`
   flex: 1;
   height: 100%;
   padding: 0 0.1rem;
+  margin-bottom: 4rem;
+  overflow-y: auto;
 `;
 
 export const Card = styled.div`
@@ -63,6 +84,7 @@ export const Card = styled.div`
   border: 1px solid #F1F1F1;
   box-shadow: 0 1px 2px rgba(16, 30, 54, 0.04);
   cursor: pointer;
+  margin:4px;
 
   &:hover {
     border: 1.5px solid #E2E8F0;
@@ -105,7 +127,7 @@ export const CardTag = styled.div`
   display: inline-block;
   margin-top: 6px;
   padding: 0.5rem 1rem;
-  /* border-radius: 8px; */
+  border-radius: 0 0 8px 8px;
   font-size: 14px;
   font-weight: 500;
   /* align-self: flex-start; */
