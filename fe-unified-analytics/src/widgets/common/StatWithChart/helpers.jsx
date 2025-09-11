@@ -82,7 +82,7 @@ const constructChart = (data, config) => {
     "plotOptions": {
       "area": {
         "marker": {
-          "enabled": false
+          "enabled": sortedData?.length === 1
         }
       },
       "series": {
