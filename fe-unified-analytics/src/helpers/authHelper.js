@@ -93,8 +93,10 @@ const getCookie = (cname) => {
 
 export const redirectToAccountApp = () => {
   const redirectURL = `${window.location.href}`;
-
-  const url = `${getAccountAppUrl()}/validate?redirect=${redirectURL}&productId=${UA_PRODUCT_ID}`;
+  
+  const encodedRedirectURL = encodeURIComponent(redirectURL);
+  const url = `${getAccountAppUrl()}/validate?redirect=${encodedRedirectURL}&productId=${UA_PRODUCT_ID}`;
+  
   window.location.href = url;
 };
 
