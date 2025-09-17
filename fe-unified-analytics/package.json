@@ -85,7 +85,7 @@
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^0.9.3",
     "zod": "^3.23.8",
-    "fe-conversation-ai": "https://doltff1luzi93.cloudfront.net/packages/fe-conv-ai-033.tgz"
+    "fe-conversation-ai": "https://doltff1luzi93.cloudfront.net/packages/fe-conv-ai-034.tgz"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",
