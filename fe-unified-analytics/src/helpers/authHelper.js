@@ -117,14 +117,14 @@ export const logoutFromUAApp = () => {
 
 export const logoutAndInvalidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.href
+  const url = `${getAccountAppUrl()}/validate?redirect=${encodeURIComponent(window.location.href)
     }&productId=${UA_PRODUCT_ID}&invalidate=true`;
   window.location.href = url;
 };
 
 export const logoutAndValidate = () => {
   cleanUp();
-  const url = `${getAccountAppUrl()}/validate?redirect=${window.location.href
+  const url = `${getAccountAppUrl()}/validate?redirect=${encodeURIComponent(window.location.href)
     }&productId=${UA_PRODUCT_ID}&logoutAndValidate=true`;
   window.location.href = url;
 };
