@@ -128,6 +128,7 @@ export const InsightIconContainer = styled.div`
   }
 
   &::before {
+    display: ${({ animate }) => animate ? "block" : "none"};
 		content: '';
 		position: absolute;
 		z-index: -2;
@@ -140,8 +141,8 @@ export const InsightIconContainer = styled.div`
 		background-repeat: no-repeat;
 		background-size: 50% 50%, 50% 50%;
 		background-position: 0 0, 100% 0, 100% 100%, 0 100%;
-		background-image: linear-gradient(#ffffff, #ffffff);
-		animation: rotate 3s linear infinite;
+		background-image: linear-gradient(#ffffffBF, #ffffffBF);
+		animation: rotate 2s linear 8;
 	}
 	
 	&::after {

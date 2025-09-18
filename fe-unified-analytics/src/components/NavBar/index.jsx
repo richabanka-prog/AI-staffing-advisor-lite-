@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   useSearchParams,
   useNavigate,
@@ -66,6 +66,8 @@ const NavBar = ({
     }))
   );
 
+  const [animateCopilot, toggleAnimateCopilot] = useState(true);
+
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
     useDeleteFilter();
@@ -130,6 +132,17 @@ const NavBar = ({
     setRoadmapIframeDetails(null);
   };
 
+  useEffect(() => {
+    if (!hierarchy) return;
+    const timeout = setTimeout(() => {
+      toggleAnimateCopilot(false)
+    }, 15000)
+
+    return () => {
+      clearTimeout(timeout)
+    }
+  }, [hierarchy])
+
   return (
     <NavBarContainer>
       {isDefaultNavbar && (
@@ -183,7 +196,7 @@ const NavBar = ({
           <>
             {
               (isInsightsFeatureEnabled && !!hierarchy) && (
-                <InsightIconContainer onClick={onCopilotSelect}>
+                <InsightIconContainer onClick={onCopilotSelect} animate={animateCopilot}>
                   <Icon
                     name="insightsIcon"
                     className="colpilot-icon"
