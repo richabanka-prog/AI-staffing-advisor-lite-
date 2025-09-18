@@ -66,7 +66,7 @@ const NavBar = ({
     }))
   );
 
-  const [animateCopilot, toggleAnimateCopilot] = useState(true);
+  const [animateCopilot, toggleAnimateCopilot] = useState(false);
 
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
@@ -132,16 +132,16 @@ const NavBar = ({
     setRoadmapIframeDetails(null);
   };
 
-  useEffect(() => {
-    if (!hierarchy) return;
-    const timeout = setTimeout(() => {
-      toggleAnimateCopilot(false)
-    }, 15000)
+  // useEffect(() => {
+  //   if (!hierarchy) return;
+  //   const timeout = setTimeout(() => {
+  //     toggleAnimateCopilot(false)
+  //   }, 15000)
 
-    return () => {
-      clearTimeout(timeout)
-    }
-  }, [hierarchy])
+  //   return () => {
+  //     clearTimeout(timeout)
+  //   }
+  // }, [hierarchy])
 
   return (
     <NavBarContainer>
@@ -196,13 +196,17 @@ const NavBar = ({
           <>
             {
               (isInsightsFeatureEnabled && !!hierarchy) && (
-                <InsightIconContainer onClick={onCopilotSelect} animate={animateCopilot}>
+                <InsightIconContainer
+                  onClick={onCopilotSelect}
+                  animate={animateCopilot}
+                  onMouseEnter={() => toggleAnimateCopilot(true)}
+                  onMouseLeave={() => toggleAnimateCopilot(false)}
+                >
                   <Icon
-                    name="insightsIcon"
-                    className="colpilot-icon"
+                    name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
                     style={{ height: 20, width: 20, filter: "brightness(2)" }}
                   />
-                  <InsightText>Copilot</InsightText>
+                  <InsightText animate={animateCopilot}>Copilot</InsightText>
                 </InsightIconContainer>
               )
             }

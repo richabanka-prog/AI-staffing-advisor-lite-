@@ -102,7 +102,7 @@ export const RoadmapLogo = styled.div`
   }
 `;
 export const InsightIconContainer = styled.div`
-
+  background-color:  ${({ animate }) => animate ? "transparent" : "#FFFFFF"};
   position: relative;
 	z-index: 0;
 	width: 108px;
@@ -142,10 +142,11 @@ export const InsightIconContainer = styled.div`
 		background-size: 50% 50%, 50% 50%;
 		background-position: 0 0, 100% 0, 100% 100%, 0 100%;
 		background-image: linear-gradient(#ffffffBF, #ffffffBF);
-		animation: rotate 2s linear 8;
+		animation: rotate 2s linear infinite;
 	}
 	
 	&::after {
+    display: ${({ animate }) => animate ? "block" : "none"};
 		content: '';
 		position: absolute;
 		z-index: -1;
@@ -155,12 +156,14 @@ export const InsightIconContainer = styled.div`
 		width: calc(100% - 2px);
 		height: calc(100% - 2px);
     background: linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%);
+    box-shadow: 0px 0px 8px 0px #FFFFFF1A;
 		border-radius: 20px;
+    filter: brightness(1.5);
 	}
 `;
 
 export const InsightText = styled.span`
-  color: #FFFFFF;
+  color: ${({ animate }) => animate ? "#FFFFFF" : "#131A39"};
   font-size: 14px;
   font-weight: 600;
   line-height: 36px;
