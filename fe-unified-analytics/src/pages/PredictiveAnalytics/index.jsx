@@ -251,7 +251,11 @@ const PredictiveAnalytics = () => {
                         advancedFilters={analyticsAdvancedFilters}
                         onAdvancedFiltersChange={(filters) => {
                           setAnalyticsAdvancedFilters(filters)
-                          // setLocalFilters(filters?.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {}))
+                          Mixpanel.trackEvent("PA Filters Applied", {
+                            "Filter Name": filters?.map(item => item.key).join(", "),
+                            "Filter Value": filters?.map(item => item.value).join(", "),
+                            "Screen Name": "PA Analytics"
+                          });
                         }}
                       />
                     } />
@@ -264,7 +268,14 @@ const PredictiveAnalytics = () => {
                         }}
                         selectedView={selectedView}
                         onSelectedViewChange={toggleSelectedView}
-                        onAdvancedFiltersChange={setInsightsAdvancedFilters}
+                        onAdvancedFiltersChange={(filters) => {
+                          setInsightsAdvancedFilters(filters)
+                          Mixpanel.trackEvent("PA Filters Applied", {
+                            "Filter Name": filters?.map(item => item.key).join(", "),
+                            "Filter Value": filters?.map(item => item.value).join(", "),
+                            "Screen Name": "PA Insights"
+                          });
+                        }}
                         advancedFilters={insightsAdvancedFilters}
                       />
                     } />
