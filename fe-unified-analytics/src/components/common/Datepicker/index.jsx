@@ -29,7 +29,7 @@ const Datepicker = ({
   disabled = false,
   className = "",
   showLatestOption = false,
-  minDate = null,
+  minDate = new Date("2020-01-01"),
   maxDate = null,
   onChange
 }) => {
@@ -257,7 +257,6 @@ const Datepicker = ({
 
   const today = new Date();
   const todayDate = new Date(today.setDate(today.getDate()));
-  const minDate = new Date("2022-01-01");
 
   const handleDateChange = (item) => {
     setState([item.selection]);
@@ -295,7 +294,7 @@ const Datepicker = ({
                     selectsRange={dateOption?.key !== 'today' && dateOption?.key !== 'yesterday' && dateOption?.key !== 'latest'}
                     startDate={dateRange?.[0]}
                     endDate={dateRange?.[1]}
-                    minDate={minDate || null}
+                    minDate={minDate}
                     maxDate={maxDate || new Date()}
                     calendarStartDay={weekStart}
                     locale="en-GB"
@@ -416,7 +415,7 @@ const Datepicker = ({
                       display: "flex",
                       justifyContent: "space-between",
                       right: "0rem",
-                      zIndex: 2,
+                      zIndex: 4,
                       border: "1px solid #CBD5E0",
                       borderRadius: "4px",
                       padding: "0.5rem",

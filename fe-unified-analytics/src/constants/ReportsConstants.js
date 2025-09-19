@@ -561,7 +561,7 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
     title: "Channel",
     options: [
       { name: "Source", key: "career_site_reports.event_source" },
-      { name: "DSP", key: "dsp_wise_reports.custom_param1" },
+      { name: "DSP", key: "career_site_reports.custom_param1" },
       { name: "Referrer", key: "career_site_reports.referral_url" }
     ]
   },
@@ -582,9 +582,9 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "Content",
     options: [
-      { name: "Page name", key: "page_wise_reports.page_name" },
+      { name: "Page name", key: "career_site_reports.page_name" },
       { name: "Website ID", key: "career_site_reports.website_id" },
-      { name: "Page URL", type: "url", key: "page_wise_reports.page_url" }
+      { name: "Page URL", type: "url", key: "career_site_reports.page_url" }
     ]
   },
   {
@@ -865,11 +865,10 @@ export const CAREER_SITE_METRIC_GROUPS = [
   {
     title: "Engagement",
     options: [
-      { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "page_wise_reports.avg_session_duration", dspKey: "dsp_wise_reports.avg_session_duration" },
-      { name: "Session duration per user", type: "seconds", key: "career_site_reports.session_duration_per_user", pageKey: "page_wise_reports.session_duration_per_user", dspKey: "dsp_wise_reports.session_duration_per_user" },
-      { name: "Sessions per user", key: "career_site_reports.session_per_user", pageKey: "page_wise_reports.session_per_user", dspKey: "dsp_wise_reports.session_per_user" },
+      { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "career_site_reports.avg_session_duration", dspKey: "career_site_reports.avg_session_duration" },
+      { name: "Sessions per user", key: "career_site_reports.session_per_user", pageKey: "career_site_reports.session_per_user", dspKey: "career_site_reports.session_per_user" },
       { name: "Bounce rate", type: "percentage", key: "career_site_reports.bounce_rate", pageKey: "page_wise_reports.bounce_rate", dspKey: "dsp_wise_reports.bounce_rate" },
-      { name: "Scroll depth", key: "career_site_reports.avg_scroll_depth", pageKey: "page_wise_reports.scroll_depth", dspKey: "dsp_wise_reports.scroll_depth" }
+      { name: "Scroll depth",type: "percentage", key: "career_site_reports.avg_scroll_depth", pageKey: "career_site_reports.scroll_depth", dspKey: "career_site_reports.scroll_depth" }
     ],
   },
   {
@@ -1221,7 +1220,7 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
       title: "Engagement",
       options: [
         { name: "Bounce rate", type: "percentage", key: "career_site_reports.bounce_rate", pageKey: "page_wise_reports.bounce_rate", dspKey: "dsp_wise_reports.bounce_rate" },
-        { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "page_wise_reports.avg_session_duration", dspKey: "dsp_wise_reports.avg_session_duration" },
+        { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "career_site_reports.avg_session_duration", dspKey: "career_site_reports.avg_session_duration" },
       ]
     },
     {

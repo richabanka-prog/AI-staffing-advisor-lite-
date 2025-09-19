@@ -27,7 +27,7 @@ import {
   min,
   max,
 } from 'date-fns';
-import { enUS as defaultLocale } from 'date-fns/locale/en-US';
+import enUS from 'date-fns/locale/en-US';
 import coreStyles from '../styles';
 import { ariaLabelsShape } from '../accessibility';
 
@@ -170,7 +170,6 @@ class Calendar extends PureComponent {
     this.props.onRangeFocusChange && this.props.onRangeFocusChange([rangesIndex, rangeItemIndex]);
   };
   handleScroll = () => {
-    console.log("handleScroll");
     const { onShownDateChange, minDate } = this.props;
     const { focusedDate } = this.state;
     const { isFirstRender } = this;
@@ -578,7 +577,7 @@ Calendar.defaultProps = {
   disabledDates: [],
   disabledDay: () => { },
   classNames: {},
-  locale: defaultLocale,
+  locale: enUS,
   ranges: [],
   focusedRange: [0, 0],
   dateDisplayFormat: 'MMM d, yyyy',
