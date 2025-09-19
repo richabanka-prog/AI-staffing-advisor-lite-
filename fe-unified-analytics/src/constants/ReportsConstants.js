@@ -865,10 +865,10 @@ export const CAREER_SITE_METRIC_GROUPS = [
   {
     title: "Engagement",
     options: [
-      { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "career_site_reports.avg_session_duration", dspKey: "career_site_reports.avg_session_duration" },
+      { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "career_site_reports.average_session_duration", dspKey: "career_site_reports.average_session_duration" },
       { name: "Sessions per user", key: "career_site_reports.session_per_user", pageKey: "career_site_reports.session_per_user", dspKey: "career_site_reports.session_per_user" },
       { name: "Bounce rate", type: "percentage", key: "career_site_reports.bounce_rate", pageKey: "page_wise_reports.bounce_rate", dspKey: "dsp_wise_reports.bounce_rate" },
-      { name: "Scroll depth",type: "percentage", key: "career_site_reports.avg_scroll_depth", pageKey: "career_site_reports.scroll_depth", dspKey: "career_site_reports.scroll_depth" }
+      { name: "Scroll depth",type: "percentage", key: "career_site_reports.avg_scroll_depth", pageKey: "career_site_reports.avg_scroll_depth", dspKey: "career_site_reports.avg_scroll_depth" }
     ],
   },
   {
@@ -1220,7 +1220,7 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
       title: "Engagement",
       options: [
         { name: "Bounce rate", type: "percentage", key: "career_site_reports.bounce_rate", pageKey: "page_wise_reports.bounce_rate", dspKey: "dsp_wise_reports.bounce_rate" },
-        { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "career_site_reports.avg_session_duration", dspKey: "career_site_reports.avg_session_duration" },
+        { name: "Average session duration", type: "seconds", key: "career_site_reports.average_session_duration", pageKey: "career_site_reports.average_session_duration", dspKey: "career_site_reports.average_session_duration" },
       ]
     },
     {
