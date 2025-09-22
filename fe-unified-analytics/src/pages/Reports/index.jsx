@@ -717,19 +717,30 @@ const Reports = ({
           dimensions: cols.dimensions,
           metrics: cols.metrics.map(item => ({
             ...item,
-            options: item.options.map(opt => {
-              const option = conversionMetrics.flatMap(item => item.options).find(o => o.name === opt.name)
-              return { ...option }
-            })
+            options: item.options
+              .filter(opt => {
+                if (!conversionMetrics?.length) return true
+                return !!conversionMetrics.flatMap(item => item.options).find(o => o.name === opt.name)
+              })
+              .map(opt => {
+                const option = conversionMetrics.flatMap(item => item.options).find(o => o.name === opt.name)
+                return { ...option }
+              })
           })),
-          order: cols.order.map(item => ({
-            ...item,
-            options: item.options.map(opt => {
-              const allOptions = [...dimensions, ...conversionMetrics].flatMap(item => item.options)
-              const option = allOptions.find(o => o.name === opt.name)
-              return { ...option }
-            })
-          })),
+          order: cols.order
+            .map(item => ({
+              ...item,
+              options: item.options
+                .filter(opt => {
+                  if (!conversionMetrics?.length || !dimensions?.length) return true
+                  return !![...dimensions, ...conversionMetrics].flatMap(item => item.options).find(o => o.name === opt.name)
+                })
+                .map(opt => {
+                  const allOptions = [...dimensions, ...conversionMetrics].flatMap(item => item.options)
+                  const option = allOptions.find(o => o.name === opt.name)
+                  return { ...option }
+                })
+            })),
         }
         toggleInitialColumnsSet(true)
         return updatedColumns
