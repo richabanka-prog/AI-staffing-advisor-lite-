@@ -43,6 +43,7 @@ import { buildPayload, getDetailedInsightsTableWidgetId } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
 import Loader from '../../../../components/common/Loader';
+import Mixpanel from "../../../../services/MixPanel";
 
 const ICON_MAP = {
   "Critical": "critical",
@@ -118,6 +119,19 @@ const DetailedInsights = ({ data, onClose }) => {
       setShouldScrollToTable(false);
     }
   }, [shouldScrollToTable]);
+
+  useEffect(() => {
+    try {
+      const tag = JSON.parse(data.Tags)[0]
+      if (!!tag) {
+        Mixpanel.trackEvent("PA Insight Opened", {
+          "Insight Type": tag,
+        });
+      }
+    } catch (error) {
+      console.error("Error in parsing tag", error)
+    }
+  }, [JSON.stringify(data)]);
 
   return (
     <DetailedInsightsContainer>

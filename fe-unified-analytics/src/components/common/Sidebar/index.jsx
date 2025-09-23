@@ -32,8 +32,10 @@ import {
   COMMON_GLOBAL_FILTERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../constants/AppConstants";
 import SideSMPOption from "../../../modules/mediaplanner/components/SideSMPOption";
+import Mixpanel from "../../../services/MixPanel";
 
 const Sidebar = ({
   dashboardList,
@@ -95,6 +97,9 @@ const Sidebar = ({
       }
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       setEmbedUrl("");
+      if (opt?.display === PREDICTIVE_ANALYTICS_IDENTIFIERS.display) {
+        Mixpanel.trackEvent("Predictive Analytics Clicked");
+      }
       navigate({
         pathname: opt.route,
         search: urlSearchParams,

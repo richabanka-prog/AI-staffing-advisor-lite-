@@ -32,6 +32,7 @@ import {
   buildPayload
 } from "./helpers";
 import { useFetchPredictiveAnalyticsWidgetData } from "../../../../api/predictiveAnalytics";
+import Mixpanel from "../../../../services/MixPanel";
 
 const BreakdownTable = ({
   data,
@@ -141,8 +142,19 @@ const BreakdownTable = ({
             searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
           />
           <ButtonsContainer>
-            <Icon name="columns" onClick={() => toggleColumnSelection(true)} style={{ cursor: "pointer" }} />
-            <Icon name="download-dark" onClick={() => toggleDownloadReport(true)} style={{ cursor: "pointer" }} />
+            <Icon
+              name="columns"
+              onClick={() => {
+                Mixpanel.trackEvent("PA Managed Columns Accessed");
+                toggleColumnSelection(true)
+              }}
+              style={{ cursor: "pointer" }}
+            />
+            <Icon
+              name="download-dark"
+              onClick={() => toggleDownloadReport(true)}
+              style={{ cursor: "pointer" }}
+            />
           </ButtonsContainer>
         </SubHeaderContainer>
       </Header>
