@@ -21,7 +21,12 @@ import { formatDate } from '../../../utils/dateHelpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 
 const getFormattedDate = (range) => {
-  return `${!!range[0] ? format(range[0], "dd MMM yyyy") : ""} - ${!!range[1] ? format(range[1], "dd MMM yyyy") : ""}`
+  if (!range || !range[0]) return "";
+  
+  if (!range[1] || isSameDay(range[0], range[1])) {
+    return format(range[0], "dd MMM yyyy");
+  }
+  return `${format(range[0], "dd MMM yyyy")} - ${format(range[1], "dd MMM yyyy")}`;
 }
 
 const Datepicker = ({
@@ -30,7 +35,7 @@ const Datepicker = ({
   className = "",
   showLatestOption = false,
   minDate = new Date("2020-01-01"),
-  maxDate = null,
+  maxDate = new Date(),
   onChange
 }) => {
   const { weekStart } = useGlobalDataStore(
@@ -184,7 +189,7 @@ const Datepicker = ({
         endDate: selected[1],
         key: 'selection'
       }])
-      const option = DATE_OPTIONS.find((item) => {
+      const option = dateOptions.find((item) => {
         if (!!item?.getDateRange) {
           const dr = item.getDateRange();
           const d1Match = dr?.[0] && isSameDay(dr[0], selected[0])
@@ -295,7 +300,7 @@ const Datepicker = ({
                     startDate={dateRange?.[0]}
                     endDate={dateRange?.[1]}
                     minDate={minDate}
-                    maxDate={maxDate || new Date()}
+                    maxDate={maxDate}
                     calendarStartDay={weekStart}
                     locale="en-GB"
                     showWeekNumbers
@@ -380,13 +385,6 @@ const Datepicker = ({
                   />
                 )
               }
-              {
-                !!showLatestOption && (
-                  <Banner>
-                    {getBannerText({ minDate, maxDate, dateOption })}
-                  </Banner>
-                )
-              }
             </BottomModal>
           </>
         ) : (
@@ -423,7 +421,7 @@ const Datepicker = ({
                     }}
                   >
                     <OptionsContainer>
-                      {DATE_OPTIONS.map((opt) => (
+                      {dateOptions.map((opt) => (
                         <Option
                           key={opt.key}
                           active={dateOption?.key === opt.key}
@@ -459,6 +457,13 @@ const Datepicker = ({
                       />
                     )}
                     <DateRangeContainer>
+                      {
+                        !!showLatestOption && (
+                          <Banner>
+                            {getBannerText({ minDate, maxDate, dateOption })}
+                          </Banner>
+                        )
+                      }
                       <DateRange
                         editableDateInputs={true}
                         onChange={(item) => {handleDateChange(item)}}
@@ -470,7 +475,7 @@ const Datepicker = ({
                         scroll={{ enabled: true }}
                         showSelectionPreview={true}
                         navigateToDate={dateRange?.[0]}
-                        maxDate={todayDate}
+                        maxDate={maxDate}
                         minDate={minDate}
                         preventSnapRefocus={true}
                         showWeekNumbers={true}
@@ -497,7 +502,7 @@ const Datepicker = ({
                         </CalendarButton>
                         <CalendarButton
                           submit
-                          disabled={!isDateValid}
+                          disabled={!isDateValid || !isValid}
                           onClick={onSubmit}
                         >
                           Apply

@@ -859,7 +859,7 @@ export const CAREER_SITE_METRIC_GROUPS = [
       { name: "Total visitors", key: "visitors_reports.total_visitors", pageKey: "page_wise_reports.total_visitors", dspKey: "dsp_wise_reports.total_visitors" },
       { name: "New visitors", key: "visitors_reports.new_visitors", pageKey: "page_wise_reports.new_visitors", dspKey: "dsp_wise_reports.new_visitors" },
       { name: "Returning visitors", key: "visitors_reports.returning_visitors", pageKey: "page_wise_reports.returning_visitors", dspKey: "dsp_wise_reports.returning_visitors" },
-      { name: "Page views", key: "career_site_reports.page_views", pageKey: "page_wise_reports.page_views", dspKey: "dsp_wise_reports.page_views" }
+      { name: "Page views", key: "career_site_reports.page_views", pageKey: "career_site_reports.page_views", dspKey: "career_site_reports.page_views" }
     ],
   },
   {

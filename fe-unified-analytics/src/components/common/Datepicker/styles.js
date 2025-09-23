@@ -45,7 +45,7 @@ export const DatepickerContainer = styled.div`
       }
 
       .react-datepicker__month-container {
-        margin-top: ${props => props.showLatestOption ? "5rem" : "0"};
+        margin-top: 0;
 
         .react-datepicker__week {
           display: flex;
@@ -146,7 +146,7 @@ export const DatepickerContainer = styled.div`
         }
       }
       .react-datepicker__navigation {
-        top: ${props => props.showLatestOption ? "6.5rem" : "20px"};
+        top: 20px;
       }
       .react-datepicker__navigation--previous {
         left: 25.5%;
@@ -381,7 +381,7 @@ export const OptionsContainer = styled.div`
   }
 
   @media screen and (min-width: 768px) {
-    min-width: 10rem;
+    min-width: 11rem;
   }
 `;
 
@@ -467,14 +467,13 @@ export const Banner = styled.div`
   color: #3D4759;
   font-weight: 400;
   font-size: 0.8rem;
-  position: absolute;
-  top: 4%;
-  left: 12rem;
   max-width: 30rem;
   white-space: normal;
 `;
 
 export const DateRangeContainer = styled.div`
+  display: flex;
+  flex-direction: column;
 `;
 
 export const InputContainer = styled.div`
