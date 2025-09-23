@@ -466,7 +466,7 @@ export const Banner = styled.div`
   gap: 0.5rem;
   color: #3D4759;
   font-weight: 400;
-  font-size: 0.8rem;
+  font-size: 12px;
   max-width: 30rem;
   white-space: normal;
 `;
