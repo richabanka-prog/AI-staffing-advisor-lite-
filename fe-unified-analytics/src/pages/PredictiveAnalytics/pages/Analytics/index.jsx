@@ -43,6 +43,7 @@ import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSugges
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
+import Mixpanel from "../../../../services/MixPanel";
 
 const Analytics = ({
   advancedFilters,
@@ -235,6 +236,10 @@ const Analytics = ({
       Date: date,
       dateProjectedSpend: toEndDate,
     });
+    Mixpanel.trackEvent("PA Date Filter Applied", {
+      'Screen name': "PA Analytics",
+      'Selected Timeframe': date
+    })
   };
 
   useEffect(() => {
@@ -269,6 +274,10 @@ const Analytics = ({
       setLocalFilters(lf => ({ ...lf, sourceAndFunnelSourceType: doesSourceExist.value }))
     }
   }, [advancedFilters])
+
+  useEffect(() => {
+    Mixpanel.trackEvent("PA Analytics Page Opened");
+  }, []);
 
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>

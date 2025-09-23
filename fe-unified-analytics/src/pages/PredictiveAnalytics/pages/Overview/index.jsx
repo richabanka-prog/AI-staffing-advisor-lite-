@@ -32,6 +32,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/gl
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
+import Mixpanel from "../../../../services/MixPanel";
 
 const Overview = ({
   onDetailedInsights,
@@ -152,6 +153,10 @@ const Overview = ({
       setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
     }
   }, [apiDashboards])
+
+  useEffect(() => {
+    Mixpanel.trackEvent("PA Overview Page Opened");
+  }, []);
 
   const Load = (flex = "1", key, styles = {}) => (
     <LoadingContainer style={{ flex, ...styles }} key={key}>

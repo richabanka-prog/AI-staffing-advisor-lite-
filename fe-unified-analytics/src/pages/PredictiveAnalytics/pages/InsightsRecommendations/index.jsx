@@ -39,6 +39,7 @@ import { buildInsightsPayload, getAdvancedFilterOptions, filterInsights, buildSu
 import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from '../../constants';
 import { useGlobalFiltersStore } from '../../../../stores/global';
 import { useFetchInsightsAndRecommendations, useFetchPredictiveAnalyticsSuggestions } from '../../../../api/predictiveAnalytics';
+import Mixpanel from '../../../../services/MixPanel';
 
 const ICON_MAP = {
   "Critical": "critical",
@@ -194,6 +195,10 @@ const InsightsRecommendations = ({
       setInsightFromOverview(insight)
     }
   }, [JSON.stringify(insight)])
+
+  useEffect(() => {
+    Mixpanel.trackEvent("PA Insights Page Opened");
+  }, []);
 
   return (
     <Container>
