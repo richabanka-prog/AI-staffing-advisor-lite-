@@ -477,6 +477,8 @@ const Reports = ({
     if (selectedTab === EXPANSIONS_REPORT_TITLE) metrics = expansionsMetricKeys;
     if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys
+    if (selectedTab === CAREER_SITE_REPORT_TITLE) metrics = REPORTS_CONFIG_MAP[selectedTab].METRICS
+    if (selectedTab === CRM_REPORT_TITLE) metrics = REPORTS_CONFIG_MAP[selectedTab].METRICS
 
     return metrics
       .filter(item => item.title !== "Goals")
