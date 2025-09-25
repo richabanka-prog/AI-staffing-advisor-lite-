@@ -45,7 +45,7 @@ const COLUMNS = [
   { name: "Branch", key: "Branch", size: 100 },
   { name: "Sub brand", key: "Subbrand", size: 100 },
   { name: "Location", key: "Order Location", size: 250 },
-  { name: "Days open", key: "Days Open", size: 250 },
+  { name: "Days open", key: "Days Open", size: 100 },
   { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
   { name: "Fill probability (%)", key: "Fill Probability", size: 180 },
   { name: "Funnel", key: "Order Type", size: 120 },
@@ -104,7 +104,7 @@ export const BREAKDOWN_TABLE_COLUMN_DEFAULTS = {
     {
       title: "Time metrics",
       options: [
-        { name: "Days open", key: "Days Open", size: 250 },
+        { name: "Days open", key: "Days Open", size: 100 },
         { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
         { name: "Fill probability", key: "Fill Probability", size: 180 },
       ]
@@ -173,7 +173,7 @@ export const BREAKDOWN_TABLE_DEFAULT_SELECTIONS = {
     {
       title: "Time metrics",
       options: [
-        { name: "Days open", key: "Days Open", size: 250 },
+        { name: "Days open", key: "Days Open", size: 100 },
         { name: "Time to fill", key: "Average Time to Fill(in days)", size: 150 },
         { name: "Fill probability", key: "Fill Probability", size: 180 },
       ]

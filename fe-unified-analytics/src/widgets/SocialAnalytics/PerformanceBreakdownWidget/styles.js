@@ -23,7 +23,7 @@ export const TitleContainer = styled.div`
   gap: 1rem;
 
   ${DropdownContainer} {
-    z-index: 2;
+    z-index: 4;
   }
 `;
 export const TableContainer = styled.div`
