@@ -223,10 +223,14 @@
   }
  }
  
- .rdrInfiniteMonths{
-   overflow: auto;
-   height: 250px !important;
- }
+ .rdrInfiniteMonths {
+  overflow: auto;
+  height: clamp(
+    100px,                    
+    calc(100vh - 35rem),      
+    251px                     
+  ) !important;
+}
  
  .rdrDateRangeWrapper{
    -webkit-user-select: none;

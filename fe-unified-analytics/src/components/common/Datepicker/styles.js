@@ -460,7 +460,7 @@ export const CalendarButton = styled.button`
 export const Banner = styled.div`
   border: 1px solid #90CAF9;
   background-color: #E3F2FD;
-  padding: 0.8rem;
+  padding: 8px;
   border-radius: 0.4rem;
   display: flex;
   gap: 0.5rem;
