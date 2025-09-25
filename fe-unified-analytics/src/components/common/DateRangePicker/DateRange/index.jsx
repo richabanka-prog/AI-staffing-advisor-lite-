@@ -135,6 +135,7 @@ class DateRange extends Component {
     this.setState({ preview: { ...val.range, color } });
   };
   render() {
+    const { hasBanner } = this.props;
     return (
       <Calendar
         focusedRange={this.state.focusedRange}
@@ -151,6 +152,7 @@ class DateRange extends Component {
         ref={target => {
           this.calendar = target;
         }}
+        hasBanner={hasBanner}
       />
     );
   }
@@ -162,7 +164,7 @@ DateRange.defaultProps = {
   moveRangeOnFirstSelection: false,
   retainEndDateOnFirstSelection: false,
   rangeColors: ['#3d91ff', '#3ecf8e', '#fed14c'],
-  disabledDates: [],
+  disabledDates: []
 };
 
 DateRange.propTypes = {

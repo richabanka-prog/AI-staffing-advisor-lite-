@@ -487,6 +487,7 @@ const Datepicker = ({
                         selectedWeeks={weekOptions}
                         retainEndDateOnFirstSelection={true}
                         toggleDateValidity={setIsDateValid}
+                        hasBanner={!!showLatestOption}
                       ></DateRange>
                       <ButtonsContainer>
                         <CalendarButton

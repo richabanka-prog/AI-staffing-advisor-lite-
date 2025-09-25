@@ -226,9 +226,27 @@
  .rdrInfiniteMonths {
   overflow: auto;
   height: clamp(
-    100px,                    
+    140px,                    
     calc(100vh - 35rem),      
     251px                     
+  ) !important;
+}
+
+/* When there's a banner - keep current behavior */
+.rdrInfiniteMonths.has-banner {
+  height: clamp(
+    140px,                    
+    calc(100vh - 35rem),      
+    251px                     
+  ) !important;
+}
+
+/* When there's no banner - allow more height */
+.rdrInfiniteMonths.no-banner {
+  height: clamp(
+    180px,                    /* Higher minimum since we have more space */
+    calc(100vh - 32rem),      /* Less offset needed without banner */
+    300px                     /* Higher maximum */
   ) !important;
 }
  

@@ -453,7 +453,8 @@ class Calendar extends PureComponent {
       color,
       navigatorRenderer,
       className,
-      preview
+      preview,
+      hasBanner
     } = this.props;
     const { scrollArea, focusedDate } = this.state;
     const isVertical = direction === 'vertical';
@@ -479,7 +480,8 @@ class Calendar extends PureComponent {
             <div
               className={classnames(
                 this.styles.infiniteMonths,
-                isVertical ? this.styles.monthsVertical : this.styles.monthsHorizontal
+                isVertical ? this.styles.monthsVertical : this.styles.monthsHorizontal,
+                hasBanner ? 'has-banner' : 'no-banner'
               )}
               onMouseLeave={() => onPreviewChange && onPreviewChange()}
               style={{
@@ -606,6 +608,7 @@ Calendar.defaultProps = {
   ariaLabels: {},
   weekNumberTitle: 'W#',
   showWeekNumbers: false,
+  hasBanner: false,
 };
 
 Calendar.propTypes = {
@@ -664,6 +667,7 @@ Calendar.propTypes = {
   ariaLabels: ariaLabelsShape,
   weekNumberTitle: PropTypes.string,
   showWeekNumbers: PropTypes.bool,
+  hasBanner: PropTypes.bool,
 };
 
 export default Calendar;
