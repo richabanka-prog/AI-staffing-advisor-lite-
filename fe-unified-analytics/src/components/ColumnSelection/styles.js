@@ -44,4 +44,5 @@ export const Footer = styled.div`
   align-items: center;
   justify-content: flex-end;
   gap: 0.5rem;
+  border-radius: 0 0 0.5rem 0.5rem;
 `
