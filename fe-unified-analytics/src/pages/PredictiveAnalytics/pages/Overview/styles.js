@@ -7,6 +7,7 @@ export const OverviewContainer = styled.div`
   flex: 1;
   height: calc(100% - 5rem);
   overflow-y: auto;
+  padding-top: 1rem;
 `;
 export const ContentContainer = styled.div`
   display: flex;
