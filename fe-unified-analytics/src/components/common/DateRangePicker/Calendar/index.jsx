@@ -131,8 +131,11 @@ class Calendar extends PureComponent {
       date: 'date',
     };
     const targetProp = propMapper[this.props.displayMode];
+    
     if (this.props[targetProp] !== prevProps[targetProp]) {
-      this.updateShownDate(this.props);
+      if (this.props.shouldAutoFocus) {
+        this.updateShownDate(this.props);
+      }
     }
 
     if (
@@ -398,6 +401,7 @@ class Calendar extends PureComponent {
           endDate: date
         }
       }
+      this.focusToDate(newRange.startDate, this.props, false);
       updateRange && updateRange(newRange);
       return;
     }
@@ -609,6 +613,7 @@ Calendar.defaultProps = {
   weekNumberTitle: 'W#',
   showWeekNumbers: false,
   hasBanner: false,
+  shouldAutoFocus: false,
 };
 
 Calendar.propTypes = {
@@ -668,6 +673,7 @@ Calendar.propTypes = {
   weekNumberTitle: PropTypes.string,
   showWeekNumbers: PropTypes.bool,
   hasBanner: PropTypes.bool,
+  shouldAutoFocus: PropTypes.bool,
 };
 
 export default Calendar;

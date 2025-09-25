@@ -135,7 +135,8 @@ class DateRange extends Component {
     this.setState({ preview: { ...val.range, color } });
   };
   render() {
-    const { hasBanner } = this.props;
+    const { hasBanner, shouldAutoFocus, onDateInputChange } = this.props;
+    
     return (
       <Calendar
         focusedRange={this.state.focusedRange}
@@ -149,10 +150,12 @@ class DateRange extends Component {
         className={classnames(this.styles.dateRangeWrapper, this.props.className)}
         onChange={this.setSelection}
         updateRange={val => this.setSelection(val, false)}
+        hasBanner={hasBanner}
+        shouldAutoFocus={shouldAutoFocus}
+        onDateInputChange={onDateInputChange}
         ref={target => {
           this.calendar = target;
         }}
-        hasBanner={hasBanner}
       />
     );
   }
@@ -164,7 +167,8 @@ DateRange.defaultProps = {
   moveRangeOnFirstSelection: false,
   retainEndDateOnFirstSelection: false,
   rangeColors: ['#3d91ff', '#3ecf8e', '#fed14c'],
-  disabledDates: []
+  disabledDates: [],
+  shouldAutoFocus: false,
 };
 
 DateRange.propTypes = {
@@ -175,6 +179,7 @@ DateRange.propTypes = {
   ranges: PropTypes.arrayOf(rangeShape),
   moveRangeOnFirstSelection: PropTypes.bool,
   retainEndDateOnFirstSelection: PropTypes.bool,
+  shouldAutoFocus: PropTypes.bool,
 };
 
 export default DateRange;

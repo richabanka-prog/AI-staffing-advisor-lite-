@@ -61,6 +61,7 @@ const Datepicker = ({
   const [isWeekOptionOpen, toggleWeekOption] = useState(false)
   const [weekOptions, setWeekOptions] = useState(null)
   const [isDateValid, setIsDateValid] = useState(true);
+  const [shouldAutoFocus, setShouldAutoFocus] = useState(false);
 
   const [state, setState] = useState([
     {
@@ -107,6 +108,7 @@ const Datepicker = ({
         setWeekOptions([])
       }
     }
+    setShouldAutoFocus(true);
   }
 
   const onSubmit = () => {
@@ -264,6 +266,7 @@ const Datepicker = ({
   const todayDate = new Date(today.setDate(today.getDate()));
 
   const handleDateChange = (item) => {
+    setShouldAutoFocus(false);
     setState([item.selection]);
     setDateOption(DATE_OPTIONS.find(item => item.key === 'custom'));
     setWeekOptions([])
@@ -474,7 +477,6 @@ const Datepicker = ({
                         direction="vertical"
                         scroll={{ enabled: true }}
                         showSelectionPreview={true}
-                        navigateToDate={dateRange?.[0]}
                         maxDate={maxDate}
                         minDate={minDate}
                         preventSnapRefocus={true}
@@ -488,6 +490,7 @@ const Datepicker = ({
                         retainEndDateOnFirstSelection={true}
                         toggleDateValidity={setIsDateValid}
                         hasBanner={!!showLatestOption}
+                        shouldAutoFocus={shouldAutoFocus}
                       ></DateRange>
                       <ButtonsContainer>
                         <CalendarButton
