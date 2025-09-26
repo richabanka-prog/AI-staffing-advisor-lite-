@@ -114,6 +114,7 @@ export const InsightIconContainer = styled.div`
   justify-content: center;
   gap: 0.5rem;
   margin-right: 20px;
+  overflow: hidden;
   cursor: pointer;
 
   &:hover {
@@ -160,6 +161,35 @@ export const InsightIconContainer = styled.div`
 		border-radius: 20px;
     filter: brightness(1.5);
 	}
+`;
+
+export const InsightBgIconContainer = styled.div`
+  position: absolute;
+  right: 15px;
+  top: 0;
+  z-index: 1;
+
+  img {
+    filter: brightness(2);
+  }
+
+  @keyframes expand {
+    0% {
+      transform: scale(0);
+    }
+    25% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(2);
+    }
+    75% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(0.5);
+    }
+  }
 `;
 
 export const InsightText = styled.span`

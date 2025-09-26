@@ -214,7 +214,7 @@ function MainApp() {
     embeddedDashboard: null
   })
 
-  useFetchAccessToken(buildAccessTokenPayload());
+  const { refetch: refetchAccessToken } = useFetchAccessToken(buildAccessTokenPayload());
 
   const { data: { data: lookerAccessToken } = {} } =
     useFetchLookerAccessToken();
@@ -803,6 +803,10 @@ function MainApp() {
           }}
           isOpen={isChatbotOpen}
           onClose={() => toggleChatbot(false)}
+          onUnauthorized={function refetch() {
+            console.log("onUnauthorized")
+            // refetchAccessToken({ throwOnError: true, cancelRefetch: true })
+          }}
         />
         {!isRoadmapRoute && (
           <Sidebar

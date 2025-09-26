@@ -20,6 +20,7 @@ import {
   RoadmapLogo,
   InsightIconContainer,
   InsightText,
+  InsightBgIconContainer,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -132,17 +133,6 @@ const NavBar = ({
     setRoadmapIframeDetails(null);
   };
 
-  // useEffect(() => {
-  //   if (!hierarchy) return;
-  //   const timeout = setTimeout(() => {
-  //     toggleAnimateCopilot(false)
-  //   }, 15000)
-
-  //   return () => {
-  //     clearTimeout(timeout)
-  //   }
-  // }, [hierarchy])
-
   return (
     <NavBarContainer>
       {isDefaultNavbar && (
@@ -196,18 +186,23 @@ const NavBar = ({
           <>
             {
               (isInsightsFeatureEnabled && !!hierarchy) && (
-                <InsightIconContainer
-                  onClick={onCopilotSelect}
-                  animate={animateCopilot}
-                  onMouseEnter={() => toggleAnimateCopilot(true)}
-                  onMouseLeave={() => toggleAnimateCopilot(false)}
-                >
-                  <Icon
-                    name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
-                    style={{ height: 20, width: 20, filter: "brightness(2)" }}
-                  />
-                  <InsightText animate={animateCopilot}>Copilot</InsightText>
-                </InsightIconContainer>
+                <div style={{ position: "relative", overflow: "visible" }}>
+                  <InsightIconContainer
+                    onClick={onCopilotSelect}
+                    animate={animateCopilot}
+                    onMouseEnter={() => toggleAnimateCopilot(true)}
+                    onMouseLeave={() => toggleAnimateCopilot(false)}
+                  >
+                    <Icon
+                      name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
+                      style={{ height: 20, width: 20, filter: "brightness(2)" }}
+                    />
+                    <InsightText animate={animateCopilot}>Copilot</InsightText>
+                  </InsightIconContainer>
+                  <InsightBgIconContainer>
+                    <Icon name="ai-small" height={18} width={18} />
+                  </InsightBgIconContainer>
+                </div>
               )
             }
             {isRoadmapFeatureEnabled && (
@@ -242,7 +237,7 @@ const NavBar = ({
           </>
         )}
       </ProfileContainer>
-    </NavBarContainer>
+    </NavBarContainer >
   );
 };
 
