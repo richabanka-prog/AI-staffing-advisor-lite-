@@ -6,6 +6,7 @@ import {
   InfoContainer,
   Arrow,
   Badge,
+  CloseButton,
 } from "./styles";
 
 import Icon from "../Icon";
@@ -19,6 +20,8 @@ const Tab = ({
   selected,
   onTabChange,
   tabOptionStyle,
+  enableTabRemoval = false,
+  onTabRemoval,
 }) => {
   const [active, setActive] = useState("");
   const [isHovering, toggleHovering] = useState(false);
@@ -37,18 +40,21 @@ const Tab = ({
             active={active === item[displayKey]}
             disabled={item.disabled}
             onMouseEnter={() => {
-              if (item?.disabled) {
+              if (item?.disabled || enableTabRemoval) {
                 toggleHovering(true);
                 setHoverId(JSON.stringify(item));
               }
             }}
             onMouseLeave={() => {
-              if (item?.disabled) {
+              if (item?.disabled || enableTabRemoval) {
                 toggleHovering(false);
                 setHoverId("");
               }
             }}
-            onClick={() => {
+            onClick={(e) => {
+              if(e.target.closest(".close-button")) {
+                return
+              }
               if (!item?.disabled) {
                 onTabChange(item);
               }
@@ -60,13 +66,23 @@ const Tab = ({
               ? item.renderTitleText()
               : item[displayKey]}
             {!!item?.[badgeKey] && <Badge>{item[badgeKey]}</Badge>}
-            {isHovering &&
+            {isHovering && !enableTabRemoval &&
               hoverId === JSON.stringify(item) &&
               item?.disabledText && (
                 <>
                   <InfoContainer>{item?.disabledText}</InfoContainer>
                   <Arrow />
                 </>
+              )}
+            {isHovering && !!enableTabRemoval &&
+              hoverId === JSON.stringify(item) &&
+              (
+                  <CloseButton className="close-button" onClick={(e) => {
+                    e.stopPropagation()
+                    onTabRemoval(item)
+                  }}>
+                    <Icon name="close" height={10} width={10}/>
+                  </CloseButton>
               )}
           </Option>
         ))}

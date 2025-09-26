@@ -45,7 +45,7 @@ export const DatepickerContainer = styled.div`
       }
 
       .react-datepicker__month-container {
-        margin-top: ${props => props.showLatestOption ? "5rem" : "0"};
+        margin-top: 0;
 
         .react-datepicker__week {
           display: flex;
@@ -146,7 +146,7 @@ export const DatepickerContainer = styled.div`
         }
       }
       .react-datepicker__navigation {
-        top: ${props => props.showLatestOption ? "6.5rem" : "20px"};
+        top: 20px;
       }
       .react-datepicker__navigation--previous {
         left: 25.5%;
@@ -354,9 +354,6 @@ export const OptionsContainer = styled.div`
   flex-direction: column;
   gap: 1.2rem;
   padding: 1rem;
-  position: absolute;
-  top: 0.6rem;
-  left: 1rem;
 
   span {
     cursor: pointer;
@@ -381,6 +378,10 @@ export const OptionsContainer = styled.div`
       right: 0;
       background-color: #E5E7EB;
     }
+  }
+
+  @media screen and (min-width: 768px) {
+    min-width: 11rem;
   }
 `;
 
@@ -417,9 +418,7 @@ export const Option = styled.span`
 export const ButtonsContainer = styled.div`
   display: flex;
   gap: 1rem;
-  position: absolute;
-  bottom: 1rem;
-  right: 3rem;
+  justify-content: flex-end;
 
   @media screen and (min-width: 320px) and (max-width: 767px) {
     width: calc(100vw - 2rem);
@@ -428,12 +427,23 @@ export const ButtonsContainer = styled.div`
     justify-content: center;
     right: 0;
     left: 0;
+    position: absolute;
+    bottom: 1rem;
+    right: 3rem;
+  }
+
+  @media screen and (min-width: 768px) {
+    width: 95%;
+    height: 3.5rem;
+    background-color: #fff;
+    align-items: center;
+    justify-content: flex-end;
   }
 `;
 
 export const CalendarButton = styled.button`
-  background-color: ${props => props.submit ? '#303F9F' : '#FFFFFF'};
-  color: ${props => props.submit ? '#FFFFFF' : '#374151'};
+  background-color: ${props => props.submit ? props.disabled ? '#E8EAF6' : '#303F9F' : '#FFFFFF'};
+  color: ${props => props.submit ? props.disabled ? '#A0AEC0' : '#FFFFFF' : '#374151'};
   border: ${props => props.submit ? 'none' : '1px solid #CBD5E0'};
   font-weight: 500;
   font-size: 0.9rem;
@@ -450,16 +460,22 @@ export const CalendarButton = styled.button`
 export const Banner = styled.div`
   border: 1px solid #90CAF9;
   background-color: #E3F2FD;
-  padding: 0.8rem;
+  padding: 8px;
   border-radius: 0.4rem;
   display: flex;
   gap: 0.5rem;
   color: #3D4759;
   font-weight: 400;
-  font-size: 0.8rem;
-  position: absolute;
-  top: 4%;
-  left: 12rem;
+  font-size: 12px;
   max-width: 30rem;
   white-space: normal;
+`;
+
+export const DateRangeContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const InputContainer = styled.div`
+  position: relative;
 `;

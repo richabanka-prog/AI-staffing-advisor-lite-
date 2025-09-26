@@ -53,14 +53,15 @@ export const Option = styled.div`
   font-weight: 400;
   font-size: 0.9rem;
   padding: 0.7rem 0.5rem;
-  cursor: pointer;
+  cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
   background-color: ${props => !!props.active ? "#E8EAF6" : "#FFFFFF"};
-  color: ${props => !!props.active ? "#303F9F" : " #374151"};
+  color: ${props => props.disabled ? "#9CA3AF" : !!props.active ? "#303F9F" : " #374151"};
   border-radius: ${props => !!props.active ? "0.2rem" : "0"};
+  position: relative;
 
   &:hover {
     background-color: ${props => !props.active ? "#EDF2F7" : "#E4E8FF"};
-    color: ${props => !props.active ? "#374151" : "#303F9F"};
+    color: ${props => props.disabled ? "#9CA3AF" : !props.active ? "#374151" : "#303F9F"};
     border-radius: 0.2rem;
   }
 `
@@ -72,3 +73,32 @@ export const EmptyContainer = styled.div`
   align-items: center;
   justify-content: center;
 `;
+
+export const OptionContainer = styled.div`
+  position: relative;
+`
+
+export const OptionHoverContainer = styled.div`
+  position: absolute;
+  ${({ position }) => position === "top" ? "bottom: 38px;" : "top: 38px;"}
+  left: 30%;
+  max-width: 180px;
+  padding: 8px 12px;
+  z-index: 20;
+  border-radius: 4px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.11), 0px -1px 1px 0px rgba(0, 0, 0, 0.09);
+  color: #718096;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 400;
+  background: #FFF;
+`
+
+export const DisableAllTextContainer = styled.div`
+  padding: 6px 10px 0 10px;
+`
+export const DisableAllText = styled.p`
+  font-size:12px;
+  color: #F57C00;
+  font-weight: 500;
+`

@@ -95,6 +95,7 @@ const WeekSelection = ({
                 key={JSON.stringify(option)}
                 text={isDisabled(option) ? "Select adjacent weeks" : ""}
                 position={index === 0 ? "bottom" : "top"}
+                style={{display: "flex", width: "100%"}}
               >
                 <CheckboxContainer disabled={isDisabled(option)} onClick={() => {
                   if (!isDisabled(option)) {

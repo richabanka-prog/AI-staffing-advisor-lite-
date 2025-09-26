@@ -213,29 +213,29 @@ server {
     }
     
     location /smp/api/v1 {
-      add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
-      add_header "Access-Control-Allow-Credentials" "true";
+       add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+       add_header "Access-Control-Allow-Credentials" "true";
 
-      resolver ${RESOLVER};
-      rewrite ^/smp(.*) ${DOLLAR}1 break;
-      proxy_pass        ${DOLLAR}media_planner_endpoint;
-      proxy_set_header   Host             ${DOLLAR}media_planner_endpoint_host;
-      proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
-      proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
-      add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
-      add_header X-Content-Type-Options "nosniff";
+       resolver ${RESOLVER};
+       rewrite ^/smp(.*) ${DOLLAR}1 break;
+       proxy_pass        ${DOLLAR}media_planner_endpoint;
+       proxy_set_header   Host             ${DOLLAR}media_planner_endpoint_host;
+       proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+       proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+       add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+       add_header X-Content-Type-Options "nosniff";
     }
 
     location /get_countries_code {
-      add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
-      add_header "Access-Control-Allow-Credentials" "true";
+       add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+       add_header "Access-Control-Allow-Credentials" "true";
 
-      resolver ${RESOLVER};
-      proxy_pass        ${DOLLAR}ds_location_endpoint;
-      proxy_set_header   Host             ${DOLLAR}ds_location_endpoint_host;
-      proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
-      proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
-      add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
-      add_header X-Content-Type-Options "nosniff";
+       resolver ${RESOLVER};
+       proxy_pass        ${DOLLAR}ds_location_endpoint;
+       proxy_set_header   Host             ${DOLLAR}ds_location_endpoint_host;
+       proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+       proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+       add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+       add_header X-Content-Type-Options "nosniff";
     }
 }

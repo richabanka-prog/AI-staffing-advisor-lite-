@@ -1,0 +1,19 @@
+.rdrDateInput {
+  position: relative;
+  width: 100%;
+  flex: 1 1;
+  display: flex;
+
+  input {
+    outline: none;
+  }
+
+  .rdrWarning {
+    position: absolute;
+    font-size: 1.6em;
+    line-height: 1.6em;
+    top: 2px;
+    right: 8px;
+    color: #FF0000;
+  }
+}

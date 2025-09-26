@@ -1,0 +1,706 @@
+ /* App css */
+.rdrCalendarWrapper {
+   box-sizing: border-box;
+   background: #ffffff;
+   display: inline-flex;
+   flex-direction: column;
+   -webkit-user-select: none;
+      -moz-user-select: none;
+           user-select: none;
+  /* default css */
+  color: #000000;
+  font-size: 12px;
+ }
+ 
+ .rdrDateDisplay{
+   display: flex;
+   justify-content: space-between;
+   /* default css */
+   margin: 0.833em;
+ }
+ 
+ .rdrDateDisplayItem{
+   flex: 1 1;
+   width: 0;
+   text-align: center;
+   color: inherit;
+   /* default css */
+   border-radius: 4px;
+   background-color: rgb(255, 255, 255);
+   border: 1px solid #E2E8F0;
+   box-shadow: 0 0 0 0;
+   input{
+    cursor: pointer;
+    height: 2.5em;
+    line-height: 2.5em;
+    border: 0px;
+    background: transparent;
+    width: 100%;
+    color: #849095;
+    }
+ }
+ 
+ .rdrDateDisplayItem + .rdrDateDisplayItem{
+     margin-left: 0.833em;
+  }
+ 
+ .rdrDateDisplayItem input{
+     text-align: inherit
+  }
+ 
+ .rdrDateDisplayItem input:disabled{
+       cursor: default;
+  }
+ 
+ .rdrDateDisplayItemActive{
+  /* default css */
+  border-color: #E2E8F0;
+  input{
+    color: #7d888d
+  }
+ }
+ 
+ .rdrMonthAndYearWrapper {
+   box-sizing: inherit;
+   display: none;
+   padding-top: 10px;
+ }
+ 
+ .rdrMonthAndYearPickers{
+   flex: 1 1 auto;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   /* default css */
+   font-weight: 600;
+   select{
+     appearance: none;
+     -webkit-appearance: none;
+     border: 0;
+     background: transparent;
+     padding: 10px 30px 10px 10px;
+     border-radius: 4px;
+     outline: 0;
+     color: #3e484f;
+     background: url("data:image/svg+xml;utf8,<svg width='9px' height='6px' viewBox='0 0 9 6' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'><g id='Artboard' stroke='none' stroke-width='1' fill='none' fill-rule='evenodd' transform='translate(-636.000000, -171.000000)' fill-opacity='0.368716033'><g id='input' transform='translate(172.000000, 37.000000)' fill='%230E242F' fill-rule='nonzero'><g id='Group-9' transform='translate(323.000000, 127.000000)'><path d='M142.280245,7.23952813 C141.987305,6.92353472 141.512432,6.92361662 141.219585,7.23971106 C140.926739,7.5558055 140.926815,8.06821394 141.219755,8.38420735 L145.498801,13 L149.780245,8.38162071 C150.073185,8.0656273 150.073261,7.55321886 149.780415,7.23712442 C149.487568,6.92102998 149.012695,6.92094808 148.719755,7.23694149 L145.498801,10.7113732 L142.280245,7.23952813 Z' id='arrow'></path></g></g></g></svg>") no-repeat;
+     background-position: right 8px center;
+     cursor: pointer;
+     text-align: center;
+     &:hover{
+       background-color: rgba(0,0,0,0.07);
+     }
+   }
+ }
+ 
+ .rdrMonthPicker, .rdrYearPicker{
+  margin: 0 5px
+ }
+ 
+ .rdrNextPrevButton {
+   box-sizing: inherit;
+   cursor: pointer;
+   outline: none;
+   /* default css */
+   display: block;
+   width: 24px;
+   height: 24px;
+   margin: 0 0.833em;
+   padding: 0;
+   border: 0;
+   border-radius: 5px;
+   background: #EFF2F7;
+   &:hover{
+     background: #E1E7F0;
+   }
+   i {
+   display: block;
+   width: 0;
+   height: 0;
+   padding: 0;
+   text-align: center;
+   border-style: solid;
+   margin: auto;
+   transform: translate(-3px, 0px);
+   }
+ }
+ 
+ .rdrPprevButton {
+  /* default css */
+  i {
+    border-width: 4px 6px 4px 4px;
+    border-color: transparent rgb(52, 73, 94) transparent transparent;
+    transform: translate(-3px, 0px);
+  }
+ }
+ 
+ .rdrNextButton {
+  /* default css */
+  i {
+    margin: 0 0 0 7px;
+    border-width: 4px 4px 4px 6px;
+    border-color: transparent transparent transparent rgb(52, 73, 94);
+    transform: translate(3px, 0px);
+  }
+ }
+ 
+ .rdrMonths{
+   display: flex;
+ }
+
+ .rdrMonths.rdrMonthsVertical .rdrMonth:first-child .rdrMonthName{
+  display: none;
+ }  
+ 
+ .rdrMonthsVertical{
+   flex-direction: column;
+ }
+ 
+ .rdrMonthsHorizontal > div > div > div{
+   display: flex;
+   flex-direction: row;
+ }
+ 
+ .rdrMonth{
+   width: 23.667em;
+   padding: 0 0.833em;
+ }
+ 
+ .rdrWeekDays{
+   display: flex;
+   /* default css */
+   padding: 0 0.833em;
+ }
+ 
+ .rdrWeekDay {
+   flex-basis: calc(100% / 7);
+   box-sizing: inherit;
+   text-align: center;
+   /* default css */
+   font-weight: 600;
+   line-height: 2.667em;
+   color: #6B7280;
+   font-size: 0.8rem;
+   height: 32px;
+ }
+ 
+ .rdrDays{
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0;
+   width: 100%;
+ }
+ 
+ .rdrDayEndOfMonth, .rdrDayEndOfWeek{
+  .rdrInRange,  .rdrStartEdge{
+    border-radius: 0;
+    right: 0px;
+  }
+ }
+
+ .rdrDayEndOfMonth, .rdrDayEndOfWeek{
+  .rdrDayInPreview, .rdrDayStartPreview{
+    border-radius: 0;
+    border-left-width: 1px;
+    left: 0px;
+    right: 0px;
+  }
+ }
+ .rdrDateDisplayWrapper{
+  /* default css */
+  background-color: #fff;
+ }
+ 
+ .rdrMonthName{
+  /* default css */
+  /* margin-top: 1rem; */
+  text-align: center;
+  font-weight: 500;
+  color: #303F9F;
+  font-size: 14px;
+  /* padding: 0.833em; */
+  .rdrWeekDays {
+    padding: 0;
+  }
+ }
+ 
+ .rdrInfiniteMonths {
+  overflow: auto;
+  height: clamp(
+    140px,                    
+    calc(100vh - 35rem),      
+    251px                     
+  ) !important;
+}
+
+/* When there's a banner - keep current behavior */
+.rdrInfiniteMonths.has-banner {
+  height: clamp(
+    140px,                    
+    calc(100vh - 35rem),      
+    251px                     
+  ) !important;
+}
+
+.rdrInfiniteMonths.no-banner {
+  height: clamp(
+    180px,
+    calc(100vh - 32rem),
+    300px
+  ) !important;
+}
+ 
+ .rdrDateRangeWrapper{
+   -webkit-user-select: none;
+      -moz-user-select: none;
+           user-select: none;
+ }
+ 
+ .rdrDateInput {
+   position: relative;
+   width: 90%;
+   flex: 1 1;
+   display: flex;
+ }
+ 
+ .rdrDateInput input {
+     outline: none;
+     color: #3D4759;
+     position: relative;
+     text-align: left;
+     padding: 0 20px 0 10px;
+   }
+ 
+ .rdrDateInput .rdrWarning {
+     position: absolute;
+     font-size: 1.6em;
+     line-height: 1.6em;
+     top: 2px;
+     right: 9px;
+     color: #FF0000;
+   }
+ 
+ .rdrDay {
+   box-sizing: inherit;
+   width: calc(100% / 7);
+   position: relative;
+   font: inherit;
+   cursor: pointer;
+   /* default css */
+   background: transparent;
+   user-select: none;
+   border: 0;
+   border-radius: 0;
+   padding: 0;
+   line-height: 3.000em;
+   height: 32px;
+   text-align: center;
+   color: #1d2429;
+   &:focus {
+     outline: 0;
+   }
+ }
+ 
+ .rdrDayNumber {
+
+   /* default css */
+   outline: 0;
+   font-weight: 400;
+   color: #374151;
+   font-size: 0.8rem;
+   position: absolute;
+   left: 0;
+   right: 0;
+   top: 0;
+   bottom: 0;
+   z-index: 10;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ }
+ 
+ .rdrDayNumber span{
+     color: #1d2429;
+   }
+ 
+ .rdrDayToday {
+    border-radius: 4px;
+    border: 1px solid #374151;
+
+    &:has(.rdrEndEdge){
+      border: none;
+    }
+    &:has(.rdrStartEdge){
+      border: none;
+    }
+  }
+  .rdrDayToday .rdrDayNumber span{
+    font-weight: 400;
+    &:after{
+      display: none;
+    }
+  }
+
+  .rdrDayToday .rdrEndEdge{
+    border: none !important;
+  }
+
+  .rdrStartEdge{
+    border-radius: 4px 0 0 4px !important;
+    height: 100%;
+    position: absolute;
+    top:0;
+    left:0;
+  }  
+
+  .rdrEndEdge{
+    border-radius: 0 4px 4px 0 !important;
+    height: 100%;
+    position: absolute;
+    top:0;
+  }
+
+  .rdrStartEdge.rdrEndEdge{
+    border-radius: 0 !important;
+    left:0;
+    right:0;
+  }
+  
+  .rdrDayToday:not(.rdrDayPassive) {
+    .rdrInRange, .rdrStartEdge, .rdrEndEdge, .rdrSelected{
+      & ~ .rdrDayNumber span:after{
+        background: #fff;
+      }
+    }
+  }
+
+  .rdrDay:not(.rdrDayPassive){
+    .rdrInRange, .rdrSelected{
+      & ~ .rdrDayNumber{
+        span{
+          color: #374151;
+        }
+      }
+    }
+  }
+
+  .rdrDay:not(.rdrDayPassive){
+    .rdrStartEdge, .rdrEndEdge{
+      & ~ .rdrDayNumber{
+        span{
+          color: #fff;
+        }
+      }
+    }
+  }
+
+ .rdrDayDisabled {
+   cursor: not-allowed;
+   /* default css */
+   background-color: rgb(248, 248, 248);
+   .rdrDayNumber span{
+    color: #aeb9bf;
+   }
+   .rdrInRange, .rdrStartEdge, .rdrEndEdge, .rdrSelected, .rdrDayStartPreview, .rdrDayInPreview, .rdrDayEndPreview{
+    filter: grayscale(100%) opacity(60%);
+   }
+ }
+ 
+ @supports (-ms-ime-align: auto) {
+   .rdrDay {
+     flex-basis: 14.285% !important;
+   }
+ }
+
+ .rdrSelected, .rdrStartEdge, .rdrEndEdge{
+   background: currentColor;
+   position: absolute;
+   top: 0;
+   right: 0;
+   width: 100%;
+ }
+
+ .rdrSelected{
+  left: 2px;
+  right: 2px;
+  /* default css */
+  border-radius: 1.042em;
+ }
+
+ .rdrDayStartOfMonth, .rdrDayStartOfWeek{
+  .rdrInRange, .rdrEndEdge{
+    border-radius: 0;
+    left: 0px;
+  }
+ }
+
+ .rdrDayStartOfMonth, .rdrDayStartOfWeek{
+  .rdrDayInPreview, .rdrDayStartPreview{
+    border-radius: 0;
+    border-left-width: 1px;
+    left: 0px;
+  }
+ }
+ 
+ 
+ .rdrSelected, .rdrInRange, .rdrStartEdge, .rdrEndEdge{
+   pointer-events: none;
+ }
+ 
+ .rdrInRange{
+  /* default css */
+  background: #ECEFFF;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+ }
+ 
+ .rdrDayStartPreview, .rdrDayInPreview, .rdrDayEndPreview{
+   pointer-events: none;
+   /* default css */
+   content: '';
+   position: absolute;
+   top: 0;
+   display: flex;
+   height: 100%;
+   pointer-events: none;
+   border: none;
+   border-radius: 0;
+ }
+
+ .rdrDayInPreview{
+  background-color: #ECEFFF;
+  border-radius: 0;
+ }
+
+ .rdrDayStartPreview{
+  border:none;
+  border-radius: 0;
+  left: 0px;
+ }
+
+ .rdrDayEndPreview{
+  border: none;
+  border-radius: 0;
+  right: 2px;
+  right: 0px;
+ }
+ 
+ .rdrDayHovered{
+  /* default css */
+  background: #ECEFFF;
+  border-radius: 4px;
+ }
+ 
+ .rdrDayActive{}
+ 
+ .rdrDateRangePickerWrapper{
+   display: inline-flex;
+   -webkit-user-select: none;
+      -moz-user-select: none;
+           user-select: none;
+ }
+ 
+ .rdrDefinedRangesWrapper{
+  /* default css */
+  font-size: 12px;
+  width: 226px;
+  border-right: solid 1px #eff2f7;
+  background: #fff;
+  .rdrStaticRangeSelected{
+    color: currentColor;
+    font-weight: 600;
+  }
+ }
+ 
+ .rdrStaticRanges{
+   display: flex;
+   flex-direction: column;
+ }
+ 
+ .rdrStaticRange{
+   font-size: inherit;
+   /* default css */
+   border: 0;
+   cursor: pointer;
+   display: block;
+   outline: 0;
+   border-bottom: 1px solid #eff2f7;
+   padding: 0;
+   background: #fff;
+   &:hover, &:focus{
+    .rdrStaticRangeLabel{
+      background: #eff2f7;
+    }
+   }
+ }
+ 
+ .rdrStaticRangeLabel{
+  /* default css */
+  display: block;
+  outline: 0;
+  line-height: 18px;
+  padding: 10px 20px;
+  text-align: left;
+ }
+ 
+ .rdrInputRanges{
+  /* default css */
+  padding: 10px 0;
+ }
+ 
+ .rdrInputRange{
+  /* default css */
+  align-items: center;
+  padding: 5px 20px;
+ }
+ 
+ .rdrInputRangeInput{
+  /* default css */
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  border-radius: 4px;
+  text-align: center;
+  border: solid 1px rgb(222, 231, 235);
+  margin-right: 10px;
+  color: rgb(108, 118, 122);
+  &:focus, &:hover{
+    border-color: rgb(180, 191, 196);
+    outline: 0;
+    color: #333;
+  }
+ }
+
+ .rdrCalendarWrapper:not(.rdrDateRangeWrapper) .rdrDayHovered .rdrDayNumber:after{
+  content: '';
+  border-radius: 0;
+  border: none;
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  background: transparent;
+ }
+
+ .rdrDayPassive{
+  pointer-events: none;
+  .rdrDayNumber span{
+    color: #fff;
+  }
+  .rdrInRange, .rdrStartEdge, .rdrEndEdge, .rdrSelected, .rdrDayStartPreview, .rdrDayInPreview, .rdrDayEndPreview{
+    display: none;
+  }
+ }
+
+ .rdrWeekNumbers{
+  /* default css */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+ }
+
+ .rdrWeekNumberTitle{
+  /* default css */
+  flex-basis: calc(100% / 5.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  line-height: 2.667em;
+  color: #6B7280;
+  font-size: 0.8rem;
+  height: 32px;
+  padding-left: 2px;
+ }
+
+ .rdrMonthContent{
+  /* default css */
+  display: flex;
+  flex-direction: row;
+ }
+
+ .rdrWeekNumberContainer{
+  /* default css */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  height: 32px;
+  width: 40px;
+ }
+
+ .rdrWeekNumber{
+  /* default css */
+  background: transparent;
+  border-radius: 4px;
+  user-select: none;
+  border: 0;
+  padding: 0;
+  line-height: 3.000em;
+  text-align: center;
+  font-size: 12.8px;
+  color: #CCCCCC;
+  width: 34px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  &:focus {
+    outline: 0;
+  }
+ }
+
+ .rdrCalendarContainer{
+  /* default css */
+  /* padding-top: 10px; */
+ }
+
+ .rdrDateInputContainer{
+  /* default css */
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+ }
+
+ .rdrDateInputTitle{
+  /* default css */
+  font-size: 12px;
+  color: #718096;
+  font-weight: 400;
+  line-height: 18px;
+ }
+
+ .rdrWarningContainer {
+  position: relative;
+}
+
+.rdrWarningTooltip {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  min-width: fit-content;
+  text-wrap: nowrap;
+  background-color: #FFF;
+  border-radius: 4px;
+  box-shadow: 0px 20px 25px 0px rgba(0, 0, 0, 0.10), 0px 10px 10px 0px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-size: 12px;
+  color : #718096;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+.rdrWarningTooltipArrow {
+  position: absolute;
+  bottom: -5px;
+  right: 63px;
+  width: 10px;
+  height: 10px;
+  background-color: #FFF;
+  transform: rotate(45deg);
+}

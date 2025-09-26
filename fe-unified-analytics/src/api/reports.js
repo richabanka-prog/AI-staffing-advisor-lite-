@@ -218,3 +218,16 @@ export const useCreateReportQuery = () => {
   return useMutation(getReportsQuery);
 }
 
+export const useFetchCareerSiteData = (payload, filters) => {
+  return useQuery(
+    ['careerSite', { ...filters }],
+    () => (
+      withTracing(getLookerData, payload)
+    ),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!payload && (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY))
+    },
+  );
+}
