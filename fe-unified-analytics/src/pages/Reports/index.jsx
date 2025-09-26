@@ -1103,9 +1103,9 @@ const Reports = ({
             
             const reportAllowedFilters = getReportAllowedFilters(tab.productKey);
             if (reportAllowedFilters?.length) {
-              const commonFilters = [...COMMON_GLOBAL_FILTERS, ...reportAllowedFilters];
+              const commonFilters = new Set([...COMMON_GLOBAL_FILTERS, ...reportAllowedFilters]);
               Object.keys(params).forEach((paramKey) => {
-                if (!commonFilters.includes(paramKey)) {
+                if (!commonFilters.has(paramKey)) {
                   delete params[paramKey];
                 }
               });
