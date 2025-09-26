@@ -291,7 +291,7 @@ export const JOB_SITE_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
-  isActive: (location) => location.pathname.includes(JOB_SITE_ROUTE)
+  isActive: (location) => location.pathname === JOB_SITE_ROUTE
 }
 
 export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
@@ -305,7 +305,7 @@ export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
-  isActive: (location) => location.pathname.includes(JOB_SITE_ROUTE) || location.pathname.includes(CAREER_SITE_ROUTE)
+  isActive: (location) => location.pathname === JOB_SITE_ROUTE || location.pathname === CAREER_SITE_ROUTE
 }
 
 export const SOCIAL_ANALYTICS_IDENTIFIERS = {
