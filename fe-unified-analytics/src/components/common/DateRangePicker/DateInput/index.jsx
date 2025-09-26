@@ -51,7 +51,7 @@ class DateInput extends PureComponent {
     if(!isWithinInterval(value, {start: minDate, end: maxDate})){
       this.setState({ 
         invalid: true , 
-        invalidText: isBefore(value, minDate) ? "Select dates starting from 2022 onward" : "Select a date up to today"
+        invalidText: isBefore(parsed, minDate) ? `Select dates starting from ${format(minDate, dateDisplayFormat, dateOptions)} onward` : `Select a date up to ${format(maxDate, dateDisplayFormat, dateOptions)}`
       });
       toggleDateValidity(false);
     }
@@ -114,8 +114,8 @@ class DateInput extends PureComponent {
           onFocus={onFocus}
         />
         {invalid && 
-        <div className='rdrWarningContainer'>
-          <Icon name="error-outline-red" height={16} width={16} style={{ position: 'absolute', right: '10px', top: '8px'}} 
+        <div className='rdrWarningContainer' style={{ position: 'absolute', right: '10px', top: '6px'}}>
+          <Icon name="error-outline-red" height={16} width={16} 
             onMouseOver={() => {
               this.setState({ isErrorIconHovered: true });
             }}
