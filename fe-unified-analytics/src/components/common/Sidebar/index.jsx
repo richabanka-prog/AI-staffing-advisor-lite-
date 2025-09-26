@@ -120,7 +120,7 @@ const Sidebar = ({
         CAREER_SITE_IDENTIFIERS.productKey,
         JOB_SITE_IDENTIFIERS.productKey,
       ].includes(currentProduct.productKey);
-      if (!!doesBothCsJsExist && isCurrentProductCsJs) {
+      if (!!doesBothCsJsExist && isCurrentProductCsJs && currentProduct?.route !== 'reports') {
         setSelectedOption({
           ...CAREER_AND_JOB_SITE_IDENTIFIERS,
           title: CAREER_AND_JOB_SITE_IDENTIFIERS.display,

@@ -95,6 +95,10 @@ import {
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
   MIXPANEL_ATTRIBUTES_KEY,
+  COMMON_GLOBAL_FILTERS,
+  PROGRAMMATIC_IDENTIFIERS,
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate } from "../../utils/dateHelpers"
@@ -160,6 +164,19 @@ const SCHEDULE_DOWNLOAD_OPTIONS = [
   // { name: "Schedule" },
   { name: "Download now" }
 ]
+
+const getReportAllowedFilters = (productKey) => {
+  switch (productKey) {
+    case "PROGRAMMATIC":
+      return PROGRAMMATIC_IDENTIFIERS.globalFilters;
+    case "CS":
+      return CAREER_SITE_IDENTIFIERS.globalFilters;
+    case "CRM":
+      return CRM_IDENTIFIERS.globalFilters;
+    default:
+      return [];
+  }
+};
 
 const Reports = ({
   onAdvancedFilterChange
@@ -1082,6 +1099,16 @@ const Reports = ({
             const params = Object.fromEntries([...searchParams]);
             if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
               delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+            }
+            
+            const reportAllowedFilters = getReportAllowedFilters(tab.productKey);
+            if (reportAllowedFilters?.length) {
+              const commonFilters = new Set([...COMMON_GLOBAL_FILTERS, ...reportAllowedFilters]);
+              Object.keys(params).forEach((paramKey) => {
+                if (!commonFilters.has(paramKey)) {
+                  delete params[paramKey];
+                }
+              });
             }
             const urlSearchParams = "?" + new URLSearchParams(params).toString();
             navigate({
