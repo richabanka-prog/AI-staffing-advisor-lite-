@@ -11,6 +11,7 @@ import {
   EXPANSIONS_REPORT_TITLE,
   TOTAL_STATS_REPORT_TITLE,
   EVENT_REPORT_TITLE,
+  REPORTS_GROUPS,
 } from "../../constants/ReportsConstants"
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
@@ -32,12 +33,12 @@ export const MAX_FREEZE_LENGTH = 4
 export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS
   const VIEW = REPORTS_CONFIG_MAP[type].VIEW
-  const init = [...METRIC_GROUP].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
+  const init = [...METRIC_GROUP].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt })) }))
   if (!metrics?.length) return init
   const keys = metrics
     .filter(item => Boolean(item[key]))
     .filter(item => !FIELDS_TO_REMOVE.some(field => field.toLocaleLowerCase() === item[key].toLocaleLowerCase()))
-    .map((item) => ({ id: JSON.stringify(item), name: item[key], type: item[typeKey] }))
+    .map((item) => ({ name: item[key], type: item[typeKey] }))
   let customCount = 1, tthCount = 1
   const finalMetrics = keys.reduce((acc, item) => {
     const metricType = item.type
@@ -126,6 +127,7 @@ export const getLookerFiltersFromParams = ({
     [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
     [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
     [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
     [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
     [LOOKER_FILTER_KEYS.DATE]: date = "this month",
     [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: exchangeVisibility = EXCHANGE_VISIBILITY_VALUES.CLOSE
@@ -138,6 +140,7 @@ export const getLookerFiltersFromParams = ({
     [globalFiltersMap.CLIENT_ID]: clientId,
     [globalFiltersMap.CAMPAIGN_ID]: campaignId,
     [globalFiltersMap.JOB_GROUP_ID]: jobGroupId,
+    [globalFiltersMap.SITE_ID]: siteId,
     ...(!!globalFiltersMap.CURRENCY_RATE && { [globalFiltersMap.CURRENCY_RATE]: currency }),
     [globalFiltersMap.DATE]: date,
     ...(!!globalFiltersMap.EXCHANGE_VISIBILITY && { [globalFiltersMap.EXCHANGE_VISIBILITY]: exchangeVisibility }),
@@ -274,4 +277,46 @@ export const parseColumnOrder = ({ dimensions, metrics, order }) => {
       ]
     }
   ]
+}
+
+export const constructTabsInReportsDropdown = (tabs) => {
+  if(!tabs?.length) return [];
+  const formattedTabs = tabs.map(tab => ({
+    display: tab.title,
+    id: tab.title,
+    redirect: tab.redirect,
+    route: tab.route,
+    group: tab.group,
+    disabled: tab.disabled || false,
+    disabledText: tab.disabledText || ""
+  }));
+  const tabsInReportsDropdown = REPORTS_GROUPS.map(group => ({
+    title: group + " reports",
+    options: formattedTabs.filter(tab => tab.group === group)
+  }));
+  // remove the groups which doesn't have any tabs in it
+  const filteredTabsInReportsDropdown = tabsInReportsDropdown.filter(group => group.options.length > 0);
+  return filteredTabsInReportsDropdown;
+}
+
+export const searchBoxContainerStyle = {
+  borderRadius: "4px 4px 0 0", 
+  border: "none", 
+  borderBottom: "1px solid #E0E0E0",
+}
+
+export const multiLevelDropdownContainerStyle = {
+  position: "absolute",
+  top: "44px",
+  left: "0",
+  zIndex: 1000,
+  width: "336px",
+  border: "1px solid #E2E8F0",
+  borderRadius: "4px",
+  boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.06), 0px 1px 3px 0px rgba(0, 0, 0, 0.10)",
+  padding:"4px",
+}
+
+export const sectionsContainerStyle = {
+  padding:"12px 0px"
 }

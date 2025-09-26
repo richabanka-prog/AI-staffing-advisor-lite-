@@ -192,7 +192,7 @@ export const CAREER_SITE_IDENTIFIERS = {
     productTitle: CAREER_SITE_PRODUCT_TITLE,
     productText: CAREER_SITE_PRODUCT_TEXT
   },
-  isActive: (location) => location.pathname.includes(CAREER_SITE_ROUTE),
+  isActive: (location) => location.pathname === CAREER_SITE_ROUTE,
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey)
@@ -221,7 +221,7 @@ export const CRM_IDENTIFIERS = {
     productTitle: CRM_PRODUCT_TITLE,
     productText: CRM_PRODUCT_TEXT
   },
-  isActive: (location) => location.pathname.includes(CRM_ROUTE),
+  isActive: (location) => location.pathname === CRM_ROUTE,
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
@@ -409,6 +409,78 @@ export const DATE_OPTIONS = [
     display: "Week",
     expandable: true,
     getDateFilterString: () => ""
+  },
+  // {
+  //   key: "this week",
+  //   display: "This week",
+  //   getDateRange: () => {
+  //     try {
+  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+  //       return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
+  //     } catch (e) {
+  //       return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
+  //     }
+  //   },
+  //   getDateFilterString: () => {
+  //     try {
+  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+  //       return `${formatDate(
+  //         startOfWeek(new Date(), { weekStartsOn }),
+  //         "start"
+  //       )} to ${formatDate(new Date(), "end")}`;
+  //     } catch (e) {
+  //       return `${formatDate(
+  //         startOfWeek(new Date(), { weekStartsOn: 1 }),
+  //         "start"
+  //       )} to ${formatDate(new Date(), "end")}`;
+  //     }
+  //   },
+  // },
+  {
+    key: "last week",
+    display: "Last week",
+    getDateRange: () => {
+      try {
+        const today = new Date();
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+        return [startOfLastWeek, endOfLastWeek];
+      } catch (e) {
+        const today = new Date();
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn: 1,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+        return [startOfLastWeek, endOfLastWeek];
+      }
+    },
+    getDateFilterString: () => {
+      try {
+        const today = new Date();
+        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+          endOfLastWeek,
+          "end"
+        )}`;
+      } catch (e) {
+        const today = new Date();
+        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+          weekStartsOn: 1,
+        });
+        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+          endOfLastWeek,
+          "end"
+        )}`;
+      }
+    },
   },
   {
     key: "this month",
@@ -722,4 +794,9 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   JOB_GROUP_NAME: 'JOB_GROUP_NAME',
   WIDGET_NAME: 'WIDGET_NAME',
   FILTERS: 'FILTERS'
+}
+
+export const REPORTS_TABS = {
+  MAX_LIMIT: '4',
+  MIN_LIMIT: '1',
 }

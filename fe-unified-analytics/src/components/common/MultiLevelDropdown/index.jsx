@@ -1,10 +1,14 @@
 import React, { useMemo, useRef, useState } from 'react';
 
 import {
+  DisableAllText,
+  DisableAllTextContainer,
   EmptyContainer,
   Line,
   MultiLevelDropdownContainer,
   Option,
+  OptionContainer,
+  OptionHoverContainer,
   OptionsContainer,
   Sections,
   SectionsContainer,
@@ -25,10 +29,19 @@ const MultiLevelDropdown = ({
   selected,
   className,
   onSelect,
-  onClose
+  onClose,
+  searchBoxContainerStyle = {},
+  multiLevelDropdownContainerStyle = {},
+  sectionsContainerStyle = {},
+  disableAll = false,
+  disableAllHeadingText = "",
+  disableAllHoverText = "",
+  searchBoxAutoFocus = false
 }) => {
   const [searchText, setSearchText] = useState("")
+  const [isOptionHover, toggleOptionHoverId] = useState(null)
   const wrapperRef = useRef(null)
+  const [position, setPosition] = useState("bottom")
 
   const filteredSections = useMemo(() => {
     if (!searchText) return sections
@@ -47,48 +60,73 @@ const MultiLevelDropdown = ({
   });
 
   return (
-    <MultiLevelDropdownContainer className={className} ref={wrapperRef}>
+    <MultiLevelDropdownContainer
+      className={className}
+      ref={wrapperRef}
+      style={multiLevelDropdownContainerStyle}
+    >
       <SearchBox
         placeholder={placeholder}
         clearIcon={false}
         onChange={setSearchText}
+        searchBoxContainerStyle={searchBoxContainerStyle}
+        autoFocus={searchBoxAutoFocus}
       />
+      {disableAll && filteredSections?.length > 0 && (
+        <DisableAllTextContainer>
+          <DisableAllText>{disableAllHeadingText}</DisableAllText>
+        </DisableAllTextContainer>
+      )}
       <Sections>
-        {
-          !!filteredSections?.length && filteredSections.map(section => (
-            <SectionsContainer key={section.title}>
+        {!!filteredSections?.length &&
+          filteredSections.map((section) => (
+            <SectionsContainer key={section.title} style={sectionsContainerStyle}>
               <TitleContainer>
                 <Title>{section?.title || ""}</Title>
                 <Line />
               </TitleContainer>
-              {
-                !!section?.options?.length && (
-                  <OptionsContainer>
-                    {
-                      section.options?.map(option => (
-                        <Option
-                          key={option.id}
-                          active={option.id === selected?.id && selectedSection?.name === section?.title}
-                          onClick={() => onSelect(option)}
-                        >
-                          {option.display}
-                        </Option>
-                      ))
-                    }
-                  </OptionsContainer>
-                )
-              }
+              {!!section?.options?.length && (
+                <OptionsContainer>
+                  {section.options?.map((option, index) => (
+                    <OptionContainer key={option.id}>
+                      <Option
+                        active={
+                        option.id === selected?.id &&
+                        selectedSection?.name === section?.title
+                      }
+                      onClick={() => (!option.disabled && !disableAll) && onSelect(option)}
+                      disabled={option.disabled || disableAll || false}
+                      onMouseEnter={(e) => {
+                        toggleOptionHoverId(option.id)
+                        const childRect = e.currentTarget.getBoundingClientRect();
+                        const parentRect = wrapperRef.current.getBoundingClientRect();
+
+                        const spaceBelow = parentRect.bottom - childRect.bottom;
+                        if (spaceBelow < childRect.height) {
+                          setPosition("top");
+                        } else {
+                          setPosition("bottom");
+                        }
+                      }}
+                      onMouseLeave={() => toggleOptionHoverId(null)}
+                    >
+                        {option.display}
+                      </Option>
+                      {(option.disabled || disableAll) && isOptionHover === option.id && <OptionHoverContainer position={position}>
+                        {disableAll ? disableAllHoverText : option.disabledText}
+                      </OptionHoverContainer>}
+                    </OptionContainer>
+                  ))}
+                </OptionsContainer>
+              )}
             </SectionsContainer>
-          ))
-        }
+          ))}
       </Sections>
-      {
-        (!filteredSections?.length) && (
-          <EmptyContainer>
-            <EmptyText text={emptyPlaceholder} />
-          </EmptyContainer>
-        )
-      }
+      {!filteredSections?.length && (
+        <EmptyContainer>
+          <EmptyText text={emptyPlaceholder} />
+        </EmptyContainer>
+      )}
     </MultiLevelDropdownContainer>
   );
 }

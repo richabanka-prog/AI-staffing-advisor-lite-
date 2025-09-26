@@ -28,7 +28,9 @@ const MultiselectList = ({
   const handleSelect = (option, title) => {
     const isSelected = value.find(item => item.title === title)
     if (!!isSelected) {
-      const isOptSelected = isSelected.options.find(item => JSON.stringify(item) === JSON.stringify(option))
+      const isOptSelected = isSelected.options.find(item => {
+        return JSON.stringify(item) === JSON.stringify(option)
+      })
       if (!!isOptSelected) {
         const toUpdate = (() => {
           if (isSelected.options.length === 1) {

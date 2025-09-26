@@ -79,3 +79,11 @@ export const Arrow = styled.div`
   border-right: 10px solid transparent;
   border-bottom: 10px solid #e2e8f0;
 `;
+
+export const CloseButton = styled.div`
+  /* position: absolute;
+  top: 20;
+  right: 0; */
+  cursor: pointer;
+  /* z-index: 10; */
+`;

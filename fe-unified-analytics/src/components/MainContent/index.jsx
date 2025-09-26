@@ -57,9 +57,9 @@ function MainContent({
   return (
     <MainContentContainer>
       <Routes>
-        <Route path="reports/*" element={<Reports
+        {/* <Route path="reports/*" element={<Reports
           onAdvancedFilterChange={onAdvancedFilterChange}
-        />} />
+        />} /> */}
         <Route
           path={JOB_QUALITY_ROUTE_IDENTIFIER}
           element={

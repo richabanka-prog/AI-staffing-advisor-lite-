@@ -45,6 +45,9 @@ import {
   ButtonsDropdownContainer,
   PaginationTextContainer,
   PaginationContainer,
+  SelectMoreButtonContainer,
+  SelectMoreButtonText,
+  SelectMoreContainer,
 } from './styles'
 
 import CampaignPerformanceReport from './CampaignPerformance';
@@ -65,6 +68,7 @@ import Button from '../../components/common/Button';
 import Pagination from '../../components/common/Pagination';
 import ReportDownloadForm from './ReportDownloadForm';
 import SaveOrSchedule from '../../components/common/SaveSchedule';
+import CareerSiteReport from './CareerSite';
 
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
@@ -78,7 +82,11 @@ import {
   CAMPAIGN_PERFORMANCE_VIEW,
   JOB_PERFORMANCE_VIEW,
   TOTAL_STATS_REPORT_TITLE,
-  TOTAL_STATS_VIEW
+  TOTAL_STATS_VIEW,
+  CAREER_SITE_REPORT_TITLE,
+  TABS_IN_DISPLAY_MAX_LIMIT,
+  TABS_IN_DISPLAY_MIN_LIMIT,
+  CRM_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -100,6 +108,8 @@ import {
   EVENT_REPORT_ROUTE_IDENTIFIER,
   TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE,
+  CAREER_SITE_REPORT_ROUTE_IDENTIFIER,
+  CRM_REPORT_ROUTE_IDENTIFIER,
 } from '../../constants/AppRoutes';
 import { getReportsDownloadUsingRunInlineQuery } from '../../services/apis';
 import {
@@ -112,7 +122,11 @@ import {
   parseUTMTags,
   getColumnsFromFilters,
   checkMetricsLoadState,
-  parseColumnOrder
+  parseColumnOrder,
+  constructTabsInReportsDropdown,
+  searchBoxContainerStyle,
+  multiLevelDropdownContainerStyle,
+  sectionsContainerStyle
 } from './helpers';
 import {
   useFetchCampaignPerformanceMetrics,
@@ -136,6 +150,9 @@ import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
 import useInterval from '../../utils/useInterval';
 import Nav from './Nav';
+import MultiLevelDropdown from '../../components/common/MultiLevelDropdown';
+import DisabledReportState from './DisabledReportState';
+import CRMReport from './CRM';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -151,9 +168,10 @@ const Reports = ({
   let location = useLocation()
   const navigate = useNavigate();
 
-  const { hierarchy, views, publisherFilter, exchangeVisibility, models } =
+  const { hierarchy, views, publisherFilter, exchangeVisibility, models , products} =
     useGlobalDataStore(
       useShallow((state) => ({
+        products: state.products,
         hierarchy: state.hierarchy,
         views: state.views,
         publisherFilter: state.publisherFilter,
@@ -198,6 +216,9 @@ const Reports = ({
   const [downloadFormat, setDownloadFormat] = useState("")
   const [locationState, setLocationState] = useState(null)
   const prevFilters = useRef(null);
+  const [isSelectMoreOpen, toggleSelectMore] = useState(false);
+  const [tabsInDisplay, setTabsInDisplay] = useState([]);
+  const [tabsInReportsDropdown, setTabsInReportsDropdown] = useState([]);
 
   const {
     data: { data: campaignMetrics = [] } = {},
@@ -281,7 +302,40 @@ const Reports = ({
   };
 
   const handleColumnSelection = (columns) => {
-    setColumnSelections(columns)
+    if(selectedTab === CAREER_SITE_REPORT_TITLE) {
+      let selectedDimensions = columns.dimensions;
+      let selectedOrder = columns.order;
+
+    const hasDSP = selectedDimensions.flatMap((item) => item.options).some((item) => item.name === "DSP");
+
+    if (hasDSP) {
+      selectedDimensions = selectedDimensions.map((item) => ({
+        ...item,
+        options: item.options.filter(
+          (opt) => opt.name !== "Page name" && opt.name !== "Page URL"
+        ),
+      }));
+      selectedOrder = selectedOrder.map((group) => ({
+        ...group,
+        options: group.options.filter(
+          (opt) => opt.name !== "Page name" && opt.name !== "Page URL"
+        ),
+      }));
+    }
+
+    setColumnSelections({
+      ...columns,
+      dimensions: selectedDimensions,
+      metrics: columns.metrics,
+      order: parseColumnOrder({
+        dimensions: selectedDimensions,
+        metrics: columns.metrics,
+        order: selectedOrder,
+      }),
+    });
+    } else {
+      setColumnSelections(columns)
+    }
     toggleColumnSelection(false)
     if (globalFilters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
       setViewMode("update")
@@ -398,7 +452,9 @@ const Reports = ({
     if (selectedTab === JOB_SPONSORSHIP_REPORT_TITLE) metrics = jobSponsorshipMetricKeys;
     if (selectedTab === EXPANSIONS_REPORT_TITLE) metrics = expansionsMetricKeys;
     if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
-    if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys
+    if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys;
+    if (selectedTab === CAREER_SITE_REPORT_TITLE) metrics = REPORTS_CONFIG_MAP[selectedTab].METRICS;
+    if (selectedTab === CRM_REPORT_TITLE) metrics = REPORTS_CONFIG_MAP[selectedTab].METRICS;
 
     return metrics
       .filter(item => item.title !== "Goals")
@@ -421,6 +477,8 @@ const Reports = ({
     if (selectedTab === EXPANSIONS_REPORT_TITLE) metrics = expansionsMetricKeys;
     if (selectedTab === EVENT_REPORT_TITLE) metrics = eventMetricKeys;
     if (selectedTab === TOTAL_STATS_REPORT_TITLE) metrics = totalStatsMetricKeys
+    if (selectedTab === CAREER_SITE_REPORT_TITLE) metrics = REPORTS_CONFIG_MAP[selectedTab].METRICS
+    if (selectedTab === CRM_REPORT_TITLE) metrics = REPORTS_CONFIG_MAP[selectedTab].METRICS
 
     return metrics
       .filter(item => item.title !== "Goals")
@@ -483,8 +541,7 @@ const Reports = ({
       const config = REPORTS_CONFIG_MAP[selectedTab]
       const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
         .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
-      let defaultMetrics = config.DEFAULT_COLUMNS.metrics.map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
-
+      let defaultMetrics = config.DEFAULT_COLUMNS.metrics.map(item => ({ ...item, options: item.options.map(opt => ({ ...opt })) }))
       return {
         dimensions: defaultDimensions,
         metrics: defaultMetrics,
@@ -508,7 +565,7 @@ const Reports = ({
   ])
 
   const advancedFilterOptions = useMemo(() => {
-    if (!selectedTab) return []
+    if (!selectedTab || selectedTab === CAREER_SITE_REPORT_TITLE || selectedTab === CRM_REPORT_TITLE) return []
 
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
@@ -564,6 +621,18 @@ const Reports = ({
     return jobFilters
   }, [publisherFilter, dimensions, cifFields, selectedTab, UTMTags])
 
+  const tabs = useMemo(() => {
+    return REPORTS_TABS.filter(item => {
+      if(!products.some((p)=> p.productKey === item.productKey)){
+        return false;
+      }
+      if ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)) {
+        return false;
+      }
+      return true;
+    });
+  }, [products, publisherFilter]);
+
   useEffect(() => {
     if (!selectedTab) return
     const params = Object.fromEntries([...searchParams]);
@@ -576,6 +645,7 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+      [LOOKER_FILTER_KEYS.SITE_ID]: siteId,
       [LOOKER_FILTER_KEYS.DATE]: date,
     } = params || {};
 
@@ -586,6 +656,7 @@ const Reports = ({
       clientId !== prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
       campaignId !== prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
       jobGroupId !== prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
+      siteId !== prev?.[LOOKER_FILTER_KEYS.SITE_ID] ||
       selectedTab !== prev?.selectedTab
     )
     if (shouldClear) {
@@ -595,7 +666,6 @@ const Reports = ({
       setLookFilters(lf => ({ ...lf, ...filters }))
     }
     if (date) {
-      if (selectedDate) return
       const [d1, d2] = date.split(" to ");
       const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
       const end = parse(d2?.split(" ")[0], "yyyy-MM-dd", new Date());
@@ -603,11 +673,40 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [searchParams, selectedTab, selectedDate]);
+  }, [searchParams, selectedTab]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
+
+    const isTabInReportsDropdown = tabsInReportsDropdown.some(item => item.title === toSet)
+    // removing the tab from the reports dropdown and adding it to the display
+    if (isTabInReportsDropdown) {
+      const tabToAddInDisplay = tabs.find(t => t.title === toSet);
+      if (tabToAddInDisplay) {
+        const updatedTabsInReportsDropdown = tabsInReportsDropdown
+          .filter(t => t.title !== toSet)
+          .map(t => ({
+            ...t,
+            disabled: t?.disabledText && isClientReportsDisabled
+          }));
+  
+        const updatedTabsInDisplay = [...tabsInDisplay, tabToAddInDisplay];
+
+        setTabsInReportsDropdown(updatedTabsInReportsDropdown);
+        setTabsInDisplay(updatedTabsInDisplay);
+        localStorage.setItem('tabsInReportsDropdown', JSON.stringify(updatedTabsInReportsDropdown));
+        localStorage.setItem('tabsInDisplay', JSON.stringify(updatedTabsInDisplay));
+      }
+    }  
+
+    // handling enable / disable of tabs in reports dropdown
+    if(tabsInReportsDropdown.length > 0 && !isTabInReportsDropdown) {
+      const updatedTabsInReportsDropdown = tabsInReportsDropdown.map(t => ({...t, disabled: t?.disabledText && isClientReportsDisabled}));
+      setTabsInReportsDropdown(updatedTabsInReportsDropdown);
+      localStorage.setItem('tabsInReportsDropdown', JSON.stringify(updatedTabsInReportsDropdown));
+    }
+
     setSelectedTab(toSet)
     if (
       toSet === JOB_PERFORMANCE_REPORT_TITLE
@@ -872,9 +971,6 @@ const Reports = ({
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
-  const tabOptions = REPORTS_TABS
-    .filter(item => ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === false)) ? false : true)
-    .map(item => !!item.disabledText ? { ...item, disabled: isClientReportsDisabled } : item)
 
   const handleTabDropdownModalClose = () => {
     setIsTabDropdownOpen(false);
@@ -892,16 +988,92 @@ const Reports = ({
     setIsColumnSelectionBottomModalOpen(true);
   }
 
+  const handleTabRemoval = (tabToRemove) => {
+    // remove the tab from the tabsInDisplay
+    const updatedTabsInDisplay = tabsInDisplay.filter(tab => tab.title !== tabToRemove.title);
+    setTabsInDisplay(updatedTabsInDisplay);
+    localStorage.setItem('tabsInDisplay', JSON.stringify(updatedTabsInDisplay));
+
+    // add the tab in the tabsInReportsDropdown
+    const tabToAdd = tabs.find(tab => tab.title === tabToRemove.title);
+    const updatedTabsInReportsDropdown = [...tabsInReportsDropdown, {...tabToAdd, disabled: tabToAdd?.disabledText && isClientReportsDisabled}];
+    setTabsInReportsDropdown(updatedTabsInReportsDropdown);
+    localStorage.setItem('tabsInReportsDropdown', JSON.stringify(updatedTabsInReportsDropdown));
+    if(tabToRemove.title === selectedTab) {
+      // set the selected tab to the first tab in the tabsInDisplay
+      const firstTabInDisplay = tabsInDisplay?.filter(tab => tab.title !== tabToRemove.title)[0];
+      setSelectedTab(firstTabInDisplay.title)
+      toggleInitialColumnsSet(false)
+      const params = Object.fromEntries([...searchParams]);
+      if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+        delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+      }
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      navigate({
+        pathname: firstTabInDisplay.redirect,
+        search: urlSearchParams,
+      });
+    }
+  };
+
+  const handleReportAddition = (tab) => {
+    // add the tab in the tabsInDisplay
+    const tabToAdd = tabs.find(t => t.title === tab.display);
+    setTabsInDisplay(prev => [...prev, tabToAdd]);
+    localStorage.setItem('tabsInDisplay', JSON.stringify([...tabsInDisplay, tabToAdd]));
+    // remove the tab from the tabsInReportsDropdown
+    const filteredTabs = tabsInReportsDropdown.filter(t => t.title !== tab.display).map(t => ({...t, disabled: t?.disabledText && isClientReportsDisabled}));
+    setTabsInReportsDropdown(filteredTabs);
+    localStorage.setItem('tabsInReportsDropdown', JSON.stringify(filteredTabs));
+    setSelectedTab(tab.display);
+    toggleInitialColumnsSet(false)
+    toggleSelectMore(false)
+    const params = Object.fromEntries([...searchParams]);
+    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+      delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+    }
+    const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    navigate({
+      pathname: tab.redirect,
+      search: urlSearchParams,
+    });
+  }
+
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
   }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
+
+  useEffect(() => {
+    const savedTabsInDisplay = localStorage.getItem('tabsInDisplay');
+    const savedTabsInReportsDropdown = localStorage.getItem('tabsInReportsDropdown');
+    
+    const tabsCountInLocalStorage = JSON.parse(savedTabsInDisplay)?.length + JSON.parse(savedTabsInReportsDropdown)?.length;
+    if (!!savedTabsInDisplay && !!savedTabsInReportsDropdown && savedTabsInDisplay.length > 0 && tabsCountInLocalStorage === tabs.length) {
+      setTabsInDisplay(JSON.parse(savedTabsInDisplay));
+      setTabsInReportsDropdown(JSON.parse(savedTabsInReportsDropdown));
+    } else {
+      // Default fallback logic if no saved state exists
+      const defaultTabsInDisplay = tabs.slice(0, TABS_IN_DISPLAY_MAX_LIMIT);
+      const defaultTabsInReportsDropdown = tabs
+        .slice(TABS_IN_DISPLAY_MAX_LIMIT)
+        .map(t => ({
+          ...t,
+          disabled: t?.disabledText && isClientReportsDisabled,
+        }));
+  
+      setTabsInDisplay(defaultTabsInDisplay);
+      localStorage.setItem('tabsInDisplay', JSON.stringify(defaultTabsInDisplay));
+      setTabsInReportsDropdown(defaultTabsInReportsDropdown);
+      localStorage.setItem('tabsInReportsDropdown', JSON.stringify(defaultTabsInReportsDropdown));
+    }
+  }, [REPORTS_TABS, tabs]);
 
   return (
     <ReportsContainer>
       <TabContainer>
         <Tab
           options={
-            tabOptions
+            tabsInDisplay
           }
           selected={selectedTab}
           onTabChange={(tab) => {
@@ -917,14 +1089,55 @@ const Reports = ({
               search: urlSearchParams,
             });
           }}
+          enableTabRemoval={tabsInDisplay.length > TABS_IN_DISPLAY_MIN_LIMIT}
+          onTabRemoval={(tab) => {
+            handleTabRemoval(tab)
+          }}
         />
+        <SelectMoreContainer>
+          {tabsInReportsDropdown.length > 0 && <SelectMoreButtonContainer onClick={() => toggleSelectMore(!isSelectMoreOpen)}>
+            <Icon name="plus" height={16} width={16} style={{ filter: "brightness(0) saturate(100%) invert(20%) sepia(58%) saturate(2555%) hue-rotate(215deg) brightness(90%) contrast(90%)" }}/>
+            <SelectMoreButtonText>Select more</SelectMoreButtonText>
+          </SelectMoreButtonContainer>}
+          {isSelectMoreOpen && (
+              <MultiLevelDropdown
+                placeholder="Search report name"
+                className="ReportsDropdown"
+                selectedSection={selectedTab}
+                selected={selectedTab}
+                sections={constructTabsInReportsDropdown(tabsInReportsDropdown)}
+                onClose={() => {toggleSelectMore(false)}}
+                onSelect={(tab) => handleReportAddition(tab)}
+                emptyPlaceholder="No results found"
+                searchBoxContainerStyle={searchBoxContainerStyle}
+                multiLevelDropdownContainerStyle={multiLevelDropdownContainerStyle}
+                sectionsContainerStyle={sectionsContainerStyle}
+                disableAll={tabsInDisplay.length === TABS_IN_DISPLAY_MAX_LIMIT}
+                disableAllHeadingText={`You can open up to ${TABS_IN_DISPLAY_MAX_LIMIT} reports at a time. Please close one to open a new report.`}
+                disableAllHoverText="Close a report to open another."
+                searchBoxAutoFocus={true}
+              />
+          )}
+        </SelectMoreContainer>
       </TabContainer>
       <TabDropdownContainer>
         <TabDropdownButton onClick={handleTabDropdownOpen}>
           <TabDropdownButtonText>{selectedTab}</TabDropdownButtonText> <Icon name="chevron-down" />{" "}
         </TabDropdownButton>
       </TabDropdownContainer>
-      <Content>
+      {isClientReportsDisabled && tabsInDisplay.find(item => item.title === selectedTab)?.disabledText ?
+        (<DisabledReportState
+          selectedTab={selectedTab}
+          disabledReportContainerStyles={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        /> )
+        : 
+        (<Content>
         <FilterContainer>
           <LeftFilters>
             <AdvancedFilters
@@ -1113,6 +1326,40 @@ const Reports = ({
                 onDownload={() => toggleReportDownloadForm(true)}
               />
             } />
+            <Route path={CAREER_SITE_REPORT_ROUTE_IDENTIFIER} element={
+              <CareerSiteReport
+                lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
+                columnSelections={columnsSelected}
+                pinnedColumns={pinnedColumns}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
+                isDownloading={isDownloadingReport}
+                onPinnedColumnsChange={setPinnedColumns}
+                onLoad={toggleLoading}
+                onDownload={() => toggleReportDownloadForm(true)}
+              />
+            } />
+            <Route path={CRM_REPORT_ROUTE_IDENTIFIER} element={
+              <CRMReport
+                lookFilters={lookFilters}
+                advancedFilters={advancedFilterOptions}
+                columnSelections={columnsSelected}
+                pinnedColumns={pinnedColumns}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
+                isDownloading={isDownloadingReport}
+                onPinnedColumnsChange={setPinnedColumns}
+                onLoad={toggleLoading}
+                onDownload={() => toggleReportDownloadForm(true)}
+              />
+            } />
             <Route
               path={""}
               element={
@@ -1160,7 +1407,7 @@ const Reports = ({
             </DownloadContainer>
           )
         }
-      </Content>
+      </Content>)}
       {
         isColumnSelectionOpen && (
           <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>

@@ -40,6 +40,7 @@ const SearchBox = ({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        autoFocus={autoFocus}
       />
       {
         (clearIcon && !!value) && (
