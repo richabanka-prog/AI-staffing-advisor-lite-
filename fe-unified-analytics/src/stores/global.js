@@ -39,6 +39,7 @@ export const useGlobalDataStore = create((set) => ({
     embeddedDashboardLoadTime: null,
     embeddedDashboardQueryTime: null,
     total: null,
+    programmaticAPI: null,
   },
   isFirstLoad: false,
   apiDashboards: null,

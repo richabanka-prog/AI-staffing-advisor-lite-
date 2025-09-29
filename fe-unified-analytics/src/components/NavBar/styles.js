@@ -56,6 +56,35 @@ export const Title = styled.span`
 export const ProfileContainer = styled.div`
   display: flex;
   align-items: center;
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(0.5);
+    }
+    25% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.5);
+    }
+    75% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(0.5);
+    }
+  }
+  
+  .BgIcon {
+    filter: brightness(2);
+    position: absolute;
+    top: 0;
+    right: 20px;
+    height: 18px;
+    width: 18px;
+    animation: pulse 1s infinite;
+    transform-origin: center;
+  }
 `;
 
 export const HamburgerMenuContainer = styled.span`
@@ -161,35 +190,6 @@ export const InsightIconContainer = styled.div`
 		border-radius: 20px;
     filter: brightness(1.5);
 	}
-`;
-
-export const InsightBgIconContainer = styled.div`
-  position: absolute;
-  right: 15px;
-  top: 0;
-  z-index: 1;
-
-  img {
-    filter: brightness(2);
-  }
-
-  @keyframes expand {
-    0% {
-      transform: scale(0);
-    }
-    25% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(2);
-    }
-    75% {
-      transform: scale(1);
-    }
-    100% {
-      transform: scale(0.5);
-    }
-  }
 `;
 
 export const InsightText = styled.span`

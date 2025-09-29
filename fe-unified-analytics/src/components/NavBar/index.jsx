@@ -20,7 +20,6 @@ import {
   RoadmapLogo,
   InsightIconContainer,
   InsightText,
-  InsightBgIconContainer,
 } from "./styles";
 
 import ProfileLogo from "../ProfileLogo";
@@ -60,14 +59,16 @@ const NavBar = ({
   let navigate = useNavigate();
   let location = useLocation();
 
-  const { dashboards, hierarchy } = useGlobalDataStore(
+  const { dashboards, hierarchy, apiDurationTimer } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
       hierarchy: state.hierarchy,
+      apiDurationTimer: state.apiDurationTimer,
     }))
   );
 
   const [animateCopilot, toggleAnimateCopilot] = useState(false);
+  const [animateBgIcon, toggleAnimateBgIcon] = useState(false);
 
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
@@ -102,6 +103,14 @@ const NavBar = ({
       console.log("error in filters", e);
     }
   };
+
+  useEffect(() => {
+    if (!hierarchy || !apiDurationTimer?.programmaticAPI) return;
+    toggleAnimateBgIcon(true);
+    setTimeout(() => {
+      toggleAnimateBgIcon(false);
+    }, 6000);
+  }, [hierarchy, apiDurationTimer?.programmaticAPI]);
 
   // useEffect(() => {
   //   initAppSwitcher();
@@ -199,9 +208,11 @@ const NavBar = ({
                     />
                     <InsightText animate={animateCopilot}>Copilot</InsightText>
                   </InsightIconContainer>
-                  <InsightBgIconContainer>
-                    <Icon name="ai-small" height={18} width={18} />
-                  </InsightBgIconContainer>
+                  {
+                    animateBgIcon && (
+                      <Icon name="ai-small" height={18} width={18} className="BgIcon" />
+                    )
+                  }
                 </div>
               )
             }
