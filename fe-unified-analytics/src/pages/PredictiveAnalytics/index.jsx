@@ -125,6 +125,10 @@ const PredictiveAnalytics = () => {
     return ["83939934-7213-456c-9afb-6275252bc907"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
+  const isInnerGroup = useMemo(() => {
+    return ["255610aa-b5b5-4847-811a-06f0561ef177"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+  }, [globalFilters])
+
   useEffect(() => {
     if (!!clientDateRange?.length) {
       const maxDate = parseDateToCurrentTimezone(clientDateRange?.[0]?.["Max Date"])
@@ -202,7 +206,7 @@ const PredictiveAnalytics = () => {
             </TabsContainer>
             <Body>
               {
-                (isAdecco || isAMS || isKelly || isDemo) && (
+                (isAdecco || isAMS || isKelly || isDemo || isInnerGroup) && (
                   <Routes>
                     <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
                       <Overview
@@ -293,7 +297,7 @@ const PredictiveAnalytics = () => {
                 )
               }
               {
-                !isAdecco && !isAMS && !isKelly && (
+                (!isAdecco && !isAMS && !isKelly && !isDemo && !isInnerGroup) && (
                   <EmptyContainer>
                     <h1>Predictive analytics is not available for this account/client</h1>
                   </EmptyContainer>
