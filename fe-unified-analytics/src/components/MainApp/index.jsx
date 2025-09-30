@@ -82,6 +82,10 @@ import {
   MARKET_INSIGHTS_IDENTIFIERS,
   EXCHANGE_VISIBILITY_LS_KEY,
   EXCHANGE_VISIBILITY_VALUES,
+  UA_PRODUCT_ID,
+  IDENTITY_PROVIDER_LS_KEY,
+  EMAIL_LS_KEY,
+  ACCESS_TOKEN_LS_KEY,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -132,6 +136,8 @@ import { Toaster } from "../../pages/CampaignMargin/components/ui/toaster";
 import Reports from "../../pages/Reports";
 import { CONVERSATIONAL_BOT_ID } from "../../constants/Environment";
 import ApplyAnalytics from "../../pages/ApplyAnalytics";
+import { getAccessToken } from "../../services/apis";
+import { logoutAndValidate } from "../../helpers/authHelper";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -214,7 +220,7 @@ function MainApp() {
     embeddedDashboard: null
   })
 
-  const { refetch: refetchAccessToken } = useFetchAccessToken(buildAccessTokenPayload());
+  useFetchAccessToken(buildAccessTokenPayload());
 
   const { data: { data: lookerAccessToken } = {} } =
     useFetchLookerAccessToken();
@@ -762,6 +768,28 @@ function MainApp() {
     [views, searchParams, setViewMode]
   );
 
+  const handleUnauthorizedFromBot = async () => {
+    const payload = {
+      email: getItemFromLocalStorage(EMAIL_LS_KEY),
+      productId: UA_PRODUCT_ID,
+    };
+
+    const identityProvider = getItemFromLocalStorage(IDENTITY_PROVIDER_LS_KEY);
+    if (!!identityProvider) {
+      payload['identityProvider'] = identityProvider
+    }
+
+    try {
+      const response = await getAccessToken(payload);
+      if (response?.data?.accessToken) {
+        setItemInLocalStorage(ACCESS_TOKEN_LS_KEY, response.data.accessToken)
+      }
+    } catch (error) {
+      console.log({ error })
+      logoutAndValidate();
+    }
+  }
+
   const defaultRoute = (() => {
     if (!products?.length) return "";
     const programmatic = products.find(
@@ -803,10 +831,7 @@ function MainApp() {
           }}
           isOpen={isChatbotOpen}
           onClose={() => toggleChatbot(false)}
-          onUnauthorized={function refetch() {
-            console.log("onUnauthorized")
-            // refetchAccessToken({ throwOnError: true, cancelRefetch: true })
-          }}
+          onUnauthorized={handleUnauthorizedFromBot}
         />
         {!isRoadmapRoute && (
           <Sidebar
