@@ -227,7 +227,7 @@ export const formatUAData = ({
   switch (unit) {
     case "currency": {
       const maxDec = column.toLocaleLowerCase().includes("spend")
-        ? 0
+        ? 1
         : maxDecimal;
       const minDec = column.toLocaleLowerCase().includes("spend")
         ? 0
