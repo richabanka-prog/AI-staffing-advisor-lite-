@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   useSearchParams,
   useNavigate,
@@ -59,11 +59,16 @@ const NavBar = ({
   let navigate = useNavigate();
   let location = useLocation();
 
-  const { dashboards } = useGlobalDataStore(
+  const { dashboards, hierarchy, apiDurationTimer } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
+      hierarchy: state.hierarchy,
+      apiDurationTimer: state.apiDurationTimer,
     }))
   );
+
+  const [animateCopilot, toggleAnimateCopilot] = useState(false);
+  const [animateBgIcon, toggleAnimateBgIcon] = useState(false);
 
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
@@ -98,6 +103,14 @@ const NavBar = ({
       console.log("error in filters", e);
     }
   };
+
+  useEffect(() => {
+    if (!hierarchy || !apiDurationTimer?.programmaticAPI) return;
+    toggleAnimateBgIcon(true);
+    setTimeout(() => {
+      toggleAnimateBgIcon(false);
+    }, 6000);
+  }, [hierarchy, apiDurationTimer?.programmaticAPI]);
 
   // useEffect(() => {
   //   initAppSwitcher();
@@ -181,15 +194,26 @@ const NavBar = ({
         {!showRoadmapIframe && (
           <>
             {
-              isInsightsFeatureEnabled && (
-                <InsightIconContainer onClick={onCopilotSelect}>
-                  <Icon
-                    name="insightsIcon"
-                    className="colpilot-icon"
-                    style={{ height: 20, width: 20, filter: "brightness(2)" }}
-                  />
-                  <InsightText>Copilot</InsightText>
-                </InsightIconContainer>
+              (isInsightsFeatureEnabled && !!hierarchy) && (
+                <div style={{ position: "relative", overflow: "visible" }}>
+                  <InsightIconContainer
+                    onClick={onCopilotSelect}
+                    animate={animateCopilot}
+                    onMouseEnter={() => toggleAnimateCopilot(true)}
+                    onMouseLeave={() => toggleAnimateCopilot(false)}
+                  >
+                    <Icon
+                      name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
+                      style={{ height: 20, width: 20, filter: "brightness(2)" }}
+                    />
+                    <InsightText animate={animateCopilot}>Copilot</InsightText>
+                  </InsightIconContainer>
+                  {/* {
+                    animateBgIcon && (
+                      <Icon name="ai-small" height={18} width={18} className="BgIcon" />
+                    )
+                  } */}
+                </div>
               )
             }
             {isRoadmapFeatureEnabled && (
@@ -224,7 +248,7 @@ const NavBar = ({
           </>
         )}
       </ProfileContainer>
-    </NavBarContainer>
+    </NavBarContainer >
   );
 };
 

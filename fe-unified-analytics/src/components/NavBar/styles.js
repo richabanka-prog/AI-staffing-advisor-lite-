@@ -56,6 +56,35 @@ export const Title = styled.span`
 export const ProfileContainer = styled.div`
   display: flex;
   align-items: center;
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(0.5);
+    }
+    25% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.5);
+    }
+    75% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(0.5);
+    }
+  }
+  
+  .BgIcon {
+    filter: brightness(2);
+    position: absolute;
+    top: 0;
+    right: 20px;
+    height: 18px;
+    width: 18px;
+    animation: pulse 1s infinite;
+    transform-origin: center;
+  }
 `;
 
 export const HamburgerMenuContainer = styled.span`
@@ -102,29 +131,69 @@ export const RoadmapLogo = styled.div`
   }
 `;
 export const InsightIconContainer = styled.div`
-  cursor: pointer;
-  width: 108px;
-  height: 32px;
+  background-color:  ${({ animate }) => animate ? "transparent" : "#FFFFFF"};
+  position: relative;
+	z-index: 0;
+	width: 108px;
+	height: 36px;
+	border-radius: 20px;
+	overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 30px;
-  background: #EDF2F7;
-  gap: 8px;
+  gap: 0.5rem;
   margin-right: 20px;
+  overflow: hidden;
+  cursor: pointer;
 
   &:hover {
     scale: 1.05;
     transition: scale 0.2s ease-in-out;
   }
 
-  @media screen and ${devices.mobile} {
-    display: none;
+  @keyframes rotate {
+    100% {
+      transform: rotate(1turn);
+    }
   }
+
+  &::before {
+    display: ${({ animate }) => animate ? "block" : "none"};
+		content: '';
+		position: absolute;
+		z-index: -2;
+		left: -50%;
+		top: -50%;
+		width: 200%;
+		height: 200%;
+		border: 1.5px solid;
+    background-color: transparent;
+		background-repeat: no-repeat;
+		background-size: 50% 50%, 50% 50%;
+		background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+		background-image: linear-gradient(#ffffffBF, #ffffffBF);
+		animation: rotate 2s linear infinite;
+	}
+	
+	&::after {
+    display: ${({ animate }) => animate ? "block" : "none"};
+		content: '';
+		position: absolute;
+		z-index: -1;
+		left: 1px;
+		top: 1px;
+    padding: 0.5rem 1rem;
+		width: calc(100% - 2px);
+		height: calc(100% - 2px);
+    background: linear-gradient(115.64deg, #1976D2 -35.94%, #283593 30.57%, #EC407A 168.42%);
+    box-shadow: 0px 0px 8px 0px #FFFFFF1A;
+		border-radius: 20px;
+    filter: brightness(1.5);
+	}
 `;
 
 export const InsightText = styled.span`
-  color: #131A39;
+  color: ${({ animate }) => animate ? "#FFFFFF" : "#131A39"};
   font-size: 14px;
   font-weight: 600;
   line-height: 36px;

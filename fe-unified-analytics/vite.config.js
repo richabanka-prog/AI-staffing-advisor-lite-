@@ -64,6 +64,12 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/smp/, ""),
       },
+      "/conversational": {
+        target: "https://conversational-analytics-service.prod.joveo.com",
+        changeOrigin: true,
+        // secure: false,
+        rewrite: path => path.replace(/^\/conversational/, '')
+      },
     },
   },
 });

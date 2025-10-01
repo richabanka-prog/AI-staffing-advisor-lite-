@@ -40,6 +40,7 @@ import CareerAndJobSite from "../../pages/CareerAndJobSite";
 import InsightSidebar from "../InsightSidebar";
 import Roadmap from "../../pages/Roadmap";
 import Nav from "../../pages/Reports/Nav";
+import StaffingAnalytics from "../../pages/StaffingAnalytics";
 
 import {
   getItemFromLocalStorage,
@@ -81,6 +82,10 @@ import {
   MARKET_INSIGHTS_IDENTIFIERS,
   EXCHANGE_VISIBILITY_LS_KEY,
   EXCHANGE_VISIBILITY_VALUES,
+  UA_PRODUCT_ID,
+  IDENTITY_PROVIDER_LS_KEY,
+  EMAIL_LS_KEY,
+  ACCESS_TOKEN_LS_KEY,
 } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
@@ -109,6 +114,7 @@ import {
   SOCIAL_ANALYTICS_ROUTE,
   CAMPAIGN_MARGIN_ROUTE,
   PREDICTIVE_ANALYTICS_ROUTE,
+  APPLY_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -122,13 +128,16 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import Mixpanel from "../../services/MixPanel";
 import { getSections } from "../common/Sidebar/helpers";
 import { useFetchRoadmapFeatures } from "../../api/roadmap";
-import StaffingAnalytics from "../../pages/StaffingAnalytics";
 import SocialAnalytics from "../../pages/SocialAnalytics";
 import CampaignManager from "../../pages/CampaignMargin";
 import PredictiveAnalytics from "../../pages/PredictiveAnalytics";
 import { TooltipProvider } from "../../pages/CampaignMargin/components/ui/tooltip";
 import { Toaster } from "../../pages/CampaignMargin/components/ui/toaster";
 import Reports from "../../pages/Reports";
+import { CONVERSATIONAL_BOT_ID } from "../../constants/Environment";
+import ApplyAnalytics from "../../pages/ApplyAnalytics";
+import { getAccessToken } from "../../services/apis";
+import { logoutAndValidate } from "../../helpers/authHelper";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -254,7 +263,7 @@ function MainApp() {
     disable: !isRoadmapFeatureEnabled,
   });
 
-  const isInsightsFeatureEnabled = !!userMetadata?.showInsights && location.pathname === PROGRAMMATIC_ROUTE;
+  const isInsightsFeatureEnabled = location.pathname === PROGRAMMATIC_ROUTE && !!userMetadata?.showInsights
 
   const isMediaPlannerRoute = location.pathname.includes(
     MEDIA_PLANNER_ROUTE_IDENTIFIER
@@ -759,6 +768,28 @@ function MainApp() {
     [views, searchParams, setViewMode]
   );
 
+  const handleUnauthorizedFromBot = async () => {
+    const payload = {
+      email: getItemFromLocalStorage(EMAIL_LS_KEY),
+      productId: UA_PRODUCT_ID,
+    };
+
+    const identityProvider = getItemFromLocalStorage(IDENTITY_PROVIDER_LS_KEY);
+    if (!!identityProvider) {
+      payload['identityProvider'] = identityProvider
+    }
+
+    try {
+      const response = await getAccessToken(payload);
+      if (response?.data?.accessToken) {
+        setItemInLocalStorage(ACCESS_TOKEN_LS_KEY, response.data.accessToken)
+      }
+    } catch (error) {
+      console.log({ error })
+      logoutAndValidate();
+    }
+  }
+
   const defaultRoute = (() => {
     if (!products?.length) return "";
     const programmatic = products.find(
@@ -787,15 +818,20 @@ function MainApp() {
           onCopilotSelect={() => toggleChatbot(!isChatbotOpen)}
         />
         <ChatBot
+          botId={CONVERSATIONAL_BOT_ID}
+          hierarchy={hierarchy?.[PROGRAMMATIC_IDENTIFIERS?.productKey]}
           entityFilters={{
             "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
             "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
             "CLIENT": globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
             "CAMPAIGN": globalFilters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
             "JOBGROUP": globalFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
+            "CURRENCY": globalFilters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
+            "DATE": globalFilters?.[LOOKER_FILTER_KEYS.DATE] || "",
           }}
           isOpen={isChatbotOpen}
           onClose={() => toggleChatbot(false)}
+          onUnauthorized={handleUnauthorizedFromBot}
         />
         {!isRoadmapRoute && (
           <Sidebar
@@ -890,6 +926,12 @@ function MainApp() {
                   <Toaster />
                   <CampaignManager />
                 </TooltipProvider>
+              }
+            />
+            <Route
+              path={APPLY_ANALYTICS_ROUTE}
+              element={
+                <ApplyAnalytics />
               }
             />
             <Route
