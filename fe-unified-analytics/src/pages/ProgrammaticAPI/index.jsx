@@ -37,9 +37,10 @@ const ProgrammaticAPI = ({
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { apiDashboards, apiDurationTimer } = useGlobalDataStore(useShallow((state) => ({
+  const { apiDashboards, apiDurationTimer, setApiDurationTimer } = useGlobalDataStore(useShallow((state) => ({
     apiDashboards: state.apiDashboards,
-    apiDurationTimer: state.apiDurationTimer
+    apiDurationTimer: state.apiDurationTimer,
+    setApiDurationTimer: state.setApiDurationTimer
   })))
 
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
@@ -174,6 +175,10 @@ const ProgrammaticAPI = ({
           apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
           total: `${(total / 1000).toFixed(2)}s`,
         })
+        setApiDurationTimer(apiDuration => ({
+          ...apiDuration,
+          programmaticAPI: total,
+        }))
         Mixpanel.trackEvent('Programmatic dashboard API load profile:', {
           hierarchy,
           productsAPI,
@@ -191,7 +196,7 @@ const ProgrammaticAPI = ({
       }
       runTimer.current = null
     }
-  }, [loaders, apiDurationTimer, isFirstRun])
+  }, [loaders, apiDurationTimer, isFirstRun, setApiDurationTimer])
 
   const Load = (flex = "1") => (
     <LoadingContainer style={{ flex }}>

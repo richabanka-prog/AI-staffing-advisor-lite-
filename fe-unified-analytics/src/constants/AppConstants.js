@@ -31,7 +31,8 @@ import {
   JOB_COMPENSATION_ROUTE,
   STAFFING_ANALYTICS_ROUTE,
   SOCIAL_ANALYTICS_ROUTE,
-  PREDICTIVE_ANALYTICS_ROUTE
+  PREDICTIVE_ANALYTICS_ROUTE,
+  APPLY_ANALYTICS_ROUTE
 } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
@@ -162,6 +163,7 @@ export const PROGRAMMATIC_IDENTIFIERS = {
     || location.pathname === JOB_QUALITY_ROUTE
     || location.pathname === JOB_COMPENSATION_ROUTE
     || location.pathname === STAFFING_ANALYTICS_ROUTE
+    || location.pathname === APPLY_ANALYTICS_ROUTE
   ),
   isLocked: (products) => {
     return !products?.length ||

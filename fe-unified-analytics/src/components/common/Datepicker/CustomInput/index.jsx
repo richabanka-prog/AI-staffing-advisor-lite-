@@ -11,7 +11,6 @@ const CustomInput = forwardRef(({ value, label, disabled, onClick }, ref) => (
     </IconContainer>
     {label && <Label>{label}</Label>}
     <span>
-
       {value || 'Please select a date'}
     </span>
   </Button>
