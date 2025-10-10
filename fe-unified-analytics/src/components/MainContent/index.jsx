@@ -16,12 +16,14 @@ import { useFetchCIFFields } from "../../api/reports";
 import {
   CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER,
   DETAILED_INSIGHTS_ROUTE_IDENTIFIER,
+  HIRING_FUNNEL_ROUTE_IDENTIFIER,
   JOBS_BREAKDOWN_ROUTE,
   JOB_COMPENSATION_ROUTE_IDENTIFIER,
   JOB_QUALITY_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { buildAdvancedFilterOptions } from "./helpers";
+import HiringFunnel from "../../pages/HiringFunnelDetailedInsights";
 
 function MainContent({
   isCurrentDashboardUADashboard,
@@ -69,6 +71,10 @@ function MainContent({
               advancedFilterOptions={advancedFilterOptions}
             />
           }
+        />
+        <Route
+          path={HIRING_FUNNEL_ROUTE_IDENTIFIER}
+          element={<HiringFunnel/>}
         />
         <Route
           path={JOB_COMPENSATION_ROUTE_IDENTIFIER}

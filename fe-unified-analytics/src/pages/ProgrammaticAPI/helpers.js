@@ -28,6 +28,9 @@ export const WIDGETS_CONFIG_MAP = {
   [PERFORMANCE_METRICS_CONFIG_MAP.identifierKey]: PERFORMANCE_METRICS_CONFIG_MAP
 }
 
+export const HIRING_FUNNEL_WIDGET_IDENTIFIER = "hiring_funnel_pre_prod"
+export const HIRING_FUNNEL_WIDGET_IDENTIFIER_DEMO = "hiring_funnel_demo"
+
 export const getOrderedWidgets = (widgets) => {
   if (!widgets?.length) return []
   const filteredWidgets = widgets
