@@ -115,6 +115,7 @@ import {
   PREDICTIVE_ANALYTICS_ROUTE,
   APPLY_ANALYTICS_ROUTE,
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
+  CHATBOT_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -138,6 +139,7 @@ import { CONVERSATIONAL_BOT_ID } from "../../constants/Environment";
 import ApplyAnalytics from "../../pages/ApplyAnalytics";
 import { getAccessToken } from "../../services/apis";
 import { logoutAndValidate } from "../../helpers/authHelper";
+import ChatbotAnalytics from "../../pages/ChatbotAnalytics";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -990,6 +992,10 @@ function MainApp() {
               element={
                 <CareerAndJobSite localWidgetFilters={localWidgetFilters} />
               }
+            />
+            <Route
+              path={CHATBOT_ANALYTICS_ROUTE}
+              element={<ChatbotAnalytics />}
             />
             <Route path={ERROR_ROUTE} element={<ErrorPage />} />
             <Route

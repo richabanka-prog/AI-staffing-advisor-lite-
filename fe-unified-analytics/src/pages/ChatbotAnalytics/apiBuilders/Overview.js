@@ -1,0 +1,70 @@
+export const OverviewData = [
+   {
+     "Prev Current": "Previous",
+     TotalConversations: null,
+     "TotalConversationsDiff": null,
+     AvgInteractionTime: null,
+     "AvgInteractionTimeDiff": null,
+     DropOffRate: null,
+     "DropOffRateDiff": null,
+     RepeatInteractions: null,
+     "RepeatInteractionsDiff": null,
+   },
+   {
+     "Prev Current": "Current",
+     TotalConversations: 67,
+     "TotalConversationsDiff": 18,
+     AvgInteractionTime: 84,
+     "AvgInteractionTimeDiff": 23,
+     DropOffRate: 142,
+     "DropOffRateDiff": 34,
+     RepeatInteractions: 77,
+     "RepeatInteractionsDiff": 21,
+   },
+ ];
+ 
+ export const OverviewConfig = {
+   showTitle: true,
+   title: "Engagement overview",
+   prevCurrentKey: "Prev Current",
+   parseDiffFromPrevious: false,
+   diffType: "normal",
+   metrics: [
+     {
+       title: "Total Conversations",
+       metricKey: "TotalConversations",
+       icon: "search_green",
+       diffKey: "TotalConversationsDiff",
+       showDecimal: false,
+       showDiffIcon: true,
+       isNormalDiff: true,
+     },
+     {
+       title: "Avg interaction time",
+       metricKey: "AvgInteractionTime",
+       icon: "settings",
+       diffKey: "AvgInteractionTimeDiff",
+       showDecimal: false,
+       showDiffIcon: true,
+       isNormalDiff: true,
+     },
+     {
+       title: "Drop off rate",
+       metricKey: "DropOffRate",
+       icon: "late",
+       diffKey: "DropOffRateDiff",
+       showDecimal: false,
+       showDiffIcon: true,
+       isNormalDiff: true,
+     },
+     {
+       title: "Repeat interactions",
+       metricKey: "RepeatInteractions",
+       icon: "cpc_blue",
+       diffKey: "RepeatInteractionsDiff",
+       showDecimal: false,
+       showDiffIcon: true,
+       isNormalDiff: false,
+     }
+   ],
+ };

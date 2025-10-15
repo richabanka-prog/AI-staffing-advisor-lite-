@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -11,6 +12,45 @@ const gradient = {
     [1, "#F57850"],
   ],
 };
+
+export const getScore = (data, config) => {
+  if (!data?.length || !config) return null;
+  
+  const average = data.reduce((sum, item) => sum + item[config.yAxisKey], 0) / data.length;
+  return {
+    value: `${Math.round(average)}${config.scoreUnit || ''}`,
+    label: config?.scoreLabel,
+  };
+};
+
+export const getTotalStat = (data, config) => {
+  if (!data?.length || !config?.showTotalStat || !config?.totalStatConfig) return null;
+  
+  const lastDataPoint = data[data.length - 1];
+  const totalConfig = config.totalStatConfig;
+  
+  const totalValue = lastDataPoint[totalConfig.key];
+  const diffValue = lastDataPoint[totalConfig.diffKey];
+  
+  return {
+    value: formatNumberThousandSeparatedWithoutCurrency(totalValue),
+    label: totalConfig.label,
+    diff: diffValue ? `+${diffValue}${totalConfig.diffSuffix || ''}` : null,
+    diffValue: diffValue
+  };
+};
+
+export const getBottomStats = (data, config) => {
+  if (!data?.length || !config?.showBottomStats || !config?.bottomStatsConfig) return [];
+  
+  const lastDataPoint = data[data.length - 1];
+  
+  return config.bottomStatsConfig.map(statConfig => ({
+    label: statConfig.label,
+    value: `${lastDataPoint[statConfig.key]}${statConfig.unit || ''}`
+  }));
+};
+
 
 export const constructChart = (data, config) => {
   if (!data?.length || !config) return null;
@@ -88,6 +128,7 @@ export const constructChart = (data, config) => {
           x: Date.parse(item[config.xAxisKey]),
           y: item[config.yAxisKey],
         })),
+        strokeWidth: config?.strokeWidth || 2,
         color: config?.color || gradient,
       },
     ],

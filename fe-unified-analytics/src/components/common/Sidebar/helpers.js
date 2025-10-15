@@ -20,7 +20,8 @@ import {
   SOCIAL_ANALYTICS_ROUTE,
   CAREER_SITE_ROUTE,
   PROGRAMMATIC_ROUTE,
-  SOCIAL_ANALYTICS_REPORT_ROUTE
+  SOCIAL_ANALYTICS_REPORT_ROUTE,
+  CHATBOT_ANALYTICS_ROUTE
 } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
@@ -77,7 +78,15 @@ const SECTIONS = [
         icon: "predictive-analytics",
         isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE),
         isLocked: false
-      }
+      },
+      {
+        ...PROGRAMMATIC_IDENTIFIERS,
+        title: "Chatbot analytics",
+        route: CHATBOT_ANALYTICS_ROUTE,
+        icon: "hiring-analytics",
+        isActive: (location) => location.pathname.includes(CHATBOT_ANALYTICS_ROUTE),
+        isLocked: false
+      },
     ]
   }
 ]
