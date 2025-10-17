@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from "react-query";
 import {
   getScheduledReports,
   scheduleReport,
-  scheduleReportOnce,
   editScheduledReport,
   deleteScheduledReport,
   getQueryDetails,

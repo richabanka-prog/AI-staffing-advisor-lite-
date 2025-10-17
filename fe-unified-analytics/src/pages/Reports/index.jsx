@@ -81,12 +81,10 @@ import {
   EVENT_REPORT_TITLE,
   REPORTS_TABS,
   REPORTS_CONFIG_MAP,
-  TOTAL_STATS_REPORT_TITLE,
-  TOTAL_STATS_VIEW,
   CAREER_SITE_REPORT_TITLE,
   TABS_IN_DISPLAY_MAX_LIMIT,
   TABS_IN_DISPLAY_MIN_LIMIT,
-  CRM_REPORT_TITLE,
+  TOTAL_STATS_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -124,7 +122,6 @@ import {
   getDimensionFilters,
   parseUTMTags,
   getColumnsFromFilters,
-  checkMetricsLoadState,
   parseColumnOrder,
   constructTabsInReportsDropdown,
   searchBoxContainerStyle,
@@ -141,7 +138,6 @@ import {
   buildPayloadForDownload,
   buildConversionMetricsPayload,
   REPORTS_API_CONFIG_MAP,
-  getReportId
 } from "./apiHelpers"
 
 import Mixpanel from '../../services/MixPanel';
@@ -178,8 +174,11 @@ const Reports = ({
   const navigate = useNavigate();
 
   const {
+    products,
+    hierarchy,
     views,
     publisherFilter,
+    exchangeVisibility,
     reports,
   } =
     useGlobalDataStore(
@@ -222,11 +221,11 @@ const Reports = ({
   const [isReportDownloadFormOpen, toggleReportDownloadForm] = useState(false)
   const [isDownloadInQueue, toggleDownloadInQueue] = useState(false)
   const [downloadFormat, setDownloadFormat] = useState("")
-
-  const prevFilters = useRef(null);
   const [isSelectMoreOpen, toggleSelectMore] = useState(false);
   const [tabsInDisplay, setTabsInDisplay] = useState([]);
   const [tabsInReportsDropdown, setTabsInReportsDropdown] = useState([]);
+
+  const prevFilters = useRef(null);
 
   const {
     data: { data: utms } = {},
@@ -445,6 +444,19 @@ const Reports = ({
     return jobFilters
   }, [publisherFilter, cifFields, selectedTab, UTMTags])
 
+  const tabs = useMemo(() => {
+    if (!reports?.length) return []
+    return REPORTS_TABS.filter(item => {
+      if (!reports?.find(report => report?.startsWith(item?.identifier))) {
+        return false;
+      }
+      if ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)) {
+        return false;
+      }
+      return true;
+    });
+  }, [products, publisherFilter, reports]);
+
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
     const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
@@ -611,7 +623,17 @@ const Reports = ({
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
       delete params[LOOKER_FILTER_KEYS.FILTER_ID]
     }
-    const urlSearchParams = "?" + createSearchParams(params).toString();
+
+    const reportAllowedFilters = getReportAllowedFilters(tab.productKey);
+    if (reportAllowedFilters?.length) {
+      const commonFilters = new Set([...COMMON_GLOBAL_FILTERS, ...reportAllowedFilters]);
+      Object.keys(params).forEach((paramKey) => {
+        if (!commonFilters.has(paramKey)) {
+          delete params[paramKey];
+        }
+      });
+    }
+    const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
       pathname: tab.redirect,
       search: urlSearchParams,
@@ -912,29 +934,7 @@ const Reports = ({
             tabsInDisplay
           }
           selected={selectedTab}
-          onTabChange={(tab) => {
-            setSelectedTab(tab.title)
-            toggleInitialColumnsSet(false)
-            const params = Object.fromEntries([...searchParams]);
-            if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-              delete params[LOOKER_FILTER_KEYS.FILTER_ID]
-            }
-
-            const reportAllowedFilters = getReportAllowedFilters(tab.productKey);
-            if (reportAllowedFilters?.length) {
-              const commonFilters = new Set([...COMMON_GLOBAL_FILTERS, ...reportAllowedFilters]);
-              Object.keys(params).forEach((paramKey) => {
-                if (!commonFilters.has(paramKey)) {
-                  delete params[paramKey];
-                }
-              });
-            }
-            const urlSearchParams = "?" + new URLSearchParams(params).toString();
-            navigate({
-              pathname: tab.redirect,
-              search: urlSearchParams,
-            });
-          }}
+          onTabChange={handleTabChange}
           enableTabRemoval={tabsInDisplay.length > TABS_IN_DISPLAY_MIN_LIMIT}
           onTabRemoval={(tab) => {
             handleTabRemoval(tab)
@@ -1088,7 +1088,7 @@ const Reports = ({
               <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
                 <JobPerformanceReport
                   filters={combinedFilters}
-                  advancedFilters={advancedFilterOptions}
+                  advancedFilterOptions={advancedFilterOptions}
                   columnSelections={columnsSelected}
                   page={page}
                   onPageCountChange={(count) => {
@@ -1103,7 +1103,7 @@ const Reports = ({
               <Route path={JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER} element={
                 <JobSponsorshipReport
                   filters={combinedFilters}
-                  advancedFilters={advancedFilterOptions}
+                  advancedFilterOptions={advancedFilterOptions}
                   columnSelections={columnsSelected}
                   page={page}
                   onPageCountChange={(count) => {
@@ -1118,7 +1118,7 @@ const Reports = ({
               <Route path={EXPANSIONS_REPORT_ROUTE_IDENTIFIER} element={
                 <Expansions
                   filters={combinedFilters}
-                  advancedFilters={advancedFilterOptions}
+                  advancedFilterOptions={advancedFilterOptions}
                   columnSelections={columnsSelected}
                   page={page}
                   onPageCountChange={(count) => {
@@ -1133,7 +1133,7 @@ const Reports = ({
               <Route path={EVENT_REPORT_ROUTE_IDENTIFIER} element={
                 <EventReport
                   filters={combinedFilters}
-                  advancedFilters={advancedFilterOptions}
+                  advancedFilterOptions={advancedFilterOptions}
                   columnSelections={columnsSelected}
                   page={page}
                   onPageCountChange={(count) => {
@@ -1148,7 +1148,7 @@ const Reports = ({
               <Route path={TOTAL_STATS_REPORT_ROUTE_IDENTIFIER} element={
                 <TotalStatsReport
                   filters={combinedFilters}
-                  advancedFilters={advancedFilterOptions}
+                  advancedFilterOptions={advancedFilterOptions}
                   columnSelections={columnsSelected}
                   page={page}
                   onPageCountChange={(count) => {
@@ -1162,34 +1162,30 @@ const Reports = ({
               } />
               <Route path={CAREER_SITE_REPORT_ROUTE_IDENTIFIER} element={
                 <CareerSiteReport
-                  lookFilters={lookFilters}
-                  advancedFilters={advancedFilterOptions}
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
                   columnSelections={columnsSelected}
-                  pinnedColumns={pinnedColumns}
                   page={page}
                   onPageCountChange={(count) => {
                     setPageCount(count)
                     setPage(1)
                   }}
                   isDownloading={isDownloadingReport}
-                  onPinnedColumnsChange={setPinnedColumns}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
                 />
               } />
               <Route path={CRM_REPORT_ROUTE_IDENTIFIER} element={
                 <CRMReport
-                  lookFilters={lookFilters}
-                  advancedFilters={advancedFilterOptions}
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
                   columnSelections={columnsSelected}
-                  pinnedColumns={pinnedColumns}
                   page={page}
                   onPageCountChange={(count) => {
                     setPageCount(count)
                     setPage(1)
                   }}
                   isDownloading={isDownloadingReport}
-                  onPinnedColumnsChange={setPinnedColumns}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
                 />

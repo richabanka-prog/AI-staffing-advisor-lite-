@@ -56,7 +56,7 @@ export const downloadWidget = ({ payload, apiIdentifier, params, productId }) =>
 };
 
 export const getReportsData = ({ payload, apiIdentifier, params }) => {
-  return unifiedServiceClient.post(`/programmatic/reports/${apiIdentifier}`, payload, {
+  return unifiedServiceClient.post(`/reports/${apiIdentifier}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
@@ -199,6 +199,16 @@ export const getLookerData = (payload, params) => {
     headers: {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
     },
+    params
+  });
+};
+
+export const downloadReport = ({ payload, apiIdentifier, params }) => {
+  return unifiedServiceClient.post(`/programmatic/reports/${apiIdentifier}/downloads`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    responseType: "blob",
     params
   });
 };

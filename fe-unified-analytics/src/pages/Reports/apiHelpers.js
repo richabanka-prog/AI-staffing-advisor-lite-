@@ -14,10 +14,70 @@ import {
   EVENT_REPORT_TITLE
 } from "../../constants/ReportsConstants"
 import { getModel } from "../../utils/helpers";
-import { buildCareerSiteReportPayload } from "./CareerSite/helper";
-import { buildCRMReportPayload } from "./CRM/helper";
+import { CAMPAIGN_PERFORMANCE_API_CONFIG } from "./CampaignPerformance/apiHelpers";
+import { CAREER_SITE_API_CONFIG, buildApi } from "./CareerSite/apiHelpers";
+// import { buildCRMReportPayload } from "./CRM/helpers";
+import { JOB_PERFORMANCE_API_CONFIG } from "./JobPerformance/apiHelpers";
+import { EXPANSIONS_API_CONFIG } from "./Expansions/apiHelpers";
+import { JOB_SPONSORSHIP_API_CONFIG } from "./JobSponsorship/apiHelpers";
+import { EVENT_API_CONFIG } from "./Event/apiHelpers";
+import { TOTAL_STATS_API_CONFIG } from "./TotalStats/apiHelpers";
+import { CRM_API_CONFIG } from "./CRM/apiHelpers";
 
+export const REPORTS_API_CONFIG_MAP = {
+  [CAMPAIGN_REPORT_TITLE]: CAMPAIGN_PERFORMANCE_API_CONFIG,
+  [JOB_PERFORMANCE_REPORT_TITLE]: JOB_PERFORMANCE_API_CONFIG,
+  [EXPANSIONS_REPORT_TITLE]: EXPANSIONS_API_CONFIG,
+  [JOB_SPONSORSHIP_REPORT_TITLE]: JOB_SPONSORSHIP_API_CONFIG,
+  [EVENT_REPORT_TITLE]: EVENT_API_CONFIG,
+  [TOTAL_STATS_REPORT_TITLE]: TOTAL_STATS_API_CONFIG,
+  [CAREER_SITE_REPORT_TITLE]: CAREER_SITE_API_CONFIG,
+  [CRM_REPORT_TITLE]: CRM_API_CONFIG
+}
 
+const CONVERSION_METRICS_API_IDENTIFIER = "conversion-type"
+const CONVERSION_METRICS_ADDITIONAL_FILTERS = [
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
+
+export const buildConversionMetricsPayload = ({ filters }) => {
+  const doesFiltersExist = Object.keys(filters || {})?.length
+  if (!doesFiltersExist || !filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    return {
+      queryKey: null,
+      payload: null,
+    }
+  }
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  CONVERSION_METRICS_ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  const queryKey = [CONVERSION_METRICS_API_IDENTIFIER, { ...filterMap }]
+  const payload = {
+    filters: filterMap,
+  }
+
+  return {
+    queryKey,
+    apiIdentifier: CONVERSION_METRICS_API_IDENTIFIER,
+    enabled: true,
+    payload
+  }
+}
 const parseAdvancedFilters = (filters, advancedFilters) => {
 
   const payload = {}
@@ -162,9 +222,9 @@ export const buildPayloadForDownload = (
   const config = REPORTS_CONFIG_MAP[type]
   let payload;
   if (type === CAREER_SITE_REPORT_TITLE) {
-    payload = buildCareerSiteReportPayload(filters, columns, type, models)
+    payload = buildApi(filters, columns, type, models)
   } else if (type === CRM_REPORT_TITLE) {
-    payload = buildCRMReportPayload(filters, columns, type, models)
+    payload = buildApi(filters, columns, type, models)
   } else {
     payload = buildPayload(filters, columns, advancedFilters, type, models)
   }

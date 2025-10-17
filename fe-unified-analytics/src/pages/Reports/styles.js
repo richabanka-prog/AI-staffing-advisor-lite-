@@ -365,18 +365,6 @@ export const InfoContainer = styled.div`
   bottom: 2rem;
 `;
 
-export const Arrow = styled.div`
-  position: absolute;
-  top: -0.7rem;
-  right: -1px;
-  width: 0;
-  height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid #e2e8f0;
-  transform: rotateZ(180deg);
-`;
-
 export const TabListItemTitleContainer = styled.div`
   display: flex;
 `;

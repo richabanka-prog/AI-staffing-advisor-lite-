@@ -7,35 +7,41 @@ import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
 import { CAREER_SITE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
-import { useFetchCareerSiteData } from '../../../api/reports';
+import { useFetchReportData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { CAREER_SITE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
-import { buildCareerSiteReportPayload, parsePinnedColumns, parseColumnsForTable, parseLookerFilters, formatDataToType } from './helper';
+import { parsePinnedColumns, parseColumnsForTable, formatDataToType } from './helpers';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 
 const CareerSiteReport = ({
-  lookFilters,
-  advancedFilters,
+  filters,
+  advancedFilterOptions,
   columnSelections,
-  pinnedColumns,
   page,
   onPageCountChange,
   isDownloading,
-  onPinnedColumnsChange,
   onLoad,
   onDownload
 }) => {
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
 
   const {
-    data: { data = [] } = {},
+    data: { data: { data: data = [] } = {} } = {},
     status
-  } = useFetchCareerSiteData(
-    buildCareerSiteReportPayload(lookFilters, columnSelections, CAREER_SITE_REPORT_TITLE, models),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
-  );
+  } = useFetchReportData(
+    buildApi({
+      filters,
+      columns: columnSelections,
+      advancedFilterOptions,
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+    })
+  )
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
@@ -101,8 +107,6 @@ const CareerSiteReport = ({
             data={data}
             columns={columns}
             pinnedColumns={parsePinnedColumns(columnSelections)}
-            className="CareerSiteTable"
-            onPinnedColumnsChange={onPinnedColumnsChange}
             page={page}
             pageSize={25}
             onPageCountChange={onPageCountChange}

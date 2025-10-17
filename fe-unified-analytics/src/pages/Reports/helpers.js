@@ -65,8 +65,8 @@ export const parseMetrics = ({ metrics, type }) => {
 }
 
 export const getBaseAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIGN_REPORT_TITLE) => {
-  const baseAdvancedFilters = REPORTS_CONFIG_MAP[type].BASE_ADVANCED_FILTERS
-  return baseAdvancedFilters.map(item => ({ ...item, enabled: PUBLISHER_FILTERS.includes(item.name) ? showPublisherFilter : true }))
+  const baseAdvancedFilters = REPORTS_CONFIG_MAP[type]?.BASE_ADVANCED_FILTERS || []
+  return baseAdvancedFilters?.map(item => ({ ...item, enabled: PUBLISHER_FILTERS.includes(item.name) ? showPublisherFilter : true }))
 }
 
 export const getDimensionFilters = (options, slice = 0, showPublisherFilter) => {
@@ -242,4 +242,17 @@ export const multiLevelDropdownContainerStyle = {
 
 export const sectionsContainerStyle = {
   padding: "12px 0px"
+}
+
+const getColumnNamesList = (columns) => {
+  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.name))
+  const metrics = [...columns.metrics].map(item => item.name)
+  const combined = [...dimensions, ...metrics]
+  return combined
+}
+
+export const getColumnNamesFromReport = (columns, selectedTab) => {
+  const config = REPORTS_CONFIG_MAP[selectedTab]
+  const columnNamesList = getColumnNamesList(columns, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
+  return columnNamesList;
 }
