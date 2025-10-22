@@ -32,6 +32,7 @@ const Subheader = ({
   entity,
   entityType,
   advancedFilters,
+  filters,
   advancedFilterOptions,
   showAdvancedFiltersInForm = false,
   showWelcomeText = false,
@@ -136,6 +137,7 @@ const Subheader = ({
         {
           showSaveSchedule && (
             <SaveOrSchedule
+              filters={filters}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               showAdvancedFiltersInForm={showAdvancedFiltersInForm}

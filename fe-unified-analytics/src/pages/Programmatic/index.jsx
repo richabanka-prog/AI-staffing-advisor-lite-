@@ -393,6 +393,7 @@ export const Programmatic = ({
             advancedFilters={advancedFilters}
             advancedFilterOptions={advancedFilterOptions}
             filtersDisabled={isDbLoading}
+            filters={combinedFilters}
             showAdvancedFiltersInForm={true}
           />
         )}

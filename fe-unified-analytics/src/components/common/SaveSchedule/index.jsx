@@ -235,7 +235,7 @@ const SaveOrSchedule = ({
           reportRequest,
           schedulePlan: payload
         }
-        await scheduleReport({ payload: schedulePayload, reportId })
+        await scheduleReport({ payload: schedulePayload, reportId, once: payload?.once })
         alert("Report scheduled successfully")
         toggleScheduleModal(false)
         Mixpanel.trackEvent("Report Scheduled", {
@@ -253,8 +253,10 @@ const SaveOrSchedule = ({
     try {
       if (!!payload) {
         const lookml_dashboard_id = `${globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]}_report`;
-        const schedulePayload = { ...payload, lookml_dashboard_id };
-        await scheduleReport({ payload: schedulePayload });
+        const schedulePlan = { ...payload, lookml_dashboard_id };
+        const reportRequest = { filters }
+        console.log({ reportRequest, advancedFilterOptions, advancedFilters })
+        await scheduleReport({ payload: { reportRequest, schedulePlan }, productId: currentProduct?.apiIdentifierKey, once: schedulePlan?.once });
         alert("Report scheduled successfully");
         toggleScheduleModal(false);
         Mixpanel.trackEvent("Report Scheduled", {

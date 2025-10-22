@@ -312,15 +312,15 @@ export const deleteFilter = ({ filterId, params }) => {
 };
 
 export const getScheduledReports = () => {
-  return unifiedServiceClient.get("scheduled_plans", {
+  return unifiedServiceClient.get("scheduled-plans", {
     headers: {
       Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
-export const scheduleReport = ({ reportId, payload }) => {
-  const url = reportId ? `scheduled_plans/reports/${reportId}` : "scheduled_plans"
+export const scheduleReport = ({ payload, productId, once = false }) => {
+  const url = `${productId}/scheduled-plans${!!once ? "/run-once" : ""}`
   return unifiedServiceClient.post(url, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
@@ -329,7 +329,7 @@ export const scheduleReport = ({ reportId, payload }) => {
 };
 
 export const editScheduledReport = ({ scheduleId, payload }) => {
-  return unifiedServiceClient.patch(`scheduled_plans/${scheduleId}`, payload, {
+  return unifiedServiceClient.patch(`scheduled-plans/${scheduleId}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
@@ -337,7 +337,33 @@ export const editScheduledReport = ({ scheduleId, payload }) => {
 };
 
 export const deleteScheduledReport = (scheduleId) => {
-  return unifiedServiceClient.delete(`scheduled_plans/${scheduleId}`, {
+  return unifiedServiceClient.delete(`scheduled-plans/${scheduleId}`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+}
+
+
+export const scheduleReportForReports = ({ reportId, payload, once = false }) => {
+  const url = `scheduled-plans/reports/${reportId}${!!once ? "/run-once" : ""}`
+  return unifiedServiceClient.post(url, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const editScheduledReportForReports = ({ scheduleId, payload }) => {
+  return unifiedServiceClient.patch(`/scheduled-plans/${scheduleId}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+};
+
+export const deleteScheduledReportForReports = (scheduleId) => {
+  return unifiedServiceClient.delete(`/scheduled-plans/${scheduleId}`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
@@ -417,27 +443,3 @@ export const postFeedback = (payload) => {
     },
   });
 };
-
-export const scheduleReportForReports = ({ reportId, payload }) => {
-  return unifiedServiceClient.post(`/scheduled_plans/reports/${reportId}`, payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
-export const editScheduledReportForReports = ({ scheduleId, payload }) => {
-  return unifiedServiceClient.patch(`/scheduled_plans/${scheduleId}`, payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
-export const deleteScheduledReportForReports = (scheduleId) => {
-  return unifiedServiceClient.delete(`/scheduled_plans/${scheduleId}`, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-}
