@@ -30,7 +30,7 @@
   <div id="root"></div>
   <script type="module" src="/src/index.jsx"></script>
   <script type="text/javascript">
-    const accountsAppUrl = process.env.UA_ACCOUNTS_APP_URL ;
+    const accountsAppUrl = "https://accounts.staging.joveo.com" ;
     if (!!accountsAppUrl) {
       const scriptElement = document.createElement('script');
       scriptElement.src = `${accountsAppUrl}/inject.js`;
