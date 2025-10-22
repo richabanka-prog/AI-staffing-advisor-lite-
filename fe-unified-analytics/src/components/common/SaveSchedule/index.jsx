@@ -23,7 +23,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/globa
 import { useCreateFilter, useEditFilter } from '../../../api/filters';
 import { REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../../constants/AppConstants';
-import { buildPayloadForDownload, parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable } from '../../../pages/Reports/apiHelpers';
+import { buildPayloadForDownload, parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable, REPORTS_API_CONFIG_MAP } from '../../../pages/Reports/apiHelpers';
 import Mixpanel from '../../../services/MixPanel';
 import { searchHierarchyData } from '../../../utils/searchHelpers';
 import { useCreateLookerQueryMap, useEditScheduleReport, useFetchSchedules, useScheduleReport } from '../../../api/schedules';
@@ -66,12 +66,12 @@ const SaveOrSchedule = ({
   const { dashboards,
     hierarchy,
     views,
-    models
+    reports
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
-    models: state.models,
+    reports: state.reports
   })))
   const {
     currentProduct,
@@ -222,7 +222,9 @@ const SaveOrSchedule = ({
   const handleScheduleCreateForReports = async (payload) => {
     try {
       if (!!payload) {
-        const queryPayload = buildPayloadForDownload({
+        const config = REPORTS_API_CONFIG_MAP[selectedTab]
+        const reportId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
+        const reportRequest = buildPayloadForDownload({
           filters,
           columns: columnSelections,
           advancedFilterOptions,
@@ -230,7 +232,7 @@ const SaveOrSchedule = ({
           reportId
         })
         const schedulePayload = {
-          reportRequest: queryPayload.payload,
+          reportRequest,
           schedulePlan: payload
         }
         await scheduleReport({ payload: schedulePayload, reportId })

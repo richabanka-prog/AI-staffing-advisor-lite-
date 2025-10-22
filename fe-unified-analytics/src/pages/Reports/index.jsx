@@ -655,14 +655,14 @@ const Reports = ({
       const params = { format }
       const config = REPORTS_API_CONFIG_MAP[selectedTab]
       const reportId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
-      const { payload, apiIdentifier } = buildPayloadForDownload({
+      const payload = buildPayloadForDownload({
         filters: combinedFilters,
         columns: columnsSelected,
         advancedFilterOptions,
         type: selectedTab,
         reportId
       })
-      const response = await downloadReport({ payload, apiIdentifier, params });
+      const response = await downloadReport({ payload, apiIdentifier: reportId, params });
       openFile(response, selectedTab, format);
       setIsDownloadingReport(false);
       toggleDownloadInQueue(false)

@@ -204,7 +204,7 @@ export const getLookerData = (payload, params) => {
 };
 
 export const downloadReport = ({ payload, apiIdentifier, params }) => {
-  return unifiedServiceClient.post(`/programmatic/reports/${apiIdentifier}/downloads`, payload, {
+  return unifiedServiceClient.post(`/reports/${apiIdentifier}/downloads`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
@@ -311,10 +311,10 @@ export const deleteFilter = ({ filterId, params }) => {
   });
 };
 
-export const getScheduledReports = (params) => {
-  return lookerApiClient.get("scheduled_plans", {
+export const getScheduledReports = () => {
+  return unifiedServiceClient.get("scheduled_plans", {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };

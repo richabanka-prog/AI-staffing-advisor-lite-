@@ -480,13 +480,6 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
     ]
   },
   {
-    title: "Campaign",
-    options: [
-      { name: "Campaign name", key: "Campaign name" },
-      { name: "Campaign ID", key: "Campaign ID" }
-    ]
-  },
-  {
     title: "Device info",
     options: [
       { name: "Device type", key: "Device type" },
@@ -746,29 +739,29 @@ export const CAREER_SITE_METRIC_GROUPS = [
   {
     title: "Traffic",
     options: [
-      { name: "Unique visitors", key: "Unique visitors", pageKey: "Unique visitors", dspKey: "Unique visitors" },
-      { name: "Total visitors", key: "Total visitors", pageKey: "Total visitors", dspKey: "Total visitors" },
-      { name: "New visitors", key: "New visitors", pageKey: "New visitors", dspKey: "New visitors" },
-      { name: "Returning visitors", key: "Returning visitors", pageKey: "Returning visitors", dspKey: "Returning visitors" },
-      { name: "Page views", key: "Page views", pageKey: "Page views", dspKey: "Page views" }
+      { name: "Unique visitors", key: "Unique visitors" },
+      { name: "Total visitors", key: "Total visitors" },
+      { name: "New visitors", key: "New visitors" },
+      { name: "Returning visitors", key: "Returning visitors" },
+      { name: "Page views", key: "Page views" }
     ],
   },
   {
     title: "Engagement",
     options: [
-      { name: "Average session duration", type: "seconds", key: "Average session duration", pageKey: "Average session duration", dspKey: "Average session duration" },
-      { name: "Sessions per user", key: "Sessions per user", pageKey: "Sessions per user", dspKey: "Sessions per user" },
-      { name: "Bounce rate", type: "percentage", key: "Bounce rate", pageKey: "Bounce rate", dspKey: "Bounce rate" },
-      { name: "Scroll depth", type: "percentage", key: "Scroll depth", pageKey: "Scroll depth", dspKey: "Scroll depth" }
+      { name: "Average session duration", type: "seconds", key: "Average session duration" },
+      { name: "Sessions per user", key: "Sessions per user" },
+      { name: "Bounce rate", type: "percentage", key: "Bounce rate" },
+      { name: "Scroll depth", type: "percentage", key: "Scroll depth" }
     ],
   },
   {
     title: "Conversion",
     options: [
-      { name: "Visited jobs page", type: "percentage", key: "Visited jobs page", pageKey: "Visited jobs page", dspKey: "Visited jobs page" },
-      { name: "Started application", type: "percentage", key: "Started application", pageKey: "Started application", dspKey: "Started application" },
-      { name: "Completed application", type: "percentage", key: "Completed application", pageKey: "Completed application", dspKey: "Completed application" },
-      { name: "Conversion rate", type: "percentage", key: "Conversion rate", pageKey: "Conversion rate", dspKey: "Conversion rate" },
+      { name: "Visited jobs page", type: "percentage", key: "Visited jobs page" },
+      { name: "Started application", type: "percentage", key: "Started application" },
+      { name: "Completed application", type: "percentage", key: "Completed application" },
+      { name: "Conversion rate", type: "percentage", key: "Conversion rate" },
     ]
   }
 ]
@@ -1057,22 +1050,22 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
     {
       title: "Traffic",
       options: [
-        { name: "Unique visitors", key: "Unique visitors", pageKey: "Unique visitors", dspKey: "Unique visitors" },
-        { name: "Total visitors", key: "Total visitors", pageKey: "Total visitors", dspKey: "Total visitors" },
+        { name: "Unique visitors", key: "Unique visitors" },
+        { name: "Total visitors", key: "Total visitors" },
       ],
     },
     {
       title: "Engagement",
       options: [
-        { name: "Bounce rate", type: "percentage", key: "Bounce rate", pageKey: "Bounce rate", dspKey: "Bounce rate" },
-        { name: "Average session duration", type: "seconds", key: "Average session duration", pageKey: "Average session duration", dspKey: "Average session duration" },
+        { name: "Bounce rate", type: "percentage", key: "Bounce rate" },
+        { name: "Average session duration", type: "seconds", key: "Average session duration" },
       ]
     },
     {
       title: "Conversion",
       options: [
-        { name: "Started application", type: "percentage", key: "Started application", pageKey: "Started application", dspKey: "Started application" },
-        { name: "Completed application", type: "percentage", key: "Completed application", pageKey: "Completed application", dspKey: "Completed application" },
+        { name: "Started application", type: "percentage", key: "Started application" },
+        { name: "Completed application", type: "percentage", key: "Completed application" },
       ],
     },
   ]
@@ -1104,7 +1097,6 @@ export const REPORTS_CONFIG_MAP = {
     BASE_ADVANCED_FILTERS: CAMPAIGN_PERFORMANCE_ADVANCED_FILTERS,
     DIMENSIONS: CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS,
     METRICS: CAMPAIGN_PERFORMANCE_METRIC_GROUPS,
-    ADDITIONAL_FIELDS_IN_DOWNLOAD: ["Currency"],
     ADDITIONAL_FIELDS_IN_API: ["Currency"],
     ADDITIONAL_ADVANCED_FILTERS: false,
     CURRENCY_KEY: "Currency"
@@ -1116,7 +1108,6 @@ export const REPORTS_CONFIG_MAP = {
     METRICS: JOB_PERFORMANCE_METRIC_GROUPS,
     PREFIX: "cif",
     JOB_NODES_LOCATION: 3,
-    ADDITIONAL_FIELDS_IN_DOWNLOAD: ["Currency"],
     ADDITIONAL_FIELDS_IN_API: ["Currency"],
     ADDITIONAL_ADVANCED_FILTERS: true,
     JOB_ADDITIONAL_NODE_INDEX: 3,
@@ -1127,7 +1118,6 @@ export const REPORTS_CONFIG_MAP = {
     BASE_ADVANCED_FILTERS: JOB_SPONSORSHIP_ADVANCED_FILTERS,
     DIMENSIONS: JOB_SPONSORSHIP_DIMENSIONS_GROUPS,
     METRICS: JOB_SPONSORSHIP_METRIC_GROUPS,
-    ADDITIONAL_FIELDS_IN_DOWNLOAD: [],
     ADDITIONAL_FIELDS_IN_API: [],
     ADDITIONAL_ADVANCED_FILTERS: false,
   },
@@ -1138,7 +1128,6 @@ export const REPORTS_CONFIG_MAP = {
     METRICS: EXPANSIONS_METRIC_GROUPS,
     PREFIX: "cif",
     JOB_NODES_LOCATION: 3,
-    ADDITIONAL_FIELDS_IN_DOWNLOAD: ["Currency"],
     ADDITIONAL_FIELDS_IN_API: ["Currency"],
     ADDITIONAL_ADVANCED_FILTERS: true,
     JOB_ADDITIONAL_NODE_INDEX: 3,
@@ -1151,7 +1140,6 @@ export const REPORTS_CONFIG_MAP = {
     METRICS: EVENT_METRIC_GROUPS,
     PREFIX: "cif",
     JOB_NODES_LOCATION: 1,
-    ADDITIONAL_FIELDS_IN_DOWNLOAD: ["Currency"],
     ADDITIONAL_FIELDS_IN_API: ["Currency"],
     ADDITIONAL_ADVANCED_FILTERS: true,
     JOB_ADDITIONAL_NODE_INDEX: 1,
@@ -1164,7 +1152,6 @@ export const REPORTS_CONFIG_MAP = {
     METRICS: TOTAL_STATS_METRIC_GROUPS,
     PREFIX: "cif",
     JOB_NODES_LOCATION: 3,
-    ADDITIONAL_FIELDS_IN_DOWNLOAD: ["Currency"],
     ADDITIONAL_FIELDS_IN_API: ["Currency"],
     ADDITIONAL_ADVANCED_FILTERS: true,
     JOB_ADDITIONAL_NODE_INDEX: 3,
@@ -1183,7 +1170,6 @@ export const REPORTS_CONFIG_MAP = {
     DEFAULT_COLUMNS: CRM_COLUMN_DEFAULTS,
     DIMENSIONS: CRM_DIMENSION_GROUPS,
     METRICS: CRM_METRIC_GROUPS,
-    ADDITIONAL_FIELDS_IN_DOWNLOAD: ["Currency"],
     ADDITIONAL_FIELDS_IN_API: ["Currency"],
     CURRENCY_KEY: "Currency"
   },

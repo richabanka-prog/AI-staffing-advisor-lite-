@@ -11,7 +11,8 @@ import { useFetchReportData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
 import { CAREER_SITE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore } from '../../../stores/global';
-import { parsePinnedColumns, parseColumnsForTable, formatDataToType } from './helpers';
+import { parsePinnedColumns, parseColumnsForTable } from '../apiHelpers';
+import { formatDataToType } from "./helpers"
 import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 
 const CareerSiteReport = ({
