@@ -364,7 +364,7 @@ const SaveOrSchedule = ({
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               showAdvancedFilters={showAdvancedFiltersInForm}
-              isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading || isScheduleReportForReportsLoading}
+              isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
               onClose={handleScheduleModalClose}
               onSubmit={handleScheduleSubmit}
             />
@@ -377,7 +377,7 @@ const SaveOrSchedule = ({
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
                 showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading || isScheduleReportForReportsLoading}
+                isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
                 onClose={handleScheduleModalClose}
                 onSubmit={handleScheduleSubmit}
               />
@@ -483,7 +483,7 @@ const SaveOrSchedule = ({
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               showAdvancedFilters={showAdvancedFiltersInForm}
-              isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading || isScheduleReportForReportsLoading}
+              isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
               onClose={() => {
                 toggleScheduleModal(false)
               }}
@@ -498,7 +498,7 @@ const SaveOrSchedule = ({
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
                 showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading || isScheduleReportForReportsLoading}
+                isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
                 onClose={() => {
                   toggleScheduleModal(false)
                 }}
