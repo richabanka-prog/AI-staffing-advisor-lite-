@@ -162,7 +162,7 @@ const ScheduleReportForm = ({
           apply_formatting: true
         }
       ],
-      ...(!schedule && { user_id: lookerUserId }),
+      // ...(!schedule && { user_id: lookerUserId }),
       once: formState.frequency.recurrence.name === FREQUENCY_OPTIONS[3],
       ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && { crontab: getCronExpressionFromState(formState.frequency) })
     }
@@ -183,9 +183,9 @@ const ScheduleReportForm = ({
 
   useEffect(() => {
     if (!!schedule) {
-      const filters = getFiltersFromQueryString(schedule.filters_string)
-      const dashboardKey = Object.entries(dashboards || {}).find(([key, value]) => value.id === schedule.lookml_dashboard_id)?.[0]
-      const product = products.find(item => item.dashboardMapIdentifierKey === dashboardKey)
+      const filters = schedule?.selection || {}
+      // const dashboardKey = Object.entries(dashboards || {}).find(([key, value]) => value.id === schedule.lookml_dashboard_id)?.[0]
+      const product = products.find(item => item.productKey === schedule?.product)
       const selection = searchHierarchyData(hierarchy, filters, product);
       setFormState({
         name: schedule.name,
@@ -193,8 +193,8 @@ const ScheduleReportForm = ({
         frequency: {
           ...getStateFromCronExpression(schedule.crontab)
         },
-        destination: DESTINATION_OPTIONS.find(item => item.value === schedule.scheduled_plan_destination[0].type),
-        format: [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(item => item.value === schedule.scheduled_plan_destination[0].format)
+        destination: DESTINATION_OPTIONS.find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.type) || DESTINATION_OPTIONS[0],
+        format: [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.format) || DB_FORMAT_OPTIONS[0]
       })
     } else if (!!selection) {
       setFormState(fs => ({

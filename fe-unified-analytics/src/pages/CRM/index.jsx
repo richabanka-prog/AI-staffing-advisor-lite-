@@ -101,6 +101,7 @@ const CRM = ({ localWidgetFilters }) => {
           entity={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).name}
           entityType={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).type}
           filtersDisabled={isDbLoading}
+          filters={combinedFilters}
         />
       </HeaderContainer>
       <ContentContainer>

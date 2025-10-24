@@ -105,6 +105,7 @@ const UnifiedView = ({
           views={views}
           entity={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).name}
           entityType={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).type}
+          filters={combinedFilters}
           showWelcomeText
           filtersDisabled={isDbLoading}
         />

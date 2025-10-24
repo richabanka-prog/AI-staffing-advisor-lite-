@@ -577,42 +577,6 @@ const Reports = ({
     conversionMetricsStatus
   ])
 
-  // const onDateChange = (date, option) => {
-  //   let toEndDate = date;
-  //   const weekStartsOn = 1;
-  //   if (option.key === "this week" || option.key === "this month") {
-  //     const start =
-  //       option.key === "this week"
-  //         ? startOfWeek(new Date(), { weekStartsOn })
-  //         : startOfMonth(new Date());
-  //     const end =
-  //       option.key === "this week"
-  //         ? endOfWeek(new Date(), { weekStartsOn })
-  //         : endOfMonth(new Date());
-  //     toEndDate = `${formatDate(start, "start")} to ${formatDate(end, "end")}`;
-  //   }
-  //   if (option.key === "custom") {
-  //     const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
-  //     if (date === dateOption.getDateFilterString()) {
-  //       toEndDate = dateOption.getDateFilterStringTillEnd();
-  //     }
-  //   }
-  //   setSearchParams(prev => {
-  //     return {
-  //       ...Object.fromEntries([...prev]),
-  //       Date: date,
-  //       dateProjectedSpend: toEndDate,
-  //     }
-  //   })
-  //   onTrackMixPanelEvent(
-  //     "Date filter selected",
-  //     {
-  //       "Screen name": "Reports",
-  //       "Date Selected": date
-  //     }
-  //   );
-  // };
-
   const handleTabChange = (tab) => {
     setSelectedTab(tab.title)
     toggleInitialColumnsSet(false)

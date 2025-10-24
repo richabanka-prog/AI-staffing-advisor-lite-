@@ -1,6 +1,6 @@
-import { useMutation, useQuery } from 'react-query';
+import { useQuery } from 'react-query';
 
-import { getLookerData, getCIFFields, getReportsQuery, getReportsData, getUTMTags } from '../services/apis';
+import { getLookerData, getCIFFields, getReportsData, getUTMTags } from '../services/apis';
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS } from "../constants/AppConstants"
 import { withTracing } from '../utils/helpers';
 import { getItemFromLocalStorage } from '../helpers/commonHelper';
@@ -67,10 +67,6 @@ export const useFetchUtmTags = ({ clientId, params }) => {
       enabled
     }
   );
-}
-
-export const useCreateReportQuery = () => {
-  return useMutation(getReportsQuery);
 }
 
 export const useFetchJobPerformanceData = (payload, filters) => {

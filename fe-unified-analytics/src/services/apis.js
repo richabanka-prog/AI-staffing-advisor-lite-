@@ -186,14 +186,6 @@ export const getEntityCount = (payload, pageType) => {
   );
 };
 
-export const getQueryDetails = (queryId) => {
-  return lookerApiClient.get(`queries/${queryId}`, {
-    headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
 export const getLookerData = (payload, params) => {
   return lookerApiClient.post("queries/run/json", payload, {
     headers: {
@@ -233,14 +225,6 @@ export const getSuggestions = (model, field, params) => {
       },
     }
   );
-};
-
-export const getReportsQuery = (payload) => {
-  return lookerApiClient.post("queries", payload, {
-    headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-    },
-  });
 };
 
 export const getCIFFields = (clientId) => {
@@ -369,30 +353,6 @@ export const deleteScheduledReportForReports = (scheduleId) => {
     },
   });
 }
-
-export const getLookerQueryMap = () => {
-  return unifiedServiceClient.get("/looker/queries", {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
-export const createLookerQueryMap = (payload) => {
-  return unifiedServiceClient.post("/looker/queries", payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    }
-  });
-};
-
-export const deleteLookerQueryMap = (queryId) => {
-  return unifiedServiceClient.delete(`/looker/queries/${queryId}`, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
 
 // Roadmap APIs
 export const getRoadmapFeatures = (status, page = 0, size = 10) => {

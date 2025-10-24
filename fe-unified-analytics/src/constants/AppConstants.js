@@ -221,7 +221,7 @@ export const CRM_IDENTIFIERS = {
 }
 
 export const UNIFIED_VIEW_IDENTIFIERS = {
-  productKey: "ALL",
+  productKey: "UNIFIED_VIEW",
   apiIdentifierKey: "unified-view",
   display: "Overview",
   title: "Overview",

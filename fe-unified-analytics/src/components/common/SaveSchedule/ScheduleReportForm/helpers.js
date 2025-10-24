@@ -86,7 +86,8 @@ export const FILTERS_TO_HIDE = [
   "overviewUseOldNewTable",
   "periodOverPeriodUseOldNewTable",
   "trendUseOldNewTable",
-  "funnelType"
+  "funnelType",
+  "mediumParam",
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
