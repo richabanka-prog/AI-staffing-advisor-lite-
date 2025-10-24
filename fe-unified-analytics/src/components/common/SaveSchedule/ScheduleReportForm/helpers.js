@@ -11,43 +11,126 @@ export const DATE_RANGE_OPTIONS = [
     id: "ld",
     name: "Last day",
     value: "last day",
-    frequencyOptions: ["Daily", "Send now"]
+    frequencyOptions: [
+      {
+        value: "Daily",
+        copyText: "You will receive Previous day's report daily at ${time}."
+      },
+      {
+        value: "Send now",
+        copyText: "The report for yesterday will be sent immediately."
+      }
+    ]
   },
   {
     id: "tw",
     name: "This week",
     value: "this week",
-    frequencyOptions: ["Daily", "Weekly", "Send now"]
+    frequencyOptions: [
+      {
+        value: "Daily",
+        copyText: "You will receive current week's report daily at ${time}"
+      },
+      {
+        value: "Weekly",
+        copyText: "You will receive current week's report weekly on ${day} at ${time}"
+      },
+      {
+        value: "Send now",
+        copyText: "The report for current week will be sent immediately."
+      }
+    ]
   },
   {
     id: "lw",
     name: "Last week",
     value: "last week",
-    frequencyOptions: ["Weekly", "Send now"]
+    frequencyOptions: [
+      {
+        value: "Weekly",
+        copyText: "You will receive last week’s report every ${day} at ${time}"
+      },
+      {
+        value: "Send now",
+        copyText: "The report for last week will be sent immediately."
+      }
+    ]
   },
   {
     id: "l7d",
     name: "Last 7 days",
     value: "7 days",
-    frequencyOptions: ["Daily", "Weekly", "Send now"]
+    frequencyOptions: [
+      {
+        value: "Daily",
+        copyText: "You will receive the report for the last 7 days daily at ${time}"
+      },
+      {
+        value: "Weekly",
+        copyText: "You will receive the report for the last 7 days every ${day} at ${time}"
+      },
+      {
+        value: "Send now",
+        copyText: "The report for last 7 days will be sent immediately."
+      }
+    ]
   },
   {
     id: "tm",
     name: "This month",
     value: "this month",
-    frequencyOptions: ["Daily", "Weekly", "Monthly", "Send now"]
+    frequencyOptions: [
+      {
+        value: "Daily",
+        copyText: "You will receive current month's report up till the day daily at ${time}."
+      },
+      {
+        value: "Weekly",
+        copyText: "You will receive current month's report up till the day, every ${day} at ${time}."
+      },
+      {
+        value: "Monthly",
+        copyText: "You will receive current month's report up till the day on ${date} of every month at ${time}."
+      },
+      {
+        value: "Send now",
+        copyText: "The report for current month will be sent immediately."
+      }
+    ]
   },
   {
     id: "lm",
     name: "Last month",
     value: "last month",
-    frequencyOptions: ["Send now"]
+    frequencyOptions: [
+      {
+        value: "Send now",
+        copyText: "The report for last month will be sent immediately."
+      }
+    ]
   },
   {
     id: "l30d",
     name: "Last 30 days",
     value: "30 days",
-    frequencyOptions: ["Daily", "Weekly", "Monthly", "Send now"]
+    frequencyOptions: [
+      {
+        value: "Daily",
+        copyText: "You will receive the report for the last 30 days daily at ${time}"
+      },
+      {
+        value: "Weekly",
+        copyText: "You will receive the report for the last 30 days every ${day} at ${time}"
+      },
+      {
+        value: "Monthly",
+        copyText: "You will receive the report for the last 30 days on ${date} of every month at ${time}."
+      },
+      {
+        value: "Send now",
+        copyText: "The report for last 30 days will be sent immediately."
+      }
+    ]
   }
 ]
 
@@ -195,3 +278,36 @@ export const getDateRangeFromSchedule = (schedule, query) => {
     return dateRangeOption
   }
 }
+
+export const formatDayName = (dayAbbreviation) => {
+  const dayMap = {
+    'mon': 'Monday',
+    'tue': 'Tuesday', 
+    'wed': 'Wednesday',
+    'thu': 'Thursday',
+    'fri': 'Friday',
+    'sat': 'Saturday',
+    'sun': 'Sunday'
+  };
+  
+  if (!dayAbbreviation) return null;
+  return dayMap[dayAbbreviation.toLowerCase()] || dayAbbreviation;
+};
+
+export const formatOrdinalDate = (date) => {
+  if (!date) return null;
+  
+  const num = parseInt(date);
+  if (isNaN(num)) return date;
+  
+  const suffix = (num) => {
+    const j = num % 10;
+    const k = num % 100;
+    if (j === 1 && k !== 11) return 'st';
+    if (j === 2 && k !== 12) return 'nd';
+    if (j === 3 && k !== 13) return 'rd';
+    return 'th';
+  };
+  
+  return `${num}${suffix(num)}`;
+};

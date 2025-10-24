@@ -48,7 +48,9 @@ import {
   REPORTS_NOTE_TEXT,
   FILTERS_TO_HIDE,
   DATE_RANGE_OPTIONS,
-  getDateRangeFromSchedule
+  getDateRangeFromSchedule,
+  formatDayName,
+  formatOrdinalDate
 } from './helpers';
 import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../../helpers/commonHelper';
@@ -100,7 +102,7 @@ const ScheduleReportForm = ({
       day: { name: DAYS[0], id: DAYS[0] },
       date: { name: DATES[0], id: DATES[0] },
       time: { name: TIMINGS[0], id: TIMINGS[0] },
-      recurrence: { name: DATE_RANGE_OPTIONS[0].frequencyOptions[0], id: DATE_RANGE_OPTIONS[0].frequencyOptions[0] }
+      recurrence: { name: DATE_RANGE_OPTIONS[0].frequencyOptions[0]?.value, id: DATE_RANGE_OPTIONS[0].frequencyOptions[0]?.value }
     },
     destination: DESTINATION_OPTIONS[0],
     format: type === "dashboard" ? DB_FORMAT_OPTIONS[0] : REPORT_FORMAT_OPTIONS[0]
@@ -144,21 +146,27 @@ const ScheduleReportForm = ({
 
   const getInfoText = () => {
     const dateRange = formState.dateRange?.name.toLowerCase();
-    const frequency = formState.frequency.recurrence?.name.toLowerCase();
-    const day = formState.frequency.recurrence.name === FREQUENCY_OPTIONS[1] ? formState.frequency.day?.name.toLowerCase() : null;
-    const date = formState.frequency.recurrence.name === FREQUENCY_OPTIONS[2] ? formState.frequency.date?.name.toLowerCase() : null;
-    const time = formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] ? formState.frequency.time?.name.toLowerCase() : null;
+    const frequency = formState.frequency.recurrence?.name?.toLowerCase();
+    const day =
+      formState.frequency.recurrence?.name === FREQUENCY_OPTIONS[1]
+        ? formState.frequency.day?.name.toLowerCase()
+        : null;
+    const date =
+      formState.frequency.recurrence?.name === FREQUENCY_OPTIONS[2]
+        ? formState.frequency.date?.name.toLowerCase()
+        : null;
+    const time =
+      formState.frequency.recurrence?.name !== FREQUENCY_OPTIONS[3]
+        ? formState.frequency.time?.name.toLowerCase()
+        : null;
 
-    if (day) {
-      return `You will receive ${dateRange} report ${frequency} on ${day} at ${time}`;
-    }
-    else if (date) {
-      return `You will receive ${dateRange} report ${frequency} on ${date} at ${time}`;
-    }
-    else {
-      return `You will receive ${dateRange} report ${frequency} at ${time}`;
-    }
-  }
+    const infoText = formState.dateRange?.frequencyOptions
+      ?.find((item) => item.value.toLowerCase() === frequency.toLowerCase())
+      ?.copyText?.replace("${time}", time)
+      .replace("${day}", formatDayName(day))
+      .replace("${date}", formatOrdinalDate(date));
+    return infoText;
+  };
 
   const handleSubmit = () => {
     const params = Object.fromEntries([...searchParams])
@@ -323,7 +331,7 @@ const ScheduleReportForm = ({
                   dateRange: opt,
                   frequency: {
                     ...form.frequency,
-                    recurrence: { name: opt.frequencyOptions[0], id: opt.id }
+                    recurrence: { name: opt.frequencyOptions[0]?.value, id: opt.frequencyOptions[0]?.value }
                   }
                 }));
               }}
@@ -336,7 +344,7 @@ const ScheduleReportForm = ({
             <InputContainer>
               <Label>Frequency</Label>
               <Dropdown
-                options={formState.dateRange?.frequencyOptions?.map(item => ({ name: item, id: item }))}
+                options={formState.dateRange?.frequencyOptions?.map(item => ({ name: item?.value, id: item?.value }))}
                 selected={formState.frequency.recurrence}
                 valueKey="name"
                 className="DownloadSchedule__dropdown"
