@@ -323,17 +323,6 @@ const Reports = ({
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters)
-    let filterKeyMap = advancedFilterOptions
-    const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, filterKeyMap, "parseKey") }), {})
-    setLookFilters(lf => {
-      const final = { ...combined }
-      for (let key in lf) {
-        if (!filterKeyMap.find(i => i.filter === key)) {
-          final[key] = lf[key]
-        }
-      }
-      return final
-    })
     onTrackMixPanelEvent(
       "Advance filter change",
       {
