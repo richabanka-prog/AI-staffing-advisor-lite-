@@ -281,13 +281,13 @@ export const getDateRangeFromSchedule = (schedule, query) => {
 
 export const formatDayName = (dayAbbreviation) => {
   const dayMap = {
-    'mon': 'Monday',
-    'tue': 'Tuesday', 
-    'wed': 'Wednesday',
-    'thu': 'Thursday',
-    'fri': 'Friday',
-    'sat': 'Saturday',
-    'sun': 'Sunday'
+    'mon': 'monday',
+    'tue': 'tuesday', 
+    'wed': 'wednesday',
+    'thu': 'thursday',
+    'fri': 'friday',
+    'sat': 'saturday',
+    'sun': 'sunday'
   };
   
   if (!dayAbbreviation) return null;
