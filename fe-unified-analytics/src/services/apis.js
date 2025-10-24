@@ -298,7 +298,7 @@ export const deleteFilter = ({ filterId, params }) => {
 export const getScheduledReports = () => {
   return unifiedServiceClient.get("scheduled-plans", {
     headers: {
-      Authorization: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
