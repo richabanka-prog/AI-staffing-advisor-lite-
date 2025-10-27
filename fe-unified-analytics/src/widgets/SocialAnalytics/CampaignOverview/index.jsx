@@ -48,7 +48,6 @@ const CampaignOverviewWidget = ({
       setSelectedFilters(sf => ({ ...sf, [filter?.name]: opt }));
     } else if (!!onFilterChange) {
       onFilterChange([{
-
         field: filter?.updateKey,
         value: opt[filter.optionIdKey],
       },

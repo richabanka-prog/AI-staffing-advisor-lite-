@@ -1,124 +1,129 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const PieChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 0.75rem 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  padding: 1rem;
   background: #ffffff;
-  border-radius: 0.5rem;
-  flex: 1;
   height: 100%;
+  flex: 1;
 `;
-
+export const Header = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
 export const HeaderContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
 `;
-
-export const Body = styled.div`
-  flex: 1;
+export const TitleContainer = styled.div`
   display: flex;
-  flex-direction: column;
-`;
-
-export const ChartsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  height: 100%;
-`;
-
-export const PieChartSection = styled.div`
-  display: flex;
-  justify-content: center;
   align-items: center;
-  flex-direction: ${(props) => props.orientation === "vertical" ? "column" : "row"};
-  gap: ${(props) => props.orientation === "vertical" ? "0.5rem" : "1rem"};
-`;
+  gap: 0.3rem;
+`
+export const Body = styled.div`
+  display: flex;
+  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
+  height: 100%;
 
-export const LineChartSection = styled.div`
-  flex: 1;
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      gap: 0;
+    `}
+`;
+export const ChartContainer = styled.div``;
+export const LegendsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  flex: ${props => props.orientation === "horizontal" ? "initial" : "1 1 auto"};
+  height: 100%;
+  max-height: 10rem;
+  overflow-y: auto;
+  justify-content: ${props => props.orientation === "horizontal" ? (props.length >= 5 ? "flex-start" : "center") : "flex-start"};
+  align-items: flex-start;
 `;
-
-export const PieChartTitle = styled.h3`
-  font-size: 18px;
-  font-weight: 500;
-  color: #2c3e50;
-  margin: 0;
-  padding: 0;
-`;
-
-export const InnerText = styled.div`
-  font-size: 16px;
-  font-weight: 600;
-  color: #1a202c;
-  text-align: center;
-  line-height: 24px;
-`;
-
-export const SubInnerText = styled.div`
-  color: #718096;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  word-wrap: break-word;
-`;
-
 export const Legend = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem;
 `;
-
-export const LegendsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-height: 220px;
-  overflow: auto;
-`;
-
-export const LegendContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
-`;
-
 export const Marker = styled.div`
   background: ${(props) => props.color || "red"};
   width: 0.9rem;
   height: 0.5rem;
   border-radius: 0.3rem;
 `;
-
 export const Label = styled.div`
-  color: #3d4759;
-  font-size: 12px;
+  color: #6b7280;
+  font-size: 0.9rem;
   font-weight: 400;
-  line-height: 18px;
-  word-wrap: break-word;
+  white-space: nowrap;
 `;
 
-export const Value = styled.div`
-  color: #3d4759;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  word-wrap: break-word;
-`;
-
-export const Footer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-`;
-export const DetailedInsightsContainer = styled.div`
+export const IconContainer = styled.div`
   position: relative;
+  overflow: visible;
+  display: flex;
+`;
+export const InfoContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  position: absolute;
+  top: 2rem;
+  left: -3.5rem;
+  min-width: 12rem;
+  max-width: 15rem;
+  padding: 1rem 1.2rem;
+  z-index: 2;
+  background-color: #ffffff;
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    css`
+      width: 14rem;
+    `}
+`;
+export const Arrow = styled.div`
+  position: absolute;
+  top: 1.4rem;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e2e8f0;
+  transform: rotateZ(180deg);
+`;
+
+export const StatContainer = styled.div``;
+
+export const StatValue = styled.div`
+  color: var(--gray-text-04, #3d4759);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+`;
+
+export const StatLabel = styled.div`
+  color: var(--Plain-Gray-500, #6b7280);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: normal;
 `;

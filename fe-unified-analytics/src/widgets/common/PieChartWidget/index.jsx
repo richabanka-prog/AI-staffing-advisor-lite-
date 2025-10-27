@@ -1,62 +1,185 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from "react";
+
 import {
   PieChartWidgetContainer,
+  Header,
   HeaderContainer,
+  TitleContainer,
   Body,
-  ChartsContainer,
-  PieChartSection,
+  ChartContainer,
+  LegendsContainer,
   Legend,
   Marker,
-  LegendContent,
   Label,
-  LegendsContainer,
-  Value,
-} from './styles';
-import Title from '../../../components/common/Title';
-import Chart from '../../../components/common/Chart';
-import { constructPieChartOptions, getLegends } from './helpers';
-import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+  IconContainer,
+  InfoContainer,
+  Arrow,
+  StatContainer,
+  StatValue,
+  StatLabel,
+} from "./styles";
 
-const PieChartWidget = ({ config, data, uiConfig }) => {
-  const pieChartOptions = useMemo(() => {
-    return constructPieChartOptions({ 
-      data, 
-      config: config,
-      uiConfig 
-    });
-  }, [data, config, uiConfig]);
+import Title from "../../../components/common/Title";
+import Chart from "../../../components/common/Chart";
+import Dropdown from "../../../components/common/Dropdown";
+import Icon from "../../../components/common/Icon";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
-  const legends = getLegends({ data, config: config });
+import { constructChart, getScore, parseData, parseOptions } from "./helpers";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+
+const PieChartWidget = ({
+  config,
+  data,
+  uiConfig,
+  filters,
+  onFilterChange,
+  onDownload
+}) => {
+  const [selection, setSelection] = useState(null);
+  const [isInfoHovering, toggleHovering] = useState(false)
+
+  const parsedData = parseData(data, config, selection);
+  const isEmptyData = parsedData?.every((item) => !item.value);
+
+  const chartOptions = useMemo(() => {
+    return constructChart(parsedData, uiConfig, config);
+  }, [data, config, selection]);
+
+  const legends = useMemo(() => {
+    if (!parsedData?.length) return [];
+    return parsedData.map((item) => ({
+      color: item.color,
+      label: item.name,
+    }));
+  }, [parsedData]);
+
+  const handleFilterChange = (opt, filter) => {
+    if (filter?.type !== "trigger") {
+      setSelection(opt);
+    } else if (!!onFilterChange) {
+      onFilterChange({
+        field: filter?.updateKey,
+        value: opt[filter.optionIdKey],
+      });
+      onTrackMixPanelEvent(
+        "Pie chart Option Selected",
+        {
+          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+          "Screen name": config.screenName || "",
+          "Option Selected": opt?.[filter.optionIdKey || "display"]
+        }
+      );
+    }
+  };
+
+  let score = null;
+  if (config?.scoreKey) {
+    score = getScore(data, config);
+  }
+
+  useEffect(() => {
+    if (!!config && !!filters) {
+      const triggerFilter = config?.filters?.find(f => f?.type === "trigger")
+      const triggerFilterOptions = !!triggerFilter?.getOptionsFromFilters ? filters?.[triggerFilter?.optionsKey] : triggerFilter?.options
+      const selected = triggerFilterOptions?.find(o => o?.key === filters[triggerFilter?.name])
+      if (!selected) return;
+      const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
+      setSelection(sf => {
+        const newFilters = { ...sf, [triggerFilter?.name]: selected }
+        nonTriggerFilters.forEach(f => {
+          if (!sf?.[f?.name]) {
+            newFilters[f?.name] = f?.options[0]
+          }
+        })
+        return newFilters
+      })
+    }
+  }, [filters, config])
+
+  const orientation = config?.orientation || "horizontal"
 
   return (
-    <PieChartWidgetContainer>
-      {config?.showTitle && <HeaderContainer>
-        {config?.showTitle && <Title text={config?.title || ""} />}
-      </HeaderContainer>}
-      <Body>
-       {!!data?.length && <ChartsContainer>
-          <PieChartSection orientation={config?.orientation || "row"}>
-            {!!pieChartOptions && <Chart options={pieChartOptions} />}
-            <LegendsContainer>
+    <PieChartWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
+      <Header>
+        <HeaderContainer>
+          <TitleContainer>
+            {!!config?.showTitle && <Title text={config?.title || ""} />}
             {
-              !!legends?.length &&
+              !!config?.infoText && (
+                <IconContainer>
+                  <Icon
+                    name="info"
+                    onMouseEnter={() => toggleHovering(true)}
+                    onMouseLeave={() => toggleHovering(false)}
+                    height="18"
+                    width="18"
+                    style={{ cursor: "pointer", paddingTop: "0.1rem" }}
+                  />
+                  {
+                    isInfoHovering && (
+                      <>
+                        <InfoContainer screenWidth={uiConfig?.width}>
+                          <p>{config?.infoText || ""}</p>
+                        </InfoContainer>
+                        <Arrow />
+                      </>
+                    )
+                  }
+                </IconContainer>
+              )
+            }
+          </TitleContainer>
+          {
+            !!config?.filters?.length && config.filters.map((filter) => (
+              <Dropdown
+                key={filter?.name}
+                options={filter?.options || []}
+                idKey={filter?.optionIdKey || "display"}
+                valueKey={filter?.optionValueKey || "display"}
+                selected={selection?.[filter?.name]}
+                onChange={(opt) => handleFilterChange(opt, filter)}
+              />
+            ))
+          }
+        </HeaderContainer>
+
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
+      </Header>
+      {(!!config?.showStat && !!data?.length) && (
+        <StatContainer>
+          <StatValue>{config?.scoreKey ? score?.value : ""}</StatValue>
+          <StatLabel>{config?.statLabel}</StatLabel>
+        </StatContainer>
+      )}
+      {!!chartOptions && !!data?.length && !isEmptyData && (
+        <Body screenWidth={uiConfig?.width} orientation={orientation}>
+          <ChartContainer>
+            <Chart options={chartOptions} />
+          </ChartContainer>
+          <LegendsContainer orientation={orientation} length={legends?.length}>
+            {!!legends?.length &&
               legends.map((legend) => (
                 <Legend key={legend.label}>
                   <Marker color={legend.color} />
-                  <LegendContent>
-                     <Value>{legend.value} ({legend.percentage}%)</Value>
-                    <Label>{legend.label}</Label>
-                  </LegendContent>
+                  <Label>{legend.label}</Label>
                 </Legend>
               ))}
           </LegendsContainer>
-          </PieChartSection>
-        </ChartsContainer>}
-        {!data?.length && <WidgetEmptyState />}
-      </Body>
+        </Body>
+      )}
+      {(!data?.length || !chartOptions || isEmptyData) && (
+        <WidgetEmptyState />
+      )}
     </PieChartWidgetContainer>
   );
 };
 
 export default PieChartWidget;
-

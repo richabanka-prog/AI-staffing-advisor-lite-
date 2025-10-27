@@ -1,0 +1,55 @@
+import styled, { css } from "styled-components";
+
+export const DonutChartWidgetContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
+  padding: 1rem;
+  background: #ffffff;
+  height: 100%;
+  flex: 1;
+`;
+export const Header = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+`;
+export const Body = styled.div`
+  display: flex;
+  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  flex: 1;
+`;
+export const ChartContainer = styled.div``;
+export const LegendsContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`;
+export const Legend = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+`;
+export const Marker = styled.div`
+  background: ${(props) => props.color || "red"};
+  width: 0.9rem;
+  height: 0.5rem;
+  border-radius: 0.3rem;
+`;
+export const Label = styled.div`
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-weight: 400;
+  white-space: nowrap;
+`;
+export const InnerText = styled.p`
+  color: #1A202C;
+  font-weight: 700;
+  font-size: 1.3rem;
+  font-family: "San Francisco";
+`

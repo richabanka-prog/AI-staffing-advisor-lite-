@@ -1,17 +1,90 @@
-import { COMMON_GLOBAL_FILTERS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import {
+  OVERVIEW_CONFIG_MAP,
+  OPEN_JOBS_OVERVIEW_CONFIG_MAP,
+  HIRING_OVERVIEW_CONFIG_MAP,
+  SPEND_OVERVIEW_CONFIG_MAP,
+  VISITORS_ENGAGEMENT_CONFIG_MAP,
+  SOURCE_BREAKDOWN_CONFIG_MAP,
+  SOURCING_EFFICIENCY_CONFIG_MAP,
+  APPLY_HIRES_CONFIG_MAP,
+  DIVERSITY_CONFIG_MAP,
+  CURRENT_HIRING_PIPELINE_CONFIG_MAP,
+} from "./apiBuilders"
 
-export const getFiltersForDashboard = (filters) => {
-  const uvFilterKeys = [
-    ...UNIFIED_VIEW_IDENTIFIERS.globalFilters,
-    ...COMMON_GLOBAL_FILTERS.filter(item => ![LOOKER_FILTER_KEYS.DASHBOARD_ID, LOOKER_FILTER_KEYS.FILTER_ID].includes(item))
+const WIDGET_LOCAL_FILTERS = {
+  diversity: "Gender",
+}
+
+export const WIDGETS_CONFIG_MAP = {
+  [OVERVIEW_CONFIG_MAP.identifierKey]: OVERVIEW_CONFIG_MAP,
+  [OPEN_JOBS_OVERVIEW_CONFIG_MAP.identifierKey]: OPEN_JOBS_OVERVIEW_CONFIG_MAP,
+  [HIRING_OVERVIEW_CONFIG_MAP.identifierKey]: HIRING_OVERVIEW_CONFIG_MAP,
+  [SPEND_OVERVIEW_CONFIG_MAP.identifierKey]: SPEND_OVERVIEW_CONFIG_MAP,
+  [VISITORS_ENGAGEMENT_CONFIG_MAP.identifierKey]: VISITORS_ENGAGEMENT_CONFIG_MAP,
+  [SOURCE_BREAKDOWN_CONFIG_MAP.identifierKey]: SOURCE_BREAKDOWN_CONFIG_MAP,
+  [SOURCING_EFFICIENCY_CONFIG_MAP.identifierKey]: SOURCING_EFFICIENCY_CONFIG_MAP,
+  [APPLY_HIRES_CONFIG_MAP.identifierKey]: APPLY_HIRES_CONFIG_MAP,
+  [DIVERSITY_CONFIG_MAP.identifierKey]: DIVERSITY_CONFIG_MAP,
+  [CURRENT_HIRING_PIPELINE_CONFIG_MAP.identifierKey]: CURRENT_HIRING_PIPELINE_CONFIG_MAP,
+}
+
+export const getLocalFilters = () => {
+  return {
+    ...WIDGET_LOCAL_FILTERS,
+  }
+}
+
+export const getOrderedWidgets = (widgets) => {
+  const orderedWidgets = [
+    ...new Set(widgets.map(widget => widget.widgetPosition.row))
   ]
+    .sort((a, b) => a - b)
+    .map(row => {
+      const columns = widgets
+        .filter(widget => widget.widgetPosition.row === row)
+        .map(widget => {
+          const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+          return {
+            ...widget,
+            ...WIDGETS_CONFIG_MAP[map],
+            widgetId: widget.widgetId,
+          }
+        })
+      return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
+    })
+  return orderedWidgets
+}
 
-  const uvFilters = uvFilterKeys.reduce((acc, key) => {
-    if (!!filters?.[key]) {
-      acc[key] = filters[key]
+export const buildPayload = ({
+  filters,
+  widgets = [],
+  enabled = true,
+  suffix = ""
+}) => {
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const payload = Object.values(widgets).map((widget, index) => {
+    const payload = widget?.buildPayload({ filters: filtersWithoutDb })
+    const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, suffix })
+
+    return {
+      queryKey,
+      payload,
+      apiIdentifier: widget?.widgetId,
+      enabled,
+      suffix
     }
-    return acc
-  }, {})
+  })
 
-  return uvFilters
+  return payload;
+}
+
+export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
+  const href = window.URL.createObjectURL(response.data);
+  const link = document.createElement('a');
+  link.href = href;
+  link.setAttribute('download', `${name}.${fileFormat}`)
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 }

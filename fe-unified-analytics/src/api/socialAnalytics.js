@@ -1,13 +1,13 @@
 import { useQueries, useQuery } from "react-query"
 import { getSocialAnalyticsCampaigns, getSocialAnalyticsSuggestions, getWidgetData } from "../services/apis"
 import { getItemFromLocalStorage } from "../helpers/commonHelper"
-import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants"
+import { ACCESS_TOKEN_LS_KEY, SOCIAL_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 
 export const useFetchSocialAnalyticsWidgetsData = (apis) => {
   return useQueries(apis.map(api => ({
     queryKey: api.queryKey,
     queryFn: () => getWidgetData({
-      productId: 'social-analytics',
+      productId: SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
       payload: api.payload,
       apiIdentifier: api.apiIdentifier,
       params: {
@@ -24,7 +24,7 @@ export const useFetchSocialAnalyticsWidgetData = (api) => {
   return useQuery(
     api?.queryKey,
     () => getWidgetData({
-      productId: 'social-analytics',
+      productId: SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
       payload: api?.payload,
       apiIdentifier: api?.apiIdentifier,
       params: {

@@ -5,49 +5,60 @@ import { startOfMonth, subMonths, isSameDay, isAfter, subDays, differenceInDays 
 
 import {
   UnifiedViewContainer,
-  ContentContainer,
+  Header,
+  Body,
   EmptyContainer,
-  HeaderContainer,
+  LoadingContainer,
+  Row,
+  SkeletonContainer,
 } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
 import Loader from "../../components/common/Loader";
-import EmbeddedDashboard from "../../components/EmbeddedDashboard";
-import Upgrade from "../Upgrade";
+import WidgetLoader from "../../components/common/WidgetLoader";
+import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import Modal from "../../components/common/Modal";
+import Upgrade from "../../components/common/Locked";
 
-import { getFiltersForDashboard } from "./helpers"
+import { buildPayload, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers"
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { DATE_OPTIONS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
+import { useFetchUnifiedViewWidgetsData } from "../../api/unifiedView";
+import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
+import { alert } from "../../components/common/Toast";
+import { downloadWidget } from "../../services/apis";
 
 
-const UnifiedView = ({
-  localWidgetFilters,
-}) => {
-  let [searchParams, setSearchParams] = useSearchParams();
-
-  const { views, products, hierarchy } = useGlobalDataStore(
+const UnifiedView = () => {
+  const {
+    products,
+    hierarchy,
+    apiDashboards,
+  } = useGlobalDataStore(
     useShallow((state) => ({
-      views: state.views,
       products: state.products,
       hierarchy: state.hierarchy,
+      apiDashboards: state.apiDashboards,
     }))
   );
 
   const {
     globalFilters,
-    embedUrl,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-      embedUrl: state.embedUrl,
     }))
   );
 
+  const [localFilters, setLocalFilters] = useState(null)
   const [isDbLoading, toggleDbLoading] = useState(false)
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
+  const [isDownloading, toggleDownloading] = useState(false);
+  const [widgetToDownload, setWidgetToDownload] = useState(null);
 
   const combinedFilters = useMemo(() => {
     let [useOldNewTable, trendUseOldNewTable] = ["OLD", "OLD"]
@@ -67,19 +78,109 @@ const UnifiedView = ({
         trendUseOldNewTable = "NEW"
       }
     }
+    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
     const combined = {
-      ...getFiltersForDashboard(localWidgetFilters),
+      ...filters,
+      date: dateGlobal,
       useOldNewTable,
       trendUseOldNewTable,
+      ...localFilters,
     }
     return combined
-  }, [localWidgetFilters, globalFilters])
+  }, [localFilters, globalFilters])
+
+  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+
+  const widgets = useMemo(() => {
+    const widgetList = apiDashboards?.unifiedView?.main || []
+    const widgetMap = getOrderedWidgets(widgetList)
+    return widgetMap
+  }, [apiDashboards])
+
+  const configs = useMemo(() => {
+    if (!widgets?.length) return []
+    const widgetsConfig = widgets
+      ?.flatMap(row => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
+
+    return widgetsConfig
+  }, [widgets])
+
+  const apiResponse = useFetchUnifiedViewWidgetsData(buildPayload({
+    filters: combinedFilters,
+    widgets: widgets?.flatMap(row => row),
+    enabled: !isLoading,
+  }));
+
+  const loaders = useMemo(() => {
+    if (!widgets?.length) return {}
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetLoaders = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        return { ...acc, [widgetId]: !!isLoading }
+      }, {})
+    return widgetLoaders
+  }, [apiResponse, widgets])
+
+  const widgetDataMap = useMemo(() => {
+    if (!widgets?.length) return []
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetData = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const data = apiResponse[index]?.data
+        if (!data) return { ...acc, [widgetId]: [] }
+        return { ...acc, [widgetId]: data?.data?.data || [] }
+      }, {})
+    return widgetData
+  }, [apiResponse, widgets])
+
+  const handleFilterChange = (filters) => {
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      setLocalFilters(lf => ({ ...lf, ...final }))
+    } else {
+      setLocalFilters(lf => ({
+        ...lf,
+        [filters.field]: filters.value
+      }))
+    }
+  }
+
+  const handleDownloadSubmit = async (opt) => {
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters: combinedFilters })
+        const params = { format: opt }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey })
+        parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (!!apiDashboards?.unifiedView?.main?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
+    }
+  }, [apiDashboards])
 
   useEffect(() => {
     Mixpanel.trackEvent("Overview Analytics Opened", {});
   }, []);
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+  const Load = (flex = "1", key) => (
+    <LoadingContainer style={{ flex }} key={key}>
+      <WidgetLoader />
+    </LoadingContainer>
+  )
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -100,26 +201,39 @@ const UnifiedView = ({
 
   return (
     <UnifiedViewContainer>
-      <HeaderContainer>
+      <Header>
         <Subheader
-          views={views}
           entity={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).name}
           entityType={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).type}
           filters={combinedFilters}
           showWelcomeText
           filtersDisabled={isDbLoading}
         />
-      </HeaderContainer>
-      <ContentContainer>
+      </Header>
+      <Body>
         {
-          (!!embedUrl && !isLoading && !isLocked) && (
-            <EmbeddedDashboard
-              embedURL={embedUrl}
-              lookerFilter={globalFilters}
-              localWidgetFilters={combinedFilters}
-              onDbLoad={toggleDbLoading}
-            />
-          )
+          (!isLoading && !!widgets?.length) && widgets.map(row => (
+            <Row key={row[0]?.widgetId}>
+              {
+                row.map(widget => (
+                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
+                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                      <widget.Component
+                        data={widgetDataMap[widget.widgetId]}
+                        config={configs[widget.widgetId]}
+                        filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
+                        onFilterChange={handleFilterChange}
+                        onDownload={() => {
+                          toggleDownloadPopup(true)
+                          setWidgetToDownload(widget.widgetId)
+                        }}
+                      />
+                    </SkeletonContainer>
+                  )
+                ))
+              }
+            </Row>
+          ))
         }
         {
           isLoading && (
@@ -128,7 +242,21 @@ const UnifiedView = ({
             </EmptyContainer>
           )
         }
-      </ContentContainer>
+        {
+          isDownloadPopupOpen && (
+            <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>
+              <ReportDownloadForm
+                options={DOWNLOAD_FORMAT_OPTIONS}
+                showLoadingIcon
+                isLoading={isDownloading}
+                onSubmit={handleDownloadSubmit}
+                onClose={() => {
+                  toggleDownloadPopup(false)
+                }} />
+            </Modal>
+          )
+        }
+      </Body>
     </UnifiedViewContainer>
   );
 };
