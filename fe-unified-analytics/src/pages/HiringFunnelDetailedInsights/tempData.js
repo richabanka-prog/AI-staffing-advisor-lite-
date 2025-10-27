@@ -348,16 +348,30 @@ export const historicHiringFunnelData = [
 
 // Historic Hiring Funnel Widget Config
 export const historicHiringFunnelConfig = {
-   "showTitle": true,
-   "showLogScale": false,
-   "title": "Hiring funnel",
-   "viewMore": true,
-   "dataConfig": {
-       "titleKey": "Metric",
-       "statKey": "Value",
-       "conversionKey": "Conversion from previous state",
-       "dropKey": "Drop from previous state"
-   },
-   "timeToFillKey": "timeToFill",
-   "viewMoreDisabled": false
-}
+  title: "Hiring funnel",
+  showTitle: true,
+  funnelConfig: {
+    isWidgetCombined: true,
+    showTitle: false,
+    showLogScale: false,
+    viewMore: false,
+    dataConfig: {
+      titleKey: "Metric",
+      statKey: "Value",
+      conversionKey: "Conversion from previous state",
+      dropKey: "Drop from previous state"
+    }
+  },
+  timeToFillConfig: {
+    isWidgetCombined: true,
+    timeToFillKey: "timeToFill",
+    showTitle: true,
+    title: "Time taken in each step",
+    "dataConfig": {
+      titleKey: "Metric",
+      statKey: "Value",
+      conversionKey: "Conversion from previous state",
+      dropKey: "Drop from previous state"
+    }
+  }
+};

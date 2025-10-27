@@ -2,11 +2,11 @@ import styled from "styled-components";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
-  padding: 1rem 1.5rem;
+  padding: ${props => props?.isWidgetCombined ? "0" : "1rem"};
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  height: 100%;
+  height: ${props => props?.isWidgetCombined ? "auto" : "100%"};
   flex: 1;
 `;
 export const Header = styled.div`

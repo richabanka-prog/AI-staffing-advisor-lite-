@@ -20,10 +20,12 @@ import {
   JOBS_BREAKDOWN_ROUTE,
   JOB_COMPENSATION_ROUTE_IDENTIFIER,
   JOB_QUALITY_ROUTE_IDENTIFIER,
+  PUBLISHER_ANALYTICS_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { buildAdvancedFilterOptions } from "./helpers";
 import HiringFunnel from "../../pages/HiringFunnelDetailedInsights";
+import PublisherAnalyticsDetailedInsights from "../../pages/PublisherAnalyticsDetailedInsights";
 
 function MainContent({
   isCurrentDashboardUADashboard,
@@ -75,6 +77,10 @@ function MainContent({
         <Route
           path={HIRING_FUNNEL_ROUTE_IDENTIFIER}
           element={<HiringFunnel/>}
+        />
+        <Route
+          path={PUBLISHER_ANALYTICS_ROUTE_IDENTIFIER}
+          element={<PublisherAnalyticsDetailedInsights/>}
         />
         <Route
           path={JOB_COMPENSATION_ROUTE_IDENTIFIER}

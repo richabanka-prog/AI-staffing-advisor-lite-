@@ -7,7 +7,6 @@ export const HiringFunnelContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   height: 100%;
-  flex: 1;
 `;
 export const Header = styled.div`
   display: flex;

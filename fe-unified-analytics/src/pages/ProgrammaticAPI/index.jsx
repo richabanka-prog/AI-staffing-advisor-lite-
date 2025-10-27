@@ -17,8 +17,8 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parseDownloadedFile } from "./helpers";
-import { HIRING_FUNNEL_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER } from "./helpers";
+import { HIRING_FUNNEL_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
 import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
@@ -159,6 +159,14 @@ const ProgrammaticAPI = ({
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
         pathname: HIRING_FUNNEL_ROUTE,
+        search: urlSearchParams,
+      });
+    }
+    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER)) {
+      const params = Object.fromEntries([...searchParams]);
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      navigate({
+        pathname: PUBLISHER_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
     }
