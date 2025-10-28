@@ -828,6 +828,7 @@ function MainApp() {
             "JOBGROUP": globalFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
             "CURRENCY": globalFilters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
             "DATE": globalFilters?.[LOOKER_FILTER_KEYS.DATE] || "",
+            "EXCHANGE_VISIBILITY": globalFilters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
           }}
           isOpen={isChatbotOpen}
           onClose={() => toggleChatbot(false)}
