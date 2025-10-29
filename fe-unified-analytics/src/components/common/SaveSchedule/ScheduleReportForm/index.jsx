@@ -150,7 +150,7 @@ const ScheduleReportForm = ({
     const payload = {
       name: formState.name,
       timezone,
-      filters_string,
+      ...(type === "dashboard" && { filters_string }),
       scheduled_plan_destination: [
         {
           type: formState.destination.value,
