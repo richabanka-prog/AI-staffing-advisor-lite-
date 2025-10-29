@@ -181,10 +181,6 @@ const Datepicker = ({
     const optionsContainer = document.querySelector(".Options")
     let opt = null
     if (selected?.length) {
-      const prev = {
-        range: selected,
-        option: null
-      }
       setDateRange(selected);
       setState([{
         startDate: selected[0],
@@ -203,7 +199,6 @@ const Datepicker = ({
       if (option) {
         setDateOption(option);
         setWeekOptions([])
-        prev.option = option;
         opt = option
       } else {
         // Check for week option
@@ -214,7 +209,6 @@ const Datepicker = ({
           if (!!doesEndMatch) {
             const week = dateOptions.find(item => item.key === 'week')
             setDateOption(week)
-            prev.option = week;
             opt = week
             const startIndex = weeks?.findIndex(item => isSameDay(item.start, selected[0]))
             const endIndex = weeks?.findIndex(item => isSameDay(item.end, selected[1]))
@@ -222,16 +216,23 @@ const Datepicker = ({
             setWeekOptions(weekSelected)
           } else {
             setWeekOptions([])
+            const custom = dateOptions.find(item => item.key === 'custom')
+            setDateOption(custom)
+            opt = custom
           }
         } else {
           const custom = dateOptions.find(item => item.key === 'custom')
           setDateOption(custom)
           setWeekOptions([])
-          prev.option = custom;
           opt = custom
         }
       }
-      setPrevState(prev)
+      
+      // Update prevState with the current state
+      setPrevState({
+        range: selected,
+        option: opt
+      })
     } else {
       const thisMonth = dateOptions.find(item => item.key === 'this month');
       setDateRange(thisMonth.getDateRange());
@@ -247,7 +248,7 @@ const Datepicker = ({
       const optionNode = [...optionsContainer?.childNodes].find(item => item.innerText === opt.display)
       optionsContainer?.scrollTo({ left: optionNode.offsetLeft - 50 })
     }
-  }, [selected, isOpen, weekStart, dateOptions]);
+  }, [selected, isOpen, weekStart]);
 
   useEffect(() => {
     if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {

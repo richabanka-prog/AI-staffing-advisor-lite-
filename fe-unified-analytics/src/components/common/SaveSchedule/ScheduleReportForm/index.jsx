@@ -336,6 +336,7 @@ const ScheduleReportForm = ({
                 }));
               }}
               dropdownButtonStyle={{ width: "100%" }}
+              customOptionsContainerStyle={{ maxHeight: "22vh", width: "100%" }}
             />
           </InputContainer>
         </Inputs>
@@ -357,7 +358,7 @@ const ScheduleReportForm = ({
                     }
                   }))
                 }}
-                customOptionsContainerStyle={{ maxHeight: "18vh", width: "100%" }}
+                customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
                 customOptionStyle={{padding: "8px"}}
               />
             </InputContainer>
@@ -379,7 +380,7 @@ const ScheduleReportForm = ({
                         }
                       }))
                     }}
-                    customOptionsContainerStyle={{ maxHeight: "18vh", width: "100%" }}
+                    customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
                     customOptionStyle={{padding: "8px"}}
                   />
                 </InputContainer>
@@ -403,7 +404,7 @@ const ScheduleReportForm = ({
                         }
                       }))
                     }}
-                    customOptionsContainerStyle={{ maxHeight: "18vh", width: "100%" }}
+                    customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
                     customOptionStyle={{padding: "8px"}}
                   />
                 </InputContainer>
@@ -427,7 +428,7 @@ const ScheduleReportForm = ({
                         }
                       }))
                     }}
-                    customOptionsContainerStyle={{ maxHeight: "18vh", width: "100%" }}
+                    customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
                     customOptionStyle={{padding: "8px"}}
                   />
                 </InputContainer>

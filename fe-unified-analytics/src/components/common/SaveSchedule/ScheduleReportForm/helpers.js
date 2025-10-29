@@ -14,7 +14,7 @@ export const DATE_RANGE_OPTIONS = [
     frequencyOptions: [
       {
         value: "Daily",
-        copyText: "You will receive Previous day's report daily at ${time}."
+        copyText: "You will receive previous day's report daily at ${time}."
       },
       {
         value: "Send now",
@@ -29,15 +29,15 @@ export const DATE_RANGE_OPTIONS = [
     frequencyOptions: [
       {
         value: "Daily",
-        copyText: "You will receive current week's report daily at ${time}"
+        copyText: "You will receive this week's report daily at ${time}"
       },
       {
         value: "Weekly",
-        copyText: "You will receive current week's report weekly on ${day} at ${time}"
+        copyText: "You will receive this week's report weekly on ${day} at ${time}"
       },
       {
         value: "Send now",
-        copyText: "The report for current week will be sent immediately."
+        copyText: "The report for this week will be sent immediately."
       }
     ]
   },
@@ -48,7 +48,7 @@ export const DATE_RANGE_OPTIONS = [
     frequencyOptions: [
       {
         value: "Weekly",
-        copyText: "You will receive last week’s report every ${day} at ${time}"
+        copyText: "You will receive last week's report every ${day} at ${time}"
       },
       {
         value: "Send now",
@@ -82,19 +82,19 @@ export const DATE_RANGE_OPTIONS = [
     frequencyOptions: [
       {
         value: "Daily",
-        copyText: "You will receive current month's report up till the day daily at ${time}."
+        copyText: "You will receive this month's report (from the 1st of the month until yesterday) daily at ${time}."
       },
       {
         value: "Weekly",
-        copyText: "You will receive current month's report up till the day, every ${day} at ${time}."
+        copyText: "You will receive this month's report, every ${day} at ${time}."
       },
       {
         value: "Monthly",
-        copyText: "You will receive current month's report up till the day on ${date} of every month at ${time}."
+        copyText: "You will receive this month's report (from the 1st to ${date}) on ${date} of every month at ${time}."
       },
       {
         value: "Send now",
-        copyText: "The report for current month will be sent immediately."
+        copyText: "The report for this month will be sent immediately."
       }
     ]
   },
@@ -280,14 +280,15 @@ export const getDateRangeFromSchedule = (schedule, query) => {
 }
 
 export const formatDayName = (dayAbbreviation) => {
+  // weekday should be capitalized
   const dayMap = {
-    'mon': 'monday',
-    'tue': 'tuesday', 
-    'wed': 'wednesday',
-    'thu': 'thursday',
-    'fri': 'friday',
-    'sat': 'saturday',
-    'sun': 'sunday'
+    'mon': 'Monday',
+    'tue': 'Tuesday', 
+    'wed': 'Wednesday',
+    'thu': 'Thursday',
+    'fri': 'Friday',
+    'sat': 'Saturday',
+    'sun': 'Sunday'
   };
   
   if (!dayAbbreviation) return null;
