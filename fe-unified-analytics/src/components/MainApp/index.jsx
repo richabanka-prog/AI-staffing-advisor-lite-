@@ -263,7 +263,8 @@ function MainApp() {
     disable: !isRoadmapFeatureEnabled,
   });
 
-  const isInsightsFeatureEnabled = location.pathname === PROGRAMMATIC_ROUTE && !!userMetadata?.showInsights
+  const email = getItemFromLocalStorage(EMAIL_LS_KEY);
+  const isInsightsFeatureEnabled = location.pathname === PROGRAMMATIC_ROUTE && (!!userMetadata?.showInsights || email?.endsWith("@joveo.com"))
 
   const isMediaPlannerRoute = location.pathname.includes(
     MEDIA_PLANNER_ROUTE_IDENTIFIER

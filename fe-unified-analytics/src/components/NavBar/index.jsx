@@ -208,11 +208,6 @@ const NavBar = ({
                     />
                     <InsightText animate={animateCopilot}>Copilot</InsightText>
                   </InsightIconContainer>
-                  {/* {
-                    animateBgIcon && (
-                      <Icon name="ai-small" height={18} width={18} className="BgIcon" />
-                    )
-                  } */}
                 </div>
               )
             }
