@@ -270,6 +270,7 @@ const SaveOrSchedule = ({
   };
 
   const handleScheduleUpdate = async (payload) => {
+    console.log({ payload });
     try {
       if (!!payload) {
         const { selection, schedulePlanDestinations, ...existingSchedulePlan } = schedule;
