@@ -248,7 +248,7 @@ const Datepicker = ({
       const optionNode = [...optionsContainer?.childNodes].find(item => item.innerText === opt.display)
       optionsContainer?.scrollTo({ left: optionNode.offsetLeft - 50 })
     }
-  }, [selected, isOpen, weekStart]);
+  }, [selected, isOpen, weekStart, dateOptions]);
 
   useEffect(() => {
     if (window.innerWidth < DEVICE_SIZES_PX.MOBILE) {
