@@ -9,7 +9,7 @@ export const FREQUENCY_OPTIONS = ["Daily", "Weekly", "Monthly", "Send now"]
 export const DATE_RANGE_OPTIONS = [
   {
     id: "ld",
-    name: "Last day",
+    name: "Previous day",
     value: "last day",
     frequencyOptions: [
       {
