@@ -97,6 +97,7 @@ export const parseOverviewData = (data, config) => {
         value: data[item?.metricKey],
         currency: currencyKey,
         minDecimalNo: 2,
+        forceMaxDecimal: config?.forceMaxDecimal,
       }),
       icon: item?.icon || item.title.toLowerCase()
     }

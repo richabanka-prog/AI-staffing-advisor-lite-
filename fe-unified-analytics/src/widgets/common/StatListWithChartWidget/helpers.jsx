@@ -139,7 +139,8 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
     return formatUAData({
       value: parsed,
       currency,
-      column: dataMap?.key
+      column: dataMap?.key,
+      forceMaxDecimal: config?.forceMaxDecimal
     })
   }
 }
