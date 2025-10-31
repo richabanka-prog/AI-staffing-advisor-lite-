@@ -181,10 +181,6 @@ const Datepicker = ({
     const optionsContainer = document.querySelector(".Options")
     let opt = null
     if (selected?.length) {
-      // const prev = {
-      //   range: selected,
-      //   option: null
-      // }
       setDateRange(selected);
       setState([{
         startDate: selected[0],
@@ -203,7 +199,6 @@ const Datepicker = ({
       if (option) {
         setDateOption(option);
         setWeekOptions([])
-        // prev.option = option;
         opt = option
       } else {
         // Check for week option
@@ -214,7 +209,6 @@ const Datepicker = ({
           if (!!doesEndMatch) {
             const week = dateOptions.find(item => item.key === 'week')
             setDateOption(week)
-            // prev.option = week;
             opt = week
             const startIndex = weeks?.findIndex(item => isSameDay(item.start, selected[0]))
             const endIndex = weeks?.findIndex(item => isSameDay(item.end, selected[1]))
@@ -230,7 +224,6 @@ const Datepicker = ({
           const custom = dateOptions.find(item => item.key === 'custom')
           setDateOption(custom)
           setWeekOptions([])
-          // prev.option = custom;
           opt = custom
         }
       }
