@@ -88,3 +88,9 @@ export const parseSecondsForLabel = (secondsValue) => {
   if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
   return parseSeconds(secondsValue)
 }
+
+export const addOneDayToDate = (date) => {
+  const [startDate, endDate] = date.split(" to ");
+  const updatedEndDate = format(addDays(parse(endDate, "yyyy-MM-dd HH:mm:ss", new Date()), 1), "yyyy-MM-dd HH:mm:ss");
+  return `${startDate} to ${updatedEndDate}`;
+}

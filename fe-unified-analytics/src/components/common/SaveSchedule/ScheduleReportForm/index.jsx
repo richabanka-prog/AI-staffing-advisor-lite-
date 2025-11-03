@@ -176,6 +176,7 @@ const ScheduleReportForm = ({
       ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
       ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
       ...({ [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value }),
+      ...({ [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: formState?.dateRange?.value }),
     }
     const advancedFiltersMap = advancedFilters?.reduce((acc, item) => ({
       ...acc,

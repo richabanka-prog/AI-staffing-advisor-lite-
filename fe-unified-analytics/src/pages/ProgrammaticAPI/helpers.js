@@ -1,3 +1,5 @@
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { addOneDayToDate } from "../../utils/dateHelpers"
 import {
   OVERVIEW_CONFIG_MAP,
   SPEND_ANALYSIS_CONFIG_MAP,
@@ -57,9 +59,23 @@ export const buildPayload = ({
   loadAll = false
 }) => {
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  
+  const modifiedFilters = Object.keys(filtersWithoutDb).reduce((acc, key) => {
+    if (filtersWithoutDb[key]) {
+      if (key === LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND || 
+          key === LOOKER_FILTER_KEYS.DATE.toLowerCase() ||
+          key === "date") {
+        acc[key] = addOneDayToDate(filtersWithoutDb[key]);
+      } else {
+        acc[key] = filtersWithoutDb[key];
+      }
+    }
+    return acc;
+  }, {});
+
   const payload = Object.values(widgets).map((widget, index) => {
-    const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
-    const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
+    const payload = widget?.buildPayload({ filters: modifiedFilters, advancedFilterOptions })
+    const queryKey = widget?.buildQueryKey({ filters: modifiedFilters, advancedFilterOptions })
     const enabled = loadAll || index <= 5
 
     return {
