@@ -26,15 +26,13 @@ import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import { constructChart, getScore, parseData, parseOptions } from "./helpers";
+import { constructChart, getScore, parseData, getOptionsFromFilters } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const PieChartWidget = ({
   config,
   data,
-  uiConfig,
   filters,
   onFilterChange,
   onDownload
@@ -42,11 +40,11 @@ const PieChartWidget = ({
   const [selection, setSelection] = useState(null);
   const [isInfoHovering, toggleHovering] = useState(false)
 
-  const parsedData = parseData(data, config, selection);
+  const parsedData = parseData({ data, config, selection });
   const isEmptyData = parsedData?.every((item) => !item.value);
 
   const chartOptions = useMemo(() => {
-    return constructChart(parsedData, uiConfig, config);
+    return constructChart(parsedData, config);
   }, [data, config, selection]);
 
   const legends = useMemo(() => {
@@ -83,22 +81,33 @@ const PieChartWidget = ({
 
   useEffect(() => {
     if (!!config && !!filters) {
-      const triggerFilter = config?.filters?.find(f => f?.type === "trigger")
-      const triggerFilterOptions = !!triggerFilter?.getOptionsFromFilters ? filters?.[triggerFilter?.optionsKey] : triggerFilter?.options
-      const selected = triggerFilterOptions?.find(o => o?.key === filters[triggerFilter?.name])
-      if (!selected) return;
-      const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
-      setSelection(sf => {
-        const newFilters = { ...sf, [triggerFilter?.name]: selected }
-        nonTriggerFilters.forEach(f => {
-          if (!sf?.[f?.name]) {
-            newFilters[f?.name] = f?.options[0]
+      if (!!config?.filters?.length) {
+        let newSelection = null;
+        config.filters.forEach(filter => {
+          if (filter?.type === "trigger") {
+            const triggerFilterOptions = !!filter?.getOptionsFromFilters ? getOptionsFromFilters({ filters, filter }) : filter?.options
+            const selected = triggerFilterOptions?.find(o => o?.key === filters[filter?.name])
+            if (!!selected) {
+              newSelection = { ...newSelection, [filter?.name]: selected }
+            }
           }
         })
-        return newFilters
+        setSelection(newSelection);
+      }
+    }
+  }, [JSON.stringify(filters), JSON.stringify(config)])
+
+  useEffect(() => {
+    if (!!config) {
+      const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
+      console.log({ nonTriggerFilters, selection })
+      nonTriggerFilters?.forEach(f => {
+        if (!selection?.[f?.name]) {
+          setSelection(sf => ({ ...sf, [f?.name]: f?.options[0] }))
+        }
       })
     }
-  }, [filters, config])
+  }, [JSON.stringify(config)])
 
   const orientation = config?.orientation || "horizontal"
 
@@ -122,7 +131,7 @@ const PieChartWidget = ({
                   {
                     isInfoHovering && (
                       <>
-                        <InfoContainer screenWidth={uiConfig?.width}>
+                        <InfoContainer>
                           <p>{config?.infoText || ""}</p>
                         </InfoContainer>
                         <Arrow />
@@ -137,7 +146,7 @@ const PieChartWidget = ({
             !!config?.filters?.length && config.filters.map((filter) => (
               <Dropdown
                 key={filter?.name}
-                options={filter?.options || []}
+                options={filter?.options || getOptionsFromFilters({ filters, filter })}
                 idKey={filter?.optionIdKey || "display"}
                 valueKey={filter?.optionValueKey || "display"}
                 selected={selection?.[filter?.name]}
@@ -146,7 +155,6 @@ const PieChartWidget = ({
             ))
           }
         </HeaderContainer>
-
         {
           (!!onDownload) && (
             <WidgetDownload onDownload={onDownload} />
@@ -160,7 +168,7 @@ const PieChartWidget = ({
         </StatContainer>
       )}
       {!!chartOptions && !!data?.length && !isEmptyData && (
-        <Body screenWidth={uiConfig?.width} orientation={orientation}>
+        <Body orientation={orientation}>
           <ChartContainer>
             <Chart options={chartOptions} />
           </ChartContainer>

@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const PieChartWidgetContainer = styled.div`
   display: flex;
@@ -34,13 +33,6 @@ export const Body = styled.div`
   justify-content: center;
   flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
   height: 100%;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      gap: 0;
-    `}
 `;
 export const ChartContainer = styled.div``;
 export const LegendsContainer = styled.div`
@@ -92,13 +84,6 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 2;
   background-color: #ffffff;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: 14rem;
-    `}
 `;
 export const Arrow = styled.div`
   position: absolute;

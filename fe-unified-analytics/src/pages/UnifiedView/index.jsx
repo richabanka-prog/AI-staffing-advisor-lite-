@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useShallow } from 'zustand/react/shallow';
-import { useSearchParams } from "react-router-dom";
 import { startOfMonth, subMonths, isSameDay, isAfter, subDays, differenceInDays } from "date-fns";
 
 import {
@@ -19,19 +18,17 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 import Upgrade from "../../components/common/Locked";
+import { alert } from "../../components/common/Toast";
 
 import { buildPayload, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers"
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
-import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
+import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 import { useFetchUnifiedViewWidgetsData } from "../../api/unifiedView";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-import { alert } from "../../components/common/Toast";
 import { downloadWidget } from "../../services/apis";
-
 
 const UnifiedView = () => {
   const {

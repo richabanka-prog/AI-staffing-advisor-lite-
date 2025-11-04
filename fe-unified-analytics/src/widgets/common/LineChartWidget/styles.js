@@ -3,25 +3,23 @@ import styled from "styled-components";
 export const LineChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
-  padding: 1rem 1.5rem 1.5rem 1.5rem;
+  gap: ${props => props.isEmpty ? "0" : "1rem"};
+  padding: 1rem;
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
   height: 100%;
 `;
-export const HeaderContainer = styled.div`
+export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
 `;
 export const Body = styled.div`
   flex: 1;
-`;
-export const ChartContainer = styled.div``;
-
-export const FiltersContainer = styled.div`
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+`
+export const ChartContainer = styled.div`
   width: 100%;
 `;

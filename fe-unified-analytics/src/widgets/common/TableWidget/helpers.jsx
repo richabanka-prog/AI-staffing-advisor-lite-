@@ -1,114 +1,50 @@
 import React from "react";
-import { CategoryText, RightAlign } from "./styles";
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
-import { parseSecondsForLabel } from "../../../utils/dateHelpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { RightAlign } from "./styles";
+import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
 
-const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
-];
+const NUMBER_TYPES = ["number", "percentage"];
 
-const NUMBER_TYPES = ["number", "percentage", "currency"];
+const parseSeconds = (secondsValue, config) => {
+  const date = new Date(secondsValue * 1000);
+  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+  return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+}
 
-
-
-export const getColumns = (config, data) => {
-  if (!data?.length) return [];
-
-  const columnsConfig = config?.columns || [];
-  const currency = getCurrencyKey(data);
-
-  return columnsConfig.map((col) => ({
-    header: () => {
-      if (NUMBER_TYPES.includes(col.type)) {
-        return <RightAlign>{col.title}</RightAlign>;
-      }
-      return col.title;
-    },
+export const getColumns = (config) => {
+  if (!config || !config?.columns) return [];
+  return config.columns.map((col) => ({
+    header: (NUMBER_TYPES.includes(col.type) || col.alignRight) ? (
+      <RightAlign>{col.title}</RightAlign>
+    ) : (
+      col.title
+    ),
     accessorFn: (row) => row[col.key],
-    id: JSON.stringify(col),
+    id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
-    size: col.size || 150,
     cell: (cell) => {
-      const value = cell.getValue();
-      const subValue = cell.row.original[col.subMetricKey];
-      // Handle Job Category column
-      if (col.key === "Job Category") {
-        return <CategoryText>{value || "N/A"}</CategoryText>;
-      }
-
-      // Handle empty values
-      if (value === null || value === undefined || value === "") {
-        if (NUMBER_TYPES.includes(col.type)) {
+      if (!cell.getValue() && cell.getValue() !== 0) {
+        if (NUMBER_TYPES.includes(col?.type) || col.alignRight) {
           return <RightAlign>-</RightAlign>;
         }
         return "-";
       }
-
-      // Handle percentage type
-      if (col.type === "percentage") {
-        const numValue = parseFloat(value);
-        if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
-        return <RightAlign>{`${(numValue * 100).toFixed(2)}%`}</RightAlign>;
-      }
-
-      // Handle number type
-      if (col.type === "number") {
-        const numValue = parseFloat(value);
-        if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
-        return <RightAlign>{formatNumberThousandSeparatedWithoutCurrency(numValue)}</RightAlign>;
-      }
-
       if (col.type === "time") {
-        const numValue = parseFloat(value);
-        if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
-        return <RightAlign>{parseSecondsForLabel(numValue)} {!!subValue ? `(${formatNumberThousandSeparatedWithoutCurrency(subValue*100, "standard", 0, 2)}%)` : ""}</RightAlign>;
+        const parsedValue = parseSeconds(cell.getValue(), col);
+        return col.alignRight ? <RightAlign>{parsedValue}</RightAlign> : parsedValue;
       }
-
-      if (col.type === "currency") {
-        return <RightAlign>{formatNumberThousandSeparated(value, currency, "standard", 2, 2)}</RightAlign>;
+      if (!NUMBER_TYPES.includes(col?.type)) {
+        return col.alignRight ? <RightAlign>{cell.getValue()}</RightAlign> : cell.getValue();
       }
-
-      return value || "-";
+      let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
+        cell.getValue()
+      )}`;
+      if (col.type === "percentage") {
+        formatted += "%";
+      }
+      return <RightAlign>{formatted}</RightAlign>;
     },
     sortingFn: "alphanumeric",
+    size: col.type === "number" ? col.size || SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : "auto",
   }));
-};
-
-export const buildPayload = ({
-  filters,
-  advancedFilterOptions = [],
-  widgetId,
-  searchText,
-  enabled = true
-}) => {
-  const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
-    ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
-  ];
-
-  const filterMap = keys.reduce((acc, key) => {
-    if (filters?.[key]) {
-      acc[key] = filters[key];
-    }
-    return acc;
-  }, {});
-
-  ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters?.[item.globalKey]) {
-      filterMap[item.localKey] = filters[item.globalKey];
-    }
-  });
-
-  const payload = {
-    filters: { ...filterMap, searchFilter: searchText },
-  };
-
-  return {
-    queryKey: [widgetId, filters, searchText],
-    payload,
-    apiIdentifier: widgetId,
-    enabled: !!enabled && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-  };
 };

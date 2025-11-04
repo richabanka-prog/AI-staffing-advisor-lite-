@@ -1,136 +1,99 @@
 import React, { useMemo, useState, useEffect } from "react";
 
 import {
+  TableWidgetContainer,
   Header,
-  TitleContainer,
-  PaginationContainer,
-  SubHeaderContainer,
-  TableWrapper,
-  Note,
-  Subtitle,
-  HeaderContainer,
   TableContainer,
-  TitleTooltipContainer,
-  BottomNoteText,
-  BottomNoteContainer,
+  PaginationContainer
 } from "./styles";
 
+import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
 import Pagination from "../../../components/common/Pagination";
-import SearchBox from "../../../components/common/SearchBox";
-import Title from "../../../components/common/Title";
-import WidgetDownload from "../../../components/common/WidgetDownload";
-import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Filters from "./Filters";
 
 import { getColumns } from "./helpers";
-import Tooltip from "../../../components/common/Tooltip";
-import Icon from "../../../components/common/Icon";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 const TableWidget = ({
-  data,
   config,
-  onDownload,
+  data,
+  filters,
+  uiConfig,
+  onTriggerLocalFilter,
 }) => {
-  const [page, setPage] = useState(1);
-  const [pageCount, setPageCount] = useState(0);
-  const [searchText, setSearchText] = useState("");
-
-  const filteredData = useMemo(() => {
-    if (!searchText) return data;
-    const localResults = data?.filter((item) =>
-      item?.[config?.searchKey]?.toLowerCase().includes(searchText.toLowerCase())
-    );
-    return localResults;
-  }, [data, searchText]);
+  const [sortSelection, setSortSelection] = useState(null);
+  const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(0)
 
   const columns = useMemo(() => {
-    return getColumns(config, filteredData);
-  }, [config, filteredData]);
+    return getColumns(config);
+  }, [config]);
 
-  const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
+  const onSortFilterChange = (option) => {
+    if (onTriggerLocalFilter) {
+      onTriggerLocalFilter({
+        field: config?.sortFilterKey,
+        value: option?.key,
+      });
+      onTrackMixPanelEvent(
+        "Table widget sort Option Selected",
+        {
+          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+          "Screen name": config?.screenName || "Career Analytics",
+          "Option Selected": option.key
+        }
+      );
+    }
+  };
+
+  useEffect(() => {
+    if (!!filters?.sort && !!config?.sortOptions?.length)
+      setSortSelection(config.sortOptions.find((item) => item.key === filters.sort));
+  }, [filters, config?.sortOptions]);
 
   return (
-    <TableContainer>
-      <Header>
-        <HeaderContainer>
-          <TitleContainer>
-            <TitleTooltipContainer>
-              <Title text={config?.title} />
-              {!!config?.infoText && (
-                <Tooltip text={config?.infoText} position={config?.tooltipStyle?.position} tooltipStyle={config?.tooltipStyle}>
-                  <Icon name="info" height={14} width={14} />
-                </Tooltip>
-              )}
-            </TitleTooltipContainer>
-            {!!onDownload && <WidgetDownload onDownload={onDownload} />}
-          </TitleContainer>
-          <Subtitle>{config?.subtitle}</Subtitle>
-        </HeaderContainer>
-       {config?.enableSearch && (
-          <SubHeaderContainer>
-          <SearchBox
-            placeholder={config?.searchPlaceholder}
-              value={searchText}
-              autoFocus={false}
-              clearIcon={true}
-              onChange={setSearchText}
-              searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
+    <TableWidgetContainer>
+      <Header screenWidth={uiConfig?.width}>
+        {!!config?.showTitle && <Title text={config?.title || ""} />}
+        {
+          (!!config?.sortSelection && !!data?.length) && (
+            <Filters
+              options={config?.sortOptions}
+              selected={sortSelection}
+              onChange={onSortFilterChange}
             />
-          </SubHeaderContainer>
-        )}
+          )}
       </Header>
-      {!!columns?.length && !!filteredData?.length && (
-        <TableWrapper>
-          <DataTable
-            data={filteredData || []}
-            columns={columns}
-            headerOptionsEnabled={false}
-            page={page}
-            isLoading={false}
-            onPageCountChange={(count) => {
-              setPageCount(count);
-              setPage(1);
-            }}
-            tableAdditionalWidth={100}
-          />
-        </TableWrapper>
-      )}
-      {(!filteredData?.length || !columns?.length) && 
-      
-        <WidgetEmptyState />
+      {
+        !!columns?.length && (
+          <TableContainer>
+            <DataTable
+              data={data}
+              columns={columns}
+              headerOptionsEnabled={false}
+              page={page}
+              onPageCountChange={(count) => {
+                setPageCount(count)
+                setPage(1)
+              }}
+            />
+          </TableContainer>
+        )
       }
-      {pageCount > 1 && !!data?.length && (
-        <PaginationContainer>
-          <Note>
-            <strong>Note : </strong>
-            {(() => {
-              const pageSize = 10;
-              const displayedTotal = totalRows > 500 ? 500 : totalRows;
-              const startRecord = (page - 1) * pageSize + 1;
-              const endRecord = Math.min(page * pageSize, displayedTotal);
-              
-              if (totalRows > 500) {
-                return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
-              }
-              return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
-            })()}
-          </Note>
-          <Pagination
-            pageCount={pageCount}
-            currentPage={page}
-            onPageChange={setPage}
-          />
-        </PaginationContainer>
-      )}
-      {config?.bottomNote && (
-        <BottomNoteContainer>
-         <Icon name="info" height={14} width={14} />
-         <BottomNoteText>
-            {config?.bottomNote}
-         </BottomNoteText>
-        </BottomNoteContainer>
-      )}
-    </TableContainer>
+      {
+        (pageCount > 1 && !!data?.length) && (
+          <PaginationContainer>
+            <Pagination
+              pageCount={pageCount}
+              currentPage={page}
+              onPageChange={setPage}
+            />
+          </PaginationContainer>
+        )
+      }
+    </TableWidgetContainer>
   );
 };
 

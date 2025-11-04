@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
@@ -20,6 +19,7 @@ export const TitleContainer = styled.div`
   align-items: center;
   position: relative;
   gap: 1rem;
+
   .Demographic__label {
     color: #374151;
     font-size: 0.9rem;
@@ -111,13 +111,6 @@ export const InfoTextContainer = styled.div`
   padding: 0.5rem;
   z-index: 5;
   background-color: #ffffff;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: 14rem;
-    `}
 `;
 export const Arrow = styled.div`
   position: absolute;

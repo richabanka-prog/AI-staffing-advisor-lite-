@@ -1,4 +1,3 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import {
   OVERVIEW_CONFIG_MAP,
   OPEN_JOBS_OVERVIEW_CONFIG_MAP,

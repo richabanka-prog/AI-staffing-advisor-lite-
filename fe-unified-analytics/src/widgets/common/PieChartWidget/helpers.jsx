@@ -2,27 +2,22 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
-export const parseOptions = (optionsStr, config) => {
-  const DEFAULT_OPTION = config.defaultOption
-  try {
-    const optionsArr = JSON.parse(optionsStr)
-    if (!optionsArr || !optionsArr?.length === 0) return [DEFAULT_OPTION]
-    return [
-      DEFAULT_OPTION,
-      ...optionsArr
-        .filter(item => !!Object.values(item)[0])
-        .map(item => ({
-          display: Object.values(item)[0],
-          key: Object.values(item)[0]
-        }))
-    ]
-  } catch (e) {
-    return [DEFAULT_OPTION]
-  }
-}
+export const getOptionsFromFilters = ({ filters, filter }) => {
+  const optionsString = filters?.[filter?.optionsKey] || "";
+  if (!optionsString) return [];
+  const parsed = JSON.parse(optionsString);
+  if (!parsed || !parsed?.length) return [filter?.defaultOption];
+  const options = [
+    ...(filter?.defaultOption ? [filter?.defaultOption] : []),
+    ...parsed.map(item => ({
+      key: Object.values(item)[0],
+      display: Object.values(item)[0],
+    })),
+  ]
+  return options;
+};
 
 const parseScore = (data, config) => {
   if (config?.scoreType === "percentage") {
@@ -58,7 +53,7 @@ export const getScore = (data, config) => {
   }
 }
 
-export const parseData = (data, config, filter) => {
+export const parseData = ({ data, config, selection }) => {
   if (!data?.length || !config) return null;
 
   const colors = config?.colors || [];
@@ -77,12 +72,7 @@ export const parseData = (data, config, filter) => {
     }));
   }
 
-  if (
-    (!!filter &&
-      !!Object.keys(filter)?.length &&
-      !!config?.isTriggerLocalFilterRequired) ||
-    !filter
-  ) {
+  if (!!config?.valueKey) {
     return data
       .filter(item => !!item?.[config?.labelKey])
       .map((item, index) => ({
@@ -96,19 +86,19 @@ export const parseData = (data, config, filter) => {
     .filter(item => !!item?.[config?.labelKey])
     .map((item, index) => ({
       name: item?.[config?.labelKey],
-      value: item?.[filter?.key],
+      value: item?.[selection?.key],
       color: colors[index % colors.length],
     }));
 };
 
-export const constructChart = (data, uiConfig, config) => {
-  if (!data?.length) return null;
+export const constructChart = (data, config) => {
+  if (!data?.length || !config) return null;
 
   return {
     chart: {
       type: "pie",
-      height: getChartHeight(uiConfig?.width, config, 180, 200, 200),
-      width: getChartHeight(uiConfig?.width, config, 180, 200, 200)
+      height: config?.chartHeight || 200,
+      width: config?.chartWidth || 200
     },
     title: {
       text: null,

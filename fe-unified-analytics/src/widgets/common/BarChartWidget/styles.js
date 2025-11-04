@@ -4,14 +4,13 @@ export const BarChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
-  padding: 1rem 1.5rem;
+  padding: 0.8rem 1rem;
   background: #ffffff;
   height: 100%;
   flex: 1;
 `
 export const Header = styled.div`
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 1rem;
 `
@@ -23,9 +22,7 @@ export const ChartContainer = styled.div`
 
 `
 export const LabelText = styled.p`
- color: #3D4759;
- font-size: 12px;
- font-weight: 500;
- line-height: 18px;
- word-wrap: break-word;
+  color: #718096;
+  font-size: 0.8rem;
+  font-weight: 400;
 `

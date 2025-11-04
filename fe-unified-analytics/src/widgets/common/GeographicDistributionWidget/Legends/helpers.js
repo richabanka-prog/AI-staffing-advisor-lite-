@@ -125,7 +125,7 @@ export const filterData = (data, config, metricFilter, countryFilter) => {
       b[metricFilter.metricKey] -
       a[metricFilter.metricKey]
   );
-  const currentSorted = config?.isPrevCurrent
+  const currentSorted = config?.parseFromPrevious
     ? sorted.filter(
       (item) =>
         item[config?.prevCurrentKey] ===

@@ -13,15 +13,22 @@ const gradient = {
   ],
 };
 
-export const getSubMetricValueForTooltip = (value, selectedFilter) => {
-  if (!value || !selectedFilter) return "";
-  if (selectedFilter?.subMetricType === "percentage") {
-    return `${formatNumberThousandSeparatedWithoutCurrency(value*100, "standard", 0, 2)}%`;
-  }
-  return value || "";
-}
+export const getOptionsFromFilters = ({ filters, filter }) => {
+  const optionsString = filters?.[filter?.optionsKey] || "";
+  if (!optionsString) return [];
+  const parsed = JSON.parse(optionsString);
+  if (!parsed || !parsed?.length) return [filter?.defaultOption];
+  const options = [
+    ...(filter?.defaultOption ? [filter?.defaultOption] : []),
+    ...parsed.map(item => ({
+      key: Object.values(item)[0],
+      display: Object.values(item)[0],
+    })),
+  ]
+  return options;
+};
 
-export const constructChart = (data, config, selectedFilter, uiConfig, selectedDayFilter, filters) => {
+export const constructChart = (data, config) => {
   if (!data?.length || !config) return null;
 
   const yAxisKey = selectedFilter?.key || config?.yAxisKey;
@@ -36,7 +43,6 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
   return {
     chart: {
       height: config?.chartHeight || 220,
-      spacing: [config?.spacingTop || 10, 0, 0, 0],
     },
     credits: {
       enabled: false,
@@ -62,8 +68,8 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
         },
         formatter: function () {
           if (yAxisType === "time") return parseSecondsForLabel(this.value, config?.secondsDecimalPlaces || 0);
-          if (yAxisType === "percentage") return `${this.value*100}%`
-          return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0 , 2);
+          if (yAxisType === "percentage") return `${this.value * 100}%`
+          return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 2);
         },
       },
     },
@@ -103,7 +109,7 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
         const value = (() => {
           if (yAxisType === "time") return parseSecondsForLabel(this.y, config?.secondsDecimalPlaces || 0);
           if (yAxisType === "percentage") {
-            return `${Number(this.y*100).toFixed(2)}%`;
+            return `${Number(this.y * 100).toFixed(2)}%`;
           }
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
@@ -112,8 +118,8 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
-            label={yAxisLabel}
-            value={valueToRender}
+            label={config?.yAxisLabel || ""}
+            value={this.y}
           />
         );
       },
