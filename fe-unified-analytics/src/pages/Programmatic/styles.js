@@ -63,7 +63,6 @@ export const FiltersContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 1rem;
 
   @media screen and ${devices.mobile} {
     flex: 1;

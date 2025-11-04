@@ -19,17 +19,26 @@ export const WIDGET_LOCAL_FILTERS = {
   performanceBreakdownLevel: "Clients"
 }
 
-export const getWidgetLocalFilters = (dashboards) => {
+export const getWidgetLocalFilters = (dashboards, globalFilters) => {
   const programmaticMain = dashboards?.programmatic?.main
   const performanceMetricsWidget = programmaticMain?.find(item => item.widgetId.startsWith(PERFORMANCE_METRICS_WIDGET_IDENTIFIER))
   const config = JSON.parse(performanceMetricsWidget?.widgetConfig || "{}")
+  const level = (() => {
+    if (!!globalFilters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || !!globalFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
+      return "Jobgroups"
+    }
+    if (!!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+      return "Campaigns"
+    }
+    return config?.defaultFilters?.level || "Clients"
+  })()
   return {
     compareDatePeriod: "Daily",
     sourceWiseDatePeriod: "Daily",
     periodOverPeriodDatePeriod: "Daily",
     periodSelection: "pp",
     performanceBreakdownSort: config?.defaultFilters?.sort || "Less clicks",
-    performanceBreakdownLevel: config?.defaultFilters?.level || "Clients"
+    performanceBreakdownLevel: level
   }
 }
 

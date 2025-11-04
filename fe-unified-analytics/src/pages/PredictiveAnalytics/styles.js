@@ -1,5 +1,7 @@
 import styled from "styled-components";
 
+import { SubheaderContainer } from "../../components/common/Subheader/styles";
+
 export const PredictiveAnalyticsContainer = styled.div`
   width: 100%;
   height: calc(100vh - 3.5rem);
@@ -8,6 +10,11 @@ export const PredictiveAnalyticsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+
+  ${SubheaderContainer} {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
 `;
 
 export const TabsContainer = styled.div`

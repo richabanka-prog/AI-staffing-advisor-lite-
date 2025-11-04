@@ -7,14 +7,14 @@ export const parseLegendData = ({
   countryFilter
 }) => {
   if (!data?.length || !config || !metricFilter || !countryFilter) return []
-  const countryData = data.filter((item) => item[config.countryTargetKey].value === countryFilter.display)
-  const total = countryData.reduce((acc, item) => acc + item[metricFilter.targetKey][metricFilter.valueKey], 0)
-  const sorted = countryData.sort((a, b) => b[metricFilter.targetKey][metricFilter.valueKey] - a[metricFilter.targetKey][metricFilter.valueKey])
+  const countryData = data.filter((item) => item[config.countryKey] === countryFilter.display)
+  const total = countryData.reduce((acc, item) => acc + item[metricFilter.key], 0)
+  const sorted = countryData.sort((a, b) => b[metricFilter.key] - a[metricFilter.key])
   const legendData = sorted.map((item) => {
-    const value = item[metricFilter.targetKey][metricFilter.valueKey]
+    const value = item[metricFilter.key]
     const percentage = parseInt((value / total) * 100)
     return {
-      name: item[config.stateTargetKey].value,
+      name: item[config.stateKey],
       displayValue: formatUAData({
         value,
         column: metricFilter.display,

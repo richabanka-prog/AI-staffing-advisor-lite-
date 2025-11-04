@@ -8,7 +8,7 @@ export const PerformanceMetricsContainer = styled.div`
   /* height: 100%; */
   flex: 1;
   background: #ffffff;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
 `;
 export const Header = styled.div`
   display: flex;

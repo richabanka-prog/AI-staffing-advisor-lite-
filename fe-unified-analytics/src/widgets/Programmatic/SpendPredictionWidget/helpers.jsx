@@ -204,7 +204,7 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 200, 240, 260),
+      height: getChartHeight(uiConfig?.width, config, 200, 240, 280),
       type: "area",
       events: {
         load: function () {
@@ -270,8 +270,8 @@ export const constructChart = ({
       verticalAlign: "top",
     },
     xAxis: {
+      lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
-      lineColor: "#8D8D8D",
       gridLineWidth: 1,
       gridLineColor: "#E0E0E0",
       type: "datetime",

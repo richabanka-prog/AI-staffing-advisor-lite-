@@ -312,9 +312,16 @@ export const Programmatic = ({
 
   useEffect(() => {
     if (!!apiDashboards?.programmatic?.main?.length) {
-      setLocalFilters(lf => !lf ? getWidgetLocalFilters(apiDashboards) : lf)
+      setLocalFilters(lf => {
+        const localFilters = getWidgetLocalFilters(apiDashboards, globalFilters)
+        if (!lf) return localFilters
+        return {
+          ...lf,
+          ...localFilters
+        }
+      })
     }
-  }, [apiDashboards])
+  }, [apiDashboards, globalFilters])
 
   const isSalesDemo = (() => {
     if (!isDemoDashboard) return false

@@ -2,11 +2,11 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 export const SpendPredictionWidgetContainer = styled.div`
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   background-color: white;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
   flex: 1;
   height: 100%;
 `;
