@@ -212,7 +212,6 @@ export const constructChart = ({
           categories: sortedData.map((item) => !!valueKey2 ? item[config?.xAxisKey] : item[filters?.dimensions?.[0]]),
         }),
         tickLength: 0.8,
-        lineColor: 'red',
         labels: {
           useHTML: timeFilter?.display === "Weekly",
           formatter: function () {
