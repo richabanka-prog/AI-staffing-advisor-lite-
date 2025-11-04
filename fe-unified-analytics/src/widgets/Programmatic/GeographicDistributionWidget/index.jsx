@@ -355,31 +355,32 @@ const GeographicDistributionWidget = ({
         }
         {
           (!!chartOptions && !isLoading && !!data?.length) && (
-            <ContentContainer>
-              <ChartContainer>
+            !!config?.showLegends ? (
+              <ContentContainer>
+                <ChartContainer>
+                  <HighchartsReact
+                    highcharts={Highcharts}
+                    options={chartOptions}
+                    constructorType={"mapChart"}
+                    key="mapChart"
+                  />
+                </ChartContainer>
+                <Legends
+                  data={data}
+                  config={config}
+                  countryFilter={selectedCountry}
+                  metricFilter={filter}
+                />
+              </ContentContainer>
+            ) :
+              (
                 <HighchartsReact
                   highcharts={Highcharts}
                   options={chartOptions}
                   constructorType={"mapChart"}
                   key="mapChart"
                 />
-              </ChartContainer>
-              <Legends
-                data={data}
-                config={config}
-                countryFilter={selectedCountry}
-                metricFilter={filter}
-              />
-            </ContentContainer>
-            // !!config?.showLegends ? (
-            // ) : (
-            //   <HighchartsReact
-            //     highcharts={Highcharts}
-            //     options={chartOptions}
-            //     constructorType={"mapChart"}
-            //     key="mapChart"
-            //   />
-            // )
+              )
           )
         }
       </Body>

@@ -138,19 +138,18 @@ export const constructDemographicChart = async ({
     };
   };
 
-  const width = (() => {
-    if (containerWidth > 830) {
-      return containerWidth * 0.66
-    }
-    return containerWidth * 0.5
-  })()
+  // const width = (() => {
+  //   if (containerWidth > 830) {
+  //     return containerWidth * 0.66
+  //   }
+  //   return containerWidth * 0.5
+  // })()
 
   return {
     chart: {
       map: mapData,
-      width,
+      // width,
       height: getChartHeight(uiConfig?.width, config, 190, 240, 320),
-      // height: uiConfig?.width < 1600 ? (12 / 16 * 100) + '%' : getChartHeight(uiConfig?.width, config, 220, 240, 300),
       spacing:
         !!uiConfig &&
           !!uiConfig.width &&

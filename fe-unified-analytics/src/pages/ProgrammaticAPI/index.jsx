@@ -217,7 +217,7 @@ const ProgrammaticAPI = ({
             {
               row.map(widget => (
                 loaders[widget.widgetId] ? Load(widget.widgetPosition.width) : (
-                  <SkeletonContainer style={{ flex: widget.widgetId.includes("geographic") ? 2 : widget.widgetPosition.width }} key={widget.widgetId}>
+                  <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                     <widget.Component
                       data={widgetDataMap[widget.widgetId]}
                       config={configs[widget.widgetId]}
