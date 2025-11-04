@@ -9,6 +9,7 @@ export const LegendsContainer = styled.div`
   height: 17rem;
   overflow-y: auto;
   padding-right: 0.6rem;
+  flex: 1;
 `
 export const Header = styled.div`
   display: flex;

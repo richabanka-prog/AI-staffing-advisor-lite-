@@ -6,7 +6,7 @@ export const JobQualityContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   position: relative;
   height: 100%;
   flex: 1;

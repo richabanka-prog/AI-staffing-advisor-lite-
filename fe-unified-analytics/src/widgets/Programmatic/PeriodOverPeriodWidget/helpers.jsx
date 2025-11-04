@@ -155,7 +155,16 @@ export const constructChart = ({
     title: false,
     xAxis: {
       type: "datetime",
+      tickLength: 0.8,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
       labels: {
+        style: {
+          color: "#777777",
+          fontStyle: "normal",
+          fontWeight: "400",
+          fontSize: "0.8rem",
+        },
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {

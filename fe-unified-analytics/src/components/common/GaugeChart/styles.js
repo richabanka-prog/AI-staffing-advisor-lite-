@@ -4,7 +4,6 @@ export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
   font-family: 'San Francisco';
 `
 export const ScoreText = styled.h2`

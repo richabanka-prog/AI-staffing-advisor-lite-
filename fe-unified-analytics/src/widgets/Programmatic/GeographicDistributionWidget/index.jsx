@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useRef, useLayoutEffect } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
@@ -58,6 +58,8 @@ const GeographicDistributionWidget = ({
   const [filter, setFilter] = useState(null);
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [containerWidth, setContainerWidth] = useState(0);
+  const containerRef = useRef(null);
 
   const countriesList = useMemo(
     () => getCountriesList(data, config?.countryKey),
@@ -190,7 +192,8 @@ const GeographicDistributionWidget = ({
               config,
               filter,
               country: selectedCountry.display,
-              uiConfig
+              uiConfig,
+              containerWidth
             });
           }
         } else if (!!filters) {
@@ -199,7 +202,8 @@ const GeographicDistributionWidget = ({
             config,
             filters,
             country: selectedCountry.display,
-            uiConfig
+            uiConfig,
+            containerWidth
           });
         }
         setIsLoading(false);
@@ -218,10 +222,20 @@ const GeographicDistributionWidget = ({
     ) {
       get();
     }
-  }, [data, filter, config, selectedCountry, filters, chartOptions, uiConfig]);
+  }, [data, filter, config, selectedCountry, filters, chartOptions, uiConfig, containerWidth]);
+
+  useEffect(() => {
+    function updateSize() {
+      setContainerWidth(containerRef.current?.clientWidth);
+      setChartOptions(null);
+    }
+    window.addEventListener('resize', updateSize);
+    updateSize();
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
 
   return (
-    <GeographicDistributionContainer>
+    <GeographicDistributionContainer ref={containerRef}>
       <Header>
         <TitleContainer>
 
@@ -358,14 +372,15 @@ const GeographicDistributionWidget = ({
                   metricFilter={filter}
                 />
               </ContentContainer>
-            ) : (
-              <HighchartsReact
-                highcharts={Highcharts}
-                options={chartOptions}
-                constructorType={"mapChart"}
-                key="mapChart"
-              />
-            )
+            ) :
+              (
+                <HighchartsReact
+                  highcharts={Highcharts}
+                  options={chartOptions}
+                  constructorType={"mapChart"}
+                  key="mapChart"
+                />
+              )
           )
         }
       </Body>

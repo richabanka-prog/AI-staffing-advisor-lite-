@@ -303,7 +303,7 @@ const CompareWidget = ({
                         });
                       }}
                     />
-                    {!!config?.optionSelection ? "Plot ratio" : ratioText}
+                    {ratioText}
                   </Label>
                 )
               }

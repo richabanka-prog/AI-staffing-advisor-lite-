@@ -6,6 +6,8 @@ export const SubheaderContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 1.5rem;
 
   @media screen and ${devices.mobile} {
     padding: 0 1rem;
