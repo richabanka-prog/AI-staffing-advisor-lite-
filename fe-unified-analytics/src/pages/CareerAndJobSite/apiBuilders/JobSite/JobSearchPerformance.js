@@ -1,5 +1,5 @@
-import OverviewWidget from "../../../widgets/common/OverviewWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import OverviewWidget from "../../../../widgets/common/OverviewWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }

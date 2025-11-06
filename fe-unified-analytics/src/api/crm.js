@@ -41,7 +41,6 @@ export const useFetchCRMWidgetData = (api) => {
   )
 };
 
-
 export const useFetchCampaigns = (payload) => {
   return useQuery(
     ["campaigns", { ...payload?.filters }],

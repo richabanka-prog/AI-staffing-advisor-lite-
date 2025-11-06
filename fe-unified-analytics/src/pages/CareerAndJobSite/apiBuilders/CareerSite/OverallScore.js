@@ -1,5 +1,5 @@
-import HorizontalBreakupChartWidget from "../../../widgets/common/HorizontalBreakupChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import HorizontalBreakupWidget from "../../../../widgets/common/HorizontalBreakupWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -121,7 +121,7 @@ export const OVERALL_SCORE_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: HorizontalBreakupChartWidget,
+  Component: HorizontalBreakupWidget,
   downloadedFileName: "Overall Score",
   config: CONFIG
 }

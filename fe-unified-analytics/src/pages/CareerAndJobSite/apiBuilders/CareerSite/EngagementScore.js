@@ -1,11 +1,11 @@
-import LineChartWithProgressStatsWidget from "../../../widgets/common/LineChartWithProgressStatsWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import LineChartWithProgressStatsWidget from "../../../../widgets/common/LineChartWithProgressStatsWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "crm_talent_pool_quality_score"
+const WIDGET_IDENTIFIER = "cs_engagement_score"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],

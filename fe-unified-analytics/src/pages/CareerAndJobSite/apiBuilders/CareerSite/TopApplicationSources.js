@@ -1,5 +1,5 @@
-import PieChartWidget from "../../../widgets/common/PieChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import PieChartWidget from "../../../../widgets/common/PieChartWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "breakdownByMetric", localKey: "metric" },

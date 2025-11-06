@@ -1,11 +1,11 @@
-import PieChartWidget from "../../../widgets/common/PieChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import PieChartWidget from "../../../../widgets/common/PieChartWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "job_site_total_visitors_by_source"
+const WIDGET_IDENTIFIER = "job_site_visitors_coming_from"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],

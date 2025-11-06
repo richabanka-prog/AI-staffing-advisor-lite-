@@ -1,5 +1,5 @@
-import ColumnChartWidget from "../../../widgets/common/ColumnChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import ColumnChartWidget from "../../../../widgets/common/ColumnChartWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }

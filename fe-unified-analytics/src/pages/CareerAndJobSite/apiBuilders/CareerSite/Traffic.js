@@ -1,5 +1,5 @@
-import StatListWidget from "../../../widgets/common/StatListWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import StatListWidget from "../../../../widgets/common/StatListWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -79,37 +79,33 @@ export const CONFIG = {
   "title": "Traffic",
   "singleRecord": true,
   "recordPosition": "last",
-  "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
   "isDiffIconRequired": false,
-  "descriptionDefaultText": "No change from previous period",
   "metrics": [
     {
       "title": "Unique visitors",
       "icon": "demand",
-      "countTargetKey": "visitors_info.unique_visitors",
-      "countValueKey": "value",
+      "key": "Unique Visitors",
       "type": "number"
     },
     {
       "title": "Session duration",
       "icon": "postingDuration",
-      "countTargetKey": "career_site_events.average_session_duration",
-      "countValueKey": "value",
+      "key": "Average Session Duration (in sec)",
       "type": "time"
     },
     {
       "title": "Bounce rate",
       "icon": "bounce",
-      "countTargetKey": "bounce_rate",
-      "countValueKey": "rendered"
+      "key": "Bounce Rate",
+      "type": "percentage"
     },
     {
       "title": "Total conversions",
       "icon": "touch",
-      "countTargetKey": "apply_conversions.total_conversions",
-      "countValueKey": "value"
+      "key": "Total Conversions",
+      "type": "number"
     }
   ],
   "orientation": "vertical"

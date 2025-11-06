@@ -1,5 +1,5 @@
-import LineChartWithProgressStatsWidget from "../../../widgets/common/LineChartWithProgressStatsWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import LineChartWithProgressStatsWidget from "../../../../widgets/common/LineChartWithProgressStatsWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }

@@ -1,5 +1,5 @@
-import PieChartWidget from "../../../widgets/common/PieChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import PieChartWidget from "../../../../widgets/common/PieChartWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -76,8 +76,8 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Source breakdown",
-  "optionSelection": true,
+  "title": "Total Visitors by Source",
+  "optionSelection": false,
   "colors": [
     "#7681E8",
     "#649EF5",
@@ -86,8 +86,7 @@ export const CONFIG = {
     "#9FA6B2"
   ],
   "labelKey": "Event Source",
-  "optionIdKey": "display",
-  "optionValueKey": "display",
+  "valueKey": "Total Visitors",
   "options": [
     {
       "key": "Total Applies",
@@ -98,8 +97,8 @@ export const CONFIG = {
       "display": "Total Hires"
     }
   ],
-  "orientation": "vertical",
-  "chartHeight": 220
+  "orientation": "horizontal",
+  "chartHeight": 180
 }
 
 export const VISITORS_BY_SOURCE_CONFIG_MAP = {

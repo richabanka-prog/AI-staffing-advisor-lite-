@@ -1,10 +1,192 @@
+import { css } from "styled-components";
+
 import {
   CAREER_SITE_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
   COMMON_GLOBAL_FILTERS,
   LOOKER_FILTER_KEYS
 } from "../../constants/AppConstants"
-import { getModel } from "../../utils/helpers"
+import { CAREER_SITE_ROUTE, JOB_SITE_ROUTE } from "../../constants/AppRoutes";
+import {
+  OVERALL_SCORE_CONFIG_MAP,
+  TRAFFIC_CONFIG_MAP,
+  VISITORS_BY_SOURCE_CONFIG_MAP,
+  UNIQUE_VISITOR_CONVERSION_CONFIG_MAP,
+  TRAFFIC_AND_REACH_CONFIG_MAP,
+  TIME_DISTRIBUTION_CONFIG_MAP,
+  GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP,
+  SOURCE_DISTRIBUTION_CONFIG_MAP,
+  TRAFFIC_BREAKDOWN_CONFIG_MAP,
+  ENGAGEMENT_SCORE_CONFIG_MAP,
+  ENGAGEMENT_METRICS_CONFIG_MAP,
+  CONVERSION_SCORE_CONFIG_MAP,
+  CONVERSION_FUNNEL_CONFIG_MAP,
+  TRAFFIC_BY_CONFIG_MAP,
+  CAMPAIGN_METRICS_CONFIG_MAP,
+  TOP_APPLICATION_SOURCES_CONFIG_MAP,
+  PAGE_WISE_METRICS_CONFIG_MAP,
+} from "./apiBuilders/CareerSite";
+import {
+  TRAFFIC_CONFIG_MAP as JOB_SITE_TRAFFIC_CONFIG_MAP,
+  TOTAL_VISITORS_BY_SOURCE_CONFIG_MAP,
+  JOB_SEARCH_PERFORMANCE_CONFIG_MAP,
+  UNIQUE_VISITOR_CONVERSION_CONFIG_MAP as JOB_SITE_UNIQUE_VISITOR_CONVERSION_CONFIG_MAP,
+  CLICK_THROUGH_RATE_BY_CONFIG_MAP as JOB_SITE_CLICK_THROUGH_RATE_BY_CONFIG_MAP,
+  MOST_SEARCHED_CONFIG_MAP as JOB_SITE_MOST_SEARCHED_CONFIG_MAP,
+  CONVERSION_PERCENTAGE_CONFIG_MAP,
+  CONVERSION_FUNNEL_CONFIG_MAP as JOB_SITE_CONVERSION_FUNNEL_CONFIG_MAP,
+  SEO_SCORE_CONFIG_MAP,
+  VISITORS_BY_CONFIG_MAP,
+  PAGE_LOAD_TIME_CONFIG_MAP,
+} from "./apiBuilders/JobSite";
+
+export const TAB_OPTIONS = [
+  {
+    title: CAREER_SITE_IDENTIFIERS.display,
+    config: CAREER_SITE_IDENTIFIERS,
+    route: CAREER_SITE_ROUTE,
+  },
+  {
+    title: JOB_SITE_IDENTIFIERS.display,
+    config: JOB_SITE_IDENTIFIERS,
+    route: JOB_SITE_ROUTE,
+  },
+];
+
+export const CAREER_SITE_WIDGETS_CONFIG_MAP = {
+  [OVERALL_SCORE_CONFIG_MAP.identifierKey]: OVERALL_SCORE_CONFIG_MAP,
+  [TRAFFIC_CONFIG_MAP.identifierKey]: TRAFFIC_CONFIG_MAP,
+  [VISITORS_BY_SOURCE_CONFIG_MAP.identifierKey]: VISITORS_BY_SOURCE_CONFIG_MAP,
+  [UNIQUE_VISITOR_CONVERSION_CONFIG_MAP.identifierKey]: UNIQUE_VISITOR_CONVERSION_CONFIG_MAP,
+  [TRAFFIC_AND_REACH_CONFIG_MAP.identifierKey]: TRAFFIC_AND_REACH_CONFIG_MAP,
+  [TIME_DISTRIBUTION_CONFIG_MAP.identifierKey]: TIME_DISTRIBUTION_CONFIG_MAP,
+  [GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP.identifierKey]: GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP,
+  [SOURCE_DISTRIBUTION_CONFIG_MAP.identifierKey]: SOURCE_DISTRIBUTION_CONFIG_MAP,
+  [TRAFFIC_BREAKDOWN_CONFIG_MAP.identifierKey]: TRAFFIC_BREAKDOWN_CONFIG_MAP,
+  [ENGAGEMENT_SCORE_CONFIG_MAP.identifierKey]: ENGAGEMENT_SCORE_CONFIG_MAP,
+  [ENGAGEMENT_METRICS_CONFIG_MAP.identifierKey]: ENGAGEMENT_METRICS_CONFIG_MAP,
+  [CONVERSION_SCORE_CONFIG_MAP.identifierKey]: CONVERSION_SCORE_CONFIG_MAP,
+  [CONVERSION_FUNNEL_CONFIG_MAP.identifierKey]: CONVERSION_FUNNEL_CONFIG_MAP,
+  [TRAFFIC_BY_CONFIG_MAP.identifierKey]: TRAFFIC_BY_CONFIG_MAP,
+  [CAMPAIGN_METRICS_CONFIG_MAP.identifierKey]: CAMPAIGN_METRICS_CONFIG_MAP,
+  [TOP_APPLICATION_SOURCES_CONFIG_MAP.identifierKey]: TOP_APPLICATION_SOURCES_CONFIG_MAP,
+  [PAGE_WISE_METRICS_CONFIG_MAP.identifierKey]: PAGE_WISE_METRICS_CONFIG_MAP,
+}
+
+export const JOB_SITE_WIDGETS_CONFIG_MAP = {
+  [JOB_SITE_TRAFFIC_CONFIG_MAP.identifierKey]: JOB_SITE_TRAFFIC_CONFIG_MAP,
+  [TOTAL_VISITORS_BY_SOURCE_CONFIG_MAP.identifierKey]: TOTAL_VISITORS_BY_SOURCE_CONFIG_MAP,
+  [JOB_SEARCH_PERFORMANCE_CONFIG_MAP.identifierKey]: JOB_SEARCH_PERFORMANCE_CONFIG_MAP,
+  [JOB_SITE_UNIQUE_VISITOR_CONVERSION_CONFIG_MAP.identifierKey]: JOB_SITE_UNIQUE_VISITOR_CONVERSION_CONFIG_MAP,
+  [JOB_SITE_CLICK_THROUGH_RATE_BY_CONFIG_MAP.identifierKey]: JOB_SITE_CLICK_THROUGH_RATE_BY_CONFIG_MAP,
+  [JOB_SITE_MOST_SEARCHED_CONFIG_MAP.identifierKey]: JOB_SITE_MOST_SEARCHED_CONFIG_MAP,
+  [CONVERSION_PERCENTAGE_CONFIG_MAP.identifierKey]: CONVERSION_PERCENTAGE_CONFIG_MAP,
+  [JOB_SITE_CONVERSION_FUNNEL_CONFIG_MAP.identifierKey]: JOB_SITE_CONVERSION_FUNNEL_CONFIG_MAP,
+  [SEO_SCORE_CONFIG_MAP.identifierKey]: SEO_SCORE_CONFIG_MAP,
+  [VISITORS_BY_CONFIG_MAP.identifierKey]: VISITORS_BY_CONFIG_MAP,
+  [PAGE_LOAD_TIME_CONFIG_MAP.identifierKey]: PAGE_LOAD_TIME_CONFIG_MAP,
+}
+
+const CAREER_SITE_LOCAL_FILTERS = {
+  campaigns: "",
+  breakdownByMetric: "total^_candidates",
+  talentPoolTrendMetric: "total^_candidates",
+  location: "all",
+  locations: ""
+}
+
+export const JOB_SITE_LOCAL_FILTERS = {
+
+}
+
+export const getLocalFilters = ({ selectedTab, locations = [], campaigns = [] }) => {
+  if (selectedTab === TAB_OPTIONS[0]?.title) {
+    return {
+      ...CAREER_SITE_LOCAL_FILTERS,
+      locations: JSON.stringify(locations),
+      campaigns: JSON.stringify(campaigns),
+    }
+  }
+  if (selectedTab === TAB_OPTIONS[1]?.title) {
+    return {
+      ...JOB_SITE_LOCAL_FILTERS,
+      locations: JSON.stringify(locations),
+      campaigns: JSON.stringify(campaigns),
+    }
+  }
+}
+
+export const getOrderedWidgets = (dashboards, selectedTab) => {
+  const config = TAB_OPTIONS?.find(item => item.title === selectedTab)?.config
+  const configMap = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_WIDGETS_CONFIG_MAP : JOB_SITE_WIDGETS_CONFIG_MAP
+  const widgets = dashboards[config?.dashboardMapIdentifierKey]?.main || []
+  const orderedWidgets = [
+    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+  ]
+    .sort((a, b) => a - b)
+    .map(row => {
+      const columns = widgets
+        .filter(widget => widget.widgetPosition.row === row)
+        .map(widget => {
+          const map = Object.keys(configMap).find(key => widget.widgetId.startsWith(key))
+          return {
+            ...widget,
+            ...configMap[map],
+            widgetId: widget.widgetId,
+          }
+        })
+      return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
+    })
+  return orderedWidgets
+}
+
+export const buildPayload = ({
+  filters,
+  widgets = [],
+  enabled = true,
+  suffix = ""
+}) => {
+  if (!widgets?.length || !filters) return []
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const payload = Object.values(widgets).map((widget, index) => {
+    const payload = widget?.buildPayload({ filters: filtersWithoutDb })
+    const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, suffix })
+
+    return {
+      queryKey,
+      payload,
+      apiIdentifier: widget?.widgetId,
+      enabled,
+      suffix
+    }
+  })
+
+  return payload;
+}
+
+export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
+  const href = window.URL.createObjectURL(response.data);
+  const link = document.createElement('a');
+  link.href = href;
+  link.setAttribute('download', `${name}.${fileFormat}`)
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+
+export const TAB_CUSTOM_STYLES = (props) => css`
+    border-bottom: none;
+    background-color: ${props.active ? "#fff" : "#E2E8F0"};
+    color: #3d4759;
+    width: 132px;
+    border-radius: 6px;
+    height: 32px;
+    &:hover {
+      background-color: #eff3f8;
+      border-bottom: none;
+    }
+  `;
 
 export const getFiltersForDashboard = (filters) => {
   const csFilterKeys = [
@@ -20,29 +202,6 @@ export const getFiltersForDashboard = (filters) => {
   }, {})
 
   return csFilters
-}
-
-export const buildPayload = (filters, field, models, identifiers) => {
-  if (!models) return null
-  const payload = {
-    "model": getModel(models, CAREER_SITE_IDENTIFIERS.modelKey),
-    "view": "career_site_events",
-    "fields": [
-      field
-    ],
-    "filters": {
-      "career_site_events.event_month": filters[LOOKER_FILTER_KEYS.DATE] || "this month",
-      "career_site_events.account_id": filters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      "career_site_events.sub_account_id": filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      "career_site_events.website_id": filters[LOOKER_FILTER_KEYS.SITE_ID],
-    },
-    "sorts": [],
-    "limit": "-1",
-    "total": false,
-    "cache": true
-  }
-
-  return payload
 }
 
 export const isProductLocked = ({

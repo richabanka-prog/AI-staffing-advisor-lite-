@@ -1,5 +1,5 @@
-import TimeDistributionWidget from "../../../widgets/common/TimeDistributionWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import TimeDistributionWidget from "../../../../widgets/common/TimeDistributionWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }

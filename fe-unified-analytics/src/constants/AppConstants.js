@@ -178,7 +178,7 @@ export const CAREER_SITE_IDENTIFIERS = {
   apiIdentifierKey: "career-site",
   display: "Career site",
   title: "Career site",
-  dashboardMapIdentifierKey: "careerSite",
+  dashboardMapIdentifierKey: "cs",
   route: CAREER_SITE_ROUTE,
   icon: "career-site",
   modelKey: "cs",

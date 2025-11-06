@@ -100,7 +100,6 @@ const PieChartWidget = ({
   useEffect(() => {
     if (!!config) {
       const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
-      console.log({ nonTriggerFilters, selection })
       nonTriggerFilters?.forEach(f => {
         if (!selection?.[f?.name]) {
           setSelection(sf => ({ ...sf, [f?.name]: f?.options[0] }))

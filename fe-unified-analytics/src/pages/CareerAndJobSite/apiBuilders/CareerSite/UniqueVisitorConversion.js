@@ -1,5 +1,5 @@
-import StatListWidget from "../../../widgets/common/StatListWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import StatListWidget from "../../../../widgets/common/StatListWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -85,27 +85,23 @@ export const CONFIG = {
   "iconWidth": 24,
   "isDiffIconRequired": true,
   "descriptionDefaultText": "No change from previous period",
+  "parseFromPrevious": true,
+  "prevCurrentKey": "Prev Current",
   "metrics": [
     {
       "title": "Visited jobs page",
-      "countTargetKey": "visited_job_page",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "jobsite_visit_diff",
-      "descriptionValueKey": "rendered"
+      "key": "Visitedjobpage",
+      "diffKey": "Jobsitevisitdiff",
     },
     {
       "title": "Visitors started the application",
-      "countTargetKey": "visitors_applied_for_job",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "job_applied_diff",
-      "descriptionValueKey": "rendered"
+      "key": "Visitorsappliedforjob",
+      "diffKey": "Jobapplieddiff",
     },
     {
       "title": "Visitors completed the application",
-      "countTargetKey": "completed_the_application",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "apply_completed_diff",
-      "descriptionValueKey": "rendered"
+      "key": "Visitorscompletedtheapplication",
+      "diffKey": "Applycompleteddiff",
     }
   ],
   "orientation": "vertical"

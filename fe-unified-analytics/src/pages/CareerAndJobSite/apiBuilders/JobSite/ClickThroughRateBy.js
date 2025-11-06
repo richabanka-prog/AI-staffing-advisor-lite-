@@ -1,11 +1,11 @@
-import StatWithLineChartWidget from "../../../widgets/common/StatWithLineChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import StatWithLineChartWidget from "../../../../widgets/common/StatWithLineChartWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "job_site_click_through_rate_by"
+const WIDGET_IDENTIFIER = "job_site_ctr_percent"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],

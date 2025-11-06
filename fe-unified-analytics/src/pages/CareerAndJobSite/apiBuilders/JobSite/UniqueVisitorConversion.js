@@ -1,11 +1,11 @@
-import StatListWidget from "../../../widgets/common/StatListWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import StatListWidget from "../../../../widgets/common/StatListWidget";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "job_site_unique_visitor_conversion"
+const WIDGET_IDENTIFIER = "job_site_conversion"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],

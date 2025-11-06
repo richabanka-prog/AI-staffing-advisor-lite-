@@ -1,5 +1,5 @@
-import TrafficAndReachWidget from "../../../widgets/CareerSite/TrafficReach";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import TrafficAndReachWidget from "../../../../widgets/CareerSite/TrafficReach";
+import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -113,7 +113,7 @@ export const CONFIG = {
   "visitorsUpdateFilterKey": "career_site_events.visitors_param"
 }
 
-export const TRAFFIC_REACH_CONFIG_MAP = {
+export const TRAFFIC_AND_REACH_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
