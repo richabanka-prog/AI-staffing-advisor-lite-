@@ -41,6 +41,7 @@ import InsightSidebar from "../InsightSidebar";
 import Roadmap from "../../pages/Roadmap";
 import Nav from "../../pages/Reports/Nav";
 import StaffingAnalytics from "../../pages/StaffingAnalytics";
+import ConvAIFeedback from "../../pages/ConvAIFeedback";
 
 import {
   getItemFromLocalStorage,
@@ -115,6 +116,7 @@ import {
   CAMPAIGN_MARGIN_ROUTE,
   PREDICTIVE_ANALYTICS_ROUTE,
   APPLY_ANALYTICS_ROUTE,
+  CONVERSATIONAL_AI_FEEDBACK_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -212,6 +214,7 @@ function MainApp() {
   const [isSidebarExpanded, toggleSidebarExpanded] = useState(false);
   const [showInsightSidebar, setShowInsightSidebar] = useState(false);
   const [isChatbotOpen, toggleChatbot] = useState(false);
+  const [isChatbotOpenInitially, setIsChatbotOpenInitially] = useState(true);
   const prevFilters = useRef(null);
   const apiTimer = useRef({
     embedUrl: null,
@@ -264,7 +267,9 @@ function MainApp() {
   });
 
   const email = getItemFromLocalStorage(EMAIL_LS_KEY);
-  const isInsightsFeatureEnabled = location.pathname === PROGRAMMATIC_ROUTE && (!!userMetadata?.showInsights || email?.endsWith("@joveo.com"))
+  const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE;
+  const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
+  const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (!!userMetadata?.showInsights || email?.endsWith("@joveo.com"))
 
   const isMediaPlannerRoute = location.pathname.includes(
     MEDIA_PLANNER_ROUTE_IDENTIFIER
@@ -804,6 +809,11 @@ function MainApp() {
     return products[0].route;
   })();
 
+  const convAiRedirectParams = {
+    conversationId: searchParams.get("conversationId"),
+    messageId: searchParams.get("messageId")
+  }
+
   return (
     <MainAppContainer>
       <Wrapper isSidebarExpanded={isSidebarExpanded}>
@@ -821,6 +831,11 @@ function MainApp() {
         <ChatBot
           botId={CONVERSATIONAL_BOT_ID}
           hierarchy={hierarchy?.[PROGRAMMATIC_IDENTIFIERS?.productKey]}
+          redirect={(isConvAIFeedbackRoute) ? {
+            conversationId: convAiRedirectParams?.conversationId || " ",
+            messageId: convAiRedirectParams?.messageId || ""
+          } : null
+          }
           entityFilters={{
             "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
             "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
@@ -831,8 +846,12 @@ function MainApp() {
             "DATE": globalFilters?.[LOOKER_FILTER_KEYS.DATE] || "",
             "EXCHANGE_VISIBILITY": globalFilters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
           }}
-          isOpen={isChatbotOpen}
-          onClose={() => toggleChatbot(false)}
+
+          isOpen={(isConvAIFeedbackRoute && !!convAiRedirectParams?.conversationId && isChatbotOpenInitially) ? true : isChatbotOpen}
+          onClose={() => {
+            toggleChatbot(false)
+            setIsChatbotOpenInitially(false)
+          }}
           onUnauthorized={handleUnauthorizedFromBot}
         />
         {!isRoadmapRoute && (
@@ -997,6 +1016,10 @@ function MainApp() {
                   onAdvancedFilterChange={onAdvancedFilterChange}
                 />
               }
+            />
+            <Route
+              path={`${CONVERSATIONAL_AI_FEEDBACK_ROUTE}`}
+              element={<ConvAIFeedback />}
             />
             {!!products?.length && (
               <Route path="/" exact element={<Nav to={`${defaultRoute}?${searchParams.toString()}`} />} />
