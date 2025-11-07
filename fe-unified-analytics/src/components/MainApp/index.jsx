@@ -847,7 +847,7 @@ function MainApp() {
             "EXCHANGE_VISIBILITY": globalFilters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
           }}
 
-          isOpen={(isConvAIFeedbackRoute && !!convAiRedirectParams?.conversationId && !!convAiRedirectParams?.messageId && isChatbotOpenInitially) ? true : isChatbotOpen}
+          isOpen={(isConvAIFeedbackRoute && !!convAiRedirectParams?.conversationId && isChatbotOpenInitially) ? true : isChatbotOpen}
           onClose={() => {
             toggleChatbot(false)
             setIsChatbotOpenInitially(false)
