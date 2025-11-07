@@ -78,10 +78,8 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Overall score",
   "recordPosition": "last",
-  "labelTargetKey": "engagement_conversion_scores.overall_score_label",
-  "labelValueKey": "value",
-  "scoreTargetKey": "engagement_conversion_scores.overall_score",
-  "scoreValueKey": "value",
+  "labelKey": "Overall Score Label",
+  "scoreKey": "Overall Score",
   "colors": [
     "#E74B4B",
     "#ED8C8C",

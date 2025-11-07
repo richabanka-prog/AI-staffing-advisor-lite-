@@ -89,6 +89,8 @@ export const JOB_SITE_WIDGETS_CONFIG_MAP = {
 
 const CAREER_SITE_LOCAL_FILTERS = {
   campaigns: "",
+  trafficAndReachMetric: "total^_visitors",
+  geographicMetric: "total^visitors",
   breakdownByMetric: "total^_candidates",
   talentPoolTrendMetric: "total^_candidates",
   location: "all",
@@ -119,7 +121,7 @@ export const getLocalFilters = ({ selectedTab, locations = [], campaigns = [] })
 export const getOrderedWidgets = (dashboards, selectedTab) => {
   const config = TAB_OPTIONS?.find(item => item.title === selectedTab)?.config
   const configMap = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_WIDGETS_CONFIG_MAP : JOB_SITE_WIDGETS_CONFIG_MAP
-  const widgets = dashboards[config?.dashboardMapIdentifierKey]?.main || []
+  const widgets = (dashboards[config?.dashboardMapIdentifierKey]?.main || [])?.filter(widget => !widget.widgetId.startsWith("cs_time_distribution"))
   const orderedWidgets = [
     ...new Set(widgets.map(widget => widget.widgetPosition.row))
   ]

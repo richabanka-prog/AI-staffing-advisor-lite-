@@ -53,7 +53,7 @@ export const getScore = (data, config) => {
   }
 }
 
-export const parseData = ({ data, config, selection }) => {
+export const parseData = ({ data, config, selection, filters }) => {
   if (!data?.length || !config) return null;
 
   const colors = config?.colors || [];
@@ -86,7 +86,7 @@ export const parseData = ({ data, config, selection }) => {
     .filter(item => !!item?.[config?.labelKey])
     .map((item, index) => ({
       name: item?.[config?.labelKey],
-      value: item?.[selection?.key],
+      value: item?.[selection?.metric?.key],
       color: colors[index % colors.length],
     }));
 };

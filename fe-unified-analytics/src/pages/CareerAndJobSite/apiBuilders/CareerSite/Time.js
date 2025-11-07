@@ -79,28 +79,23 @@ export const CONFIG = {
   "title": "Time distribution",
   "optionSelection": true,
   "viewMore": false,
-  "timeSlotTargetKey": "career_site_events.time_split",
-  "timeSlotValueKey": "value",
+  "timeSlotKey": "Time Split",
   "showUTCInfo": true,
   "options": [
     {
-      "targetKey": "visitors_info.unique_visitors",
-      "valueKey": "value",
+      "key": "Unique Visitors",
       "display": "Unique visitors"
     },
     {
-      "targetKey": "visitors_info.total_visitors",
-      "valueKey": "value",
+      "key": "Total Visitors",
       "display": "Total visitors"
     },
     {
-      "targetKey": "visitors_info.new_visitors",
-      "valueKey": "value",
+      "key": "New Visitors",
       "display": "New visitors"
     },
     {
-      "targetKey": "visitors_info.returning_visitors",
-      "valueKey": "value",
+      "key": "Returning Visitors",
       "display": "Returning visitors"
     }
   ]

@@ -16,36 +16,30 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Chart from "../../../components/common/Chart";
 import Icon from "../../../components/common/Icon";
-import Tab from "../../../components/common/Tab";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getStats } from "./helpers";
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { getDropdownOptionsStyles } from "../../../utils/helpers";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-
-const TAB_OPTIONS = [{ name: "Traffic and Reach" }, { name: "Chart" }];
 
 const TrafficAndReach = ({
   data,
   config,
   filters,
-  uiConfig,
-  onTriggerLocalFilter,
+  onFilterChange,
 }) => {
   const [selection, setSelection] = useState(null);
-  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0].name)
 
   const stats = getStats(data, config, selection)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selection, uiConfig);
-  }, [data, config, selection, uiConfig]);
+    return constructChart(data, config, selection);
+  }, [data, config, selection]);
 
   const handleVistorsFilterChange = (option) => {
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
-        field: config?.visitorsUpdateFilterKey,
+    if (onFilterChange) {
+      onFilterChange({
+        field: config?.updateKey,
         value: option.key,
       });
       onTrackMixPanelEvent(
@@ -60,23 +54,15 @@ const TrafficAndReach = ({
   };
 
   useEffect(() => {
-    if (!!filters?.visitors && !!config?.options?.length) {
-      setSelection(config.options.find((item) => item.key === filters.visitors));
+    if (!!filters?.metric && !!config?.options?.length) {
+      setSelection(config.options.find((item) => item.key === filters.metric));
     }
   }, [config?.options, filters]);
 
-  const isMobile = !!uiConfig && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-
   return (
     <TrafficAndReachContainer isEmpty={!(data?.length || 0)}>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
-        <Tab
-          options={TAB_OPTIONS}
-          displayKey="name"
-          selected={selectedTab}
-          onTabChange={(opt) => setSelectedTab(opt.name)}
-        />
         {
           (!!config?.optionSelection && !!config?.options?.length) && (
             <Dropdown
@@ -85,16 +71,15 @@ const TrafficAndReach = ({
               valueKey="display"
               selected={selection}
               onChange={handleVistorsFilterChange}
-              {...getDropdownOptionsStyles(uiConfig)}
             />
           )
         }
       </Header>
       {
         !!data?.length && (
-          <ContentContainer screenWidth={uiConfig?.width}>
+          <ContentContainer>
             {
-              (!!stats && (!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[0].name))) && (
+              (!!stats) && (
                 <StatsContainer>
                   <StatValue>{stats?.value}</StatValue>
                   <StatLabel>{stats?.title}</StatLabel>
@@ -110,7 +95,7 @@ const TrafficAndReach = ({
               )
             }
             {
-              (!!chartOptions && (!isMobile || (!!isMobile && selectedTab === TAB_OPTIONS[1].name))) && (
+              (!!chartOptions) && (
                 <ChartContainer>
                   <Chart options={chartOptions} />
                 </ChartContainer>

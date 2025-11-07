@@ -40,7 +40,7 @@ const PieChartWidget = ({
   const [selection, setSelection] = useState(null);
   const [isInfoHovering, toggleHovering] = useState(false)
 
-  const parsedData = parseData({ data, config, selection });
+  const parsedData = parseData({ data, config, selection, filters });
   const isEmptyData = parsedData?.every((item) => !item.value);
 
   const chartOptions = useMemo(() => {
@@ -57,7 +57,7 @@ const PieChartWidget = ({
 
   const handleFilterChange = (opt, filter) => {
     if (filter?.type !== "trigger") {
-      setSelection(opt);
+      setSelection(sf => ({ ...sf, [filter?.name]: opt }));
     } else if (!!onFilterChange) {
       onFilterChange({
         field: filter?.updateKey,
@@ -92,7 +92,7 @@ const PieChartWidget = ({
             }
           }
         })
-        setSelection(newSelection);
+        setSelection(sf => ({ ...sf, ...newSelection }));
       }
     }
   }, [JSON.stringify(filters), JSON.stringify(config)])

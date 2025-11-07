@@ -2,6 +2,7 @@ import TrafficAndReachWidget from "../../../../widgets/CareerSite/TrafficReach";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "trafficAndReachMetric", localKey: "metric" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -78,12 +79,9 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Traffic and reach",
   "optionSelection": true,
-  "plotTargetKey": "career_site_events.visitors",
-  "plotValueKey": "value",
-  "prevCurrentTargetKey": "career_site_events.prev_current",
-  "prevCurrentValueKey": "value",
-  "xAxisTargetKey": "career_site_events.event_date",
-  "xAxisValueKey": "value",
+  "plotKey": "Visitors",
+  "prevCurrentKey": "Prev Current",
+  "xAxisKey": "Event Date",
   "lineChartColor": "#5C6BC0",
   "options": [
     {
@@ -105,12 +103,12 @@ export const CONFIG = {
   ],
   "filterTargets": [
     {
-      "name": "visitors",
-      "target": "career_site_events.visitors_param",
-      "value": "value"
-    }
+      "globalKey": "trafficAndReachMetric",
+      "localKey": "metric"
+    },
   ],
-  "visitorsUpdateFilterKey": "career_site_events.visitors_param"
+  "updateKey": "trafficAndReachMetric",
+  "chartHeight": 200
 }
 
 export const TRAFFIC_AND_REACH_CONFIG_MAP = {

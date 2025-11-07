@@ -158,12 +158,12 @@ const CareerAndJobSite = () => {
 
   const apiResponse = selectedTab === TAB_OPTIONS[0]?.title ? useFetchCareerSiteWidgetsData(buildPayload({
     filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row),
-    // enabled: !isLoading,
+    widgets: widgets?.flatMap(row => row)?.filter(widget => !widget.widgetId.startsWith("cs_time_distribution")),
+    enabled: !isLoading,
   })) : useFetchJobSiteWidgetsData(buildPayload({
     filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row),
-    // enabled: !isLoading,
+    widgets: widgets?.flatMap(row => row)?.filter(widget => !widget.widgetId.startsWith("cs_time_distribution")),
+    enabled: !isLoading,
   }));
 
   const loaders = useMemo(() => {
@@ -223,7 +223,7 @@ const CareerAndJobSite = () => {
   useEffect(() => {
     const config = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS : JOB_SITE_IDENTIFIERS
     if (!!apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
-      setLocalFilters(getLocalFilters({ sources, campaigns }))
+      setLocalFilters(getLocalFilters({ sources, campaigns, selectedTab }))
     }
   }, [apiDashboards, JSON.stringify(sources), JSON.stringify(campaigns), selectedTab])
 
@@ -306,8 +306,8 @@ const CareerAndJobSite = () => {
         />
       </Header>
       <Body>
-        {/* {
-          (!isLoading && !!widgets?.length) && widgets.slice(0, 1).map(row => (
+        {
+          (!isLoading && !!widgets?.length) && widgets.slice(0, 4).map(row => (
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
@@ -329,7 +329,7 @@ const CareerAndJobSite = () => {
               }
             </Row>
           ))
-        } */}
+        }
         {
           isLoading && (
             <EmptyContainer>

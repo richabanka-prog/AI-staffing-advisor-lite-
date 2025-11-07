@@ -77,41 +77,34 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Breakdown by",
-  labelKey: "Source",
-  valueKey: "Candidates",
+  "title": "Source distribution",
+  labelKey: "Utm Source",
   filters: [
     {
       "name": "metric",
-      "type": "trigger",
-      "optionIdKey": "key",
-      "optionValueKey": "display",
-      "updateKey": "breakdownByMetric",
       "options": [
         {
-          "key": "total^_candidates",
-          "display": "Total candidates"
+          "key": "Unique Visitors",
+          "display": "Unique visitors"
         },
         {
-          "key": "active^_candidates",
-          "display": "Active candidates"
+          "key": "Total Visitors",
+          "display": "Total visitors"
         },
         {
-          "key": "relevant^_candidates",
-          "display": "Relevant candidates"
+          "key": "New Visitors",
+          "display": "New visitors"
         },
         {
-          "key": "outreached^_candidates",
-          "display": "Outreached candidates"
+          "key": "Returning Visitors",
+          "display": "Returning visitors"
+        },
+        {
+          "key": "Total Conversions",
+          "display": "Total conversions"
         }
       ],
     }
-  ],
-  "filterTargets": [
-    {
-      "globalKey": "breakdownByMetric",
-      "localKey": "metric"
-    },
   ],
   "colors": [
     "#7681E8",

@@ -10,12 +10,12 @@ const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
 
 const getCurrentData = (data, config) => {
   if (!data?.length || !config) return []
-  return data?.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "Current")
+  return data?.filter(item => item?.[config.prevCurrentKey] === "Current")
 }
 
 const getPreviousData = (data, config) => {
   if (!data?.length || !config) return []
-  return data?.filter(item => item?.[config.prevCurrentTargetKey]?.[config.prevCurrentValueKey] === "Previous")
+  return data?.filter(item => item?.[config.prevCurrentKey] === "Previous")
 }
 
 const getDesciptionFields = (current, previous) => {
@@ -45,12 +45,12 @@ export const getStats = (data, config, selection) => {
 
   const totalCurrentStat = getCurrentData(data, config)
     .reduce((acc, item) => {
-      return acc += parseInt(item?.[config.plotTargetKey]?.[config.plotValueKey] || 0)
+      return acc += parseInt(item?.[config.plotKey] || 0)
     }, 0)
 
   const totalPreviousStat = getPreviousData(data, config)
     .reduce((acc, item) => {
-      return acc += parseInt(item?.[config.plotTargetKey]?.[config.plotValueKey] || 0)
+      return acc += parseInt(item?.[config.plotKey] || 0)
     }, 0)
 
   return {
@@ -60,12 +60,12 @@ export const getStats = (data, config, selection) => {
   }
 }
 
-export const constructChart = (data, config, filter, uiConfig) => {
+export const constructChart = (data, config, filter) => {
   if (!data?.length || !config || !filter) return null
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
+      height: config?.chartHeight || 200
     },
     credits: {
       enabled: false,
@@ -134,8 +134,8 @@ export const constructChart = (data, config, filter, uiConfig) => {
       {
         name: config?.title,
         data: getCurrentData(data, config).map((item) => ({
-          y: item[config.plotTargetKey][config.plotValueKey],
-          x: Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+          y: item[config.plotKey],
+          x: Date.parse(item[config.xAxisKey]),
         })),
         color: config?.lineChartColor,
       },

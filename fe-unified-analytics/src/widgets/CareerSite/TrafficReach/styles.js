@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { TabContainer } from "../../../components/common/Tab/styles";
 
 export const TrafficAndReachContainer = styled.div`
   background: #FFFFFF;
@@ -14,10 +13,6 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-
-  ${TabContainer} {
-    display: none;
-  }
 `
 export const ContentContainer = styled.div`
   display: flex;

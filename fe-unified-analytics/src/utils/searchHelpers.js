@@ -605,7 +605,7 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
 }
 
 export const getSelectedEntityName = (hierarchy, filters, product) => {
-  if (!hierarchy || !filters) return ""
+  if (!hierarchy || !filters || !product) return ""
   const searchResults = searchHierarchyData(hierarchy, filters, product)
   if (!searchResults) return ""
   let entityName = "", entityType = ""

@@ -9,9 +9,7 @@ export const getScoreBreakup = (data, config) => {
   const scoreBreakup = Array(4).fill("");
 
   const score = Math.ceil(
-    dataToParse?.[config.scoreTargetKey]?.[
-    config.scoreValueKey
-    ]
+    dataToParse?.[config.scoreKey]
   );
 
   const maxScore = config.scoreMap.at(-1);
@@ -28,9 +26,7 @@ export const getScoreBreakup = (data, config) => {
 
   scoreBreakup[scoreIndex] = {
     label:
-      dataToParse?.[config.labelTargetKey]?.[
-      config.labelValueKey
-      ],
+      dataToParse?.[config.labelKey],
     labelValue: Number(score),
     value: normalizedScore,
     removePercentage: true,
@@ -51,7 +47,7 @@ export const getDescripton = (data, config) => {
 
   let description = config.description
   config.descriptionKeys.forEach((item, index) => {
-    description = description.replace(`$$${index + 1}`, dataToParse?.[item.targetKey]?.[item.valueKey])
+    description = description.replace(`$$${index + 1}`, dataToParse?.[item.key])
   })
   return description
 }
