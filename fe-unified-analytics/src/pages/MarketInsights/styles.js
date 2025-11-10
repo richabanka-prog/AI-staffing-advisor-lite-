@@ -82,12 +82,12 @@ export const Row = styled.div`
 
   & > * {
     width: 100%;
-    min-height: 350px;
+    min-height: 450px;
     height: 100%;
   }
 
   &:first-child {
-    max-height: 360px;
+    max-height: 450px;
   }
 `;
 export const SkeletonContainer = styled.div`

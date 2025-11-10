@@ -77,16 +77,16 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Open jobs overview",
-  "labelKey": "open_jobs_overview.difficulty_category",
+  "labelKey": "Difficulty Category",
   "valueType": "sum",
   "breakupDataMap": [
     {
       "title": "On track",
-      "key": "open_jobs_overview.on_track",
+      "key": "On Track",
     },
     {
       "title": "At risk",
-      "key": "open_jobs_overview.at_risk",
+      "key": "At Risk",
     }
   ],
   "colors": [
