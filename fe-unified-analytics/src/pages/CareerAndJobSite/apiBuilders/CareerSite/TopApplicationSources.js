@@ -77,9 +77,9 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Breakdown by",
-  labelKey: "Source",
-  valueKey: "Candidates",
+  "title": "Top application sources",
+  labelKey: "Utm Source",
+  valueKey: "Apply Completed",
   filters: [
     {
       "name": "metric",
@@ -87,24 +87,6 @@ export const CONFIG = {
       "optionIdKey": "key",
       "optionValueKey": "display",
       "updateKey": "breakdownByMetric",
-      "options": [
-        {
-          "key": "total^_candidates",
-          "display": "Total candidates"
-        },
-        {
-          "key": "active^_candidates",
-          "display": "Active candidates"
-        },
-        {
-          "key": "relevant^_candidates",
-          "display": "Relevant candidates"
-        },
-        {
-          "key": "outreached^_candidates",
-          "display": "Outreached candidates"
-        }
-      ],
     }
   ],
   "filterTargets": [

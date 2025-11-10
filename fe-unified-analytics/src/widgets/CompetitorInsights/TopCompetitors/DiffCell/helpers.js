@@ -8,7 +8,7 @@ import {
 
 const getDiffIcon = (value) => {
   if (!value) return "";
-  const numValue = parseFloat(value.replace("%", ""))
+  const numValue = parseFloat(value)
   if (numValue > 0) {
     return "greenUp";
   }
@@ -19,8 +19,8 @@ const getDiffIcon = (value) => {
 };
 
 export const parseData = (data, config) => {
-  const value = data[config.dataTargetKey][config.dataValueKey]
-  const diffValue = data[config.diffTargetKey][config.diffValueKey]
+  const value = data[config.key]
+  const diffValue = data[config.diffKey]
   const currency = getCurrencyKey([data])
   let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
     value

@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "job_site_conversion"
+const WIDGET_IDENTIFIER = "job_site_conversion_pre"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],
@@ -87,25 +87,14 @@ export const CONFIG = {
   "descriptionDefaultText": "No change from previous period",
   "metrics": [
     {
-      "title": "Visited jobs page",
-      "countTargetKey": "visited_job_page",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "jobsite_visit_diff",
-      "descriptionValueKey": "rendered"
-    },
-    {
       "title": "Visitors started the application",
-      "countTargetKey": "visitors_applied_for_job",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "job_applied_diff",
-      "descriptionValueKey": "rendered"
+      "key": "Visitors Applied for Job",
+      "diffKey": "Jobapplieddiff",
     },
     {
       "title": "Visitors completed the application",
-      "countTargetKey": "completed_the_application",
-      "countValueKey": "rendered",
-      "descriptionTargetKey": "apply_completed_diff",
-      "descriptionValueKey": "rendered"
+      "key": "Visitors Completed the Application",
+      "diffKey": "Applycompleteddiff",
     }
   ],
   "orientation": "vertical"

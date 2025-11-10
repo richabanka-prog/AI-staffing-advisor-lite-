@@ -78,30 +78,25 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Engagement metrics",
   "optionSelection": true,
-  "xAxisTargetKey": "career_site_events.event_date",
-  "xAxisValueKey": "value",
-  "xAxisKeyType": "date",
+  "xAxisKey": "Event Date",
+  "xAxisType": "date",
   "options": [
     {
-      "targetKey": "career_site_events.average_session_duration",
-      "valueKey": "value",
       "display": "Average session duration",
+      "key": "Average Session Duration (in sec)",
       "type": "time"
     },
     {
-      "targetKey": "career_site_events.session_per_user",
-      "valueKey": "value",
-      "display": "Average engaged sessions per user"
+      "display": "Average engaged sessions per user",
+      "key": "Session Duration per User (in sec)",
     },
     {
-      "targetKey": "career_site_events.session_duration_per_user",
-      "valueKey": "value",
       "display": "Average engagement time",
+      "key": "Average engagement time (in sec)",
       "type": "time"
     },
     {
-      "targetKey": "bounce_rate.bounce_rate",
-      "valueKey": "value",
+      "key": "Bounce Rate",
       "display": "Average bounce rate",
       "type": "percentage"
     }

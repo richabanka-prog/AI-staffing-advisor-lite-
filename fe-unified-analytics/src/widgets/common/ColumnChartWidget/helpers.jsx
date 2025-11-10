@@ -51,23 +51,21 @@ export const getScore = (data, config) => {
   }
 }
 
-export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
+export const constructChart = ({ data, config, filter }) => {
   if (!data?.length || !config) return null;
 
-  let yAxisTargetKey, yAxisValueKey, type;
+  let yAxisKey, type;
 
   if (filter) {
-    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+    ({ key: yAxisKey, type } = filter);
   } else {
-    yAxisTargetKey = config.yAxisTargetKey;
-    yAxisValueKey = config.yAxisValueKey;
-    type = config.yAxistype;
+    yAxisKey = config.yAxisKey;
+    type = config.type;
   }
-  let xAxisKeyType = config?.xAxisKeyType;
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 300),
+      height: config?.chartHeight || 300,
       type: "column",
       panning: true,
       panKey: "shift",
@@ -92,7 +90,7 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={xAxisKeyType === "date" ? formatDateForWidget(this.x) : this.x}
+            title={type === "date" ? formatDateForWidget(this.x) : this.x}
             label={filter?.display}
             value={value}
           />
@@ -101,16 +99,16 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
     },
     xAxis: [
       {
-        type: xAxisKeyType === "date" ? "datetime" : "category",
-        ...(xAxisKeyType !== "date" && {
+        type: type === "date" ? "datetime" : "category",
+        ...(type !== "date" && {
           categories: data.map(
-            (item) => item?.[config?.xAxisTargetKey]?.[config?.xAxisValueKey]
+            (item) => item?.[config?.xAxisKey]
           ),
         }),
         tickLength: 0.8,
         labels: {
           formatter: function () {
-            if (xAxisKeyType !== "date") return this.value;
+            if (type !== "date") return this.value;
             const d = parseDateToCurrentTimezone(this.value, "T");
             const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
@@ -144,13 +142,13 @@ export const constructChartOptions = ({ data, config, filter, uiConfig }) => {
     series: [
       {
         name: "Demand",
-        data: xAxisKeyType === "date" ? data.map((item) => ({
-          x: Date.parse(item[config?.xAxisTargetKey]?.[config?.xAxisValueKey]),
-          y: item?.[yAxisTargetKey]?.[yAxisValueKey] || 0,
+        data: type === "date" ? data.map((item) => ({
+          x: Date.parse(item[config?.xAxisKey]),
+          y: item?.[yAxisKey] || 0,
           color: "#6E78D9",
         })) :
           data.map(
-            (item) => item?.[config?.yAxisTargetKey]?.[config?.yAxisValueKey] || 0
+            (item) => item?.[yAxisKey] || 0
           ),
         color: "#525DC2",
       },

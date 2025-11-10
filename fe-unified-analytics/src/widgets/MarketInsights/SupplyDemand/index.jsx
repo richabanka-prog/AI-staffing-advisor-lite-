@@ -33,17 +33,17 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
 
   const currentMonthDemand =
     data?.length ?
-      Math.floor(data.at(-1)[config?.demandTargetKey]?.[config?.demandValueKey]) : 0;
+      Math.floor(data.at(-1)[config?.demandKey]) : 0;
   const currentMonthSupply =
     data?.length ?
-      Math.floor(data.at(-1)[config?.supplyTargetKey]?.[config?.supplyValueKey]) : 0;
+      Math.floor(data.at(-1)[config?.supplyKey]) : 0;
 
   const previousMonthDemand =
     data?.length > 1 ?
-      Math.floor(data.at(-2)[config?.demandTargetKey]?.[config?.demandValueKey]) : 0;
+      Math.floor(data.at(-2)[config?.demandKey]) : 0;
   const previousMonthSupply =
     data?.length > 1 ?
-      Math.floor(data.at(-2)[config?.supplyTargetKey]?.[config?.supplyValueKey]) : 0;
+      Math.floor(data.at(-2)[config?.supplyKey]) : 0;
 
 
   const getDescription = (previousMonthValue, currentMonthValue) => {

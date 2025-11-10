@@ -1,8 +1,87 @@
-import { useQuery } from "react-query";
+import { useQuery, useQueries } from "react-query";
 
-import { getLookerData } from "../services/apis";
+import { getLookerData, getWidgetData } from "../services/apis";
 import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import {
+  LOOKER_ACCESS_TOKEN_LS_KEY,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  ACCESS_TOKEN_LS_KEY,
+} from "../constants/AppConstants";
+
+export const useFetchMarketingInsightsWidgetsData = (apis) => {
+  return useQueries(apis.map(api => ({
+    queryKey: api.queryKey,
+    queryFn: () => getWidgetData({
+      productId: MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey,
+      payload: api.payload,
+      apiIdentifier: api.apiIdentifier,
+      params: {
+        format: "json"
+      }
+    }),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+  })))
+}
+
+export const useFetchCompetitorInsightsWidgetsData = (apis) => {
+  return useQueries(apis.map(api => ({
+    queryKey: api.queryKey,
+    queryFn: () => getWidgetData({
+      productId: COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey,
+      payload: api.payload,
+      apiIdentifier: api.apiIdentifier,
+      params: {
+        format: "json"
+      }
+    }),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+  })))
+}
+
+export const useFetchMarketInsightsWidgetData = (api) => {
+  return useQuery(
+    api?.queryKey,
+    () => getWidgetData({
+      productId: MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey,
+      payload: api?.payload,
+      apiIdentifier: api?.apiIdentifier,
+      params: {
+        format: "json"
+      },
+      suffix: api?.suffix
+    }),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!api?.payload && !!api?.apiIdentifier && !!api?.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    }
+  )
+};
+
+export const useFetchCompetitorInsightsWidgetData = (api) => {
+  return useQuery(
+    api?.queryKey,
+    () => getWidgetData({
+      productId: COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey,
+      payload: api?.payload,
+      apiIdentifier: api?.apiIdentifier,
+      params: {
+        format: "json"
+      },
+      suffix: api?.suffix
+    }),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!api?.payload && !!api?.apiIdentifier && !!api?.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    }
+  )
+};
 
 export const useFetchCategories = (payload, apiEnabled) => {
   const enabled = apiEnabled && !!payload && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);

@@ -76,23 +76,27 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Talent pool quality score",
-  "scoreKey": "Qualityscore",
-  "xAxisKey": "Created Date",
-  "scoreLabel": "Score",
+  "title": "Conversion percentage",
+  "scoreKey": "Conversion Percentage",
+  "xAxisKey": "Event Date",
+  "scoreLabel": "conversion",
+  scoreType: "percentage",
   "progressBarColorRequired": true,
   "statsConfig": [
     {
-      "label": "Data completeness",
-      "key": "Data completeness",
+      "label": "Organic",
+      "key": "Conversion Organic",
+      "type": "percentage",
     },
     {
-      "label": "Engagement activity",
-      "key": "Engagement activity",
+      "label": "Programmatic",
+      "key": "Conversion Programmatic",
+      "type": "percentage",
     },
     {
-      "label": "Relevance",
-      "key": "Relevance",
+      "label": "CRM",
+      "key": "Conversion Crm",
+      "type": "percentage",
     }
   ]
 }

@@ -14,7 +14,7 @@ import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
-import { constructChartOptions, getScore } from './helpers';
+import { constructChart, getScore } from './helpers';
 import { MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
 import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
@@ -22,13 +22,14 @@ import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
 const ColumnChartWidget = ({
   config,
   data,
-  uiConfig,
+  filters,
+  onFilterChange
 }) => {
   const [selection, setSelection] = useState(null)
 
   const chartOptions = useMemo(() => {
-    return constructChartOptions({ data, config, filter: selection, uiConfig })
-  }, [data, config, selection, uiConfig])
+    return constructChart({ data, config, filter: selection })
+  }, [data, config, selection])
 
   const handleFilterChange = (option) => {
     setSelection(option)
@@ -52,7 +53,7 @@ const ColumnChartWidget = ({
 
   return (
     <ColumnChartWidgetContainer isEmpty={!data?.length || !chartOptions}>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         {
           !!config?.showTitle && <Title text={config?.title || ""} />
         }
@@ -60,11 +61,10 @@ const ColumnChartWidget = ({
           (!!config?.optionSelection && !!config?.options?.length) && (
             <Dropdown
               options={config?.options}
-              idKey="display"
-              valueKey="display"
+              idKey={config?.optionIdKey || "display"}
+              valueKey={config?.optionValueKey || "display"}
               selected={selection}
               onChange={handleFilterChange}
-              {...getDropdownOptionsStyles(uiConfig)}
             />
           )
         }
@@ -74,11 +74,14 @@ const ColumnChartWidget = ({
           <ChartContainer>
             <Chart options={chartOptions} />
           </ChartContainer>
-        )}
-      {(!data?.length || !chartOptions) && (
-        <WidgetEmptyState />
-      )}
-    </ColumnChartWidgetContainer>
+        )
+      }
+      {
+        (!data?.length || !chartOptions) && (
+          <WidgetEmptyState />
+        )
+      }
+    </ColumnChartWidgetContainer >
   );
 }
 

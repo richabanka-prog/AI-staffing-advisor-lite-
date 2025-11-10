@@ -22,7 +22,7 @@ const StatListWidget = ({
     return parseStatList({ data, config })
   }, [data, config])
 
-  const orientation = "vertical";
+  const orientation = config?.orientation || "vertical";
 
   return (
     <StatListWidgetContainer isEmpty={!metrics?.length}>

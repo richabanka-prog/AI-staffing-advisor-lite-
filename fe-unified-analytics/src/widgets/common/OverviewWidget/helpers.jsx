@@ -69,8 +69,8 @@ export const parseOverviewData = (data, config) => {
       diff: getDiffValue(data[item?.diffKey], item?.diffType) || "No change from previous period",
       diffType: item?.diffType || "number",
       value: formatUAData({
-        column: item.metricKey,
-        value: data[item?.metricKey],
+        column: item.key,
+        value: data[item?.key],
         currency: currencyKey,
         minDecimalNo: item?.showDecimal ? 2 : 0,
       }),

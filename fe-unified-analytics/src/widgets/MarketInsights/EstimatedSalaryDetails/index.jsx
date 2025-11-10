@@ -24,18 +24,11 @@ HCBellcurve(Highcharts);
 const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
   const dataToParse = data?.[0];
 
-  const category =
-    dataToParse?.[config?.locationTargetKey]?.[config?.locationValueKey] || "";
-  const currency =
-    dataToParse?.[config?.currencyTargetKey]?.[config?.currencyValueKey];
-  const lowMarketCompensation =
-    dataToParse?.[config?.lowSalaryTargetKey]?.[config?.lowSalaryValueKey];
-  const medianMarketCompensation =
-    dataToParse?.[config?.medianSalaryTargetKey]?.[
-    config?.medianSalaryValueKey
-    ];
-  const highMarketCompensation =
-    dataToParse?.[config?.highSalaryTargetKey]?.[config?.highSalaryValueKey];
+  const category = dataToParse?.[config?.locationKey] || "";
+  const currency = dataToParse?.[config?.currencyKey] || "";
+  const lowMarketCompensation = dataToParse?.[config?.lowSalaryKey];
+  const medianMarketCompensation = dataToParse?.[config?.medianSalaryKey];
+  const highMarketCompensation = dataToParse?.[config?.highSalaryKey];
 
   const chartDataOptions = getChartDataOptions({
     currency,

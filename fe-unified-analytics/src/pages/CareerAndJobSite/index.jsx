@@ -307,7 +307,7 @@ const CareerAndJobSite = () => {
       </Header>
       <Body>
         {
-          (!isLoading && !!widgets?.length) && widgets.slice(0, 4).map(row => (
+          (!isLoading && !!widgets?.length) && widgets.map(row => (
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (

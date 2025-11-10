@@ -76,40 +76,15 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Traffic",
-  "scoreParseType": "sum",
-  "xAxisTargetKey": "traffic.event_date",
-  "xAxisValueKey": "value",
-  "scorePrefix": "Total",
-  "optionIdKey": "display",
-  "optionValueKey": "display",
-  "progressBarColorRequired": true,
-  "optionSelection": true,
-  "showStat": true,
-  "applyChartBorder": true,
-  "options": [
-    {
-      "targetKey": "traffic.unique_visitors",
-      "valueKey": "value",
-      "display": "Unique visitors"
-    },
-    {
-      "targetKey": "traffic.total_visitors",
-      "valueKey": "value",
-      "display": "Total visitors"
-    },
-    {
-      "targetKey": "traffic.new_visitors",
-      "valueKey": "value",
-      "display": "New visitors"
-    },
-    {
-      "targetKey": "traffic.returning_visitors",
-      "valueKey": "value",
-      "display": "Returning visitors"
-    }
-  ],
-  "chartHeight": 220
+  "title": "Page load time",
+  "parseDiffFromPrevious": true,
+  "prevCurrentKey": "Prev Current",
+  "scoreParseType": "averageTime",
+  scoreType: "time",
+  "xAxisKey": "Start Date",
+  yAxisKey: "Load time (in sec)",
+  yAxisType: "time",
+  "chartHeight": 270
 }
 
 export const PAGE_LOAD_TIME_CONFIG_MAP = {

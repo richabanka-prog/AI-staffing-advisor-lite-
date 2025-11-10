@@ -1,4 +1,4 @@
-import ColumnChartWidget from "../../../../widgets/common/ColumnChartWidget";
+import CampaignMetricsWidget from "../../../../widgets/CareerSite/CampaignMetrics";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -78,29 +78,21 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Campaign metrics",
   "optionSelection": true,
-  "spendTargetKey": "employer_branding_budget.total_spend",
-  "spendValueKey": "value",
-  "applicationsTargetKey": "spend_and_impact.apply_completed",
-  "applicationsValueKey": "value",
-  "hiresTargetKey": "spend_and_impact.hired",
-  "hiresValueKey": "value",
-  "campaignTargetKey": "spend_and_impact.utm_campaign",
-  "campaignValueKey": "value",
-  "filterTargets": [
-    {
-      "name": "campaigns",
-      "target": "spend_and_impact.campaigns",
-      "value": "value"
-    }
-  ],
-  "defaultOption": {
-    "display": "All campaigns",
-    "key": "-NULL"
-  },
+  "spendKey": "Total Spend",
+  "applicationsKey": "Apply Completed",
+  "hiresKey": "Hired",
+  "campaignKey": "Utm Campaign",
   "optionsListKey": "campaigns",
-  "optionIdKey": "key",
-  "optionValueKey": "display",
-  "infoText": "Lifetime metrics - Requires custom setup for campaign ROI tracking."
+  // "filterTargets": [
+  //   {
+  //     "globalKey": "campaigns",
+  //     "localKey": "campaigns",
+  //   },
+  //   {
+  //     "globalKey": "campaign",
+  //     "localKey": "campaign",
+  //   }
+  // ],
 }
 
 export const CAMPAIGN_METRICS_CONFIG_MAP = {
@@ -108,7 +100,7 @@ export const CAMPAIGN_METRICS_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: ColumnChartWidget,
+  Component: CampaignMetricsWidget,
   downloadedFileName: "Campaign Metrics",
   config: CONFIG
 }

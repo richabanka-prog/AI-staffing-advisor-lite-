@@ -79,44 +79,43 @@ const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
 }
 
 const parseScore = (data, config, filter) => {
-  let yAxisTargetKey, yAxisValueKey, type;
+  let yAxisKey, type;
 
   if (filter) {
-    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+    ({ key: yAxisKey, type } = filter);
   } else {
-    yAxisTargetKey = config.yAxisTargetKey;
-    yAxisValueKey = config.yAxisValueKey;
-    type = config.yAxistype;
+    yAxisKey = config.yAxisKey;
+    type = config.yAxisType;
   }
-  if (!yAxisTargetKey || !yAxisValueKey) {
+  if (!yAxisKey) {
     return null;
   }
   if (config?.scoreType === "percentage") {
-    const value = data[yAxisTargetKey][yAxisValueKey] * 100
+    const value = data[yAxisKey] * 100
     return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
   }
   if (config?.currencyRequired) {
-    return data[yAxisTargetKey][yAxisValueKey];
+    return data[yAxisKey];
   }
-  return formatNumberThousandSeparatedWithoutCurrency(data[yAxisTargetKey][yAxisValueKey], "standard", 0, 0)
+  return formatNumberThousandSeparatedWithoutCurrency(data[yAxisKey], "standard", 0, 0)
 }
 
 const getDiffValue = (data, config) => {
-  const prev = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
-  const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return 0
-  const prevAvg = prev.reduce((acc, item) => acc + item[config?.yAxisTargetKey][config?.yAxisValueKey], 0) / prev.length
-  const currentAvg = current.reduce((acc, item) => acc + item[config?.yAxisTargetKey][config?.yAxisValueKey], 0) / current.length
+  const prevAvg = prev.reduce((acc, item) => acc + item[config?.yAxisKey], 0) / prev.length
+  const currentAvg = current.reduce((acc, item) => acc + item[config?.yAxisKey], 0) / current.length
   const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
   return diff
 }
 
 const getDiffPercentage = (data, config) => {
-  const prev = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Previous")
-  const current = data.filter(item => item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] === "Current")
+  const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return 0;
-  const prevAvg = prev.reduce((acc, item) => acc + item[config?.yAxisTargetKey][config?.yAxisValueKey], 0) / prev.length
-  const currentAvg = current.reduce((acc, item) => acc + item[config?.yAxisTargetKey][config?.yAxisValueKey], 0) / current.length
+  const prevAvg = prev.reduce((acc, item) => acc + item[config?.yAxisKey], 0) / prev.length
+  const currentAvg = current.reduce((acc, item) => acc + item[config?.yAxisKey], 0) / current.length
   const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
   const diffPercentage = (diff / prevAvg) * 100
   return diffPercentage;
@@ -145,24 +144,23 @@ export const getDesciptionFields = (data, config, filter) => {
 export const getScore = (data, config, filter) => {
   if (!data?.length || !config) return null
 
-  let yAxisTargetKey, yAxisValueKey, type;
+  let yAxisKey, type;
 
   if (filter) {
-    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+    ({ key: yAxisKey, type } = filter);
   } else {
-    yAxisTargetKey = config.yAxisTargetKey;
-    yAxisValueKey = config.yAxisValueKey;
-    type = config.yAxistype;
+    yAxisKey = config.yAxisKey;
+    type = config.yAxisType;
   }
 
-  if (!yAxisTargetKey || !yAxisValueKey) {
+  if (!yAxisKey) {
     return null;
   }
 
   let currentData = config?.parseDiffFromPrevious
     ? data.filter(
       (item) =>
-        item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] ===
+        item[config?.prevCurrentKey] ===
         "Current"
     )
     : data;
@@ -183,21 +181,21 @@ export const getScore = (data, config, filter) => {
     };
   }
   if (config?.scoreParseType === "sum") {
-    const sum = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0)
+    const sum = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0)
     return {
       value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
       ...getDesciptionFields(data, config, filter)
     }
   }
   if (config?.scoreParseType === "averageTime") {
-    const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / currentData?.length
+    const average = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0) / currentData?.length
     return {
       value: parseSecondsForLabel(average, 1),
       ...getDesciptionFields(data, config, filter)
     }
   }
   if (config?.scoreParseType === "averagePercentage") {
-    const average = currentData?.reduce((acc, item) => acc + item[yAxisTargetKey][yAxisValueKey], 0) / currentData?.length
+    const average = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0) / currentData?.length
     return {
       value: `${(Number(average) * 100).toFixed(2)} %`,
       ...getDesciptionFields(data, config, filter)
@@ -206,18 +204,17 @@ export const getScore = (data, config, filter) => {
 }
 
 function getSeriesData(data, config, filter) {
-  let yAxisTargetKey, yAxisValueKey, type, display;
+  let yAxisKey, type, display;
 
   if (filter) {
-    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type, display } = filter);
+    ({ key: yAxisKey, type, display } = filter);
   } else {
-    yAxisTargetKey = config.yAxisTargetKey;
-    yAxisValueKey = config.yAxisValueKey;
+    yAxisKey = config.yAxisKey;
     type = config.yAxistype;
     display = config?.title;
   }
 
-  if (!yAxisTargetKey || !yAxisValueKey) {
+  if (!yAxisKey) {
     return null;
   }
 
@@ -230,9 +227,9 @@ function getSeriesData(data, config, filter) {
       data: data?.map((dataItem) => ({
         y:
           mapItem?.type === "percentage"
-            ? Number(dataItem[yAxisTargetKey][yAxisValueKey]).toFixed(2) * 100
-            : dataItem[mapItem?.targetKey][mapItem?.valueKey],
-        x: Date.parse(dataItem[config.xAxisTargetKey][config.xAxisValueKey]),
+            ? Number(dataItem[yAxisKey]).toFixed(2) * 100
+            : dataItem[mapItem?.key],
+        x: Date.parse(dataItem[config.xAxisKey]),
       })),
       color: mapItem?.color,
       tooltip: {
@@ -247,19 +244,19 @@ function getSeriesData(data, config, filter) {
       {
         name: display,
         data: data?.map((item) => ({
-          y: item[yAxisTargetKey][yAxisValueKey],
+          y: item[yAxisKey],
           x:
             config?.xAxisType === "month"
               ? Date.parse(
                 getDateStringFromMonthAndYear(
-                  item[config.dateMonthTargetKey][config.dateMonthValueKey],
-                  item[config.dateYearTargetKey][config.dateYearValueKey]
+                  item[config.dateMonthKey],
+                  item[config.dateYearKey]
                 )
               )
-              : Date.parse(item[config.xAxisTargetKey][config.xAxisValueKey]),
+              : Date.parse(item[config.xAxisKey]),
         })),
         color: isDataSame(
-          data?.map((item) => item[yAxisTargetKey][yAxisValueKey])
+          data?.map((item) => item[yAxisKey])
         )
           ? "#F57850"
           : gradient,
@@ -278,17 +275,16 @@ function getSeriesData(data, config, filter) {
 const getYAxisData = (data, config, filter) => {
   if (!data?.length || !config) return null;
 
-  let yAxisTargetKey, yAxisValueKey, type;
+  let yAxisKey, type;
 
   if (filter) {
-    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+    ({ key: yAxisKey, type } = filter);
   } else {
-    yAxisTargetKey = config.yAxisTargetKey;
-    yAxisValueKey = config.yAxisValueKey;
+    yAxisKey = config.yAxisKey;
     type = config.yAxistype;
   }
 
-  if (!yAxisTargetKey || !yAxisValueKey) {
+  if (!yAxisKey) {
     return null;
   }
 
@@ -330,27 +326,24 @@ const getYAxisData = (data, config, filter) => {
   }
 }
 
-export const constructChart = (data, config, filter, currencySign, uiConfig) => {
+export const constructChart = ({ data, config, filter, currencySign }) => {
   if (!data?.length || !config) return null;
 
-  let yAxisTargetKey, yAxisValueKey, type, hasDummyPoint;
+  let yAxisKey, type, hasDummyPoint;
 
   if (filter) {
-    ({ targetKey: yAxisTargetKey, valueKey: yAxisValueKey, type } = filter);
+    ({ key: yAxisKey, type } = filter);
   } else {
-    yAxisTargetKey = config.yAxisTargetKey;
-    yAxisValueKey = config.yAxisValueKey;
+    yAxisKey = config.yAxisKey;
     type = config.yAxistype;
   }
 
-  if (!yAxisTargetKey || !yAxisValueKey) {
-    return null;
-  }
+  if (!yAxisKey) return null;
 
   if (config?.parseDiffFromPrevious) {
     data = data.filter(
       (item) =>
-        item[config?.prevCurrentTargetKey]?.[config?.prevCurrentValueKey] ===
+        item[config?.prevCurrentKey] ===
         "Current"
     );
     if (!data?.length) return null;
@@ -389,7 +382,7 @@ export const constructChart = (data, config, filter, currencySign, uiConfig) => 
   return {
     chart: {
       type: "spline",
-      height: getChartHeight(uiConfig?.width, config, 80, 120, 200),
+      height: config?.chartHeight || 220,
       borderRadius: "0.5rem",
     },
     credits: {

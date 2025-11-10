@@ -12,14 +12,13 @@ import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
-import { constructChartOptions, parseOptions } from './helpers';
+import { constructChart, parseOptions } from './helpers';
 
 const BarChartWidget = ({
   config,
   data,
-  uiConfig,
   filters,
-  onTriggerLocalFilter
+  onFilterChange
 }) => {
   const [selections, setSelections] = useState({});
 
@@ -43,14 +42,14 @@ const BarChartWidget = ({
   }, [config, filters])
 
   const chartOptions = useMemo(() => {
-    return constructChartOptions({ data, config, selections, uiConfig })
-  }, [data, config, selections, uiConfig])
+    return constructChart({ data, config, selections })
+  }, [data, config, selections])
 
   const handleFilterChange = (opt, filter) => {
     if (!filter?.isTrigger) {
       setSelections({ ...selections, [filter?.name]: opt });
-    } else if (!!onTriggerLocalFilter) {
-      onTriggerLocalFilter({
+    } else if (!!onFilterChange) {
+      onFilterChange({
         field: filter?.updateKey,
         value: opt[filter.optionIdKey],
       });

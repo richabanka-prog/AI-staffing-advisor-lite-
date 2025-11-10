@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "job_site_most_searched"
+const WIDGET_IDENTIFIER = "job_site_most_searched_keywords"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],
@@ -76,45 +76,25 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Campaign breakdown",
-  "sortSelection": true,
-  "sortFilterKey": "crm_engagement_rate.sort_by",
+  "title": "Most searched jobsite keywords",
   "columns": [
     {
-      "title": "Campaign",
-      "key": "Campaign",
+      "title": "Keywords",
+      "key": "Keywords",
     },
     {
-      "title": "Campaign type",
-      "key": "Campaign type",
+      "title": "Count",
+      "key": "Count",
     },
     {
-      "title": "Delivery rate",
-      "key": "Delivery Rate",
+      "title": "CTR",
+      "key": "Search CTR",
+      "type": "percentage",
     },
     {
-      "title": "Open rate",
-      "key": "Open Rate",
+      "title": "Search depth",
+      "key": "Search depth",
     },
-    {
-      "title": "Click rate",
-      "key": "Click Rate",
-    },
-    {
-      "title": "Audience",
-      "key": "Audience",
-      "type": "number"
-    },
-    {
-      "title": "Delivery",
-      "key": "Delivered",
-      "type": "number"
-    },
-    {
-      "title": "Unique opens",
-      "key": "Unique Opens",
-      "type": "number"
-    }
   ],
 }
 
@@ -124,6 +104,6 @@ export const MOST_SEARCHED_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: TableWidget,
-  downloadedFileName: "Most Searched",
+  downloadedFileName: "Most Searched Jobsite Keywords",
   config: CONFIG
 }

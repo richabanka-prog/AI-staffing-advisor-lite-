@@ -16,8 +16,8 @@ export const getDescription = (data, config, col) => {
   if (!col.infoText || !data?.length || !config) return ""
   if (!col.infoText.includes("$$1")) return col.infoText
   const latestMonth = data
-    .filter(item => !!item?.[config.dateTargetKey]?.[config.dateValueKey])
-    .map(item => parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey]))
+    .filter(item => !!item?.[config.dateKey])
+    .map(item => parseDateToCurrentTimezone(item?.[config.dateKey]))
     .sort((a, b) => b - a)[0]
 
   if (!latestMonth) return ""
@@ -28,61 +28,48 @@ export const getDescription = (data, config, col) => {
 const COLUMNS_CONFIG = [
   {
     "title": "Company",
-    "dataTargetKey": "top_competitors.client_name",
-    "dataValueKey": "value"
+    "key": "Company",
   },
   {
     "title": "# of job postings",
-    "dataTargetKey": "top_competitors.job_posting_count",
-    "dataValueKey": "value",
+    key: "# of job postings",
     "type": "number",
     "shouldShowDiff": true,
-    "diffTargetKey": "top_competitors.job_posting_count_diff",
-    "diffValueKey": "rendered"
+    "diffKey": "Job Posting Count Diff",
   },
   {
     "title": "Market share",
-    "dataTargetKey": "top_competitors.market_share",
-    "dataValueKey": "rendered",
-    // "type": "percentage",
+    "key": "Market Share",
+    "type": "percentage",
     "infoText": "Market share data reflects up to $$1"
   },
   {
     "title": "Salary",
-    "dataTargetKey": "top_competitors.salary",
-    "dataValueKey": "value",
+    "key": "Salary",
     "type": "currency",
     "shouldShowDiff": true,
-    "diffTargetKey": "top_competitors.salary_diff",
-    "diffValueKey": "rendered"
+    "diffKey": "Salary Diff",
 
   },
   {
     "title": "Recruitment spend",
-    "dataTargetKey": "top_competitors.recruitment_spent",
-    "dataValueKey": "value",
+    "key": "Recruitment Spent",
     "type": "currency",
     "shouldShowDiff": true,
-    "diffTargetKey": "top_competitors.recruitment_spent_diff",
-    "diffValueKey": "rendered",
+    "diffKey": "Recruitment Spent Diff",
     "infoText": "This is an estimated recruitment spend calculated using number of Job Postings, estimated number of Clicks and Estimated Avg CPC."
   },
   {
     "title": "Locations",
-    "dataTargetKey": "top_competitors.locations",
-    "dataValueKey": "value",
+    "key": "Locations",
     "withInfoDropdown": true,
     "descriptionText": "Recruiting in $$$ location(s)",
     "descriptionDefaultText": "No new location",
-    "descriptionTargetKey": "top_competitors.locations",
-    "descriptionValueKey": "value",
+    "descriptionKey": "Locations Diff",
     "dropdownContent": {
-      "titleTargetKey": "top_competitors.client_name",
-      "titleValueKey": "value",
-      "itemsTargetKey": "top_competitors.states",
-      "itemsValueKey": "value",
-      "itemsBadgeTargetKey": "top_competitors.locations_diff",
-      "itemsBadgeValueKey": "value"
+      "titleKey": "Company",
+      "itemsKey": "States",
+      "itemsBadgeKey": "Locations Diff",
     }
   },
 ]
@@ -108,7 +95,7 @@ export const getColumns = (config, data) => {
       if (!!col.infoText) return <InfoHeader title={col.title} infoText={getDescription(data, config, col)} />
       return col.title
     },
-    accessorFn: (row) => row[col.dataTargetKey][col.dataValueKey],
+    accessorFn: (row) => row[col.key],
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {

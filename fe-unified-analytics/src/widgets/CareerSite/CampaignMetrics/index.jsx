@@ -32,8 +32,6 @@ const CampaignMetricsWidget = ({
   data,
   config,
   filters,
-  uiConfig,
-  onTriggerLocalFilter
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null);
@@ -56,12 +54,12 @@ const CampaignMetricsWidget = ({
   };
 
   useEffect(() => {
-    setOptions(parseOptions(filters?.[config?.optionsListKey], config));
+    setOptions(parseOptions(filters?.[config?.optionsListKey] || [], config));
   }, [filters, config])
 
   useEffect(() => {
     if (!!options?.length) {
-      setSelection(options.find((item) => item.key === filters.campaign) || options[0]);
+      setSelection(options?.find((item) => item?.key === filters?.campaign) || options?.[0]);
     }
   }, [options, filters]);
 
@@ -88,7 +86,7 @@ const CampaignMetricsWidget = ({
                     {
                       isInfoHovering && (
                         <>
-                          <InfoContainer screenWidth={uiConfig?.width}>
+                          <InfoContainer>
                             <p>{config?.infoText || ""}</p>
                           </InfoContainer>
                           <Arrow />
@@ -106,7 +104,6 @@ const CampaignMetricsWidget = ({
                 valueKey={config?.optionValueKey || "name"}
                 selected={selection}
                 onChange={handleCampaignFilterChange}
-                {...getDropdownOptionsStyles(uiConfig)}
               />
             )}
           </Header>

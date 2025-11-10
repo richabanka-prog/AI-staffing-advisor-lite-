@@ -2,7 +2,7 @@ import BarChartWidget from "../../../../widgets/common/BarChartWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "breakdownByMetric", localKey: "metric" },
+  { globalKey: "trafficBreakdownByMedium", localKey: "medium" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -79,13 +79,11 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Traffic breakdown by",
   "optionSelection": true,
-  "xAxisTargetKey": "breakdown_by_cs.medium",
-  "xAxisValueKey": "value",
-  "yAxisValueKey": "value",
+  "xAxisKey": "Medium",
   "filters": [
     {
       "name": "medium",
-      "isTrigger": true,
+      "type": "trigger",
       "updateKey": "breakdown_by_cs.medium_param",
       "optionIdKey": "key",
       "optionValueKey": "display",
@@ -101,42 +99,32 @@ export const CONFIG = {
       ]
     },
     {
-      "name": "metrics",
-      "updateKey": "location_wise_change.client_name",
-      "optionIdKey": "key",
-      "optionValueKey": "display",
+      "name": "metric",
       "options": [
         {
-          "targetKey": "breakdown_by_cs.unique_visitors",
-          "valueKey": "value",
-          "display": "Unique visitors"
+          "key": "Unique Visitors",
+          "display": "Unique visitors",
         },
         {
-          "targetKey": "breakdown_by_cs.session_duration",
-          "valueKey": "value",
+          "key": "Average Session Duration (in sec)",
           "display": "Session duration",
-          "type": "time"
+          "type": "time",
         },
         {
-          "targetKey": "breakdown_by_cs.bounce_rate",
-          "valueKey": "value",
+          "key": "Bounce Rate",
           "display": "Bounce rate",
-          "type": "percentage",
-          "convertToPercentage": true
         },
         {
-          "targetKey": "breakdown_by_cs.total_conversions",
-          "valueKey": "value",
-          "display": "Total conversions"
+          "key": "Total Conversions",
+          "display": "Total conversions",
         }
       ]
     }
   ],
   "filterTargets": [
     {
-      "name": "medium",
-      "target": "breakdown_by_cs.medium_param",
-      "value": "value"
+      globalKey: "trafficBreakdownByMedium",
+      localKey: "medium",
     }
   ],
   "colors": [

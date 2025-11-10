@@ -8,10 +8,10 @@ import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 
 const getCategories = (data, config) => {
-  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
+  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisKey]))]
   if (!config?.showEntryForEmptyValues) return uniqueData
-  const sorted = [...data].sort((a, b) => b?.[config.yAxisTargetKey]?.[config.yAxisValueKey] - a?.[config.yAxisTargetKey]?.[config.yAxisValueKey])
-  return [...new Set(sorted.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
+  const sorted = [...data].sort((a, b) => b?.[config.yAxisKey] - a?.[config.yAxisKey])
+  return [...new Set(sorted.map(item => item?.[config.xAxisKey]))]
 }
 
 const parseSeconds = (secondsValue) => {
@@ -44,29 +44,27 @@ export const parseOptions = (optionsStr, config) => {
   }
 }
 
-export const constructChartOptions = ({ data, config, uiConfig, selections }) => {
+export const constructChart = ({ data, config, selections }) => {
   if (!config || !data?.length) return null
   const filters = config.filters
   if (!!filters?.length && !Object.keys(selections)?.length) return null
 
-  const filter = filters?.find(item => !item.isTrigger)
+  const filter = filters?.find(item => item.type === "trigger")
   const selection = selections?.[filter?.name]
 
-  const { xAxisTargetKey, xAxisValueKey } = config
-  let yAxisTargetKey, yAxisValueKey, xAxisKeyType, type, title, convertToPercentage
+  const { xAxisKey } = config
+  let yAxisKey, xAxisKeyType, type, title, convertToPercentage
 
   if (!filters?.length) {
     ({
-      yAxisTargetKey,
-      yAxisValueKey,
+      yAxisKey,
       xAxisKeyType,
       convertToPercentage
     } = config)
     type = config.yAxisType
     title = config.yAxisTitle
   } else {
-    yAxisTargetKey = selection.targetKey
-    yAxisValueKey = selection.valueKey
+    yAxisKey = selection.key
     type = selection.type
     title = selection.display
     convertToPercentage = selection.convertToPercentage
@@ -77,7 +75,7 @@ export const constructChartOptions = ({ data, config, uiConfig, selections }) =>
   return {
     chart: {
       type: "bar",
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
+      height: config?.chartHeight || 250,
     },
     credits: {
       enabled: false,
@@ -179,10 +177,10 @@ export const constructChartOptions = ({ data, config, uiConfig, selections }) =>
         name: config.title,
         data: (() => {
           const dataArr = data.map((item) => {
-            const x = xAxisKeyType === "date" ? Date.parse(item[xAxisTargetKey]?.[xAxisValueKey]) : item[xAxisTargetKey]?.[xAxisValueKey]
+            const x = xAxisKeyType === "date" ? Date.parse(item[xAxisKey]) : item[xAxisKey]
             const y = convertToPercentage ?
-              (item?.[yAxisTargetKey]?.[yAxisValueKey] || 0) * 100 :
-              item?.[yAxisTargetKey]?.[yAxisValueKey] || 0
+              (item?.[yAxisKey] || 0) * 100 :
+              item?.[yAxisKey] || 0
             return {
               name: x,
               y,

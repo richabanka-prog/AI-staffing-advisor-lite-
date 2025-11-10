@@ -12,7 +12,7 @@ import {
 import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
 import Pagination from "../../../components/common/Pagination";
-import PerformanceFilters from "../../common/SimpleTableWidget/PerformanceFilters";
+import PerformanceFilters from "../../common/TableWidget/Filters";
 
 import { getColumns, NOTE } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";

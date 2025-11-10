@@ -78,8 +78,7 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Traffic",
   "scoreParseType": "sum",
-  "xAxisTargetKey": "traffic.event_date",
-  "xAxisValueKey": "value",
+  "xAxisKey": "Event Date",
   "scorePrefix": "Total",
   "optionIdKey": "display",
   "optionValueKey": "display",
@@ -89,27 +88,23 @@ export const CONFIG = {
   "applyChartBorder": true,
   "options": [
     {
-      "targetKey": "traffic.unique_visitors",
-      "valueKey": "value",
-      "display": "Unique visitors"
+      "display": "Unique visitors",
+      "key": "Unique Visitors"
     },
     {
-      "targetKey": "traffic.total_visitors",
-      "valueKey": "value",
-      "display": "Total visitors"
+      "display": "Total visitors",
+      "key": "Total Visitors"
     },
     {
-      "targetKey": "traffic.new_visitors",
-      "valueKey": "value",
-      "display": "New visitors"
+      "display": "New visitors",
+      "key": "New Visitors"
     },
     {
-      "targetKey": "traffic.returning_visitors",
-      "valueKey": "value",
-      "display": "Returning visitors"
+      "display": "Returning visitors",
+      "key": "Returning Visitors"
     }
   ],
-  "chartHeight": 220
+  "chartHeight": 180
 }
 
 export const TRAFFIC_CONFIG_MAP = {

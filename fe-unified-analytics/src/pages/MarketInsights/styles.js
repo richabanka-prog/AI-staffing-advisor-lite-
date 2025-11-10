@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 import { Option, TabContainer } from "../../components/common/Tab/styles";
 
 export const MarketInsightsContainer = styled.div`
@@ -11,10 +10,6 @@ export const MarketInsightsContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   overflow-x: hidden;
-
-  @media screen and ${devices.mobile} {
-    padding: 0;
-  }
 `;
 
 export const Title = styled.h3`
@@ -28,22 +23,12 @@ export const FiltersContainer = styled.div`
   gap: 1rem;
   align-items: center;
   justify-content: space-between;
-
-  @media screen and ${devices.mobile} {
-    flex-direction: column;
-    align-items: stretch;
-  }
 `;
 
 export const Filters = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
-
-  @media screen and ${devices.mobile} {
-    flex-direction: column;
-    align-items: stretch;
-  }
 `;
 
 export const Label = styled.span`
@@ -53,17 +38,6 @@ export const Label = styled.span`
   background-color: #E2E8F0;
   padding: 0.5rem 1rem;
   border-radius: 0.8rem;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
-`;
-
-export const EmptyContainer = styled.div`
-  min-height: 70vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 `;
 
 export const HeaderContainer = styled.div`
@@ -94,18 +68,51 @@ export const TabsContainer = styled.div`
     text-decoration: none;
   }
 `;
-export const ContentContainer = styled.div`
-  flex: 1;
-
-  @media screen and ${devices.mobile} {
-
-    .embeddedDashboard {
-      width: 100%;
-      height: calc(100vh - 20rem);
-      margin: 0;
-    }
-  }
+export const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 0;
+  height: 100%;
+  overflow-y: scroll;
 `
+export const Row = styled.div`
+  display: flex;
+  gap: 1.5rem;
+
+  & > * {
+    width: 100%;
+    min-height: 350px;
+    height: 100%;
+  }
+
+  &:first-child {
+    max-height: 360px;
+  }
+`;
+export const SkeletonContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #ffffff;
+`;
+
+export const LoadingContainer = styled.div`
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  background-color: #ffffff;
+`;
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
 export const ContentWrapper = styled.div`
   flex: 1;
   height: 100%;

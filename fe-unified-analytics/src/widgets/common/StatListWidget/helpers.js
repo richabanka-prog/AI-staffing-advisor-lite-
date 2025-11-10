@@ -22,17 +22,26 @@ export const parseStatList = ({
     })
     return metrics
   }
-  const metrics = config?.metrics?.map(metric => {
-    let value = data?.[0]?.[metric.key]
-    if (!value) {
-      value = "N/A"
-    }
-    value = formatPredictiveMetrics({ value, column: metric.title })
-    return {
-      title: metric.title,
-      value: value,
-      icon: metric.icon,
-    }
-  })
+  if (config?.metrics?.length) {
+    const metrics = config?.metrics?.map(metric => {
+      let value = data?.[0]?.[metric.key]
+      if (!value) {
+        value = "N/A"
+      }
+      value = formatPredictiveMetrics({ value, column: metric.title })
+      return {
+        title: metric.title,
+        value: value,
+        icon: metric.icon,
+      }
+    })
+    return metrics
+  }
+  const metrics = data?.map(item => ({
+    title: item?.[config?.titleKey],
+    value: item?.[config?.valueKey],
+    icon: item?.[config?.iconKey],
+    description: item?.[config?.descriptionKey],
+  }))
   return metrics
 }

@@ -76,23 +76,23 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Talent pool quality score",
-  "scoreKey": "Qualityscore",
-  "xAxisKey": "Created Date",
+  "title": "Engagement score",
+  "scoreKey": "Engagement Score",
+  "xAxisKey": "Event Date",
   "scoreLabel": "Score",
   "progressBarColorRequired": true,
   "statsConfig": [
     {
-      "label": "Data completeness",
-      "key": "Data completeness",
+      "label": "Organic",
+      "key": "Engagement Organic",
     },
     {
-      "label": "Engagement activity",
-      "key": "Engagement activity",
+      "label": "Programmatic",
+      "key": "Engagement Programmatic",
     },
     {
-      "label": "Relevance",
-      "key": "Relevance",
+      "label": "CRM",
+      "key": "Engagement Crm",
     }
   ]
 }

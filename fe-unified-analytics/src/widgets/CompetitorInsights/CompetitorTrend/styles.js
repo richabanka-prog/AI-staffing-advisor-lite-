@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { Option } from "../../../components/common/Tab/styles";
-import { LegendsContainer } from "../../common/PiechartWithLegendsWidget/styles";
+import { LegendsContainer } from "../../common/PieChartWidget/styles";
 import { Text } from "../../../components/common/Title/styles";
 import { DropdownContainer } from "../../../components/common/Dropdown/styles";
 

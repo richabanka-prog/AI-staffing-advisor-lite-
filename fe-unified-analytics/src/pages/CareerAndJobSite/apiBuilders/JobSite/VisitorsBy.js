@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "job_site_new_visitors_by"
+const WIDGET_IDENTIFIER = "job_site_new_visitors_by_keywords"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],
@@ -76,36 +76,10 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Engagement metrics",
-  "optionSelection": true,
-  "xAxisTargetKey": "career_site_events.event_date",
-  "xAxisValueKey": "value",
-  "xAxisKeyType": "date",
-  "options": [
-    {
-      "targetKey": "career_site_events.average_session_duration",
-      "valueKey": "value",
-      "display": "Average session duration",
-      "type": "time"
-    },
-    {
-      "targetKey": "career_site_events.session_per_user",
-      "valueKey": "value",
-      "display": "Average engaged sessions per user"
-    },
-    {
-      "targetKey": "career_site_events.session_duration_per_user",
-      "valueKey": "value",
-      "display": "Average engagement time",
-      "type": "time"
-    },
-    {
-      "targetKey": "bounce_rate.bounce_rate",
-      "valueKey": "value",
-      "display": "Average bounce rate",
-      "type": "percentage"
-    }
-  ]
+  "title": "Visitors by search engine keywords",
+  "optionSelection": false,
+  "xAxisKey": "Keyword",
+  "yAxisKey": "Visitor",
 }
 
 export const VISITORS_BY_CONFIG_MAP = {

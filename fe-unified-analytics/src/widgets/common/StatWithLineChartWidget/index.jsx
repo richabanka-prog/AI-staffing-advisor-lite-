@@ -23,25 +23,30 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Dropdown from "../../../components/common/Dropdown";
 
 import { constructChart, getScore } from "./helpers";
-import { formatNumberThousandSeparated, getCurrencySign, getDropdownOptionsStyles } from "../../../utils/helpers";
+import { formatNumberThousandSeparated, getCurrencySign } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 
 
-const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter }) => {
+const StatWithLineChartWidget = ({
+  data,
+  config,
+  filters,
+  onFilterChange
+}) => {
   const [selectedMetric, setSelectedMetric] = useState(null);
   const currencySign = getCurrencySign(data)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selectedMetric, currencySign, uiConfig);
-  }, [data, config, selectedMetric, currencySign, uiConfig]);
+    return constructChart({ data, config, filter: selectedMetric, currencySign });
+  }, [data, config, selectedMetric, currencySign]);
 
   const score = getScore(data, config, selectedMetric);
 
   const onMetricChange = (option) => {
     setSelectedMetric(option);
-    if (!!onTriggerLocalFilter && !!config?.isTriggerLocalFilterRequired) {
-      onTriggerLocalFilter({
+    if (!!onFilterChange && !!config?.isTriggerLocalFilterRequired) {
+      onFilterChange({
         field: config?.metricUpdateFilter,
         value: option?.[config?.optionIdKey],
       });
@@ -62,10 +67,7 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
   }, [config]);
 
   return (
-    <StatWithLineChartWidgetContainer
-      screenWidth={uiConfig?.width}
-      isEmpty={!data?.length || !chartOptions}
-    >
+    <StatWithLineChartWidgetContainer isEmpty={!data?.length || !chartOptions}>
       <Header>
         <Title text={config?.title || ""} />
         {config?.optionSelection && !!chartOptions && (
@@ -76,8 +78,6 @@ const StatWithLineChartWidget = ({ data, config, uiConfig, onTriggerLocalFilter 
             selected={selectedMetric}
             onChange={onMetricChange}
             placeholder="Please select metric"
-            uiConfig={uiConfig}
-            {...getDropdownOptionsStyles(uiConfig)}
           />
         )}
       </Header>

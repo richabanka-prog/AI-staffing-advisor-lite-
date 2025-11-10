@@ -21,20 +21,20 @@ export const parseOptions = (optionsStr, config) => {
 }
 
 const parseDataFromSelection = (data, selection, config, targetKey, valueKey) => {
-  return data.find(item => item[config.campaignTargetKey][config.campaignValueKey] === selection.key)?.[targetKey]?.[valueKey] || 0
+  return data.find(item => item[config.campaignKey] === selection.key)?.[targetKey] || 0
 }
 
 export const parseData = (data, config, selection) => {
   if (!data?.length || !config || !selection) return null
 
   const currency = getCurrencyKey(data)
-  const totalSpend = data.reduce((acc, item) => acc + parseFloat(item?.[config.spendTargetKey]?.[config.spendValueKey] || 0), 0)
-  const totalApplies = data.reduce((acc, item) => acc + parseFloat(item?.[config.applicationsTargetKey]?.[config.applicationsValueKey] || 0), 0)
-  const totalHires = data.reduce((acc, item) => acc + parseFloat(item?.[config.hiresTargetKey]?.[config.hiresValueKey] || 0), 0)
+  const totalSpend = data.reduce((acc, item) => acc + parseFloat(item?.[config.spendKey] || 0), 0)
+  const totalApplies = data.reduce((acc, item) => acc + parseFloat(item?.[config.applicationsKey] || 0), 0)
+  const totalHires = data.reduce((acc, item) => acc + parseFloat(item?.[config.hiresKey] || 0), 0)
 
-  const spend = selection.key === config.defaultOption.key ? totalSpend : parseDataFromSelection(data, selection, config, config.spendTargetKey, config.spendValueKey)
-  const applications = selection.key === config.defaultOption.key ? totalApplies : parseDataFromSelection(data, selection, config, config.applicationsTargetKey, config.applicationsValueKey)
-  const hires = selection.key === config.defaultOption.key ? totalHires : parseDataFromSelection(data, selection, config, config.hiresTargetKey, config.hiresValueKey)
+  const spend = selection.key === config.defaultOption.key ? totalSpend : parseDataFromSelection(data, selection, config, config.spendKey)
+  const applications = selection.key === config.defaultOption.key ? totalApplies : parseDataFromSelection(data, selection, config, config.applicationsKey)
+  const hires = selection.key === config.defaultOption.key ? totalHires : parseDataFromSelection(data, selection, config, config.hiresKey)
 
   const applicationsPercent = `${formatNumberThousandSeparatedWithoutCurrency(parseInt((applications / totalApplies) * 100) || 0)}%`
   const applicationsPercentValue = parseInt(applications / totalApplies * 100)

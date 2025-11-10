@@ -2,6 +2,7 @@ import TableWidget from "../../../../widgets/common/TableWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "pageWiseMetricsSort", localKey: "sort" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -76,45 +77,45 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Campaign breakdown",
+  "title": "Page wise metrics",
   "sortSelection": true,
   "sortFilterKey": "crm_engagement_rate.sort_by",
   "columns": [
     {
-      "title": "Campaign",
-      "key": "Campaign",
+      "title": "Page",
+      "key": "Page Name",
     },
     {
-      "title": "Campaign type",
-      "key": "Campaign type",
+      "title": "Bounce rate",
+      "key": "Bounce Rate",
+      alignRight: true,
     },
     {
-      "title": "Delivery rate",
-      "key": "Delivery Rate",
+      "title": "Average time spent",
+      "key": "Average Time Spent",
+      alignRight: true,
+      type: "time",
     },
     {
-      "title": "Open rate",
-      "key": "Open Rate",
+      "title": "Unique visitors",
+      "key": "Unique Visitors",
+      type: "number",
     },
     {
-      "title": "Click rate",
-      "key": "Click Rate",
+      "title": "Total visitors",
+      "key": "Total Visitors",
+      type: "number",
     },
     {
-      "title": "Audience",
-      "key": "Audience",
+      "title": "Page views",
+      "key": "Event Count",
       "type": "number"
     },
     {
-      "title": "Delivery",
-      "key": "Delivered",
-      "type": "number"
+      "title": "Scroll depth",
+      "key": "Average Scroll Depth",
+      alignRight: true,
     },
-    {
-      "title": "Unique opens",
-      "key": "Unique Opens",
-      "type": "number"
-    }
   ],
   "sortOptions": [
     {
@@ -140,9 +141,8 @@ export const CONFIG = {
   ],
   "filterTargets": [
     {
-      "name": "sort",
-      "target": "crm_engagement_rate.sort_by",
-      "value": "value"
+      globalKey: "pageWiseMetricsSort",
+      localKey: "sort",
     }
   ]
 }

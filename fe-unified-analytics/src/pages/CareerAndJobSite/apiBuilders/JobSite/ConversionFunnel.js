@@ -76,12 +76,12 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Apply to hire",
+  "title": "Conversion funnel",
   "viewMore": false,
   "dataConfig": {
-    "titleKey": "Application Stage",
-    "statKey": "Count",
-    "dropKey": "Dropfrompreviousstage",
+    "titleKey": "Metric",
+    "statKey": "Values",
+    "dropKey": "Drop from previous state",
   },
   "chartHeight": 240,
   "showLogScale": true

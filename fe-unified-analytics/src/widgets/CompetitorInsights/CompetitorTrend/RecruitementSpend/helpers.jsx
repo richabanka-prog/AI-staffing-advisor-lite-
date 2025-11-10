@@ -17,14 +17,14 @@ export const LABELS = ["Current month", "Previous month"]
 
 export const isDataEmpty = (data, config) => {
   if (!data?.length || !config) return true
-  return data.every(item => !(item?.[config.yAxisTargetKey]?.[config.yAxisValueKey]))
+  return data.every(item => !(item?.[config.yAxisKey]))
 }
 
 const getCurrentData = (data, config) => {
   if (!data?.length || !config) return []
   return data
     .filter(item => {
-      const date = parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey])
+      const date = parseDateToCurrentTimezone(item?.[config.dateKey])
       return isThisMonth(date)
     })
 }
@@ -33,13 +33,13 @@ const getPreviousData = (data, config) => {
   if (!data?.length || !config) return []
   return data
     .filter(item => {
-      const date = parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey])
+      const date = parseDateToCurrentTimezone(item?.[config.dateKey])
       return differenceInMonths(new Date(), date) === 1
     })
 }
 
 const getCategories = (data, config) => {
-  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
+  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisKey]))]
   return uniqueData
 }
 
@@ -56,11 +56,11 @@ const parseChartData = (data, config, type) => {
         name: LABELS[0],
         color: config.colors[0],
         data: categories.map(category => {
-          const currentItem = currentData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
-          const y = currentItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+          const currentItem = currentData.find(item => item?.[config.xAxisKey] === category)
+          const y = currentItem?.[config.yAxisKey] || 0
           if (y === 0) {
-            const prevItem = previousData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
-            const prev = prevItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+            const prevItem = previousData.find(item => item?.[config.xAxisKey] === category)
+            const prev = prevItem?.[config.yAxisKey] || 0
             if (prev === 0) {
               return {
                 y: 0,
@@ -79,11 +79,11 @@ const parseChartData = (data, config, type) => {
         name: LABELS[1],
         color: config.colors[1],
         data: categories.map(category => {
-          const prevItem = previousData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
-          const y = prevItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+          const prevItem = previousData.find(item => item?.[config.xAxisKey] === category)
+          const y = prevItem?.[config.yAxisKey] || 0
           if (y === 0) {
-            const currentItem = currentData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
-            const current = currentItem?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+            const currentItem = currentData.find(item => item?.[config.xAxisKey] === category)
+            const current = currentItem?.[config.yAxisKey] || 0
             if (current === 0) return null
           }
           return {
@@ -100,14 +100,14 @@ const parseChartData = (data, config, type) => {
     color: config?.colors[index],
     data: (() => {
       const allDates = [...new Set(data.map(item =>
-        Date.parse(item[config.dateTargetKey]?.[config.dateValueKey])
+        Date.parse(item[config.dateKey])
       ))].sort();
       return allDates.map(date => {
         const matchingPoint = data.find(item =>
-          item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category &&
-          Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]) === date
+          item?.[config.xAxisKey] === category &&
+          Date.parse(item[config.dateKey]) === date
         );
-        const y = (matchingPoint && matchingPoint[config.yAxisTargetKey]?.[config.yAxisValueKey]) || 0
+        const y = (matchingPoint && matchingPoint[config.yAxisKey]) || 0
         return {
           x: date,
           y
@@ -170,7 +170,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
         backgroundColor: "rgba(31, 31, 31, 0.9)",
         formatter: function () {
           const name = this.series.name
-          const value = config.yAxisValueType === "currency" ? formatNumberThousandSeparated(this.y, currency) : formatNumberThousandSeparatedWithoutCurrency(this.y)
+          const value = config.yAxisType === "currency" ? formatNumberThousandSeparated(this.y, currency) : formatNumberThousandSeparatedWithoutCurrency(this.y)
           const xAxisLabel = this.x
           if (this.y === 0) {
             return renderToStaticMarkup(
@@ -246,7 +246,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
         const date = parseDateToCurrentTimezone(this.x, "T");
         const formattedDate = format(date, "MMMM yyyy");
         const name = this.series.name
-        const value = config.yAxisValueType === "currency" ? formatNumberThousandSeparated(this.y, currency) : formatNumberThousandSeparatedWithoutCurrency(this.y)
+        const value = config.yAxisType === "currency" ? formatNumberThousandSeparated(this.y, currency) : formatNumberThousandSeparatedWithoutCurrency(this.y)
 
         return renderToStaticMarkup(
           <ChartTooltip

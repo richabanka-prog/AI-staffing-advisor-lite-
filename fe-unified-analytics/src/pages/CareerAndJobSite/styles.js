@@ -3,7 +3,7 @@ import { SaveScheduleContainer } from "../../components/common/Subheader/styles"
 
 export const CareerAndJobSiteContainer = styled.div`
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - 2rem);
   overflow-y: scroll;
   padding: 2rem;
   display: flex;
@@ -26,6 +26,8 @@ export const Body = styled.div`
   flex-direction: column;
   gap: 1rem;
   padding: 1rem 0;
+  height: 100%;
+  overflow-y: scroll;
 `
 export const Row = styled.div`
   display: flex;

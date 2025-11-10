@@ -14,8 +14,8 @@ const isDataEmpty = (data, config) => {
   if (!data?.length || !config) return true
   return data.every(item => {
     const y = config.yAxisType === "percentage" ?
-      (item?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0) * 100 :
-      item?.[config.yAxisTargetKey]?.[config.yAxisValueKey] || 0
+      (item?.[config.yAxisKey] || 0) * 100 :
+      item?.[config.yAxisKey] || 0
     return y === 0
   })
 }
@@ -46,18 +46,15 @@ export const constructChartOptions = (data, config, uiConfig) => {
   const isScrollable = data?.length > 10
 
   const {
-    xAxisTargetKey,
-    xAxisValueKey,
-    yAxisTargetKey,
-    yAxisValueKey,
-    tooltipTargetKey,
-    tooltipValueKey
+    xAxisKey,
+    yAxisKey,
+    tooltipKey,
   } = config
 
   return {
     chart: {
       type: "bar",
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
+      height: config?.chartHeight || 300,
       ...(isScrollable && {
         scrollablePlotArea: {
           minHeight: 1000,
@@ -103,7 +100,7 @@ export const constructChartOptions = (data, config, uiConfig) => {
         enabled: false,
       },
       type: "category",
-      categories: data.map(item => item[xAxisTargetKey]?.[xAxisValueKey]),
+      categories: data.map(item => item[xAxisKey]),
       gridLineWidth: 0,
       lineWidth: 1,
       lineColor: "#CBD5E0",
@@ -114,8 +111,8 @@ export const constructChartOptions = (data, config, uiConfig) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
-        const entry = data?.find(item => item[xAxisTargetKey]?.[xAxisValueKey] === this.x)
-        const parsed = JSON.parse(entry?.[tooltipTargetKey]?.[tooltipValueKey] || "{}")
+        const entry = data?.find(item => item[xAxisKey] === this.x)
+        const parsed = JSON.parse(entry?.[tooltipKey] || "{}")
         const items = Object.entries(parsed).map(([label, value]) => ({ label, value }))
         return renderToStaticMarkup(
           <Tooltip title={this.x} items={items} />
@@ -148,10 +145,10 @@ export const constructChartOptions = (data, config, uiConfig) => {
       {
         name: config.title,
         data: data.map((item) => {
-          const x = item[xAxisTargetKey]?.[xAxisValueKey]
+          const x = item[xAxisKey]
           const y = config.yAxisType === "percentage" ?
-            (item?.[yAxisTargetKey]?.[yAxisValueKey] || 0) * 100 :
-            item?.[yAxisTargetKey]?.[yAxisValueKey] || 0
+            (item?.[yAxisKey] || 0) * 100 :
+            item?.[yAxisKey] || 0
           return {
             name: x,
             y,

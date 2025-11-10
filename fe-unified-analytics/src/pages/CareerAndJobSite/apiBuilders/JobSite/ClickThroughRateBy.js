@@ -77,8 +77,7 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Click through rate by",
-  "xAxisTargetKey": "job_listing_ctr.event_date",
-  "xAxisValueKey": "value",
+  "xAxisKey": "Event Date",
   "optionIdKey": "display",
   "optionValueKey": "display",
   "progressBarColorRequired": true,
@@ -91,15 +90,13 @@ export const CONFIG = {
   "seriesDataMap": [
     {
       "display": "Applies",
-      "targetKey": "applies.total_applies",
-      "valueKey": "value",
+      key: "Total Applies",
       "color": "#90CAF9",
       "axis": 0
     },
     {
       "display": "CTR",
-      "targetKey": "search_ctr.search_ctr",
-      "valueKey": "value",
+      key: "Search CTR",
       "color": "#546DFE",
       "type": "percentage",
       "axis": 1
@@ -107,14 +104,12 @@ export const CONFIG = {
   ],
   "options": [
     {
-      "targetKey": "search_ctr.search_ctr",
-      "valueKey": "value",
-      "display": "Search CTR"
+      "display": "Search CTR",
+      "key": "Search CTR"
     },
     {
-      "targetKey": "job_listing_ctr",
-      "valueKey": "value",
-      "display": "Job listing CTR"
+      "display": "Job listing CTR",
+      "key": "JobListingCTR"
     }
   ]
 }

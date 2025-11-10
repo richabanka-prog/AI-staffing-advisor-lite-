@@ -21,10 +21,7 @@ import { getScoreBreakup, getDescripton } from "./helpers";
 const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
   const [isInfoHovering, toggleHovering] = useState(false)
 
-  const hiringDifficultyScoreBreakup = getScoreBreakup(
-    data,
-    config
-  );
+  const hiringDifficultyScoreBreakup = getScoreBreakup(data, config);
 
   const description = getDescripton(data, config)
 

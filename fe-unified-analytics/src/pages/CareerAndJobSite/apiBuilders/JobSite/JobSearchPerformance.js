@@ -76,40 +76,35 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Overview",
+  "title": "Job search performance",
+  "diffType": "normal",
   "prevCurrentKey": "Prev Current",
   "parseDiffFromPrevious": false,
-  "diffType": "percentage",
   "metrics": [
     {
-      "title": "Total jobs",
-      "metricKey": "Total Jobs",
-      "icon": "jobs",
-      "diffKey": "Openjobdiff",
-      "showDecimal": false
+      "title": "Total searches",
+      "icon": "search_green",
+      "key": "Total Searches",
+      "diffKey": "Totalsearchesdiff",
     },
     {
-      "title": "Hires",
-      "metricKey": "Total Hires",
-      "icon": "hires",
-      "diffKey": "Hiresdiff",
-      "showDecimal": false
+      "title": "Search efficiency",
+      "icon": "settings",
+      "key": "Search Efficiency",
+      "diffKey": "Searchefficiencydiff",
     },
     {
-      "title": "Average fill rate",
-      "metricKey": "Fill Rate",
-      "icon": "fill-rate",
-      "diffKey": "Fillratediff",
-      "showDecimal": false
+      "title": "Search with zero result",
+      "icon": "late",
+      "key": "Search with Zero Result",
+      "diffKey": "Searchwithzeroresultdiff",
     },
-    // {
-    //   "title": "CTR",
-    //   "metricKey": "CTR (%)",
-    //   "icon": "hires-blue",
-    //   "diffKey": "CTR Diff",
-    //   "showDecimal": true,
-    //   "type": "percentage"
-    // },
+    {
+      "title": "Avg search depth",
+      "icon": "late",
+      "key": "Avg Search Depth",
+      "diffKey": "Avgsearchdepthdiff",
+    },
   ]
 }
 

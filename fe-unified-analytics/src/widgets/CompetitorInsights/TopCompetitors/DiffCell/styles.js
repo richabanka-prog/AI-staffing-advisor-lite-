@@ -1,4 +1,4 @@
-const { default: styled } = require("styled-components");
+import styled from "styled-components";
 
 export const DiffCellContainer = styled.div`
   flex: 1;

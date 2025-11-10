@@ -76,9 +76,9 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Talent pool quality score",
-  "scoreKey": "Qualityscore",
-  "xAxisKey": "Created Date",
+  "title": "Conversion score",
+  "scoreKey": "Conversion Score",
+  "xAxisKey": "Event Date",
   "scoreLabel": "Score",
   "progressBarColorRequired": true,
   "statsConfig": [

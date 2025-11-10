@@ -76,7 +76,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Source breakdown",
+  "title": "Total Visitors by source",
   "optionSelection": true,
   "colors": [
     "#7681E8",
@@ -86,20 +86,9 @@ export const CONFIG = {
     "#9FA6B2"
   ],
   "labelKey": "Event Source",
-  "optionIdKey": "display",
-  "optionValueKey": "display",
-  "options": [
-    {
-      "key": "Total Applies",
-      "display": "Total Applies"
-    },
-    {
-      "key": "Total Hires",
-      "display": "Total Hires"
-    }
-  ],
+  "valueKey": "Total Visitors",
   "orientation": "vertical",
-  "chartHeight": 220
+  "chartHeight": 150
 }
 
 export const TOTAL_VISITORS_BY_SOURCE_CONFIG_MAP = {

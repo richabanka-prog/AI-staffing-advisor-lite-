@@ -17,14 +17,10 @@ export const constructChartOptions = (data, config, isRatio = false, uiConfig) =
   if (!data?.length || !config) return null;
 
   const {
-    dateMonthTargetKey,
-    dateMonthValueKey,
-    dateYearTargetKey,
-    dateYearValueKey,
-    demandTargetKey,
-    demandValueKey,
-    supplyTargetKey,
-    supplyValueKey,
+    monthKey,
+    yearKey,
+    demandKey,
+    supplyKey,
   } = config;
 
   let series;
@@ -36,11 +32,11 @@ export const constructChartOptions = (data, config, isRatio = false, uiConfig) =
         data: data.map((item) => ({
           x: Date.parse(
             getDateStringFromMonthAndYear(
-              item[dateMonthTargetKey]?.[dateMonthValueKey],
-              item[dateYearTargetKey]?.[dateYearValueKey]
+              item[monthKey],
+              item[yearKey]
             )
           ),
-          y: item[demandTargetKey]?.[demandValueKey] || 0,
+          y: item[demandKey] || 0,
           color: DEMAND_COLOR,
           name: "Demand",
         })),
@@ -50,11 +46,11 @@ export const constructChartOptions = (data, config, isRatio = false, uiConfig) =
         data: data.map((item) => ({
           x: Date.parse(
             getDateStringFromMonthAndYear(
-              item[dateMonthTargetKey]?.[dateMonthValueKey],
-              item[dateYearTargetKey]?.[dateYearValueKey]
+              item[monthKey],
+              item[yearKey]
             )
           ),
-          y: item[supplyTargetKey]?.[supplyValueKey] || 0,
+          y: item[supplyKey] || 0,
           color: SUPPLY_COLOR,
           name: "Supply",
         })),
@@ -64,15 +60,15 @@ export const constructChartOptions = (data, config, isRatio = false, uiConfig) =
     const seriesData = data.map((item) => ({
       x: Date.parse(
         getDateStringFromMonthAndYear(
-          item[dateMonthTargetKey]?.[dateMonthValueKey],
-          item[dateYearTargetKey]?.[dateYearValueKey]
+          item[monthKey],
+          item[yearKey]
         )
       ),
       y:
-        item[supplyTargetKey]?.[supplyValueKey] &&
-          item[demandTargetKey]?.[demandValueKey]
-          ? item[supplyTargetKey][supplyValueKey] /
-          item[demandTargetKey][demandValueKey]
+        item[supplyKey] &&
+          item[demandKey]
+          ? item[supplyKey] /
+          item[demandKey]
           : 0,
     }))
     seriesData.sort((a, b) => compareAsc(new Date(a.x), new Date(b.x)));
@@ -92,7 +88,7 @@ export const constructChartOptions = (data, config, isRatio = false, uiConfig) =
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 160, 180, 200),
+      height: config?.chartHeight || 200,
       type: "column",
       panning: true,
       panKey: "shift",
@@ -113,13 +109,13 @@ export const constructChartOptions = (data, config, isRatio = false, uiConfig) =
           (item) =>
             Date.parse(
               getDateStringFromMonthAndYear(
-                item[dateMonthTargetKey]?.[dateMonthValueKey],
-                item[dateYearTargetKey]?.[dateYearValueKey]
+                item[monthKey],
+                item[yearKey]
               )
             ) === this.x
         );
-        const demandValue = entryFromData[demandTargetKey]?.[demandValueKey];
-        const supplyValue = entryFromData[supplyTargetKey]?.[supplyValueKey];
+        const demandValue = entryFromData[demandKey];
+        const supplyValue = entryFromData[supplyKey];
 
         if (!isRatio) {
           const multiSeriesList = [

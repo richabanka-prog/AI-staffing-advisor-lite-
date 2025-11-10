@@ -7,6 +7,6 @@ export const parseData = (data, config) => {
 
   return config.dataMap.map((dataObj) => ({
     label: dataObj.label,
-    value: dataToParse[dataObj.dataTargetKey][dataObj.dataValueKey],
+    value: dataToParse[dataObj.key],
   }));
 };

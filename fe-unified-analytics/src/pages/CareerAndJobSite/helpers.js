@@ -92,6 +92,8 @@ const CAREER_SITE_LOCAL_FILTERS = {
   trafficAndReachMetric: "total^_visitors",
   geographicMetric: "total^visitors",
   breakdownByMetric: "total^_candidates",
+  trafficBreakdownByMedium: "device",
+  // pageWiseMetricsSort: "All",
   talentPoolTrendMetric: "total^_candidates",
   location: "all",
   locations: ""

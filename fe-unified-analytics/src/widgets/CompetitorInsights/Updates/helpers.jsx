@@ -13,8 +13,8 @@ const UPDATE_TYPES = [
     title: "New locations detected",
     description: "$$1 has started posting jobs in $$2",
     getDescription: (item, config, index) => {
-      const clientName = item[config.clientTargetKey][config.clientValueKey]
-      const locations = item[config.updateTargetKey][config.updateValueKey]?.split(",")
+      const clientName = item[config.clientKey]
+      const locations = item[config.updateKey]?.split(",")
       const locationString = locations?.length > 1 ? `${locations.length} locations` : locations[0]
       const descStr = `${clientName} has started posting jobs in ${locationString}`
       if (locations?.length === 1) return <UpdateDescription>{descStr}</UpdateDescription>
@@ -29,8 +29,8 @@ const UPDATE_TYPES = [
     title: "Job posting volume changes",
     description: "$$1 has $$2 their hiring volume by $$3 in the last month",
     getDescription: (item, config) => {
-      const clientName = item[config.clientTargetKey][config.clientValueKey]
-      const diff = formatNumberThousandSeparatedWithoutCurrency(parseFloat(item[config.updateTargetKey][config.updateValueKey].replace("%", "")), "standard", 0, 0)
+      const clientName = item[config.clientKey]
+      const diff = formatNumberThousandSeparatedWithoutCurrency(parseFloat(item[config.valueKey]?.replace("%", "")), "standard", 0, 0)
       const diffString = diff > 0 ? "increased" : "decreased"
       const descStr = `${clientName} has ${diffString} their hiring volume by ${diff}% in the current month`
       return <UpdateDescription>{descStr}</UpdateDescription>
@@ -41,10 +41,10 @@ const UPDATE_TYPES = [
     title: "Significant salary changes",
     description: "$$1 has $$2 salaries for $$3 in $$4 by $$5",
     getDescription: (item, config) => {
-      const clientName = item[config.clientTargetKey][config.clientValueKey]
-      const diff = formatNumberThousandSeparatedWithoutCurrency(parseFloat(item[config.updateTargetKey][config.updateValueKey].replace("%", "")), "standard", 0, 0)
+      const clientName = item[config.clientKey]
+      const diff = formatNumberThousandSeparatedWithoutCurrency(parseFloat(item[config.valueKey]?.replace("%", "")), "standard", 0, 0)
       const diffString = diff > 0 ? "increased" : "decreased"
-      const location = item[config.locationTargetKey][config.locationValueKey]
+      const location = item[config.locationKey]
       const descStr = `${clientName} has ${diffString} salaries by ${diff}% in ${location}`
       return <UpdateDescription>{descStr}</UpdateDescription>
     }
@@ -56,7 +56,7 @@ export const parseUpdates = (data, config) => {
 
   return data
     .map((item, index, total) => {
-      const updateType = UPDATE_TYPES.find((type) => type.type === item[config.metricTargetKey][config.metricValueKey])
+      const updateType = UPDATE_TYPES.find((type) => type.type === item[config.metricKey])
       if (!updateType) return null;
       return {
         title: updateType.title,
