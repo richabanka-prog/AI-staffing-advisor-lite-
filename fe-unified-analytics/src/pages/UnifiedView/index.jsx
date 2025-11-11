@@ -164,10 +164,10 @@ const UnifiedView = () => {
   }
 
   useEffect(() => {
-    if (!!apiDashboards?.unifiedView?.main?.length) {
+    if (!!metadata?.apiDashboards?.unifiedView?.main?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters() : lf)
     }
-  }, [apiDashboards])
+  }, [metadata?.apiDashboards])
 
   useEffect(() => {
     Mixpanel.trackEvent("Overview Analytics Opened", {});

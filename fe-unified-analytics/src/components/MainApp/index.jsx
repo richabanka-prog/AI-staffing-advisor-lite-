@@ -156,13 +156,9 @@ function MainApp() {
     currentProduct,
     setGlobalFilters,
     setCurrentProduct,
-    // embedUrl,
-    // setEmbedUrl,
     setViewMode,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
-      // apiDashboards: state.apiDashboards,
-      // filterWidgetApiKey: state.filterWidgetApiKey,
       globalFilters: state.globalFilters,
       currentProduct: state.currentProduct,
       setGlobalFilters: state.setGlobalFilters,
@@ -285,7 +281,6 @@ function MainApp() {
         // }
       } else {
         const sections = [...getSections(metadata?.additionalDashboards || [], products, globalFilters)];
-        console.log({ sections })
         const selected = sections
           .flatMap((item) => item.options)
           .find((item) => {

@@ -411,12 +411,6 @@ const MarketInsights = () => {
   }, [locationGlobal])
 
   useEffect(() => {
-    if (!searchParams.get(LOOKER_FILTER_KEYS.CLIENT_ID)) {
-      setEmbedUrl("")
-    }
-  }, [searchParams])
-
-  useEffect(() => {
     Mixpanel.trackEvent("Market Insights Opened", {});
   }, []);
 
@@ -451,7 +445,7 @@ const MarketInsights = () => {
   };
 
   const canShowCompetitorInsights = (() => {
-    if (selectedTab === TABS[1].label && !!showCompetitorInsights) {
+    if (selectedTab === TABS[1].label && !!metadata?.showCompetitorInsights) {
       const isClientSelected = !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
       const isCategorySelected = !!categories?.length && !!category
       const isLocationSelected = !!locations?.length && !!location
@@ -461,7 +455,7 @@ const MarketInsights = () => {
   })()
   const lockTexts = (() => {
     if (selectedTab === TABS[1].label) {
-      if (!showCompetitorInsights) return TABS[1].unlockTexts.client
+      if (!metadata?.showCompetitorInsights) return TABS[1].unlockTexts.client
       if (!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
       if (!category || !categories?.length) return TABS[1].unlockTexts.category
     }

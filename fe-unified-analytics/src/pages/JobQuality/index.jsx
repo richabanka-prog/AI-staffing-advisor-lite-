@@ -86,9 +86,8 @@ const JobQuality = () => {
     }))
   );
 
-  const { setEmbedUrl, globalFilters } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
-      setEmbedUrl: state.setEmbedUrl,
       globalFilters: state.globalFilters,
     }))
   );
@@ -162,7 +161,6 @@ const JobQuality = () => {
   const handleNavigateToHome = () => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
-    setEmbedUrl("")
     navigate({
       pathname: PROGRAMMATIC_ROUTE,
       search: urlSearchParams,

@@ -68,17 +68,14 @@ const NavBarFilter = ({
     metadata: state.metadata,
     hierarchy: state.hierarchy,
     views: state.views,
-    setEmbedUrl: state.setEmbedUrl
   })))
 
   const {
     globalFilters,
     currentProduct,
-    setEmbedUrl
   } = useGlobalFiltersStore(useShallow((state) => ({
     globalFilters: state.globalFilters,
     currentProduct: state.currentProduct,
-    setEmbedUrl: state.setEmbedUrl
   })))
 
   const [isWebFilterOpen, toggleWebFilter] = useState(false);
@@ -150,7 +147,7 @@ const NavBarFilter = ({
       delete params[LOOKER_FILTER_KEYS.FILTER_ID];
     }
     if (!isProductAccessible({ products, hierarchy, globalFilters: params, currentProduct })) {
-      setEmbedUrl("")
+      // setEmbedUrl("")
     }
     setSearchParams(params)
     toggleAccountsFilter(false)

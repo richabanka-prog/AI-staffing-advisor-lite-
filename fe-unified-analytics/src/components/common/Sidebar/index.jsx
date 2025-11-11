@@ -55,11 +55,10 @@ const Sidebar = ({
     }))
   );
 
-  const { currentProduct, setEmbedUrl, globalFilters } =
+  const { currentProduct, globalFilters } =
     useGlobalFiltersStore(
       useShallow((state) => ({
         currentProduct: state.currentProduct,
-        setEmbedUrl: state.setEmbedUrl,
         globalFilters: state.globalFilters,
       }))
     );
@@ -96,7 +95,7 @@ const Sidebar = ({
         });
       }
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
-      setEmbedUrl("");
+      // setEmbedUrl("");
       if (opt?.display === PREDICTIVE_ANALYTICS_IDENTIFIERS.display) {
         Mixpanel.trackEvent("Predictive Analytics Clicked");
       }

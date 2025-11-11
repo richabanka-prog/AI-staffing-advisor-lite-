@@ -158,7 +158,7 @@ import { useFetchCampaigns, useFetchSuggestions } from '../../api/socialAnalytic
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../../helpers/commonHelper';
 
 const Reports = ({
-  onAdvancedFilterChange
+  onAdvancedFilterChange = () => { }
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
   let location = useLocation()

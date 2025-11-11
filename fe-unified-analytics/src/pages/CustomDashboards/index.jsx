@@ -19,12 +19,13 @@ const CustomDashboards = () => {
     }))
   );
 
-  const { globalFilters, embedUrl } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-      embedUrl: state.embedUrl,
     }))
   );
+
+  const [embedUrl, setEmbedUrl] = useState("");
 
   const shouldFetchCampaigns = globalFilters?.[LOOKER_FILTER_KEYS.DASHBOARD_ID]?.includes(EMPLOYER_BRANDING_ROI_DASHBOARD_ID);
 
