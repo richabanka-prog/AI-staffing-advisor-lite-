@@ -152,7 +152,6 @@ const JobCompensation = () => {
     return widgetsConfig
   }, [widgets])
 
-
   const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
