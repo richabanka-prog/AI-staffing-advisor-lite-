@@ -52,24 +52,16 @@ const HamburgerMenu = ({
   const location = useLocation();
   let navigate = useNavigate();
 
-  const { dashboards, showMarketInsights, products } = useGlobalDataStore(
+  const { metadata, products } = useGlobalDataStore(
     useShallow((state) => ({
-      dashboards: state.dashboards,
-      showMarketInsights: state.showMarketInsights,
+      metadata: state.metadata,
       products: state.products
     }))
   );
 
-  const { setEmbedUrl } = useGlobalFiltersStore(
-    useShallow((state) => ({
-      setEmbedUrl: state.setEmbedUrl,
-    }))
-  );
-
   const {
-    currentProduct, setCurrentProduct,
+    setCurrentProduct,
   } = useGlobalFiltersStore(useShallow((state) => ({
-    currentProduct: state.currentProduct,
     setCurrentProduct: state.setCurrentProduct,
   })))
 
@@ -96,9 +88,9 @@ const HamburgerMenu = ({
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams])
-      const dashboardId = !!opt.dashboardMapIdentifierKey ? dashboards[opt.dashboardMapIdentifierKey].id : ""
+      const dashboardId = !!opt.dashboardMapIdentifierKey ? metadata?.dashboards[opt.dashboardMapIdentifierKey].id : ""
       if (!!dashboardId) {
-        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboards[opt.dashboardMapIdentifierKey].id
+        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = metadata?.dashboards[opt.dashboardMapIdentifierKey].id
       }
       setCurrentProduct(opt)
       // setSelectedOption(opt)
@@ -114,7 +106,6 @@ const HamburgerMenu = ({
         })
       }
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
-      setEmbedUrl("")
       navigate({
         pathname: opt.route,
         search: urlSearchParams,
@@ -126,10 +117,6 @@ const HamburgerMenu = ({
   const handleUpdateDashboard = (dashboard, route = PROGRAMMATIC_IDENTIFIERS.route) => {
     if (dashboard.disabled) {
       return;
-    }
-
-    if (location.pathname !== route) {
-      setEmbedUrl("")
     }
     updateDashboard(dashboard.id, route);
     setIsHamburgerMenuOpen(false);
@@ -208,7 +195,7 @@ const HamburgerMenu = ({
           iconStyle,
           disabled: true,
           isActive: window.location.pathname.includes(CUSTOM_DASHBOARDS_ROUTE),
-          dashboardList,
+          dashboardList: metadata?.additionalDashboards,
           linkStyle: {
             cursor: "auto",
           },

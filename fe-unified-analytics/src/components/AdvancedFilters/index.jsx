@@ -58,14 +58,16 @@ const AdvancedFilters = ({
   onExternalSearchChange,
   onChange,
 }) => {
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({ globalFilters: state.globalFilters })));
+  const {
+    globalFilters,
+    currentProduct
+  } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
+    currentProduct: state.currentProduct,
+  })));
 
   const { hierarchy } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
-  })))
-
-  const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
-    currentProduct: state.currentProduct,
   })))
 
   const [isFilterSelectionOpen, toggleFilterSelection] = useState(false)
