@@ -34,12 +34,12 @@ const UnifiedView = () => {
   const {
     products,
     hierarchy,
-    apiDashboards,
+    metadata,
   } = useGlobalDataStore(
     useShallow((state) => ({
       products: state.products,
       hierarchy: state.hierarchy,
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
     }))
   );
 
@@ -89,10 +89,10 @@ const UnifiedView = () => {
   const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.unifiedView?.main || []
+    const widgetList = metadata?.apiDashboards?.unifiedView?.main || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [metadata?.apiDashboards])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []

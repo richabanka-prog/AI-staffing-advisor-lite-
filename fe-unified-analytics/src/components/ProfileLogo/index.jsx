@@ -41,12 +41,10 @@ const ProfileLogo = () => {
 
   const {
     username,
-    primaryCurrency,
-    exchangeVisibility
+    metadata
   } = useGlobalDataStore(useShallow((state) => ({
     username: state.username,
-    primaryCurrency: state.primaryCurrency,
-    exchangeVisibility: state.exchangeVisibility
+    metadata: state.metadata
   })))
 
   const {
@@ -90,20 +88,20 @@ const ProfileLogo = () => {
   }
 
   useEffect(() => {
-    if (exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
+    if (metadata?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) {
       const params = Object.fromEntries([...searchParams])
       const exchangeSet = params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] === EXCHANGE_VISIBILITY_VALUES.OPEN
       toggleExchange(exchangeSet)
     }
-  }, [searchParams, exchangeVisibility])
+  }, [searchParams, metadata?.exchangeVisibility])
 
   const MENU_ITEMS = getMenuItems({
     lookerFilter: globalFilters,
-    primaryCurrency,
+    primaryCurrency: metadata?.primaryCurrency,
     supportedCurrencies: SUPPORTED_CURRENCIES,
     handleLogout,
     handleUpdateCurrency,
-    exchangeVisibility,
+    exchangeVisibility: metadata?.exchangeVisibility,
     isJaxSet: isExchangeSet,
     handleJAXExchange,
     searchParams,

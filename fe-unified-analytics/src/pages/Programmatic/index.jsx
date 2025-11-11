@@ -1,5 +1,10 @@
-import React, { useEffect, useMemo, useState, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  useRef,
+} from "react";
+import { Routes, Route, useSearchParams, useLocation } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import {
   differenceInDays,
@@ -13,7 +18,6 @@ import {
 import {
   ProgrammaticContainer,
   ContentContainer,
-  FiltersContainer,
   EmptyContainer
 } from "./styles";
 
@@ -28,6 +32,10 @@ import Upgrade from "../Upgrade";
 import DetailedInsightsFigmaEmbed from "../../components/SalesDemo/DetailedInsightsFigmaEmbed";
 import DetailedInsightsAPI from "../../components/common/DetailedInsightsAPI";
 import ProgrammaticAPI from "../ProgrammaticAPI";
+import JobQuality from "../JobQuality";
+import JobCompensation from "../JobCompensation";
+import CustomDashboards from "../CustomDashboards";
+import CopilotPromo from "../CopilotPromo";
 
 import {
   DEVICE_SIZES_PX,
@@ -44,7 +52,13 @@ import {
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
 import Mixpanel from "../../services/MixPanel";
-import { buildEntityCountSummaryPayload, getAdvancedFiltersFromFilters, getWidgetLocalFilters, searchHierarchyForPerformance } from "./helpers";
+import {
+  buildAdvancedFilterOptions,
+  buildEntityCountSummaryPayload,
+  getAdvancedFiltersFromFilters,
+  getWidgetLocalFilters,
+  searchHierarchyForPerformance,
+} from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
@@ -52,40 +66,36 @@ import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
 import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { getConfig } from "../../components/common/DetailedInsightsAPI/helpers";
-import CopilotPromo from "../../components/CopilotPromo";
+import { useFetchCIFFields } from "../../api/reports";
+import {
+  CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER,
+  JOB_COMPENSATION_ROUTE_IDENTIFIER,
+  JOB_QUALITY_ROUTE_IDENTIFIER,
+  PROGRAMMATIC_ROUTE,
+} from "../../constants/AppRoutes";
 
 export const Programmatic = ({
-  advancedFilters,
-  advancedFilterOptions,
-  setAdvancedFilters,
-  isCurrentDashboardUADashboard,
-  onCopilotOpen
+  // advancedFilters,
+  // advancedFilterOptions,
+  // setAdvancedFilters,
+  // isCurrentDashboardUADashboard = true,
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
 
   const {
     hierarchy,
-    publisherFilter,
-    exchangeVisibility,
     views,
     products,
     weekStart,
-    isDemoDashboard,
-    detailedInsightsFigmaLinks,
-    apiDashboards,
-    showInsights
+    metadata
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       views: state.views,
-      publisherFilter: state.publisherFilter,
-      exchangeVisibility: state.exchangeVisibility,
       products: state.products,
       weekStart: state.weekStart,
-      isDemoDashboard: state.isDemoDashboard,
-      detailedInsightsFigmaLinks: state.detailedInsightsFigmaLinks,
-      apiDashboards: state.apiDashboards,
-      showInsights: state.showInsights
+      metadata: state.metadata
     }))
   );
 
@@ -97,6 +107,7 @@ export const Programmatic = ({
     }))
   );
 
+  const [advancedFilters, setAdvancedFilters] = useState([])
   const [isDetailedInsightsOpen, toggleDetailedInsights] = useState(false);
   const [isJobBreakdownOpen, toggleJobBreakdown] = useState(false);
   const [localFilters, setLocalFilters] = useState(null)
@@ -109,6 +120,22 @@ export const Programmatic = ({
   const {
     data: { data: entityCountSummary } = {},
   } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
+
+  const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
+    globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+  );
+
+  const canShowHeaderContent = useMemo(() => {
+    return location?.pathname === PROGRAMMATIC_ROUTE
+  }, [location?.pathname])
+
+  const advancedFilterOptions = useMemo(() => {
+    return buildAdvancedFilterOptions({
+      globalFilters,
+      publisherFilter: metadata?.showPublisherFilter,
+      cifFields
+    })
+  }, [metadata?.showPublisherFilter, cifFields, globalFilters])
 
   const combinedFilters = useMemo(() => {
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
@@ -171,13 +198,13 @@ export const Programmatic = ({
   }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart, localFilters]);
 
   const salesDemoDashboards = useMemo(() => {
-    if (!isDemoDashboard) return []
-    const dbs = Object.entries(detailedInsightsFigmaLinks).map(([key, value]) => ({
+    if (!metadata?.isDemoDashboard) return []
+    const dbs = Object.entries(metadata?.detailedInsightsFigmaLinks).map(([key, value]) => ({
       title: key,
       iframeSrc: value
     }))
     return dbs
-  }, [detailedInsightsFigmaLinks, isDemoDashboard])
+  }, [metadata])
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
@@ -269,7 +296,7 @@ export const Programmatic = ({
     if (hierarchy) {
       if (
         (hierarchy?.length === 1 ||
-          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+          metadata?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         hierarchy?.[0]?.clients?.length === 1 &&
         globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
         globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
@@ -284,7 +311,7 @@ export const Programmatic = ({
         return;
       } else if (
         (hierarchy?.length === 1 ||
-          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+          metadata?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === ""
       ) {
         Mixpanel.trackEvent("Analytics Screen Opened", {
@@ -299,6 +326,7 @@ export const Programmatic = ({
     }
   }, [
     hierarchy,
+    metadata
   ])
 
   useEffect(() => {
@@ -318,9 +346,9 @@ export const Programmatic = ({
   }, [searchParams, views, advancedFilterOptions])
 
   useEffect(() => {
-    if (!!apiDashboards?.programmatic?.main?.length) {
+    if (!!metadata?.apiDashboards?.programmatic?.main?.length) {
       setLocalFilters(lf => {
-        const localFilters = getWidgetLocalFilters(apiDashboards, globalFilters)
+        const localFilters = getWidgetLocalFilters(metadata?.apiDashboards?.programmatic?.main, globalFilters)
         if (!lf) return localFilters
         return {
           ...lf,
@@ -328,7 +356,7 @@ export const Programmatic = ({
         }
       })
     }
-  }, [apiDashboards, globalFilters])
+  }, [metadata, globalFilters])
 
   useEffect(() => {
     const canShowCopilotPromo = (() => {
@@ -341,14 +369,14 @@ export const Programmatic = ({
   }, [showInsights])
 
   const isSalesDemo = (() => {
-    if (!isDemoDashboard) return false
-    if (Object.keys(detailedInsightsFigmaLinks).includes(detailedInsightsDb)) return true
+    if (!metadata?.isDemoDashboard) return false
+    if (Object.keys(metadata?.detailedInsightsFigmaLinks).includes(detailedInsightsDb)) return true
     return false
   })()
 
   const salesDemoModalClasses = (() => {
-    if (!isDemoDashboard || !Object.keys(detailedInsightsFigmaLinks || {})?.length) return {}
-    const keys = Object.keys(detailedInsightsFigmaLinks)
+    if (!metadata?.isDemoDashboard || !Object.keys(metadata?.detailedInsightsFigmaLinks || {})?.length) return {}
+    const keys = Object.keys(metadata?.detailedInsightsFigmaLinks)
     const classMap = keys.reduce((acc, key) => {
       acc[key] = "close"
       return acc
@@ -387,56 +415,74 @@ export const Programmatic = ({
   }
 
   return (
-    <ProgrammaticContainer
-      isSalesDemo={isSalesDemo}
-      className="ProgrammaticContainer"
-      isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
-    >
-      {isCurrentDashboardUADashboard && (
-        <EntityCountSummaryData
-          entityCountData={entityCountSummary}
-        />
-      )}
-      <ContentContainer>
-        {isCurrentDashboardUADashboard && (
-          <Subheader
-            title={PROGRAMMATIC_IDENTIFIERS.display}
-            entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).name}
-            entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
-            advancedFilters={advancedFilters}
-            advancedFilterOptions={advancedFilterOptions}
-            filtersDisabled={isDbLoading}
-            filters={combinedFilters}
-            showAdvancedFiltersInForm={true}
-          />
-        )}
-        {isCurrentDashboardUADashboard && (
-          <FiltersContainer>
+    <ProgrammaticContainer isSalesDemo={isSalesDemo}>
+      {
+        canShowHeaderContent && <EntityCountSummaryData entityCountData={entityCountSummary} />
+      }
+      <ContentContainer canShowHeaderContent={canShowHeaderContent}>
+        {
+          canShowHeaderContent && (
+            <Subheader
+              title={PROGRAMMATIC_IDENTIFIERS.display}
+              entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).name}
+              entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
+              advancedFilters={advancedFilters}
+              advancedFilterOptions={advancedFilterOptions}
+              filtersDisabled={isDbLoading}
+              filters={combinedFilters}
+              showAdvancedFiltersInForm={true}
+            />
+          )
+        }
+        {
+          canShowHeaderContent && (
             <AdvancedFilters
               filters={advancedFilterOptions}
               view={HOME_DASHBOARD_VIEW}
               onChange={handleFilterSelection}
               value={advancedFilters}
-              showPublisherFilter={publisherFilter}
+              showPublisherFilter={metadata?.showPublisherFilter}
               className="AdvancedFilters_Main"
               disabled={isDbLoading}
             />
-          </FiltersContainer>
-        )}
+          )
+        }
         {
           !isLoading && (
-            <ProgrammaticAPI
-              filters={combinedFilters}
-              advancedFilterOptions={advancedFilterOptions}
-              onDetailedInsights={(db) => {
-                setDetailedInsightsDb(db)
-                toggleDetailedInsights(true)
-              }}
-              onFiltersChange={(opt) => {
-                setLocalFilters(lf => ({ ...lf, ...opt }))
-              }}
-              onGlobalFilterChange={handleGlobalFilterChange}
-            />
+            <Routes>
+              <Route
+                path={JOB_QUALITY_ROUTE_IDENTIFIER}
+                element={<JobQuality />}
+              />
+              <Route
+                path={JOB_COMPENSATION_ROUTE_IDENTIFIER}
+                element={<JobCompensation />}
+              />
+              <Route
+                path={CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER}
+                element={<CustomDashboards />}
+              />
+              <Route
+                path="/"
+                exact
+                element={
+                  <ProgrammaticAPI
+                    filters={combinedFilters}
+                    advancedFilterOptions={advancedFilterOptions}
+                    onDetailedInsights={(db) => {
+                      setDetailedInsightsDb(db)
+                      toggleDetailedInsights(true)
+                    }}
+                    onFiltersChange={(opt) => {
+                      setLocalFilters(lf => ({ ...lf, ...opt }))
+                    }}
+                    onGlobalFilterChange={handleGlobalFilterChange}
+                    setDbDetails={() => { }}
+                  />
+                }
+              />
+              {/* <Route path="*" element={<Navigate to="404" />} /> */}
+            </Routes>
           )
         }
         {
@@ -467,7 +513,7 @@ export const Programmatic = ({
         )
       }
       {/* {
-        (!!isDemoDashboard) && (
+        (!!metadata?.isDemoDashboard) && (
           <>
             {
               salesDemoDashboards?.map((item) => (
@@ -516,7 +562,7 @@ export const Programmatic = ({
               <JobLevelBreakdown
                 jobGroupDetails={jobGroupDetails}
                 advancedFiltersFromParent={advancedFilters}
-                showPublisherFilter={publisherFilter}
+                showPublisherFilter={metadata?.showPublisherFilter}
               />
             </Dialog>
           </Modal>

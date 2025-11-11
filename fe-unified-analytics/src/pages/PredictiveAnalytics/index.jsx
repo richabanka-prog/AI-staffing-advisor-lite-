@@ -237,7 +237,7 @@ const PredictiveAnalytics = () => {
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
-    
+
     // Add any additional logic needed when persona changes
   };
 
@@ -260,35 +260,35 @@ const PredictiveAnalytics = () => {
 
 
   const USER_PERSONA_PERMISSION_MAP = {
-    "predictive_analytics_ta_lead_access":'ta_lead',
-    "predictive_analytics_manager_access":'manager',
-    "predictive_analytics_recruiter_access":'recruiter',
+    "predictive_analytics_ta_lead_access": 'ta_lead',
+    "predictive_analytics_manager_access": 'manager',
+    "predictive_analytics_recruiter_access": 'recruiter',
   }
   const PERSONA_LABEL_MAP = {
-    "ta_lead":'Leadership View',
-    "manager":'Manager View',
-    "recruiter":'Recruiter View'
+    "ta_lead": 'Leadership View',
+    "manager": 'Manager View',
+    "recruiter": 'Recruiter View'
   }
-  
+
   useEffect(() => {
     // Only run initialization once
     if (hasInitializedPersonaRef.current) return;
-    
+
     if (predictiveAnalyticsPermissions?.length > 0 && predictiveAnalyticsPermissions?.length < 3) {
       const permissions = predictiveAnalyticsPermissions;
       const userEmail = getItemFromLocalStorage(EMAIL_LS_KEY);
-      
+
       let personaType = null;
       permissions.forEach(permission => {
         if (USER_PERSONA_PERMISSION_MAP[permission]) {
           personaType = USER_PERSONA_PERMISSION_MAP[permission];
-         
+
         }
       });
       // Find the user's ID from recruiters or managers list based on persona type and email
       let personaId = '';
-      if(personaType === 'recruiter' && recruiters?.length === 0) return;
-      if(personaType === 'manager' && managers?.length === 0) return;
+      if (personaType === 'recruiter' && recruiters?.length === 0) return;
+      if (personaType === 'manager' && managers?.length === 0) return;
       if (personaType === 'recruiter') {
         const matchingRecruiter = recruiters.find(r => r.email?.toLowerCase() === userEmail?.toLowerCase());
         personaId = matchingRecruiter?.id || '';
@@ -299,18 +299,18 @@ const PredictiveAnalytics = () => {
       // Only mark as initialized when we have the ID (lists are loaded)
       if (personaId) {
         hasInitializedPersonaRef.current = true;
-       
+
       }
-      if(personaType === "ta_lead"){
+      if (personaType === "ta_lead") {
         setSelectedPersona(null);
-      } 
-      else{
-        setSelectedPersona({ 
+      }
+      else {
+        setSelectedPersona({
           id: personaId,
-          email: userEmail, 
-          name: username 
+          email: userEmail,
+          name: username
         });
-      }  
+      }
       setSelectedPersonaType(personaType);
       setPersonaLabel(PERSONA_LABEL_MAP[personaType]);
       setShowPersonaSelectionDropdown(false);
@@ -322,23 +322,23 @@ const PredictiveAnalytics = () => {
       setPersonaLabel('Leadership View');
       setShowPersonaSelectionDropdown(true);
     }
-  }, [predictiveAnalyticsPermissions , recruiters , managers])
+  }, [predictiveAnalyticsPermissions, recruiters, managers])
   return (
     <PredictiveAnalyticsContainer>
       {
         (!isDetailedInsightsOpen && !isSettings) && (
           <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' ,  }}>
-            <Subheader
-              // title="Predictive Analytics"
-              title="AI Talent Advisor"
-              showSaveSchedule={false}
-              showDatepicker={false}
-            />
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' , backgroundColor: '#E2E8F0', padding: '8px 12px', borderRadius: '16px'}}>
-              <PersonOutlineOutlinedIcon style={{ fontSize: '16px', color:"#3D4759" }} />
-              <span style={{ fontSize: '14px', fontWeight: '500' , color:"#3D4759" }}>{PersonalLabel}</span>
-            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', }}>
+              <Subheader
+                // title="Predictive Analytics"
+                title="AI Talent Advisor"
+                showSaveSchedule={false}
+                showDatepicker={false}
+              />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#E2E8F0', padding: '8px 12px', borderRadius: '16px' }}>
+                <PersonOutlineOutlinedIcon style={{ fontSize: '16px', color: "#3D4759" }} />
+                <span style={{ fontSize: '14px', fontWeight: '500', color: "#3D4759" }}>{PersonalLabel}</span>
+              </div>
             </div>
             <TabsContainer>
               <TabsWrapper>

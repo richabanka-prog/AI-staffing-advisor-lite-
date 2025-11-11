@@ -63,12 +63,12 @@ const JobLevelBreakdown = ({
   let [searchParams] = useSearchParams()
   let navigate = useNavigate();
 
-  const { reports } = useGlobalDataStore(useShallow((state) => ({
-    reports: state.reports,
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters
   })))
 
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters,
+  const { metadata } = useGlobalDataStore(useShallow((state) => ({
+    metadata: state.metadata,
   })))
 
   const [advancedFilters, setAdvancedFilters] = useState([])

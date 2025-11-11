@@ -25,17 +25,17 @@ const EmbeddedDashboard = ({
   localWidgetFilters,
   onDbLoad = () => { },
 }) => {
-  const {
-    apiDurationTimer,
-    setApiDurationTimer,
-    isFirstLoad,
-    setIsFirstLoad
-  } = useGlobalDataStore(useShallow((state) => ({
-    apiDurationTimer: state.apiDurationTimer,
-    setApiDurationTimer: state.setApiDurationTimer,
-    isFirstLoad: state.isFirstLoad,
-    setIsFirstLoad: state.setIsFirstLoad,
-  })))
+  // const {
+  //   apiDurationTimer,
+  //   setApiDurationTimer,
+  //   isFirstLoad,
+  //   setIsFirstLoad
+  // } = useGlobalDataStore(useShallow((state) => ({
+  //   apiDurationTimer: state.apiDurationTimer,
+  //   setApiDurationTimer: state.setApiDurationTimer,
+  //   isFirstLoad: state.isFirstLoad,
+  //   setIsFirstLoad: state.setIsFirstLoad,
+  // })))
 
   const [dashboard, setDashboard] = useState(null);
   const [inInit, toggleInInit] = useState(false)
@@ -246,60 +246,60 @@ const EmbeddedDashboard = ({
     }
   }, [localWidgetFilters, dashboard, inInit]);
 
-  useEffect(() => {
-    if (initStartTimer) {
-      const duration = performance.now() - apiDurationTimer.embeddedDashboard;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        embeddedDashboardInitStartTime: duration,
-      }))
-    }
-  }, [initStartTimer, setApiDurationTimer])
+  // useEffect(() => {
+  //   if (initStartTimer) {
+  //     const duration = performance.now() - apiDurationTimer.embeddedDashboard;
+  //     setApiDurationTimer(apiDuration => ({
+  //       ...apiDuration,
+  //       embeddedDashboardInitStartTime: duration,
+  //     }))
+  //   }
+  // }, [initStartTimer, setApiDurationTimer])
 
-  useEffect(() => {
-    if (initDbFinishTimer) {
-      const duration = performance.now() - initializationTimer.current;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        embeddedDashboardInitTime: duration,
-      }))
-    }
-  }, [initDbFinishTimer, setApiDurationTimer])
+  // useEffect(() => {
+  //   if (initDbFinishTimer) {
+  //     const duration = performance.now() - initializationTimer.current;
+  //     setApiDurationTimer(apiDuration => ({
+  //       ...apiDuration,
+  //       embeddedDashboardInitTime: duration,
+  //     }))
+  //   }
+  // }, [initDbFinishTimer, setApiDurationTimer])
 
-  useEffect(() => {
-    if (loadFinishTimer) {
-      const duration = performance.now() - loadTimer.current;
-      setApiDurationTimer(apiDuration => ({
-        ...apiDuration,
-        embeddedDashboardLoadTime: duration,
-      }))
-    }
-  }, [loadFinishTimer, setApiDurationTimer])
+  // useEffect(() => {
+  //   if (loadFinishTimer) {
+  //     const duration = performance.now() - loadTimer.current;
+  //     setApiDurationTimer(apiDuration => ({
+  //       ...apiDuration,
+  //       embeddedDashboardLoadTime: duration,
+  //     }))
+  //   }
+  // }, [loadFinishTimer, setApiDurationTimer])
 
-  useEffect(() => {
-    if (isFirstLoad) {
-      if (queryEndTimer) {
-        const duration = performance.now() - runTimer.current;
-        setApiDurationTimer(apiDuration => {
-          const totalTime = performance.now() - apiDurationTimer.total;
-          const { embeddedDashboard, embeddedDashboardInitStartTime, ...metrics } = apiDuration;
-          const perfMetrics = {
-            ...metrics,
-            embeddedDashboardQueryTime: duration,
-            total: totalTime,
-            dashboardId: lookerFilter?.dashboardId,
-          }
-          console.log("Embedded Dashboard load performance Metrics:", perfMetrics);
-          Mixpanel.trackEvent('Complete dashboard load profile', perfMetrics);
-          return {
-            ...apiDuration,
-            ...perfMetrics,
-          }
-        })
-        setIsFirstLoad(false)
-      }
-    }
-  }, [queryEndTimer, setApiDurationTimer, isFirstLoad, setIsFirstLoad, lookerFilter])
+  // useEffect(() => {
+  //   if (isFirstLoad) {
+  //     if (queryEndTimer) {
+  //       const duration = performance.now() - runTimer.current;
+  //       setApiDurationTimer(apiDuration => {
+  //         const totalTime = performance.now() - apiDurationTimer.total;
+  //         const { embeddedDashboard, embeddedDashboardInitStartTime, ...metrics } = apiDuration;
+  //         const perfMetrics = {
+  //           ...metrics,
+  //           embeddedDashboardQueryTime: duration,
+  //           total: totalTime,
+  //           dashboardId: lookerFilter?.dashboardId,
+  //         }
+  //         console.log("Embedded Dashboard load performance Metrics:", perfMetrics);
+  //         Mixpanel.trackEvent('Complete dashboard load profile', perfMetrics);
+  //         return {
+  //           ...apiDuration,
+  //           ...perfMetrics,
+  //         }
+  //       })
+  //       setIsFirstLoad(false)
+  //     }
+  //   }
+  // }, [queryEndTimer, setApiDurationTimer, isFirstLoad, setIsFirstLoad, lookerFilter])
 
   return <div id={id} />;
 };

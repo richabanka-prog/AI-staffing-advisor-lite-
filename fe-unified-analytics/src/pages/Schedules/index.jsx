@@ -30,13 +30,11 @@ const Schedules = () => {
   const {
     hierarchy,
     products,
-    dashboards,
-    setDashboards
+    metadata,
   } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     products: state.products,
-    dashboards: state.dashboards,
-    setDashboards: state.setDashboards
+    metadata: state.metadata,
   })))
 
   const [searchText, setSearchText] = useState("")
@@ -47,11 +45,11 @@ const Schedules = () => {
   const [scheduleToDelete, setScheduleToDelete] = useState(null)
   const [productFilter, setProductFilter] = useState()
 
-  useEffect(() => {
-    if (!!Object.keys(dashboards || {})?.length) {
-      setDashboards(dashboards);
-    }
-  }, [dashboards, setDashboards])
+  // useEffect(() => {
+  //   if (!!Object.keys(dashboards || {})?.length) {
+  //     setDashboards(dashboards);
+  //   }
+  // }, [dashboards, setDashboards])
 
   const {
     data: { data: schedules = [] } = {},
@@ -75,7 +73,7 @@ const Schedules = () => {
   }, [products])
 
   const filteredSchedules = useMemo(() => {
-    if (!dashboards || !productFilterOptions?.length) return []
+    if (!metadata?.dashboards || !productFilterOptions?.length) return []
     if (!productFilter?.key && !searchText) return schedules
     if (!!searchText) {
       return schedules.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
@@ -87,7 +85,7 @@ const Schedules = () => {
       return schedule?.product === product.productKey
     })
     return filtered
-  }, [schedules, searchText, productFilter, productFilterOptions, dashboards])
+  }, [schedules, searchText, productFilter, productFilterOptions, metadata?.dashboards])
 
   const handleOptionSelect = async (opt, payload) => {
     if (opt.title === "Edit") {

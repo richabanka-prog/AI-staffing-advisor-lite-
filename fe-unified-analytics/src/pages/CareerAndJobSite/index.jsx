@@ -67,12 +67,12 @@ const CareerAndJobSite = () => {
   const {
     hierarchy,
     products,
-    apiDashboards,
+    metadata,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
     }))
   );
 
@@ -142,10 +142,10 @@ const CareerAndJobSite = () => {
   const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
 
   const widgets = useMemo(() => {
-    if (!apiDashboards || !selectedTab) return []
-    const widgetMap = getOrderedWidgets(apiDashboards, selectedTab)
+    if (!metadata?.apiDashboards || !selectedTab) return []
+    const widgetMap = getOrderedWidgets(metadata?.apiDashboards, selectedTab)
     return widgetMap
-  }, [apiDashboards, selectedTab])
+  }, [metadata?.apiDashboards, selectedTab])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -222,10 +222,10 @@ const CareerAndJobSite = () => {
 
   useEffect(() => {
     const config = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS : JOB_SITE_IDENTIFIERS
-    if (!!apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
+    if (!!metadata?.apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
       setLocalFilters(getLocalFilters({ sources, campaigns, selectedTab }))
     }
-  }, [apiDashboards, JSON.stringify(sources), JSON.stringify(campaigns), selectedTab])
+  }, [metadata?.apiDashboards, JSON.stringify(sources), JSON.stringify(campaigns), selectedTab])
 
   const handleTabChange = (tab) => {
     // setEmbedUrl("");

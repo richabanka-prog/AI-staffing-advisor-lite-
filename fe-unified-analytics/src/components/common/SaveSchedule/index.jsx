@@ -63,15 +63,16 @@ const SaveOrSchedule = ({
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { dashboards,
+  const {
     hierarchy,
     views,
-    reports
+    reports,
+    metadata,
   } = useGlobalDataStore(useShallow((state) => ({
-    dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
-    reports: state.reports
+    reports: state.reports,
+    metadata: state.metadata,
   })))
   const {
     currentProduct,
@@ -191,7 +192,7 @@ const SaveOrSchedule = ({
           dashboardId:
             Object.fromEntries([...searchParams])[
             LOOKER_FILTER_KEYS.DASHBOARD_ID
-            ] || dashboards?.[DASHBOARD_MAP.client]?.id,
+            ] || metadata?.dashboards?.[DASHBOARD_MAP.client]?.id,
         });
         alert("View created successfully");
         toggleSaveFiltersModal(false);

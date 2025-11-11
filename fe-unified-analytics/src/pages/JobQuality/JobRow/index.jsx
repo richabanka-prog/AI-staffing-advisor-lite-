@@ -30,7 +30,7 @@ import DataTable from '../../../components/common/DataTable';
 import Pagination from '../../../components/common/Pagination';
 import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
 import Mixpanel from '../../../services/MixPanel';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { useGlobalDataStore } from '../../../stores/global';
 import { parseJobsAggregated } from '../helpers';
 import { useFetchProgrammaticWidgetData } from '../../../api/programmatic';
 
@@ -129,15 +129,9 @@ const JobRow = ({
   onGetScore,
   onExpand
 }) => {
-  const { apiDashboards } = useGlobalDataStore(
+  const { metadata } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-    }))
-  );
-
-  const { globalFilters } = useGlobalFiltersStore(
-    useShallow((state) => ({
-      globalFilters: state.globalFilters,
+      metadata: state.metadata,
     }))
   );
 
@@ -157,7 +151,7 @@ const JobRow = ({
     buildPayload({
       filters,
       type,
-      apiDashboards,
+      apiDashboards: metadata?.apiDashboards,
       entityId,
       enabled: isExpanded
     }),

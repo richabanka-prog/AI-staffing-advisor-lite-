@@ -13,9 +13,9 @@ import { LOOKER_FILTER_KEYS } from '../../constants/AppConstants';
 const EMPLOYER_BRANDING_ROI_DASHBOARD_ID = "employer_branding_roi";
 
 const CustomDashboards = () => {
-  const { models } = useGlobalDataStore(
+  const { metadata } = useGlobalDataStore(
     useShallow((state) => ({
-      models: state.models,
+      metadata: state.metadata,
     }))
   );
 
@@ -33,7 +33,7 @@ const CustomDashboards = () => {
       buildPayload(
         getFiltersForDashboard(globalFilters),
         "career_site_events.utm_campaign",
-        models
+        metadata?.models
       ),
       shouldFetchCampaigns
     );

@@ -356,7 +356,7 @@ const Reports = ({
     if (hierarchy) {
       if (
         (hierarchy?.length === 1 ||
-          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+          metadata?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         hierarchy?.[0]?.clients?.length === 1 &&
         globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
         globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
@@ -370,7 +370,7 @@ const Reports = ({
         return;
       } else if (
         (hierarchy?.length === 1 ||
-          exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
+          metadata?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
         globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
         globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === ""
       ) {
@@ -385,7 +385,7 @@ const Reports = ({
       }
     }
   }, [
-    hierarchy, globalFilters, exchangeVisibility
+    hierarchy, globalFilters, metadata?.exchangeVisibility
   ]);
 
   const UTMTags = useMemo(() => {
@@ -403,7 +403,7 @@ const Reports = ({
 
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
-      ...getBaseAdvancedFilterOptions(publisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
+      ...getBaseAdvancedFilterOptions(metadata?.showPublisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
     ]
     const config = REPORTS_CONFIG_MAP[selectedTab]
     if (!config.ADDITIONAL_ADVANCED_FILTERS) {
@@ -426,7 +426,7 @@ const Reports = ({
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, publisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
+        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, metadata?.showPublisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
           ...item,
           key: item.name,
           filter: item.field,
@@ -464,7 +464,7 @@ const Reports = ({
       if (!reports?.find(report => report?.startsWith(item?.identifier))) {
         return false;
       }
-      if ((item.title === TOTAL_STATS_REPORT_TITLE) && (publisherFilter === true)) {
+      if ((item.title === TOTAL_STATS_REPORT_TITLE) && (metadata?.showPublisherFilter === true)) {
         return false;
       }
       return true;
@@ -780,7 +780,7 @@ const Reports = ({
         if (!cols) {
           const config = REPORTS_CONFIG_MAP[selectedTab]
           const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
-            .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
+            .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? metadata?.showPublisherFilter : true)
           const defaultMetrics = config.DEFAULT_COLUMNS.metrics
           const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
           return {

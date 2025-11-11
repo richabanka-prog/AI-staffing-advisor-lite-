@@ -45,13 +45,13 @@ const CRM = () => {
     hierarchy,
     models,
     products,
-    apiDashboards,
+    metadata,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       models: state.models,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
     }))
   );
 
@@ -109,10 +109,10 @@ const CRM = () => {
   const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.crm?.main || []
+    const widgetList = metadata?.apiDashboards?.crm?.main || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [metadata?.apiDashboards])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -184,10 +184,10 @@ const CRM = () => {
   }
 
   useEffect(() => {
-    if (!!apiDashboards?.crm?.main?.length) {
+    if (!!metadata?.apiDashboards?.crm?.main?.length) {
       setLocalFilters(getLocalFilters({ locations, campaigns }))
     }
-  }, [apiDashboards, JSON.stringify(locations), JSON.stringify(campaigns)])
+  }, [metadata?.apiDashboards, JSON.stringify(locations), JSON.stringify(campaigns)])
 
   useEffect(() => {
     Mixpanel.trackEvent("CRM Analytics Opened", {});

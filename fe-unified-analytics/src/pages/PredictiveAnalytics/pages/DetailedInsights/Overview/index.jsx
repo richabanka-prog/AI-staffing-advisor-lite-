@@ -29,10 +29,10 @@ import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
 
 const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   const {
-    apiDashboards,
+    metadata,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
     }))
   );
 
@@ -45,13 +45,13 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
   );
 
   const overviewWidget = useMemo(() => {
-    if (!apiDashboards || !insight) return null
-    return getOverviewWidget({ dashboards: apiDashboards, insight })
-  }, [apiDashboards, insight])
+    if (!metadata?.apiDashboards || !insight) return null
+    return getOverviewWidget({ dashboards: metadata?.apiDashboards, insight })
+  }, [metadata?.apiDashboards, insight])
 
   const timelineWidget = useMemo(() => {
-    if (!apiDashboards || !insight) return null
-    return getTimelineWidget({ dashboards: apiDashboards })
+    if (!metadata?.apiDashboards || !insight) return null
+    return getTimelineWidget({ dashboards: metadata?.apiDashboards })
   })
 
   const sections = useMemo(() => {

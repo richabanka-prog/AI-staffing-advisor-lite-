@@ -70,10 +70,14 @@ const ScheduleReportForm = ({
 }) => {
   let [searchParams] = useSearchParams();
 
-  const { hierarchy, dashboards, products } = useGlobalDataStore(useShallow((state) => ({
+  const {
+    hierarchy,
+    products,
+    metadata
+  } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
-    dashboards: state.dashboards,
     products: state.products,
+    metadata: state.metadata,
   })))
 
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
@@ -220,7 +224,7 @@ const ScheduleReportForm = ({
         selectionText: defaultSelectionText
       }))
     }
-  }, [schedule, selection, currentProduct, hierarchy, dashboards, products])
+  }, [schedule, selection, currentProduct, hierarchy, metadata?.dashboards, products])
 
   useEffect(() => {
     if (!!formState.name && (schedule?.name !== formState.name)) {

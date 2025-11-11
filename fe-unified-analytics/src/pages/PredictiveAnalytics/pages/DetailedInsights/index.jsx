@@ -66,10 +66,10 @@ const DetailedInsights = ({ data, onClose }) => {
   );
 
   const {
-    apiDashboards,
+    metadata,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
     }))
   );
 
@@ -78,7 +78,7 @@ const DetailedInsights = ({ data, onClose }) => {
     isLoading: isDetailedInsightsTableLoading
   } =
     useFetchPredictiveAnalyticsWidgetData(buildPayload({
-      widgetId: getDetailedInsightsTableWidgetId(apiDashboards),
+      widgetId: getDetailedInsightsTableWidgetId(metadata?.apiDashboards),
       filters: {
         insightId: data.ID,
         orderParam: "all^_orders",

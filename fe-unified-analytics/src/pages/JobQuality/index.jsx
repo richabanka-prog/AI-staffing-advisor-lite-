@@ -80,9 +80,9 @@ const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const { apiDashboards } = useGlobalDataStore(
+  const { metadata } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
     }))
   );
 
@@ -128,7 +128,7 @@ const JobQuality = () => {
     buildPayload({
       filters: { ...combinedFilters, groupFilter: groupFilter },
       widgetId: JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER,
-      apiDashboards,
+      apiDashboards: metadata?.apiDashboards,
       addAdditionalFilters: true
     }),
   );
@@ -141,7 +141,7 @@ const JobQuality = () => {
     buildPayload({
       filters: combinedFilters,
       widgetId: JOB_QUALITY_SCORE_WIDGET_IDENTIFIER,
-      apiDashboards,
+      apiDashboards: metadata?.apiDashboards,
       addAdditionalFilters: false
     }),
   );
@@ -154,7 +154,7 @@ const JobQuality = () => {
     buildPayload({
       filters: combinedFilters,
       widgetId: JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER,
-      apiDashboards,
+      apiDashboards: metadata?.apiDashboards,
       addAdditionalFilters: false
     }),
   );

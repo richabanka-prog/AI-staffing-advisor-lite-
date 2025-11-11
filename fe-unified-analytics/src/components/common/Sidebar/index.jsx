@@ -48,10 +48,10 @@ const Sidebar = ({
   let location = useLocation();
   const containerRef = useRef(null);
 
-  const { products, dashboards } = useGlobalDataStore(
+  const { products, metadata } = useGlobalDataStore(
     useShallow((state) => ({
       products: state.products,
-      dashboards: state.dashboards,
+      metadata: state.metadata,
     }))
   );
 
@@ -78,11 +78,11 @@ const Sidebar = ({
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams]);
       const dashboardId = !!opt.dashboardMapIdentifierKey
-        ? dashboards[opt.dashboardMapIdentifierKey].id
+        ? metadata?.dashboards[opt.dashboardMapIdentifierKey].id
         : "";
       if (!!dashboardId) {
         params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
-          dashboards[opt.dashboardMapIdentifierKey].id;
+          metadata?.dashboards[opt.dashboardMapIdentifierKey].id;
       }
       if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
         delete params[LOOKER_FILTER_KEYS.FILTER_ID];

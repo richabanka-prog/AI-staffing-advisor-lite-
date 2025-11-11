@@ -48,13 +48,13 @@ const Overview = ({
   const {
     hierarchy,
     products,
-    apiDashboards,
+    metadata,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
       weekStart: state.weekStart,
     }))
   );
@@ -109,10 +109,10 @@ const Overview = ({
   const widgets = useMemo(() => {
     const widgetList = [...(apiDashboards?.predictiveAnalytics?.overview || [])]
     // Check if Recruiter Capacity widget exists (with or without _pre_prod suffix)
-    const hasRecruiterCapacity = widgetList.some(w => 
+    const hasRecruiterCapacity = widgetList.some(w =>
       w.widgetId?.includes('recruiter_capacity')
     )
-    
+
     // Manually add Recruiter Capacity widget for TA Lead view if not present
     // TA Lead view is the default when selectedPersonaType is not 'recruiter' or 'manager'
     const isTALeadView = selectedPersonaType !== 'recruiter' && selectedPersonaType !== 'manager'
@@ -128,7 +128,7 @@ const Overview = ({
     //   }
     //   widgetList.push(recruiterCapacityWidget)
     // }
-    
+
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
   }, [apiDashboards, selectedPersonaType])
@@ -184,10 +184,10 @@ const Overview = ({
   }
 
   useEffect(() => {
-    if (!!apiDashboards?.predictiveAnalytics?.main?.length) {
-      setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
+    if (!!metadata?.apiDashboards?.predictiveAnalytics?.main?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters(metadata?.apiDashboards) : lf)
     }
-  }, [apiDashboards])
+  }, [metadata?.apiDashboards])
 
   useEffect(() => {
     Mixpanel.trackEvent("PA Overview Page Opened");

@@ -60,12 +60,12 @@ const NavBarFilter = ({
 
   const {
     products,
-    dashboards,
+    metadata,
     hierarchy,
     views,
   } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
-    dashboards: state.dashboards,
+    metadata: state.metadata,
     hierarchy: state.hierarchy,
     views: state.views,
     setEmbedUrl: state.setEmbedUrl
@@ -281,14 +281,14 @@ const NavBarFilter = ({
         views,
         searchValue: debouncedInputValue,
         product: currentProduct,
-        dashboards,
+        dashboards: metadata?.dashboards,
         filters: globalFilters
       })
       setSearchResults(results)
       toggleSearching(false)
     }
     search()
-  }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards, globalFilters])
+  }, [debouncedInputValue, views, hierarchy, currentProduct, metadata?.dashboards, globalFilters])
 
   const { accountSelection, productSelection } = getSelectionText(hierarchy, globalFilters, currentProduct)
   const { productFilterTitle = "", productFilterSelection = "" } = getBreadcrumbTextGlobal({ hierarchy, filters: globalFilters, product: currentProduct, views })
@@ -442,6 +442,7 @@ const NavBarFilter = ({
             selectedSection={selectedAccountOption}
             selected={selectedSubAccountOption}
             sections={accountSubAccountOptions}
+            searchBoxAutoFocus={true}
             emptyPlaceholder="No accounts found"
             onSelect={onSubAccountSelect}
             onClose={() => toggleAccountsFilter(false)}

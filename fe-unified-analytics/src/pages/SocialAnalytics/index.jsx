@@ -45,13 +45,13 @@ const SocialAnalytics = () => {
   const {
     hierarchy,
     products,
-    apiDashboards,
+    metadata,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
       weekStart: state.weekStart,
     }))
   );
@@ -128,10 +128,10 @@ const SocialAnalytics = () => {
   const isLoading = !products?.length || !hierarchy || isCampaignsLoading;
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.socialAnalytics?.main || []
+    const widgetList = metadata?.apiDashboards?.socialAnalytics?.main || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [metadata?.apiDashboards])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -232,10 +232,10 @@ const SocialAnalytics = () => {
   }, []);
 
   useEffect(() => {
-    if (!!apiDashboards?.socialAnalytics?.main?.length && !!campaigns?.length) {
+    if (!!metadata?.apiDashboards?.socialAnalytics?.main?.length && !!campaigns?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters(campaigns) : lf)
     }
-  }, [apiDashboards, campaigns?.length])
+  }, [metadata?.apiDashboards, campaigns?.length])
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -258,7 +258,7 @@ const SocialAnalytics = () => {
     )
   }
 
-  if (!apiDashboards?.socialAnalytics?.main?.length) return null
+  if (!metadata?.apiDashboards?.socialAnalytics?.main?.length) return null
 
   const Load = (flex = "1", key) => (
     <LoadingContainer style={{ flex }} key={key}>

@@ -37,16 +37,8 @@ const ProgrammaticAPI = ({
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { apiDashboards, apiDurationTimer, setApiDurationTimer, demoAccounts, demoDashboards } = useGlobalDataStore(useShallow((state) => ({
-    apiDashboards: state.apiDashboards,
-    apiDurationTimer: state.apiDurationTimer,
-    setApiDurationTimer: state.setApiDurationTimer,
-    demoAccounts: state.demoAccounts,
-    demoDashboards: state.demoDashboards,
-  })))
-
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters
+  const { metadata } = useGlobalDataStore(useShallow((state) => ({
+    metadata: state.metadata,
   })))
 
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
@@ -57,14 +49,10 @@ const ProgrammaticAPI = ({
   const runTimer = useRef(null);
 
   const widgets = useMemo(() => {
-    if (!globalFilters || !demoAccounts?.length) return []
-    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
-    const isDemoAccount = demoAccounts.includes(accountId);
-    const dbs = isDemoAccount ? demoDashboards : apiDashboards;
-    const widgetList = dbs?.programmatic?.main || []
+    const widgetList = metadata?.apiDashboards?.programmatic?.main || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards, demoDashboards, demoAccounts, globalFilters])
+  }, [metadata])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -193,49 +181,51 @@ const ProgrammaticAPI = ({
     }
     else if (!!config) {
       return
+    } else if (!!config) {
+      return
     }
     onDetailedInsights(id)
   }
 
-  useEffect(() => {
-    const isLoading = Object.values(loaders).some(loader => !!loader)
-    if (isLoading && !runTimer.current) {
-      runTimer.current = performance.now()
-      return
-    }
-    if (!isLoading && runTimer.current) {
-      const apiRunTime = performance.now() - runTimer.current
-      if (isFirstRun) {
-        const { hierarchy, productsAPI } = apiDurationTimer
-        const total = hierarchy + productsAPI + apiRunTime
-        console.log("Programmatic dashboard API load profile:", {
-          hierarchy: `${(hierarchy / 1000).toFixed(2)}s`,
-          productsAPI: `${(productsAPI / 1000).toFixed(2)}s`,
-          apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
-          total: `${(total / 1000).toFixed(2)}s`,
-        })
-        setApiDurationTimer(apiDuration => ({
-          ...apiDuration,
-          programmaticAPI: total,
-        }))
-        Mixpanel.trackEvent('Programmatic dashboard API load profile:', {
-          hierarchy,
-          productsAPI,
-          apiRunTime,
-          total,
-        });
-        toggleFirstRun(false)
-      } else {
-        console.log("Programmatic dashboard API load time:", {
-          apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
-        })
-        Mixpanel.trackEvent('Programmatic dashboard API load time:', {
-          apiRunTime,
-        });
-      }
-      runTimer.current = null
-    }
-  }, [loaders, apiDurationTimer, isFirstRun, setApiDurationTimer])
+  // useEffect(() => {
+  //   const isLoading = Object.values(loaders).some(loader => !!loader)
+  //   if (isLoading && !runTimer.current) {
+  //     runTimer.current = performance.now()
+  //     return
+  //   }
+  //   if (!isLoading && runTimer.current) {
+  //     const apiRunTime = performance.now() - runTimer.current
+  //     if (isFirstRun) {
+  //       const { hierarchy, productsAPI } = apiDurationTimer
+  //       const total = hierarchy + productsAPI + apiRunTime
+  //       console.log("Programmatic dashboard API load profile:", {
+  //         hierarchy: `${(hierarchy / 1000).toFixed(2)}s`,
+  //         productsAPI: `${(productsAPI / 1000).toFixed(2)}s`,
+  //         apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
+  //         total: `${(total / 1000).toFixed(2)}s`,
+  //       })
+  //       setApiDurationTimer(apiDuration => ({
+  //         ...apiDuration,
+  //         programmaticAPI: total,
+  //       }))
+  //       Mixpanel.trackEvent('Programmatic dashboard API load profile:', {
+  //         hierarchy,
+  //         productsAPI,
+  //         apiRunTime,
+  //         total,
+  //       });
+  //       toggleFirstRun(false)
+  //     } else {
+  //       console.log("Programmatic dashboard API load time:", {
+  //         apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
+  //       })
+  //       Mixpanel.trackEvent('Programmatic dashboard API load time:', {
+  //         apiRunTime,
+  //       });
+  //     }
+  //     runTimer.current = null
+  //   }
+  // }, [loaders, apiDurationTimer, isFirstRun, setApiDurationTimer])
 
   const Load = (flex = "1") => (
     <LoadingContainer style={{ flex }}>
@@ -243,7 +233,7 @@ const ProgrammaticAPI = ({
     </LoadingContainer>
   )
 
-  if (!apiDashboards?.programmatic?.main?.length) return null
+  if (!metadata?.apiDashboards?.programmatic?.main?.length) return null
 
   return (
     <ProgrammaticAPIContainer onScroll={(e) => {

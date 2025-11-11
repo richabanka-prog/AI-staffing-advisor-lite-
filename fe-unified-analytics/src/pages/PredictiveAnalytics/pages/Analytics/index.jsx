@@ -54,13 +54,13 @@ const Analytics = ({
   const {
     hierarchy,
     products,
-    apiDashboards,
+    metadata,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata,
       weekStart: state.weekStart,
     }))
   );
@@ -153,10 +153,10 @@ const Analytics = ({
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.predictiveAnalytics?.main || []
+    const widgetList = metadata?.apiDashboards?.predictiveAnalytics?.main || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [metadata?.apiDashboards])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -241,10 +241,10 @@ const Analytics = ({
   };
 
   useEffect(() => {
-    if (!!apiDashboards?.predictiveAnalytics?.main?.length) {
-      setLocalFilters(lf => !lf ? getLocalFilters(apiDashboards) : lf)
+    if (!!metadata?.apiDashboards?.predictiveAnalytics?.main?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters(metadata?.apiDashboards) : lf)
     }
-  }, [apiDashboards])
+  }, [metadata?.apiDashboards])
 
   useEffect(() => {
     if (!!globalFilters) {

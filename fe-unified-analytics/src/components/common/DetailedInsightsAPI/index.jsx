@@ -46,16 +46,10 @@ const DetailedInsightsAPI = ({
   const [widgetToDownload, setWidgetToDownload] = useState(null)
 
   const {
-    apiDashboards,
-    filterWidgetApiKey,
-    demoDashboards,
-    demoAccounts
+    metadata,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-      filterWidgetApiKey: state.filterWidgetApiKey,
-      demoDashboards: state.demoDashboards,
-      demoAccounts: state.demoAccounts
+      metadata: state.metadata,
     }))
   );
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
@@ -84,7 +78,7 @@ const DetailedInsightsAPI = ({
       filters: combinedFilters,
       advancedFilterOptions,
       widgetId: dashboardId,
-      filterWidgetApiKey
+      filterWidgetApiKey: metadata?.filterWidgetApiKey
     })
   );
 
@@ -108,15 +102,11 @@ const DetailedInsightsAPI = ({
   })()
 
   const widgets = useMemo(() => {
-    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
-    const isDemoAccount = demoAccounts?.includes(accountId);
-    const dbs = isDemoAccount ? demoDashboards : apiDashboards;
-    
-    const mainWidget = dbs?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId))
+    const mainWidget = metadata?.apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId))
     const widgetList = mainWidget?.detailedInsights || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards, demoDashboards, demoAccounts, globalFilters, dashboardId])
+  }, [metadata])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []

@@ -69,12 +69,10 @@ const JobCompensation = () => {
   const navigate = useNavigate();
 
   const {
-    apiDashboards,
-    filterWidgetApiKey
+    metadata,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-      filterWidgetApiKey: state.filterWidgetApiKey
+      metadata: state.metadata,
     }))
   );
 
@@ -120,7 +118,7 @@ const JobCompensation = () => {
   } = useFetchWidgetData(
     buildFilterPayload({
       filters: combinedFilters,
-      filterWidgetApiKey
+      filterWidgetApiKey: metadata?.filterWidgetApiKey
     })
   );
 
@@ -137,11 +135,11 @@ const JobCompensation = () => {
   }, [])
 
   const widgets = useMemo(() => {
-    const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
+    const mainWidget = metadata?.apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
     const widgetList = mainWidget?.detailedInsights || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [metadata?.apiDashboards])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []

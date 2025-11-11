@@ -59,11 +59,10 @@ const NavBar = ({
   let navigate = useNavigate();
   let location = useLocation();
 
-  const { dashboards, hierarchy, apiDurationTimer } = useGlobalDataStore(
+  const { metadata, hierarchy } = useGlobalDataStore(
     useShallow((state) => ({
-      dashboards: state.dashboards,
+      metadata: state.metadata,
       hierarchy: state.hierarchy,
-      apiDurationTimer: state.apiDurationTimer,
     }))
   );
 
@@ -93,7 +92,7 @@ const NavBar = ({
         payload,
         editFilter,
         deleteFilter,
-        dashboards,
+        dashboards: metadata?.dashboards,
         navigate,
       });
       Mixpanel.trackEvent("Saved View Selected", {
@@ -105,12 +104,12 @@ const NavBar = ({
   };
 
   useEffect(() => {
-    if (!hierarchy || !apiDurationTimer?.programmaticAPI) return;
+    if (!hierarchy) return;
     toggleAnimateBgIcon(true);
     setTimeout(() => {
       toggleAnimateBgIcon(false);
     }, 6000);
-  }, [hierarchy, apiDurationTimer?.programmaticAPI]);
+  }, [hierarchy]);
 
   useEffect(() => {
     const initAppSwitcher = () => {

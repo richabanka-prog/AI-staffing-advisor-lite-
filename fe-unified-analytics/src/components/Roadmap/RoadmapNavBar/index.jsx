@@ -13,10 +13,10 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
   const [prevLocation, setPrevLocation] = useState(null);
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const { products, dashboards } = useGlobalDataStore(
+  const { products, metadata } = useGlobalDataStore(
     useShallow((state) => ({
       products: state.products,
-      dashboards: state.dashboards
+      metadata: state.metadata
     }))
   );
 
@@ -26,7 +26,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
       (item) => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey
     );
     const product = unified || products[0];
-    const dashboardId = dashboards?.[product?.dashboardMapIdentifierKey]?.id;
+    const dashboardId = metadata?.dashboards?.[product?.dashboardMapIdentifierKey]?.id;
     return {
       route: product?.route,
       dashboardId: dashboardId
@@ -34,7 +34,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
   })();
 
   const handleRedirectToDashboard = () => {
-    if(!!prevLocation) {
+    if (!!prevLocation) {
       navigate(`${prevLocation}?${searchParams.toString()}`);
     }
     else {
@@ -43,7 +43,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
   }
 
   useEffect(() => {
-    if(!!location.state?.prevLocation) {
+    if (!!location.state?.prevLocation) {
       setPrevLocation(location.state?.prevLocation);
     }
   }, [location.state?.prevLocation]);
@@ -52,29 +52,29 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
     <RoadmapNavBarContainer>
       {isRoadmapIframeNavbar ? (
         <RoadmapIframeBackButton onClick={handleRoadmapIframeBackClick}>
-         <Icon
-           name="arrow-circle-left"
-           alt="arrow-circle-left"
-           height="20"
-           width="20"
-           style={{ cursor: "pointer", filter: "invert(1) brightness(10)" }}
-         />
-         <RoadmapNavBarHeader>Back</RoadmapNavBarHeader>
-       </RoadmapIframeBackButton>
-     ) : (
-       <RoadmapIframeBackButton>
-         <Icon
-           name="arrow-circle-left"
-           alt="arrow-circle-left"
-           height="20"
-           width="20"
-           style={{ filter: "invert(1) brightness(10)", cursor: "pointer" }}
-           onClick={handleRedirectToDashboard}
-         />
-         <RoadmapNavBarHeader>Return to dashboard</RoadmapNavBarHeader>
-       </RoadmapIframeBackButton>
-     )}
-   </RoadmapNavBarContainer>
+          <Icon
+            name="arrow-circle-left"
+            alt="arrow-circle-left"
+            height="20"
+            width="20"
+            style={{ cursor: "pointer", filter: "invert(1) brightness(10)" }}
+          />
+          <RoadmapNavBarHeader>Back</RoadmapNavBarHeader>
+        </RoadmapIframeBackButton>
+      ) : (
+        <RoadmapIframeBackButton>
+          <Icon
+            name="arrow-circle-left"
+            alt="arrow-circle-left"
+            height="20"
+            width="20"
+            style={{ filter: "invert(1) brightness(10)", cursor: "pointer" }}
+            onClick={handleRedirectToDashboard}
+          />
+          <RoadmapNavBarHeader>Return to dashboard</RoadmapNavBarHeader>
+        </RoadmapIframeBackButton>
+      )}
+    </RoadmapNavBarContainer>
   );
 };
 

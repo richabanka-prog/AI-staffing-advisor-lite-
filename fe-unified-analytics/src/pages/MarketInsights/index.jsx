@@ -112,32 +112,22 @@ const MarketInsights = () => {
   const navigate = useNavigate();
 
   const {
-    models,
-    dashboards,
     hierarchy,
-    showCompetitorInsights,
-    apiDashboards,
+    metadata
   } = useGlobalDataStore(
     useShallow((state) => ({
-      models: state.models,
-      dashboards: state.dashboards,
       hierarchy: state.hierarchy,
-      showCompetitorInsights: state.showCompetitorInsights,
-      apiDashboards: state.apiDashboards,
+      metadata: state.metadata
     }))
   );
 
   const {
     globalFilters,
-    embedUrl,
     currentProduct,
-    setEmbedUrl,
     setCurrentProduct
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-      embedUrl: state.embedUrl,
-      setEmbedUrl: state.setEmbedUrl,
       setCurrentProduct: state.setCurrentProduct,
       currentProduct: state.currentProduct
     }))
@@ -155,31 +145,31 @@ const MarketInsights = () => {
 
   const { data: { data: categoryList = [] } = [], isLoading: isCategoriesLoading } =
     useFetchCategories(
-      buildCategoriesPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildCategoriesPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
       selectedTab === TABS[0].label ? true : !!agencyId
     );
 
   const { data: { data: miLocationList = [] } = [], isLoading: isMiLocationsLoading } =
     useFetchMarketLocations(
-      buildMILocationsPayload(category, { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildMILocationsPayload(category, { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
       selectedTab === TABS[0].label
     );
 
   const { data: { data: competitors = [] } = [], isLoading: isCompetitorsLoading } =
     useFetchCompetitors(
-      buildCompetitorsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildCompetitorsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
       selectedTab === TABS[1].label
     );
 
   const { data: { data: competitorsLocations = [] } = [], isLoading: isCompetitorsLocationsLoading } =
     useFetchCompetitorsLocations(
-      buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
       selectedTab === TABS[1].label
     );
 
   const { data: { data: lastUpdatedAt = [] } = [] } =
     useFetchLastUpdatedAt(
-      buildLastUpdatedAtPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, models),
+      buildLastUpdatedAtPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
     );
 
   const locationsList = useMemo(() => {
@@ -272,16 +262,16 @@ const MarketInsights = () => {
   }, [categoryList, selectedTab, locationsList, competitorsLocations])
 
   const isLoading = (() => {
-    if (!apiDashboards?.[currentProduct?.dashboardMapIdentifierKey]?.main?.length) return false
+    if (!metadata?.apiDashboards?.[currentProduct?.dashboardMapIdentifierKey]?.main?.length) return false
     const apiLoaders = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !hierarchy
     return apiLoaders
   })()
 
   const widgets = useMemo(() => {
-    if (!apiDashboards || !selectedTab) return []
-    const widgetMap = getOrderedWidgets(apiDashboards, selectedTab)
+    if (!metadata?.apiDashboards || !selectedTab) return []
+    const widgetMap = getOrderedWidgets(metadata?.apiDashboards, selectedTab)
     return widgetMap
-  }, [apiDashboards, selectedTab])
+  }, [metadata?.apiDashboards, selectedTab])
 
 
   const configs = useMemo(() => {
