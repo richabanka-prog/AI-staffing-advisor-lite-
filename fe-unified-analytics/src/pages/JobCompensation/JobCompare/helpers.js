@@ -22,7 +22,8 @@ export const getChartDataOptions = ({
   return {
     chart: {
       margin: [50, 0, 50, 50],
-      width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? window.innerWidth * 0.9 : null,
+      padding: [0, 30, 0, 30],
+      // width: window.innerWidth < DEVICE_SIZES_PX.MOBILE ? window.innerWidth * 0.9 : null,
       events: {
         load: function () {
           const seriesData = this.series[0].data;
@@ -40,7 +41,7 @@ export const getChartDataOptions = ({
                   dataLabels: {
                     enabled: true,
                     format: LABELS[currentLabelIndex],
-                    overflow: "none",
+                    // overflow: "none",
                     crop: false,
                     y: -2,
                     style: {
@@ -84,7 +85,7 @@ export const getChartDataOptions = ({
     xAxis: {
       min: 0,
       alignTicks: false,
-      startOnTick: true, // Start the axis on a tick
+      // startOnTick: true,
       plotLines: [
         {
           color: "#4350A5",
