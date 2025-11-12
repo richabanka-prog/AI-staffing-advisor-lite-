@@ -54,7 +54,7 @@ import {
   parseDownloadedFile,
   processVsData,
 } from "./helpers";
-import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER, WIDGET_IDENTIFIER_COMPENSATION_VS } from "./apiBuilder";
 import { useFetchWidgetData } from "../../api/detailedInsights";
@@ -62,6 +62,7 @@ import { useFetchProgrammaticWidgetData, useFetchProgrammaticWidgetsData } from 
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../services/apis";
+import Mixpanel from "../../services/MixPanel";
 
 const JobCompensation = () => {
   const [searchParams] = useSearchParams();
@@ -259,6 +260,12 @@ const JobCompensation = () => {
       setFilterWidgetSelections(defaults)
     }
   }, [filterConfig])
+
+  useEffect(() => {
+    Mixpanel.trackEvent("Detailed Insights Opened", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: 'Job Compensation',
+    });
+  }, [])
 
   useOnClickOutside(wrapperRef, () => {
     if (isBetaPopupExpanded) {

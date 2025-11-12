@@ -32,7 +32,7 @@ import { downloadWidget } from '../../../services/apis';
 import Mixpanel from '../../../services/MixPanel';
 import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
-import { PROGRAMMATIC_IDENTIFIERS } from '../../../constants/AppConstants';
+import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 
 const DetailedInsightsAPI = ({
   filters,
@@ -207,6 +207,15 @@ const DetailedInsightsAPI = ({
       setWidgetFilters(lf => !lf ? getLocalFilters() : lf)
     }
   }, [widgets])
+
+  useEffect(() => {
+    const config = getConfig(dashboardId)
+    if (!!config?.title) {
+      Mixpanel.trackEvent("Detailed Insights Opened", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+      });
+    }
+  }, [dashboardId])
 
   const Load = (flex = "1", widgetId) => (
     <LoadingContainer style={{ flex }} key={widgetId}>
