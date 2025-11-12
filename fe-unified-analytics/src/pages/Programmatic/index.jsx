@@ -459,7 +459,7 @@ export const Programmatic = ({
                 element={<JobCompensation />}
               />
               <Route
-                path={CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER}
+                path={`${CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER}/:dashboardId`}
                 element={<CustomDashboards />}
               />
               <Route

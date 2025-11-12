@@ -40,8 +40,8 @@ import Mixpanel from "../../../services/MixPanel";
 const Sidebar = ({
   dashboardList,
   expanded = false,
-  handleSidebarToggle,
-  updateDashboard,
+  onSidebarResize,
+  // updateDashboard,
 }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -74,15 +74,16 @@ const Sidebar = ({
   const sections = getSections(dashboardList, products, globalFilters);
 
   const handleProductSelect = (opt) => {
+    console.log({ opt })
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams]);
-      const dashboardId = !!opt.dashboardMapIdentifierKey
-        ? metadata?.dashboards[opt.dashboardMapIdentifierKey].id
-        : "";
-      if (!!dashboardId) {
-        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
-          metadata?.dashboards[opt.dashboardMapIdentifierKey].id;
-      }
+      // const dashboardId = !!opt.dashboardMapIdentifierKey
+      //   ? metadata?.dashboards[opt.dashboardMapIdentifierKey].id
+      //   : "";
+      // if (!!dashboardId) {
+      //   params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
+      //     metadata?.dashboards[opt.dashboardMapIdentifierKey].id;
+      // }
       if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
         delete params[LOOKER_FILTER_KEYS.FILTER_ID];
       }
@@ -95,16 +96,26 @@ const Sidebar = ({
         });
       }
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
-      // setEmbedUrl("");
-      if (opt?.display === PREDICTIVE_ANALYTICS_IDENTIFIERS.display) {
-        Mixpanel.trackEvent("Predictive Analytics Clicked");
-      }
+      // if (opt?.display === PREDICTIVE_ANALYTICS_IDENTIFIERS.display) {
+      //   Mixpanel.trackEvent("Predictive Analytics Clicked");
+      // }
       navigate({
         pathname: opt.route,
         search: urlSearchParams,
       });
     }
   };
+
+  const handleExpandedOptionsSelect = (dashboardId, route) => {
+    console.log({ dashboardId, route })
+    const params = Object.fromEntries([...searchParams]);
+    // params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId;
+    const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    navigate({
+      pathname: `${route}/${dashboardId}`,
+      search: urlSearchParams,
+    });
+  }
 
   useEffect(() => {
     if (!!currentProduct) {
@@ -187,7 +198,7 @@ const Sidebar = ({
                 active={selectedOption}
                 expanded={shouldSidebarExpand}
                 onChange={handleProductSelect}
-                onSelectExpandedOption={updateDashboard}
+                onSelectExpandedOption={handleExpandedOptionsSelect}
               />
             ))}
           {isSalesMediaPlannerRoute && (
@@ -219,7 +230,7 @@ const Sidebar = ({
       )}
       <CollapseToggleContainer
         onClick={() => {
-          handleSidebarToggle();
+          onSidebarResize();
           if (expanded) {
             containerRef.current.style.pointerEvents = "none";
             setTimeout(() => {

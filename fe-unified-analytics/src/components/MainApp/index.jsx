@@ -625,7 +625,7 @@ function MainApp() {
         });
       }, 100);
     } else {
-      setEmbedUrl("");
+      // setEmbedUrl("");
       setTimeout(() => {
         navigate({
           pathname: route,
@@ -753,7 +753,7 @@ function MainApp() {
             updateDashboard={handleUpdateDashboard}
             // dashboards={metadata?.dashboards || []}
             expanded={isSidebarExpanded}
-            handleSidebarToggle={() => {
+            onSidebarResize={() => {
               toggleSidebarExpanded((sb) => {
                 setItemInLocalStorage(SIDEBAR_EXPANSION_LS_KEY, !sb);
                 return !sb;
