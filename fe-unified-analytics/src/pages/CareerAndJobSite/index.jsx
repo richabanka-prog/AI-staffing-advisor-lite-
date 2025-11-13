@@ -54,7 +54,7 @@ import {
   useFetchJobSiteWidgetsData,
   useFetchSources,
 } from "../../api/careerSite";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { downloadWidget } from "../../services/apis";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";

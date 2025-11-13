@@ -23,7 +23,7 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 import { COMMON_COLUMNS, parseMetricsData } from "./helpers";
 import { DATE_OPTIONS, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const PerformanceMetrics = ({
   data,
@@ -40,31 +40,31 @@ const PerformanceMetrics = ({
   const currencyKey = getCurrencyKey(data);
 
   const onSortFilterChange = (option) => {
-    onTrackMixPanelEvent("Performance Breakdown Widget Action", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Option Selected": option,
-      "Level Selected": level?.display,
-    });
     if (onFilterChange) {
       onFilterChange({
         field: config?.sortFilterKey,
         value: option?.key,
       });
+      Mixpanel.trackEvent("Performance Breakdown Widget Action", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option,
+        [MIXPANEL_ATTRIBUTES_KEY.LEVEL_SELECTED]: level?.display,
+      });
     }
   };
 
   const handleLevelChange = (option) => {
-    onTrackMixPanelEvent("Performance Breakdown Widget Action", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Option Selected": filters?.sort,
-      "Level Selected": option?.display,
-    });
     if (onFilterChange) {
       onFilterChange({
         field: config?.levelFilterKey,
         value: option.key,
+      });
+      Mixpanel.trackEvent("Performance Breakdown Widget Action", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: filters?.sort,
+        [MIXPANEL_ATTRIBUTES_KEY.LEVEL_SELECTED]: option?.display,
       });
     }
   };

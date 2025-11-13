@@ -62,8 +62,7 @@ import {
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
-import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { getConfig } from "../../components/common/DetailedInsightsAPI/helpers";
 import { useFetchCIFFields } from "../../api/reports";
@@ -208,13 +207,10 @@ export const Programmatic = ({
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
-    onTrackMixPanelEvent(
-      "Advance filter change",
-      {
-        "Screen name": "Programmatic Analytics",
-        "Filters Selected": filters
-      }
-    );
+    Mixpanel.trackEvent("Advance filter change", {
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: PROGRAMMATIC_IDENTIFIERS.title,
+      [MIXPANEL_ATTRIBUTES_KEY.FILTERS]: filters,
+    });
   };
 
   const handleGlobalFilterChange = (filters) => {

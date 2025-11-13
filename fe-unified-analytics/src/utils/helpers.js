@@ -15,8 +15,7 @@ import {
 } from "../constants/AppConstants";
 import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
-import { parseSecondsForLabel } from "./dateHelpers";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 
 const COMMA_ESCAPE = "^,";
 const SPACE_ESCAPE = "^ ^ ";
@@ -403,17 +402,6 @@ export const withTracing = (operation, payload, params) => {
         reject(err);
       });
   });
-};
-
-export const getPixelConfig = (queryResponse) => {
-  const pixelConfigKey = Object.keys(queryResponse?.applied_filters || {})?.find(
-    (key) => key.includes("pixel_config")
-  );
-  if (!!queryResponse?.applied_filters?.[pixelConfigKey]?.value) {
-    return JSON.parse(queryResponse.applied_filters?.[pixelConfigKey]?.value);
-  } else {
-    return null;
-  }
 };
 
 export const chunkArray = (array, size) => {

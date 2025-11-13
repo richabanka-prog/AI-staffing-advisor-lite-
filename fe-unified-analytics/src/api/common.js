@@ -10,7 +10,7 @@ import {
   getProductsForUser,
   getUserMetadata
 } from '../services/apis';
-import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/commonHelper';
+import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/localStorageHelpers';
 import {
   ACCESS_TOKEN_LS_KEY,
   LOOKER_ACCESS_TOKEN_LS_KEY,
@@ -65,10 +65,10 @@ export const useFetchLookerAccessToken = () => {
   );
 }
 
-export const useFetchUserMetadata = () => {
+export const useFetchProducts = () => {
   return useQuery(
-    ['userMetadata'],
-    getUserMetadata,
+    ["products"],
+    getProductsForUser,
     {
       staleTime: Infinity,
       retry: 1,
@@ -77,17 +77,14 @@ export const useFetchUserMetadata = () => {
   );
 }
 
-export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
+export const useFetchUserMetadata = () => {
   return useQuery(
-    ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
-    () => (
-      getLookerEmbeddedURL(productId, params)
-    ),
+    ['userMetadata'],
+    getUserMetadata,
     {
-      staleTime: 0,
-      cacheTime: 0,
+      staleTime: Infinity,
       retry: 1,
-      enabled
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }
@@ -105,26 +102,17 @@ export const useFetchHierarchies = (products = []) => {
   return useQueries(apis)
 }
 
-export const useFetchFilterDataViewMore = (payload, filters) => {
+export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
   return useQuery(
-    ["viewMoreFilters", { ...filters }],
-    () => getLookerData(payload),
+    ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
+    () => (
+      getLookerEmbeddedURL(productId, params)
+    ),
     {
-      staleTime: Infinity,
+      staleTime: 0,
+      cacheTime: 0,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
-    },
-  );
-}
-
-export const useFetchProducts = () => {
-  return useQuery(
-    ["products"],
-    getProductsForUser,
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled
     },
   );
 }

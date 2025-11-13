@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 
 import { createFilter, deleteFilter, editFilter, getFilters } from '../services/apis';
-import { getItemFromLocalStorage } from '../helpers/commonHelper';
+import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 import { ACCESS_TOKEN_LS_KEY, EMAIL_LS_KEY } from '../constants/AppConstants';
 
 export const useFetchFilters = (params) => {

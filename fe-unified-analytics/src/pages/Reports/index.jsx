@@ -152,7 +152,6 @@ import {
 import Mixpanel from '../../services/MixPanel';
 import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
-import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
 import useInterval from '../../utils/useInterval';
 import { useFetchCampaigns, useFetchSuggestions } from '../../api/socialAnalytics';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../../helpers/commonHelper';
@@ -283,13 +282,10 @@ const Reports = ({
       [LOOKER_FILTER_KEYS.DATE]: date,
       [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
     });
-    onTrackMixPanelEvent(
-      "Date filter selected",
-      {
-        "Screen name": "Reports",
-        "Date Selected": date
-      }
-    );
+    Mixpanel.trackEvent("Date filter selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: "Reports",
+      [MIXPANEL_ATTRIBUTES_KEY.DATE_SELECTED]: date,
+    });
   };
 
   const handleColumnSelection = (columns) => {
@@ -332,13 +328,10 @@ const Reports = ({
       setViewMode("update")
     }
 
-    onTrackMixPanelEvent(
-      "Selecting columns",
-      {
-        "Screen name": "Reports",
-        "Columns Selected": columns
-      }
-    );
+    Mixpanel.trackEvent("Selecting columns", {
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: "Reports",
+      [MIXPANEL_ATTRIBUTES_KEY.COLUMNS_SELECTED]: columns,
+    });
   }
 
   const handleFilterSelection = (filters) => {

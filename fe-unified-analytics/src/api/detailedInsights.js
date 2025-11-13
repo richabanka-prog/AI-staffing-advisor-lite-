@@ -2,7 +2,7 @@ import { useQuery } from 'react-query';
 
 import { getWidgetData } from '../services/apis';
 import { ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants"
-import { getItemFromLocalStorage } from '../helpers/commonHelper';
+import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 
 export const useFetchWidgetData = (api) => {
   return useQuery(

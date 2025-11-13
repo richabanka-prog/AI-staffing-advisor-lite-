@@ -26,7 +26,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import { parseData, parseOptions } from "./helpers";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const CampaignMetricsWidget = ({
   data,
@@ -45,10 +45,10 @@ const CampaignMetricsWidget = ({
   const handleCampaignFilterChange = (option) => {
     setSelection(option);
     if (!!option) {
-      onTrackMixPanelEvent("Spend And Impact Option selected", {
+      Mixpanel.trackEvent("Spend And Impact Option selected", {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-        "Screen name": config?.screenName || "",
-        "Selection Made": option,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option,
       });
     }
   };

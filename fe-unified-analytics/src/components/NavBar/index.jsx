@@ -32,7 +32,7 @@ import { filterApiUtil } from "./helpers";
 import Mixpanel from "../../services/MixPanel";
 import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore } from "../../stores/global";
-import { getAccountAppUrl } from "../../helpers/authHelper";
+import { getAccountAppUrl } from "../../helpers/authHelpers";
 import {
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
   MEDIA_PLANNER_ROUTE,
@@ -43,7 +43,7 @@ import {
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 import Tooltip from "../common/Tooltip";
 import CustomerSelect from "../../modules/mediaplanner/components/CustomerSelect";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 import { EMAIL_LS_KEY } from "../../constants/AppConstants";
 
 const NavBar = ({

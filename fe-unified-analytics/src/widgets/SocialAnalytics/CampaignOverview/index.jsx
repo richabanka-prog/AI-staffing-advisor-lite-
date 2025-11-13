@@ -19,12 +19,11 @@ import Title from "../../../components/common/Title";
 import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Download from "../../../components/common/WidgetDownload";
 
 import { constructChart, getLegends } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { getCurrencyKey, getDropdownOptionsStyles } from "../../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import Download from "../../../components/common/WidgetDownload";
+import Mixpanel from "../../../services/MixPanel";
 
 const CampaignOverviewWidget = ({
   config,
@@ -56,14 +55,11 @@ const CampaignOverviewWidget = ({
         value: opt[filter.optionValueKey],
       }
       ]);
-      onTrackMixPanelEvent(
-        "Donut chart Option Selected",
-        {
-          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": "Social Analytics",
-          "Option Selected": opt?.[config.optionIdKey || "name"]
-        }
-      );
+      Mixpanel.trackEvent("Donut chart Option Selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: opt?.[config.optionIdKey || "name"],
+      });
     }
   };
 

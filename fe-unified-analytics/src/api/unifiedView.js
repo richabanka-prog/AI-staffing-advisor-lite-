@@ -1,6 +1,6 @@
 import { useQueries, useQuery } from "react-query"
 import { getWidgetData } from "../services/apis"
-import { getItemFromLocalStorage } from "../helpers/commonHelper"
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers"
 import { ACCESS_TOKEN_LS_KEY, UNIFIED_VIEW_IDENTIFIERS } from "../constants/AppConstants"
 
 export const useFetchUnifiedViewWidgetsData = (apis) => {

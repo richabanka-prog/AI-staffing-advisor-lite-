@@ -26,7 +26,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { TIME_OPTIONS, constructChart } from "./helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -110,10 +110,10 @@ const CompareWidget = ({
 
   const handleFilterChange = (option) => {
     setCompareOption(option);
-    onTrackMixPanelEvent("Compare Option Selected", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Selection Made": option?.display,
+    Mixpanel.trackEvent("Compare Option Selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   };
 
@@ -192,10 +192,10 @@ const CompareWidget = ({
                                 })
                               }
                               if (!!option) {
-                                onTrackMixPanelEvent("Compare Time Option Selected", {
-                                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                                  "Screen name": config?.screenName || "Programmatic Analytics",
-                                  "Selection Made": option?.key,
+                                Mixpanel.trackEvent("Compare Time Option Selected", {
+                                  [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                                  [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                                  [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
                                 });
                               }
                             }}
@@ -238,10 +238,10 @@ const CompareWidget = ({
                       type="checkbox"
                       onChange={(e) => {
                         toggleRatio(e.target.checked);
-                        onTrackMixPanelEvent("Compare Widget Action", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                          "Screen name": config?.screenName || "Programmatic Analytics",
-                          Action: "Plot Ratio",
+                        Mixpanel.trackEvent("Compare Widget Action", {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
                         });
                       }}
                     />
@@ -296,10 +296,10 @@ const CompareWidget = ({
                       type="checkbox"
                       onChange={(e) => {
                         toggleRatio(e.target.checked);
-                        onTrackMixPanelEvent("Compare Widget Action", {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                          "Screen name": config?.screenName || "Programmatic Analytics",
-                          Action: "Plot Ratio",
+                        Mixpanel.trackEvent("Compare Widget Action", {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
                         });
                       }}
                     />

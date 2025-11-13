@@ -23,7 +23,7 @@ import SaveOrSchedule from '../../components/common/SaveSchedule';
 import { ALL_PRODUCTS, EXCLUDED_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
-import { getItemFromLocalStorage } from '../../helpers/commonHelper';
+import { getItemFromLocalStorage } from '../../helpers/localStorageHelpers';
 import { useGlobalDataStore } from '../../stores/global';
 
 const Schedules = () => {

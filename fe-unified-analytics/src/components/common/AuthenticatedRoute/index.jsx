@@ -7,16 +7,16 @@ import Loader from "../Loader";
 import {
   logoutFromUAApp,
   setLocalStorageFromCookies,
-} from "../../../helpers/authHelper";
+  handleFetchAndSaveAccessToken
+} from "../../../helpers/authHelpers";
 import {
   getItemFromLocalStorage,
   removeItemFromLocalStorage,
-} from "../../../helpers/commonHelper";
+} from "../../../helpers/localStorageHelpers";
 import {
   ACCESS_TOKEN_LS_KEY,
   REFRESH_TOKEN_LS_KEY,
 } from "../../../constants/AppConstants";
-import { handleFetchAndSaveAccessToken } from "../../../helpers/authHelper";
 import { getTokenExpirationTime } from "./helpers";
 
 const THIRTY_MINUTES = 30 * 60 * 1000;

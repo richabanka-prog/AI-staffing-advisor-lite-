@@ -25,7 +25,7 @@ import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -53,20 +53,20 @@ const PeriodOverPeriodWidget = ({
 
   const onMetricChange = (option) => {
     setTrendAnalysisOption(option);
-    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+    Mixpanel.trackEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Option Selected": option?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   };
 
   const onPeriodChange = (option) => {
     setPeriodOption(option);
     const cacheTableValue = getCacheTableValue(option, filters);
-    onTrackMixPanelEvent("Period Over Period Comparison Selected", {
+    Mixpanel.trackEvent("Period Over Period Comparison Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Option Selected": option?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
 
     if (!!onFilterChange) {
@@ -169,10 +169,10 @@ const PeriodOverPeriodWidget = ({
                     })
                   }
                   if (!!option) {
-                    onTrackMixPanelEvent("Period over period widget time Option Selected", {
+                    Mixpanel.trackEvent("Period over period widget time Option Selected", {
                       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                      "Screen name": config?.screenName || "Programmatic Analytics",
-                      "Selection Made": option?.key,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
                     });
                   }
                 }}

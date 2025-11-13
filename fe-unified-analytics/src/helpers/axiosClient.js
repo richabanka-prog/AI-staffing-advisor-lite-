@@ -6,8 +6,8 @@ import {
   logoutAndValidate,
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
-} from "./authHelper";
-import { getItemFromLocalStorage, setItemInLocalStorage } from "./commonHelper";
+} from "./authHelpers";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "./localStorageHelpers";
 import {
   ACCESS_TOKEN_LS_KEY,
   LOOKER_ACCESS_TOKEN_LS_KEY,

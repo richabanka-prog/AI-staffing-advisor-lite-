@@ -23,7 +23,7 @@ import {
 import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 
@@ -128,10 +128,10 @@ const TableWidget = ({
 
   const handleLinkClick = ({ row, value, currency }) => {
     onClickJobCompareLink({ row, value, currency });
-    onTrackMixPanelEvent("Compensation Positioning Option Clicked", {
-      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]:
-        "Job compensation",
-      "Job Title": row?.["inbound_norm_jobs.job_title"]?.["value"],
+    Mixpanel.trackEvent("Compensation Positioning Option Clicked", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: row?.["inbound_norm_jobs.job_title"]?.["value"],
     });
   };
 

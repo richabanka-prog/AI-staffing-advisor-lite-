@@ -33,7 +33,7 @@ import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -98,10 +98,10 @@ const SourceWiseWidget = ({
 
   const handleFilterChange = (option) => {
     setFilter(option);
-    onTrackMixPanelEvent("Source Wise Distribution Option Selected", {
+    Mixpanel.trackEvent("Source Wise Distribution Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Selection Made": option?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   };
 
@@ -169,10 +169,10 @@ const SourceWiseWidget = ({
                     });
                   }
                   if (!!option) {
-                    onTrackMixPanelEvent("Source wise widget Time Option Selected", {
+                    Mixpanel.trackEvent("Source wise widget Time Option Selected", {
                       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                      "Screen name": config?.screenName || "Programmatic Analytics",
-                      "Selection Made": option?.key,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
                     });
                   }
                 }}

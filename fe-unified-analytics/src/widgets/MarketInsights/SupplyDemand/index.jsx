@@ -17,7 +17,7 @@ import Stat from "./Stat";
 
 import { constructChartOptions } from "./helpers";
 import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const TAB_OPTIONS = [{ name: "Supply & Demand" }, { name: "Chart" }];
 
@@ -136,9 +136,10 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
                     type="checkbox"
                     onChange={(e) => {
                       toggleRatio(e.target.checked);
-                      onTrackMixPanelEvent("Market Insights Widget Action", {
-                        "Screen name": config?.screenName || "Market Insights",
-                        Action: e.target.checked ? "Selected" : "Unselected",
+                      Mixpanel.trackEvent("Market Insights Widget Action", {
+                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: e.target.checked ? "Selected" : "Unselected",
                       });
                     }}
                   />

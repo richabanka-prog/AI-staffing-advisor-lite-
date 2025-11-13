@@ -27,11 +27,11 @@ import {
   getAvatarText,
   getMenuItems,
 } from "./helpers";
-import { logoutAndInvalidate } from "../../helpers/authHelper";
+import { logoutAndInvalidate } from "../../helpers/authHelpers";
 import useOnClickOutside from "../../utils/useOnClickOutside";
-import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/localStorageHelpers";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
+import CURRENCY_LIST_OBJ from "../../constants/Currencies";
 
 const SUPPORTED_CURRENCIES = Object.keys(CURRENCY_LIST_OBJ)
 

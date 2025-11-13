@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { getInsights, postFeedback } from "../services/apis";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 

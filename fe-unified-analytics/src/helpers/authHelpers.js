@@ -10,7 +10,7 @@ import {
 import { ACCOUNTS_APP_URL } from "../constants/Environment";
 import Mixpanel from "../services/MixPanel";
 import { getAccessToken } from "../services/apis";
-import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "./commonHelper";
+import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "./localStorageHelpers";
 
 export const fetchAndSaveAccessToken = async () => {
   if (getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)) {
@@ -93,10 +93,10 @@ const getCookie = (cname) => {
 
 export const redirectToAccountApp = () => {
   const redirectURL = `${window.location.href}`;
-  
+
   const encodedRedirectURL = encodeURIComponent(redirectURL);
   const url = `${getAccountAppUrl()}/validate?redirect=${encodedRedirectURL}&productId=${UA_PRODUCT_ID}`;
-  
+
   window.location.href = url;
 };
 

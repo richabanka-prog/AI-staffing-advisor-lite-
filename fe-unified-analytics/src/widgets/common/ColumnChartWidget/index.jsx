@@ -17,7 +17,7 @@ import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 import { constructChart, getScore } from './helpers';
 import { MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { getDropdownOptionsStyles } from '../../../utils/helpers';
-import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
+import Mixpanel from '../../../services/MixPanel';
 
 const ColumnChartWidget = ({
   config,
@@ -33,14 +33,11 @@ const ColumnChartWidget = ({
 
   const handleFilterChange = (option) => {
     setSelection(option)
-    onTrackMixPanelEvent(
-      "Column chart Option Selected",
-      {
-        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-        "Screen name": config?.screenName || "Career Analytics",
-        "Option Selected": option?.display
-      }
-    );
+    Mixpanel.trackEvent("Column chart Option selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
+    });
   }
 
   const score = getScore(data, config);

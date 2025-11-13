@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { getRoadmapFeature, getRoadmapFeatures, voteRoadmapFeature } from "../services/apis";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
-export const useFetchRoadmapFeatures = ({status, page = 0, size = 10, disable = false}) => {
+export const useFetchRoadmapFeatures = ({ status, page = 0, size = 10, disable = false }) => {
   return useQuery(
     ["roadmap-features", status, page, size],
     () => getRoadmapFeatures(status, page, size),

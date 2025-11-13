@@ -28,7 +28,6 @@ import {
 import Tooltip from '../../../components/common/Tooltip';
 import DataTable from '../../../components/common/DataTable';
 import Pagination from '../../../components/common/Pagination';
-import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
 import Mixpanel from '../../../services/MixPanel';
 import { useGlobalDataStore } from '../../../stores/global';
 import { parseJobsAggregated } from '../helpers';

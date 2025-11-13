@@ -14,7 +14,7 @@ import Filters from "./Filters";
 
 import { getColumns } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const TableWidget = ({
   config,
@@ -37,14 +37,11 @@ const TableWidget = ({
         field: config?.sortFilterKey,
         value: option?.key,
       });
-      onTrackMixPanelEvent(
-        "Table widget sort Option Selected",
-        {
-          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": config?.screenName || "Career Analytics",
-          "Option Selected": option.key
-        }
-      );
+      Mixpanel.trackEvent("Table widget sort Option selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.key,
+      });
     }
   };
 

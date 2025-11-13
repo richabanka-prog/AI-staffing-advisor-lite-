@@ -51,7 +51,7 @@ import {
   formatOrdinalDate
 } from './helpers';
 import { generateScheduledEmailMessage } from '../../../../utils/helpers';
-import { getItemFromLocalStorage } from '../../../../helpers/commonHelper';
+import { getItemFromLocalStorage } from '../../../../helpers/localStorageHelpers';
 import { searchHierarchyData } from '../../../../utils/searchHelpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';

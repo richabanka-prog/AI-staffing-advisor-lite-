@@ -10,7 +10,7 @@ import {
   jobLocationServiceClient,
   unifiedServiceClient,
 } from "../helpers/axiosClient";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 
 export const getAccessToken = (payload) => {
   return userClient.post("/account/token", payload, {

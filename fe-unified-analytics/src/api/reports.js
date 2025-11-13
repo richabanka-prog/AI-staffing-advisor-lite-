@@ -3,7 +3,7 @@ import { useQuery } from 'react-query';
 import { getLookerData, getCIFFields, getReportsData, getUTMTags } from '../services/apis';
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS } from "../constants/AppConstants"
 import { withTracing } from '../utils/helpers';
-import { getItemFromLocalStorage } from '../helpers/commonHelper';
+import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 
 export const useFetchReportData = (api) => {
   return useQuery(

@@ -27,7 +27,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { constructChart, getLegend, getLegendOption, normaliseData } from "./helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const CompareWidget = ({
   data,
@@ -144,11 +144,10 @@ const CompareWidget = ({
                     type="checkbox"
                     onChange={(e) => {
                       toggleRatio(e.target.checked);
-                      onTrackMixPanelEvent("Compare Widget Action", {
+                      Mixpanel.trackEvent("Compare Widget Action", {
                         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                        "Screen name":
-                          config?.screenName || "Programmatic Analytics",
-                        Action: "Plot Ratio",
+                        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
                       });
                     }}
                   />

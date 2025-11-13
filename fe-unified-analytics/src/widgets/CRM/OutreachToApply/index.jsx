@@ -28,7 +28,7 @@ import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown"
 import { parseCampaigns, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY, } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const SELECT_ALL_KEY = "-NULL";
 
@@ -93,10 +93,10 @@ const OutreachToApplyWidget = ({
       (item) => item["key"] === updatedCampaign
     );
     if (!!selectedCampaignObj) {
-      onTrackMixPanelEvent("CRM Analytics Widget Action", {
+      Mixpanel.trackEvent("CRM Analytics Widget Action", {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-        "Screen name": config?.screenName || "CRM Analytics",
-        "Selection Made": selectedCampaignObj?.display,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: selectedCampaignObj?.display,
       });
     }
   };

@@ -1,4 +1,4 @@
-const JOVEO_COUNTRIES_LIST = [
+const JOVEO_COUNTRIES = [
   { name: "Afghanistan", dial_code: "+93", code: "AF" },
   { name: "Åland Islands", dial_code: "+358", code: "AX" },
   { name: "Aland Islands", dial_code: "+358", code: "AX" },
@@ -348,4 +348,4 @@ const JOVEO_COUNTRIES_LIST = [
   { name: "Bonaire, Saint Eustatius and Saba", code: "BQ" },
 ];
 
-export default JOVEO_COUNTRIES_LIST;
+export default JOVEO_COUNTRIES;

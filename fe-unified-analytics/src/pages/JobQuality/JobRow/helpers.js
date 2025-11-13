@@ -1,5 +1,4 @@
 import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
-import { getModel } from "../../../utils/helpers";
 import { JOBGROUP_GROUP } from "../constants";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../helpers";
 

@@ -709,16 +709,24 @@ export const devices = {
 };
 
 export const MIXPANEL_ATTRIBUTES_KEY = {
-  USER_NAME: 'User Name',
-  USER_EMAIL: 'User Email',
+  USER_NAME: 'User name',
+  USER_EMAIL: 'User email',
   TIMEFRAME: 'Timeframe',
-  INSTANCE_NAME: 'Instance Name',
+  SCREEN_NAME: 'Screen name',
+  INSTANCE_NAME: 'Instance name',
   ACCOUNT_NAME: 'Account name',
   SUB_ACCOUNT_NAME: 'Subaccount name',
-  CLIENT_NAME: 'Client Name',
-  CAMPAIGN_NAME: 'Campaign Name',
-  JOB_GROUP_NAME: 'Job Group Name',
-  WIDGET_NAME: 'Widget Name',
+  CLIENT_NAME: 'Client name',
+  CAMPAIGN_NAME: 'Campaign name',
+  JOB_GROUP_NAME: 'Job group name',
+  DATE_SELECTED: 'Date selected',
+  COLUMNS_SELECTED: 'Columns selected',
+  SELECTION_MADE: 'Option selected',
+  COUNTRY_SELECTED: 'Country selected',
+  LEVEL_SELECTED: 'Level selected',
+  CATEGORY_SELECTED: 'Category selected',
+  METRIC_SELECTED: 'Metric selected',
+  WIDGET_NAME: 'Widget name',
   FILTERS: 'Filters'
 }
 

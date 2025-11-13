@@ -7,7 +7,7 @@ import {
   editScheduledReport,
   deleteScheduledReport,
 } from "../services/apis";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 export const useFetchSchedules = (params) => {

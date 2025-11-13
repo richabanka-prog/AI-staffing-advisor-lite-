@@ -1,4 +1,4 @@
-const CURRENCY_LIST_OBJ = {
+const CURRENCIES = {
   usd: {
     currencyKey: "usd",
     currencyName: "Dollar",
@@ -56,4 +56,4 @@ const CURRENCY_LIST_OBJ = {
   // },
 };
 
-export default CURRENCY_LIST_OBJ;
+export default CURRENCIES;

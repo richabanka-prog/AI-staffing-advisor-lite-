@@ -1,7 +1,7 @@
 import { useQuery } from 'react-query';
 
 import { getPublisherSuggestions } from '../services/apis';
-import { getItemFromLocalStorage } from '../helpers/commonHelper';
+import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from '../constants/AppConstants';
 
 export const useFetchPublishers = (payload, filters) => {

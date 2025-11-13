@@ -15,7 +15,7 @@ import {
 } from "../constants/AppConstants"
 import {
   getItemFromLocalStorage,
-} from "../helpers/commonHelper";
+} from "../helpers/localStorageHelpers";
 import { getFiltersFromQueryString } from "../utils/helpers";
 
 export const processHierarchyData = (hierarchyData, products) => {

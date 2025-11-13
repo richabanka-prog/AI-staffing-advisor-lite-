@@ -13,7 +13,7 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { SCHEDULES_ROUTE } from "../../constants/AppRoutes";
-import CURRENCY_LIST_OBJ from "../../constants/currenciesList";
+import CURRENCY_LIST_OBJ from "../../constants/Currencies";
 
 
 

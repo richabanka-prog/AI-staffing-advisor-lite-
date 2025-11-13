@@ -28,7 +28,7 @@ import Routes from "./Routes";
 import {
   getItemFromLocalStorage,
   setItemInLocalStorage,
-} from "../helpers/commonHelper";
+} from "../helpers/localStorageHelpers";
 
 import {
   hasGlobalFiltersChanged,
@@ -82,7 +82,7 @@ import { getSections } from "../components/common/Sidebar/helpers";
 import { useFetchRoadmapFeatures } from "../api/roadmap";
 import { CONVERSATIONAL_BOT_ID } from "../constants/Environment";
 import { getAccessToken } from "../services/apis";
-import { logoutAndValidate } from "../helpers/authHelper";
+import { logoutAndValidate } from "../helpers/authHelpers";
 
 const Pages = () => {
   let [searchParams, setSearchParams] = useSearchParams();

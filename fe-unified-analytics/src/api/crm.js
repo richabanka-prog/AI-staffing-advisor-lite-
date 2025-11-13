@@ -1,7 +1,7 @@
 import { useQuery, useQueries } from "react-query";
 
 import { getLookerData, getWidgetData } from "../services/apis";
-import { getItemFromLocalStorage } from "../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOOKER_ACCESS_TOKEN_LS_KEY, CRM_IDENTIFIERS, ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 export const useFetchCRMWidgetsData = (apis) => {

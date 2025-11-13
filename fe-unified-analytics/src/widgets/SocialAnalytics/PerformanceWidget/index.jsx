@@ -25,14 +25,14 @@ import Chart from "../../../components/common/Chart";
 import Tab from "../../../components/common/Tab";
 import Download from "../../../components/common/WidgetDownload";
 import DropdownWithSearch from "../../../components/common/DropdownWithSearch";
+import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
 
 import {
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { TIME_OPTIONS, constructChart, TAB_OPTIONS, getLegend, getLegendOption, normaliseData, ALL_CAMPAIGNS_OPTION, ALL_PLATFORMS_OPTION, getFilteredData } from "./helpers";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
+import Mixpanel from "../../../services/MixPanel";
 
 const PerformanceWidget = ({
   data,
@@ -99,19 +99,19 @@ const PerformanceWidget = ({
       field: config?.tabUpdateKey,
       value: option?.key,
     });
-    onTrackMixPanelEvent("Performance Tab Selected", {
+    Mixpanel.trackEvent("Performance Tab Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Social Analytics",
-      "Selection Made": option?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   }
 
   const handleFilterChange = (options) => {
     setCompareOptions(options);
-    onTrackMixPanelEvent("Compare Option Selected", {
+    Mixpanel.trackEvent("Compare Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Social Analytics",
-      "Selection Made": options?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: options?.display,
     });
   };
 
@@ -193,11 +193,10 @@ const PerformanceWidget = ({
                 onChange={(option) => {
                   handleCampaignOptionChange(option);
                   if (!!option) {
-                    onTrackMixPanelEvent("Compare Time Option Selected", {
+                    Mixpanel.trackEvent("Compare Time Option Selected", {
                       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                      "Screen name":
-                        config?.screenName || "Programmatic Analytics",
-                      "Selection Made": option?.value,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.value,
                     });
                   }
                 }}

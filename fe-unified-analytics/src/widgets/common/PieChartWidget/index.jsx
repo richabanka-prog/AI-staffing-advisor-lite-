@@ -28,7 +28,7 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { constructChart, getScore, parseData, getOptionsFromFilters } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const PieChartWidget = ({
   config,
@@ -63,14 +63,11 @@ const PieChartWidget = ({
         field: filter?.updateKey,
         value: opt[filter.optionIdKey],
       });
-      onTrackMixPanelEvent(
-        "Pie chart Option Selected",
-        {
-          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": config.screenName || "",
-          "Option Selected": opt?.[filter.optionIdKey || "display"]
-        }
-      );
+      Mixpanel.trackEvent("Pie chart Option selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: opt?.[filter.optionIdKey || "display"],
+      });
     }
   };
 

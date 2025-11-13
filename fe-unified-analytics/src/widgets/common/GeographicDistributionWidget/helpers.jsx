@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { isColorAxisRequired, formatUAData, getCurrencyKey } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import JOVEO_COUNTRIES_LIST from "../../../constants/countriesList";
+import JOVEO_COUNTRIES_LIST from "../../../constants/Countries";
 
 HSMap(Highcharts);
 

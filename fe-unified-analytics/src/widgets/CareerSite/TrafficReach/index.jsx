@@ -20,7 +20,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getStats } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const TrafficAndReach = ({
   data,
@@ -42,14 +42,11 @@ const TrafficAndReach = ({
         field: config?.updateKey,
         value: option.key,
       });
-      onTrackMixPanelEvent(
-        "Traffic and reach Option Selected",
-        {
-          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-          "Screen name": config?.screenName || "Career Analytics",
-          "Visitors Selected": option?.display
-        }
-      );
+      Mixpanel.trackEvent("Traffic and reach Option selected", {
+        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
+      });
     }
   };
 

@@ -26,7 +26,7 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { constructTimeChart } from "./helpers";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import Mixpanel from "../../../services/MixPanel";
 
 const DROPDOWN_BUTTON_STYLE = {
   width: "100%",
@@ -82,10 +82,10 @@ const TimeDistributionWidget = ({
 
   const onFilterChange = (option) => {
     setTimeFilter(option);
-    onTrackMixPanelEvent("Time Distribution on Option Selected", {
+    Mixpanel.trackEvent("Time Distribution on Option Selected", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-      "Screen name": config?.screenName || "Programmatic Analytics",
-      "Selection Made": option?.display,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   };
 

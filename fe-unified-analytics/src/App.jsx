@@ -9,7 +9,7 @@ import Pages from "./pages";
 import AuthenticatedRoute from "./components/common/AuthenticatedRoute";
 import PageNotFound from "./pages/PageNotFound";
 
-import { getItemFromLocalStorage } from "./helpers/commonHelper";
+import { getItemFromLocalStorage } from "./helpers/localStorageHelpers";
 import { ACCESS_TOKEN_LS_KEY, EMAIL_LS_KEY } from "./constants/AppConstants";
 import { NOT_FOUND_ROUTE_IDENTIFIER } from "./constants/AppRoutes";
 

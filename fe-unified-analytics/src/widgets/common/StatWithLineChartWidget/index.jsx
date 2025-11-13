@@ -25,8 +25,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import { constructChart, getScore } from "./helpers";
 import { formatNumberThousandSeparated, getCurrencySign } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-
+import Mixpanel from "../../../services/MixPanel";
 
 const StatWithLineChartWidget = ({
   data,
@@ -52,10 +51,10 @@ const StatWithLineChartWidget = ({
       });
     }
     if (!!option) {
-      onTrackMixPanelEvent("Stat with line chart widget option selected", {
+      Mixpanel.trackEvent("Stat with line chart widget option selected", {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-        "Screen name": config?.screenName || "",
-        "Option Selected": option,
+        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.[config?.optionIdKey],
       });
     }
   };

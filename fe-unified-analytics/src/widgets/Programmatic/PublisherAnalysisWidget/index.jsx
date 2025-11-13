@@ -36,9 +36,10 @@ import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { JOB_COMPENSATION_CONFIG_HOME } from "../../../configs/Programmatic/JobCompensation";
 import { getCurrencyKey } from "../../../utils/helpers";
+import Mixpanel from "../../../services/MixPanel";
 
 const PublisherAnalysisWidget = ({
   data,
@@ -192,15 +193,12 @@ const PublisherAnalysisWidget = ({
                   activeDropdown={true}
                   onChange={(option) => {
                     setInitialDropdownSelectedOption(option);
-                    onTrackMixPanelEvent(
-                      "Compensation Performance Action",
-                      {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
-                        "Screen name": config?.screenName || "Programmatic Analytics",
-                        "Category Selected": option,
-                        "Metric Selected": compareOption?.display
-                      }
-                    );
+                    Mixpanel.trackEvent("Compensation Performance Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+                      [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: option,
+                      [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: compareOption?.display,
+                    });
                   }}
                   placeholder={`Search by ${filters?.metric?.toLowerCase()}`}
                   dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
@@ -220,15 +218,12 @@ const PublisherAnalysisWidget = ({
                   selected={compareOption}
                   onChange={(option) => {
                     setCompareOption(option);
-                    onTrackMixPanelEvent(
-                      "Compensation Performance Action",
-                      {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
-                        "Screen name": config?.screenName || "Programmatic Analytics",
-                        "Category Selected": initialDropdownSelectedOption,
-                        "Metric Selected": option?.display
-                      }
-                    );
+                    Mixpanel.trackEvent("Compensation Performance Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
+                      [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: initialDropdownSelectedOption,
+                      [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: option?.display,
+                    });
                   }}
                   customOptionStyle={CUSTOM_OPTION_STYLE}
                   className="Publisher__dropdown"

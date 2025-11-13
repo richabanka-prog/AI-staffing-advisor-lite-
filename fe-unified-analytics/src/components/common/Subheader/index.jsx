@@ -23,9 +23,9 @@ import Datepicker from '../Datepicker';
 import SaveOrSchedule from '../SaveSchedule';
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { DATE_OPTIONS, LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { formatDate } from '../../../utils/dateHelpers';
-import { onTrackMixPanelEvent } from '../../../helpers/eventHandler';
+import Mixpanel from '../../../services/MixPanel';
 
 const Subheader = ({
   title,
@@ -85,13 +85,10 @@ const Subheader = ({
       [LOOKER_FILTER_KEYS.DATE]: date,
       [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
     });
-    onTrackMixPanelEvent(
-      "Date filter selected",
-      {
-        "Screen name": "Programmatic Analytics",
-        "Date Selected": date
-      }
-    );
+    Mixpanel.trackEvent("Date filter selected", {
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: currentProduct?.title,
+      [MIXPANEL_ATTRIBUTES_KEY.DATE_SELECTED]: date,
+    });
   };
 
   useEffect(() => {
