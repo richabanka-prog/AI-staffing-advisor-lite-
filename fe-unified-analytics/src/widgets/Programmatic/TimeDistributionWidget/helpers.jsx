@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatUAData, getChartHeight, getCurrencyKey, isColorAxisRequired } from "../../../utils/helpers";
-import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 
 Heat(Highcharts);
 
@@ -72,21 +72,6 @@ export const constructTimeChart = ({
   const displayKey = filterToApply.display;
 
   const currencyKey = getCurrencyKey(data);
-  // const currencyKey = (() => {
-  //   if (!data || data.length === 0) {
-  //     return CURRENCY_KEYS.DOLLAR;
-  //   }
-
-  //   const firstDataObj = data[0];
-
-  //   for (const key in firstDataObj) {
-  //     if (key.toLocaleLowerCase().endsWith("currency") && typeof firstDataObj[key] === 'object' && Object.keys(firstDataObj[key]).length > 0) {
-  //       const currKey = Object.keys(firstDataObj[key])[0];
-  //       return firstDataObj[key][currKey];
-  //     }
-  //   }
-  //   return CURRENCY_KEYS.DOLLAR;
-  // })();
 
   const getColorAxisConfig = () => {
     if (config?.viewMore) {
