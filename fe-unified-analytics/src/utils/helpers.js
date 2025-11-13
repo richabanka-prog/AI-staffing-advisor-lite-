@@ -70,6 +70,10 @@ export const formatNumberThousandSeparated = (
     return formattedNumber.replace("SGD", "S$");
   }
 
+  if (currency.toLowerCase() === "ars") {
+    return formattedNumber.replace("ARS", "Arg$");
+  }
+
   return formattedNumber;
 };
 

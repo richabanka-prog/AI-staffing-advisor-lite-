@@ -170,7 +170,7 @@ const TableWidget = ({
 
     if (typeof value === "number" && type === "annualCompensation") {
       return (
-        <div className="Table__text">
+        <div className="Table__text" style={{ whiteSpace: "nowrap" }}>
           <>
             <span style={{ textTransform: "capitalize", fontSize: "1rem" }}>
               {
