@@ -38,7 +38,7 @@ import SideSMPOption from "../../../modules/mediaplanner/components/SideSMPOptio
 import Mixpanel from "../../../services/MixPanel";
 
 const Sidebar = ({
-  dashboardList,
+  // dashboardList,
   expanded = false,
   onSidebarResize,
   // updateDashboard,
@@ -71,7 +71,7 @@ const Sidebar = ({
     return isHovering;
   }, [expanded, isHovering]);
 
-  const sections = getSections(dashboardList, products, globalFilters);
+  const sections = getSections(metadata?.additionalDashboards || [], products, globalFilters);
 
   const handleProductSelect = (opt) => {
     console.log({ opt })
@@ -107,9 +107,7 @@ const Sidebar = ({
   };
 
   const handleExpandedOptionsSelect = (dashboardId, route) => {
-    console.log({ dashboardId, route })
     const params = Object.fromEntries([...searchParams]);
-    // params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId;
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
       pathname: `${route}/${dashboardId}`,

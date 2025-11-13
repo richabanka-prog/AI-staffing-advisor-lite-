@@ -34,6 +34,7 @@ import { getScreenName } from "../../utils/helpers";
 import { useGlobalDataStore } from "../../stores/global";
 import { getAccountAppUrl } from "../../helpers/authHelper";
 import {
+  CONVERSATIONAL_AI_FEEDBACK_ROUTE,
   MEDIA_PLANNER_ROUTE,
   MEDIA_PLANNER_ROUTE_IDENTIFIER,
   PROGRAMMATIC_ROUTE,
@@ -42,6 +43,8 @@ import {
 import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 import Tooltip from "../common/Tooltip";
 import CustomerSelect from "../../modules/mediaplanner/components/CustomerSelect";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { EMAIL_LS_KEY } from "../../constants/AppConstants";
 
 const NavBar = ({
   saveViewEnabled = true,
@@ -52,7 +55,7 @@ const NavBar = ({
   setRoadmapIframeDetails,
   isRoadmapFeatureEnabled,
   unseenRoadmapFeaturesCount,
-  isInsightsFeatureEnabled,
+  // isInsightsFeatureEnabled,
   onCopilotSelect
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -135,6 +138,11 @@ const NavBar = ({
   const isDefaultNavbar = !isRoadmapRoute;
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
+
+  const email = getItemFromLocalStorage(EMAIL_LS_KEY);
+  const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE
+  const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
+  const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (!!metadata?.showInsights || email?.endsWith("@joveo.com"))
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);

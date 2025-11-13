@@ -623,13 +623,6 @@ export const EXPANSIONS_TYPES = [
   { id: 7, name: "Not expanded", value: "Not expanded" },
 ]
 
-export const HOME_ADVANCED_FILTERS = [
-  { key: "Campaign name", filter: "campaignName" },
-  { key: "Job group name", filter: "jobgroupName" },
-  { key: "Publisher name", filter: "publisherName" },
-  { key: "Publisher type", filter: "publisherType" },
-]
-
 export const UNIFIED_ANALYTICS_ORIGIN = {
   PROD: "https://analytics.joveo.com",
 };
@@ -689,15 +682,6 @@ export const LOOKER_FILTER_INITIAL_VALUES = {
   [LOOKER_FILTER_KEYS.FILTER_ID]: "",
   [LOOKER_FILTER_KEYS.CURRENCY_RATE]: ""
 };
-
-export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
-  ACCOUNT_ID: "view_combined_event.account_id",
-  SUB_ACCOUNT_ID: "view_combined_event.sub_account_id",
-  CLIENT_ID: "view_combined_event.clientid",
-  CAMPAIGN_ID: "view_combined_event.campaignid",
-  JOB_GROUP_ID: "view_combined_event.jobgroupid",
-  DATE: "view_combined_event.date",
-}
 
 export const DEVICE_SIZES_PX = {
   MOBILE_SMALL: 320,

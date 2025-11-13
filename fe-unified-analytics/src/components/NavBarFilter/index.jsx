@@ -40,7 +40,7 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
 } from "../../constants/AppConstants";
-import { hasFilterLevelChanged } from "../MainApp/helpers"
+import { hasFilterLevelChanged } from "../../pages/helpers"
 import useDebounce from "../../utils/useDebounce";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";

@@ -50,7 +50,7 @@ import {
   SEEN_COPILOT_PROMO_LS_KEY,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
-import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
+import { hasFiltersChangedInSavedFilter } from "../helpers"
 import Mixpanel from "../../services/MixPanel";
 import {
   buildAdvancedFilterOptions,
