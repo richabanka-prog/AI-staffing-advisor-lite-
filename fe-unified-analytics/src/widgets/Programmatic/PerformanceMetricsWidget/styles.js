@@ -36,6 +36,7 @@ export const Body = styled.div`
   .Table__right-align {
     text-align: right;
     padding-right: 1rem;
+    white-space: nowrap;
   }
 `;
 export const PaginationContainer = styled.div`

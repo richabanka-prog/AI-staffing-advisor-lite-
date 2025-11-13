@@ -27,6 +27,7 @@ export const Title = styled.div`
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 1px;
+  word-break: break-word;
 `
 export const Body = styled.div`
   display: flex;

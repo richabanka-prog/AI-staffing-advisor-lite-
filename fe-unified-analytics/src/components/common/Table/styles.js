@@ -93,5 +93,6 @@ export const Table = styled.div`
   .right-aligned {
     text-align: right;
     padding-right: 0.8rem;
+    white-space: nowrap;
   }
 `;

@@ -44,6 +44,11 @@ const CURRENCY_LIST_OBJ = {
     currencyName: "Singapore Dollar",
     currencySymbol: "S$",
   },
+  ars: {
+    currencyKey: "ars",
+    currencyName: "Argentine Peso",
+    currencySymbol: "Arg$",
+  },
   // brl: {
   //   currencyKey: "brl",
   //   currencyName: "Brazilian Real",
