@@ -27,6 +27,7 @@ const CURRENCY_ICON_MAP = {
   [CURRENCY_KEYS.AUSTRALIAN_DOLLAR]: "dollar",
   [CURRENCY_KEYS.SINGAPORE_DOLLAR]: "dollar",
   [CURRENCY_KEYS.MEXICAN_PESO]: "dollar",
+  [CURRENCY_KEYS.ARGENTINE_PESO]: "dollar",
 };
 
 const getExchangeVisibility = (value, handleChange) => {

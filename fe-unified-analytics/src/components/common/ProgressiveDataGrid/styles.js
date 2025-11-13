@@ -29,6 +29,7 @@ export const LabelText = styled.div`
   color: #374151;
   font-size: 0.8rem;
   font-weight: 400;
+  word-break: break-word;
 `;
 
 export const LabelTextContainer = styled.div`
