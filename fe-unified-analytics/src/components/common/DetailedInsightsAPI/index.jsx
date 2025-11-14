@@ -28,7 +28,7 @@ import {
   processWidgetData,
   parseDownloadedFile
 } from './helpers';
-import { downloadWidget } from '../../../services/apis';
+import { downloadWidget } from '../../../apiHandlers/common';
 import Mixpanel from '../../../services/MixPanel';
 import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';

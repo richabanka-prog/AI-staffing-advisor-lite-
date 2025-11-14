@@ -1,5 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
-import { downloadPredictiveAnalyticsTableReport } from "../../../../../services/apis";
+import { downloadPredictiveAnalyticsTableReport } from "../../../../../apiHandlers/predictiveAnalytics";
 
 export const downloadCSV = async (csvData, selectedTab, format) => {
   const href = window.URL.createObjectURL(csvData.data);

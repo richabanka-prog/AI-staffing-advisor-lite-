@@ -17,12 +17,11 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { buildPayload, getOrderedWidgets, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, HIRING_FUNNEL_WIDGET_IDENTIFIER, SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER } from "./helpers";
-import { HIRING_ANALYTICS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { downloadWidget } from "../../services/apis";
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
-
+import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
+import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
+import { useGlobalDataStore } from "../../stores/global";
+import { downloadWidget } from "../../apiHandlers/common";
+import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";

@@ -1,6 +1,6 @@
 import { useQuery } from 'react-query';
 
-import { getPublisherSuggestions } from '../services/apis';
+import { getPublisherSuggestions } from '../apiHandlers/publishers';
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 import { ACCESS_TOKEN_LS_KEY, LOOKER_ACCESS_TOKEN_LS_KEY } from '../constants/AppConstants';
 

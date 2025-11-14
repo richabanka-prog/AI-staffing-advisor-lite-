@@ -3,7 +3,7 @@ import { useQuery } from 'react-query';
 import {
   getJobNameSuggestions,
   getJobScore,
-} from '../services/apis';
+} from '../apiHandlers/jobs';
 import { ACCESS_TOKEN_LS_KEY } from '../constants/AppConstants';
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 

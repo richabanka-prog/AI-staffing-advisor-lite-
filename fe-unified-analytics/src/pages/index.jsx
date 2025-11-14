@@ -81,7 +81,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../stores/global";
 import { getSections } from "../components/common/Sidebar/helpers";
 import { useFetchRoadmapFeatures } from "../api/roadmap";
 import { CONVERSATIONAL_BOT_ID } from "../constants/Environment";
-import { getAccessToken } from "../services/apis";
+import { getAccessToken } from "../apiHandlers/common";
 import { logoutAndValidate } from "../helpers/authHelpers";
 
 const Pages = () => {

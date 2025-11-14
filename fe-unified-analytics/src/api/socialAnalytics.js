@@ -1,5 +1,6 @@
 import { useQueries, useQuery } from "react-query"
-import { getSocialAnalyticsCampaigns, getSocialAnalyticsSuggestions, getWidgetData } from "../services/apis"
+import { getSocialAnalyticsCampaigns, getSocialAnalyticsSuggestions } from "../apiHandlers/socialAnalytics";
+import { getWidgetData } from "../apiHandlers/common";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers"
 import { ACCESS_TOKEN_LS_KEY, SOCIAL_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 

@@ -56,7 +56,7 @@ import {
 } from "../../api/careerSite";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
-import { downloadWidget } from "../../services/apis";
+import { downloadWidget } from "../../apiHandlers/common";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 
 const CareerAndJobSite = () => {

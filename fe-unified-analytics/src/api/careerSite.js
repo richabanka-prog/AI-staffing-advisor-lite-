@@ -1,6 +1,7 @@
 import { useQuery, useQueries } from 'react-query';
 
-import { getLookerData, getWidgetData } from '../services/apis';
+import { getLookerData } from '../services/apis';
+import { getWidgetData } from "../apiHandlers/common";
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 import {
   LOOKER_ACCESS_TOKEN_LS_KEY,

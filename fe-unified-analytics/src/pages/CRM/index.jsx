@@ -37,7 +37,7 @@ import {
 } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-import { downloadWidget } from "../../services/apis";
+import { downloadWidget } from "../../apiHandlers/common";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 
 const CRM = () => {

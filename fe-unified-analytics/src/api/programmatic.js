@@ -1,6 +1,7 @@
 import { useQuery, useQueries } from "react-query";
 
-import { getEntityCount, getWidgetData } from "../services/apis";
+import { getEntityCount } from "../apiHandlers/programmatic";
+import { getWidgetData } from "../apiHandlers/common";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants";
 

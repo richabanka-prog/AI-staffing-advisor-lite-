@@ -61,7 +61,7 @@ import { useFetchWidgetData } from "../../api/detailedInsights";
 import { useFetchProgrammaticWidgetData, useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-import { downloadWidget } from "../../services/apis";
+import { downloadWidget } from "../../apiHandlers/common";
 import Mixpanel from "../../services/MixPanel";
 
 const JobCompensation = () => {

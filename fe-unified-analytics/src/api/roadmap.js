@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "react-query";
-import { getRoadmapFeature, getRoadmapFeatures, voteRoadmapFeature } from "../services/apis";
+import { getRoadmapFeature, getRoadmapFeatures, voteRoadmapFeature } from "../apiHandlers/roadmap";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 

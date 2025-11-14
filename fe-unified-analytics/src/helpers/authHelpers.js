@@ -9,7 +9,7 @@ import {
 } from "../constants/AppConstants";
 import { ACCOUNTS_APP_URL } from "../constants/Environment";
 import Mixpanel from "../services/MixPanel";
-import { getAccessToken } from "../services/apis";
+import { getAccessToken } from "../apiHandlers/common";
 import { getItemFromLocalStorage, removeItemFromLocalStorage, setItemInLocalStorage } from "./localStorageHelpers";
 
 export const fetchAndSaveAccessToken = async () => {

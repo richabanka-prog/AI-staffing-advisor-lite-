@@ -2,13 +2,24 @@ import { useQuery, useQueries } from 'react-query';
 
 import {
   getAccessToken,
-  getLookerAccessToken,
-  getLookerEmbeddedURL,
+  // getLookerAccessToken,
+  getLookerEmbedURL,
   getHierarchyData,
-  getEntityCount,
-  getLookerData,
-  getProductsForUser,
+  // getEntityCount,
+  // getLookerData,
+  getProducts,
   getUserMetadata
+} from '../apiHandlers/common';
+
+import {
+  // getAccessToken,
+  getLookerAccessToken,
+  // getLookerEmbeddedURL,
+  // getHierarchyData,
+  // getEntityCount,
+  // getLookerData,
+  // getProductsForUser,
+  // getUserMetadata
 } from '../services/apis';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/localStorageHelpers';
 import {
@@ -68,7 +79,7 @@ export const useFetchLookerAccessToken = () => {
 export const useFetchProducts = () => {
   return useQuery(
     ["products"],
-    getProductsForUser,
+    getProducts,
     {
       staleTime: Infinity,
       retry: 1,
@@ -106,7 +117,7 @@ export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
   return useQuery(
     ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
     () => (
-      getLookerEmbeddedURL(productId, params)
+      getLookerEmbedURL(productId, params)
     ),
     {
       staleTime: 0,

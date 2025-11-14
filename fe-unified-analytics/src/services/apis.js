@@ -12,48 +12,52 @@ import {
 } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 
-export const getAccessToken = (payload) => {
-  return userClient.post("/account/token", payload, {
-    headers: {
-      refreshToken: getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY),
-    },
-  });
-};
+// export const getSocialAnalyticsCampaigns = (clientId) => {
+//   return unifiedServiceClient.get(`/social-analytics/clients/${clientId}/campaign-mapping`, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//   });
+// };
 
-export const getProductsForUser = () => {
-  return unifiedServiceClient.get("/products", {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
+// export const getSocialAnalyticsSuggestions = ({
+//   accountId,
+//   subaccountId,
+//   clientId
+// }) => {
+//   return unifiedServiceClient.get(`/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/segment-suggestions`, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//   });
+// };
 
-export const getUserMetadata = () => {
-  return unifiedServiceClient.get("/user/metadata", {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
+// export const getPredictiveAnalyticsInsightsAndRecommendations = (payload, params) => {
+//   return unifiedServiceClient.post(`/predictive-analytics/insights-and-recommendations`, payload, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+//     },
+//     params
+//   });
+// };
 
-export const getWidgetData = ({ productId, payload, apiIdentifier, params, suffix }) => {
-  return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`, payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-    },
-    params
-  });
-};
+// export const getPredictiveAnalyticsSuggestions = (payload, params) => {
+//   return unifiedServiceClient.post(`/predictive-analytics/suggestions/v2`, payload, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+//     },
+//     params
+//   });
+// };
 
-export const downloadWidget = ({ payload, apiIdentifier, params, productId }) => {
-  return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}/reports`, payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
-    },
-    responseType: "blob",
-    params
-  });
-};
+// export const getPredictiveAnalyticsClientSettings = (params) => {
+//   return unifiedServiceClient.get(`/predictive-analytics/clients/${params?.[LOOKER_FILTER_KEYS.CLIENT_ID]}/settings`, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+//     },
+//     params
+//   });
+// };
 
 export const getReportsData = ({ payload, apiIdentifier, params }) => {
   return unifiedServiceClient.post(`/reports/${apiIdentifier}`, payload, {
@@ -173,26 +177,17 @@ export const getLookerAccessToken = () => {
   });
 };
 
-export const getHierarchyData = (productId) => {
-  const url = `/${productId}/hierarchy`
-  return unifiedServiceClient.get(url, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-}
-
-export const getEntityCount = (payload, pageType) => {
-  return unifiedServiceClient.post(
-    `/programmatic/entity-count/summary?pageType=${pageType}`,
-    payload,
-    {
-      headers: {
-        accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-      },
-    }
-  );
-};
+// export const getEntityCount = (payload, pageType) => {
+//   return unifiedServiceClient.post(
+//     `/programmatic/entity-count/summary?pageType=${pageType}`,
+//     payload,
+//     {
+//       headers: {
+//         accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//       },
+//     }
+//   );
+// };
 
 export const getLookerData = (payload, params) => {
   return lookerApiClient.post("queries/run/json", payload, {
@@ -243,65 +238,65 @@ export const getCIFFields = (clientId) => {
   });
 };
 
-export const getJobNameSuggestions = (params) => {
-  return unifiedServiceClient.get("/programmatic/jobs/job-type-ahead", {
-    headers: {
-      AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-    params,
-  });
-};
+// export const getJobNameSuggestions = (params) => {
+//   return unifiedServiceClient.get("/programmatic/jobs/job-type-ahead", {
+//     headers: {
+//       AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//     params,
+//   });
+// };
 
-export const getPublisherSuggestions = (params) => {
-  return unifiedServiceClient.get("/programmatic/publishers/typeahead", {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-    params,
-  });
-};
+// export const getPublisherSuggestions = (params) => {
+//   return unifiedServiceClient.get("/programmatic/publishers/typeahead", {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//     params,
+//   });
+// };
 
-export const getJobScore = (clientId, jobId) => {
-  return jobLocationServiceClient.get(`/client/${clientId}/job/${jobId}`, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
+// export const getJobScore = (clientId, jobId) => {
+//   return jobLocationServiceClient.get(`/client/${clientId}/job/${jobId}`, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//   });
+// };
 
-export const getFilters = (params) => {
-  return unifiedAnalyticsClient.get("/filters", {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-    params,
-  });
-};
+// export const getFilters = (params) => {
+//   return unifiedAnalyticsClient.get("/filters", {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//     params,
+//   });
+// };
 
-export const createFilter = (payload) => {
-  return unifiedAnalyticsClient.post("/filters", payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    }
-  });
-};
+// export const createFilter = (payload) => {
+//   return unifiedAnalyticsClient.post("/filters", payload, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     }
+//   });
+// };
 
-export const editFilter = ({ filterId, payload }) => {
-  return unifiedAnalyticsClient.put(`/filter/${filterId}`, payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
+// export const editFilter = ({ filterId, payload }) => {
+//   return unifiedAnalyticsClient.put(`/filter/${filterId}`, payload, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//   });
+// };
 
-export const deleteFilter = ({ filterId, params }) => {
-  return unifiedAnalyticsClient.delete(`/filter/${filterId}`, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-    params,
-  });
-};
+// export const deleteFilter = ({ filterId, params }) => {
+//   return unifiedAnalyticsClient.delete(`/filter/${filterId}`, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//     params,
+//   });
+// };
 
 export const getScheduledReports = () => {
   return unifiedServiceClient.get("scheduled-plans", {
@@ -363,35 +358,35 @@ export const deleteScheduledReportForReports = (scheduleId) => {
 }
 
 // Roadmap APIs
-export const getRoadmapFeatures = (status, page = 0, size = 10) => {
-  return unifiedServiceClient.get("/roadmap/features", {
-    params: {
-      status,
-      page,
-      size,
-    },
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
+// export const getRoadmapFeatures = (status, page = 0, size = 10) => {
+//   return unifiedServiceClient.get("/roadmap/features", {
+//     params: {
+//       status,
+//       page,
+//       size,
+//     },
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//   });
+// };
 
-export const voteRoadmapFeature = (payload) => {
-  const { featureId, isLike } = payload;
-  return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`, {}, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
+// export const voteRoadmapFeature = (payload) => {
+//   const { featureId, isLike } = payload;
+//   return unifiedServiceClient.post(`/roadmap/features/${featureId}/${isLike ? "like" : "dislike"}`, {}, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//   });
+// };
 
-export const getRoadmapFeature = (featureId) => {
-  return unifiedServiceClient.get(`/roadmap/${featureId}`, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
+// export const getRoadmapFeature = (featureId) => {
+//   return unifiedServiceClient.get(`/roadmap/${featureId}`, {
+//     headers: {
+//       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+//     },
+//   });
+// };
 
 // Insights APIs
 

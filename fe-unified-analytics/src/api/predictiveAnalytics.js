@@ -3,7 +3,6 @@ import {
   getPredictiveAnalyticsClientSettings,
   getPredictiveAnalyticsInsightsAndRecommendations,
   getPredictiveAnalyticsSuggestions,
-  getWidgetData,
   updatePredictiveAnalyticsSettings,
   getPredictiveAnalyticsDateRange,
   getPredictiveAnalyticsSuggestionsV2

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 
-import { createFilter, deleteFilter, editFilter, getFilters } from '../services/apis';
+import { createFilter, deleteFilter, editFilter, getFilters } from '../apiHandlers/filters';
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 import { ACCESS_TOKEN_LS_KEY, EMAIL_LS_KEY } from '../constants/AppConstants';
 
