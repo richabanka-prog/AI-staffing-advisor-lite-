@@ -1,5 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import {
+  startOfMonth,
+  isSameDay,
+  isAfter,
+  subMonths,
+} from "date-fns";
 import { useShallow } from 'zustand/react/shallow';
 
 import {
@@ -27,32 +33,27 @@ import BottomModal from '../common/BottomModal';
 import ColumnSelection from '../ColumnSelection';
 import ColumnSelectionMobileView from '../ColumnSelection/Mobile';
 
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import {
-  DEVICE_SIZES_PX,
-  LOOKER_FILTER_KEYS
-} from "../../constants/AppConstants";
-import {
-  JOB_PERFORMANCE_COLUMN_DEFAULTS,
-  JOB_PERFORMANCE_DIMENSION_GROUPS,
   JOB_PERFORMANCE_REPORT_TITLE,
-  JOB_PERFORMANCE_VIEW,
+  REPORTS_CONFIG_MAP,
 } from "../../constants/ReportsConstants"
-import { useFetchCIFFields, useFetchJobPerformanceData, useFetchJobPerformanceMetrics } from '../../api/reports';
-import { formatNumberThousandSeparated, formatUAData, parseCurrency, parseFilterExpressions } from "../../utils/helpers"
+import { useFetchCIFFields, useFetchConversionMetrics, useFetchReportData } from '../../api/reports';
+import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency, parseFilterExpressions } from "../../utils/helpers"
 import {
-  getJobFields,
-  parseLookerFilters as parseJobLookerFilters,
-  buildJobPayload,
-  withAdvancedFilters,
-  buildJobMetricsPayload as buildMetricPayload,
-  parseJobLookerFilters as parseLookerFiltersForMetric,
+  buildApi,
+  buildConversionMetricsPayload,
+  REPORT_API_IDENTIFIER,
 } from './helpers';
-import { parseColumnSelected, parseMetrics } from '../../pages/Reports/helpers';
-import { useGlobalDataStore } from '../../stores/global';
-
-const JOB_PERFORMANCE_PARSE_KEY = "job_performance.conversion_type"
-const JOB_PERFORMANCE_TYPE_KEY = "job_performance.conversion"
-const CURRENCY_KEY = "job_performance.currency"
+import {
+  getDimensionFilters,
+  parseColumnOrder,
+  parseColumnSelected,
+  parseMetrics
+} from '../../pages/Reports/helpers';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
+import { parseColumnsForTable } from '../../pages/Reports/apiHelpers';
+import { parseDateToCurrentTimezone } from '../../utils/dateHelpers';
 
 const JobLevelBreakdown = ({
   jobGroupDetails,
@@ -61,168 +62,191 @@ const JobLevelBreakdown = ({
 }) => {
   let [searchParams] = useSearchParams()
   let navigate = useNavigate();
-  let location = useLocation()
 
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
+  const { reports } = useGlobalDataStore(useShallow((state) => ({
+    reports: state.reports,
+  })))
+
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
   })))
 
   const [advancedFilters, setAdvancedFilters] = useState([])
-  const [advancedFiltersForApi, setAdvancedFiltersForApi] = useState(null)
   const [columnSelections, setColumnSelections] = useState(null)
   const [isColumnSelectionOpen, toggleColumnSelection] = useState(false)
+  const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false)
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
-  const [pinnedColumns, setPinnedColumns] = useState([])
   const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
-
-  const jgDetails = useMemo(() => {
-    if (!!location?.state) {
-      return location.state
-    } else if (!!jobGroupDetails) {
-      return {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.AGENCY_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
-        [LOOKER_FILTER_KEYS.DATE]: jobGroupDetails[LOOKER_FILTER_KEYS.DATE],
-        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: jobGroupDetails[LOOKER_FILTER_KEYS.CURRENCY_RATE],
-        [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: jobGroupDetails[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY],
-      }
-    }
-    return null
-  }, [jobGroupDetails, location])
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
   } = useFetchCIFFields(jobGroupDetails?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
-  const {
-    data: { data: jobMetrics = [] } = {},
-    isLoading: isJobMetricsLoading,
-  } = useFetchJobPerformanceMetrics(
-    buildMetricPayload(jgDetails, "job", "job", models),
-    parseLookerFiltersForMetric(jgDetails, "job")
-  );
-
-  const jobMetricKeys = useMemo(() => {
-    return parseMetrics(jobMetrics, JOB_PERFORMANCE_PARSE_KEY, JOB_PERFORMANCE_TYPE_KEY, JOB_PERFORMANCE_REPORT_TITLE)
-  }, [jobMetrics])
-
   const advancedFilterOptions = useMemo(() => {
     const cifs = Object.entries(cifFields || {})
-    let jobFilters = [
-      ...getJobFields().map(item => ({
-        ...item,
-        key: item.name,
-        filter: item.field,
-        suggestionsEnabled: true
-      }))
-    ]
-    if (!!cifs?.length) {
-      const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key, filter: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif_${value.split("cif")[1]}` }))
+    let jobFilters = []
+    const config = REPORTS_CONFIG_MAP[JOB_PERFORMANCE_REPORT_TITLE]
+    if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...cifs?.map(item => ({
+        ...getDimensionFilters(config.DIMENSIONS, config.JOB_NODES_LOCATION, showPublisherFilter).map(item => ({
           ...item,
-          enabled: true,
-          field: item.key,
+          key: item.name,
+          filter: item.field,
+          parseKey: item.name,
           suggestionsEnabled: true
-        })),
+        }))
       ]
     }
+    if (!!cifs?.length) {
+      const cifs = Object.entries(cifFields).map(([key, value]) => ({
+        name: key,
+        key: `${config.PREFIX}_${value.split("cif")[1]}`,
+        columnFilterKey: `${config.PREFIX}Param${value.split("cif")[1]}`,
+        enabled: true,
+        field: `${config.PREFIX}${value.split("cif")[1]}`,
+        filter: `${config.PREFIX}${value.split("cif")[1]}`,
+        parseKey: key,
+        suggestionsEnabled: true
+      }))
+      jobFilters = [
+        ...jobFilters,
+        ...cifs,
+      ]
+    }
+
     return jobFilters
   }, [showPublisherFilter, cifFields])
 
-  const dimensions = useMemo(() => {
-    let dimensions = JOB_PERFORMANCE_DIMENSION_GROUPS.slice(0, 3)
-    if (!!Object.entries(cifFields || {})?.length) {
-      const cifs = Object.entries(cifFields).map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
-      const jobAdditonalFields = {
-        title: "Job additional nodes",
-        options: cifs
+  const combinedFilters = useMemo(() => {
+    if (!jobGroupDetails || !globalFilters) return null
+
+    let useOldNewTable = "OLD"
+    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
+    if (!!startDate) {
+      const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
+      if (isSameDay(startDate, threeMonthsAgo) || isAfter(startDate, threeMonthsAgo)) {
+        useOldNewTable = "NEW"
       }
-      dimensions.push(jobAdditonalFields)
+    }
+    const {
+      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+      [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
+      [LOOKER_FILTER_KEYS.DATE]: dateGlobal,
+      ...filters
+    } = globalFilters
+
+    const combined = {
+      ...filters,
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.AGENCY_ID],
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
+      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
+      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
+      date,
+      useOldNewTable,
+    }
+
+    if (!advancedFilters?.length) return combined
+
+    const advancedFilersMap = advancedFilters
+      .map((item) => ({
+        ...item,
+        ...advancedFilterOptions.find((i) => i.name === item.key),
+      }))
+      .reduce(
+        (acc, item) => ({
+          ...acc,
+          ...parseFilterExpressions(item, advancedFilterOptions),
+        }),
+        {}
+      );
+    return { ...combined, ...advancedFilersMap };
+  }, [
+    globalFilters,
+    advancedFilters,
+    advancedFilterOptions,
+    jobGroupDetails,
+  ]);
+
+  const {
+    data: { data: { data: conversionMetricKeys = [] } = {} } = {},
+    isLoading: isConversionMetricsLoading,
+  } = useFetchConversionMetrics(
+    buildConversionMetricsPayload({ filters: combinedFilters }),
+  );
+
+  const jobMetricKeys = useMemo(() => {
+    return parseMetrics({ metrics: conversionMetricKeys, type: JOB_PERFORMANCE_REPORT_TITLE })
+  }, [conversionMetricKeys])
+
+  const dimensions = useMemo(() => {
+    const config = REPORTS_CONFIG_MAP[JOB_PERFORMANCE_REPORT_TITLE]
+    let dimensions = config.DIMENSIONS
+    if (!!config.PREFIX) {
+      if (!!Object.entries(cifFields || {})?.length) {
+        const cifs = Object.entries(cifFields).map(([key, value]) => ({
+          name: key,
+          key: `${config.PREFIX}${value.split("cif")[1]}`,
+          columnFilterKey: `${config.PREFIX}Param${value.split("cif")[1]}`
+        }))
+        const jobAdditonalFields = {
+          title: "Job additional nodes",
+          options: cifs
+        }
+        dimensions = [...dimensions.slice(0, config.JOB_NODES_LOCATION), jobAdditonalFields, ...dimensions.slice(config.JOB_NODES_LOCATION)]
+      }
     }
     if (showPublisherFilter) {
       return dimensions
     }
-    if (!dimensions) {
-      return null;
-    }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
   }, [showPublisherFilter, cifFields])
 
-
   const columnsSelected = useMemo(() => {
-    const metricKeys = jobMetricKeys
-    if (!metricKeys?.length) return columnSelections
-    if (!dimensions?.length) return columnSelections
+    if (isConversionMetricsLoading || !dimensions?.length || !columnSelections) return null
 
-    if (!columnSelections) {
-      return {
-        dimensions: JOB_PERFORMANCE_COLUMN_DEFAULTS.dimensions,
-        metrics: JOB_PERFORMANCE_COLUMN_DEFAULTS.metrics
-      }
-    }
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
-    const selectedMetrics = parseColumnSelected(metricKeys, columnSelections, "metrics")
-    return {
-      dimensions: selectedDimensions,
-      metrics: selectedMetrics
-    }
-  }, [columnSelections, jobMetrics])
+    const selectedMetrics = parseColumnSelected(jobMetricKeys, columnSelections, "metrics")
+    const order = parseColumnOrder({ dimensions: selectedDimensions, metrics: selectedMetrics, order: columnSelections?.order })
 
-  const colselections = useMemo(() => {
-    if (!columnsSelected) return null
-    const selectedDimensions = columnsSelected.dimensions
-    const selectedMetrics = columnsSelected.metrics.flatMap(item => item.options.map(i => ({ ...i })))
     return {
       dimensions: selectedDimensions,
-      metrics: selectedMetrics
+      metrics: selectedMetrics,
+      order
     }
-  }, [columnsSelected])
+  }, [columnSelections, jobMetricKeys, dimensions, isConversionMetricsLoading])
 
   const {
-    data: { data = [] } = {},
+    data: { data: { data: data = [] } = {} } = {},
     isLoading: isDataLoading,
-  } = useFetchJobPerformanceData(
-    buildJobPayload(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions, models),
-    parseJobLookerFilters(withAdvancedFilters(jgDetails, advancedFiltersForApi), colselections, advancedFilterOptions)
-  );
-
-  const cifDimensions = useMemo(() => {
-    const fields = Object.entries(cifFields || {})
-    if (!!fields?.length) {
-      const cifs = fields.map(([key, value]) => ({ id: key, name: key, key: `job_performance.cif_${value.split("cif")[1]}`, filterKey: `job_performance.cif${value.split("cif")[1]}` }))
-      return cifs
-    }
-    return []
-  }, [cifFields])
+  } = useFetchReportData(
+    buildApi({
+      filters: combinedFilters,
+      columns: columnsSelected,
+      advancedFilterOptions,
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+    })
+  )
 
   const columns = useMemo(() => {
-    if (!colselections?.dimensions || !colselections?.metrics) return []
+    if (!columnsSelected?.dimensions || !columnsSelected?.metrics) return []
 
-    const currency = (() => {
-      for (let i = 0; i < data.length; i++) {
-        if (!!data[i]?.[CURRENCY_KEY]) {
-          return data[i][CURRENCY_KEY]
-        }
-      }
-    })()
+    const currency = getCurrencySign(data, REPORTS_CONFIG_MAP[JOB_PERFORMANCE_REPORT_TITLE].CURRENCY_KEY)
 
-    const dimensions = colselections.dimensions.flatMap(item => item.options.map(opt => ({ label: opt.name, dataTargetKey: opt.key })))
-    const metrics = colselections.metrics.map(item => ({ label: item.name, dataTargetKey: item.key }))
+    const { dimensions, metrics } = parseColumnsForTable({ dimensions: [columnsSelected?.order[0]], metrics: [columnsSelected?.order[1]] })
+
+    if (!dimensions?.length && !metrics?.length) return []
 
     return [
       ...dimensions.map((item, index) => ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
-
-        id: `${JSON.stringify(item)}`,
+        id: JSON.stringify(item),
         backgroundColor: "linear-gradient(0deg, #F9FAFB, #F9FAFB),linear-gradient(0deg, #E8E8E8, #E8E8E8)",
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`
@@ -231,9 +255,9 @@ const JobLevelBreakdown = ({
           }
           return (index === 0 || index === 1) ? <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div> : formatted
         },
-        sortingFn: "alphanumeric"
+        sortingFn: item.sortingFn || "alphanumeric"
       })),
-      ...metrics.map((item, index) => ({
+      ...metrics.map(item => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
@@ -250,12 +274,10 @@ const JobLevelBreakdown = ({
         sortingFn: "alphanumeric"
       }))
     ]
-  }, [data, colselections])
+  }, [data, columnsSelected])
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters)
-    const combined = filters?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
-    setAdvancedFiltersForApi(combined)
   }
 
   const handleColumnSelection = (columns) => {
@@ -266,12 +288,32 @@ const JobLevelBreakdown = ({
   useEffect(() => {
     if (!!advancedFiltersFromParent) {
       setAdvancedFilters(af => [...af, ...advancedFiltersFromParent.filter(item => !!advancedFilterOptions.find(i => i.name === item.key))])
-      const combined = advancedFiltersFromParent?.reduce((acc, item) => ({ ...acc, ...parseFilterExpressions(item, advancedFilterOptions) }), {})
-      setAdvancedFiltersForApi(combined)
     }
-  }, [advancedFiltersFromParent, advancedFilterOptions, cifDimensions])
+  }, [advancedFiltersFromParent, advancedFilterOptions])
 
-  if (!Object.keys(jgDetails || {})?.length) return null;
+  useEffect(() => {
+    if (!!isInitialColumnsSet) return
+
+    if (isConversionMetricsLoading) return
+
+    const config = REPORTS_CONFIG_MAP[JOB_PERFORMANCE_REPORT_TITLE]
+    const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
+      .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? showPublisherFilter : true)
+    const defaultMetrics = config.DEFAULT_COLUMNS.metrics
+    const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
+    setColumnSelections({
+      dimensions: defaultDimensions,
+      metrics: defaultMetrics,
+      order
+    })
+    toggleInitialColumnsSet(true)
+  }, [
+    isInitialColumnsSet,
+    isConversionMetricsLoading,
+    showPublisherFilter
+  ])
+
+  if (!Object.keys(combinedFilters || {})?.length) return null;
 
   return (
     <JgBreakdownContainer>
@@ -295,8 +337,6 @@ const JobLevelBreakdown = ({
       </Header>
       <AdvancedFilters
         filters={advancedFilterOptions}
-        view={JOB_PERFORMANCE_VIEW}
-        cifDimensions={cifDimensions}
         onChange={handleFilterSelection}
         showPublisherFilter={showPublisherFilter}
         value={advancedFilters}
@@ -310,9 +350,8 @@ const JobLevelBreakdown = ({
             className="Job-breakdown__SearchBox"
             onChange={setSearchText}
           />
-          <Button onClick={() => {
-            window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? setIsColumnSelectionBottomModalOpen(true) : toggleColumnSelection(!isColumnSelectionOpen)
-          }}
+          <Button
+            onClick={() => toggleColumnSelection(!isColumnSelectionOpen)}
             disabled={isDataLoading}
           >
             <Icon name="column" />
@@ -327,9 +366,6 @@ const JobLevelBreakdown = ({
                 columns={columns}
                 searchText={searchText}
                 page={page}
-                className={window.innerWidth > DEVICE_SIZES_PX.MOBILE ? "JobBreakdownTable" : ""}
-                pinnedColumns={pinnedColumns}
-                onPinnedColumnsChange={setPinnedColumns}
                 onPageCountChange={(count) => {
                   setPageCount(count)
                   setPage(1)
@@ -350,7 +386,7 @@ const JobLevelBreakdown = ({
           )
         }
         {
-          (isDataLoading || isJobMetricsLoading) && (
+          (isDataLoading || isConversionMetricsLoading) && (
             <LoaderContainer>
               <Loader size="medium" />
             </LoaderContainer>

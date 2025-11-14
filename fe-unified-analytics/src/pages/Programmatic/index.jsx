@@ -22,7 +22,7 @@ import EntityCountSummaryData from "../../components/EntityCountSummaryData";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
-// import JobLevelBreakdown from "../../components/JobLevelBreakdown";
+import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 import Loader from "../../components/common/Loader";
 import Upgrade from "../Upgrade";
 import DetailedInsightsFigmaEmbed from "../../components/SalesDemo/DetailedInsightsFigmaEmbed";
@@ -468,7 +468,7 @@ export const Programmatic = ({
           </>
         )
       }
-      {/* {isJobBreakdownOpen && (
+      {isJobBreakdownOpen && (
         <Modal onClose={() => toggleJobBreakdown(false)}>
           <Dialog
             subtitle={`Job group : ${jobGroupDetails?.jobGroupName || ""}`}
@@ -482,7 +482,7 @@ export const Programmatic = ({
             />
           </Dialog>
         </Modal>
-      )} */}
+      )}
     </ProgrammaticContainer>
   );
 }
