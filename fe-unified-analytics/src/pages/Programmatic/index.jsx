@@ -128,11 +128,9 @@ export const Programmatic = ({
         periodOverPeriodUseOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
 
     if (!advancedFilters.length) return {
-      ...filters,
-      date: dateGlobal,
+      ...globalFilters,
       weekStartDay: String(weekStart),
       defaultCountry,
       useOldNewTable,
@@ -154,8 +152,7 @@ export const Programmatic = ({
         {}
       );
     return {
-      ...filters,
-      date: dateGlobal,
+      ...globalFilters,
       ...combined,
       weekStartDay: String(weekStart),
       defaultCountry,

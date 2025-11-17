@@ -135,7 +135,6 @@ const JobLevelBreakdown = ({
     const {
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
       [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
-      [LOOKER_FILTER_KEYS.DATE]: dateGlobal,
       ...filters
     } = globalFilters
 
@@ -147,7 +146,6 @@ const JobLevelBreakdown = ({
       [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
       [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
       [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
-      date,
       useOldNewTable,
     }
 

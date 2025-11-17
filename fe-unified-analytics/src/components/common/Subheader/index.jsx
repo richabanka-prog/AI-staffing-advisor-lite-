@@ -82,8 +82,8 @@ const Subheader = ({
     }
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      Date: date,
-      dateProjectedSpend: toEndDate,
+      [LOOKER_FILTER_KEYS.DATE]: date,
+      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
     });
     onTrackMixPanelEvent(
       "Date filter selected",

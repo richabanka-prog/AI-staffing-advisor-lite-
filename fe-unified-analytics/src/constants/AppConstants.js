@@ -84,7 +84,7 @@ export const LOOKER_FILTER_KEYS = {
   JOB_GROUP_ID: "jobgroupId",
   DASHBOARD_ID: "dashboardId",
   CURRENCY_RATE: "currencyRate",
-  DATE: "Date",
+  DATE: "date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
   CUSTOM_DASHBOARD: "isCustomDashboard",
   FILTER_ID: "filterId",

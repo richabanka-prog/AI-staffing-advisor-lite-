@@ -7,7 +7,6 @@ import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const ADDITIONAL_FILTERS = [
   "useOldNewTable",
-  "date"
 ]
 
 const NOT_JOB_FIELDS = [

@@ -260,8 +260,8 @@ const Reports = ({
     }
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      Date: date,
-      dateProjectedSpend: toEndDate,
+      [LOOKER_FILTER_KEYS.DATE]: date,
+      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
     });
     onTrackMixPanelEvent(
       "Date filter selected",
@@ -457,7 +457,6 @@ const Reports = ({
       }
     }
     const {
-      [LOOKER_FILTER_KEYS.DATE]: dateGlobal,
       [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
       [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
       ...filters
@@ -465,7 +464,6 @@ const Reports = ({
 
     let combined = {
       ...filters,
-      date: dateGlobal,
       useOldNewTable,
     }
 
@@ -662,7 +660,7 @@ const Reports = ({
     } else {
       setSelectedDate(null)
     }
-  }, [globalFilters]);
+  }, [globalFilters, selectedTab]);
 
   useEffect(() => {
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)

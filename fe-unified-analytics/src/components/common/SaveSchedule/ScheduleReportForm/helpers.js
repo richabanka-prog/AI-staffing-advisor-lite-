@@ -214,19 +214,12 @@ export const getStateFromCronExpression = (cron) => {
 
 
 export const getDateRangeFromSchedule = (schedule, query) => {
-  const { filters_string, query_id } = schedule;
-  if (!!filters_string) {
-    const dateRangeOptionId = filters_string.split("&")?.find(item => item.startsWith(LOOKER_FILTER_KEYS.DATE))?.split("=")[1]?.replace(/\+/g, " ");
-    const dateRangeOption = DATE_RANGE_OPTIONS.find(item => item.value === dateRangeOptionId)
-    return dateRangeOption
+  const { selection } = schedule;
+  if (!!selection) {
+    const date = selection[LOOKER_FILTER_KEYS.DATE]
+    return DATE_RANGE_OPTIONS.find(item => item.value === date)
   }
-  if (!!query_id && !!query) {
-    const { filters, view } = query
-    const filterMap = Object.values(REPORTS_CONFIG_MAP).find(item => item.VIEW === view)?.GLOBAL_FILTERS
-    const dateRangeOptionId = filters?.[filterMap.DATE]?.replace(/\+/g, " ");
-    const dateRangeOption = DATE_RANGE_OPTIONS.find(item => item.value === dateRangeOptionId)
-    return dateRangeOption
-  }
+  return null
 }
 
 export const formatDayName = (dayAbbreviation) => {

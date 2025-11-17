@@ -189,6 +189,7 @@ const ScheduleReportForm = ({
 
   useEffect(() => {
     if (!!schedule) {
+      console.log({ schedule })
       const filters = schedule?.selection || {}
       // const dashboardKey = Object.entries(dashboards || {}).find(([key, value]) => value.id === schedule.lookml_dashboard_id)?.[0]
       const product = products.find(item => item.productKey === schedule?.product)
@@ -199,7 +200,7 @@ const ScheduleReportForm = ({
         frequency: {
           ...getStateFromCronExpression(schedule.crontab)
         },
-        // dateRange: getDateRangeFromSchedule(schedule, query),
+        dateRange: getDateRangeFromSchedule(schedule),
         destination: DESTINATION_OPTIONS.find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.type) || DESTINATION_OPTIONS[0],
         format: [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.format) || DB_FORMAT_OPTIONS[0]
       })

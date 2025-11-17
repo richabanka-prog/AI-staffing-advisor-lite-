@@ -51,7 +51,6 @@ export const buildPayload = ({
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    "date",
     "useOldNewTable"
   ]
 

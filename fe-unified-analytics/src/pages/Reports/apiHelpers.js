@@ -50,7 +50,6 @@ export const buildConversionMetricsPayload = ({ filters }) => {
   }
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {

@@ -46,8 +46,6 @@ const EmbeddedDashboard = ({
   let initializationDuration = null;
   let runDuration = null;
 
-
-
   const [initStartTimer, setInitStartTimer] = useState(false);
   const [initDbFinishTimer, setInitDbFinishTimer] = useState(false);
   const loadTimer = useRef(null);
@@ -60,6 +58,7 @@ const EmbeddedDashboard = ({
     window.lookerDashboardRef = d;
   };
 
+  console.log({ lookerFilter, localWidgetFilters })
   useEffect(() => {
     let lookerUrl = LOOKER_URL || "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`

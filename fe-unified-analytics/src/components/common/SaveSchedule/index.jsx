@@ -288,9 +288,14 @@ const SaveOrSchedule = ({
     try {
       if (!!payload) {
         const { selection, schedulePlanDestinations, ...existingSchedulePlan } = schedule;
-        let { once, ...body } = payload;
         const schedulePlan = { ...existingSchedulePlan, ...payload };
-        const reportRequest = { filters: selection || {} }
+        const reportRequest = {
+          filters: {
+            ...selection,
+            [LOOKER_FILTER_KEYS.DATE]: payload[LOOKER_FILTER_KEYS.DATE],
+            [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: payload[LOOKER_FILTER_KEYS.DATE]
+          }
+        }
         await editSchedule({ payload: { reportRequest, schedulePlan }, scheduleId: schedule.id });
         alert("Schedule updated successfully");
         toggleScheduleModal(false);
