@@ -145,9 +145,6 @@ const DataTable = ({
     } else if (type === "header") {
       let left = 0
       const cells = header.headers
-      // if (index === 3 || index === 2) {
-      //   console.log({ cells, columns, isPinned: columns[index].isPinned, size: cells.find(item => item.index === index).column.getSize() })
-      // }
       for (let i = 0; i < index; i++) {
         const isPinned = columns[index].isPinned
         const size = cells.find(item => item.index === index).column.getSize()
