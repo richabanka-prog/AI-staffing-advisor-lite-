@@ -218,7 +218,10 @@ const SaveOrSchedule = ({
     }
   }
 
-  const handleScheduleCreateForReports = async ({ [LOOKER_FILTER_KEYS.DATE]: date, ...payload }) => {
+  const handleScheduleCreateForReports = async ({
+    [LOOKER_FILTER_KEYS.DATE]: date,
+    ...payload
+  }) => {
     try {
       if (!!payload) {
         const config = REPORTS_API_CONFIG_MAP[selectedTab]
@@ -231,6 +234,7 @@ const SaveOrSchedule = ({
           reportId
         })
         reportRequest.filters.date = date;
+        reportRequest.filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
         const schedulePayload = {
           reportRequest,
           schedulePlan: payload
@@ -252,7 +256,10 @@ const SaveOrSchedule = ({
   const handleScheduleCreateForDb = async (payload) => {
     try {
       if (!!payload) {
-        const { [LOOKER_FILTER_KEYS.DATE]: date, ...schedulePlan } = { ...payload };
+        const {
+          [LOOKER_FILTER_KEYS.DATE]: date,
+          ...schedulePlan
+        } = { ...payload };
         const reportRequest = {
           filters: buildSchedulePayloadForFilters({
             filters,

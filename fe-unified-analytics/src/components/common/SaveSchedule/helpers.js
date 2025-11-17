@@ -21,6 +21,7 @@ export const buildSchedulePayloadForFilters = ({ filters, advancedFilterOptions 
     return acc
   }, {})
   filterMap["date"] = date
+  filterMap[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = date
 
   return filterMap
 }
