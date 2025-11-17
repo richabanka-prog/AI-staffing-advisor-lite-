@@ -57,7 +57,7 @@ import { getItemFromLocalStorage } from '../../../../helpers/commonHelper';
 import { searchHierarchyData } from '../../../../utils/searchHelpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';
-import { useFetchLookerQueryMap, useFetchQuery } from '../../../../api/schedules';
+// import { useFetchLookerQueryMap, useFetchQuery } from '../../../../api/schedules';
 
 const ScheduleReportForm = ({
   schedule,
@@ -83,16 +83,16 @@ const ScheduleReportForm = ({
     currentProduct: state.currentProduct,
   })))
 
-  const {
-    data: { data: lookerQueryMap = [] } = {},
-    isLoading: isLookerQueryMapLoading
-  } = useFetchLookerQueryMap()
+  // const {
+  //   data: { data: lookerQueryMap = [] } = {},
+  //   isLoading: isLookerQueryMapLoading
+  // } = useFetchLookerQueryMap()
 
-  const querySlug = lookerQueryMap?.find(item => item.queryId === schedule?.query_id)?.querySlug
+  // const querySlug = lookerQueryMap?.find(item => item.queryId === schedule?.query_id)?.querySlug
 
-  const {
-    data: { data: query = {} } = {},
-  } = useFetchQuery(querySlug)
+  // const {
+  //   data: { data: query = {} } = {},
+  // } = useFetchQuery(querySlug)
 
   const [formState, setFormState] = useState({
     name: "",
@@ -190,14 +190,14 @@ const ScheduleReportForm = ({
     }
     const filters_string = !!schedule && !!schedule.filters_string
       ? (() => {
-          const params = new URLSearchParams(
-            schedule.filters_string.startsWith("?")
-              ? schedule.filters_string.slice(1)
-              : schedule.filters_string
-          );
-          params.set(LOOKER_FILTER_KEYS.DATE, formState?.dateRange?.value);
-          return `?${params.toString()}`;
-        })()
+        const params = new URLSearchParams(
+          schedule.filters_string.startsWith("?")
+            ? schedule.filters_string.slice(1)
+            : schedule.filters_string
+        );
+        params.set(LOOKER_FILTER_KEYS.DATE, formState?.dateRange?.value);
+        return `?${params.toString()}`;
+      })()
       : `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`;
 
     const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
@@ -206,7 +206,7 @@ const ScheduleReportForm = ({
     const payload = {
       name: formState.name,
       timezone,
-      ...(type === "dashboard" && { filters_string }),
+      ...(type === "dashboard" ? { filters_string } : { [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value }),
       scheduled_plan_destination: [
         {
           type: formState.destination.value,
@@ -249,7 +249,7 @@ const ScheduleReportForm = ({
         frequency: {
           ...getStateFromCronExpression(schedule.crontab)
         },
-        dateRange: getDateRangeFromSchedule(schedule, query),
+        // dateRange: getDateRangeFromSchedule(schedule, query),
         destination: DESTINATION_OPTIONS.find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.type) || DESTINATION_OPTIONS[0],
         format: [...DB_FORMAT_OPTIONS, ...REPORT_FORMAT_OPTIONS].find(item => item.value === schedule?.schedulePlanDestinations?.[0]?.format) || DB_FORMAT_OPTIONS[0]
       })
@@ -360,7 +360,7 @@ const ScheduleReportForm = ({
                   }))
                 }}
                 customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
-                customOptionStyle={{padding: "8px"}}
+                customOptionStyle={{ padding: "8px" }}
               />
             </InputContainer>
             {
@@ -382,7 +382,7 @@ const ScheduleReportForm = ({
                       }))
                     }}
                     customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
-                    customOptionStyle={{padding: "8px"}}
+                    customOptionStyle={{ padding: "8px" }}
                   />
                 </InputContainer>
               )
@@ -406,7 +406,7 @@ const ScheduleReportForm = ({
                       }))
                     }}
                     customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
-                    customOptionStyle={{padding: "8px"}}
+                    customOptionStyle={{ padding: "8px" }}
                   />
                 </InputContainer>
               )
@@ -430,7 +430,7 @@ const ScheduleReportForm = ({
                       }))
                     }}
                     customOptionsContainerStyle={{ maxHeight: "14vh", width: "100%" }}
-                    customOptionStyle={{padding: "8px"}}
+                    customOptionStyle={{ padding: "8px" }}
                   />
                 </InputContainer>
               )
