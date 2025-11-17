@@ -474,7 +474,7 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "Content",
     options: [
-      { name: "Page name", key: "Page name" },
+      { name: "Page name", key: "Page Name" },
       { name: "Website ID", key: "Website ID" },
       { name: "Page URL", type: "url", key: "Page URL" }
     ]
@@ -482,8 +482,8 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "Device info",
     options: [
-      { name: "Device type", key: "Device type" },
-      { name: "Browser type", key: "Browser type" },
+      { name: "Device type", key: "Device Type" },
+      { name: "Browser type", key: "Browser Type" },
       { name: "Operating System", key: "Operating System" }
     ]
   }
@@ -739,29 +739,29 @@ export const CAREER_SITE_METRIC_GROUPS = [
   {
     title: "Traffic",
     options: [
-      { name: "Unique visitors", key: "Unique visitors" },
-      { name: "Total visitors", key: "Total visitors" },
-      { name: "New visitors", key: "New visitors" },
-      { name: "Returning visitors", key: "Returning visitors" },
-      { name: "Page views", key: "Page views" }
+      { name: "Unique visitors", key: "Unique Visitors" },
+      { name: "Total visitors", key: "Total Visitors" },
+      { name: "New visitors", key: "New Visitors" },
+      { name: "Returning visitors", key: "Returning Visitors" },
+      { name: "Page views", key: "Page Views" }
     ],
   },
   {
     title: "Engagement",
     options: [
-      { name: "Average session duration", type: "seconds", key: "Average session duration" },
-      { name: "Sessions per user", key: "Sessions per user" },
-      { name: "Bounce rate", type: "percentage", key: "Bounce rate" },
-      { name: "Scroll depth", type: "percentage", key: "Scroll depth" }
+      { name: "Average session duration", type: "seconds", key: "Average Session Duration" },
+      { name: "Sessions per user", key: "Sessions Per User" },
+      { name: "Bounce rate", type: "percentage", key: "Bounce Rate" },
+      { name: "Scroll depth", type: "percentage", key: "Scroll Depth" }
     ],
   },
   {
     title: "Conversion",
     options: [
-      { name: "Visited jobs page", type: "percentage", key: "Visited jobs page" },
-      { name: "Started application", type: "percentage", key: "Started application" },
-      { name: "Completed application", type: "percentage", key: "Completed application" },
-      { name: "Conversion rate", type: "percentage", key: "Conversion rate" },
+      { name: "Visited jobs page", type: "percentage", key: "Visited Jobs Page" },
+      { name: "Started application", type: "percentage", key: "Started Application" },
+      { name: "Completed application", type: "percentage", key: "Completed Application" },
+      { name: "Conversion rate", type: "percentage", key: "Conversion Rate" },
     ]
   }
 ]
@@ -1050,22 +1050,22 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
     {
       title: "Traffic",
       options: [
-        { name: "Unique visitors", key: "Unique visitors" },
-        { name: "Total visitors", key: "Total visitors" },
+        { name: "Unique visitors", key: "Unique Visitors" },
+        { name: "Total visitors", key: "Total Visitors" },
       ],
     },
     {
       title: "Engagement",
       options: [
-        { name: "Bounce rate", type: "percentage", key: "Bounce rate" },
-        { name: "Average session duration", type: "seconds", key: "Average session duration" },
+        { name: "Bounce rate", type: "percentage", key: "Bounce Rate" },
+        { name: "Average session duration", type: "seconds", key: "Average Session Duration" },
       ]
     },
     {
       title: "Conversion",
       options: [
-        { name: "Started application", type: "percentage", key: "Started application" },
-        { name: "Completed application", type: "percentage", key: "Completed application" },
+        { name: "Started application", type: "percentage", key: "Started Application" },
+        { name: "Completed application", type: "percentage", key: "Completed Application" },
       ],
     },
   ]

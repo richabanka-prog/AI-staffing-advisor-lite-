@@ -169,56 +169,6 @@ export const REPORT_FORMAT_OPTIONS = [
   },
 ]
 
-export const FILTERS_TO_HIDE = [
-  LOOKER_FILTER_KEYS.ACCOUNT_ID,
-  LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-  LOOKER_FILTER_KEYS.AGENCY_ID,
-  LOOKER_FILTER_KEYS.CLIENT_ID,
-  LOOKER_FILTER_KEYS.CAMPAIGN_ID,
-  LOOKER_FILTER_KEYS.JOB_GROUP_ID,
-  LOOKER_FILTER_KEYS.CURRENCY_RATE,
-  LOOKER_FILTER_KEYS.DATE,
-  LOOKER_FILTER_KEYS.DASHBOARD_ID,
-  LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
-  LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
-  LOOKER_FILTER_KEYS.ACCOUNT_ID,
-  LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-  LOOKER_FILTER_KEYS.SITE_ID,
-  "widgetFilter",
-  "performanceMetricSort",
-  "periodSelection",
-  "usersParam",
-  "allUsersParam",
-  "usersDiffParam",
-  "utmSource",
-  "sources",
-  "utmCampaign",
-  "campaigns",
-  "pageWiseSort",
-  "pixelConfig",
-  "breakdown_source",
-  "breakdown_candidates",
-  "talent_pool_candidates",
-  "talent_pool_location",
-  "locations",
-  "outreach_campaign",
-  "diversityParam",
-  "diversityValuesParam",
-  "compareDatePeriod",
-  "sourceWiseDatePeriod",
-  "periodOverPeriodDatePeriod",
-  "performanceBreakdownEntityFilter",
-  "sort_by",
-  "visitorsParam",
-  "visitorsByCampaignParam",
-  "useOldNewTable",
-  "overviewUseOldNewTable",
-  "periodOverPeriodUseOldNewTable",
-  "trendUseOldNewTable",
-  "funnelType",
-  "mediumParam",
-]
-
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
   switch (recurrence.name) {
     case "Daily":
@@ -264,13 +214,13 @@ export const getStateFromCronExpression = (cron) => {
 
 
 export const getDateRangeFromSchedule = (schedule, query) => {
-  const { filters_string , query_id} = schedule;
+  const { filters_string, query_id } = schedule;
   if (!!filters_string) {
     const dateRangeOptionId = filters_string.split("&")?.find(item => item.startsWith(LOOKER_FILTER_KEYS.DATE))?.split("=")[1]?.replace(/\+/g, " ");
     const dateRangeOption = DATE_RANGE_OPTIONS.find(item => item.value === dateRangeOptionId)
     return dateRangeOption
   }
-  if(!!query_id && !!query) {
+  if (!!query_id && !!query) {
     const { filters, view } = query
     const filterMap = Object.values(REPORTS_CONFIG_MAP).find(item => item.VIEW === view)?.GLOBAL_FILTERS
     const dateRangeOptionId = filters?.[filterMap.DATE]?.replace(/\+/g, " ");
@@ -283,24 +233,24 @@ export const formatDayName = (dayAbbreviation) => {
   // weekday should be capitalized
   const dayMap = {
     'mon': 'Monday',
-    'tue': 'Tuesday', 
+    'tue': 'Tuesday',
     'wed': 'Wednesday',
     'thu': 'Thursday',
     'fri': 'Friday',
     'sat': 'Saturday',
     'sun': 'Sunday'
   };
-  
+
   if (!dayAbbreviation) return null;
   return dayMap[dayAbbreviation.toLowerCase()] || dayAbbreviation;
 };
 
 export const formatOrdinalDate = (date) => {
   if (!date) return null;
-  
+
   const num = parseInt(date);
   if (isNaN(num)) return date;
-  
+
   const suffix = (num) => {
     const j = num % 10;
     const k = num % 100;
@@ -309,6 +259,6 @@ export const formatOrdinalDate = (date) => {
     if (j === 3 && k !== 13) return 'rd';
     return 'th';
   };
-  
+
   return `${num}${suffix(num)}`;
 };

@@ -218,12 +218,11 @@ const SaveOrSchedule = ({
     }
   }
 
-  const handleScheduleCreateForReports = async (payload) => {
+  const handleScheduleCreateForReports = async ({ [LOOKER_FILTER_KEYS.DATE]: date, ...payload }) => {
     try {
       if (!!payload) {
         const config = REPORTS_API_CONFIG_MAP[selectedTab]
         const reportId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
-        const date = payload?.[LOOKER_FILTER_KEYS.DATE];
         const reportRequest = buildPayloadForDownload({
           filters,
           columns: columnSelections,
@@ -253,11 +252,19 @@ const SaveOrSchedule = ({
   const handleScheduleCreateForDb = async (payload) => {
     try {
       if (!!payload) {
-        const lookml_dashboard_id = `${globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]}_report`;
-        const schedulePlan = { ...payload, lookml_dashboard_id };
-        const reportRequest = { filters: buildSchedulePayloadForFilters({ filters, advancedFilterOptions }) }
-        console.log({ reportRequest, schedulePlan, advancedFilterOptions, advancedFilters, currentProduct })
-        await scheduleReport({ payload: { reportRequest, schedulePlan }, productId: currentProduct?.apiIdentifierKey, once: schedulePlan?.once });
+        const { [LOOKER_FILTER_KEYS.DATE]: date, ...schedulePlan } = { ...payload };
+        const reportRequest = {
+          filters: buildSchedulePayloadForFilters({
+            filters,
+            advancedFilterOptions,
+            date
+          })
+        }
+        await scheduleReport({
+          payload: { reportRequest, schedulePlan },
+          productId: currentProduct?.apiIdentifierKey,
+          once: schedulePlan?.once
+        });
         alert("Report scheduled successfully");
         toggleScheduleModal(false);
         Mixpanel.trackEvent("Report Scheduled", {

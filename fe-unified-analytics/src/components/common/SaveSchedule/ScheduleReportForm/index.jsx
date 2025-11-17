@@ -30,7 +30,6 @@ import FilterLabel from '../FilterLabel';
 import {
   EMAIL_LS_KEY,
   LOOKER_FILTER_KEYS,
-  LOOKER_USER_ID_KEY,
   STRING_SEPARATOR,
   TIMEZONE_LS_KEY
 } from '../../../../constants/AppConstants';
@@ -46,18 +45,16 @@ import {
   getStateFromCronExpression,
   MAIN_DB_NOTE_TEXT,
   REPORTS_NOTE_TEXT,
-  FILTERS_TO_HIDE,
   DATE_RANGE_OPTIONS,
   getDateRangeFromSchedule,
   formatDayName,
   formatOrdinalDate
 } from './helpers';
-import { generateScheduledEmailMessage, getFiltersFromQueryString, parseFilterExpressions } from '../../../../utils/helpers';
+import { generateScheduledEmailMessage } from '../../../../utils/helpers';
 import { getItemFromLocalStorage } from '../../../../helpers/commonHelper';
 import { searchHierarchyData } from '../../../../utils/searchHelpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
 import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';
-// import { useFetchLookerQueryMap, useFetchQuery } from '../../../../api/schedules';
 
 const ScheduleReportForm = ({
   schedule,
@@ -82,17 +79,6 @@ const ScheduleReportForm = ({
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
     currentProduct: state.currentProduct,
   })))
-
-  // const {
-  //   data: { data: lookerQueryMap = [] } = {},
-  //   isLoading: isLookerQueryMapLoading
-  // } = useFetchLookerQueryMap()
-
-  // const querySlug = lookerQueryMap?.find(item => item.queryId === schedule?.query_id)?.querySlug
-
-  // const {
-  //   data: { data: query = {} } = {},
-  // } = useFetchQuery(querySlug)
 
   const [formState, setFormState] = useState({
     name: "",
@@ -145,7 +131,6 @@ const ScheduleReportForm = ({
   }, [advancedFilters])
 
   const getInfoText = () => {
-    const dateRange = formState.dateRange?.name.toLowerCase();
     const frequency = formState.frequency.recurrence?.name?.toLowerCase();
     const day =
       formState.frequency.recurrence?.name === FREQUENCY_OPTIONS[1]
@@ -169,56 +154,21 @@ const ScheduleReportForm = ({
   };
 
   const handleSubmit = () => {
-    const params = Object.fromEntries([...searchParams])
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
-    const lookerUserId = getItemFromLocalStorage(LOOKER_USER_ID_KEY)
-    const otherFilters = {
-      ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
-      ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
-      ...({ [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value }),
-      ...({ [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: formState?.dateRange?.value }),
-    }
-    const advancedFiltersMap = advancedFilters?.reduce((acc, item) => ({
-      ...acc,
-      ...parseFilterExpressions(item, advancedFilterOptions)
-    }), {})
-    const filtersToHideStr = FILTERS_TO_HIDE.reduce((acc, item) => `${acc}&hide_filter=${item}`, "")
-    const finalFilters = {
-      ...selection?.id,
-      ...advancedFiltersMap,
-      ...otherFilters
-    }
-    const filters_string = !!schedule && !!schedule.filters_string
-      ? (() => {
-        const params = new URLSearchParams(
-          schedule.filters_string.startsWith("?")
-            ? schedule.filters_string.slice(1)
-            : schedule.filters_string
-        );
-        params.set(LOOKER_FILTER_KEYS.DATE, formState?.dateRange?.value);
-        return `?${params.toString()}`;
-      })()
-      : `?${new URLSearchParams(finalFilters).toString()}${filtersToHideStr}`;
-
     const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
     const username = getItemFromLocalStorage("username")
 
     const payload = {
       name: formState.name,
       timezone,
-      ...(type === "dashboard" ? { filters_string } : { [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value }),
+      [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value,
       scheduled_plan_destination: [
         {
-          type: formState.destination.value,
           address: email,
           format: formState.format.value,
-          looker_recipient: true,
           message: generateScheduledEmailMessage({ name: username, title: formState.name }),
-          apply_vis: true,
-          apply_formatting: true
         }
       ],
-      // ...(!schedule && { user_id: lookerUserId }),
       once: formState.frequency.recurrence.name === FREQUENCY_OPTIONS[3],
       ...(formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && { crontab: getCronExpressionFromState(formState.frequency) })
     }
@@ -436,40 +386,6 @@ const ScheduleReportForm = ({
               )
             }
           </FrequencyContainer>
-          {/* <InputContainer>
-            <Label>Destination</Label>
-            <Dropdown
-              options={DESTINATION_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
-              selected={formState.destination}
-              valueKey="name"
-              className="DownloadSchedule__dropdown"
-              onChange={(opt) => {
-                setFormState(form => ({
-                  ...form,
-                  destination: opt
-                }))
-              }}
-              customOptionsContainerStyle={{ width: "100%" }}
-              dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
-            />
-          </InputContainer>
-          <InputContainer>
-            <Label>Format</Label>
-            <Dropdown
-              options={FORMAT_OPTIONS.map(item => ({ ...item, id: JSON.stringify(item) }))}
-              selected={formState.format}
-              valueKey="name"
-              className="DownloadSchedule__dropdown"
-              onChange={(opt) => {
-                setFormState(form => ({
-                  ...form,
-                  format: opt
-                }))
-              }}
-              customOptionsContainerStyle={{ maxHeight: "8vh", width: "100%" }}
-              dropdownButtonStyle={{ width: "100%", justifyContent: "space-between" }}
-            />
-          </InputContainer> */}
         </Selections>
         <ScheduleReportInfoContainer>
           <Icon name="info" width="14" height="14" />

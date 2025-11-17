@@ -7,7 +7,7 @@ const EXCLUDED_FILTERS = [
   LOOKER_FILTER_KEYS.DATE
 ]
 
-export const buildSchedulePayloadForFilters = ({ filters, advancedFilterOptions = [] }) => {
+export const buildSchedulePayloadForFilters = ({ filters, advancedFilterOptions = [], date }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
@@ -20,7 +20,7 @@ export const buildSchedulePayloadForFilters = ({ filters, advancedFilterOptions 
     }
     return acc
   }, {})
-  filterMap["date"] = filters[LOOKER_FILTER_KEYS.DATE]
+  filterMap["date"] = date
 
   return filterMap
 }
