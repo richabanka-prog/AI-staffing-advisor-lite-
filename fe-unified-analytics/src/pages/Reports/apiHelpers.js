@@ -11,7 +11,8 @@ import {
   JOB_PERFORMANCE_REPORT_TITLE,
   EXPANSIONS_REPORT_TITLE,
   JOB_SPONSORSHIP_REPORT_TITLE,
-  EVENT_REPORT_TITLE
+  EVENT_REPORT_TITLE,
+  SOCIAL_ANALYTICS_REPORT_TITLE
 } from "../../constants/ReportsConstants"
 import { getModel } from "../../utils/helpers";
 import { CAMPAIGN_PERFORMANCE_API_CONFIG } from "./CampaignPerformance/apiHelpers";
@@ -23,6 +24,7 @@ import { JOB_SPONSORSHIP_API_CONFIG } from "./JobSponsorship/apiHelpers";
 import { EVENT_API_CONFIG } from "./Event/apiHelpers";
 import { TOTAL_STATS_API_CONFIG } from "./TotalStats/apiHelpers";
 import { CRM_API_CONFIG } from "./CRM/apiHelpers";
+import { SOCIAL_ANALYTICS_API_CONFIG } from "./SocialAnalytics/apiHelpers";
 
 export const REPORTS_API_CONFIG_MAP = {
   [CAMPAIGN_REPORT_TITLE]: CAMPAIGN_PERFORMANCE_API_CONFIG,
@@ -32,7 +34,8 @@ export const REPORTS_API_CONFIG_MAP = {
   [EVENT_REPORT_TITLE]: EVENT_API_CONFIG,
   [TOTAL_STATS_REPORT_TITLE]: TOTAL_STATS_API_CONFIG,
   [CAREER_SITE_REPORT_TITLE]: CAREER_SITE_API_CONFIG,
-  [CRM_REPORT_TITLE]: CRM_API_CONFIG
+  [CRM_REPORT_TITLE]: CRM_API_CONFIG,
+  [SOCIAL_ANALYTICS_REPORT_TITLE]: SOCIAL_ANALYTICS_API_CONFIG
 }
 
 const CONVERSION_METRICS_API_IDENTIFIER = "conversion-type"

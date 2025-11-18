@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from './AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from './AppConstants';
 import {
   JOB_PERFORMANCE_REPORT_ROUTE,
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
@@ -15,7 +15,9 @@ import {
   CAREER_SITE_REPORT_ROUTE_IDENTIFIER,
   CAREER_SITE_REPORT_ROUTE,
   CRM_REPORT_ROUTE_IDENTIFIER,
-  CRM_REPORT_ROUTE
+  CRM_REPORT_ROUTE,
+  SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER,
+  SOCIAL_ANALYTICS_REPORT_ROUTE
 } from './AppRoutes';
 
 export const CAMPAIGN_REPORT_TITLE = 'Campaign Performance'
@@ -26,6 +28,7 @@ export const EVENT_REPORT_TITLE = 'Event'
 export const TOTAL_STATS_REPORT_TITLE = "Non-Joveo Stats"
 export const CAREER_SITE_REPORT_TITLE = "Career Site Overview"
 export const CRM_REPORT_TITLE = "CRM Overview"
+export const SOCIAL_ANALYTICS_REPORT_TITLE = "Social Analytics"
 
 const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
 const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
@@ -109,6 +112,14 @@ export const REPORTS_TABS = [
     group: "CRM",
     productKey: CRM_IDENTIFIERS.productKey,
     identifier: "crm_overview"
+  },
+  {
+    title: SOCIAL_ANALYTICS_REPORT_TITLE,
+    redirect: SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER,
+    route: `/reports/${SOCIAL_ANALYTICS_REPORT_ROUTE}`,
+    group: "Social Analytics",
+    productKey: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
+    identifier: "social_analytics_overview"
   }
 ]
 
@@ -522,6 +533,30 @@ export const CRM_DIMENSION_GROUPS = [
   }
 ]
 
+export const SOCIAL_ANALYTICS_DIMENSION_GROUPS = [
+  {
+    title: "Time",
+    options: [
+      { name: "Day", key: "Day" },
+      { name: "Week", key: "Week" },
+      { name: "Month", key: "Month" },
+    ]
+  },
+  {
+    title: "Campaign",
+    options: [
+      { name: "Campaign name", key: "Campaign Name", size: 280 },
+    ]
+  },
+  {
+    title: "Geography",
+    options: [
+      { name: "State", key: "State" },
+      { name: "Country", key: "Country" },
+    ]
+  },
+]
+
 export const JOB_DIMENSION_OPTIONS_HOME = [
   {
     title: "Job",
@@ -786,6 +821,38 @@ export const CRM_METRIC_GROUPS = [
       { name: "Call Screened", key: "Call Screened" },
       { name: "Interview", key: "Interview" },
       { name: "Hires", key: "Hires" }
+    ]
+  }
+]
+
+export const SOCIAL_ANALYTICS_METRIC_GROUPS = [
+  {
+    title: "Volume",
+    options: [
+      { name: "Impressions", key: "Impressions" },
+      { name: "Clicks", key: "Clicks" },
+      { name: "Conversions", key: "Conversions" },
+    ],
+  },
+  {
+    title: "Engagement",
+    options: [
+      { name: "CTR", key: "CTR" },
+    ],
+  },
+  {
+    title: "Conversion",
+    options: [
+      { name: "Conversion Rate", key: "Conversion Rate" },
+    ]
+  },
+  {
+    title: "Cost",
+    options: [
+      { name: "Total spend", key: "Total Spend" },
+      { name: "CPC", key: "CPC" },
+      { name: "CPM", key: "CPM" },
+      { name: "Cost per Conversion", key: "Cost Per Conversion" },
     ]
   }
 ]
@@ -1091,6 +1158,53 @@ export const CRM_COLUMN_DEFAULTS = {
   ]
 }
 
+export const SOCIAL_ANALYTICS_COLUMN_DEFAULTS = {
+  dimensions: [
+    {
+      title: "Time",
+      options: [
+        { name: "Day", key: "Day" }
+      ]
+    },
+    {
+      title: "Campaign",
+      options: [
+        { name: "Campaign name", key: "Campaign Name", size: 280 },
+      ]
+    },
+  ],
+  metrics: [
+    {
+      title: "Volume",
+      options: [
+        { name: "Impressions", key: "Impressions" },
+        { name: "Clicks", key: "Clicks" },
+        { name: "Conversions", key: "Conversions" },
+      ],
+    },
+    {
+      title: "Engagement",
+      options: [
+        { name: "CTR", key: "CTR" },
+      ],
+    },
+    {
+      title: "Conversion",
+      options: [
+        { name: "Conversion rate", key: "Conversion Rate" },
+      ]
+    },
+    {
+      title: "Cost",
+      options: [
+        { name: "Total spend", key: "Total Spend" },
+        { name: "CPC", key: "CPC" },
+        { name: "Cost per Conversion", key: "Cost Per Conversion" },
+      ]
+    }
+  ]
+}
+
 export const REPORTS_CONFIG_MAP = {
   [CAMPAIGN_REPORT_TITLE]: {
     DEFAULT_COLUMNS: CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS,
@@ -1170,6 +1284,13 @@ export const REPORTS_CONFIG_MAP = {
     DEFAULT_COLUMNS: CRM_COLUMN_DEFAULTS,
     DIMENSIONS: CRM_DIMENSION_GROUPS,
     METRICS: CRM_METRIC_GROUPS,
+    ADDITIONAL_FIELDS_IN_API: ["Currency"],
+    CURRENCY_KEY: "Currency"
+  },
+  [SOCIAL_ANALYTICS_REPORT_TITLE]: {
+    DEFAULT_COLUMNS: SOCIAL_ANALYTICS_COLUMN_DEFAULTS,
+    DIMENSIONS: SOCIAL_ANALYTICS_DIMENSION_GROUPS,
+    METRICS: SOCIAL_ANALYTICS_METRIC_GROUPS,
     ADDITIONAL_FIELDS_IN_API: ["Currency"],
     CURRENCY_KEY: "Currency"
   },

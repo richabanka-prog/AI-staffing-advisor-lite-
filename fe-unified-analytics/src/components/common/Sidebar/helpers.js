@@ -19,7 +19,8 @@ import {
   REPORTS_ROUTE,
   SOCIAL_ANALYTICS_ROUTE,
   CAREER_SITE_ROUTE,
-  PROGRAMMATIC_ROUTE
+  PROGRAMMATIC_ROUTE,
+  SOCIAL_ANALYTICS_REPORT_ROUTE
 } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
@@ -86,7 +87,9 @@ export const getSections = (customDashboards, products, filters) => {
     ? PROGRAMMATIC_IDENTIFIERS
     : location.pathname.includes(CAREER_SITE_ROUTE)
       ? CAREER_SITE_IDENTIFIERS
-      : CRM_IDENTIFIERS;
+      : location.pathname.includes(SOCIAL_ANALYTICS_REPORT_ROUTE)
+        ? SOCIAL_ANALYTICS_IDENTIFIERS
+        : CRM_IDENTIFIERS;
 
   const reportsOption = {
     ...reportIdentifiers,

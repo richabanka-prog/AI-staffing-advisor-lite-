@@ -74,6 +74,7 @@ import TabMobile from './TabMobile';
 import MultiLevelDropdown from '../../components/common/MultiLevelDropdown';
 import DisabledReportState from './DisabledReportState';
 import CRMReport from './CRM';
+import SocialAnalyticsReport from './SocialAnalytics';
 
 import {
   CAMPAIGN_REPORT_TITLE,
@@ -112,6 +113,7 @@ import {
   CAMPAIGN_PERFORMANCE_REPORT_ROUTE,
   CAREER_SITE_REPORT_ROUTE_IDENTIFIER,
   CRM_REPORT_ROUTE_IDENTIFIER,
+  SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER,
 } from '../../constants/AppRoutes';
 import { downloadReport } from '../../services/apis';
 import {
@@ -1127,6 +1129,21 @@ const Reports = ({
               } />
               <Route path={CRM_REPORT_ROUTE_IDENTIFIER} element={
                 <CRMReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  page={page}
+                  onPageCountChange={(count) => {
+                    setPageCount(count)
+                    setPage(1)
+                  }}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER} element={
+                <SocialAnalyticsReport
                   filters={combinedFilters}
                   advancedFilterOptions={advancedFilterOptions}
                   columnSelections={columnsSelected}
