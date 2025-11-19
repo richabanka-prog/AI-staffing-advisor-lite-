@@ -69,6 +69,17 @@ export const getBaseAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIG
   return baseAdvancedFilters?.map(item => ({ ...item, enabled: PUBLISHER_FILTERS.includes(item.name) ? showPublisherFilter : true }))
 }
 
+export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
+  if (!campaigns?.length) return []
+  return campaigns.map(item => ({
+    name: item.value,
+    key: item.key,
+    enabled: true,
+    field: item.key,
+    filter: item.key,
+  }))
+}
+
 export const getDimensionFilters = (options, slice = 0, showPublisherFilter) => {
   const filters = slice ? options.slice(0, slice) : options
   return filters

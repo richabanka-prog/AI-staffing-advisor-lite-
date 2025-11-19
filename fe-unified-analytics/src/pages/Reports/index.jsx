@@ -86,6 +86,7 @@ import {
   TABS_IN_DISPLAY_MAX_LIMIT,
   TABS_IN_DISPLAY_MIN_LIMIT,
   TOTAL_STATS_REPORT_TITLE,
+  SOCIAL_ANALYTICS_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -129,7 +130,8 @@ import {
   searchBoxContainerStyle,
   multiLevelDropdownContainerStyle,
   sectionsContainerStyle,
-  getColumnNamesFromReport
+  getColumnNamesFromReport,
+  getSocialAnalyticsAdvancedFilterOptions
 } from './helpers';
 import {
   useFetchCIFFields,
@@ -147,6 +149,7 @@ import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers'
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
 import useInterval from '../../utils/useInterval';
+import { useFetchCampaigns, useFetchSuggestions } from '../../api/socialAnalytics';
 
 const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
 
@@ -226,6 +229,7 @@ const Reports = ({
   const [isSelectMoreOpen, toggleSelectMore] = useState(false);
   const [tabsInDisplay, setTabsInDisplay] = useState([]);
   const [tabsInReportsDropdown, setTabsInReportsDropdown] = useState([]);
+  const [suggestions, setSuggestions] = useState([])
 
   const prevFilters = useRef(null);
 
@@ -239,6 +243,21 @@ const Reports = ({
   const {
     data: { data: { fields: cifFields } = {} } = {},
   } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
+
+  const {
+    data: { data: campaigns = [] } = {},
+  } =
+    useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID], selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE);
+
+  const {
+    data: { data: segments = [] } = {},
+  } =
+    useFetchSuggestions({
+      accountId: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      subaccountId: globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+      enabled: selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE
+    });
 
   const onDateChange = (date, option) => {
     let toEndDate = date;
@@ -378,6 +397,11 @@ const Reports = ({
   const advancedFilterOptions = useMemo(() => {
     if (!selectedTab) return []
 
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
+      const options = getSocialAnalyticsAdvancedFilterOptions(campaigns)
+      return options
+    }
+
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
       ...getBaseAdvancedFilterOptions(publisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
@@ -433,7 +457,7 @@ const Reports = ({
     }
 
     return jobFilters
-  }, [publisherFilter, cifFields, selectedTab, UTMTags])
+  }, [publisherFilter, cifFields, selectedTab, UTMTags, campaigns])
 
   const tabs = useMemo(() => {
     if (!reports?.length) return []
@@ -565,6 +589,11 @@ const Reports = ({
     conversionMetrics,
     conversionMetricsStatus
   ])
+
+  const handleFilterSearchTextChange = ({ filter, searchText }) => {
+    if (!filter?.key || !segments?.[filter?.key] || !selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) return
+    setSuggestions(segments[filter.key]?.filter(item => item.toLowerCase().includes(searchText.toLowerCase())))
+  }
 
   const handleTabChange = (tab) => {
     setSelectedTab(tab.title)
@@ -943,6 +972,9 @@ const Reports = ({
                 onChange={handleFilterSelection}
                 value={advancedFilters}
                 disabled={isLoading}
+                onExternalSearchChange={handleFilterSearchTextChange}
+                suggestionsFromParent={suggestions}
+                fetchSuggestionsFromParent={selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE}
                 className="AdvancedFilters_Reports"
               />
               <MobileFiltersContainer viewMode={viewMode}>
