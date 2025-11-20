@@ -71,6 +71,8 @@ export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
 export const SEEN_ROADMAP_FEATURES_LS_KEY = "seenRoadmapFeatures"
 export const SIDEBAR_EXPANSION_LS_KEY = "isSidebarExpanded"
 export const EXCHANGE_VISIBILITY_LS_KEY = "exchangeVisibility"
+export const TABS_IN_DISPLAY_LS_KEY = "tabsInDisplay"
+export const TABS_IN_REPORTS_DROPDOWN_LS_KEY = "tabsInReportsDropdown"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 

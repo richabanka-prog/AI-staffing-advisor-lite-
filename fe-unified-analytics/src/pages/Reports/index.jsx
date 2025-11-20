@@ -99,6 +99,8 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
+  TABS_IN_REPORTS_DROPDOWN_LS_KEY,
+  TABS_IN_DISPLAY_LS_KEY,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers"
@@ -131,7 +133,10 @@ import {
   multiLevelDropdownContainerStyle,
   sectionsContainerStyle,
   getColumnNamesFromReport,
-  getSocialAnalyticsAdvancedFilterOptions
+  getSocialAnalyticsAdvancedFilterOptions,
+  SCHEDULE_DOWNLOAD_OPTIONS,
+  EVENT_SUGGESTION_TYPES,
+  getReportAllowedFilters
 } from './helpers';
 import {
   useFetchCIFFields,
@@ -150,26 +155,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { onTrackMixPanelEvent } from '../../helpers/eventHandler';
 import useInterval from '../../utils/useInterval';
 import { useFetchCampaigns, useFetchSuggestions } from '../../api/socialAnalytics';
-
-const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
-
-const SCHEDULE_DOWNLOAD_OPTIONS = [
-  // { name: "Schedule" },
-  { name: "Download now" }
-]
-
-const getReportAllowedFilters = (productKey) => {
-  switch (productKey) {
-    case "PROGRAMMATIC":
-      return PROGRAMMATIC_IDENTIFIERS.globalFilters;
-    case "CS":
-      return CAREER_SITE_IDENTIFIERS.globalFilters;
-    case "CRM":
-      return CRM_IDENTIFIERS.globalFilters;
-    default:
-      return [];
-  }
-};
+import { getItemFromLocalStorage, setItemInLocalStorage } from '../../helpers/commonHelper';
 
 const Reports = ({
   onAdvancedFilterChange
@@ -514,12 +500,20 @@ const Reports = ({
     advancedFilterOptions,
   ]);
 
+  const isConversionMetricsEnabled = useMemo(() => {
+    if (!selectedTab || !tabs?.length) return false
+    const tab = tabs.find(item => item.title === selectedTab)
+    if (!tab) return false
+    const isProgrammaticTab = tab.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
+    return isProgrammaticTab
+  }, [selectedTab, tabs])
+
   const {
     data: { data: { data: conversionMetricKeys = [] } = {} } = {},
     isLoading: isConversionMetricsLoading,
     status: conversionMetricsStatus
   } = useFetchConversionMetrics(
-    buildConversionMetricsPayload({ filters: combinedFilters }),
+    buildConversionMetricsPayload({ filters: combinedFilters, enabled: isConversionMetricsEnabled }),
   );
 
   const conversionMetrics = useMemo(() => {
@@ -572,7 +566,8 @@ const Reports = ({
   }, [selectedTab, publisherFilter, cifFields, UTMTags])
 
   const columnsSelected = useMemo(() => {
-    if (conversionMetricsStatus !== "success" || !dimensions?.length || !columnSelections) return null
+    if (isConversionMetricsEnabled && conversionMetricsStatus !== "success") return null
+    if (!dimensions?.length || !columnSelections) return null
 
     const selectedDimensions = parseColumnSelected(dimensions, columnSelections, "dimensions")
     const selectedMetrics = parseColumnSelected(conversionMetrics, columnSelections, "metrics")
@@ -587,7 +582,8 @@ const Reports = ({
     columnSelections,
     dimensions,
     conversionMetrics,
-    conversionMetricsStatus
+    conversionMetricsStatus,
+    isConversionMetricsEnabled
   ])
 
   const handleFilterSearchTextChange = ({ filter, searchText }) => {
@@ -743,7 +739,7 @@ const Reports = ({
       return
     }
 
-    if (conversionMetricsStatus !== "success") return
+    if (isConversionMetricsEnabled && conversionMetricsStatus !== "success") return
 
     const filterId = globalFilters[LOOKER_FILTER_KEYS.FILTER_ID]
     if (!!filterId) {
@@ -763,6 +759,7 @@ const Reports = ({
         metrics: defaultMetrics,
         order
       })
+      toggleInitialColumnsSet(true)
     }
   }, [
     selectedTab,
@@ -773,7 +770,8 @@ const Reports = ({
     conversionMetricsStatus,
     conversionMetrics,
     publisherFilter,
-    location
+    location,
+    isConversionMetricsEnabled
   ])
 
   useEffect(() => {
@@ -803,29 +801,12 @@ const Reports = ({
     }
   }, isDownloadInQueue ? 1000 : null);
 
-  const isClientReportsDisabled = (() => {
+  const isClientReportsDisabled = useMemo(() => {
     const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "" } = globalFilters || {};
     return !clientId
-  })();
+  }, [globalFilters]);
 
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
-
-
-  const handleTabDropdownModalClose = () => {
-    setIsTabDropdownOpen(false);
-  };
-
-  const handleTabDropdownOpen = () => {
-    setIsTabDropdownOpen(true);
-  }
-
-  const handleColumnSelectionBottomModalClose = () => {
-    setIsColumnSelectionBottomModalOpen(false);
-  };
-
-  const handleColumnSelectionBottomModalOpen = () => {
-    setIsColumnSelectionBottomModalOpen(true);
-  }
 
   const handleTabRemoval = (tabToRemove) => {
     // remove the tab from the tabsInDisplay
@@ -883,15 +864,11 @@ const Reports = ({
   }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
 
   useEffect(() => {
-    const savedTabsInDisplay = localStorage.getItem('tabsInDisplay');
-    const savedTabsInReportsDropdown = localStorage.getItem('tabsInReportsDropdown');
+    if (!tabs?.length) return
+    const savedTabsInDisplay = JSON.parse(getItemFromLocalStorage(TABS_IN_DISPLAY_LS_KEY) || "[]");
+    const savedTabsInReportsDropdown = JSON.parse(getItemFromLocalStorage(TABS_IN_REPORTS_DROPDOWN_LS_KEY) || "[]");
 
-    const tabsCountInLocalStorage = JSON.parse(savedTabsInDisplay)?.length + JSON.parse(savedTabsInReportsDropdown)?.length;
-    if (!!savedTabsInDisplay && !!savedTabsInReportsDropdown && savedTabsInDisplay.length > 0 && tabsCountInLocalStorage === tabs.length) {
-      setTabsInDisplay(JSON.parse(savedTabsInDisplay));
-      setTabsInReportsDropdown(JSON.parse(savedTabsInReportsDropdown));
-    } else {
-      // Default fallback logic if no saved state exists
+    if (!savedTabsInDisplay?.length) {
       const defaultTabsInDisplay = tabs.slice(0, TABS_IN_DISPLAY_MAX_LIMIT);
       const defaultTabsInReportsDropdown = tabs
         .slice(TABS_IN_DISPLAY_MAX_LIMIT)
@@ -901,25 +878,28 @@ const Reports = ({
         }));
 
       setTabsInDisplay(defaultTabsInDisplay);
-      localStorage.setItem('tabsInDisplay', JSON.stringify(defaultTabsInDisplay));
       setTabsInReportsDropdown(defaultTabsInReportsDropdown);
-      localStorage.setItem('tabsInReportsDropdown', JSON.stringify(defaultTabsInReportsDropdown));
+      setItemInLocalStorage(TABS_IN_DISPLAY_LS_KEY, JSON.stringify(defaultTabsInDisplay));
+      setItemInLocalStorage(TABS_IN_REPORTS_DROPDOWN_LS_KEY, JSON.stringify(defaultTabsInReportsDropdown));
+      return
     }
-  }, [REPORTS_TABS, tabs]);
+
+    const tabsCountInLocalStorage = savedTabsInDisplay?.length + savedTabsInReportsDropdown?.length;
+    if (!!savedTabsInDisplay && !!savedTabsInReportsDropdown && savedTabsInDisplay.length > 0 && tabsCountInLocalStorage === tabs.length) {
+      setTabsInDisplay(savedTabsInDisplay);
+      setTabsInReportsDropdown(savedTabsInReportsDropdown);
+    }
+  }, [tabs, isClientReportsDisabled]);
 
   return (
     <ReportsContainer>
       <TabContainer>
         <Tab
-          options={
-            tabsInDisplay
-          }
+          options={tabsInDisplay}
           selected={selectedTab}
           onTabChange={handleTabChange}
           enableTabRemoval={tabsInDisplay.length > TABS_IN_DISPLAY_MIN_LIMIT}
-          onTabRemoval={(tab) => {
-            handleTabRemoval(tab)
-          }}
+          onTabRemoval={handleTabRemoval}
         />
         <SelectMoreContainer>
           {tabsInReportsDropdown.length > 0 && <SelectMoreButtonContainer onClick={() => toggleSelectMore(!isSelectMoreOpen)}>
@@ -934,7 +914,7 @@ const Reports = ({
               selected={selectedTab}
               sections={constructTabsInReportsDropdown(tabsInReportsDropdown)}
               onClose={() => { toggleSelectMore(false) }}
-              onSelect={(tab) => handleReportAddition(tab)}
+              onSelect={handleReportAddition}
               emptyPlaceholder="No results found"
               searchBoxContainerStyle={searchBoxContainerStyle}
               multiLevelDropdownContainerStyle={multiLevelDropdownContainerStyle}

@@ -1,3 +1,5 @@
+import { subMonths } from "date-fns";
+
 import {
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
@@ -25,6 +27,7 @@ import { EVENT_API_CONFIG } from "./Event/apiHelpers";
 import { TOTAL_STATS_API_CONFIG } from "./TotalStats/apiHelpers";
 import { CRM_API_CONFIG } from "./CRM/apiHelpers";
 import { SOCIAL_ANALYTICS_API_CONFIG } from "./SocialAnalytics/apiHelpers";
+import { formatDate } from "../../utils/dateHelpers";
 
 export const REPORTS_API_CONFIG_MAP = {
   [CAMPAIGN_REPORT_TITLE]: CAMPAIGN_PERFORMANCE_API_CONFIG,
@@ -43,7 +46,7 @@ const CONVERSION_METRICS_ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-export const buildConversionMetricsPayload = ({ filters }) => {
+export const buildConversionMetricsPayload = ({ filters, enabled = true }) => {
   const doesFiltersExist = Object.keys(filters || {})?.length
   if (!doesFiltersExist || !filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
     return {
@@ -51,9 +54,8 @@ export const buildConversionMetricsPayload = ({ filters }) => {
       payload: null,
     }
   }
-  const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
-  ]
+  const keys = Object.values(LOOKER_FILTER_KEYS)
+    .filter(key => ![LOOKER_FILTER_KEYS.DATE, LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND].includes(key))
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
@@ -61,6 +63,11 @@ export const buildConversionMetricsPayload = ({ filters }) => {
     }
     return acc
   }, {})
+
+  const startDate = subMonths(new Date(), 6)
+  const endDate = new Date()
+
+  filterMap[LOOKER_FILTER_KEYS.DATE] = `${formatDate(startDate, "start")} to ${formatDate(endDate, "end")}`
 
   CONVERSION_METRICS_ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {
@@ -76,7 +83,7 @@ export const buildConversionMetricsPayload = ({ filters }) => {
   return {
     queryKey,
     apiIdentifier: CONVERSION_METRICS_API_IDENTIFIER,
-    enabled: true,
+    enabled,
     payload
   }
 }

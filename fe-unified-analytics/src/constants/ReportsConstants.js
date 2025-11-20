@@ -34,6 +34,7 @@ const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to 
 const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
 const EXPANSIONS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the expansions report"
 const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the non-joveo stats report"
+const SOCIAL_ANALYTICS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the social analytics report"
 
 export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
 
@@ -118,6 +119,7 @@ export const REPORTS_TABS = [
     redirect: SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${SOCIAL_ANALYTICS_REPORT_ROUTE}`,
     group: "Social Analytics",
+    disabledText: SOCIAL_ANALYTICS_REPORT_DISABLED_TEXT,
     productKey: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
     identifier: "social_analytics_overview"
   }
@@ -1161,12 +1163,6 @@ export const CRM_COLUMN_DEFAULTS = {
 export const SOCIAL_ANALYTICS_COLUMN_DEFAULTS = {
   dimensions: [
     {
-      title: "Time",
-      options: [
-        { name: "Day", key: "Day" }
-      ]
-    },
-    {
       title: "Campaign",
       options: [
         { name: "Campaign name", key: "Campaign Name", size: 280 },
@@ -1296,6 +1292,6 @@ export const REPORTS_CONFIG_MAP = {
   },
 }
 
-export const TABS_IN_DISPLAY_MAX_LIMIT = 8;
+export const TABS_IN_DISPLAY_MAX_LIMIT = 6;
 export const TABS_IN_DISPLAY_MIN_LIMIT = 1;
-export const REPORTS_GROUPS = ["Programmatic", "Career Site", "CRM"]
+export const REPORTS_GROUPS = ["Programmatic", "Career Site", "CRM", "Social Analytics"]

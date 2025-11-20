@@ -147,9 +147,9 @@ const ScheduleReportForm = ({
 
     const infoText = formState.dateRange?.frequencyOptions
       ?.find((item) => item.value.toLowerCase() === frequency.toLowerCase())
-      ?.copyText?.replace("${time}", time)
-      .replace("${day}", formatDayName(day))
-      .replace("${date}", formatOrdinalDate(date));
+      ?.copyText?.replaceAll("${time}", time)
+      .replaceAll("${day}", formatDayName(day))
+      .replaceAll("${date}", formatOrdinalDate(date));
     return infoText;
   };
 

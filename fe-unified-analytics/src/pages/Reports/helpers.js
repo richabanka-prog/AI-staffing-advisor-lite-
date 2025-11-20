@@ -1,6 +1,9 @@
 import {
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import {
   REPORTS_CONFIG_MAP,
@@ -30,6 +33,26 @@ export const COLUMN_ORDER = [
 ]
 
 export const MAX_FREEZE_LENGTH = 4
+
+export const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
+
+export const SCHEDULE_DOWNLOAD_OPTIONS = [
+  // { name: "Schedule" },
+  { name: "Download now" }
+]
+
+export const getReportAllowedFilters = (productKey) => {
+  switch (productKey) {
+    case "PROGRAMMATIC":
+      return PROGRAMMATIC_IDENTIFIERS.globalFilters;
+    case "CS":
+      return CAREER_SITE_IDENTIFIERS.globalFilters;
+    case "CRM":
+      return CRM_IDENTIFIERS.globalFilters;
+    default:
+      return [];
+  }
+};
 
 export const parseMetrics = ({ metrics, type }) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS
