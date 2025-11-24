@@ -58,7 +58,6 @@ const EmbeddedDashboard = ({
     window.lookerDashboardRef = d;
   };
 
-  console.log({ lookerFilter, localWidgetFilters })
   useEffect(() => {
     let lookerUrl = LOOKER_URL || "";
     lookerUrl = lookerUrl.startsWith("https") ? lookerUrl : `https://${lookerUrl}`

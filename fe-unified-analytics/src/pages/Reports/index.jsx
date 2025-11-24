@@ -87,6 +87,7 @@ import {
   TABS_IN_DISPLAY_MIN_LIMIT,
   TOTAL_STATS_REPORT_TITLE,
   SOCIAL_ANALYTICS_REPORT_TITLE,
+  REPORTS_TABS_SELECTED_LS_KEY,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -97,10 +98,6 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   COMMON_GLOBAL_FILTERS,
   PROGRAMMATIC_IDENTIFIERS,
-  CAREER_SITE_IDENTIFIERS,
-  CRM_IDENTIFIERS,
-  TABS_IN_REPORTS_DROPDOWN_LS_KEY,
-  TABS_IN_DISPLAY_LS_KEY,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers"
@@ -214,7 +211,6 @@ const Reports = ({
   const [downloadFormat, setDownloadFormat] = useState("")
   const [isSelectMoreOpen, toggleSelectMore] = useState(false);
   const [tabsInDisplay, setTabsInDisplay] = useState([]);
-  const [tabsInReportsDropdown, setTabsInReportsDropdown] = useState([]);
   const [suggestions, setSuggestions] = useState([])
 
   const prevFilters = useRef(null);
@@ -806,22 +802,27 @@ const Reports = ({
     return !clientId
   }, [globalFilters]);
 
+  const tabsDropdownOptions = useMemo(() => {
+    const filteredTabs = tabs.filter(tab => !tabsInDisplay.find(t => t.title === tab.title));
+    const tabsInDropdown = filteredTabs
+      .map(t => ({
+        ...t,
+        disabled: t?.disabledText && isClientReportsDisabled,
+      }));
+    return tabsInDropdown;
+  }, [tabs, isClientReportsDisabled, tabsInDisplay]);
+
   const columnSelectionEnabled = selectedTab !== JOB_SPONSORSHIP_REPORT_TITLE;
 
   const handleTabRemoval = (tabToRemove) => {
     // remove the tab from the tabsInDisplay
     const updatedTabsInDisplay = tabsInDisplay.filter(tab => tab.title !== tabToRemove.title);
     setTabsInDisplay(updatedTabsInDisplay);
-    localStorage.setItem('tabsInDisplay', JSON.stringify(updatedTabsInDisplay));
+    setItemInLocalStorage(REPORTS_TABS_SELECTED_LS_KEY, JSON.stringify(updatedTabsInDisplay.map(tab => tab.title)))
 
-    // add the tab in the tabsInReportsDropdown
-    const tabToAdd = tabs.find(tab => tab.title === tabToRemove.title);
-    const updatedTabsInReportsDropdown = [...tabsInReportsDropdown, { ...tabToAdd, disabled: tabToAdd?.disabledText && isClientReportsDisabled }];
-    setTabsInReportsDropdown(updatedTabsInReportsDropdown);
-    localStorage.setItem('tabsInReportsDropdown', JSON.stringify(updatedTabsInReportsDropdown));
     if (tabToRemove.title === selectedTab) {
       // set the selected tab to the first tab in the tabsInDisplay
-      const firstTabInDisplay = tabsInDisplay?.filter(tab => tab.title !== tabToRemove.title)[0];
+      const firstTabInDisplay = updatedTabsInDisplay[0];
       setSelectedTab(firstTabInDisplay.title)
       toggleInitialColumnsSet(false)
       const params = Object.fromEntries([...searchParams]);
@@ -839,12 +840,8 @@ const Reports = ({
   const handleReportAddition = (tab) => {
     // add the tab in the tabsInDisplay
     const tabToAdd = tabs.find(t => t.title === tab.display);
-    setTabsInDisplay(prev => [...prev, tabToAdd]);
-    localStorage.setItem('tabsInDisplay', JSON.stringify([...tabsInDisplay, tabToAdd]));
-    // remove the tab from the tabsInReportsDropdown
-    const filteredTabs = tabsInReportsDropdown.filter(t => t.title !== tab.display).map(t => ({ ...t, disabled: t?.disabledText && isClientReportsDisabled }));
-    setTabsInReportsDropdown(filteredTabs);
-    localStorage.setItem('tabsInReportsDropdown', JSON.stringify(filteredTabs));
+    setTabsInDisplay(prev => [...prev, { ...tabToAdd, disabled: tabToAdd?.disabledText && isClientReportsDisabled }]);
+    setItemInLocalStorage(REPORTS_TABS_SELECTED_LS_KEY, JSON.stringify([...tabsInDisplay.map(tab => tab.title), tabToAdd.title]))
     setSelectedTab(tab.display);
     toggleInitialColumnsSet(false)
     toggleSelectMore(false)
@@ -865,31 +862,17 @@ const Reports = ({
 
   useEffect(() => {
     if (!tabs?.length) return
-    const savedTabsInDisplay = JSON.parse(getItemFromLocalStorage(TABS_IN_DISPLAY_LS_KEY) || "[]");
-    const savedTabsInReportsDropdown = JSON.parse(getItemFromLocalStorage(TABS_IN_REPORTS_DROPDOWN_LS_KEY) || "[]");
+    const savedTabs = JSON.parse(getItemFromLocalStorage(REPORTS_TABS_SELECTED_LS_KEY) || "[]");
 
-    if (!savedTabsInDisplay?.length) {
-      const defaultTabsInDisplay = tabs.slice(0, TABS_IN_DISPLAY_MAX_LIMIT);
-      const defaultTabsInReportsDropdown = tabs
-        .slice(TABS_IN_DISPLAY_MAX_LIMIT)
-        .map(t => ({
-          ...t,
-          disabled: t?.disabledText && isClientReportsDisabled,
-        }));
-
-      setTabsInDisplay(defaultTabsInDisplay);
-      setTabsInReportsDropdown(defaultTabsInReportsDropdown);
-      setItemInLocalStorage(TABS_IN_DISPLAY_LS_KEY, JSON.stringify(defaultTabsInDisplay));
-      setItemInLocalStorage(TABS_IN_REPORTS_DROPDOWN_LS_KEY, JSON.stringify(defaultTabsInReportsDropdown));
+    if (!savedTabs?.length) {
+      const defaultTabs = tabs.slice(0, TABS_IN_DISPLAY_MAX_LIMIT)
+      setTabsInDisplay(defaultTabs);
       return
     }
 
-    const tabsCountInLocalStorage = savedTabsInDisplay?.length + savedTabsInReportsDropdown?.length;
-    if (!!savedTabsInDisplay && !!savedTabsInReportsDropdown && savedTabsInDisplay.length > 0 && tabsCountInLocalStorage === tabs.length) {
-      setTabsInDisplay(savedTabsInDisplay);
-      setTabsInReportsDropdown(savedTabsInReportsDropdown);
-    }
-  }, [tabs, isClientReportsDisabled]);
+    const tabsToSet = tabs.filter(tab => savedTabs.includes(tab.title))
+    setTabsInDisplay(tabsToSet);
+  }, [tabs]);
 
   return (
     <ReportsContainer>
@@ -902,7 +885,7 @@ const Reports = ({
           onTabRemoval={handleTabRemoval}
         />
         <SelectMoreContainer>
-          {tabsInReportsDropdown.length > 0 && <SelectMoreButtonContainer onClick={() => toggleSelectMore(!isSelectMoreOpen)}>
+          {tabsDropdownOptions.length > 0 && <SelectMoreButtonContainer onClick={() => toggleSelectMore(!isSelectMoreOpen)}>
             <Icon name="plus" height={16} width={16} style={{ filter: "brightness(0) saturate(100%) invert(20%) sepia(58%) saturate(2555%) hue-rotate(215deg) brightness(90%) contrast(90%)" }} />
             <SelectMoreButtonText>Select more</SelectMoreButtonText>
           </SelectMoreButtonContainer>}
@@ -912,7 +895,7 @@ const Reports = ({
               className="ReportsDropdown"
               selectedSection={selectedTab}
               selected={selectedTab}
-              sections={constructTabsInReportsDropdown(tabsInReportsDropdown)}
+              sections={constructTabsInReportsDropdown(tabsDropdownOptions)}
               onClose={() => { toggleSelectMore(false) }}
               onSelect={handleReportAddition}
               emptyPlaceholder="No results found"
@@ -932,7 +915,7 @@ const Reports = ({
           <TabDropdownButtonText>{selectedTab}</TabDropdownButtonText> <Icon name="chevron-down" />{" "}
         </TabDropdownButton>
       </TabDropdownContainer>
-      {isClientReportsDisabled && tabsInDisplay.find(item => item.title === selectedTab)?.disabledText ?
+      {isClientReportsDisabled && tabs?.find(item => item.title === selectedTab)?.disabledText ?
         (<DisabledReportState
           selectedTab={selectedTab}
           disabledReportContainerStyles={{

@@ -85,7 +85,7 @@ export const costOverviewConfig = {
       "title": "Total spend",
       "key": "Total Spend",
       "type": "currency",
-      "diffType": "reverse",
+      "diffType": "normal",
       "parseType": "sum"
     },
     {

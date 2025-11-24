@@ -14,8 +14,8 @@ export const getTitle = (column, metricFilter) => {
 }
 
 const getPercentageValue = (str) => {
-  if (!str) return null; 
-  if (typeof str === "number") return str*100;
+  if (!str) return null;
+  if (typeof str === "number") return str * 100;
   const cleaned = str.replace("%", "");
   const value = parseInt(cleaned, 10);
   return isNaN(value) ? null : value;
@@ -32,7 +32,17 @@ const getDesciptionFields = (value, column, metricFilter) => {
     };
   } else if (!!value) {
     const percentageValue = column?.diffType === "percentage" ? getPercentageValue(value) : value;
-    const img = percentageValue >= 0 ? (metricFilter?.type === "currency" ? "redUp" : "greenUp") : (metricFilter?.type === "currency" ? "greenDown" : "redDown");
+    const img = (() => {
+      if (metricFilter?.type === "currency" && !metricFilter?.display?.toLowerCase().includes("spend")) {
+        return percentageValue >= 0 ? "redUp" : "greenDown";
+      }
+      if (metricFilter?.type === "currency") {
+        return percentageValue >= 0 ? "greenUp" : "redDown";
+      }
+      return percentageValue >= 0 ? "greenUp" : "redDown";
+    })()
+
+    percentageValue >= 0 ? (metricFilter?.type === "currency" ? "redUp" : "greenUp") : (metricFilter?.type === "currency" ? "greenDown" : "redDown");
     return {
       diffIcon: img,
       description:
@@ -85,7 +95,7 @@ const getDescription = (value, column, metricFilter, currencyKey = CURRENCY_KEYS
     if (typeof value !== "number" && !!value) {
       return { description: value };
     }
-  
+
     const currentMetricType = metricFilter?.type;
     if (currentMetricType === "number") {
       const formatted = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);

@@ -36,6 +36,8 @@ const EXPANSIONS_REPORT_DISABLED_TEXT = "Select the instance and client to enabl
 const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the non-joveo stats report"
 const SOCIAL_ANALYTICS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the social analytics report"
 
+export const REPORTS_TABS_SELECTED_LS_KEY = "reportsTabsSelected"
+
 export const DEVICE_TYPES = ["Mobile", "Desktop", "Unknown"]
 
 export const DATE_SORT_TYPES = {
