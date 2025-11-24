@@ -29,6 +29,14 @@
   <!-- End Google Tag Manager (noscript) -->
   <div id="root"></div>
   <script type="module" src="/src/index.jsx"></script>
+  <script type="text/javascript">
+    const accountsAppUrl = '%UA_ACCOUNTS_APP_URL%' ;
+    if (!!accountsAppUrl) {
+      const scriptElement = document.createElement('script');
+      scriptElement.src = `${accountsAppUrl}/inject.js`;
+      document.body.appendChild(scriptElement);
+    }
+  </script>
   <noscript>You need to enable JavaScript to run this app.</noscript>
 </body>
 

@@ -112,23 +112,22 @@ const NavBar = ({
     }, 6000);
   }, [hierarchy, apiDurationTimer?.programmaticAPI]);
 
-  // useEffect(() => {
-  //   initAppSwitcher();
-  // }, []);
+  useEffect(() => {
+    const initAppSwitcher = () => {
+      window["appSwitcher"] &&
+        window["appSwitcher"].init(
+          {
+            hostUrl: getAccountAppUrl(),
+            botName: "appSwitch",
+            widgetId: "app-switch",
+            widgetContainerName: "appswitch-web-widget-container",
+          },
+          "app-switch"
+        );
+    };
+    initAppSwitcher();
+  }, []);
 
-  // const initAppSwitcher = () => {
-  //   console.log("Implementing initAppSwitcher");
-  //   window["appSwitcher"] &&
-  //     window["appSwitcher"].init(
-  //       {
-  //         hostUrl: getAccountAppUrl(),
-  //         botName: "appSwitch",
-  //         widgetId: "app-switch",
-  //         widgetContainerName: "appswitch-web-widget-container",
-  //       },
-  //       "app-switch"
-  //     );
-  // };
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
   const isMediaPlannerRoute = location.pathname.includes(
@@ -239,6 +238,7 @@ const NavBar = ({
                 </RoadmapLogo>
               </Link>
             )}
+            <AppSwitcher id="app-switch"/>
             <ProfileLogo />
           </>
         )}
