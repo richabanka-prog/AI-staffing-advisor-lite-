@@ -85,6 +85,7 @@ export const ProfileContainer = styled.div`
     animation: pulse 1s infinite;
     transform-origin: center;
   }
+  gap: 0.2rem;
 `;
 
 export const HamburgerMenuContainer = styled.span`
