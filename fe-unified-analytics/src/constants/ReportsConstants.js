@@ -845,7 +845,7 @@ export const SOCIAL_ANALYTICS_METRIC_GROUPS = [
   {
     title: "Conversion",
     options: [
-      { name: "Conversion Rate", key: "Conversion Rate" },
+      { name: "Conversion rate", key: "Conversion Rate", type: "percentage" },
     ]
   },
   {
@@ -1187,7 +1187,7 @@ export const SOCIAL_ANALYTICS_COLUMN_DEFAULTS = {
     {
       title: "Conversion",
       options: [
-        { name: "Conversion rate", key: "Conversion Rate" },
+        { name: "Conversion rate", key: "Conversion Rate", type: "percentage" },
       ]
     },
     {
