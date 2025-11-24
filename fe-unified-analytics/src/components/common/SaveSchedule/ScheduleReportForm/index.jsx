@@ -145,11 +145,14 @@ const ScheduleReportForm = ({
         ? formState.frequency.time?.name.toLowerCase()
         : null;
 
-    const infoText = formState.dateRange?.frequencyOptions
+    let infoText = formState.dateRange?.frequencyOptions
       ?.find((item) => item.value.toLowerCase() === frequency.toLowerCase())
       ?.copyText?.replaceAll("${time}", time)
       .replaceAll("${day}", formatDayName(day))
       .replaceAll("${date}", formatOrdinalDate(date));
+    if (infoText.includes("(from the 1st to 1st)")) {
+      infoText = infoText.replace("(from the 1st to 1st)", "");
+    }
     return infoText;
   };
 
