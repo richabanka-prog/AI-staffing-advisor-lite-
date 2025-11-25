@@ -203,7 +203,7 @@ export const formatUAData = ({
   placeholder = "N/A",
   type = "compact",
   minDecimalNo = 0,
-  maxDecimal = 2
+  maxDecimal = 2,
 }) => {
   if (!value && value !== 0) return placeholder;
   if (typeof value === "string") return value;
