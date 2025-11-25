@@ -203,8 +203,7 @@ export const formatUAData = ({
   placeholder = "N/A",
   type = "compact",
   minDecimalNo = 0,
-  maxDecimal = 2,
-  forceMaxDecimal = false,
+  maxDecimal = 2
 }) => {
   if (!value && value !== 0) return placeholder;
   if (typeof value === "string") return value;
@@ -228,7 +227,7 @@ export const formatUAData = ({
   switch (unit) {
     case "currency": {
       const maxDec = column.toLocaleLowerCase().includes("spend")
-        ? forceMaxDecimal ? 1 : 0
+        ? 0
         : maxDecimal;
       const minDec = column.toLocaleLowerCase().includes("spend")
         ? 0

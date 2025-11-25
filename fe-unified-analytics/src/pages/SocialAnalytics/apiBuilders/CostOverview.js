@@ -82,7 +82,6 @@ export const costOverviewConfig = {
   "parseDiffFromPrevious": true,
   "prevCurrentKey": "Prev Current",
   "xAxisKey": "Date",
-  "forceMaxDecimal": true,
   "dataConfig": [
     {
       "title": "Total spend",
