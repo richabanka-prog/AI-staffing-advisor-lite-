@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   ChatbotAnalyticsContainer,
   ContentContainer,
@@ -32,6 +32,10 @@ const ChatbotAnalytics = () => {
   );
 
   const isLoading = !products?.length || !hierarchy;
+
+  const uiConfig = useMemo(() => ({
+    width: window?.innerWidth || 0,
+  }), []);
 
   return (
     <ChatbotAnalyticsContainer>
@@ -70,13 +74,13 @@ const ChatbotAnalytics = () => {
       <ContentContainer>
         {!!CHATBOT_ANALYTICS_WIDGETS?.length &&
           CHATBOT_ANALYTICS_WIDGETS?.map((row, index) => (
-            <Row key={row[0]?.widgetId} index={index}>
+            <Row key={row[0]?.widgetId} index={index} style={{ height: "800px" }}>
               {row.map((widget) => (
                 <SkeletonContainer
                   style={{ flex: widget.widgetPosition.width }}
                   key={widget.widgetId}
                 >
-                  <widget.Component data={widget.data} config={widget.config} />
+                  <widget.Component data={widget.data} config={widget.config} uiConfig={uiConfig}/>
                 </SkeletonContainer>
               ))}
             </Row>

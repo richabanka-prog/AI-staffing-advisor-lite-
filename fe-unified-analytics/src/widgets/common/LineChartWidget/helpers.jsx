@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatDateForWidget } from "../../../utils/dateHelpers";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -52,12 +52,16 @@ export const getBottomStats = (data, config) => {
 };
 
 
-export const constructChart = (data, config) => {
+export const constructChart = (data, config, selectedFilter, uiConfig) => {
   if (!data?.length || !config) return null;
+
+  const yAxisKey = selectedFilter?.key || config?.yAxisKey;
+  const yAxisLabel = selectedFilter?.label || config?.yAxisLabel;
 
   return {
     chart: {
-      height: 220,
+      height: getChartHeight(uiConfig?.width, config, 220, 220, 220),
+      spacing: [config?.spacingTop || 10, 0, 0, 0],
     },
     credits: {
       enabled: false,
@@ -67,7 +71,7 @@ export const constructChart = (data, config) => {
     },
     yAxis: {
       title: {
-        text: config?.yAxisLabel || "",
+        text: yAxisLabel || "",
       },
       min: 0,
     },
@@ -126,7 +130,7 @@ export const constructChart = (data, config) => {
         name: config?.title,
         data: data.map((item) => ({
           x: Date.parse(item[config.xAxisKey]),
-          y: item[config.yAxisKey],
+          y: item[yAxisKey],
         })),
         strokeWidth: config?.strokeWidth || 2,
         color: config?.color || gradient,

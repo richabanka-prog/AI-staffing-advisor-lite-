@@ -32,7 +32,7 @@ export const StatsContainer = styled.div`
     props.orientation === "horizontal" ? "row" : "column"};
   gap: ${(props) => (props.isDescriptionRequired ? "1rem" : "2rem")};
   align-items: center;
-  justify-content: center;
+  justify-content: start;
   flex: 1;
   height: 100%;
 `;

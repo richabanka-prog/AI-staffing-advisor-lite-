@@ -10,7 +10,7 @@ import {
   getChartHeight,
   getCurrencyKey,
 } from "../../../utils/helpers";
-import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { formatDateForWidget, parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -135,6 +135,9 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed)
   }
+  if (dataMap?.type === "time") {
+    return parseSecondsForLabel(parsed)
+  }
   if (dataMap?.type === "currency") {
     return formatUAData({
       value: parsed,
@@ -189,7 +192,7 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
     "chart": {
       "type": "areaspline",
       "height": getChartHeight(uiConfig?.width, config, 70, 70, 70),
-      "width": 120,
+      "width": config?.width || 120,
     },
     "credits": {
       "enabled": false

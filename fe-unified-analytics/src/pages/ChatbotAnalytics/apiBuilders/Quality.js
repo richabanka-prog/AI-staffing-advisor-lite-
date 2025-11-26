@@ -1,26 +1,26 @@
 export const ChatbotPerformanceData = [
    {
-     "avg_response_time": {
+     "candidate_satisfaction": {
        "value": 1.2,
        "rendered": "1.2s"
      },
-     "questions_answered": {
+     "resolution_rate": {
        "value": 82,
        "rendered": "82%"
      },
-     "candidate_satisfaction": {
+     "questions_answered": {
        "value": 82,
        "rendered": "82"
      },
-     "avg_response_time_diff": {
+     "candidate_satisfaction_diff": {
        "value": 0.2,
        "rendered": "0.2s"
      },
-     "questions_answered_diff": {
+     "resolution_rate_diff": {
        "value": -34,
        "rendered": "-34%"
      },
-     "candidate_satisfaction_diff": {
+     "questions_answered_diff": {
        "value": -34,
        "rendered": "-34"
      }
@@ -40,25 +40,36 @@ export const ChatbotPerformanceData = [
    "descriptionDefaultText": "No change from last month",
    "dataConfig": [
      {
-       "title": "Avg Response time",
-       "countTargetKey": "avg_response_time",
-       "countValueKey": "rendered",
-       "descriptionTargetKey": "avg_response_time_diff",
-       "descriptionValueKey": "rendered",
-     },
-     {
-       "title": "Questions answered",
-       "countTargetKey": "questions_answered", 
-       "countValueKey": "rendered",
-       "descriptionTargetKey": "questions_answered_diff",
-       "descriptionValueKey": "rendered",
-     },
-     {
-       "title": "Candidate Satisfaction Score",
+       "title": "Candidate satisfaction score",
        "countTargetKey": "candidate_satisfaction",
-       "countValueKey": "rendered", 
+       "countValueKey": "rendered",
        "descriptionTargetKey": "candidate_satisfaction_diff",
        "descriptionValueKey": "rendered",
+       "icon": "thumbUp",
+     },
+     {
+       "title": "Resolution rate",
+       "countTargetKey": "resolution_rate", 
+       "countValueKey": "rendered",
+       "descriptionTargetKey": "resolution_rate_diff",
+       "descriptionValueKey": "rendered",
+       "icon": "win",
+     },
+     {
+       "title": "Question answered",
+       "countTargetKey": "questions_answered",
+       "countValueKey": "rendered", 
+       "descriptionTargetKey": "questions_answered_diff",
+       "descriptionValueKey": "rendered",
+       "icon": "CRM__relevant",
+     },
+     {
+       "title": "Avg response time",
+       "countTargetKey": "avg_response_time",
+       "countValueKey": "rendered", 
+       "descriptionTargetKey": "avg_response_time_diff",
+       "descriptionValueKey": "rendered",
+       "icon": "postingDuration",
      }
    ],
    "orientation": "vertical"

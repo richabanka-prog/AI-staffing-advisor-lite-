@@ -14,6 +14,7 @@ export const LineChartWidgetContainer = styled.div`
 export const HeaderContainer = styled.div`
   display: flex;
   align-items: center;
+  gap: 1rem;
 `;
 export const Body = styled.div`
   flex: 1;
@@ -107,4 +108,10 @@ export const LiveIcon = styled.div`
   height: 8px;
   border-radius: 50%;
   background: #388E3C;
+`;
+
+export const FiltersContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
 `;

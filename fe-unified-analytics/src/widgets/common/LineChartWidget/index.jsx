@@ -1,9 +1,10 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 
 import {
   Body,
   BottomStatsContainer,
   ChartContainer,
+  FiltersContainer,
   HeaderContainer,
   LineChartWidgetContainer,
   LiveIcon,
@@ -23,11 +24,23 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getBottomStats, getTotalStat } from "./helpers";
 import Icon from "../../../components/common/Icon";
+import Dropdown from "../../../components/common/Dropdown";
 
-const LineChartWidget = ({ data, config, }) => {
+const LineChartWidget = ({ data, config, uiConfig }) => {
+  const [selectedFilter, setSelectedFilter] = useState(config?.filters?.[0] || null);
+  const [selectedDayFilter, setSelectedDayFilter] = useState(config?.dayFilters?.[0] || null);
+
+  const handleFilterChange = (option) => {
+    setSelectedFilter(option);
+  }
+
+  const handleDayFilterChange = (option) => {
+    setSelectedDayFilter(option);
+  }
+
   const chartOptions = useMemo(() => {
-    return constructChart(data, config);
-  }, [data, config]);
+    return constructChart(data, config, selectedFilter, uiConfig);
+  }, [data, config, selectedFilter]);
 
   const totalStat = useMemo(() => {
     return getTotalStat(data, config);
@@ -49,6 +62,30 @@ const LineChartWidget = ({ data, config, }) => {
         {
           config?.showTitle && <Title text={config?.title || ""} />
         }
+        <FiltersContainer>
+        {
+          config?.showFilters && config?.filters?.length > 0 && (
+            <Dropdown
+              idKey="key"
+              valueKey="key"
+              options={config.filters}
+              selected={selectedFilter}
+              onChange={handleFilterChange}
+            />
+          )
+        }
+        {
+          config?.showDayFilters && (
+            <Dropdown
+              idKey="key"
+              valueKey="key"
+              options={config.dayFilters}
+              selected={selectedDayFilter}
+              onChange={handleDayFilterChange}
+            />
+          )
+        }
+        </FiltersContainer>
       </HeaderContainer>
       <Body>
       {config?.showTotalStat && totalStat && (
