@@ -739,7 +739,8 @@ function MainApp() {
       if (!!filterId) {
         const advFiltersInFilter = getAdvancedFiltersFromFilters(
           filterId,
-          views
+          views,
+          advancedFilterOptions
         );
         if (!!advFiltersInFilter?.length) {
           if (!!advancedFilters?.length && !!advancedFilterOptions?.length) {

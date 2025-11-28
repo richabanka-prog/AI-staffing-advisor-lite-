@@ -170,7 +170,6 @@ export const REPORT_FORMAT_OPTIONS = [
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
-  if (!cron) return ""
   switch (recurrence.name) {
     case "Daily":
       return `0 ${time.name.split(":")[0]} * * *`
@@ -190,7 +189,6 @@ export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
 }
 
 export const getStateFromCronExpression = (cron) => {
-  console.log({ cron })
   if (!cron) return null
   if (cron === "last_day_of_month") {
     return {

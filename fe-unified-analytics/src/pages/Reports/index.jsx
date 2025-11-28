@@ -711,9 +711,9 @@ const Reports = ({
     } else if (!!views?.length) {
       const filterId = globalFilters[LOOKER_FILTER_KEYS.FILTER_ID]
       if (!!filterId && !!views?.length) {
-        const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
-        if (!!advancedFilters?.length) {
-          const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
+        const advFiltersInView = getAdvancedFiltersFromFilters(filterId, views, advancedFilterOptions)
+        if (!!advFiltersInView?.length) {
+          const parsed = advFiltersInView.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
           setAdvancedFilters(parsed)
         }
       }
@@ -721,7 +721,13 @@ const Reports = ({
     if (hasSelectedTabBeenUpdated) {
       prevFilters.current = { ...globalFilters, selectedTab }
     }
-  }, [selectedTab, views, globalFilters, advancedFilterOptions])
+  }, [
+    selectedTab,
+    JSON.stringify(views),
+    JSON.stringify(globalFilters),
+    JSON.stringify(advancedFilters),
+    JSON.stringify(advancedFilterOptions)
+  ])
 
   useEffect(() => {
     if (!selectedTab || !!isInitialColumnsSet) return
@@ -784,7 +790,11 @@ const Reports = ({
 
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
-  }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
+  }, [
+    JSON.stringify(advancedFilterOptions),
+    JSON.stringify(advancedFilters),
+    onAdvancedFilterChange
+  ])
 
   useEffect(() => {
     Mixpanel.trackEvent("Reports Screen Opened", {});
@@ -855,10 +865,6 @@ const Reports = ({
       search: urlSearchParams,
     });
   }
-
-  useEffect(() => {
-    onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
-  }, [advancedFilterOptions, advancedFilters, onAdvancedFilterChange])
 
   useEffect(() => {
     if (!tabs?.length) return

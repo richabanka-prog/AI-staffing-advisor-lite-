@@ -151,6 +151,9 @@ const ScheduleReportForm = ({
       ?.copyText?.replaceAll("${time}", time)
       .replaceAll("${day}", formatDayName(day))
       .replaceAll("${date}", formatOrdinalDate(date));
+    if (formState.dateRange.id === "tm" && formState.frequency.date.name === "Last day of month") {
+      infoText = infoText.replace(" (from the 1st to last day of month)", "");
+    }
     if (infoText.includes("(from the 1st to 1st)")) {
       infoText = infoText.replace("(from the 1st to 1st)", "");
     }
