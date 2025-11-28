@@ -399,7 +399,7 @@ const NavBarFilter = ({
           />
         )
       }
-      <NavbarFilterMobile
+      {/* <NavbarFilterMobile
         isOpen={isMobileFilterOpen}
         currentEntity={currentEntity}
         filtersMetadata={filtersMetadata}
@@ -422,7 +422,7 @@ const NavBarFilter = ({
           }
           onFilterChange(opt, payload)
         }}
-      />
+      /> */}
       {
         isFilterChangeModalOpen && (
           <FilterChangeModal

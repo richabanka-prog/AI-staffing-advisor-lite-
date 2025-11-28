@@ -464,6 +464,8 @@ export const getUserAndOtherAttributes = () => {
 };
 
 export const getReadableCronDescription = (expr) => {
+  if (!expr) return ""
+  if (expr === "last_day_of_month") return "Last day of the month"
   return cronstrue.toString(expr, { use24HourTimeFormat: true });
 };
 

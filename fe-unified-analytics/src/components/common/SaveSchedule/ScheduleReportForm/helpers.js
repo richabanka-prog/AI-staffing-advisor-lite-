@@ -138,7 +138,7 @@ export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 export const TIMINGS = ["00:00", "01:00", "02:00", "03:00", "04:00", "05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"]
 
-export const DATES = Array.from({ length: 28 }, (_, i) => `${i + 1}`)
+export const DATES = Array.from({ length: 29 }, (_, i) => `${i !== 28 ? i + 1 : "Last day of month"}`)
 
 export const DESTINATION_OPTIONS = [
   {
@@ -170,6 +170,7 @@ export const REPORT_FORMAT_OPTIONS = [
 ]
 
 export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
+  if (!cron) return ""
   switch (recurrence.name) {
     case "Daily":
       return `0 ${time.name.split(":")[0]} * * *`
@@ -178,6 +179,9 @@ export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
       return `0 ${time.name.split(":")[0]} * * ${day.name}`
 
     case "Monthly":
+      if (date.name === "Last day of month") {
+        return `last_day_of_month`
+      }
       return `0 ${time.name.split(":")[0]} ${date.name} * *`
 
     default:
@@ -186,7 +190,16 @@ export const getCronExpressionFromState = ({ recurrence, time, day, date }) => {
 }
 
 export const getStateFromCronExpression = (cron) => {
+  console.log({ cron })
   if (!cron) return null
+  if (cron === "last_day_of_month") {
+    return {
+      recurrence: { name: "Monthly", id: "Monthly" },
+      time: { name: `00:00`, id: `00:00` },
+      date: { name: "Last day of month", id: "Last day of month" },
+      day: { name: DAYS[0], id: DAYS[0] }
+    }
+  }
   const [_, time, date, __, day] = cron.split(" ")
   if (date !== "*") {
     return {

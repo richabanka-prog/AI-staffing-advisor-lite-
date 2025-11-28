@@ -131,7 +131,8 @@ const ScheduleReportForm = ({
   }, [advancedFilters])
 
   const getInfoText = () => {
-    const frequency = formState.frequency.recurrence?.name?.toLowerCase();
+    const frequency = formState.frequency?.recurrence?.name?.toLowerCase();
+    if (!frequency) return ""
     const day =
       formState.frequency.recurrence?.name === FREQUENCY_OPTIONS[1]
         ? formState.frequency.day?.name.toLowerCase()
@@ -146,7 +147,7 @@ const ScheduleReportForm = ({
         : null;
 
     let infoText = formState.dateRange?.frequencyOptions
-      ?.find((item) => item.value.toLowerCase() === frequency.toLowerCase())
+      ?.find((item) => item?.value?.toLowerCase() === frequency?.toLowerCase())
       ?.copyText?.replaceAll("${time}", time)
       .replaceAll("${day}", formatDayName(day))
       .replaceAll("${date}", formatOrdinalDate(date));
@@ -192,9 +193,7 @@ const ScheduleReportForm = ({
 
   useEffect(() => {
     if (!!schedule) {
-      console.log({ schedule })
       const filters = schedule?.selection || {}
-      // const dashboardKey = Object.entries(dashboards || {}).find(([key, value]) => value.id === schedule.lookml_dashboard_id)?.[0]
       const product = products.find(item => item.productKey === schedule?.product)
       const selection = searchHierarchyData(hierarchy, filters, product);
       setFormState({
@@ -318,7 +317,7 @@ const ScheduleReportForm = ({
               />
             </InputContainer>
             {
-              (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[2]) && (
+              (formState.frequency?.recurrence?.name === FREQUENCY_OPTIONS[2]) && (
                 <InputContainer>
                   <Label>Date</Label>
                   <Dropdown
@@ -342,7 +341,7 @@ const ScheduleReportForm = ({
               )
             }
             {
-              (formState.frequency.recurrence.name === FREQUENCY_OPTIONS[1]) && (
+              (formState.frequency?.recurrence?.name === FREQUENCY_OPTIONS[1]) && (
                 <InputContainer>
                   <Label>Day</Label>
                   <Dropdown
@@ -366,7 +365,7 @@ const ScheduleReportForm = ({
               )
             }
             {
-              formState.frequency.recurrence.name !== FREQUENCY_OPTIONS[3] && (
+              formState.frequency?.recurrence?.name !== FREQUENCY_OPTIONS[3] && (
                 <InputContainer>
                   <Label>Time</Label>
                   <Dropdown
@@ -391,10 +390,14 @@ const ScheduleReportForm = ({
             }
           </FrequencyContainer>
         </Selections>
-        <ScheduleReportInfoContainer>
-          <Icon name="info" width="14" height="14" />
-          <InfoText>{getInfoText()}</InfoText>
-        </ScheduleReportInfoContainer>
+        {
+          !!getInfoText() && (
+            <ScheduleReportInfoContainer>
+              <Icon name="info" width="14" height="14" />
+              <InfoText>{getInfoText()}</InfoText>
+            </ScheduleReportInfoContainer>
+          )
+        }
       </Body>
       <Footer>
         <Button

@@ -62,7 +62,7 @@ export const getColumns = ({
     {
       name: "Scheduled",
       accessorFn: (row) => row["crontab"],
-      cellProcessor: (cell) => <TableText>{`${getStateFromCronExpression(cell.getValue())?.recurrence.name}. ${getReadableCronDescription(cell.getValue())}`}</TableText>
+      cellProcessor: (cell) => <TableText>{`${getStateFromCronExpression(cell.getValue())?.recurrence?.name || "N/A"}. ${getReadableCronDescription(cell.getValue())}`}</TableText>
     },
     {
       name: "Action",
