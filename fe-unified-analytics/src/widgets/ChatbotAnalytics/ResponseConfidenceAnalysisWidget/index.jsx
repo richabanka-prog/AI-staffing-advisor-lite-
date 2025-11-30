@@ -17,26 +17,26 @@ import {
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import { constructPieChartOptions, constructLineChartOptions, getLegends } from './helpers';
+import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig }) => {
   const pieChartOptions = useMemo(() => {
     return constructPieChartOptions({ 
-      data: data?.pieChartData, 
+      data, 
       config: config?.pieChartConfig,
-      totalQuestions: data?.totalQuestions,
       uiConfig 
     });
-  }, [data?.pieChartData, data?.totalQuestions, config?.pieChartConfig, uiConfig]);
+  }, [data, config?.pieChartConfig, uiConfig]);
 
   const lineChartOptions = useMemo(() => {
     return constructLineChartOptions({ 
-      data: data?.lineChartData, 
+      data, 
       config: config?.lineChartConfig,
       uiConfig 
     });
-  }, [data?.lineChartData, config?.lineChartConfig, uiConfig]);
+  }, [data, config?.lineChartConfig, uiConfig]);
 
-  const legends = getLegends({ data: data?.pieChartData, config: config?.pieChartConfig });
+  const legends = getLegends({ data, config: config?.pieChartConfig });
 
   return (
     <ResponseConfidenceAnalysisWidgetContainer>
@@ -44,9 +44,9 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig }) => {
         {config?.showTitle && <Title text={config?.title || ""} />}
       </HeaderContainer>
       <Body>
-        <ChartsContainer>
+       {!!data?.length && <ChartsContainer>
           <PieChartSection>
-            {pieChartOptions && <Chart options={pieChartOptions} />}
+            {!!pieChartOptions && <Chart options={pieChartOptions} />}
             <LegendsContainer>
             {
               !!legends?.length &&
@@ -67,7 +67,8 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig }) => {
             )}
             {lineChartOptions && <Chart options={lineChartOptions} />}
           </LineChartSection>
-        </ChartsContainer>
+        </ChartsContainer>}
+        {!data?.length && <WidgetEmptyState />}
       </Body>
     </ResponseConfidenceAnalysisWidgetContainer>
   );

@@ -1,6 +1,12 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
 import { UNITS_CONFIG } from "../../../constants/Units";
-import { convertNegativePercentageToPositive, formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { convertNegativePercentageToPositive, formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey } from "../../../utils/helpers";
+
+const getDiffValue = (diffValue, diffType) => {
+  if (diffType === "number") return formatNumberThousandSeparatedWithoutCurrency(diffValue, "standard", 0, 0);
+  if (diffType === "percentage") return `${formatNumberThousandSeparatedWithoutCurrency(diffValue*100)}%`
+  return diffValue;
+}
 
 const getDesciptionFields = (item) => {
   if (item.diffValue === 0) {
@@ -41,7 +47,8 @@ export const parseOverviewData = (data, config) => {
     const fields = {
       title: item?.title || "",
       diffValue: data[item?.diffKey],
-      diff: data[item?.diffKey] || "No change from previous period",
+      diff: getDiffValue(data[item?.diffKey], item?.diffType) || "No change from previous period",
+      diffType: item?.diffType || "number",
       value: formatUAData({
         column: item.metricKey,
         value: data[item?.metricKey],

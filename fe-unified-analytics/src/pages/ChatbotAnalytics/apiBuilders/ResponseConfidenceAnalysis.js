@@ -1,53 +1,77 @@
-// Pie Chart Data - Response Confidence Distribution
-const pieChartData = [
-  {
-    name: "Questions answered with low confidence",
-    value: 3750,
-    percentage: 16.7,
-    color: "#F4A582"
-  },
-  {
-    name: "Questions answered with high confidence",
-    value: 18750,
-    percentage: 83.3,
-    color: "#92C47D"
+import ResponseConfidenceAnalysisWidget from "../../../widgets/ChatbotAnalytics/ResponseConfidenceAnalysisWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+
+const ADDITIONAL_FILTERS = [
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
+
+const WIDGET_IDENTIFIER = "chatbot_analytics_response_confidence_analysis"
+
+export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [WIDGET_IDENTIFIER, filterMap]
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions
+}) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return {
+    filters: filterMap,
   }
-];
+}
 
-// Line Chart Data - Low confidence responses over time
-const lineChartData = [
-  { date: "2025-11-01", percentage: 5.0 },
-  { date: "2025-11-02", percentage: 4.9 },
-  { date: "2025-11-03", percentage: 4.8 },
-  { date: "2025-11-04", percentage: 4.7 },
-  { date: "2025-11-05", percentage: 4.6 },
-  { date: "2025-11-06", percentage: 4.5 },
-  { date: "2025-11-07", percentage: 4.4 },
-  { date: "2025-11-08", percentage: 4.5 },
-  { date: "2025-11-09", percentage: 4.6 },
-  { date: "2025-11-10", percentage: 4.5 },
-  { date: "2025-11-11", percentage: 4.4 },
-  { date: "2025-11-12", percentage: 4.3 },
-  { date: "2025-11-13", percentage: 4.5 },
-  { date: "2025-11-14", percentage: 5.2 },
-  { date: "2025-11-15", percentage: 5.3 },
-  { date: "2025-11-16", percentage: 5.1 },
-  { date: "2025-11-17", percentage: 5.0 },
-  { date: "2025-11-18", percentage: 4.9 },
-  { date: "2025-11-19", percentage: 5.0 },
-  { date: "2025-11-20", percentage: 5.5 },
-  { date: "2025-11-21", percentage: 6.2 },
-  { date: "2025-11-22", percentage: 6.8 },
-  { date: "2025-11-23", percentage: 7.5 },
-];
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
 
-export const ResponseConfidenceAnalysisData = {
-  pieChartData,
-  lineChartData,
-  totalQuestions: 27889
-};
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
 
-export const ResponseConfidenceAnalysisConfig = {
+  return filterProps
+}
+
+const responseConfidenceAnalysisConfig = {
   showTitle: true,
   title: "Response confidence analysis",
   
@@ -56,23 +80,30 @@ export const ResponseConfidenceAnalysisConfig = {
     showTitle: false,
     totalLabel: "Total questions",
     innerSize: "70%",
+    value1Key: "Qna Answer Low Confidence",
+    value2Key: "Qna Answer High Confidence",
   },
   
   lineChartConfig: {
     showTitle: true,
     title: "Low confidence responses over time",
-    xAxisKey: "date",
-    yAxisKey: "percentage",
-    yAxisLabel: "",
-    xAxisLabel: "",
+    xAxisKey: "Event Date",
+    yAxisKey: "Qna Answer Low Confidence",
     color: "#6E78D9",
     strokeWidth: 2,
     showTotalStat: false,
     showBottomStats: false,
     yAxisSuffix: "%",
-    yAxisMax: 10,
-    yAxisMin: 0,
-    chartHeight: 180,
+    chartHeight: 150,
   }
-};
+}
 
+export const RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP = {
+  buildFilterProps,
+  buildPayload,
+  buildQueryKey,
+  identifierKey: WIDGET_IDENTIFIER,
+  Component: ResponseConfidenceAnalysisWidget,
+  downloadedFileName: "Response Confidence Analysis",
+  config: responseConfidenceAnalysisConfig
+}

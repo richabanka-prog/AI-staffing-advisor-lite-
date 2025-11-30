@@ -1,46 +1,97 @@
-export const ConversionFunnelData = [
-          {
-              "Metric": "Clicks",
-              "SortBy": 0,
-              "Values": 19465,
-              "Conversion from previous state": null,
-              "Drop from previous state": null
-          },
-          {
-              "Metric": "Apply Starts",
-              "SortBy": 1,
-              "Values": 5202,
-              "Conversion from previous state": "26.72%",
-              "Drop from previous state": "73.28%"
-          },
-          {
-              "Metric": "Applies",
-              "SortBy": 2,
-              "Values": 2093,
-              "Conversion from previous state": "40.23%",
-              "Drop from previous state": "59.77%"
-          },
-          {
-              "Metric": "Hires",
-              "SortBy": 3,
-              "Values": 75,
-              "Conversion from previous state": "3.58%",
-              "Drop from previous state": "96.42%"
-          }
-  ];
+import HiringFunnelWidget from "../../../widgets/Programmatic/HiringFunnelWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
+const ADDITIONAL_FILTERS = [
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
 
-  export const ConversionFunnelConfig = {
+const WIDGET_IDENTIFIER = "chatbot_analytics_conversion_funnel"
+
+export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [WIDGET_IDENTIFIER, filterMap]
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions
+}) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return {
+    filters: filterMap,
+  }
+}
+
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  return filterProps
+}
+
+const conversionFunnelConfig = {
    "showTitle": true,
    "showLogScale": false,
-   "title": "Hiring funnel",
+   "title": "Conversion funnel",
    "viewMore": true,
    "dataConfig": {
-       "titleKey": "Metric",
-       "statKey": "Values",
+       "titleKey": "Funnel Metrics",
+       "statKey": "Funnel Value",
        "conversionKey": "Conversion from previous state",
        "dropKey": "Drop from previous state"
    },
-   "viewMoreDisabled": false
-};
+   "viewMore": false
+}
+
+export const CONVERSION_FUNNEL_CONFIG_MAP = {
+  buildFilterProps,
+  buildPayload,
+  buildQueryKey,
+  identifierKey: WIDGET_IDENTIFIER,
+  Component: HiringFunnelWidget,
+  downloadedFileName: "Conversion Funnel",
+  config: conversionFunnelConfig
+}
   

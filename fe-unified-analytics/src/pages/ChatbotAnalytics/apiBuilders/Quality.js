@@ -1,76 +1,132 @@
-export const ChatbotPerformanceData = [
-   {
-     "candidate_satisfaction": {
-       "value": 1.2,
-       "rendered": "1.2s"
-     },
-     "resolution_rate": {
-       "value": 82,
-       "rendered": "82%"
-     },
-     "questions_answered": {
-       "value": 82,
-       "rendered": "82"
-     },
-     "candidate_satisfaction_diff": {
-       "value": 0.2,
-       "rendered": "0.2s"
-     },
-     "resolution_rate_diff": {
-       "value": -34,
-       "rendered": "-34%"
-     },
-     "questions_answered_diff": {
-       "value": -34,
-       "rendered": "-34"
-     }
-   }
- ];
+import StatListWithIconWidget from "../../../widgets/common/StatListWithIconWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
- export const ChatbotPerformanceConfig = {
-   "showTitle": true,
-   "title": "Chatbot Performance",
-   "titleAtTop": true,
-   "singleRecord": true,
-   "recordPosition": "last",
-   "descriptionSuffix": " from last month",
-   "iconHeight": 24,
-   "iconWidth": 24,
-   "isDiffIconRequired": true,
-   "descriptionDefaultText": "No change from last month",
-   "dataConfig": [
-     {
-       "title": "Candidate satisfaction score",
-       "countTargetKey": "candidate_satisfaction",
-       "countValueKey": "rendered",
-       "descriptionTargetKey": "candidate_satisfaction_diff",
-       "descriptionValueKey": "rendered",
-       "icon": "thumbUp",
-     },
-     {
-       "title": "Resolution rate",
-       "countTargetKey": "resolution_rate", 
-       "countValueKey": "rendered",
-       "descriptionTargetKey": "resolution_rate_diff",
-       "descriptionValueKey": "rendered",
-       "icon": "win",
-     },
-     {
-       "title": "Question answered",
-       "countTargetKey": "questions_answered",
-       "countValueKey": "rendered", 
-       "descriptionTargetKey": "questions_answered_diff",
-       "descriptionValueKey": "rendered",
-       "icon": "CRM__relevant",
-     },
-     {
-       "title": "Avg response time",
-       "countTargetKey": "avg_response_time",
-       "countValueKey": "rendered", 
-       "descriptionTargetKey": "avg_response_time_diff",
-       "descriptionValueKey": "rendered",
-       "icon": "postingDuration",
-     }
-   ],
-   "orientation": "vertical"
- };
+const ADDITIONAL_FILTERS = [
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
+
+const WIDGET_IDENTIFIER = "chatbot_analytics_quality_overview"
+
+export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [WIDGET_IDENTIFIER, filterMap]
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions
+}) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return {
+    filters: filterMap,
+  }
+}
+
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  return filterProps
+}
+
+const chatbotPerformanceConfig = {
+  "showTitle": true,
+  "title": "Quality",
+  "titleAtTop": true,
+  "singleRecord": true,
+  "recordPosition": "last",
+  "descriptionSuffix": " from last month",
+  "iconHeight": 24,
+  "iconWidth": 24,
+  "isDiffIconRequired": true,
+  "descriptionDefaultText": "No change from last month",
+  "dataConfig": [
+    {
+      "title": "Candidate satisfaction score",
+      "valueKey": "Avg Rating",
+      "descriptionKey": "Avg Rating Diff",
+      "icon": "thumbUp",
+      "additionalInfoKey": "Candidates",
+      "type": "number",
+      "diffType": "percentage",
+      "maxValue": 5
+    },
+    {
+      "title": "Resolution rate",
+      "valueKey": "Resolution Rate", 
+      "descriptionKey": "Resolution Rate Diff",
+      "icon": "win",
+      "type": "percentage",
+      "diffType": "percentage"
+    },
+    {
+      "title": "Question answered",
+      "valueKey": "Questions Answered",
+      "descriptionKey": "Questions Answered Diff",
+      "icon": "CRM__relevant",
+      "type": "number",
+      "diffType": "number"
+    },
+    {
+      "title": "Avg response time",
+      "valueKey": "Avg Response Time",
+      "descriptionKey": "Avg Response Time Diff",
+      "icon": "postingDuration",
+      "type": "number",
+      "diffType": "percentage"
+    }
+  ],
+  "orientation": "vertical"
+}
+
+export const QUALITY_CONFIG_MAP = {
+  buildFilterProps,
+  buildPayload,
+  buildQueryKey,
+  identifierKey: WIDGET_IDENTIFIER,
+  Component: StatListWithIconWidget,
+  downloadedFileName: "Chatbot Performance",
+  config: chatbotPerformanceConfig
+}

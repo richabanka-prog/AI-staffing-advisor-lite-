@@ -1,108 +1,98 @@
-import EngagementComparisionWidget from "../../widgets/ChatbotAnalytics/EngagementComparisionWidget";
-import ResponseConfidenceAnalysisWidget from "../../widgets/ChatbotAnalytics/ResponseConfidenceAnalysisWidget";
-import HiringFunnelWidget from "../../widgets/Programmatic/HiringFunnelWidget";
-import BarChartWidget from "../../widgets/common/BarChartWidget";
-import LineChartWidget from "../../widgets/common/LineChartWidget";
-import OverviewWidget from "../../widgets/common/OverviewWidget";
-import StatListWithChartWidget from "../../widgets/common/StatListWithChartWidget";
-import StatListWithIconWidget from "../../widgets/common/StatListWithIconWidget";
-import { ChatBotActivitiesConfig, ChatBotActivitiesData } from "./apiBuilders/ChatBotActivities";
-import { ConversionFunnelConfig, ConversionFunnelData } from "./apiBuilders/ConversionFunnel";
-import { EngagementComparisionData, EngagementComparisonConfig } from "./apiBuilders/EngagementComparision";
-import { OverviewConfig, OverviewData } from "./apiBuilders/Overview";
-import { PerformanceConfig, PerformanceData } from "./apiBuilders/Performance";
-import { PerformanceOverviewConfig, PerformanceOverviewData } from "./apiBuilders/PerformanceOverview";
-import { ChatbotPerformanceConfig, ChatbotPerformanceData } from "./apiBuilders/Quality";
-import { QualityLineChartConfig, QualityLineChartData } from "./apiBuilders/QualityLineChart";
-import { ResponseConfidenceAnalysisConfig, ResponseConfidenceAnalysisData } from "./apiBuilders/ResponseConfidenceAnalysis";
+import {
+  OVERVIEW_CONFIG_MAP,
+  CHATBOT_ACTIVITIES_CONFIG_MAP,
+  CONVERSION_FUNNEL_CONFIG_MAP,
+  ENGAGEMENT_COMPARISION_CONFIG_MAP,
+  PERFORMANCE_CONFIG_MAP,
+  PERFORMANCE_OVERVIEW_CONFIG_MAP,
+  PERFORMANCE_JOB_CATEGORY_CONFIG_MAP,
+  QUALITY_CONFIG_MAP,
+  QUALITY_LINE_CHART_CONFIG_MAP,
+  RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP
+} from "./apiBuilders"
 
-export const CHATBOT_ANALYTICS_WIDGETS = [
-   [
-     {
-       widgetId: "chatbot-analytics-overview",
-       widgetPosition: {
-         width: 1.5,
-         height: 4.5,
-       },
-       Component: OverviewWidget,
-       data: OverviewData,
-       config: OverviewConfig,
-     },
-     {
-      widgetId: "stats-with-chart",
-      widgetPosition: {
-        width: 1.5,
-        height: 4.5,
-      },
-      Component: StatListWithChartWidget,
-      data: PerformanceOverviewData,
-      config: PerformanceOverviewConfig,
-     },
-     {
-      widgetId: "chatbot-analytics-chatbot-performance",
-      widgetPosition: {
-        width: 1.5,
-        height: 4.5,
-      },
-      Component: StatListWithIconWidget,
-      data: ChatbotPerformanceData,
-      config: ChatbotPerformanceConfig,
-     }
-   ],
-   [
-    {
-      widgetId: "engagement-comparision",
-      widgetPosition: {
-        width: 1.5,
-        height: 4.5,
-      },
-      Component: EngagementComparisionWidget,
-      data: EngagementComparisionData,
-      config: EngagementComparisonConfig,
+
+export const WIDGETS_CONFIG_MAP = {
+  [OVERVIEW_CONFIG_MAP.identifierKey]: OVERVIEW_CONFIG_MAP,
+  [CHATBOT_ACTIVITIES_CONFIG_MAP.identifierKey]: CHATBOT_ACTIVITIES_CONFIG_MAP,
+  [CONVERSION_FUNNEL_CONFIG_MAP.identifierKey]: CONVERSION_FUNNEL_CONFIG_MAP,
+  [ENGAGEMENT_COMPARISION_CONFIG_MAP.identifierKey]: ENGAGEMENT_COMPARISION_CONFIG_MAP,
+  [PERFORMANCE_CONFIG_MAP.identifierKey]: PERFORMANCE_CONFIG_MAP,
+  [PERFORMANCE_OVERVIEW_CONFIG_MAP.identifierKey]: PERFORMANCE_OVERVIEW_CONFIG_MAP,
+  [PERFORMANCE_JOB_CATEGORY_CONFIG_MAP.identifierKey]: PERFORMANCE_JOB_CATEGORY_CONFIG_MAP,
+  [QUALITY_CONFIG_MAP.identifierKey]: QUALITY_CONFIG_MAP,
+  [QUALITY_LINE_CHART_CONFIG_MAP.identifierKey]: QUALITY_LINE_CHART_CONFIG_MAP,
+  [RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP.identifierKey]: RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP
+}
+
+export const getAdvancedFilterOptions = (campaigns) => {
+  if (!campaigns?.length) return []
+  const options = campaigns.map((item) => ({
+    id: item.key,
+    name: item.value,
+    enabled: true,
+    field: item.key,
+    key: item.key,
+    filter: item.key,
+  }))
+  return options
+}
+
+export const getOrderedWidgets = (widgets) => {
+  const orderedWidgets = [
+    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+  ]
+    .sort((a, b) => a - b)
+    .map(row => {
+      const columns = widgets
+        .filter(widget => widget.widgetPosition.row === row)
+        .map(widget => {
+          // Sort keys by length (longest first) to match more specific identifiers first
+          const sortedKeys = Object.keys(WIDGETS_CONFIG_MAP).sort((a, b) => b.length - a.length)
+          const map = sortedKeys.find(key => widget.widgetId.startsWith(key))
+          return {
+            ...widget,
+            ...WIDGETS_CONFIG_MAP[map],
+            widgetId: widget.widgetId,
+            // config: JSON.parse(widget.widgetConfig || "{}")
+            // config: map?.config || {}
+          }
+        })
+      return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
+    })
+  return orderedWidgets
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions = [],
+  widgets = [],
+  enabled = true,
+  suffix = ""
+}) => {
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const payload = Object.values(widgets).map((widget, index) => {
+    const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
+    const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, suffix })
+
+    return {
+      queryKey,
+      payload,
+      apiIdentifier: widget?.widgetId,
+      enabled,
+      suffix
     }
-   ],
-   [
-    {
-      widgetId: "performance",
-      widgetPosition: {
-        width: 1.5,
-        height: 4.5,
-      },
-      Component: LineChartWidget,
-      data: PerformanceData,
-      config: PerformanceConfig,
-    },
-    {
-      widgetId: "chatbot-activities",
-      widgetPosition: {
-        width: 1.5,
-        height: 4.5,
-      },
-      Component: BarChartWidget,
-      data: ChatBotActivitiesData,
-      config: ChatBotActivitiesConfig,
-    }
-   ],
-   [
-    {
-      widgetId: "quality-line-chart",
-      widgetPosition: {
-        width: 1.5,
-        height: 4.5,
-      },
-      Component: LineChartWidget,
-      data: QualityLineChartData,
-      config: QualityLineChartConfig,
-    },
-    {
-      widgetId: "response-confidence-analysis",
-      widgetPosition: {
-        width: 1.5,
-        height: 4.5,
-      },
-      Component: ResponseConfidenceAnalysisWidget,
-      data: ResponseConfidenceAnalysisData,
-      config: ResponseConfidenceAnalysisConfig,
-    }
-   ],
-]
+  })
+
+  return payload;
+}
+
+export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
+  const href = window.URL.createObjectURL(response.data);
+  const link = document.createElement('a');
+  link.href = href;
+  link.setAttribute('download', `${name}.${fileFormat}`)
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}

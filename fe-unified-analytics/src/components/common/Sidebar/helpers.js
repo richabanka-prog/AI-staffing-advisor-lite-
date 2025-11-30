@@ -80,7 +80,7 @@ const SECTIONS = [
         isLocked: false
       },
       {
-        ...PROGRAMMATIC_IDENTIFIERS,
+        ...CRM_IDENTIFIERS,
         title: "Chatbot analytics",
         route: CHATBOT_ANALYTICS_ROUTE,
         icon: "hiring-analytics",

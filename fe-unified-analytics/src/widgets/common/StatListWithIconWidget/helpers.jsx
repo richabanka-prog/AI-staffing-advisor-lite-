@@ -1,3 +1,4 @@
+import { parseSecondsForLabel } from "../../../utils/dateHelpers";
 import {
    convertNegativePercentageToPositive,
    formatNumberThousandSeparatedWithoutCurrency,
@@ -5,42 +6,50 @@ import {
  
  const getDiffIcon = (value) => {
    if (!value) return "";
-   const numValue = parseFloat(value.replace("%", ""))
-   if (numValue > 0) {
+   if (value > 0) {
      return "greenUp";
    }
-   if (numValue < 0) {
+   if (value < 0) {
      return "redDown";
    }
    return null;
  };
  
- const getDescription = (data, config) => {
-   if (!!config.descriptionTargetKey) {
-     if (!!data?.[config.descriptionTargetKey]?.[config.descriptionValueKey]) {
-       return `${convertNegativePercentageToPositive(
-         data?.[config.descriptionTargetKey]?.[config.descriptionValueKey]
-       ) || ""
-         }${config?.descriptionSuffix || ""}`
+ const getDescription = (data, item) => {
+   if (!!item?.descriptionKey) {
+     if (!!data?.[item?.descriptionKey]) {
+       let diffValue = data?.[item?.descriptionKey];
+       if (item?.diffType === "percentage") {
+         diffValue = `${(formatNumberThousandSeparatedWithoutCurrency(diffValue*100))}%`;
+       }
+       if (item?.diffType === "number") {
+         diffValue = `${formatNumberThousandSeparatedWithoutCurrency(diffValue, "standard", 0, 0)}`;
+       }
+       return `${convertNegativePercentageToPositive(diffValue) || ""}${item?.descriptionSuffix || ""}`;
      }
-     return ``
+     return "";
    }
-   return ""
- }
- 
- const parseValueType = (data, config) => {
-   if (config?.type === "number") {
+   return "";
+ }; 
+ const parseValueType = (data, item) => {
+   if (item?.type === "number") {
      return formatNumberThousandSeparatedWithoutCurrency(
-       data[config?.countTargetKey]?.[config?.countValueKey]
+       data[item?.valueKey]
      )
    }
-   if (config?.type === "time") {
-     const secondsValue = data[config?.countTargetKey]?.[config?.countValueKey]
+   if (item?.type === "seconds") {
+     return parseSecondsForLabel(data[item?.valueKey])
+   }
+   if (item?.type === "time") {
+     const secondsValue = data[item?.valueKey]
      const date = new Date(secondsValue * 1000);
      const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
      return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
    }
-   return data[config?.countTargetKey]?.[config?.countValueKey]
+   if (item?.type === "percentage") {
+     return `${(formatNumberThousandSeparatedWithoutCurrency(data[item?.valueKey]*100))}%`;
+   }
+   return data[item?.valueKey]
  }
  
  export const parseData = (data, config) => {
@@ -55,31 +64,40 @@ import {
    if (!dataObj) {
      return null;
    }
-   if (config?.prevCurrentTargetKey) {
+   if (config?.prevCurrentKey) {
      const currentData = data.find(
        (item) =>
-         item[config?.prevCurrentTargetKey][config?.prevCurrentValueKey] ===
+         item[config?.prevCurrentKey] ===
          "Current"
      );
      if (!currentData) {
        return null;
      }
    }
-   const parsedData = config?.dataConfig.map((item) => ({
-     title: item?.title || "",
-     value: parseValueType(dataObj, item) || "N/A",
-     description: getDescription(dataObj, {
-       ...item,
-       descriptionDefaultText: config.descriptionDefaultText,
-       descriptionSuffix: config.descriptionSuffix,
-     }),
-     icon: item?.icon || "",
-     diffIcon:
-       !!config.isDiffIconRequired &&
-       getDiffIcon(
-         dataObj?.[item.descriptionTargetKey]?.[item?.descriptionValueKey]
-       ),
-   }));
+  const parsedData = config?.dataConfig.map((item) => {
+    const baseValue = parseValueType(dataObj, item) || "N/A";
+    const maxValueSuffix = item?.maxValue ? `/${item.maxValue}` : "";
+    const additionalInfo = item?.additionalInfoKey 
+      ? ` (${formatNumberThousandSeparatedWithoutCurrency(dataObj?.[item?.additionalInfoKey], "standard", 0, 0)} ${item?.additionalInfoKey.toLowerCase()})`
+      : "";
+    
+    return {
+      title: item?.title || "",
+      value: baseValue + maxValueSuffix,
+      additionalInfo: additionalInfo,
+      description: getDescription(dataObj, {
+        ...item,
+        descriptionDefaultText: config.descriptionDefaultText,
+        descriptionSuffix: config.descriptionSuffix,
+      }),
+      icon: item?.icon || "",
+      diffIcon:
+        !!config.isDiffIconRequired &&
+        getDiffIcon(
+          dataObj?.[item?.descriptionKey]
+        ),
+    };
+  });
    return parsedData;
  };
  

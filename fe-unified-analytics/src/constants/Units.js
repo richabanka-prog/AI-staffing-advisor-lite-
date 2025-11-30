@@ -38,5 +38,9 @@ export const UNITS_CONFIG = [
   {
     name: "conversion rate",
     type: "percentage"
+  },
+  {
+    name: "time",
+    type: "time"
   }
 ];

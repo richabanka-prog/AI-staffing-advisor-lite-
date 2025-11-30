@@ -10,7 +10,7 @@ import {
   getChartHeight,
   getCurrencyKey,
 } from "../../../utils/helpers";
-import { formatDateForWidget, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import { formatDateForWidget, parseMinutesForLabel, parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -118,7 +118,6 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return "N/A";
 
-
   // parsetype: sum, average
   let parsed = null
   if (dataMap?.parseType === "sum") {
@@ -192,7 +191,7 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
     "chart": {
       "type": "areaspline",
       "height": getChartHeight(uiConfig?.width, config, 70, 70, 70),
-      "width": config?.width || 120,
+      "width": config?.width 
     },
     "credits": {
       "enabled": false

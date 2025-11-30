@@ -60,7 +60,7 @@ export const constructChart = (data, config, selectedFilter, uiConfig) => {
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 220, 220, 220),
+      height: config?.chartHeight || 220,
       spacing: [config?.spacingTop || 10, 0, 0, 0],
     },
     credits: {

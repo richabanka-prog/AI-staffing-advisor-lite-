@@ -15,12 +15,12 @@ import { parseData } from "./helpers";
 const StatListWithIconWidget = ({ data, config, uiConfig }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
-  }, [data, config]);
+  }, [data, config])
 
   const orientation = config?.orientation || "horizontal";
 
   const isDescriptionRequired = Boolean(
-    config?.dataConfig?.[0]?.descriptionTargetKey
+    config?.dataConfig?.[0]?.descriptionKey
   );
 
   return (
@@ -38,6 +38,7 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
               icon={item.icon}
               title={item.title}
               value={item.value}
+              additionalInfo={item.additionalInfo}
               description={item.description}
               key={index}
               diffIcon={item.diffIcon || null}

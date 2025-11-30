@@ -1,342 +1,119 @@
-export const EngagementComparisionData = [
-  // Applications - Web
-  { "Date": "2025-11-01", "Channel": "Web", "Metric": "Applications", "Value": 45000 },
-  { "Date": "2025-11-02", "Channel": "Web", "Metric": "Applications", "Value": 42000 },
-  { "Date": "2025-11-03", "Channel": "Web", "Metric": "Applications", "Value": 48000 },
-  { "Date": "2025-11-04", "Channel": "Web", "Metric": "Applications", "Value": 50000 },
-  { "Date": "2025-11-05", "Channel": "Web", "Metric": "Applications", "Value": 52000 },
-  { "Date": "2025-11-06", "Channel": "Web", "Metric": "Applications", "Value": 55000 },
-  { "Date": "2025-11-07", "Channel": "Web", "Metric": "Applications", "Value": 58000 },
-  { "Date": "2025-11-08", "Channel": "Web", "Metric": "Applications", "Value": 60000 },
-  { "Date": "2025-11-09", "Channel": "Web", "Metric": "Applications", "Value": 57000 },
-  { "Date": "2025-11-10", "Channel": "Web", "Metric": "Applications", "Value": 59000 },
-  { "Date": "2025-11-11", "Channel": "Web", "Metric": "Applications", "Value": 61000 },
-  { "Date": "2025-11-12", "Channel": "Web", "Metric": "Applications", "Value": 58000 },
-  { "Date": "2025-11-13", "Channel": "Web", "Metric": "Applications", "Value": 60000 },
-  { "Date": "2025-11-14", "Channel": "Web", "Metric": "Applications", "Value": 62000 },
-  { "Date": "2025-11-15", "Channel": "Web", "Metric": "Applications", "Value": 65000 },
-  { "Date": "2025-11-16", "Channel": "Web", "Metric": "Applications", "Value": 63000 },
-  { "Date": "2025-11-17", "Channel": "Web", "Metric": "Applications", "Value": 64000 },
-  { "Date": "2025-11-18", "Channel": "Web", "Metric": "Applications", "Value": 66000 },
-  { "Date": "2025-11-19", "Channel": "Web", "Metric": "Applications", "Value": 67000 },
-  { "Date": "2025-11-20", "Channel": "Web", "Metric": "Applications", "Value": 68000 },
-  { "Date": "2025-11-21", "Channel": "Web", "Metric": "Applications", "Value": 70000 },
-  { "Date": "2025-11-22", "Channel": "Web", "Metric": "Applications", "Value": 72000 },
-  { "Date": "2025-11-23", "Channel": "Web", "Metric": "Applications", "Value": 75000 },
+import EngagementComparisionWidget from "../../../widgets/ChatbotAnalytics/EngagementComparisionWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
-  // Applications - SMS
-  { "Date": "2025-11-01", "Channel": "SMS", "Metric": "Applications", "Value": 25000 },
-  { "Date": "2025-11-02", "Channel": "SMS", "Metric": "Applications", "Value": 24000 },
-  { "Date": "2025-11-03", "Channel": "SMS", "Metric": "Applications", "Value": 26000 },
-  { "Date": "2025-11-04", "Channel": "SMS", "Metric": "Applications", "Value": 28000 },
-  { "Date": "2025-11-05", "Channel": "SMS", "Metric": "Applications", "Value": 30000 },
-  { "Date": "2025-11-06", "Channel": "SMS", "Metric": "Applications", "Value": 32000 },
-  { "Date": "2025-11-07", "Channel": "SMS", "Metric": "Applications", "Value": 35000 },
-  { "Date": "2025-11-08", "Channel": "SMS", "Metric": "Applications", "Value": 37000 },
-  { "Date": "2025-11-09", "Channel": "SMS", "Metric": "Applications", "Value": 36000 },
-  { "Date": "2025-11-10", "Channel": "SMS", "Metric": "Applications", "Value": 38000 },
-  { "Date": "2025-11-11", "Channel": "SMS", "Metric": "Applications", "Value": 40000 },
-  { "Date": "2025-11-12", "Channel": "SMS", "Metric": "Applications", "Value": 38000 },
-  { "Date": "2025-11-13", "Channel": "SMS", "Metric": "Applications", "Value": 39000 },
-  { "Date": "2025-11-14", "Channel": "SMS", "Metric": "Applications", "Value": 41000 },
-  { "Date": "2025-11-15", "Channel": "SMS", "Metric": "Applications", "Value": 43000 },
-  { "Date": "2025-11-16", "Channel": "SMS", "Metric": "Applications", "Value": 42000 },
-  { "Date": "2025-11-17", "Channel": "SMS", "Metric": "Applications", "Value": 44000 },
-  { "Date": "2025-11-18", "Channel": "SMS", "Metric": "Applications", "Value": 46000 },
-  { "Date": "2025-11-19", "Channel": "SMS", "Metric": "Applications", "Value": 48000 },
-  { "Date": "2025-11-20", "Channel": "SMS", "Metric": "Applications", "Value": 49000 },
-  { "Date": "2025-11-21", "Channel": "SMS", "Metric": "Applications", "Value": 50000 },
-  { "Date": "2025-11-22", "Channel": "SMS", "Metric": "Applications", "Value": 52000 },
-  { "Date": "2025-11-23", "Channel": "SMS", "Metric": "Applications", "Value": 54000 },
+const ADDITIONAL_FILTERS = [
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
 
-  // Applications - Whatsapp
-  { "Date": "2025-11-01", "Channel": "Whatsapp", "Metric": "Applications", "Value": 50000 },
-  { "Date": "2025-11-02", "Channel": "Whatsapp", "Metric": "Applications", "Value": 48000 },
-  { "Date": "2025-11-03", "Channel": "Whatsapp", "Metric": "Applications", "Value": 52000 },
-  { "Date": "2025-11-04", "Channel": "Whatsapp", "Metric": "Applications", "Value": 55000 },
-  { "Date": "2025-11-05", "Channel": "Whatsapp", "Metric": "Applications", "Value": 58000 },
-  { "Date": "2025-11-06", "Channel": "Whatsapp", "Metric": "Applications", "Value": 60000 },
-  { "Date": "2025-11-07", "Channel": "Whatsapp", "Metric": "Applications", "Value": 64000 },
-  { "Date": "2025-11-08", "Channel": "Whatsapp", "Metric": "Applications", "Value": 66000 },
-  { "Date": "2025-11-09", "Channel": "Whatsapp", "Metric": "Applications", "Value": 65000 },
-  { "Date": "2025-11-10", "Channel": "Whatsapp", "Metric": "Applications", "Value": 68000 },
-  { "Date": "2025-11-11", "Channel": "Whatsapp", "Metric": "Applications", "Value": 70000 },
-  { "Date": "2025-11-12", "Channel": "Whatsapp", "Metric": "Applications", "Value": 72000 },
-  { "Date": "2025-11-13", "Channel": "Whatsapp", "Metric": "Applications", "Value": 74000 },
-  { "Date": "2025-11-14", "Channel": "Whatsapp", "Metric": "Applications", "Value": 76000 },
-  { "Date": "2025-11-15", "Channel": "Whatsapp", "Metric": "Applications", "Value": 65000 },
-  { "Date": "2025-11-16", "Channel": "Whatsapp", "Metric": "Applications", "Value": 63000 },
-  { "Date": "2025-11-17", "Channel": "Whatsapp", "Metric": "Applications", "Value": 68000 },
-  { "Date": "2025-11-18", "Channel": "Whatsapp", "Metric": "Applications", "Value": 72000 },
-  { "Date": "2025-11-19", "Channel": "Whatsapp", "Metric": "Applications", "Value": 78000 },
-  { "Date": "2025-11-20", "Channel": "Whatsapp", "Metric": "Applications", "Value": 82000 },
-  { "Date": "2025-11-21", "Channel": "Whatsapp", "Metric": "Applications", "Value": 85000 },
-  { "Date": "2025-11-22", "Channel": "Whatsapp", "Metric": "Applications", "Value": 88000 },
-  { "Date": "2025-11-23", "Channel": "Whatsapp", "Metric": "Applications", "Value": 90000 },
+const WIDGET_IDENTIFIER = "chatbot_analytics_compare_engagement_by"
 
-  // Total conversations - Web
-  { "Date": "2025-11-01", "Channel": "Web", "Metric": "Total conversations", "Value": 80000 },
-  { "Date": "2025-11-02", "Channel": "Web", "Metric": "Total conversations", "Value": 78000 },
-  { "Date": "2025-11-03", "Channel": "Web", "Metric": "Total conversations", "Value": 82000 },
-  { "Date": "2025-11-04", "Channel": "Web", "Metric": "Total conversations", "Value": 85000 },
-  { "Date": "2025-11-05", "Channel": "Web", "Metric": "Total conversations", "Value": 87000 },
-  { "Date": "2025-11-06", "Channel": "Web", "Metric": "Total conversations", "Value": 90000 },
-  { "Date": "2025-11-07", "Channel": "Web", "Metric": "Total conversations", "Value": 92000 },
-  { "Date": "2025-11-08", "Channel": "Web", "Metric": "Total conversations", "Value": 95000 },
-  { "Date": "2025-11-09", "Channel": "Web", "Metric": "Total conversations", "Value": 93000 },
-  { "Date": "2025-11-10", "Channel": "Web", "Metric": "Total conversations", "Value": 96000 },
-  { "Date": "2025-11-11", "Channel": "Web", "Metric": "Total conversations", "Value": 98000 },
-  { "Date": "2025-11-12", "Channel": "Web", "Metric": "Total conversations", "Value": 95000 },
-  { "Date": "2025-11-13", "Channel": "Web", "Metric": "Total conversations", "Value": 97000 },
-  { "Date": "2025-11-14", "Channel": "Web", "Metric": "Total conversations", "Value": 100000 },
-  { "Date": "2025-11-15", "Channel": "Web", "Metric": "Total conversations", "Value": 102000 },
-  { "Date": "2025-11-16", "Channel": "Web", "Metric": "Total conversations", "Value": 99000 },
-  { "Date": "2025-11-17", "Channel": "Web", "Metric": "Total conversations", "Value": 101000 },
-  { "Date": "2025-11-18", "Channel": "Web", "Metric": "Total conversations", "Value": 103000 },
-  { "Date": "2025-11-19", "Channel": "Web", "Metric": "Total conversations", "Value": 105000 },
-  { "Date": "2025-11-20", "Channel": "Web", "Metric": "Total conversations", "Value": 107000 },
-  { "Date": "2025-11-21", "Channel": "Web", "Metric": "Total conversations", "Value": 110000 },
-  { "Date": "2025-11-22", "Channel": "Web", "Metric": "Total conversations", "Value": 112000 },
-  { "Date": "2025-11-23", "Channel": "Web", "Metric": "Total conversations", "Value": 115000 },
+export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
 
-  // Total conversations - SMS
-  { "Date": "2025-11-01", "Channel": "SMS", "Metric": "Total conversations", "Value": 40000 },
-  { "Date": "2025-11-02", "Channel": "SMS", "Metric": "Total conversations", "Value": 38000 },
-  { "Date": "2025-11-03", "Channel": "SMS", "Metric": "Total conversations", "Value": 42000 },
-  { "Date": "2025-11-04", "Channel": "SMS", "Metric": "Total conversations", "Value": 45000 },
-  { "Date": "2025-11-05", "Channel": "SMS", "Metric": "Total conversations", "Value": 47000 },
-  { "Date": "2025-11-06", "Channel": "SMS", "Metric": "Total conversations", "Value": 50000 },
-  { "Date": "2025-11-07", "Channel": "SMS", "Metric": "Total conversations", "Value": 52000 },
-  { "Date": "2025-11-08", "Channel": "SMS", "Metric": "Total conversations", "Value": 55000 },
-  { "Date": "2025-11-09", "Channel": "SMS", "Metric": "Total conversations", "Value": 53000 },
-  { "Date": "2025-11-10", "Channel": "SMS", "Metric": "Total conversations", "Value": 56000 },
-  { "Date": "2025-11-11", "Channel": "SMS", "Metric": "Total conversations", "Value": 58000 },
-  { "Date": "2025-11-12", "Channel": "SMS", "Metric": "Total conversations", "Value": 57000 },
-  { "Date": "2025-11-13", "Channel": "SMS", "Metric": "Total conversations", "Value": 59000 },
-  { "Date": "2025-11-14", "Channel": "SMS", "Metric": "Total conversations", "Value": 61000 },
-  { "Date": "2025-11-15", "Channel": "SMS", "Metric": "Total conversations", "Value": 63000 },
-  { "Date": "2025-11-16", "Channel": "SMS", "Metric": "Total conversations", "Value": 62000 },
-  { "Date": "2025-11-17", "Channel": "SMS", "Metric": "Total conversations", "Value": 64000 },
-  { "Date": "2025-11-18", "Channel": "SMS", "Metric": "Total conversations", "Value": 66000 },
-  { "Date": "2025-11-19", "Channel": "SMS", "Metric": "Total conversations", "Value": 68000 },
-  { "Date": "2025-11-20", "Channel": "SMS", "Metric": "Total conversations", "Value": 70000 },
-  { "Date": "2025-11-21", "Channel": "SMS", "Metric": "Total conversations", "Value": 72000 },
-  { "Date": "2025-11-22", "Channel": "SMS", "Metric": "Total conversations", "Value": 74000 },
-  { "Date": "2025-11-23", "Channel": "SMS", "Metric": "Total conversations", "Value": 76000 },
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
 
-  // Total conversations - Whatsapp
-  { "Date": "2025-11-01", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 90000 },
-  { "Date": "2025-11-02", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 88000 },
-  { "Date": "2025-11-03", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 92000 },
-  { "Date": "2025-11-04", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 95000 },
-  { "Date": "2025-11-05", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 98000 },
-  { "Date": "2025-11-06", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 100000 },
-  { "Date": "2025-11-07", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 103000 },
-  { "Date": "2025-11-08", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 105000 },
-  { "Date": "2025-11-09", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 104000 },
-  { "Date": "2025-11-10", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 107000 },
-  { "Date": "2025-11-11", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 110000 },
-  { "Date": "2025-11-12", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 112000 },
-  { "Date": "2025-11-13", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 114000 },
-  { "Date": "2025-11-14", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 116000 },
-  { "Date": "2025-11-15", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 105000 },
-  { "Date": "2025-11-16", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 103000 },
-  { "Date": "2025-11-17", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 108000 },
-  { "Date": "2025-11-18", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 112000 },
-  { "Date": "2025-11-19", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 118000 },
-  { "Date": "2025-11-20", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 122000 },
-  { "Date": "2025-11-21", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 125000 },
-  { "Date": "2025-11-22", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 128000 },
-  { "Date": "2025-11-23", "Channel": "Whatsapp", "Metric": "Total conversations", "Value": 130000 },
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
-  // Interview scheduled - Web
-  { "Date": "2025-11-01", "Channel": "Web", "Metric": "Interview scheduled", "Value": 15000 },
-  { "Date": "2025-11-02", "Channel": "Web", "Metric": "Interview scheduled", "Value": 14500 },
-  { "Date": "2025-11-03", "Channel": "Web", "Metric": "Interview scheduled", "Value": 16000 },
-  { "Date": "2025-11-04", "Channel": "Web", "Metric": "Interview scheduled", "Value": 17000 },
-  { "Date": "2025-11-05", "Channel": "Web", "Metric": "Interview scheduled", "Value": 17500 },
-  { "Date": "2025-11-06", "Channel": "Web", "Metric": "Interview scheduled", "Value": 18000 },
-  { "Date": "2025-11-07", "Channel": "Web", "Metric": "Interview scheduled", "Value": 18500 },
-  { "Date": "2025-11-08", "Channel": "Web", "Metric": "Interview scheduled", "Value": 19000 },
-  { "Date": "2025-11-09", "Channel": "Web", "Metric": "Interview scheduled", "Value": 18800 },
-  { "Date": "2025-11-10", "Channel": "Web", "Metric": "Interview scheduled", "Value": 19200 },
-  { "Date": "2025-11-11", "Channel": "Web", "Metric": "Interview scheduled", "Value": 19500 },
-  { "Date": "2025-11-12", "Channel": "Web", "Metric": "Interview scheduled", "Value": 19000 },
-  { "Date": "2025-11-13", "Channel": "Web", "Metric": "Interview scheduled", "Value": 19300 },
-  { "Date": "2025-11-14", "Channel": "Web", "Metric": "Interview scheduled", "Value": 20000 },
-  { "Date": "2025-11-15", "Channel": "Web", "Metric": "Interview scheduled", "Value": 20500 },
-  { "Date": "2025-11-16", "Channel": "Web", "Metric": "Interview scheduled", "Value": 20200 },
-  { "Date": "2025-11-17", "Channel": "Web", "Metric": "Interview scheduled", "Value": 20700 },
-  { "Date": "2025-11-18", "Channel": "Web", "Metric": "Interview scheduled", "Value": 21000 },
-  { "Date": "2025-11-19", "Channel": "Web", "Metric": "Interview scheduled", "Value": 21500 },
-  { "Date": "2025-11-20", "Channel": "Web", "Metric": "Interview scheduled", "Value": 22000 },
-  { "Date": "2025-11-21", "Channel": "Web", "Metric": "Interview scheduled", "Value": 22500 },
-  { "Date": "2025-11-22", "Channel": "Web", "Metric": "Interview scheduled", "Value": 23000 },
-  { "Date": "2025-11-23", "Channel": "Web", "Metric": "Interview scheduled", "Value": 23500 },
+  return [WIDGET_IDENTIFIER, filterMap]
+}
 
-  // Interview scheduled - SMS
-  { "Date": "2025-11-01", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 8000 },
-  { "Date": "2025-11-02", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 7800 },
-  { "Date": "2025-11-03", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 8500 },
-  { "Date": "2025-11-04", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 9000 },
-  { "Date": "2025-11-05", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 9500 },
-  { "Date": "2025-11-06", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 10000 },
-  { "Date": "2025-11-07", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 10500 },
-  { "Date": "2025-11-08", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 11000 },
-  { "Date": "2025-11-09", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 10800 },
-  { "Date": "2025-11-10", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 11200 },
-  { "Date": "2025-11-11", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 11500 },
-  { "Date": "2025-11-12", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 11300 },
-  { "Date": "2025-11-13", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 11700 },
-  { "Date": "2025-11-14", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 12000 },
-  { "Date": "2025-11-15", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 12500 },
-  { "Date": "2025-11-16", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 12300 },
-  { "Date": "2025-11-17", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 12700 },
-  { "Date": "2025-11-18", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 13000 },
-  { "Date": "2025-11-19", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 13500 },
-  { "Date": "2025-11-20", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 14000 },
-  { "Date": "2025-11-21", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 14500 },
-  { "Date": "2025-11-22", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 15000 },
-  { "Date": "2025-11-23", "Channel": "SMS", "Metric": "Interview scheduled", "Value": 15500 },
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions
+}) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
 
-  // Interview scheduled - Whatsapp
-  { "Date": "2025-11-01", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 18000 },
-  { "Date": "2025-11-02", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 17500 },
-  { "Date": "2025-11-03", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 19000 },
-  { "Date": "2025-11-04", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 20000 },
-  { "Date": "2025-11-05", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 21000 },
-  { "Date": "2025-11-06", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 22000 },
-  { "Date": "2025-11-07", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 23000 },
-  { "Date": "2025-11-08", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 24000 },
-  { "Date": "2025-11-09", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 23500 },
-  { "Date": "2025-11-10", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 24500 },
-  { "Date": "2025-11-11", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 25000 },
-  { "Date": "2025-11-12", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 26000 },
-  { "Date": "2025-11-13", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 26500 },
-  { "Date": "2025-11-14", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 27000 },
-  { "Date": "2025-11-15", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 23000 },
-  { "Date": "2025-11-16", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 22500 },
-  { "Date": "2025-11-17", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 24000 },
-  { "Date": "2025-11-18", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 26000 },
-  { "Date": "2025-11-19", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 28000 },
-  { "Date": "2025-11-20", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 29000 },
-  { "Date": "2025-11-21", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 30000 },
-  { "Date": "2025-11-22", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 31000 },
-  { "Date": "2025-11-23", "Channel": "Whatsapp", "Metric": "Interview scheduled", "Value": 32000 },
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
 
-  // Average interaction time (in seconds) - Web
-  { "Date": "2025-11-01", "Channel": "Web", "Metric": "Average interaction time", "Value": 180 },
-  { "Date": "2025-11-02", "Channel": "Web", "Metric": "Average interaction time", "Value": 175 },
-  { "Date": "2025-11-03", "Channel": "Web", "Metric": "Average interaction time", "Value": 182 },
-  { "Date": "2025-11-04", "Channel": "Web", "Metric": "Average interaction time", "Value": 185 },
-  { "Date": "2025-11-05", "Channel": "Web", "Metric": "Average interaction time", "Value": 188 },
-  { "Date": "2025-11-06", "Channel": "Web", "Metric": "Average interaction time", "Value": 190 },
-  { "Date": "2025-11-07", "Channel": "Web", "Metric": "Average interaction time", "Value": 192 },
-  { "Date": "2025-11-08", "Channel": "Web", "Metric": "Average interaction time", "Value": 195 },
-  { "Date": "2025-11-09", "Channel": "Web", "Metric": "Average interaction time", "Value": 193 },
-  { "Date": "2025-11-10", "Channel": "Web", "Metric": "Average interaction time", "Value": 196 },
-  { "Date": "2025-11-11", "Channel": "Web", "Metric": "Average interaction time", "Value": 198 },
-  { "Date": "2025-11-12", "Channel": "Web", "Metric": "Average interaction time", "Value": 197 },
-  { "Date": "2025-11-13", "Channel": "Web", "Metric": "Average interaction time", "Value": 199 },
-  { "Date": "2025-11-14", "Channel": "Web", "Metric": "Average interaction time", "Value": 200 },
-  { "Date": "2025-11-15", "Channel": "Web", "Metric": "Average interaction time", "Value": 202 },
-  { "Date": "2025-11-16", "Channel": "Web", "Metric": "Average interaction time", "Value": 201 },
-  { "Date": "2025-11-17", "Channel": "Web", "Metric": "Average interaction time", "Value": 203 },
-  { "Date": "2025-11-18", "Channel": "Web", "Metric": "Average interaction time", "Value": 205 },
-  { "Date": "2025-11-19", "Channel": "Web", "Metric": "Average interaction time", "Value": 207 },
-  { "Date": "2025-11-20", "Channel": "Web", "Metric": "Average interaction time", "Value": 210 },
-  { "Date": "2025-11-21", "Channel": "Web", "Metric": "Average interaction time", "Value": 212 },
-  { "Date": "2025-11-22", "Channel": "Web", "Metric": "Average interaction time", "Value": 215 },
-  { "Date": "2025-11-23", "Channel": "Web", "Metric": "Average interaction time", "Value": 218 },
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
-  // Average interaction time (in seconds) - SMS
-  { "Date": "2025-11-01", "Channel": "SMS", "Metric": "Average interaction time", "Value": 120 },
-  { "Date": "2025-11-02", "Channel": "SMS", "Metric": "Average interaction time", "Value": 118 },
-  { "Date": "2025-11-03", "Channel": "SMS", "Metric": "Average interaction time", "Value": 122 },
-  { "Date": "2025-11-04", "Channel": "SMS", "Metric": "Average interaction time", "Value": 125 },
-  { "Date": "2025-11-05", "Channel": "SMS", "Metric": "Average interaction time", "Value": 128 },
-  { "Date": "2025-11-06", "Channel": "SMS", "Metric": "Average interaction time", "Value": 130 },
-  { "Date": "2025-11-07", "Channel": "SMS", "Metric": "Average interaction time", "Value": 132 },
-  { "Date": "2025-11-08", "Channel": "SMS", "Metric": "Average interaction time", "Value": 135 },
-  { "Date": "2025-11-09", "Channel": "SMS", "Metric": "Average interaction time", "Value": 133 },
-  { "Date": "2025-11-10", "Channel": "SMS", "Metric": "Average interaction time", "Value": 136 },
-  { "Date": "2025-11-11", "Channel": "SMS", "Metric": "Average interaction time", "Value": 138 },
-  { "Date": "2025-11-12", "Channel": "SMS", "Metric": "Average interaction time", "Value": 137 },
-  { "Date": "2025-11-13", "Channel": "SMS", "Metric": "Average interaction time", "Value": 139 },
-  { "Date": "2025-11-14", "Channel": "SMS", "Metric": "Average interaction time", "Value": 140 },
-  { "Date": "2025-11-15", "Channel": "SMS", "Metric": "Average interaction time", "Value": 142 },
-  { "Date": "2025-11-16", "Channel": "SMS", "Metric": "Average interaction time", "Value": 141 },
-  { "Date": "2025-11-17", "Channel": "SMS", "Metric": "Average interaction time", "Value": 143 },
-  { "Date": "2025-11-18", "Channel": "SMS", "Metric": "Average interaction time", "Value": 145 },
-  { "Date": "2025-11-19", "Channel": "SMS", "Metric": "Average interaction time", "Value": 147 },
-  { "Date": "2025-11-20", "Channel": "SMS", "Metric": "Average interaction time", "Value": 150 },
-  { "Date": "2025-11-21", "Channel": "SMS", "Metric": "Average interaction time", "Value": 152 },
-  { "Date": "2025-11-22", "Channel": "SMS", "Metric": "Average interaction time", "Value": 155 },
-  { "Date": "2025-11-23", "Channel": "SMS", "Metric": "Average interaction time", "Value": 158 },
+  return {
+    filters: filterMap,
+  }
+}
 
-  // Average interaction time (in seconds) - Whatsapp
-  { "Date": "2025-11-01", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 150 },
-  { "Date": "2025-11-02", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 148 },
-  { "Date": "2025-11-03", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 152 },
-  { "Date": "2025-11-04", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 155 },
-  { "Date": "2025-11-05", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 158 },
-  { "Date": "2025-11-06", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 160 },
-  { "Date": "2025-11-07", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 162 },
-  { "Date": "2025-11-08", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 165 },
-  { "Date": "2025-11-09", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 163 },
-  { "Date": "2025-11-10", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 166 },
-  { "Date": "2025-11-11", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 168 },
-  { "Date": "2025-11-12", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 170 },
-  { "Date": "2025-11-13", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 172 },
-  { "Date": "2025-11-14", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 175 },
-  { "Date": "2025-11-15", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 165 },
-  { "Date": "2025-11-16", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 163 },
-  { "Date": "2025-11-17", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 168 },
-  { "Date": "2025-11-18", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 172 },
-  { "Date": "2025-11-19", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 178 },
-  { "Date": "2025-11-20", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 182 },
-  { "Date": "2025-11-21", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 185 },
-  { "Date": "2025-11-22", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 188 },
-  { "Date": "2025-11-23", "Channel": "Whatsapp", "Metric": "Average interaction time", "Value": 190 },
-];
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
 
-export const EngagementComparisonConfig = {
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  return filterProps
+}
+
+const engagementComparisonConfig = {
   "showTitle": true,
   "title": "Compare engagement by",
   "metrics": [
     {
-      "key": "Applications",
+      "key": "Applies",
       "label": "Applications",
       "type": "number"
     },
     {
-      "key": "Total conversations",
+      "key": "Total Conversations",
       "label": "Total conversations",
       "type": "number"
     },
     {
-      "key": "Interview scheduled",
+      "key": "Interview Scheduled",
       "label": "Interview scheduled",
       "type": "number"
     },
     {
-      "key": "Average interaction time",
+      "key": "Average Interaction Time (mins)",
       "label": "Average interaction time",
       "type": "time"
     }
   ],
-  "channels": ["Web", "SMS", "Whatsapp"],
   "channelColors": {
-    "Web": "#7681E8",
-    "SMS": "#649EF5",
-    "Whatsapp": "#C5E08C"
+    "web": "#7681E8",
+    "sms": "#649EF5",
+    "whatsapp": "#C5E08C"
   },
-  "strokeWidth": 3,
-  "defaultMetric": "Applications",
-  "dateKey": "Date",
+  "strokeWidth": 2,
+  "dateKey": "Period Type",
   "channelKey": "Channel",
-  "metricKey": "Metric",
-  "valueKey": "Value",
   "barChartTitle": "Compare",
   "lineChartTitle": "Trend analysis"
-};
+}
+
+export const ENGAGEMENT_COMPARISION_CONFIG_MAP = {
+  buildFilterProps,
+  buildPayload,
+  buildQueryKey,
+  identifierKey: WIDGET_IDENTIFIER,
+  Component: EngagementComparisionWidget,
+  downloadedFileName: "Engagement Comparison",
+  config: engagementComparisonConfig
+}

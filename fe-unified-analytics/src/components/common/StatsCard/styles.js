@@ -46,6 +46,12 @@ export const Value = styled.h2`
       ? "max-content"
       : "auto"};
 `;
+export const AdditionalInfo = styled.span`
+  color: #3D4759;
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin-left: 0.5rem;
+`;
 export const Description = styled.h4`
   color: #6b7280;
   font-size: 0.8rem;

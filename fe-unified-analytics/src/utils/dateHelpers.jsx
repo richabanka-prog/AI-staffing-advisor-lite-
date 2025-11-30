@@ -88,3 +88,8 @@ export const parseSecondsForLabel = (secondsValue) => {
   if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
   return parseSeconds(secondsValue)
 }
+
+export const parseMinutesForLabel = (minutesValue) => {
+  if (minutesValue <= 60) return `${(minutesValue)} mins`
+  return `${parseInt(minutesValue / 60)} hrs ${parseInt(minutesValue % 60)} mins`
+}

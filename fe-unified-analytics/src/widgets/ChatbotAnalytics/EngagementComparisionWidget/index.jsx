@@ -13,6 +13,7 @@ import Title from '../../../components/common/Title';
 import Dropdown from '../../../components/common/Dropdown';
 import { constructBarChartOptions, constructLineChartOptions, getBarChartData, getLineChartData } from './helpers';
 import Chart from '../../../components/common/Chart';
+import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
 const EngagementComparisionWidget = ({ config, data, uiConfig}) => {
   const [selectedMetric, setSelectedMetric] = useState(config?.metrics?.[0] || null);
@@ -26,12 +27,12 @@ const EngagementComparisionWidget = ({ config, data, uiConfig}) => {
   }, [data, config, selectedMetric]);
 
   const barChartOptions = useMemo(() => {
-    return constructBarChartOptions({ data: barChartData, config, uiConfig });
-  })
+    return constructBarChartOptions({ data: barChartData, config, uiConfig, selectedMetric });
+  }, [barChartData, config, uiConfig, selectedMetric]);
 
   const lineChartOptions = useMemo(() => {
-    return constructLineChartOptions({ data: lineChartData, config, uiConfig });
-  })
+    return constructLineChartOptions({ data: lineChartData, config, uiConfig, selectedMetric });
+  }, [lineChartData, config, uiConfig, selectedMetric]);
 
   return (
     <EngagementComparisionWidgetContainer>
@@ -54,13 +55,15 @@ const EngagementComparisionWidget = ({ config, data, uiConfig}) => {
             <ChartHeader>
               <ChartTitle>{config?.barChartTitle || ""}</ChartTitle>
             </ChartHeader>
-            <Chart options={barChartOptions} />
+            {!!barChartData?.length && <Chart options={barChartOptions} />}
+            {!barChartData?.length && <WidgetEmptyState />}
           </BarChartSection>
           <LineChartSection>
             <ChartHeader>
               <ChartTitle>{config?.lineChartTitle || ""}</ChartTitle>
             </ChartHeader>
-            <Chart options={lineChartOptions} />
+            {!!lineChartData?.length && <Chart options={lineChartOptions} />}
+            {!lineChartData?.length && <WidgetEmptyState />}
           </LineChartSection>
         </ChartsContainer>
       </Body>

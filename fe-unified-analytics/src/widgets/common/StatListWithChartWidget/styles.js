@@ -36,3 +36,7 @@ export const StatsContainer = styled.div`
   flex: 1;
   height: 100%;
 `;
+
+export const ChartContainer = styled.div`
+  width: ${(props) => props.orientation === "vertical" ? "100%" : "fit-content"};
+`;

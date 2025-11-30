@@ -22,49 +22,59 @@ const parseSecondsForLabel = (secondsValue) => {
 }
 
 export const getBarChartData = ({ data, config, selectedMetric }) => {
-   const filteredData = data.filter(item => item?.[config.metricKey] === selectedMetric?.key);
-   const groupedData = filteredData.reduce((acc, item) => {
-    acc[item?.[config.channelKey]] = (acc[item?.[config.channelKey]] || 0) + item?.[config.valueKey];
+   // Group data by channel and sum the metric values
+   const groupedData = data.reduce((acc, item) => {
+    const channel = item?.[config.channelKey];
+    const metricValue = item?.[selectedMetric?.key] || 0;
+    acc[channel] = (acc[channel] || 0) + metricValue;
     return acc;
    }, {});
-   return Object.entries(groupedData).map(([channel, value]) => ({
-    name: channel,
-    value: value,
-    label: selectedMetric?.label,
-   }));
+   
+   // Convert to array and sort by value descending
+   return Object.entries(groupedData)
+    .map(([channel, value]) => ({
+      name: channel,
+      value: value,
+      label: selectedMetric?.label,
+    }))
+    .sort((a, b) => b.value - a.value);
 }
 
 export const getLineChartData = ({ data, config, selectedMetric }) => {
-  const filteredData = data.filter(item => item?.[config.metricKey] === selectedMetric?.key);
-  
   // Group data by channel
-  const groupedByChannel = filteredData.reduce((acc, item) => {
+  const groupedByChannel = data.reduce((acc, item) => {
     const channel = item?.[config.channelKey];
+    const metricValue = item?.[selectedMetric?.key] || 0;
+    const date = item?.[config.dateKey];
+    
     if (!acc[channel]) {
       acc[channel] = [];
     }
     acc[channel].push({
-      date: item?.[config.dateKey],
-      value: item?.[config.valueKey]
+      date: date,
+      value: metricValue
     });
     return acc;
   }, {});
 
-  // Transform to series format
+  // Transform to series format and sort data points by date
   return Object.entries(groupedByChannel).map(([channel, dataPoints]) => ({
     name: channel,
-    data: dataPoints.map(point => ({
-      x: Date.parse(point.date),
-      y: point.value
-    }))
+    data: dataPoints
+      .sort((a, b) => Date.parse(a.date) - Date.parse(b.date)) // Sort by date ascending
+      .map(point => ({
+        x: Date.parse(point.date),
+        y: point.value
+      }))
   }));
 }
 
-export const constructBarChartOptions = ({ data, config, uiConfig }) => {
+export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetric }) => {
    if (!config || !data?.length) return null;
 
-  const categories = data.map(item => item?.name);
+  const categories = data.map(item => item?.name.charAt(0).toUpperCase() + item?.name.slice(1));
   const label = data?.[0]?.label || "";
+  const yAxisType = selectedMetric?.type || "number";
 
   return {
     chart: {
@@ -102,7 +112,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig }) => {
         enabled: true,
         text: label,
       },
-      lineWidth: 1,
+      lineWidth: 0,
       lineColor: "#CBD5E0",
       min: 0,
       labels: {
@@ -113,8 +123,8 @@ export const constructBarChartOptions = ({ data, config, uiConfig }) => {
           fontSize: '12px',
         },
         formatter: function () {
-          if (config.yAxisType === "time") return parseSecondsForLabel(this.value);
-          if (config.yAxisType === "percentage") return `${this.value}%`
+          if (yAxisType === "time") return parseSecondsForLabel(this.value);
+          if (yAxisType === "percentage") return `${this.value}%`
           return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0 , 2);
         },
       },
@@ -124,8 +134,8 @@ export const constructBarChartOptions = ({ data, config, uiConfig }) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const value = (() => {
-          if (config.yAxisType === "time") return parseSeconds(this.y);
-          if (config.yAxisType === "percentage") {
+          if (yAxisType === "time") return parseSeconds(this.y);
+          if (yAxisType === "percentage") {
             return `${Number(this.y).toFixed(2)}%`;
           }
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
@@ -134,7 +144,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig }) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.x}
-            label={config.yAxisLabel || ""}
+            label={label}
             value={value}
           />
         );
@@ -172,19 +182,22 @@ export const constructBarChartOptions = ({ data, config, uiConfig }) => {
   };
 }
 
-export const constructLineChartOptions = ({ data, config , uiConfig}) => {
+export const constructLineChartOptions = ({ data, config , uiConfig, selectedMetric}) => {
    if (!data?.length || !config) return null;
+
+  const yAxisType = selectedMetric?.type || "number";
 
   // Transform data to series format with colors
   const series = data.map((item) => ({
-    name: item.name,
+    name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
     data: item.data,
     color: config.channelColors?.[item.name] || '#6E78D9',
     marker: {
-      fillColor: 'transparent',
-      lineWidth: 2,
+      fillColor: config.channelColors?.[item.name] || '#6E78D9',
+      lineWidth: 0,
       lineColor: config.channelColors?.[item.name] || '#6E78D9',
-      symbol: 'circle'
+      symbol: 'circle',
+      radius: 2
     }
   }));
 
@@ -212,6 +225,8 @@ export const constructLineChartOptions = ({ data, config , uiConfig}) => {
           fontSize: '12px',
         },
         formatter: function () {
+          if (yAxisType === "time") return parseSecondsForLabel(this.value);
+          if (yAxisType === "percentage") return `${this.value}%`;
           return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 2);
         },
       },
@@ -247,11 +262,22 @@ export const constructLineChartOptions = ({ data, config , uiConfig}) => {
           timeZone: "UTC",
         })}`;
 
-        const multiSeriesList = this.points.map(point => ({
-          label: point.series.name,
-          value: formatNumberThousandSeparatedWithoutCurrency(point.y, "compact", 0, 2),
-          color: point.color
-        }));
+        const multiSeriesList = this.points.map(point => {
+          let value;
+          if (yAxisType === "time") {
+            value = parseSeconds(point.y);
+          } else if (yAxisType === "percentage") {
+            value = `${Number(point.y).toFixed(2)}%`;
+          } else {
+            value = formatNumberThousandSeparatedWithoutCurrency(point.y, "standard", 0, 2);
+          }
+          
+          return {
+            label: point.series.name,
+            value: value,
+            color: point.color
+          };
+        });
 
         return renderToStaticMarkup(
           <ChartTooltip
@@ -272,9 +298,6 @@ export const constructLineChartOptions = ({ data, config , uiConfig}) => {
         fontSize: '12px',
         fontWeight: 'normal'
       },
-      symbolRadius: 50,
-      symbolHeight: 8,
-      symbolWidth: 8,
     },
 
     plotOptions: {

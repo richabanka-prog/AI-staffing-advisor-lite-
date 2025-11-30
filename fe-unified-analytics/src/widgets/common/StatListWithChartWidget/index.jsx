@@ -5,7 +5,8 @@ import {
   Header,
   StatsContainer,
   ContentContainer,
-  Row
+  Row,
+  ChartContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -69,7 +70,9 @@ const StatListWithChartWidget = ({
                   showActualValueOnHover={true}
                 />
               </StatsContainer>
-              <Chart options={item.chart} />
+              <ChartContainer orientation={orientation}>
+                <Chart options={item.chart} />
+              </ChartContainer>
             </Row>
           ))}
         </ContentContainer>

@@ -9,21 +9,67 @@ import { InnerText, SubInnerText } from './styles';
 export const getLegends = ({ data, config }) => {
    if (!data?.length || !config) return [];
 
-   const colors = config.colors;
-   return data.map((item, index) => {
-     return {
-       color: colors[index % colors.length],
-       label: item.name,
-       value: item.value,
-       percentage: item.percentage,
+   const colors = config.colors || ["#F4A582", "#92C47D"];
+   const value1Key = config?.value1Key || "";
+   const value2Key = config?.value2Key || "";
+   
+   const value1DataSum = data.reduce((acc, item) => acc + (item[value1Key] || 0), 0);
+   const value2DataSum = data.reduce((acc, item) => acc + (item[value2Key] || 0), 0);
+   const totalDataSum = value1DataSum + value2DataSum;
+
+   const value1DataPercentage = totalDataSum > 0 ? (value1DataSum / totalDataSum * 100).toFixed(1) : 0;
+   const value2DataPercentage = totalDataSum > 0 ? (value2DataSum / totalDataSum * 100).toFixed(1) : 0;
+
+   return [
+     {
+       color: colors[0],
+       label: "Questions answered with low confidence",
+       value: value1DataSum,
+       percentage: value1DataPercentage,
+     },
+     {
+       color: colors[1],
+       label: "Questions answered with high confidence",
+       value: value2DataSum,
+       percentage: value2DataPercentage,
      }
-   });
+   ];
 }
 
 export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfig }) => {
   if (!data?.length || !config) return null;
 
   const colors = config.colors || ["#F4A582", "#92C47D"];
+  const value1Key = config?.value1Key || "";
+  const value2Key = config?.value2Key || "";
+  
+  const value1DataSum = data.reduce((acc, item) => acc + item[value1Key], 0);
+  const value2DataSum = data.reduce((acc, item) => acc + item[value2Key], 0);
+  const totalDataSum = value1DataSum + value2DataSum;
+
+  const value1DataPercentage = totalDataSum > 0 ? (value1DataSum / totalDataSum * 100) : 0;
+  const value2DataPercentage = totalDataSum > 0 ? (value2DataSum / totalDataSum * 100) : 0;
+
+  const series = [
+    {
+      name: "Questions",
+      colorByPoint: true,
+      data: [
+        {
+          name: "Low confidence",
+          y: value1DataSum,
+          percentage: value1DataPercentage,
+          color: colors[0],
+        },
+        {
+          name: "High confidence",
+          y: value2DataSum,
+          percentage: value2DataPercentage,
+          color: colors[1],
+        },
+      ],
+    },
+  ];
 
   return {
     chart: {
@@ -39,7 +85,7 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
       useHTML: true,
       text: renderToStaticMarkup(
         <InnerText>
-          {formatNumberThousandSeparatedWithoutCurrency(totalQuestions)}
+          {formatNumberThousandSeparatedWithoutCurrency(totalDataSum)}
           <SubInnerText>{config.totalLabel || "Total questions"}</SubInnerText>
         </InnerText>
       ),
@@ -104,18 +150,7 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
         return `<span style="font-weight: 600; font-size: 16px;">${formatNumberThousandSeparatedWithoutCurrency(this.y)}(${percentage}%)</span><br/><span style="color: #718096;">${this.name}</span>`;
       },
     },
-    series: [
-      {
-        name: "Questions",
-        colorByPoint: true,
-        data: data.map((item, index) => ({
-          name: item.name,
-          y: item.value,
-          percentage: item.percentage,
-          color: item.color || colors[index % colors.length],
-        })),
-      },
-    ],
+    series,
   };
 };
 
@@ -125,7 +160,7 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
   return {
     chart: {
       type: 'line',
-      height: getChartHeight(uiConfig?.width, config, 120, 180, 180),
+      height: config?.chartHeight || 180,
       spacing: [20, 40, 0, 40],
     },
     credits: {

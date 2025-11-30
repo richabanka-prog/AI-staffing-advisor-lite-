@@ -9,7 +9,8 @@ import {
   LabelContainer,
   LabelText,
   Value,
-  TooltipText
+  TooltipText,
+  AdditionalInfo,
 } from "./styles";
 
 import Icon from "../Icon";
@@ -20,6 +21,7 @@ const StatsCard = ({
   icon,
   title,
   value,
+  additionalInfo = null,
   actualValue = null,
   label,
   description,
@@ -28,14 +30,18 @@ const StatsCard = ({
   iconHeight = 16,
   iconWidth = 16,
   titleAtTop = false,
-  showActualValueOnHover = false
+  showActualValueOnHover = false,
 }) => {
-  const valueElement = <Value screenWidth={screenWidth}>{value}</Value>;
+  const valueElement = (
+    <Value screenWidth={screenWidth}>
+      {value} <AdditionalInfo>{additionalInfo}</AdditionalInfo>
+    </Value>
+  );
 
   const tooltipText = <TooltipText>{actualValue}</TooltipText>;
 
   const valueToRender =
-    (showActualValueOnHover && actualValue) ? (
+    showActualValueOnHover && actualValue ? (
       <Tooltip text={tooltipText} position="right">
         <Value screenWidth={screenWidth}>{value}</Value>
       </Tooltip>

@@ -8,16 +8,14 @@ import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
 
 const getCategories = (data, config) => {
-  return data?.map((item) => item[config?.xAxisTargetKey])
+  return data?.map((item) => item[config?.xAxisKey])
 }
 
 export const constructChartOptions = ({ data, config, uiConfig }) => {
   if (!config || !data?.length) return null
-  console.log({data, config})
 
-  const { xAxisTargetKey, xAxisValueKey } = config
+  const { xAxisKey, yAxisKey } = config
   const categories = getCategories(data, config)
-  console.log({categories})
 
   return {
     chart: {
@@ -105,7 +103,7 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
     series: [
       {
         name: config.title,
-        data: data?.map((item) => item[config?.yAxisValueKey]),
+        data: data?.map((item) => item[config?.yAxisKey]),
         color: config?.colors?.[0] || gradient,
       }
     ],

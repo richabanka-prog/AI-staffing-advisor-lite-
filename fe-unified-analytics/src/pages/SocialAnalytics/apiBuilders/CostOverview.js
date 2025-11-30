@@ -119,7 +119,8 @@ export const costOverviewConfig = {
       "multiplyValue": 1000
     }
   ],
-  "orientation": "horizontal"
+  "orientation": "horizontal",
+  "width": 120
 }
 
 export const COST_OVERVIEW_CONFIG_MAP = {

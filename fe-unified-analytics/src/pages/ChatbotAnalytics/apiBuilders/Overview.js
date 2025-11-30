@@ -1,70 +1,132 @@
-export const OverviewData = [
-   {
-     "Prev Current": "Previous",
-     TotalConversations: null,
-     "TotalConversationsDiff": null,
-     ApplicationRate: null,
-     "ApplicationRateDiff": null,
-     InterviewScheduleRate: null,
-     "InterviewScheduleRateDiff": null,
-     AverageInteractionTime: null,
-     "AverageInteractionTimeDiff": null,
-   },
-   {
-     "Prev Current": "Current",
-     TotalConversations: 67576,
-     "TotalConversationsDiff": 1002,
-     ApplicationRate: 23420,
-     "ApplicationRateDiff": 23,
-     InterviewScheduleRate: 12430,
-     "InterviewScheduleRateDiff": 1200,
-     AverageInteractionTime: "1m 23s",
-     "AverageInteractionTimeDiff": 21,
-   },
- ];
- 
- export const OverviewConfig = {
-   showTitle: true,
-   title: "Engagement overview",
-   prevCurrentKey: "Prev Current",
-   parseDiffFromPrevious: false,
-   diffType: "normal",
-   metrics: [
-     {
-       title: "Total Conversations",
-       metricKey: "TotalConversations",
-       icon: "search_green",
-       diffKey: "TotalConversationsDiff",
-       showDecimal: false,
-       showDiffIcon: true,
-       isNormalDiff: true,
-     },
-     {
-       title: "Applications",
-       metricKey: "ApplicationRate",
-       icon: "settings",
-       diffKey: "ApplicationRateDiff",
-       showDecimal: false,
-       showDiffIcon: true,
-       isNormalDiff: false,
-     },
-     {
-       title: "Interview scheduled",
-       metricKey: "InterviewScheduleRate",
-       icon: "late",
-       diffKey: "InterviewScheduleRateDiff",
-       showDecimal: false,
-       showDiffIcon: true,
-       isNormalDiff: false,
-     },
-     {
-      title: "Average interaction time",
-      metricKey: "AverageInteractionTime",
-      icon: "cpc_blue",
-      diffKey: "AverageInteractionTimeDiff",
+import OverviewWidget from "../../../widgets/common/OverviewWidget";
+import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+
+const ADDITIONAL_FILTERS = [
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+]
+
+const WIDGET_IDENTIFIER = "chatbot_analytics_engagement_overview"
+
+export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return [WIDGET_IDENTIFIER, filterMap]
+}
+
+export const buildPayload = ({
+  filters,
+  advancedFilterOptions
+}) => {
+  const keys = [
+    ...Object.values(LOOKER_FILTER_KEYS),
+    ...advancedFilterOptions?.map((item) => item.filter),
+    "date"
+  ]
+
+  const filterMap = keys.reduce((acc, key) => {
+    if (filters[key]) {
+      acc[key] = filters[key]
+    }
+    return acc
+  }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
+
+  return {
+    filters: filterMap,
+  }
+}
+
+export const buildFilterProps = ({ filters, config }) => {
+  const filterTargets = config?.filterTargets || []
+
+  const filterProps = filterTargets.reduce((acc, item) => {
+    if (filters[item.globalKey]) {
+      acc[item.localKey] = filters[item.globalKey]
+    }
+    return acc
+  }, {})
+
+  return filterProps
+}
+
+const overviewConfig = {
+  showTitle: true,
+  title: "Engagement overview",
+  prevCurrentKey: "Prev Current",
+  parseDiffFromPrevious: false,
+  diffType: "normal",
+  metrics: [
+    {
+      title: "Total Conversations",
+      metricKey: "Total Conversations",
+      icon: "search_green",
+      diffKey: "Total Conversations Diff",
+      showDecimal: false,
+      showDiffIcon: true,
+      isNormalDiff: true,
+      diffType: "number"
+    },
+    {
+      title: "Applications",
+      metricKey: "Applies",
+      icon: "settings",
+      diffKey: "Applies Diff",
       showDecimal: false,
       showDiffIcon: true,
       isNormalDiff: false,
-     }
-   ],
- };
+      diffType: "percentage"
+    },
+    {
+      title: "Interview scheduled",
+      metricKey: "Interview Scheduled",
+      icon: "late",
+      diffKey: "Interview Scheduled Diff",
+      showDecimal: false,
+      showDiffIcon: true,
+      isNormalDiff: false,
+      diffType: "percentage"
+    },
+    {
+     title: "Average interaction time",
+     metricKey: "Average Interaction Time (mins)",
+     icon: "cpc_blue",
+     diffKey: "Avg Interaction Time Diff",
+     showDecimal: false,
+     showDiffIcon: true,
+     isNormalDiff: false,
+     diffType: "percentage"
+    }
+  ],
+};
+
+export const OVERVIEW_CONFIG_MAP = {
+  buildFilterProps,
+  buildPayload,
+  buildQueryKey,
+  identifierKey: WIDGET_IDENTIFIER,
+  Component: OverviewWidget,
+  downloadedFileName: "Overview",
+  config: overviewConfig
+}
