@@ -107,7 +107,7 @@ const InsightsContainer = styled.div`
 const InsightTile = styled.div`
   border: 1px solid #E5E7EB;
   border-radius: 8px;
-  overflow: hidden;
+  // overflow: hidden;
   transition: all 0.2s ease;
   display: flex;
   flex-direction: column;
