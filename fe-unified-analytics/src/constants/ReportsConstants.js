@@ -559,6 +559,12 @@ export const SOCIAL_ANALYTICS_DIMENSION_GROUPS = [
       { name: "Country", key: "Country" },
     ]
   },
+  {
+    title: "Segments",
+    options: [
+      { name: "Platform", key: "segment 1" },
+    ]
+  },
 ]
 
 export const JOB_DIMENSION_OPTIONS_HOME = [
