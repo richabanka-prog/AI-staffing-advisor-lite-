@@ -2,7 +2,8 @@ import EngagementComparisionWidget from "../../../widgets/ChatbotAnalytics/Engag
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "engagementTrend", localKey: "periodParam" }
 ]
 
 const WIDGET_IDENTIFIER = "chatbot_analytics_compare_engagement_by"
@@ -94,6 +95,26 @@ const engagementComparisonConfig = {
       "key": "Average Interaction Time (mins)",
       "label": "Average interaction time",
       "type": "time"
+    }
+  ],
+  dayFilters: [
+     {
+        "key": "day",
+        "label": "Daily"
+     },
+     {
+        "key": "week",
+        "label": "Weekly"
+     },
+     {
+        "key": "month",
+        "label": "Monthly"
+     }
+  ],
+  "filterTargets": [
+    {
+      "globalKey": "engagementTrend",
+      "localKey": "timeFilter"
     }
   ],
   "channelColors": {

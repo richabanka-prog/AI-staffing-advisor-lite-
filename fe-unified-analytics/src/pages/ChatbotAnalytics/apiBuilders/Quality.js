@@ -73,7 +73,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 const chatbotPerformanceConfig = {
   "showTitle": true,
-  "title": "Quality",
+  "title": "Quality overview",
   "titleAtTop": true,
   "singleRecord": true,
   "recordPosition": "last",

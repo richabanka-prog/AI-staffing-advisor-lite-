@@ -2,7 +2,8 @@ import LineChartWidget from "../../../widgets/common/LineChartWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "performanceTrend", localKey: "periodParam" }
 ]
 
 const WIDGET_IDENTIFIER = "chatbot_analytics_performance"
@@ -88,21 +89,27 @@ const performanceConfig = {
   ],
   dayFilters: [
      {
-        "key": "Daily",
+        "key": "day",
         "label": "Daily"
      },
      {
-        "key": "Weekly",
+        "key": "week",
         "label": "Weekly"
      },
      {
-        "key": "Monthly",
+        "key": "month",
         "label": "Monthly"
      }
   ],
   "showFilters": true,
   "showDayFilters": true,
   "spacingTop": 20,
+  "filterTargets": [
+    {
+      "globalKey": "performanceTrend",
+      "localKey": "timeFilter"
+    }
+  ]
 }
 
 export const PERFORMANCE_CONFIG_MAP = {

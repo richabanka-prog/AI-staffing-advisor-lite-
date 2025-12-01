@@ -12,6 +12,12 @@ import {
 } from "./apiBuilders"
 
 
+const WIDGET_LOCAL_FILTERS = {
+  performanceTrend: "day",
+  engagementTrend: "day",
+  qualityTrend: "day"
+}
+
 export const WIDGETS_CONFIG_MAP = {
   [OVERVIEW_CONFIG_MAP.identifierKey]: OVERVIEW_CONFIG_MAP,
   [CHATBOT_ACTIVITIES_CONFIG_MAP.identifierKey]: CHATBOT_ACTIVITIES_CONFIG_MAP,
@@ -37,6 +43,13 @@ export const getAdvancedFilterOptions = (campaigns) => {
   }))
   return options
 }
+
+export const getLocalFilters = () => {
+  return {
+    ...WIDGET_LOCAL_FILTERS,
+  }
+}
+
 
 export const getOrderedWidgets = (widgets) => {
   const orderedWidgets = [

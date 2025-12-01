@@ -1,20 +1,11 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
   Body,
-  BottomStatsContainer,
   ChartContainer,
   FiltersContainer,
   HeaderContainer,
   LineChartWidgetContainer,
-  LiveIcon,
-  StatItem,
-  StatLabel,
-  StatValue,
-  TotalDiff,
-  TotalLabel,
-  TotalStatContainer,
-  TotalValue
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
@@ -22,11 +13,10 @@ import Title from "../../../components/common/Title";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 
-import { constructChart, getBottomStats, getTotalStat } from "./helpers";
-import Icon from "../../../components/common/Icon";
+import { constructChart } from "./helpers";
 import Dropdown from "../../../components/common/Dropdown";
 
-const LineChartWidget = ({ data, config, uiConfig }) => {
+const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange}) => {
   const [selectedFilter, setSelectedFilter] = useState(config?.filters?.[0] || null);
   const [selectedDayFilter, setSelectedDayFilter] = useState(config?.dayFilters?.[0] || null);
 
@@ -35,26 +25,21 @@ const LineChartWidget = ({ data, config, uiConfig }) => {
   }
 
   const handleDayFilterChange = (option) => {
-    setSelectedDayFilter(option);
+    onFilterChange({
+      field: config?.filterTargets[0]?.globalKey,
+      value: option.key,
+    })
   }
 
   const chartOptions = useMemo(() => {
     return constructChart(data, config, selectedFilter, uiConfig);
   }, [data, config, selectedFilter]);
 
-  const totalStat = useMemo(() => {
-    return getTotalStat(data, config);
-  }, [data, config]);
-
-  const bottomStats = useMemo(() => {
-    return getBottomStats(data, config);
-  }, [data, config]);
-
-  const getDiffIcon = (value) => {
-    if (value > 0) return "greenUp";
-    if (value < 0) return "redDown";
-    return null;
-  };
+  useEffect(() => {
+    if (!!config?.filterTargets && !!filters?.timeFilter) {
+      setSelectedDayFilter(config?.["dayFilters"]?.find(item => item.key === filters.timeFilter))
+    }
+  }, [config?.filterTargets, filters?.timeFilter])
 
   return (
     <LineChartWidgetContainer>
@@ -78,7 +63,7 @@ const LineChartWidget = ({ data, config, uiConfig }) => {
           config?.showDayFilters && (
             <Dropdown
               idKey="key"
-              valueKey="key"
+              valueKey="label"
               options={config.dayFilters}
               selected={selectedDayFilter}
               onChange={handleDayFilterChange}
@@ -88,41 +73,10 @@ const LineChartWidget = ({ data, config, uiConfig }) => {
         </FiltersContainer>
       </HeaderContainer>
       <Body>
-      {config?.showTotalStat && totalStat && (
-          <TotalStatContainer>
-            <TotalValue>{totalStat.value}</TotalValue>
-            <TotalLabel>{totalStat.label}</TotalLabel>
-            {totalStat.diff && (
-              <TotalDiff>
-                {getDiffIcon(totalStat.diffValue) && (
-                  <Icon 
-                    name={getDiffIcon(totalStat.diffValue)} 
-                    width="12" 
-                    height="12" 
-                  />
-                )}
-                {totalStat.diff}
-              </TotalDiff>
-            )}
-          </TotalStatContainer>
-        )}
          {(!!data?.length && !!chartOptions) && (
           <ChartContainer>
             <Chart options={chartOptions} />
           </ChartContainer>
-        )}
-        {config?.showBottomStats && bottomStats?.length > 0 && (
-          <BottomStatsContainer>
-            {!!bottomStats?.length && bottomStats?.map((stat, index) => (
-              <StatItem key={index}>
-                <StatLabel>
-                  <LiveIcon/>
-                  {stat.label}
-                </StatLabel>
-                <StatValue>{stat.value}</StatValue>
-              </StatItem>
-            ))}
-          </BottomStatsContainer>
         )}
         {
           !chartOptions && <WidgetEmptyState />

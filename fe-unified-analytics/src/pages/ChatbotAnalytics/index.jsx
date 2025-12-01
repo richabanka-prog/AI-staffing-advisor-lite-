@@ -23,7 +23,7 @@ import { CHATBOT_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constan
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
+import { buildPayload, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../services/apis";
@@ -167,6 +167,11 @@ const ChatbotAnalytics = () => {
     Mixpanel.trackEvent("Chatbot Analytics Opened", {});
   }, []);
 
+  useEffect(() => {
+    if (!!apiDashboards?.chatbotAnalytics?.main?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
+    }
+  }, [apiDashboards])
 
   const isLocked = !products?.length ||
     !hierarchy ||

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { 
   EngagementComparisionWidgetContainer, 
   HeaderContainer, 
@@ -15,8 +15,16 @@ import { constructBarChartOptions, constructLineChartOptions, getBarChartData, g
 import Chart from '../../../components/common/Chart';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
-const EngagementComparisionWidget = ({ config, data, uiConfig}) => {
+const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilterChange}) => {
   const [selectedMetric, setSelectedMetric] = useState(config?.metrics?.[0] || null);
+  const [selectedDayFilter, setSelectedDayFilter] = useState(config?.dayFilters?.[0] || null);
+
+  const handleDayFilterChange = (option) => {
+    onFilterChange({
+      field: config?.filterTargets[0]?.globalKey,
+      value: option.key,
+    })
+  }
 
   const barChartData = useMemo(() => {
     return getBarChartData({ data, config, selectedMetric });
@@ -33,6 +41,12 @@ const EngagementComparisionWidget = ({ config, data, uiConfig}) => {
   const lineChartOptions = useMemo(() => {
     return constructLineChartOptions({ data: lineChartData, config, uiConfig, selectedMetric });
   }, [lineChartData, config, uiConfig, selectedMetric]);
+
+  useEffect(() => {
+    if (!!config?.filterTargets && !!filters?.timeFilter) {
+      setSelectedDayFilter(config?.["dayFilters"]?.find(item => item.key === filters.timeFilter))
+    }
+  }, [config?.filterTargets, filters?.timeFilter])
 
   return (
     <EngagementComparisionWidgetContainer>
@@ -59,8 +73,18 @@ const EngagementComparisionWidget = ({ config, data, uiConfig}) => {
             {!barChartData?.length && <WidgetEmptyState />}
           </BarChartSection>
           <LineChartSection>
-            <ChartHeader>
+            <ChartHeader style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0px 16px" }}>
               <ChartTitle>{config?.lineChartTitle || ""}</ChartTitle>
+              {config?.dayFilters?.length > 0 && (
+                <Dropdown
+                  options={config?.dayFilters || []}
+                  idKey="key"
+                  valueKey="label"
+                  selected={selectedDayFilter}
+                  onChange={handleDayFilterChange}
+                  dropdownButtonStyle={{ padding: "6px 16px" }}
+                />
+              )}
             </ChartHeader>
             {!!lineChartData?.length && <Chart options={lineChartOptions} />}
             {!lineChartData?.length && <WidgetEmptyState />}

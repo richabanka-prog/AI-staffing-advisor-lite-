@@ -2,7 +2,8 @@ import LineChartWidget from "../../../widgets/common/LineChartWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
+  { globalKey: "qualityTrend", localKey: "periodParam" }
 ]
 
 const WIDGET_IDENTIFIER = "chatbot_analytics_quality"
@@ -100,15 +101,15 @@ const qualityLineChartConfig = {
   ],
   dayFilters: [
      {
-        "key": "Daily",
+        "key": "day",
         "label": "Daily"
      },
      {
-        "key": "Weekly",
+        "key": "week",
         "label": "Weekly"
      },
      {
-        "key": "Monthly",
+        "key": "month",
         "label": "Monthly"
      }
   ],
@@ -116,6 +117,12 @@ const qualityLineChartConfig = {
   "showDayFilters": true,
   "chartHeight": 340,
   "spacingTop": 40,
+  "filterTargets": [
+    {
+      "globalKey": "qualityTrend",
+      "localKey": "timeFilter"
+    }
+  ]
 }
 
 export const QUALITY_LINE_CHART_CONFIG_MAP = {

@@ -6,5 +6,5 @@ export { PERFORMANCE_CONFIG_MAP } from "./Performance";
 export { PERFORMANCE_OVERVIEW_CONFIG_MAP } from "./PerformanceOverview";
 export { PERFORMANCE_JOB_CATEGORY_CONFIG_MAP } from "./PerformanceJobCategory";
 export { QUALITY_CONFIG_MAP } from "./Quality";
-export { QUALITY_LINE_CHART_CONFIG_MAP } from "./QualityLineChart";
+export { QUALITY_LINE_CHART_CONFIG_MAP } from "./QualityTrend";
 export { RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP } from "./ResponseConfidenceAnalysis";
