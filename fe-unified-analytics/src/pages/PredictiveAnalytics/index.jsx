@@ -29,6 +29,9 @@ import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
 import Icon from "../../components/common/Icon";
+import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
+import mockData from "../../mockData/mockData.json";
+import mockDataManager from "../../mockData/mockDataManager.json";
 
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
@@ -81,6 +84,8 @@ const PredictiveAnalytics = () => {
   const [selectedView, toggleSelectedView] = useState(null);
   const [analyticsAdvancedFilters, setAnalyticsAdvancedFilters] = useState([]);
   const [insightsAdvancedFilters, setInsightsAdvancedFilters] = useState([]);
+  const [selectedPersonaType, setSelectedPersonaType] = useState('ta_lead');
+  const [selectedPersona, setSelectedPersona] = useState(null);
 
   const {
     data: { data: suggestions = {} } = {},
@@ -128,6 +133,12 @@ const PredictiveAnalytics = () => {
   const isInnerGroup = useMemo(() => {
     return ["255610aa-b5b5-4847-811a-06f0561ef177"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
+
+  const handlePersonaSelect = (personaType, persona) => {
+    setSelectedPersonaType(personaType);
+    setSelectedPersona(persona);
+    // Add any additional logic needed when persona changes
+  };
 
   useEffect(() => {
     if (!!clientDateRange?.length) {
@@ -177,10 +188,23 @@ const PredictiveAnalytics = () => {
                 ))
               }
               {
+                activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && (
+                  <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
+                    <PersonaSelectionDropdown
+                      recruiters={mockData?.recruiters || []}
+                      managers={mockDataManager?.managers || []}
+                      onSelect={handlePersonaSelect}
+                      selectedPersonaType={selectedPersonaType}
+                      selectedPersona={selectedPersona}
+                    />
+                  </div>
+                )
+              }
+              {
                 !!canUpdatePredictiveAnalyticsSettings && (
                   <Tab
                     style={{
-                      marginLeft: "auto",
+                      marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
                     }}
                     isActive={isSettings}
                     onClick={() => {
@@ -210,6 +234,8 @@ const PredictiveAnalytics = () => {
                   <Routes>
                     <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
                       <Overview
+                        selectedPersonaType={selectedPersonaType}
+                        selectedPersona={selectedPersona}
                         onDetailedInsights={(insight) => {
                           if (insight) {
                             setInsightData(insight)
