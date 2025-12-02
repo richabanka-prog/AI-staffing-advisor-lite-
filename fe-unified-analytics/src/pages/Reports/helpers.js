@@ -13,6 +13,7 @@ import {
   TOTAL_STATS_REPORT_TITLE,
   EVENT_REPORT_TITLE,
   REPORTS_GROUPS,
+  SOCIAL_ANALYTICS_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
@@ -94,13 +95,38 @@ export const getBaseAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIG
 
 export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
   if (!campaigns?.length) return []
-  return campaigns.map(item => ({
+  const campaignOptions = campaigns.map(item => ({
     name: item.value,
     key: item.key,
     enabled: true,
     field: item.key,
     filter: item.key,
   }))
+  campaignOptions.push({
+    name: "State",
+    key: "state",
+    enabled: true,
+    field: "state",
+    filter: "state",
+  })
+  campaignOptions.push({
+    name: "Country",
+    key: "country",
+    enabled: true,
+    field: "country",
+    filter: "country",
+  })
+  return campaignOptions
+}
+
+export const getSocialAnalyticsDimensions = ({ campaigns }) => {
+  if (!campaigns?.length) return []
+  const base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(item => item.title !== "Segments")
+  const segments = campaigns.map(item => ({
+    name: item.value,
+    key: `Segment ${item.key?.split("segment")[1]}`,
+  }))
+  return [...base, { title: "Segments", options: segments }]
 }
 
 export const getDimensionFilters = (options, slice = 0, showPublisherFilter) => {

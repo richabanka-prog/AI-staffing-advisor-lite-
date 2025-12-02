@@ -133,7 +133,8 @@ import {
   getSocialAnalyticsAdvancedFilterOptions,
   SCHEDULE_DOWNLOAD_OPTIONS,
   EVENT_SUGGESTION_TYPES,
-  getReportAllowedFilters
+  getReportAllowedFilters,
+  getSocialAnalyticsDimensions
 } from './helpers';
 import {
   useFetchCIFFields,
@@ -527,6 +528,11 @@ const Reports = ({
   const dimensions = useMemo(() => {
     if (!selectedTab) return null
 
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) {
+      const options = getSocialAnalyticsDimensions({ campaigns })
+      return options
+    }
+
     const config = REPORTS_CONFIG_MAP[selectedTab]
     let dimensions = config.DIMENSIONS
     if (!!config.PREFIX) {
@@ -559,7 +565,7 @@ const Reports = ({
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, publisherFilter, cifFields, UTMTags])
+  }, [selectedTab, publisherFilter, cifFields, UTMTags, JSON.stringify(campaigns)])
 
   const columnsSelected = useMemo(() => {
     if (isConversionMetricsEnabled && conversionMetricsStatus !== "success") return null
@@ -579,7 +585,7 @@ const Reports = ({
     dimensions,
     conversionMetrics,
     conversionMetricsStatus,
-    isConversionMetricsEnabled
+    isConversionMetricsEnabled,
   ])
 
   const handleFilterSearchTextChange = ({ filter, searchText }) => {

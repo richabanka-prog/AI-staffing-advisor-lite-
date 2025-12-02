@@ -561,9 +561,7 @@ export const SOCIAL_ANALYTICS_DIMENSION_GROUPS = [
   },
   {
     title: "Segments",
-    options: [
-      { name: "Platform", key: "segment 1" },
-    ]
+    options: []
   },
 ]
 
