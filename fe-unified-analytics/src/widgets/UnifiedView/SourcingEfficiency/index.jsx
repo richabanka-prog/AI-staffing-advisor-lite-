@@ -31,21 +31,20 @@ import {
 const SourcingEfficiencyWidget = ({
   config,
   data,
-  uiConfig,
   onDownload
 }) => {
   const isValid = isDataValid(data, config)
   const stats = getStats(data, config)
 
   const chartOptions = useMemo(() => {
-    return constructChart({ data, config, uiConfig });
-  }, [data, config, uiConfig]);
+    return constructChart({ data, config });
+  }, [data, config]);
 
   const legends = getLegends(config)
 
   return (
     <SourcingEfficiencyWidgetContainer isEmpty={!data?.length || !chartOptions}>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {
           (!!onDownload) && (
@@ -54,7 +53,7 @@ const SourcingEfficiencyWidget = ({
         }
       </Header>
       {!!chartOptions && !!data?.length && !!isValid && (
-        <Body screenWidth={uiConfig?.width}>
+        <Body>
           <StatsContainer>
             <StatsCard
               title={stats?.[0].title}

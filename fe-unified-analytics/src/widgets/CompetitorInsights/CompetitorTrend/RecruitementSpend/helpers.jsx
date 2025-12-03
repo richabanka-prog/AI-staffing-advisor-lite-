@@ -7,7 +7,6 @@ import ChartTooltip from '../../../../components/common/ChartTooltip';
 import {
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
-  getChartHeight,
   getCurrencyKey
 } from "../../../../utils/helpers";
 import { CHART_TYPES } from '../helpers';
@@ -117,7 +116,7 @@ const parseChartData = (data, config, type) => {
   }))
 }
 
-export const constructChart = ({ data, config, uiConfig, type }) => {
+export const constructChart = ({ data, config, type }) => {
   if (!data?.length || !config) return null
   if (isDataEmpty(data, config)) return null
 
@@ -129,10 +128,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
     return {
       chart: {
         type: 'column',
-        height: getChartHeight(
-          uiConfig?.width,
-          { chartHeight: config?.chartHeight?.comparison, chartHeightMobile: config?.chartHeightMobile?.comparison },
-          200, 280, 280),
+        height: config?.chartHeight?.comparison || 280,
       },
       credits: {
         enabled: false
@@ -224,11 +220,7 @@ export const constructChart = ({ data, config, uiConfig, type }) => {
 
   return {
     chart: {
-      height: getChartHeight(
-        uiConfig?.width,
-        { chartHeight: config?.chartHeight?.trend, chartHeightMobile: config?.chartHeightMobile?.trend },
-        200, 280, 250
-      ),
+      height: config?.chartHeight?.trend || 250,
     },
     title: {
       text: '',

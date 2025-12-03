@@ -21,11 +21,11 @@ import Mixpanel from "../../../services/MixPanel";
 
 const TAB_OPTIONS = [{ name: "Supply & Demand" }, { name: "Chart" }];
 
-const SupplyDemandWidget = ({ data, config, uiConfig }) => {
+const SupplyDemandWidget = ({ data, config }) => {
   const [isRatioChecked, toggleRatio] = useState(false);
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0]?.name);
 
-  const tabViewRequired = uiConfig?.width < DEVICE_SIZES_PX.MOBILE;
+  const tabViewRequired = false;
 
   const chartOptions = useMemo(() => {
     return constructChartOptions(data, config, isRatioChecked);
@@ -86,7 +86,7 @@ const SupplyDemandWidget = ({ data, config, uiConfig }) => {
   };
 
   return (
-    <SupplyDemandWidgetContainer screenWidth={uiConfig?.width}>
+    <SupplyDemandWidgetContainer>
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>

@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 import { LabelText } from "../../../components/common/GaugeChart/styles";
 
 export const SourcingEfficiencyWidgetContainer = styled.div`
@@ -27,12 +26,6 @@ export const Body = styled.div`
   /* justify-content: center; */
   flex: 1;
 
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      gap: 0;
-    `}
 `;
 export const StatsContainer = styled.div`
   display: flex;

@@ -29,7 +29,6 @@ const CampaignOverviewWidget = ({
   config,
   data,
   filters,
-  uiConfig,
   onDownload,
   onFilterChange,
 }) => {
@@ -37,8 +36,8 @@ const CampaignOverviewWidget = ({
 
   const chartOptions = useMemo(() => {
     if (!data?.length || !config || !selectedFilters?.metric || !filters?.campaign) return null;
-    return constructChart({ data, config, uiConfig, column: selectedFilters?.campaign, metric: selectedFilters?.metric });
-  }, [data, config, uiConfig, selectedFilters?.campaign, selectedFilters?.metric]);
+    return constructChart({ data, config, column: selectedFilters?.campaign, metric: selectedFilters?.metric });
+  }, [data, config, selectedFilters?.campaign, selectedFilters?.metric]);
 
   const legends = getLegends({ data, config, column: selectedFilters?.campaign, metric: selectedFilters?.metric });
 
@@ -86,7 +85,7 @@ const CampaignOverviewWidget = ({
 
   return (
     <CampaignOverviewWidgetContainer isEmpty={!data?.length || !chartOptions}>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
           {!!config?.optionSelection && (
@@ -111,7 +110,7 @@ const CampaignOverviewWidget = ({
         }
       </Header>
       {!!chartOptions && !!data?.length && (
-        <ContentContainer screenWidth={uiConfig?.width} orientation={orientation}>
+        <ContentContainer orientation={orientation}>
           <ChartContainer>
             <Chart options={chartOptions} />
           </ChartContainer>

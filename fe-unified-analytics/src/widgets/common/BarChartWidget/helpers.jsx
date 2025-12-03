@@ -5,7 +5,7 @@ import { LabelText } from './styles';
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
 const getCategories = (data, config) => {
   const uniqueData = [...new Set(data.map(item => item?.[config.xAxisKey]))]

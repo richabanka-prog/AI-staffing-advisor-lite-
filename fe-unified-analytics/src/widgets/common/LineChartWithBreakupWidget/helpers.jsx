@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -107,13 +107,13 @@ export const parseLegends = (data, config) => {
 }
 
 
-export const constructChart = (data, config, uiConfig) => {
+export const constructChart = (data, config) => {
   if (!data?.length || !config) return null;
 
   return {
     chart: {
       type: "spline",
-      height: getChartHeight(uiConfig?.width, config, 80, 80, 80),
+      height: config?.chartHeight || 80,
     },
     credits: {
       enabled: false,

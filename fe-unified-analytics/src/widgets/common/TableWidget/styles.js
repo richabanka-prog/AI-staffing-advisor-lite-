@@ -1,6 +1,5 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX, devices } from "../../../constants/AppConstants";
-import { FiltersContainer } from "./Filters/styles";
+import styled from "styled-components";
+import { devices } from "../../../constants/AppConstants";
 
 export const TableWidgetContainer = styled.div`
   background: #ffffff;
@@ -16,18 +15,6 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      display: block;
-      margin-bottom: 0.5rem;
-
-      ${FiltersContainer} {
-        margin-top: 1rem;
-      }
-    `}
 `;
 export const TableContainer = styled.div`
   background: #ffffff;

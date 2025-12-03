@@ -1,4 +1,4 @@
-import TimeDistributionWidget from "../../../../widgets/Programmatic/TimeDistributionWidget"
+import TimeDistributionWidget from "../../../../widgets/common/TimeDistributionWidget"
 import TableWidget from "../../../../widgets/Programmatic/TableWidget"
 
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"

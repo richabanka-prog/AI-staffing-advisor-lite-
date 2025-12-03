@@ -20,7 +20,6 @@ const TableWidget = ({
   config,
   data,
   filters,
-  uiConfig,
   onTriggerLocalFilter,
 }) => {
   const [sortSelection, setSortSelection] = useState(null);
@@ -52,7 +51,7 @@ const TableWidget = ({
 
   return (
     <TableWidgetContainer>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {
           (!!config?.sortSelection && !!data?.length) && (

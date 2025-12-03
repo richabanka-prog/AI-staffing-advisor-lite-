@@ -6,7 +6,7 @@ import { LabelText } from './styles';
 
 import ChartTooltip from '../../../../components/common/ChartTooltip';
 
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/helpers";
 import { CHART_TYPES } from '../helpers';
 import { parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
 
@@ -105,7 +105,7 @@ const parseChartData = (data, config, type) => {
   return categoryData
 }
 
-export const constructChart = ({ data, config, type, uiConfig }) => {
+export const constructChart = ({ data, config, type }) => {
   if (!data?.length || !config) return null
   if (isDataEmpty(data, config)) return null
 
@@ -116,11 +116,7 @@ export const constructChart = ({ data, config, type, uiConfig }) => {
     return {
       chart: {
         type: "bar",
-        height: getChartHeight(
-          uiConfig?.width,
-          { chartHeight: config?.chartHeight?.trend, chartHeightMobile: config?.chartHeightMobile?.trend },
-          200, 280, 250
-        ),
+        height: config?.chartHeight?.trend || 250,
       },
       credits: {
         enabled: false,
@@ -221,11 +217,7 @@ export const constructChart = ({ data, config, type, uiConfig }) => {
 
   return {
     chart: {
-      height: getChartHeight(
-        uiConfig?.width,
-        { chartHeight: config?.chartHeight?.trend, chartHeightMobile: config?.chartHeightMobile?.trend },
-        200, 280, 250
-      ),
+      height: config?.chartHeight?.trend || 250,
     },
     title: {
       text: '',

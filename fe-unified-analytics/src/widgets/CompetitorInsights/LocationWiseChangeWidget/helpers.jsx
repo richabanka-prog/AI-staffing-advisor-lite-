@@ -5,7 +5,7 @@ import { LabelText } from './styles';
 
 import Tooltip from './Tooltip';
 
-import { getChartHeight, formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
 const POSITIVE_COLOR = "#525DC2"
 const NEGATIVE_COLOR = "#82B2F9"
@@ -39,7 +39,7 @@ export const parseOptions = (optionsStr, config) => {
   }
 }
 
-export const constructChartOptions = (data, config, uiConfig) => {
+export const constructChartOptions = (data, config) => {
   if (!config || !data?.length) return null
   if (isDataEmpty(data, config)) return null
 

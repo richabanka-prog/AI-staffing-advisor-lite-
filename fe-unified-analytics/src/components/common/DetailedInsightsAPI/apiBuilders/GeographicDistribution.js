@@ -1,4 +1,4 @@
-import GeographicDistributionWidget from "../../../../widgets/Programmatic/GeographicDistributionWidget"
+import GeographicDistributionWidget from "../../../../widgets/common/GeographicDistributionWidget"
 import TableWidget from "../../../../widgets/Programmatic/TableWidget"
 
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"

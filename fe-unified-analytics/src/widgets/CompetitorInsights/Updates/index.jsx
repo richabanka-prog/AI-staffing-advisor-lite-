@@ -24,7 +24,6 @@ const Updates = ({
   data,
   config,
   filters,
-  uiConfig
 }) => {
   const updates = useMemo(() => {
     const results = parseUpdates(data, config, filters)

@@ -10,7 +10,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 const LEGENDS = ["0%", "100%"];
 
-const BreakupChartWidget = ({ data, config, uiConfig }) => {
+const BreakupChartWidget = ({ data, config }) => {
   const breakupData = parseData(data, config);
 
   return (

@@ -5,8 +5,7 @@ import { InnerText } from "./styles";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparated, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparated } from "../../../utils/helpers";
 
 export const parseData = ({ data, config }) => {
   if (!data?.length || !config) return null;
@@ -18,7 +17,7 @@ export const parseData = ({ data, config }) => {
   }));
 };
 
-export const constructChart = ({ data, config, currencyKey, uiConfig }) => {
+export const constructChart = ({ data, config, currencyKey }) => {
   if (!data?.length || !config) return null;
 
   const total = data.reduce((acc, item) => acc + item.value, 0)
@@ -26,8 +25,8 @@ export const constructChart = ({ data, config, currencyKey, uiConfig }) => {
   const chartOptions = {
     chart: {
       type: "pie",
-      height: getChartHeight(uiConfig?.width, config, 200, 200, 200),
-      width: uiConfig?.width > DEVICE_SIZES_PX.MOBILE ? 200 : 200,
+      height: config?.chartHeight || 200,
+      width: config?.chartWidth || 200,
     },
     title: {
       text: null,

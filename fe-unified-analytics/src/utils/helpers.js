@@ -517,12 +517,9 @@ export const convertNegativePercentageToPositive = (percentage) =>
     percentage.replace("-", "") : percentage;
 
 
-export const getDropdownOptionsStyles = (uiConfig) => ({
+export const getDropdownOptionsStyles = () => ({
   customOptionStyle: CUSTOM_OPTION_STYLE,
-  dropdownButtonStyle:
-    !!uiConfig && !!uiConfig.width && uiConfig.width < DEVICE_SIZES_PX.MOBILE
-      ? DROPDOWN_BUTTON_STYLE
-      : {},
+  dropdownButtonStyle: {},
   customOptionsContainerStyle: CUSTOM_OPTIONS_CONTAINER_STYLE,
 });
 
@@ -538,14 +535,3 @@ export const getYAxisLabel = (displayKey, currency) => {
   }
   return displayKey;
 };
-
-export const getChartHeight = (screenWidth, config, defaultHeightMobile, defaultHeightTablet, defaultHeight) => {
-  if (screenWidth) {
-    if (screenWidth < DEVICE_SIZES_PX.MOBILE)
-      return config?.chartHeightMobile || defaultHeightMobile;
-    if (screenWidth < DEVICE_SIZES_PX.TABLET)
-      return config?.chartHeight || defaultHeightTablet;
-    return config?.chartHeight || defaultHeight;
-  }
-  return defaultHeight;
-}

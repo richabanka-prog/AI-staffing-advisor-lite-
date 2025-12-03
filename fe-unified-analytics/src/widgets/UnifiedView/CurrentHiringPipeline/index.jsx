@@ -26,7 +26,6 @@ const INFO_TEXT = "This data reflects the current status and does not change wit
 const CurrentHiringPipelineWidget = ({
   config,
   data,
-  uiConfig,
   onDownload
 }) => {
   const tableData = parseTableData(data, config)

@@ -6,14 +6,13 @@ import { compareAsc } from "date-fns";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
   formatNumberThousandSeparatedWithoutCurrency,
-  getChartHeight,
   getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
 
 export const SUPPLY_COLOR = "#485ABB";
 export const DEMAND_COLOR = "#64B5F6";
 
-export const constructChartOptions = (data, config, isRatio = false, uiConfig) => {
+export const constructChartOptions = (data, config, isRatio = false) => {
   if (!data?.length || !config) return null;
 
   const {

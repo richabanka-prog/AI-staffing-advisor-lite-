@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const TimeDistributionContainer = styled.div`
   background: #ffffff;
@@ -64,12 +63,6 @@ export const InfoContainer = styled.div`
   z-index: 2;
   background-color: #ffffff;
 
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      width: 14rem;
-    `}
 `;
 export const Arrow = styled.div`
   position: absolute;

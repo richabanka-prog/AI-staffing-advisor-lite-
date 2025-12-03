@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from '../../../utils/helpers';
+import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
 
 const parseSeconds = (secondsValue) => {

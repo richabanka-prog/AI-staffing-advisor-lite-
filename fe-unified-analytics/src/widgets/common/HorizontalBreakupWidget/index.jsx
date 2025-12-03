@@ -18,7 +18,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { getScoreBreakup, getDescripton } from "./helpers";
 
-const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
+const HorizontalBreakupWidget = ({ data, config }) => {
   const [isInfoHovering, toggleHovering] = useState(false)
 
   const hiringDifficultyScoreBreakup = getScoreBreakup(data, config);
@@ -48,7 +48,7 @@ const HorizontalBreakupWidget = ({ data, config, uiConfig }) => {
               {
                 isInfoHovering && (
                   <>
-                    <InfoContainer screenWidth={uiConfig?.width}>
+                    <InfoContainer>
                       <p>{config?.infoText || ""}</p>
                     </InfoContainer>
                   </>

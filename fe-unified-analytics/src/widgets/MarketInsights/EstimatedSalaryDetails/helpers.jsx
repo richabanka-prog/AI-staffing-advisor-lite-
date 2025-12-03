@@ -2,14 +2,13 @@ import {
   CURRENCY_SIGN_TO_KEY_MAP,
   DEVICE_SIZES_PX,
 } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparated, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparated } from "../../../utils/helpers";
 
 export const getChartDataOptions = ({
   currency,
   lowMarketCompensation,
   medianMarketCompensation,
   highMarketCompensation,
-  screenWidth,
   config
 }) => {
   const data = [
@@ -21,7 +20,6 @@ export const getChartDataOptions = ({
   return {
     chart: {
       margin: [50, 0, 50, 0],
-      width: screenWidth < DEVICE_SIZES_PX.MOBILE ? 400 : null,
       height: config?.chartHeight || 250,
       events: {
         load: function () {

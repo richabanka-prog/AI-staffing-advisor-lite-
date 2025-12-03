@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const GREEN = "#89CB8C"
@@ -104,13 +104,13 @@ export const getProgressBarStats = (data, config) => {
   }));
 };
 
-export const constructChart = (data, config, uiConfig) => {
+export const constructChart = (data, config) => {
   if (!data?.length || !config) return null;
 
   return {
     chart: {
       type: "spline",
-      height: getChartHeight(uiConfig?.width, config, 80, 80, 80),
+      height: config?.chartHeight || 80,
     },
     credits: {
       enabled: false,

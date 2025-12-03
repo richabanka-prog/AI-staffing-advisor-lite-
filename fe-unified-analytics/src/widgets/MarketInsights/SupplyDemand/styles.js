@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const SupplyDemandWidgetContainer = styled.div`
   padding: 0.75rem 1.5rem;
@@ -9,13 +8,6 @@ export const SupplyDemandWidgetContainer = styled.div`
   flex: 1;
   height: 100%;
 
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      padding-top: 0;
-      height: 100%;
-    `}
 `;
 export const Header = styled.div``;
 

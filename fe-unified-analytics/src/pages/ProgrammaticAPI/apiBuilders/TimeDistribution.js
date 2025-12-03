@@ -1,4 +1,4 @@
-import TimeDistributionWidget from "../../../widgets/Programmatic/TimeDistributionWidget";
+import TimeDistributionWidget from "../../../widgets/common/TimeDistributionWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

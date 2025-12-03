@@ -18,7 +18,6 @@ const TAB_OPTIONS = [{ name: "Visitors" }, { name: "Engagement" }];
 const VisitorsEngagementWidget = ({
   data,
   config,
-  uiConfig,
   onDownload
 }) => {
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0].name)
@@ -29,7 +28,7 @@ const VisitorsEngagementWidget = ({
 
   return (
     <VisitorsEngagementWidgetContainer isEmpty={!data?.length}>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         <Tab
           options={TAB_OPTIONS}
           displayKey="name"
@@ -44,7 +43,7 @@ const VisitorsEngagementWidget = ({
       </Header>
       {
         !!data?.length && (
-          <Body screenWidth={uiConfig?.width}>
+          <Body>
             {
               selectedTab === TAB_OPTIONS[0].name && (
                 <LineChartWithBreakupWidget
@@ -56,7 +55,6 @@ const VisitorsEngagementWidget = ({
                     scoreLabel: config.scoreLabelVisitors,
                     title: "Visitors"
                   }}
-                  uiConfig={uiConfig}
                 />
               )
             }
@@ -71,7 +69,6 @@ const VisitorsEngagementWidget = ({
                     scoreLabel: config.scoreLabelEngagement,
                     title: "Score"
                   }}
-                  uiConfig={uiConfig}
                 />
               )
             }

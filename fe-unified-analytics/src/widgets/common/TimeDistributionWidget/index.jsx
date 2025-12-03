@@ -47,7 +47,6 @@ const TimeDistributionWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onDetailedInisights,
   onDownload
 }) => {
@@ -75,7 +74,6 @@ const TimeDistributionWidget = ({
         config,
         filter: timeFilter,
         filters,
-        uiConfig
       })
     }
   }, [data, config, timeFilter, filters?.metric]);
@@ -105,7 +103,7 @@ const TimeDistributionWidget = ({
                 />
                 {isInfoHovering && (
                   <>
-                    <InfoContainer screenWidth={uiConfig?.width}>
+                    <InfoContainer>
                       {INDEED_CALLOUT_TEXT[0]}
                       <strong>{INDEED_CALLOUT_TEXT[1]}</strong>
                       {INDEED_CALLOUT_TEXT[2]}
@@ -124,20 +122,6 @@ const TimeDistributionWidget = ({
                 options={config?.options}
                 selected={timeFilter}
                 onChange={onFilterChange}
-                dropdownButtonStyle={
-                  !!uiConfig &&
-                    !!uiConfig.width &&
-                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
-                customOptionsContainerStyle={
-                  !!uiConfig &&
-                    !!uiConfig.width &&
-                    uiConfig.width < DEVICE_SIZES_PX.MOBILE
-                    ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                    : {}
-                }
               />
             )
           }
@@ -180,7 +164,7 @@ const TimeDistributionWidget = ({
         {
           config?.viewMore && !!timeChartOptions && (
             <DetailedInsightsContainer
-              onClick={() => onDetailedInisights("timeDistribution", uiConfig)}
+              onClick={() => onDetailedInisights("timeDistribution")}
             >
               <DetailedInsights />
             </DetailedInsightsContainer>

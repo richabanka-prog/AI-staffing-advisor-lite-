@@ -27,7 +27,7 @@ import {
   parseBreakupData
 } from "./helpers";
 
-const LineChartWithBreakupWidget = ({ data, config, uiConfig }) => {
+const LineChartWithBreakupWidget = ({ data, config }) => {
   const [isInfoHovering, toggleHovering] = useState(false)
 
   const score = getScore(data, config)
@@ -35,8 +35,8 @@ const LineChartWithBreakupWidget = ({ data, config, uiConfig }) => {
   const legends = parseLegends(data, config)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, uiConfig);
-  }, [data, config, uiConfig]);
+    return constructChart(data, config);
+  }, [data, config]);
 
   return (
     <LineChartWithBreakupWidgetContainer isEmpty={!chartOptions && !breakupData?.length && !score}>
@@ -61,7 +61,7 @@ const LineChartWithBreakupWidget = ({ data, config, uiConfig }) => {
               {
                 isInfoHovering && (
                   <>
-                    <InfoContainer screenWidth={uiConfig?.width}>
+                    <InfoContainer>
                       <p>{config?.infoText || ""}</p>
                     </InfoContainer>
                   </>

@@ -69,7 +69,6 @@ const CompareWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onDetailedInisights,
   onFilterChange,
   onDownload
@@ -91,7 +90,6 @@ const CompareWidget = ({
         filters,
         timeFilter,
         isRatio: isRatioChecked,
-        uiConfig,
       })
       return options;
     }
@@ -102,7 +100,6 @@ const CompareWidget = ({
     config,
     compareOption,
     timeFilter,
-    uiConfig,
     isRatioChecked,
     filters?.weekStartDay,
     filters?.metrics
@@ -162,18 +159,6 @@ const CompareWidget = ({
                             selected={compareOption}
                             onChange={handleFilterChange}
                             displayFormatter={getLegendOption}
-                            customOptionsContainerStyle={
-                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                                ? {
-                                  right: 0,
-                                }
-                                : {}
-                            }
-                            dropdownButtonStyle={
-                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                                ? DROPDOWN_BUTTON_STYLE
-                                : {}
-                            }
                           />
                         )
                       }
@@ -199,18 +184,6 @@ const CompareWidget = ({
                                 });
                               }
                             }}
-                            customOptionsContainerStyle={
-                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                                ? {
-                                  right: 0,
-                                }
-                                : {}
-                            }
-                            dropdownButtonStyle={
-                              uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                                ? DROPDOWN_BUTTON_STYLE
-                                : {}
-                            }
                           />
                         )
                       }
@@ -251,7 +224,7 @@ const CompareWidget = ({
               }
               {
                 (!config?.viewMore && !!data?.length) && (
-                  <Label screenWidth={uiConfig?.width}>
+                  <Label>
                     Zoom in the chart by dragging in the plot area. Hold down
                     shift key to pan
                   </Label>
@@ -263,7 +236,6 @@ const CompareWidget = ({
         {
           !!config?.legends && (
             <LegendContainer
-              screenWidth={uiConfig?.width}
               inViewMore={!config?.viewMore}
               hasDownload={!!onDownload}
             >
@@ -310,8 +282,7 @@ const CompareWidget = ({
               {
                 !!chartOptions && !!data?.length && (
                   <DetailedInsightsContainer
-                    screenWidth={uiConfig?.width}
-                    onClick={() => onDetailedInisights()}
+                    onClick={() => onDetailedInisights("compareWidget")}
                   >
                     <DetailedInsights />
                   </DetailedInsightsContainer>

@@ -1,6 +1,5 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { getChartHeight } from "../../../utils/helpers";
 
 export const ENTITY_PLURAL = {
   Category: "categories",
@@ -34,7 +33,6 @@ const getSeries = (config, data) => {
 export const constructChartOptions = ({
   data,
   config,
-  uiConfig,
   filters
 }) => {
   if (!data?.length || !config || !filters?.metric) return null
@@ -43,7 +41,7 @@ export const constructChartOptions = ({
       type: "column",
       panning: true,
       zoomType: "x",
-      height: getChartHeight(uiConfig?.width, config, 230, 250, 220),
+      height: config?.chartHeight || 220,
     },
     title: null,
     credits: {

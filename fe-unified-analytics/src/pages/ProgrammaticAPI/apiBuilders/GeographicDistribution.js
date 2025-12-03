@@ -1,4 +1,4 @@
-import GeographicDistributionWidget from "../../../widgets/Programmatic/GeographicDistributionWidget";
+import GeographicDistributionWidget from "../../../widgets/common/GeographicDistributionWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

@@ -28,7 +28,6 @@ const StatsCard = ({
   subMetricValue = null,
   label,
   description,
-  screenWidth,
   diffIcon = null,
   iconHeight = 16,
   iconWidth = 16,
@@ -37,18 +36,14 @@ const StatsCard = ({
   infoText = null,
   tooltipStyle = {},
 }) => {
-  const valueElement = (
-    <Value screenWidth={screenWidth}>
-      {value} {!!subMetricValue && <SubMetricValue>{subMetricValue}</SubMetricValue>} <AdditionalInfo>{additionalInfo}</AdditionalInfo>
-    </Value>
-  );
+  const valueElement = <Value>{value}</Value>;
 
   const tooltipText = <TooltipText>{actualValue}</TooltipText>;
 
   const valueToRender =
     showActualValueOnHover && actualValue ? (
       <Tooltip text={tooltipText} position="right">
-        <Value screenWidth={screenWidth}>{value} {!!subMetricValue && <SubMetricValue>({subMetricValue})</SubMetricValue>}</Value>
+        <Value>{value}</Value>
       </Tooltip>
     ) : (
       valueElement
@@ -61,18 +56,7 @@ const StatsCard = ({
       )}
       <StatsContainer>
         {!!titleAtTop ? (
-          <TitleContainer>
-            <Title screenWidth={screenWidth}>{title}</Title>
-            {!!infoText && (
-               <Tooltip text={infoText} position={tooltipStyle?.position || "bottom"} tooltipStyle={tooltipStyle}>
-               <Icon
-                 name="info"
-                 height={14}
-                 width={14}
-               />
-             </Tooltip>
-            )}
-          </TitleContainer>
+          <Title>{title}</Title>
         ) : (
           valueToRender
         )}
@@ -82,7 +66,7 @@ const StatsCard = ({
               {!!titleAtTop ? (
                 valueToRender
               ) : (
-                <Title screenWidth={screenWidth}>{title}</Title>
+                <Title>{title}</Title>
               )}
               {!!label && (
                 <LabelContainer>
@@ -91,7 +75,7 @@ const StatsCard = ({
               )}
             </ValueLabelContainer>
             {!!description && (
-              <Description screenWidth={screenWidth}>
+              <Description>
                 {diffIcon && (
                   <Icon
                     name={diffIcon}

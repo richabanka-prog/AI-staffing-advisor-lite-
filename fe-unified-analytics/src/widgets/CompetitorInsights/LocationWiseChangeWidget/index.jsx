@@ -17,7 +17,6 @@ import { constructChartOptions, parseOptions } from './helpers';
 const LocationWiseChangeWidget = ({
   config,
   data,
-  uiConfig,
   filters,
   onTriggerLocalFilter
 }) => {
@@ -43,8 +42,8 @@ const LocationWiseChangeWidget = ({
   }, [config, filters])
 
   const chartOptions = useMemo(() => {
-    return constructChartOptions(data, config, uiConfig)
-  }, [data, config, uiConfig])
+    return constructChartOptions(data, config)
+  }, [data, config])
 
   const handleFilterChange = (opt, filter) => {
     if (!filter?.isTrigger) {
@@ -74,14 +73,14 @@ const LocationWiseChangeWidget = ({
   }, [config, filters, filterOptions]);
 
   return (
-    <LocationWiseChangeWidgetContainer screenWidth={uiConfig?.width}>
-      <Header screenWidth={uiConfig?.width}>
+    <LocationWiseChangeWidgetContainer>
+      <Header>
         {
           !!config?.showTitle && <Title text={config?.title || ""} />
         }
         {
           !!config?.optionSelection && (
-            <Dropdowns screenWidth={uiConfig?.width}>
+            <Dropdowns>
               {
                 !!config?.filters?.length && config.filters.map(item => (
                   <Dropdown

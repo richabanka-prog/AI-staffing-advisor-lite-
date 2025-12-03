@@ -22,7 +22,6 @@ const PerformanceBreakdown = ({
   config,
   data,
   filters,
-  uiConfig,
   onFilterChange,
   onDownload
 }) => {
@@ -35,11 +34,11 @@ const PerformanceBreakdown = ({
   }, [config, data, selectedFilter]);
 
   const options = useMemo(() => {
-    if(!!filters?.campaigns?.length) {
+    if (!!filters?.campaigns?.length) {
       return [
         {
-          value : "Campaign",
-          key : "campaign"
+          value: "Campaign",
+          key: "campaign"
         },
         ...filters?.campaigns
       ]
@@ -75,7 +74,7 @@ const PerformanceBreakdown = ({
 
   return (
     <PerformanceBreakdownWidgetContainer>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
           {!!config?.optionSelection && (

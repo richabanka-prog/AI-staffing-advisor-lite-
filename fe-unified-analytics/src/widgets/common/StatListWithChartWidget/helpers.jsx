@@ -7,7 +7,6 @@ import {
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
-  getChartHeight,
   getCurrencyKey,
 } from "../../../utils/helpers";
 import { formatDateForWidget, parseSecondsForLabel } from "../../../utils/dateHelpers";
@@ -125,13 +124,13 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   }
   // type: number, currency
   if (dataMap?.type === "number") {
-    return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0 , 2);
+    return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0, 2);
   }
   if (dataMap?.type === "time") {
     return parseSecondsForLabel(parsed)
   }
   if (dataMap?.type === "percentage") {
-    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed * 100, "standard", 0, 2)}%`
   }
   if (dataMap?.type === "currency") {
     return formatNumberThousandSeparated(
@@ -142,7 +141,7 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
       2
     )
   }
-  
+
 }
 
 const getSubMetricValue = (data, config, dataMap, currency = "usd") => {
@@ -162,7 +161,7 @@ const getSubMetricValue = (data, config, dataMap, currency = "usd") => {
     parsed = totalWeight > 0 ? weightedSum / totalWeight : 0
   }
   if (dataMap?.subMetricType === "percentage") {
-    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed * 100, "standard", 0, 2)}%`
   }
   return parsed || "";
 }
@@ -170,7 +169,7 @@ const getSubMetricValue = (data, config, dataMap, currency = "usd") => {
 const getSubMetricValueForTooltip = (value, dataMap) => {
   if (!value || !dataMap) return "";
   if (dataMap?.subMetricType === "percentage") {
-    return `${formatNumberThousandSeparatedWithoutCurrency(value*100, "standard", 0, 2)}%`
+    return `${formatNumberThousandSeparatedWithoutCurrency(value * 100, "standard", 0, 2)}%`
   }
   return value || "";
 }
@@ -195,7 +194,7 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   }
   if (dataMap?.parseType === "calculate") {
     parsed = calculateAggregatedValue(current, dataMap)
-  } 
+  }
   // type: number, currency
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed)
@@ -204,7 +203,7 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
     return parseSecondsForLabel(parsed)
   }
   if (dataMap?.type === "percentage") {
-    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed * 100, "standard", 0, 2)}%`
   }
   if (dataMap?.type === "currency") {
     return formatUAData({
@@ -215,7 +214,7 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   }
 }
 
-export const parseData = (data, config, uiConfig) => {
+export const parseData = (data, config) => {
   const currency = getCurrencyKey(data)
   if (!data?.length || !config) return null;
 
@@ -232,7 +231,7 @@ export const parseData = (data, config, uiConfig) => {
       diffPercentage: getDiffPercentage(data, config, item),
       infoText: item?.infoText || "",
     }
-    const chart = constructChart(data, config, item, uiConfig)
+    const chart = constructChart(data, config, item)
     return {
       ...fields,
       ...getDesciptionFields(fields, item),
@@ -249,7 +248,7 @@ const isDataNull = ({ data, config }) => {
   return false
 }
 
-export const constructChart = (data, config, dataMap, uiConfig) => {
+export const constructChart = (data, config, dataMap) => {
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return null
   const isNull = isDataNull({ data, config: dataMap })
@@ -260,8 +259,8 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
   return {
     "chart": {
       "type": "areaspline",
-      "height": getChartHeight(uiConfig?.width, config, 70, 70, 70),
-      "width": config?.width 
+      "height": config?.chartHeight || 70,
+      "width": 120,
     },
     "credits": {
       "enabled": false

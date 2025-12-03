@@ -17,11 +17,10 @@ const MarketShare = ({
   config,
   type,
   showDescription = true,
-  uiConfig
 }) => {
   const chartOptions = useMemo(() => {
-    return constructChart({ data, config, uiConfig, type });
-  }, [data, config, uiConfig, type]);
+    return constructChart({ data, config, type });
+  }, [data, config, type]);
 
   return (
     <MarketShareContainer>

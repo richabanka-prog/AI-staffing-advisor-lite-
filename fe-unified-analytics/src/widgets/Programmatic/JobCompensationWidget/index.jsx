@@ -25,7 +25,6 @@ const JobCompensation = ({
   data,
   config,
   filters,
-  uiConfig,
   onDetailedInisights,
   onDownload
 }) => {
@@ -54,7 +53,7 @@ const JobCompensation = ({
         return null;
       }
       const jobCompensationData = data?.[0];
-      const options = constructChartOptions(jobCompensationData, config, uiConfig);
+      const options = constructChartOptions(jobCompensationData, config);
       return options;
     }
     return null;
@@ -96,9 +95,8 @@ const JobCompensation = ({
         {
           (!!config?.viewMore && !!chartOptions && !!data?.length) && (
             <DetailedInsightsContainer
-              screenWidth={uiConfig?.width}
               onClick={() =>
-                onDetailedInisights()
+                onDetailedInisights(DASHBOARD_MAP?.jobCompensation?.dashboardKey)
               }
             >
               <DetailedInsights />

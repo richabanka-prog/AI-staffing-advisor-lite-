@@ -46,7 +46,6 @@ const PublisherAnalysisWidget = ({
   config,
   onDetailedInisights,
   filters,
-  uiConfig,
   onDownload
 }) => {
   const [compareOption, setCompareOption] = useState(null);
@@ -99,7 +98,6 @@ const PublisherAnalysisWidget = ({
           normalisedData,
           valueKey2,
           currencyKey,
-          uiConfig,
           config
         );
         const legends = getLegends(
@@ -118,7 +116,6 @@ const PublisherAnalysisWidget = ({
           valueKey2,
           config.publisherKey,
           currencyKey,
-          uiConfig,
           legends
         );
         return { options, circles, legends };
@@ -138,13 +135,11 @@ const PublisherAnalysisWidget = ({
           valueKey2,
           config.publisherKey,
           currencyKey,
-          uiConfig
         );
         const circles = generateCircles(
           normalisedData,
           valueKey2,
           currencyKey,
-          uiConfig,
           config
         );
         const legends = getLegends(
@@ -165,7 +160,6 @@ const PublisherAnalysisWidget = ({
     compareOption,
     initialDropdownSelectedOption,
     currencyKey,
-    uiConfig,
     filters,
   ]);
 
@@ -244,7 +238,6 @@ const PublisherAnalysisWidget = ({
         {
           (!!chartOptions?.legends?.length) && (
             <LegendsContainer
-              screenWidth={uiConfig?.width}
               isViewMore={!config?.viewMore}
             >
               {
@@ -252,20 +245,13 @@ const PublisherAnalysisWidget = ({
                 chartOptions?.legends?.map((legend) => (
                   <LegendContainer
                     key={legend.name}
-                    screenWidth={uiConfig?.width}
                     isViewMore={!config?.viewMore}
                   >
                     <Legend color={legend.color} />
                     <Tooltip
                       text={legend.name}
-                      style={{
-                        width:
-                          uiConfig?.width <= DEVICE_SIZES_PX.MOBILE
-                            ? "6rem"
-                            : "auto",
-                      }}
                     >
-                      <LegendText screenWidth={uiConfig?.width}>
+                      <LegendText>
                         {getTrimmedText(config, legend.name)}
                       </LegendText>
                     </Tooltip>
@@ -295,9 +281,10 @@ const PublisherAnalysisWidget = ({
         {
           (!!config?.viewMore && !!chartOptions?.options) && (
             <DetailedInsightsContainer
-              screenWidth={uiConfig?.width}
               onClick={() =>
-                onDetailedInisights()
+                onDetailedInisights(
+                  DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey,
+                )
               }
             >
               <DetailedInsights />

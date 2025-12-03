@@ -32,18 +32,10 @@ const DROPDOWN_BUTTON_STYLE = {
   marginTop: "1rem",
 };
 
-const getCustomOptionStyle = (uiConfig) => {
-  if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
-    return { minWidth: "100%" };
-  }
-  return {};
-};
-
 const PeriodOverPeriodWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onFilterChange,
   onDownload
 }) => {
@@ -90,7 +82,6 @@ const PeriodOverPeriodWidget = ({
         data,
         config,
         selectedOption: trendAnalysisOption,
-        uiConfig,
         timeFilter,
         weekStartDay: filters?.weekStartDay,
       });
@@ -101,7 +92,6 @@ const PeriodOverPeriodWidget = ({
   }, [data,
     trendAnalysisOption,
     config,
-    uiConfig,
     timeFilter,
     filters?.weekStartDay
   ]);
@@ -142,15 +132,6 @@ const PeriodOverPeriodWidget = ({
                 valueKey="display"
                 selected={trendAnalysisOption}
                 onChange={onMetricChange}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
-                style={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? { zIndex: 3 } : {}
-                }
-                uiConfig={uiConfig}
               />
             )
           }
@@ -176,25 +157,13 @@ const PeriodOverPeriodWidget = ({
                     });
                   }
                 }}
-                customOptionsContainerStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? {
-                      right: 0,
-                    }
-                    : {}
-                }
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
               />
             )
           }
         </TitleContainer>
         <LegendsContainer>
           {
-            getCurrentDateLegend(filters, uiConfig)
+            getCurrentDateLegend(filters)
           }
           {
             !!config?.periodSelection && (
@@ -203,22 +172,11 @@ const PeriodOverPeriodWidget = ({
                 idKey="value"
                 valueKey="display"
                 displayFormatter={(periodFilter) =>
-                  getPeriodCompareLegend(periodFilter, uiConfig)
+                  getPeriodCompareLegend(periodFilter)
                 }
                 selected={periodOption}
                 onChange={onPeriodChange}
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
-                customOptionStyle={getCustomOptionStyle(uiConfig)}
-                style={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? { zIndex: 2 }
-                    : {}
-                }
-                uiConfig={uiConfig}
+                customOptionStyle={{ minWidth: "100%" }}
               />
             )
           }

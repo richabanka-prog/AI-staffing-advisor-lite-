@@ -35,7 +35,6 @@ const FunnelWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onDetailedInisights,
   onDownload
 }) => {
@@ -50,7 +49,7 @@ const FunnelWidget = ({
 
       const parsed = parseFunnelData(data, config?.dataConfig, filters?.sortOrder);
       const stats = parsed.stats;
-      const options = constructFunnelChart(parsed.parsedData, config, uiConfig);
+      const options = constructFunnelChart(parsed.parsedData, config);
 
       return {
         stats,
@@ -75,7 +74,6 @@ const FunnelWidget = ({
         {
           !!chartData?.stats?.length && (
             <StatsContainer
-              screenWidth={uiConfig?.width}
               isNormalWidget={!!config?.viewMore}
             >
               {
@@ -128,7 +126,7 @@ const FunnelWidget = ({
               }}
               onClick={() => {
                 if (!filters?.isViewMoreDisabled) {
-                  onDetailedInisights(DASHBOARD_MAP.hiringFunnel.dashboardKey, uiConfig);
+                  onDetailedInisights(DASHBOARD_MAP.hiringFunnel.dashboardKey);
                 }
               }}
             >

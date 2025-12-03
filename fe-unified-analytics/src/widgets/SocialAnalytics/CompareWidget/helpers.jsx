@@ -3,8 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getChartHeight, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
-import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import { Legend, LegendLabel } from "./styles";
 
 const COLORS = [
@@ -85,7 +84,6 @@ export const constructChart = ({
   entityFilter,
   metricFilter,
   isRatio,
-  uiConfig,
 }) => {
   const [valueKey1, valueKey2] = metricFilter.map((option) => option.key);
   const [displayKey1, displayKey2] = metricFilter.map((option) => option.display)
@@ -153,7 +151,7 @@ export const constructChart = ({
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 180, 210, 300),
+      height: config?.chartHeight || 300,
       panning: true,
       panKey: "shift",
       zoomType: "x",

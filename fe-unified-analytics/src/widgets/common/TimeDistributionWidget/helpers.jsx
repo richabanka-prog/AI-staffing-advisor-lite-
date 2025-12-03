@@ -5,8 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatUAData, getChartHeight, isColorAxisRequired } from "../../../utils/helpers";
-import { CURRENCY_KEYS, DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { formatUAData, isColorAxisRequired } from "../../../utils/helpers";
+import { CURRENCY_KEYS } from "../../../constants/AppConstants";
 
 Heat(Highcharts);
 
@@ -61,7 +61,6 @@ export const constructTimeChart = ({
   config,
   filter,
   filters,
-  uiConfig
 }) => {
   if (!data || !config) return null
 
@@ -90,36 +89,12 @@ export const constructTimeChart = ({
   const getColorAxisConfig = () => {
     if (config?.viewMore) {
       return {
-        align:
-          (!config?.viewMore &&
-            !(
-              !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.MOBILE
-            )) ||
-            (config?.viewMore &&
-              !!uiConfig &&
-              !!uiConfig.width &&
-              uiConfig.width < DEVICE_SIZES_PX.MOBILE)
-            ? "center"
-            : "left",
+        align: !config?.viewMore ? "center" : "left",
         x: 10,
       };
     }
     return {
-      align:
-        (!config?.viewMore &&
-          !(
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          )) ||
-          (config?.viewMore &&
-            !!uiConfig &&
-            !!uiConfig.width &&
-            uiConfig.width < DEVICE_SIZES_PX.MOBILE)
-          ? "center"
-          : "left",
+      align: !config?.viewMore ? "center" : "left",
     };
   };
 
@@ -127,13 +102,8 @@ export const constructTimeChart = ({
     chart: {
       type: "heatmap",
       plotBorderWidth: 0,
-      height: getChartHeight(uiConfig?.width, config, 225, 210, 310),
-      spacing:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? [10, 10, 0, 10]
-          : [32, 32, 0, 32],
+      height: config?.chartHeight || 310,
+      spacing: [32, 32, 0, 32],
       marginBottom: 100,
     },
     credits: {

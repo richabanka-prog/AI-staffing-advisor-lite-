@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const JobQualityContainer = styled.div`
   background: #FFFFFF;
@@ -19,13 +18,6 @@ export const HeaderContainer = styled.div`
   gap: 1rem;
   padding: 0.4rem 0rem 0rem 0.4rem;
   box-sizing: border-box;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.TABLET &&
-    css`
-      display: block;
-    `}
 `
 export const ScoreTitle = styled.h5`
   color: #6A7185;
@@ -40,18 +32,6 @@ export const FooterContainer = styled.div`
   gap: 0.7rem;
   width: 100%;
   align-self: flex-end;
-    
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      left: 50%;
-      transform: translate(-50%, -50%);
-      right: 50%;
-      width: max-content;
-      bottom: 1.5rem;
-    `}
 `
 export const Link = styled.a`
   color: #283593;
@@ -136,15 +116,6 @@ export const InfoContainer = styled.div`
   padding: 1rem 1.2rem;
   z-index: 1;
   background-color: #ffffff;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      right: auto;
-        width: 14rem;
-        left: -2rem;
-    `}
 `;
 export const Arrow = styled.div`
   position: absolute;

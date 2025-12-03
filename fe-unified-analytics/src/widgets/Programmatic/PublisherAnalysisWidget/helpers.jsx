@@ -4,10 +4,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { Circle } from "./styles";
 
-import { formatUAData, getChartHeight } from "../../../utils/helpers";
-
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-
+import { formatUAData } from "../../../utils/helpers";
 
 const COLORS = ["#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -105,7 +102,7 @@ const getCircleText = (item, key, currencyKey) => {
   return formatUAData({ column: key, value: item, currency: currencyKey });
 };
 
-export const generateCircles = (data, key, currencyKey, uiConfig, config) => {
+export const generateCircles = (data, key, currencyKey, config) => {
   if (!data?.length || !config) return []
   const maxHeight = 35;
   const maxWidth = 35;
@@ -155,7 +152,6 @@ export const constructChart = (
   valueKey2,
   publisherKey,
   currencyKey,
-  uiConfig,
   legends
 ) => {
   if (data.every((item) => item[valueKey1] === null)) {
@@ -185,13 +181,8 @@ export const constructChart = (
   return {
     chart: {
       type: "variablepie",
-      height: getChartHeight(uiConfig?.width, config, 160, 180, 250),
-      width:
-        !!uiConfig &&
-          !!uiConfig.width &&
-          uiConfig.width < DEVICE_SIZES_PX.MOBILE
-          ? window.innerHeight / 2
-          : 250,
+      height: config?.chartHeight || 250,
+      width: 250,
     },
     credits: {
       enabled: false,

@@ -1,4 +1,4 @@
-import HiringFunnelWidget from "../../../widgets/Programmatic/HiringFunnelWidget";
+import HiringFunnelWidget from "../../../widgets/common/FunnelWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

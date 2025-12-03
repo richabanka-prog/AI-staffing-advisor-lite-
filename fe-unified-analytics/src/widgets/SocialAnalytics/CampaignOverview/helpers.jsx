@@ -2,8 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getChartHeight, getCurrencyKey } from "../../../utils/helpers";
+import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
 import { InnerText, SubInnerText } from "./styles";
 
 const isDataEmpty = ({ data, filter }) => {
@@ -42,7 +41,6 @@ export const getLegends = ({ data, config, column, metric }) => {
 export const constructChart = ({
   data,
   config,
-  uiConfig,
   column,
   metric
 }) => {

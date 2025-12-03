@@ -7,7 +7,6 @@ import {
   convertNegativePercentageToPositive,
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
-  getChartHeight,
   getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";

@@ -22,7 +22,6 @@ import { getCurrencyKey } from "../../../utils/helpers";
 const DonutChartWidget = ({
   data,
   config,
-  uiConfig,
   onDownload
 }) => {
   const parsedData = parseData({ data, config });
@@ -30,8 +29,8 @@ const DonutChartWidget = ({
 
   const chartOptions = useMemo(() => {
     const currencyKey = getCurrencyKey(data)
-    return constructChart({ data: parsedData, config, currencyKey, uiConfig });
-  }, [data, config, uiConfig]);
+    return constructChart({ data: parsedData, config, currencyKey });
+  }, [data, config]);
 
   const legends = useMemo(() => {
     if (!parsedData?.length || !config) return [];

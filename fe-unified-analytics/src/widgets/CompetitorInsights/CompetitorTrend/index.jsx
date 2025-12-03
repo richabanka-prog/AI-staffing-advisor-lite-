@@ -22,7 +22,6 @@ const CompetitorTrendWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onTriggerLocalFilter
 }) => {
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0].name)
@@ -50,9 +49,8 @@ const CompetitorTrendWidget = ({
   return (
     <CompetitorTrendWidgetContainer
       isEmpty={!data?.length}
-      screenWidth={uiConfig?.width}
     >
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         <Title text={config?.title || ""} />
         <Tab
           options={TAB_OPTIONS}
@@ -69,7 +67,7 @@ const CompetitorTrendWidget = ({
       </Header>
       {
         !!data?.length && (
-          <ContentContainer screenWidth={uiConfig?.width}>
+          <ContentContainer>
             <Dropdown
               options={TAB_OPTIONS}
               idKey={"name"}
@@ -85,7 +83,6 @@ const CompetitorTrendWidget = ({
                   config={config?.recruitmentSpend}
                   description={TAB_OPTIONS[0].description}
                   type={chartType}
-                  uiConfig={uiConfig}
                 />
               )
             }
@@ -95,7 +92,6 @@ const CompetitorTrendWidget = ({
                   data={data}
                   config={config?.marketShare}
                   type={chartType}
-                  uiConfig={uiConfig}
                 />
               )
             }
@@ -106,7 +102,6 @@ const CompetitorTrendWidget = ({
                   config={config?.salary}
                   description={TAB_OPTIONS[2].description}
                   type={chartType}
-                  uiConfig={uiConfig}
                 />
               )
             }

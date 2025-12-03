@@ -33,7 +33,6 @@ const CompareWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onFilterChange,
   onDownload
 }) => {
@@ -52,7 +51,6 @@ const CompareWidget = ({
         entityFilter: selectedFilters?.compareBy,
         metricFilter: selectedFilters?.metrics,
         isRatio: isRatioChecked,
-        uiConfig,
       })
       return options;
     }
@@ -63,7 +61,6 @@ const CompareWidget = ({
     config,
     selectedFilters?.compareBy,
     selectedFilters?.metrics,
-    uiConfig,
     isRatioChecked,
   ]);
 

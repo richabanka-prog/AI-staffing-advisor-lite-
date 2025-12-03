@@ -21,12 +21,11 @@ import { constructChart, getLegends } from "./helpers";
 const ApplyHiresWidget = ({
   data,
   config,
-  uiConfig,
   onDownload
 }) => {
   const chartOptions = useMemo(() => {
-    return constructChart({ data, config, uiConfig });
-  }, [data, config, uiConfig]);
+    return constructChart({ data, config });
+  }, [data, config]);
 
   const legends = getLegends(config)
 
@@ -44,7 +43,7 @@ const ApplyHiresWidget = ({
       </Header>
       {
         !!data?.length && !!chartOptions && (
-          <Body screenWidth={uiConfig?.width}>
+          <Body>
             {
               (!!chartOptions) && (
                 <>

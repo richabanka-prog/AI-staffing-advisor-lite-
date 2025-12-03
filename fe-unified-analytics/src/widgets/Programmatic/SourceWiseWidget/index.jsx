@@ -57,7 +57,6 @@ const SourceWiseWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onDetailedInisights,
   onFilterChange,
   onDownload
@@ -75,7 +74,6 @@ const SourceWiseWidget = ({
         data: metrics,
         config,
         filter,
-        uiConfig,
         timeFilter,
         weekStartDay: filters?.weekStartDay
       })
@@ -86,7 +84,7 @@ const SourceWiseWidget = ({
       return { options, legends, metrics };
     }
     return null;
-  }, [data, filter, config, uiConfig, timeFilter, filters?.weekStartDay]);
+  }, [data, filter, config, timeFilter, filters?.weekStartDay]);
 
 
   const getTrimmedText = useCallback((text) => {
@@ -142,16 +140,7 @@ const SourceWiseWidget = ({
                 options={config?.options}
                 selected={filter}
                 onChange={handleFilterChange}
-                customOptionsContainerStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? CUSTOM_OPTIONS_CONTAINER_STYLE
-                    : { ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }
-                }
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }}
               />
             )}
           {
@@ -176,18 +165,7 @@ const SourceWiseWidget = ({
                     });
                   }
                 }}
-                customOptionsContainerStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? {
-                      right: 0,
-                    }
-                    : { ...CUSTOM_OPTIONS_CONTAINER_STYLE }
-                }
-                dropdownButtonStyle={
-                  uiConfig?.width < DEVICE_SIZES_PX.MOBILE
-                    ? DROPDOWN_BUTTON_STYLE
-                    : {}
-                }
+                customOptionsContainerStyle={{ ...CUSTOM_OPTIONS_CONTAINER_STYLE, right: 0 }}
               />
             )
           }
@@ -207,7 +185,7 @@ const SourceWiseWidget = ({
         }
       </Body>
       <Footer>
-        <LegendsContainer screenWidth={uiConfig?.width}>
+        <LegendsContainer>
           {
             chartData?.legends?.map((legend) => (
               <LegendContainer key={legend.name}>
@@ -222,7 +200,6 @@ const SourceWiseWidget = ({
         {
           config?.viewMore && !!chartData && !!data?.length && (
             <DetailedInsightsContainer
-              screenWidth={uiConfig?.width}
               onMouseEnter={() => {
                 if (isViewMoreDisabled) {
                   toggleInfo(true);
@@ -235,13 +212,13 @@ const SourceWiseWidget = ({
               }}
               onClick={() => {
                 if (!isViewMoreDisabled) {
-                  onDetailedInisights();
+                  onDetailedInisights(DASHBOARD_MAP.sourceWise.dashboardKey);
                 }
               }}
             >
               {isInfoOpen && (
                 <>
-                  <InfoContainer screenWidth={uiConfig?.width}>
+                  <InfoContainer>
                     {VIEW_MORE_DISABLED_TEXT[0]}
                     <strong>{VIEW_MORE_DISABLED_TEXT[1]}</strong>
                     {VIEW_MORE_DISABLED_TEXT[2]}

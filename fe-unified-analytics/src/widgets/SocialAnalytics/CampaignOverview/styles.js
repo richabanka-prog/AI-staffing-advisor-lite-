@@ -42,13 +42,6 @@ export const ContentContainer = styled.div`
   gap: 2.5rem;
   justify-content: center;
   flex: 1;
-
-  ${(props) =>
-    !!props.screenWidth &&
-    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
-    css`
-      gap: 0;
-    `}
 `;
 export const ChartContainer = styled.div``;
 export const LegendsContainer = styled.div`

@@ -21,7 +21,7 @@ import EmptyText from "../../../components/common/EmptyText";
 
 HCBellcurve(Highcharts);
 
-const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
+const EstimatedSalaryWidget = ({ data, config, filters }) => {
   const dataToParse = data?.[0];
 
   const category = dataToParse?.[config?.locationKey] || "";
@@ -35,15 +35,14 @@ const EstimatedSalaryWidget = ({ data, config, filters, uiConfig }) => {
     lowMarketCompensation,
     medianMarketCompensation,
     highMarketCompensation,
-    screenWidth: uiConfig?.width,
   });
 
   return (
-    <EstimatedSalaryWidgetContainer screenWidth={uiConfig?.width}>
+    <EstimatedSalaryWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {!!dataToParse && (
-          <SubtitleText screenWidth={uiConfig?.width}>
+          <SubtitleText>
             {" "}
             Typical salary ranges from{" "}
             {formatNumberThousandSeparated(

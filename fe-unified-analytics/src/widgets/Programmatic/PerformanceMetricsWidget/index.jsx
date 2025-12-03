@@ -29,7 +29,6 @@ const PerformanceMetrics = ({
   data,
   config,
   filters,
-  uiConfig,
   onFilterChange,
   onGlobalFilterChange,
   onDownload
@@ -326,28 +325,6 @@ const PerformanceMetrics = ({
       setLevel(config.levelOptions.find((item) => item.key === filters.level));
   }, [filters, config?.levelOptions]);
 
-  const getCustomOptionStyle = () => {
-    if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
-      return {};
-    }
-    return {
-      minWidth: "10rem",
-      maxWidth: "10rem",
-    };
-  };
-
-  const getCustomOptionsContainerStyle = () => {
-    if (uiConfig?.width > DEVICE_SIZES_PX.MOBILE) {
-      return {
-        minWidth: "100%",
-      };
-    }
-    return {
-      left: "auto",
-      right: "0",
-    };
-  };
-
   return (
     <PerformanceMetricsContainer>
       <Header>
@@ -360,8 +337,7 @@ const PerformanceMetrics = ({
             selected={level}
             className="Table-dropdown"
             onChange={handleLevelChange}
-            customOptionStyle={getCustomOptionStyle()}
-            customOptionsContainerStyle={getCustomOptionsContainerStyle()}
+            customOptionsContainerStyle={{ minWidth: "100%" }}
           />
         </TitleContainer>
         <DownloadContainer>

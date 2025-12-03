@@ -35,7 +35,6 @@ const JobQualityWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   isLoading = false,
   onDetailedInisights,
   onDownload
@@ -62,7 +61,7 @@ const JobQualityWidget = ({
     <JobQualityContainer>
       {
         config?.showTitle && (
-          <HeaderContainer screenWidth={uiConfig?.width}>
+          <HeaderContainer>
             <Title text={config.title} />
             {
               (!!onDownload) && (
@@ -91,60 +90,30 @@ const JobQualityWidget = ({
         (!isLoading && !!data?.[0]) && (
           <>
             {
-              !uiConfig?.width && (
-                <ScoreBanner>
-                  <IconContainer>
-                    <Icon name="info" width="100%" />
-                  </IconContainer>
-                  <BannerText>{`Scores are derived from ${jobCount} sample data points`}</BannerText>
-                </ScoreBanner>
-              )
+              <ScoreBanner>
+                <IconContainer>
+                  <Icon name="info" width="100%" />
+                </IconContainer>
+                <BannerText>{`Scores are derived from ${jobCount} sample data points`}</BannerText>
+              </ScoreBanner>
             }
-            {
-              !uiConfig?.width && (
-                <>
-                  <GaugeChart value={originalScore} width={150} height={150} />
-                  <ScoreComparisonBanner>
-                    <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
-                    <Labels>
-                      <LabelText>Low</LabelText>
-                      <LabelText>High</LabelText>
-                    </Labels>
-                    <BannerText>{`Optimisation can increase your original score up to  ${optimisedScore} 🚀`}</BannerText>
-                    <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalLeft }} />
-                    <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedLeft }} />
-                  </ScoreComparisonBanner>
-                </>
-              )
-            }
-            <FooterContainer screenWidth={uiConfig?.width}>
-              {
-                !!uiConfig?.width && (
-                  <>
-                    <ScoreBanner>
-                      <IconContainer>
-                        <Icon name="info" width="100%" />
-                      </IconContainer>
-                      <BannerText>{`Scores are derived from ${jobCount} sample data points`}</BannerText>
-                    </ScoreBanner>
-                    <GaugeChart value={originalScore} width={uiConfig?.width} height={140} />
-                    <ScoreComparisonBanner>
-                      <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
-                      <Labels>
-                        <LabelText>Low</LabelText>
-                        <LabelText>High</LabelText>
-                      </Labels>
-                      <BannerText>{`Optimisation can increase your original score up to  ${optimisedScore} 🚀`}</BannerText>
-                      <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalLeft }} />
-                      <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedLeft }} />
-                    </ScoreComparisonBanner>
-                  </>
-                )
-              }
+            <>
+              <GaugeChart value={originalScore} width={150} height={150} />
+              <ScoreComparisonBanner>
+                <Icon name="scoreProgressBar" width="100%" alt="Score scale" />
+                <Labels>
+                  <LabelText>Low</LabelText>
+                  <LabelText>High</LabelText>
+                </Labels>
+                <BannerText>{`Optimisation can increase your original score up to  ${optimisedScore} 🚀`}</BannerText>
+                <ScoreIndicator type="original" className="JobQuality__ScoreBanner-og" style={{ left: originalLeft }} />
+                <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedLeft }} />
+              </ScoreComparisonBanner>
+            </>
+            <FooterContainer>
               {
                 config?.viewMore && !!data?.[0] && (
                   <Link
-                    screenWidth={uiConfig?.width}
                     onMouseEnter={() => {
                       if (filters?.isViewMoreDisabled) {
                         toggleInfo(true);
@@ -163,7 +132,7 @@ const JobQualityWidget = ({
                   >
                     {isInfoOpen && (
                       <>
-                        <InfoContainer screenWidth={uiConfig?.width}>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
+                        <InfoContainer>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
                         <Arrow />
                       </>
                     )}

@@ -38,7 +38,6 @@ const PerformanceWidget = ({
   data,
   config,
   filters,
-  uiConfig,
   onFilterChange,
   onDownload
 }) => {
@@ -62,7 +61,6 @@ const PerformanceWidget = ({
         data: normalisedData,
         config,
         selectedOption: compareOptions,
-        uiConfig,
         timeFilter,
       });
       return options;
@@ -73,7 +71,6 @@ const PerformanceWidget = ({
     data,
     config,
     compareOptions,
-    uiConfig,
     campaignOptionSelected,
     selectedTab,
     timeFilter
@@ -233,7 +230,6 @@ const PerformanceWidget = ({
           {
             (!!config?.legends && !!chartOptions) && (
               <LegendContainer
-                screenWidth={uiConfig?.width}
                 inViewMore={!config?.viewMore}
                 hasDownload={!!onDownload}
               >

@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { HiringFunnelContainer } from "../../../widgets/Programmatic/HiringFunnelWidget/styles";
+import { FunnelContainer } from "../../../widgets/common/FunnelWidget/styles";
 
 export const DetailedInsightsAPIContainer = styled.div`
   width: 100%;
@@ -27,7 +27,7 @@ export const WidgetsContainer = styled.div`
   flex: 3;
   overflow: auto;
 
-  ${HiringFunnelContainer} {
+  ${FunnelContainer} {
     border-radius: 1rem;
   }
 `;

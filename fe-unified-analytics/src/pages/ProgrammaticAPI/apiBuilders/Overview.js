@@ -1,4 +1,4 @@
-import OverviewWidget from "../../../widgets/Programmatic/OverviewWidget";
+import OverviewWidget from "../../../widgets/common/OverviewWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -69,11 +69,40 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
+const CONFIG = {
+  "showTitle": true,
+  "title": "Overview",
+  "parseDiffFromPrevious": true,
+  "metrics": [
+    {
+      "title": "Spend",
+      "key": "Spend",
+      "diffKey": "Spend Diff"
+    },
+    {
+      "title": "CPC",
+      "key": "CPC",
+      "diffKey": "CPC Diff"
+    },
+    {
+      "title": "CPA",
+      "key": "CPA",
+      "diffKey": "CPA Diff"
+    },
+    {
+      "title": "CPH",
+      "key": "CPH",
+      "diffKey": "CPH Diff"
+    }
+  ]
+}
+
 export const OVERVIEW_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: OverviewWidget,
-  downloadedFileName: "Overview"
+  downloadedFileName: "Overview",
+  config: CONFIG
 }

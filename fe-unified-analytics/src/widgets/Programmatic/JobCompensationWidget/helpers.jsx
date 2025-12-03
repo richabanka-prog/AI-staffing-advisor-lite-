@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const COLORS = [
   "#525DC2",
@@ -23,11 +23,11 @@ export const getCompensationData = (data, key) => {
   return compensationData;
 };
 
-export const constructChartOptions = (data, config, uiConfig) => {
+export const constructChartOptions = (data, config) => {
   return {
     chart: {
       type: "sankey",
-      height: getChartHeight(uiConfig?.width, config, 260, 280, 300),
+      height: config?.chartHeight || 300,
     },
     credits: {
       enabled: false,

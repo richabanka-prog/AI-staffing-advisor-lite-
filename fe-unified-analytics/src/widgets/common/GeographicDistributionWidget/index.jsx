@@ -15,7 +15,8 @@ import {
   InfoContainer,
   Arrow,
   InfoTextContainer,
-  TitleTextContainer
+  TitleTextContainer,
+  DetailedInsightsContainer
 } from "./styles";
 
 import {
@@ -33,20 +34,16 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import Icon from "../../../components/common/Icon";
 import Legends from "./Legends";
+import DetailedInsights from "../../../components/common/DetailedInsights";
 
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmatic/GeographicDistribution";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import Mixpanel from "../../../services/MixPanel";
 
 const MAX_COUNTRIES = 7;
 
 const MORE_OPTION = {
   key: "more",
   display: "+More",
-};
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
 };
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
@@ -62,7 +59,8 @@ const GeographicDistributionWidget = ({
   config,
   filters,
   onFilterChange,
-  onDownload
+  onDownload,
+  onDetailedInisights
 }) => {
   const [selection, setSelection] = useState({
     metric: null,
@@ -362,6 +360,16 @@ const GeographicDistributionWidget = ({
           )
         }
       </Body>
+      <Footer>
+        {
+          (config?.viewMore && !!chartOptions && !isLoading && !!data?.length) && (
+            <DetailedInsightsContainer
+              onClick={() => onDetailedInisights("geographicDistribution")}
+            >
+              <DetailedInsights />
+            </DetailedInsightsContainer>
+          )}
+      </Footer>
     </GeographicDistributionContainer>
   );
 };

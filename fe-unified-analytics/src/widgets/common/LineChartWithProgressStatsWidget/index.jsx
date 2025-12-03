@@ -22,7 +22,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChart, getScore, getProgressBarStats } from "./helpers";
 
-const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
+const LineChartWithProgressStatsWidget = ({ data, config }) => {
   const [isInfoHovering, toggleHovering] = useState(false)
 
   const score = getScore(data, config)
@@ -30,7 +30,7 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
   const progressBarStats = getProgressBarStats(data, config)
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, uiConfig);
+    return constructChart(data, config);
   }, [data, config]);
 
   return (
@@ -56,7 +56,7 @@ const LineChartWithProgressStatsWidget = ({ data, config, uiConfig }) => {
               {
                 isInfoHovering && (
                   <>
-                    <InfoContainer screenWidth={uiConfig?.width}>
+                    <InfoContainer>
                       <p>{config?.infoText || ""}</p>
                     </InfoContainer>
                   </>

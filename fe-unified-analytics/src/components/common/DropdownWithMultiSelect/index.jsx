@@ -21,7 +21,6 @@ const DropdownWithMultiSelect = ({
   customOptionsContainerStyle,
   customOptionStyle,
   displayFormatter = (value) => value,
-  uiConfig,
   className,
   isOpen = false,
   showSelected = true,
@@ -118,13 +117,7 @@ const DropdownWithMultiSelect = ({
           }}
           style={dropdownButtonStyle}
         >
-          {uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? (
-            typeof displayFormatter(displayValue) === "string" ? (
-              displayValue
-            ) : (
-              displayFormatter(displayValue)
-            )
-          ) : (
+          {
             <Tooltip text={displayValue} position="bottom">
               {typeof displayFormatter(displayValue, true) === "string"
                 ? displayValue.length > 25
@@ -132,7 +125,7 @@ const DropdownWithMultiSelect = ({
                   : displayValue
                 : displayFormatter(displayValue, true)}
             </Tooltip>
-          )}
+          }
           <Icon name="arrow-down-solid" />
         </Button>
       )}
