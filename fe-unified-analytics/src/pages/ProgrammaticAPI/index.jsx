@@ -1,18 +1,17 @@
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
   ProgrammaticAPIContainer,
-  SkeletonContainer,
   Row,
-  LoadingContainer,
 } from "./styles";
 
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../../pages/Reports/ReportDownloadForm";
 import { alert } from "../../components/common/Toast";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 
@@ -43,9 +42,7 @@ const ProgrammaticAPI = ({
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const [isDownloading, toggleDownloading] = useState(false);
-  const [isFirstRun, toggleFirstRun] = useState(true);
   const [loadAll, toggleLoadAll] = useState(false);
-  const runTimer = useRef(null);
 
   const widgets = useMemo(() => {
     const widgetList = metadata?.apiDashboards?.programmatic?.main || []
@@ -226,12 +223,6 @@ const ProgrammaticAPI = ({
   //   }
   // }, [loaders, apiDurationTimer, isFirstRun, setApiDurationTimer])
 
-  const Load = (flex = "1") => (
-    <LoadingContainer style={{ flex }}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   if (!metadata?.apiDashboards?.programmatic?.main?.length) return null
 
   return (
@@ -244,8 +235,10 @@ const ProgrammaticAPI = ({
           <Row key={row[0]?.widgetId}>
             {
               row.map(widget => (
-                loaders[widget.widgetId] ? Load(widget.widgetPosition.width) : (
-                  <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                loaders[widget.widgetId] ? (
+                  <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                ) : (
+                  <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                     <widget.Component
                       data={widgetDataMap[widget.widgetId]}
                       config={configs[widget.widgetId]}
@@ -255,7 +248,7 @@ const ProgrammaticAPI = ({
                       onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
                       onDownload={() => handleOnDownload(widget.widgetId)}
                     />
-                  </SkeletonContainer>
+                  </WidgetSkeleton>
                 )
               ))
             }

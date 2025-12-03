@@ -8,8 +8,6 @@ import {
   Header,
   Body,
   Row,
-  SkeletonContainer,
-  LoadingContainer,
 } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
@@ -19,6 +17,7 @@ import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 import Upgrade from "../../components/common/Locked";
 import { alert } from "../../components/common/Toast";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
@@ -193,12 +192,6 @@ const CRM = () => {
     Mixpanel.trackEvent("CRM Analytics Opened", {});
   }, []);
 
-  const Load = (flex = "1", key) => (
-    <LoadingContainer style={{ flex }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   const isLocked = !products?.length ||
     !hierarchy ||
     !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
@@ -233,8 +226,10 @@ const CRM = () => {
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}
@@ -245,7 +240,7 @@ const CRM = () => {
                           setWidgetToDownload(widget.widgetId)
                         }}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }

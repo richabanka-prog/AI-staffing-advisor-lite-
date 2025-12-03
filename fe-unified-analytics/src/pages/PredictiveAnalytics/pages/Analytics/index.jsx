@@ -17,14 +17,13 @@ import {
   ContentContainer,
   EmptyContainer,
   FiltersContainer,
-  LoadingContainer,
   Row,
-  SkeletonContainer,
 } from "./styles";
 
 import Datepicker from "../../../../components/common/Datepicker";
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../../../components/common/WidgetSkeleton";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import SourceAndFunnelWidget from "../../../../widgets/PredictiveAnalytics/analytics/SourceAndFunnel";
 
@@ -277,12 +276,6 @@ const Analytics = ({
     Mixpanel.trackEvent("PA Analytics Page Opened");
   }, []);
 
-  const Load = (flex = "1", key, styles = {}) => (
-    <LoadingContainer style={{ flex, ...styles }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   const sourceAndFunnelWidget = useMemo(() => {
     const sourceWidget = widgets[3]?.find(widget =>
       widget.widgetId.startsWith('predictive_analytics_source_performance')
@@ -340,8 +333,10 @@ const Analytics = ({
                   <Row key={row[0]?.widgetId} index={index}>
                     {
                       row.map(widget => (
-                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                        loaders[widget.widgetId] ? (
+                          <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                        ) : (
+                          <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
                               config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate, clientDateRange)}
@@ -351,7 +346,7 @@ const Analytics = ({
                               advancedFiltersOptions={advancedFilterOptions}
                               combinedFilters={combinedFilters}
                             />
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                       ))
                     }
@@ -363,10 +358,10 @@ const Analytics = ({
                   <Row>
                     {
                       widgets[3]?.some(widget => loaders[widget.widgetId]) ?
-                        Load("1", "source-funnel-combined") : (
-                          <SkeletonContainer style={{ flex: "1" }}>
+                        <WidgetLoader style={{ flex: "1" }} key="source-funnel-combined" /> : (
+                          <WidgetSkeleton style={{ flex: "1" }} key="source-funnel-combined">
                             {sourceAndFunnelWidget}
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                     }
                   </Row>
@@ -377,8 +372,10 @@ const Analytics = ({
                   <Row key={row[0]?.widgetId} index={index}>
                     {
                       row.map(widget => (
-                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                        loaders[widget.widgetId] ? (
+                          <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                        ) : (
+                          <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
                               config={getWidgetConfigBasedOnDate(configs[widget.widgetId], selectedDate, clientDateRange)}
@@ -389,7 +386,7 @@ const Analytics = ({
                               combinedFilters={combinedFilters}
                               widgetId={widget.widgetId}
                             />
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                       ))
                     }

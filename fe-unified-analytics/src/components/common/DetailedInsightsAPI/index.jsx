@@ -4,10 +4,8 @@ import { useShallow } from 'zustand/react/shallow';
 import {
   DetailedInsightsAPIContainer,
   FilterContainer,
-  LoadingContainer,
   WidgetsContainer,
   Row,
-  SkeletonContainer
 } from './styles';
 
 import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
@@ -15,6 +13,7 @@ import Modal from '../Modal';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
 import WidgetLoader from '../WidgetLoader';
 import { alert } from '../Toast';
+import WidgetSkeleton from '../WidgetSkeleton';
 
 import { useFetchWidgetData } from '../../../api/detailedInsights';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
@@ -218,12 +217,6 @@ const DetailedInsightsAPI = ({
     }
   }, [dashboardId])
 
-  const Load = (flex = "1", widgetId) => (
-    <LoadingContainer style={{ flex }} key={widgetId}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   return (
     <DetailedInsightsAPIContainer>
       <FilterContainer>
@@ -240,9 +233,7 @@ const DetailedInsightsAPI = ({
         }
         {
           (isFilterDataLoading) && (
-            <LoadingContainer>
-              <WidgetLoader />
-            </LoadingContainer>
+            <WidgetLoader style={{ height: "100%" }} />
           )
         }
       </FilterContainer>
@@ -252,8 +243,10 @@ const DetailedInsightsAPI = ({
             <Row key={row[0]?.widgetId} index={index} isLoading={areWidgetsLoading || Object.values(loaders).some(item => item)}>
               {
                 row.map(widget => (
-                  (loaders[widget.widgetId] || areWidgetsLoading) ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  (loaders[widget.widgetId] || areWidgetsLoading) ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.component
                         data={widgetDataMap[widget.widgetId]}
                         config={widget?.config}
@@ -269,7 +262,7 @@ const DetailedInsightsAPI = ({
                           setWidgetToDownload(widget.widgetId)
                         }}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }

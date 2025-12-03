@@ -13,13 +13,12 @@ import {
   FirstRow,
   Col0,
   Col1,
-  SkeletonContainer,
-  LoadingContainer,
   ContentContainer,
   EmptyContainer,
 } from "./styles";
 
 import WidgetLoader from "../../../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../../../components/common/WidgetSkeleton";
 import Loader from "../../../../components/common/Loader";
 import TALeadView from "./views/TALeadView";
 import RecruiterView from "./views/RecruiterView";

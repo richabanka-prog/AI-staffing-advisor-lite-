@@ -20,7 +20,6 @@ import {
   Body,
   FiltersContainer,
   WidgetsContainer,
-  LoadingContainer,
   HomeButtonLink,
   HomeButtomText,
   TitleContainer,
@@ -31,13 +30,13 @@ import {
   InfoContainer,
   InfoTitle,
   Row,
-  SkeletonContainer,
   EmptyContainer,
 } from "./styles";
 
 import Icon from "../../components/common/Icon";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import JobCompare from "./JobCompare";
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
@@ -270,12 +269,6 @@ const JobCompensation = () => {
     }
   });
 
-  const Load = (flex = "1", widgetId) => (
-    <LoadingContainer style={{ flex }} key={widgetId}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   return (
     <JobCompensationContainer>
       <Header>
@@ -327,9 +320,7 @@ const JobCompensation = () => {
             )}
           {
             (isFilterDataLoading) && (
-              <LoadingContainer>
-                <WidgetLoader />
-              </LoadingContainer>
+              <WidgetLoader style={{ height: "100%" }} />
             )
           }
         </FiltersContainer>
@@ -341,8 +332,10 @@ const JobCompensation = () => {
                   <Row key={row[0]?.widgetId} isLoading={Object.values(loaders).some(item => item)} index={index}>
                     {
                       row.map(widget => (
-                        loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                        loaders[widget.widgetId] ? (
+                          <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                        ) : (
+                          <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.component
                               data={widgetDataMap[widget.widgetId]}
                               config={widget?.config}
@@ -362,7 +355,7 @@ const JobCompensation = () => {
                                 toggleJobCompare(true)
                               }}
                             />
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                       ))
                     }

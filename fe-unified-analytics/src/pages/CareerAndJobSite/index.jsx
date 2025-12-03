@@ -10,8 +10,6 @@ import {
   Header,
   TabContainer,
   Row,
-  SkeletonContainer,
-  LoadingContainer,
 } from "./styles";
 
 import Loader from "../../components/common/Loader";
@@ -22,6 +20,7 @@ import Modal from "../../components/common/Modal";
 import Upgrade from "../../components/common/Locked";
 import { alert } from "../../components/common/Toast";
 import Subheader from "../../components/common/Subheader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 
 import {
   CAREER_SITE_IDENTIFIERS,
@@ -256,12 +255,6 @@ const CareerAndJobSite = () => {
     Mixpanel.trackEvent("Career and Job Site Analytics Opened", {});
   }, []);
 
-  const Load = (flex = "1", key) => (
-    <LoadingContainer style={{ flex }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   const doesBothCsJsExist = products?.filter(item => [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(item.productKey))?.length == 2
 
   const isLocked = isProductLocked({ products, hierarchy, globalFilters, currentProduct });
@@ -311,8 +304,10 @@ const CareerAndJobSite = () => {
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}
@@ -323,7 +318,7 @@ const CareerAndJobSite = () => {
                           setWidgetToDownload(widget.widgetId)
                         }}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }

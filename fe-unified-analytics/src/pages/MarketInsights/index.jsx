@@ -30,11 +30,8 @@ import {
   LockedContainer,
   Body,
   Row,
-  SkeletonContainer,
-  LoadingContainer
 } from "./styles";
 
-// import EmbeddedDashboard from "../../components/EmbeddedDashboard";
 import MultiSelectDropdown from "../../components/common/MultiSelectDropdown";
 import PremiumFeature from "../../components/common/PremiumFeature";
 import Loader from "../../components/common/Loader";
@@ -42,6 +39,7 @@ import Tab from "../../components/common/Tab";
 import Locked from "../../components/common/Locked";
 import CountryFilter from "./CountryFilter";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 
@@ -461,12 +459,6 @@ const MarketInsights = () => {
     }
   })()
 
-  const Load = (flex = "1", key) => (
-    <LoadingContainer style={{ flex }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   const updatedAtDate = lastUpdatedAt?.[0]?.[UPDATED_AT_KEY] ? format(parse(lastUpdatedAt?.[0]?.[UPDATED_AT_KEY], "yyyy-MM-dd", new Date()), "MMM dd, yyyy") : ""
 
   return (
@@ -606,8 +598,10 @@ const MarketInsights = () => {
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}
@@ -618,7 +612,7 @@ const MarketInsights = () => {
                           setWidgetToDownload(widget.widgetId)
                         }}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }

@@ -31,24 +31,6 @@ export const WidgetsContainer = styled.div`
     border-radius: 1rem;
   }
 `;
-export const LoadingContainer = styled.div`
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 1rem;
-  background-color: #ffffff;
-`;
-
-export const SkeletonContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  border-radius: 1rem;
-  background-color: #ffffff;
-`;
 
 export const Row = styled.div`
   display: flex;

@@ -7,14 +7,13 @@ import {
   Header,
   Body,
   EmptyContainer,
-  LoadingContainer,
   Row,
-  SkeletonContainer,
 } from "./styles";
 
 import Subheader from "../../components/common/Subheader";
 import Loader from "../../components/common/Loader";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
 import Upgrade from "../../components/common/Locked";
@@ -171,13 +170,7 @@ const UnifiedView = () => {
 
   useEffect(() => {
     Mixpanel.trackEvent("Overview Analytics Opened", {});
-  }, []);
-
-  const Load = (flex = "1", key) => (
-    <LoadingContainer style={{ flex }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
+  }, [])
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -213,8 +206,10 @@ const UnifiedView = () => {
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}
@@ -225,7 +220,7 @@ const UnifiedView = () => {
                           setWidgetToDownload(widget.widgetId)
                         }}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }
