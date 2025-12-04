@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ResponseConfidenceAnalysisWidgetContainer,
   HeaderContainer,
@@ -12,14 +12,18 @@ import {
   LegendContent,
   Label,
   LegendsContainer,
-  Value
+  Value,
+  Footer,
+  DetailedInsightsContainer
 } from './styles';
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import { constructPieChartOptions, constructLineChartOptions, getLegends } from './helpers';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+import DetailedInsights from '../../../components/common/DetailedInsights';
 
-const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig }) => {
+const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedInsights , filters}) => {
+  const [isInfoOpen, toggleInfo] = useState(false);
   const pieChartOptions = useMemo(() => {
     return constructPieChartOptions({ 
       data, 
@@ -70,6 +74,41 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig }) => {
         </ChartsContainer>}
         {!data?.length && <WidgetEmptyState />}
       </Body>
+      {config?.viewMore && !!data?.length && <Footer>
+        {
+          (!!config?.viewMore && data?.length) && (
+            <DetailedInsightsContainer
+              onMouseEnter={() => {
+                if (filters?.isViewMoreDisabled) {
+                  toggleInfo(true);
+                }
+              }}
+              onMouseLeave={() => {
+                if (filters?.isViewMoreDisabled) {
+                  toggleInfo(false);
+                }
+              }}
+              onClick={() => {
+                if (!filters?.isViewMoreDisabled) {
+                  onDetailedInsights(config?.widgetId);
+                }
+              }}
+            >
+              {
+                isInfoOpen && (
+                  <>
+                    <InfoContainer>
+                      {VIEW_MORE_DISABLED_TEXT}
+                    </InfoContainer>
+                    <Arrow />
+                  </>
+                )
+              }
+              <DetailedInsights disabled={!!filters?.isViewMoreDisabled} />
+            </DetailedInsightsContainer>
+          )
+        }
+      </Footer>}
     </ResponseConfidenceAnalysisWidgetContainer>
   );
 };

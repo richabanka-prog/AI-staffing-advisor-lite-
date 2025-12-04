@@ -35,7 +35,7 @@ const HiringFunnelWidget = ({
   config,
   filters,
   uiConfig,
-  onDetailedInisights,
+  onDetailedInsights,
   onDownload
 }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
@@ -127,7 +127,7 @@ const HiringFunnelWidget = ({
               }}
               onClick={() => {
                 if (!filters?.isViewMoreDisabled) {
-                  onDetailedInisights();
+                  onDetailedInsights();
                 }
               }}
             >

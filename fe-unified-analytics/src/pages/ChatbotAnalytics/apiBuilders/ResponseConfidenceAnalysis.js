@@ -74,7 +74,8 @@ export const buildFilterProps = ({ filters, config }) => {
 const responseConfidenceAnalysisConfig = {
   showTitle: true,
   title: "Response confidence analysis",
-  
+  viewMore: true,
+  widgetId: WIDGET_IDENTIFIER,
   pieChartConfig: {
     colors: ["#F4A582", "#92C47D"],
     showTitle: false,

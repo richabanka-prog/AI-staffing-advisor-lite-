@@ -1,0 +1,194 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+
+import {
+   DetailedInsightsAPIContainer,
+   FilterContainer,
+   LoadingContainer,
+   Row,
+   SkeletonContainer,
+   WidgetsContainer
+} from './styles';
+
+import Modal from '../../../components/common/Modal';
+import { alert } from '../../../components/common/Toast';
+import WidgetLoader from '../../../components/common/WidgetLoader';
+import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
+import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
+
+import { useFetchChatbotAnalyticsWidgetsData } from '../../../api/chatbot';
+import { downloadWidget } from '../../../services/apis';
+import Mixpanel from '../../../services/MixPanel';
+import { useGlobalDataStore } from '../../../stores/global';
+import {
+   buildPayload,
+   DOWNLOAD_FORMAT_OPTIONS,
+   getLocalFilters,
+   getOrderedWidgets,
+   parseDownloadedFile
+} from './helpers';
+
+const ChatbotDetailedInsights = ({
+  filters,
+  dashboardId = "chatbot_analytics"
+}) => {
+  const [localFilters, setLocalFilters] = useState(null)
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false)
+  const [isDownloading, toggleDownloading] = useState(false)
+  const [widgetToDownload, setWidgetToDownload] = useState(null)
+
+  const { apiDashboards } = useGlobalDataStore(useShallow((state) => ({ apiDashboards: state.apiDashboards })))
+
+  const combinedFilters = useMemo(() => {
+    return {
+      ...filters,
+      ...localFilters,
+    }
+  }, [filters, localFilters])
+
+  const canLoadWidgets = (() => {
+    if (!dashboardId) return false
+    return true
+  })()
+
+  const widgets = useMemo(() => {
+    const mainWidget = apiDashboards?.chatbotAnalytics?.main?.find(item => item.widgetId.startsWith(dashboardId))
+    const widgetList = mainWidget?.detailedInsights || []
+    console.log("widgetList", widgetList)
+    const widgetMap = getOrderedWidgets(widgetList)
+    return widgetMap
+  }, [apiDashboards])
+
+  const configs = useMemo(() => {
+    if (!widgets?.length) return []
+    const widgetsConfig = widgets
+      ?.flatMap(row => row)
+      ?.reduce((acc, widget) => ({ ...acc, [widget.widgetId]: widget.config }), {})
+
+    return widgetsConfig
+  }, [widgets])
+
+  const apiResponse = useFetchChatbotAnalyticsWidgetsData(buildPayload({
+    filters: combinedFilters,
+    widgets: widgets?.flatMap(row => row),
+    enabled: canLoadWidgets
+  }));
+
+  const loaders = useMemo(() => {
+    if (!widgets?.length) return {}
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetLoaders = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const isLoading = apiResponse[index]?.isLoading
+        return { ...acc, [widgetId]: !!isLoading }
+      }, {})
+    return widgetLoaders
+  }, [apiResponse, widgets])
+
+  const widgetDataMap = useMemo(() => {
+   if (!widgets?.length) return []
+   const allWidgets = widgets?.flatMap(row => row)
+   const widgetData = allWidgets
+     .reduce((acc, { widgetId }, index) => {
+       const data = apiResponse[index]?.data
+       if (!data) return { ...acc, [widgetId]: [] }
+       return { ...acc, [widgetId]: data?.data?.data || [] }
+     }, {})
+   return widgetData
+ }, [apiResponse, widgets])
+
+  const handleDownload = async (format) => {
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
+        const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions })
+        const params = { format }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey })
+        parseDownloadedFile({ response, format, name: widget.downloadedFileName })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  }
+
+  const handleFilterChange = (filters) => {
+   if (Array.isArray(filters)) {
+     const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+     setLocalFilters(lf => ({ ...lf, ...final }))
+   } else {
+     setLocalFilters(lf => ({
+       ...lf,
+       [filters.field]: filters.value
+     }))
+   }
+ }
+
+  useEffect(() => {
+   if (!!apiDashboards?.chatbotAnalytics?.main?.length) {
+     setLocalFilters(lf => !lf ? getLocalFilters() : lf)
+   }
+ }, [apiDashboards])
+
+  const Load = (flex = "1", widgetId) => (
+    <LoadingContainer style={{ flex }} key={widgetId}>
+      <WidgetLoader />
+    </LoadingContainer>
+  )
+
+  return (
+    <DetailedInsightsAPIContainer>
+      <WidgetsContainer>
+      {
+          (!apiResponse?.isLoading && !!widgets?.length) && widgets.map(row => (
+            <Row key={row[0]?.widgetId}>
+              {
+                row.map(widget => (
+                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
+                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                      <widget.Component
+                        data={widgetDataMap[widget.widgetId]}
+                        config={configs[widget.widgetId]}
+                        filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
+                        onFilterChange={handleFilterChange}
+                        onDownload={() => {
+                          toggleDownloadPopup(true)
+                          setWidgetToDownload(widget.widgetId)
+                        }}
+                        onDetailedInsights={() => {
+                          setDetailedInsightsDb(widget.widgetId)
+                          toggleDetailedInsights(true)
+                        }}
+                        widgetId={widget.widgetId}
+                      />
+                    </SkeletonContainer>
+                  )
+                ))
+              }
+            </Row>
+          ))
+        }
+      </WidgetsContainer>
+      {
+        isDownloadPopupOpen && (
+          <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
+            <ReportDownloadForm
+              options={DOWNLOAD_FORMAT_OPTIONS}
+              showLoadingIcon
+              isLoading={isDownloading}
+              onSubmit={handleDownload}
+              onClose={() => {
+                toggleDownloadPopup(false)
+              }} />
+          </Modal>
+        )
+      }
+    </DetailedInsightsAPIContainer>
+  );
+}
+
+export default ChatbotDetailedInsights;

@@ -13,7 +13,7 @@ import {
 
 import Loader from "../../components/common/Loader";
 import Locked from "../../components/common/Locked";
-import Modal from "../../components/common/Modal";
+import Modal from "./../../components/common/Modal";
 import Subheader from "../../components/common/Subheader";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
@@ -24,13 +24,13 @@ import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { buildPayload, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
-
-import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../services/apis";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
+import ChatbotDetailedInsights from "./ChatbotDetailedInsights";
 
-const CHATBOT_ANALYTICS_BANNER = "ChatbotAnalytics.png"
+import { DOWNLOAD_FORMAT_OPTIONS } from "../ChatbotAnalytics/ChatbotDetailedInsights/helpers";
+import Dialog from "../../components/common/Dialog";
 
 const ChatbotAnalytics = () => {
   const {
@@ -59,6 +59,8 @@ const ChatbotAnalytics = () => {
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
+  const [isDetailedInsightsOpen, toggleDetailedInsights] = useState(false);
+  const [detailedInsightsDb, setDetailedInsightsDb] = useState(null);
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -185,7 +187,6 @@ const ChatbotAnalytics = () => {
         texts={[
           "This page provides analytics tailored to specific clients. Please select a client from the dropdown to view the relevant data."
         ]}
-        imageUrl={CHATBOT_ANALYTICS_BANNER}
       />
     )
   }
@@ -249,6 +250,10 @@ const ChatbotAnalytics = () => {
                           toggleDownloadPopup(true)
                           setWidgetToDownload(widget.widgetId)
                         }}
+                        onDetailedInsights={() => {
+                          setDetailedInsightsDb(widget.widgetId)
+                          toggleDetailedInsights(true)
+                        }}
                         widgetId={widget.widgetId}
                       />
                     </SkeletonContainer>
@@ -276,6 +281,18 @@ const ChatbotAnalytics = () => {
                 onClose={() => {
                   toggleDownloadPopup(false)
                 }} />
+            </Modal>
+          )
+        }
+        {
+          isDetailedInsightsOpen && (
+            <Modal onClose={() => toggleDetailedInsights(false)}>
+              <Dialog title={"Chatbot Detailed Insights"} onClose={() => toggleDetailedInsights(false)}>
+                <ChatbotDetailedInsights
+                  filters={combinedFilters}
+                  dashboardId={detailedInsightsDb}
+                />
+              </Dialog>
             </Modal>
           )
         }

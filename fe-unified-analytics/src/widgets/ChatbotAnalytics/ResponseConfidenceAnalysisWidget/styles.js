@@ -111,3 +111,12 @@ export const Value = styled.div`
   line-height: 20px;
   word-wrap: break-word;
 `;
+
+export const Footer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+`;
+export const DetailedInsightsContainer = styled.div`
+  position: relative;
+`;
