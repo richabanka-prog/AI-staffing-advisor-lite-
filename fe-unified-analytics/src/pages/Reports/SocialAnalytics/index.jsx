@@ -55,7 +55,7 @@ const SocialAnalyticsReport = ({
     return [
       ...dimensions.map((item) => ({
         header: item.label,
-        accessorFn: (row) => row[item.key],
+        accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
         backgroundColor: "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
         cell: (cell) => {
@@ -70,7 +70,7 @@ const SocialAnalyticsReport = ({
       })),
       ...metrics.map((item, index) => ({
         header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
-        accessorFn: (row) => row[item.key],
+        accessorFn: (row) => row[item.dataTargetKey],
         id: `${JSON.stringify(item)}`,
         backgroundColor: "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
         cell: (cell) => {
