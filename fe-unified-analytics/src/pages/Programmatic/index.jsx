@@ -38,6 +38,7 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   EMAIL_LS_KEY,
   DEFAULT_COUNTRY_MAP_AMAZON,
+  COMMON_GLOBAL_FILTERS,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
@@ -190,7 +191,10 @@ export const Programmatic = ({
     const details = searchHierarchyForPerformance({ filters, hierarchy: hierarchy[PROGRAMMATIC_IDENTIFIERS.productKey] })
     if (!!details) {
       if (!!filters?.type && filters?.type === "View jobs") {
-        setJobGroupDetails({ ...details })
+        const commonFilters = COMMON_GLOBAL_FILTERS
+          .filter(item => ![LOOKER_FILTER_KEYS.DASHBOARD_ID, LOOKER_FILTER_KEYS.AGENCY_ID].includes(item))
+          .reduce((acc, item) => ({ ...acc, ...(globalFilters[item] && { [item]: globalFilters[item] }) }), {})
+        setJobGroupDetails({ ...details, ...commonFilters })
         return
       }
       const params = Object.fromEntries([...searchParams])
