@@ -125,6 +125,7 @@ export const getSocialAnalyticsDimensions = ({ campaigns }) => {
   const segments = campaigns.map(item => ({
     name: item.value,
     key: `Segment ${item.key?.split("segment")[1]}`,
+    columnFilterKey: `segmentParam${item.key?.split("segment")[1]}`,
   }))
   return [...base, { title: "Segments", options: segments }]
 }

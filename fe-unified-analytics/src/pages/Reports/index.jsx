@@ -627,7 +627,7 @@ const Reports = ({
       }
       setIsDownloadingReport(true);
       toggleReportDownloadForm(false)
-      if (conversionMetricsStatus !== "success") {
+      if (!["success", "idle"].includes(conversionMetricsStatus)) {
         toggleDownloadInQueue(true)
         setDownloadFormat(format)
         return
