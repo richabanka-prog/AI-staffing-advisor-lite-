@@ -82,11 +82,11 @@ const TrafficAndReach = ({
                   <StatLabel>{stats?.title}</StatLabel>
                   <StatDescriptionContainer>
                     {
-                      stats?.description?.icon && (
-                        <Icon name={stats?.description?.icon} />
+                      stats?.diff?.icon && (
+                        <Icon name={stats?.diff?.icon} />
                       )
                     }
-                    <StatDescriptionText>{stats?.description?.text}</StatDescriptionText>
+                    <StatDescriptionText>{stats?.diff?.text}</StatDescriptionText>
                   </StatDescriptionContainer>
                 </StatsContainer>
               )

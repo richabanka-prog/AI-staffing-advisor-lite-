@@ -3,13 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import {
-  convertNegativePercentageToPositive,
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
   getCurrencyKey,
 } from "../../../utils/helpers";
-import { formatDateForWidget, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { formatDiff } from "../../../utils/formatters";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -18,27 +18,6 @@ const gradient = {
     [1, "#89CB8C"],
   ],
 };
-
-const getDesciptionFields = (item, config) => {
-  if (item.diffValue === 0) {
-    return {
-      description: "No change from previous period"
-    }
-  } else if (item.diffValue === "N/A") {
-    return {
-      description: ""
-    }
-  } else if (!!item.diffValue) {
-    const isNormalDiff = config?.diffType === "normal"
-    const img = item.diffValue >= 0 ? (isNormalDiff ? "greenUp" : "redUp") : (isNormalDiff ? "redDown" : "greenDown")
-    return {
-      diffIcon: img,
-      description: `${convertNegativePercentageToPositive(
-        item.diffPercentage
-      )} from previous period`
-    }
-  }
-}
 
 const calculateAggregatedValue = (data, dataMap) => {
   const numKeySum = data.reduce((acc, item) => acc + item[dataMap?.numKey], 0)
@@ -234,7 +213,10 @@ export const parseData = (data, config) => {
     const chart = constructChart(data, config, item)
     return {
       ...fields,
-      ...getDesciptionFields(fields, item),
+      diff: formatDiff({
+        diff: fields.diffValue,
+        type: item?.diffType,
+      }),
       chart
     }
   });

@@ -42,64 +42,67 @@ const OverviewWidget = ({ data, config, onDownload }) => {
         {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {!overviewData?.length && <WidgetEmptyState />}
-        {!!overviewData?.length && (
-          <StatsContainer>
-            {overviewData.map((item) => (
-              <Stat key={item.title}>
-                <StatDescription>
-                  <Icon name={item.icon} />
-                  <StatTitle>
-                    <Label>{item.title}</Label>
-                    {item?.description && (
-                      <CalulatedInfo>
-                        {item?.descriptionImgSrc && (
-                          <DescriptionIcon
-                            src={item.descriptionImgSrc}
-                            alt={item.title}
-                          />
-                        )}
-                        <Description>{item.description}</Description>
-                      </CalulatedInfo>
-                    )}
-                  </StatTitle>
-                </StatDescription>
-                <StatValue>
-                  {!!item?.actualValue ? (
-                    item?.value ? (
-                      <StatValueContainer>
-                        <Tooltip
-                          text={<TooltipText>{item?.actualValue}</TooltipText>}
-                          position="left"
-                        >
-                          {item.value}
+        {
+          !overviewData?.length && <WidgetEmptyState />
+        }
+        {
+          !!overviewData?.length && (
+            <StatsContainer>
+              {
+                overviewData.map((item) => (
+                  <Stat key={item.title}>
+                    <StatDescription>
+                      <Icon name={item.icon} />
+                      <StatTitle>
+                        <Label>{item.title}</Label>
+                        {
+                          item?.diff?.text && (
+                            <CalulatedInfo>
+                              {
+                                item?.diff?.icon && (
+                                  <Icon
+                                    name={item?.diff?.icon}
+                                    alt={item?.diff?.icon}
+                                  />
+                                )
+                              }
+                              <Description>{item.diff?.text}</Description>
+                            </CalulatedInfo>
+                          )
+                        }
+                      </StatTitle>
+                    </StatDescription>
+                    <StatValue>
+                      {!!item?.actualValue ? (
+                        <Tooltip text={<TooltipText>{item?.actualValue}</TooltipText>} position="left">
+                          {item?.value || <EmptyData>No data</EmptyData>}
                         </Tooltip>
                         {item?.subMetricValue && (
-                          <SubMetricValue>
-                            ({item.subMetricValue})
-                          </SubMetricValue>
-                        )}
-                      </StatValueContainer>
+                        <SubMetricValue>
+                          ({item.subMetricValue})
+                        </SubMetricValue>
+                      )}
+                    </StatValueContainer>
                     ) : (
-                      <EmptyData>No data</EmptyData>
+                    <EmptyData>No data</EmptyData>
                     )
-                  ) : item?.value ? (
+                    ) : item?.value ? (
                     <StatValueContainer>
                       {item.value}
                       {item?.subMetricValue && (
                         <SubMetricValue>{item.subMetricValue}</SubMetricValue>
                       )}
                     </StatValueContainer>
-                  ) : (
+                    ) : (
                     <EmptyData>No data</EmptyData>
                   )}
-                </StatValue>
+                  </StatValue>
               </Stat>
-            ))}
-          </StatsContainer>
+          ))}
+      </StatsContainer>
         )}
-      </Body>
-    </OverviewWidgetContainer>
+    </Body>
+    </OverviewWidgetContainer >
   );
 };
 

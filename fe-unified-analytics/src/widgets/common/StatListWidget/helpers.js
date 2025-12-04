@@ -1,3 +1,5 @@
+import { formatDiff } from "../../../utils/formatters"
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers"
 import { formatPredictiveMetrics } from "../../../utils/predictiveAnalyticsFormatters"
 
 export const parseStatList = ({
@@ -5,7 +7,7 @@ export const parseStatList = ({
   config
 }) => {
   if (!data?.length || !config) return []
-  if (config?.parseFromPrevCurrent) {
+  if (config?.parseDiffFromPrevious) {
     const current = data.find(item => item[config?.prevCurrentKey] === "Current")
     if (!current) return []
     const metrics = config?.metrics?.map(metric => {
@@ -13,11 +15,23 @@ export const parseStatList = ({
       if (!value) {
         value = "N/A"
       }
-      value = formatPredictiveMetrics({ value, column: metric.title })
+      if (config?.usePredictiveFormatting) {
+        value = formatPredictiveMetrics({ value, column: metric.title })
+      } else {
+        value = formatNumberThousandSeparatedWithoutCurrency(value, "standard",
+          metric?.showDecimal || 0,
+          metric?.showDecimal || 2,
+        )
+      }
+      console.log({ current, config })
       return {
         title: metric.title,
         value: value,
         icon: metric.icon,
+        diff: formatDiff({
+          diff: current[metric.diffKey],
+          type: metric?.diffType,
+        }),
       }
     })
     return metrics
@@ -28,11 +42,22 @@ export const parseStatList = ({
       if (!value) {
         value = "N/A"
       }
-      value = formatPredictiveMetrics({ value, column: metric.title })
+      if (config?.usePredictiveFormatting) {
+        value = formatPredictiveMetrics({ value, column: metric.title })
+      } else {
+        value = formatNumberThousandSeparatedWithoutCurrency(value, "standard",
+          metric?.showDecimal || 0,
+          metric?.showDecimal || 2,
+        )
+      }
       return {
         title: metric.title,
         value: value,
         icon: metric.icon,
+        diff: formatDiff({
+          diff: data?.[0]?.[metric.diffKey],
+          type: metric?.diffType,
+        }),
       }
     })
     return metrics

@@ -85,7 +85,7 @@ export const CONFIG = {
   "iconWidth": 24,
   "isDiffIconRequired": true,
   "descriptionDefaultText": "No change from previous period",
-  "parseFromPrevious": true,
+  "parseDiffFromPrevious": true,
   "prevCurrentKey": "Prev Current",
   "metrics": [
     {

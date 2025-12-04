@@ -5,6 +5,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
+import { formatDiff } from '../../../utils/formatters';
 
 const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
 
@@ -16,26 +17,6 @@ const getCurrentData = (data, config) => {
 const getPreviousData = (data, config) => {
   if (!data?.length || !config) return []
   return data?.filter(item => item?.[config.prevCurrentKey] === "Previous")
-}
-
-const getDesciptionFields = (current, previous) => {
-  const diffPercent = ((current - previous) / previous) * 100
-  if (previous === 0) {
-    return {
-      text: ""
-    }
-  }
-  if (diffPercent === 0) {
-    return {
-      text: "No change from previous period"
-    }
-  } else if (!!diffPercent) {
-    const img = diffPercent >= 0 ? "greenUp" : "redDown"
-    return {
-      icon: img,
-      text: `${Math.abs(diffPercent).toFixed(2)}% from previous period`
-    }
-  }
 }
 
 export const getStats = (data, config, selection) => {
@@ -56,7 +37,10 @@ export const getStats = (data, config, selection) => {
   return {
     title,
     value: formatNumberThousandSeparatedWithoutCurrency(totalCurrentStat),
-    description: getDesciptionFields(totalCurrentStat, totalPreviousStat)
+    diff: formatDiff({
+      diff: totalCurrentStat - totalPreviousStat,
+      type: "normal",
+    }),
   }
 }
 

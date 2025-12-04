@@ -32,6 +32,8 @@ const StatListWithChartWidget = ({
     config?.dataConfig?.[0]?.descriptionKey
   );
 
+  console.log({ breakdownData, config })
+
   return (
     <StatListWithChartWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
@@ -45,13 +47,13 @@ const StatListWithChartWidget = ({
       {!!breakdownData?.length && (
         <ContentContainer>
           {breakdownData.map((item, index) => (
-            <Row key={item.title} 
-              style={{ 
-                 flexDirection: orientation === "horizontal" ? "row" : "column" ,
-                 alignItems: "start",
-                 justifyContent: orientation === "horizontal" ? "space-between" : "start",
-                 gap: orientation === "horizontal" ? "1rem" : "0"
-                }}>
+            <Row key={item.title}
+              style={{
+                flexDirection: orientation === "horizontal" ? "row" : "column",
+                alignItems: "start",
+                justifyContent: orientation === "horizontal" ? "space-between" : "start",
+                gap: orientation === "horizontal" ? "1rem" : "0"
+              }}>
               <StatsContainer
                 orientation={orientation}
                 isDescriptionRequired={isDescriptionRequired}
@@ -61,10 +63,9 @@ const StatListWithChartWidget = ({
                   title={item.title}
                   value={item.value}
                   actualValue={item.actualValue}
-                  subMetricValue={item.subMetricValue}
-                  description={item.description}
+                  description={item.diff?.text}
                   key={index}
-                  diffIcon={item.diffIcon || null}
+                  diffIcon={item.diff?.icon || null}
                   iconHeight={config?.iconHeight}
                   iconWidth={config?.iconWidth}
                   titleAtTop

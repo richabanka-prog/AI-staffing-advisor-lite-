@@ -24,6 +24,8 @@ const StatListWidget = ({
 
   const orientation = config?.orientation || "vertical";
 
+  console.log({ metrics })
+
   return (
     <StatListWidgetContainer isEmpty={!metrics?.length}>
       <Header>
@@ -43,8 +45,8 @@ const StatListWidget = ({
                   value={item.value}
                   iconHeight={config?.iconHeight || 24}
                   iconWidth={config?.iconWidth || 24}
-                  change={item.change}
-                  changeIcon={item.changeIcon}
+                  change={item.diff?.text}
+                  changeIcon={item.diff?.icon}
                 />
               ))
             }

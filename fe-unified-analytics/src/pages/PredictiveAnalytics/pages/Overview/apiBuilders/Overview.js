@@ -77,6 +77,7 @@ export const CONFIG = {
   "title": "Performance overview",
   "iconHeight": 24,
   "iconWidth": 24,
+  usePredictiveFormatting: true,
   "metrics": [
     {
       "title": "Total active orders",

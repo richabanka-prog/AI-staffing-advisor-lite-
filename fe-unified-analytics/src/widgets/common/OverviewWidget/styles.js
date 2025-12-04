@@ -85,7 +85,7 @@ export const EmptyData = styled.p`
 export const CalulatedInfo = styled.div`
   display: flex;
   align-items: center;
-  margin-top: 2px;
+  gap: 0.25rem;
 `;
 
 export const DescriptionIcon = styled.img`

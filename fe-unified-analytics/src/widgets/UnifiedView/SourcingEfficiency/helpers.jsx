@@ -7,7 +7,6 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
   getCurrencyKey,
-  convertNegativePercentageToPositive,
 } from '../../../utils/helpers';
 import { ChartLabel, ChartTextContainer, ChartValue } from './styles';
 
@@ -19,23 +18,6 @@ export const isDataValid = (data, config) => {
   const overspend = current?.[config.overspendKey] || 0
   if (!programmatic && !oversourced && !overspend) return false
   return true
-}
-
-const getDesciptionFields = (item) => {
-  if (item.diffValue === 0) {
-    return {
-      description: "No change from previous period"
-    }
-  } else if (!!item.diffValue) {
-    const isSpend = ["overspend", "opportunity to save"].includes(item.title.toLocaleLowerCase())
-    const img = item.diffValue >= 0 ? isSpend ? "redUp" : "greenUp" : isSpend ? "redDown" : "greenDown"
-    return {
-      descriptionImgSrc: img,
-      description: `${convertNegativePercentageToPositive(
-        item.diffPercentage
-      )} from previous period`
-    }
-  }
 }
 
 const getDiffValue = (data, config, metric) => {
@@ -67,8 +49,8 @@ export const getStats = (data, config) => {
   const currencyKey = getCurrencyKey(data);
   const labels = config?.labels || ["Oversourced applications", "Overspend"]
   return [
-    { key: config.oversourcedApplicationsKey, title: labels[0] },
-    { key: config.overspendKey, currencyKey, title: labels[1] },
+    { key: config.oversourcedApplicationsKey, title: labels[0], diffType: "normal" },
+    { key: config.overspendKey, currencyKey, title: labels[1], diffType: "reverse" },
   ].map(item => {
     const fields = {
       title: item.title,
@@ -79,7 +61,11 @@ export const getStats = (data, config) => {
     }
     return {
       ...fields,
-      ...getDesciptionFields(fields)
+      diff: formatDiff({
+        diff: fields.diffValue,
+        type: item?.diffType,
+      }),
+      // ...getDesciptionFields(fields)
     }
   })
 }

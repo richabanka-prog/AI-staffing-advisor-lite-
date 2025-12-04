@@ -29,7 +29,7 @@ export const buildQueryKey = ({ filters }) => {
   })
 
   // Use API_ENDPOINT for query key to ensure proper cache differentiation
-  return [ filterMap]
+  return [filterMap]
 }
 
 export const buildPayload = ({

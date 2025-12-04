@@ -25,10 +25,14 @@ const Card = ({
       <StatsContainer>
         <Title>{title}</Title>
         <Value>{value}</Value>
-        <Change>
-          {/* <Icon name={changeIcon} /> */}
-          {/* <span>{change}</span> */}
-        </Change>
+        {
+          !!change && (
+            <Change>
+              {!!changeIcon && <Icon name={changeIcon} />}
+              <span>{change}</span>
+            </Change>
+          )
+        }
       </StatsContainer>
     </CardContainer>
   );

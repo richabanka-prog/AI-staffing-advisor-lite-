@@ -86,23 +86,23 @@ export const CONFIG = {
   "descriptionDefaultText": "No change from previous period",
   "parseDiffFromPrevious": true,
   "prevCurrentKey": "Prev Current",
-  "xAxisKey": "hiring_overview.event_date",
+  "xAxisKey": "Event Date",
   "dataConfig": [
     {
       "title": "Time to fill",
-      "key": "hiring_overview.time_to_fill",
+      "key": "Time to Fill",
       "type": "averageDays",
       "diffType": "reverse"
     },
     {
       "title": "Time to hire",
-      "key": "hiring_overview.time_to_hire",
+      "key": "Time to Hire",
       "type": "averageDays",
       "diffType": "reverse"
     },
     {
       "title": "Offer acceptance rate",
-      "key": "hiring_overview.offer_acceptance_rate",
+      "key": "Offer Acceptance Rate",
       "type": "averagePercentage",
       "diffType": "normal"
     }
