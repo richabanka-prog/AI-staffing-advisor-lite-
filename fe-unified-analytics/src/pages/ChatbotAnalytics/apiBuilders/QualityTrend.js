@@ -115,7 +115,7 @@ const qualityLineChartConfig = {
   ],
   "showFilters": true,
   "showDayFilters": true,
-  "chartHeight": 340,
+  "chartHeight": 380,
   "spacingTop": 40,
   "filterTargets": [
     {

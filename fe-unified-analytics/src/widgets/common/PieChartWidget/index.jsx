@@ -35,7 +35,7 @@ const PieChartWidget = ({ config, data, uiConfig }) => {
       </HeaderContainer>
       <Body>
        {!!data?.length && <ChartsContainer>
-          <PieChartSection>
+          <PieChartSection orientation={config?.orientation || "row"}>
             {!!pieChartOptions && <Chart options={pieChartOptions} />}
             <LegendsContainer>
             {

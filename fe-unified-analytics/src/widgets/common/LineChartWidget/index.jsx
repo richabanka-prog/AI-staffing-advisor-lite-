@@ -45,7 +45,7 @@ const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange}) =
     <LineChartWidgetContainer>
       <HeaderContainer>
         {
-          config?.showTitle && <Title text={config?.title || ""} />
+          config?.showTitle && <Title text={config?.title || ""} styles={{whiteSpace: "nowrap"}}/>
         }
         <FiltersContainer>
         {

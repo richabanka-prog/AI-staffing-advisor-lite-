@@ -35,6 +35,8 @@ export const PieChartSection = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-direction: ${(props) => props.orientation === "vertical" ? "column" : "row"};
+  gap: ${(props) => props.orientation === "vertical" ? "0.5rem" : "1rem"};
 `;
 
 export const LineChartSection = styled.div`

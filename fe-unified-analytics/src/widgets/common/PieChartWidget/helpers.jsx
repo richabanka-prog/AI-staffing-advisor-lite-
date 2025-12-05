@@ -74,8 +74,8 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
     chart: {
       type: "pie",
       height: getChartHeight(uiConfig?.width, config, 120, 180, 180),
-      width: 280,
-      spacing: [0, 40, 0, -70],
+      width: config?.width || 180,
+      spacing: [-20, 0 , 0 ,0]
     },
     title: {
       text: null,

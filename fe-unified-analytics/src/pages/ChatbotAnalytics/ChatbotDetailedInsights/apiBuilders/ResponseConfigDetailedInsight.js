@@ -11,7 +11,7 @@ const ADDITIONAL_FILTERS = [
 ]
 
 const PIE_CHART_WIDGET_IDENTIFIER = "chatbot_analytics_response_confidence_analysis_detailed"
-const LINE_CHART_WIDGET_IDENTIFIER = "chatbot_analytics_response_confidence_analysis_detailed"
+const LINE_CHART_WIDGET_IDENTIFIER = "chatbot_analytics_low_confidence_response_over_time_detailed"
 const TABLE_WIDGET_IDENTIFIER = "chatbot_analytics_low_confidence_questions_detailed_pre_prod"
 
 export const buildQueryKey = ({ advancedFilterOptions = [], filters, widgetId }) => {
@@ -84,6 +84,7 @@ const pieChartConfig = {
   innerSize: "70%",
   value1Key: "Qna Answer Low Confidence",
   value2Key: "Qna Answer High Confidence",
+  orientation: "vertical",
 }
 
 const lineChartConfig = {
@@ -112,18 +113,18 @@ const tableConfig = {
          "type": "text",
          "size": 200,
        },
+       {
+         "title": "Sub Category",
+         "key": "Sub Category",
+         "type": "text",
+         "size": 150,
+       },
         {
           "title": "No. of times asked",
           "key": "Asked Count",
           "type": "number",
           "size": 150,
-        },
-        {
-          "title": "Sub Category",
-          "key": "Sub Category",
-          "type": "text",
-          "size": 150,
-        },
+        }
       ]
 }
 
@@ -133,15 +134,18 @@ export const RESPONSE_CONFIG_DETAILED_INSIGHT_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: {
     pieChart: PIE_CHART_WIDGET_IDENTIFIER,
+    lineChart: LINE_CHART_WIDGET_IDENTIFIER,
     tableWidget: TABLE_WIDGET_IDENTIFIER,
   },
   Component: {
    pieChart: PieChartWidget,
+   lineChart: LineChartWidget,
    tableWidget: LowConfidenceTableWidget,
   },
   downloadedFileName: "Response Confidence Analysis",
   config: {
     pieChart: pieChartConfig,
+    lineChart: lineChartConfig,
     tableWidget: tableConfig,
   }
 }

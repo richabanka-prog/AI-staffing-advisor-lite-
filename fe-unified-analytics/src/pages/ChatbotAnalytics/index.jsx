@@ -19,7 +19,7 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 
 import { useFetchChatbotAnalyticsWidgetData, useFetchChatbotAnalyticsWidgetsData } from "../../api/chatbot";
-import { CHATBOT_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
@@ -208,14 +208,14 @@ const ChatbotAnalytics = () => {
             getSelectedEntityName(
               hierarchy,
               globalFilters,
-              CHATBOT_ANALYTICS_IDENTIFIERS
+              CRM_IDENTIFIERS
             ).name
           }
           entityType={
             getSelectedEntityName(
               hierarchy,
               globalFilters,
-              CHATBOT_ANALYTICS_IDENTIFIERS
+              CRM_IDENTIFIERS
             ).type
           }
           filtersDisabled={Object.values(loaders).some(Boolean)}

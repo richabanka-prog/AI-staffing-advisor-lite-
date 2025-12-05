@@ -26,10 +26,6 @@ export const WidgetsContainer = styled.div`
   gap: 1rem;
   flex: 3;
   overflow: auto;
-
-  ${HiringFunnelContainer} {
-    border-radius: 1rem;
-  }
 `;
 export const LoadingContainer = styled.div`
   flex: 1;
