@@ -16,7 +16,7 @@ import EmptyText from "../../../components/common/EmptyText";
 import Stat from "./Stat";
 
 import { constructChartOptions } from "./helpers";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import { formatDiff } from "../../../utils/formatters";
 import Mixpanel from "../../../services/MixPanel";
 
 const TAB_OPTIONS = [{ name: "Supply & Demand" }, { name: "Chart" }];
@@ -45,45 +45,33 @@ const SupplyDemandWidget = ({ data, config }) => {
     data?.length > 1 ?
       Math.floor(data.at(-2)[config?.supplyKey]) : 0;
 
-
-  const getDescription = (previousMonthValue, currentMonthValue) => {
-    if (previousMonthValue === 0) {
+  const supplyDiff = (() => {
+    if (previousMonthSupply === 0) {
       return "";
     }
 
     const change =
-      ((currentMonthValue - previousMonthValue) / previousMonthValue) * 100;
+      ((currentMonthSupply - previousMonthSupply) / previousMonthSupply) * 100;
 
-    const percentage = Math.abs(change).toFixed(2);
+    return formatDiff({
+      diff: change,
+      type: "normal",
+    });
+  })()
 
-    if (change === 0) {
-      return `No change from last month`;
+  const demandDiff = (() => {
+    if (previousMonthDemand === 0) {
+      return "";
     }
 
-    if (change > 0) {
-      return `${percentage}% up from last month`;
-    }
+    const change =
+      ((currentMonthDemand - previousMonthDemand) / previousMonthDemand) * 100;
 
-    return `${percentage}% down from last month`;
-  };
-
-  const getDiffIcon = (previousMonthValue, currentmonthValue) => {
-    if (previousMonthValue === 0) {
-      return null;
-    }
-
-    if (currentmonthValue === previousMonthValue) {
-      return null;
-    }
-
-    if (currentmonthValue > previousMonthValue) {
-      return "greenUp";
-    }
-
-    if (currentmonthValue < previousMonthValue) {
-      return "redDown";
-    }
-  };
+    return formatDiff({
+      diff: change,
+      type: "normal",
+    });
+  })()
 
   return (
     <SupplyDemandWidgetContainer>
@@ -108,23 +96,17 @@ const SupplyDemandWidget = ({ data, config }) => {
                 title="Supply"
                 count={currentMonthSupply}
                 label="Profiles"
-                diffIcon={getDiffIcon(previousMonthSupply, currentMonthSupply)}
-                description={getDescription(
-                  previousMonthSupply,
-                  currentMonthSupply
-                )}
+                diffIcon={supplyDiff?.icon}
+                description={supplyDiff?.text}
               />
               <Stat
                 icon="peopleGroup"
                 title="Demand"
                 count={currentMonthDemand}
                 label="Job postings"
-                diffIcon={getDiffIcon(previousMonthDemand, currentMonthDemand)}
+                diffIcon={demandDiff?.icon}
                 bgColor="#64B5F6"
-                description={getDescription(
-                  previousMonthDemand,
-                  currentMonthDemand
-                )}
+                description={demandDiff?.text}
               />
             </StatsContainer>
           )}

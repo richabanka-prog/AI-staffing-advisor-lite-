@@ -1,7 +1,7 @@
 import {
-  convertNegativePercentageToPositive,
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
+import { formatDiff } from "../../../utils/formatters";
 
 export const CAMPAIGN_ID = "crm_engagement_rate.campaign";
 export const CAMPAIGN_NAME = "crm_engagement_rate.campaign";
@@ -12,41 +12,6 @@ const ALL_CAMPAIGNS = {
 };
 
 const CURRENT = "Current";
-
-const getDiffFromLastMonth = (item, dataToParse, config) => {
-  const diffFromLastMonth =
-    dataToParse?.[item?.diffKey];
-  const diffFromLastMonthRendered =
-    dataToParse?.[item?.diffKey];
-  if (diffFromLastMonth === null || diffFromLastMonth === undefined) {
-    return "No data for previous period";
-  } else if (diffFromLastMonth > 0) {
-    return `${convertNegativePercentageToPositive(
-      diffFromLastMonthRendered
-    )} from previous period`;
-  } else if (diffFromLastMonth < 0) {
-    return `${convertNegativePercentageToPositive(
-      diffFromLastMonthRendered
-    )} from previous period`;
-  } else {
-    return "No change from previous period";
-  }
-};
-
-const getDiffIcon = (item, dataToParse, config) => {
-  const diffFromLastMonth =
-    dataToParse?.[item?.diffKey];
-  if (!!item?.showReverseTrendIcon && !!diffFromLastMonth) {
-    return diffFromLastMonth > 0 ? "redUp" : "greenDown";
-  }
-  if (diffFromLastMonth > 0) {
-    return "greenUp";
-  } else if (diffFromLastMonth < 0) {
-    return "redDown";
-  } else {
-    return null;
-  }
-};
 
 export const parseData = (data, config) => {
   if (!data || data?.length === 0 || !config) {
@@ -64,8 +29,10 @@ export const parseData = (data, config) => {
       typeof dataToParse?.[item.key] === "number"
         ? formatNumberThousandSeparatedWithoutCurrency(dataToParse?.[item.key])
         : dataToParse?.[item.key],
-    diffFromLastMonth: getDiffFromLastMonth(item, dataToParse, config),
-    diffIcon: getDiffIcon(item, dataToParse, config),
+    diff: formatDiff({
+      diff: dataToParse?.[item.diffKey],
+      type: item?.diffType,
+    }),
     emailPercentage: dataToParse?.[item.emailPercentageKey],
     showSMSValues: !!item.smsPercentageKey,
     emailValue: dataToParse?.[item.emailCountKey] || 0,

@@ -130,6 +130,8 @@ const OutreachToApplyWidget = ({
   //   }
   // }, [filters, campaignList, config]);
 
+  console.log({ parsedData })
+
   return (
     <OutreachToApplyWidgetContainer isEmpty={!data?.length || !config || !parsedData}>
       <Header>
@@ -172,11 +174,11 @@ const OutreachToApplyWidget = ({
                     </LabelWithValueContainer>
                     <DiffProgressBarContainer>
                       <DiffFromLastMonthContainer>
-                        {!!item.diffIcon && (
-                          <Icon name={item.diffIcon} alt={item.diffIcon} />
+                        {!!item.diff?.icon && (
+                          <Icon name={item.diff?.icon} alt={item.diff?.icon} />
                         )}{" "}
                         <DiffFromLastMonthText>
-                          {item?.diffFromLastMonth}
+                          {item?.diff?.text}
                         </DiffFromLastMonthText>{" "}
                       </DiffFromLastMonthContainer>
                       <ProgressBar

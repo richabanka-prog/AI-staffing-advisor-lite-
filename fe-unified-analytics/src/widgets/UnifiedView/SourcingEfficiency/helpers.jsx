@@ -8,6 +8,7 @@ import {
   formatNumberThousandSeparated,
   getCurrencyKey,
 } from '../../../utils/helpers';
+import { formatDiff } from '../../../utils/formatters';
 import { ChartLabel, ChartTextContainer, ChartValue } from './styles';
 
 export const isDataValid = (data, config) => {

@@ -11,6 +11,7 @@ import {
 } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { formatDiff } from "../../../utils/formatters";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -139,7 +140,6 @@ export const getDesciptionFields = (data, config, filter) => {
   }
 }
 
-
 export const getScore = (data, config, filter) => {
   if (!data?.length || !config) return null
 
@@ -174,30 +174,43 @@ export const getScore = (data, config, filter) => {
 
   if (!config?.scoreParseType) {
     const lastObj = currentData.at(-1)
+    const value = lastObj[yAxisKey]
     return {
       value: parseScore(lastObj, config, filter),
-      ...getDesciptionFields(data, config, filter)
+      diff: formatDiff({
+        diff: value,
+        type: config?.diffType,
+      }),
     };
   }
   if (config?.scoreParseType === "sum") {
     const sum = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0)
     return {
       value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
-      ...getDesciptionFields(data, config, filter)
+      diff: formatDiff({
+        diff: sum,
+        type: config?.diffType,
+      }),
     }
   }
   if (config?.scoreParseType === "averageTime") {
     const average = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0) / currentData?.length
     return {
       value: parseSecondsForLabel(average, 1),
-      ...getDesciptionFields(data, config, filter)
+      diff: formatDiff({
+        diff: average,
+        type: config?.diffType,
+      }),
     }
   }
   if (config?.scoreParseType === "averagePercentage") {
     const average = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0) / currentData?.length
     return {
       value: `${(Number(average) * 100).toFixed(2)} %`,
-      ...getDesciptionFields(data, config, filter)
+      diff: formatDiff({
+        diff: average,
+        type: config?.diffType,
+      }),
     }
   }
 }

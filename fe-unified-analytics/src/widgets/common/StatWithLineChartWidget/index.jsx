@@ -100,11 +100,11 @@ const StatWithLineChartWidget = ({
               <LabelText>
                 {config?.parseDiffFromPrevious ? (
                   <>
-                    {!!score?.description && (
+                    {!!score?.diff?.text && (
                       <Description>
-                        {score?.diffIcon && (
+                        {score?.diff?.icon && (
                           <Icon
-                            name={score?.diffIcon}
+                            name={score?.diff?.icon}
                             alt={"diffIcon"}
                             style={{
                               marginRight: "0.25rem",
@@ -112,12 +112,12 @@ const StatWithLineChartWidget = ({
                           />
                         )}
                         {"  "}
-                        {score?.description}
+                        {score?.diff?.text}
                       </Description>
                     )}
                   </>
                 ) : (
-                  score?.description
+                  score?.diff?.text
                 )}
               </LabelText>
             </ChartScoreContainer>
