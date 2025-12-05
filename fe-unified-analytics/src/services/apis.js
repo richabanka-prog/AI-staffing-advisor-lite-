@@ -77,7 +77,7 @@ export const getSocialAnalyticsSuggestions = ({
   subaccountId,
   clientId
 }) => {
-  return unifiedServiceClient.get(`/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/segment-suggestions`, {
+  return unifiedServiceClient.get(`/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/suggestions`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },

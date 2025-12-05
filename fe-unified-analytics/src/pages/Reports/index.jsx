@@ -233,7 +233,7 @@ const Reports = ({
     useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID], selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE);
 
   const {
-    data: { data: segments = [] } = {},
+    data: { data: segmentSuggestions = {} } = {},
   } =
     useFetchSuggestions({
       accountId: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
@@ -589,8 +589,8 @@ const Reports = ({
   ])
 
   const handleFilterSearchTextChange = ({ filter, searchText }) => {
-    if (!filter?.key || !segments?.[filter?.key] || !selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) return
-    setSuggestions(segments[filter.key]?.filter(item => item.toLowerCase().includes(searchText.toLowerCase())))
+    if (!filter?.key || !segmentSuggestions?.[filter?.key] || !selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) return
+    setSuggestions(segmentSuggestions[filter.key]?.filter(item => item.toLowerCase().includes(searchText.toLowerCase())))
   }
 
   const handleTabChange = (tab) => {

@@ -56,7 +56,7 @@ const buildPayload = ({
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
-  const doesHaveGeography = [...columns.dimensions, ...columns.metrics]
+  const doesHaveGeography = !!filters?.state || !!filters?.country || [...columns.dimensions, ...columns.metrics]
     .flatMap(item => item.options)
     .some(item => item.key === "State" || item.key === "Country")
 

@@ -103,15 +103,22 @@ export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
     filter: item.key,
   }))
   campaignOptions.push({
+    name: "Campaign name",
+    key: "Campaign Name",
+    enabled: true,
+    field: "Campaign Name",
+    filter: "campaignName",
+  })
+  campaignOptions.push({
     name: "State",
-    key: "state",
+    key: "State",
     enabled: true,
     field: "state",
     filter: "state",
   })
   campaignOptions.push({
     name: "Country",
-    key: "country",
+    key: "Country",
     enabled: true,
     field: "country",
     filter: "country",
