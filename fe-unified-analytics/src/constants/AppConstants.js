@@ -488,12 +488,12 @@ export const DATE_OPTIONS = [
     display: "Last 30 days",
     getDateRange: () => {
       const today = endOfToday();
-      const thirtyDaysAgo = sub(today, { days: 30 });
+      const thirtyDaysAgo = sub(today, { days: 29 });
       return [thirtyDaysAgo, today];
     },
     getDateFilterString: () => {
       const today = endOfToday();
-      const thirtyDaysAgo = sub(today, { days: 30 });
+      const thirtyDaysAgo = sub(today, { days: 29 });
       return `${formatDate(thirtyDaysAgo, "start")} to ${formatDate(
         today,
         "end"
