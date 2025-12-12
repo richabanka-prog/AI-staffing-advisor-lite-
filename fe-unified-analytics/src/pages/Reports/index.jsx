@@ -757,16 +757,61 @@ const Reports = ({
         toggleInitialColumnsSet(true)
       }
     } else {
-      const config = REPORTS_CONFIG_MAP[selectedTab]
-      const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
-        .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
-      const defaultMetrics = config.DEFAULT_COLUMNS.metrics
-      const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
-      setColumnSelections({
-        dimensions: defaultDimensions,
-        metrics: defaultMetrics,
-        order
+      setColumnSelections(cols => {
+        if (!cols) {
+          const config = REPORTS_CONFIG_MAP[selectedTab]
+          const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
+            .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
+          const defaultMetrics = config.DEFAULT_COLUMNS.metrics
+          const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
+          return {
+            dimensions: defaultDimensions,
+            metrics: defaultMetrics,
+            order
+          }
+        }
+        const updatedColumns = {
+          dimensions: cols.dimensions,
+          metrics: cols.metrics.map(item => ({
+            ...item,
+            options: item.options
+              .filter(opt => {
+                if (!conversionMetrics?.length) return true
+                return !!conversionMetrics.flatMap(item => item.options).find(o => o.name === opt.name)
+              })
+              .map(opt => {
+                const option = conversionMetrics.flatMap(item => item.options).find(o => o.name === opt.name)
+                return { ...option }
+              })
+          })),
+          order: cols.order
+            .map(item => ({
+              ...item,
+              options: item.options
+                .filter(opt => {
+                  if (!conversionMetrics?.length || !dimensions?.length || !campaigns?.length) return true
+                  return !![...dimensions, ...conversionMetrics].flatMap(item => item.options).find(o => o.name === opt.name)
+                })
+                .map(opt => {
+                  const allOptions = [...dimensions, ...conversionMetrics].flatMap(item => item.options)
+                  const option = allOptions.find(o => o.name === opt.name)
+                  return { ...(option || opt) }
+                })
+            })),
+        }
+        toggleInitialColumnsSet(true)
+        return updatedColumns
       })
+      // const config = REPORTS_CONFIG_MAP[selectedTab]
+      // const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
+      //   .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
+      // const defaultMetrics = config.DEFAULT_COLUMNS.metrics
+      // const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
+      // setColumnSelections({
+      //   dimensions: defaultDimensions,
+      //   metrics: defaultMetrics,
+      //   order
+      // })
       toggleInitialColumnsSet(true)
     }
   }, [
@@ -805,6 +850,19 @@ const Reports = ({
   useEffect(() => {
     Mixpanel.trackEvent("Reports Screen Opened", {});
   }, []);
+
+  useEffect(() => {
+    const hasMetricsLoaded = conversionMetricsStatus === "success"
+    if (!hasMetricsLoaded) {
+      toggleInitialColumnsSet(false)
+    }
+  }, [
+    conversionMetricsStatus,
+  ])
+
+  useEffect(() => {
+    toggleInitialColumnsSet(false)
+  }, [JSON.stringify(campaigns), JSON.stringify(conversionMetrics)])
 
   useInterval(() => {
     if (conversionMetricsStatus === "success" && isDownloadInQueue && !!downloadFormat) {

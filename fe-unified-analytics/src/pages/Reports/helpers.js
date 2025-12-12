@@ -127,8 +127,8 @@ export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
 }
 
 export const getSocialAnalyticsDimensions = ({ campaigns }) => {
-  if (!campaigns?.length) return []
   const base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(item => item.title !== "Segments")
+  if (!campaigns?.length) return base
   const segments = campaigns.map(item => ({
     name: item.value,
     key: `Segment ${item.key?.split("segment")[1]}`,
