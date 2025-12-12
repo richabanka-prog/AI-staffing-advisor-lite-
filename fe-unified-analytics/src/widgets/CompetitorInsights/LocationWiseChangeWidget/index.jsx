@@ -3,6 +3,7 @@ import React, { useMemo, useState, useEffect } from 'react';
 import {
   LocationWiseChangeWidgetContainer,
   Header,
+  Body,
   ChartContainer,
   Dropdowns,
 } from './styles';
@@ -18,7 +19,7 @@ const LocationWiseChangeWidget = ({
   config,
   data,
   filters,
-  onTriggerLocalFilter
+  onFilterChange
 }) => {
   const [selections, setSelections] = useState(null);
 
@@ -46,10 +47,10 @@ const LocationWiseChangeWidget = ({
   }, [data, config])
 
   const handleFilterChange = (opt, filter) => {
-    if (!filter?.isTrigger) {
+    if (filter?.type !== "trigger") {
       setSelections({ ...selections, [filter?.name]: opt });
-    } else if (!!onTriggerLocalFilter) {
-      onTriggerLocalFilter({
+    } else if (!!onFilterChange) {
+      onFilterChange({
         field: filter?.updateKey,
         value: opt[filter.optionIdKey],
       });
@@ -59,7 +60,7 @@ const LocationWiseChangeWidget = ({
   useEffect(() => {
     if (!!config) {
       if (!!config?.filters?.length && !!Object.keys(filterOptions)?.length) {
-        const triggerFilters = config.filters.filter(item => !!item?.isTrigger)
+        const triggerFilters = config.filters.filter(item => item?.type === "trigger")
         const selections = triggerFilters.reduce((acc, item) => {
           const selection = filterOptions[item.name]?.find(opt => opt.key === filters?.[item.name]) || filterOptions[item.name][0]
           return {
@@ -98,18 +99,20 @@ const LocationWiseChangeWidget = ({
           )
         }
       </Header>
-      {
-        (!!chartOptions) && (
-          <ChartContainer>
-            <Chart options={chartOptions} />
-          </ChartContainer>
-        )
-      }
-      {
-        (!chartOptions) && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          (!!chartOptions) && (
+            <ChartContainer>
+              <Chart options={chartOptions} />
+            </ChartContainer>
+          )
+        }
+        {
+          (!chartOptions) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </LocationWiseChangeWidgetContainer>
   );
 }

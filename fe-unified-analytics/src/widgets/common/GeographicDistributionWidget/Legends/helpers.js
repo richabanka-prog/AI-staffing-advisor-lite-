@@ -68,14 +68,14 @@ const getDesciptionFields = (value, column, metricFilter) => {
 
 export const getDataValue = (dataItem, column, metricFilter, isPercentage = false) => {
   if (column.filterType === "metricFilter") {
-    const metricKey = column.metricKey;
+    const metricKey = column.key;
     const isPercentageKey = metricFilter?.type === "percentage"
     if (isPercentageKey) {
       return (!isPercentage ? dataItem[`${metricFilter[metricKey]}_converted`] : dataItem[metricFilter[metricKey]]);
     }
-    return dataItem[metricFilter[metricKey]]
+    return dataItem[metricFilter.key]
   }
-  return dataItem[column.metricKey] || 0;
+  return dataItem[column.key] || 0;
 };
 
 const getDescription = (value, column, metricFilter, currencyKey = CURRENCY_KEYS.DOLLAR) => {
@@ -122,8 +122,8 @@ export const filterData = (data, config, metricFilter, countryFilter) => {
   );
   const sorted = countryData.sort(
     (a, b) =>
-      b[metricFilter.metricKey] -
-      a[metricFilter.metricKey]
+      b[metricFilter.key] -
+      a[metricFilter.key]
   );
   const currentSorted = config?.parseFromPrevious
     ? sorted.filter(

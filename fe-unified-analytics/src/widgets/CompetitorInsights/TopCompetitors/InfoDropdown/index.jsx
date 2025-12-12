@@ -29,6 +29,8 @@ const InfoDropdown = ({
     return "bottom"
   })()
 
+  console.log({ parsedData })
+
   return (
     <InfoDropdownContainer>
       <ValueContainer

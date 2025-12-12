@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import {
   ApplyHiresWidgetContainer,
@@ -27,7 +27,7 @@ const ApplyHiresWidget = ({
     return constructChart({ data, config });
   }, [data, config]);
 
-  const legends = getLegends(config)
+  const legends = getLegends({ data, config })
 
   return (
     <ApplyHiresWidgetContainer isEmpty={!data?.length}>
@@ -41,40 +41,36 @@ const ApplyHiresWidget = ({
           )
         }
       </Header>
-      {
-        !!data?.length && !!chartOptions && (
-          <Body>
-            {
-              (!!chartOptions) && (
-                <>
-                  <ChartContainer>
-                    <Chart options={chartOptions} />
-                  </ChartContainer>
-                  {
-                    !!legends?.length && (
-                      <LegendsContainer>
-                        {
-                          legends.map(legend => (
-                            <Legend key={legend.name}>
-                              <LegendBullet color={legend.color} />
-                              <LegendText>{legend.name}</LegendText>
-                            </Legend>
-                          ))
-                        }
-                      </LegendsContainer>
-                    )
-                  }
-                </>
-              )
-            }
-          </Body>
-        )
-      }
-      {
-        (!data?.length || !chartOptions) && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          (!!data?.length && !!chartOptions) && (
+            <>
+              <ChartContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+              {
+                !!legends?.length && (
+                  <LegendsContainer>
+                    {
+                      legends.map(legend => (
+                        <Legend key={legend.name}>
+                          <LegendBullet color={legend.color} />
+                          <LegendText>{legend.name}</LegendText>
+                        </Legend>
+                      ))
+                    }
+                  </LegendsContainer>
+                )
+              }
+            </>
+          )
+        }
+        {
+          (!data?.length || !chartOptions) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </ApplyHiresWidgetContainer>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import { useState } from "react";
 
 import {
   VisitorsEngagementWidgetContainer,
@@ -41,45 +41,47 @@ const VisitorsEngagementWidget = ({
           )
         }
       </Header>
-      {
-        !!data?.length && (
-          <Body>
-            {
-              selectedTab === TAB_OPTIONS[0].name && (
-                <LineChartWithBreakupWidget
-                  data={data}
-                  config={{
-                    ...config,
-                    scoreKey: config?.scoreKeyVisitors,
-                    scoreParseType: config?.scoreParseTypeVisitors,
-                    scoreLabel: config.scoreLabelVisitors,
-                    title: "Visitors"
-                  }}
-                />
-              )
-            }
-            {
-              selectedTab === TAB_OPTIONS[1].name && (
-                <LineChartWithProgressStatsWidget
-                  data={data}
-                  config={{
-                    ...config,
-                    scoreKey: config?.scoreKeyEngagement,
-                    scoreParseType: config?.scoreParseTypeEngagement,
-                    scoreLabel: config.scoreLabelEngagement,
-                    title: "Score"
-                  }}
-                />
-              )
-            }
-          </Body>
-        )
-      }
-      {
-        !data?.length && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          !!data?.length && (
+            <>
+              {
+                selectedTab === TAB_OPTIONS[0].name && (
+                  <LineChartWithBreakupWidget
+                    data={data}
+                    config={{
+                      ...config,
+                      scoreKey: config?.scoreKeyVisitors,
+                      scoreParseType: config?.scoreParseTypeVisitors,
+                      scoreLabel: config.scoreLabelVisitors,
+                      title: "Visitors"
+                    }}
+                  />
+                )
+              }
+              {
+                selectedTab === TAB_OPTIONS[1].name && (
+                  <LineChartWithProgressStatsWidget
+                    data={data}
+                    config={{
+                      ...config,
+                      scoreKey: config?.scoreKeyEngagement,
+                      scoreParseType: config?.scoreParseTypeEngagement,
+                      scoreLabel: config.scoreLabelEngagement,
+                      title: "Score"
+                    }}
+                  />
+                )
+              }
+            </>
+          )
+        }
+        {
+          !data?.length && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </VisitorsEngagementWidgetContainer>
   );
 };

@@ -2,6 +2,7 @@ import CompetitorTrendWidget from "../../../../widgets/CompetitorInsights/Compet
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "competitorTrendTab", localKey: "tab" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -78,12 +79,11 @@ export const CONFIG = {
   "showTitle": false,
   "filterTargets": [
     {
-      "name": "tab",
-      "target": "trend_view.trend_view",
-      "value": "value",
-      "updateKey": "trend_view.trend_view"
+      "globalKey": "competitorTrendTab",
+      "localKey": "tab",
     }
   ],
+  tabUpdateKey: "competitorTrendTab",
   "recruitmentSpend": {
     "title": "Recruitment Spend",
     "xAxisKey": "Company",
@@ -101,10 +101,6 @@ export const CONFIG = {
       "comparison": 300,
       "trend": 300
     },
-    "chartHeightMobile": {
-      "comparison": 300,
-      "trend": 300
-    }
   },
   "marketShare": {
     "showTitle": false,
@@ -130,10 +126,6 @@ export const CONFIG = {
       "comparison": 350,
       "trend": 300
     },
-    "chartHeightMobile": {
-      "comparison": 300,
-      "trend": 300
-    }
   },
   "salary": {
     "title": "Salary",
@@ -155,10 +147,6 @@ export const CONFIG = {
       "comparison": 350,
       "trend": 300
     },
-    "chartHeightMobile": {
-      "comparison": 350,
-      "trend": 350
-    }
   }
 }
 

@@ -4,7 +4,7 @@ export const LineChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "1rem"};
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;

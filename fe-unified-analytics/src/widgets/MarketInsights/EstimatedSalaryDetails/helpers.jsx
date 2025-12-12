@@ -1,10 +1,7 @@
-import {
-  CURRENCY_SIGN_TO_KEY_MAP,
-  DEVICE_SIZES_PX,
-} from "../../../constants/AppConstants";
+import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
 
-export const getChartDataOptions = ({
+export const constructChart = ({
   currency,
   lowMarketCompensation,
   medianMarketCompensation,

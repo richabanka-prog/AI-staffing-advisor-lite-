@@ -1,12 +1,11 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 
 export const CurrentHiringPipelineWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   height: 100%;
   overflow: auto;
   flex: 1;
@@ -25,6 +24,13 @@ export const InfoText = styled.p`
   color: #6B7280;
   font-size: 0.8rem;
   font-weight: 500;
+`
+export const Body = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  height: 100%;
 `
 export const TableContainer = styled.div`
   background: #ffffff;
@@ -90,11 +96,3 @@ export const StatsValue = styled.p`
   font-size: 1.5rem;
   font-weight: 700;
 `
-export const EmptyContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;

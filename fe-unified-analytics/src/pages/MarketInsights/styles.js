@@ -71,7 +71,7 @@ export const TabsContainer = styled.div`
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
   padding: 1rem 0;
   height: 100%;
   overflow-y: scroll;

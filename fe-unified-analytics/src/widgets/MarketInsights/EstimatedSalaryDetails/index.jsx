@@ -1,7 +1,4 @@
-import React from "react";
-import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
-import HCBellcurve from "highcharts/modules/histogram-bellcurve";
+import { useMemo } from "react";
 
 import {
   EstimatedSalaryWidgetContainer,
@@ -10,18 +7,22 @@ import {
   LegendContainer,
   LegendItem,
   Marker,
-  ChartAndLegendContainer,
+  Body,
   SubtitleText,
 } from "./styles";
+
 import Title from "../../../components/common/Title";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import Chart from "../../../components/common/Chart";
+
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
-import { getChartDataOptions } from "./helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
-import EmptyText from "../../../components/common/EmptyText";
+import { constructChart } from "./helpers";
 
-HCBellcurve(Highcharts);
-
-const EstimatedSalaryWidget = ({ data, config, filters }) => {
+const EstimatedSalaryWidget = ({
+  data,
+  config,
+}) => {
   const dataToParse = data?.[0];
 
   const category = dataToParse?.[config?.locationKey] || "";
@@ -30,12 +31,12 @@ const EstimatedSalaryWidget = ({ data, config, filters }) => {
   const medianMarketCompensation = dataToParse?.[config?.medianSalaryKey];
   const highMarketCompensation = dataToParse?.[config?.highSalaryKey];
 
-  const chartDataOptions = getChartDataOptions({
+  const chartOptions = useMemo(() => constructChart({
     currency,
     lowMarketCompensation,
     medianMarketCompensation,
     highMarketCompensation,
-  });
+  }), [currency, lowMarketCompensation, medianMarketCompensation, highMarketCompensation]);
 
   return (
     <EstimatedSalaryWidgetContainer>
@@ -58,30 +59,12 @@ const EstimatedSalaryWidget = ({ data, config, filters }) => {
           </SubtitleText>
         )}
       </Header>
-      {!!dataToParse && (
-        <ChartAndLegendContainer>
-          {!!chartDataOptions ? (
-            <HighchartsReact
-              highcharts={Highcharts}
-              immutable
-              options={chartDataOptions}
-              containerProps={{ className: "highchart-container" }}
-            />
-          ) : (
-            <EmptyText
-              text="No data available"
-              style={{
-                color: "var(--Plain-Gray-400, #9FA6B2)",
-                textAlign: "center",
-                fontSize: "0.9rem",
-                fontWeight: 500,
-                position: "absolute",
-                top: "50%",
-                width: "-webkit-fill-available",
-              }}
-            />
-          )}
-          {!!config.legends && (
+      <Body>
+        {
+          !!chartOptions && <Chart options={chartOptions} />
+        }
+        {
+          !!config.legends && (
             <LegendContainer>
               {config.legends.map((item, index) => (
                 <LegendItem key={index}>
@@ -90,9 +73,14 @@ const EstimatedSalaryWidget = ({ data, config, filters }) => {
                 </LegendItem>
               ))}
             </LegendContainer>
-          )}
-        </ChartAndLegendContainer>
-      )}
+          )
+        }
+        {
+          (!chartOptions || !data?.length) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </EstimatedSalaryWidgetContainer>
   );
 };

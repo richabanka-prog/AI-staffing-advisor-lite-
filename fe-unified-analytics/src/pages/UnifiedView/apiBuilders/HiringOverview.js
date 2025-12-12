@@ -77,33 +77,28 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Hiring overview",
-  "singleRecord": true,
-  "recordPosition": "last",
-  "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
-  "isDiffIconRequired": true,
-  "descriptionDefaultText": "No change from previous period",
   "parseDiffFromPrevious": true,
   "prevCurrentKey": "Prev Current",
   "xAxisKey": "Event Date",
-  "dataConfig": [
+  "dataMap": [
     {
       "title": "Time to fill",
       "key": "Time to Fill",
-      "type": "averageDays",
+      "parseType": "averageDays",
       "diffType": "reverse"
     },
     {
       "title": "Time to hire",
       "key": "Time to Hire",
-      "type": "averageDays",
+      "parseType": "averageDays",
       "diffType": "reverse"
     },
     {
       "title": "Offer acceptance rate",
       "key": "Offer Acceptance Rate",
-      "type": "averagePercentage",
+      "parseType": "averagePercentage",
       "diffType": "normal"
     }
   ],

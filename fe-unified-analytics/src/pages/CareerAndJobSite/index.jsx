@@ -157,11 +157,11 @@ const CareerAndJobSite = () => {
 
   const apiResponse = selectedTab === TAB_OPTIONS[0]?.title ? useFetchCareerSiteWidgetsData(buildPayload({
     filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row)?.filter(widget => !widget.widgetId.startsWith("cs_time_distribution")),
+    widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,
   })) : useFetchJobSiteWidgetsData(buildPayload({
     filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row)?.filter(widget => !widget.widgetId.startsWith("cs_time_distribution")),
+    widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,
   }));
 

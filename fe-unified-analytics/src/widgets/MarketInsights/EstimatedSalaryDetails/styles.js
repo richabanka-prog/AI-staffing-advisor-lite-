@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const EstimatedSalaryWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 0.75rem 1.5rem;
+  padding: 1rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
@@ -45,12 +45,11 @@ export const Label = styled.div`
   white-space: nowrap;
 `;
 
-export const ChartAndLegendContainer = styled.div`
+export const Body = styled.div`
   width: 100%;
-
-  .highchart-container {
-    overflow: scroll !important;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 `;
 
 export const SubtitleText = styled.p`

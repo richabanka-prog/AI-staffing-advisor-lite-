@@ -78,7 +78,7 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Top competitors (% Change MoM)",
   "sortSelection": true,
-  "sortFilterKey": "top_competitors.sort_by",
+  "sortFilterKey": "topCompetitorsSort",
   "sortOptions": [
     {
       "key": "All",
@@ -103,9 +103,8 @@ export const CONFIG = {
   ],
   "filterTargets": [
     {
-      "name": "sort",
-      "target": "top_competitors.sort_by",
-      "value": "value"
+      "localKey": "sort",
+      "globalKey": "topCompetitorsSort",
     }
   ],
   "dateKey": "Market Share Month",

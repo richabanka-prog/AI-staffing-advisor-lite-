@@ -23,7 +23,6 @@ export const parseStatList = ({
           metric?.showDecimal || 2,
         )
       }
-      console.log({ current, config })
       return {
         title: metric.title,
         value: value,

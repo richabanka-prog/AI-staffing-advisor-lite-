@@ -5,7 +5,7 @@ export const ColumnChartWidgetContainer = styled.div`
   flex-direction: column;
   justify-content: space-between;
   gap: ${props => props.isEmpty ? "0" : "2rem"};
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.5rem;
   background: #FFFFFF;
   flex: 1;
   height: 100%;
@@ -15,6 +15,11 @@ export const Header = styled.div`
   align-items: center;
   gap: 1rem;
 `
+
+export const Body = styled.div`
+  flex: 1;
+`
+
 export const ChartContainer = styled.div`
 `
 

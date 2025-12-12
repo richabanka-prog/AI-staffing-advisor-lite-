@@ -1,10 +1,10 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 
 import {
   BarChartWidgetContainer,
   Header,
   ChartContainer,
-  ContentContainer
+  Body
 } from './styles';
 
 import Title from '../../../components/common/Title';
@@ -46,22 +46,22 @@ const BarChartWidget = ({
   }, [data, config, selections])
 
   const handleFilterChange = (opt, filter) => {
-    if (!filter?.isTrigger) {
-      setSelections({ ...selections, [filter?.name]: opt });
+    if (filter?.type !== "trigger") {
+      setSelections(sf => ({ ...sf, [filter?.name]: opt }));
     } else if (!!onFilterChange) {
       onFilterChange({
         field: filter?.updateKey,
         value: opt[filter.optionIdKey],
       });
     }
-  }
+  };
 
   useEffect(() => {
     if (!!config) {
       if (!!config?.filters?.length && !!Object.keys(filterOptions)?.length) {
         setSelections(prevSelections => {
           const selections = config.filters.reduce((acc, item) => {
-            if (!!item?.isTrigger) {
+            if (item?.type === "trigger") {
               acc[item.name] = filterOptions[item.name]?.find(opt => opt.key === filters?.[item.name]) || filterOptions[item.name][0]
             } else if (!prevSelections?.[item.name]) {
               acc[item.name] = filterOptions[item.name][0]
@@ -103,7 +103,7 @@ const BarChartWidget = ({
           </Header>
         )
       }
-      <ContentContainer>
+      <Body>
         {
           (!!data?.length && !!chartOptions) && (
             <ChartContainer>
@@ -116,7 +116,7 @@ const BarChartWidget = ({
             <WidgetEmptyState />
           )
         }
-      </ContentContainer>
+      </Body>
     </BarChartWidgetContainer>
   );
 }

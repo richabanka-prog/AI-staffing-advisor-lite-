@@ -1,9 +1,9 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
   SupplyDemandWidgetContainer,
   Header,
-  ContentContainer,
+  Body,
   StatsContainer,
   ChartContainer,
   Label,
@@ -11,21 +11,18 @@ import {
 
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
-import Tab from "../../../components/common/Tab";
-import EmptyText from "../../../components/common/EmptyText";
 import Stat from "./Stat";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { constructChartOptions } from "./helpers";
 import { formatDiff } from "../../../utils/formatters";
 import Mixpanel from "../../../services/MixPanel";
 
-const TAB_OPTIONS = [{ name: "Supply & Demand" }, { name: "Chart" }];
-
-const SupplyDemandWidget = ({ data, config }) => {
+const SupplyDemandWidget = ({
+  data,
+  config,
+}) => {
   const [isRatioChecked, toggleRatio] = useState(false);
-  const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS?.[0]?.name);
-
-  const tabViewRequired = false;
 
   const chartOptions = useMemo(() => {
     return constructChartOptions(data, config, isRatioChecked);
@@ -78,74 +75,53 @@ const SupplyDemandWidget = ({ data, config }) => {
       <Header>
         {config?.showTitle && <Title text={config?.title || ""} />}
       </Header>
-      {tabViewRequired && !!data?.length && (
-        <Tab
-          options={TAB_OPTIONS}
-          displayKey="name"
-          selected={selectedTab}
-          onTabChange={setSelectedTab}
-          tabOptionStyle={{ padding: "0 1.2rem" }}
-        />
-      )}
-      {!!data?.length ? (
-        <ContentContainer style={{ height: "100%" }}>
-          {(!tabViewRequired || selectedTab === TAB_OPTIONS?.[0].name) && (
-            <StatsContainer>
-              <Stat
-                icon="demand"
-                title="Supply"
-                count={currentMonthSupply}
-                label="Profiles"
-                diffIcon={supplyDiff?.icon}
-                description={supplyDiff?.text}
-              />
-              <Stat
-                icon="peopleGroup"
-                title="Demand"
-                count={currentMonthDemand}
-                label="Job postings"
-                diffIcon={demandDiff?.icon}
-                bgColor="#64B5F6"
-                description={demandDiff?.text}
-              />
-            </StatsContainer>
-          )}
-          {(!tabViewRequired || selectedTab === TAB_OPTIONS?.[1].name) && (
-            <ChartContainer>
-              {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-                <Label>
-                  <input
-                    type="checkbox"
-                    onChange={(e) => {
-                      toggleRatio(e.target.checked);
-                      Mixpanel.trackEvent("Market Insights Widget Action", {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
-                        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: e.target.checked ? "Selected" : "Unselected",
-                      });
-                    }}
-                  />
-                  Plot Supply/Demand ratio
-                </Label>
-              )}
-              {!!chartOptions && <Chart options={chartOptions} />}
-            </ChartContainer>
-          )}
-        </ContentContainer>
-      ) : (
-        <EmptyText
-          text="No supply & demand data available"
-          style={{
-            color: "var(--Plain-Gray-400, #9FA6B2)",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            fontWeight: 500,
-            position: "absolute",
-            top: "50%",
-            width: "-webkit-fill-available",
-          }}
-        />
-      )}
+      <Body>
+        <StatsContainer>
+          <Stat
+            icon="demand"
+            title="Supply"
+            count={currentMonthSupply}
+            label="Profiles"
+            diffIcon={supplyDiff?.icon}
+            description={supplyDiff?.text}
+          />
+          <Stat
+            icon="peopleGroup"
+            title="Demand"
+            count={currentMonthDemand}
+            label="Job postings"
+            diffIcon={demandDiff?.icon}
+            bgColor="#64B5F6"
+            description={demandDiff?.text}
+          />
+        </StatsContainer>
+        <ChartContainer>
+          {
+            !!config?.plotRatio && !!chartOptions && !!data?.length && (
+              <Label>
+                <input
+                  type="checkbox"
+                  onChange={(e) => {
+                    toggleRatio(e.target.checked);
+                    Mixpanel.trackEvent("Market Insights Widget Action", {
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
+                      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                      [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: e.target.checked ? "Selected" : "Unselected",
+                    });
+                  }}
+                />
+                Plot Supply/Demand ratio
+              </Label>
+            )
+          }
+          {!!chartOptions && <Chart options={chartOptions} />}
+        </ChartContainer>
+        {
+          (!chartOptions || !data?.length) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </SupplyDemandWidgetContainer>
   );
 };

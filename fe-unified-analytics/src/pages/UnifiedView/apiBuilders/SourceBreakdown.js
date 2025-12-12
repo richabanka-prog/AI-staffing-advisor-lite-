@@ -86,16 +86,21 @@ export const CONFIG = {
     "#9FA6B2"
   ],
   "labelKey": "Event Source",
-  "optionIdKey": "display",
-  "optionValueKey": "display",
-  "options": [
+  "filters": [
     {
-      "key": "Total Applies",
-      "display": "Total Applies"
-    },
-    {
-      "key": "Total Hires",
-      "display": "Total Hires"
+      "name": "metric",
+      "optionIdKey": "key",
+      "optionValueKey": "display",
+      "options": [
+        {
+          "key": "Total Applies",
+          "display": "Total applies"
+        },
+        {
+          "key": "Total Hires",
+          "display": "Total hires"
+        }
+      ],
     }
   ],
   "orientation": "vertical",

@@ -8,7 +8,7 @@ import {
 } from "./styles";
 
 import Title from "../../../components/common/Title";
-import Card from "./Card";
+import StatsCard from "../../../components/common/StatsCard";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseStatList } from "./helpers";
@@ -24,8 +24,6 @@ const StatListWidget = ({
 
   const orientation = config?.orientation || "vertical";
 
-  console.log({ metrics })
-
   return (
     <StatListWidgetContainer isEmpty={!metrics?.length}>
       <Header>
@@ -38,15 +36,18 @@ const StatListWidget = ({
           >
             {
               metrics.map((item, index) => (
-                <Card
-                  key={index}
+                <StatsCard
                   icon={item.icon}
                   title={item.title}
                   value={item.value}
-                  iconHeight={config?.iconHeight || 24}
-                  iconWidth={config?.iconWidth || 24}
-                  change={item.diff?.text}
-                  changeIcon={item.diff?.icon}
+                  actualValue={item.actualValue}
+                  description={item.diff?.text}
+                  key={index}
+                  diffIcon={item.diff?.icon || null}
+                  iconHeight={config?.iconHeight}
+                  iconWidth={config?.iconWidth}
+                  titleAtTop={config?.titleAtTop}
+                  showActualValueOnHover={true}
                 />
               ))
             }

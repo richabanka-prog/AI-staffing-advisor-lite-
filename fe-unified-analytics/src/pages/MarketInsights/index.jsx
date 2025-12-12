@@ -75,11 +75,14 @@ import {
   getOrderedWidgets,
   buildPayload,
   parseDownloadedFile,
+  getLocalFilters,
 } from "./helpers";
 
 import {
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
   DEVICE_SIZES_PX,
   LOOKER_FILTER_KEYS,
+  MARKET_INSIGHTS_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import {
@@ -358,6 +361,13 @@ const MarketInsights = () => {
       search: urlSearchParams,
     });
   }
+
+  useEffect(() => {
+    const config = selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS : COMPETITOR_INSIGHTS_IDENTIFIERS
+    if (!!metadata?.apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
+      setLocalFilters(getLocalFilters({ selectedTab }))
+    }
+  }, [metadata?.apiDashboards, selectedTab])
 
   useEffect(() => {
     if (categories?.length) {

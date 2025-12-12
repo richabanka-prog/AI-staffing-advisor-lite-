@@ -24,7 +24,7 @@ import Chart from "../../../components/common/Chart";
 
 import { DASHBOARD_MAP } from "../../../constants/AppConstants";
 import {
-  constructFunnelChart,
+  constructChart,
   parseFunnelData,
   isNullData,
   getTitleStyles,
@@ -39,6 +39,7 @@ const FunnelWidget = ({
   onDownload
 }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
+  const [chartWidth, setChartWidth] = useState(0);
 
   const chartData = useMemo(() => {
     if (!!data?.length && !!config) {
@@ -49,7 +50,7 @@ const FunnelWidget = ({
 
       const parsed = parseFunnelData(data, config?.dataConfig, filters?.sortOrder);
       const stats = parsed.stats;
-      const options = constructFunnelChart(parsed.parsedData, config);
+      const options = constructChart({ data: parsed.parsedData, config, onLoad: setChartWidth });
 
       return {
         stats,
@@ -58,7 +59,9 @@ const FunnelWidget = ({
     }
 
     return null;
-  }, [data, config, filters?.sortOrder]);
+  }, [data, config, filters?.sortOrder, setChartWidth]);
+
+  const statWidth = (chartWidth / chartData?.stats?.length)
 
   return (
     <FunnelContainer>
@@ -74,18 +77,18 @@ const FunnelWidget = ({
         {
           !!chartData?.stats?.length && (
             <StatsContainer
+              style={{ width: `${chartWidth}px` }}
               isNormalWidget={!!config?.viewMore}
             >
               {
                 !!chartData?.stats && (
-
                   chartData.stats.map((stat, index, self) => (
-                    <Stats key={stat.title}>
+                    <Stats key={stat.title} style={{ width: `${statWidth}px` }}>
                       <Tooltip text={stat.title} position="bottom">
                         <Title
                           title={stat.title}
                           text={stat.title}
-                          styles={getTitleStyles(self.length)}
+                          styles={getTitleStyles(self.length, statWidth)}
                         />
                       </Tooltip>
                       {stat.value !== 0 ? (

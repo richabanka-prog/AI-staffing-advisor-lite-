@@ -83,19 +83,28 @@ export const CONFIG = {
   "stateKey": "Event State",
   "hcKey": "Hc Key",
   "viewMore": false,
-  "showLegends": false,
+  "showLegends": true,
   "parseFromPrevious": true,
   "prevCurrentKey": "Prev Current",
   "progressBarColor": "#3F51B5",
   "showBanner": true,
-  "legendsTableColumns": [
+  legendsTableColumns: [
     {
       "display": "State",
       "filterType": "normal",
       "key": "Event State",
       "type": "string",
       "columnWidth": "20%",
-      "textAlign": "left",
+      "textAlign": "left"
+    },
+    {
+      "display": "dynamicTitle",
+      "filterType": "metricFilter",
+      key: "key",
+      "type": "number",
+      "isProgressValue": true,
+      "columnWidth": "50%",
+      "textAlign": "right"
     },
     {
       "display": "Trend",
@@ -104,9 +113,28 @@ export const CONFIG = {
       "type": "diff",
       "diffType": "percentage",
       "columnWidth": "30%",
-      "textAlign": "right",
+      "textAlign": "right"
     }
   ],
+  // "legendsTableColumns": [
+  //   {
+  //     "display": "State",
+  //     "filterType": "normal",
+  //     "key": "Event State",
+  //     "type": "string",
+  //     "columnWidth": "20%",
+  //     "textAlign": "left",
+  //   },
+  //   {
+  //     "display": "Trend",
+  //     "filterType": "metricFilter",
+  //     "key": "Diff",
+  //     "type": "diff",
+  //     "diffType": "percentage",
+  //     "columnWidth": "30%",
+  //     "textAlign": "right",
+  //   }
+  // ],
   "options": [
     {
       "key": "Unique Visitors",

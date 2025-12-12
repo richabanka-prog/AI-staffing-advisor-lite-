@@ -79,7 +79,7 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Page wise metrics",
   "sortSelection": true,
-  "sortFilterKey": "crm_engagement_rate.sort_by",
+  "sortFilterKey": "pageWiseMetricsSort",
   "columns": [
     {
       "title": "Page",
@@ -123,20 +123,20 @@ export const CONFIG = {
       "display": "All"
     },
     {
-      "key": "Low Open rate",
-      "display": "Low Open rate"
+      "key": "High Bounce Rate",
+      "display": "High bounce rate"
     },
     {
-      "key": "High Open rate",
-      "display": "High Open rate"
+      "key": "Low Bounce Rate",
+      "display": "Low bounce rate"
     },
     {
-      "key": "Low Click rate",
-      "display": "Low Click rate"
+      "key": "High Visitors",
+      "display": "High visitors"
     },
     {
-      "key": "High Click rate",
-      "display": "High Click rate"
+      "key": "Low Visitors",
+      "display": "Low visitors"
     }
   ],
   "filterTargets": [

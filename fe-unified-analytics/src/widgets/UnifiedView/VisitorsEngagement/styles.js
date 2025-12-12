@@ -10,7 +10,6 @@ export const VisitorsEngagementWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  /* padding: 0 1rem; */
   gap: ${props => props.isEmpty ? "0" : "1rem"};
   flex: 1;
   height: 100%;

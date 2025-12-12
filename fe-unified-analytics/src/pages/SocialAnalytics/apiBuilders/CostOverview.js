@@ -80,7 +80,7 @@ export const costOverviewConfig = {
   "parseDiffFromPrevious": true,
   "prevCurrentKey": "Prev Current",
   "xAxisKey": "Date",
-  "dataConfig": [
+  "dataMap": [
     {
       "title": "Total spend",
       "key": "Total Spend",

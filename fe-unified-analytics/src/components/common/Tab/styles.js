@@ -21,8 +21,8 @@ export const Option = styled.div`
     props.active
       ? "2px solid #283593"
       : props.disabled
-      ? "none"
-      : "2px solid #FFFFFF"};
+        ? "none"
+        : "2px solid #FFFFFF"};
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   display: flex;
   align-items: center;
@@ -32,7 +32,7 @@ export const Option = styled.div`
   &:hover {
     background-color: #edf2f7;
     border-bottom: ${(props) =>
-      props.active ? "2px solid #283593" : "2px solid #EDF2F7"};
+    props.active ? "2px solid #283593" : "2px solid #EDF2F7"};
   }
   ${(props) =>
     props.tabOptionStyle &&

@@ -49,7 +49,7 @@ export const constructChart = ({ data, config, selections }) => {
   const filters = config.filters
   if (!!filters?.length && !Object.keys(selections)?.length) return null
 
-  const filter = filters?.find(item => item.type === "trigger")
+  const filter = filters?.find(item => item.type !== "trigger")
   const selection = selections?.[filter?.name]
 
   const { xAxisKey } = config
@@ -116,7 +116,7 @@ export const constructChart = ({ data, config, selections }) => {
       categories,
       gridLineWidth: 0,
       lineWidth: 1,
-      lineColor: "#CBD5E0",
+      lineColor: "rgba(0, 0, 0, 0.12)",
     },
     tooltip: {
       useHTML: true,

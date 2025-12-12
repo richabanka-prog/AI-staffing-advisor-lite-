@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const GeographicDistributionContainer = styled.div`
   background: #ffffff;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
   height: 100%;

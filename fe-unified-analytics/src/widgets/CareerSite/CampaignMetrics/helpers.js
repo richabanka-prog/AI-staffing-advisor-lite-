@@ -32,6 +32,8 @@ export const parseData = (data, config, selection) => {
   const totalApplies = data.reduce((acc, item) => acc + parseFloat(item?.[config.applicationsKey] || 0), 0)
   const totalHires = data.reduce((acc, item) => acc + parseFloat(item?.[config.hiresKey] || 0), 0)
 
+  console.log({ totalSpend, totalApplies, totalHires })
+
   const spend = selection.key === config.defaultOption.key ? totalSpend : parseDataFromSelection(data, selection, config, config.spendKey)
   const applications = selection.key === config.defaultOption.key ? totalApplies : parseDataFromSelection(data, selection, config, config.applicationsKey)
   const hires = selection.key === config.defaultOption.key ? totalHires : parseDataFromSelection(data, selection, config, config.hiresKey)

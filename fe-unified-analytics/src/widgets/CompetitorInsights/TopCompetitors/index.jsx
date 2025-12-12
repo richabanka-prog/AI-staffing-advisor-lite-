@@ -22,7 +22,7 @@ const TopCompetitorWidget = ({
   config,
   data,
   filters,
-  onTriggerLocalFilter,
+  onFilterChange,
 }) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
@@ -33,8 +33,8 @@ const TopCompetitorWidget = ({
   }, [config, data]);
 
   const onSortFilterChange = (option) => {
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
+    if (onFilterChange) {
+      onFilterChange({
         field: config?.sortFilterKey,
         value: option?.key,
       });

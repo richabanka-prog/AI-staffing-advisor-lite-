@@ -71,6 +71,8 @@ export const constructChart = (data, config, filter) => {
         type: "datetime",
         tickLength: 0.8,
         tickInterval: TICK_INTERVAL_PER_DAY,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
           formatter: function () {
             const d = parseDateToCurrentTimezone(this.value, "T");
@@ -100,20 +102,6 @@ export const constructChart = (data, config, filter) => {
     legend: {
       enabled: false,
     },
-
-    plotOptions: {
-      line: {
-        marker: {
-          // enabled: false
-        },
-      },
-      series: {
-        label: {
-          // enabled: false
-        },
-      },
-    },
-
     series: [
       {
         name: config?.title,

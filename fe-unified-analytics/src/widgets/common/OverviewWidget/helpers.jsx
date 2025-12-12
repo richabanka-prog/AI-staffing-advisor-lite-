@@ -5,11 +5,9 @@ export const parseOverviewData = (data, config) => {
   if (!data) return []
   const currencyKey = getCurrencyKey([data]);
   return config?.metrics?.map(item => {
+    const diffValue = data[item?.diffKey];
     const fields = {
       title: item?.title || "",
-      diffValue: data[item?.diffKey],
-      diff: getDiffValue(data[item?.diffKey], item?.diffType) || "No change from previous period",
-      diffType: item?.diffType || "number",
       value: formatUAData({
         column: item.key,
         value: data[item?.key],
@@ -33,7 +31,7 @@ export const parseOverviewData = (data, config) => {
     return {
       ...fields,
       diff: formatDiff({
-        diff: fields.diffValue,
+        diff: diffValue,
         type: item?.diffType,
       })
     }

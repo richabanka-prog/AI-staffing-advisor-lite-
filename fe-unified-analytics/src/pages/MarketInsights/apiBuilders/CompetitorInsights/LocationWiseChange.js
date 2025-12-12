@@ -2,6 +2,8 @@ import LocationWiseChangeWidget from "../../../../widgets/CompetitorInsights/Loc
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "locationWiseChangesMetric", localKey: "metric" },
+  { globalKey: "locationWiseChangesCompetitor", localKey: "competitor" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -86,8 +88,8 @@ export const CONFIG = {
   "filters": [
     {
       "name": "metric",
-      "isTrigger": true,
-      "updateKey": "location_wise_change.location_wise_changes",
+      "type": "trigger",
+      "updateKey": "locationWiseChangesMetric",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "options": [
@@ -103,10 +105,10 @@ export const CONFIG = {
     },
     {
       "name": "competitor",
-      "isTrigger": true,
+      "type": "trigger",
       "getOptionsFromFilters": true,
       "optionsTargetKey": "competitors",
-      "updateKey": "location_wise_change.client_name",
+      "updateKey": "locationWiseChangesCompetitor",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "defaultOption": {
@@ -117,20 +119,28 @@ export const CONFIG = {
   ],
   "filterTargets": [
     {
-      "name": "metric",
-      "target": "location_wise_change.location_wise_changes",
-      "value": "value"
+      "globalKey": "locationWiseChangesMetric",
+      "localKey": "metric"
     },
     {
-      "name": "competitors",
-      "target": "location_wise_change.competitors",
-      "value": "value"
-    },
-    {
-      "name": "competitor",
-      "target": "location_wise_change.client_name",
-      "value": "value"
+      "globalKey": "locationWiseChangesCompetitor",
+      "localKey": "competitor"
     }
+    // {
+    //   "name": "metric",
+    //   "target": "location_wise_change.location_wise_changes",
+    //   "value": "value"
+    // },
+    // {
+    //   "name": "competitors",
+    //   "target": "location_wise_change.competitors",
+    //   "value": "value"
+    // },
+    // {
+    //   "name": "competitor",
+    //   "target": "location_wise_change.client_name",
+    //   "value": "value"
+    // }
   ],
   "colors": [
     "#7681E8",

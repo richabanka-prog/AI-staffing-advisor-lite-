@@ -1,13 +1,10 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { TabContainer, Option } from "../../../components/common/Tab/styles";
-import { Text } from "../../../components/common/Title/styles";
+import styled from "styled-components";
 
 export const ApplyHiresWidgetContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   gap: ${props => props.isEmpty ? "0" : "2rem"};
   flex: 1;
   height: 100%;

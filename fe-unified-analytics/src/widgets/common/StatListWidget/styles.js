@@ -1,12 +1,12 @@
 import styled from "styled-components";
-import { StatsContainer as StatsCardContainer } from "./Card/styles";
+import { StatsContainer as StatsCardContainer, StatsCardContainer as StatsCardContainerWrapper } from "../../../components/common/StatsCard/styles";
 
 export const StatListWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "1.4rem"};
-  padding: 20px 24px;
+  padding: 1rem 1.5rem;
   height: 100%;
 `;
 export const Header = styled.div``;
@@ -22,7 +22,13 @@ export const StatsContainer = styled.div`
   padding-left: 1rem;
 
   ${StatsCardContainer} {
-    gap: 0.2rem;
+    gap: 0;
+  }
+
+  ${StatsCardContainerWrapper} {
+    flex: 1;
+    align-items: center;
+    align-self: auto;
   }
 `;
 

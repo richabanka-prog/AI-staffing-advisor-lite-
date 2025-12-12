@@ -4,7 +4,7 @@ export const TrafficAndReachContainer = styled.div`
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.5rem;
   gap: ${props => props.isEmpty ? "0" : "2rem"};
   flex:1;
   height: 100%;

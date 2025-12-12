@@ -45,7 +45,7 @@ export const ToggleText = styled.p`
   font-weight: 500;
   text-transform: capitalize;
 `
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;

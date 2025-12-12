@@ -1,23 +1,23 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import {
   CurrentHiringPipelineWidgetContainer,
   Header,
   TableContainer,
+  Body,
   StatsContainer,
   Stat,
   StatsTitle,
   StatsValue,
-  EmptyContainer,
   InfoContainer,
   InfoText
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
-import EmptyText from "../../../components/common/EmptyText";
 import Icon from "../../../components/common/Icon";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { getColumns, getStats, parseTableData } from "./helpers";
 
@@ -50,44 +50,44 @@ const CurrentHiringPipelineWidget = ({
           }
         </InfoContainer>
       </Header>
-      {
-        !!data?.length && (
-          <>
-            <StatsContainer>
-              <Stat>
-                <StatsTitle>Open jobs</StatsTitle>
-                <StatsValue>{stats?.openReq}</StatsValue>
-              </Stat>
-              <Stat>
-                <StatsTitle>Candidates</StatsTitle>
-                <StatsValue>{stats?.activeCandidates}</StatsValue>
-              </Stat>
-              <Stat>
-                <StatsTitle>Estimated hires from pipeline</StatsTitle>
-                <StatsValue>{stats?.estimatedHire}</StatsValue>
-              </Stat>
-            </StatsContainer>
-            {
-              !!columns?.length && (
-                <TableContainer>
-                  <DataTable
-                    data={tableData.slice(1)}
-                    columns={columns}
-                    headerOptionsEnabled={false}
-                  />
-                </TableContainer>
-              )
-            }
-          </>
-        )
-      }
-      {
-        !data?.length && (
-          <EmptyContainer>
-            <EmptyText text="No data available" />
-          </EmptyContainer>
-        )
-      }
+      <Body>
+        {
+          !!data?.length && (
+            <>
+              <StatsContainer>
+                <Stat>
+                  <StatsTitle>Open jobs</StatsTitle>
+                  <StatsValue>{stats?.openReq}</StatsValue>
+                </Stat>
+                <Stat>
+                  <StatsTitle>Candidates</StatsTitle>
+                  <StatsValue>{stats?.activeCandidates}</StatsValue>
+                </Stat>
+                <Stat>
+                  <StatsTitle>Estimated hires from pipeline</StatsTitle>
+                  <StatsValue>{stats?.estimatedHire}</StatsValue>
+                </Stat>
+              </StatsContainer>
+              {
+                !!columns?.length && (
+                  <TableContainer>
+                    <DataTable
+                      data={tableData.slice(1)}
+                      columns={columns}
+                      headerOptionsEnabled={false}
+                    />
+                  </TableContainer>
+                )
+              }
+            </>
+          )
+        }
+        {
+          (!data?.length) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </CurrentHiringPipelineWidgetContainer>
   );
 };

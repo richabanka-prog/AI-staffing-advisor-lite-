@@ -12,11 +12,7 @@ import {
   Label,
   EmptyData,
   CalulatedInfo,
-  DescriptionIcon,
   Description,
-  TooltipText,
-  SubMetricValue,
-  StatValueContainer,
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
@@ -73,36 +69,18 @@ const OverviewWidget = ({ data, config, onDownload }) => {
                       </StatTitle>
                     </StatDescription>
                     <StatValue>
-                      {!!item?.actualValue ? (
-                        <Tooltip text={<TooltipText>{item?.actualValue}</TooltipText>} position="left">
-                          {item?.value || <EmptyData>No data</EmptyData>}
-                        </Tooltip>
-                        {item?.subMetricValue && (
-                        <SubMetricValue>
-                          ({item.subMetricValue})
-                        </SubMetricValue>
-                      )}
-                    </StatValueContainer>
-                    ) : (
-                    <EmptyData>No data</EmptyData>
-                    )
-                    ) : item?.value ? (
-                    <StatValueContainer>
-                      {item.value}
-                      {item?.subMetricValue && (
-                        <SubMetricValue>{item.subMetricValue}</SubMetricValue>
-                      )}
-                    </StatValueContainer>
-                    ) : (
-                    <EmptyData>No data</EmptyData>
-                  )}
-                  </StatValue>
-              </Stat>
-          ))}
-      </StatsContainer>
-        )}
-    </Body>
-    </OverviewWidgetContainer >
+                      <Tooltip text={item?.actualValue || item?.value || "No data"} position="left">
+                        {item?.value || <EmptyData>No data</EmptyData>}
+                      </Tooltip>
+                    </StatValue>
+                  </Stat>
+                ))
+              }
+            </StatsContainer>
+          )
+        }
+      </Body>
+    </OverviewWidgetContainer>
   );
 };
 

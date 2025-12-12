@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import {
   SourcingEfficiencyWidgetContainer,
@@ -52,42 +52,54 @@ const SourcingEfficiencyWidget = ({
           )
         }
       </Header>
-      {!!chartOptions && !!data?.length && !!isValid && (
-        <Body>
-          <StatsContainer>
-            <StatsCard
-              title={stats?.[0].title}
-              value={stats?.[0].value || "N/A"}
-              description={stats?.[0].diff?.text}
-              diffIcon={stats?.[0].diff?.icon}
-            />
-            <StatsCard
-              title={stats?.[1].title}
-              value={stats?.[1].value || "N/A"}
-              description={stats?.[1].diff?.text}
-              diffIcon={stats?.[1].diff?.icon}
-            />
-          </StatsContainer>
-          <ChartContainer>
-            <Chart options={chartOptions} />
-          </ChartContainer>
-          {!!legends?.length && (
+      <Body>
+        {
+          (!!chartOptions && !!data?.length && !!isValid) && (
+            <>
+              <StatsContainer>
+                <StatsCard
+                  title={stats?.[0].title}
+                  value={stats?.[0].value || "N/A"}
+                  description={stats?.[0].diff?.text}
+                  diffIcon={stats?.[0].diff?.icon}
+                />
+                <StatsCard
+                  title={stats?.[1].title}
+                  value={stats?.[1].value || "N/A"}
+                  description={stats?.[1].diff?.text}
+                  diffIcon={stats?.[1].diff?.icon}
+                />
+              </StatsContainer>
+              <ChartContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+            </>
+          )
+        }
+        {
+          (!!legends?.length) && (
             <LegendsContainer>
-              {legends.map((legend) => (
-                <Legend key={legend.name}>
-                  <LegendBullet color={legend.color} />
-                  <LegendText>{legend.name}</LegendText>
-                </Legend>
-              ))}
+              {
+                legends.map((legend) => (
+                  <Legend key={legend.name}>
+                    <LegendBullet color={legend.color} />
+                    <LegendText>{legend.name}</LegendText>
+                  </Legend>
+                ))
+              }
             </LegendsContainer>
-          )}
-          <Banner>
-            <Icon name="info" alt="info" />
-            {getBannerText(data, config)}
-          </Banner>
-        </Body>
-      )}
-      {(!data?.length || !chartOptions || !isValid) && <WidgetEmptyState />}
+          )
+        }
+        <Banner>
+          <Icon name="info" alt="info" />
+          {getBannerText(data, config)}
+        </Banner>
+        {
+          (!data?.length || !chartOptions || !isValid) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </SourcingEfficiencyWidgetContainer>
   );
 };

@@ -5,7 +5,7 @@ export const CampaignMetricsWidgetContainer = styled.div`
   flex-direction: column;
   justify-content: space-between;
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.5rem;
   background: #FFFFFF;
   flex: 1;
   height: 100%;

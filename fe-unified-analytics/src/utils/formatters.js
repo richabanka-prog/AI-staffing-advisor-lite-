@@ -5,7 +5,6 @@ export const formatDiff = ({
   type = "normal",
   defaultDescription = "No change from previous period"
 }) => {
-  console.log({ diff, type })
   if (diff === 0) {
     return {
       text: defaultDescription

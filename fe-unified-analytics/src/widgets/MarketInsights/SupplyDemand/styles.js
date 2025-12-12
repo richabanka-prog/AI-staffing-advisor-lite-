@@ -1,20 +1,20 @@
 import styled from "styled-components";
 
 export const SupplyDemandWidgetContainer = styled.div`
-  padding: 0.75rem 1.5rem;
+  padding: 1rem 1.5rem;
   background: #ffffff;
   border-radius: 0.5rem;
-  padding-top: 0.75rem;
   flex: 1;
   height: 100%;
 
 `;
 export const Header = styled.div``;
 
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   gap: 1.5rem;
   flex: 1;
+  height: 100%;
 `;
 export const StatsContainer = styled.div`
   display: flex;

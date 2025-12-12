@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import {
   DonutChartWidgetContainer,
@@ -54,26 +54,32 @@ const DonutChartWidget = ({
           )
         }
       </Header>
-      {!!chartOptions && !!data?.length && !isEmptyData && (
-        <Body orientation={orientation}>
-          <ChartContainer>
-            <Chart options={chartOptions} />
-          </ChartContainer>
-          <LegendsContainer>
-            {!!legends?.length &&
-              legends.map((legend) => (
-                <Legend key={legend.label}>
-                  <Marker color={legend.color} />
-                  <Label>{legend.label}</Label>
-                </Legend>
-              ))}
-          </LegendsContainer>
-        </Body>
-      )}
-      {(!data?.length || !chartOptions || isEmptyData) && (
-        <WidgetEmptyState />
-      )}
-    </DonutChartWidgetContainer>
+      <Body orientation={orientation}>
+        {
+          !!chartOptions && !!data?.length && !isEmptyData && (
+            <>
+              <ChartContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+              <LegendsContainer>
+                {!!legends?.length &&
+                  legends.map((legend) => (
+                    <Legend key={legend.label}>
+                      <Marker color={legend.color} />
+                      <Label>{legend.label}</Label>
+                    </Legend>
+                  ))}
+              </LegendsContainer>
+            </>
+          )
+        }
+        {
+          (!data?.length || !chartOptions || isEmptyData) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body >
+    </DonutChartWidgetContainer >
   );
 };
 

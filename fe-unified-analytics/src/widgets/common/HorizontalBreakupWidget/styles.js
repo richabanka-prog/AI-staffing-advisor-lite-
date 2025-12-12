@@ -5,7 +5,7 @@ export const HorizontalBreakupWidgetContainer = styled.div`
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   justify-content: space-between;
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.5rem;
   background: #ffffff;
   height: 100%;
   flex: 1;
@@ -16,14 +16,14 @@ export const Header = styled.div`
   align-items: center;
   gap: 1rem;
 `;
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   justify-content: center;
   flex: 1;
 `
-export const ChartWrapper = styled.div`
+export const ChartContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => !props.hasDescription ? "1.5rem" : "4rem"};

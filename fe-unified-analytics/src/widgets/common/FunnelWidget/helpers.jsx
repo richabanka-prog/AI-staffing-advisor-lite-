@@ -20,12 +20,12 @@ const COMPLETE_DATA_COLORS = [
   "#C5E08C",
 ];
 
-export const getTitleStyles = (count) => {
+export const getTitleStyles = (count, size) => {
   if (count <= 4) return {}
   return {
     overflow: "hidden",
     wordBreak: "break-all",
-    width: "110px",
+    width: `calc(${size}px - 2rem)`,
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   };
@@ -140,19 +140,35 @@ const getSeriesData = (data, config) => {
   return seriesData;
 };
 
-export const constructFunnelChart = (data, config) => {
+export const constructChart = ({ data, config, onLoad }) => {
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {
     chart: {
       height: config?.chartHeight || 220,
-      margin: 0,
+      spacing: [0, 0, 0, 0],
+      margin: [0, 0, 0, 0],
+      plotBorderWidth: 0,
+      events: {
+        render() {
+          onLoad(this.plotSizeX)
+        },
+      }
     },
     title: {
       text: "",
     },
     xAxis: {
-      visible: false,
+      plotLines: data.map((item, index) => ({
+        value: index + 1,
+        color: "#CBD5E0",
+        width: 1,
+      })),
+      lineWidth: 0,
+      tickLength: 0,
+      minPadding: 0,
+      maxPadding: 0,
+      gridLineWidth: 0,
       legend: {
         enabled: false,
       },

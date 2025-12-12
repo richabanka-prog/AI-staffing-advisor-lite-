@@ -20,7 +20,7 @@ const TableWidget = ({
   config,
   data,
   filters,
-  onTriggerLocalFilter,
+  onFilterChange,
 }) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
@@ -31,8 +31,8 @@ const TableWidget = ({
   }, [config]);
 
   const onSortFilterChange = (option) => {
-    if (onTriggerLocalFilter) {
-      onTriggerLocalFilter({
+    if (onFilterChange) {
+      onFilterChange({
         field: config?.sortFilterKey,
         value: option?.key,
       });
@@ -54,7 +54,7 @@ const TableWidget = ({
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {
-          (!!config?.sortSelection && !!data?.length) && (
+          (!!config?.sortSelection) && (
             <Filters
               options={config?.sortOptions}
               selected={sortSelection}

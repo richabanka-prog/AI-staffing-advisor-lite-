@@ -101,6 +101,21 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (dataMap?.parseType === "calculate") {
     parsed = calculateAggregatedValue(current, dataMap)
   }
+
+  if (dataMap?.parseType === "averageTime") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+    parsed = parseSecondsForLabel(average)
+  }
+  if (dataMap?.parseType === "averageDays") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+    const days = parseInt(average / 24)
+    const hours = parseInt(average % 24)
+    parsed = `${days}d, ${hours}hrs`
+  }
+  if (dataMap?.parseType === "averagePercentage") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+    parsed = `${formatNumberThousandSeparatedWithoutCurrency(average)}%`
+  }
   // type: number, currency
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0, 2);
@@ -121,6 +136,7 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
     )
   }
 
+  return parsed
 }
 
 const getSubMetricValue = (data, config, dataMap, currency = "usd") => {
@@ -174,6 +190,21 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (dataMap?.parseType === "calculate") {
     parsed = calculateAggregatedValue(current, dataMap)
   }
+
+  if (dataMap?.parseType === "averageTime") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+    parsed = parseSecondsForLabel(average)
+  }
+  if (dataMap?.parseType === "averageDays") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+    const days = parseInt(average / 24)
+    const hours = parseInt(average % 24)
+    parsed = `${days}d, ${hours}hrs`
+  }
+  if (dataMap?.parseType === "averagePercentage") {
+    const average = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
+    parsed = `${formatNumberThousandSeparatedWithoutCurrency(average)}%`
+  }
   // type: number, currency
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed)
@@ -191,6 +222,7 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
       column: dataMap?.key
     })
   }
+  return parsed
 }
 
 export const parseData = (data, config) => {
@@ -199,7 +231,7 @@ export const parseData = (data, config) => {
 
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return null
-  const parsedData = config?.dataConfig.map((item) => {
+  const parsedData = config?.dataMap.map((item) => {
     const fields = {
       title: item?.title || "",
       value: parseValueForCurrent(data, config, item, currency) || "N/A",

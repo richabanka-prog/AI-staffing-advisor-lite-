@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   PieChartWidgetContainer,
@@ -157,31 +157,39 @@ const PieChartWidget = ({
           )
         }
       </Header>
-      {(!!config?.showStat && !!data?.length) && (
-        <StatContainer>
-          <StatValue>{config?.scoreKey ? score?.value : ""}</StatValue>
-          <StatLabel>{config?.statLabel}</StatLabel>
-        </StatContainer>
-      )}
-      {!!chartOptions && !!data?.length && !isEmptyData && (
-        <Body orientation={orientation}>
-          <ChartContainer>
-            <Chart options={chartOptions} />
-          </ChartContainer>
-          <LegendsContainer orientation={orientation} length={legends?.length}>
-            {!!legends?.length &&
-              legends.map((legend) => (
-                <Legend key={legend.label}>
-                  <Marker color={legend.color} />
-                  <Label>{legend.label}</Label>
-                </Legend>
-              ))}
-          </LegendsContainer>
-        </Body>
-      )}
-      {(!data?.length || !chartOptions || isEmptyData) && (
-        <WidgetEmptyState />
-      )}
+      <Body orientation={orientation}>
+        {
+          (!!config?.showStat && !!data?.length) && (
+            <StatContainer>
+              <StatValue>{config?.scoreKey ? score?.value : ""}</StatValue>
+              <StatLabel>{config?.statLabel}</StatLabel>
+            </StatContainer>
+          )
+        }
+        {
+          (!!chartOptions && !!data?.length && !isEmptyData) && (
+            <>
+              <ChartContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+              <LegendsContainer orientation={orientation} length={legends?.length}>
+                {!!legends?.length &&
+                  legends.map((legend) => (
+                    <Legend key={legend.label}>
+                      <Marker color={legend.color} />
+                      <Label>{legend.label}</Label>
+                    </Legend>
+                  ))}
+              </LegendsContainer>
+            </>
+          )
+        }
+        {
+          (!data?.length || !chartOptions || isEmptyData) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </PieChartWidgetContainer>
   );
 };

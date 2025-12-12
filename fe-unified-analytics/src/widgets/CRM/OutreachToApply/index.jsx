@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   OutreachToApplyWidgetContainer,
   Header,
-  ContentContainer,
+  Body,
   LabelWithValueContainer,
   LabelText,
   ValueText,
@@ -117,21 +117,6 @@ const OutreachToApplyWidget = ({
     setCampaignList(parseCampaigns(filters?.campaigns));
   }, [filters]);
 
-  // useEffect(() => {
-  //   if (campaignList?.length > 1) {
-  //     const filterKey =
-  //       filters?.[config?.filterTargetKey1] === SELECT_ALL_KEY
-  //         ? ""
-  //         : filters?.[config?.filterTargetKey1];
-  //     const selectedFilterTarget = campaignList?.find(
-  //       (obj) => obj?.key === filterKey
-  //     );
-  //     setSelectedCampaign(selectedFilterTarget?.key);
-  //   }
-  // }, [filters, campaignList, config]);
-
-  console.log({ parsedData })
-
   return (
     <OutreachToApplyWidgetContainer isEmpty={!data?.length || !config || !parsedData}>
       <Header>
@@ -157,81 +142,87 @@ const OutreachToApplyWidget = ({
             />
           )}
       </Header>
-      {
-        !!data?.length && !!config && !!parsedData ? (
-          <ContentContainer>
-            <LabelWithValueContainer>
-              <ContentTitleText>Campaigns :</ContentTitleText>
-              <ContentValueText>{getCampaignCount()}</ContentValueText>
-            </LabelWithValueContainer>
-            <StatsGroupContainer>
-              {!!parsedData &&
-                parsedData.map((item) => (
-                  <StatsContainer key={item.label}>
-                    <LabelWithValueContainer vertical>
-                      <LabelText>{item.label}</LabelText>
-                      <ValueText>{item.value}</ValueText>
-                    </LabelWithValueContainer>
-                    <DiffProgressBarContainer>
-                      <DiffFromLastMonthContainer>
-                        {!!item.diff?.icon && (
-                          <Icon name={item.diff?.icon} alt={item.diff?.icon} />
-                        )}{" "}
-                        <DiffFromLastMonthText>
-                          {item?.diff?.text}
-                        </DiffFromLastMonthText>{" "}
-                      </DiffFromLastMonthContainer>
-                      <ProgressBar
-                        value={item.progress}
-                        color={item.color}
-                        baseBarStyle={{ height: "0.75rem" }}
-                        progressBarStyle={{
-                          height: "0.75rem",
-                        }}
-                      />
-                    </DiffProgressBarContainer>
-                    <StatsWithIconContainer>
-                      <Icon
-                        name={config?.icons?.email}
-                        height="16"
-                        width="16"
-                        alt="email"
-                      />
-                      <LabelTextPercentage>
-                        {item.emailPercentage}
-                      </LabelTextPercentage>
-                      <LabelTextValue>
-                        {formatNumberThousandSeparatedWithoutCurrency(
-                          item.emailValue
-                        )}
-                      </LabelTextValue>
-                    </StatsWithIconContainer>
-                    {!!item?.showSMSValues && (
+      <Body>
+        {
+          (!!data?.length && !!config && !!parsedData) && (
+            <>
+              <LabelWithValueContainer>
+                <ContentTitleText>Campaigns :</ContentTitleText>
+                <ContentValueText>{getCampaignCount()}</ContentValueText>
+              </LabelWithValueContainer>
+              <StatsGroupContainer>
+                {!!parsedData &&
+                  parsedData.map((item) => (
+                    <StatsContainer key={item.label}>
+                      <LabelWithValueContainer vertical>
+                        <LabelText>{item.label}</LabelText>
+                        <ValueText>{item.value}</ValueText>
+                      </LabelWithValueContainer>
+                      <DiffProgressBarContainer>
+                        <DiffFromLastMonthContainer>
+                          {!!item.diff?.icon && (
+                            <Icon name={item.diff?.icon} alt={item.diff?.icon} />
+                          )}{" "}
+                          <DiffFromLastMonthText>
+                            {item?.diff?.text}
+                          </DiffFromLastMonthText>{" "}
+                        </DiffFromLastMonthContainer>
+                        <ProgressBar
+                          value={item.progress}
+                          color={item.color}
+                          baseBarStyle={{ height: "0.75rem" }}
+                          progressBarStyle={{
+                            height: "0.75rem",
+                          }}
+                        />
+                      </DiffProgressBarContainer>
                       <StatsWithIconContainer>
                         <Icon
-                          name={config?.icons?.mobile}
+                          name={config?.icons?.email}
                           height="16"
                           width="16"
                           alt="email"
                         />
                         <LabelTextPercentage>
-                          {item.smsPercentage}
+                          {item.emailPercentage}
                         </LabelTextPercentage>
                         <LabelTextValue>
                           {formatNumberThousandSeparatedWithoutCurrency(
-                            item.smsValue
+                            item.emailValue
                           )}
                         </LabelTextValue>
                       </StatsWithIconContainer>
-                    )}
-                  </StatsContainer>
-                ))
-              }
-            </StatsGroupContainer>
-          </ContentContainer>
-        ) : (
-          <WidgetEmptyState />
-        )}
+                      {!!item?.showSMSValues && (
+                        <StatsWithIconContainer>
+                          <Icon
+                            name={config?.icons?.mobile}
+                            height="16"
+                            width="16"
+                            alt="email"
+                          />
+                          <LabelTextPercentage>
+                            {item.smsPercentage}
+                          </LabelTextPercentage>
+                          <LabelTextValue>
+                            {formatNumberThousandSeparatedWithoutCurrency(
+                              item.smsValue
+                            )}
+                          </LabelTextValue>
+                        </StatsWithIconContainer>
+                      )}
+                    </StatsContainer>
+                  ))
+                }
+              </StatsGroupContainer>
+            </>
+          )
+        }
+        {
+          (!data?.length || !config || !parsedData) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </OutreachToApplyWidgetContainer>
   );
 };

@@ -1,12 +1,11 @@
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 
 import {
   AiBadge,
   Badge,
   Header,
-  ContentContainer,
+  Body,
   UpdateContent,
-  UpdateDescription,
   UpdateItem,
   UpdatesContainer,
   UpdateTitle,
@@ -18,7 +17,6 @@ import Icon from '../../../components/common/Icon'
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState'
 
 import { parseUpdates } from './helpers'
-
 
 const Updates = ({
   data,
@@ -51,28 +49,26 @@ const Updates = ({
           )
         }
       </Header>
-      {
-        !!data?.length && (
-          <ContentContainer>
-            {
-              updates.map((update) => (
-                <UpdateItem key={JSON.stringify(update)}>
-                  <Icon name="ai-small" />
-                  <UpdateContent>
-                    <UpdateTitle>{update.title}</UpdateTitle>
-                    {update.type.getDescription(update.data, config, update.index)}
-                  </UpdateContent>
-                </UpdateItem>
-              ))
-            }
-          </ContentContainer>
-        )
-      }
-      {
-        (!data?.length) && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          (!!data?.length && !!updates?.length) && (
+            updates.map((update) => (
+              <UpdateItem key={JSON.stringify(update)}>
+                <Icon name="ai-small" />
+                <UpdateContent>
+                  <UpdateTitle>{update.title}</UpdateTitle>
+                  {update.type.getDescription(update.data, config, update.index)}
+                </UpdateContent>
+              </UpdateItem>
+            ))
+          )
+        }
+        {
+          (!data?.length || !updates?.length) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </UpdatesContainer>
   )
 }

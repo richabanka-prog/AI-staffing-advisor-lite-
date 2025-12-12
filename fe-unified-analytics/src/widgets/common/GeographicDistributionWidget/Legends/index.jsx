@@ -18,7 +18,6 @@ const Legends = ({ data, config, metricFilter, countryFilter }) => {
     metricFilter,
     countryFilter,
   });
-
   const totalData = getTotalData(data, config, metricFilter, countryFilter);
 
   return (

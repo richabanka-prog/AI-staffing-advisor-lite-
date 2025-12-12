@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import {
   CompetitorTrendWidgetContainer,
   Header,
-  ContentContainer,
+  Body,
   ToggleContainer,
   ToggleText,
 } from "./styles.js";
@@ -22,16 +22,15 @@ const CompetitorTrendWidget = ({
   data,
   config,
   filters,
-  onTriggerLocalFilter
+  onFilterChange
 }) => {
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0].name)
   const [chartType, setChartType] = useState(CHART_TYPES[0])
 
   const onTabChange = (opt) => {
-    if (!!onTriggerLocalFilter) {
-      const tab = config.filterTargets.find(item => item.name === "tab")
-      onTriggerLocalFilter({
-        field: tab.updateKey,
+    if (!!onFilterChange) {
+      onFilterChange({
+        field: config?.tabUpdateKey,
         value: opt.name
       })
     }
@@ -65,54 +64,56 @@ const CompetitorTrendWidget = ({
           <ToggleText>{toggleText}</ToggleText>
         </ToggleContainer>
       </Header>
-      {
-        !!data?.length && (
-          <ContentContainer>
-            <Dropdown
-              options={TAB_OPTIONS}
-              idKey={"name"}
-              valueKey={"name"}
-              selected={{ name: selectedTab }}
-              onChange={onTabChange}
-              customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
-            />
-            {
-              selectedTab === TAB_OPTIONS[0].name && (
-                <RecruitementSpend
-                  data={data}
-                  config={config?.recruitmentSpend}
-                  description={TAB_OPTIONS[0].description}
-                  type={chartType}
-                />
-              )
-            }
-            {
-              selectedTab === TAB_OPTIONS[1].name && (
-                <MarketShare
-                  data={data}
-                  config={config?.marketShare}
-                  type={chartType}
-                />
-              )
-            }
-            {
-              selectedTab === TAB_OPTIONS[2].name && (
-                <RecruitementSpend
-                  data={data}
-                  config={config?.salary}
-                  description={TAB_OPTIONS[2].description}
-                  type={chartType}
-                />
-              )
-            }
-          </ContentContainer>
-        )
-      }
-      {
-        !data?.length && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          !!data?.length && (
+            <>
+              <Dropdown
+                options={TAB_OPTIONS}
+                idKey={"name"}
+                valueKey={"name"}
+                selected={{ name: selectedTab }}
+                onChange={onTabChange}
+                customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
+              />
+              {
+                selectedTab === TAB_OPTIONS[0].name && (
+                  <RecruitementSpend
+                    data={data}
+                    config={config?.recruitmentSpend}
+                    description={TAB_OPTIONS[0].description}
+                    type={chartType}
+                  />
+                )
+              }
+              {
+                selectedTab === TAB_OPTIONS[1].name && (
+                  <MarketShare
+                    data={data}
+                    config={config?.marketShare}
+                    type={chartType}
+                  />
+                )
+              }
+              {
+                selectedTab === TAB_OPTIONS[2].name && (
+                  <RecruitementSpend
+                    data={data}
+                    config={config?.salary}
+                    description={TAB_OPTIONS[2].description}
+                    type={chartType}
+                  />
+                )
+              }
+            </>
+          )
+        }
+        {
+          !data?.length && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </CompetitorTrendWidgetContainer>
   );
 };

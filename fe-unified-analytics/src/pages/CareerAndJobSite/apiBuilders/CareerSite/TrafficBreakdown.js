@@ -84,7 +84,7 @@ export const CONFIG = {
     {
       "name": "medium",
       "type": "trigger",
-      "updateKey": "breakdown_by_cs.medium_param",
+      "updateKey": "trafficBreakdownByMedium",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "options": [

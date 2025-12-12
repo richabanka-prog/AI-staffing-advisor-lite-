@@ -4,7 +4,7 @@ export const StatListWithChartWidgetContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: ${props => props.isEmpty ? "0" : "24px"};
+  gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   padding: 1rem 1.5rem;
   height: 100%;
 `;

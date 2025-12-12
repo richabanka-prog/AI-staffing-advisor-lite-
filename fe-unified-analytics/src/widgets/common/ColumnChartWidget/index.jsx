@@ -4,6 +4,7 @@ import {
   ColumnChartWidgetContainer,
   Header,
   ChartContainer,
+  Body,
   StatContainer,
   StatLabel,
   StatValue
@@ -66,18 +67,20 @@ const ColumnChartWidget = ({
           )
         }
       </Header>
-      {
-        (!!data?.length && !!chartOptions) && (
-          <ChartContainer>
-            <Chart options={chartOptions} />
-          </ChartContainer>
-        )
-      }
-      {
-        (!data?.length || !chartOptions) && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          (!!data?.length && !!chartOptions) && (
+            <ChartContainer>
+              <Chart options={chartOptions} />
+            </ChartContainer>
+          )
+        }
+        {
+          (!data?.length || !chartOptions) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </ColumnChartWidgetContainer >
   );
 }

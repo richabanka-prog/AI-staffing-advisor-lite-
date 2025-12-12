@@ -1,16 +1,16 @@
-import React from 'react';
+
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
-export const getLegends = (labels, config) => {
-  if (!labels?.length || !config) return []
+export const getLegends = ({ data, config }) => {
+  if (!config) return []
 
-  return labels.map((item, index) => ({
-    name: item,
-    color: config?.colors[index]
+  return data.map((item, index) => ({
+    name: item?.[config.labelKey],
+    color: config?.colors[index % config?.colors?.length]
   }))
 }
 
@@ -87,8 +87,8 @@ export const constructChart = ({ data, config, labels = ["Applies", "Hires"] }) 
         type: "category",
         categories: config?.dataMap.map(item => item.name),
         tickLength: 0.8,
-        lineColor: '#929AAF',
-        lineWidth: 2
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
       },
     ],
     yAxis: [
@@ -123,8 +123,9 @@ export const constructChart = ({ data, config, labels = ["Applies", "Hires"] }) 
     plotOptions: {
       series: {
         lineWidth: 1,
-        borderRadiusTopLeft: "3px",
-        borderRadiusTopRight: "3px",
+        borderRadius: {
+          radius: 5
+        },
         states: {
           inactive: {
             opacity: 1,

@@ -5,7 +5,7 @@ export const LocationWiseChangeWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.5rem;
   background: #FFFFFF;
   border-radius: 0.5rem;
   flex: 1;
@@ -24,6 +24,9 @@ export const Dropdowns = styled.div`
   ${DropdownContainer} {
     z-index: 5;
   }
+`
+export const Body = styled.div`
+ 
 `
 export const ChartContainer = styled.div`
   .highcharts-axis-labels, .highcharts-yaxis-labels {

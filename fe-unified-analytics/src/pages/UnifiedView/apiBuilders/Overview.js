@@ -83,21 +83,21 @@ export const CONFIG = {
   "metrics": [
     {
       "title": "Total jobs",
-      "metricKey": "Total Jobs",
+      "key": "Total Jobs",
       "icon": "jobs",
       "diffKey": "Openjobdiff",
       "showDecimal": false
     },
     {
       "title": "Hires",
-      "metricKey": "Total Hires",
+      "key": "Total Hires",
       "icon": "hires",
       "diffKey": "Hiresdiff",
       "showDecimal": false
     },
     {
       "title": "Average fill rate",
-      "metricKey": "Fill Rate",
+      "key": "Fill Rate",
       "icon": "fill-rate",
       "diffKey": "Fillratediff",
       "showDecimal": false

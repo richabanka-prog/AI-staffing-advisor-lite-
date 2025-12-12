@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const FunnelContainer = styled.div`
   background: #ffffff;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -32,18 +32,17 @@ export const StatsContainer = styled.div`
   margin-bottom: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   margin-top: ${(props) => (props.isNormalWidget ? "1rem" : "0")};
   overflow: auto;
-  padding-bottom: 1rem;
 `;
 
 export const Stats = styled.div`
   display: flex;
   flex-direction: column;
   -webkit-box-align: center;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding: 1rem;
+  padding-bottom: 0;
   flex: 1 1 0%;
   gap: 0.3rem;
-  border-right: 1px solid rgb(226, 232, 240);
+  border-right: 1px solid #CBD5E0;
   text-align: left;
   &:last-child {
     border-right: 0px solid rgb(226, 232, 240);
@@ -61,7 +60,6 @@ export const Stat = styled.span`
   font-weight: 400;
   color: #7f7f7f;
   word-break: break-all;
-  width: max-content;
 `;
 export const InfoContainer = styled.div`
   border: 1px solid #e2e8f0;

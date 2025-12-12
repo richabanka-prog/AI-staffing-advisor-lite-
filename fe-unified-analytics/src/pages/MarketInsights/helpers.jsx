@@ -53,7 +53,10 @@ const MARKET_INSIGHTS_LOCAL_FILTERS = {
 }
 
 export const COMPETITOR_INSIGHTS_LOCAL_FILTERS = {
-
+  competitorTrendTab: "Recruitment spend",
+  locationWiseChangesMetric: "job-postings",
+  locationWiseChangesCompetitor: "ALL",
+  topCompetitorsSort: "All",
 }
 
 export const getLocalFilters = ({ selectedTab }) => {

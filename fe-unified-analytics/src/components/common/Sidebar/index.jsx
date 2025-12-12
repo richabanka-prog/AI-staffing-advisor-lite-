@@ -74,7 +74,6 @@ const Sidebar = ({
   const sections = getSections(metadata?.additionalDashboards || [], products, globalFilters);
 
   const handleProductSelect = (opt) => {
-    console.log({ opt })
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams]);
       // const dashboardId = !!opt.dashboardMapIdentifierKey

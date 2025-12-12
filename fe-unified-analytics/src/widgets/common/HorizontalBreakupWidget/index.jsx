@@ -4,11 +4,11 @@ import {
   HorizontalBreakupWidgetContainer,
   Header,
   Description,
-  ContentContainer,
+  Body,
   InfoContainer,
   Arrow,
   IconContainer,
-  ChartWrapper
+  ChartContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -58,10 +58,10 @@ const HorizontalBreakupWidget = ({ data, config }) => {
           )
         }
       </Header>
-      {
-        !!data?.length && (
-          <ContentContainer>
-            <ChartWrapper hasDescription={!!description}>
+      <Body>
+        {
+          (!!data?.length && !!hiringDifficultyScoreBreakup) && (
+            <ChartContainer hasDescription={!!description}>
               <HorizontalBreakupChart
                 breakup={hiringDifficultyScoreBreakup}
                 colors={config.colors}
@@ -72,15 +72,15 @@ const HorizontalBreakupWidget = ({ data, config }) => {
               {
                 !!description && <Description>{description}</Description>
               }
-            </ChartWrapper>
-          </ContentContainer>
-        )
-      }
-      {
-        !data?.length && (
-          <WidgetEmptyState />
-        )
-      }
+            </ChartContainer>
+          )
+        }
+        {
+          (!data?.length || !hiringDifficultyScoreBreakup) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </HorizontalBreakupWidgetContainer>
   );
 };

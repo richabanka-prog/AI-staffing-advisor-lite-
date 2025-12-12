@@ -2,6 +2,7 @@ import TableWidget from "../../../widgets/common/TableWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "campaignBreakdownSort", localKey: "campaignBreakdownSort" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -78,7 +79,7 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Campaign breakdown",
   "sortSelection": true,
-  "sortFilterKey": "crm_engagement_rate.sort_by",
+  "sortFilterKey": "campaignBreakdownSort",
   "columns": [
     {
       "title": "Campaign",
@@ -140,9 +141,8 @@ export const CONFIG = {
   ],
   "filterTargets": [
     {
-      "name": "sort",
-      "target": "crm_engagement_rate.sort_by",
-      "value": "value"
+      globalKey: "campaignBreakdownSort",
+      localKey: "sort"
     }
   ]
 }

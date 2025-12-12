@@ -15,6 +15,7 @@ const WIDGET_LOCAL_FILTERS = {
   campaigns: "",
   breakdownByMetric: "total^_candidates",
   talentPoolTrendMetric: "total^_candidates",
+  campaignBreakdownSort: "All",
   location: "all",
   locations: ""
 }
