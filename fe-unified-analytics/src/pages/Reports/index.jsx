@@ -225,6 +225,7 @@ const Reports = ({
 
   const {
     data: { data: utms } = {},
+    status: utmsStatus,
   } = useFetchUtmTags({
     clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
     params: { configKeys: "utmTagsMappingForUA" },
@@ -233,6 +234,7 @@ const Reports = ({
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
+    status: cifFieldsStatus,
   } = useFetchCIFFields({
     clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
     enabled: !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] && isProgrammaticReport
@@ -240,6 +242,7 @@ const Reports = ({
 
   const {
     data: { data: campaigns = [] } = {},
+    status: campaignsStatus,
   } =
     useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID], selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE);
 
@@ -758,7 +761,8 @@ const Reports = ({
       return
     }
 
-    if (isConversionMetricsEnabled && conversionMetricsStatus !== "success") return
+    if (isConversionMetricsEnabled && conversionMetricsStatus !== "success" && utmsStatus !== "success" && cifFieldsStatus !== "success") return
+    if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE && campaignsStatus !== "success") return
 
     const filterId = globalFilters[LOOKER_FILTER_KEYS.FILTER_ID]
     if (!!filterId) {
@@ -786,13 +790,13 @@ const Reports = ({
             ...item,
             options: item.options
               .filter(opt => {
-                if (!dimensions?.length || !campaigns?.length) return true
+                if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE && !campaigns?.length) return true
+                if (!dimensions?.length) return true
                 return !!dimensions.flatMap(item => item.options).find(o => o.name === opt.name)
               })
               .map(opt => {
-                const allOptions = [...dimensions].flatMap(item => item.options)
-                const option = allOptions.find(o => o.name === opt.name)
-                return { ...(option || opt) }
+                const option = dimensions.flatMap(item => item.options).find(o => o.name === opt.name)
+                return { ...option }
               })
           })),
           metrics: cols.metrics.map(item => ({
@@ -822,19 +826,10 @@ const Reports = ({
                 })
             })),
         }
+        console.log({ updatedColumns })
         toggleInitialColumnsSet(true)
         return updatedColumns
       })
-      // const config = REPORTS_CONFIG_MAP[selectedTab]
-      // const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
-      //   .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? publisherFilter : true)
-      // const defaultMetrics = config.DEFAULT_COLUMNS.metrics
-      // const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
-      // setColumnSelections({
-      //   dimensions: defaultDimensions,
-      //   metrics: defaultMetrics,
-      //   order
-      // })
       toggleInitialColumnsSet(true)
     }
   }, [
@@ -847,7 +842,10 @@ const Reports = ({
     conversionMetrics,
     publisherFilter,
     location,
-    isConversionMetricsEnabled
+    campaignsStatus,
+    isConversionMetricsEnabled,
+    utmsStatus,
+    cifFieldsStatus,
   ])
 
   useEffect(() => {
