@@ -967,6 +967,8 @@ const Reports = ({
     setTabsInDisplay(tabsToSet);
   }, [tabs]);
 
+  console.log({ columnsSelected, columnSelections, dimensions })
+
   return (
     <ReportsContainer>
       <TabContainer>
