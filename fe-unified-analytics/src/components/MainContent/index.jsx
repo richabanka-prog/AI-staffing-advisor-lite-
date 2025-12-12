@@ -42,9 +42,10 @@ function MainContent({
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [jobGroupDetails, setJobGroupDetails] = useState(null)
 
-  const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
-    globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]
-  );
+  const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields({
+    clientId: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+    enabled: !!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  });
 
   const advancedFilterOptions = useMemo(() => {
     return buildAdvancedFilterOptions({

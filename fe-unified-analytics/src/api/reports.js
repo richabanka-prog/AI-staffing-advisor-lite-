@@ -41,7 +41,7 @@ export const useFetchConversionMetrics = (api) => {
   );
 }
 
-export const useFetchCIFFields = (clientId) => useQuery(
+export const useFetchCIFFields = ({ clientId, enabled }) => useQuery(
   ['cifFields', clientId],
   () => (
     getCIFFields(clientId)
@@ -49,12 +49,12 @@ export const useFetchCIFFields = (clientId) => useQuery(
   {
     staleTime: Infinity,
     retry: 1,
-    enabled: !!clientId && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    enabled: !!clientId && !!enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
   },
 );
 
-export const useFetchUtmTags = ({ clientId, params }) => {
-  const enabled = !!clientId && !!params && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+export const useFetchUtmTags = ({ clientId, params, enabled }) => {
+  const isEnabled = !!clientId && !!enabled && !!params && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
 
   return useQuery(
     ['utmTags', { clientId, params }],
@@ -64,7 +64,7 @@ export const useFetchUtmTags = ({ clientId, params }) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled
+      enabled: isEnabled
     }
   );
 }

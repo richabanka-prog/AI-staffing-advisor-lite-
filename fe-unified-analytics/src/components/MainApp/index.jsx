@@ -15,7 +15,6 @@ import {
   useLocation,
   useNavigate,
   Navigate,
-  createSearchParams,
 } from "react-router-dom";
 import { ChatBot } from "fe-conversation-ai";
 
@@ -88,7 +87,6 @@ import {
   EMAIL_LS_KEY,
   ACCESS_TOKEN_LS_KEY,
 } from "../../constants/AppConstants";
-import { useFetchCIFFields } from "../../api/reports";
 import { useFetchFilters } from "../../api/filters";
 import { filterApiUtil } from "../NavBar/helpers";
 import { getAdvancedFiltersFromFilters } from "../../pages/Programmatic/helpers";
@@ -256,8 +254,6 @@ function MainApp() {
 
   const { data: { data: filtersData = [] } = {}, isLoading: isFiltersLoading } =
     useFetchFilters();
-
-  useFetchCIFFields(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
   const isRoadmapFeatureEnabled = !!userMetadata?.showRoadmapFeature;

@@ -88,6 +88,7 @@ import {
   TOTAL_STATS_REPORT_TITLE,
   SOCIAL_ANALYTICS_REPORT_TITLE,
   REPORTS_TABS_SELECTED_LS_KEY,
+  CRM_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 import {
@@ -216,16 +217,26 @@ const Reports = ({
 
   const prevFilters = useRef(null);
 
+  const isProgrammaticReport = !!selectedTab && ![
+    CAREER_SITE_REPORT_TITLE,
+    CRM_REPORT_TITLE,
+    SOCIAL_ANALYTICS_REPORT_TITLE,
+  ].includes(selectedTab)
+
   const {
     data: { data: utms } = {},
   } = useFetchUtmTags({
     clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
-    params: { configKeys: "utmTagsMappingForUA" }
+    params: { configKeys: "utmTagsMappingForUA" },
+    enabled: !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] && isProgrammaticReport
   });
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
-  } = useFetchCIFFields(Object.fromEntries([...searchParams])[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  } = useFetchCIFFields({
+    clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+    enabled: !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] && isProgrammaticReport
+  });
 
   const {
     data: { data: campaigns = [] } = {},
@@ -771,7 +782,19 @@ const Reports = ({
           }
         }
         const updatedColumns = {
-          dimensions: cols.dimensions,
+          dimensions: cols.dimensions.map(item => ({
+            ...item,
+            options: item.options
+              .filter(opt => {
+                if (!dimensions?.length || !campaigns?.length) return true
+                return !!dimensions.flatMap(item => item.options).find(o => o.name === opt.name)
+              })
+              .map(opt => {
+                const allOptions = [...dimensions].flatMap(item => item.options)
+                const option = allOptions.find(o => o.name === opt.name)
+                return { ...(option || opt) }
+              })
+          })),
           metrics: cols.metrics.map(item => ({
             ...item,
             options: item.options

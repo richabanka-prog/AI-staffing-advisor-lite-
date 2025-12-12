@@ -82,7 +82,7 @@ const JobLevelBreakdown = ({
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
-  } = useFetchCIFFields(jobGroupDetails?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  } = useFetchCIFFields({ clientId: jobGroupDetails?.[LOOKER_FILTER_KEYS.CLIENT_ID], enabled: !!jobGroupDetails?.[LOOKER_FILTER_KEYS.CLIENT_ID] });
 
   const advancedFilterOptions = useMemo(() => {
     const cifs = Object.entries(cifFields || {})
