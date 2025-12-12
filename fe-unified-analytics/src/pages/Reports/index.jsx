@@ -816,7 +816,8 @@ const Reports = ({
               ...item,
               options: item.options
                 .filter(opt => {
-                  if (!conversionMetrics?.length || !dimensions?.length || !campaigns?.length) return true
+                  if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE && !campaigns?.length) return true
+                  if (!conversionMetrics?.length || !dimensions?.length) return true
                   return !![...dimensions, ...conversionMetrics].flatMap(item => item.options).find(o => o.name === opt.name)
                 })
                 .map(opt => {
