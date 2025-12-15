@@ -9,6 +9,7 @@ const ADDITIONAL_FILTERS = [
 ]
 
 const buildQueryKey = ({
+  reportId,
   advancedFilterOptions,
   filters,
   columns
@@ -31,7 +32,7 @@ const buildQueryKey = ({
     }
   })
 
-  return [REPORT_API_IDENTIFIER, filterMap, columns]
+  return [reportId, filterMap, columns]
 }
 
 const buildPayload = ({
@@ -82,14 +83,16 @@ export const buildApi = ({
 
   if (!doesFiltersExist || !doesColumnsExist) {
     return {
-      queryKey: null,
+      queryKey: [reportId, filters, columns],
       payload: null,
+      enabled: false,
     }
   }
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
 
   const payload = buildPayload({ filters: filtersWithoutDb, advancedFilterOptions, columns })
-  const queryKey = buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, columns })
+  const queryKey = buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, columns, reportId })
+
 
   return {
     queryKey,
