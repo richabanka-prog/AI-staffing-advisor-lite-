@@ -2,7 +2,8 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { formatDateForWidget, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -17,6 +18,7 @@ export const constructChart = (data, config, selectedFilter, uiConfig) => {
 
   const yAxisKey = selectedFilter?.key || config?.yAxisKey;
   const yAxisLabel = selectedFilter?.label || config?.yAxisLabel;
+  const yAxisType = selectedFilter?.type || "number";
 
   return {
     chart: {
@@ -34,6 +36,19 @@ export const constructChart = (data, config, selectedFilter, uiConfig) => {
         text: yAxisLabel || "",
       },
       min: 0,
+      labels: {
+        style: {
+          textOverflow: 'none',
+          whiteSpace: 'nowrap',
+          color: '#718096',
+          fontSize: '12px',
+        },
+        formatter: function () {
+          if (yAxisType === "time") return parseSecondsForLabel(this.value);
+          if (yAxisType === "percentage") return `${this.value*100}%`
+          return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0 , 2);
+        },
+      },
     },
     xAxis: {
       type: "datetime",
@@ -59,11 +74,18 @@ export const constructChart = (data, config, selectedFilter, uiConfig) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
         const formattedDate = formatDateForWidget(this.x);
+        const value = (() => {
+          if (yAxisType === "time") return parseSecondsForLabel(this.y);
+          if (yAxisType === "percentage") {
+            return `${Number(this.y*100).toFixed(2)}%`;
+          }
+          return formatNumberThousandSeparatedWithoutCurrency(this.y);
+        })();
 
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
-            label={this.y}
+            label={value}
           />
         );
       },

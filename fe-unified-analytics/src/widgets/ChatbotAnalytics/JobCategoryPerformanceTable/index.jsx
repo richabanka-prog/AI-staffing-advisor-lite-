@@ -54,8 +54,6 @@ const JobCategoryPerformanceTable = ({ data, config, filters, widgetId }) => {
     })
   );
 
-  console.log({ data, table });
-
   const filteredData = useMemo(() => {
     if (!searchText) return data;
     const localResults = data.filter((item) =>

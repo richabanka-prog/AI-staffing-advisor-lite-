@@ -2,24 +2,13 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
-import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { formatDateForWidget, parseSeconds, parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const LabelText = ({ children }) => (
   <p style={{ color: '#718096', fontSize: '0.8rem', fontWeight: 400 }}>
     {children}
   </p>
 );
-
-const parseSeconds = (secondsValue) => {
-  const date = new Date(secondsValue * 1000);
-  const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
-}
-
-const parseSecondsForLabel = (secondsValue) => {
-  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
-  return parseSeconds(secondsValue)
-}
 
 export const getBarChartData = ({ data, config, selectedMetric }) => {
    // Group data by channel and sum the metric values

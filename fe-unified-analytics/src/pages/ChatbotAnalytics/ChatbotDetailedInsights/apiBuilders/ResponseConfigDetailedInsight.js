@@ -29,6 +29,10 @@ export const buildQueryKey = ({ advancedFilterOptions = [], filters, widgetId })
   }, {})
 
   ADDITIONAL_FILTERS.forEach((item) => {
+    // Only include trendFilter for the LineChart widget that actually needs it
+    if (item.globalKey === "trendFilter" && !widgetId?.startsWith(LINE_CHART_WIDGET_IDENTIFIER)) {
+      return
+    }
     if (filters[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey]
     }
@@ -94,6 +98,27 @@ const lineChartConfig = {
   yAxisKey: "Qna Answer Low Confidence",
   color: "#6E78D9",
   strokeWidth: 2,
+  dayFilters: [
+    {
+       "key": "day",
+       "label": "Daily"
+    },
+    {
+       "key": "week",
+       "label": "Weekly"
+    },
+    {
+       "key": "month",
+       "label": "Monthly"
+    }
+ ],
+ showDayFilters: true,
+ "filterTargets": [
+    {
+      "globalKey": "trendFilter",
+      "localKey": "timeFilter"
+    }
+  ]
 }
 
 const tableConfig = {

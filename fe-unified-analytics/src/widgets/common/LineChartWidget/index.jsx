@@ -47,7 +47,7 @@ const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange}) =
         {
           config?.showTitle && <Title text={config?.title || ""} styles={{whiteSpace: "nowrap"}}/>
         }
-        <FiltersContainer>
+        <FiltersContainer style={{ justifyContent: config?.showFilters && config?.showDayFilters ? "space-between" : "flex-end" }}>
         {
           config?.showFilters && config?.filters?.length > 0 && (
             <Dropdown

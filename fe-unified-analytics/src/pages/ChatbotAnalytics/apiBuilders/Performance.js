@@ -80,11 +80,13 @@ const performanceConfig = {
   filters: [
      {
         "key": "Time to Complete",
-        "label": "Time to complete application"
+        "label": "Time to complete application",
+        "type": "time"
      },
      {
         "key": "Time Saved",
-        "label": "Time saved"
+        "label": "Time saved",
+        "type": "time"
      }
   ],
   dayFilters: [

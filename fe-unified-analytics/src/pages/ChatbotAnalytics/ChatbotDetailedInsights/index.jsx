@@ -54,7 +54,6 @@ const ChatbotDetailedInsights = ({
   const widgets = useMemo(() => {
     const mainWidget = apiDashboards?.chatbotAnalytics?.main?.find(item => item.widgetId.startsWith(dashboardId))
     const widgetList = mainWidget?.detailedInsights || []
-    console.log("widgetList", widgetList)
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
   }, [apiDashboards])
