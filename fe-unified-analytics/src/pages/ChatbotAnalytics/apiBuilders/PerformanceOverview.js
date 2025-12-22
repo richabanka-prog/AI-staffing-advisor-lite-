@@ -93,9 +93,9 @@ const performanceOverviewConfig = {
     {
       "title": "Time saved",
       "key": "Time Saved",
-      "type": "time",
+      "type": "percentage",
       "diffType": "reverse",
-      "parseType": "sum"
+      "parseType": "average"
     }
   ],
   "orientation": "vertical",

@@ -101,6 +101,12 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0 , 2);
   }
+  if (dataMap?.type === "time") {
+    return parseSecondsForLabel(parsed)
+  }
+  if (dataMap?.type === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
+  }
   if (dataMap?.type === "currency") {
     return formatNumberThousandSeparated(
       parsed,
@@ -130,12 +136,14 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
     parsed = calculateAggregatedValue(current, dataMap)
   } 
   // type: number, currency
-
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed)
   }
   if (dataMap?.type === "time") {
     return parseSecondsForLabel(parsed)
+  }
+  if (dataMap?.type === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
   }
   if (dataMap?.type === "currency") {
     return formatUAData({
