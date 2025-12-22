@@ -86,7 +86,7 @@ const overviewConfig = {
       showDecimal: false,
       showDiffIcon: true,
       isNormalDiff: true,
-      diffType: "number"
+      diffType: "percentage"
     },
     {
       title: "Applications",

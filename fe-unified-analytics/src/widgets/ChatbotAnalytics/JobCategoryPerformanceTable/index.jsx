@@ -10,6 +10,7 @@ import {
   TableWrapper,
   Note,
   Subtitle,
+  HeaderContainer,
 } from "./styles";
 
 import DataTable from "../../../components/common/DataTable";
@@ -19,6 +20,7 @@ import Title from "../../../components/common/Title";
 import ColumnSelection from "../../../components/ColumnSelection";
 import Icon from "../../../components/common/Icon";
 import Modal from "../../../components/common/Modal";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import {
   JOB_CATEGORY_TABLE_COLUMN_DEFAULTS,
@@ -31,7 +33,13 @@ import {
 import { useFetchChatbotAnalyticsWidgetData } from "../../../api/chatbot";
 import Mixpanel from "../../../services/MixPanel";
 
-const JobCategoryPerformanceTable = ({ data, config, filters, widgetId }) => {
+const JobCategoryPerformanceTable = ({
+  data,
+  config,
+  filters,
+  widgetId,
+  onDownload,
+}) => {
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
   const [searchText, setSearchText] = useState("");
@@ -131,10 +139,13 @@ const JobCategoryPerformanceTable = ({ data, config, filters, widgetId }) => {
   return (
     <TableContainer>
       <Header>
-        <TitleContainer>
-          <Title text={config?.title || "Performance by job category"} />
+        <HeaderContainer>
+          <TitleContainer>
+            <Title text={config?.title || "Performance by job category"} />
+            {!!onDownload && <WidgetDownload onDownload={onDownload} />}
+          </TitleContainer>
           <Subtitle>{config?.subtitle}</Subtitle>
-        </TitleContainer>
+        </HeaderContainer>
         <SubHeaderContainer>
           <SearchBox
             placeholder={"Search by job category"}

@@ -9,10 +9,11 @@ import {
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseData } from "./helpers";
 
-const StatListWithIconWidget = ({ data, config, uiConfig }) => {
+const StatListWithIconWidget = ({ data, config, uiConfig, onDownload }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
   }, [data, config])
@@ -27,6 +28,11 @@ const StatListWithIconWidget = ({ data, config, uiConfig }) => {
     <StatListWithIconWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
       {!!breakdownData?.length && (
         <StatsContainer

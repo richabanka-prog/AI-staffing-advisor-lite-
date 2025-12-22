@@ -39,9 +39,18 @@ export const ButtonsContainer = styled.div`
 
 export const TitleContainer = styled.div`
   display: flex;
-  flex-direction: column;
   align-items: start;
+  justify-content: space-between;
+  width: 100%;
   gap: 0.5rem;
+`;
+
+export const HeaderContainer = styled.div`
+  display: flex;
+  align-items: start;
+  gap: 4px;
+  flex-direction: column;
+  position: relative;
   width: 100%;
 `;
 

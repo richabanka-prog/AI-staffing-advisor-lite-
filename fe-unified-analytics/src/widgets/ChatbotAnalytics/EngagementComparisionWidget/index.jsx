@@ -7,15 +7,17 @@ import {
   BarChartSection,
   LineChartSection,
   ChartTitle,
-  ChartHeader
+  ChartHeader,
+  Header
 } from './styles';
 import Title from '../../../components/common/Title';
 import Dropdown from '../../../components/common/Dropdown';
-import { constructBarChartOptions, constructLineChartOptions, getBarChartData, getLineChartData } from './helpers';
 import Chart from '../../../components/common/Chart';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+import WidgetDownload from '../../../components/common/WidgetDownload';
+import { constructBarChartOptions, constructLineChartOptions, getBarChartData, getLineChartData } from './helpers';
 
-const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilterChange}) => {
+const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilterChange, onDownload }) => {
   const [selectedMetric, setSelectedMetric] = useState(config?.metrics?.[0] || null);
   const [selectedDayFilter, setSelectedDayFilter] = useState(config?.dayFilters?.[0] || null);
 
@@ -51,17 +53,24 @@ const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilter
   return (
     <EngagementComparisionWidgetContainer>
       <HeaderContainer>
-        {config?.showTitle && <Title text={config?.title || ""} />}
-        {config?.metrics?.length > 0 && (
-          <Dropdown
-            options={config.metrics}
-            idKey="key"
-            valueKey="label"
-            selected={selectedMetric}
-            onChange={setSelectedMetric}
-            customOptionsContainerStyle={{ width: "100%" }}
-          />
-        )}
+        <Header>
+          {config?.showTitle && <Title text={config?.title || ""} />}
+          {config?.metrics?.length > 0 && (
+            <Dropdown
+              options={config.metrics}
+              idKey="key"
+              valueKey="label"
+              selected={selectedMetric}
+              onChange={setSelectedMetric}
+              customOptionsContainerStyle={{ width: "100%" }}
+            />
+          )}
+        </Header>
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </HeaderContainer>
       <Body>
         <ChartsContainer>

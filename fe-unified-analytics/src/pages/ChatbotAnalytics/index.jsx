@@ -23,7 +23,7 @@ import { CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } fr
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { buildPayload, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
+import { buildPayload, getConfig, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { downloadWidget } from "../../services/apis";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
@@ -199,6 +199,12 @@ const ChatbotAnalytics = () => {
     </LoadingContainer>
   )
 
+  const detailedInsightsTitle = (() => {
+    if (!detailedInsightsDb) return ""
+    const config = getConfig(detailedInsightsDb)?.config || {}
+    return config?.title || ""
+  })()
+
   return (
     <ChatbotAnalyticsContainer>
       <HeaderContainer>
@@ -287,7 +293,7 @@ const ChatbotAnalytics = () => {
         {
           isDetailedInsightsOpen && (
             <Modal onClose={() => toggleDetailedInsights(false)}>
-              <Dialog title={"Chatbot Detailed Insights"} onClose={() => toggleDetailedInsights(false)}>
+              <Dialog title={detailedInsightsTitle} onClose={() => toggleDetailedInsights(false)}>
                 <ChatbotDetailedInsights
                   filters={combinedFilters}
                   dashboardId={detailedInsightsDb}

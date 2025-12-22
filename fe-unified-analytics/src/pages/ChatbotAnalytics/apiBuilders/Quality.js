@@ -107,14 +107,14 @@ const chatbotPerformanceConfig = {
       "descriptionKey": "Questions Answered Diff",
       "icon": "CRM__relevant",
       "type": "number",
-      "diffType": "number"
+      "diffType": "percentage"
     },
     {
       "title": "Avg response time",
       "valueKey": "Avg Response Time",
       "descriptionKey": "Avg Response Time Diff",
       "icon": "postingDuration",
-      "type": "number",
+      "type": "seconds",
       "diffType": "percentage"
     }
   ],

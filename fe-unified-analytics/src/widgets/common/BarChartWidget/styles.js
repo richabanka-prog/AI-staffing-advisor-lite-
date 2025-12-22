@@ -11,6 +11,7 @@ export const BarChartWidgetContainer = styled.div`
 `
 export const Header = styled.div`
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 1rem;
 `

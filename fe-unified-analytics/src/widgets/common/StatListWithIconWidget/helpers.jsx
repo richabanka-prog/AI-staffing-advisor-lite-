@@ -76,8 +76,8 @@ import {
    }
   const parsedData = config?.dataConfig.map((item) => {
     const baseValue = parseValueType(dataObj, item) || "N/A";
-    const maxValueSuffix = item?.maxValue ? `/${item.maxValue}` : "";
-    const additionalInfo = item?.additionalInfoKey 
+    const maxValueSuffix = item?.maxValue && baseValue !== "N/A" ? `/${item.maxValue}` : "";
+    const additionalInfo = item?.additionalInfoKey && baseValue !== "N/A"
       ? ` (${formatNumberThousandSeparatedWithoutCurrency(dataObj?.[item?.additionalInfoKey], "standard", 0, 0)} ${item?.additionalInfoKey.toLowerCase()})`
       : "";
     

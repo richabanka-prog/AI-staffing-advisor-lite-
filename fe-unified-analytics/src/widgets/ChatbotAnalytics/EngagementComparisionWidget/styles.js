@@ -14,6 +14,14 @@ export const EngagementComparisionWidgetContainer = styled.div`
 
 export const HeaderContainer = styled.div`
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+`;
+
+export const Header = styled.div`
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 1rem;
 `;

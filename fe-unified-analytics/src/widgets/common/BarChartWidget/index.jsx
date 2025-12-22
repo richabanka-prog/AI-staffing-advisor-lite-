@@ -10,12 +10,14 @@ import {
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+import WidgetDownload from '../../../components/common/WidgetDownload';
 
 import { constructChartOptions } from './helpers';
 
 const BarChartWidget = ({
   config,
-  data
+  data,
+  onDownload
 }) => {
 
   const chartOptions = useMemo(() => {
@@ -30,6 +32,11 @@ const BarChartWidget = ({
           <Header>
             {
               !!config?.showTitle && <Title text={config?.title || ""} />
+            }
+            {
+              (!!onDownload) && (
+                <WidgetDownload onDownload={onDownload} />
+              )
             }
           </Header>
         )

@@ -21,8 +21,9 @@ import Chart from '../../../components/common/Chart';
 import { constructPieChartOptions, constructLineChartOptions, getLegends } from './helpers';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 import DetailedInsights from '../../../components/common/DetailedInsights';
+import WidgetDownload from '../../../components/common/WidgetDownload';
 
-const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedInsights , filters}) => {
+const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedInsights , filters, onDownload }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
   const pieChartOptions = useMemo(() => {
     return constructPieChartOptions({ 
@@ -46,6 +47,11 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedIn
     <ResponseConfidenceAnalysisWidgetContainer>
       <HeaderContainer>
         {config?.showTitle && <Title text={config?.title || ""} />}
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </HeaderContainer>
       <Body>
        {!!data?.length && <ChartsContainer>

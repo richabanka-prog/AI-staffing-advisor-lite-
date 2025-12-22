@@ -119,7 +119,7 @@ export const getColumnsFromSelections = ({ data, config, source, selections }) =
       <HeaderTitle>
         <HeaderTitleText>{`${col.name}`}</HeaderTitleText>
       </HeaderTitle>
-    ) : col.name,
+    ) : <div style={{ textAlign: "right", flex: 1 }}>{col.name}</div>,
     accessorFn: (row) => row[col.key],
     id: JSON.stringify(col),
     backgroundColor: "#F9FAFB",
@@ -137,7 +137,7 @@ export const getColumnsFromSelections = ({ data, config, source, selections }) =
       if (col.name === "Time Saved") {
         const value = parseFloat(formatted);
         if (isNaN(value)) return "N/A";
-        return <RightAlign>{`${value.toFixed(2)} mins`}</RightAlign>;
+        return <RightAlign>{`${value?.toFixed(2)*60} seconds`}</RightAlign>;
       }
 
       // Format number fields

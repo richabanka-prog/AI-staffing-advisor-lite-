@@ -9,7 +9,11 @@ export const StatListWithIconWidgetContainer = styled.div`
   padding: 0.8rem 1rem;
   height: 100%;
 `;
-export const Header = styled.div``;
+export const Header = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
 
 export const StatsContainer = styled.div`
   display: flex;

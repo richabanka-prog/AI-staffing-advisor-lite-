@@ -11,12 +11,13 @@ import {
 import Chart from "../../../components/common/Chart";
 import Title from "../../../components/common/Title";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 
 import { constructChart } from "./helpers";
 import Dropdown from "../../../components/common/Dropdown";
 
-const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange}) => {
+const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange, onDownload }) => {
   const [selectedFilter, setSelectedFilter] = useState(config?.filters?.[0] || null);
   const [selectedDayFilter, setSelectedDayFilter] = useState(config?.dayFilters?.[0] || null);
 
@@ -71,6 +72,11 @@ const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange}) =
           )
         }
         </FiltersContainer>
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </HeaderContainer>
       <Body>
          {(!!data?.length && !!chartOptions) && (

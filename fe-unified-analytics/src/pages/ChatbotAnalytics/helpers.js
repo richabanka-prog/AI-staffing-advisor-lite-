@@ -31,6 +31,12 @@ export const WIDGETS_CONFIG_MAP = {
   [RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP.identifierKey]: RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP
 }
 
+export const getConfig = (dashboardId) => {
+  if (!dashboardId) return null
+  const config = Object.keys(WIDGETS_CONFIG_MAP).find(key => dashboardId?.startsWith(key))
+  return WIDGETS_CONFIG_MAP[config] || null
+}
+
 export const getAdvancedFilterOptions = (campaigns) => {
   if (!campaigns?.length) return []
   const options = campaigns.map((item) => ({

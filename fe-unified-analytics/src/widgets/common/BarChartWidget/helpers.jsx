@@ -69,8 +69,8 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={this.x}
-            label={config.title}
+            title={config?.title}
+            label={this.x}
             value={value}
           />
         );

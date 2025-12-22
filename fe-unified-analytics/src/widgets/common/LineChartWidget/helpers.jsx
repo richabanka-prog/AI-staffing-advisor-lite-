@@ -85,7 +85,8 @@ export const constructChart = (data, config, selectedFilter, uiConfig) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
-            label={value}
+            label={yAxisLabel}
+            value={value}
           />
         );
       },
