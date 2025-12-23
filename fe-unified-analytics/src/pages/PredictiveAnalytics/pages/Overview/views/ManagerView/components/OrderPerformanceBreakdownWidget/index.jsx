@@ -146,55 +146,66 @@ const RiskBadge = styled.span`
   color: ${props => props.color};
 `;
 
-const OrderPerformanceBreakdownWidget = ({ managerData }) => {
-  const [selectedBreakdown, setSelectedBreakdown] = useState('job_category');
+const EmptyState = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #64748B;
+  font-size: 14px;
+`;
+
+const OrderPerformanceBreakdownWidget = ({ data }) => {
+  const [selectedBreakdown, setSelectedBreakdown] = useState('by_job_category');
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const breakdownOptions = [
-    { value: 'job_category', label: 'Job Category' },
-    { value: 'client', label: 'Client' },
-    { value: 'cost_center', label: 'Cost Center' }
+    { value: 'by_job_category', label: 'Job Category' },
+    { value: 'by_client', label: 'Client' },
+    { value: 'by_cost_center', label: 'Cost Center' }
   ];
 
-  const breakdownData = useMemo(() => {
-    const breakdowns = managerData?.breakdowns;
-    if (!breakdowns) return [];
-
-    switch (selectedBreakdown) {
-      case 'job_category':
-        return breakdowns.by_job_category || [];
-      case 'client':
-        return breakdowns.by_client || [];
-      case 'cost_center':
-        return breakdowns.by_cost_center || [];
-      default:
-        return [];
+  // Parse the JSON string from API response
+  const parsedBreakdowns = useMemo(() => {
+    try {
+      if (!data || !data.length) return null;
+      const rawData = data[0]?.["Order Breakdowns"];
+      if (!rawData) return null;
+      return JSON.parse(rawData);
+    } catch (error) {
+      console.error("Error parsing breakdown data:", error);
+      return null;
     }
-  }, [managerData, selectedBreakdown]);
+  }, [data]);
+
+  const breakdownData = useMemo(() => {
+    if (!parsedBreakdowns) return [];
+    return parsedBreakdowns[selectedBreakdown] || [];
+  }, [parsedBreakdowns, selectedBreakdown]);
 
   const getRiskBadgeStyle = (riskPct) => {
     const percentage = riskPct * 100;
     
     if (percentage <= 20) {
-      return { bgColor: '#D1FAE5', color: '#065F46' }; // Dark green
+      return { bgColor: '#D1FAE5', color: '#065F46' };
     } else if (percentage <= 40) {
-      return { bgColor: '#D1FAE5', color: '#16A34A' }; // Light green
+      return { bgColor: '#D1FAE5', color: '#16A34A' };
     } else if (percentage <= 60) {
-      return { bgColor: '#FED7AA', color: '#EA580C' }; // Orange
+      return { bgColor: '#FED7AA', color: '#EA580C' };
     } else if (percentage <= 80) {
-      return { bgColor: '#FED7AA', color: '#C2410C' }; // Darker orange
+      return { bgColor: '#FED7AA', color: '#C2410C' };
     } else {
-      return { bgColor: '#FEE2E2', color: '#DC2626' }; // Red
+      return { bgColor: '#FEE2E2', color: '#DC2626' };
     }
   };
 
   const getColumnName = () => {
     switch (selectedBreakdown) {
-      case 'job_category':
+      case 'by_job_category':
         return 'Job category';
-      case 'client':
+      case 'by_client':
         return 'Client';
-      case 'cost_center':
+      case 'by_cost_center':
         return 'Cost Center';
       default:
         return 'Category';
@@ -202,11 +213,22 @@ const OrderPerformanceBreakdownWidget = ({ managerData }) => {
   };
 
   const getRowValue = (row) => {
-    if (selectedBreakdown === 'job_category') return row.job_category;
-    if (selectedBreakdown === 'client') return row.client;
-    if (selectedBreakdown === 'cost_center') return row.cost_center;
+    if (selectedBreakdown === 'by_job_category') return row.job_category;
+    if (selectedBreakdown === 'by_client') return row.client;
+    if (selectedBreakdown === 'by_cost_center') return row.cost_center;
     return '';
   };
+
+  if (!parsedBreakdowns) {
+    return (
+      <WidgetContainer>
+        <Header>
+          <Title>Order performance breakdown by</Title>
+        </Header>
+        <EmptyState>No data available</EmptyState>
+      </WidgetContainer>
+    );
+  }
 
   return (
     <WidgetContainer>
@@ -235,7 +257,6 @@ const OrderPerformanceBreakdownWidget = ({ managerData }) => {
           )}
         </DropdownContainer>
       </Header>
-
       <TableContainer>
         <Table>
           <Thead>
@@ -275,4 +296,3 @@ const OrderPerformanceBreakdownWidget = ({ managerData }) => {
 };
 
 export default OrderPerformanceBreakdownWidget;
-

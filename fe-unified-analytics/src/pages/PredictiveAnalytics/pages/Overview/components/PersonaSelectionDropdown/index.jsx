@@ -259,7 +259,8 @@ const PersonaSelectionDropdown = ({
   const formattedManagers = useMemo(() => {
     return managers
       .map(manager => ({
-        email: manager.manager_id || manager.email || '',
+        id: manager.manager_id || '',           // Manager ID
+        email: manager.email || '',
         name: manager.manager_name || formatNameFromEmail(manager.manager_id || manager.email || '')
       }))
       .sort((a, b) => a.name.localeCompare(b.name));

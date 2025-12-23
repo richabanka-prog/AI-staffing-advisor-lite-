@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React from "react";
 import styled from "styled-components";
 import Icon from "../../../../../../../../components/common/Icon";
 
@@ -71,45 +71,54 @@ const CompanyAvg = styled.div`
   margin-top: 0.25rem;
 `;
 
-const RecruiterOverviewWidget = ({ recruiterData, recruiterDetails, allRecruitersDetails }) => {
-  // Calculate company benchmarks from all recruiter details
-  const companyBenchmarks = useMemo(() => {
-    if (!allRecruitersDetails || Object.keys(allRecruitersDetails).length === 0) {
-      return { avgHires: 0, avgWithdrawalRate: 0 };
-    }
+const EmptyState = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #94A3B8;
+  font-size: 14px;
+`;
 
-    const allDetails = Object.values(allRecruitersDetails);
-    
-    const totalHires = allDetails.reduce((sum, details) => 
-      sum + (details.metrics?.total_hires || 0), 0
+const RecruiterOverviewWidget = ({ data }) => {
+  const parsedData = data?.[0];
+
+  if (!parsedData) {
+    return (
+      <WidgetContainer>
+        <Title>Recruiter overview</Title>
+        <EmptyState>No data available</EmptyState>
+      </WidgetContainer>
     );
-    
-    const totalWithdrawalRate = allDetails.reduce((sum, details) => 
-      sum + (details.metrics?.withdrawal_rate || 0), 0
-    );
+  }
 
-    return {
-      avgHires: Math.round(totalHires / allDetails.length),
-      avgWithdrawalRate: totalWithdrawalRate / allDetails.length
-    };
-  }, [allRecruitersDetails]);
+  const formatValue = (value, isPercentage = false) => {
+    if (!value) return isPercentage ? "0.000%" : "0";
+    // Remove % if present and parse as float
+    const numValue = parseFloat(String(value).replace('%', ''));
+    if (isNaN(numValue)) return isPercentage ? "0.000%" : "0";
+    return isPercentage ? `${numValue.toFixed(3)}%` : numValue.toFixed(0);
+  };
 
-  const totalHires = recruiterDetails?.total_hires || recruiterData?.total_hires || 0;
-  const withdrawalRate = recruiterDetails?.withdrawal_rate || recruiterData?.withdrawal_rate || 0;
+
+  const totalHires = parsedData["Total Hires"] || "0";
+  const withdrawalRate = parsedData["Withdrawal Rate"] || "0%";
+  const companyAvgHires = parsedData["Company Avg Hires"] || "0";
+  const companyAvgWithdrawalRate = parsedData["Company Avg Withdrawal Rate"] || "0%";
 
   const metrics = [
     {
       label: 'Hires',
       value: totalHires,
-      companyAvg: `Company avg : ${Math.round(companyBenchmarks.avgHires)}`,
+      companyAvg: `Company avg : ${companyAvgHires}`,
       icon: 'CRM__hire',
       iconColor: '#6366F1',
       bgColor: '#EEF2FF'
     },
     {
       label: 'Withdrawal rate',
-      value: `${(withdrawalRate * 100).toFixed(1)}%`,
-      companyAvg: `Company avg : ${(companyBenchmarks.avgWithdrawalRate * 100).toFixed(0)}%`,
+      value: formatValue(withdrawalRate, true),
+      companyAvg: `Company avg : ${formatValue(companyAvgWithdrawalRate, true)}`,
       icon: 'warning',
       iconColor: '#64748B',
       bgColor: '#F1F5F9'
@@ -141,4 +150,3 @@ const RecruiterOverviewWidget = ({ recruiterData, recruiterDetails, allRecruiter
 };
 
 export default RecruiterOverviewWidget;
-

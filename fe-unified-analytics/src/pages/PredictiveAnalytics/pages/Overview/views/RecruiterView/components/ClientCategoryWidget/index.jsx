@@ -34,17 +34,6 @@ const MetricRow = styled.div`
   gap: 16px;
 `;
 
-const IconWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background-color: ${props => props.bgColor || '#F3F4F6'};
-  flex-shrink: 0;
-`;
-
 const MetricContent = styled.div`
   display: flex;
   flex-direction: column;
@@ -66,9 +55,29 @@ const MetricValue = styled.div`
   line-height: 1;
 `;
 
-const ClientCategoryWidget = ({ recruiterData, recruiterDetails }) => {
-  const primaryClient = recruiterDetails?.primary_client || recruiterData?.primary_client || 'N/A';
-  const primaryJobCategory = recruiterDetails?.primary_job_category || recruiterData?.primary_job_category || 'N/A';
+const EmptyState = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #94A3B8;
+  font-size: 14px;
+`;
+
+const ClientCategoryWidget = ({ data }) => {
+  const parsedData = data?.[0];
+
+  if (!parsedData) {
+    return (
+      <WidgetContainer>
+        <Title>Orders overview</Title>
+        <EmptyState>No data available</EmptyState>
+      </WidgetContainer>
+    );
+  }
+
+  const primaryClient = parsedData["Primary Client"] || 'N/A';
+  const primaryJobCategory = parsedData["Primary Job Category"] || 'N/A';
 
   const metrics = [
     {
@@ -115,4 +124,3 @@ const ClientCategoryWidget = ({ recruiterData, recruiterDetails }) => {
 };
 
 export default ClientCategoryWidget;
-

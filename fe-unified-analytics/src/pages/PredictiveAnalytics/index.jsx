@@ -30,8 +30,6 @@ import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
 import Icon from "../../components/common/Icon";
 import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
-import mockData from "../../mockData/mockData.json";
-import mockDataManager from "../../mockData/mockDataManager.json";
 
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
@@ -52,18 +50,25 @@ import {
   KELLY_CLIENT_ID,
   LOOKER_FILTER_KEYS
 } from "../../constants/AppConstants";
-import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions } from "../../api/predictiveAnalytics";
+import {
+  useFetchPredictiveAnalyticsDateRange,
+  useFetchPredictiveAnalyticsSuggestions,
+  useFetchPredictiveAnalyticsWidgetsData
+} from "../../api/predictiveAnalytics";
 import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { WIDGETS_CONFIG_MAP, buildPayload } from "./pages/Overview/helpers";
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const {
+    apiDashboards,
     canUpdatePredictiveAnalyticsSettings
   } = useGlobalDataStore(
     useShallow((state) => ({
+      apiDashboards: state.apiDashboards,
       canUpdatePredictiveAnalyticsSettings: state.canUpdatePredictiveAnalyticsSettings,
     }))
   );
@@ -98,6 +103,87 @@ const PredictiveAnalytics = () => {
     isLoading: isDateRangeLoading
   } =
     useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
+
+  // Find manager/recruiter data widgets from apiDashboards
+  const dataWidgets = useMemo(() => {
+    const managerDashboard = apiDashboards?.predictiveAnalytics?.managerDashboard || [];
+    const recruiterDashboard = apiDashboards?.predictiveAnalytics?.recruiterDashboard || [];
+    const allWidgets = [...managerDashboard, ...recruiterDashboard];
+
+    const managerDataWidget = allWidgets.find(
+      (w) => w.widgetId?.startsWith("predictive_analytics_recruiter_manager_data")
+    );
+    const recruiterDataWidget = allWidgets.find(
+      (w) => w.widgetId?.startsWith("predictive_analytics_recruiter_data")
+    );
+
+    const widgets = [];
+
+    if (managerDataWidget) {
+      // Get identifier without _pre_prod suffix
+      const identifier = managerDataWidget.widgetId?.replace(/_pre_prod$/, "");
+      const config = WIDGETS_CONFIG_MAP[identifier] || WIDGETS_CONFIG_MAP["predictive_analytics_recruiter_manager_data"];
+      if (config) {
+        widgets.push({ ...managerDataWidget, ...config, widgetId: managerDataWidget.widgetId, dataType: 'manager' });
+      }
+    }
+
+    if (recruiterDataWidget) {
+      // Get identifier without _pre_prod suffix
+      const identifier = recruiterDataWidget.widgetId?.replace(/_pre_prod$/, "");
+      const config = WIDGETS_CONFIG_MAP[identifier] || WIDGETS_CONFIG_MAP["predictive_analytics_recruiter_data"];
+      if (config) {
+        widgets.push({ ...recruiterDataWidget, ...config, widgetId: recruiterDataWidget.widgetId, dataType: 'recruiter' });
+      }
+    }
+
+    return widgets;
+  }, [apiDashboards]);
+
+  // Fetch manager/recruiter data from API
+  const dataWidgetResponses = useFetchPredictiveAnalyticsWidgetsData(
+    buildPayload({
+      filters: globalFilters,
+      widgets: dataWidgets,
+      enabled: dataWidgets.length > 0,
+    })
+  );
+
+  // Transform API responses to dropdown format - Managers
+  const managers = useMemo(() => {
+    const managerWidgetIndex = dataWidgets.findIndex((w) => w.dataType === 'manager');
+    if (managerWidgetIndex === -1) return [];
+
+    const response = dataWidgetResponses[managerWidgetIndex];
+    if (response?.isLoading || !response?.data) return [];
+
+    const data = response?.data?.data?.data || [];
+
+    return data.map((item) => ({
+      manager_id: item["Manager ID"],
+      manager_name: item["Manager Name"],
+      email: item["Manager Email"],
+      clientId: item["Client ID"],
+    }));
+  }, [dataWidgetResponses, dataWidgets]);
+
+  // Transform API responses to dropdown format - Recruiters
+  const recruiters = useMemo(() => {
+    const recruiterWidgetIndex = dataWidgets.findIndex((w) => w.dataType === 'recruiter');
+    if (recruiterWidgetIndex === -1) return [];
+
+    const response = dataWidgetResponses[recruiterWidgetIndex];
+    if (response?.isLoading || !response?.data) return [];
+
+    const data = response?.data?.data?.data || [];
+
+    return data.map((item) => ({
+      id: item["Recruiter ID"],
+      name: item["Recruiter Name"],
+      email: item["Recruiter Email"],
+      clientId: item["Client ID"],
+    }));
+  }, [dataWidgetResponses, dataWidgets]);
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions({ suggestions, allSuggestions: suggestions, advancedFilters: analyticsAdvancedFilters })
@@ -191,8 +277,8 @@ const PredictiveAnalytics = () => {
                 activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && (
                   <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
                     <PersonaSelectionDropdown
-                      recruiters={mockData?.recruiters || []}
-                      managers={mockDataManager?.managers || []}
+                      recruiters={recruiters}
+                      managers={managers}
                       onSelect={handlePersonaSelect}
                       selectedPersonaType={selectedPersonaType}
                       selectedPersona={selectedPersona}

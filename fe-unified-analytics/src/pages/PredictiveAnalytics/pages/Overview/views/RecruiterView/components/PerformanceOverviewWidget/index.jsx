@@ -69,36 +69,64 @@ const MetricValue = styled.div`
   white-space: nowrap;
 `;
 
-const PerformanceOverviewWidget = ({ recruiterData, recruiterDetails, benchmarks }) => {
-  const avgTTF = recruiterDetails?.avg_predicted_ttf || recruiterData?.avg_predicted_ttf || 0;
-  const avgFillProb = recruiterDetails?.avg_fill_probability || recruiterData?.avg_fill_probability || 0;
-  const avgRiskScore = recruiterDetails?.avg_risk_score || recruiterData?.avg_risk_score || 0;
+const EmptyState = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #94A3B8;
+  font-size: 14px;
+`;
 
-  const companyAvgTTF = benchmarks?.avg_ttf || 0;
-  const companyAvgFillProb = benchmarks?.avg_fill_probability || 0;
-  const companyAvgRiskScore = benchmarks?.avg_risk_score || 0;
+const PerformanceOverviewWidget = ({ data }) => {
+  const parsedData = data?.[0];
+
+  if (!parsedData) {
+    return (
+      <WidgetContainer>
+        <Title>Performance overview</Title>
+        <EmptyState>No data available</EmptyState>
+      </WidgetContainer>
+    );
+  }
+
+  const formatValue = (value, isPercentage = false) => {
+    if (!value) return isPercentage ? "0.000%" : "0.000";
+    // Remove % if present and parse as float
+    const numValue = parseFloat(String(value).replace('%', ''));
+    if (isNaN(numValue)) return isPercentage ? "0.000%" : "0.000";
+    return isPercentage ? `${numValue.toFixed(3)}%` : numValue.toFixed(3);
+  };
+
+  const avgTTF = parsedData["Avg Time to Fill"] || "0";
+  const avgFillProb = parsedData["Fill Probability"] || "0%";
+  const avgRiskScore = parsedData["Avg Risk Score"] || "0%";
+
+  const companyAvgTTF = parsedData["Company Avg Time to Fill"] || "0";
+  const companyAvgFillProb = parsedData["Company Fill Probability"] || "0%";
+  const companyAvgRiskScore = parsedData["Company Avg Risk Score"] || "0%";
 
   const metrics = [
     {
       label: 'Avg time to fill',
-      value: `${avgTTF.toFixed(1)} days`,
-      companyAvg: `Company Avg: ${Math.round(companyAvgTTF)} days`,
+      value: `${parseFloat(avgTTF).toFixed(1)} days`,
+      companyAvg: `Company Avg: ${Math.round(parseFloat(companyAvgTTF))} days`,
       icon: 'target',
       iconColor: '#6366F1',
       bgColor: '#fff'
     },
     {
       label: 'Fill probability',
-      value: `${(avgFillProb * 100).toFixed(1)}%`,
-      companyAvg: `Company Avg: ${(companyAvgFillProb * 100).toFixed(1)}%`,
+      value: formatValue(avgFillProb, true),
+      companyAvg: `Company Avg: ${formatValue(companyAvgFillProb, true)}`,
       icon: 'cpa',
       iconColor: '#8B5CF6',
       bgColor: '#F7FAFC'
     },
     {
       label: 'Risk score',
-      value: Math.round(avgRiskScore * 100),
-      companyAvg: `Company Avg: ${(companyAvgRiskScore * 100).toFixed(1)}%`,
+      value: formatValue(avgRiskScore, true),
+      companyAvg: `Company Avg: ${formatValue(companyAvgRiskScore, true)}`,
       icon: 'cpc',
       iconColor: '#F59E0B',
       bgColor: '#fff'
@@ -110,7 +138,6 @@ const PerformanceOverviewWidget = ({ recruiterData, recruiterDetails, benchmarks
       <Title>Performance overview</Title>
       <MetricsContainer>
         {metrics.map((metric, index) => (
-          // <MetricRow key={index} showBorder={index < metrics.length - 1}>
           <MetricRow key={index} showBorder={index < metrics.length - 1} style={{ backgroundColor: metric.bgColor }}>
               <Icon 
                 name={metric.icon} 
@@ -131,4 +158,3 @@ const PerformanceOverviewWidget = ({ recruiterData, recruiterDetails, benchmarks
 };
 
 export default PerformanceOverviewWidget;
-

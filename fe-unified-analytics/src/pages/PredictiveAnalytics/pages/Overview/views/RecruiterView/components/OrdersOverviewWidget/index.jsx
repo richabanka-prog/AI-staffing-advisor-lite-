@@ -86,55 +86,13 @@ const LegendLabel = styled.span`
   flex: 1;
 `;
 
-const WorkloadBanner = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background-color: ${props => {
-    switch (props.status) {
-      case 'overloaded': return '#FEF2F2';
-      case 'stretched': return '#FEF9E7';
-      case 'optimal': return '#F0FDF4';
-      default: return '#F3F4F6';
-    }
-  }};
-  border-radius: 8px;
-  border-left: 3px solid ${props => {
-    switch (props.status) {
-      case 'overloaded': return '#DC2626';
-      case 'stretched': return '#F59E0B';
-      case 'optimal': return '#16A34A';
-      default: return '#9CA3AF';
-    }
-  }};
-`;
-
-const WorkloadIcon = styled.div`
+const EmptyState = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: ${props => {
-    switch (props.status) {
-      case 'overloaded': return '#DC2626';
-      case 'stretched': return '#F59E0B';
-      case 'optimal': return '#16A34A';
-      default: return '#9CA3AF';
-    }
-  }};
-`;
-
-const WorkloadText = styled.span`
-  font-size: 12px;
-  font-weight: 600;
-  color: ${props => {
-    switch (props.status) {
-      case 'overloaded': return '#991B1B';
-      case 'stretched': return '#92400E';
-      case 'optimal': return '#166534';
-      default: return '#4B5563';
-    }
-  }};
+  flex: 1;
+  color: #94A3B8;
+  font-size: 14px;
 `;
 
 const RISK_COLORS = {
@@ -145,12 +103,11 @@ const RISK_COLORS = {
   'very_low': '#85CB8B'
 };
 
-const OrdersOverviewWidget = ({ recruiterData, recruiterDetails }) => {
+const OrdersOverviewWidget = ({ data }) => {
+  const parsedData = data?.[0];
+
   const riskDistribution = useMemo(() => {
-    const activeOrders = recruiterData?.active_orders || recruiterDetails?.active_orders || 0;
-    
-    if (activeOrders === 0) {
-      // Return all categories with 0 values if no data
+    if (!parsedData) {
       return [
         { label: 'Very high risk', value: 0, percentage: '0', color: RISK_COLORS.very_high },
         { label: 'High risk', value: 0, percentage: '0', color: RISK_COLORS.high },
@@ -160,33 +117,41 @@ const OrdersOverviewWidget = ({ recruiterData, recruiterDetails }) => {
       ];
     }
 
-    // Use actual risk distribution from recruiterDetails if available
-    const riskDist = recruiterDetails?.risk_distribution || {};
-    
-    const veryHighRisk = riskDist.VERY_HIGH_RISK || 0;
-    const highRisk = riskDist.HIGH_RISK || 0;
-    const mediumRisk = riskDist.MEDIUM_RISK || 0;
-    const lowRisk = riskDist.LOW_RISK || 0;
-    const veryLowRisk = riskDist.VERY_LOW_RISK || 0;
+    // Helper function to parse percentage - handles both number and string formats
+    const parsePercentage = (value) => {
+      if (value === null || value === undefined) return 0;
+      if (typeof value === 'number') {
+        // API returns decimal (0.727273), multiply by 100 to get percentage
+        return value * 100;
+      }
+      // If it's a string like "72.7%", remove % and parse
+      return parseFloat(String(value).replace('%', '')) || 0;
+    };
 
-    // Always return all categories, even if value is 0
-    const distribution = [
-      { label: 'Very high risk', value: veryHighRisk, color: RISK_COLORS.very_high },
-      { label: 'High risk', value: highRisk, color: RISK_COLORS.high },
-      { label: 'Medium risk', value: mediumRisk, color: RISK_COLORS.medium },
-      { label: 'Low risk', value: lowRisk, color: RISK_COLORS.low },
-      { label: 'Very low risk', value: veryLowRisk, color: RISK_COLORS.very_low }
+    // Parse counts from API response
+    const veryHighRisk = parseInt(parsedData["Risk Very High Count"] || 0, 10);
+    const highRisk = parseInt(parsedData["Risk High Count"] || 0, 10);
+    const mediumRisk = parseInt(parsedData["Risk Medium Count"] || 0, 10);
+    const lowRisk = parseInt(parsedData["Risk Low Count"] || 0, 10);
+    const veryLowRisk = parseInt(parsedData["Risk Very Low Count"] || 0, 10);
+
+    // Parse percentages from API response
+    const veryHighPct = parsePercentage(parsedData["Pct Risk Very High"]);
+    const highPct = parsePercentage(parsedData["Pct Risk High"]);
+    const mediumPct = parsePercentage(parsedData["Pct Risk Medium"]);
+    const lowPct = parsePercentage(parsedData["Pct Risk Low"]);
+    const veryLowPct = parsePercentage(parsedData["Pct Risk Very Low"]);
+
+    return [
+      { label: 'Very high risk', value: veryHighRisk, percentage: veryHighPct.toFixed(0), color: RISK_COLORS.very_high },
+      { label: 'High risk', value: highRisk, percentage: highPct.toFixed(0), color: RISK_COLORS.high },
+      { label: 'Medium risk', value: mediumRisk, percentage: mediumPct.toFixed(0), color: RISK_COLORS.medium },
+      { label: 'Low risk', value: lowRisk, percentage: lowPct.toFixed(0), color: RISK_COLORS.low },
+      { label: 'Very low risk', value: veryLowRisk, percentage: veryLowPct.toFixed(0), color: RISK_COLORS.very_low }
     ];
+  }, [parsedData]);
 
-    // Calculate percentages for all items
-    return distribution.map(item => ({
-      ...item,
-      percentage: activeOrders > 0 ? ((item.value / activeOrders) * 100).toFixed(0) : '0'
-    }));
-  }, [recruiterData, recruiterDetails]);
-
-  const totalOrders = recruiterData?.active_orders || recruiterDetails?.active_orders || 0;
-  const bandwidthStatus = recruiterDetails?.bandwidth_status || recruiterData?.bandwidth_status || 'optimal';
+  const totalOrders = parseInt(parsedData?.["Total Active Orders"] || "0", 10);
 
   // Calculate donut segments - only include items with value > 0 for rendering
   const radius = 48;
@@ -196,7 +161,7 @@ const OrdersOverviewWidget = ({ recruiterData, recruiterDetails }) => {
   const segments = riskDistribution
     .filter(item => item.value > 0)
     .map(item => {
-      const percentage = item.value / totalOrders;
+      const percentage = totalOrders > 0 ? item.value / totalOrders : 0;
       const strokeDasharray = `${circumference * percentage} ${circumference}`;
       const strokeDashoffset = -currentOffset;
       currentOffset += circumference * percentage;
@@ -208,18 +173,14 @@ const OrdersOverviewWidget = ({ recruiterData, recruiterDetails }) => {
       };
     });
 
-  const getWorkloadMessage = (status) => {
-    switch (status) {
-      case 'overloaded':
-        return 'You are overloaded.';
-      case 'stretched':
-        return 'You are stretched.';
-      case 'optimal':
-        return 'Workload is optimal.';
-      default:
-        return 'Status unknown.';
-    }
-  };
+  if (!parsedData) {
+    return (
+      <WidgetContainer>
+        <Title>Orders overview</Title>
+        <EmptyState>No data available</EmptyState>
+      </WidgetContainer>
+    );
+  }
 
   return (
     <WidgetContainer>
@@ -265,18 +226,8 @@ const OrdersOverviewWidget = ({ recruiterData, recruiterDetails }) => {
           ))}
         </LegendContainer>
       </ContentContainer>
-
-      <WorkloadBanner status={bandwidthStatus}>
-        <WorkloadIcon status={bandwidthStatus}>
-          <Icon name={bandwidthStatus === 'overloaded' ? 'warning' : 'check-circle'} width={16} height={16} />
-        </WorkloadIcon>
-        <WorkloadText status={bandwidthStatus}>
-          {getWorkloadMessage(bandwidthStatus)}
-        </WorkloadText>
-      </WorkloadBanner>
     </WidgetContainer>
   );
 };
 
 export default OrdersOverviewWidget;
-

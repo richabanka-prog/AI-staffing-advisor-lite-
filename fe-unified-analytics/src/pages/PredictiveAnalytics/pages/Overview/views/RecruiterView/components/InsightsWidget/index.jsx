@@ -107,7 +107,6 @@ const InsightsContainer = styled.div`
 const InsightTile = styled.div`
   border: 1px solid #E5E7EB;
   border-radius: 8px;
-  // overflow: hidden;
   transition: all 0.2s ease;
   display: flex;
   flex-direction: column;
@@ -214,31 +213,6 @@ const SectionTitle = styled.div`
   font-weight: 600;
   color: #64748B;
   margin-bottom: 0.5rem;
-`;
-
-const WhyList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-`;
-
-const WhyItem = styled.li`
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 13px;
-  color: #475569;
-  line-height: 1.5;
-
-  &:before {
-    content: "•";
-    color: #64748B;
-    font-weight: bold;
-    flex-shrink: 0;
-  }
 `;
 
 const ActionsList = styled.div`
@@ -351,10 +325,40 @@ const MetaLabel = styled.span`
   color: #475569;
 `;
 
-const InsightsWidget = ({ insights = [] }) => {
+const InsightsWidget = ({ data }) => {
   const [activeTab, setActiveTab] = useState('quick_wins');
   const [showImmediateOnly, setShowImmediateOnly] = useState(false);
   const [expandedInsightIndex, setExpandedInsightIndex] = useState(null);
+
+  // Parse and transform API data to insights format
+  const insights = useMemo(() => {
+    try {
+      if (!data || !data.length) return [];
+      
+      return data.map((item, index) => {
+        // Parse JSON strings from API
+        const tags = JSON.parse(item["Tags"] || "[]");
+        const recommendationsData = JSON.parse(item["Recommendations"] || "{}");
+        
+        return {
+          id: index,
+          title: item["Title"] || "",
+          what_happened: item["Title"] || item["Description"] || "",
+          description: item["Description"] || "",
+          priority: (item["Priority"] || "medium").toLowerCase(),
+          tags: tags,
+          recommendations: {
+            actions: recommendationsData.actions || [],
+            expected_outcome: recommendationsData.expected_outcome || ""
+          },
+          totalOrders: item["Total Orders"]
+        };
+      });
+    } catch (error) {
+      console.error("Error parsing insights data:", error);
+      return [];
+    }
+  }, [data]);
 
   // Filter insights based on active tab
   const filteredInsights = useMemo(() => {
@@ -397,17 +401,18 @@ const InsightsWidget = ({ insights = [] }) => {
       immediateActionsForInsight.forEach(action => {
         // Extract order name from title (pattern: "...: 'ORDER_NAME' for CLIENT_NAME")
         let orderName = 'N/A';
+        let clientName = 'N/A';
         if (insight.title) {
-          const match = insight.title.match(/'([^']+)'/);
-          if (match && match[1]) {
-            orderName = match[1];
+          const orderMatch = insight.title.match(/'([^']+)'/);
+          if (orderMatch && orderMatch[1]) {
+            orderName = orderMatch[1];
+          }
+          // Extract client name (pattern: "... for CLIENT_NAME")
+          const clientMatch = insight.title.match(/for\s+(.+)$/);
+          if (clientMatch && clientMatch[1]) {
+            clientName = clientMatch[1];
           }
         }
-        
-        // Get client name (first client from client_order_map)
-        const clientName = insight.client_order_map 
-          ? Object.keys(insight.client_order_map)[0] 
-          : 'N/A';
         
         actions.push({
           action: action.action,
@@ -535,17 +540,6 @@ const InsightsWidget = ({ insights = [] }) => {
 
                 {isExpanded && (
                   <ExpandedContent>
-                    {insight.why_happened && insight.why_happened.length > 0 && (
-                      <Section>
-                        <SectionTitle>Why it happened:</SectionTitle>
-                        <WhyList>
-                          {insight.why_happened.map((reason, index) => (
-                            <WhyItem key={index}>{reason}</WhyItem>
-                          ))}
-                        </WhyList>
-                      </Section>
-                    )}
-
                     {insight.recommendations?.actions && insight.recommendations.actions.length > 0 && (
                       <Section>
                         <SectionTitle>Recommended actions:</SectionTitle>
@@ -583,4 +577,3 @@ const InsightsWidget = ({ insights = [] }) => {
 };
 
 export default InsightsWidget;
-

@@ -203,12 +203,35 @@ const EmptyState = styled.div`
   text-align: center;
 `;
 
-const ManagerInsightsWidget = ({ managerData }) => {
+const ManagerInsightsWidget = ({ data }) => {
   const [activeTab, setActiveTab] = useState('quick_wins');
 
+  // Parse the API response and transform to the expected format
   const insights = useMemo(() => {
-    return managerData?.insights || [];
-  }, [managerData]);
+    try {
+      if (!data || !data.length) return [];
+      
+      return data.map(item => {
+        // Parse JSON strings from API response
+        const activeRecruiters = JSON.parse(item["Active Recruiters"] || "[]");
+        const tags = JSON.parse(item["Tags"] || "[]");
+        const recommendationsData = JSON.parse(item["Recommendations"] || "{}");
+        
+        return {
+          recruiter_email: activeRecruiters[0] || "",
+          priority: (item["Priority"] || "medium").toLowerCase(),
+          tags: tags,
+          what_happened: item["Title"] || "",
+          recommendations: recommendationsData.actions || [],
+          description: item["Description"],
+          totalOrders: item["Total Orders"]
+        };
+      });
+    } catch (error) {
+      console.error("Error parsing insights data:", error);
+      return [];
+    }
+  }, [data]);
 
   const filteredInsights = useMemo(() => {
     if (activeTab === 'quick_wins') {
@@ -219,6 +242,7 @@ const ManagerInsightsWidget = ({ managerData }) => {
   }, [insights, activeTab]);
 
   const getInitials = (email) => {
+    if (!email) return "??";
     const namePart = email.split('@')[0];
     const parts = namePart.split(/[._]/);
     if (parts.length >= 2) {
@@ -228,6 +252,7 @@ const ManagerInsightsWidget = ({ managerData }) => {
   };
 
   const formatNameFromEmail = (email) => {
+    if (!email) return "Unknown";
     const namePart = email.split('@')[0].replace(/\./g, ' ');
     return namePart
       .split(' ')
@@ -236,6 +261,7 @@ const ManagerInsightsWidget = ({ managerData }) => {
   };
 
   const cleanWhatHappened = (whatHappened, recruiterEmail) => {
+    if (!whatHappened || !recruiterEmail) return whatHappened || "";
     // Remove patterns like "jflores@inergroup.com has " from the beginning
     const emailPattern = new RegExp(`^${recruiterEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+has\\s+`, 'i');
     return whatHappened.replace(emailPattern, '');
@@ -272,10 +298,6 @@ const ManagerInsightsWidget = ({ managerData }) => {
           </EmptyState>
         ) : (
           filteredInsights.map((insight, index) => {
-            const immediateActionsCount = insight.recommendations?.filter(
-              action => action.action_type === 'Immediate'
-            ).length || 0;
-
             const cleanedDescription = cleanWhatHappened(insight.what_happened, insight.recruiter_email);
 
             return (
@@ -326,4 +348,3 @@ const ManagerInsightsWidget = ({ managerData }) => {
 };
 
 export default ManagerInsightsWidget;
-

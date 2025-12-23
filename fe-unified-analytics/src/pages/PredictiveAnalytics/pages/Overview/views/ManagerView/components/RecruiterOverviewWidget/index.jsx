@@ -70,15 +70,11 @@ const SubText = styled.div`
   color: #64748B;
 `;
 
-const RecruiterOverviewWidget = ({ managerData, companyBenchmarks }) => {
-  const activeRecruiters = managerData?.team_overview?.num_recruiters || 0;
-  const avgOrdersPerRecruiter = managerData?.team_overview?.avg_orders_per_recruiter || 0;
-  const companyAvgOrders = companyBenchmarks?.avg_orders_per_recruiter || 0;
-
-  // Count overloaded recruiters from bandwidth_distribution
-  const overloadedRecruiters = useMemo(() => {
-    return managerData?.full_metrics?.bandwidth_distribution?.counts?.overloaded || 0;
-  }, [managerData]);
+const RecruiterOverviewWidget = ({ data }) => {
+  const activeRecruiters = data[0]?.["Active Recruiters"] || 0;
+  const avgOrdersPerRecruiter = data[0]?.["Avg Orders per Recruiter"] || 0;
+  const companyAvgOrders = data[0]?.["Company Avg Orders per Recruiter"] || 0;
+  const overloadedRecruiters = data[0]?.["Overloaded Recruiters"] || 0;
 
   const metrics = [
     {

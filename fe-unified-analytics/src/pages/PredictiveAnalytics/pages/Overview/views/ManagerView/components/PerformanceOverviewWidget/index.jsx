@@ -1,7 +1,6 @@
-import React, { useMemo } from "react";
+import React from "react";
 import styled from "styled-components";
 import Icon from "../../../../../../../../components/common/Icon";
-import mockDataManager from "../../../../../../../../mockData/mockDataManager.json";
 
 const WidgetContainer = styled.div`
   background: white;
@@ -33,17 +32,6 @@ const MetricRow = styled.div`
   padding: 12px 24px;
 `;
 
-const IconWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background-color: ${props => props.bgColor || '#F3F4F6'};
-  flex-shrink: 0;
-`;
-
 const MetricContent = styled.div`
   display: flex;
   flex-direction: column;
@@ -70,23 +58,34 @@ const MetricValue = styled.div`
   white-space: nowrap;
 `;
 
-const PerformanceOverviewWidget = ({ managerData, companyBenchmarks }) => {
-  const avgTTF = managerData?.full_metrics?.avg_predicted_ttf || 0;
-  const avgFillProb = (managerData?.full_metrics?.avg_fill_probability || 0) * 100;
-  const avgRiskScore = managerData?.full_metrics?.avg_risk_score || 0;
+const EmptyState = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #64748B;
+  font-size: 14px;
+`;
+
+const PerformanceOverviewWidget = ({ data }) => {
+  const parsedData = data?.[0];
+
+  if (!parsedData) {
+    return (
+      <WidgetContainer>
+        <Title>Performance overview</Title>
+        <EmptyState>No data available</EmptyState>
+      </WidgetContainer>
+    );
+  }
+
+  const avgTTF = parseFloat(parsedData["Avg Time to Fill"]) || 0;
+  const avgFillProb = parseFloat(parsedData["Fill Probability"]) * 100 || 0;
+  const avgRiskScore = parseFloat(parsedData["Avg Risk Score"]) * 100 || 0;
   
-  const companyAvgTTF = companyBenchmarks?.avg_predicted_ttf || 0;
-  const companyAvgFillProb = (companyBenchmarks?.avg_fill_probability || 0) * 100;
-  
-  // Calculate company average risk score
-  const companyAvgRiskScore = useMemo(() => {
-    const totalHighRiskOrders = mockDataManager.managers.reduce((sum, manager) => {
-      return sum + (manager.full_metrics?.high_risk_orders || 0);
-    }, 0);
-    
-    const totalOrders = companyBenchmarks?.total_orders || 1;
-    return totalHighRiskOrders / totalOrders;
-  }, [companyBenchmarks]);
+  const companyAvgTTF = parseFloat(parsedData["Company Avg Time to Fill"]) || 0;
+  const companyAvgFillProb = parseFloat(parsedData["Company Fill Probability"]) * 100 || 0;
+  const companyAvgRiskScore = parseFloat(parsedData["Company Avg Risk Score"]) * 100 || 0;
 
   const metrics = [
     {
@@ -107,8 +106,8 @@ const PerformanceOverviewWidget = ({ managerData, companyBenchmarks }) => {
     },
     {
       label: 'Avg risk score',
-      value: Math.round(avgRiskScore * 100),
-      companyAvg: `Company Avg: ${(companyAvgRiskScore * 100).toFixed(1)}%`,
+      value: `${avgRiskScore.toFixed(0)}%`,
+      companyAvg: `Company Avg: ${companyAvgRiskScore.toFixed(1)}%`,
       icon: 'cpc',
       iconColor: '#F59E0B',
       bgColor: '#fff'
@@ -121,12 +120,12 @@ const PerformanceOverviewWidget = ({ managerData, companyBenchmarks }) => {
       <MetricsContainer>
         {metrics.map((metric, index) => (
           <MetricRow key={index} showBorder={index < metrics.length - 1} style={{ backgroundColor: metric.bgColor }}>
-              <Icon 
-                name={metric.icon} 
-                width={24} 
-                height={24}
-                style={{ color: metric.iconColor }}
-              />
+            <Icon 
+              name={metric.icon} 
+              width={24} 
+              height={24}
+              style={{ color: metric.iconColor }}
+            />
             <MetricContent>
               <MetricLabel>{metric.label}</MetricLabel>
               <CompanyAvg>{metric.companyAvg}</CompanyAvg>
@@ -140,4 +139,3 @@ const PerformanceOverviewWidget = ({ managerData, companyBenchmarks }) => {
 };
 
 export default PerformanceOverviewWidget;
-

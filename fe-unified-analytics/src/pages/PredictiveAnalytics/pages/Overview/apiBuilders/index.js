@@ -4,3 +4,19 @@ export { TOP_HEALTH_CONFIG_MAP } from "./TopHealth";
 export { INSIGHTS_RECOMMENDATIONS_CONFIG_MAP } from "./InsightsRecommendations";
 export { JOB_HEALTH_DISTRIBUTION_CONFIG_MAP } from "./JobHealthDistribution";
 export { REGION_HEALTH_DISTRIBUTION_CONFIG_MAP } from "./RegionHealthDistribution";
+
+
+
+export { MANAGER_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerOverview";
+export { MANAGER_ORDERS_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerOrdersOverview";
+export { MANAGER_PERFORMANCE_OVERVIEW_CONFIG_MAP } from "./ManagerBuilders/ManagerPerformanceOverview";
+export { MANAGER_RECRUITERS_PERFORMANCE_CONFIG_MAP } from "./ManagerBuilders/ManagerRecruitersPerformance";
+export { MANAGER_INSIGHTS_CONFIG_MAP } from "./ManagerBuilders/ManagerInsights";
+export { MANAGER_ORDER_BREAKDOWNS_CONFIG_MAP } from "./ManagerBuilders/ManagerOrdersBreakdown";
+export { MANAGER_REALLOCATION_RECOMMENDATIONS_CONFIG_MAP } from "./ManagerBuilders/ManagerReallocationRecommendations";
+
+export { RECRUITER_ORDERS_OVERVIEW_CONFIG_MAP } from "./RecruiterBuilder/RecruiterOrdersOverview";
+export { RECRUITER_PERFORMANCE_OVERVIEW_CONFIG_MAP } from "./RecruiterBuilder/RecruiterPerformanceOverview";
+export { RECRUITER_OVERVIEW_CONFIG_MAP } from "./RecruiterBuilder/RecruiterOverview";
+export { RECRUITER_CLIENT_CATEGORY_CONFIG_MAP } from "./RecruiterBuilder/RecruiterClientCategory";
+export { RECRUITER_INSIGHTS_CONFIG_MAP } from "./RecruiterBuilder/RecruiterInsights";

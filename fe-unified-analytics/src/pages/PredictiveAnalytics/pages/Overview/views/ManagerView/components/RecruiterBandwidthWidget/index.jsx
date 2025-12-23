@@ -141,10 +141,28 @@ const BandwidthBadge = styled.span`
   }};
 `;
 
-const RecruiterBandwidthWidget = ({ managerData }) => {
+const EmptyState = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #64748B;
+  font-size: 14px;
+`;
+
+const RecruiterBandwidthWidget = ({ data }) => {
+  // Parse the JSON string from API response
   const recruiters = useMemo(() => {
-    return managerData?.full_metrics?.recruiter_performance_summary || [];
-  }, [managerData]);
+    try {
+      if (!data || !data.length) return [];
+      const rawData = data[0]?.["Recruiter Performance Summary"];
+      if (!rawData) return [];
+      return JSON.parse(rawData);
+    } catch (error) {
+      console.error("Error parsing recruiter data:", error);
+      return [];
+    }
+  }, [data]);
 
   const formatNameFromEmail = (email) => {
     const namePart = email.split('@')[0].replace(/\./g, ' ');
@@ -153,6 +171,18 @@ const RecruiterBandwidthWidget = ({ managerData }) => {
       .map(word => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ');
   };
+
+  if (!recruiters.length) {
+    return (
+      <WidgetContainer>
+        <Header>
+          <Title>Recruiter bandwidth & performance</Title>
+          <Subtitle>Individual performance, capacity, and fulfillment tracking</Subtitle>
+        </Header>
+        <EmptyState>No data available</EmptyState>
+      </WidgetContainer>
+    );
+  }
 
   return (
     <WidgetContainer>
@@ -215,4 +245,3 @@ const RecruiterBandwidthWidget = ({ managerData }) => {
 };
 
 export default RecruiterBandwidthWidget;
-

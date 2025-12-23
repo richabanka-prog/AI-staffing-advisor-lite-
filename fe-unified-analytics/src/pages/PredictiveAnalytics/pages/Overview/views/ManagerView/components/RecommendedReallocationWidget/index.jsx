@@ -97,6 +97,12 @@ const RecruiterName = styled.div`
   color: #1E293B;
 `;
 
+const MultipleRecruiters = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
 const ArrowIcon = styled.div`
   display: flex;
   align-items: center;
@@ -106,11 +112,12 @@ const ArrowIcon = styled.div`
   margin-top: 1.25rem;
 `;
 
-const BadgeAndReason = styled.div`
+const BadgeContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
 `;
 
 const TypeBadge = styled.span`
@@ -118,22 +125,54 @@ const TypeBadge = styled.span`
   border-radius: 6px;
   font-size: 12px;
   font-weight: 500;
-  background-color: #FEE2E2;
-  color: #DC2626;
+  background-color: ${props => {
+    switch (props.type) {
+      case 'high_risk_reallocation': return '#FEE2E2';
+      case 'category_specialization': return '#E0E7FF';
+      case 'general_workload_balance': return '#FEF3C7';
+      default: return '#F3F4F6';
+    }
+  }};
+  color: ${props => {
+    switch (props.type) {
+      case 'high_risk_reallocation': return '#DC2626';
+      case 'category_specialization': return '#4338CA';
+      case 'general_workload_balance': return '#D97706';
+      default: return '#4B5563';
+    }
+  }};
   white-space: nowrap;
-  text-transform: lowercase;
   flex-shrink: 0;
-  
-  &::first-letter {
-    text-transform: uppercase;
-  }
 `;
 
-const Reason = styled.div`
+const ActionTypeBadge = styled.span`
+  padding: 0.375rem 0.75rem;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: ${props => props.actionType === 'Strategic' ? '#ECFDF5' : '#EFF6FF'};
+  color: ${props => props.actionType === 'Strategic' ? '#059669' : '#2563EB'};
+  white-space: nowrap;
+  flex-shrink: 0;
+`;
+
+const CategoryBadge = styled.span`
+  padding: 0.375rem 0.75rem;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: #F3F4F6;
+  color: #4B5563;
+  white-space: nowrap;
+  flex-shrink: 0;
+`;
+
+const ActionText = styled.div`
   font-size: 13px;
   color: #475569;
   font-weight: 400;
   line-height: 1.5;
+  margin-bottom: 1rem;
 `;
 
 const ImpactSection = styled.div`
@@ -207,12 +246,49 @@ const EmptyState = styled.div`
   text-align: center;
 `;
 
-const RecommendedReallocationWidget = ({ managerData }) => {
+
+const RecommendedReallocationWidget = ({ data }) => {
   const recommendations = useMemo(() => {
-    return managerData?.reallocation?.recommendations || [];
-  }, [managerData]);
+    try {
+      if (!data || !data.length) return [];
+      
+      // Check if data is wrapped in a field or is the array directly
+      let parsedData;
+      const firstItem = data[0];
+      
+      if (typeof firstItem === 'string') {
+        // If the entire data is a stringified array
+        parsedData = JSON.parse(firstItem);
+      } else if (firstItem?.["Reallocation Recommendations"]) {
+        // If wrapped in a field
+        parsedData = JSON.parse(firstItem["Reallocation Recommendations"]);
+      } else if (firstItem?.type && firstItem?.from_recruiter) {
+        // If it's already the parsed array of recommendations
+        parsedData = data;
+      } else {
+        return [];
+      }
+      
+      return parsedData.map((item) => ({
+        from_recruiter: item.from_recruiter || "",
+        to_recruiters: Array.isArray(item.to_recruiters) ? item.to_recruiters : [],
+        type: item.type || "",
+        reason: item.reason || "",
+        action: item.action || "",
+        action_type: item.action_type || "",
+        category: item.category || "",
+        expected_improvement: item.expected_improvement || "",
+        num_orders: parseInt(item.num_orders || "0", 10),
+        order_ids: item.order_ids || [],
+      }));
+    } catch (error) {
+      console.error("Error parsing reallocation data:", error);
+      return [];
+    }
+  }, [data]);
 
   const getInitials = (email) => {
+    if (!email) return "??";
     const namePart = email.split('@')[0];
     const parts = namePart.split(/[._]/);
     if (parts.length >= 2) {
@@ -222,6 +298,7 @@ const RecommendedReallocationWidget = ({ managerData }) => {
   };
 
   const formatNameFromEmail = (email) => {
+    if (!email) return "Unknown";
     const namePart = email.split('@')[0].replace(/\./g, ' ');
     return namePart
       .split(' ')
@@ -230,6 +307,7 @@ const RecommendedReallocationWidget = ({ managerData }) => {
   };
 
   const formatType = (type) => {
+    if (!type) return "";
     return type.replace(/_/g, ' ').split(' ').map(word => 
       word.charAt(0).toUpperCase() + word.slice(1)
     ).join(' ');
@@ -272,21 +350,51 @@ const RecommendedReallocationWidget = ({ managerData }) => {
 
                 <RecruiterSection>
                   <Label>To</Label>
-                  <RecruiterInfo>
-                    <AvatarCircle>
-                      {getInitials(recommendation.to_recruiters?.[0] || '')}
-                    </AvatarCircle>
-                    <RecruiterName>
-                      {formatNameFromEmail(recommendation.to_recruiters?.[0] || '')}
-                    </RecruiterName>
-                  </RecruiterInfo>
+                  {recommendation.to_recruiters.length === 1 ? (
+                    <RecruiterInfo>
+                      <AvatarCircle>
+                        {getInitials(recommendation.to_recruiters[0])}
+                      </AvatarCircle>
+                      <RecruiterName>
+                        {formatNameFromEmail(recommendation.to_recruiters[0])}
+                      </RecruiterName>
+                    </RecruiterInfo>
+                  ) : (
+                    <MultipleRecruiters>
+                      {recommendation.to_recruiters.map((recruiter, idx) => (
+                        <RecruiterInfo key={idx}>
+                          <AvatarCircle style={{ width: '32px', height: '32px', fontSize: '11px' }}>
+                            {getInitials(recruiter)}
+                          </AvatarCircle>
+                          <RecruiterName style={{ fontSize: '13px' }}>
+                            {formatNameFromEmail(recruiter)}
+                          </RecruiterName>
+                        </RecruiterInfo>
+                      ))}
+                    </MultipleRecruiters>
+                  )}
                 </RecruiterSection>
               </TransferHeader>
 
-              <BadgeAndReason>
-                <TypeBadge>{formatType(recommendation.type)}</TypeBadge>
-                <Reason>{recommendation.reason}</Reason>
-              </BadgeAndReason>
+              <BadgeContainer>
+                <TypeBadge type={recommendation.type}>
+                  {formatType(recommendation.type)}
+                </TypeBadge>
+                {recommendation.action_type && (
+                  <ActionTypeBadge actionType={recommendation.action_type}>
+                    {recommendation.action_type}
+                  </ActionTypeBadge>
+                )}
+                {recommendation.category && (
+                  <CategoryBadge>
+                    {recommendation.category}
+                  </CategoryBadge>
+                )}
+              </BadgeContainer>
+
+              <ActionText>
+                {recommendation.action || recommendation.reason}
+              </ActionText>
 
               <ImpactSection>
                 <ImpactItem>
@@ -295,9 +403,7 @@ const RecommendedReallocationWidget = ({ managerData }) => {
                   </ImpactIcon>
                   <ImpactContent>
                     <ImpactValue>
-                      {recommendation.expected_improvement.startsWith('+') || recommendation.expected_improvement.startsWith('-') 
-                        ? recommendation.expected_improvement 
-                        : `+${recommendation.expected_improvement}`}
+                      {recommendation.expected_improvement}
                     </ImpactValue>
                     <ImpactLabel>Expected impact</ImpactLabel>
                   </ImpactContent>
@@ -322,4 +428,3 @@ const RecommendedReallocationWidget = ({ managerData }) => {
 };
 
 export default RecommendedReallocationWidget;
-

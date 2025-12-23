@@ -71,11 +71,11 @@ const SubText = styled.div`
   color: #64748B;
 `;
 
-const OrdersOverviewWidget = ({ managerData, companyBenchmarks }) => {
-  const totalOrders = managerData?.team_overview?.total_orders || 0;
-  const highRiskPct = (managerData?.key_metrics?.high_risk_percentage || 0) * 100;
-  const companyHighRiskPct = (companyBenchmarks?.company_high_risk_pct || 0) * 100;
-
+const OrdersOverviewWidget = ({ data }) => {
+  const totalOrders = data[0]?.["Total Active Orders"] || 0;
+  const highRiskPct = (data[0]?.["High Risk Pct"] || 0) * 100;
+  const companyHighRiskPct = (data[0]?.["Company Avg High Risk Pct"] || 0) * 100;
+  
   const metrics = [
     {
       label: 'Total active orders',
