@@ -77,7 +77,7 @@ const SourcingEfficiencyWidget = ({
           )
         }
         {
-          (!!legends?.length) && (
+          (!!legends?.length && !!data?.length) && (
             <LegendsContainer>
               {
                 legends.map((legend) => (
@@ -90,10 +90,14 @@ const SourcingEfficiencyWidget = ({
             </LegendsContainer>
           )
         }
-        <Banner>
-          <Icon name="info" alt="info" />
-          {getBannerText(data, config)}
-        </Banner>
+        {
+          (!!data?.length && !!chartOptions && !!isValid) && (
+            <Banner>
+              <Icon name="info" alt="info" />
+              {getBannerText(data, config)}
+            </Banner>
+          )
+        }
         {
           (!data?.length || !chartOptions || !isValid) && (
             <WidgetEmptyState />

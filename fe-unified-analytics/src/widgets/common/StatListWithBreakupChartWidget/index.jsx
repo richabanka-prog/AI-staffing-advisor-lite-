@@ -1,7 +1,7 @@
-import React from "react";
+import { useMemo } from "react";
 
 import {
-  StatListBreakupChartWidgetContainer,
+  StatListWithBreakupChartWidgetContainer,
   Header,
   Body,
   StatsContiner,
@@ -16,15 +16,15 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseData } from "./helpers";
 
-const StatListBreakupChartWidget = ({
+const StatListWithBreakupChartWidget = ({
   data,
   config,
   onDownload
 }) => {
-  const breakupData = parseData(data, config);
+  const breakupData = useMemo(() => parseData(data, config), [data, config]);
 
   return (
-    <StatListBreakupChartWidgetContainer isEmpty={!data?.length}>
+    <StatListWithBreakupChartWidgetContainer isEmpty={!data?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
         {
@@ -53,12 +53,12 @@ const StatListBreakupChartWidget = ({
         )
       }
       {
-        !data?.length && (
+        (!data?.length || !breakupData?.length) && (
           <WidgetEmptyState />
         )
       }
-    </StatListBreakupChartWidgetContainer>
+    </StatListWithBreakupChartWidgetContainer>
   );
 };
 
-export default StatListBreakupChartWidget;
+export default StatListWithBreakupChartWidget;

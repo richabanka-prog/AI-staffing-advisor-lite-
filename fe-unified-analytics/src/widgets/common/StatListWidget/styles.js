@@ -16,7 +16,7 @@ export const StatsContainer = styled.div`
   flex-direction: ${(props) =>
     props.orientation === "horizontal" ? "row" : "column"};
   gap: ${(props) => (props.isDescriptionRequired ? "1.5rem" : "1.3rem")};
-  align-items: center;
+  align-items: ${(props) => (props.orientation === "horizontal" ? "center" : "flex-start")};
   flex: 1;
   overflow-y: scroll;
   padding-left: 1rem;

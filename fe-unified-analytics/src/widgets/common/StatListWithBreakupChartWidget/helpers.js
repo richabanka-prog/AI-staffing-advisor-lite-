@@ -5,14 +5,14 @@ export const parseData = (data, config) => {
 
   const stats = data.map(item => {
     const label = item?.[config.labelKey];
-    const sum = config.breakupDataMap.reduce((acc, brItem) => {
+    const sum = config.dataMap.reduce((acc, brItem) => {
       return acc + parseFloat(item?.[brItem.key] || 0)
     }, 0)
-    const breakup = config.breakupDataMap.map(({ title, key }) => {
+    const breakup = config.dataMap.map(({ title, key }) => {
       return {
         label: title,
         labelValue: formatNumberThousandSeparatedWithoutCurrency(item?.[key], "standard", 0, 0),
-        value: formatNumberThousandSeparatedWithoutCurrency((item?.[key] || 0 / sum) * 100, "standard", 0, 0),
+        value: formatNumberThousandSeparatedWithoutCurrency(((item?.[key] || 0) / sum) * 100, "standard", 0, 0),
         removePercentage: true,
       }
     })

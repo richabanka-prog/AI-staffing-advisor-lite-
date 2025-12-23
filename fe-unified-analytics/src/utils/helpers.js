@@ -512,6 +512,17 @@ export const getScreenName = () => {
   return "Programmatic Analytics";
 };
 
+export const getDiffValue = (value) => {
+  if (typeof value === "number") return value;
+  if (typeof value === "string") {
+    if (value.includes("%")) {
+      return parseFloat(value.replace("%", ""));
+    }
+    return parseFloat(value);
+  }
+  return null;
+}
+
 export const convertNegativePercentageToPositive = (percentage) =>
   typeof percentage === "string" ?
     percentage.replace("-", "") : percentage;

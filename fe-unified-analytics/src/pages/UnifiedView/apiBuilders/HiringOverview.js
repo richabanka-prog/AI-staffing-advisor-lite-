@@ -99,7 +99,6 @@ export const CONFIG = {
       "title": "Offer acceptance rate",
       "key": "Offer Acceptance Rate",
       "parseType": "averagePercentage",
-      "diffType": "normal"
     }
   ],
   "orientation": "vertical"

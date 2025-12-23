@@ -82,17 +82,20 @@ const CONFIG = {
     {
       "title": "CPC",
       "key": "CPC",
-      "diffKey": "CPC Diff"
+      "diffKey": "CPC Diff",
+      diffType: "reverse"
     },
     {
       "title": "CPA",
       "key": "CPA",
-      "diffKey": "CPA Diff"
+      "diffKey": "CPA Diff",
+      diffType: "reverse"
     },
     {
       "title": "CPH",
       "key": "CPH",
-      "diffKey": "CPH Diff"
+      "diffKey": "CPH Diff",
+      diffType: "reverse"
     }
   ]
 }

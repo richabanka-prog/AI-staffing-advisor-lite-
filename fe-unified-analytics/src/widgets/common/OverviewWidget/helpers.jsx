@@ -1,11 +1,11 @@
 import { formatDiff } from "../../../utils/formatters";
-import { formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { formatUAData, getCurrencyKey, getDiffValue } from "../../../utils/helpers";
 
 export const parseOverviewData = (data, config) => {
   if (!data) return []
   const currencyKey = getCurrencyKey([data]);
   return config?.metrics?.map(item => {
-    const diffValue = data[item?.diffKey];
+    const diffValue = getDiffValue(data[item?.diffKey]);
     const fields = {
       title: item?.title || "",
       value: formatUAData({

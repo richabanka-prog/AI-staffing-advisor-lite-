@@ -1,9 +1,8 @@
-import { convertNegativePercentageToPositive } from "./helpers"
-
 export const formatDiff = ({
   diff,
   type = "normal",
-  defaultDescription = "No change from previous period"
+  defaultDescription = "No change from previous period",
+  showPercentage = true
 }) => {
   if (diff === 0) {
     return {
@@ -16,9 +15,12 @@ export const formatDiff = ({
     } else {
       icon = diff >= 0 ? "redUp" : "greenDown"
     }
+
+    const abs = Math.abs(diff);
+
     return {
       icon,
-      text: `${convertNegativePercentageToPositive(diff)} from previous period`
+      text: `${abs}${showPercentage ? "%" : ""} from previous period`
     }
   }
 }

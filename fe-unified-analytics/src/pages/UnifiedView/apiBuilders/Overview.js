@@ -78,38 +78,29 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Overview",
   "prevCurrentKey": "Prev Current",
-  "parseDiffFromPrevious": false,
   "diffType": "percentage",
   "metrics": [
     {
       "title": "Total jobs",
       "key": "Total Jobs",
       "icon": "jobs",
-      "diffKey": "Openjobdiff",
+      "diffKey": "Open job diff",
       "showDecimal": false
     },
     {
       "title": "Hires",
       "key": "Total Hires",
       "icon": "hires",
-      "diffKey": "Hiresdiff",
+      "diffKey": "Hires diff",
       "showDecimal": false
     },
     {
       "title": "Average fill rate",
       "key": "Fill Rate",
       "icon": "fill-rate",
-      "diffKey": "Fillratediff",
+      "diffKey": "Fill rate diff",
       "showDecimal": false
     },
-    // {
-    //   "title": "CTR",
-    //   "metricKey": "CTR (%)",
-    //   "icon": "hires-blue",
-    //   "diffKey": "CTR Diff",
-    //   "showDecimal": true,
-    //   "type": "percentage"
-    // },
   ]
 }
 

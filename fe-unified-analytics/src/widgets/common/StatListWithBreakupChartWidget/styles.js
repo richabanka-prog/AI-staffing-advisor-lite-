@@ -1,10 +1,10 @@
 import styled from "styled-components";
 import { ValueText } from "../../../components/common/HorizontalBreakupChart/styles";
 
-export const StatListBreakupChartWidgetContainer = styled.div`
+export const StatListWithBreakupChartWidgetContainer = styled.div`
   display: flex;
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   background: #ffffff;
   flex: 1;
   height: 100%;
@@ -20,6 +20,7 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  overflow-y: auto;
 `;
 export const StatsContiner = styled.div`
   display: flex;

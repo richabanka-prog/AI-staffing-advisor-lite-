@@ -78,8 +78,7 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Open jobs overview",
   "labelKey": "Difficulty Category",
-  "valueType": "sum",
-  "breakupDataMap": [
+  "dataMap": [
     {
       "title": "On track",
       "key": "On Track",

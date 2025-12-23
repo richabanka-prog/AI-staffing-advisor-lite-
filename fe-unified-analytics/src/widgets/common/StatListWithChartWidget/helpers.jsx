@@ -7,6 +7,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
   getCurrencyKey,
+  getDiffValue as getDiffValueHelper,
 } from "../../../utils/helpers";
 import { formatDateForWidget } from "../../../utils/dateHelpers";
 import { formatDiff } from "../../../utils/formatters";
@@ -232,21 +233,21 @@ export const parseData = (data, config) => {
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return null
   const parsedData = config?.dataMap.map((item) => {
+    const diffPercentage = getDiffPercentage(data, config, item)
+    const diffValue = getDiffValueHelper(diffPercentage)
     const fields = {
       title: item?.title || "",
       value: parseValueForCurrent(data, config, item, currency) || "N/A",
       actualValue: getActualValueForCurrent(data, config, item, currency) || "N/A",
       subMetricValue: getSubMetricValue(data, config, item, currency) || "",
       icon: item?.icon || "",
-      diffValue: getDiffValue(data, config, item),
-      diffPercentage: getDiffPercentage(data, config, item),
-      infoText: item?.infoText || "",
+      diffPercentage,
     }
     const chart = constructChart(data, config, item)
     return {
       ...fields,
       diff: formatDiff({
-        diff: fields.diffValue,
+        diff: diffValue,
         type: item?.diffType,
       }),
       chart
@@ -260,6 +261,28 @@ const isDataNull = ({ data, config }) => {
   if (data?.every(item => !item[config?.key])) return true
 
   return false
+}
+
+const formatValueForTooltip = ({ value, dataMap, currency }) => {
+  if (dataMap?.type === "currency") {
+    return formatUAData({
+      value,
+      currency,
+      column: dataMap?.title,
+      type: "compact"
+    })
+  }
+  if (dataMap?.parseType === "averageTime") {
+    return parseSecondsForLabel(value)
+  }
+  if (dataMap?.parseType === "averageDays") {
+    const days = parseInt(value / 24)
+    const hours = parseInt(value % 24)
+    return `${days}d, ${hours}hrs`
+  }
+  if (dataMap?.parseType === "averagePercentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(value)}%`
+  }
 }
 
 export const constructChart = (data, config, dataMap) => {
@@ -308,14 +331,7 @@ export const constructChart = (data, config, dataMap) => {
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       outside: true,
       formatter: function () {
-        const value = formatUAData({
-          value: this.y,
-          currency,
-          column: dataMap.title,
-          type: "compact",
-        });
-        const subValue = this.point?.subValue ? getSubMetricValueForTooltip(this.point.subValue, dataMap) : "";
-        const valueToRender = `${value} ${subValue ? `(${subValue})` : ""}`
+        const value = formatValueForTooltip({ value: this.y, dataMap, currency })
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDateForWidget(this.x)}
