@@ -101,6 +101,7 @@ export const buildJobPayload = (filters, columns, advancedFilters, models) => {
       [JOB_PERFORMANCE_GLOBAL_FILTERS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
       [JOB_PERFORMANCE_GLOBAL_FILTERS.CURRENCY_RATE]: filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
       [JOB_PERFORMANCE_GLOBAL_FILTERS.DATE]: filters?.[LOOKER_FILTER_KEYS.DATE] || "this month",
+      [JOB_PERFORMANCE_GLOBAL_FILTERS.EXCHANGE_VISIBILITY]: filters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
       ...advancedFiltersSelected,
       ...customFilters,
     },
