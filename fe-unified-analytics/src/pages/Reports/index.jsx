@@ -827,7 +827,6 @@ const Reports = ({
                 })
             })),
         }
-        console.log({ updatedColumns })
         toggleInitialColumnsSet(true)
         return updatedColumns
       })
@@ -965,8 +964,6 @@ const Reports = ({
     const tabsToSet = tabs.filter(tab => savedTabs.includes(tab.title))
     setTabsInDisplay(tabsToSet);
   }, [tabs]);
-
-  console.log({ columnsSelected, columnSelections, dimensions })
 
   return (
     <ReportsContainer>
