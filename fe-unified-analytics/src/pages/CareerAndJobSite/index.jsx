@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import { startOfMonth, subMonths, isSameDay, isAfter } from "date-fns";
@@ -39,13 +39,16 @@ import {
 } from "../../utils/searchHelpers";
 import {
   buildPayload,
-  getFiltersForDashboard,
   isProductLocked,
   TAB_CUSTOM_STYLES,
   TAB_OPTIONS,
   getLocalFilters,
   parseDownloadedFile,
   getOrderedWidgets,
+  buildPayloadForDashboard,
+  CAREER_SITE_CAMPAIGNS_KEY,
+  CAREER_SITE_SOURCES_KEY,
+  processCampaignsAndSources,
 } from "./helpers";
 import {
   useFetchCampaigns,
@@ -92,22 +95,20 @@ const CareerAndJobSite = () => {
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const [tabIdentifiers, setTabIdentifiers] = useState(null);
 
-  const { data: { data: campaigns = [] } = [], isLoading: isCampaignsLoading } =
+  const {
+    data: { data: { data: campaigns } = [] } = {},
+    isLoading: isCampaignsLoading
+  } =
     useFetchCampaigns(
-      buildPayload(
-        getFiltersForDashboard(globalFilters),
-        "career_site_events.utm_campaign",
-        // models
-      )
+      buildPayloadForDashboard({ filters: globalFilters, selectedTab })
     );
 
-  const { data: { data: sources = [] } = [], isLoading: isSourcesLoading } =
+  const {
+    data: { data: { data: sources } = [] } = {},
+    isLoading: isSourcesLoading
+  } =
     useFetchSources(
-      buildPayload(
-        getFiltersForDashboard(globalFilters),
-        "career_site_events.utm_source",
-        // models
-      )
+      buildPayloadForDashboard({ filters: globalFilters, selectedTab })
     );
 
   const combinedFilters = useMemo(() => {
@@ -129,16 +130,16 @@ const CareerAndJobSite = () => {
     const combined = {
       date: dateGlobal,
       useOldNewTable,
-      ...getFiltersForDashboard(globalFilters),
-      ...(!!campaigns?.length && selectedTab === TAB_OPTIONS[0]?.title && { campaigns: JSON.stringify(campaigns) }),
-      ...(!!sources?.length && selectedTab === TAB_OPTIONS[0]?.title && { sources: JSON.stringify(sources) }),
-      ...(selectedTab === TAB_OPTIONS[0]?.title && { defaultCountry }),
+      ...filters,
       ...localFilters,
+      ...(!!campaigns?.length && selectedTab === TAB_OPTIONS[0]?.title && { campaigns: JSON.stringify(processCampaignsAndSources({ entityList: campaigns, key: CAREER_SITE_CAMPAIGNS_KEY })) }),
+      ...(!!sources?.length && selectedTab === TAB_OPTIONS[0]?.title && { sources: JSON.stringify(processCampaignsAndSources({ entityList: sources, key: CAREER_SITE_SOURCES_KEY })) }),
+      ...(selectedTab === TAB_OPTIONS[0]?.title && { defaultCountry }),
     };
     return combined;
   }, [globalFilters, selectedTab, campaigns, sources, localFilters]);
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || !selectedTab || isCampaignsLoading || isSourcesLoading;
 
   const widgets = useMemo(() => {
     if (!metadata?.apiDashboards || !selectedTab) return []
@@ -219,30 +220,26 @@ const CareerAndJobSite = () => {
     }
   }
 
-  useEffect(() => {
-    const config = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS : JOB_SITE_IDENTIFIERS
-    if (!!metadata?.apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
-      setLocalFilters(getLocalFilters({ sources, campaigns, selectedTab }))
-    }
-  }, [metadata?.apiDashboards, JSON.stringify(sources), JSON.stringify(campaigns), selectedTab])
-
   const handleTabChange = (tab) => {
-    // setEmbedUrl("");
-    // setSelectedTab(tab?.title)
-    // setTabIdentifiers(tab?.config);
     const params = Object.fromEntries([...searchParams]);
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
       delete params[LOOKER_FILTER_KEYS.FILTER_ID]
     }
-    // const dashboards = apiDashboards[tab?.config?.dashboardMapIdentifierKey]
-    // const dashboardId = dashboards?.id
-    // params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = dashboardId
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
       pathname: tab?.route,
       search: urlSearchParams,
     });
   }
+
+  useEffect(() => {
+    if (!selectedTab) return
+    const config = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS : JOB_SITE_IDENTIFIERS
+    if (!!metadata?.apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
+      setLocalFilters(getLocalFilters({ sources, campaigns, selectedTab }))
+    }
+  }, [metadata?.apiDashboards, JSON.stringify(sources), JSON.stringify(campaigns), selectedTab])
+
 
   useEffect(() => {
     const tab = TAB_OPTIONS.find((item) => item.route === location.pathname);

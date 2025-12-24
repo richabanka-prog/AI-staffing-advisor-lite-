@@ -82,17 +82,31 @@ export const CONFIG = {
   "applicationsKey": "Apply Completed",
   "hiresKey": "Hired",
   "campaignKey": "Utm Campaign",
-  "optionsListKey": "campaigns",
-  // "filterTargets": [
-  //   {
-  //     "globalKey": "campaigns",
-  //     "localKey": "campaigns",
-  //   },
-  //   {
-  //     "globalKey": "campaign",
-  //     "localKey": "campaign",
-  //   }
-  // ],
+  "filters": [
+    {
+      "name": "campaign",
+      "type": "trigger",
+      "getOptionsFromFilters": true,
+      "optionsListKey": "campaigns",
+      "updateKey": "campaignMetricCampaign",
+      "optionIdKey": "key",
+      "optionValueKey": "display",
+      "defaultOption": {
+        "display": "All campaigns",
+        "key": "-NULL"
+      }
+    },
+  ],
+  "filterTargets": [
+    {
+      "globalKey": "campaigns",
+      "localKey": "campaigns"
+    },
+    {
+      "globalKey": "campaignMetricCampaign",
+      "localKey": "campaign"
+    },
+  ]
 }
 
 export const CAMPAIGN_METRICS_CONFIG_MAP = {

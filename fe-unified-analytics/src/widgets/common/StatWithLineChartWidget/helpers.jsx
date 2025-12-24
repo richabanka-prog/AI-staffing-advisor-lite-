@@ -215,7 +215,7 @@ export const getScore = (data, config, filter) => {
   }
 }
 
-function getSeriesData(data, config, filter) {
+const getSeriesData = (data, config, filter) => {
   let yAxisKey, type, display;
 
   if (filter) {

@@ -78,30 +78,25 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Unique visitor conversion",
   "titleAtTop": true,
-  "singleRecord": true,
-  "recordPosition": "last",
-  "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
-  "isDiffIconRequired": true,
-  "descriptionDefaultText": "No change from previous period",
   "parseDiffFromPrevious": true,
   "prevCurrentKey": "Prev Current",
   "metrics": [
     {
       "title": "Visited jobs page",
-      "key": "Visitedjobpage",
-      "diffKey": "Jobsitevisitdiff",
+      "key": "Visited job page",
+      "diffKey": "Jobsite visit diff",
     },
     {
       "title": "Visitors started the application",
-      "key": "Visitorsappliedforjob",
-      "diffKey": "Jobapplieddiff",
+      "key": "Visitors applied for job",
+      "diffKey": "Job applied diff",
     },
     {
       "title": "Visitors completed the application",
-      "key": "Visitorscompletedtheapplication",
-      "diffKey": "Applycompleteddiff",
+      "key": "Visitors completed the application",
+      "diffKey": "Apply completed diff",
     }
   ],
   "orientation": "vertical"

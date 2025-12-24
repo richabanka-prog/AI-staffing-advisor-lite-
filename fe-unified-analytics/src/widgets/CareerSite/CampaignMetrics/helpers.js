@@ -2,17 +2,16 @@ import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurr
 
 export const parseOptions = (optionsStr, config) => {
   if (!config) return []
-  const DEFAULT_OPTION = config.defaultOption
+  const DEFAULT_OPTION = config?.filters?.[0]?.defaultOption
   try {
     const optionsArr = JSON.parse(optionsStr)
     if (!optionsArr || !optionsArr?.length === 0) return [DEFAULT_OPTION]
     return [
       DEFAULT_OPTION,
       ...optionsArr
-        .filter(item => !!Object.values(item)[0])
         .map(item => ({
-          display: Object.values(item)[0],
-          key: Object.values(item)[0]
+          display: item,
+          key: item
         }))
     ]
   } catch (e) {
@@ -32,11 +31,11 @@ export const parseData = (data, config, selection) => {
   const totalApplies = data.reduce((acc, item) => acc + parseFloat(item?.[config.applicationsKey] || 0), 0)
   const totalHires = data.reduce((acc, item) => acc + parseFloat(item?.[config.hiresKey] || 0), 0)
 
-  console.log({ totalSpend, totalApplies, totalHires })
+  const defaultOption = config?.filters?.[0]?.defaultOption
 
-  const spend = selection.key === config.defaultOption.key ? totalSpend : parseDataFromSelection(data, selection, config, config.spendKey)
-  const applications = selection.key === config.defaultOption.key ? totalApplies : parseDataFromSelection(data, selection, config, config.applicationsKey)
-  const hires = selection.key === config.defaultOption.key ? totalHires : parseDataFromSelection(data, selection, config, config.hiresKey)
+  const spend = selection.key === defaultOption.key ? totalSpend : parseDataFromSelection(data, selection, config, config.spendKey)
+  const applications = selection.key === defaultOption.key ? totalApplies : parseDataFromSelection(data, selection, config, config.applicationsKey)
+  const hires = selection.key === defaultOption.key ? totalHires : parseDataFromSelection(data, selection, config, config.hiresKey)
 
   const applicationsPercent = `${formatNumberThousandSeparatedWithoutCurrency(parseInt((applications / totalApplies) * 100) || 0)}%`
   const applicationsPercentValue = parseInt(applications / totalApplies * 100)

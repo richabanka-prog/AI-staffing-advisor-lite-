@@ -40,6 +40,9 @@ import {
   PAGE_LOAD_TIME_CONFIG_MAP,
 } from "./apiBuilders/JobSite";
 
+export const CAREER_SITE_CAMPAIGNS_KEY = "Utm Campaign"
+export const CAREER_SITE_SOURCES_KEY = "Utm Source"
+
 export const TAB_OPTIONS = [
   {
     title: CAREER_SITE_IDENTIFIERS.display,
@@ -88,34 +91,33 @@ export const JOB_SITE_WIDGETS_CONFIG_MAP = {
 }
 
 const CAREER_SITE_LOCAL_FILTERS = {
-  campaigns: "",
   trafficAndReachMetric: "total^_visitors",
   geographicMetric: "total^visitors",
   breakdownByMetric: "total^_candidates",
   trafficBreakdownByMedium: "device",
   pageWiseMetricsSort: "All",
   talentPoolTrendMetric: "total^_candidates",
-  location: "all",
-  locations: ""
+  trafficByCampaign: "All campaigns",
+  trafficByMetric: "total^_visitors",
+  campaignMetricCampaign: "All campaigns",
+  topApplicationSourcesCampaign: "All campaigns",
 }
 
 export const JOB_SITE_LOCAL_FILTERS = {
 
 }
 
-export const getLocalFilters = ({ selectedTab, locations = [], campaigns = [] }) => {
+export const getLocalFilters = ({ selectedTab, sources = [], campaigns = [] }) => {
   if (selectedTab === TAB_OPTIONS[0]?.title) {
     return {
       ...CAREER_SITE_LOCAL_FILTERS,
-      locations: JSON.stringify(locations),
-      campaigns: JSON.stringify(campaigns),
+      sources: JSON.stringify(processCampaignsAndSources({ entityList: sources, key: CAREER_SITE_SOURCES_KEY })),
+      campaigns: JSON.stringify(processCampaignsAndSources({ entityList: campaigns, key: CAREER_SITE_CAMPAIGNS_KEY })),
     }
   }
   if (selectedTab === TAB_OPTIONS[1]?.title) {
     return {
       ...JOB_SITE_LOCAL_FILTERS,
-      locations: JSON.stringify(locations),
-      campaigns: JSON.stringify(campaigns),
     }
   }
 }
@@ -123,7 +125,7 @@ export const getLocalFilters = ({ selectedTab, locations = [], campaigns = [] })
 export const getOrderedWidgets = (dashboards, selectedTab) => {
   const config = TAB_OPTIONS?.find(item => item.title === selectedTab)?.config
   const configMap = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_WIDGETS_CONFIG_MAP : JOB_SITE_WIDGETS_CONFIG_MAP
-  const widgets = (dashboards[config?.dashboardMapIdentifierKey]?.main || [])?.filter(widget => !widget.widgetId.startsWith("cs_time_distribution"))
+  const widgets = (dashboards[config?.dashboardMapIdentifierKey]?.main || [])
   const orderedWidgets = [
     ...new Set(widgets.map(widget => widget.widgetPosition.row))
   ]
@@ -192,20 +194,24 @@ export const TAB_CUSTOM_STYLES = (props) => css`
     }
   `;
 
-export const getFiltersForDashboard = (filters) => {
-  const csFilterKeys = [
-    ...CAREER_SITE_IDENTIFIERS.globalFilters,
-    ...COMMON_GLOBAL_FILTERS.filter(item => ![LOOKER_FILTER_KEYS.DASHBOARD_ID, LOOKER_FILTER_KEYS.FILTER_ID].includes(item))
-  ]
+export const buildPayloadForDashboard = ({ filters, selectedTab }) => {
+  if (!selectedTab) return null
+  let keys = [...COMMON_GLOBAL_FILTERS]
+  if (selectedTab === TAB_OPTIONS[0]?.title) {
+    keys = [...keys, ...CAREER_SITE_IDENTIFIERS.globalFilters]
+  }
+  if (selectedTab === TAB_OPTIONS[1]?.title) {
+    keys = [...keys, ...JOB_SITE_IDENTIFIERS.globalFilters]
+  }
 
-  const csFilters = csFilterKeys.reduce((acc, key) => {
-    if (!!filters?.[key]) {
-      acc[key] = filters[key]
-    }
-    return acc
-  }, {})
+  const payload = keys.filter(item => !!filters?.[item]).reduce((acc, item) => ({ ...acc, [item]: filters[item] }), {})
+  return { filters: payload }
+}
 
-  return csFilters
+export const processCampaignsAndSources = ({ entityList, key }) => {
+  if (!entityList?.length) return null
+  const list = entityList.map(item => item?.[key] || "").filter(Boolean)
+  return list;
 }
 
 export const isProductLocked = ({

@@ -11,8 +11,8 @@ export const getOptionsFromFilters = ({ filters, filter }) => {
   const options = [
     ...(filter?.defaultOption ? [filter?.defaultOption] : []),
     ...parsed.map(item => ({
-      key: Object.values(item)[0],
-      display: Object.values(item)[0],
+      key: item,
+      display: item,
     })),
   ]
   return options;

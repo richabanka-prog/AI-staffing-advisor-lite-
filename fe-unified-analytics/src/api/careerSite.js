@@ -1,10 +1,9 @@
 import { useQuery, useQueries } from 'react-query';
 
-import { getLookerData } from '../services/apis';
 import { getWidgetData } from "../apiHandlers/common";
+import { getCareerSiteUTMCampaigns, getCareerSiteUTMSources } from "../apiHandlers/careerSite";
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 import {
-  LOOKER_ACCESS_TOKEN_LS_KEY,
   CAREER_SITE_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
   ACCESS_TOKEN_LS_KEY,
@@ -66,28 +65,28 @@ export const useFetchCRMWidgetData = (api) => {
 
 export const useFetchCampaigns = (payload, enabled = true) => {
   return useQuery(
-    ["campaigns", { ...payload?.filters }],
+    ["cs-campaigns", { ...payload?.filters }],
     () => (
-      getLookerData(payload)
+      getCareerSiteUTMCampaigns(payload)
     ),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY) && !!payload?.["model"]
+      enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }
 
-export const useFetchSources = (payload) => {
+export const useFetchSources = (payload, enabled = true) => {
   return useQuery(
-    ["sources", { ...payload?.filters }],
+    ["cs-sources", { ...payload?.filters }],
     () => (
-      getLookerData(payload)
+      getCareerSiteUTMSources(payload)
     ),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY) && !!payload?.["model"]
+      enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }

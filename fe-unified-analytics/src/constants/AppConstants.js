@@ -294,6 +294,7 @@ export const JOB_SITE_IDENTIFIERS = {
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SITE_ID,
   ],
   isActive: (location) => location.pathname === JOB_SITE_ROUTE
 }

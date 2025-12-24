@@ -1,4 +1,3 @@
-import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
@@ -15,40 +14,6 @@ const parseSeconds = (secondsValue) => {
 const parseSecondsForLabel = (secondsValue) => {
   if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
   return parseSeconds(secondsValue)
-}
-
-const parseScore = (data, config) => {
-  if (config?.scoreType === "percentage") {
-    const value = data[config.scoreTargetKey][config.scoreValueKey] * 100
-    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
-  }
-  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey], "standard", 0, 0)
-}
-
-const parseChartValues = (data, config) => {
-  if (config?.scoreType === "percentage") {
-    return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100)
-  }
-  return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey],).toFixed(2))
-}
-
-export const getScore = (data, config) => {
-  if (!data?.length || !config || !config?.scoreType) return null
-
-  if (!config?.scoreParseType) {
-    const lastObj = data.at(-1)
-    return {
-      value: parseScore(lastObj, config),
-      label: config.scoreLabel
-    }
-  }
-  if (config?.scoreParseType === "sum") {
-    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0)
-    return {
-      value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
-      label: config.scoreLabel
-    }
-  }
 }
 
 export const constructChart = ({ data, config, filter }) => {

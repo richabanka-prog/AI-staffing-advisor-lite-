@@ -34,12 +34,12 @@ export const getStats = (data, config, selection) => {
       return acc += parseInt(item?.[config.plotKey] || 0)
     }, 0)
 
+  const diff = (totalCurrentStat - totalPreviousStat) / totalPreviousStat * 100
   return {
     title,
     value: formatNumberThousandSeparatedWithoutCurrency(totalCurrentStat),
     diff: formatDiff({
-      diff: totalCurrentStat - totalPreviousStat,
-      type: "normal",
+      diff: Number(diff.toFixed(2)),
     }),
   }
 }

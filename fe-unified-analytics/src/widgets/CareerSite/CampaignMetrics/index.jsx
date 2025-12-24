@@ -54,7 +54,7 @@ const CampaignMetricsWidget = ({
   };
 
   useEffect(() => {
-    setOptions(parseOptions(filters?.[config?.optionsListKey] || [], config));
+    setOptions(parseOptions(filters?.[config?.filters?.[0]?.optionsListKey] || [], config));
   }, [filters, config])
 
   useEffect(() => {
@@ -100,8 +100,8 @@ const CampaignMetricsWidget = ({
             {!!config?.optionSelection && (
               <Dropdown
                 options={options}
-                idKey={config?.optionIdKey || "name"}
-                valueKey={config?.optionValueKey || "name"}
+                idKey={config?.filters?.[0]?.optionIdKey || "name"}
+                valueKey={config?.filters?.[0]?.optionValueKey || "name"}
                 selected={selection}
                 onChange={handleCampaignFilterChange}
               />

@@ -1,4 +1,4 @@
-import ColumnChartWidget from "../../../../widgets/common/ColumnChartWidget";
+import StatWithColumnChartWidget from "../../../../widgets/common/StatWithColumnChartWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -79,22 +79,19 @@ export const CONFIG = {
   "title": "Traffic by",
   "optionSelection": true,
   "parsePeriods": true,
-  "plotTargetKey": "career_site_events.visitors_by_campaign",
-  "plotValueKey": "value",
-  "prevCurrentTargetKey": "career_site_events.prev_current",
-  "prevCurrentValueKey": "value",
-  "xAxisTargetKey": "career_site_events.event_date",
-  "xAxisValueKey": "value",
+  "plotKey": "Visitors By Campaign",
+  "prevCurrentKey": "Prev Current",
+  "xAxisKey": "Event Date",
   "chartColor": "#5C6BC0",
   "statPrefix": "Total",
-  "statTargetFilter": "visitors",
+  "statTargetFilter": "metric",
   "filters": [
     {
       "name": "campaign",
-      "isTrigger": true,
+      "type": "trigger",
       "getOptionsFromFilters": true,
-      "optionsTargetKey": "campaigns",
-      "updateKey": "career_site_events.utm_campaign",
+      "optionsKey": "campaigns",
+      "updateKey": "trafficByCampaign",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "defaultOption": {
@@ -103,9 +100,9 @@ export const CONFIG = {
       }
     },
     {
-      "name": "visitors",
-      "isTrigger": true,
-      "updateKey": "career_site_events.visitors_by_campaign_param",
+      "name": "metric",
+      "type": "trigger",
+      "updateKey": "trafficByMetric",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "options": [
@@ -130,20 +127,17 @@ export const CONFIG = {
   ],
   "filterTargets": [
     {
-      "name": "visitors",
-      "target": "career_site_events.visitors_by_campaign_param",
-      "value": "value"
+      "globalKey": "campaigns",
+      "localKey": "campaigns"
     },
     {
-      "name": "campaign",
-      "target": "career_site_events.utm_campaign",
-      "value": "value"
+      "globalKey": "trafficByCampaign",
+      "localKey": "campaign"
     },
     {
-      "name": "campaigns",
-      "target": "career_site_events.campaigns",
-      "value": "value"
-    }
+      "globalKey": "trafficByMetric",
+      "localKey": "metric"
+    },
   ]
 }
 
@@ -152,7 +146,7 @@ export const TRAFFIC_BY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: ColumnChartWidget,
+  Component: StatWithColumnChartWidget,
   downloadedFileName: "Traffic By",
   config: CONFIG
 }

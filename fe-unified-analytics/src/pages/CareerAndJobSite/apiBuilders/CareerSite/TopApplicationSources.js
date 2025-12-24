@@ -82,18 +82,28 @@ export const CONFIG = {
   valueKey: "Apply Completed",
   filters: [
     {
-      "name": "metric",
+      "name": "campaign",
       "type": "trigger",
+      "getOptionsFromFilters": true,
+      "optionsKey": "campaigns",
       "optionIdKey": "key",
       "optionValueKey": "display",
-      "updateKey": "breakdownByMetric",
+      "updateKey": "topApplicationSourcesCampaign",
+      "defaultOption": {
+        "display": "All campaigns",
+        "key": "-NULL"
+      }
     }
   ],
   "filterTargets": [
     {
-      "globalKey": "breakdownByMetric",
-      "localKey": "metric"
+      "globalKey": "topApplicationSourcesCampaign",
+      "localKey": "campaign"
     },
+    {
+      "globalKey": "campaigns",
+      "localKey": "campaigns"
+    }
   ],
   "colors": [
     "#7681E8",

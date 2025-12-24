@@ -85,25 +85,25 @@ export const CONFIG = {
       "title": "Total searches",
       "icon": "search_green",
       "key": "Total Searches",
-      "diffKey": "Totalsearchesdiff",
+      "diffKey": "Total searches diff",
     },
     {
       "title": "Search efficiency",
       "icon": "settings",
       "key": "Search Efficiency",
-      "diffKey": "Searchefficiencydiff",
+      "diffKey": "Search efficiency diff",
     },
     {
       "title": "Search with zero result",
       "icon": "late",
       "key": "Search with Zero Result",
-      "diffKey": "Searchwithzeroresultdiff",
+      "diffKey": "Search with zero result diff",
     },
     {
       "title": "Avg search depth",
       "icon": "late",
       "key": "Avg Search Depth",
-      "diffKey": "Avgsearchdepthdiff",
+      "diffKey": "Avg search depth diff",
     },
   ]
 }

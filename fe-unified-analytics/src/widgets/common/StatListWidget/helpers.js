@@ -1,5 +1,5 @@
 import { formatDiff } from "../../../utils/formatters"
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers"
+import { formatNumberThousandSeparatedWithoutCurrency, getDiffValue } from "../../../utils/helpers"
 import { formatPredictiveMetrics } from "../../../utils/predictiveAnalyticsFormatters"
 
 export const parseStatList = ({
@@ -23,12 +23,13 @@ export const parseStatList = ({
           metric?.showDecimal || 2,
         )
       }
+      const diff = getDiffValue(current[metric.diffKey])
       return {
         title: metric.title,
         value: value,
         icon: metric.icon,
         diff: formatDiff({
-          diff: current[metric.diffKey],
+          diff,
           type: metric?.diffType,
         }),
       }

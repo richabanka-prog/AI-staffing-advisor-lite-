@@ -9,8 +9,8 @@ import Loader from '../../components/common/Loader';
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useFetchCampaigns } from '../../api/careerSite';
-import { buildPayload, getFiltersForDashboard } from '../CareerAndJobSite/helpers';
-import { PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
+import { buildPayloadForDashboard } from '../CareerAndJobSite/helpers';
+import { CAREER_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { useFetchEmbeddedUrl } from '../../api/common';
 import { buildEmbedUrlParams } from './helpers';
 
@@ -44,11 +44,7 @@ const CustomDashboards = () => {
 
   const { data: { data: campaigns = [] } = [], status: campaignStatus } =
     useFetchCampaigns(
-      buildPayload(
-        getFiltersForDashboard(globalFilters),
-        "career_site_events.utm_campaign",
-        metadata?.models
-      ),
+      buildPayloadForDashboard({ filters: globalFilters, selectedTab: CAREER_SITE_IDENTIFIERS.display }),
       shouldFetchCampaigns
     );
 

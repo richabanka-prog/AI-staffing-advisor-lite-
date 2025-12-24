@@ -83,7 +83,7 @@ const PieChartWidget = ({
         config.filters.forEach(filter => {
           if (filter?.type === "trigger") {
             const triggerFilterOptions = !!filter?.getOptionsFromFilters ? getOptionsFromFilters({ filters, filter }) : filter?.options
-            const selected = triggerFilterOptions?.find(o => o?.key === filters[filter?.name])
+            const selected = triggerFilterOptions?.find(o => o?.key === filters[filter?.name] || o?.display === filters[filter?.name])
             if (!!selected) {
               newSelection = { ...newSelection, [filter?.name]: selected }
             }

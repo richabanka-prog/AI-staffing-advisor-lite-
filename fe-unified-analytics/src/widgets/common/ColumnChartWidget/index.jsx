@@ -5,9 +5,6 @@ import {
   Header,
   ChartContainer,
   Body,
-  StatContainer,
-  StatLabel,
-  StatValue
 } from './styles';
 
 import Title from '../../../components/common/Title';
@@ -15,9 +12,8 @@ import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 
-import { constructChart, getScore } from './helpers';
+import { constructChart } from './helpers';
 import { MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
-import { getDropdownOptionsStyles } from '../../../utils/helpers';
 import Mixpanel from '../../../services/MixPanel';
 
 const ColumnChartWidget = ({
@@ -40,8 +36,6 @@ const ColumnChartWidget = ({
       [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option?.display,
     });
   }
-
-  const score = getScore(data, config);
 
   useEffect(() => {
     if (!!config?.options?.length) {

@@ -117,7 +117,10 @@ const StatWithLineChartWidget = ({
                     )}
                   </>
                 ) : (
-                  score?.diff?.text
+                  `${config?.scorePrefix} ${selectedMetric?.display.startsWith(config?.scorePrefix)
+                    ? selectedMetric?.display.split(" ").slice(1)
+                    : selectedMetric?.display
+                  }`
                 )}
               </LabelText>
             </ChartScoreContainer>

@@ -83,7 +83,8 @@ export const formatNumberThousandSeparatedWithoutCurrency = (
   minDecimal = 0,
   maxDecimal = 2
 ) => {
-  if (typeof num !== "number") return "N/A";
+  if (num === null || num === undefined) return "N/A";
+  if (typeof num !== "number") return num;
   const formattedNumber = new Intl.NumberFormat("en-US", {
     notation: type,
     useGrouping: true,
