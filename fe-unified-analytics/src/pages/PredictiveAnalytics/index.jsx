@@ -274,7 +274,7 @@ const PredictiveAnalytics = () => {
                 ))
               }
               {
-                activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && (
+                activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && (
                   <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
                     <PersonaSelectionDropdown
                       recruiters={recruiters}
