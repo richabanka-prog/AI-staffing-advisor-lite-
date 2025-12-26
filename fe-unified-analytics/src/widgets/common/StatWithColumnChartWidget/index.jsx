@@ -10,6 +10,7 @@ import {
   StatDescriptionContainer,
   StatDescriptionText,
   ChartContainer,
+  TitleContainer
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
@@ -17,6 +18,7 @@ import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { constructChart, getStats, parseOptions } from "./helpers";
 
@@ -24,7 +26,8 @@ const StatWithColumnChartWidget = ({
   data,
   config,
   filters,
-  onFilterChange
+  onFilterChange,
+  onDownload
 }) => {
   const [selections, setSelections] = useState(null);
 
@@ -91,20 +94,27 @@ const StatWithColumnChartWidget = ({
   return (
     <StatWithColumnChartWidgetContainer isEmpty={!data?.length}>
       <Header>
-        {!!config?.showTitle && <Title text={config?.title || ""} />}
+        <TitleContainer>
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {
+            !!config?.filters?.length && (
+              config.filters.map(item => (
+                <Dropdown
+                  key={item.name}
+                  options={filterOptions?.[item.name] || []}
+                  idKey={item?.optionIdKey || "name"}
+                  valueKey={item?.optionValueKey || "name"}
+                  selected={selections?.[item?.name]}
+                  onChange={(opt) => handleFilterChange(opt, item)}
+                  customOptionsContainerStyle={{ width: "100%" }}
+                />
+              ))
+            )
+          }
+        </TitleContainer>
         {
-          !!config?.filters?.length && (
-            config.filters.map(item => (
-              <Dropdown
-                key={item.name}
-                options={filterOptions?.[item.name] || []}
-                idKey={item?.optionIdKey || "name"}
-                valueKey={item?.optionValueKey || "name"}
-                selected={selections?.[item?.name]}
-                onChange={(opt) => handleFilterChange(opt, item)}
-                customOptionsContainerStyle={{ width: "100%" }}
-              />
-            ))
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
           )
         }
       </Header>

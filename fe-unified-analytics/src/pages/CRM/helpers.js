@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { COMMON_GLOBAL_FILTERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import {
   TALENT_POOL_CONFIG_MAP,
   BREAKDOWN_BY_CONFIG_MAP,
@@ -10,6 +10,9 @@ import {
   APPLY_TO_HIRE_CONFIG_MAP,
   CAMPAIGN_BREAKDOWN_CONFIG_MAP,
 } from "./apiBuilders"
+
+const CRM_CAMPAIGNS_KEY = "Campaign"
+const CRM_LOCATIONS_KEY = "Country"
 
 const WIDGET_LOCAL_FILTERS = {
   campaigns: "",
@@ -35,8 +38,8 @@ export const WIDGETS_CONFIG_MAP = {
 export const getLocalFilters = ({ locations = [], campaigns = [] }) => {
   return {
     ...WIDGET_LOCAL_FILTERS,
-    locations: JSON.stringify(locations),
-    campaigns: JSON.stringify(campaigns),
+    locations: JSON.stringify(processCampaignsAndLocations({ entityList: locations, key: CRM_LOCATIONS_KEY })),
+    campaigns: JSON.stringify(processCampaignsAndLocations({ entityList: campaigns, key: CRM_CAMPAIGNS_KEY })),
   }
 }
 
@@ -84,6 +87,19 @@ export const buildPayload = ({
   return payload;
 }
 
+export const buildPayloadForDashboard = ({ filters }) => {
+  if (!filters) return null
+  let keys = [...COMMON_GLOBAL_FILTERS, ...CRM_IDENTIFIERS.globalFilters]
+  const payload = keys.filter(item => !!filters?.[item]).reduce((acc, item) => ({ ...acc, [item]: filters[item] }), {})
+  return { filters: payload }
+}
+
+export const processCampaignsAndLocations = ({ entityList, key }) => {
+  if (!entityList?.length) return null
+  const list = entityList.map(item => item?.[key] || "").filter(Boolean)
+  return list;
+}
+
 export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
   const href = window.URL.createObjectURL(response.data);
   const link = document.createElement('a');
@@ -93,10 +109,3 @@ export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
   link.click();
   document.body.removeChild(link);
 }
-
-export const parsePayloadFilters = (params) => {
-  const payload = {
-    [LOOKER_FILTER_KEYS.DATE]: params[LOOKER_FILTER_KEYS.DATE],
-  };
-  return payload;
-};

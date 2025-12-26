@@ -17,6 +17,7 @@ import {
   DiffFromLastMonthContainer,
   DiffFromLastMonthText,
   DiffProgressBarContainer,
+  TitleContainer,
 } from "./styles";
 
 import ProgressBar from "../../../components/common/ProgressBar";
@@ -24,6 +25,7 @@ import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseCampaigns, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY, } from "../../../constants/AppConstants";
@@ -73,6 +75,7 @@ const OutreachToApplyWidget = ({
   config,
   filters,
   onFilterChange,
+  onDownload
 }) => {
   const [selectedCampaign, setSelectedCampaign] = useState("");
   const [campaignList, setCampaignList] = useState([]);
@@ -120,27 +123,34 @@ const OutreachToApplyWidget = ({
   return (
     <OutreachToApplyWidgetContainer isEmpty={!data?.length || !config || !parsedData}>
       <Header>
-        {!!config?.showTitle && <Title text={config?.title || ""} />}
+        <TitleContainer>
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {
+            !!config?.optionSelection && !!campaignList?.length && (
+              <MultiSelectDropdown
+                title={"Campaigns"}
+                options={campaignList}
+                idKey={"key"}
+                valueKey={"display"}
+                activeDropdown={true}
+                selected={selectedCampaign}
+                onChange={handleCampaignUpdate}
+                customOptionStyle={CUSTOM_OPTION_STYLE}
+                displayFormatterHtml={(selectedOption) =>
+                  dropdownFormatter("Campaign", selectedOption?.["display"])
+                }
+                placeholder={"Search by Campaigns"}
+                dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+                dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
+                customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
+              />
+            )}
+        </TitleContainer>
         {
-          !!config?.optionSelection && !!campaignList?.length && (
-            <MultiSelectDropdown
-              title={"Campaigns"}
-              options={campaignList}
-              idKey={"key"}
-              valueKey={"display"}
-              activeDropdown={true}
-              selected={selectedCampaign}
-              onChange={handleCampaignUpdate}
-              customOptionStyle={CUSTOM_OPTION_STYLE}
-              displayFormatterHtml={(selectedOption) =>
-                dropdownFormatter("Campaign", selectedOption?.["display"])
-              }
-              placeholder={"Search by Campaigns"}
-              dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
-              dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
-              customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-            />
-          )}
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
       <Body>
         {

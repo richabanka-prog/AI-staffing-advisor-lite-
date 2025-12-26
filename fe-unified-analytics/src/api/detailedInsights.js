@@ -1,24 +1,19 @@
 import { useQuery } from 'react-query';
 
-import { getWidgetData } from '../apiHandlers/common';
-import { ACCESS_TOKEN_LS_KEY, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants"
+import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants"
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
+import { getFilters } from '../apiHandlers/detailedInsights';
 
-export const useFetchWidgetData = (api) => {
+export const useFetchFilters = (api, enabled = true) => {
   return useQuery(
-    api?.queryKey,
-    () => getWidgetData({
-      productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
-      payload: api.payload,
-      apiIdentifier: api.apiIdentifier,
-      params: {
-        format: "json"
-      }
-    }),
+    [api.queryKey],
+    () => (
+      getFilters(api.payload)
+    ),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!api?.payload && !!api?.queryKey && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!api?.apiIdentifier
+      enabled: enabled && !!api?.payload && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }

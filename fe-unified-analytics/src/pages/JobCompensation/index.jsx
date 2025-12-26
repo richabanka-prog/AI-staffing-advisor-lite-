@@ -56,7 +56,7 @@ import {
 import { LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER, WIDGET_IDENTIFIER_COMPENSATION_VS } from "./apiBuilder";
-import { useFetchWidgetData } from "../../api/detailedInsights";
+import { useFetchFilters } from "../../api/detailedInsights";
 import { useFetchProgrammaticWidgetData, useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
@@ -114,7 +114,7 @@ const JobCompensation = () => {
   const {
     data: { data: { data: filterDataRes = [] } = {} } = {},
     isLoading: isFilterDataLoading
-  } = useFetchWidgetData(
+  } = useFetchFilters(
     buildFilterPayload({
       filters: combinedFilters,
       filterWidgetApiKey: metadata?.filterWidgetApiKey

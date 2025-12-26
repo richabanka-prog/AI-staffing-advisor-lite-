@@ -3,6 +3,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import {
   TrafficAndReachContainer,
   Header,
+  TitleContainer,
   ContentContainer,
   StatsContainer,
   ChartContainer,
@@ -17,6 +18,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import Chart from "../../../components/common/Chart";
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { constructChart, getStats } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -27,6 +29,7 @@ const TrafficAndReach = ({
   config,
   filters,
   onFilterChange,
+  onDownload
 }) => {
   const [selection, setSelection] = useState(null);
 
@@ -59,16 +62,23 @@ const TrafficAndReach = ({
   return (
     <TrafficAndReachContainer isEmpty={!(data?.length || 0)}>
       <Header>
-        {config?.showTitle && <Title text={config?.title || ""} />}
+        <TitleContainer>
+          {config?.showTitle && <Title text={config?.title || ""} />}
+          {
+            (!!config?.optionSelection && !!config?.options?.length) && (
+              <Dropdown
+                options={config?.options}
+                idKey="display"
+                valueKey="display"
+                selected={selection}
+                onChange={handleVistorsFilterChange}
+              />
+            )
+          }
+        </TitleContainer>
         {
-          (!!config?.optionSelection && !!config?.options?.length) && (
-            <Dropdown
-              options={config?.options}
-              idKey="display"
-              valueKey="display"
-              selected={selection}
-              onChange={handleVistorsFilterChange}
-            />
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
           )
         }
       </Header>

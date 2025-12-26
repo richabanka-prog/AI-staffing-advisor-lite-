@@ -11,6 +11,12 @@ export const TrafficAndReachContainer = styled.div`
 `
 export const Header = styled.div`
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+`
+export const TitleContainer = styled.div`
+  display: flex;
   align-items: center;
   gap: 1rem;
 `

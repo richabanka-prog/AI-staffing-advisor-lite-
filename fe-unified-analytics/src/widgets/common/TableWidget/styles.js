@@ -16,6 +16,11 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
 `;
+export const FiltersContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;

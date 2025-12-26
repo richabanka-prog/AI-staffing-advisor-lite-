@@ -11,7 +11,8 @@ import {
   ProgressBarContainer,
   InfoContainer,
   Arrow,
-  IconContainer
+  IconContainer,
+  TitleContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -19,10 +20,15 @@ import Chart from "../../../components/common/Chart";
 import ProgressBarList from "../../../components/common/ProgressBarList";
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { constructChart, getScore, getProgressBarStats } from "./helpers";
 
-const LineChartWithProgressStatsWidget = ({ data, config }) => {
+const LineChartWithProgressStatsWidget = ({
+  data,
+  config,
+  onDownload
+}) => {
   const [isInfoHovering, toggleHovering] = useState(false)
 
   const score = getScore(data, config)
@@ -36,33 +42,40 @@ const LineChartWithProgressStatsWidget = ({ data, config }) => {
   return (
     <LineChartWithProgressStatsWidgetContainer isEmpty={!chartOptions && !progressBarStats?.length && !score}>
       <Header>
-        {config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          !!config?.infoText && (
-            <>
-              <IconContainer>
-                <Icon
-                  name="info"
-                  onMouseEnter={() => toggleHovering(true)}
-                  onMouseLeave={() => toggleHovering(false)}
-                  height="18"
-                  width="18"
-                  style={{ cursor: "pointer", paddingTop: "0.1rem", position: "relative" }}
-                />
+        <TitleContainer>
+          {config?.showTitle && <Title text={config?.title || ""} />}
+          {
+            !!config?.infoText && (
+              <>
+                <IconContainer>
+                  <Icon
+                    name="info"
+                    onMouseEnter={() => toggleHovering(true)}
+                    onMouseLeave={() => toggleHovering(false)}
+                    height="18"
+                    width="18"
+                    style={{ cursor: "pointer", paddingTop: "0.1rem", position: "relative" }}
+                  />
+                  {
+                    isInfoHovering && <Arrow />
+                  }
+                </IconContainer>
                 {
-                  isInfoHovering && <Arrow />
+                  isInfoHovering && (
+                    <>
+                      <InfoContainer>
+                        <p>{config?.infoText || ""}</p>
+                      </InfoContainer>
+                    </>
+                  )
                 }
-              </IconContainer>
-              {
-                isInfoHovering && (
-                  <>
-                    <InfoContainer>
-                      <p>{config?.infoText || ""}</p>
-                    </InfoContainer>
-                  </>
-                )
-              }
-            </>
+              </>
+            )
+          }
+        </TitleContainer>
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
           )
         }
       </Header>

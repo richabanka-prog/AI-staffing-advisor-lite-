@@ -4,13 +4,15 @@ import {
   BarChartWidgetContainer,
   Header,
   ChartContainer,
-  Body
+  Body,
+  TitleContainer
 } from './styles';
 
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+import WidgetDownload from '../../../components/common/WidgetDownload';
 
 import { constructChart, parseOptions } from './helpers';
 
@@ -18,7 +20,8 @@ const BarChartWidget = ({
   config,
   data,
   filters,
-  onFilterChange
+  onFilterChange,
+  onDownload
 }) => {
   const [selections, setSelections] = useState({});
 
@@ -43,7 +46,7 @@ const BarChartWidget = ({
 
   const chartOptions = useMemo(() => {
     return constructChart({ data, config, selections })
-  }, [data, config, selections])
+  }, [data, config, JSON.stringify(selections)])
 
   const handleFilterChange = (opt, filter) => {
     if (filter?.type !== "trigger") {
@@ -79,30 +82,33 @@ const BarChartWidget = ({
 
   return (
     <BarChartWidgetContainer>
-      {
-        (!!config?.showTitle || !!config?.optionSelection) && (
-          <Header>
-            {
-              !!config?.showTitle && <Title text={config?.title || ""} />
-            }
-            {
-              !!config?.optionSelection && (
-                !!config?.filters?.length && config.filters.map(item => (
-                  <Dropdown
-                    key={item.name}
-                    options={filterOptions?.[item.name] || []}
-                    idKey={item?.optionIdKey || "display"}
-                    valueKey={item?.optionValueKey || "display"}
-                    selected={selections?.[item?.name]}
-                    onChange={(opt) => handleFilterChange(opt, item)}
-                    customOptionsContainerStyle={{ width: "100%" }}
-                  />
-                ))
-              )
-            }
-          </Header>
-        )
-      }
+      <Header>
+        <TitleContainer>
+          {
+            !!config?.showTitle && <Title text={config?.title || ""} />
+          }
+          {
+            !!config?.optionSelection && (
+              !!config?.filters?.length && config.filters.map(item => (
+                <Dropdown
+                  key={item.name}
+                  options={filterOptions?.[item.name] || []}
+                  idKey={item?.optionIdKey || "display"}
+                  valueKey={item?.optionValueKey || "display"}
+                  selected={selections?.[item?.name]}
+                  onChange={(opt) => handleFilterChange(opt, item)}
+                  customOptionsContainerStyle={{ width: "100%" }}
+                />
+              ))
+            )
+          }
+        </TitleContainer>
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
+      </Header>
       <Body>
         {
           (!!data?.length && !!chartOptions) && (

@@ -22,17 +22,13 @@ import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useFetchCampaigns, useFetchCRMWidgetsData, useFetchLocations } from "../../api/crm";
-import {
-  buildCampaignListPayload,
-  buildCountryListPayload,
-} from "./apiHelpers";
 import { CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import {
   buildPayload,
   getLocalFilters,
-  parsePayloadFilters,
   parseDownloadedFile,
   getOrderedWidgets,
+  buildPayloadForDashboard,
 } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
@@ -67,16 +63,20 @@ const CRM = () => {
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
 
-  const { data: { data: campaigns } = [], isLoading: isCampaignsLoading } =
+  const {
+    data: { data: { data: campaigns } = [] } = {},
+    isLoading: isCampaignsLoading
+  } =
     useFetchCampaigns(
-      buildCampaignListPayload(globalFilters, models),
-      parsePayloadFilters(globalFilters)
+      buildPayloadForDashboard({ filters: globalFilters })
     );
 
-  const { data: { data: locations } = [], isLoading: isLocationsLoading } =
+  const {
+    data: { data: { data: locations } = [] } = {},
+    isLoading: isLocationsLoading
+  } =
     useFetchLocations(
-      buildCountryListPayload(globalFilters, models),
-      parsePayloadFilters(globalFilters)
+      buildPayloadForDashboard({ filters: globalFilters })
     );
 
   const combinedFilters = useMemo(() => {
@@ -94,18 +94,12 @@ const CRM = () => {
       ...filters,
       date: dateGlobal,
       useOldNewTable,
-      ...(!!campaigns?.length && {
-        campaigns: JSON.stringify(campaigns),
-      }),
-      ...(!!locations?.length && {
-        locations: JSON.stringify(locations),
-      }),
       ...localFilters,
     }
     return combined
-  }, [localFilters, globalFilters, campaigns, locations])
+  }, [localFilters, globalFilters])
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || isCampaignsLoading || isLocationsLoading;
 
   const widgets = useMemo(() => {
     const widgetList = metadata?.apiDashboards?.crm?.main || []

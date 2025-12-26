@@ -15,8 +15,7 @@ import WidgetLoader from '../WidgetLoader';
 import { alert } from '../Toast';
 import WidgetSkeleton from '../WidgetSkeleton';
 
-import { useFetchWidgetData } from '../../../api/detailedInsights';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
+import { useGlobalDataStore } from '../../../stores/global';
 import {
   buildFilterPayload,
   buildPayload,
@@ -31,7 +30,8 @@ import { downloadWidget } from '../../../apiHandlers/common';
 import Mixpanel from '../../../services/MixPanel';
 import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
-import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
+import { useFetchFilters } from '../../../api/detailedInsights';
 
 const DetailedInsightsAPI = ({
   filters,
@@ -72,7 +72,7 @@ const DetailedInsightsAPI = ({
   const {
     data: { data: { data: filterDataRes = [] } = {} } = {},
     isLoading: isFilterDataLoading
-  } = useFetchWidgetData(
+  } = useFetchFilters(
     buildFilterPayload({
       filters: combinedFilters,
       advancedFilterOptions,

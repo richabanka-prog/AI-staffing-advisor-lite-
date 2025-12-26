@@ -13,14 +13,14 @@ export const CampaignMetricsWidgetContainer = styled.div`
 export const Header = styled.div`
   width: 100%;
   display: flex;
-  -webkit-box-pack: justify;
-  gap: 1rem;
+  justify-content: space-between;
   align-items: center;
+  gap: 1rem;
 `
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 1rem;
 `
 export const IconContainer = styled.div`
   position: relative;

@@ -115,6 +115,8 @@ export const CONFIG = {
     "#FFC296"
   ],
   orientation: "horizontal",
+  chartHeight: 160,
+  chartWidth: 160,
 }
 
 export const TOP_APPLICATION_SOURCES_CONFIG_MAP = {

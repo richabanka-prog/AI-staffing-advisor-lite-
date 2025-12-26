@@ -5,12 +5,14 @@ import {
   Header,
   ChartContainer,
   Body,
+  TitleContainer,
 } from './styles';
 
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+import WidgetDownload from '../../../components/common/WidgetDownload';
 
 import { constructChart } from './helpers';
 import { MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
@@ -20,7 +22,8 @@ const ColumnChartWidget = ({
   config,
   data,
   filters,
-  onFilterChange
+  onFilterChange,
+  onDownload
 }) => {
   const [selection, setSelection] = useState(null)
 
@@ -46,18 +49,25 @@ const ColumnChartWidget = ({
   return (
     <ColumnChartWidgetContainer isEmpty={!data?.length || !chartOptions}>
       <Header>
+        <TitleContainer>
+          {
+            !!config?.showTitle && <Title text={config?.title || ""} />
+          }
+          {
+            (!!config?.optionSelection && !!config?.options?.length) && (
+              <Dropdown
+                options={config?.options}
+                idKey={config?.optionIdKey || "display"}
+                valueKey={config?.optionValueKey || "display"}
+                selected={selection}
+                onChange={handleFilterChange}
+              />
+            )
+          }
+        </TitleContainer>
         {
-          !!config?.showTitle && <Title text={config?.title || ""} />
-        }
-        {
-          (!!config?.optionSelection && !!config?.options?.length) && (
-            <Dropdown
-              options={config?.options}
-              idKey={config?.optionIdKey || "display"}
-              valueKey={config?.optionValueKey || "display"}
-              selected={selection}
-              onChange={handleFilterChange}
-            />
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
           )
         }
       </Header>

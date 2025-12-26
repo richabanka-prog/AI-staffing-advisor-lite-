@@ -3,9 +3,6 @@ import {
 } from "../../../utils/helpers";
 import { formatDiff } from "../../../utils/formatters";
 
-export const CAMPAIGN_ID = "crm_engagement_rate.campaign";
-export const CAMPAIGN_NAME = "crm_engagement_rate.campaign";
-
 const ALL_CAMPAIGNS = {
   display: "All Campaigns",
   key: "",
@@ -57,8 +54,8 @@ export const parseCampaigns = (campaignStr) => {
     return [
       ALL_CAMPAIGNS,
       ...campaignArr.map((item) => ({
-        display: item[CAMPAIGN_NAME],
-        key: item[CAMPAIGN_ID],
+        display: item,
+        key: item,
       })),
     ];
   } catch (e) {

@@ -10,6 +10,12 @@ export const CareerAndJobSiteContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   overflow-x: hidden;
+
+  .WidgetDownloadModal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 `
 export const Header = styled.div`
   display: flex;

@@ -6,15 +6,20 @@ export const StatWithLineChartWidgetContainer = styled.div`
   gap: ${props => props.isEmpty ? "0" : "1.3rem"};
   padding: 1rem 1.5rem;
   background: #ffffff;
-  border-radius: 0.5rem;
   flex: 1;
   height: 100%;
 `;
 export const Header = styled.div`
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 1rem;
+  justify-content: space-between;
 `;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`
 
 export const ContentContainer = styled.div`
   display: flex;

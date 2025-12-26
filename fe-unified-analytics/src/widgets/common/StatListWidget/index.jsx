@@ -10,12 +10,14 @@ import {
 import Title from "../../../components/common/Title";
 import StatsCard from "../../../components/common/StatsCard";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseStatList } from "./helpers";
 
 const StatListWidget = ({
   data,
-  config
+  config,
+  onDownload
 }) => {
   const metrics = useMemo(() => {
     if (!data?.length || !config) return []
@@ -28,6 +30,11 @@ const StatListWidget = ({
     <StatListWidgetContainer isEmpty={!metrics?.length}>
       <Header>
         <Title text={config?.title || ""} />
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
       {
         !!metrics?.length && (

@@ -22,9 +22,9 @@ import Icon from "../../../components/common/Icon";
 import ProgressBar from "../../../components/common/ProgressBar";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseData, parseOptions } from "./helpers";
-import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
 
@@ -32,6 +32,7 @@ const CampaignMetricsWidget = ({
   data,
   config,
   filters,
+  onDownload
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null);
@@ -67,37 +68,35 @@ const CampaignMetricsWidget = ({
 
   return (
     <CampaignMetricsWidgetContainer isEmpty={!data?.length}>
-      {
-        !!config?.showTitle && (
-          <Header>
-            <TitleContainer>
-              <Title text={config?.title || ""} />
-              {
-                !!config?.infoText && (
-                  <IconContainer>
-                    <Icon
-                      name="info"
-                      onMouseEnter={() => toggleHovering(true)}
-                      onMouseLeave={() => toggleHovering(false)}
-                      height="18"
-                      width="18"
-                      style={{ cursor: "pointer", paddingTop: "0.1rem" }}
-                    />
-                    {
-                      isInfoHovering && (
-                        <>
-                          <InfoContainer>
-                            <p>{config?.infoText || ""}</p>
-                          </InfoContainer>
-                          <Arrow />
-                        </>
-                      )
-                    }
-                  </IconContainer>
-                )
-              }
-            </TitleContainer>
-            {!!config?.optionSelection && (
+      <Header>
+        <TitleContainer>
+          {!!config?.showTitle && <Title text={config?.title || ""} />}
+          {
+            !!config?.infoText && (
+              <IconContainer>
+                <Icon
+                  name="info"
+                  onMouseEnter={() => toggleHovering(true)}
+                  onMouseLeave={() => toggleHovering(false)}
+                  height="18"
+                  width="18"
+                  style={{ cursor: "pointer", paddingTop: "0.1rem" }}
+                />
+                {
+                  isInfoHovering && (
+                    <>
+                      <InfoContainer>
+                        <p>{config?.infoText || ""}</p>
+                      </InfoContainer>
+                      <Arrow />
+                    </>
+                  )
+                }
+              </IconContainer>
+            )
+          }
+          {
+            !!config?.optionSelection && (
               <Dropdown
                 options={options}
                 idKey={config?.filters?.[0]?.optionIdKey || "name"}
@@ -105,10 +104,15 @@ const CampaignMetricsWidget = ({
                 selected={selection}
                 onChange={handleCampaignFilterChange}
               />
-            )}
-          </Header>
-        )
-      }
+            )
+          }
+        </TitleContainer>
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
+      </Header>
       <ContentContainer>
         {
           (!!data?.length && !isDataEmpty) && (

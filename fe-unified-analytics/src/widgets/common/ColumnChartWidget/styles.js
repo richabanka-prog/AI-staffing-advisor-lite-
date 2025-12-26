@@ -14,6 +14,13 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
+  justify-content: space-between;
+`
+
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `
 
 export const Body = styled.div`

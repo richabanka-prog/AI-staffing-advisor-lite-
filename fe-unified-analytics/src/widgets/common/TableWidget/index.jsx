@@ -4,13 +4,15 @@ import {
   TableWidgetContainer,
   Header,
   TableContainer,
-  PaginationContainer
+  PaginationContainer,
+  FiltersContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
 import Pagination from "../../../components/common/Pagination";
 import Filters from "./Filters";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { getColumns } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -21,6 +23,7 @@ const TableWidget = ({
   data,
   filters,
   onFilterChange,
+  onDownload
 }) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
@@ -53,14 +56,22 @@ const TableWidget = ({
     <TableWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          (!!config?.sortSelection) && (
-            <Filters
-              options={config?.sortOptions}
-              selected={sortSelection}
-              onChange={onSortFilterChange}
-            />
-          )}
+        <FiltersContainer>
+          {
+            (!!config?.sortSelection) && (
+              <Filters
+                options={config?.sortOptions}
+                selected={sortSelection}
+                onChange={onSortFilterChange}
+              />
+            )
+          }
+          {
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
+            )
+          }
+        </FiltersContainer>
       </Header>
       {
         !!columns?.length && (

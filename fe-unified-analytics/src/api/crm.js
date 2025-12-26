@@ -1,9 +1,9 @@
 import { useQuery, useQueries } from "react-query";
 
-import { getLookerData } from "../services/apis";
 import { getWidgetData } from "../apiHandlers/common";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { LOOKER_ACCESS_TOKEN_LS_KEY, CRM_IDENTIFIERS, ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { CRM_IDENTIFIERS, ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { getCRMUTMLocations, getCRMUTMCampaigns } from "../apiHandlers/crm";
 
 export const useFetchCRMWidgetsData = (apis) => {
   return useQueries(apis.map(api => ({
@@ -42,26 +42,26 @@ export const useFetchCRMWidgetData = (api) => {
   )
 };
 
-export const useFetchCampaigns = (payload) => {
+export const useFetchCampaigns = (payload, enabled = true) => {
   return useQuery(
-    ["campaigns", { ...payload?.filters }],
-    () => getLookerData(payload),
+    ["crm-campaigns", { ...payload?.filters }],
+    () => getCRMUTMCampaigns(payload),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY) && !!payload?.["model"],
+      enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     }
   );
 };
 
-export const useFetchLocations = (payload) => {
+export const useFetchLocations = (payload, enabled = true) => {
   return useQuery(
-    ["locations", { ...payload?.filters }],
-    () => getLookerData(payload),
+    ["crm-locations", { ...payload?.filters }],
+    () => getCRMUTMLocations(payload),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY) && !!payload?.["model"],
+      enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     }
   );
 };

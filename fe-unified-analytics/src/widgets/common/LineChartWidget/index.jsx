@@ -5,9 +5,7 @@ import {
   Header,
   Body,
   ChartContainer,
-  FiltersContainer,
-  HeaderContainer,
-  LineChartWidgetContainer,
+  TitleContainer,
 } from "./styles";
 
 import Chart from "../../../components/common/Chart";
@@ -16,14 +14,14 @@ import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-
 import { constructChart, getOptionsFromFilters } from "./helpers";
 
 const LineChartWidget = ({
   data,
   config,
   filters,
-  onFilterChange
+  onFilterChange,
+  onDownload
 }) => {
   const [selection, setSelection] = useState(null);
 
@@ -80,49 +78,27 @@ const LineChartWidget = ({
   return (
     <LineChartWidgetContainer isEmpty={!data?.length || !chartOptions}>
       <Header>
-        {
-          config?.showTitle && <Title text={config?.title || ""} styles={{ whiteSpace: "nowrap" }} />
-        }
-        <FiltersContainer style={{ justifyContent: config?.showFilters && config?.showDayFilters ? "space-between" : "flex-end" }}>
+        <TitleContainer>
           {
-            config?.showFilters && config?.filters?.length > 0 && (
-              <Dropdown
-                idKey="key"
-                valueKey="label"
-                options={config.filters}
-                selected={selectedFilter}
-                onChange={handleFilterChange}
-              />
-            )
+            config?.showTitle && <Title text={config?.title || ""} />
           }
           {
-            config?.showDayFilters && (
+            !!config?.filters?.length && config.filters.map((filter) => (
               <Dropdown
-                idKey="key"
-                valueKey="label"
-                options={config.dayFilters}
-                selected={selectedDayFilter}
-                onChange={handleDayFilterChange}
+                key={filter?.name}
+                options={filter?.options || getOptionsFromFilters({ filters, filter })}
+                idKey={filter?.optionIdKey || "display"}
+                valueKey={filter?.optionValueKey || "display"}
+                selected={selection?.[filter?.name]}
+                onChange={(opt) => handleFilterChange(opt, filter)}
               />
-            )
+            ))
           }
-        </FiltersContainer>
+        </TitleContainer>
         {
           (!!onDownload) && (
             <WidgetDownload onDownload={onDownload} />
           )
-        }
-        {
-          !!config?.filters?.length && config.filters.map((filter) => (
-            <Dropdown
-              key={filter?.name}
-              options={filter?.options || getOptionsFromFilters({ filters, filter })}
-              idKey={filter?.optionIdKey || "display"}
-              valueKey={filter?.optionValueKey || "display"}
-              selected={selection?.[filter?.name]}
-              onChange={(opt) => handleFilterChange(opt, filter)}
-            />
-          ))
         }
       </Header>
       <Body>
