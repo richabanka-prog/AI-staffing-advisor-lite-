@@ -220,6 +220,10 @@ const PredictiveAnalytics = () => {
     return ["255610aa-b5b5-4847-811a-06f0561ef177"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
+  const isVitaliaHealth = useMemo(() => {
+    return ["132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+  }, [globalFilters])
+
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
@@ -316,7 +320,7 @@ const PredictiveAnalytics = () => {
             </TabsContainer>
             <Body>
               {
-                (isAdecco || isAMS || isKelly || isDemo || isInnerGroup) && (
+                (isAdecco || isAMS || isKelly || isDemo || isInnerGroup || isVitaliaHealth) && (
                   <Routes>
                     <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
                       <Overview
@@ -409,7 +413,7 @@ const PredictiveAnalytics = () => {
                 )
               }
               {
-                (!isAdecco && !isAMS && !isKelly && !isDemo && !isInnerGroup) && (
+                (!isAdecco && !isAMS && !isKelly && !isDemo && !isInnerGroup && !isVitaliaHealth) && (
                   <EmptyContainer>
                     <h1>Predictive analytics is not available for this account/client</h1>
                   </EmptyContainer>
