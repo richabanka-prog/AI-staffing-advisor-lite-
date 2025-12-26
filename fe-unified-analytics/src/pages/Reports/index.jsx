@@ -803,6 +803,7 @@ const Reports = ({
             ...item,
             options: item.options
               .filter(opt => {
+                if (selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE) return true
                 if (!conversionMetrics?.length) return true
                 return !!conversionMetrics.flatMap(item => item.options).find(o => o.name === opt.name)
               })
@@ -939,6 +940,7 @@ const Reports = ({
     setItemInLocalStorage(REPORTS_TABS_SELECTED_LS_KEY, JSON.stringify([...tabsInDisplay.map(tab => tab.title), tabToAdd.title]))
     setSelectedTab(tab.display);
     toggleInitialColumnsSet(false)
+    setColumnSelections(null)
     toggleSelectMore(false)
     const params = Object.fromEntries([...searchParams]);
     if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
