@@ -79,22 +79,27 @@ const engagementComparisonConfig = {
     {
       "key": "Applies",
       "label": "Applications",
-      "type": "number"
+      "type": "number",
+      "parseType": "sum"
     },
     {
       "key": "Total Conversations",
       "label": "Total conversations",
-      "type": "number"
+      "type": "number",
+      "parseType": "sum"
     },
     {
       "key": "Interview Scheduled",
       "label": "Interview scheduled",
-      "type": "number"
+      "type": "number",
+      "parseType": "sum"
     },
     {
       "key": "Average Interaction Time (mins)",
       "label": "Average interaction time",
-      "type": "timeInMinutes"
+      "type": "timeInMinutes",
+      "parseType": "weightedAverage",
+      "weightKey": "Total Conversations"
     }
   ],
   dayFilters: [

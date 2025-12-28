@@ -137,7 +137,7 @@ export const getColumnsFromSelections = ({ data, config, source, selections }) =
       if (col.name === "Time Saved") {
         const value = parseFloat(formatted);
         if (isNaN(value)) return "N/A";
-        return <RightAlign>{`${(value?.toFixed(2)*60).toFixed(2)} seconds`}</RightAlign>;
+        return <RightAlign>{`${(value*100).toFixed(2)} %`}</RightAlign>;
       }
 
       // Format number fields

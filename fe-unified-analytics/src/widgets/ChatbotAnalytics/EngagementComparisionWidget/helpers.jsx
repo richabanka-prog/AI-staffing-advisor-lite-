@@ -11,21 +11,42 @@ const LabelText = ({ children }) => (
 );
 
 export const getBarChartData = ({ data, config, selectedMetric }) => {
-   // Group data by channel and sum the metric values
+   // Group data by channel and aggregate based on parseType
    const groupedData = data.reduce((acc, item) => {
     const channel = item?.[config.channelKey];
     const metricValue = item?.[selectedMetric?.key] || 0;
-    acc[channel] = (acc[channel] || 0) + metricValue;
+    const weightValue = selectedMetric?.weightKey ? (item?.[selectedMetric.weightKey] || 0) : 1;
+    
+    if (!acc[channel]) {
+      acc[channel] = { sum: 0, count: 0, weightedSum: 0, totalWeight: 0 };
+    }
+    acc[channel].sum += metricValue;
+    acc[channel].count += 1;
+    acc[channel].weightedSum += metricValue * weightValue;
+    acc[channel].totalWeight += weightValue;
     return acc;
    }, {});
    
-   // Convert to array and sort by value descending
+   // Convert to array and calculate value based on parseType
    return Object.entries(groupedData)
-    .map(([channel, value]) => ({
-      name: channel,
-      value: value,
-      label: selectedMetric?.label,
-    }))
+    .map(([channel, { sum, count, weightedSum, totalWeight }]) => {
+      let value;
+      if (selectedMetric?.parseType === "weightedAverage" && selectedMetric?.weightKey) {
+        // Weighted average: sum(value * weight) / sum(weight)
+        value = totalWeight > 0 ? parseFloat((weightedSum / totalWeight).toFixed(2)) : 0;
+      } else if (selectedMetric?.parseType === "average") {
+        // Simple average
+        value = count > 0 ? parseFloat((sum / count).toFixed(2)) : 0;
+      } else {
+        // Sum (default)
+        value = sum;
+      }
+      return {
+        name: channel,
+        value,
+        label: selectedMetric?.label,
+      };
+    })
     .sort((a, b) => b.value - a.value);
 }
 
