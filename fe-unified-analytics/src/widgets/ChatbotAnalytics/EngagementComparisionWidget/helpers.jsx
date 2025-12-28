@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
-import { formatDateForWidget, parseSeconds, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import { formatDateForWidget, formatDateWithTimeFilter, parseDateToCurrentTimezone, parseMinutesForLabel, parseSeconds, parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const LabelText = ({ children }) => (
   <p style={{ color: '#718096', fontSize: '0.8rem', fontWeight: 400 }}>
@@ -113,6 +113,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
         },
         formatter: function () {
           if (yAxisType === "time") return parseSecondsForLabel(this.value);
+          if (yAxisType === "timeInMinutes") return parseMinutesForLabel(this.value);
           if (yAxisType === "percentage") return `${this.value}%`
           return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0 , 2);
         },
@@ -124,6 +125,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
       formatter: function () {
         const value = (() => {
           if (yAxisType === "time") return parseSeconds(this.y);
+          if (yAxisType === "timeInMinutes") return parseMinutesForLabel(this.y);
           if (yAxisType === "percentage") {
             return `${Number(this.y).toFixed(2)}%`;
           }
@@ -171,11 +173,15 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
   };
 }
 
-export const constructLineChartOptions = ({ data, config , uiConfig, selectedMetric}) => {
+export const constructLineChartOptions = ({ data, config , uiConfig, selectedMetric, selectedDayFilter, filters }) => {
    if (!data?.length || !config) return null;
 
   const yAxisType = selectedMetric?.type || "number";
-
+  const timeFilter = {
+    display: selectedDayFilter?.label || "Daily",
+    key: selectedDayFilter?.key || "day",
+  }
+  const weekStartDay = parseInt(filters?.weekStartDay || 1);
   // Transform data to series format with colors
   const series = data.map((item) => ({
     name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
@@ -215,6 +221,7 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
         },
         formatter: function () {
           if (yAxisType === "time") return parseSecondsForLabel(this.value);
+          if (yAxisType === "timeInMinutes") return parseMinutesForLabel(this.value);
           if (yAxisType === "percentage") return `${this.value}%`;
           return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 2);
         },
@@ -229,14 +236,18 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
       lineWidth: 1,
       tickLength: 0,
       labels: {
-        style: {
-          color: '#718096',
-          fontSize: '12px',
-        },
+        useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
-          const d = new Date(this.value);
-          const day = d.getUTCDate();
-          return `${day}`;
+          if (timeFilter?.display === "Daily") {
+            const d = parseDateToCurrentTimezone(this.value, "T");
+            const day = d.getUTCDate();
+            const month = d.toLocaleDateString("en-US", {
+              month: "short",
+              timeZone: "UTC",
+            });
+            return `${day} ${month}`;
+          }
+          return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay });
         },
       },
     },
@@ -245,16 +256,14 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       shared: true,
       formatter: function () {
-        const d = new Date(this.x);
-        const formattedDate = `${d.getUTCDate()} ${d.toLocaleDateString("en-US", {
-          month: "short",
-          timeZone: "UTC",
-        })}`;
+        const formattedDate = formatDateWithTimeFilter({ value: this.x, timeFilter, weekStartDay });
 
         const multiSeriesList = this.points.map(point => {
           let value;
           if (yAxisType === "time") {
             value = parseSeconds(point.y);
+          } else if (yAxisType === "timeInMinutes") {
+            value = parseMinutesForLabel(point.y);
           } else if (yAxisType === "percentage") {
             value = `${Number(point.y).toFixed(2)}%`;
           } else {

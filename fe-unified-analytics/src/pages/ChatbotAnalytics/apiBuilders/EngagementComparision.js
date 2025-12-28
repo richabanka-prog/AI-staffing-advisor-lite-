@@ -94,7 +94,7 @@ const engagementComparisonConfig = {
     {
       "key": "Average Interaction Time (mins)",
       "label": "Average interaction time",
-      "type": "time"
+      "type": "timeInMinutes"
     }
   ],
   dayFilters: [
@@ -115,6 +115,10 @@ const engagementComparisonConfig = {
     {
       "globalKey": "engagementTrend",
       "localKey": "timeFilter"
+    },
+    {
+      "globalKey": "weekStartDay",
+      "localKey": "weekStartDay"
     }
   ],
   "channelColors": {

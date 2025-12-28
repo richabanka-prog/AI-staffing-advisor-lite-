@@ -77,11 +77,11 @@ const chatbotPerformanceConfig = {
   "titleAtTop": true,
   "singleRecord": true,
   "recordPosition": "last",
-  "descriptionSuffix": " from last month",
+  "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
   "isDiffIconRequired": true,
-  "descriptionDefaultText": "No change from last month",
+  "descriptionDefaultText": "No change from previous period",
   "dataConfig": [
     {
       "title": "Candidate satisfaction score",
@@ -118,7 +118,8 @@ const chatbotPerformanceConfig = {
       "diffType": "percentage"
     }
   ],
-  "orientation": "vertical"
+  "orientation": "vertical",
+  "secondsDecimalPlaces": 2
 }
 
 export const QUALITY_CONFIG_MAP = {

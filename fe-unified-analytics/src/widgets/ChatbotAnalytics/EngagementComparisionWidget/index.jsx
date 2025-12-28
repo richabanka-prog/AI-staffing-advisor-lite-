@@ -41,8 +41,8 @@ const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilter
   }, [barChartData, config, uiConfig, selectedMetric]);
 
   const lineChartOptions = useMemo(() => {
-    return constructLineChartOptions({ data: lineChartData, config, uiConfig, selectedMetric });
-  }, [lineChartData, config, uiConfig, selectedMetric]);
+    return constructLineChartOptions({ data: lineChartData, config, uiConfig, selectedMetric, selectedDayFilter, filters });
+  }, [lineChartData, config, uiConfig, selectedMetric, selectedDayFilter, filters]);
 
   useEffect(() => {
     if (!!config?.filterTargets && !!filters?.timeFilter) {

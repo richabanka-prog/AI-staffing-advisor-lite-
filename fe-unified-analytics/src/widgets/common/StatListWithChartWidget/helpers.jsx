@@ -10,7 +10,7 @@ import {
   getChartHeight,
   getCurrencyKey,
 } from "../../../utils/helpers";
-import { formatDateForWidget, parseMinutesForLabel, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import { formatDateForWidget, parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },

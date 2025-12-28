@@ -88,7 +88,7 @@ const performanceOverviewConfig = {
       "key": "Time to Complete",
       "type": "time",
       "diffType": "reverse",
-      "parseType": "sum"
+      "parseType": "average"
     },
     {
       "title": "Time saved",

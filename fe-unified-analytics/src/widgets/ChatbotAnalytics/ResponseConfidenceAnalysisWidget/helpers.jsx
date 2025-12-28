@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
-import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { InnerText, SubInnerText } from './styles';
 
 
@@ -195,15 +195,15 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       tickLength: 0,
-      gridLineWidth: 0,
       labels: {
-        style: {
-          color: '#718096',
-          fontSize: '12px',
-        },
         formatter: function () {
-          const d = new Date(this.value);
-          return d.getUTCDate();
+          const d = parseDateToCurrentTimezone(this.value, "T");
+          const day = d.getUTCDate();
+          const month = d.toLocaleDateString("en-US", {
+            month: "short",
+            timeZone: "UTC",
+          });
+          return `${day} ${month}`;
         },
       },
     },
@@ -211,11 +211,14 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
       formatter: function () {
-        const d = new Date(this.x);
-        const formattedDate = `${d.getUTCDate()} ${d.toLocaleDateString("en-US", {
+        const d = parseDateToCurrentTimezone(this.x, "T");
+        const day = d.getUTCDate();
+        const month = d.toLocaleDateString("en-US", {
           month: "short",
           timeZone: "UTC",
-        })}`;
+        });
+        const year = d.getUTCFullYear();
+        const formattedDate = `${day} ${month}, ${year}`;
         const value = this.y.toFixed(1) + (config?.yAxisSuffix || '');
 
         return renderToStaticMarkup(

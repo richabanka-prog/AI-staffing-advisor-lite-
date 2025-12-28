@@ -91,7 +91,8 @@ const qualityLineChartConfig = {
      {
         "key": "Avg Rating",
         "label": "Candidate satisfaction score",
-        "type": "number"
+        "type": "number",
+        "showMarkers": true
      },
      {
         "key": "Resolution Rate",
@@ -121,8 +122,13 @@ const qualityLineChartConfig = {
     {
       "globalKey": "qualityTrend",
       "localKey": "timeFilter"
+    },
+    {
+      "globalKey": "weekStartDay",
+      "localKey": "weekStartDay"
     }
-  ]
+  ],
+  "secondsDecimalPlaces": 2
 }
 
 export const QUALITY_LINE_CHART_CONFIG_MAP = {

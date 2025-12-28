@@ -87,12 +87,12 @@ export const parseSeconds = (secondsValue) => {
   return `${h > 0 ? h + "h " : ""}${m > 0 ? m + "m " : ""}${s}s`;
 }
 
-export const parseSecondsForLabel = (secondsValue) => {
-  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+export const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
+  if (secondsValue <= 60) return `${parseFloat(secondsValue).toFixed(decimalPlaces)}s`
   return parseSeconds(secondsValue)
 }
 
 export const parseMinutesForLabel = (minutesValue) => {
-  if (minutesValue <= 60) return `${(minutesValue)} mins`
+  if(minutesValue <= 60) return `${(parseSecondsForLabel(minutesValue * 60))}`
   return `${parseInt(minutesValue / 60)} hrs ${parseInt(minutesValue % 60)} mins`
 }

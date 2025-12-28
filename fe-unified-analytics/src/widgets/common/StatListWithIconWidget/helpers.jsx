@@ -31,14 +31,14 @@ import {
    }
    return "";
  }; 
- const parseValueType = (data, item) => {
+ const parseValueType = (data, item, config) => {
    if (item?.type === "number") {
      return formatNumberThousandSeparatedWithoutCurrency(
        data[item?.valueKey]
      )
    }
    if (item?.type === "seconds") {
-     return parseSecondsForLabel(data[item?.valueKey])
+     return parseSecondsForLabel(data[item?.valueKey], config?.secondsDecimalPlaces || 0)
    }
    if (item?.type === "time") {
      const secondsValue = data[item?.valueKey]
@@ -75,7 +75,7 @@ import {
      }
    }
   const parsedData = config?.dataConfig.map((item) => {
-    const baseValue = parseValueType(dataObj, item) || "N/A";
+    const baseValue = parseValueType(dataObj, item, config) || "N/A";
     const maxValueSuffix = item?.maxValue && baseValue !== "N/A" ? `/${item.maxValue}` : "";
     const additionalInfo = item?.additionalInfoKey && baseValue !== "N/A"
       ? ` (${formatNumberThousandSeparatedWithoutCurrency(dataObj?.[item?.additionalInfoKey], "standard", 0, 0)} ${item?.additionalInfoKey.toLowerCase()})`

@@ -86,7 +86,7 @@ const performanceConfig = {
      {
         "key": "Time Saved",
         "label": "Time saved",
-        "type": "time"
+        "type": "percentage"
      }
   ],
   dayFilters: [
@@ -110,6 +110,10 @@ const performanceConfig = {
     {
       "globalKey": "performanceTrend",
       "localKey": "timeFilter"
+    },
+    {
+      "globalKey": "weekStartDay",
+      "localKey": "weekStartDay"
     }
   ]
 }

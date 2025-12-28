@@ -33,8 +33,8 @@ const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange, on
   }
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selectedFilter, uiConfig);
-  }, [data, config, selectedFilter]);
+    return constructChart(data, config, selectedFilter, uiConfig, selectedDayFilter, filters);
+  }, [data, config, selectedFilter, uiConfig, selectedDayFilter, filters]);
 
   useEffect(() => {
     if (!!config?.filterTargets && !!filters?.timeFilter) {
@@ -53,7 +53,7 @@ const LineChartWidget = ({ data, config , filters, uiConfig , onFilterChange, on
           config?.showFilters && config?.filters?.length > 0 && (
             <Dropdown
               idKey="key"
-              valueKey="key"
+              valueKey="label"
               options={config.filters}
               selected={selectedFilter}
               onChange={handleFilterChange}
