@@ -52,14 +52,13 @@ import {
 } from "./helpers";
 import {
   useFetchCampaigns,
-  useFetchCareerSiteWidgetsData,
-  useFetchJobSiteWidgetsData,
   useFetchSources,
 } from "../../api/careerSite";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { downloadWidget } from "../../apiHandlers/common";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
+import { useFetchWidgetsData } from "../../api/common";
 
 const CareerAndJobSite = () => {
   let [searchParams] = useSearchParams();
@@ -156,14 +155,11 @@ const CareerAndJobSite = () => {
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = selectedTab === TAB_OPTIONS[0]?.title ? useFetchCareerSiteWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,
-  })) : useFetchJobSiteWidgetsData(buildPayload({
-    filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    selectedTab,
   }));
 
   const loaders = useMemo(() => {

@@ -21,7 +21,7 @@ import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { useFetchCampaigns, useFetchCRMWidgetsData, useFetchLocations } from "../../api/crm";
+import { useFetchCampaigns, useFetchLocations } from "../../api/crm";
 import { CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import {
   buildPayload,
@@ -34,6 +34,7 @@ import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../util
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../apiHandlers/common";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { useFetchWidgetsData } from "../../api/common";
 
 const CRM = () => {
   const {
@@ -116,7 +117,7 @@ const CRM = () => {
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchCRMWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,

@@ -31,7 +31,7 @@ import Pagination from '../../../components/common/Pagination';
 import Mixpanel from '../../../services/MixPanel';
 import { useGlobalDataStore } from '../../../stores/global';
 import { parseJobsAggregated } from '../helpers';
-import { useFetchProgrammaticWidgetData } from '../../../api/programmatic';
+import { useFetchWidgetData } from '../../../api/common';
 
 const COLUMNS = [
   {
@@ -146,7 +146,7 @@ const JobRow = ({
   const {
     data: { data: { data: jobs = [] } = {} } = {},
     isLoading: isJobsLoading,
-  } = useFetchProgrammaticWidgetData(
+  } = useFetchWidgetData(
     buildPayload({
       filters,
       type,

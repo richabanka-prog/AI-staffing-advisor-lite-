@@ -14,8 +14,7 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-
-import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
+import { useFetchWidgetsData } from "../../api/common";
 import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
@@ -59,7 +58,7 @@ const ProgrammaticAPI = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters,
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
@@ -182,46 +181,6 @@ const ProgrammaticAPI = ({
     }
     onDetailedInsights(id)
   }
-
-  // useEffect(() => {
-  //   const isLoading = Object.values(loaders).some(loader => !!loader)
-  //   if (isLoading && !runTimer.current) {
-  //     runTimer.current = performance.now()
-  //     return
-  //   }
-  //   if (!isLoading && runTimer.current) {
-  //     const apiRunTime = performance.now() - runTimer.current
-  //     if (isFirstRun) {
-  //       const { hierarchy, productsAPI } = apiDurationTimer
-  //       const total = hierarchy + productsAPI + apiRunTime
-  //       console.log("Programmatic dashboard API load profile:", {
-  //         hierarchy: `${(hierarchy / 1000).toFixed(2)}s`,
-  //         productsAPI: `${(productsAPI / 1000).toFixed(2)}s`,
-  //         apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
-  //         total: `${(total / 1000).toFixed(2)}s`,
-  //       })
-  //       setApiDurationTimer(apiDuration => ({
-  //         ...apiDuration,
-  //         programmaticAPI: total,
-  //       }))
-  //       Mixpanel.trackEvent('Programmatic dashboard API load profile:', {
-  //         hierarchy,
-  //         productsAPI,
-  //         apiRunTime,
-  //         total,
-  //       });
-  //       toggleFirstRun(false)
-  //     } else {
-  //       console.log("Programmatic dashboard API load time:", {
-  //         apiRunTime: `${(apiRunTime / 1000).toFixed(2)}s`,
-  //       })
-  //       Mixpanel.trackEvent('Programmatic dashboard API load time:', {
-  //         apiRunTime,
-  //       });
-  //     }
-  //     runTimer.current = null
-  //   }
-  // }, [loaders, apiDurationTimer, isFirstRun, setApiDurationTimer])
 
   if (!metadata?.apiDashboards?.programmatic?.main?.length) return null
 

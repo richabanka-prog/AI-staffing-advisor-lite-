@@ -1,3 +1,4 @@
+import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import {
   OVERVIEW_CONFIG_MAP,
   SPEND_ANALYSIS_CONFIG_MAP,
@@ -70,7 +71,7 @@ export const buildPayload = ({
   loadAll = false
 }) => {
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
-
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions })
@@ -80,7 +81,8 @@ export const buildPayload = ({
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
-      enabled
+      enabled,
+      productId,
     }
   })
 

@@ -3,7 +3,6 @@ import styled from "styled-components";
 export const TableWidgetContainer = styled.div`
   background: #ffffff;
   border-radius: 12px;
-  border: 1px solid #e8eaee;
   position: relative;
 
   tbody > tr:last-child {

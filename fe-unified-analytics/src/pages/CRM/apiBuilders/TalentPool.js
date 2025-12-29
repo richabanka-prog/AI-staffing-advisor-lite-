@@ -77,14 +77,8 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Talent pool",
-  "valueKey": "value",
-  "renderedKey": "rendered",
-  "orientation": "vertical",
   "iconHeight": 24,
   "iconWidth": 24,
-  "isDiffIconRequired": true,
-  "descriptionSuffix": " from previous period",
-  "descriptionDefaultText": "No change from previous period",
   "metrics": [
     {
       "title": "Total Size",

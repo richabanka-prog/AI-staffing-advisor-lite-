@@ -1,3 +1,4 @@
+import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import {
   JOB_COMPENSATION_CONFIG_MAP,
   buildPayload as buildCompVsPayload,
@@ -67,6 +68,7 @@ export const buildPayload = ({
   if (!filters) return []
 
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const payload = Object.values(widgets).map((widget) => {
     const type = (() => {
       if (widget.widgetId.includes("compensation_by")) return "compare"
@@ -82,6 +84,7 @@ export const buildPayload = ({
       payload,
       apiIdentifier: widget?.widgetId,
       enabled: true,
+      productId,
     }
   })
 
@@ -95,7 +98,7 @@ export const buildVsPayload = ({
   if (!filters) return []
 
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
-
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const payload = buildCompVsPayload({ filters: filtersWithoutDb, type: "vs" })
   const queryKey = buildVsQueryKey({ filters: filtersWithoutDb, type: "vs" })
   queryKey.push("total")
@@ -105,7 +108,8 @@ export const buildVsPayload = ({
     payload,
     apiIdentifier: widgetId,
     enabled: true,
-    suffix: "total"
+    suffix: "total",
+    productId,
   }
 }
 

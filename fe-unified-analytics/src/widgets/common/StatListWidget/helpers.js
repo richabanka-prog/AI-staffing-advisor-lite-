@@ -50,12 +50,13 @@ export const parseStatList = ({
           metric?.showDecimal || 2,
         )
       }
+      const diff = getDiffValue(data?.[0]?.[metric.diffKey])
       return {
         title: metric.title,
         value: value,
         icon: metric.icon,
         diff: formatDiff({
-          diff: data?.[0]?.[metric.diffKey],
+          diff,
           type: metric?.diffType,
         }),
       }

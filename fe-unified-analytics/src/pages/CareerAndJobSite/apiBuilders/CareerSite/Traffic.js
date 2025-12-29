@@ -98,7 +98,7 @@ export const CONFIG = {
     {
       "title": "Bounce rate",
       "icon": "bounce",
-      "key": "BounceRate",
+      "key": "Bounce Rate",
       "type": "percentage"
     },
     {

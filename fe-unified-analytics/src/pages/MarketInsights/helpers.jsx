@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { COMPETITOR_INSIGHTS_IDENTIFIERS, LOOKER_FILTER_KEYS, MARKET_INSIGHTS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import {
   HIRING_DIFFICULTY_CONFIG_MAP,
@@ -100,8 +100,10 @@ export const buildPayload = ({
   filters,
   widgets = [],
   enabled = true,
-  suffix = ""
+  suffix = "",
+  selectedTab = ""
 }) => {
+  const productId = selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey : COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey
   if (!widgets?.length || !filters) return []
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget, index) => {
@@ -113,7 +115,8 @@ export const buildPayload = ({
       payload,
       apiIdentifier: widget?.widgetId,
       enabled,
-      suffix
+      suffix,
+      productId
     }
   })
 
@@ -129,9 +132,6 @@ export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
   link.click();
   document.body.removeChild(link);
 }
-
-
-
 
 export const dropdownFormatter = (key, selectedOptionLabel) => (
   <>

@@ -89,7 +89,7 @@ export const CONFIG = {
     {
       "title": "CTR",
       "key": "Search CTR",
-      "type": "percentage",
+      // "type": "percentage",
     },
     {
       "title": "Search depth",

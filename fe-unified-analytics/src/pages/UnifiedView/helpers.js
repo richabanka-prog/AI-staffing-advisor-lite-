@@ -1,3 +1,4 @@
+import { UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
 import {
   OVERVIEW_CONFIG_MAP,
   OPEN_JOBS_OVERVIEW_CONFIG_MAP,
@@ -71,7 +72,8 @@ export const buildPayload = ({
       payload,
       apiIdentifier: widget?.widgetId,
       enabled,
-      suffix
+      suffix,
+      productId: UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey,
     }
   })
 

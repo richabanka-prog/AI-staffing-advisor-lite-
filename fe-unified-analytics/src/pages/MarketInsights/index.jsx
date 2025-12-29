@@ -1,9 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  Routes,
   useSearchParams,
-  Route,
-  Outlet,
   useLocation,
   useNavigate
 } from "react-router-dom";
@@ -87,11 +84,9 @@ import {
 import Mixpanel from "../../services/MixPanel";
 import {
   useFetchCategories,
-  useFetchCompetitorInsightsWidgetsData,
   useFetchCompetitors,
   useFetchCompetitorsLocations,
   useFetchLastUpdatedAt,
-  useFetchMarketingInsightsWidgetsData,
   useFetchMarketLocations
 } from "../../api/marketingInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
@@ -102,10 +97,11 @@ import {
   buildLastUpdatedAtPayload,
   buildMILocationsPayload,
 } from "./apiHelpers";
-import { COMPETITOR_INSIGHTS_ROUTE, COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
+import { COMPETITOR_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 import { downloadWidget } from "../../apiHandlers/common";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
+import { useFetchWidgetsData } from "../../api/common";
 
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -125,11 +121,9 @@ const MarketInsights = () => {
   const {
     globalFilters,
     currentProduct,
-    setCurrentProduct
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-      setCurrentProduct: state.setCurrentProduct,
       currentProduct: state.currentProduct
     }))
   );
@@ -284,14 +278,11 @@ const MarketInsights = () => {
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = selectedTab === TABS[0]?.label ? useFetchMarketingInsightsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,
-  })) : useFetchCompetitorInsightsWidgetsData(buildPayload({
-    filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    selectedTab,
   }));
 
   const loaders = useMemo(() => {
@@ -349,13 +340,8 @@ const MarketInsights = () => {
   }
 
   const handleTabChange = (opt) => {
-    // setSelectedTab(opt?.title)
-    // const oldDashboardId = params[LOOKER_FILTER_KEYS.DASHBOARD_ID]
-    // const newDashboardId = dashboards[opt?.dashboardMapIdentifierKey]?.id || oldDashboardId
-    // params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = newDashboardId
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
-    // setCurrentProduct(opt)
     navigate({
       pathname: opt?.route,
       search: urlSearchParams,

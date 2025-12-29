@@ -1,4 +1,4 @@
-import { COMMON_GLOBAL_FILTERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { COMMON_GLOBAL_FILTERS, CRM_IDENTIFIERS } from "../../constants/AppConstants";
 import {
   TALENT_POOL_CONFIG_MAP,
   BREAKDOWN_BY_CONFIG_MAP,
@@ -71,6 +71,7 @@ export const buildPayload = ({
   suffix = ""
 }) => {
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const productId = CRM_IDENTIFIERS.apiIdentifierKey
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, suffix })
@@ -80,7 +81,8 @@ export const buildPayload = ({
       payload,
       apiIdentifier: widget?.widgetId,
       enabled,
-      suffix
+      suffix,
+      productId,
     }
   })
 

@@ -150,9 +150,11 @@ export const buildPayload = ({
   filters,
   widgets = [],
   enabled = true,
-  suffix = ""
+  suffix = "",
+  selectedTab = ""
 }) => {
   if (!widgets?.length || !filters) return []
+  const productId = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS.apiIdentifierKey : JOB_SITE_IDENTIFIERS.apiIdentifierKey
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb })
@@ -163,7 +165,8 @@ export const buildPayload = ({
       payload,
       apiIdentifier: widget?.widgetId,
       enabled,
-      suffix
+      suffix,
+      productId,
     }
   })
 

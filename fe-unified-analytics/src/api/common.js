@@ -8,7 +8,8 @@ import {
   // getEntityCount,
   // getLookerData,
   getProducts,
-  getUserMetadata
+  getUserMetadata,
+  getWidgetData
 } from '../apiHandlers/common';
 
 import {
@@ -126,4 +127,41 @@ export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
       enabled
     },
   );
+}
+
+export const useFetchWidgetsData = (apis) => {
+  return useQueries(apis.map(api => ({
+    queryKey: api.queryKey,
+    queryFn: () => getWidgetData({
+      productId: api.productId,
+      payload: api.payload,
+      apiIdentifier: api.apiIdentifier,
+      params: {
+        format: "json"
+      }
+    }),
+    staleTime: Infinity,
+    retry: 1,
+    enabled: !!api?.queryKey && !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+  })))
+}
+
+export const useFetchWidgetData = (api) => {
+  return useQuery(
+    api.queryKey,
+    () => getWidgetData({
+      productId: api.productId,
+      payload: api.payload,
+      apiIdentifier: api.apiIdentifier,
+      params: {
+        format: "json"
+      },
+      suffix: api.suffix
+    }),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!api?.queryKey && !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    }
+  )
 }

@@ -21,6 +21,7 @@ export const buildPayload = ({
   if (!filters) return null
 
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     "useOldNewTable"
@@ -45,6 +46,7 @@ export const buildPayload = ({
     queryKey,
     payload,
     apiIdentifier: widgetIdentifier,
-    enabled
+    enabled,
+    productId,
   }
 }

@@ -25,9 +25,9 @@ import { LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/Ap
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { useFetchUnifiedViewWidgetsData } from "../../api/unifiedView";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../apiHandlers/common";
+import { useFetchWidgetsData } from "../../api/common";
 
 const UnifiedView = () => {
   const {
@@ -102,7 +102,7 @@ const UnifiedView = () => {
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchUnifiedViewWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,

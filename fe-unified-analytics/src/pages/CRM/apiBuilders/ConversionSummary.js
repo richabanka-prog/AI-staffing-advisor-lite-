@@ -78,38 +78,34 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Conversion summary",
   "titleAtTop": true,
-  "orientation": "vertical",
-  "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
-  "isDiffIconRequired": true,
-  "descriptionDefaultText": "No change from previous period",
-  parseFromPrevCurrent: true,
+  parseDiffFromPrevious: true,
   prevCurrentKey: "Prev Current",
   "metrics": [
     {
       "title": "Outreach to apply",
-      "key": "Outreach to Apply",
       "icon": "CRM__outreachToApply",
-      "diffKey": "Outreachtoapplydifffromlastmonth",
+      "key": "Outreach To Apply",
+      "diffKey": "Outreach to apply diff from last month",
     },
     {
       "title": "Apply to hire",
-      "key": "Apply to Hire",
+      "key": "Apply To Hire",
       "icon": "CRM__applyToHire",
-      "diffKey": "Applytohiredifffromlastmonth",
+      "diffKey": "Apply to hire diff from last month",
     },
     {
       "title": "Applies",
       "key": "Apply",
       "icon": "CRM__apply",
-      "diffKey": "Applydifffromlastmonth",
+      "diffKey": "Apply diff from last month",
     },
     {
       "title": "Hires",
       "key": "Hire",
       "icon": "CRM__hire",
-      "diffKey": "Hiredifffromlastmont",
+      "diffKey": "Hire diff from last month",
     }
   ]
 }

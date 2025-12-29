@@ -57,11 +57,11 @@ import { LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS, 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER, WIDGET_IDENTIFIER_COMPENSATION_VS } from "./apiBuilder";
 import { useFetchFilters } from "../../api/detailedInsights";
-import { useFetchProgrammaticWidgetData, useFetchProgrammaticWidgetsData } from "../../api/programmatic";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../apiHandlers/common";
 import Mixpanel from "../../services/MixPanel";
+import { useFetchWidgetData, useFetchWidgetsData } from "../../api/common";
 
 const JobCompensation = () => {
   const [searchParams] = useSearchParams();
@@ -149,7 +149,7 @@ const JobCompensation = () => {
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
   }));
@@ -157,7 +157,7 @@ const JobCompensation = () => {
   const {
     data: { data: { data: vsTotalData = [] } = {} } = {},
     isLoading: isVsTotalDataLoading,
-  } = useFetchProgrammaticWidgetData(
+  } = useFetchWidgetData(
     buildVsPayload({
       filters: combinedFilters,
       widgetId: widgets?.flatMap(row => row)?.find(widget => widget.widgetId.startsWith(WIDGET_IDENTIFIER_COMPENSATION_VS))?.widgetId

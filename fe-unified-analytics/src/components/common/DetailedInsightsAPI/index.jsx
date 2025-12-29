@@ -28,10 +28,10 @@ import {
 } from './helpers';
 import { downloadWidget } from '../../../apiHandlers/common';
 import Mixpanel from '../../../services/MixPanel';
-import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
 import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { useFetchFilters } from '../../../api/detailedInsights';
+import { useFetchWidgetsData } from '../../../api/common';
 
 const DetailedInsightsAPI = ({
   filters,
@@ -116,7 +116,7 @@ const DetailedInsightsAPI = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),

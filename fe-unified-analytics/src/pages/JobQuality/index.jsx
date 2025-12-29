@@ -61,8 +61,8 @@ import useOnClickOutside from "../../utils/useOnClickOutside";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
-import { useFetchProgrammaticWidgetData } from "../../api/programmatic";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { useFetchWidgetData } from "../../api/common";
 
 const ICON_STYLE = { cursor: "pointer" };
 
@@ -123,7 +123,7 @@ const JobQuality = () => {
     data: { data: { data: jobsAggregated = [] } = {} } = {},
     isLoading: isJobsAggregationLoading,
     isIdle: isJobsAggregationIdle,
-  } = useFetchProgrammaticWidgetData(
+  } = useFetchWidgetData(
     buildPayload({
       filters: { ...combinedFilters, groupFilter: groupFilter },
       widgetId: JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER,
@@ -136,7 +136,7 @@ const JobQuality = () => {
     data: { data: { data: jobScore = [] } = {} } = {},
     isLoading: isJobsScoreLoading,
     isIdle: isJobsScoreIdle,
-  } = useFetchProgrammaticWidgetData(
+  } = useFetchWidgetData(
     buildPayload({
       filters: combinedFilters,
       widgetId: JOB_QUALITY_SCORE_WIDGET_IDENTIFIER,
@@ -149,7 +149,7 @@ const JobQuality = () => {
     data: { data: { data: jobInsights = [] } = {} } = {},
     isLoading: isJobsInsightsLoading,
     isIdle: isJobsInsightsIdle,
-  } = useFetchProgrammaticWidgetData(
+  } = useFetchWidgetData(
     buildPayload({
       filters: combinedFilters,
       widgetId: JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER,
