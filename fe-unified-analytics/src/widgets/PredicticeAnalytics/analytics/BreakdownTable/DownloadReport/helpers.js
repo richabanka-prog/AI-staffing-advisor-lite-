@@ -45,7 +45,6 @@ export const buildPayload = ({
   let keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.field),
-    "date"
   ]
 
   if (!isFiltersApplied) {

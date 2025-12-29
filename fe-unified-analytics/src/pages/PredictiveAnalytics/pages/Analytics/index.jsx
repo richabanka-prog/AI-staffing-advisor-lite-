@@ -112,7 +112,6 @@ const Analytics = ({
         useOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...rest } = globalFilters
 
     const combined = advancedFilters
       ?.reduce(
@@ -135,8 +134,7 @@ const Analytics = ({
     ) ? "yes" : "no"
 
     return {
-      ...rest,
-      date,
+      ...globalFilters,
       upToDateParam,
       useOldNewTable,
       weekStartDay: String(weekStart),
@@ -233,8 +231,8 @@ const Analytics = ({
     }
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      Date: date,
-      dateProjectedSpend: toEndDate,
+      [LOOKER_FILTER_KEYS.DATE]: date,
+      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
     });
     Mixpanel.trackEvent("PA Date Filter Applied", {
       'Screen name': "PA Analytics",

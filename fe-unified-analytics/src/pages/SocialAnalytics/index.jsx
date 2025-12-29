@@ -102,7 +102,6 @@ const SocialAnalytics = () => {
         useOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
 
     const combined = advancedFilters
       ?.map((item) => ({
@@ -118,8 +117,7 @@ const SocialAnalytics = () => {
       );
 
     return {
-      ...filters,
-      date: dateGlobal,
+      ...globalFilters,
       useOldNewTable,
       weekStartDay: String(weekStart),
       ...localFilters,

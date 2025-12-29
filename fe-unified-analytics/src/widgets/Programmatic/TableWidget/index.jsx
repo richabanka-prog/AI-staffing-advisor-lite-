@@ -24,7 +24,6 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import { JOB_COMPENSATION_CONFIG_HOME } from "../../../configs/Programmatic/JobCompensation";
 
 const RIGHT_ALIGN_TYPES = ["number", "percentage", "currency"];
 
@@ -131,7 +130,7 @@ const TableWidget = ({
     onClickJobCompareLink({ row, value, currency });
     onTrackMixPanelEvent("Compensation Positioning Option Clicked", {
       [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]:
-        JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+        "Job compensation",
       "Job Title": row?.["inbound_norm_jobs.job_title"]?.["value"],
     });
   };

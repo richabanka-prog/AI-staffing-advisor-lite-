@@ -20,7 +20,6 @@ import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { DASHBOARD_MAP } from "../../../constants/AppConstants";
 
 const JobCompensation = ({
   data,
@@ -99,7 +98,7 @@ const JobCompensation = ({
             <DetailedInsightsContainer
               screenWidth={uiConfig?.width}
               onClick={() =>
-                onDetailedInisights(DASHBOARD_MAP?.jobCompensation?.dashboardKey, uiConfig)
+                onDetailedInisights()
               }
             >
               <DetailedInsights />

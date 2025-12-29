@@ -9,6 +9,7 @@ import Selection from './Selection';
 
 import { getReadableCronDescription } from '../../utils/helpers';
 import { getStateFromCronExpression } from '../../components/common/SaveSchedule/ScheduleReportForm/helpers';
+import { PREDICTIVE_ANALYTICS_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS } from '../../constants/AppConstants';
 
 export const TITLE_TEXT = "Scheduled Reports"
 export const SUBTITLE_TEXT = "This view will be saved with all the filters applied throughout the main dashboard"
@@ -18,16 +19,20 @@ export const ALL_PRODUCTS = {
   display: "All"
 }
 
+export const EXCLUDED_PRODUCTS = [
+  SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey
+]
+
 export const getColumns = ({
   hierarchyData,
   currentProduct,
-  dashboards,
   handleOptionSelect,
   isDeleting,
   scheduleToDelete,
   products,
-  lookerQueryMap
 }) => {
+
   return [
     {
       name: "Status",
@@ -36,10 +41,10 @@ export const getColumns = ({
     },
     {
       name: "Report name",
-      accessorFn: (row) => ({ name: row["name"], type: row["lookml_dashboard_id"] }),
+      accessorFn: (row) => ({ name: row["name"], type: row["product"] }),
       cellProcessor: (cell) => <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
         <ReportName>{cell.getValue().name}</ReportName>
-        <ReportType>{Object.values(dashboards || {})?.find(item => `${item.id}_report` === cell.getValue().type) ? "Analytics" : "Reports"}</ReportType>
+        <ReportType>{cell.getValue()?.type === "REPORT" ? "Reports" : "Analytics"}</ReportType>
       </div>
     },
     {
@@ -50,16 +55,14 @@ export const getColumns = ({
           schedule={cell.getValue()}
           hierarchyData={hierarchyData}
           product={currentProduct}
-          dashboards={dashboards}
           products={products}
-          lookerQueryMap={lookerQueryMap}
         />
       }
     },
     {
       name: "Scheduled",
       accessorFn: (row) => row["crontab"],
-      cellProcessor: (cell) => <TableText>{`${getStateFromCronExpression(cell.getValue())?.recurrence.name}. ${getReadableCronDescription(cell.getValue())}`}</TableText>
+      cellProcessor: (cell) => <TableText>{`${getStateFromCronExpression(cell.getValue())?.recurrence?.name || "N/A"}. ${getReadableCronDescription(cell.getValue())}`}</TableText>
     },
     {
       name: "Action",

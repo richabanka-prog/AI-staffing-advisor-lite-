@@ -12,7 +12,7 @@ import JobCompensation from "../../pages/JobCompensation";
 
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import { useFetchCIFFields } from "../../api/reports";
-import JobLevelBreakdown from "../JobLevelBreakdown";
+// import JobLevelBreakdown from "../JobLevelBreakdown";
 import {
   CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER,
   DETAILED_INSIGHTS_ROUTE_IDENTIFIER,
@@ -42,9 +42,10 @@ function MainContent({
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [jobGroupDetails, setJobGroupDetails] = useState(null)
 
-  const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
-    globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]
-  );
+  const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields({
+    clientId: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+    enabled: !!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  });
 
   const advancedFilterOptions = useMemo(() => {
     return buildAdvancedFilterOptions({
@@ -73,7 +74,7 @@ function MainContent({
           path={JOB_COMPENSATION_ROUTE_IDENTIFIER}
           element={<JobCompensation />}
         />
-        <Route
+        {/* <Route
           path={JOBS_BREAKDOWN_ROUTE}
           element={
             <JobLevelBreakdown
@@ -81,7 +82,7 @@ function MainContent({
               advancedFiltersFromParent={advancedFilters}
             />
           }
-        />
+        /> */}
         <Route
           path={CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER}
           element={

@@ -46,8 +46,6 @@ const EmbeddedDashboard = ({
   let initializationDuration = null;
   let runDuration = null;
 
-
-
   const [initStartTimer, setInitStartTimer] = useState(false);
   const [initDbFinishTimer, setInitDbFinishTimer] = useState(false);
   const loadTimer = useRef(null);

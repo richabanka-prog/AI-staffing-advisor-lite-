@@ -1,8 +1,9 @@
-import * as XLSX from 'xlsx';
-
 import {
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import {
   REPORTS_CONFIG_MAP,
@@ -12,11 +13,14 @@ import {
   TOTAL_STATS_REPORT_TITLE,
   EVENT_REPORT_TITLE,
   REPORTS_GROUPS,
+  SOCIAL_ANALYTICS_REPORT_TITLE,
 } from "../../constants/ReportsConstants"
 
 const FIELDS_TO_REMOVE = ["Apply", "Apply Start", "Click", "Hire", "APPLY_START", "APPLY"]
 const APPLY_CUSTOM_FIELD_LABEL = "Click to apply"
 const HIRE_CUSTOM_FIELD_LABEL = "Apply to hire"
+const CONVERSION_LABEL_KEY = "Conversion"
+const CONVERSION_TYPE_KEY = "Conversion Type"
 
 const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
@@ -28,30 +32,55 @@ export const COLUMN_ORDER = [
     title: "Scrollable columns", options: []
   }
 ]
+
 export const MAX_FREEZE_LENGTH = 4
 
-export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE) => {
+export const EVENT_SUGGESTION_TYPES = ["Device Type", "Publisher Name"]
+
+export const SCHEDULE_DOWNLOAD_OPTIONS = [
+  // { name: "Schedule" },
+  { name: "Download now" }
+]
+
+export const getReportAllowedFilters = (productKey) => {
+  switch (productKey) {
+    case "PROGRAMMATIC":
+      return PROGRAMMATIC_IDENTIFIERS.globalFilters;
+    case "CS":
+      return CAREER_SITE_IDENTIFIERS.globalFilters;
+    case "CRM":
+      return CRM_IDENTIFIERS.globalFilters;
+    default:
+      return [];
+  }
+};
+
+export const parseMetrics = ({ metrics, type }) => {
   const METRIC_GROUP = REPORTS_CONFIG_MAP[type].METRICS
-  const VIEW = REPORTS_CONFIG_MAP[type].VIEW
-  const init = [...METRIC_GROUP].map(item => ({ ...item, options: item.options.map(opt => ({ ...opt })) }))
+  const init = [...METRIC_GROUP]
+  // .map(item => ({ ...item, options: item.options.map(opt => ({ ...opt, id: JSON.stringify(opt) })) }))
   if (!metrics?.length) return init
   const keys = metrics
-    .filter(item => Boolean(item[key]))
-    .filter(item => !FIELDS_TO_REMOVE.some(field => field.toLocaleLowerCase() === item[key].toLocaleLowerCase()))
-    .map((item) => ({ name: item[key], type: item[typeKey] }))
-  let customCount = 1, tthCount = 1
+    .filter(item => Boolean(item[CONVERSION_TYPE_KEY]))
+    .filter(item => !FIELDS_TO_REMOVE.some(field => field.toLocaleLowerCase() === item[CONVERSION_TYPE_KEY].toLocaleLowerCase()))
+    .map((item) => ({ name: item[CONVERSION_TYPE_KEY], type: item[CONVERSION_LABEL_KEY] }))
+  let customConversionCount = 1, tthCount = 1
   const finalMetrics = keys.reduce((acc, item) => {
     const metricType = item.type
     if (metricType === APPLY_CUSTOM_FIELD_LABEL) {
       const applies = acc.find(mg => mg.title === "Applies")
-      const options = [...applies.options, { ...item, key: `${VIEW}.custom_conversion${customCount}`, filterKey: `${VIEW}.custom_conv${customCount}` }]
-      customCount++
-      return [...acc.filter(a => a.title !== applies.title), { ...applies, options }]
+      if (!!applies) {
+        const options = [...applies.options, { name: item.name, key: `customConversion${customConversionCount}`, columnFilterKey: `customConvParam${customConversionCount}` }]
+        customConversionCount++
+        return [...acc.filter(a => a.title !== applies.title), { ...applies, options }]
+      }
     } else if (metricType === HIRE_CUSTOM_FIELD_LABEL) {
       const hires = acc.find(mg => mg.title === "Hires")
-      const options = [...hires.options, { ...item, key: `${VIEW}.tth_${tthCount}`, filterKey: `${VIEW}.tth${tthCount}` }]
-      tthCount++
-      return [...acc.filter(a => a.title !== hires.title), { ...hires, options }]
+      if (!!hires) {
+        const options = [...hires.options, { name: item.name, key: `tth${tthCount}`, columnFilterKey: `tthParam${tthCount}` }]
+        tthCount++
+        return [...acc.filter(a => a.title !== hires.title), { ...hires, options }]
+      }
     }
     return acc
   }, init)
@@ -60,32 +89,52 @@ export const parseMetrics = (metrics, key, typeKey, type = CAMPAIGN_REPORT_TITLE
 }
 
 export const getBaseAdvancedFilterOptions = (showPublisherFilter, type = CAMPAIGN_REPORT_TITLE) => {
-  const baseAdvancedFilters = REPORTS_CONFIG_MAP[type].BASE_ADVANCED_FILTERS
-  return baseAdvancedFilters.map(item => ({ ...item, enabled: PUBLISHER_FILTERS.includes(item.name) ? showPublisherFilter : true }))
+  const baseAdvancedFilters = REPORTS_CONFIG_MAP[type]?.BASE_ADVANCED_FILTERS || []
+  return baseAdvancedFilters?.map(item => ({ ...item, enabled: PUBLISHER_FILTERS.includes(item.name) ? showPublisherFilter : true }))
 }
 
-export const getCurrentFormattedDate = () => {
-  const currentDate = new Date();
-  const monthNames = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
+export const getSocialAnalyticsAdvancedFilterOptions = (campaigns) => {
+  if (!campaigns?.length) return []
+  const campaignOptions = campaigns.map(item => ({
+    name: item.value,
+    key: item.key,
+    enabled: true,
+    field: item.key,
+    filter: item.key,
+  }))
+  campaignOptions.push({
+    name: "Campaign name",
+    key: "Campaign Name",
+    enabled: true,
+    field: "Campaign Name",
+    filter: "campaignName",
+  })
+  campaignOptions.push({
+    name: "State",
+    key: "State",
+    enabled: true,
+    field: "state",
+    filter: "state",
+  })
+  campaignOptions.push({
+    name: "Country",
+    key: "Country",
+    enabled: true,
+    field: "country",
+    filter: "country",
+  })
+  return campaignOptions
+}
 
-  const day = String(currentDate.getDate()).padStart(2, "0");
-  const month = monthNames[currentDate.getMonth()];
-  const year = currentDate.getFullYear();
-
-  return `${day}-${month}-${year}`;
+export const getSocialAnalyticsDimensions = ({ campaigns }) => {
+  const base = REPORTS_CONFIG_MAP[SOCIAL_ANALYTICS_REPORT_TITLE].DIMENSIONS.filter(item => item.title !== "Segments")
+  if (!campaigns?.length) return base
+  const segments = campaigns.map(item => ({
+    name: item.value,
+    key: `Segment ${item.key?.split("segment")[1]}`,
+    columnFilterKey: `segmentParam${item.key?.split("segment")[1]}`,
+  }))
+  return [...base, { title: "Segments", options: segments }]
 }
 
 export const getDimensionFilters = (options, slice = 0, showPublisherFilter) => {
@@ -114,67 +163,32 @@ export const parseColumnSelected = (data, selected, type = "dimensions") => {
     })
 }
 
-export const getLookerFiltersFromParams = ({
-  filters,
-  type
-}) => {
-  if (!type) return null
+const getCurrentFormattedDate = () => {
+  const currentDate = new Date();
+  const monthNames = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
 
-  const {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId = "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
-    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
-    [LOOKER_FILTER_KEYS.CURRENCY_RATE]: currency = "",
-    [LOOKER_FILTER_KEYS.DATE]: date = "this month",
-    [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: exchangeVisibility = EXCHANGE_VISIBILITY_VALUES.CLOSE
-  } = filters || {};
-  const globalFiltersMap = REPORTS_CONFIG_MAP[type].GLOBAL_FILTERS
-  return {
-    [globalFiltersMap.ACCOUNT_ID]: accountId,
-    [globalFiltersMap.SUB_ACCOUNT_ID]: subAccountId,
-    [globalFiltersMap.AGENCY_ID]: agencyId,
-    [globalFiltersMap.CLIENT_ID]: clientId,
-    [globalFiltersMap.CAMPAIGN_ID]: campaignId,
-    [globalFiltersMap.JOB_GROUP_ID]: jobGroupId,
-    [globalFiltersMap.SITE_ID]: siteId,
-    ...(!!globalFiltersMap.CURRENCY_RATE && { [globalFiltersMap.CURRENCY_RATE]: currency }),
-    [globalFiltersMap.DATE]: date,
-    ...(!!globalFiltersMap.EXCHANGE_VISIBILITY && { [globalFiltersMap.EXCHANGE_VISIBILITY]: exchangeVisibility }),
-  }
+  const day = String(currentDate.getDate()).padStart(2, "0");
+  const month = monthNames[currentDate.getMonth()];
+  const year = currentDate.getFullYear();
+
+  return `${day}-${month}-${year}`;
 }
 
-export const parseCSVData = (data) => {
-  let insideQuotes = false;
-  let row = [];
-  let cell = '';
-
-  const rows = data.split('\n').map((line) => {
-    row = [];
-    cell = '';
-    insideQuotes = false;
-    for (let i = 0; i < line.length; i++) {
-      if (line[i] === '"') {
-        insideQuotes = !insideQuotes;
-      } else if (line[i] === ',' && !insideQuotes) {
-        row.push(cell.replace(/"/g, '')); // Remove double quotes
-        cell = '';
-      } else {
-        cell += line[i];
-      }
-    }
-    row.push(cell.replace(/"/g, '')); // Remove double quotes
-    return row;
-  });
-
-  return rows;
-};
-
-export const downloadCSV = async (csvData, selectedTab, format) => {
-  const href = window.URL.createObjectURL(csvData.data);
+export const openFile = async (downloadedData, selectedTab, format) => {
+  const href = window.URL.createObjectURL(downloadedData.data);
   const link = document.createElement('a');
   link.href = href;
   link.setAttribute('download', `${selectedTab} report ${getCurrentFormattedDate()}.${format}`)
@@ -185,10 +199,12 @@ export const downloadCSV = async (csvData, selectedTab, format) => {
 
 export const parseUTMTags = (utms) => {
   if (!utms?.length) return []
-  const utmTags = utms.filter(item => item["filter_data.attributes"].toLocaleLowerCase().startsWith("utm")).map(item => ({
-    name: item["filter_data.attribute_label"],
-    filterKey: `total_stats_report.${item["filter_data.attributes"]}`,
-    columnFilterKey: `total_stats_report.${item["filter_data.attributes"]}_label`
+  const entry = utms[0]
+  if (!Object.keys(entry?.value || {}).length) return []
+  const utmTags = Object.entries(entry?.value || {}).map(([key, value]) => ({
+    name: value,
+    filterKey: key,
+    columnFilterKey: `${key}Param`
   }))
   return utmTags
 }
@@ -218,31 +234,6 @@ export const getColumnsFromFilters = ({
     }
   }
   return []
-}
-
-export const checkMetricsLoadState = ({
-  selectedTab,
-  campaignMetricsStatus,
-  jobPerformanceMetricsStatus,
-  expansionMetricsStatus,
-  totalStatsMetricsStatus,
-  eventMetricKeys
-}) => {
-  if (!selectedTab) return false
-  switch (selectedTab) {
-    case CAMPAIGN_REPORT_TITLE:
-      return campaignMetricsStatus === "success"
-    case JOB_PERFORMANCE_REPORT_TITLE:
-      return jobPerformanceMetricsStatus === "success"
-    case EXPANSIONS_REPORT_TITLE:
-      return expansionMetricsStatus === "success"
-    case EVENT_REPORT_TITLE:
-      return !!eventMetricKeys?.length
-    case TOTAL_STATS_REPORT_TITLE:
-      return totalStatsMetricsStatus === "success"
-    default:
-      return true
-  }
 }
 
 export const parseColumnOrder = ({ dimensions, metrics, order }) => {
@@ -280,7 +271,7 @@ export const parseColumnOrder = ({ dimensions, metrics, order }) => {
 }
 
 export const constructTabsInReportsDropdown = (tabs) => {
-  if(!tabs?.length) return [];
+  if (!tabs?.length) return [];
   const formattedTabs = tabs.map(tab => ({
     display: tab.title,
     id: tab.title,
@@ -300,8 +291,8 @@ export const constructTabsInReportsDropdown = (tabs) => {
 }
 
 export const searchBoxContainerStyle = {
-  borderRadius: "4px 4px 0 0", 
-  border: "none", 
+  borderRadius: "4px 4px 0 0",
+  border: "none",
   borderBottom: "1px solid #E0E0E0",
 }
 
@@ -314,9 +305,22 @@ export const multiLevelDropdownContainerStyle = {
   border: "1px solid #E2E8F0",
   borderRadius: "4px",
   boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.06), 0px 1px 3px 0px rgba(0, 0, 0, 0.10)",
-  padding:"4px",
+  padding: "4px",
 }
 
 export const sectionsContainerStyle = {
-  padding:"12px 0px"
+  padding: "12px 0px"
+}
+
+const getColumnNamesList = (columns) => {
+  const dimensions = [...columns.dimensions].flatMap(item => item.options.map(opt => opt.name))
+  const metrics = [...columns.metrics].map(item => item.name)
+  const combined = [...dimensions, ...metrics]
+  return combined
+}
+
+export const getColumnNamesFromReport = (columns, selectedTab) => {
+  const config = REPORTS_CONFIG_MAP[selectedTab]
+  const columnNamesList = getColumnNamesList(columns, [...config.ADDITIONAL_FIELDS_IN_API, ...config.ADDITIONAL_FIELDS_IN_DOWNLOAD])
+  return columnNamesList;
 }

@@ -157,7 +157,7 @@ const JobQualityWidget = ({
                     }}
                     onClick={() => {
                       if (!filters?.isViewMoreDisabled) {
-                        onDetailedInisights("jobQuality");
+                        onDetailedInisights();
                       }
                     }}
                   >

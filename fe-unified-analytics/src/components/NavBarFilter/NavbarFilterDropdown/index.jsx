@@ -80,6 +80,17 @@ const NavbarFilterDropdown = ({
     return viewsToReturn.map(item => ({ ...item, product: currentProduct }))
   }, [views, selectedTab, globalFilters, currentProduct])
 
+  const filteredSearchResults = useMemo(() => {
+    if (!searchResults?.length) return []
+    const entitiesInSearchResults = searchResults.filter(item => !item?.filterId)
+    const viewsInSearchResults = searchResults.filter(item => !!item?.filterId)
+    const reports = REPORTS_TABS.map(item => item.title)
+    const analyticsViews = viewsInSearchResults.filter(item => !reports.includes(item?.dashboardId))
+    const reportsViews = viewsInSearchResults.filter(item => reports.includes(item?.dashboardId))
+    const viewsToReturn = currentProduct?.title === "Reports" ? reportsViews : analyticsViews
+    return [...viewsToReturn, ...entitiesInSearchResults]
+  }, [searchResults, currentProduct])
+
   useEffect(() => {
     setSelectedViewType(view => !view ? (!!metadata?.length ? VIEW_TYPES[0].name : VIEW_TYPES[1].name) : view)
   }, [metadata])
@@ -161,7 +172,7 @@ const NavbarFilterDropdown = ({
         {
           (!!searchResults?.length && !!searchValue && !loadingStates?.get) && (
             <ViewSelection
-              views={searchResults}
+              views={filteredSearchResults}
               loadingStates={loadingStates}
               onOptionChange={onFilterChange}
               searchValue={searchValue}

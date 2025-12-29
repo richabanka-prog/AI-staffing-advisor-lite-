@@ -7,32 +7,41 @@ import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 
 import { EVENT_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
-import { useFetchEventReportData } from "../../../api/reports";
+import { useFetchReportData } from "../../../api/reports";
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from "../../../utils/helpers";
-import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers";
+import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { EVENT_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
-import { useGlobalDataStore } from '../../../stores/global';
+import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
+import { useGlobalDataStore } from "../../../stores/global";
 
 const EventReport = ({
-  lookFilters,
-  advancedFilters,
+  filters,
+  advancedFilterOptions,
   columnSelections,
-  pinnedColumns,
   page,
   onPageCountChange,
   isDownloading,
-  onPinnedColumnsChange,
   onLoad,
   onDownload,
 }) => {
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
 
-  const { data: { data = [] } = {}, status } = useFetchEventReportData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE, models),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters, EVENT_REPORT_TITLE)
-  );
+  const {
+    data: { data: { data: data = [] } = {} } = {},
+    status
+  } = useFetchReportData(
+    buildApi({
+      filters,
+      columns: columnSelections,
+      advancedFilterOptions,
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+    })
+  )
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
@@ -121,8 +130,6 @@ const EventReport = ({
             page={page}
             pageSize={25}
             onPageCountChange={onPageCountChange}
-            className="EventReportTable"
-            onPinnedColumnsChange={onPinnedColumnsChange}
           />
         )
       }

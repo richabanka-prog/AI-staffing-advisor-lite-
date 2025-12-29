@@ -7,35 +7,41 @@ import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
 import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
-import { useFetchCampaignPerformanceData } from '../../../api/reports';
+import { useFetchReportData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers"
+import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers"
 import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 import { useGlobalDataStore } from '../../../stores/global';
 
 const CampaignPerformanceReport = ({
-  lookFilters,
-  advancedFilters,
+  filters,
+  advancedFilterOptions,
   columnSelections,
-  pinnedColumns,
   page,
   onPageCountChange,
   isDownloading,
-  onPinnedColumnsChange,
   onLoad,
   onDownload
 }) => {
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
 
   const {
-    data: { data = [] } = {},
+    data: { data: { data: data = [] } = {} } = {},
     status
-  } = useFetchCampaignPerformanceData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, CAMPAIGN_REPORT_TITLE, models),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters)
-  );
+  } = useFetchReportData(
+    buildApi({
+      filters,
+      columns: columnSelections,
+      advancedFilterOptions,
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+    })
+  )
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
@@ -99,8 +105,6 @@ const CampaignPerformanceReport = ({
             data={data}
             columns={columns}
             pinnedColumns={parsePinnedColumns(columnSelections)}
-            className="CampaignPerformanceTable"
-            onPinnedColumnsChange={onPinnedColumnsChange}
             page={page}
             pageSize={25}
             onPageCountChange={onPageCountChange}

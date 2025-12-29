@@ -55,6 +55,15 @@ export const downloadWidget = ({ payload, apiIdentifier, params, productId }) =>
   });
 };
 
+export const getReportsData = ({ payload, apiIdentifier, params }) => {
+  return unifiedServiceClient.post(`/reports/${apiIdentifier}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
+
 export const getSocialAnalyticsCampaigns = (clientId) => {
   return unifiedServiceClient.get(`/social-analytics/clients/${clientId}/campaign-mapping`, {
     headers: {
@@ -68,7 +77,7 @@ export const getSocialAnalyticsSuggestions = ({
   subaccountId,
   clientId
 }) => {
-  return unifiedServiceClient.get(`/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/segment-suggestions`, {
+  return unifiedServiceClient.get(`/social-analytics/accounts/${accountId}/sub-accounts/${subaccountId}/clients/${clientId}/suggestions`, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
@@ -129,6 +138,15 @@ export const downloadPredictiveAnalyticsTableReport = (payload, widgetId, format
   });
 };
 
+export const getUTMTags = ({ clientId, params }) => {
+  return campaignManagementClient.get(`/client/${clientId}/config`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+    params,
+  });
+};
+
 export const getLookerEmbeddedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {
@@ -168,19 +186,21 @@ export const getEntityCount = (payload, pageType) => {
   );
 };
 
-export const getQueryDetails = (queryId) => {
-  return lookerApiClient.get(`queries/${queryId}`, {
-    headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
 export const getLookerData = (payload, params) => {
   return lookerApiClient.post("queries/run/json", payload, {
     headers: {
       Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
     },
+    params
+  });
+};
+
+export const downloadReport = ({ payload, apiIdentifier, params }) => {
+  return unifiedServiceClient.post(`/reports/${apiIdentifier}/downloads`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    responseType: "blob",
     params
   });
 };
@@ -205,14 +225,6 @@ export const getSuggestions = (model, field, params) => {
       },
     }
   );
-};
-
-export const getReportsQuery = (payload) => {
-  return lookerApiClient.post("queries", payload, {
-    headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-    },
-  });
 };
 
 export const getCIFFields = (clientId) => {
@@ -283,69 +295,64 @@ export const deleteFilter = ({ filterId, params }) => {
   });
 };
 
-export const getScheduledReports = (params) => {
-  return lookerApiClient.get("scheduled_plans", {
+export const getScheduledReports = () => {
+  return unifiedServiceClient.get("scheduled-plans", {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
-export const scheduleReport = (payload) => {
-  return lookerApiClient.post("scheduled_plans", payload, {
+export const scheduleReport = ({ payload, productId, once = false }) => {
+  const url = `${productId}/scheduled-plans${!!once ? "/run-once" : ""}`
+  return unifiedServiceClient.post(url, payload, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
-export const scheduleReportOnce = (payload) => {
-  return lookerApiClient.post("scheduled_plans/run_once", payload, {
-    headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
 export const editScheduledReport = ({ scheduleId, payload }) => {
-  return lookerApiClient.patch(`scheduled_plans/${scheduleId}`, payload, {
+  return unifiedServiceClient.patch(`scheduled-plans/${scheduleId}`, payload, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
 export const deleteScheduledReport = (scheduleId) => {
-  return lookerApiClient.delete(`scheduled_plans/${scheduleId}`, {
+  return unifiedServiceClient.delete(`scheduled-plans/${scheduleId}`, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 }
 
-export const getLookerQueryMap = () => {
-  return unifiedServiceClient.get("/looker/queries", {
+
+export const scheduleReportForReports = ({ reportId, payload, once = false }) => {
+  const url = `scheduled-plans/reports/${reportId}${!!once ? "/run-once" : ""}`
+  return unifiedServiceClient.post(url, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
-export const createLookerQueryMap = (payload) => {
-  return unifiedServiceClient.post("/looker/queries", payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    }
-  });
-};
-
-export const deleteLookerQueryMap = (queryId) => {
-  return unifiedServiceClient.delete(`/looker/queries/${queryId}`, {
+export const editScheduledReportForReports = ({ scheduleId, payload }) => {
+  return unifiedServiceClient.patch(`/scheduled-plans/${scheduleId}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
+
+export const deleteScheduledReportForReports = (scheduleId) => {
+  return unifiedServiceClient.delete(`/scheduled-plans/${scheduleId}`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    },
+  });
+}
 
 // Roadmap APIs
 export const getRoadmapFeatures = (status, page = 0, size = 10) => {

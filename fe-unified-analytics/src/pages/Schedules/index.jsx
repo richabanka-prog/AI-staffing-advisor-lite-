@@ -20,8 +20,8 @@ import SearchBox from '../../components/common/SearchBox';
 import TabFilter from '../../components/common/TabFilter';
 import SaveOrSchedule from '../../components/common/SaveSchedule';
 
-import { ALL_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
-import { useDeleteLookerQueryMap, useDeleteScheduleReport, useFetchLookerQueryMap, useFetchSchedules } from '../../api/schedules';
+import { ALL_PRODUCTS, EXCLUDED_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
+import { useDeleteScheduleReport, useFetchSchedules } from '../../api/schedules';
 import { LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { getItemFromLocalStorage } from '../../helpers/commonHelper';
 import { useGlobalDataStore } from '../../stores/global';
@@ -58,26 +58,20 @@ const Schedules = () => {
     isLoading: isSchedulesLoading
   } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
 
-  const {
-    data: { data: lookerQueryMap = [] } = {},
-    isLoading: isLookerQueryMapLoading
-  } = useFetchLookerQueryMap()
-
   const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
-
-  const { mutateAsync: deleteLookerQueryMap, isLoading: isDeleteLookerQueryMapLoading } =
-    useDeleteLookerQueryMap();
 
   const productFilterOptions = useMemo(() => {
     if (!products) return []
     return [
       ALL_PRODUCTS,
-      ...products?.map(product => ({
-        ...product,
-        key: product.id,
-        display: product.display
-      }))] || []
+      ...products
+        ?.filter(product => !EXCLUDED_PRODUCTS.includes(product.productKey))
+        ?.map(product => ({
+          ...product,
+          key: product.id,
+          display: product.display
+        }))] || []
   }, [products])
 
   const filteredSchedules = useMemo(() => {
@@ -89,8 +83,8 @@ const Schedules = () => {
 
     const product = productFilterOptions.find(item => item.display === productFilter.display) || PROGRAMMATIC_IDENTIFIERS
     const filtered = schedules?.filter(schedule => {
-      if (!schedule?.lookml_dashboard_id && product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) return true
-      return schedule?.lookml_dashboard_id === dashboards[product.dashboardMapIdentifierKey].id
+      if (!schedule?.product && product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) return true
+      return schedule?.product === product.productKey
     })
     return filtered
   }, [schedules, searchText, productFilter, productFilterOptions, dashboards])
@@ -102,9 +96,6 @@ const Schedules = () => {
     } else if (opt.title === "Delete") {
       try {
         setScheduleToDelete(payload)
-        if (!!payload?.query_id) {
-          await deleteLookerQueryMap(payload?.query_id)
-        }
         await deleteSchedule(payload?.id)
         alert("Scheduled report deleted")
       } catch (e) {
@@ -118,12 +109,10 @@ const Schedules = () => {
     ...getColumns({
       handleOptionSelect,
       hierarchyData: hierarchy,
-      dashboards,
-      isDeleting: isDeleteScheduleLoading || isDeleteLookerQueryMapLoading,
+      isDeleting: isDeleteScheduleLoading,
       scheduleToDelete,
       currentProduct: productFilter,
       products,
-      lookerQueryMap
     }).map((item) => ({
       header: item.name,
       accessorFn: item.accessorFn,
@@ -152,7 +141,7 @@ const Schedules = () => {
         </TitleContainer>
       </Header>
       {
-        (isSchedulesLoading || isLookerQueryMapLoading) && (
+        (isSchedulesLoading) && (
           <LoaderContainer>
             <Loader size="medium" />
           </LoaderContainer>
