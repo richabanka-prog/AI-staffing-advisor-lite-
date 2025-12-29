@@ -17,7 +17,7 @@ export const getWeekOptionsForYear = (weekStartsOn) => {
       start: week,
       end,
       display: `${format(week, "d MMM yyyy")} - ${format(end, "d MMM yyyy")}`,
-      weekNumber: getWeek(week),
+      weekNumber: getWeek(week, { firstWeekContainsDate: 4 }),
       current: index === 0
     }
   })
