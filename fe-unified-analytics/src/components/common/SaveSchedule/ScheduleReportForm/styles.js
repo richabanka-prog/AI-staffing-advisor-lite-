@@ -129,3 +129,21 @@ export const TextBox = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
 `
+
+export const ScheduleReportInfoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  border-radius: 4px;
+  border: 1px solid #90CAF9;
+  background: #E3F2FD;
+  padding: 0.5rem;
+  gap: 10px;
+`
+
+export const InfoText = styled.span`
+  color: var(--gray-text-04, #3D4759);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+`

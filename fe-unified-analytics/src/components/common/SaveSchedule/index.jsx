@@ -23,13 +23,13 @@ import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/globa
 import { useCreateFilter, useEditFilter } from '../../../api/filters';
 import { REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
 import { DASHBOARD_MAP, DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../../constants/AppConstants';
-import { buildPayloadForDownload, parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable } from '../../../pages/Reports/apiHelpers';
+import { buildPayloadForDownload, parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable, REPORTS_API_CONFIG_MAP } from '../../../pages/Reports/apiHelpers';
 import Mixpanel from '../../../services/MixPanel';
 import { searchHierarchyData } from '../../../utils/searchHelpers';
-import { useCreateLookerQueryMap, useEditScheduleReport, useFetchSchedules, useScheduleReport } from '../../../api/schedules';
+import { useEditScheduleReport, useFetchSchedules, useScheduleReport, useScheduleReportForReports } from '../../../api/schedules';
 import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
-import { useCreateReportQuery } from '../../../api/reports';
 import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
+import { buildSchedulePayloadForFilters } from './helpers';
 
 const SAVE_SCHEDULE_OPTIONS = [
   {
@@ -58,6 +58,7 @@ const SaveOrSchedule = ({
   filters,
   schedule,
   mode,
+  reportId,
   onClose
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -65,12 +66,12 @@ const SaveOrSchedule = ({
   const { dashboards,
     hierarchy,
     views,
-    models
+    reports
   } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
-    models: state.models,
+    reports: state.reports
   })))
   const {
     currentProduct,
@@ -117,10 +118,9 @@ const SaveOrSchedule = ({
 
   const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } = useCreateFilter();
   const { mutateAsync: updateFilter, isLoading: isUpdateFilterLoading } = useEditFilter();
-  const { mutateAsync: createQuery, isLoading: isCreateQueryLoading } = useCreateReportQuery();
   const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
+  const { mutateAsync: scheduleReportForReports, isLoading: isScheduleReportForReportsLoading } = useScheduleReportForReports();
   const { mutateAsync: editSchedule, isLoading: isEditScheduleLoading } = useEditScheduleReport()
-  const { mutateAsync: createLookerQueryMap, isLoading: isLookerQueryMapLoading } = useCreateLookerQueryMap()
 
   const handleSaveFilterForReports = async (payload) => {
     const config = REPORTS_CONFIG_MAP[selectedTab]
@@ -218,25 +218,34 @@ const SaveOrSchedule = ({
     }
   }
 
-  const handleScheduleCreateForReports = async (payload) => {
+  const handleScheduleCreateForReports = async ({
+    [LOOKER_FILTER_KEYS.DATE]: date,
+    ...payload
+  }) => {
     try {
       if (!!payload) {
-        let { once, filters_string, ...body } = payload
-        const queryPayload = buildPayloadForDownload(filters, columnSelections, selectedTab, advancedFilterOptions, models)
-        const queryRes = await createQuery(queryPayload)
-        if (!!queryRes?.data) {
-          const { id: queryId, slug: querySlug } = queryRes.data
-          await createLookerQueryMap({
-            queryId, querySlug
-          })
-          body = { ...body, query_id: queryId }
-          await scheduleReport({ payload: body, type: once ? "once" : "" })
+        const config = REPORTS_API_CONFIG_MAP[selectedTab]
+        const reportId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
+        const reportRequest = buildPayloadForDownload({
+          filters,
+          columns: columnSelections,
+          advancedFilterOptions,
+          type: selectedTab,
+          reportId
+        })
+        reportRequest.filters.date = date;
+        reportRequest.filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
+        const schedulePayload = {
+          reportRequest,
+          schedulePlan: payload
         }
+        await scheduleReportForReports({ payload: schedulePayload, reportId, once: payload?.once })
         alert("Report scheduled successfully")
         toggleScheduleModal(false)
         Mixpanel.trackEvent("Report Scheduled", {
-          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+          Frequency: getStateFromCronExpression(payload.crontab)?.recurrence?.name,
         });
+        return
       }
     } catch (e) {
       console.log("Error when scheduling", e)
@@ -247,14 +256,26 @@ const SaveOrSchedule = ({
   const handleScheduleCreateForDb = async (payload) => {
     try {
       if (!!payload) {
-        let { once, ...body } = payload;
-        const lookml_dashboard_id = `${globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]}_report`;
-        body = { ...body, lookml_dashboard_id };
-        await scheduleReport({ payload: body, type: once ? "once" : "" });
+        const {
+          [LOOKER_FILTER_KEYS.DATE]: date,
+          ...schedulePlan
+        } = { ...payload };
+        const reportRequest = {
+          filters: buildSchedulePayloadForFilters({
+            filters,
+            advancedFilterOptions,
+            date
+          })
+        }
+        await scheduleReport({
+          payload: { reportRequest, schedulePlan },
+          productId: currentProduct?.apiIdentifierKey,
+          once: schedulePlan?.once
+        });
         alert("Report scheduled successfully");
         toggleScheduleModal(false);
         Mixpanel.trackEvent("Report Scheduled", {
-          Frequency: getStateFromCronExpression(body.cron)?.recurrence?.name,
+          Frequency: getStateFromCronExpression(payload.crontab)?.recurrence?.name,
         });
       }
     } catch (e) {
@@ -266,8 +287,16 @@ const SaveOrSchedule = ({
   const handleScheduleUpdate = async (payload) => {
     try {
       if (!!payload) {
-        let { once, ...body } = payload;
-        await editSchedule({ payload: body, scheduleId: schedule.id });
+        const { selection, schedulePlanDestinations, ...existingSchedulePlan } = schedule;
+        const schedulePlan = { ...existingSchedulePlan, ...payload };
+        const reportRequest = {
+          filters: {
+            ...selection,
+            [LOOKER_FILTER_KEYS.DATE]: payload[LOOKER_FILTER_KEYS.DATE],
+            [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: payload[LOOKER_FILTER_KEYS.DATE]
+          }
+        }
+        await editSchedule({ payload: { reportRequest, schedulePlan }, scheduleId: schedule.id });
         alert("Schedule updated successfully");
         toggleScheduleModal(false);
         onClose()
@@ -356,7 +385,7 @@ const SaveOrSchedule = ({
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               showAdvancedFilters={showAdvancedFiltersInForm}
-              isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading}
+              isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
               onClose={handleScheduleModalClose}
               onSubmit={handleScheduleSubmit}
             />
@@ -369,7 +398,7 @@ const SaveOrSchedule = ({
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
                 showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isScheduleLoading || isCreateQueryLoading || isEditScheduleLoading || isLookerQueryMapLoading}
+                isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
                 onClose={handleScheduleModalClose}
                 onSubmit={handleScheduleSubmit}
               />
@@ -475,7 +504,7 @@ const SaveOrSchedule = ({
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               showAdvancedFilters={showAdvancedFiltersInForm}
-              isLoading={isScheduleLoading || isCreateQueryLoading}
+              isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
               onClose={() => {
                 toggleScheduleModal(false)
               }}
@@ -490,7 +519,7 @@ const SaveOrSchedule = ({
                 advancedFilters={advancedFilters}
                 advancedFilterOptions={advancedFilterOptions}
                 showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isScheduleLoading || isCreateQueryLoading}
+                isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
                 onClose={() => {
                   toggleScheduleModal(false)
                 }}

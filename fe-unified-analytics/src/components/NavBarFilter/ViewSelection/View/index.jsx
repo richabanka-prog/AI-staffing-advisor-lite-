@@ -104,7 +104,7 @@ const View = ({
   const selectionText = useMemo(() => {
     if (!!view?.value) {
       const filterMap = getFiltersFromQueryString(view.value)
-      const advancedFilters = getAdvancedFiltersFromFilters(view.filterId, views)
+      const advancedFilters = getAdvancedFiltersFromFilters(view.filterId, views, [])
       const selection = searchHierarchyData(hierarchy, filterMap, currentProduct)
       const selText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
       return `${selText} ${!!advancedFilters?.length ? `\xa0\xa0\xa0\xa0|\xa0\xa0\xa0\xa0${advancedFilters?.length} filters applied` : ""}`

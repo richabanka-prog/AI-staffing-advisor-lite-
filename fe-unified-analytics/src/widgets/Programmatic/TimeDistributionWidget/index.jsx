@@ -180,7 +180,7 @@ const TimeDistributionWidget = ({
         {
           config?.viewMore && !!timeChartOptions && (
             <DetailedInsightsContainer
-              onClick={() => onDetailedInisights("timeDistribution", uiConfig)}
+              onClick={() => onDetailedInisights()}
             >
               <DetailedInsights />
             </DetailedInsightsContainer>

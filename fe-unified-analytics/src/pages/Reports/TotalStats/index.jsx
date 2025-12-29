@@ -7,35 +7,41 @@ import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
 import { TOTAL_STATS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
-import { useFetchTotalStatsData } from '../../../api/reports';
+import { useFetchReportData } from '../../../api/reports';
 import { formatUAData, getCurrencySign } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from "../apiHelpers"
+import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers"
 import { REPORTS_CONFIG_MAP, TOTAL_STATS_REPORT_TITLE } from '../../../constants/ReportsConstants';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 import { useGlobalDataStore } from '../../../stores/global';
 
 const TotalStatsReport = ({
-  lookFilters,
-  advancedFilters,
+  filters,
+  advancedFilterOptions,
   columnSelections,
-  pinnedColumns,
   page,
   onPageCountChange,
   isDownloading,
-  onPinnedColumnsChange,
   onLoad,
   onDownload
 }) => {
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
 
   const {
-    data: { data = [] } = {},
-    status,
-  } = useFetchTotalStatsData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE, models),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters, TOTAL_STATS_REPORT_TITLE)
-  );
+    data: { data: { data: data = [] } = {} } = {},
+    status
+  } = useFetchReportData(
+    buildApi({
+      filters,
+      columns: columnSelections,
+      advancedFilterOptions,
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+    })
+  )
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
@@ -99,11 +105,9 @@ const TotalStatsReport = ({
             data={data}
             columns={columns}
             pinnedColumns={parsePinnedColumns(columnSelections)}
-            className="TotalStatsTable"
             page={page}
             pageSize={25}
             onPageCountChange={onPageCountChange}
-            onPinnedColumnsChange={onPinnedColumnsChange}
           />
         )
       }

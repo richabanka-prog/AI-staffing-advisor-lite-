@@ -104,10 +104,9 @@ const JobQuality = () => {
   const popupRef = useRef(null);
 
   const combinedFilters = useMemo(() => {
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters;
-    if (!Object.keys(filters || {})?.length) return LOOKER_FILTER_INITIAL_VALUES;
+    const date = globalFilters[LOOKER_FILTER_KEYS.DATE];
+    if (!Object.keys(globalFilters || {})?.length) return LOOKER_FILTER_INITIAL_VALUES;
     let useOldNewTable = "OLD"
-    const date = dateGlobal
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -116,8 +115,7 @@ const JobQuality = () => {
       }
     }
     return {
-      ...filters,
-      date: dateGlobal,
+      ...globalFilters,
       useOldNewTable,
     };
   }, [globalFilters]);

@@ -1,5 +1,5 @@
 import { WIDGET_IDENTIFIER as PERFORMANCE_METRICS_WIDGET_IDENTIFIER } from "../ProgrammaticAPI/apiBuilders/PerformanceMetrics";
-import { DASHBOARD_MAP, LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
 
 const PAGE_TYPE = {
   AGENCY_SUMMARY: "AGENCY_SUMMARY",
@@ -42,14 +42,15 @@ export const getWidgetLocalFilters = (dashboards, globalFilters) => {
   }
 }
 
-export const getAdvancedFiltersFromFilters = (filterId, views) => {
+export const getAdvancedFiltersFromFilters = (filterId, views, options = []) => {
   if (!filterId || !views?.length) return []
   const currentView = views.find(item => item.filterId === filterId)
   if (!!currentView) {
     const filtersInView = Object.fromEntries(new URLSearchParams(currentView.value))
+    const optionsKeys = options.map(item => item.filter)
     const globalFilters = [...Object.values(LOOKER_FILTER_KEYS), ...COLUMN_AND_ORDER_FILTER_KEYS]
     const advancedFilters = Object.keys(filtersInView)
-      .filter(item => !globalFilters.includes(item))
+      .filter(item => !globalFilters.includes(item) && (options?.length ? !!optionsKeys.includes(item) : true))
       .map(item => ({ [item]: filtersInView[item] }))
     return advancedFilters
   }

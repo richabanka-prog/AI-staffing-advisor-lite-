@@ -30,7 +30,6 @@ import {
   TIME_OPTIONS,
 } from "./helpers";
 import {
-  DASHBOARD_MAP,
   DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
@@ -236,7 +235,7 @@ const SourceWiseWidget = ({
               }}
               onClick={() => {
                 if (!isViewMoreDisabled) {
-                  onDetailedInisights(DASHBOARD_MAP.sourceWise.dashboardKey, uiConfig);
+                  onDetailedInisights();
                 }
               }}
             >

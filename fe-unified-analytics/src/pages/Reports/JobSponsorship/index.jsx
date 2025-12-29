@@ -7,15 +7,15 @@ import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 
 import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
-import { useFetchJobSponsorshipData } from "../../../api/reports";
+import { useFetchReportData } from "../../../api/reports";
 import { formatUAData } from "../../../utils/helpers";
-import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
-import { JOB_SPONSORSHIP_REPORT_TITLE } from "../../../constants/ReportsConstants";
-import { useGlobalDataStore } from '../../../stores/global';
+import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
+import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
+import { useGlobalDataStore } from "../../../stores/global";
 
 const JobSponsorshipReport = ({
-  lookFilters,
-  advancedFilters,
+  filters,
+  advancedFilterOptions,
   columnSelections,
   page,
   onPageCountChange,
@@ -23,14 +23,24 @@ const JobSponsorshipReport = ({
   onLoad,
   onDownload,
 }) => {
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
 
-  const { data: { data = [] } = {}, status } = useFetchJobSponsorshipData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE, models),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_SPONSORSHIP_REPORT_TITLE)
-  );
+  const {
+    data: { data: { data: data = [] } = {} } = {},
+    status
+  } = useFetchReportData(
+    buildApi({
+      filters,
+      columns: columnSelections,
+      advancedFilterOptions,
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+    })
+  )
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
@@ -104,7 +114,6 @@ const JobSponsorshipReport = ({
           data={data}
           columns={columns}
           pinnedColumns={parsePinnedColumns(columnSelections)}
-          className="JobSponsorshipTable"
           page={page}
           pageSize={25}
           onPageCountChange={onPageCountChange}

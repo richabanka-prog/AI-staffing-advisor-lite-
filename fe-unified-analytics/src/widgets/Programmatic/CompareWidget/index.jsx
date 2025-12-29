@@ -311,7 +311,7 @@ const CompareWidget = ({
                 !!chartOptions && !!data?.length && (
                   <DetailedInsightsContainer
                     screenWidth={uiConfig?.width}
-                    onClick={() => onDetailedInisights("compareWidget", uiConfig)}
+                    onClick={() => onDetailedInisights()}
                   >
                     <DetailedInsights />
                   </DetailedInsightsContainer>
