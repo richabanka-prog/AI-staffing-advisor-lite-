@@ -292,7 +292,7 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Original Req ID", key: "Original Req IDr", mojoKey: "refNumber" },
+      { name: "Original Req ID", key: "Original Req ID", mojoKey: "refNumber" },
       { name: "Expanded Req ID", key: "Expanded Req ID" },
       { name: "Original job title", key: "Original job title", mojoKey: "title" },
       { name: "Expanded job title", key: "Expanded job title" },
@@ -697,8 +697,8 @@ export const JOB_SPONSORSHIP_METRIC_GROUPS = [
   {
     title: "Jobs",
     options: [
-      { name: "Sponsored Jobs Count", key: "job_count_at_entity_level.sponsored_jobs_count" },
-      { name: "Total Jobs Count", key: "job_count_at_entity_level.total_jobs_count" },
+      { name: "Sponsored Jobs Count", key: "Sponsored Jobs Count" },
+      { name: "Total Jobs Count", key: "Total Jobs Count" },
     ]
   },
 ]
