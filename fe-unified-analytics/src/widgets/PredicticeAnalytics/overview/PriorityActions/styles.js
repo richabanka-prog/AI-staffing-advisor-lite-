@@ -230,6 +230,7 @@ export const EmptyStateContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   height: 100%;
   min-height: 200px;
   padding: 24px;

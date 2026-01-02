@@ -26,94 +26,7 @@ import {
 
 import Icon from "../../../../components/common/Icon";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
-
-// Dummy data structure
-const DUMMY_DATA = [
-  {
-    id: 1,
-    priority: "high",
-    category: "Quick Wins",
-    title: "URGENT: Initiate sourcing immediately for this untouched order - target 5 candidates within 48 hours",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 2,
-    priority: "high",
-    category: "Risky Jobs",
-    title: "Conduct immediate review: decide to either close, redefine, or aggressively re-source this 148-day old order",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 3,
-    priority: "medium",
-    category: "Quick Wins",
-    title: "Prioritize this order for immediate focus - schedule daily follow-ups with top candidates",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 4,
-    priority: "low",
-    category: "Risky Jobs",
-    title: "Prioritize this order for immediate focus - schedule daily follow-ups with top candidates",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 5,
-    priority: "high",
-    category: "Quick Wins",
-    title: "URGENT: Initiate sourcing immediately for this untouched order - target 5 candidates within 48 hours",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 6,
-    priority: "medium",
-    category: "Risky Jobs",
-    title: "Conduct immediate review: decide to either close, redefine, or aggressively re-source this 148-day old order",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 7,
-    priority: "low",
-    category: "Quick Wins",
-    title: "Prioritize this order for immediate focus - schedule daily follow-ups with top candidates",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 8,
-    priority: "high",
-    category: "Risky Jobs",
-    title: "URGENT: Initiate sourcing immediately for this untouched order - target 5 candidates within 48 hours",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 9,
-    priority: "medium",
-    category: "Quick Wins",
-    title: "Prioritize this order for immediate focus - schedule daily follow-ups with top candidates",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 10,
-    priority: "low",
-    category: "Risky Jobs",
-    title: "Prioritize this order for immediate focus - schedule daily follow-ups with top candidates",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 11,
-    priority: "high",
-    category: "Quick Wins",
-    title: "URGENT: Initiate sourcing immediately for this untouched order - target 5 candidates within 48 hours",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-  {
-    id: 12,
-    priority: "medium",
-    category: "Risky Jobs",
-    title: "Conduct immediate review: decide to either close, redefine, or aggressively re-source this 148-day old order",
-    description: "'Summit Shippensburg_Packer_3rd Shift_Mon-Fri_$18_C' for Summit - Shippensburg"
-  },
-];
+import WidgetLoader from "../../../../components/common/WidgetLoader";
 
 const PRIORITY_FILTERS = [
   { id: "all", label: "All" },
@@ -122,13 +35,41 @@ const PRIORITY_FILTERS = [
   { id: "low", label: "Low" },
 ];
 
-const PriorityActionsWidget = ({ data, config }) => {
+const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLoading }) => {
   const [selectedFilter, setSelectedFilter] = useState("all");
 
-  // Use dummy data if no data provided
+  // Transform insights API data to PriorityActions format
   const actionsData = useMemo(() => {
-    return data?.length ? data : DUMMY_DATA;
-  }, [data]);
+    if (!insightsData || !insightsData.length) return [];
+    
+    try {
+      return insightsData.map((item, index) => {
+        // Parse JSON strings from API
+        const tags = JSON.parse(item["Tags"] || "[]");
+        
+        // Determine category based on tags
+        let category = "Quick Wins"; // default
+        if (tags.includes("Risk")) {
+          category = "Risky Jobs";
+        } else if (tags.includes("Quick Win")) {
+          category = "Quick Wins";
+        }
+        
+        return {
+          id: index,
+          priority: (item["Priority"] || "medium").toLowerCase(),
+          category: category,
+          title: item["Title"] || "",
+          description: item["Description"] || "",
+          // Store original title for matching
+          originalTitle: item["Title"] || "",
+        };
+      });
+    } catch (error) {
+      console.error("Error parsing insights data in PriorityActions:", error);
+      return [];
+    }
+  }, [insightsData]);
 
   // Filter actions based on selected priority
   const filteredActions = useMemo(() => {
@@ -139,8 +80,9 @@ const PriorityActionsWidget = ({ data, config }) => {
   }, [actionsData, selectedFilter]);
 
   const handleViewDetails = (action) => {
-    // Placeholder function - no action for now
-    console.log("View details for action:", action);
+    if (onViewDetails) {
+      onViewDetails(action);
+    }
   };
 
   const getPriorityBadgeStyle = (priority) => {
@@ -189,7 +131,7 @@ const PriorityActionsWidget = ({ data, config }) => {
             <AIIconContainer>
               <Icon name="ai" />
             </AIIconContainer>
-            <TitleText>Priority Actions(12)</TitleText>
+            <TitleText>Priority Actions({actionsData.length})</TitleText>
           </HeaderLeft>
           <HeaderRight>
             <FilterButtonsContainer>
@@ -209,7 +151,11 @@ const PriorityActionsWidget = ({ data, config }) => {
         </HeaderRow>
       </HeaderSection>
       <Body>
-        {filteredActions.length > 0 ? (
+        {isLoading ? (
+          <EmptyStateContainer>
+            <WidgetLoader />
+          </EmptyStateContainer>
+        ) : filteredActions.length > 0 ? (
           <ActionsList>
             {filteredActions.map((action) => {
               const priorityStyle = getPriorityBadgeStyle(action.priority);

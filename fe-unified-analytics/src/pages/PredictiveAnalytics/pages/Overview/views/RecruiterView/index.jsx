@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useRef } from "react";
 import styled from "styled-components";
 
 import { useShallow } from "zustand/react/shallow";
@@ -79,6 +79,7 @@ const RecruiterView = ({ selectedPersona }) => {
   );
 
   const [localFilters, setLocalFilters] = useState(null);
+  const insightsWidgetRef = useRef(null);
 
   // Build combined filters with selected persona
   const combinedFilters = useMemo(() => {
@@ -217,14 +218,22 @@ const RecruiterView = ({ selectedPersona }) => {
     enabled: !isLoading && !!selectedPersona,
   }));
 
-  // Build loaders map (priority actions widget won't have a loader since it's not in API call)
+  // Build loaders map (priority actions widget uses insights widget loading state)
   const loaders = useMemo(() => {
     if (!widgets?.length) return {};
     const allWidgets = widgets?.flatMap(row => row);
+    
+    // Find insights widget loading state
+    const insightsWidgetId = allWidgets.find(w => w.widgetId?.includes('recruiter_insights'))?.widgetId;
+    const insightsApiIndex = insightsWidgetId ? widgetsForApi.findIndex(w => w.widgetId === insightsWidgetId) : -1;
+    const isInsightsLoading = insightsApiIndex >= 0 
+      ? (apiResponse[insightsApiIndex]?.isLoading || apiResponse[insightsApiIndex]?.isIdle)
+      : false;
+    
     const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
-      // Skip priority actions widget - it doesn't have an API call
+      // Priority actions widget uses insights widget loading state
       if (widgetId?.includes('priority_actions')) {
-        return { ...acc, [widgetId]: false };
+        return { ...acc, [widgetId]: !!isInsightsLoading };
       }
       
       // Find the corresponding index in widgetsForApi
@@ -243,9 +252,9 @@ const RecruiterView = ({ selectedPersona }) => {
     if (!widgets?.length) return {};
     const allWidgets = widgets?.flatMap(row => row);
     const widgetData = allWidgets.reduce((acc, { widgetId }, index) => {
-      // Skip priority actions widget - it doesn't have an API call, uses dummy data
+      // Skip priority actions widget - it doesn't have an API call, uses insights data instead
       if (widgetId?.includes('priority_actions')) {
-        return { ...acc, [widgetId]: [] }; // Empty array, widget will use its own dummy data
+        return { ...acc, [widgetId]: [] }; // Empty array, widget will use insightsData prop
       }
       
       // Find the corresponding index in widgetsForApi
@@ -259,6 +268,30 @@ const RecruiterView = ({ selectedPersona }) => {
     }, {});
     return widgetData;
   }, [apiResponse, widgets, widgetsForApi]);
+
+  // Extract insights data for PriorityActions widget
+  const insightsData = useMemo(() => {
+    const insightsWidgetId = widgets?.flatMap(row => row)
+      .find(w => w.widgetId?.includes('recruiter_insights'))?.widgetId;
+    
+    if (insightsWidgetId) {
+      return widgetDataMap[insightsWidgetId] || [];
+    }
+    return [];
+  }, [widgetDataMap, widgets]);
+
+  // Handle view details from PriorityActions - scroll to and expand insight in InsightsWidget
+  const handleViewDetailsFromPriorityActions = (action) => {
+    if (insightsWidgetRef.current && action?.originalTitle) {
+      // Scroll to widget first
+      insightsWidgetRef.current.scrollToWidget();
+      
+      // Then expand the matching insight
+      setTimeout(() => {
+        insightsWidgetRef.current?.expandInsightByTitle(action.originalTitle);
+      }, 300);
+    }
+  };
 
   // Handle local filter changes
   const handleFilterChange = (filters) => {
@@ -311,6 +344,11 @@ const RecruiterView = ({ selectedPersona }) => {
             const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
             const fixedHeight = isHiringFunnel ? 700 : null;
             
+            // Check if this is the Insights widget to pass ref
+            const isInsightsWidget = widget.widgetId?.includes('recruiter_insights');
+            // Check if this is PriorityActions widget to pass insights data
+            const isPriorityActionsWidget = widget.widgetId?.includes('priority_actions');
+            
             return (
               <WidgetWrapper 
                 key={widget.widgetId} 
@@ -319,6 +357,7 @@ const RecruiterView = ({ selectedPersona }) => {
               >
                 {widget.Component && (
                   <widget.Component
+                    ref={isInsightsWidget ? insightsWidgetRef : undefined}
                     data={widgetDataMap[widget.widgetId]}
                     config={configs[widget.widgetId]}
                     filters={
@@ -333,6 +372,9 @@ const RecruiterView = ({ selectedPersona }) => {
                     selectedPersona={selectedPersona}
                     onFilterChange={handleFilterChange}
                     suggestions={suggestions}
+                    insightsData={isPriorityActionsWidget ? insightsData : undefined}
+                    onViewDetails={isPriorityActionsWidget ? handleViewDetailsFromPriorityActions : undefined}
+                    isLoading={isPriorityActionsWidget ? loaders[widget.widgetId] : undefined}
                   />
                 )}
               </WidgetWrapper>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useImperativeHandle, forwardRef, useEffect, useRef } from "react";
 import styled from "styled-components";
 import Icon from "../../../../../../../../components/common/Icon";
 
@@ -325,9 +325,12 @@ const MetaLabel = styled.span`
   color: #475569;
 `;
 
-const InsightsWidget = ({ data }) => {
+const InsightsWidget = forwardRef(({ data }, ref) => {
   const [activeTab, setActiveTab] = useState('quick_wins');
   const [expandedInsightIndex, setExpandedInsightIndex] = useState(null);
+  const widgetContainerRef = useRef(null);
+  const insightRefs = useRef({});
+  const pendingExpandTitle = useRef(null);
 
   // Parse and transform API data to insights format
   const insights = useMemo(() => {
@@ -389,8 +392,85 @@ const InsightsWidget = ({ data }) => {
     setExpandedInsightIndex(expandedInsightIndex === index ? null : index);
   };
 
+  // Expose methods to parent component via ref
+  useImperativeHandle(ref, () => ({
+    expandInsightByTitle: (title) => {
+      // Find the insight by title in all insights
+      const insight = insights.find(ins => ins.title === title || ins.what_happened === title);
+      if (!insight) return false;
+
+      // Determine which tab this insight belongs to
+      const isQuickWin = insight.tags?.includes('Quick Win');
+      const isRisk = insight.tags?.includes('Risk');
+      
+      // Store the title to expand after tab switch
+      pendingExpandTitle.current = title;
+      
+      // Determine target tab and switch if needed
+      if (isQuickWin && activeTab !== 'quick_wins') {
+        setActiveTab('quick_wins');
+      } else if (isRisk && activeTab !== 'risky_jobs') {
+        setActiveTab('risky_jobs');
+      } else {
+        // Already on correct tab, expand immediately
+        const matchingIndex = filteredInsights.findIndex(ins => 
+          ins.title === title || ins.what_happened === title
+        );
+        
+        if (matchingIndex >= 0) {
+          setExpandedInsightIndex(matchingIndex);
+          pendingExpandTitle.current = null;
+          
+          // Scroll to the insight after a brief delay to ensure it's rendered
+          setTimeout(() => {
+            const insightKey = `insight-${matchingIndex}`;
+            const insightElement = insightRefs.current[insightKey];
+            if (insightElement) {
+              insightElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else if (widgetContainerRef.current) {
+              widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 100);
+        }
+      }
+      
+      return true;
+    },
+    scrollToWidget: () => {
+      if (widgetContainerRef.current) {
+        widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }));
+
+  // Handle expansion after tab switch
+  useEffect(() => {
+    if (pendingExpandTitle.current && filteredInsights.length > 0) {
+      const title = pendingExpandTitle.current;
+      const matchingIndex = filteredInsights.findIndex(ins => 
+        ins.title === title || ins.what_happened === title
+      );
+      
+      if (matchingIndex >= 0) {
+        setExpandedInsightIndex(matchingIndex);
+        pendingExpandTitle.current = null;
+        
+        // Scroll to the insight after a brief delay to ensure it's rendered
+        setTimeout(() => {
+          const insightKey = `insight-${matchingIndex}`;
+          const insightElement = insightRefs.current[insightKey];
+          if (insightElement) {
+            insightElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else if (widgetContainerRef.current) {
+            widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 150);
+      }
+    }
+  }, [activeTab, filteredInsights]);
+
   return (
-    <WidgetContainer>
+    <WidgetContainer ref={widgetContainerRef}>
       <Header>
         <TabsContainer>
           <Tab 
@@ -421,8 +501,14 @@ const InsightsWidget = ({ data }) => {
             const immediateActionsCount = countImmediateActions(insight);
             const isExpanded = expandedInsightIndex === idx;
 
+            const insightKey = `insight-${idx}`;
             return (
-              <InsightTile key={`${insight.id}-${idx}`}>
+              <InsightTile 
+                key={`${insight.id}-${idx}`}
+                ref={(el) => {
+                  if (el) insightRefs.current[insightKey] = el;
+                }}
+              >
                 <InsightHeader 
                   onClick={() => toggleInsight(idx)}
                   isExpanded={isExpanded}
@@ -482,6 +568,8 @@ const InsightsWidget = ({ data }) => {
       </InsightsContainer>
     </WidgetContainer>
   );
-};
+});
+
+InsightsWidget.displayName = 'InsightsWidget';
 
 export default InsightsWidget;
