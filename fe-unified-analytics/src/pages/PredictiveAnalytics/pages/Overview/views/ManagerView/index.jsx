@@ -110,13 +110,25 @@ const ManagerView = ({ selectedPersona }) => {
   const isLoading = !products?.length || !hierarchy;
 
   // Helper function to build suggestions payload
+  // Exclude second filter keys (clientId, costCenter, etc.) to ensure suggestions return ALL options
+  // Suggestions should only depend on hierarchy filters, not the second dropdown filter
   const buildSuggestionsPayload = ({ filters }) => {
     if (!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
+    
+    // Extract only hierarchy filters, exclude second filter keys
+    const secondFilterKeys = ['clientId', 'costCenter', 'jobCategory', 'jobType', 'region', 'branch', 'recruiterId'];
+    const filteredFilters = { ...filters };
+    
+    // Remove second filter keys from the filters object
+    secondFilterKeys.forEach(key => {
+      delete filteredFilters[key];
+    });
+    
     return {
       filters: {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
       }
     };
   };

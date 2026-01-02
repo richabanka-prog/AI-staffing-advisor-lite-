@@ -23,6 +23,13 @@ export const buildQueryKey = ({ filters }) => {
     }
   });
 
+  // Exclude hiring funnel specific filters to prevent unnecessary reloads
+  // These filters should only affect the hiring funnel widget
+  const hiringFunnelFilters = ['clientId', 'costCenter', 'jobCategory', 'jobType', 'region', 'branch', 'hiringFunnelGroupBy'];
+  hiringFunnelFilters.forEach(key => {
+    delete filterMap[key];
+  });
+
   return [WIDGET_IDENTIFIER, filterMap];
 };
 

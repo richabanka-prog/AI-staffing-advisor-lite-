@@ -68,7 +68,7 @@ const TALeadView = ({
               Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "300px" })
             ) : (
               <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, height: "700px", overflowY: "auto" }}
+                style={{ flex: widget.widgetPosition.width, height: "488px", overflowY: "auto" }}
                 key={widget.widgetId}
               >
                 <widget.Component
@@ -131,9 +131,9 @@ const TALeadView = ({
                   filters={
                     !!widget?.buildFilterProps
                       ? widget?.buildFilterProps({
-                        filters: combinedFilters,
-                        config: configs[widget.widgetId],
-                      })
+                          filters: combinedFilters,
+                          config: configs[widget.widgetId],
+                        })
                       : null
                   }
                   onFilterChange={handleFilterChange}
@@ -144,14 +144,32 @@ const TALeadView = ({
           )}
         </Row>
       </Col0>
-      <Col1 style={{ maxHeight: "1400px" }}>
-        <Row style={{ maxHeight: "650px" }}>
-          {widgets?.[0]?.slice(4)?.map((widget) =>
+      <Col1>
+        <Row>
+          {widgets?.[1]?.map((widget) =>
             loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId)
+              Load(widget.widgetPosition.width, widget.widgetId, { height: "980px" })
             ) : (
               <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width }}
+                style={{ flex: widget.widgetPosition.width, height: "980px", overflowY: "auto" }}
+                key={widget.widgetId}
+              >
+                <widget.Component
+                  data={widgetDataMap[widget.widgetId]}
+                  config={configs[widget.widgetId]}
+                  onDetailedInsights={onDetailedInsights}
+                />
+              </SkeletonContainer>
+            )
+          )}
+        </Row>
+        <Row>
+          {widgets?.[0]?.slice(4)?.map((widget) =>
+            loaders[widget.widgetId] ? (
+              Load(widget.widgetPosition.width, widget.widgetId, { height: "980px" })
+            ) : (
+              <SkeletonContainer
+                style={{ flex: widget.widgetPosition.width, height: "980px", overflowY: "auto" }}
                 key={widget.widgetId}
               >
                 <widget.Component
@@ -167,24 +185,6 @@ const TALeadView = ({
                   }
                   onFilterChange={handleFilterChange}
                   onGlobalFilterChange={onFilterChange}
-                />
-              </SkeletonContainer>
-            )
-          )}
-        </Row>
-        <Row style={{ maxHeight: "680px" }}>
-          {widgets?.[1]?.map((widget) =>
-            loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId)
-            ) : (
-              <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width }}
-                key={widget.widgetId}
-              >
-                <widget.Component
-                  data={widgetDataMap[widget.widgetId]}
-                  config={configs[widget.widgetId]}
-                  onDetailedInsights={onDetailedInsights}
                 />
               </SkeletonContainer>
             )

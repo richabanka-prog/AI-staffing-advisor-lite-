@@ -256,6 +256,8 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
                 outlineOffset: "-1px",
                 fontSize: "14px",
                 fontWeight: "500",
+                minWidth: "110px",
+                whiteSpace: "nowrap",
               }}
             />
           </HeaderRight>
