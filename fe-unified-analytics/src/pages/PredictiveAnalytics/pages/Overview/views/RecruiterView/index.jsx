@@ -12,7 +12,7 @@ import {
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
 import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers";
-import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../../../api/predictiveAnalytics";
+import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 
 import {
@@ -37,6 +37,7 @@ const Row = styled.div`
 const WidgetWrapper = styled.div`
   flex: ${props => props.flex || 1};
   min-height: 300px;
+  height: ${props => props.fixedHeight ? `${props.fixedHeight}px` : 'auto'};
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -108,14 +109,75 @@ const RecruiterView = ({ selectedPersona }) => {
 
   const isLoading = !products?.length || !hierarchy;
 
+  // Helper function to build suggestions payload
+  const buildSuggestionsPayload = ({ filters }) => {
+    if (!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
+    return {
+      filters: {
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+      }
+    };
+  };
+
+  // Fetch suggestions for dropdown options
+  const {
+    data: { data: suggestions = {} } = {},
+  } = useFetchPredictiveAnalyticsSuggestions(
+    buildSuggestionsPayload({ filters: combinedFilters })
+  );
+
   // Get widgets dynamically from apiDashboards
   const widgets = useMemo(() => {
     const widgetList = apiDashboards?.predictiveAnalytics?.recruiterDashboard || [];
-    // Filter out data-only widgets (row < 0) before ordering
+    // Filter out data-only widgets (row < 0) and hiring funnel from row 3
     const renderableWidgets = widgetList.filter(
-      widget => widget.widgetPosition?.row >= 0
+      widget => widget.widgetPosition?.row >= 0 && 
+      !(widget.widgetId === "predictive_analytics_recruiter_hiring_funnel_pre_prod" && widget.widgetPosition?.row === 3)
     );
-    const widgetMap = getOrderedWidgets(renderableWidgets);
+    
+    // Add Hiring Funnel and Priority Actions at row 1 (above Quick Wins/Insights)
+    const hiringFunnelWidget = {
+      widgetId: "predictive_analytics_recruiter_hiring_funnel_pre_prod",
+      widgetConfig: "string",
+      widgetPosition: {
+        height: 0,
+        width: 2,
+        row: 1,
+        column: 0
+      }
+    };
+    
+    const priorityActionsWidget = {
+      widgetId: "predictive_analytics_recruiter_priority_actions_pre_prod",
+      widgetConfig: "string",
+      widgetPosition: {
+        height: 0,
+        width: 2,
+        row: 1,
+        column: 2
+      }
+    };
+    
+    // Insert at row 1, and shift widgets at row 1 and above down by 1
+    const widgetsWithNewRow = renderableWidgets.map(widget => {
+      if (widget.widgetPosition.row >= 1) {
+        return {
+          ...widget,
+          widgetPosition: {
+            ...widget.widgetPosition,
+            row: widget.widgetPosition.row + 1
+          }
+        };
+      }
+      return widget;
+    });
+    
+    // Add the new widgets at row 1
+    widgetsWithNewRow.push(hiringFunnelWidget, priorityActionsWidget);
+    
+    const widgetMap = getOrderedWidgets(widgetsWithNewRow);
     return widgetMap;
   }, [apiDashboards]);
 
@@ -128,35 +190,63 @@ const RecruiterView = ({ selectedPersona }) => {
     return widgetsConfig;
   }, [widgets]);
 
-  // Fetch widget data from API
+  // Filter out priority actions widget from API call (it's not in apiDashboards, keeping it in frontend only)
+  const widgetsForApi = useMemo(() => {
+    const allWidgets = widgets?.flatMap(row => row) || [];
+    return allWidgets.filter(widget => 
+      !widget.widgetId?.includes('priority_actions')
+    );
+  }, [widgets]);
+
+  // Fetch widget data from API (excluding priority actions)
   const apiResponse = useFetchPredictiveAnalyticsWidgetsData(buildPayload({
     filters: combinedFilters,
-    widgets: widgets?.flatMap(row => row),
+    widgets: widgetsForApi,
     enabled: !isLoading && !!selectedPersona,
   }));
 
-  // Build loaders map
+  // Build loaders map (priority actions widget won't have a loader since it's not in API call)
   const loaders = useMemo(() => {
     if (!widgets?.length) return {};
     const allWidgets = widgets?.flatMap(row => row);
     const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
-      const isWidgetLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle;
-      return { ...acc, [widgetId]: !!isWidgetLoading };
+      // Skip priority actions widget - it doesn't have an API call
+      if (widgetId?.includes('priority_actions')) {
+        return { ...acc, [widgetId]: false };
+      }
+      
+      // Find the corresponding index in widgetsForApi
+      const apiIndex = widgetsForApi.findIndex(w => w.widgetId === widgetId);
+      if (apiIndex >= 0) {
+        const isWidgetLoading = apiResponse[apiIndex]?.isLoading || apiResponse[apiIndex]?.isIdle;
+        return { ...acc, [widgetId]: !!isWidgetLoading };
+      }
+      return { ...acc, [widgetId]: false };
     }, {});
     return widgetLoaders;
-  }, [apiResponse, widgets]);
+  }, [apiResponse, widgets, widgetsForApi]);
 
-  // Build widget data map
+  // Build widget data map (priority actions widget won't have data since it's not in API call)
   const widgetDataMap = useMemo(() => {
     if (!widgets?.length) return {};
     const allWidgets = widgets?.flatMap(row => row);
     const widgetData = allWidgets.reduce((acc, { widgetId }, index) => {
-      const data = apiResponse[index]?.data;
-      if (!data) return { ...acc, [widgetId]: [] };
-      return { ...acc, [widgetId]: data?.data?.data || [] };
+      // Skip priority actions widget - it doesn't have an API call, uses dummy data
+      if (widgetId?.includes('priority_actions')) {
+        return { ...acc, [widgetId]: [] }; // Empty array, widget will use its own dummy data
+      }
+      
+      // Find the corresponding index in widgetsForApi
+      const apiIndex = widgetsForApi.findIndex(w => w.widgetId === widgetId);
+      if (apiIndex >= 0) {
+        const data = apiResponse[apiIndex]?.data;
+        if (!data) return { ...acc, [widgetId]: [] };
+        return { ...acc, [widgetId]: data?.data?.data || [] };
+      }
+      return { ...acc, [widgetId]: [] };
     }, {});
     return widgetData;
-  }, [apiResponse, widgets]);
+  }, [apiResponse, widgets, widgetsForApi]);
 
   // Handle local filter changes
   const handleFilterChange = (filters) => {
@@ -205,8 +295,16 @@ const RecruiterView = ({ selectedPersona }) => {
             }
 
             // Render widget component dynamically
+            // Set fixed height of 700px for hiring funnel widget
+            const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
+            const fixedHeight = isHiringFunnel ? 700 : null;
+            
             return (
-              <WidgetWrapper key={widget.widgetId} flex={widgetWidth}>
+              <WidgetWrapper 
+                key={widget.widgetId} 
+                flex={widgetWidth}
+                fixedHeight={fixedHeight}
+              >
                 {widget.Component && (
                   <widget.Component
                     data={widgetDataMap[widget.widgetId]}
@@ -219,8 +317,10 @@ const RecruiterView = ({ selectedPersona }) => {
                           })
                         : null
                     }
+                    widgetId={widget.widgetId}
                     selectedPersona={selectedPersona}
                     onFilterChange={handleFilterChange}
+                    suggestions={suggestions}
                   />
                 )}
               </WidgetWrapper>

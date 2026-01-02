@@ -159,7 +159,7 @@ const PriorityBadge = styled.span`
   font-weight: 600;
   background-color: ${props => {
     switch (props.priority) {
-      case 'high': return '#FEF2F2';
+      case 'high': return '#FFEBEE';
       case 'medium': return '#FEF9E7';
       case 'low': return '#F0FDF4';
       default: return '#F3F4F6';
@@ -167,7 +167,7 @@ const PriorityBadge = styled.span`
   }};
   color: ${props => {
     switch (props.priority) {
-      case 'high': return '#991B1B';
+      case 'high': return '#D32F2F';
       case 'medium': return '#92400E';
       case 'low': return '#166534';
       default: return '#4B5563';
@@ -181,8 +181,8 @@ const ActionBadge = styled.span`
   border-radius: 12px;
   font-size: 12px;
   font-weight: 600;
-  background-color: #EEF2FF;
-  color: #3730A3;
+  background-color: #E4E8FF;
+  color: #3D5AFE;
 `;
 
 const ExpandIcon = styled.div`
@@ -253,8 +253,8 @@ const ActionBadgeImmediate = styled.div`
   align-items: center;
   gap: 0.375rem;
   padding: 0.25rem 0.625rem;
-  background-color: #EEF2FF;
-  color: #3730A3;
+  background-color: #E4E8FF;
+  color: #3D5AFE;
   border-radius: 12px;
   font-size: 11px;
   font-weight: 600;
@@ -327,7 +327,6 @@ const MetaLabel = styled.span`
 
 const InsightsWidget = ({ data }) => {
   const [activeTab, setActiveTab] = useState('quick_wins');
-  const [showImmediateOnly, setShowImmediateOnly] = useState(false);
   const [expandedInsightIndex, setExpandedInsightIndex] = useState(null);
 
   // Parse and transform API data to insights format
@@ -364,17 +363,7 @@ const InsightsWidget = ({ data }) => {
   const filteredInsights = useMemo(() => {
     let filtered = insights;
 
-    // If showing immediate actions only, filter all insights with immediate actions
-    if (showImmediateOnly) {
-      filtered = filtered.filter(insight => 
-        insight.recommendations?.actions?.some(action => 
-          action.action_type === 'Immediate'
-        )
-      );
-      return filtered;
-    }
-
-    // Otherwise filter by tab
+    // Filter by tab
     if (activeTab === 'quick_wins') {
       filtered = filtered.filter(insight => 
         insight.tags?.includes('Quick Win')
@@ -386,45 +375,8 @@ const InsightsWidget = ({ data }) => {
     }
 
     return filtered;
-  }, [insights, activeTab, showImmediateOnly]);
+  }, [insights, activeTab]);
 
-  // Get all immediate actions with metadata
-  const immediateActions = useMemo(() => {
-    if (!showImmediateOnly) return [];
-    
-    const actions = [];
-    filteredInsights.forEach(insight => {
-      const immediateActionsForInsight = insight.recommendations?.actions?.filter(
-        action => action.action_type === 'Immediate'
-      ) || [];
-      
-      immediateActionsForInsight.forEach(action => {
-        // Extract order name from title (pattern: "...: 'ORDER_NAME' for CLIENT_NAME")
-        let orderName = 'N/A';
-        let clientName = 'N/A';
-        if (insight.title) {
-          const orderMatch = insight.title.match(/'([^']+)'/);
-          if (orderMatch && orderMatch[1]) {
-            orderName = orderMatch[1];
-          }
-          // Extract client name (pattern: "... for CLIENT_NAME")
-          const clientMatch = insight.title.match(/for\s+(.+)$/);
-          if (clientMatch && clientMatch[1]) {
-            clientName = clientMatch[1];
-          }
-        }
-        
-        actions.push({
-          action: action.action,
-          order: orderName,
-          client: clientName,
-          insightId: insight.id
-        });
-      });
-    });
-    
-    return actions;
-  }, [filteredInsights, showImmediateOnly]);
 
   // Count immediate actions for an insight
   const countImmediateActions = (insight) => {
@@ -454,60 +406,17 @@ const InsightsWidget = ({ data }) => {
             Risky Jobs
           </Tab>
         </TabsContainer>
-        <ToggleContainer>
-          <ToggleSwitch>
-            <ToggleInput 
-              type="checkbox"
-              checked={showImmediateOnly}
-              onChange={(e) => setShowImmediateOnly(e.target.checked)}
-            />
-            <ToggleSlider />
-          </ToggleSwitch>
-          <span>Show immediate actions only</span>
-        </ToggleContainer>
       </Header>
 
       <InsightsContainer>
-        {showImmediateOnly ? (
-          // Show immediate actions view
-          immediateActions.length === 0 ? (
-            <EmptyState>
-              <Icon name="check-circle" width={48} height={48} style={{ color: '#CBD5E1', marginBottom: '1rem' }} />
-              <div style={{ fontSize: '14px', fontWeight: 500 }}>
-                No immediate actions required
-              </div>
-            </EmptyState>
-          ) : (
-            immediateActions.map((actionItem, idx) => (
-              <ImmediateActionTile key={`immediate-${idx}`}>
-                <ImmediateActionContent>
-                  <ImmediateActionText>{actionItem.action}</ImmediateActionText>
-                  <ImmediateActionMeta>
-                    <MetaItem>
-                      <span>Order: <MetaLabel>{actionItem.order}</MetaLabel></span>
-                    </MetaItem>
-                    <MetaItem>
-                      <span>Client: <MetaLabel>{actionItem.client}</MetaLabel></span>
-                    </MetaItem>
-                  </ImmediateActionMeta>
-                </ImmediateActionContent>
-                <ActionBadgeImmediate>
-                  <Icon name="lightning" width={14} height={14} />
-                  Immediate fix
-                </ActionBadgeImmediate>
-              </ImmediateActionTile>
-            ))
-          )
+        {filteredInsights.length === 0 ? (
+          <EmptyState>
+            <Icon name="check-circle" width={48} height={48} style={{ color: '#CBD5E1', marginBottom: '1rem' }} />
+            <div style={{ fontSize: '14px', fontWeight: 500 }}>
+              No insights available
+            </div>
+          </EmptyState>
         ) : (
-          // Show normal insights view
-          filteredInsights.length === 0 ? (
-            <EmptyState>
-              <Icon name="check-circle" width={48} height={48} style={{ color: '#CBD5E1', marginBottom: '1rem' }} />
-              <div style={{ fontSize: '14px', fontWeight: 500 }}>
-                No insights available
-              </div>
-            </EmptyState>
-          ) : (
           filteredInsights.map((insight, idx) => {
             const immediateActionsCount = countImmediateActions(insight);
             const isExpanded = expandedInsightIndex === idx;
@@ -569,7 +478,6 @@ const InsightsWidget = ({ data }) => {
               </InsightTile>
             );
           })
-          )
         )}
       </InsightsContainer>
     </WidgetContainer>

@@ -1,5 +1,6 @@
-import StatListWidget from "../../../../../widgets/common/StatListWidget";
+import TimeProbabilityWidget from "../../../../../widgets/common/StatListWidget/TimeProbabilityWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { Graph1Icon, Graph2Icon } from "../../../../../components/common/icons";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -76,13 +77,15 @@ export const CONFIG = {
       "title": "Avg time to fill",
       "icon": "calendar-filled",
       "key": "Average Time to Fill(in days)",
-      "type": "days"
+      "type": "days",
+      "graphComponent": Graph1Icon
     },
     {
       "title": "Fill probability",
       "icon": "target",
       "key": "Fill Probability",
-      "type": "number"
+      "type": "number",
+      "graphComponent": Graph2Icon
     }
   ],
   "orientation": "vertical"
@@ -93,7 +96,7 @@ export const TIME_PROBABILITY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: StatListWidget,
+  Component: TimeProbabilityWidget,
   downloadedFileName: "Time & Probability",
   config: CONFIG
 }

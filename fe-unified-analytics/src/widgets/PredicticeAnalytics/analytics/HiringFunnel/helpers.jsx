@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../../components/common/ChartTooltip";
 import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/helpers";
 
 const COLORS = [
   "#525DC2",
@@ -76,6 +77,21 @@ export const constructChart = ({ data, config }) => {
         pointWidth: 50,
         pointPadding: 0.1,
         depth: 100,
+        dataLabels: {
+          enabled: true,
+          align: 'right',
+          inside: false,
+          x: 8,
+          formatter: function() {
+            return formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
+          },
+          style: {
+            fontSize: '14px',
+            fontWeight: '600',
+            color: '#252F3F',
+            textOutline: 'none'
+          }
+        },
         // groupZPadding: 20,
         states: {
           hover: {

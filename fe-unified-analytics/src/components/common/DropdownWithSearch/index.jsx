@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useRef, useEffect } from "react";
 
-import { DropdownContainer, Button, OptionsContainer, Option } from "./styles";
+import { DropdownContainer, Button, OptionsContainer, Option, OptionsList } from "./styles";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import Tooltip from "../Tooltip";
@@ -26,6 +26,8 @@ const DropdownWithSearch = ({
   dropdownButtonStyle = {},
   style,
   uiConfig,
+  hideSearchIcon = false,
+  fixedSearchBox = false,
 }) => {
   const [isDropdownActive, toggleDropdown] = useState(false);
   const [filteredOptions, setFilteredOptions] = useState([]);
@@ -103,9 +105,12 @@ const DropdownWithSearch = ({
         </Button>
       )}
       {isDropdownActive && options?.length && (
-          <OptionsContainer style={customOptionsContainerStyle}>
-          <SearchBarContainer>
-            <Icon name="search" />
+          <OptionsContainer 
+            style={customOptionsContainerStyle}
+            fixedSearchBox={fixedSearchBox}
+          >
+          <SearchBarContainer hideIcon={hideSearchIcon}>
+            {!hideSearchIcon && <Icon name="search" />}
             <SearchInput
               type="text"
               placeholder="Search"
@@ -113,18 +118,35 @@ const DropdownWithSearch = ({
               value={searchValue}
               />
             </SearchBarContainer>
-            {filteredOptions.map((option) => (
-              <Option
-                key={option[idKey]}
-                style={customOptionStyle}
-                onClick={() => {
-                  onChange(option);
-                  toggleDropdown(false);
-                }}
-              >
-                {option[valueKey]}
-              </Option>
-            ))}
+            {fixedSearchBox ? (
+              <OptionsList>
+                {filteredOptions.map((option) => (
+                  <Option
+                    key={option[idKey]}
+                    style={customOptionStyle}
+                    onClick={() => {
+                      onChange(option);
+                      toggleDropdown(false);
+                    }}
+                  >
+                    {option[valueKey]}
+                  </Option>
+                ))}
+              </OptionsList>
+            ) : (
+              filteredOptions.map((option) => (
+                <Option
+                  key={option[idKey]}
+                  style={customOptionStyle}
+                  onClick={() => {
+                    onChange(option);
+                    toggleDropdown(false);
+                  }}
+                >
+                  {option[valueKey]}
+                </Option>
+              ))
+            )}
           </OptionsContainer>
       )}
     </DropdownContainer>

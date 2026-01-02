@@ -28,13 +28,13 @@ const TALeadView = ({
   return (
     <>
       <Col0 style={{ maxHeight: "calc(155vh + 5rem)" }}>
-        <FirstRow>
-          {widgets?.[0]?.slice(2, 4)?.map((widget) =>
+        <Row>
+          {widgets?.[0]?.slice(2, 3)?.map((widget) =>
             loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "300px" })
+              Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "200px" })
             ) : (
               <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, minHeight: "300px" }}
+                style={{ flex: widget.widgetPosition.width, minHeight: "200px" }}
                 key={widget.widgetId}
               >
                 <widget.Component
@@ -44,7 +44,51 @@ const TALeadView = ({
               </SkeletonContainer>
             )
           )}
-        </FirstRow>
+        </Row>
+        <Row>
+          {widgets?.[0]?.slice(3, 4)?.map((widget) =>
+            loaders[widget.widgetId] ? (
+              Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "150px" })
+            ) : (
+              <SkeletonContainer
+                style={{ flex: widget.widgetPosition.width, minHeight: "150px" }}
+                key={widget.widgetId}
+              >
+                <widget.Component
+                  data={widgetDataMap[widget.widgetId]}
+                  config={configs[widget.widgetId]}
+                />
+              </SkeletonContainer>
+            )
+          )}
+        </Row>
+        <Row>
+          {widgets?.[2]?.map((widget) =>
+            loaders[widget.widgetId] ? (
+              Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "300px" })
+            ) : (
+              <SkeletonContainer
+                style={{ flex: widget.widgetPosition.width, height: "700px", overflowY: "auto" }}
+                key={widget.widgetId}
+              >
+                <widget.Component
+                  data={widgetDataMap[widget.widgetId]}
+                  config={configs[widget.widgetId]}
+                  filters={
+                    !!widget?.buildFilterProps
+                      ? widget?.buildFilterProps({
+                          filters: combinedFilters,
+                          config: configs[widget.widgetId],
+                        })
+                      : null
+                  }
+                  onFilterChange={handleFilterChange}
+                  onGlobalFilterChange={onFilterChange}
+                />
+              </SkeletonContainer>
+            )
+          )}
+        </Row>
         <Row>
           {widgets?.[0]?.slice(1, 2)?.map((widget) =>
             loaders[widget.widgetId] ? (
@@ -60,9 +104,9 @@ const TALeadView = ({
                   filters={
                     !!widget?.buildFilterProps
                       ? widget?.buildFilterProps({
-                          filters: combinedFilters,
-                          config: configs[widget.widgetId],
-                        })
+                        filters: combinedFilters,
+                        config: configs[widget.widgetId],
+                      })
                       : null
                   }
                   onFilterChange={handleFilterChange}
@@ -87,9 +131,9 @@ const TALeadView = ({
                   filters={
                     !!widget?.buildFilterProps
                       ? widget?.buildFilterProps({
-                          filters: combinedFilters,
-                          config: configs[widget.widgetId],
-                        })
+                        filters: combinedFilters,
+                        config: configs[widget.widgetId],
+                      })
                       : null
                   }
                   onFilterChange={handleFilterChange}
@@ -116,9 +160,9 @@ const TALeadView = ({
                   filters={
                     !!widget?.buildFilterProps
                       ? widget?.buildFilterProps({
-                          filters: combinedFilters,
-                          config: configs[widget.widgetId],
-                        })
+                        filters: combinedFilters,
+                        config: configs[widget.widgetId],
+                      })
                       : null
                   }
                   onFilterChange={handleFilterChange}

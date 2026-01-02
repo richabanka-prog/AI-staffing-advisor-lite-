@@ -1,5 +1,11 @@
 import StatListWidget from "../../../../../widgets/common/StatListWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { 
+  WorkOutlineIcon, 
+  CPCIcon, 
+  FileUserIcon, 
+  ClipboardListIcon 
+} from "../../../../../components/common/icons";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -68,20 +74,33 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Overview",
+  "title": "Performance overview",
   "iconHeight": 24,
   "iconWidth": 24,
   "metrics": [
     {
-      "title": "Total active orders",
-      "icon": "CRM__hire",
+      "title": "Total active jobs",
+      "iconComponent": WorkOutlineIcon,
       "key": "Total Active Jobs",
       "type": "number"
     },
     {
-      "title": "Risky orders",
-      "icon": "warning",
+      "title": "Risky positions",
+      "iconComponent": CPCIcon,
       "key": "Risky Positions",
+      "type": "number",
+      "riskyPercentKey": "Risky Percent"
+    },
+    {
+      "title": "Active Recruiters",
+      "iconComponent": FileUserIcon,
+      "key": "Total Active Recruiters Latest",
+      "type": "number"
+    },
+    {
+      "title": "Avg Order per Recruiter",
+      "iconComponent": ClipboardListIcon,
+      "key": "Avg Orders per Recruiter",
       "type": "number"
     }
   ],

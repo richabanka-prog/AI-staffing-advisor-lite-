@@ -35,11 +35,10 @@ export const InfoValue = styled.span`
   color: #252F3F;
 `;
 export const Content = styled.div`
-  display: flex;
-  gap: 1rem;
+  width: 100%;
 `;
 export const ChartContainer = styled.div`
-  flex: 3;
+  width: 100%;
 `;
 export const StatsContainer = styled.div`
   width: 100%;

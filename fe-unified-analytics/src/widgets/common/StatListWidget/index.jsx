@@ -3,6 +3,7 @@ import React, { useMemo } from "react";
 import {
   StatListWidgetContainer,
   Header,
+  ContentWrapper,
   StatsContainer,
   Insight,
 } from "./styles";
@@ -22,8 +23,6 @@ const StatListWidget = ({
     return parseStatList({ data, config })
   }, [data, config])
 
-  const orientation = "vertical";
-
   return (
     <StatListWidgetContainer isEmpty={!metrics?.length}>
       <Header>
@@ -31,25 +30,39 @@ const StatListWidget = ({
       </Header>
       {
         !!metrics?.length && (
-          <StatsContainer
-            orientation={orientation}
-          >
-            {
-              metrics.map((item, index) => (
-                <Card
-                  key={index}
-                  icon={item.icon}
-                  title={item.title}
-                  value={item.value}
-                  iconHeight={config?.iconHeight || 24}
-                  iconWidth={config?.iconWidth || 24}
-                  change={item.change}
-                  changeIcon={item.changeIcon}
-                />
-              ))
-            }
-            <Insight>{data.insight}</Insight>
-          </StatsContainer>
+          <ContentWrapper>
+            <StatsContainer>
+              {
+                metrics.map((item, index) => {
+                  // Every second card (2nd, 4th, etc.) gets background color
+                  const isEvenPosition = (index + 1) % 2 === 0;
+                  const backgroundColor = isEvenPosition ? '#F7FAFC' : undefined;
+                  
+                  // Add dummy subtext only for first card
+                  const subtext = index === 0 ? '2 from last month' : item.subtext;
+                  const changeIcon = index === 0 ? 'arrow-down-solid' : item.changeIcon;
+
+                  return (
+                    <Card
+                      key={index}
+                      icon={item.icon}
+                      iconComponent={item.iconComponent}
+                      title={item.title}
+                      value={item.value}
+                      subtext={subtext}
+                      change={item.change}
+                      changeIcon={changeIcon}
+                      iconHeight={config?.iconHeight || 24}
+                      iconWidth={config?.iconWidth || 24}
+                      iconColor={item.iconColor || config?.iconColor}
+                      backgroundColor={backgroundColor}
+                    />
+                  );
+                })
+              }
+            </StatsContainer>
+            {data.insight && <Insight>{data.insight}</Insight>}
+          </ContentWrapper>
         )
       }
       {

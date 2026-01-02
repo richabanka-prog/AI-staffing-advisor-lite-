@@ -2,32 +2,82 @@ import styled from "styled-components";
 
 export const CardContainer = styled.div`
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  align-self: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px;
+  flex: 1;
+  min-height: 200px;
+  border-right: 1px solid #F1F5F9;
+  background-color: ${props => props.backgroundColor || 'transparent'};
+
+  &:last-child {
+    border-right: none;
+  }
 `;
-export const StatsContainer = styled.div`
+
+export const TopSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
 `;
-export const Title = styled.h4`
-  color: #374151;
-  font-size: 0.9rem;
-  font-weight: 500;
-  width: auto;
+
+export const BottomSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin-top: auto;
 `;
-export const Value = styled.h2`
-  color: #3D4759;
-  font-size: 1.1rem;
-  font-weight: 700;
-  width: auto;
+
+export const ValueWrapper = styled.div`
+  display: flex;
+  align-items: flex-end;
+  min-height: 28px;
+  width: 100%;
 `;
-export const Change = styled.div`
+
+export const SubtextWrapper = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  min-height: 20px;
+  width: 100%;
+  margin-top: 4px;
+`;
+
+export const IconWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+`;
+
+export const Title = styled.h4`
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.4;
+`;
+
+export const Value = styled.h2`
+  color: #3D4759;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+`;
+
+export const SubtextContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+
+export const Subtext = styled.span`
   color: #718096;
-  font-size: 0.8rem;
+  font-size: 12px;
   font-weight: 400;
+  line-height: 1.4;
 `;

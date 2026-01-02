@@ -33,11 +33,19 @@ export const OptionsContainer = styled.div`
   border-radius: 0.4rem;
   border-top-left-radius: 0rem;
   border-top-right-radius: 0rem;
-  overflow-y: scroll;
+  overflow-y: ${props => props.fixedSearchBox ? 'hidden' : 'scroll'};
   max-height: 35vh;
   z-index: 2;
   width: 100%;
   word-wrap: break-word;
+  display: ${props => props.fixedSearchBox ? 'flex' : 'block'};
+  flex-direction: ${props => props.fixedSearchBox ? 'column' : 'row'};
+`;
+
+export const OptionsList = styled.div`
+  overflow-y: auto;
+  max-height: calc(35vh - 50px);
+  width: 100%;
 `;
 export const Option = styled.div`
   padding: 0.7rem;
@@ -56,8 +64,9 @@ export const Option = styled.div`
 export const SearchBarContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: ${props => props.hideIcon ? '0' : '0.5rem'};
   padding: 0.5rem 1rem;
+  flex-shrink: 0;
 `;
 
 export const SearchInput = styled.input`

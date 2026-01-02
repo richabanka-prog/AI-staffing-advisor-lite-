@@ -30,12 +30,14 @@ import {
   getLocalFilters,
   getOrderedWidgets,
 } from "./helpers";
+import { RECRUITER_CAPACITY_CONFIG_MAP } from "./apiBuilders/RecruiterCapacity";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, EMAIL_LS_KEY } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
+import { getItemFromLocalStorage } from "../../../../helpers/commonHelper";
 
 const Overview = ({
   onDetailedInsights,
@@ -83,25 +85,53 @@ const Overview = ({
       ...filters
     } = globalFilters
 
+    // For TA Lead view, use current user's email from localStorage
+    // For Recruiter/Manager views, use selectedPersona?.email
+    const entityEmail = selectedPersona?.email || getItemFromLocalStorage(EMAIL_LS_KEY) || "";
+
     return {
       ...filters,
       useOldNewTable,
       weekStartDay: String(weekStart),
+      entity: entityEmail,
       ...localFilters,
     };
   }, [
     globalFilters,
     localFilters,
     weekStart,
+    selectedPersona,
   ]);
 
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.predictiveAnalytics?.overview || []
+    const widgetList = [...(apiDashboards?.predictiveAnalytics?.overview || [])]
+    
+    // Check if Recruiter Capacity widget exists (with or without _pre_prod suffix)
+    const hasRecruiterCapacity = widgetList.some(w => 
+      w.widgetId?.includes('recruiter_capacity')
+    )
+    
+    // Manually add Recruiter Capacity widget for TA Lead view if not present
+    // TA Lead view is the default when selectedPersonaType is not 'recruiter' or 'manager'
+    const isTALeadView = selectedPersonaType !== 'recruiter' && selectedPersonaType !== 'manager'
+    if (!hasRecruiterCapacity && isTALeadView) {
+      const recruiterCapacityWidget = {
+        widgetId: "predictive_analytics_region_recruiter_capacity",
+        widgetPosition: {
+          row: 0,
+          column: 0,
+          width: "1"
+        },
+        ...RECRUITER_CAPACITY_CONFIG_MAP
+      }
+      widgetList.push(recruiterCapacityWidget)
+    }
+    
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [apiDashboards, selectedPersonaType])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []

@@ -217,7 +217,7 @@ const PredictiveAnalytics = () => {
   }, [globalFilters])
 
   const isInnerGroup = useMemo(() => {
-    return ["255610aa-b5b5-4847-811a-06f0561ef177"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+    return ["255610aa-b5b5-4847-811a-06f0561ef177", "132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
   const isVitaliaHealth = useMemo(() => {
