@@ -65,7 +65,7 @@ const TALeadView = ({
         <Row>
           {widgets?.[2]?.map((widget) =>
             loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "300px" })
+              Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "488px" })
             ) : (
               <SkeletonContainer
                 style={{ flex: widget.widgetPosition.width, height: "488px", overflowY: "auto" }}
