@@ -148,10 +148,10 @@ const TALeadView = ({
         <Row>
           {widgets?.[1]?.map((widget) =>
             loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId, { height: "980px" })
+              Load(widget.widgetPosition.width, widget.widgetId, { height: "500px" })
             ) : (
               <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, height: "980px", overflowY: "auto" }}
+                style={{ flex: widget.widgetPosition.width, height: "980px" }}
                 key={widget.widgetId}
               >
                 <widget.Component
@@ -166,10 +166,10 @@ const TALeadView = ({
         <Row>
           {widgets?.[0]?.slice(4)?.map((widget) =>
             loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId, { height: "980px" })
+              Load(widget.widgetPosition.width, widget.widgetId, { height: "500px" })
             ) : (
               <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, height: "980px", overflowY: "auto" }}
+                style={{ flex: widget.widgetPosition.width, height: "980px" }}
                 key={widget.widgetId}
               >
                 <widget.Component
