@@ -21,7 +21,7 @@ import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers"
 import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
-import { DASHBOARD_MAP, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
@@ -32,7 +32,6 @@ const ProgrammaticAPI = ({
   onDetailedInsights,
   onFiltersChange,
   onGlobalFilterChange,
-  setDbDetails
 }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
@@ -136,15 +135,14 @@ const ProgrammaticAPI = ({
   }
 
   const handleDetailedInisights = (id) => {
-    const config = DASHBOARD_MAP[id]
     if (id.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
-      setDbDetails({ ...config });
       navigate({
         pathname: JOB_COMPENSATION_ROUTE,
         search: urlSearchParams,
       });
+      return
     } else if (id.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -152,7 +150,6 @@ const ProgrammaticAPI = ({
         pathname: JOB_QUALITY_ROUTE,
         search: urlSearchParams,
       });
-    } else if (!!config) {
       return
     }
     onDetailedInsights(id)

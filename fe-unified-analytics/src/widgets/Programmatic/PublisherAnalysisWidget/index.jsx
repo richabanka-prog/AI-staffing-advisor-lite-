@@ -36,9 +36,8 @@ import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import { JOB_COMPENSATION_CONFIG_HOME } from "../../../configs/Programmatic/JobCompensation";
 import { getCurrencyKey } from "../../../utils/helpers";
 
 const PublisherAnalysisWidget = ({
@@ -196,7 +195,7 @@ const PublisherAnalysisWidget = ({
                     onTrackMixPanelEvent(
                       "Compensation Performance Action",
                       {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
                         "Screen name": config?.screenName || "Programmatic Analytics",
                         "Category Selected": option,
                         "Metric Selected": compareOption?.display
@@ -224,7 +223,7 @@ const PublisherAnalysisWidget = ({
                     onTrackMixPanelEvent(
                       "Compensation Performance Action",
                       {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
                         "Screen name": config?.screenName || "Programmatic Analytics",
                         "Category Selected": initialDropdownSelectedOption,
                         "Metric Selected": option?.display
@@ -303,10 +302,7 @@ const PublisherAnalysisWidget = ({
             <DetailedInsightsContainer
               screenWidth={uiConfig?.width}
               onClick={() =>
-                onDetailedInisights(
-                  DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey,
-                  uiConfig
-                )
+                onDetailedInisights()
               }
             >
               <DetailedInsights />

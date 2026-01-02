@@ -201,7 +201,6 @@ const AdvancedFilters = ({
       try {
         const suggestionsFromApi = await getSuggestions({
           globalFilters,
-          filters,
           currentFilter,
           search,
           hierarchyData: hierarchy,
@@ -225,9 +224,8 @@ const AdvancedFilters = ({
     }
   }, [
     searchText,
-    hierarchy,
-    globalFilters,
-    filters,
+    JSON.stringify(hierarchy),
+    JSON.stringify(globalFilters),
     currentFilter,
     currentProduct,
     fetchSuggestionsFromParent,

@@ -1,24 +1,14 @@
 import {
   startOfToday,
   startOfYesterday,
-  startOfWeek,
-  endOfWeek,
   endOfToday,
   endOfYesterday,
-  subWeeks,
   startOfMonth,
   endOfMonth,
   subMonths,
   sub,
 } from "date-fns";
 import { formatDate } from "../utils/dateHelpers";
-import { HIRING_FUNNEL_FILTER_CONFIG } from "../configs/Programmatic/HiringFunnel";
-import { PUBLISHER_ANALYSIS_FILTER_CONFIG } from "../configs/Programmatic/PublisherAnalysis";
-import { COMPARE_FILTER_CONFIG } from "../configs/Programmatic/Compare";
-import { TIME_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/TimeDistribution";
-import { GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG } from "../configs/Programmatic/GeographicDistribution";
-import { JOB_COMPENSATION_FILTER_CONFIG } from "../configs/Programmatic/JobCompensation";
-import { SOURCE_WISE_FILTER_CONFIG } from "../configs/Programmatic/SourceWise";
 import {
   CAREER_SITE_ROUTE,
   CRM_ROUTE,
@@ -81,6 +71,8 @@ export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
 export const SEEN_ROADMAP_FEATURES_LS_KEY = "seenRoadmapFeatures"
 export const SIDEBAR_EXPANSION_LS_KEY = "isSidebarExpanded"
 export const EXCHANGE_VISIBILITY_LS_KEY = "exchangeVisibility"
+export const TABS_IN_DISPLAY_LS_KEY = "tabsInDisplay"
+export const TABS_IN_REPORTS_DROPDOWN_LS_KEY = "tabsInReportsDropdown"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
@@ -94,7 +86,7 @@ export const LOOKER_FILTER_KEYS = {
   JOB_GROUP_ID: "jobgroupId",
   DASHBOARD_ID: "dashboardId",
   CURRENCY_RATE: "currencyRate",
-  DATE: "Date",
+  DATE: "date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
   CUSTOM_DASHBOARD: "isCustomDashboard",
   FILTER_ID: "filterId",
@@ -231,7 +223,7 @@ export const CRM_IDENTIFIERS = {
 }
 
 export const UNIFIED_VIEW_IDENTIFIERS = {
-  productKey: "ALL",
+  productKey: "UNIFIED_VIEW",
   apiIdentifierKey: "unified-view",
   display: "Overview",
   title: "Overview",
@@ -413,77 +405,51 @@ export const DATE_OPTIONS = [
     getDateFilterString: () => ""
   },
   // {
-  //   key: "this week",
-  //   display: "This week",
+  //   key: "last week",
+  //   display: "Last week",
   //   getDateRange: () => {
   //     try {
+  //       const today = new Date();
   //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-  //       return [startOfWeek(new Date(), { weekStartsOn }), new Date()];
+  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+  //         weekStartsOn,
+  //       });
+  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+  //       return [startOfLastWeek, endOfLastWeek];
   //     } catch (e) {
-  //       return [startOfWeek(new Date(), { weekStartsOn: 1 }), new Date()];
+  //       const today = new Date();
+  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+  //         weekStartsOn: 1,
+  //       });
+  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+  //       return [startOfLastWeek, endOfLastWeek];
   //     }
   //   },
   //   getDateFilterString: () => {
   //     try {
+  //       const today = new Date();
   //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-  //       return `${formatDate(
-  //         startOfWeek(new Date(), { weekStartsOn }),
-  //         "start"
-  //       )} to ${formatDate(new Date(), "end")}`;
+  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+  //         weekStartsOn,
+  //       });
+  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
+  //       return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+  //         endOfLastWeek,
+  //         "end"
+  //       )}`;
   //     } catch (e) {
-  //       return `${formatDate(
-  //         startOfWeek(new Date(), { weekStartsOn: 1 }),
-  //         "start"
-  //       )} to ${formatDate(new Date(), "end")}`;
+  //       const today = new Date();
+  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
+  //         weekStartsOn: 1,
+  //       });
+  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
+  //       return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
+  //         endOfLastWeek,
+  //         "end"
+  //       )}`;
   //     }
   //   },
   // },
-  {
-    key: "last week",
-    display: "Last week",
-    getDateRange: () => {
-      try {
-        const today = new Date();
-        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-          weekStartsOn,
-        });
-        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-        return [startOfLastWeek, endOfLastWeek];
-      } catch (e) {
-        const today = new Date();
-        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-          weekStartsOn: 1,
-        });
-        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-        return [startOfLastWeek, endOfLastWeek];
-      }
-    },
-    getDateFilterString: () => {
-      try {
-        const today = new Date();
-        const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-          weekStartsOn,
-        });
-        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-          endOfLastWeek,
-          "end"
-        )}`;
-      } catch (e) {
-        const today = new Date();
-        const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-          weekStartsOn: 1,
-        });
-        const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-        return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-          endOfLastWeek,
-          "end"
-        )}`;
-      }
-    },
-  },
   {
     key: "this month",
     display: "This month",
@@ -521,15 +487,15 @@ export const DATE_OPTIONS = [
     key: "30 days",
     display: "Last 30 days",
     getDateRange: () => {
-      const yesterday = endOfYesterday();
-      const thirtyDaysAgo = sub(yesterday, { days: 30 });
-      return [thirtyDaysAgo, yesterday];
+      const today = endOfToday();
+      const thirtyDaysAgo = sub(today, { days: 29 });
+      return [thirtyDaysAgo, today];
     },
     getDateFilterString: () => {
-      const yesterday = endOfYesterday();
-      const thirtyDaysAgo = sub(yesterday, { days: 30 });
+      const today = endOfToday();
+      const thirtyDaysAgo = sub(today, { days: 29 });
       return `${formatDate(thirtyDaysAgo, "start")} to ${formatDate(
-        yesterday,
+        today,
         "end"
       )}`;
     },
@@ -643,51 +609,6 @@ export const DASHBOARD_MAP = {
   campaign: "campaign",
   client: "client",
   jobGroup: "jobGroup",
-  filter: {
-    dashboardKey: "viewMoreHiringFunnel",
-  },
-  hiringFunnel: {
-    title: "Hiring funnel",
-    dashboardKey: "hiringFunnel",
-    filterConfigKey: "hiringfunnel",
-    filtersConfig: HIRING_FUNNEL_FILTER_CONFIG
-  },
-  publisherAnalysis: {
-    title: "Publisher analysis",
-    dashboardKey: "publisherAnalysis",
-    filterConfigKey: "publisheranalysis",
-    filtersConfig: PUBLISHER_ANALYSIS_FILTER_CONFIG
-  },
-  compareWidget: {
-    title: "Comparison analysis",
-    dashboardKey: "comparisonAnalysis",
-    filterConfigKey: "compare",
-    filtersConfig: COMPARE_FILTER_CONFIG
-  },
-  timeDistribution: {
-    title: "Time distribution",
-    dashboardKey: "rationalDistributionTime",
-    filterConfigKey: "time",
-    filtersConfig: TIME_DISTRIBUTION_METRICS_FILTER_CONFIG
-  },
-  geographicDistribution: {
-    title: "Geographic distribution",
-    dashboardKey: "rationalDistributionLocation",
-    filterConfigKey: "geographic",
-    filtersConfig: GEOGRAPHIC_DISTRIBUTION_METRICS_FILTER_CONFIG
-  },
-  jobCompensation: {
-    title: "Job Compensation",
-    dashboardKey: "jobCompensation",
-    filterConfigKey: "job^_compensation",
-    filtersConfig: JOB_COMPENSATION_FILTER_CONFIG
-  },
-  sourceWise: {
-    title: "Source wise distribution",
-    dashboardKey: "sourceWise",
-    filterConfigKey: "source^_wise",
-    filtersConfig: SOURCE_WISE_FILTER_CONFIG
-  },
   marketInsights: "marketInsights",
   competitorInsights: "competitorInsights",
   programmatic: {

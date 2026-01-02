@@ -76,7 +76,7 @@ const UnifiedView = ({
   }, [localWidgetFilters, globalFilters])
 
   useEffect(() => {
-    Mixpanel.trackEvent("Career Site Analytics Opened", {});
+    Mixpanel.trackEvent("Overview Analytics Opened", {});
   }, []);
 
   const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
@@ -105,19 +105,12 @@ const UnifiedView = ({
           views={views}
           entity={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).name}
           entityType={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).type}
+          filters={combinedFilters}
           showWelcomeText
           filtersDisabled={isDbLoading}
         />
       </HeaderContainer>
       <ContentContainer>
-        {/* <div style={{ display: "flex", flexDirection: "column", gap: "1rem", overflow: "auto" }}>
-          <div style={{ display: "flex", gap: "1rem", height: "50vh" }}>
-            <ClickApplyHireWidget
-              data={CLICK_APPLY_HIRE_DATA}
-              config={CLICK_APPLY_HIRE_CONFIG}
-            />
-          </div>
-        </div> */}
         {
           (!!embedUrl && !isLoading && !isLocked) && (
             <EmbeddedDashboard

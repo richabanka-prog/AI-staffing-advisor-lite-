@@ -380,7 +380,6 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.field),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {

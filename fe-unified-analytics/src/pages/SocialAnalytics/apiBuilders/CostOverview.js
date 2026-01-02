@@ -11,7 +11,6 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -37,7 +36,6 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -87,7 +85,7 @@ export const costOverviewConfig = {
       "title": "Total spend",
       "key": "Total Spend",
       "type": "currency",
-      "diffType": "reverse",
+      "diffType": "normal",
       "parseType": "sum"
     },
     {

@@ -37,7 +37,6 @@ import Icon from "../../../components/common/Icon";
 import Legends from "./Legends";
 import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
-import { GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME } from "../../../configs/Programmatic/GeographicDistribution";
 
 const MAX_COUNTRIES = 7;
 
@@ -310,7 +309,7 @@ const GeographicDistributionWidget = ({
                 onChange={(option) => {
                   onCountryFilterChange(option);
                   onTrackMixPanelEvent("Geographic Distribution Option Selected", {
-                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+                    [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
                     "Screen name": "Detailed Insights Page",
                     "Country Selected": option?.display
                   });
@@ -330,7 +329,7 @@ const GeographicDistributionWidget = ({
                       onTrackMixPanelEvent(
                         "Geographic Distribution Option Selected",
                         {
-                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: GEOGRAPHIC_DISTRIBUTION_CONFIG_HOME?.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
                           "Screen name": "Detailed Insights Page",
                           "Country Selected": option?.display
                         }

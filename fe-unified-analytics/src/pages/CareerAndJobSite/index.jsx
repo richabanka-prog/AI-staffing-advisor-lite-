@@ -198,6 +198,7 @@ const CareerAndJobSite = ({ localWidgetFilters }) => {
             getSelectedEntityName(hierarchy, globalFilters, tabIdentifiers).type
           }
           filtersDisabled={isDbLoading}
+          filters={combinedFilters}
         />
       </HeaderContainer>
       <ContentContainer>

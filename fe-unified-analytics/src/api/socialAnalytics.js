@@ -40,26 +40,26 @@ export const useFetchSocialAnalyticsWidgetData = (api) => {
   )
 };
 
-export const useFetchCampaigns = (clientId) => {
+export const useFetchCampaigns = (clientId, enabled = true) => {
   return useQuery(
     ["campaign-mapping", { clientId }],
     () => getSocialAnalyticsCampaigns(clientId),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!clientId,
+      enabled: enabled && !!clientId && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     }
   );
 };
 
-export const useFetchSuggestions = ({ accountId, subaccountId, clientId }) => {
+export const useFetchSuggestions = ({ accountId, subaccountId, clientId, enabled = true }) => {
   return useQuery(
     ["suggestions", { accountId, subaccountId, clientId }],
     () => getSocialAnalyticsSuggestions({ accountId, subaccountId, clientId }),
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!clientId && !!accountId && !!subaccountId,
+      enabled: enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!clientId && !!accountId && !!subaccountId,
     }
   );
 };

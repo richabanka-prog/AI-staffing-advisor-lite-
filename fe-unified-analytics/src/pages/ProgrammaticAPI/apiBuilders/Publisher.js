@@ -3,7 +3,6 @@ import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   "useOldNewTable",
-  "date"
 ]
 
 const WIDGET_IDENTIFIER = "publisher_analysis"

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import { JobPerformanceContainer } from './styles';
 
@@ -8,10 +8,11 @@ import DataTable from '../../../components/common/DataTable';
 import ReportsLoader from '../../../components/common/ReportsLoader';
 
 import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
-import { useFetchJobPerformanceData } from '../../../api/reports';
+import { useFetchReportData } from '../../../api/reports';
 import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
-import { buildPayload, parseColumnsForTable, parseLookerFilters, parsePinnedColumns } from '../apiHelpers';
+import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
 import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
 import { useGlobalDataStore } from '../../../stores/global';
 
 const JOB_REQ_ID_KEY = "job_performance.job_ref_number"
@@ -19,30 +20,35 @@ const EXPANSIONS_COLUMN = "No of expansions"
 const EXPANSIONS_JOB_REQ_ID_FILTER_TITLE = "Original Req ID"
 
 const JobPerformanceReport = ({
-  lookFilters,
-  advancedFilters,
+  filters,
+  advancedFilterOptions,
   columnSelections,
-  pinnedColumns,
   page,
   onPageCountChange,
   isDownloading,
-  onPinnedColumnsChange,
   onLoad,
   onDownload
 }) => {
   let [searchParams] = useSearchParams();
 
-  const { models } = useGlobalDataStore(useShallow((state) => ({
-    models: state.models,
-  })))
+  const { reports } =
+    useGlobalDataStore(
+      useShallow((state) => ({
+        reports: state.reports,
+      }))
+    );
 
   const {
-    data: { data = [] } = {},
-    status,
-  } = useFetchJobPerformanceData(
-    buildPayload(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE, models),
-    parseLookerFilters(lookFilters, columnSelections, advancedFilters, JOB_PERFORMANCE_REPORT_TITLE)
-  );
+    data: { data: { data: data = [] } = {} } = {},
+    status
+  } = useFetchReportData(
+    buildApi({
+      filters,
+      columns: columnSelections,
+      advancedFilterOptions,
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+    })
+  )
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return []
@@ -125,8 +131,6 @@ const JobPerformanceReport = ({
             page={page}
             pageSize={25}
             onPageCountChange={onPageCountChange}
-            className="JobPerformanceTable"
-            onPinnedColumnsChange={onPinnedColumnsChange}
           />
         )
       }
