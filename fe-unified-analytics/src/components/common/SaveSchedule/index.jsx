@@ -27,7 +27,7 @@ import { buildPayloadForDownload, parseColumnsForFields, parseColumnsForFilters,
 import Mixpanel from '../../../services/MixPanel';
 import { searchHierarchyData } from '../../../utils/searchHelpers';
 import { useEditScheduleReport, useFetchSchedules, useScheduleReport, useScheduleReportForReports } from '../../../api/schedules';
-import { getItemFromLocalStorage } from '../../../helpers/commonHelper';
+import { getItemFromLocalStorage } from '../../../helpers/localStorageHelpers';
 import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
 import { buildSchedulePayloadForFilters } from './helpers';
 

@@ -2,7 +2,9 @@ import CompetitorTrendWidget from "../../../../widgets/CompetitorInsights/Compet
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "competitorTrendTab", localKey: "tab" },
+  { globalKey: "category", localKey: "category" },
+  { globalKey: "location", localKey: "location" },
+  { globalKey: "competitorTrendTab", localKey: "trendTrigger" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -26,7 +28,7 @@ export const buildQueryKey = ({
   }, {})
 
   ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
@@ -52,7 +54,7 @@ export const buildPayload = ({
   }, {})
 
   ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
@@ -66,7 +68,7 @@ export const buildFilterProps = ({ filters, config }) => {
   const filterTargets = config?.filterTargets || []
 
   const filterProps = filterTargets.reduce((acc, item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       acc[item.localKey] = filters[item.globalKey]
     }
     return acc
@@ -104,13 +106,10 @@ export const CONFIG = {
   },
   "marketShare": {
     "showTitle": false,
-    "xAxisTargetKey": "trend_view.client_name",
-    "xAxisValueKey": "value",
-    "yAxisTargetKey": "trend_view.metric",
-    "yAxisValueKey": "value",
+    "xAxisKey": "Company",
+    "yAxisKey": "trend_view.metric",
     "yAxisTitle": "Market share",
-    "dateTargetKey": "trend_view.month",
-    "dateValueKey": "value",
+    "dateKey": "Month",
     "yAxisType": "percentage",
     "showDataLabels": false,
     "showEntryForEmptyValues": true,
@@ -129,13 +128,10 @@ export const CONFIG = {
   },
   "salary": {
     "title": "Salary",
-    "xAxisTargetKey": "trend_view.client_name",
-    "xAxisValueKey": "value",
-    "yAxisTargetKey": "trend_view.metric",
-    "yAxisValueKey": "value",
-    "dateTargetKey": "trend_view.month",
-    "dateValueKey": "value",
-    "yAxisValueType": "currency",
+    "xAxisKey": "Company",
+    "yAxisKey": "Metric",
+    "dateKey": "Month",
+    "yAxisType": "currency",
     "colors": [
       "#525DC2",
       "#649EF5",

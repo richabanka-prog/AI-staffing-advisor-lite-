@@ -62,7 +62,7 @@ export const getDefaultCountry = (countriesList, filters) => {
 export const parseRawData = (data, config) => {
   if (!data?.length || !config) return [];
   const filteredData = data.filter(item => !!item[config.hcKey] && !!item[config.stateKey]);
-  if (!!config?.parseFromPrevious) return filteredData;
+  if (!config?.parseFromPrevious) return filteredData;
   const currentData = filteredData.filter(item => item[config?.prevCurrentKey] === "Current");
   return currentData;
 }

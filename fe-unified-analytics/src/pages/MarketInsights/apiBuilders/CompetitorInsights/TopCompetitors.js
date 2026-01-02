@@ -2,6 +2,9 @@ import TopCompetitorsWidget from "../../../../widgets/CompetitorInsights/TopComp
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "category", localKey: "category" },
+  { globalKey: "location", localKey: "location" },
+  { globalKey: "topCompetitorsSort", localKey: "sortBy" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -25,7 +28,7 @@ export const buildQueryKey = ({
   }, {})
 
   ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
@@ -51,7 +54,7 @@ export const buildPayload = ({
   }, {})
 
   ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
@@ -65,7 +68,7 @@ export const buildFilterProps = ({ filters, config }) => {
   const filterTargets = config?.filterTargets || []
 
   const filterProps = filterTargets.reduce((acc, item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       acc[item.localKey] = filters[item.globalKey]
     }
     return acc

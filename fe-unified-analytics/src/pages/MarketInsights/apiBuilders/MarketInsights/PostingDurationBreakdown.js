@@ -2,6 +2,8 @@ import PieChartWidget from "../../../../widgets/common/PieChartWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "category", localKey: "category" },
+  { globalKey: "location", localKey: "location" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -91,11 +93,11 @@ export const CONFIG = {
     },
     {
       "label": "30 to 90 days",
-      "key": "30 to 90 days"
+      "key": "30 - 90 days"
     },
     {
       "label": "90 to 180 days",
-      "key": "90 to 180 days"
+      "key": "90 - 180 days"
     },
     {
       "label": "180 days and above",

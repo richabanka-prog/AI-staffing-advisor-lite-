@@ -3,6 +3,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import {
   TopCompetitorWidgetContainer,
   Header,
+  FiltersContainer,
   TableContainer,
   PaginationContainer,
   Footer,
@@ -13,6 +14,7 @@ import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
 import Pagination from "../../../components/common/Pagination";
 import PerformanceFilters from "../../common/TableWidget/Filters";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { getColumns, NOTE } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -23,6 +25,7 @@ const TopCompetitorWidget = ({
   data,
   filters,
   onFilterChange,
+  onDownload,
 }) => {
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
@@ -55,14 +58,22 @@ const TopCompetitorWidget = ({
     <TopCompetitorWidgetContainer>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
-        {
-          (!!config?.sortSelection && !!data?.length) && (
-            <PerformanceFilters
-              options={config?.sortOptions}
-              selected={sortSelection}
-              onChange={onSortFilterChange}
-            />
-          )}
+        <FiltersContainer>
+          {
+            (!!config?.sortSelection) && (
+              <PerformanceFilters
+                options={config?.sortOptions}
+                selected={sortSelection}
+                onChange={onSortFilterChange}
+              />
+            )
+          }
+          {
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
+            )
+          }
+        </FiltersContainer>
       </Header>
       {
         !!columns?.length && (

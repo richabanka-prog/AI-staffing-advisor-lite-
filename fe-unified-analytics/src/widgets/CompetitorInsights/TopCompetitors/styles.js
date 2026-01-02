@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { ThContainer } from "../../../components/common/Th/styles";
+import { EmptyContainer } from "../../../components/common/DataTable/styles";
 
 export const TopCompetitorWidgetContainer = styled.div`
   background: #ffffff;
@@ -15,7 +16,13 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 `;
+export const FiltersContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;
@@ -24,6 +31,12 @@ export const TableContainer = styled.div`
   height: 100%;
   overflow: auto;
   border-top: none;
+
+  ${EmptyContainer} {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+  }
 
   ${ThContainer} {
     padding: 0.6rem 1rem;

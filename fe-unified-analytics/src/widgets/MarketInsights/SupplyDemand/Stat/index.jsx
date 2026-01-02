@@ -1,5 +1,3 @@
-import React from "react";
-
 import {
   StatContainer,
   StatsContainer,
@@ -31,14 +29,16 @@ const Stat = ({
         </ValueText>
         <Progress bgColor={bgColor} />
         <ValueText>
-          {diffIcon && (
-            <Icon
-              name={diffIcon}
-              alt={diffIcon}
-              style={{ height: "fit-content" }}
-            />
-          )}{" "}
-          {description}
+          {
+            diffIcon && (
+              <Icon
+                name={diffIcon}
+                alt={diffIcon}
+                style={{ height: "fit-content" }}
+              />
+            )
+          }
+          {description && <span>{description}</span>}
         </ValueText>
       </StatsContainer>
     </StatContainer>

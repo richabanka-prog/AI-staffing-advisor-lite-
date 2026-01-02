@@ -84,11 +84,13 @@ import {
 import Mixpanel from "../../services/MixPanel";
 import {
   useFetchCategories,
+  useFetchMarketLocations
+} from "../../api/marketingInsights";
+import {
   useFetchCompetitors,
   useFetchCompetitorsLocations,
   useFetchLastUpdatedAt,
-  useFetchMarketLocations
-} from "../../api/marketingInsights";
+} from "../../api/competitorInsights";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import {
   buildCategoriesPayload,
@@ -138,33 +140,48 @@ const MarketInsights = () => {
 
   const agencyId = getAgencyId({ hierarchy, filters: globalFilters })
 
-  const { data: { data: categoryList = [] } = [], isLoading: isCategoriesLoading } =
+  const {
+    data: { data: { data: categoryList = [] } = {} } = {},
+    isLoading: isCategoriesLoading
+  } =
     useFetchCategories(
-      buildCategoriesPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
+      buildCategoriesPayload({ filters: globalFilters }),
       selectedTab === TABS[0].label ? true : !!agencyId
     );
 
-  const { data: { data: miLocationList = [] } = [], isLoading: isMiLocationsLoading } =
+  const {
+    data: { data: { data: miLocationList = [] } = {} } = {},
+    isLoading: isMiLocationsLoading
+  } =
     useFetchMarketLocations(
-      buildMILocationsPayload(category, { ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
+      buildMILocationsPayload({ categoryId: category }),
       selectedTab === TABS[0].label
     );
 
-  const { data: { data: competitors = [] } = [], isLoading: isCompetitorsLoading } =
+  const {
+    data: { data: { data: competitors = [] } = {} } = {},
+    isLoading: isCompetitorsLoading
+  } =
     useFetchCompetitors(
-      buildCompetitorsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
-      selectedTab === TABS[1].label
+      buildCompetitorsPayload({ filters: globalFilters }),
+      selectedTab === TABS[1].label && !!agencyId
     );
 
-  const { data: { data: competitorsLocations = [] } = [], isLoading: isCompetitorsLocationsLoading } =
+  const {
+    data: { data: { data: competitorsLocations = [] } = {} } = {},
+    isLoading: isCompetitorsLocationsLoading
+  } =
     useFetchCompetitorsLocations(
-      buildCompetitorsLocationsPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
-      selectedTab === TABS[1].label
+      buildCompetitorsLocationsPayload({ filters: globalFilters }),
+      selectedTab === TABS[1].label && !!agencyId
     );
 
-  const { data: { data: lastUpdatedAt = [] } = [] } =
+  const {
+    data: { data: { data: lastUpdatedAt = [] } = {} } = {},
+  } =
     useFetchLastUpdatedAt(
-      buildLastUpdatedAtPayload({ ...globalFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }, metadata?.models),
+      buildLastUpdatedAtPayload({ filters: globalFilters }),
+      selectedTab === TABS[1].label && !!agencyId
     );
 
   const locationsList = useMemo(() => {
@@ -175,6 +192,7 @@ const MarketInsights = () => {
   }, [miLocationList, competitorsLocations, selectedTab])
 
   const combinedFilters = useMemo(() => {
+    if (!category || !location || !localFilters) return null
     let useOldNewTable = "OLD"
     const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
@@ -191,11 +209,10 @@ const MarketInsights = () => {
       ...filters,
       ...(category && { category }),
       ...(location && { location }),
-      ...(!!competitors?.length && selectedTab === TABS[1].label && { location_wise_competitors: JSON.stringify(competitors) }),
       ...localFilters,
     };
     return combined;
-  }, [globalFilters, category, location, competitors, selectedTab, localFilters]);
+  }, [globalFilters, category, location, selectedTab, localFilters]);
 
   const locations = useMemo(() => {
     if (selectedTab === TABS[0].label) {
@@ -224,7 +241,7 @@ const MarketInsights = () => {
         }))
         .filter((item) => !!item.id && !!item.value && item.id !== "null" && item.value !== "null")
     }
-  }, [locationsList, competitorsLocations, selectedTab, globalFilters])
+  }, [JSON.stringify(locationsList), JSON.stringify(competitorsLocations), selectedTab, globalFilters])
 
   const categories = useMemo(() => {
     if (selectedTab === TABS[0].label) {
@@ -254,7 +271,7 @@ const MarketInsights = () => {
 
       return categoriesWithLocation
     }
-  }, [categoryList, selectedTab, locationsList, competitorsLocations])
+  }, [JSON.stringify(categoryList), selectedTab, JSON.stringify(locationsList), JSON.stringify(competitorsLocations)])
 
   const isLoading = (() => {
     if (!metadata?.apiDashboards?.[currentProduct?.dashboardMapIdentifierKey]?.main?.length) return false
@@ -342,6 +359,7 @@ const MarketInsights = () => {
   const handleTabChange = (opt) => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
+    setLocalFilters(null)
     navigate({
       pathname: opt?.route,
       search: urlSearchParams,
@@ -349,11 +367,19 @@ const MarketInsights = () => {
   }
 
   useEffect(() => {
+    if (!selectedTab || !category || !location) return
+    if (selectedTab === TABS[1].label && !competitors?.length) return
     const config = selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS : COMPETITOR_INSIGHTS_IDENTIFIERS
     if (!!metadata?.apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
-      setLocalFilters(getLocalFilters({ selectedTab }))
+      setLocalFilters(getLocalFilters({ selectedTab, competitors }))
     }
-  }, [metadata?.apiDashboards, selectedTab])
+  }, [
+    metadata?.apiDashboards,
+    selectedTab,
+    category,
+    location,
+    competitors,
+  ])
 
   useEffect(() => {
     if (categories?.length) {

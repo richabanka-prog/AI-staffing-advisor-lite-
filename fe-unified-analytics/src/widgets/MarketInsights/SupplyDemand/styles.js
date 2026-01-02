@@ -8,7 +8,11 @@ export const SupplyDemandWidgetContainer = styled.div`
   height: 100%;
 
 `;
-export const Header = styled.div``;
+export const Header = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+`;
 
 export const Body = styled.div`
   display: flex;

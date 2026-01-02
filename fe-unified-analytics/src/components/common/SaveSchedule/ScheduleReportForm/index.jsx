@@ -167,7 +167,7 @@ const ScheduleReportForm = ({
   const handleSubmit = () => {
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
     const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
-    const username = getItemFromLocalStorage("username")
+    const username = getItemFromLocalStorage(USERNAME_LS_KEY)
 
     const payload = {
       name: formState.name,

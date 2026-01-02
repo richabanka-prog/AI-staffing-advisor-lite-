@@ -2,8 +2,10 @@ import LocationWiseChangeWidget from "../../../../widgets/CompetitorInsights/Loc
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "locationWiseChangesMetric", localKey: "metric" },
-  { globalKey: "locationWiseChangesCompetitor", localKey: "competitor" },
+  { globalKey: "category", localKey: "category" },
+  { globalKey: "location", localKey: "location" },
+  { globalKey: "locationWiseChangesMetric", localKey: "performanceTrigger" },
+  { globalKey: "locationWiseChangesCompetitor", localKey: "competitorTrigger" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -27,7 +29,7 @@ export const buildQueryKey = ({
   }, {})
 
   ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
@@ -53,7 +55,7 @@ export const buildPayload = ({
   }, {})
 
   ADDITIONAL_FILTERS.forEach((item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
@@ -67,7 +69,7 @@ export const buildFilterProps = ({ filters, config }) => {
   const filterTargets = config?.filterTargets || []
 
   const filterProps = filterTargets.reduce((acc, item) => {
-    if (filters[item.globalKey]) {
+    if (!!filters?.[item.globalKey]) {
       acc[item.localKey] = filters[item.globalKey]
     }
     return acc
@@ -81,7 +83,7 @@ export const CONFIG = {
   "title": "Location wise change",
   "optionSelection": true,
   "xAxisKey": "Location",
-  "yAxisKey": "Metric Diff",
+  "yAxisKey": "% changes in job postings",
   "yAxisType": "percentage",
   "tooltipKey": "Client Wise Changes",
   "showDataLabels": true,
@@ -119,6 +121,10 @@ export const CONFIG = {
   ],
   "filterTargets": [
     {
+      "globalKey": "locationWiseChangesCompetitors",
+      "localKey": "competitors"
+    },
+    {
       "globalKey": "locationWiseChangesMetric",
       "localKey": "metric"
     },
@@ -126,21 +132,6 @@ export const CONFIG = {
       "globalKey": "locationWiseChangesCompetitor",
       "localKey": "competitor"
     }
-    // {
-    //   "name": "metric",
-    //   "target": "location_wise_change.location_wise_changes",
-    //   "value": "value"
-    // },
-    // {
-    //   "name": "competitors",
-    //   "target": "location_wise_change.competitors",
-    //   "value": "value"
-    // },
-    // {
-    //   "name": "competitor",
-    //   "target": "location_wise_change.client_name",
-    //   "value": "value"
-    // }
   ],
   "colors": [
     "#7681E8",

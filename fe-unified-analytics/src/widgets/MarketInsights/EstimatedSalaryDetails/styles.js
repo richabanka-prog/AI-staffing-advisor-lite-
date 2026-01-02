@@ -12,6 +12,13 @@ export const EstimatedSalaryWidgetContainer = styled.div`
 `;
 export const Header = styled.div`
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+`;
+
+export const TitleContainer = styled.div`
+  display: flex;
   flex-direction: column;
   gap: 0.5rem;
 `;
@@ -50,6 +57,7 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  flex: 1;
 `;
 
 export const SubtitleText = styled.p`

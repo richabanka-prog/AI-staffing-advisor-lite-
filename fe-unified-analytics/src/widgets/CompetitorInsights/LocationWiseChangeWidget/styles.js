@@ -14,6 +14,12 @@ export const LocationWiseChangeWidgetContainer = styled.div`
 export const Header = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+`
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
   gap: 1rem;
 `
 export const Dropdowns = styled.div`
@@ -26,7 +32,8 @@ export const Dropdowns = styled.div`
   }
 `
 export const Body = styled.div`
- 
+  flex: 1;
+  height: 100%;
 `
 export const ChartContainer = styled.div`
   .highcharts-axis-labels, .highcharts-yaxis-labels {

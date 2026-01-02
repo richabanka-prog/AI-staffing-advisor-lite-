@@ -40,7 +40,6 @@ const COLUMNS_CONFIG = [
   {
     "title": "Market share",
     "key": "Market Share",
-    "type": "percentage",
     "infoText": "Market share data reflects up to $$1"
   },
   {

@@ -14,12 +14,16 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding-right: 0.7rem;
 `
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+`
+export const DownloadContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `
 export const Badge = styled.span`
   background-color: #E2E8F0;

@@ -3,6 +3,7 @@ import React, { useMemo, useState, useEffect } from 'react';
 import {
   LocationWiseChangeWidgetContainer,
   Header,
+  TitleContainer,
   Body,
   ChartContainer,
   Dropdowns,
@@ -12,6 +13,7 @@ import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import Dropdown from '../../../components/common/Dropdown';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
+import WidgetDownload from '../../../components/common/WidgetDownload';
 
 import { constructChartOptions, parseOptions } from './helpers';
 
@@ -19,7 +21,8 @@ const LocationWiseChangeWidget = ({
   config,
   data,
   filters,
-  onFilterChange
+  onFilterChange,
+  onDownload,
 }) => {
   const [selections, setSelections] = useState(null);
 
@@ -76,26 +79,33 @@ const LocationWiseChangeWidget = ({
   return (
     <LocationWiseChangeWidgetContainer>
       <Header>
+        <TitleContainer>
+          {
+            !!config?.showTitle && <Title text={config?.title || ""} />
+          }
+          {
+            !!config?.optionSelection && (
+              <Dropdowns>
+                {
+                  !!config?.filters?.length && config.filters.map(item => (
+                    <Dropdown
+                      key={item.name}
+                      options={filterOptions?.[item.name] || []}
+                      idKey={item?.optionIdKey || "name"}
+                      valueKey={item?.optionValueKey || "name"}
+                      selected={selections?.[item?.name]}
+                      onChange={(opt) => handleFilterChange(opt, item)}
+                      customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
+                    />
+                  ))
+                }
+              </Dropdowns>
+            )
+          }
+        </TitleContainer>
         {
-          !!config?.showTitle && <Title text={config?.title || ""} />
-        }
-        {
-          !!config?.optionSelection && (
-            <Dropdowns>
-              {
-                !!config?.filters?.length && config.filters.map(item => (
-                  <Dropdown
-                    key={item.name}
-                    options={filterOptions?.[item.name] || []}
-                    idKey={item?.optionIdKey || "name"}
-                    valueKey={item?.optionValueKey || "name"}
-                    selected={selections?.[item?.name]}
-                    onChange={(opt) => handleFilterChange(opt, item)}
-                    customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
-                  />
-                ))
-              }
-            </Dropdowns>
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
           )
         }
       </Header>

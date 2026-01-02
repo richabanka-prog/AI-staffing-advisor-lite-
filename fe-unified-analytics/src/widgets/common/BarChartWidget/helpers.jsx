@@ -8,6 +8,9 @@ import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 
 const getCategories = (data, config) => {
+  if (config?.dataMap?.length) {
+    return config.dataMap.map((item) => item.label)
+  }
   const uniqueData = [...new Set(data.map(item => item?.[config.xAxisKey]))]
   if (!config?.showEntryForEmptyValues) return uniqueData
   const sorted = [...data].sort((a, b) => b?.[config.yAxisKey] - a?.[config.yAxisKey])
@@ -102,6 +105,7 @@ export const constructChart = ({ data, config, selections }) => {
           fontSize: '12px',
         },
         formatter: function () {
+          if (config?.dataMap?.length) return this.value;
           if (type === "time") return parseSecondsForLabel(this.value);
           if (type === "percentage") return `${this.value}%`
           return formatNumberThousandSeparatedWithoutCurrency(this.value);
@@ -176,6 +180,14 @@ export const constructChart = ({ data, config, selections }) => {
       {
         name: config.title,
         data: (() => {
+          if (config?.dataMap?.length) {
+            const dataArr = config.dataMap.map((item) => ({
+              name: item.label,
+              y: data[0][item.key],
+              color: item.color,
+            }))
+            return dataArr
+          }
           const dataArr = data.map((item) => {
             const x = xAxisKeyType === "date" ? Date.parse(item[xAxisKey]) : item[xAxisKey]
             const y = convertToPercentage ?

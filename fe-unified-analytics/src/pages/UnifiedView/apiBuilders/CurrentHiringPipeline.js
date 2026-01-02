@@ -92,7 +92,7 @@ export const CONFIG = {
     },
     {
       "title": "Percentage of active candidates",
-      "key": "PercentofCurrentHiringPipelineCount",
+      "key": "Percent of Current Hiring Pipeline Count",
     },
     {
       "title": "Average time in stage",

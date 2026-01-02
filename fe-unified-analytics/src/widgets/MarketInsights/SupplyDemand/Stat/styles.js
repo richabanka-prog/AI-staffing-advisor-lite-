@@ -18,6 +18,13 @@ export const ValueText = styled.div`
   color: #4b5563;
   font-weight: 400;
   font-size: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.2rem;
+
+  img {
+    margin-top: 0.5rem;
+  }
 `;
 export const Progress = styled.div`
   height: 0.5rem;

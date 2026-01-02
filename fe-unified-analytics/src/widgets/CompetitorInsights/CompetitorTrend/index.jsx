@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import {
   CompetitorTrendWidgetContainer,
   Header,
+  DownloadContainer,
   Body,
   ToggleContainer,
   ToggleText,
@@ -15,6 +16,7 @@ import RecruitementSpend from "./RecruitementSpend";
 import MarketShare from "./MarketShare";
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { CHART_TYPES, TAB_OPTIONS } from "./helpers.js";
 
@@ -22,7 +24,8 @@ const CompetitorTrendWidget = ({
   data,
   config,
   filters,
-  onFilterChange
+  onFilterChange,
+  onDownload,
 }) => {
   const [selectedTab, setSelectedTab] = useState(TAB_OPTIONS[0].name)
   const [chartType, setChartType] = useState(CHART_TYPES[0])
@@ -57,12 +60,19 @@ const CompetitorTrendWidget = ({
           selected={selectedTab}
           onTabChange={onTabChange}
         />
-        <ToggleContainer onClick={() => {
-          setChartType(chartType === CHART_TYPES[0] ? CHART_TYPES[1] : CHART_TYPES[0])
-        }}>
-          <Icon name={chartType === CHART_TYPES[0] ? "trend-up-black" : "bar-chart"} />
-          <ToggleText>{toggleText}</ToggleText>
-        </ToggleContainer>
+        <DownloadContainer>
+          <ToggleContainer onClick={() => {
+            setChartType(chartType === CHART_TYPES[0] ? CHART_TYPES[1] : CHART_TYPES[0])
+          }}>
+            <Icon name={chartType === CHART_TYPES[0] ? "trend-up-black" : "bar-chart"} />
+            <ToggleText>{toggleText}</ToggleText>
+          </ToggleContainer>
+          {
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
+            )
+          }
+        </DownloadContainer>
       </Header>
       <Body>
         {

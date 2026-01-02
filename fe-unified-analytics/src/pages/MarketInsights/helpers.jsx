@@ -24,7 +24,9 @@ import {
 } from "./apiBuilders/CompetitorInsights"
 import { TABS } from './constants';
 
-export const UPDATED_AT_KEY = "updated_date.updated_date"
+export const UPDATED_AT_KEY = "Updated Date"
+export const CATEGORY_ID_KEY = "categoryId"
+export const LOCATION_ID_KEY = "locationId"
 
 export const MARKET_INSIGHTS_WIDGETS_CONFIG_MAP = {
   [HIRING_DIFFICULTY_CONFIG_MAP.identifierKey]: HIRING_DIFFICULTY_CONFIG_MAP,
@@ -54,12 +56,13 @@ const MARKET_INSIGHTS_LOCAL_FILTERS = {
 
 export const COMPETITOR_INSIGHTS_LOCAL_FILTERS = {
   competitorTrendTab: "Recruitment spend",
+  locationWiseChangesCompetitors: "",
   locationWiseChangesMetric: "job-postings",
-  locationWiseChangesCompetitor: "ALL",
+  locationWiseChangesCompetitor: "-NULL",
   topCompetitorsSort: "All",
 }
 
-export const getLocalFilters = ({ selectedTab }) => {
+export const getLocalFilters = ({ selectedTab, competitors }) => {
   if (selectedTab === TABS[0]?.label) {
     return {
       ...MARKET_INSIGHTS_LOCAL_FILTERS,
@@ -68,6 +71,7 @@ export const getLocalFilters = ({ selectedTab }) => {
   if (selectedTab === TABS[1]?.label) {
     return {
       ...COMPETITOR_INSIGHTS_LOCAL_FILTERS,
+      locationWiseChangesCompetitors: JSON.stringify(competitors),
     }
   }
 }

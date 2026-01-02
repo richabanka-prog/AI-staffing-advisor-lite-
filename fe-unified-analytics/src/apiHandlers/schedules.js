@@ -1,75 +1,62 @@
-import { lookerApiClient, unifiedServiceClient } from "../helpers/axiosClient";
+import { unifiedServiceClient } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { LOOKER_ACCESS_TOKEN_LS_KEY, ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
-export const getScheduledReports = (params) => {
-  return lookerApiClient.get("scheduled_plans", {
+export const getScheduledReports = () => {
+  return unifiedServiceClient.get("scheduled-plans", {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
-export const scheduleReport = (payload) => {
-  return lookerApiClient.post("scheduled_plans", payload, {
+export const scheduleReport = ({ payload, productId, once = false }) => {
+  const url = `${productId}/scheduled-plans${!!once ? "/run-once" : ""}`
+  return unifiedServiceClient.post(url, payload, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
-    },
-  });
-};
-
-export const scheduleReportOnce = (payload) => {
-  return lookerApiClient.post("scheduled_plans/run_once", payload, {
-    headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
 export const editScheduledReport = ({ scheduleId, payload }) => {
-  return lookerApiClient.patch(`scheduled_plans/${scheduleId}`, payload, {
+  return unifiedServiceClient.patch(`scheduled-plans/${scheduleId}`, payload, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
 export const deleteScheduledReport = (scheduleId) => {
-  return lookerApiClient.delete(`scheduled_plans/${scheduleId}`, {
+  return unifiedServiceClient.delete(`scheduled-plans/${scheduleId}`, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 }
 
-export const getLookerQueryMap = () => {
-  return unifiedServiceClient.get("/looker/queries", {
+
+export const scheduleReportForReports = ({ reportId, payload, once = false }) => {
+  const url = `scheduled-plans/reports/${reportId}${!!once ? "/run-once" : ""}`
+  return unifiedServiceClient.post(url, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
-export const createLookerQueryMap = (payload) => {
-  return unifiedServiceClient.post("/looker/queries", payload, {
-    headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-    }
-  });
-};
-
-export const deleteLookerQueryMap = (queryId) => {
-  return unifiedServiceClient.delete(`/looker/queries/${queryId}`, {
+export const editScheduledReportForReports = ({ scheduleId, payload }) => {
+  return unifiedServiceClient.patch(`/scheduled-plans/${scheduleId}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
 };
 
-export const getQueryDetails = (queryId) => {
-  return lookerApiClient.get(`queries/${queryId}`, {
+export const deleteScheduledReportForReports = (scheduleId) => {
+  return unifiedServiceClient.delete(`/scheduled-plans/${scheduleId}`, {
     headers: {
-      Authorization: getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
     },
   });
-};
+}

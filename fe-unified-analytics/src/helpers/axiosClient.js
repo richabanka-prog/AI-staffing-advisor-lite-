@@ -7,10 +7,9 @@ import {
   logoutFromUAApp,
   refreshAndRefetchAccessToken,
 } from "./authHelpers";
-import { getItemFromLocalStorage, setItemInLocalStorage } from "./localStorageHelpers";
+import { getItemFromLocalStorage } from "./localStorageHelpers";
 import {
   ACCESS_TOKEN_LS_KEY,
-  LOOKER_ACCESS_TOKEN_LS_KEY,
   REFRESH_TOKEN_LS_KEY,
 } from "../constants/AppConstants";
 import { LOOKER_URL as LOOKER_URL_ENV } from "../constants/Environment";
@@ -53,10 +52,6 @@ export const fnaDashboardClient = axios.create({
   headers: {
     accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
   },
-});
-
-export const lookerApiClient = axios.create({
-  baseURL: `${LOOKER_URL}/api/4.0`,
 });
 
 export const jobsClient = axios.create({
@@ -181,36 +176,6 @@ jobsClient.interceptors.response.use(
     if (error.response && error.response.status === 413) {
       cleanupAllCookies();
       logoutFromUAApp();
-    }
-    return Promise.reject(error);
-  }
-);
-
-lookerApiClient.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    const { response, config } = error;
-    if (response.status === 401) {
-      return axios
-        .get("/unified-analytics/v1/user", {
-          headers: {
-            accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
-          },
-        })
-        .then((tokenRes) => {
-          setItemInLocalStorage(
-            LOOKER_ACCESS_TOKEN_LS_KEY,
-            tokenRes?.data?.authToken
-          );
-          config.headers["Authorization"] = tokenRes?.data?.authToken;
-          return lookerApiClient(config);
-        })
-        .catch((e) => {
-          if (e.response.status === 401) {
-            refreshAndRefetchAccessToken();
-          }
-          return Promise.reject(error);
-        });
     }
     return Promise.reject(error);
   }

@@ -2,6 +2,8 @@ import StatListWidget from "../../../../widgets/common/StatListWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "category", localKey: "category" },
+  { globalKey: "location", localKey: "location" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 

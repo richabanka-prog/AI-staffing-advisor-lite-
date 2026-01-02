@@ -89,8 +89,6 @@ const StatWithColumnChartWidget = ({
     }
   }, [config, filters, filterOptions]);
 
-  console.log({ filters, selections, filterOptions })
-
   return (
     <StatWithColumnChartWidgetContainer isEmpty={!data?.length}>
       <Header>

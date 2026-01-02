@@ -6,9 +6,9 @@ import {
   scheduleReportForReports,
   editScheduledReport,
   deleteScheduledReport,
-} from "../services/apis";
+} from "../apiHandlers/schedules";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { LOOKER_ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
 
 export const useFetchSchedules = (params) => {
   return useQuery(
@@ -19,7 +19,7 @@ export const useFetchSchedules = (params) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!params && !!getItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY)
+      enabled: !!params && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },
   );
 }

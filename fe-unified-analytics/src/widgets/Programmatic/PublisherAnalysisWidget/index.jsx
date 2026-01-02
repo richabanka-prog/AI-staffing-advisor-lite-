@@ -36,8 +36,7 @@ import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import { DASHBOARD_MAP, DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
-import { JOB_COMPENSATION_CONFIG_HOME } from "../../../configs/Programmatic/JobCompensation";
+import { DASHBOARD_MAP, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
 import Mixpanel from "../../../services/MixPanel";
 
@@ -188,7 +187,7 @@ const PublisherAnalysisWidget = ({
                   onChange={(option) => {
                     setInitialDropdownSelectedOption(option);
                     Mixpanel.trackEvent("Compensation Performance Action", {
-                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
                       [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
                       [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: option,
                       [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: compareOption?.display,
@@ -213,7 +212,7 @@ const PublisherAnalysisWidget = ({
                   onChange={(option) => {
                     setCompareOption(option);
                     Mixpanel.trackEvent("Compensation Performance Action", {
-                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: JOB_COMPENSATION_CONFIG_HOME?.viewMorePageTitle,
+                      [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title || "Publisher Analysis",
                       [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "Programmatic Analytics",
                       [MIXPANEL_ATTRIBUTES_KEY.CATEGORY_SELECTED]: initialDropdownSelectedOption,
                       [MIXPANEL_ATTRIBUTES_KEY.METRIC_SELECTED]: option?.display,

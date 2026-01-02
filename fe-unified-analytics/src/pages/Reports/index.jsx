@@ -103,7 +103,7 @@ import {
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers"
-import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
+import { hasFiltersChangedInSavedFilter } from "../helpers"
 
 import {
   JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
@@ -117,7 +117,7 @@ import {
   CRM_REPORT_ROUTE_IDENTIFIER,
   SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER,
 } from '../../constants/AppRoutes';
-import { downloadReport } from '../../services/apis';
+import { downloadReport } from '../../apiHandlers/reports';
 import {
   parseMetrics,
   parseColumnSelected,
@@ -154,7 +154,7 @@ import { getAdvancedFiltersFromFilters } from '../../pages/Programmatic/helpers'
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import useInterval from '../../utils/useInterval';
 import { useFetchCampaigns, useFetchSuggestions } from '../../api/socialAnalytics';
-import { getItemFromLocalStorage, setItemInLocalStorage } from '../../helpers/commonHelper';
+import { getItemFromLocalStorage, setItemInLocalStorage } from '../../helpers/localStorageHelpers';
 
 const Reports = ({
   onAdvancedFilterChange = () => { }
@@ -165,20 +165,18 @@ const Reports = ({
 
   const {
     products,
+    metadata,
     hierarchy,
     views,
     publisherFilter,
-    exchangeVisibility,
-    reports,
   } =
     useGlobalDataStore(
       useShallow((state) => ({
         products: state.products,
+        metadata: state.metadata,
         hierarchy: state.hierarchy,
         views: state.views,
         publisherFilter: state.publisherFilter,
-        exchangeVisibility: state.exchangeVisibility,
-        reports: state.reports,
       }))
     );
 
@@ -452,9 +450,9 @@ const Reports = ({
   }, [publisherFilter, cifFields, selectedTab, UTMTags, campaigns])
 
   const tabs = useMemo(() => {
-    if (!reports?.length) return []
+    if (!metadata?.reports?.length) return []
     return REPORTS_TABS.filter(item => {
-      if (!reports?.find(report => report?.startsWith(item?.identifier))) {
+      if (!metadata?.reports?.find(report => report?.startsWith(item?.identifier))) {
         return false;
       }
       if ((item.title === TOTAL_STATS_REPORT_TITLE) && (metadata?.showPublisherFilter === true)) {
@@ -462,7 +460,7 @@ const Reports = ({
       }
       return true;
     });
-  }, [products, publisherFilter, reports]);
+  }, [metadata]);
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -643,7 +641,7 @@ const Reports = ({
       }
       const params = { format }
       const config = REPORTS_API_CONFIG_MAP[selectedTab]
-      const reportId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
+      const reportId = metadata?.reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
       const payload = buildPayloadForDownload({
         filters: combinedFilters,
         columns: columnsSelected,

@@ -96,7 +96,7 @@ export const CONFIG = {
     {
       "title": "Search with zero result",
       "icon": "late",
-      "key": "Search with Zero Result",
+      "key": "Search with zero result",
       "diffKey": "Search with zero result diff",
     },
     {

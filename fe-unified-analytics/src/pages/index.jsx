@@ -73,7 +73,6 @@ import {
 import {
   useFetchAccessToken,
   useFetchHierarchies,
-  useFetchLookerAccessToken,
   useFetchProducts,
   useFetchUserMetadata,
 } from "../api/common";
@@ -140,10 +139,6 @@ const Pages = () => {
   const prevFilters = useRef(null);
 
   useFetchAccessToken(buildAccessTokenPayload());
-
-  const {
-    data: { data: lookerAccessToken } = {}
-  } = useFetchLookerAccessToken();
 
   const {
     data: { data: productsRes = [] } = {},
@@ -262,14 +257,6 @@ const Pages = () => {
       });
     }
   }, [userMetadata, setSearchParams, metadata]);
-
-  useEffect(() => {
-    if (!!lookerAccessToken?.userName) {
-      setUsername(lookerAccessToken.userName);
-    } else if (getItemFromLocalStorage(USERNAME_LS_KEY)) {
-      setUsername(getItemFromLocalStorage(USERNAME_LS_KEY));
-    }
-  }, [lookerAccessToken]);
 
   useEffect(() => {
     if (productsStatus === "success") {

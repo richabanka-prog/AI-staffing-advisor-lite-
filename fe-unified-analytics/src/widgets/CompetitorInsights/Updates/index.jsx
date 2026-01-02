@@ -4,6 +4,7 @@ import {
   AiBadge,
   Badge,
   Header,
+  DownloadContainer,
   Body,
   UpdateContent,
   UpdateItem,
@@ -15,18 +16,19 @@ import {
 import Title from '../../../components/common/Title'
 import Icon from '../../../components/common/Icon'
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState'
+import WidgetDownload from '../../../components/common/WidgetDownload'
 
 import { parseUpdates } from './helpers'
 
 const Updates = ({
   data,
   config,
-  filters,
+  onDownload,
 }) => {
   const updates = useMemo(() => {
-    const results = parseUpdates(data, config, filters)
+    const results = parseUpdates(data, config)
     return results
-  }, [data, config, filters])
+  }, [data, config])
 
   return (
     <UpdatesContainer>
@@ -42,12 +44,19 @@ const Updates = ({
                   )
                 }
               </TitleContainer>
-              <AiBadge>
-                <Icon name="ai-large" />Powered by AI
-              </AiBadge>
             </>
           )
         }
+        <DownloadContainer>
+          <AiBadge>
+            <Icon name="ai-large" />Powered by AI
+          </AiBadge>
+          {
+            (!!onDownload) && (
+              <WidgetDownload onDownload={onDownload} />
+            )
+          }
+        </DownloadContainer>
       </Header>
       <Body>
         {

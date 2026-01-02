@@ -7,6 +7,7 @@ import {
   convertNegativePercentageToPositive,
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
+  getCurrencyKey,
   getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
 import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
@@ -168,15 +169,15 @@ export const getScore = (data, config, filter) => {
     return null;
   }
 
-  if (!currentData?.length) {
-    return null;
-  }
-
   if (!config?.scoreParseType) {
     const lastObj = currentData.at(-1)
-    const value = lastObj[yAxisKey]
+    let value = lastObj[yAxisKey]
+    if (config?.currencyKey) {
+      const currencyKey = getCurrencyKey([lastObj])
+      value = formatNumberThousandSeparated(value, currencyKey)
+    }
     return {
-      value: parseScore(lastObj, config, filter),
+      value,
       diff: formatDiff({
         diff: value,
         type: config?.diffType,
@@ -444,7 +445,7 @@ export const constructChart = ({ data, config, filter, currencySign }) => {
           <ChartTooltip
             title={title}
             label={
-              config?.xAxisType === "month" ? "" : this?.series?.name || ""
+              config?.xAxisType === "month" ? this.series.name : this?.series?.name || ""
             }
             value={
               config?.xAxisType === "month"

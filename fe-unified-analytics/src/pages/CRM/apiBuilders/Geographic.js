@@ -89,7 +89,6 @@ export const CONFIG = {
   "checkNoLocation": true,
   "checkNoLocationSuffixText": " profiles with no location data",
   "screenName": "CRM Analytics",
-  "mixPanelCountryDropdownEventName": "Career Site Analytics Widget Action",
   "chartHeight": 300,
   "infoText": "Based on campaigns providing location data"
 }

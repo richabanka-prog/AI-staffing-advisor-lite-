@@ -18,7 +18,7 @@ export const Header = styled.div`
   justify-content: space-between;
   gap: 1rem;
   border-bottom: 1px solid #E2E8F0;
-  padding-right: 2.5rem;
+  padding-right: 1.5rem;
 
   ${Option} {
     padding: 0.8rem 1rem;
@@ -27,6 +27,11 @@ export const Header = styled.div`
   ${Text} {
     display: none;
   }
+`
+export const DownloadContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `
 export const ToggleContainer = styled.div`
   display: flex;

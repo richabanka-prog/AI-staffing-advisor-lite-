@@ -2,6 +2,8 @@ import BarChartWidget from "../../../../widgets/common/BarChartWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "category", localKey: "category" },
+  { globalKey: "location", localKey: "location" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -104,13 +106,7 @@ export const CONFIG = {
       "color": "#59CEE0"
     }
   ],
-  // "colors": [
-  //   "#4DCFE1",
-  //   "#5C6BC0",
-  //   "#64B4F6",
-  //   "#4DCFE1",
-  //   "#5C6BC0"
-  // ]
+  chartHeight: 280
 }
 
 export const ETHNIC_DIVERSITY_CONFIG_MAP = {

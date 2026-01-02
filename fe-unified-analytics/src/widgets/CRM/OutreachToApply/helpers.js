@@ -1,5 +1,6 @@
 import {
   formatNumberThousandSeparatedWithoutCurrency,
+  getDiffValue,
 } from "../../../utils/helpers";
 import { formatDiff } from "../../../utils/formatters";
 
@@ -20,31 +21,34 @@ export const parseData = (data, config) => {
   if (!isCurrentDataAvailable) {
     return null;
   }
-  return config?.metrics.map((item) => ({
-    label: item.name,
-    value:
-      typeof dataToParse?.[item.key] === "number"
-        ? formatNumberThousandSeparatedWithoutCurrency(dataToParse?.[item.key])
-        : dataToParse?.[item.key],
-    diff: formatDiff({
-      diff: dataToParse?.[item.diffKey],
-      type: item?.diffType,
-    }),
-    emailPercentage: dataToParse?.[item.emailPercentageKey],
-    showSMSValues: !!item.smsPercentageKey,
-    emailValue: dataToParse?.[item.emailCountKey] || 0,
-    smsPercentage: dataToParse?.[item.smsPercentageKey],
-    smsValue: dataToParse?.[item.smsCountKey] || 0,
-    color: item?.progressBarColor,
-    progress:
-      Math.min(
-        Math.floor(
-          dataToParse?.[item.progressBarKey] *
+  return config?.metrics.map((item) => {
+    const diff = getDiffValue(dataToParse?.[item.diffKey]);
+    return {
+      label: item.name,
+      value:
+        typeof dataToParse?.[item.key] === "number"
+          ? formatNumberThousandSeparatedWithoutCurrency(dataToParse?.[item.key])
+          : dataToParse?.[item.key],
+      diff: formatDiff({
+        diff,
+        type: item?.diffType,
+      }),
+      emailPercentage: dataToParse?.[item.emailPercentageKey],
+      showSMSValues: !!item.smsPercentageKey,
+      emailValue: dataToParse?.[item.emailCountKey] || 0,
+      smsPercentage: dataToParse?.[item.smsPercentageKey],
+      smsValue: dataToParse?.[item.smsCountKey] || 0,
+      color: item?.progressBarColor,
+      progress:
+        Math.min(
+          Math.floor(
+            dataToParse?.[item.progressBarKey] *
+            100
+          ),
           100
-        ),
-        100
-      ) || 0,
-  }));
+        ) || 0,
+    }
+  });
 };
 
 export const parseCampaigns = (campaignStr) => {

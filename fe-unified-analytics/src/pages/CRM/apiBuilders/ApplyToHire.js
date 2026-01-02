@@ -81,7 +81,7 @@ export const CONFIG = {
   "dataConfig": {
     "titleKey": "Application Stage",
     "statKey": "Count",
-    "dropKey": "Dropfrompreviousstage",
+    "dropKey": "Drop from previous stage",
   },
   "chartHeight": 240,
   "showLogScale": true

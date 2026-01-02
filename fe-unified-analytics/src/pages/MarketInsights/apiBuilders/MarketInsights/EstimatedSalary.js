@@ -2,6 +2,8 @@ import StatWithLineChartWidget from "../../../../widgets/common/StatWithLineChar
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "category", localKey: "category" },
+  { globalKey: "location", localKey: "location" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -77,12 +79,14 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Estimated salary",
-  "scoreParseType": "currency",
-  scoreType: "currency",
-  "xAxisKey": "Start Date",
-  yAxisKey: "Load time (in sec)",
-  yAxisType: "time",
-  "chartHeight": 270
+  icon: "estimatedSalary",
+  currencyKey: "Currency",
+  "xAxisType": "month",
+  dateMonthKey: "Month Name",
+  dateYearKey: "Year",
+  yAxisKey: "Median Salary",
+  additionalText: "Median Salary",
+  "chartHeight": 220
 }
 
 export const ESTIMATED_SALARY_CONFIG_MAP = {

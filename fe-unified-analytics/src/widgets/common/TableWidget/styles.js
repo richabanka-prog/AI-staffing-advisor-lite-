@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
+import { EmptyContainer } from "../../../components/common/DataTable/styles";
 
 export const TableWidgetContainer = styled.div`
   background: #ffffff;
@@ -29,6 +30,10 @@ export const TableContainer = styled.div`
   height: 100%;
   overflow: auto;
   border-top: none;
+
+  ${EmptyContainer} {
+    width: 100%;
+  }
 `;
 export const RightAlign = styled.div`
   text-align: right;

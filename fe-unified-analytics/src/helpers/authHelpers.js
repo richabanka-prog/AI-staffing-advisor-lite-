@@ -2,7 +2,6 @@ import {
   ACCESS_TOKEN_LS_KEY,
   EMAIL_LS_KEY,
   IDENTITY_PROVIDER_LS_KEY,
-  LOOKER_ACCESS_TOKEN_LS_KEY,
   REFRESH_TOKEN_LS_KEY,
   SHOW_MARKET_INSIGHTS_LS_KEY,
   UA_PRODUCT_ID
@@ -105,7 +104,6 @@ export const cleanUp = () => {
   removeItemFromLocalStorage(ACCESS_TOKEN_LS_KEY);
   removeItemFromLocalStorage(EMAIL_LS_KEY);
   removeItemFromLocalStorage(REFRESH_TOKEN_LS_KEY);
-  removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
   removeItemFromLocalStorage(IDENTITY_PROVIDER_LS_KEY);
   removeItemFromLocalStorage(SHOW_MARKET_INSIGHTS_LS_KEY)
 };
@@ -131,7 +129,6 @@ export const logoutAndValidate = () => {
 
 export const refreshAndRefetchAccessToken = () => {
   removeItemFromLocalStorage("accessToken");
-  removeItemFromLocalStorage(LOOKER_ACCESS_TOKEN_LS_KEY);
   window.location.reload();
 };
 

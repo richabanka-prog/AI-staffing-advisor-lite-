@@ -85,13 +85,13 @@ export const CONFIG = {
   "metrics": [
     {
       "title": "Visitors started the application",
-      "key": "Visitorsstartedtheapplication",
-      "diffKey": "Applystartdiff",
+      "key": "Visitors started the application",
+      "diffKey": "Apply start diff",
     },
     {
       "title": "Visitors completed the application",
-      "key": "Visitorscompletedtheapplication",
-      "diffKey": "Applycompleteddiff",
+      "key": "Visitors completed the application",
+      "diffKey": "Apply completed diff",
     }
   ],
   "orientation": "vertical"
