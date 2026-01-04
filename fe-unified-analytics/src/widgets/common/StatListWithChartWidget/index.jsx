@@ -68,6 +68,7 @@ const StatListWithChartWidget = ({
                   iconWidth={config?.iconWidth}
                   titleAtTop
                   showActualValueOnHover={true}
+                  infoText={item.infoText}
                 />
               </StatsContainer>
               <ChartContainer orientation={orientation}>

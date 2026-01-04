@@ -96,6 +96,7 @@ import {
         getDiffIcon(
           dataObj?.[item?.descriptionKey]
         ),
+      infoText: item?.infoText || "",
     };
   });
    return parsedData;

@@ -17,7 +17,7 @@ const TABLE_WIDGET_IDENTIFIER = "chatbot_analytics_low_confidence_questions_deta
 export const buildQueryKey = ({ advancedFilterOptions = [], filters, widgetId }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
 

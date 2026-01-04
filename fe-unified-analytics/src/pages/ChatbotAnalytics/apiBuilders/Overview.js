@@ -7,10 +7,10 @@ const ADDITIONAL_FILTERS = [
 
 const WIDGET_IDENTIFIER = "chatbot_analytics_engagement_overview"
 
-export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
+export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
 
@@ -32,11 +32,11 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
 
 export const buildPayload = ({
   filters,
-  advancedFilterOptions
+  advancedFilterOptions = []
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
 
@@ -71,7 +71,7 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const overviewConfig = {
+const engagementOverviewConfig = {
   showTitle: true,
   title: "Engagement overview",
   prevCurrentKey: "Prev Current",
@@ -127,6 +127,6 @@ export const OVERVIEW_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: OverviewWidget,
-  downloadedFileName: "Overview",
-  config: overviewConfig
+  downloadedFileName: "Engagement overview",
+  config: engagementOverviewConfig
 }

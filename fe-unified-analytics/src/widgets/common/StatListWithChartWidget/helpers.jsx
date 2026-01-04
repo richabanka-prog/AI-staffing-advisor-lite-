@@ -169,6 +169,7 @@ export const parseData = (data, config, uiConfig) => {
       diff: getDiffValue(data, config, item),
       diffValue: getDiffValue(data, config, item),
       diffPercentage: getDiffPercentage(data, config, item),
+      infoText: item?.infoText || "",
     }
     const chart = constructChart(data, config, item, uiConfig)
     return {

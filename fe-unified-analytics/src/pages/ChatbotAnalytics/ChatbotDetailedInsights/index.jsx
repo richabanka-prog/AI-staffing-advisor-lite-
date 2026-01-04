@@ -27,6 +27,7 @@ import {
    getOrderedWidgets,
    parseDownloadedFile
 } from './helpers';
+import { CHATBOT_ANALYTICS_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const ChatbotDetailedInsights = ({
   filters,
@@ -101,9 +102,9 @@ const ChatbotDetailedInsights = ({
       toggleDownloading(true)
       try {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
-        const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions })
+        const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions: [] })
         const params = { format }
-        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey })
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: CHATBOT_ANALYTICS_IDENTIFIERS.apiIdentifierKey })
         parseDownloadedFile({ response, format, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)

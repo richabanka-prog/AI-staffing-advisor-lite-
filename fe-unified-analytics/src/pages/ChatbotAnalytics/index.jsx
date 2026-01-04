@@ -19,7 +19,7 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 
 import { useFetchChatbotAnalyticsWidgetData, useFetchChatbotAnalyticsWidgetsData } from "../../api/chatbot";
-import { CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, MHA_ACCOUNT_ID, MIND_FIELD_ACCOUNT_ID, FAMILY_FIRST_ACCOUNT_ID, INERGROUP_ACCOUNT_ID } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
@@ -31,6 +31,9 @@ import ChatbotDetailedInsights from "./ChatbotDetailedInsights";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../ChatbotAnalytics/ChatbotDetailedInsights/helpers";
 import Dialog from "../../components/common/Dialog";
+import { getImageUrl } from "../../constants/ApiRoutes";
+
+const CHATBOT_ANALYTICS_BANNER = "ChatbotAnalytics_banner.png"
 
 const ChatbotAnalytics = () => {
   const {
@@ -146,7 +149,7 @@ const ChatbotAnalytics = () => {
       toggleDownloading(true)
       try {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
-        const payload = widget.buildPayload({ filters: combinedFilters })
+        const payload = widget.buildPayload({ filters: combinedFilters, advancedFilterOptions: [] })
         const params = { format: opt }
         const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: CHATBOT_ANALYTICS_IDENTIFIERS.apiIdentifierKey })
         parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
@@ -175,18 +178,33 @@ const ChatbotAnalytics = () => {
     }
   }, [apiDashboards])
 
+  const isMindField = useMemo(() => {
+    return globalFilters?.accountId === MIND_FIELD_ACCOUNT_ID;
+  }, [globalFilters])
+
+  const isMHA = useMemo(() => {
+    return globalFilters?.accountId === MHA_ACCOUNT_ID;
+  }, [globalFilters])
+
+  const isFamilyFirst = useMemo(() => {
+    return globalFilters?.accountId === FAMILY_FIRST_ACCOUNT_ID;
+  }, [globalFilters])
+
+  const isInnerGroup = useMemo(() => {
+    return globalFilters?.accountId === INERGROUP_ACCOUNT_ID;
+  }, [globalFilters])
+
   const isLocked = !products?.length ||
     !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    (!isMindField && !isMHA && !isFamilyFirst && !isInnerGroup)
 
-  if (isLocked && !isLoading) {
+  if (isLocked && !isLoading ) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
     return (
       <Locked
-        title="Select a specific client to view chatbot analytics"
-        texts={[
-          "This page provides analytics tailored to specific clients. Please select a client from the dropdown to view the relevant data."
-        ]}
+        title="Chatbot Analytics is currently unavailable for the selected account."
+        imageUrl={CHATBOT_ANALYTICS_BANNER}
       />
     )
   }

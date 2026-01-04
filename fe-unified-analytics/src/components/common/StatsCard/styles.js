@@ -70,3 +70,53 @@ export const TooltipText = styled.div`
   font-weight: 500;
   color: #fff;
 `;
+
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+export const InfoContainer = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+`;
+
+export const InfoTextContainer = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #252f3f;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  position: absolute;
+  top: 1.5rem;
+  left: 0rem;
+  width: 16rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  z-index: 5;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  ${(props) =>
+    !!props.screenWidth &&
+    props.screenWidth < DEVICE_SIZES_PX.MOBILE &&
+    "width: 12rem;"}
+`;
+
+export const InfoArrow = styled.div`
+  position: absolute;
+  top: 1.2rem;
+  left: 0.5rem;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #e2e8f0;
+  transform: rotateZ(180deg);
+`;

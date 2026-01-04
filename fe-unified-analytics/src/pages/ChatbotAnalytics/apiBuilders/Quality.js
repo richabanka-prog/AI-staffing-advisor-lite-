@@ -10,7 +10,7 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_quality_overview"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
 
@@ -36,7 +36,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
 
@@ -71,9 +71,9 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const chatbotPerformanceConfig = {
+const qualityConfig = {
   "showTitle": true,
-  "title": "Quality overview",
+  "title": "Quality",
   "titleAtTop": true,
   "singleRecord": true,
   "recordPosition": "last",
@@ -85,9 +85,9 @@ const chatbotPerformanceConfig = {
   "dataConfig": [
     {
       "title": "Candidate satisfaction score",
-      "valueKey": "Avg Rating",
+      "valueKey": "Candidate satisfaction score",
       "descriptionKey": "Avg Rating Diff",
-      "icon": "thumbUp",
+      "icon": "thumbUpDark",
       "additionalInfoKey": "Candidates",
       "type": "number",
       "diffType": "percentage",
@@ -99,7 +99,8 @@ const chatbotPerformanceConfig = {
       "descriptionKey": "Resolution Rate Diff",
       "icon": "win",
       "type": "percentage",
-      "diffType": "percentage"
+      "diffType": "percentage",
+      "infoText": "Percentage of conversations where the chatbot successfully helped candidates complete an application, schedule an interview, or get answers."
     },
     {
       "title": "Question answered",
@@ -128,6 +129,6 @@ export const QUALITY_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: StatListWithIconWidget,
-  downloadedFileName: "Chatbot Performance",
-  config: chatbotPerformanceConfig
+  downloadedFileName: "Quality overview",
+  config: qualityConfig
 }

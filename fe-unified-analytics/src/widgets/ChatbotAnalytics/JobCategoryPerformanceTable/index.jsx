@@ -1,8 +1,6 @@
 import React, { useMemo, useState, useEffect } from "react";
 
 import {
-  TableContainer,
-  ButtonsContainer,
   Header,
   TitleContainer,
   PaginationContainer,
@@ -11,27 +9,18 @@ import {
   Note,
   Subtitle,
   HeaderContainer,
+  JobCategoryPerformanceTableContainer,
 } from "./styles";
 
 import DataTable from "../../../components/common/DataTable";
 import Pagination from "../../../components/common/Pagination";
 import SearchBox from "../../../components/common/SearchBox";
 import Title from "../../../components/common/Title";
-import ColumnSelection from "../../../components/ColumnSelection";
-import Icon from "../../../components/common/Icon";
-import Modal from "../../../components/common/Modal";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
-import {
-  JOB_CATEGORY_TABLE_COLUMN_DEFAULTS,
-  JOB_CATEGORY_TABLE_DEFAULT_SELECTIONS,
-  getColumnsFromSelections,
-  parseColumnOrderByColumns,
-  parsePinnedColumns,
-  buildPayload,
-} from "./helpers";
+import { buildPayload, getColumns } from "./helpers";
 import { useFetchChatbotAnalyticsWidgetData } from "../../../api/chatbot";
-import Mixpanel from "../../../services/MixPanel";
 
 const JobCategoryPerformanceTable = ({
   data,
@@ -43,16 +32,11 @@ const JobCategoryPerformanceTable = ({
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
   const [searchText, setSearchText] = useState("");
-  const [isColumnSelectionOpen, toggleColumnSelection] = useState(false);
-  const [columnSelections, setColumnSelections] = useState(
-    JOB_CATEGORY_TABLE_DEFAULT_SELECTIONS
-  );
-  const [pinnedColumns, setPinnedColumns] = useState([]);
   const [searchApiEnabled, toggleSearchApi] = useState(false);
 
   const {
-    data: { data: { data: table = [] } = {} } = {},
-    isLoading: isJobCategoryTableLoading,
+    data: { data: { data: searchResults = [] } = {} } = {},
+    isLoading: isSearchLoading,
   } = useFetchChatbotAnalyticsWidgetData(
     buildPayload({
       widgetId,
@@ -64,62 +48,16 @@ const JobCategoryPerformanceTable = ({
 
   const filteredData = useMemo(() => {
     if (!searchText) return data;
-    const localResults = data.filter((item) =>
+    const localResults = data?.filter((item) =>
       item?.["Job Category"]?.toLowerCase().includes(searchText.toLowerCase())
     );
-    if (!localResults?.length) return table;
+    if (!localResults?.length) return searchResults;
     return localResults;
-  }, [JSON.stringify(data), searchText, JSON.stringify(table)]);
+  }, [data, searchText, searchResults]);
 
   const columns = useMemo(() => {
-    if (!config) return [];
-    return getColumnsFromSelections({
-      data,
-      config,
-      source: filters?.source,
-      selections: columnSelections,
-    });
-  }, [data, config, filters?.source, columnSelections]);
-
-  const columnsSelected = useMemo(() => {
-    if (!columnSelections) {
-      const defaultDimensions = JOB_CATEGORY_TABLE_COLUMN_DEFAULTS.dimensions;
-      let defaultMetrics = JOB_CATEGORY_TABLE_COLUMN_DEFAULTS.metrics.map(
-        (item) => ({
-          ...item,
-          options: item.options.map((opt) => ({
-            ...opt,
-            id: JSON.stringify(opt),
-          })),
-        })
-      );
-
-      return {
-        dimensions: defaultDimensions,
-        metrics: defaultMetrics,
-        order: parseColumnOrderByColumns({
-          dimensions: defaultDimensions,
-          metrics: defaultMetrics,
-          order: columnSelections?.order,
-        }),
-      };
-    }
-    // Use the actual columnSelections instead of defaults
-    const selectedDimensions =
-      columnSelections.dimensions ||
-      JOB_CATEGORY_TABLE_DEFAULT_SELECTIONS.dimensions;
-    let selectedMetrics =
-      columnSelections.metrics || JOB_CATEGORY_TABLE_DEFAULT_SELECTIONS.metrics;
-    return {
-      dimensions: selectedDimensions,
-      metrics: selectedMetrics,
-      order: parseColumnOrderByColumns({
-        dimensions: selectedDimensions,
-        metrics: selectedMetrics,
-        order: columnSelections?.order,
-      }),
-    };
-  }, [columnSelections]);
+    return getColumns(config, filteredData);
+  }, [config, filteredData]);
 
   useEffect(() => {
     if (!!searchText && !filteredData?.length) {
@@ -127,17 +65,12 @@ const JobCategoryPerformanceTable = ({
     } else {
       toggleSearchApi(false);
     }
-  }, [searchText, JSON.stringify(filteredData)]);
-
-  const handleColumnSelection = (selections) => {
-    setColumnSelections(selections);
-    toggleColumnSelection(false);
-  };
+  }, [searchText, filteredData?.length]);
 
   const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
 
   return (
-    <TableContainer>
+    <JobCategoryPerformanceTableContainer>
       <Header>
         <HeaderContainer>
           <TitleContainer>
@@ -155,43 +88,28 @@ const JobCategoryPerformanceTable = ({
             onChange={setSearchText}
             searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
           />
-          <ButtonsContainer>
-            <Icon
-              name="columns"
-              onClick={() => {
-                Mixpanel.trackEvent("Chatbot Analytics Columns Accessed");
-                toggleColumnSelection(true);
-              }}
-              style={{ cursor: "pointer" }}
-            />
-            <Icon
-              name="download-dark"
-              onClick={() => {
-                // TODO: Implement download functionality if needed
-                Mixpanel.trackEvent("Chatbot Analytics Download Accessed");
-              }}
-              style={{ cursor: "pointer" }}
-            />
-          </ButtonsContainer>
         </SubHeaderContainer>
       </Header>
-      {!!columns?.length && (
+      {!!columns?.length && !!filteredData?.length && (
         <TableWrapper>
           <DataTable
             data={filteredData || []}
             columns={columns}
             headerOptionsEnabled={false}
             page={page}
-            isLoading={isJobCategoryTableLoading}
+            isLoading={isSearchLoading}
             onPageCountChange={(count) => {
               setPageCount(count);
               setPage(1);
             }}
-            pinnedColumns={parsePinnedColumns(columnsSelected)}
-            onPinnedColumnsChange={setPinnedColumns}
+            tableAdditionalWidth={100}
           />
         </TableWrapper>
       )}
+      {(!filteredData?.length || !columns?.length) && 
+      
+        <WidgetEmptyState />
+      }
       {pageCount > 1 && !!data?.length && (
         <PaginationContainer>
           <Note>
@@ -207,25 +125,7 @@ const JobCategoryPerformanceTable = ({
           />
         </PaginationContainer>
       )}
-      {isColumnSelectionOpen && (
-        <Modal
-          position="center"
-          className="ColumnSelectionModal"
-          onClose={toggleColumnSelection}
-          modalDialogStyle={{ height: "100vh" }}
-        >
-          <ColumnSelection
-            dimensions={JOB_CATEGORY_TABLE_COLUMN_DEFAULTS.dimensions}
-            metrics={JOB_CATEGORY_TABLE_COLUMN_DEFAULTS.metrics}
-            selections={columnsSelected}
-            onSubmit={handleColumnSelection}
-            onClose={() => {
-              toggleColumnSelection(false);
-            }}
-          />
-        </Modal>
-      )}
-    </TableContainer>
+    </JobCategoryPerformanceTableContainer>
   );
 };
 

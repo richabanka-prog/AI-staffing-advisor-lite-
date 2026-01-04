@@ -48,6 +48,11 @@ export const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
 export const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
 export const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
 
+export const MIND_FIELD_ACCOUNT_ID = "a983e5e5-401f-418a-ba74-d01adf0b4a4b"
+export const MHA_ACCOUNT_ID = "8570311f-2714-4689-ad61-96c9ccfd53ae"
+export const FAMILY_FIRST_ACCOUNT_ID = "ae11daa0-d846-4fb7-808e-8214af8f937a"
+export const INERGROUP_ACCOUNT_ID = "089be35d-5aad-43e0-b44f-4267d49ee777"
+
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 
 export const STRING_SEPARATOR = "$$$"

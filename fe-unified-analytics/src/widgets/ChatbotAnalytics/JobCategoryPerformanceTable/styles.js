@@ -3,17 +3,15 @@ import { SearchBoxContainer } from "../../../components/common/SearchBox/styles"
 import { ThContainer } from "../../../components/common/Th/styles";
 import { EmptyContainer } from "../../../components/common/DataTable/styles";
 
-export const TableContainer = styled.div`
+export const JobCategoryPerformanceTableContainer = styled.div`
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
-  gap: 1rem;
+  gap: 1.5rem;
+  padding: 1rem;
+  height: 100%;
+  overflow: auto;
   flex: 1;
-
-  ${SearchBoxContainer} {
-    width: 80%;
-  }
 `;
 
 export const Header = styled.div`
@@ -124,3 +122,9 @@ export const Subtitle = styled.p`
   color: #718096;
 `;
 
+export const EmptyWidgetContainer = styled.div`
+  min-height: 20vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;

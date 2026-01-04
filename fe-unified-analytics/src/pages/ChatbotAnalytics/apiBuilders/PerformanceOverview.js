@@ -10,7 +10,7 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_performance_overview"
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
 
@@ -36,7 +36,7 @@ export const buildPayload = ({
 }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
-    ...advancedFilterOptions?.map((item) => item.filter),
+    ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
 
@@ -95,7 +95,8 @@ const performanceOverviewConfig = {
       "key": "Time Saved",
       "type": "percentage",
       "diffType": "reverse",
-      "parseType": "average"
+      "parseType": "average",
+      "infoText": "Total hours of manual effort replaced by the chatbot up to the interview scheduling stage."
     }
   ],
   "orientation": "vertical",
