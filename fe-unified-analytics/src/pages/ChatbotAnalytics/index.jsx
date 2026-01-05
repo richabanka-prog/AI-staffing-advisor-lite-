@@ -19,7 +19,7 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 
 import { useFetchChatbotAnalyticsWidgetData, useFetchChatbotAnalyticsWidgetsData } from "../../api/chatbot";
-import { CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS, MHA_ACCOUNT_ID, MIND_FIELD_ACCOUNT_ID, FAMILY_FIRST_ACCOUNT_ID, INERGROUP_ACCOUNT_ID } from "../../constants/AppConstants";
+import { CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
@@ -178,29 +178,13 @@ const ChatbotAnalytics = () => {
     }
   }, [apiDashboards])
 
-  const isMindField = useMemo(() => {
-    return globalFilters?.accountId === MIND_FIELD_ACCOUNT_ID;
-  }, [globalFilters])
-
-  const isMHA = useMemo(() => {
-    return globalFilters?.accountId === MHA_ACCOUNT_ID;
-  }, [globalFilters])
-
-  const isFamilyFirst = useMemo(() => {
-    return globalFilters?.accountId === FAMILY_FIRST_ACCOUNT_ID;
-  }, [globalFilters])
-
-  const isInnerGroup = useMemo(() => {
-    return globalFilters?.accountId === INERGROUP_ACCOUNT_ID;
-  }, [globalFilters])
-
   const isLocked = !products?.length ||
     !hierarchy ||
     !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
-    (!isMindField && !isMHA && !isFamilyFirst && !isInnerGroup)
+    !products.find(item => item.productKey === CHATBOT_ANALYTICS_IDENTIFIERS.productKey) ||
+    !hierarchy?.[CHATBOT_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID])
 
-  if (isLocked && !isLoading ) {
-    const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
+  if (isLocked && !isLoading) {
     return (
       <Locked
         title="Chatbot Analytics is currently unavailable for the selected account."

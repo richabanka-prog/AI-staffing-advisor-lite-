@@ -10,7 +10,8 @@ import {
   ADECCO_ACCOUNT_ID,
   ADECCO_SUBACCOUNT_ID,
   ADECCO_CLIENT_ID,
-  UNIFIED_VIEW_IDENTIFIERS
+  UNIFIED_VIEW_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS
 } from "../../../constants/AppConstants"
 import {
   CUSTOM_DASHBOARDS_ROUTE,
@@ -80,7 +81,7 @@ const SECTIONS = [
         isLocked: false
       },
       {
-        ...CRM_IDENTIFIERS,
+        ...CHATBOT_ANALYTICS_IDENTIFIERS,
         title: "Chatbot analytics",
         route: CHATBOT_ANALYTICS_ROUTE,
         icon: "hiring-analytics",
