@@ -45,12 +45,6 @@ const Schedules = () => {
   const [scheduleToDelete, setScheduleToDelete] = useState(null)
   const [productFilter, setProductFilter] = useState()
 
-  // useEffect(() => {
-  //   if (!!Object.keys(dashboards || {})?.length) {
-  //     setDashboards(dashboards);
-  //   }
-  // }, [dashboards, setDashboards])
-
   const {
     data: { data: schedules = [] } = {},
     isLoading: isSchedulesLoading

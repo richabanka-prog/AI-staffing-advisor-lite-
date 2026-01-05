@@ -12,31 +12,31 @@ import { parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
 
 export const isDataEmpty = (data, config) => {
   if (!data?.length || !config) return true
-  return data.every(item => !(item?.[config.yAxisTargetKey]?.[config.yAxisValueKey]))
+  return data.every(item => !(item?.[config.yAxisKey]))
 }
 
 const getLatestData = (data, config) => {
   if (!data?.length || !config) return []
   const latestMonth = data
-    .map(item => parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey]))
+    .map(item => parseDateToCurrentTimezone(item?.[config.dateKey]))
     .sort((a, b) => b - a)[0]
 
   return data
     .filter(item => {
-      const date = parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey])
+      const date = parseDateToCurrentTimezone(item?.[config.dateKey])
       return isSameMonth(date, latestMonth)
     })
 }
 
 const getCategories = (data, config) => {
-  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]))]
+  const uniqueData = [...new Set(data.map(item => item?.[config.xAxisKey]))]
   return uniqueData
 }
 
 export const getDescription = (data, config) => {
   if (!data?.length || !config) return ""
   const latestMonth = data
-    .map(item => parseDateToCurrentTimezone(item?.[config.dateTargetKey]?.[config.dateValueKey]))
+    .map(item => parseDateToCurrentTimezone(item?.[config.dateKey]))
     .sort((a, b) => b - a)[0]
 
   return `Market share data reflects up to ${format(latestMonth, "MMMM yyyy")}`
@@ -51,17 +51,13 @@ const parseChartData = (data, config, type) => {
   if (type === CHART_TYPES[0]) {
     const allCompetitors = []
     categories.forEach(category => {
-      const doesDataExist = latestData.find(item => item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category)
+      const doesDataExist = latestData.find(item => item?.[config.xAxisKey] === category)
       if (!!doesDataExist) {
         allCompetitors.push(doesDataExist)
       } else {
         allCompetitors.push({
-          [config.xAxisTargetKey]: {
-            [config.xAxisValueKey]: category
-          },
-          [config.yAxisTargetKey]: {
-            [config.yAxisValueKey]: 0
-          }
+          [config.xAxisKey]: category,
+          [config.yAxisKey]: 0
         })
       }
     })
@@ -69,8 +65,8 @@ const parseChartData = (data, config, type) => {
       {
         name: config.title,
         data: allCompetitors.map((item, index) => {
-          const x = item?.[config.xAxisTargetKey]?.[config.xAxisValueKey]
-          const y = item?.[config.yAxisTargetKey]?.[config.yAxisValueKey]
+          const x = item?.[config.xAxisKey]
+          const y = item?.[config.yAxisKey]
           const color = y === 0 ? "#A0AEC0" : config.colors[index % config.colors.length]
           return {
             name: x,
@@ -87,14 +83,14 @@ const parseChartData = (data, config, type) => {
     color: config?.colors[index],
     data: (() => {
       const allDates = [...new Set(data.map(item =>
-        Date.parse(item[config.dateTargetKey]?.[config.dateValueKey])
+        Date.parse(item[config.dateKey])
       ))].sort();
       return allDates.map(date => {
         const matchingPoint = data.find(item =>
-          item?.[config.xAxisTargetKey]?.[config.xAxisValueKey] === category &&
-          Date.parse(item[config.dateTargetKey]?.[config.dateValueKey]) === date
+          item?.[config.xAxisKey] === category &&
+          Date.parse(item[config.dateKey]) === date
         );
-        const y = (matchingPoint && matchingPoint[config.yAxisTargetKey]?.[config.yAxisValueKey]) || 0
+        const y = (matchingPoint && matchingPoint[config.yAxisKey]) || 0
         return {
           x: date,
           y

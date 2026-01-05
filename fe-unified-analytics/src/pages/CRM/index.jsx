@@ -90,11 +90,9 @@ const CRM = () => {
         useOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
     const combined = {
-      ...filters,
-      date: dateGlobal,
       useOldNewTable,
+      ...globalFilters,
       ...localFilters,
     }
     return combined

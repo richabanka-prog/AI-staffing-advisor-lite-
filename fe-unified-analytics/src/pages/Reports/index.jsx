@@ -473,7 +473,6 @@ const Reports = ({
       }
     }
     const {
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
       [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
       ...filters
     } = globalFilters

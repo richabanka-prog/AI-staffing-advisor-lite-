@@ -38,7 +38,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
       navigate(`${prevLocation}?${searchParams.toString()}`);
     }
     else {
-      navigate(`${defaultRoute.route}?${[LOOKER_FILTER_KEYS.DASHBOARD_ID]}=${defaultRoute.dashboardId}`);
+      navigate(`${defaultRoute.route}`);
     }
   }
 

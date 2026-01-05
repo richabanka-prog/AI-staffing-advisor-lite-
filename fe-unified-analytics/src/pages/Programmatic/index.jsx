@@ -218,7 +218,7 @@ export const Programmatic = ({
     if (!!details) {
       if (!!filters?.type && filters?.type === "View jobs") {
         const commonFilters = COMMON_GLOBAL_FILTERS
-          .filter(item => ![LOOKER_FILTER_KEYS.DASHBOARD_ID, LOOKER_FILTER_KEYS.AGENCY_ID].includes(item))
+          .filter(item => ![LOOKER_FILTER_KEYS.AGENCY_ID].includes(item))
           .reduce((acc, item) => ({ ...acc, ...(globalFilters[item] && { [item]: globalFilters[item] }) }), {})
         setJobGroupDetails({ ...details, ...commonFilters })
         return

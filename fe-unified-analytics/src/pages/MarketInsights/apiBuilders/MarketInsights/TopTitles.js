@@ -16,7 +16,6 @@ export const buildQueryKey = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -42,7 +41,6 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {

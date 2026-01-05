@@ -116,9 +116,9 @@ const SocialAnalytics = () => {
       );
 
     return {
-      ...globalFilters,
       useOldNewTable,
       weekStartDay: String(weekStart),
+      ...globalFilters,
       ...localFilters,
       ...combined
     };

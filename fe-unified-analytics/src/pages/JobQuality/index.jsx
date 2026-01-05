@@ -114,8 +114,8 @@ const JobQuality = () => {
       }
     }
     return {
-      ...globalFilters,
       useOldNewTable,
+      ...globalFilters,
     };
   }, [globalFilters]);
 

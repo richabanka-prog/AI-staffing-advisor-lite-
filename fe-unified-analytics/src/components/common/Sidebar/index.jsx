@@ -76,13 +76,6 @@ const Sidebar = ({
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams]);
-      // const dashboardId = !!opt.dashboardMapIdentifierKey
-      //   ? metadata?.dashboards[opt.dashboardMapIdentifierKey].id
-      //   : "";
-      // if (!!dashboardId) {
-      //   params[LOOKER_FILTER_KEYS.DASHBOARD_ID] =
-      //     metadata?.dashboards[opt.dashboardMapIdentifierKey].id;
-      // }
       if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
         delete params[LOOKER_FILTER_KEYS.FILTER_ID];
       }
@@ -95,9 +88,6 @@ const Sidebar = ({
         });
       }
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
-      // if (opt?.display === PREDICTIVE_ANALYTICS_IDENTIFIERS.display) {
-      //   Mixpanel.trackEvent("Predictive Analytics Clicked");
-      // }
       navigate({
         pathname: opt.route,
         search: urlSearchParams,

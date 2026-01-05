@@ -121,16 +121,14 @@ const CareerAndJobSite = () => {
         useOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
     const email = getItemFromLocalStorage(EMAIL_LS_KEY)
     const defaultCountry = (() => {
       const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
       return country?.defaultCountry || ""
     })()
     const combined = {
-      date: dateGlobal,
       useOldNewTable,
-      ...filters,
+      ...globalFilters,
       ...localFilters,
       ...(!!campaigns?.length && selectedTab === TAB_OPTIONS[0]?.title && { campaigns: JSON.stringify(processCampaignsAndSources({ entityList: campaigns, key: CAREER_SITE_CAMPAIGNS_KEY })) }),
       ...(!!sources?.length && selectedTab === TAB_OPTIONS[0]?.title && { sources: JSON.stringify(processCampaignsAndSources({ entityList: sources, key: CAREER_SITE_SOURCES_KEY })) }),

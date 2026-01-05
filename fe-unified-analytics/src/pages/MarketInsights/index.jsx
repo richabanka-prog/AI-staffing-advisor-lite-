@@ -202,11 +202,9 @@ const MarketInsights = () => {
         useOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
     const combined = {
-      date: dateGlobal,
       useOldNewTable,
-      ...filters,
+      ...globalFilters,
       ...(category && { category }),
       ...(location && { location }),
       ...localFilters,

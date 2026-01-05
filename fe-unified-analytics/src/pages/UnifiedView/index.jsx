@@ -74,10 +74,8 @@ const UnifiedView = () => {
         trendUseOldNewTable = "NEW"
       }
     }
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters
     const combined = {
-      ...filters,
-      date: dateGlobal,
+      ...globalFilters,
       useOldNewTable,
       trendUseOldNewTable,
       ...localFilters,
