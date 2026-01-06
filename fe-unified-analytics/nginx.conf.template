@@ -75,11 +75,11 @@ server {
     set ${DOLLAR}conversational_service_endpoint https://conversational-analytics-service.prod.joveo.com;
     set ${DOLLAR}conversational_service_endpoint_host conversational-analytics-service.prod.joveo.com;
 
-    set ${DOLLAR}media_planner_endpoint https://${SALES_MEDIA_PLANNER_LOCATION_SERVICE_URL}:443;
-    set ${DOLLAR}media_planner_endpoint_host ${SALES_MEDIA_PLANNER_LOCATION_SERVICE_URL};
+    # set ${DOLLAR}media_planner_endpoint https://${SALES_MEDIA_PLANNER_LOCATION_SERVICE_URL}:443;
+    # set ${DOLLAR}media_planner_endpoint_host ${SALES_MEDIA_PLANNER_LOCATION_SERVICE_URL};
 
-    set ${DOLLAR}ds_location_endpoint http://${DS_LOCATION_SERVICE_URL}:${DS_LOCATION_SERVICE_PORT};
-    set ${DOLLAR}ds_location_endpoint_host ${DS_LOCATION_SERVICE_URL};
+    # set ${DOLLAR}ds_location_endpoint http://${DS_LOCATION_SERVICE_URL}:${DS_LOCATION_SERVICE_PORT};
+    # set ${DOLLAR}ds_location_endpoint_host ${DS_LOCATION_SERVICE_URL};
 
     location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|mp4|woff2|woff|eot|ttf)${DOLLAR} {
         root /usr/share/nginx/html;
@@ -232,30 +232,30 @@ server {
         add_header X-Content-Type-Options "nosniff";
     }
     
-    location /smp/api/v1 {
-        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
-        add_header "Access-Control-Allow-Credentials" "true";
+    # location /smp/api/v1 {
+    #     add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+    #     add_header "Access-Control-Allow-Credentials" "true";
 
-        resolver ${RESOLVER};
-        rewrite ^/smp(.*) ${DOLLAR}1 break;
-        proxy_pass        ${DOLLAR}media_planner_endpoint;
-        proxy_set_header   Host             ${DOLLAR}media_planner_endpoint_host;
-        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
-        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
-        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
-        add_header X-Content-Type-Options "nosniff";
-    }
+    #     resolver ${RESOLVER};
+    #     rewrite ^/smp(.*) ${DOLLAR}1 break;
+    #     proxy_pass        ${DOLLAR}media_planner_endpoint;
+    #     proxy_set_header   Host             ${DOLLAR}media_planner_endpoint_host;
+    #     proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+    #     proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+    #     add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+    #     add_header X-Content-Type-Options "nosniff";
+    # }
 
-    location /get_countries_code {
-        add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
-        add_header "Access-Control-Allow-Credentials" "true";
+    # location /get_countries_code {
+    #     add_header "Access-Control-Allow-Origin" ${DOLLAR}http_origin;
+    #     add_header "Access-Control-Allow-Credentials" "true";
 
-        resolver ${RESOLVER};
-        proxy_pass        ${DOLLAR}ds_location_endpoint;
-        proxy_set_header   Host             ${DOLLAR}ds_location_endpoint_host;
-        proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
-        proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
-        add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
-        add_header X-Content-Type-Options "nosniff";
-    }
+    #     resolver ${RESOLVER};
+    #     proxy_pass        ${DOLLAR}ds_location_endpoint;
+    #     proxy_set_header   Host             ${DOLLAR}ds_location_endpoint_host;
+    #     proxy_set_header   X-Real-IP        ${DOLLAR}remote_addr;
+    #     proxy_set_header   X-Forwarded-For  ${DOLLAR}proxy_add_x_forwarded_for;
+    #     add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+    #     add_header X-Content-Type-Options "nosniff";
+    # }
 }
