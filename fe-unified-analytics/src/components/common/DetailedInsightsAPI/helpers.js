@@ -81,8 +81,14 @@ export const getConfig = (dashboardId) => {
 }
 
 export const getOrderedWidgets = (widgets) => {
+  if (!widgets?.length) return []
+  const filtered = widgets
+    .filter(widget => {
+      const map = Object.keys(DETAILED_INSIGHTS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+      return !!map
+    })
   const orderedWidgets = [
-    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+    ...new Set(filtered.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {
@@ -97,7 +103,6 @@ export const getOrderedWidgets = (widgets) => {
             ...map,
             widgetId: widget.widgetId,
             component,
-            // config: JSON.parse(widget.widgetConfig || "{}")
             config
           }
         })

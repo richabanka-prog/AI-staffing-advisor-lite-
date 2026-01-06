@@ -48,7 +48,7 @@ const CONVERSION_METRICS_ADDITIONAL_FILTERS = [
 
 export const buildConversionMetricsPayload = ({ filters, enabled = true }) => {
   const doesFiltersExist = Object.keys(filters || {})?.length
-  if (!doesFiltersExist || !filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+  if (!doesFiltersExist || !filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) {
     return {
       queryKey: null,
       payload: null,

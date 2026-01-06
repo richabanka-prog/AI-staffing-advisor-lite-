@@ -31,18 +31,18 @@ export const getLocalFilters = () => {
 
 export const getOrderedWidgets = (widgets) => {
   if (!widgets?.length) return []
+  const filtered = widgets
+    .filter(widget => {
+      const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+      return !!map
+    })
   const orderedWidgets = [
-    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+    ...new Set(filtered.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {
       const columns = widgets
         .filter(widget => widget.widgetPosition.row === row)
-        // .filter(widget => {
-        //   if (widget.widgetId.startsWith(JOB_HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey)) return type === "job"
-        //   if (widget.widgetId.startsWith(REGION_HEALTH_DISTRIBUTION_CONFIG_MAP.identifierKey)) return type === "region"
-        //   return true
-        // })
         .map(widget => {
           const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
 

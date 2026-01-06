@@ -54,8 +54,14 @@ export const getAdvancedFilterOptions = (campaigns) => {
 }
 
 export const getOrderedWidgets = (widgets) => {
+  if (!widgets?.length) return []
+  const filtered = widgets
+    .filter(widget => {
+      const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+      return !!map
+    })
   const orderedWidgets = [
-    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+    ...new Set(filtered.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {
@@ -67,8 +73,6 @@ export const getOrderedWidgets = (widgets) => {
             ...widget,
             ...WIDGETS_CONFIG_MAP[map],
             widgetId: widget.widgetId,
-            // config: JSON.parse(widget.widgetConfig || "{}")
-            // config: map?.config || {}
           }
         })
       return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
