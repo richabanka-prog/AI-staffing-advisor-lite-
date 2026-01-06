@@ -30,6 +30,7 @@ import { buildPayload, getConfig, getLocalFilters, getOrderedWidgets, parseDownl
 
 import Dialog from "../../components/common/Dialog";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../ChatbotAnalytics/ChatbotDetailedInsights/helpers";
+import Locked from "../../components/common/Locked";
 
 const CHATBOT_ANALYTICS_BANNER = "ChatbotAnalytics_banner.png"
 
