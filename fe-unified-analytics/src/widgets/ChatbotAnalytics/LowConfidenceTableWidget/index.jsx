@@ -7,6 +7,7 @@ import {
   TableContainer,
   PaginationContainer,
   Footer,
+  Note,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -29,6 +30,10 @@ const LowConfidenceTableWidget = ({
   const columns = useMemo(() => {
     return getColumns(config, data);
   }, [config, data]);
+
+  const totalRows = useMemo(() => {
+    return data?.length || 0;
+  }, [data?.length]);
 
   return (
     <LowConfidenceTableWidgetContainer>
@@ -67,6 +72,20 @@ const LowConfidenceTableWidget = ({
         {
           (pageCount > 1 && !!data?.length) && (
             <PaginationContainer>
+              <Note>
+                <strong>Note : </strong>
+                {(() => {
+                  const pageSize = 10;
+                  const displayedTotal = totalRows > 500 ? 500 : totalRows;
+                  const startRecord = (page - 1) * pageSize + 1;
+                  const endRecord = Math.min(page * pageSize, displayedTotal);
+                  
+                  if (totalRows > 500) {
+                    return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
+                  }
+                  return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
+                })()}
+              </Note>
               <Pagination
                 pageCount={pageCount}
                 currentPage={page}

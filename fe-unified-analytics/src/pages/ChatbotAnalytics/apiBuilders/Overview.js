@@ -81,7 +81,7 @@ const engagementOverviewConfig = {
     {
       title: "Total Conversations",
       metricKey: "Total Conversations",
-      icon: "search_green",
+      icon: "message",
       diffKey: "Total Conversations Diff",
       showDecimal: false,
       showDiffIcon: true,
@@ -91,7 +91,7 @@ const engagementOverviewConfig = {
     {
       title: "Applications",
       metricKey: "Applies",
-      icon: "settings",
+      icon: "cpc",
       diffKey: "Applies Diff",
       showDecimal: false,
       showDiffIcon: true,
@@ -111,7 +111,7 @@ const engagementOverviewConfig = {
     {
      title: "Average interaction time",
      metricKey: "Average Interaction Time (mins)",
-     icon: "cpc_blue",
+     icon: "clock-blue",
      diffKey: "Avg Interaction Time Diff",
      showDecimal: false,
      showDiffIcon: true,

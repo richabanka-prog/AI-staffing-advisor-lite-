@@ -39,6 +39,10 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
     yAxis: {
       title: {
         text: yAxisLabel || "",
+        style: {
+          color: '#718096',
+          fontSize: '12px',
+        },
       },
       min: 0,
       labels: {
@@ -64,6 +68,10 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
       lineWidth: 1,
       tickLength: 0,
       labels: {
+        style: {
+          color: '#718096',
+          fontSize: '12px',
+        },
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (timeFilter?.display === "Daily") {

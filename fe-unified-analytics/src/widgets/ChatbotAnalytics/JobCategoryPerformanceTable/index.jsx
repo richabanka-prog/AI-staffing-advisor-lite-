@@ -114,9 +114,17 @@ const JobCategoryPerformanceTable = ({
         <PaginationContainer>
           <Note>
             <strong>Note : </strong>
-            {`Showing the first ${
-              totalRows > 500 ? 500 : totalRows
-            } out of ${totalRows} records.`}
+            {(() => {
+              const pageSize = 10;
+              const displayedTotal = totalRows > 500 ? 500 : totalRows;
+              const startRecord = (page - 1) * pageSize + 1;
+              const endRecord = Math.min(page * pageSize, displayedTotal);
+              
+              if (totalRows > 500) {
+                return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
+              }
+              return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
+            })()}
           </Note>
           <Pagination
             pageCount={pageCount}

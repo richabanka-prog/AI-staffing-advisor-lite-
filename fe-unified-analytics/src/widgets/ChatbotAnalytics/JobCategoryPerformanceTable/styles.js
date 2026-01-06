@@ -8,7 +8,7 @@ export const JobCategoryPerformanceTableContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   height: 100%;
   overflow: auto;
   flex: 1;

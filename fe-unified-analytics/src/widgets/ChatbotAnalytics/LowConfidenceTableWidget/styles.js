@@ -53,7 +53,8 @@ export const Footer = styled.div`
 export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  width: 100%;
 `
 export const CampaignNameContainer = styled.div`
   display: flex;
@@ -73,3 +74,8 @@ export const CampaignName = styled.span`
    font-weight: 500;
    line-height: 20px;
 `;
+export const Note = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #6A7185;
+`

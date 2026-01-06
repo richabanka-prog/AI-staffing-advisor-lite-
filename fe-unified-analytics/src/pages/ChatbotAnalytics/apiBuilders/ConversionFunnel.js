@@ -1,4 +1,4 @@
-import HiringFunnelWidget from "../../../widgets/Programmatic/HiringFunnelWidget";
+import HiringFunnelWidget from "../../../widgets/ChatbotAnalytics/HiringFunnel";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -80,9 +80,12 @@ const conversionFunnelConfig = {
        "titleKey": "Funnel Metrics",
        "statKey": "Funnel Value",
        "conversionKey": "Conversion from previous state",
-       "dropKey": "Drop from previous state"
+       "dropKey": "Drop from previous state",
+       "diffSuffix": "from previous period",
+       "diffKey": "Funnel Value Diff"
    },
-   "viewMore": false
+   "viewMore": false,
+   "prevCurrentKey": "Prev Current",
 }
 
 export const CONVERSION_FUNNEL_CONFIG_MAP = {

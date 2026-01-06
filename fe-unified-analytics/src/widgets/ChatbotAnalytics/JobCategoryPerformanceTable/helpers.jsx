@@ -11,7 +11,7 @@ const NUMBER_TYPES = ["number", "percentage", "currency"];
 
 // Default columns configuration
 const DEFAULT_COLUMNS = [
-  { title: "Job Category", key: "Job Category", type: "text", size: 250 },
+  { title: "Job Category", key: "Title", type: "text", size: 250 },
   { title: "Apply Finish", key: "Apply Complete", type: "number", size: 150 },
   { title: "Apply Start", key: "Apply Start", type: "number", size: 150 },
   { title: "Conversations", key: "Conversations", type: "number", size: 150 },

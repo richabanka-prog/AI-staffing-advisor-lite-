@@ -161,7 +161,7 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
     chart: {
       type: 'line',
       height: config?.chartHeight || 180,
-      spacing: [20, 40, 0, 40],
+      spacing: [20, 0, 0, 0],
     },
     credits: {
       enabled: false,
@@ -172,6 +172,10 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
     yAxis: {
       title: {
         text: config?.yAxisLabel || "",
+        style: {
+          color: '#718096',
+          fontSize: '12px',
+        },
       },
       min: config?.yAxisMin || 0,
       max: config?.yAxisMax || null,
@@ -196,6 +200,10 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
       lineWidth: 1,
       tickLength: 0,
       labels: {
+        style: {
+          color: '#718096',
+          fontSize: '12px',
+        },
         formatter: function () {
           const d = parseDateToCurrentTimezone(this.value, "T");
           const day = d.getUTCDate();

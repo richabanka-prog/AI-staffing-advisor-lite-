@@ -3,8 +3,7 @@ import styled from "styled-components";
 export const EngagementComparisionWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
-  padding: 0.75rem 1.5rem;
+  gap: 0.75rem;
   background: #ffffff;
   border-radius: 0.5rem;
   flex: 1;
@@ -17,6 +16,7 @@ export const HeaderContainer = styled.div`
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  padding: 1rem 1.5rem 0 1.5rem;
 `;
 
 export const Header = styled.div`
@@ -40,6 +40,12 @@ export const ChartsContainer = styled.div`
   @media (max-width: 1024px) {
     flex-direction: column;
   }
+`;
+
+export const ChartContainer = styled.div`
+  flex: 1;
+  height: 100%;
+  padding: 0 1.5rem 1rem 1.5rem;
 `;
 
 export const BarChartSection = styled.div`

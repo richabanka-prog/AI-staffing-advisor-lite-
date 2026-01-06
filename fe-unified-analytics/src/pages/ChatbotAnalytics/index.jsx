@@ -12,26 +12,24 @@ import {
 } from "./styles";
 
 import Loader from "../../components/common/Loader";
-import Locked from "../../components/common/Locked";
-import Modal from "./../../components/common/Modal";
 import Subheader from "../../components/common/Subheader";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import Modal from "./../../components/common/Modal";
 
-import { useFetchChatbotAnalyticsWidgetData, useFetchChatbotAnalyticsWidgetsData } from "../../api/chatbot";
+import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
+import { useFetchChatbotAnalyticsWidgetsData } from "../../api/chatbot";
 import { CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { downloadWidget } from "../../services/apis";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
-import { buildPayload, getConfig, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
-import { downloadWidget } from "../../services/apis";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
-import { isAfter, isSameDay, startOfMonth, subMonths } from "date-fns";
+import { getSelectedEntityName } from "../../utils/searchHelpers";
 import ChatbotDetailedInsights from "./ChatbotDetailedInsights";
+import { buildPayload, getConfig, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 
-import { DOWNLOAD_FORMAT_OPTIONS } from "../ChatbotAnalytics/ChatbotDetailedInsights/helpers";
 import Dialog from "../../components/common/Dialog";
-import { getImageUrl } from "../../constants/ApiRoutes";
+import { DOWNLOAD_FORMAT_OPTIONS } from "../ChatbotAnalytics/ChatbotDetailedInsights/helpers";
 
 const CHATBOT_ANALYTICS_BANNER = "ChatbotAnalytics_banner.png"
 

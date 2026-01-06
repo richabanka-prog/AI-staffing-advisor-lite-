@@ -20,7 +20,7 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
   return {
     chart: {
       type: "bar",
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
+      height: getChartHeight(uiConfig?.width, config, 200, 220, 260),
     },
     credits: {
       enabled: false,
@@ -34,6 +34,10 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
     yAxis: {
       title: {
         enabled: false,
+        style: {
+          color: '#718096',
+          fontSize: '12px',
+        },
       },
       lineWidth: 0,
       lineColor: "#CBD5E0",
@@ -59,7 +63,13 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
       categories,
       gridLineWidth: 0,
       lineWidth: 1,
-      lineColor: "#CBD5E0"
+      lineColor: "#CBD5E0",
+      labels: {
+        style: {
+          color: '#718096',
+          fontSize: '12px',
+        },
+      },
     },
     tooltip: {
       useHTML: true,

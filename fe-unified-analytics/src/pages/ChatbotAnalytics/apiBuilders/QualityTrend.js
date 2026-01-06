@@ -74,7 +74,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 const qualityLineChartConfig = {
   "showTitle": true,
-  "title": "Quality",
+  "title": "Candidate experience quality",
   xAxisKey: "Period Type",
   color: "#525DC2",
   filters: [
@@ -116,7 +116,7 @@ const qualityLineChartConfig = {
   ],
   "showFilters": true,
   "showDayFilters": true,
-  "chartHeight": 380,
+  "chartHeight": 400,
   "spacingTop": 40,
   "filterTargets": [
     {

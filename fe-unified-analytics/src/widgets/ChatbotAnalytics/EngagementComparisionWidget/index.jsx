@@ -8,7 +8,8 @@ import {
   LineChartSection,
   ChartTitle,
   ChartHeader,
-  Header
+  Header,
+  ChartContainer
 } from './styles';
 import Title from '../../../components/common/Title';
 import Dropdown from '../../../components/common/Dropdown';
@@ -78,8 +79,10 @@ const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilter
             <ChartHeader>
               <ChartTitle>{config?.barChartTitle || ""}</ChartTitle>
             </ChartHeader>
-            {!!barChartData?.length && <Chart options={barChartOptions} />}
-            {!barChartData?.length && <WidgetEmptyState />}
+            <ChartContainer>
+              {!!barChartData?.length && <Chart options={barChartOptions} />}
+              {!barChartData?.length && <WidgetEmptyState />}
+            </ChartContainer>
           </BarChartSection>
           <LineChartSection>
             <ChartHeader style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0px 16px" }}>
@@ -95,8 +98,10 @@ const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilter
                 />
               )}
             </ChartHeader>
-            {!!lineChartData?.length && <Chart options={lineChartOptions} />}
-            {!lineChartData?.length && <WidgetEmptyState />}
+            <ChartContainer>
+              {!!lineChartData?.length && <Chart options={lineChartOptions} />}
+              {!lineChartData?.length && <WidgetEmptyState />}
+            </ChartContainer>
           </LineChartSection>
         </ChartsContainer>
       </Body>

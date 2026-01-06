@@ -89,7 +89,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
   return {
     chart: {
       type: "column",
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 250),
+      height: getChartHeight(uiConfig?.width, config, 200, 220, 270),
       spacing: [40, 40, 0, 0],
     },
     credits: {
@@ -121,6 +121,10 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
       title: {
         enabled: true,
         text: label,
+        style: {
+          color: '#718096',
+          fontSize: '12px',
+        },
       },
       lineWidth: 0,
       lineColor: "#CBD5E0",
@@ -257,6 +261,10 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
       lineWidth: 1,
       tickLength: 0,
       labels: {
+        style: {
+          color: '#718096',
+          fontSize: '12px',
+        },
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (timeFilter?.display === "Daily") {

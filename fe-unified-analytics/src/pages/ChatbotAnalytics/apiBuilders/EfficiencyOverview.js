@@ -72,9 +72,9 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const performanceConfig = {
+const efficiencyOverviewConfig = {
   "showTitle": true,
-  "title": "Performance",
+  "title": "Efficiency overview",
   xAxisKey: "Period Type",
   color: "#525DC2",
   filters: [
@@ -115,15 +115,16 @@ const performanceConfig = {
       "globalKey": "weekStartDay",
       "localKey": "weekStartDay"
     }
-  ]
+  ],
+  "chartHeight": 240,
 }
 
-export const PERFORMANCE_CONFIG_MAP = {
+export const EFFICIENCY_OVERVIEW_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: LineChartWidget,
-  downloadedFileName: "Performance",
-  config: performanceConfig
+  downloadedFileName: "Efficiency overview",
+  config: efficiencyOverviewConfig
 }
