@@ -249,6 +249,7 @@ const PersonaSelectionDropdown = ({
   const formattedRecruiters = useMemo(() => {
     return recruiters
       .map(recruiter => ({
+        id: recruiter.id || '',
         email: recruiter.email,
         name: formatNameFromEmail(recruiter.email)
       }))

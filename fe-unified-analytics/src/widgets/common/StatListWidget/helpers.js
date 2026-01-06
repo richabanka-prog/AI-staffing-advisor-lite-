@@ -20,8 +20,10 @@ export const parseStatList = ({
       let title = metric.title
       if (metric.riskyPercentKey) {
         const riskyPercent = current[metric.riskyPercentKey]
-        if (riskyPercent) {
-          title = `${metric.title} (${riskyPercent})`
+        if (riskyPercent !== null && riskyPercent !== undefined) {
+          // Round the risky percent value (convert decimal to percentage and round)
+          const roundedPercent = Math.round(riskyPercent * 100)
+          title = `${metric.title} (${roundedPercent}%)`
         }
       }
       
@@ -52,8 +54,10 @@ export const parseStatList = ({
     let title = metric.title
     if (metric.riskyPercentKey) {
       const riskyPercent = data?.[0]?.[metric.riskyPercentKey]
-      if (riskyPercent) {
-        title = `${metric.title} (${riskyPercent})`
+      if (riskyPercent !== null && riskyPercent !== undefined) {
+        // Round the risky percent value (convert decimal to percentage and round)
+        const roundedPercent = Math.round(riskyPercent * 100)
+        title = `${metric.title} (${roundedPercent}%)`
       }
     }
     

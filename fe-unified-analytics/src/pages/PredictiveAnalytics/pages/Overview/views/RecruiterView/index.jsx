@@ -102,7 +102,7 @@ const RecruiterView = ({ selectedPersona }) => {
       ...filters,
       useOldNewTable,
       weekStartDay: String(weekStart),
-      recruiterId: "LTAYLOR", // selectedPersona?.email || selectedPersona?.id || "",
+      recruiterId: selectedPersona?.id || "",
       entity: selectedPersona?.email || "",
       ...localFilters,
     };

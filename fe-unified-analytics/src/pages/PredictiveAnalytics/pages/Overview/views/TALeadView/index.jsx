@@ -68,7 +68,7 @@ const TALeadView = ({
               Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "488px" })
             ) : (
               <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, height: "488px", overflowY: "auto" }}
+                style={{ flex: widget.widgetPosition.width, maxHeight: "488px", overflowY: "auto" }}
                 key={widget.widgetId}
               >
                 <widget.Component
@@ -151,7 +151,7 @@ const TALeadView = ({
               Load(widget.widgetPosition.width, widget.widgetId, { height: "500px" })
             ) : (
               <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, height: "980px" }}
+                style={{ flex: widget.widgetPosition.width, maxHeight: "950px" }}
                 key={widget.widgetId}
               >
                 <widget.Component
@@ -169,7 +169,7 @@ const TALeadView = ({
               Load(widget.widgetPosition.width, widget.widgetId, { height: "500px" })
             ) : (
               <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, height: "980px" }}
+                style={{ flex: widget.widgetPosition.width, maxHeight: "950px" }}
                 key={widget.widgetId}
               >
                 <widget.Component

@@ -48,151 +48,27 @@ import {
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import Icon from "../../../../components/common/Icon";
 
-// Dummy data for Redeployment
-const DUMMY_REDEPLOYMENT_DATA = [
-  {
-    id: 1,
-    employeeName: "John Smith",
-    endDate: "12/12/2025",
-    daysLeft: 1,
-    currentRole: {
-      title: "Production Operator",
-      category: "Manufacturing",
-      client: "Tech Corp",
-      recruiter: "Smita Patel",
-    },
-    suggestedReassignment: {
-      title: "Manufacturing Technician",
-      category: "Assembler",
-      client: "Innovate Solutions",
-      reallocateTo: "Rajesh Bedi",
-    },
-  },
-  {
-    id: 2,
-    employeeName: "John Smith",
-    endDate: "12/12/2025",
-    daysLeft: 5,
-    currentRole: {
-      title: "Production Operator",
-      category: "Production",
-      client: "Tech Corp",
-      recruiter: "Smita Patel",
-    },
-    suggestedReassignment: {
-      title: "Manufacturing Technician",
-      category: "Manufacturing",
-      client: "Innovate Solutions",
-      reallocateTo: "Rajesh Bedi",
-    },
-  },
-  {
-    id: 3,
-    employeeName: "John Smith",
-    endDate: "12/12/2025",
-    daysLeft: 7,
-    currentRole: {
-      title: "Assembly Line Worker",
-      category: "Fabrication",
-      client: "Tech Corp",
-      recruiter: "Smita Patel",
-    },
-    suggestedReassignment: {
-      title: "Assembly Line Worker",
-      category: "Fabrication",
-      client: "Innovate Solutions",
-      reallocateTo: "Rajesh Bedi",
-    },
-  },
-  {
-    id: 4,
-    employeeName: "Emily Johnson",
-    endDate: "12/12/2025",
-    daysLeft: 15,
-    currentRole: {
-      title: "Quality Assurance Specialist",
-      category: "Quality Control",
-      client: "Tech Corp",
-      recruiter: "Alex Thompson",
-    },
-    suggestedReassignment: {
-      title: "Quality Assurance Engineer",
-      category: "Quality Control",
-      client: "Innovate Solutions",
-      reallocateTo: "Priya Verma",
-    },
-  },
-  {
-    id: 5,
-    employeeName: "Michael Lee",
-    endDate: "12/12/2025",
-    daysLeft: 30,
-    currentRole: {
-      title: "Logistics Coordinator",
-      category: "Logistics",
-      client: "Tech Corp",
-      recruiter: "Sara Mitchell",
-    },
-    suggestedReassignment: {
-      title: "Supply Chain Analyst",
-      category: "Logistics",
-      client: "Innovate Solutions",
-      reallocateTo: "Amir Khan",
-    },
-  },
-];
+// Helper function to format date from YYYY-MM-DD to MM/DD/YYYY
+const formatDate = (dateString) => {
+  if (!dateString) return 'N/A';
+  try {
+    const date = new Date(dateString);
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${month}/${day}/${year}`;
+  } catch (error) {
+    return dateString;
+  }
+};
 
-// Dummy data for Assignment End Tracker
-const DUMMY_ASSIGNMENT_END_DATA = [
-  {
-    id: 1,
-    employeeName: "John Smith",
-    jobCategory: "Manufacturing",
-    endDate: "12/12/2025",
-    daysLeft: 1,
-    currentRole: {
-      title: "Production Operator",
-      client: "Tech Corp",
-    },
-    recruiter: "Smita Patel",
-  },
-  {
-    id: 2,
-    employeeName: "Alex Johnson",
-    jobCategory: "Manufacturing",
-    endDate: "12/12/2025",
-    daysLeft: 1,
-    currentRole: {
-      title: "Production Operator",
-      client: "Tech Corp",
-    },
-    recruiter: "Smita Patel",
-  },
-  {
-    id: 3,
-    employeeName: "Emily Davis",
-    jobCategory: "Manufacturing",
-    endDate: "12/12/2025",
-    daysLeft: 1,
-    currentRole: {
-      title: "Production Operator",
-      client: "Tech Corp",
-    },
-    recruiter: "Smita Patel",
-  },
-  {
-    id: 4,
-    employeeName: "Michael Brown",
-    jobCategory: "Manufacturing",
-    endDate: "12/12/2025",
-    daysLeft: 1,
-    currentRole: {
-      title: "Production Operator",
-      client: "Tech Corp",
-    },
-    recruiter: "Smita Patel",
-  },
-];
+// Helper function to get title attribute for tooltip (only if value exists and is not 'N/A')
+const getTooltipTitle = (value) => {
+  if (!value || value === 'N/A' || value.trim() === '') {
+    return '';
+  }
+  return value;
+};
 
 const TABS = {
   REDEPLOYMENT: "redeployment",
@@ -202,39 +78,94 @@ const TABS = {
 const RedeploymentRadarWidget = ({ data, config }) => {
   const [activeTab, setActiveTab] = useState(TABS.REDEPLOYMENT);
 
-  // Use dummy data if no data provided
+  // Parse and transform API data for Redeployment
   const redeploymentData = useMemo(() => {
     const apiData = data?.redeployment;
-    // If apiData is empty array or undefined, use dummy data
-    if (!apiData || (Array.isArray(apiData) && apiData.length === 0)) {
-      return DUMMY_REDEPLOYMENT_DATA;
+    if (!apiData || !Array.isArray(apiData) || apiData.length === 0) {
+      return [];
     }
-    // Filter out items that don't have the required structure
-    const validData = apiData.filter(item => 
-      item && 
-      item.currentRole && 
-      item.suggestedReassignment &&
-      item.currentRole.title &&
-      item.suggestedReassignment.title
-    );
-    // If after filtering we have no valid items, use dummy data
-    return validData.length > 0 ? validData : DUMMY_REDEPLOYMENT_DATA;
+
+    try {
+      // The API response is an array with an object containing "Redeployment Opportunities" key
+      const responseObj = apiData[0];
+      const jsonString = responseObj?.["Redeployment Opportunities"];
+      
+      if (!jsonString) {
+        return [];
+      }
+
+      // Parse the JSON string
+      const parsedData = JSON.parse(jsonString);
+      
+      if (!Array.isArray(parsedData)) {
+        return [];
+      }
+
+      // Transform API data structure to component's expected structure
+      return parsedData.map((item, index) => ({
+        id: item.candidate_id || index + 1,
+        employeeName: item.candidate_name || 'N/A',
+        endDate: formatDate(item.assignment_end_date),
+        daysLeft: item.days_until_end || 0,
+        currentRole: {
+          title: item.current_role?.job_title || 'N/A',
+          category: item.current_role?.job_category || 'N/A',
+          client: item.current_role?.client || 'N/A',
+          recruiter: item.current_role?.recruiter_name || 'N/A',
+        },
+        suggestedReassignment: {
+          title: item.top_match?.job_title || 'N/A',
+          category: item.top_match?.job_category || 'N/A',
+          client: item.top_match?.client || 'N/A',
+          reallocateTo: item.top_match?.recruiter_name || 'N/A',
+        },
+      }));
+    } catch (error) {
+      console.error('Error parsing redeployment data:', error);
+      return [];
+    }
   }, [data]);
 
+  // Parse and transform API data for Assignment End Tracker
   const assignmentEndData = useMemo(() => {
     const apiData = data?.assignmentEnd;
-    // If apiData is empty array or undefined, use dummy data
-    if (!apiData || (Array.isArray(apiData) && apiData.length === 0)) {
-      return DUMMY_ASSIGNMENT_END_DATA;
+    if (!apiData || !Array.isArray(apiData) || apiData.length === 0) {
+      return [];
     }
-    // Filter out items that don't have the required structure
-    const validData = apiData.filter(item => 
-      item && 
-      item.currentRole &&
-      item.currentRole.title
-    );
-    // If after filtering we have no valid items, use dummy data
-    return validData.length > 0 ? validData : DUMMY_ASSIGNMENT_END_DATA;
+
+    try {
+      // The API response is an array with an object containing "Assignment End Tracker" or "Redeployment Opportunities" key
+      const responseObj = apiData[0];
+      const jsonString = responseObj?.["Assignment End Tracker"] || responseObj?.["Redeployment Opportunities"];
+      
+      if (!jsonString) {
+        return [];
+      }
+
+      // Parse the JSON string
+      const parsedData = JSON.parse(jsonString);
+      
+      if (!Array.isArray(parsedData)) {
+        return [];
+      }
+
+      // Transform API data structure to component's expected structure
+      return parsedData.map((item, index) => ({
+        id: item.candidate_id || index + 1,
+        employeeName: item.candidate_name || 'N/A',
+        jobCategory: item.current_role?.job_category || 'N/A',
+        endDate: formatDate(item.assignment_end_date),
+        daysLeft: item.days_until_end || 0,
+        currentRole: {
+          title: item.current_role?.job_title || 'N/A',
+          client: item.current_role?.client || 'N/A',
+        },
+        recruiter: item.current_role?.recruiter_name || 'N/A',
+      }));
+    } catch (error) {
+      console.error('Error parsing assignment end data:', error);
+      return [];
+    }
   }, [data]);
 
   const renderRedeploymentTab = () => {
@@ -266,14 +197,14 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               <SectionContainer>
                 <RoleInfo>
                   <RoleLabel>Current Role</RoleLabel>
-                  <RoleTitle>{item.currentRole?.title || 'N/A'}</RoleTitle>
+                  <RoleTitle title={getTooltipTitle(item.currentRole?.title)}>{item.currentRole?.title || 'N/A'}</RoleTitle>
                   <RoleMeta>
-                    <RoleMetaText>{item.currentRole?.category || 'N/A'}</RoleMetaText>
+                    <RoleMetaText title={getTooltipTitle(item.currentRole?.category)}>{item.currentRole?.category || 'N/A'}</RoleMetaText>
                     <Separator />
-                    <RoleMetaText>{item.currentRole?.client || 'N/A'}</RoleMetaText>
+                    <RoleMetaText title={getTooltipTitle(item.currentRole?.client)}>{item.currentRole?.client || 'N/A'}</RoleMetaText>
                   </RoleMeta>
                 </RoleInfo>
-                <RecruiterLabel>Recruiter : <RecruiterInfo>{item.currentRole?.recruiter || 'N/A'}</RecruiterInfo></RecruiterLabel>
+                <RecruiterLabel>Recruiter : <RecruiterInfo title={getTooltipTitle(item.currentRole?.recruiter)}>{item.currentRole?.recruiter || 'N/A'}</RecruiterInfo></RecruiterLabel>
               </SectionContainer>
               <ArrowIconContainer>
                 <Icon name="arrow-right" width={24} height={24} />
@@ -281,14 +212,14 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               <SectionContainer>
                 <RoleInfo>
                   <RoleLabel>Suggested Re-assignment</RoleLabel>
-                  <RoleTitle>{item.suggestedReassignment?.title || 'N/A'}</RoleTitle>
+                  <RoleTitle title={getTooltipTitle(item.suggestedReassignment?.title)}>{item.suggestedReassignment?.title || 'N/A'}</RoleTitle>
                   <RoleMeta>
-                    <RoleMetaText>{item.suggestedReassignment?.category || 'N/A'}</RoleMetaText>
+                    <RoleMetaText title={getTooltipTitle(item.suggestedReassignment?.category)}>{item.suggestedReassignment?.category || 'N/A'}</RoleMetaText>
                     <Separator />
-                    <RoleMetaText>{item.suggestedReassignment?.client || 'N/A'}</RoleMetaText>
+                    <RoleMetaText title={getTooltipTitle(item.suggestedReassignment?.client)}>{item.suggestedReassignment?.client || 'N/A'}</RoleMetaText>
                   </RoleMeta>
                 </RoleInfo>
-                <RecruiterLabel>Reallocate to : <RecruiterInfo>{item.suggestedReassignment?.reallocateTo || 'N/A'}</RecruiterInfo></RecruiterLabel>
+                <RecruiterLabel>Reallocate to : <RecruiterInfo title={getTooltipTitle(item.suggestedReassignment?.reallocateTo)}>{item.suggestedReassignment?.reallocateTo || 'N/A'}</RecruiterInfo></RecruiterLabel>
               </SectionContainer>
             </CardDetails>
           </RedeploymentCard>
@@ -334,7 +265,7 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               </NameColumn>
               <RightColumnsContainer>
                 <CategoryColumn>
-                  <ColumnValue>{item.jobCategory}</ColumnValue>
+                  <ColumnValue title={getTooltipTitle(item.jobCategory)}>{item.jobCategory}</ColumnValue>
                 </CategoryColumn>
                 <DateColumn>
                   <ColumnValue>{item.endDate}</ColumnValue>
@@ -348,10 +279,10 @@ const RedeploymentRadarWidget = ({ data, config }) => {
             </AssignmentEndRow>
             <AssignmentEndDetails>
               <RoleLabel>Current Role</RoleLabel>
-              <CurrentRoleTitle>
-                {item.currentRole?.title || 'N/A'} <CurrentRoleClient>@{item.currentRole?.client || 'N/A'}</CurrentRoleClient>
+              <CurrentRoleTitle title={getTooltipTitle(item.currentRole?.title)}>
+                {item.currentRole?.title || 'N/A'} <CurrentRoleClient title={getTooltipTitle(item.currentRole?.client)}>@{item.currentRole?.client || 'N/A'}</CurrentRoleClient>
               </CurrentRoleTitle>
-              <RecruiterLabel>From Recruiter <RecruiterInfo>{item.recruiter || 'N/A'}</RecruiterInfo></RecruiterLabel>
+              <RecruiterLabel>From Recruiter <RecruiterInfo title={getTooltipTitle(item.recruiter)}>{item.recruiter || 'N/A'}</RecruiterInfo></RecruiterLabel>
             </AssignmentEndDetails>
           </AssignmentEndCard>
         ))}

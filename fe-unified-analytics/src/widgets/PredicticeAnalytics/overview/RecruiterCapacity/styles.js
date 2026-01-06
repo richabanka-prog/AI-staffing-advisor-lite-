@@ -232,12 +232,13 @@ export const UtilizationCell = styled.div`
 `;
 
 export const ProgressBarWrapper = styled.div`
-  flex: 1 1 0;
+  width: 120px;
   height: 6px;
   position: relative;
   background: #E8EAF6;
   overflow: hidden;
   border-radius: 32px;
+  flex-shrink: 0;
 `;
 
 export const ProgressBarFill = styled.div`
@@ -247,7 +248,11 @@ export const ProgressBarFill = styled.div`
   position: absolute;
   background: ${props => props.color || "#D32F2F"};
   border-radius: 32px;
-  width: ${props => props.width || "0%"};
+  width: ${props => {
+    const percentage = parseFloat(props.width) || 0;
+    // Cap at 100% if utilization is >= 100
+    return percentage >= 100 ? "100%" : `${percentage}%`;
+  }};
 `;
 
 export const UtilizationPercentage = styled.span`
@@ -257,6 +262,8 @@ export const UtilizationPercentage = styled.span`
   font-weight: 400;
   line-height: 18px;
   white-space: nowrap;
+  min-width: 45px;
+  flex-shrink: 0;
 `;
 
 export const OrdersColumn = styled.div`

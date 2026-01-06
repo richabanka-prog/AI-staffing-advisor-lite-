@@ -38,9 +38,9 @@ const StatListWidget = ({
                   const isEvenPosition = (index + 1) % 2 === 0;
                   const backgroundColor = isEvenPosition ? '#F7FAFC' : undefined;
                   
-                  // Add dummy subtext only for first card
-                  const subtext = index === 0 ? '2 from last month' : item.subtext;
-                  const changeIcon = index === 0 ? 'arrow-down-solid' : item.changeIcon;
+                  // Use subtext from API data
+                  const subtext = item.subtext;
+                  const changeIcon = item.changeIcon;
 
                   return (
                     <Card

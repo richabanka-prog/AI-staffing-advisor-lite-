@@ -36,8 +36,8 @@ const TimeProbabilityWidget = ({
                   // Check if value is N/A (data is null/undefined)
                   const isValueNA = item.value === "N/A" || item.value === null || item.value === undefined;
                   
-                  // Use subtext for each card
-                  const subtext = item.subtext || "2 from last month";
+                  // Use subtext from API data
+                  const subtext = item.subtext;
                   // Default to arrow-up icon if subtext exists but no changeIcon
                   const changeIcon = item.changeIcon || (subtext ? 'arrow-down-solid' : null);
 

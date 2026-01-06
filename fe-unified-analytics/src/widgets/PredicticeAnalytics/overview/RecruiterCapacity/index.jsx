@@ -104,8 +104,12 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
   // Initialize groupBy from filters or default to "client"
   const getInitialGroupBy = () => {
     if (filters?.recruiterCapacityParam) {
-      const option = GROUP_BY_OPTIONS.find(opt => opt.filterValue === filters.recruiterCapacityParam);
-      if (option) return option;
+      // Check for camelCase values (costCenter, jobCategory, jobType) first
+      const optionById = GROUP_BY_OPTIONS.find(opt => opt.id === filters.recruiterCapacityParam);
+      if (optionById) return optionById;
+      // Fallback to filterValue for client, region, branch
+      const optionByFilterValue = GROUP_BY_OPTIONS.find(opt => opt.filterValue === filters.recruiterCapacityParam);
+      if (optionByFilterValue) return optionByFilterValue;
     }
     return GROUP_BY_OPTIONS.find(opt => opt.id === "client") || GROUP_BY_OPTIONS[0];
   };
@@ -118,14 +122,24 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
   const handleGroupByChange = (option) => {
     setGroupBy(option);
     if (onFilterChange) {
-      onFilterChange({ field: "recruiterCapacityParam", value: option.filterValue });
+      // Use camelCase (option.id) for costCenter, jobCategory, jobType
+      // Use filterValue for client, region, branch
+      const value = option.id === "costCenter" || option.id === "jobCategory" || option.id === "jobType" 
+        ? option.id 
+        : option.filterValue;
+      onFilterChange({ field: "recruiterCapacityParam", value });
     }
   };
 
   // Initialize filter on mount if not set
   useEffect(() => {
     if (!filters?.recruiterCapacityParam && onFilterChange) {
-      onFilterChange({ field: "recruiterCapacityParam", value: groupBy.filterValue });
+      // Use camelCase (groupBy.id) for costCenter, jobCategory, jobType
+      // Use filterValue for client, region, branch
+      const value = groupBy.id === "costCenter" || groupBy.id === "jobCategory" || groupBy.id === "jobType" 
+        ? groupBy.id 
+        : groupBy.filterValue;
+      onFilterChange({ field: "recruiterCapacityParam", value });
     }
   }, []);
 
@@ -295,6 +309,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             </TableHeaderWithIcons>
             {tableData.map((row, index) => {
               const utilization = row.utilization || 0;
+              const roundedUtilization = parseFloat(utilization.toFixed(1));
               const color = getUtilizationColor(utilization);
               const width = `${utilization}%`;
               return (
@@ -302,7 +317,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
                   <ProgressBarWrapper>
                     <ProgressBarFill color={color} width={width} />
                   </ProgressBarWrapper>
-                  <UtilizationPercentage>{utilization}%</UtilizationPercentage>
+                  <UtilizationPercentage>{roundedUtilization}%</UtilizationPercentage>
                 </UtilizationCell>
               );
             })}
