@@ -7,6 +7,7 @@ import {
 export const BETA_TEXT = "We are improving the way to calculate jobs compensation. If you have any feedback to share, "
 
 export const getOrderedWidgets = (widgets) => {
+  if (!widgets?.length) return []
   const orderedWidgets = [
     ...new Set(widgets.map(widget => widget.widgetPosition.row))
   ]
@@ -29,7 +30,6 @@ export const getOrderedWidgets = (widgets) => {
             ...map,
             widgetId: widget.widgetId,
             component,
-            // config: JSON.parse(widget.widgetConfig || "{}")
             config
           }
         })
