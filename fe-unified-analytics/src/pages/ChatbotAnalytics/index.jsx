@@ -177,20 +177,20 @@ const ChatbotAnalytics = () => {
     }
   }, [apiDashboards])
 
-  // const isLocked = !products?.length ||
-  //   !hierarchy ||
-  //   !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
-  //   !products.find(item => item.productKey === CHATBOT_ANALYTICS_IDENTIFIERS.productKey) ||
-  //   !hierarchy?.[CHATBOT_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID])
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === CHATBOT_ANALYTICS_IDENTIFIERS.productKey) ||
+    !hierarchy?.[CHATBOT_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID])
 
-  // if (isLocked && !isLoading) {
-  //   return (
-  //     <Locked
-  //       title="Chatbot Analytics is currently unavailable for the selected account."
-  //       imageUrl={CHATBOT_ANALYTICS_BANNER}
-  //     />
-  //   )
-  // }
+  if (isLocked && !isLoading) {
+    return (
+      <Locked
+        title="Chatbot Analytics is currently unavailable for the selected account."
+        imageUrl={CHATBOT_ANALYTICS_BANNER}
+      />
+    )
+  }
 
   if (!apiDashboards?.chatbotAnalytics?.main?.length) return null
 
