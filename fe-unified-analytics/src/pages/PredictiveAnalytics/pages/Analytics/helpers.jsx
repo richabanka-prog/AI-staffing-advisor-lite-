@@ -319,7 +319,7 @@ export const getOrderedWidgets = (widgets) => {
   ]
     .sort((a, b) => a - b)
     .map(row => {
-      const columns = widgets
+      const columns = filteredWidgets
         .filter(widget => widget.widgetPosition.row === row)
         .map(widget => {
           const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
