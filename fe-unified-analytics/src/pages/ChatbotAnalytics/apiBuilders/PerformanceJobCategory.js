@@ -73,8 +73,9 @@ export const buildFilterProps = ({ filters, config }) => {
 
 const performanceJobCategoryConfig = {
   "showTitle": true,
-  "title": "Performance by job category",
+  "title": "Performance by job title",
   "subtitle": "Detailed breakdown of chatbot effectiveness across different categories",
+  "searchKey": "Job Title",
   filterTargets: []
 }
 

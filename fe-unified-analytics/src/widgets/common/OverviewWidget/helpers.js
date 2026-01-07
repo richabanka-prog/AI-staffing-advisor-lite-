@@ -1,5 +1,6 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
 import { UNITS_CONFIG } from "../../../constants/Units";
+import { parseMinutesForLabel } from "../../../utils/dateHelpers";
 import { convertNegativePercentageToPositive, formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey } from "../../../utils/helpers";
 
 const getDiffValue = (diffValue, diffType) => {
@@ -55,7 +56,12 @@ export const parseOverviewData = (data, config) => {
         currency: currencyKey,
         minDecimalNo: item?.showDecimal ? 2 : 0,
       }),
-      actualValue: data[item?.metricKey],
+      actualValue: getActualValue({
+        column: item.metricKey,
+        value: data[item?.metricKey],
+        currency: currencyKey,
+        minDecimalNo: item?.showDecimal ? 2 : 0,
+      }),
       icon: item?.icon || item.title.toLowerCase()
     }
     return {
@@ -76,3 +82,14 @@ export const getStats = (data, config) => {
   }
   return data[1];
 };
+
+export const getActualValue = ({
+  column,
+  value,
+}) => {
+  // edge case for time
+  if (column.toLocaleLowerCase().includes("time")) {
+    return parseMinutesForLabel(value)
+  }
+  return value;
+}

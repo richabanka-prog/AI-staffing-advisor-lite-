@@ -73,7 +73,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 const performanceOverviewConfig = {
   "showTitle": true,
-  "title": "Performance overview (speed)",
+  "title": "Performance overview",
   "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
@@ -100,6 +100,12 @@ const performanceOverviewConfig = {
     }
   ],
   "orientation": "vertical",
+  "tooltipStyle": {
+    color: "#718096",
+    arrowColor: "#FFF",
+    backgroundColor: "#FFF",
+    position: "bottom"
+  }
 }
 
 export const PERFORMANCE_OVERVIEW_CONFIG_MAP = {
@@ -108,6 +114,6 @@ export const PERFORMANCE_OVERVIEW_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: StatListWithChartWidget,
-  downloadedFileName: "Performance Overview",
+  downloadedFileName: "Performance overview",
   config: performanceOverviewConfig
 }

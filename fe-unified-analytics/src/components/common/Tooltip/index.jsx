@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { TooltipContainer, TooltipContent, TooltipTarget, Box } from './styles';
 
 const Tooltip = ({
-	text, position = 'top', children, ...props
+	text, position = 'top', children, tooltipStyle = {}, ...props
 }) => {
 	const [isHovering, toggleHovering] = useState(false);
 
@@ -23,25 +23,31 @@ const Tooltip = ({
 
 	if (text) {
 		return (
-			<TooltipContainer {...props}>
-				<TooltipTarget
-					role="none"
-					onMouseEnter={showTooltip}
-					onMouseLeave={hideTooltip}
-					onClick={hideTooltip}
-					onBlur={hideTooltip}
-				>
-					{children}
-				</TooltipTarget>
-				{
-					isHovering && (
-						<TooltipContent className={`content-${position}`}>
-							<Box className={`box-${position}`}>{text}</Box>
-						</TooltipContent>
-					)
-				}
-			</TooltipContainer>
-		);
+      <TooltipContainer {...props}>
+        <TooltipTarget
+          role="none"
+          onMouseEnter={showTooltip}
+          onMouseLeave={hideTooltip}
+          onClick={hideTooltip}
+          onBlur={hideTooltip}
+        >
+          {children}
+        </TooltipTarget>
+        {isHovering && (
+          <TooltipContent className={`content-${position}`}>
+            <Box
+              className={`box-${position}`}
+              style={{
+                ...tooltipStyle,
+                "--arrowColor": tooltipStyle?.arrowColor || "#353535",
+              }}
+            >
+              {text}
+            </Box>
+          </TooltipContent>
+        )}
+      </TooltipContainer>
+    );
 	}
 
 	return <>{children}</>;

@@ -1,4 +1,4 @@
-import HiringFunnelWidget from "../../../widgets/ChatbotAnalytics/HiringFunnel";
+import HiringFunnelWidget from "../../../widgets/Programmatic/HiringFunnelWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -86,6 +86,7 @@ const conversionFunnelConfig = {
    },
    "viewMore": false,
    "prevCurrentKey": "Prev Current",
+   "showDiff" : true,
 }
 
 export const CONVERSION_FUNNEL_CONFIG_MAP = {
@@ -94,7 +95,7 @@ export const CONVERSION_FUNNEL_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: HiringFunnelWidget,
-  downloadedFileName: "Conversion Funnel",
+  downloadedFileName: "Conversion funnel",
   config: conversionFunnelConfig
 }
   

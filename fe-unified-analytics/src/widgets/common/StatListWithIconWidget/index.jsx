@@ -52,6 +52,7 @@ const StatListWithIconWidget = ({ data, config, uiConfig, onDownload }) => {
               iconWidth={config?.iconWidth}
               titleAtTop={config?.titleAtTop}
               infoText={item.infoText}
+              tooltipStyle={config?.tooltipStyle || {}}
             />
           ))}
         </StatsContainer>

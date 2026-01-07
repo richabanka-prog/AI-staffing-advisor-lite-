@@ -89,6 +89,6 @@ export const CHATBOT_ACTIVITIES_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: BarChartWidget,
-  downloadedFileName: "Chatbot Activities",
+  downloadedFileName: "Popular chatbot activities",
   config: chatbotActivitiesConfig
 }

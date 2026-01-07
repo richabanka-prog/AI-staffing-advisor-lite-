@@ -102,6 +102,10 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
+      outside: true,
+      style: {
+        zIndex: 1000,
+      },
       formatter: function () {
         const percentage = this.point.percentage.toFixed(1);
         return renderToStaticMarkup(

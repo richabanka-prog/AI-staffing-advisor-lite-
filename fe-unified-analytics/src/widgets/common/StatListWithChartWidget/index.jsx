@@ -69,6 +69,7 @@ const StatListWithChartWidget = ({
                   titleAtTop
                   showActualValueOnHover={true}
                   infoText={item.infoText}
+                  tooltipStyle={config?.tooltipStyle || {}}
                 />
               </StatsContainer>
               <ChartContainer orientation={orientation}>

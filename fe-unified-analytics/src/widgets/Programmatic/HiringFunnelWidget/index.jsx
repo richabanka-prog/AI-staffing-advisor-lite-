@@ -12,6 +12,11 @@ import {
   Value,
   InfoContainer,
   Arrow,
+  DropContainer,
+  DropValue,
+  DiffContainer,
+  DiffValue,
+  ValueContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -21,6 +26,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Tooltip from "../../../components/common/Tooltip";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import Chart from "../../../components/common/Chart";
+import Icon from "../../../components/common/Icon";
 
 import {
   constructFunnelChart,
@@ -47,7 +53,8 @@ const HiringFunnelWidget = ({
         return null;
       }
 
-      const parsed = parseFunnelData(data, config?.dataConfig, filters?.sortOrder);
+      const currentData = (config?.prevCurrentKey && config?.showDiff) ? data.filter(item => item[config?.prevCurrentKey] === "Current") : data;
+      const parsed = parseFunnelData(currentData, config?.dataConfig, filters?.sortOrder);
       const stats = parsed.stats;
       const options = constructFunnelChart(parsed.parsedData, config, uiConfig);
 
@@ -63,88 +70,93 @@ const HiringFunnelWidget = ({
   return (
     <HiringFunnelContainer>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config.title} />
-        }
-        {
-          !!onDownload && <WidgetDownload onDownload={onDownload} />
-        }
+        {!!config?.showTitle && <Title text={config.title} />}
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          !!chartData?.stats?.length && (
-            <StatsContainer
-              screenWidth={uiConfig?.width}
-              isNormalWidget={!!config?.viewMore}
-            >
-              {
-                !!chartData?.stats && (
-
-                  chartData.stats.map((stat, index, self) => (
-                    <Stats key={stat.title}>
-                      <Tooltip text={stat.title} position="bottom">
-                        <Title
-                          title={stat.title}
-                          text={stat.title}
-                          styles={getTitleStyles(self.length)}
-                        />
-                      </Tooltip>
-                      {stat.value !== 0 ? (
+        {!!chartData?.stats?.length && (
+          <StatsContainer
+            screenWidth={uiConfig?.width}
+            isNormalWidget={!!config?.viewMore}
+          >
+            {!!chartData?.stats &&
+              chartData.stats.map((stat, index, self) => (
+                <Stats key={stat.title}>
+                  <Tooltip text={stat.title} position="bottom">
+                    <Title
+                      title={stat.title}
+                      text={stat.title}
+                      styles={getTitleStyles(self.length)}
+                    />
+                  </Tooltip>
+                  {stat.value !== 0 ? (
+                    <>
+                      {!!config?.showDiff ? (
+                        <>
+                          <ValueContainer>
+                            <Value>{stat.value.toLocaleString("en-US")}</Value>
+                            {index !== 0 && !!stat.drop && (
+                              <DropContainer>
+                                <Icon name="arrow-down-red" />
+                                <DropValue>{stat?.drop}</DropValue>
+                              </DropContainer>
+                            )}
+                          </ValueContainer>
+                          {!!stat.diffValue && (
+                            <DiffContainer>
+                              <Icon name={stat?.diffIcon} />
+                              <DiffValue>{stat.diffValue}</DiffValue>
+                            </DiffContainer>
+                          )}
+                        </>
+                      ) : (
                         <>
                           <Value>{stat.value.toLocaleString("en-US")}</Value>
                           {index !== 0 ? <Stat>{stat.drop}</Stat> : null}
                         </>
-                      ) : (
-                        <EmptyText text="No data" style={{ width: "max-content" }} />
                       )}
-                    </Stats>
-                  ))
-                )
-              }
-            </StatsContainer>
-          )
-        }
-        {
-          !!chartData?.options && <Chart options={chartData.options} />
-        }
-        {
-          !chartData && <WidgetEmptyState />
-        }
+                    </>
+                  ) : (
+                    <EmptyText
+                      text="No data"
+                      style={{ width: "max-content" }}
+                    />
+                  )}
+                </Stats>
+              ))}
+          </StatsContainer>
+        )}
+        {!!chartData?.options && <Chart options={chartData.options} />}
+        {!chartData && <WidgetEmptyState />}
       </Body>
       <Footer>
-        {
-          (!!config?.viewMore && !isNullData(data, config) && !!chartData) && (
-            <DetailedInsightsContainer
-              onMouseEnter={() => {
-                if (filters?.isViewMoreDisabled) {
-                  toggleInfo(true);
-                }
-              }}
-              onMouseLeave={() => {
-                if (filters?.isViewMoreDisabled) {
-                  toggleInfo(false);
-                }
-              }}
-              onClick={() => {
-                if (!filters?.isViewMoreDisabled) {
-                  onDetailedInisights();
-                }
-              }}
-            >
-              {
-                isInfoOpen && (
-                  <>
-                    <InfoContainer>
-                      {VIEW_MORE_DISABLED_TEXT}
-                    </InfoContainer>
-                    <Arrow />
-                  </>
-                )
+        {!!config?.viewMore && !isNullData(data, config) && !!chartData && (
+          <DetailedInsightsContainer
+            onMouseEnter={() => {
+              if (filters?.isViewMoreDisabled) {
+                toggleInfo(true);
               }
-              <DetailedInsights disabled={!!filters?.isViewMoreDisabled} />
-            </DetailedInsightsContainer>
-          )
-        }
+            }}
+            onMouseLeave={() => {
+              if (filters?.isViewMoreDisabled) {
+                toggleInfo(false);
+              }
+            }}
+            onClick={() => {
+              if (!filters?.isViewMoreDisabled) {
+                onDetailedInisights();
+              }
+            }}
+          >
+            {isInfoOpen && (
+              <>
+                <InfoContainer>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
+                <Arrow />
+              </>
+            )}
+            <DetailedInsights disabled={!!filters?.isViewMoreDisabled} />
+          </DetailedInsightsContainer>
+        )}
       </Footer>
     </HiringFunnelContainer>
   );

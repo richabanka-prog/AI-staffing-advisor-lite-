@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { convertNegativePercentageToPositive, formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 
 export const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
@@ -19,6 +19,17 @@ const COMPLETE_DATA_COLORS = [
   "#85CB8B",
   "#C5E08C",
 ];
+
+const getDiffIcon = (value) => {
+  if (!value) return "";
+  if (value > 0) {
+    return "greenUp";
+  }
+  if (value < 0) {
+    return "redDown";
+  }
+  return null;
+};
 
 export const getTitleStyles = (count) => {
   if (count <= 4) return {}
@@ -44,11 +55,26 @@ export const parseFunnelData = (data, config, sortOrder) => {
       return indexA - indexB;
     });
   }
+  console.log({ data });
   return {
     stats: data.map((item) => ({
       title: item[config.titleKey],
       value: item[config.statKey],
-      drop: typeof (item?.[config.dropKey]) === "string" ? (item?.[config.dropKey]?.includes("%") ? `${item[config.dropKey]} drop` : item[config.dropKey]) : item?.[config.dropKey],
+      drop: config?.showDiff
+        ? item?.[config?.dropKey]
+        : typeof item?.[config.dropKey] === "string"
+        ? item?.[config.dropKey]?.includes("%")
+          ? `${item[config.dropKey]} drop`
+          : item[config.dropKey]
+        : item?.[config.dropKey],
+      diffIcon: getDiffIcon(item?.[config?.diffKey]),
+      diffValue: `${
+        item?.[config?.diffKey]
+          ? convertNegativePercentageToPositive(
+              (item?.[config?.diffKey] * 100).toFixed(2)
+            ) + "%"
+          : "No change"
+      } ${config?.diffSuffix}`,
     })),
     parsedData: data.map((item) => ({
       name: item[config.titleKey],

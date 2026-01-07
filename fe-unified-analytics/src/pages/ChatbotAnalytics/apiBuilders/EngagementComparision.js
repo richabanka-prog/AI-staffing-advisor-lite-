@@ -89,8 +89,8 @@ const engagementComparisonConfig = {
       "parseType": "sum"
     },
     {
-      "key": "Interview Scheduled",
-      "label": "Interview scheduled",
+      "key": "Interviews Scheduled",
+      "label": "Interviews scheduled",
       "type": "number",
       "parseType": "sum"
     },
@@ -144,6 +144,6 @@ export const ENGAGEMENT_COMPARISION_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: EngagementComparisionWidget,
-  downloadedFileName: "Compare Engagement",
+  downloadedFileName: "Compare engagement",
   config: engagementComparisonConfig
 }

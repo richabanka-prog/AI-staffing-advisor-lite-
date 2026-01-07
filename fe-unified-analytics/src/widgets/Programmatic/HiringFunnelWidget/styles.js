@@ -88,3 +88,31 @@ export const Arrow = styled.div`
   border-right: 10px solid transparent;
   border-top: 10px solid #e2e8f0;
 `;
+
+export const DropContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+`;
+export const ValueContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+export const DropValue = styled.span`
+  color: #6B7280;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+`;
+export const DiffContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+export const DiffValue = styled.span`
+  color: #6B7280;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+`;

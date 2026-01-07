@@ -49,7 +49,7 @@ const JobCategoryPerformanceTable = ({
   const filteredData = useMemo(() => {
     if (!searchText) return data;
     const localResults = data?.filter((item) =>
-      item?.["Job Category"]?.toLowerCase().includes(searchText.toLowerCase())
+      item?.[config?.searchKey]?.toLowerCase().includes(searchText.toLowerCase())
     );
     if (!localResults?.length) return searchResults;
     return localResults;
@@ -74,14 +74,14 @@ const JobCategoryPerformanceTable = ({
       <Header>
         <HeaderContainer>
           <TitleContainer>
-            <Title text={config?.title || "Performance by job category"} />
+            <Title text={config?.title} />
             {!!onDownload && <WidgetDownload onDownload={onDownload} />}
           </TitleContainer>
           <Subtitle>{config?.subtitle}</Subtitle>
         </HeaderContainer>
         <SubHeaderContainer>
           <SearchBox
-            placeholder={"Search by job category"}
+            placeholder={"Search by job title"}
             value={searchText}
             autoFocus={false}
             clearIcon={true}

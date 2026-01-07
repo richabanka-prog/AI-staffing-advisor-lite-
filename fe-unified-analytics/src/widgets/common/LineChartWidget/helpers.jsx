@@ -138,6 +138,11 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
         })),
         strokeWidth: config?.strokeWidth || 2,
         color: config?.color || gradient,
+        marker: {
+          enabled: data?.length === 1,
+          radius: 2,
+          symbol: 'circle',
+        },
       },
     ],
   };

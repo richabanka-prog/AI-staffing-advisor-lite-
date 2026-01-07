@@ -99,8 +99,8 @@ const engagementOverviewConfig = {
       diffType: "percentage"
     },
     {
-      title: "Interview scheduled",
-      metricKey: "Interview Scheduled",
+      title: "Interviews scheduled",
+      metricKey: "Interviews Scheduled",
       icon: "late",
       diffKey: "Interview Scheduled Diff",
       showDecimal: false,
@@ -121,7 +121,7 @@ const engagementOverviewConfig = {
   ],
 };
 
-export const OVERVIEW_CONFIG_MAP = {
+export const ENGAGEMENT_OVERVIEW_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,

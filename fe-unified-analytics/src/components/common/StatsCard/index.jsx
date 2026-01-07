@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 
 import {
   Description,
@@ -12,9 +12,6 @@ import {
   TooltipText,
   AdditionalInfo,
   TitleContainer,
-  InfoContainer,
-  InfoTextContainer,
-  InfoArrow,
 } from "./styles";
 
 import Icon from "../Icon";
@@ -36,9 +33,8 @@ const StatsCard = ({
   titleAtTop = false,
   showActualValueOnHover = false,
   infoText = null,
+  tooltipStyle = {},
 }) => {
-  const [isInfoHovering, setIsInfoHovering] = useState(false);
-
   const valueElement = (
     <Value screenWidth={screenWidth}>
       {value} <AdditionalInfo>{additionalInfo}</AdditionalInfo>
@@ -66,23 +62,13 @@ const StatsCard = ({
           <TitleContainer>
             <Title screenWidth={screenWidth}>{title}</Title>
             {!!infoText && (
-              <InfoContainer>
-                <Icon
-                  name="info"
-                  height={14}
-                  width={14}
-                  onMouseEnter={() => setIsInfoHovering(true)}
-                  onMouseLeave={() => setIsInfoHovering(false)}
-                />
-                {isInfoHovering && (
-                  <>
-                    <InfoTextContainer screenWidth={screenWidth}>
-                      {infoText}
-                    </InfoTextContainer>
-                    <InfoArrow />
-                  </>
-                )}
-              </InfoContainer>
+               <Tooltip text={infoText} position={tooltipStyle?.position || "bottom"} tooltipStyle={tooltipStyle}>
+               <Icon
+                 name="info"
+                 height={14}
+                 width={14}
+               />
+             </Tooltip>
             )}
           </TitleContainer>
         ) : (

@@ -103,7 +103,7 @@ const qualityConfig = {
       "infoText": "Percentage of conversations where the chatbot successfully helped candidates complete an application, schedule an interview, or get answers."
     },
     {
-      "title": "Question answered",
+      "title": "Questions answered",
       "valueKey": "Questions Answered",
       "descriptionKey": "Questions Answered Diff",
       "icon": "CRM__relevant",
@@ -120,7 +120,12 @@ const qualityConfig = {
     }
   ],
   "orientation": "vertical",
-  "secondsDecimalPlaces": 2
+  "secondsDecimalPlaces": 2,
+  "tooltipStyle": {
+    backgroundColor: "#FFF",
+    arrowColor: "#FFF",
+    color: "#718096"
+  }
 }
 
 export const QUALITY_CONFIG_MAP = {
@@ -129,6 +134,6 @@ export const QUALITY_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: StatListWithIconWidget,
-  downloadedFileName: "Quality overview",
+  downloadedFileName: "Quality",
   config: qualityConfig
 }

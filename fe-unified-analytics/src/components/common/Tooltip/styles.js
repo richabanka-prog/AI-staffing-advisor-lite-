@@ -36,7 +36,7 @@ export const TooltipContainer = styled.div`
 
     .box-bottom{
         &::after{
-            border-color: transparent transparent #353535 transparent;
+            border-color: transparent transparent var(--arrowColor) transparent;
             top: unset;
             width: 1px;
             bottom: 100%;
@@ -45,14 +45,14 @@ export const TooltipContainer = styled.div`
     }
     .box-left{
         &::after{
-            border-color: transparent transparent transparent #353535;
+            border-color: transparent transparent transparent var(--arrowColor);
             left: 100%;
             top: calc(50% - 5px);
         }
     }
     .box-right{
         &::after{
-            border-color: transparent #353535 transparent transparent;
+            border-color: transparent var(--arrowColor) transparent transparent;
             right: 100%;
             left: unset;
             top: calc(50% - 5px);
@@ -60,9 +60,11 @@ export const TooltipContainer = styled.div`
     }
     .box-top{
         &::after{
+            border-color: var(--arrowColor) transparent transparent transparent;
             top: 100%;
         }
     }
+    
 `;
 export const TooltipTarget = styled.div`
     color: inherit;
@@ -99,7 +101,7 @@ export const Box = styled.div`
         content: '';
         width: 1px;
         height: 1px;
-        border: 5px solid #353535;
-        border-color: #353535 transparent transparent transparent;
+        border: 5px solid var(--arrowColor);
+        border-color: var(--arrowColor) transparent transparent transparent;
     }
 `;

@@ -212,13 +212,6 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
     name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
     data: item.data,
     color: config.channelColors?.[item.name] || '#6E78D9',
-    marker: {
-      fillColor: config.channelColors?.[item.name] || '#6E78D9',
-      lineWidth: 0,
-      lineColor: config.channelColors?.[item.name] || '#6E78D9',
-      symbol: 'circle',
-      radius: 2
-    }
   }));
 
   return {
@@ -330,7 +323,9 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
     plotOptions: {
       line: {
         marker: {
-          enabled: false,
+          enabled: series.some(item => item.data?.length === 1),
+          radius: 2,
+          symbol: 'circle',
         },
         lineWidth: config?.strokeWidth || 2,
       },
@@ -340,7 +335,6 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
         },
       },
     },
-
     series: series,
   };
 }

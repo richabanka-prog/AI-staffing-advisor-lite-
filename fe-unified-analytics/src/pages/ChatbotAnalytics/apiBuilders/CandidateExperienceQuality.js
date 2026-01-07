@@ -72,7 +72,7 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const qualityLineChartConfig = {
+const candidateExperienceQualityConfig = {
   "showTitle": true,
   "title": "Candidate experience quality",
   xAxisKey: "Period Type",
@@ -89,7 +89,7 @@ const qualityLineChartConfig = {
         "type": "number"
      },
      {
-        "key": "Avg Rating",
+        "key": "Candidate satisfaction score",
         "label": "Candidate satisfaction score",
         "type": "number",
         "showMarkers": true
@@ -131,12 +131,12 @@ const qualityLineChartConfig = {
   "secondsDecimalPlaces": 2
 }
 
-export const QUALITY_LINE_CHART_CONFIG_MAP = {
+export const CANDIDATE_EXPERIENCE_QUALITY_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: LineChartWidget,
-  downloadedFileName: "Quality",
-  config: qualityLineChartConfig
+  downloadedFileName: "Candidate experience quality",
+  config: candidateExperienceQualityConfig
 }
