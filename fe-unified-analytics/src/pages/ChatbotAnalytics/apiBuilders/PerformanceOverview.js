@@ -102,9 +102,10 @@ const performanceOverviewConfig = {
   "orientation": "vertical",
   "tooltipStyle": {
     color: "#718096",
-    arrowColor: "#FFF",
+    arrowColor: "transparent",
     backgroundColor: "#FFF",
-    position: "bottom"
+    position: "bottom",
+    left: "40px"
   }
 }
 
