@@ -309,13 +309,14 @@ export const getLocalFilters = (campaigns) => {
 }
 
 export const getOrderedWidgets = (widgets) => {
-  const filtered = widgets
+  if (!widgets?.length) return []
+  const filteredWidgets = widgets
     .filter(widget => {
       const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
       return !!map
     })
   const orderedWidgets = [
-    ...new Set(filtered.map(widget => widget.widgetPosition.row))
+    ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {

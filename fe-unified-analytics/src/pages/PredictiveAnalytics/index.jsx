@@ -48,7 +48,8 @@ import {
   AMS_SUBACCOUNT_ID,
   AMS_CLIENT_ID,
   KELLY_CLIENT_ID,
-  LOOKER_FILTER_KEYS
+  LOOKER_FILTER_KEYS,
+  EMAIL_LS_KEY
 } from "../../constants/AppConstants";
 import {
   useFetchPredictiveAnalyticsDateRange,
@@ -58,18 +59,23 @@ import {
 import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { WIDGETS_CONFIG_MAP, buildPayload } from "./pages/Overview/helpers";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const {
+    username,
     apiDashboards,
-    canUpdatePredictiveAnalyticsSettings
+    canUpdatePredictiveAnalyticsSettings,
+    predictiveAnalyticsPermissions
   } = useGlobalDataStore(
     useShallow((state) => ({
+      username: state.username,
       apiDashboards: state.apiDashboards,
       canUpdatePredictiveAnalyticsSettings: state.canUpdatePredictiveAnalyticsSettings,
+      predictiveAnalyticsPermissions: state.predictiveAnalyticsPermissions,
     }))
   );
 
@@ -91,6 +97,7 @@ const PredictiveAnalytics = () => {
   const [insightsAdvancedFilters, setInsightsAdvancedFilters] = useState([]);
   const [selectedPersonaType, setSelectedPersonaType] = useState('ta_lead');
   const [selectedPersona, setSelectedPersona] = useState(null);
+  const [showPersonaSelectionDropdown, setShowPersonaSelectionDropdown] = useState(true);
 
   const {
     data: { data: suggestions = {} } = {},
@@ -227,6 +234,7 @@ const PredictiveAnalytics = () => {
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
+    
     // Add any additional logic needed when persona changes
   };
 
@@ -246,6 +254,30 @@ const PredictiveAnalytics = () => {
       }, 10)
     }
   }, [JSON.stringify(clientDateRange)])
+
+
+  const USER_PERSONA_PERMISSION_MAP = {
+    "predictive_analytics_ta_lead_access":'ta_lead',
+    "predictive_analytics_manager_access":'manager',
+    "predictive_analytics_recruiter_access":'recruiter',
+  }
+  
+  useEffect(() => {
+    if (predictiveAnalyticsPermissions?.length<3) {
+      const permissions = predictiveAnalyticsPermissions
+      
+      
+      permissions.forEach(permission => {
+        setSelectedPersonaType(USER_PERSONA_PERMISSION_MAP[permission]);
+      })
+      setSelectedPersona({email: getItemFromLocalStorage(EMAIL_LS_KEY) , name: username});
+      setShowPersonaSelectionDropdown(false);
+    }
+    else {
+      setSelectedPersonaType('ta_lead');
+      setSelectedPersona(null);
+    }
+  }, [predictiveAnalyticsPermissions])
 
   return (
     <PredictiveAnalyticsContainer>
@@ -278,7 +310,7 @@ const PredictiveAnalytics = () => {
                 ))
               }
               {
-                activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && (
+                activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
                   <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
                     <PersonaSelectionDropdown
                       recruiters={recruiters}

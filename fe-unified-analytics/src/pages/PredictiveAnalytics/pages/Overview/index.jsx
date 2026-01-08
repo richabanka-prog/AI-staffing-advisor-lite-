@@ -107,7 +107,6 @@ const Overview = ({
 
   const widgets = useMemo(() => {
     const widgetList = [...(apiDashboards?.predictiveAnalytics?.overview || [])]
-    
     // Check if Recruiter Capacity widget exists (with or without _pre_prod suffix)
     const hasRecruiterCapacity = widgetList.some(w => 
       w.widgetId?.includes('recruiter_capacity')
@@ -116,18 +115,18 @@ const Overview = ({
     // Manually add Recruiter Capacity widget for TA Lead view if not present
     // TA Lead view is the default when selectedPersonaType is not 'recruiter' or 'manager'
     const isTALeadView = selectedPersonaType !== 'recruiter' && selectedPersonaType !== 'manager'
-    if (!hasRecruiterCapacity && isTALeadView) {
-      const recruiterCapacityWidget = {
-        widgetId: "predictive_analytics_region_recruiter_capacity",
-        widgetPosition: {
-          row: 0,
-          column: 0,
-          width: "1"
-        },
-        ...RECRUITER_CAPACITY_CONFIG_MAP
-      }
-      widgetList.push(recruiterCapacityWidget)
-    }
+    // if (!hasRecruiterCapacity && isTALeadView) {
+    //   const recruiterCapacityWidget = {
+    //     widgetId: "predictive_analytics_region_recruiter_capacity",
+    //     widgetPosition: {
+    //       row: 0,
+    //       column: 0,
+    //       width: "1"
+    //     },
+    //     ...RECRUITER_CAPACITY_CONFIG_MAP
+    //   }
+    //   widgetList.push(recruiterCapacityWidget)
+    // }
     
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap

@@ -187,7 +187,8 @@ function MainApp() {
     setDetailedInsightsFigmaLinks,
     setFilterWidgetApiKey,
     setCanUpdatePredictiveAnalyticsSettings,
-    setReports
+    setReports,
+    setPredictiveAnalyticsPermissions
   } = useGlobalDataStore();
 
   const {
@@ -364,6 +365,7 @@ function MainApp() {
       setIsDemoDashboard(!!userMetadata?.isDemoDashboard);
       setDetailedInsightsFigmaLinks(userMetadata?.detailedInsightsFigmaLinks || {});
       setApiDashboards(userMetadata?.apiDashboards || {})
+      setPredictiveAnalyticsPermissions(userMetadata?.predictiveAnalyticsPermissions || [])
       setFilterWidgetApiKey(userMetadata?.filterWidgetApiKey || "")
       setCanUpdatePredictiveAnalyticsSettings(userMetadata?.canUpdatePredictiveAnalyticsSettings || false)
       setReports(userMetadata?.reports || [])

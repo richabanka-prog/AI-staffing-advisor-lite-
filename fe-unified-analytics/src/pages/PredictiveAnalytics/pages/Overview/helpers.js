@@ -78,13 +78,13 @@ export const getLocalFilters = () => {
 
 export const getOrderedWidgets = (widgets) => {
   if (!widgets?.length) return []
-  const filtered = widgets
+  const filteredWidgets = widgets
     .filter(widget => {
       const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
       return !!map
     })
   const orderedWidgets = [
-    ...new Set(filtered.map(widget => widget.widgetPosition.row))
+    ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {
@@ -92,11 +92,6 @@ export const getOrderedWidgets = (widgets) => {
         .filter(widget => widget.widgetPosition.row === row)
         .map(widget => {
           const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
-          
-          // Only include widgets that have a matching config
-          if (!map || !WIDGETS_CONFIG_MAP[map]) {
-            return null
-          }
 
           return {
             ...widget,
@@ -104,7 +99,6 @@ export const getOrderedWidgets = (widgets) => {
             widgetId: widget.widgetId,
           }
         })
-        .filter(widget => widget !== null)
       return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
     })
   return orderedWidgets
