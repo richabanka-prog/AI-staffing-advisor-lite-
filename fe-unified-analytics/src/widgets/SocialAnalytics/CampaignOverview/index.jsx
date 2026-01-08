@@ -4,14 +4,12 @@ import {
   CampaignOverviewWidgetContainer,
   Header,
   TitleContainer,
-  DropdownContainer,
-  ContentContainer,
+  Body,
   ChartContainer,
   LegendsContainer,
   Legend,
   Marker,
   Label,
-  Value,
   LegendContent,
 } from "./styles";
 
@@ -110,7 +108,7 @@ const CampaignOverviewWidget = ({
         }
       </Header>
       {!!chartOptions && !!data?.length && (
-        <ContentContainer orientation={orientation}>
+        <Body orientation={orientation}>
           <ChartContainer>
             <Chart options={chartOptions} />
           </ChartContainer>
@@ -126,7 +124,7 @@ const CampaignOverviewWidget = ({
                 </Legend>
               ))}
           </LegendsContainer>
-        </ContentContainer>
+        </Body>
       )}
       {(!data?.length || !chartOptions) && (
         <WidgetEmptyState />

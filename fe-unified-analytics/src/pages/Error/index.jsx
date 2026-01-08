@@ -15,7 +15,6 @@ const CONTENT_TEXT =
 const ErrorPage = () => {
   const [searchParams] = useSearchParams();
   const errorAPP = searchParams.get("errorAPP");
-  console.log("errorAPP", errorAPP);
   const navigate = useNavigate();
   const handleMediaPlannerClick = () => {
     navigate("/media-planner");

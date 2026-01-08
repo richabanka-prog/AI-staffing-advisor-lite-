@@ -132,29 +132,31 @@ const CompareWidget = ({
             ))
           }
         </TitleContainer>
-        {!!onDownload && (
-          <DownloadContainer>
-            <PlotRatioContainer>
-              {!!config?.plotRatio && !!chartOptions && !!data?.length && (
-                <Label>
-                  <input
-                    type="checkbox"
-                    onChange={(e) => {
-                      toggleRatio(e.target.checked);
-                      Mixpanel.trackEvent("Compare Widget Action", {
-                        [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
-                        [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
-                        [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
-                      });
-                    }}
-                  />
-                  Plot ratio
-                </Label>
-              )}
-            </PlotRatioContainer>
-            <Download onDownload={onDownload} />
-          </DownloadContainer>
-        )}
+        {
+          !!onDownload && (
+            <DownloadContainer>
+              <PlotRatioContainer>
+                {!!config?.plotRatio && !!chartOptions && !!data?.length && (
+                  <Label>
+                    <input
+                      type="checkbox"
+                      onChange={(e) => {
+                        toggleRatio(e.target.checked);
+                        Mixpanel.trackEvent("Compare Widget Action", {
+                          [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config.title,
+                          [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
+                          [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: "Plot Ratio",
+                        });
+                      }}
+                    />
+                    Plot ratio
+                  </Label>
+                )}
+              </PlotRatioContainer>
+              <Download onDownload={onDownload} />
+            </DownloadContainer>
+          )
+        }
       </Header>
       <Body>
         {

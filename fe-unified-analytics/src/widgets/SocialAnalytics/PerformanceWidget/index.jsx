@@ -5,17 +5,11 @@ import {
   Header,
   TitleContainer,
   Body,
+  ContentContainer,
   Footer,
-  Legend,
   LegendContainer,
   Filters,
-  Label,
-  DetailedInsightsContainer,
-  DownloadContainer,
-  SubHeader,
   DropdownContainer,
-  LegendLabel,
-  ContentContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -28,7 +22,6 @@ import DropdownWithSearch from "../../../components/common/DropdownWithSearch";
 import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
 
 import {
-  DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { TIME_OPTIONS, constructChart, TAB_OPTIONS, getLegend, getLegendOption, normaliseData, ALL_CAMPAIGNS_OPTION, ALL_PLATFORMS_OPTION, getFilteredData } from "./helpers";
@@ -68,12 +61,13 @@ const PerformanceWidget = ({
 
     return null;
   }, [
-    data,
-    config,
-    compareOptions,
-    campaignOptionSelected,
-    selectedTab,
-    timeFilter
+    JSON.stringify(data),
+    JSON.stringify(config),
+    JSON.stringify(compareOptions),
+    JSON.stringify(campaignOptionSelected),
+    JSON.stringify(selectedTab),
+    JSON.stringify(timeFilter),
+    JSON.stringify(filters)
   ]);
 
   const campaignOptions = useMemo(() => {
@@ -177,7 +171,7 @@ const PerformanceWidget = ({
           </DropdownContainer>
         )}
       </Header>
-      <ContentContainer>
+      <Body>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config.title} />}
           <Filters>
@@ -222,10 +216,10 @@ const PerformanceWidget = ({
           </Filters>
         </TitleContainer>
 
-        <Body>
+        <ContentContainer>
           {!!chartOptions && <Chart options={chartOptions} />}
           {(!chartOptions || !data?.length) && <WidgetEmptyState />}
-        </Body>
+        </ContentContainer>
         <Footer>
           {
             (!!config?.legends && !!chartOptions) && (
@@ -237,7 +231,7 @@ const PerformanceWidget = ({
               </LegendContainer>
             )}
         </Footer>
-      </ContentContainer>
+      </Body>
     </CompareContainer >
   );
 };

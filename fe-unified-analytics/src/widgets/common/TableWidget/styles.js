@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { devices } from "../../../constants/AppConstants";
 import { EmptyContainer } from "../../../components/common/DataTable/styles";
+import { DropdownContainer } from "../../../components/common/Dropdown/styles";
 
 export const TableWidgetContainer = styled.div`
   background: #ffffff;
@@ -16,6 +17,15 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  ${DropdownContainer} {
+    z-index: 4;
+  }
+`;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 `;
 export const FiltersContainer = styled.div`
   display: flex;

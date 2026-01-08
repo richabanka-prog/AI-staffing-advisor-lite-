@@ -1,5 +1,4 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
+import styled from "styled-components";
 import { OptionsContainer } from "../../../components/common/Dropdown/styles";
 
 export const CampaignOverviewWidgetContainer = styled.div`
@@ -16,8 +15,6 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* flex-direction: column; */
-  /* gap: 1rem; */
 
   ${OptionsContainer} {
     max-height: 25vh;
@@ -35,7 +32,7 @@ export const DropdownContainer = styled.div`
   gap: 1rem;
 `;
 
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
   align-items: center;
@@ -88,11 +85,4 @@ export const SubInnerText = styled.p`
   font-weight: 400;
   white-space: nowrap;
   text-align: center;
-`;
-
-export const Value = styled.p`
-  color: #3D4759;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
 `;

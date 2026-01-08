@@ -1,25 +1,36 @@
 import React from "react";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
 import { RightAlign } from "./styles";
 import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants";
 
-const NUMBER_TYPES = ["number", "percentage"];
+const NUMBER_TYPES = ["number", "percentage", "currency"];
 
-const parseSeconds = (secondsValue, config) => {
+const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
   return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
 }
 
-export const getColumns = (config) => {
+export const getColumns = ({ data, config, filter }) => {
   if (!config || !config?.columns) return [];
+  if (!!config?.filters?.length && !filter) return []
+  const currency = getCurrencyKey(data)
   return config.columns.map((col) => ({
-    header: (NUMBER_TYPES.includes(col.type) || col.alignRight) ? (
-      <RightAlign>{col.title}</RightAlign>
-    ) : (
-      col.title
-    ),
-    accessorFn: (row) => row[col.key],
+    header: () => {
+      if (col.title.includes("$$")) {
+        return config?.filters?.find(f => f?.name === "entity")?.defaultOption?.value
+      }
+      if (NUMBER_TYPES.includes(col.type) || col.alignRight) {
+        return <RightAlign>{col.title}</RightAlign>
+      }
+      return col.title
+    },
+    accessorFn: (row) => {
+      if (col.key.includes("$$")) {
+        return row[filter?.entity?.value];
+      }
+      return row[col.key];
+    },
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
@@ -39,12 +50,15 @@ export const getColumns = (config) => {
       let formatted = `${formatNumberThousandSeparatedWithoutCurrency(
         cell.getValue()
       )}`;
+      if (col.type === "currency") {
+        formatted = formatNumberThousandSeparated(cell.getValue(), currency, "standard", 2, 2, "-");
+      }
       if (col.type === "percentage") {
         formatted += "%";
       }
       return <RightAlign>{formatted}</RightAlign>;
     },
     sortingFn: "alphanumeric",
-    size: col.type === "number" ? col.size || SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : "auto",
+    size: !!col?.size ? col.size : col.type === "number" ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : "auto",
   }));
 };
