@@ -59,6 +59,7 @@ const InsightsContainer = styled.div`
   flex: 1;
   padding-top: 0.5rem;
   min-height: 0;
+  max-height: 480px;
 `;
 
 const InsightCard = styled.div`
@@ -78,6 +79,7 @@ const InsightHeader = styled.div`
   align-items: flex-start;
   gap: 0.75rem;
   margin-bottom: 0.75rem;
+  border-radius: 12px;
 `;
 
 const AvatarCircle = styled.div`
@@ -204,7 +206,7 @@ const EmptyState = styled.div`
 `;
 
 const ManagerInsightsWidget = ({ data }) => {
-  const [activeTab, setActiveTab] = useState('quick_wins');
+  const [activeTab, setActiveTab] = useState('risky_jobs');
 
   // Parse the API response and transform to the expected format
   const insights = useMemo(() => {

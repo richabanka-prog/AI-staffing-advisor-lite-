@@ -93,9 +93,9 @@ const PerformanceOverviewWidget = ({ data }) => {
   const formatValue = (value, isPercentage = false) => {
     if (!value) return isPercentage ? "0.000%" : "0.000";
     // Remove % if present and parse as float
-    const numValue = parseFloat(String(value).replace('%', ''));
+    const numValue = parseFloat(String(value.toFixed(2)).replace('%', ''));
     if (isNaN(numValue)) return isPercentage ? "0.000%" : "0.000";
-    return isPercentage ? `${numValue.toFixed(3)}%` : numValue.toFixed(3);
+    return isPercentage ? `${numValue*100}%` : numValue;
   };
 
   const avgTTF = parsedData["Avg Time to Fill"] || "0";

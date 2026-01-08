@@ -1,7 +1,10 @@
 import React, { useMemo } from "react";
 import styled from "styled-components";
 import Icon from "../../../../../../../../components/common/Icon";
-
+import Tooltip from "../../../../../../../../components/common/Tooltip";
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 const WidgetContainer = styled.div`
   background: white;
   border-radius: 12px;
@@ -42,8 +45,7 @@ const RecommendationsContainer = styled.div`
 const RecommendationCard = styled.div`
   border: 1px solid #E5E7EB;
   border-radius: 12px;
-  padding: 1.25rem 1.5rem;
-  background: white;
+  padding: 16px;
   transition: all 0.2s ease;
 
   &:hover {
@@ -53,7 +55,7 @@ const RecommendationCard = styled.div`
 
 const TransferHeader = styled.div`
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
   margin-bottom: 1.25rem;
 `;
@@ -99,8 +101,9 @@ const RecruiterName = styled.div`
 
 const MultipleRecruiters = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
 `;
 
 const ArrowIcon = styled.div`
@@ -109,7 +112,6 @@ const ArrowIcon = styled.div`
   justify-content: center;
   color: #CBD5E1;
   flex-shrink: 0;
-  margin-top: 1.25rem;
 `;
 
 const BadgeContainer = styled.div`
@@ -172,28 +174,33 @@ const ActionText = styled.div`
   color: #475569;
   font-weight: 400;
   line-height: 1.5;
-  margin-bottom: 1rem;
 `;
 
 const ImpactSection = styled.div`
   display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 2.5rem;
-`;
+  align-items: center;
+  gap:12px;
+  width: 100%;
+
+  `;
 
 const ImpactItem = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
+  background: #F7FAFC;
+  padding: 12px 20px;
+  border-radius: 8px;
 `;
 
 const ImpactIcon = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #22C55E;
-  margin-top: 1px;
+  color: #22C55E !important;
+  background: #DBFFE5;
+  padding: 4px;
+  border-radius: 4px;
 `;
 
 const ImpactContent = styled.div`
@@ -203,16 +210,21 @@ const ImpactContent = styled.div`
 `;
 
 const ImpactValue = styled.div`
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 600;
-  color: #22C55E;
+  color: #388E3C;
   line-height: 1.3;
+`;
+const ImpactValueLabel = styled.div`
+  font-size: 14px;
+  color: #3D4759;
+  font-weight: 500;
 `;
 
 const ImpactLabel = styled.div`
-  font-size: 12px;
-  color: #94A3B8;
-  font-weight: 400;
+  font-size: 14px;
+  color: #718096;
+  font-weight: 500;
 `;
 
 const InfoIcon = styled.div`
@@ -221,19 +233,27 @@ const InfoIcon = styled.div`
   justify-content: center;
   color: #60A5FA;
   margin-top: 1px;
+  background: #E3F2FD;
+  padding: 4px;
+  border-radius: 4px;
 `;
 
 const OrdersValue = styled.div`
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 600;
-  color: #3B82F6;
+  color: #2196F3;
   line-height: 1.3;
 `;
 
+const OrdersValueLabel = styled.div`
+  font-size: 14px;
+  color: #3D4759;
+  font-weight: 500;
+`;
 const OrdersLabel = styled.div`
-  font-size: 12px;
-  color: #94A3B8;
-  font-weight: 400;
+  font-size: 14px;
+  color: #718096;
+  font-weight: 500;
 `;
 
 const EmptyState = styled.div`
@@ -245,7 +265,11 @@ const EmptyState = styled.div`
   color: #94A3B8;
   text-align: center;
 `;
-
+const StyledLabelDivWrapper = styled.div`
+display: flex;
+flex-direction: column;
+gap: 4px;
+`
 
 const RecommendedReallocationWidget = ({ data }) => {
   const recommendations = useMemo(() => {
@@ -312,7 +336,12 @@ const RecommendedReallocationWidget = ({ data }) => {
       word.charAt(0).toUpperCase() + word.slice(1)
     ).join(' ');
   };
-
+  const findNumberAndTextFromString = (string)=>{
+    const numberRegex = /(\d+%?)/g;
+    const number = string.match(numberRegex);
+    const text = string.replace(numberRegex, '');
+    return { number, text };
+  }
   return (
     <WidgetContainer>
       <Header>
@@ -333,35 +362,43 @@ const RecommendedReallocationWidget = ({ data }) => {
             <RecommendationCard key={index}>
               <TransferHeader>
                 <RecruiterSection>
-                  <Label>From</Label>
+                  
                   <RecruiterInfo>
                     <AvatarCircle>
                       {getInitials(recommendation.from_recruiter)}
                     </AvatarCircle>
+                    <StyledLabelDivWrapper>
+                    <Label>From</Label>
                     <RecruiterName>
                       {formatNameFromEmail(recommendation.from_recruiter)}
                     </RecruiterName>
+                    </StyledLabelDivWrapper>
                   </RecruiterInfo>
                 </RecruiterSection>
 
                 <ArrowIcon>
-                  <Icon name="arrow-right" width={24} height={24} />
+                  {/* <Icon name="arrow-right" width={24} height={24} /> */}
+                  <ArrowForwardIcon style={{ color: '#64748B', fontSize: '24px' }} />
                 </ArrowIcon>
 
                 <RecruiterSection>
-                  <Label>To</Label>
+               
                   {recommendation.to_recruiters.length === 1 ? (
                     <RecruiterInfo>
+                      
                       <AvatarCircle>
                         {getInitials(recommendation.to_recruiters[0])}
                       </AvatarCircle>
+                      <StyledLabelDivWrapper>
+                      <Label>To</Label>
                       <RecruiterName>
                         {formatNameFromEmail(recommendation.to_recruiters[0])}
                       </RecruiterName>
+                      </StyledLabelDivWrapper>
                     </RecruiterInfo>
                   ) : (
                     <MultipleRecruiters>
-                      {recommendation.to_recruiters.map((recruiter, idx) => (
+                      {/* {recommendation.to_recruiters.map((recruiter, idx) => (
                         <RecruiterInfo key={idx}>
                           <AvatarCircle style={{ width: '32px', height: '32px', fontSize: '11px' }}>
                             {getInitials(recruiter)}
@@ -370,9 +407,24 @@ const RecommendedReallocationWidget = ({ data }) => {
                             {formatNameFromEmail(recruiter)}
                           </RecruiterName>
                         </RecruiterInfo>
-                      ))}
+                      ))} */}
+                      {
+                        <RecruiterInfo key={recommendation.to_recruiters[0]}>
+                        <AvatarCircle >
+                          {getInitials(recommendation.to_recruiters[0])}
+                        </AvatarCircle>
+                        <StyledLabelDivWrapper>
+                        <Label>To</Label>
+                        <RecruiterName style={{ fontSize: '13px' }}>
+                          {formatNameFromEmail(recommendation.to_recruiters[0])}
+                        </RecruiterName>
+                        </StyledLabelDivWrapper>
+                      </RecruiterInfo>
+                      }
+                    <Tooltip text={recommendation.to_recruiters.slice(1).map((recruiter) => formatNameFromEmail(recruiter)).join(', ')}>  <div style={{ fontSize: '13px', fontWeight: 500, color: '#64748B' }}>+ {recommendation.to_recruiters.length - 1} more</div></Tooltip>
                     </MultipleRecruiters>
                   )}
+                  
                 </RecruiterSection>
               </TransferHeader>
 
@@ -380,7 +432,7 @@ const RecommendedReallocationWidget = ({ data }) => {
                 <TypeBadge type={recommendation.type}>
                   {formatType(recommendation.type)}
                 </TypeBadge>
-                {recommendation.action_type && (
+                {/* {recommendation.action_type && (
                   <ActionTypeBadge actionType={recommendation.action_type}>
                     {recommendation.action_type}
                   </ActionTypeBadge>
@@ -389,32 +441,42 @@ const RecommendedReallocationWidget = ({ data }) => {
                   <CategoryBadge>
                     {recommendation.category}
                   </CategoryBadge>
-                )}
+                )} */}
+                <ActionText>
+                {recommendation.reason}
+              </ActionText>
               </BadgeContainer>
 
-              <ActionText>
-                {recommendation.action || recommendation.reason}
-              </ActionText>
+              
 
               <ImpactSection>
                 <ImpactItem>
                   <ImpactIcon>
-                    <Icon name="trend-up-blue" width={18} height={18} />
+                    {/* <Icon name="trend-up-blue" width={18} height={18} style={{}} /> */}
+                    <TrendingUpIcon style={{ color: '#388E3C', fontSize: '16px' }} />
                   </ImpactIcon>
                   <ImpactContent>
+                    <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-end', gap: '4px' }}>
                     <ImpactValue>
-                      {recommendation.expected_improvement}
+                      {findNumberAndTextFromString(recommendation.expected_improvement).number}
                     </ImpactValue>
+                    <ImpactValueLabel>{findNumberAndTextFromString(recommendation.expected_improvement).text}</ImpactValueLabel>
+                    </div>
                     <ImpactLabel>Expected impact</ImpactLabel>
                   </ImpactContent>
                 </ImpactItem>
 
+
                 <ImpactItem>
                   <InfoIcon>
-                    <Icon name="CRM__errorInfo" width={18} height={18} />
+                    {/* <Icon name="CRM__errorInfo" width={18} height={18} /> */}
+                    <InfoOutlinedIcon style={{ color: '#2196F3', fontSize: '16px' }} />
                   </InfoIcon>
                   <ImpactContent>
-                    <OrdersValue>{recommendation.num_orders} orders to reallocate</OrdersValue>
+                    <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-end', gap: '4px' }}>
+                    <OrdersValue>{recommendation.num_orders}</OrdersValue>
+                    <OrdersValueLabel>orders to reallocate</OrdersValueLabel>
+                    </div>
                     <OrdersLabel>Affected orders</OrdersLabel>
                   </ImpactContent>
                 </ImpactItem>

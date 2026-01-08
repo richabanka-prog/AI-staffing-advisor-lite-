@@ -102,6 +102,7 @@ const InsightsContainer = styled.div`
   overflow-y: auto;
   padding-top: 1rem;
   flex: 1;
+  max-height: 480px;
 `;
 
 const InsightTile = styled.div`
@@ -124,6 +125,7 @@ const InsightHeader = styled.div`
   gap: 0.75rem;
   cursor: pointer;
   background: ${props => props.isExpanded ? '#FAFAFA' : 'white'};
+  border-radius: 12px;
 `;
 
 const InsightContent = styled.div`
@@ -326,7 +328,7 @@ const MetaLabel = styled.span`
 `;
 
 const InsightsWidget = forwardRef(({ data }, ref) => {
-  const [activeTab, setActiveTab] = useState('quick_wins');
+  const [activeTab, setActiveTab] = useState('risky_jobs');
   const [expandedInsightIndex, setExpandedInsightIndex] = useState(null);
   const widgetContainerRef = useRef(null);
   const insightRefs = useRef({});

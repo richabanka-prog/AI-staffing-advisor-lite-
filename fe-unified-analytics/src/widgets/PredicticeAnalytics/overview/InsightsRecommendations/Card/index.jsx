@@ -14,7 +14,7 @@ import {
 } from './styles';
 
 import Icon from '../../../../../components/common/Icon';
-
+import BoltRoundedIcon from '@mui/icons-material/BoltRounded';
 import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../../../../pages/PredictiveAnalytics/constants";
 
 const Card = ({
@@ -32,6 +32,7 @@ const Card = ({
         <TitleContainer>
           <IconContainer bgColor={INSIGHT_TAG_MAP[tag]?.bgColor}>
             <Icon name={INSIGHT_TAG_MAP[tag]?.icon} />
+            
           </IconContainer>
           <Title>{insight.Title}</Title>
         </TitleContainer>
@@ -47,7 +48,9 @@ const Card = ({
         {
           recommendations.map(action => (
             <Action key={action.action}>
-              <Icon name="info" />
+              {/* <Icon name="info" /> */}
+              
+              <BoltRoundedIcon sx={{ fontSize: "14px" , color: "#2196F3" }}/>
               <Description style={{ fontWeight: "500" }}>{action.action}</Description>
             </Action>
           ))

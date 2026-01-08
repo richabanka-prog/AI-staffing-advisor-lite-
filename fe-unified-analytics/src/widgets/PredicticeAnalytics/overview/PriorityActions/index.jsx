@@ -63,6 +63,7 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
           description: item["Description"] || "",
           // Store original title for matching
           originalTitle: item["Title"] || "",
+          recommendations: JSON.parse(item["Recommendations"] || "{}"),
         };
       });
     } catch (error) {
@@ -78,7 +79,7 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
     }
     return actionsData.filter((action) => action.priority === selectedFilter);
   }, [actionsData, selectedFilter]);
-
+console.log("filteredActionsNishant", filteredActions.map((action) => action.recommendations.actions.filter((action) => action.action_type === "Immediate")[0].action));
   const handleViewDetails = (action) => {
     if (onViewDetails) {
       onViewDetails(action);
@@ -174,8 +175,8 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
                     </ViewDetailsContainer>
                   </ActionCardHeader>
                   <ActionCardContent>
-                    <ActionTitle>{action.title}</ActionTitle>
-                    <ActionDescription>{action.description}</ActionDescription>
+                    <ActionTitle>{action.recommendations.actions.filter((action) => action.action_type === "Immediate")[0].action}</ActionTitle>
+                    <ActionDescription>{action.title}</ActionDescription>
                   </ActionCardContent>
                 </ActionCard>
               );

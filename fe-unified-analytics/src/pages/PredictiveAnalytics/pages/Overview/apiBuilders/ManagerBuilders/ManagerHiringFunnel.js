@@ -9,6 +9,17 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ];
 
+const hiringFunnelFilters = [
+  "clientId",
+  "jobType",
+  "sourceName",
+  "region",
+  "costCenter",
+  "jobCategory",
+  "recruiterId", // For manager view when recruiter is selected
+  "branch",
+];
+
 export const buildQueryKey = ({ filters }) => {
   const keys = [...Object.values(LOOKER_FILTER_KEYS)];
   const filterMap = keys.reduce((acc, key) => {
@@ -24,19 +35,13 @@ export const buildQueryKey = ({ filters }) => {
   });
 
   // Add hiring funnel specific filters to query key (so React Query detects changes)
-  const hiringFunnelFilters = [
-    "clientId",
-    "jobType",
-    "sourceName",
-    "region",
-    "costCenter",
-    "jobCategory",
-    "recruiterId", // For manager view when recruiter is selected
-    "branch",
-  ];
 
   hiringFunnelFilters.forEach((filterKey) => {
-    if (filters[filterKey] && filters[filterKey] !== null && filters[filterKey] !== undefined) {
+    if (
+      filters[filterKey] &&
+      filters[filterKey] !== null &&
+      filters[filterKey] !== undefined
+    ) {
       filterMap[filterKey] = filters[filterKey];
     }
   });
@@ -59,20 +64,29 @@ export const buildPayload = ({ filters }) => {
   });
 
   // Add hiring funnel specific filters (only if they have values)
-  const hiringFunnelFilters = [
-    "clientId",
-    "jobType",
-    "sourceName",
-    "region",
-    "costCenter",
-    "jobCategory",
-    "recruiterId", // For manager view when recruiter is selected
-    "branch",
-  ];
+  // const hiringFunnelFilters = [
+  //   "clientId",
+  //   "jobType",
+  //   "sourceName",
+  //   "region",
+  //   "costCenter",
+  //   "jobCategory",
+  //   "recruiterId", // For manager view when recruiter is selected
+  //   "branch",
+  // ];
 
   hiringFunnelFilters.forEach((filterKey) => {
-    if (filters[filterKey] && filters[filterKey] !== null && filters[filterKey] !== undefined) {
-      filterMap[filterKey] = filters[filterKey];
+    if (
+      filters[filterKey] &&
+      filters[filterKey] !== null &&
+      filters[filterKey] !== undefined
+    ) {
+      if(filterKey === "recruiterId") {
+        filterMap["recruiter"] = filters[filterKey];
+      } else {
+        filterMap[filterKey] = filters[filterKey];
+      }
+      
     }
   });
 
@@ -97,16 +111,16 @@ export const buildFilterProps = ({ filters, config }) => {
 
   // Include hiring funnel specific filters so the component can sync its state
   // Include null values too so component knows when filter is cleared
-  const hiringFunnelFilters = [
-    "clientId",
-    "jobType",
-    "sourceName",
-    "region",
-    "costCenter",
-    "jobCategory",
-    "recruiterId", // For manager view when recruiter is selected
-    "branch",
-  ];
+  // const hiringFunnelFilters = [
+  //   "clientId",
+  //   "jobType",
+  //   "sourceName",
+  //   "region",
+  //   "costCenter",
+  //   "jobCategory",
+  //   "recruiterId", // For manager view when recruiter is selected
+  //   "branch",
+  // ];
 
   hiringFunnelFilters.forEach((filterKey) => {
     if (filters[filterKey] !== undefined) {
@@ -129,17 +143,17 @@ export const CONFIG = {
   options: [
     {
       key: "Sponsored",
-      display: "Sponsored"
+      display: "Sponsored",
     },
     {
       key: "Non sponsored",
-      display: "Non sponsored"
+      display: "Non sponsored",
     },
   ],
   filterTargets: [
     { globalKey: "sourceAndFunnelSourceType", localKey: "source" },
   ],
-  sourceUpdateKey: "sourceAndFunnelSourceType"
+  sourceUpdateKey: "sourceAndFunnelSourceType",
 };
 
 export const MANAGER_HIRING_FUNNEL_CONFIG_MAP = {
@@ -151,4 +165,3 @@ export const MANAGER_HIRING_FUNNEL_CONFIG_MAP = {
   downloadedFileName: "ManagerHiringFunnel",
   config: CONFIG,
 };
-

@@ -270,7 +270,7 @@ const PredictiveAnalytics = () => {
       permissions.forEach(permission => {
         setSelectedPersonaType(USER_PERSONA_PERMISSION_MAP[permission]);
       })
-      setSelectedPersona({email: getItemFromLocalStorage(EMAIL_LS_KEY) , name: username});
+      setSelectedPersona({email: getItemFromLocalStorage(EMAIL_LS_KEY) , name: username });
       setShowPersonaSelectionDropdown(false);
     }
     else {
