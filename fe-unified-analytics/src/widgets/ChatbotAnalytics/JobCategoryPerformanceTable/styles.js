@@ -43,6 +43,13 @@ export const TitleContainer = styled.div`
   gap: 0.5rem;
 `;
 
+export const TitleTooltipContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-items: center;
+`;
+
 export const HeaderContainer = styled.div`
   display: flex;
   align-items: start;

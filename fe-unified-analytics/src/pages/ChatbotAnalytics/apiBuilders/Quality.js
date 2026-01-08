@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "chatbot_analytics_quality_overview"
+const WIDGET_IDENTIFIER = "chatbot_analytics_quality"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [

@@ -10,6 +10,7 @@ import {
   Subtitle,
   HeaderContainer,
   JobCategoryPerformanceTableContainer,
+  TitleTooltipContainer,
 } from "./styles";
 
 import DataTable from "../../../components/common/DataTable";
@@ -21,6 +22,8 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { buildPayload, getColumns } from "./helpers";
 import { useFetchChatbotAnalyticsWidgetData } from "../../../api/chatbot";
+import Tooltip from "../../../components/common/Tooltip";
+import Icon from "../../../components/common/Icon";
 
 const JobCategoryPerformanceTable = ({
   data,
@@ -74,14 +77,21 @@ const JobCategoryPerformanceTable = ({
       <Header>
         <HeaderContainer>
           <TitleContainer>
-            <Title text={config?.title} />
+            <TitleTooltipContainer>
+              <Title text={config?.title} />
+              {!!config?.infoText && (
+                <Tooltip text={config?.infoText} position={config?.tooltipStyle?.position} tooltipStyle={config?.tooltipStyle}>
+                  <Icon name="info" height={14} width={14} />
+                </Tooltip>
+              )}
+            </TitleTooltipContainer>
             {!!onDownload && <WidgetDownload onDownload={onDownload} />}
           </TitleContainer>
           <Subtitle>{config?.subtitle}</Subtitle>
         </HeaderContainer>
         <SubHeaderContainer>
           <SearchBox
-            placeholder={"Search by job title"}
+            placeholder={"Search by job category"}
             value={searchText}
             autoFocus={false}
             clearIcon={true}

@@ -6,7 +6,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "qualityTrend", localKey: "periodParam" }
 ]
 
-const WIDGET_IDENTIFIER = "chatbot_analytics_quality"
+const WIDGET_IDENTIFIER = "chatbot_analytics_candidate_experience_quality"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [

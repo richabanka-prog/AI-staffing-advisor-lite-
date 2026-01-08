@@ -73,10 +73,17 @@ export const buildFilterProps = ({ filters, config }) => {
 
 const performanceJobCategoryConfig = {
   "showTitle": true,
-  "title": "Performance by job title",
+  "title": "Performance by job category",
   "subtitle": "Detailed breakdown of chatbot effectiveness across different categories",
-  "searchKey": "Job Title",
-  filterTargets: []
+  "searchKey": "Job Category",
+  filterTargets: [],
+  "infoText": "Metrics are shown only for job categories with completed applications.",
+  "tooltipStyle": {
+    color: "#718096",
+    arrowColor: "#FFF",
+    backgroundColor: "#FFF",
+    position: "bottom",
+  }
 }
 
 export const PERFORMANCE_JOB_CATEGORY_CONFIG_MAP = {

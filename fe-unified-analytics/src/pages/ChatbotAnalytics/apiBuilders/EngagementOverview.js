@@ -89,7 +89,7 @@ const engagementOverviewConfig = {
       diffType: "percentage"
     },
     {
-      title: "Applications",
+      title: "Applies",
       metricKey: "Applies",
       icon: "cpc",
       diffKey: "Applies Diff",
@@ -102,7 +102,7 @@ const engagementOverviewConfig = {
       title: "Interviews scheduled",
       metricKey: "Interviews Scheduled",
       icon: "late",
-      diffKey: "Interview Scheduled Diff",
+      diffKey: "Interviews Scheduled Diff",
       showDecimal: false,
       showDiffIcon: true,
       isNormalDiff: false,
