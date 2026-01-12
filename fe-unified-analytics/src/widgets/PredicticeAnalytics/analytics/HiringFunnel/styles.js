@@ -8,7 +8,7 @@ export const HiringFunnelContainer = styled.div`
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   height: 100%;
   flex: 1;
-  width: 600px;
+  width: 100%;
 `;
 export const Header = styled.div`
   display: flex;

@@ -8,7 +8,7 @@ export const WrapperContainer = styled.div`
   flex-direction: column;
   height: 100%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  width: 600px;
+  width: 100%;
 `;
 
 export const HeaderSection = styled.div`

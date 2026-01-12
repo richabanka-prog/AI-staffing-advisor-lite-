@@ -8,7 +8,7 @@ const WidgetContainer = styled.div`
   padding: 24px;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: 600px;
   max-height: 100%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   overflow: hidden;

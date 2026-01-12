@@ -268,23 +268,37 @@ const PredictiveAnalytics = () => {
   }
   
   useEffect(() => {
-    if (predictiveAnalyticsPermissions?.length<3) {
-      const permissions = predictiveAnalyticsPermissions
+    if (predictiveAnalyticsPermissions?.length > 0 && predictiveAnalyticsPermissions?.length < 3) {
+      const permissions = predictiveAnalyticsPermissions;
+      const userEmail = getItemFromLocalStorage(EMAIL_LS_KEY);
       
-      
+      let personaType = null;
       permissions.forEach(permission => {
-        setSelectedPersonaType(USER_PERSONA_PERMISSION_MAP[permission]);
-        setPersonaLabel(PERSONA_LABEL_MAP[USER_PERSONA_PERMISSION_MAP[permission]])
-      })
-      setSelectedPersona({email: getItemFromLocalStorage(EMAIL_LS_KEY) , name: username });
+        if (USER_PERSONA_PERMISSION_MAP[permission]) {
+          personaType = USER_PERSONA_PERMISSION_MAP[permission];
+          setSelectedPersonaType(personaType);
+          setPersonaLabel(PERSONA_LABEL_MAP[personaType]);
+        }
+      });
+      
+      // Find the user's ID from recruiters or managers list based on persona type and email
+      let personaId = '';
+      if (personaType === 'recruiter' && recruiters?.length > 0) {
+        const matchingRecruiter = recruiters.find(r => r.email?.toLowerCase() === userEmail?.toLowerCase());
+        personaId = matchingRecruiter?.id || '';
+      } else if (personaType === 'manager' && managers?.length > 0) {
+        const matchingManager = managers.find(m => m.email?.toLowerCase() === userEmail?.toLowerCase());
+        personaId = matchingManager?.manager_id || '';
+      }
+      
       setShowPersonaSelectionDropdown(false);
-    }
-    else {
+    } else if (predictiveAnalyticsPermissions?.length >= 3) {
       setSelectedPersonaType('ta_lead');
       setPersonaLabel('Leadership View');
       setSelectedPersona(null);
+      setShowPersonaSelectionDropdown(true);
     }
-  }, [predictiveAnalyticsPermissions])
+  }, [predictiveAnalyticsPermissions, recruiters, managers, username])
 
   return (
     <PredictiveAnalyticsContainer>
