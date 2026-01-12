@@ -4,9 +4,8 @@ import {
   StatListWithChartWidgetContainer,
   Header,
   StatsContainer,
-  ContentContainer,
-  Row,
-  ChartContainer
+  Body,
+  Row
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -40,42 +39,44 @@ const StatListWithChartWidget = ({
           )
         }
       </Header>
-      {
-        !!breakdownData?.length && (
-          <ContentContainer>
-            {
-              breakdownData.map((item, index) => (
-                <Row key={item.title}>
-                  <StatsContainer
-                    orientation={orientation}
-                    isDescriptionRequired={isDescriptionRequired}
-                  >
-                    <StatsCard
-                      icon={item.icon}
-                      title={item.title}
-                      value={item.value}
-                      actualValue={item.actualValue}
-                      description={item.diff?.text}
-                      key={index}
-                      diffIcon={item.diff?.icon || null}
-                      iconHeight={config?.iconHeight}
-                      iconWidth={config?.iconWidth}
-                      titleAtTop
-                      showActualValueOnHover={true}
-                    />
-                  </StatsContainer>
-                  <Chart options={item.chart} />
-                </Row>
-              ))
-            }
-          </ContentContainer>
-        )
-      }
-      {
-        !breakdownData?.length && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          !!breakdownData?.length && (
+            <>
+              {
+                breakdownData.map((item, index) => (
+                  <Row key={item.title}>
+                    <StatsContainer
+                      orientation={orientation}
+                      isDescriptionRequired={isDescriptionRequired}
+                    >
+                      <StatsCard
+                        icon={item.icon}
+                        title={item.title}
+                        value={item.value}
+                        actualValue={item.actualValue}
+                        description={item.diff?.text}
+                        key={index}
+                        diffIcon={item.diff?.icon || null}
+                        iconHeight={config?.iconHeight}
+                        iconWidth={config?.iconWidth}
+                        titleAtTop
+                        showActualValueOnHover={true}
+                      />
+                    </StatsContainer>
+                    <Chart options={item.chart} />
+                  </Row>
+                ))
+              }
+            </>
+          )
+        }
+        {
+          !breakdownData?.length && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </StatListWithChartWidgetContainer>
   );
 };

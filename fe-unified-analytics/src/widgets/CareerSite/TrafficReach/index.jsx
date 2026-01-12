@@ -4,7 +4,7 @@ import {
   TrafficAndReachContainer,
   Header,
   TitleContainer,
-  ContentContainer,
+  Body,
   StatsContainer,
   ChartContainer,
   StatValue,
@@ -82,40 +82,42 @@ const TrafficAndReach = ({
           )
         }
       </Header>
-      {
-        !!data?.length && (
-          <ContentContainer>
-            {
-              (!!stats) && (
-                <StatsContainer>
-                  <StatValue>{stats?.value}</StatValue>
-                  <StatLabel>{stats?.title}</StatLabel>
-                  <StatDescriptionContainer>
-                    {
-                      stats?.diff?.icon && (
-                        <Icon name={stats?.diff?.icon} />
-                      )
-                    }
-                    <StatDescriptionText>{stats?.diff?.text}</StatDescriptionText>
-                  </StatDescriptionContainer>
-                </StatsContainer>
-              )
-            }
-            {
-              (!!chartOptions) && (
-                <ChartContainer>
-                  <Chart options={chartOptions} />
-                </ChartContainer>
-              )
-            }
-          </ContentContainer>
-        )
-      }
-      {
-        !data?.length && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          !!data?.length && (
+            <>
+              {
+                (!!stats) && (
+                  <StatsContainer>
+                    <StatValue>{stats?.value}</StatValue>
+                    <StatLabel>{stats?.title}</StatLabel>
+                    <StatDescriptionContainer>
+                      {
+                        stats?.diff?.icon && (
+                          <Icon name={stats?.diff?.icon} />
+                        )
+                      }
+                      <StatDescriptionText>{stats?.diff?.text}</StatDescriptionText>
+                    </StatDescriptionContainer>
+                  </StatsContainer>
+                )
+              }
+              {
+                (!!chartOptions) && (
+                  <ChartContainer>
+                    <Chart options={chartOptions} />
+                  </ChartContainer>
+                )
+              }
+            </>
+          )
+        }
+        {
+          !data?.length && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </TrafficAndReachContainer>
   );
 };

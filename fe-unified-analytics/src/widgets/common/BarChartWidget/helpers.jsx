@@ -6,6 +6,7 @@ import { LabelText } from './styles';
 import ChartTooltip from '../../../components/common/ChartTooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { CHART_X_AXIS_LABEL_STYLES } from '../../../constants/AppConstants';
 
 const getCategories = (data, config) => {
   if (config?.dataMap?.length) {
@@ -121,6 +122,9 @@ export const constructChart = ({ data, config, selections }) => {
       gridLineWidth: 0,
       lineWidth: 1,
       lineColor: "rgba(0, 0, 0, 0.12)",
+      labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
+      },
     },
     tooltip: {
       useHTML: true,

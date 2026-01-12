@@ -1,11 +1,11 @@
 import { unifiedServiceClient } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const getCategories = (payload) => {
   return unifiedServiceClient.post("/market-insight/categories", payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 };
@@ -13,7 +13,7 @@ export const getCategories = (payload) => {
 export const getMarketInsightsLocations = (payload) => {
   return unifiedServiceClient.post("/market-insight/locations", payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 };

@@ -17,6 +17,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const LEGENDS = [
   {
@@ -274,12 +275,7 @@ export const constructChart = ({
       gridLineColor: "#E0E0E0",
       type: "datetime",
       labels: {
-        style: {
-          color: "#777777",
-          fontStyle: "normal",
-          fontWeight: "400",
-          fontSize: "0.8rem",
-        },
+        style: CHART_X_AXIS_LABEL_STYLES,
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {

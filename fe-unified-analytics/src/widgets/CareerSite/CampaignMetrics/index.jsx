@@ -7,7 +7,7 @@ import {
   InfoContainer,
   IconContainer,
   Arrow,
-  ContentContainer,
+  Body,
   SpendContainer,
   SpendValueContainer,
   SpendValue,
@@ -113,7 +113,7 @@ const CampaignMetricsWidget = ({
           )
         }
       </Header>
-      <ContentContainer>
+      <Body>
         {
           (!!data?.length && !isDataEmpty) && (
             <>
@@ -143,7 +143,7 @@ const CampaignMetricsWidget = ({
             <WidgetEmptyState />
           )
         }
-      </ContentContainer>
+      </Body>
     </CampaignMetricsWidgetContainer>
   );
 };

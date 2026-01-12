@@ -11,7 +11,7 @@ import { useAddCampaign, useFetchCampaigns, useUpdateCampaignsMargin } from "./a
 import "./index.css";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
-import { EMAIL_LS_KEY, LOOKER_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS, LOOKER_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
 import Locked from "../../components/common/Locked";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png";
@@ -39,7 +39,7 @@ const CampaignManager = () => {
       globalFilters: state.globalFilters,
     }))
   );
-  
+
   const [filters, setFilters] = useState({
     segment1: "all",
     segment2: "all",
@@ -89,7 +89,7 @@ const CampaignManager = () => {
     });
   }, [campaigns, filters]);
 
-  const { mutate: updateMargin , isLoading: isUpdatingMargin } = useUpdateCampaignsMargin({
+  const { mutate: updateMargin, isLoading: isUpdatingMargin } = useUpdateCampaignsMargin({
     onSuccess: () => {
       toast({
         title: "Success",
@@ -98,7 +98,7 @@ const CampaignManager = () => {
       setSelectedCampaigns([]);
     }
   });
-  const { mutate: addCampaign , isLoading: isAddingCampaign } = useAddCampaign({
+  const { mutate: addCampaign, isLoading: isAddingCampaign } = useAddCampaign({
     onSuccess: () => {
       toast({
         title: "Success",
@@ -112,13 +112,13 @@ const CampaignManager = () => {
 
 
   useEffect(() => {
-    const updatedSelectedCampaigns = selectedCampaigns.filter(campaign => 
+    const updatedSelectedCampaigns = selectedCampaigns.filter(campaign =>
       filteredCampaigns.some((filteredCampaign) => filteredCampaign.campaign === campaign.campaign)
     );
     setSelectedCampaigns(updatedSelectedCampaigns);
   }, [filteredCampaigns]);
 
-  const userEmail = localStorage.getItem(EMAIL_LS_KEY);
+  const userEmail = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -147,7 +147,7 @@ const CampaignManager = () => {
               <h1 className="text-2xl font-bold text-foreground">Campaign Margin Manager</h1>
               <p className="text-muted-foreground">Manage margins for social media campaigns</p>
             </div>
-            <Button 
+            <Button
               onClick={() => setShowAddCampaignModal(true)}
               className="bg-primary hover:bg-primary-hover text-primary-foreground"
             >
@@ -161,10 +161,10 @@ const CampaignManager = () => {
         </div>
 
         {/* Filter Bar */}
-        <FilterBar 
+        <FilterBar
           campaigns={campaigns}
-          filters={filters} 
-          onFiltersChange={setFilters} 
+          filters={filters}
+          onFiltersChange={setFilters}
         />
       </div>
 

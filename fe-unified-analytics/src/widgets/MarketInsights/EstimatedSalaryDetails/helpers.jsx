@@ -1,4 +1,4 @@
-import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import { CHART_X_AXIS_LABEL_STYLES, CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparated } from "../../../utils/helpers";
 
 export const constructChart = ({
@@ -39,6 +39,8 @@ export const constructChart = ({
     },
     xAxis: {
       alignTicks: false,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
       plotLines: [
         {
           color: "#4350A5",
@@ -65,6 +67,7 @@ export const constructChart = ({
         },
       ],
       labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
         formatter: function () {
           if (this.value < 0) {
             return "";

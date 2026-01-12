@@ -8,6 +8,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 export const SUPPLY_COLOR = "#485ABB";
 export const DEMAND_COLOR = "#64B5F6";
@@ -165,7 +166,10 @@ export const constructChartOptions = (data, config, isRatio = false) => {
       {
         type: "datetime",
         tickLength: 0.8,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
             return Highcharts.dateFormat("%b %Y", this.value);
           },

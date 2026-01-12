@@ -58,6 +58,7 @@
     "cronstrue": "^2.48.0",
     "date-fns": "^2.29.3",
     "embla-carousel-react": "^8.3.0",
+    "fe-conversation-ai": "https://doltff1luzi93.cloudfront.net/packages/fe-conv-ai-083.tgz",
     "highcharts": "^11.3.0",
     "highcharts-react-official": "^3.2.0",
     "input-otp": "^1.2.4",
@@ -70,6 +71,7 @@
     "react-datepicker": "^4.11.0",
     "react-day-picker": "^8.10.1",
     "react-dom": "^18.0.2",
+    "react-error-boundary": "^6.0.2",
     "react-hook-form": "^7.53.0",
     "react-list": "^0.8.18",
     "react-query": "^3.39.3",
@@ -84,10 +86,9 @@
     "tailwind-merge": "^2.5.2",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^0.9.3",
-    "zod": "^3.23.8",
-    "zustand": "^4.5.2",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.2/xlsx-0.20.2.tgz",
-    "fe-conversation-ai": "https://doltff1luzi93.cloudfront.net/packages/fe-conv-ai-083.tgz"
+    "zod": "^3.23.8",
+    "zustand": "^4.5.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",

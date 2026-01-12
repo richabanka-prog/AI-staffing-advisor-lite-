@@ -5,6 +5,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const GREEN = "#89CB8C"
 const RED = "#F57850"
@@ -132,7 +133,10 @@ export const constructChart = (data, config) => {
       {
         type: "datetime",
         tickLength: 0.8,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
             const d = parseDateToCurrentTimezone(this.value, "T");
             const day = d.getUTCDate();

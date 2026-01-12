@@ -9,6 +9,7 @@ import ChartTooltip from '../../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/helpers";
 import { CHART_TYPES } from '../helpers';
 import { parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
+import { CHART_X_AXIS_LABEL_STYLES } from '../../../../constants/AppConstants';
 
 export const isDataEmpty = (data, config) => {
   if (!data?.length || !config) return true
@@ -151,8 +152,11 @@ export const constructChart = ({ data, config, type }) => {
         type: "category",
         categories,
         gridLineWidth: 0,
+        lineColor: "rgba(0, 0, 0, 0.12)",
         lineWidth: 1,
-        lineColor: "#CBD5E0",
+        labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
+        },
       },
       tooltip: {
         useHTML: true,
@@ -252,11 +256,11 @@ export const constructChart = ({ data, config, type }) => {
         enabled: false
       },
       type: "datetime",
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
       labels: {
         useHTML: true,
-        style: {
-          fontFamily: "San Francisco"
-        },
+        style: CHART_X_AXIS_LABEL_STYLES,
         formatter: function () {
           const date = parseDateToCurrentTimezone(this.value, "T");
           return format(date, "MMM yyyy");

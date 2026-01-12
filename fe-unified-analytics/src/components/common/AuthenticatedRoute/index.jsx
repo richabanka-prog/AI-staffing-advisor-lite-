@@ -14,8 +14,7 @@ import {
   removeItemFromLocalStorage,
 } from "../../../helpers/localStorageHelpers";
 import {
-  ACCESS_TOKEN_LS_KEY,
-  REFRESH_TOKEN_LS_KEY,
+  LOCAL_STORAGE_KEYS,
 } from "../../../constants/AppConstants";
 import { getTokenExpirationTime } from "./helpers";
 
@@ -27,7 +26,7 @@ const AuthenticatedRoute = ({ children }) => {
   useEffect(() => {
     setLocalStorageFromCookies();
 
-    if (!getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY)) {
+    if (!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.REFRESH_TOKEN)) {
       console.log("RefreshToken not available");
       logoutFromUAApp();
       return;
@@ -37,7 +36,7 @@ const AuthenticatedRoute = ({ children }) => {
 
   useEffect(() => {
     const checkTokenValidityAndRefresh = async () => {
-      const accessToken = getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY);
+      const accessToken = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN);
       if (!!accessToken) {
         const tokenExpirationTime = getTokenExpirationTime(accessToken);
         const timeDiff = tokenExpirationTime - Date.now();

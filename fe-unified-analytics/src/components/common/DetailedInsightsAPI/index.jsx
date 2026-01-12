@@ -96,7 +96,7 @@ const DetailedInsightsAPI = ({
   })()
 
   const areWidgetsLoading = (() => {
-    if (!dashboardId.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) return false
+    if (!dashboardId?.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) return false
     return !filterData?.length || !combinedFilters?.hiringFunnelFilter
   })()
 

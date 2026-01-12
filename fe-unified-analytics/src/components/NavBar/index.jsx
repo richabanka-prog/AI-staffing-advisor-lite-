@@ -44,7 +44,7 @@ import RoadmapNavBar from "../Roadmap/RoadmapNavBar";
 import Tooltip from "../common/Tooltip";
 import CustomerSelect from "../../modules/mediaplanner/components/CustomerSelect";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
-import { EMAIL_LS_KEY } from "../../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../../constants/AppConstants";
 
 const NavBar = ({
   saveViewEnabled = true,
@@ -139,7 +139,7 @@ const NavBar = ({
   const isRoadmapIframeNavbar = isRoadmapRoute && !!roadmapIframeDetails;
   const showRoadmapIframe = !!roadmapIframeDetails?.navigateUrl;
 
-  const email = getItemFromLocalStorage(EMAIL_LS_KEY);
+  const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
   const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE
   const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
   const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (!!metadata?.showInsights || email?.endsWith("@joveo.com"))

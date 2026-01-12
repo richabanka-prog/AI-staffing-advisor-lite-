@@ -2,12 +2,12 @@ import {
   unifiedServiceClient,
 } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const getFilters = (payload) => {
   return unifiedServiceClient.post("/programmatic/filter-data", payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 };

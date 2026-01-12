@@ -57,8 +57,8 @@ export const constructChart = ({
   return {
     chart: {
       type: "pie",
-      height: 250,
-      width: 250,
+      height: config?.chartHeight || 250,
+      width: config?.chartWidth || 250,
     },
     title: {
       text: null,

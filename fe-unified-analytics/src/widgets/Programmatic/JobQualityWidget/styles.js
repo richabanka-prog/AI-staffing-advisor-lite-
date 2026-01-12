@@ -10,7 +10,7 @@ export const JobQualityContainer = styled.div`
   height: 100%;
   flex: 1;
 `
-export const HeaderContainer = styled.div`
+export const Header = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
@@ -26,7 +26,7 @@ export const ScoreTitle = styled.h5`
   text-transform: uppercase;
   letter-spacing: 0.05rem;
 `
-export const FooterContainer = styled.div`
+export const Footer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.7rem;

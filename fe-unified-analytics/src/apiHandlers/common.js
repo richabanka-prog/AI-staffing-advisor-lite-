@@ -3,12 +3,12 @@ import {
   userClient
 } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { ACCESS_TOKEN_LS_KEY, REFRESH_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const getAccessToken = (payload) => {
   return userClient.post("/account/token", payload, {
     headers: {
-      refreshToken: getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY),
+      refreshToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.REFRESH_TOKEN),
     },
   });
 };
@@ -16,7 +16,7 @@ export const getAccessToken = (payload) => {
 export const getProducts = () => {
   return unifiedServiceClient.get("/products", {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 };
@@ -24,7 +24,7 @@ export const getProducts = () => {
 export const getUserMetadata = () => {
   return unifiedServiceClient.get("/user/metadata", {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 };
@@ -33,7 +33,7 @@ export const getHierarchyData = (productId) => {
   const url = `/${productId}/hierarchy`
   return unifiedServiceClient.get(url, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 }
@@ -42,7 +42,7 @@ export const getHierarchyData = (productId) => {
 export const getLookerEmbedURL = (productId, params) => {
   return unifiedServiceClient.get(`/${productId}/sso/embed-url`, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
       embedDomain: window.location.origin,
     },
     params: { ...params },
@@ -52,7 +52,7 @@ export const getLookerEmbedURL = (productId, params) => {
 export const getWidgetData = ({ productId, payload, apiIdentifier, params, suffix }) => {
   return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}${suffix ? `/${suffix}` : ""}`, payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
     params
   });
@@ -61,7 +61,7 @@ export const getWidgetData = ({ productId, payload, apiIdentifier, params, suffi
 export const downloadWidget = ({ payload, apiIdentifier, params, productId }) => {
   return unifiedServiceClient.post(`/${productId}/widgets/${apiIdentifier}/reports`, payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
     responseType: "blob",
     params

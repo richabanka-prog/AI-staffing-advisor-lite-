@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 
 import ChartTooltip from '../../../components/common/ChartTooltip';
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 export const getLegends = ({ data, config }) => {
   if (!config) return []
@@ -89,6 +90,9 @@ export const constructChart = ({ data, config, labels = ["Applies", "Hires"] }) 
         tickLength: 0.8,
         lineColor: "rgba(0, 0, 0, 0.12)",
         lineWidth: 1,
+        labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
+        },
       },
     ],
     yAxis: [

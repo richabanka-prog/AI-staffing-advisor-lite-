@@ -27,7 +27,7 @@ import {
   JOB_SITE_IDENTIFIERS,
   LOOKER_FILTER_KEYS,
   CRM_IDENTIFIERS,
-  EMAIL_LS_KEY,
+  LOCAL_STORAGE_KEYS,
   DEFAULT_COUNTRY_MAP_AMAZON,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
@@ -121,7 +121,7 @@ const CareerAndJobSite = () => {
         useOldNewTable = "NEW"
       }
     }
-    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
     const defaultCountry = (() => {
       const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
       return country?.defaultCountry || ""

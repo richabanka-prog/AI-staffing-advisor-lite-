@@ -1,10 +1,7 @@
-import styled, { css } from "styled-components";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
-import { TabContainer, Option } from "../../../components/common/Tab/styles";
-import { Text } from "../../../components/common/Title/styles";
+import styled from "styled-components";
 import { ValueText } from "../../../components/common/HorizontalBreakupChart/styles";
-import { ContentContainer as LineChartWithBreakupContent, Header as LineChartWithBreakupHeader, BreakupChartContainer, ChartContainer } from "../../common/LineChartWithBreakupWidget/styles"
-import { ContentContainer as LineChartWithProgressContent } from "../../common/LineChartWithProgressStatsWidget/styles"
+import { Body as LineChartWithBreakupContent, Header as LineChartWithBreakupHeader, BreakupChartContainer, ChartContainer } from "../../common/LineChartWithBreakupWidget/styles"
+import { Body as LineChartWithProgressContent } from "../../common/LineChartWithProgressStatsWidget/styles"
 
 export const VisitorsEngagementWidgetContainer = styled.div`
   background: #FFFFFF;

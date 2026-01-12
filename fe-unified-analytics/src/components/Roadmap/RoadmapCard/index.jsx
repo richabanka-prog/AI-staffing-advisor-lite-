@@ -16,13 +16,13 @@ import {
 } from "./styles";
 import Icon from "../../common/Icon";
 import { getItemFromLocalStorage } from "../../../helpers/localStorageHelpers";
-import { EMAIL_LS_KEY, SEEN_ROADMAP_FEATURES_LS_KEY } from "../../../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../../../constants/AppConstants";
 
 const RoadmapCard = ({ data, onVoteRoadmapFeature, setRoadmapIframeDetails, setSeenRoadmapFeatures }) => {
   const { title, description, status, id, detailUrls, imageUrls, updatedAt } = data;
   const imageUrl = imageUrls?.[0];
 
-  const email = getItemFromLocalStorage(EMAIL_LS_KEY);
+  const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
   const likedByAccountIds = data?.likedByAccountIds;
   const dislikedByAccountIds = data?.dislikedByAccountIds;
 
@@ -43,11 +43,11 @@ const RoadmapCard = ({ data, onVoteRoadmapFeature, setRoadmapIframeDetails, setS
   };
 
   const handleLearnMore = (id, status) => {
-    const seenRoadmapFeatures = JSON.parse(getItemFromLocalStorage(SEEN_ROADMAP_FEATURES_LS_KEY)) || [];
+    const seenRoadmapFeatures = JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_ROADMAP_FEATURES)) || [];
     if (!seenRoadmapFeatures.includes(id)) {
       const newSeenRoadmapFeatures = [...seenRoadmapFeatures, id];
       setSeenRoadmapFeatures(newSeenRoadmapFeatures);
-      localStorage.setItem(SEEN_ROADMAP_FEATURES_LS_KEY, JSON.stringify(newSeenRoadmapFeatures));
+      localStorage.setItem(LOCAL_STORAGE_KEYS.SEEN_ROADMAP_FEATURES, JSON.stringify(newSeenRoadmapFeatures));
     }
     let navigateUrl;
     if (status === "UPCOMING") {

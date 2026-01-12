@@ -22,7 +22,6 @@ import Tooltip from "../../../components/common/Tooltip";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import Chart from "../../../components/common/Chart";
 
-import { DASHBOARD_MAP } from "../../../constants/AppConstants";
 import {
   constructChart,
   parseFunnelData,
@@ -129,7 +128,7 @@ const FunnelWidget = ({
               }}
               onClick={() => {
                 if (!filters?.isViewMoreDisabled) {
-                  onDetailedInisights(DASHBOARD_MAP.hiringFunnel.dashboardKey);
+                  onDetailedInisights();
                 }
               }}
             >

@@ -10,14 +10,14 @@ import AuthenticatedRoute from "./components/common/AuthenticatedRoute";
 import PageNotFound from "./pages/PageNotFound";
 
 import { getItemFromLocalStorage } from "./helpers/localStorageHelpers";
-import { ACCESS_TOKEN_LS_KEY, EMAIL_LS_KEY } from "./constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "./constants/AppConstants";
 import { NOT_FOUND_ROUTE_IDENTIFIER } from "./constants/AppRoutes";
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       enabled:
-        !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+        !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   },
 });
@@ -28,8 +28,7 @@ function App() {
 
   useEffect(() => {
     if (!!window?.clarity) {
-      const email = getItemFromLocalStorage(EMAIL_LS_KEY);
-      console.log("Identifying user by email", email);
+      const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
       if (!!email) {
         window.clarity("identify", email, null, null, email);
       }

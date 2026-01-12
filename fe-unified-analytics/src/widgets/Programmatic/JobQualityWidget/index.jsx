@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 
 import {
   JobQualityContainer,
-  HeaderContainer,
-  FooterContainer,
+  Header,
+  Footer,
   Link,
   ScoreBanner,
   BannerText,
@@ -61,14 +61,14 @@ const JobQualityWidget = ({
     <JobQualityContainer>
       {
         config?.showTitle && (
-          <HeaderContainer>
+          <Header>
             <Title text={config.title} />
             {
               (!!onDownload) && (
                 <WidgetDownload onDownload={onDownload} />
               )
             }
-          </HeaderContainer>
+          </Header>
         )
       }
       {
@@ -110,7 +110,7 @@ const JobQualityWidget = ({
                 <ScoreIndicator type="optimised" className="JobQuality__ScoreBanner-opt" style={{ left: optimisedLeft }} />
               </ScoreComparisonBanner>
             </>
-            <FooterContainer>
+            <Footer>
               {
                 config?.viewMore && !!data?.[0] && (
                   <Link
@@ -140,7 +140,7 @@ const JobQualityWidget = ({
                   </Link>
                 )
               }
-            </FooterContainer>
+            </Footer>
           </>
         )
       }

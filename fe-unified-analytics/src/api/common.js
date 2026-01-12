@@ -10,7 +10,7 @@ import {
 } from '../apiHandlers/common';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/localStorageHelpers';
 import {
-  ACCESS_TOKEN_LS_KEY,
+  LOCAL_STORAGE_KEYS,
   LOOKER_FILTER_KEYS
 } from '../constants/AppConstants';
 
@@ -23,10 +23,10 @@ export const useFetchAccessToken = (params) => {
     {
       staleTime: Infinity,
       retry: 0,
-      enabled: !!params && (!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)),
+      enabled: !!params && (!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)),
       onSuccess: (response) => {
         if (response?.data?.accessToken) {
-          setItemInLocalStorage(ACCESS_TOKEN_LS_KEY, response.data.accessToken)
+          setItemInLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN, response.data.accessToken)
         }
       }
     },
@@ -40,7 +40,7 @@ export const useFetchProducts = () => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }
@@ -52,13 +52,13 @@ export const useFetchUserMetadata = () => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }
 
 export const useFetchHierarchies = (products = []) => {
-  const enabled = !!products?.length && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+  const enabled = !!products?.length && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
   const apis = products.map(product => ({
     queryKey: ["hierarchy", product?.productKey],
     queryFn: () => getHierarchyData(product?.apiIdentifierKey),
@@ -98,7 +98,7 @@ export const useFetchWidgetsData = (apis) => {
     }),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!api?.queryKey && !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    enabled: !!api?.queryKey && !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
   })))
 }
 
@@ -117,7 +117,7 @@ export const useFetchWidgetData = (api) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!api?.queryKey && !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!api?.queryKey && !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     }
   )
 }

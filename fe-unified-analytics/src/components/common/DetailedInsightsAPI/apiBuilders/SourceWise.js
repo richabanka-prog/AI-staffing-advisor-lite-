@@ -1,4 +1,4 @@
-import CompareWidget from "../../../../widgets/Programmatic/CompareWidget"
+import ColumnChartWidget from "../../../../widgets/common/ColumnChartWidget"
 import TableWidget from "../../../../widgets/Programmatic/TableWidget"
 
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
@@ -157,12 +157,6 @@ export const FILTER_CONFIG = {
 export const WIDGET_CONFIG = {
   "showTitle": false,
   "optionSelection": false,
-  "plotRatio": false,
-  "legends": false,
-  "viewMore": false,
-  "xAxisKey": "Dynamic Dimension",
-  "xAxisKeyType": "string",
-  "multiColor": false,
   "filterTargets": [
     {
       "globalKey": "sourceWiseDatePeriod",
@@ -235,7 +229,7 @@ export const SOURCE_WISE_CONFIG_MAP = {
     table: TABLE_CONFIG,
   },
   components: {
-    graph: CompareWidget,
+    graph: ColumnChartWidget,
     table: TableWidget
   },
   buildQueryKey,

@@ -12,7 +12,7 @@ import {
   getYAxisLabel,
   formatNumberThousandSeparatedWithoutCurrency,
 } from "../../../utils/helpers";
-import { DATE_OPTIONS } from "../../../constants/AppConstants";
+import { CHART_X_AXIS_LABEL_STYLES, DATE_OPTIONS } from "../../../constants/AppConstants";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 export const TIME_OPTIONS = [
@@ -157,12 +157,7 @@ export const constructChart = ({
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       labels: {
-        style: {
-          color: "#777777",
-          fontStyle: "normal",
-          fontWeight: "400",
-          fontSize: "0.8rem",
-        },
+        style: CHART_X_AXIS_LABEL_STYLES,
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {

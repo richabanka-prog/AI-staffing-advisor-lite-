@@ -2,8 +2,8 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatDateForWidget, formatDateWithTimeFilter, parseDateToCurrentTimezone, parseSecondsForLabel } from "../../../utils/dateHelpers";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -82,11 +82,7 @@ export const constructChart = (data, config) => {
       lineWidth: 1,
       tickLength: 0,
       labels: {
-        style: {
-          color: '#718096',
-          fontSize: '12px',
-        },
-        useHTML: timeFilter?.display === "Weekly",
+        style: CHART_X_AXIS_LABEL_STYLES,
         formatter: function () {
           if (timeFilter?.display === "Daily") {
             const d = parseDateToCurrentTimezone(this.value, "T");

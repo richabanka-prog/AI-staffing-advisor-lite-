@@ -2,7 +2,7 @@ import { useQuery } from 'react-query';
 
 import { getPublisherSuggestions } from '../apiHandlers/publishers';
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
-import { ACCESS_TOKEN_LS_KEY } from '../constants/AppConstants';
+import { LOCAL_STORAGE_KEYS } from '../constants/AppConstants';
 
 export const useFetchPublishers = (payload, filters) => {
   return useQuery(
@@ -13,7 +13,7 @@ export const useFetchPublishers = (payload, filters) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!filters && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }

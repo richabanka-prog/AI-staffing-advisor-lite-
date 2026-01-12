@@ -107,28 +107,34 @@ const CampaignOverviewWidget = ({
           )
         }
       </Header>
-      {!!chartOptions && !!data?.length && (
-        <Body orientation={orientation}>
-          <ChartContainer>
-            <Chart options={chartOptions} />
-          </ChartContainer>
-          <LegendsContainer>
-            {
-              !!legends?.length &&
-              legends.map((legend) => (
-                <Legend key={legend.label}>
-                  <Marker color={legend.color} />
-                  <LegendContent>
-                    <Label>{legend.label}</Label>
-                  </LegendContent>
-                </Legend>
-              ))}
-          </LegendsContainer>
-        </Body>
-      )}
-      {(!data?.length || !chartOptions) && (
-        <WidgetEmptyState />
-      )}
+      <Body orientation={orientation}>
+        {
+          !!chartOptions && !!data?.length && (
+            <>
+              <ChartContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+              <LegendsContainer>
+                {
+                  !!legends?.length &&
+                  legends.map((legend) => (
+                    <Legend key={legend.label}>
+                      <Marker color={legend.color} />
+                      <LegendContent>
+                        <Label>{legend.label}</Label>
+                      </LegendContent>
+                    </Legend>
+                  ))}
+              </LegendsContainer>
+            </>
+          )
+        }
+        {
+          (!data?.length || !chartOptions) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </CampaignOverviewWidgetContainer>
   );
 };

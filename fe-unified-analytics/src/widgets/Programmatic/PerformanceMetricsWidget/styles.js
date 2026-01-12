@@ -5,7 +5,6 @@ export const PerformanceMetricsContainer = styled.div`
   flex-direction: column;
   gap: 1rem;
   width: 100%;
-  /* height: 100%; */
   flex: 1;
   background: #ffffff;
   padding: 1rem 1.5rem;

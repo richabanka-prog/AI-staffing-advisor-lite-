@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { getRoadmapFeature, getRoadmapFeatures, voteRoadmapFeature } from "../apiHandlers/roadmap";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const useFetchRoadmapFeatures = ({ status, page = 0, size = 10, disable = false }) => {
   return useQuery(
@@ -10,7 +10,7 @@ export const useFetchRoadmapFeatures = ({ status, page = 0, size = 10, disable =
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !disable
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !disable
     },
   );
 }
@@ -22,7 +22,7 @@ export const useFetchRoadmapFeature = (featureId) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }

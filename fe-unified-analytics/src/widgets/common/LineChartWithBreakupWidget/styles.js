@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const LineChartWithBreakupWidgetContainer = styled.div`
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.5rem;
   background: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -15,7 +15,7 @@ export const Header = styled.div`
   gap: 1rem;
   align-items: center;
 `;
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;

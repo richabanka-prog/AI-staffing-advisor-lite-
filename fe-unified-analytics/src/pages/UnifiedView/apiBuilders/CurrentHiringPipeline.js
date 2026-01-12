@@ -77,7 +77,7 @@ export const CONFIG = {
   "title": "Current hiring pipeline",
   "openReqKey": "Open Jobs",
   "activeCandidatesKey": "Candidate Count",
-  "estimatedHireKey": "Estimatehire",
+  "estimatedHireKey": "Estimate hire",
   "columns": [
     {
       "title": "Stage",

@@ -2,7 +2,7 @@ import { useQueries, useQuery } from "react-query"
 import { getSocialAnalyticsCampaigns, getSocialAnalyticsSuggestions } from "../apiHandlers/socialAnalytics";
 import { getWidgetData } from "../apiHandlers/common";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers"
-import { ACCESS_TOKEN_LS_KEY, SOCIAL_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
+import { LOCAL_STORAGE_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 
 export const useFetchSocialAnalyticsWidgetsData = (apis) => {
   return useQueries(apis.map(api => ({
@@ -17,7 +17,7 @@ export const useFetchSocialAnalyticsWidgetsData = (apis) => {
     }),
     staleTime: Infinity,
     retry: 1,
-    enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
   })))
 }
 
@@ -48,7 +48,7 @@ export const useFetchCampaigns = (clientId, enabled = true) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && !!clientId && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      enabled: enabled && !!clientId && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     }
   );
 };
@@ -60,7 +60,7 @@ export const useFetchSuggestions = ({ accountId, subaccountId, clientId, enabled
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!clientId && !!accountId && !!subaccountId,
+      enabled: enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!clientId && !!accountId && !!subaccountId,
     }
   );
 };

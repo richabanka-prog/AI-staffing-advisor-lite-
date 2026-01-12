@@ -39,12 +39,11 @@ import CopilotPromo from "../CopilotPromo";
 
 import {
   DEVICE_SIZES_PX,
-  HOME_DASHBOARD_VIEW,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
   PROGRAMMATIC_IDENTIFIERS,
-  EMAIL_LS_KEY,
+  LOCAL_STORAGE_KEYS,
   DEFAULT_COUNTRY_MAP_AMAZON,
   COMMON_GLOBAL_FILTERS,
   SEEN_COPILOT_PROMO_LS_KEY,
@@ -73,12 +72,7 @@ import {
   PROGRAMMATIC_ROUTE,
 } from "../../constants/AppRoutes";
 
-export const Programmatic = ({
-  // advancedFilters,
-  // advancedFilterOptions,
-  // setAdvancedFilters,
-  // isCurrentDashboardUADashboard = true,
-}) => {
+export const Programmatic = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
 
@@ -137,7 +131,7 @@ export const Programmatic = ({
   }, [metadata?.showPublisherFilter, cifFields, globalFilters])
 
   const combinedFilters = useMemo(() => {
-    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
     const defaultCountry = (() => {
       const country = DEFAULT_COUNTRY_MAP_AMAZON.find(item => item.email === email)
       return country?.defaultCountry || ""
@@ -434,7 +428,6 @@ export const Programmatic = ({
           canShowHeaderContent && (
             <AdvancedFilters
               filters={advancedFilterOptions}
-              view={HOME_DASHBOARD_VIEW}
               onChange={handleFilterSelection}
               value={advancedFilters}
               showPublisherFilter={metadata?.showPublisherFilter}

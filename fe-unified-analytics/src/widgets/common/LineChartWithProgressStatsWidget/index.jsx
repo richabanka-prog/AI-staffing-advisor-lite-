@@ -3,7 +3,7 @@ import React, { useMemo, useState } from "react";
 import {
   LineChartWithProgressStatsWidgetContainer,
   Header,
-  ContentContainer,
+  Body,
   ChartContainer,
   ChartScoreContainer,
   LabelText,
@@ -79,27 +79,29 @@ const LineChartWithProgressStatsWidget = ({
           )
         }
       </Header>
-      {
-        (!!chartOptions || !!progressBarStats?.length || !!score) && (
-          <ContentContainer>
-            <ChartContainer>
-              <ChartScoreContainer>
-                <ScoreText>{score.value}</ScoreText>
-                <LabelText>{score.label}</LabelText>
-              </ChartScoreContainer>
-              <Chart options={chartOptions} />
-            </ChartContainer>
-            <ProgressBarContainer>
-              <ProgressBarList data={progressBarStats} />
-            </ProgressBarContainer>
-          </ContentContainer>
-        )
-      }
-      {
-        (!chartOptions && !progressBarStats?.length && !score) && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          (!!chartOptions || !!progressBarStats?.length || !!score) && (
+            <>
+              <ChartContainer>
+                <ChartScoreContainer>
+                  <ScoreText>{score.value}</ScoreText>
+                  <LabelText>{score.label}</LabelText>
+                </ChartScoreContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+              <ProgressBarContainer>
+                <ProgressBarList data={progressBarStats} />
+              </ProgressBarContainer>
+            </>
+          )
+        }
+        {
+          (!chartOptions && !progressBarStats?.length && !score) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </LineChartWithProgressStatsWidgetContainer>
   );
 };

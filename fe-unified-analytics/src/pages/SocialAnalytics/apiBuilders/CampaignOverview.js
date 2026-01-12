@@ -146,7 +146,9 @@ export const campaignOverviewConfig = {
       ]
     }
   ],
-  "orientation": "horizontal"
+  "orientation": "horizontal",
+  chartHeight: 250,
+  chartWidth: 250,
 }
 
 export const CAMPAIGN_OVERVIEW_CONFIG_MAP = {

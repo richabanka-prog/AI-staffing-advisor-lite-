@@ -13,7 +13,7 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
 `;
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;

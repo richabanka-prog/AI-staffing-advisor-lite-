@@ -28,10 +28,9 @@ import ErrorMessage from '../../ErrorMessage';
 import FilterLabel from '../FilterLabel';
 
 import {
-  EMAIL_LS_KEY,
+  LOCAL_STORAGE_KEYS,
   LOOKER_FILTER_KEYS,
   STRING_SEPARATOR,
-  TIMEZONE_LS_KEY
 } from '../../../../constants/AppConstants';
 import {
   DAYS,
@@ -165,9 +164,9 @@ const ScheduleReportForm = ({
   };
 
   const handleSubmit = () => {
-    const email = getItemFromLocalStorage(EMAIL_LS_KEY)
-    const timezone = getItemFromLocalStorage(TIMEZONE_LS_KEY)
-    const username = getItemFromLocalStorage(USERNAME_LS_KEY)
+    const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
+    const timezone = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.TIMEZONE)
+    const username = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.USERNAME)
 
     const payload = {
       name: formState.name,

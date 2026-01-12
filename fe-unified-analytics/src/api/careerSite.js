@@ -3,7 +3,7 @@ import { useQuery } from 'react-query';
 import { getCareerSiteUTMCampaigns, getCareerSiteUTMSources } from "../apiHandlers/careerSite";
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 import {
-  ACCESS_TOKEN_LS_KEY,
+  LOCAL_STORAGE_KEYS,
 } from '../constants/AppConstants';
 
 export const useFetchCampaigns = (payload, enabled = true) => {
@@ -15,7 +15,7 @@ export const useFetchCampaigns = (payload, enabled = true) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }
@@ -29,7 +29,7 @@ export const useFetchSources = (payload, enabled = true) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: enabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }

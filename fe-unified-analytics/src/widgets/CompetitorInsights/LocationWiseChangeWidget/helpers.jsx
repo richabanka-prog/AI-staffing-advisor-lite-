@@ -6,6 +6,7 @@ import { LabelText } from './styles';
 import Tooltip from './Tooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
+import { CHART_X_AXIS_LABEL_STYLES } from '../../../constants/AppConstants';
 
 const POSITIVE_COLOR = "#525DC2"
 const NEGATIVE_COLOR = "#82B2F9"
@@ -92,8 +93,10 @@ export const constructChartOptions = (data, config) => {
       gridLineWidth: 1,
       opposite: true,
       lineWidth: 1,
-      lineColor: "#CBD5E0",
-      // min: 0,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
+      },
     },
     xAxis: {
       title: {
@@ -102,8 +105,11 @@ export const constructChartOptions = (data, config) => {
       type: "category",
       categories: data.map(item => item[xAxisKey]),
       gridLineWidth: 0,
+      lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
-      lineColor: "#CBD5E0",
+      labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
+      },
       tickLength: 0,
     },
     tooltip: {

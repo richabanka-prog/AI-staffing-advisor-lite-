@@ -9,8 +9,7 @@ import {
 } from "./authHelpers";
 import { getItemFromLocalStorage } from "./localStorageHelpers";
 import {
-  ACCESS_TOKEN_LS_KEY,
-  REFRESH_TOKEN_LS_KEY,
+  LOCAL_STORAGE_KEYS,
 } from "../constants/AppConstants";
 import { LOOKER_URL as LOOKER_URL_ENV } from "../constants/Environment";
 
@@ -22,56 +21,56 @@ LOOKER_URL = LOOKER_URL.startsWith("https")
 export const userClient = axios.create({
   baseURL: "/user/v1",
   headers: {
-    refreshToken: getItemFromLocalStorage(REFRESH_TOKEN_LS_KEY),
+    refreshToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.REFRESH_TOKEN),
   },
 });
 
 export const unifiedServiceClient = axios.create({
   baseURL: "/unified-service/v1",
   headers: {
-    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   },
 });
 
 export const unifiedAnalyticsClient = axios.create({
   baseURL: "/unified-analytics/v1",
   headers: {
-    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   },
 });
 
 export const campaignManagementClient = axios.create({
   baseURL: "/campaign-management/v1",
   headers: {
-    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   },
 });
 
 export const fnaDashboardClient = axios.create({
   baseURL: "/fna-dashboard/v1",
   headers: {
-    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   },
 });
 
 export const jobsClient = axios.create({
   baseURL: `/jobs-api/api/v1`,
   headers: {
-    AccessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    AccessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   },
 });
 
 export const publisherManagementClient = axios.create({
   baseURL: "/publisher-management/v1",
   headers: {
-    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   },
 });
 
 export const jobLocationServiceClient = axios.create({
   baseURL: "/job-scoring-service/v1",
   headers: {
-    accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+    accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
   },
 });
 

@@ -96,7 +96,7 @@ const JobCompensation = ({
           (!!config?.viewMore && !!chartOptions && !!data?.length) && (
             <DetailedInsightsContainer
               onClick={() =>
-                onDetailedInisights(DASHBOARD_MAP?.jobCompensation?.dashboardKey)
+                onDetailedInisights()
               }
             >
               <DetailedInsights />

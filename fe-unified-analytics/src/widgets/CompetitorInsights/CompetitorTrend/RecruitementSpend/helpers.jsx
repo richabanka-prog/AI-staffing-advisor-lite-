@@ -11,6 +11,7 @@ import {
 } from "../../../../utils/helpers";
 import { CHART_TYPES } from '../helpers';
 import { parseDateToCurrentTimezone } from '../../../../utils/dateHelpers';
+import { CHART_X_AXIS_LABEL_STYLES } from '../../../../constants/AppConstants';
 
 export const LABELS = ["Current month", "Previous month"]
 
@@ -142,6 +143,11 @@ export const constructChart = ({ data, config, type }) => {
       xAxis: {
         type: "category",
         categories,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
+        labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
+        },
       },
       yAxis: {
         min: 0,
@@ -203,15 +209,6 @@ export const constructChart = ({ data, config, type }) => {
           pointPadding: 0.2,
           groupPadding: 0.3,
           color: "#000",
-          // dataLabels: {
-          //   enabled: true,
-          //   formatter: function () {
-          //     if (this.y === 0) {
-          //       return "N/A";
-          //     }
-          //     return null;
-          //   }
-          // }
         }
       },
       series: chartData
@@ -259,11 +256,11 @@ export const constructChart = ({ data, config, type }) => {
         enabled: false
       },
       type: "datetime",
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
       labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
         useHTML: true,
-        style: {
-          fontFamily: "San Francisco"
-        },
         formatter: function () {
           const date = parseDateToCurrentTimezone(this.value, "T");
           return format(date, "MMM yyyy");

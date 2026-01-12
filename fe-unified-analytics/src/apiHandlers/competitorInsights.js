@@ -1,11 +1,11 @@
 import { unifiedServiceClient } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const getCompetitorsLocations = (payload) => {
   return unifiedServiceClient.post("/competitor-insight/category-locations", payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 };
@@ -13,7 +13,7 @@ export const getCompetitorsLocations = (payload) => {
 export const getCompetitors = (payload) => {
   return unifiedServiceClient.post("/competitor-insight/client-config", payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 };
@@ -21,7 +21,7 @@ export const getCompetitors = (payload) => {
 export const getLastUpdatedAt = (payload) => {
   return unifiedServiceClient.post("/competitor-insight/updated-date", payload, {
     headers: {
-      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY),
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   });
 };

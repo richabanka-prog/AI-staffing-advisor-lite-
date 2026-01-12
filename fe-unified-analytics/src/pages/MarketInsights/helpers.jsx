@@ -109,6 +109,7 @@ export const buildPayload = ({
 }) => {
   const productId = selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey : COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey
   if (!widgets?.length || !filters) return []
+  if (selectedTab === TABS[1]?.label && !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return []
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb })

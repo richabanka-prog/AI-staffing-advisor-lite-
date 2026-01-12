@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -135,7 +136,10 @@ export const constructChart = (data, config) => {
       {
         type: "datetime",
         tickLength: 0.8,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
             const d = new Date(this.value);
             const month = d.toLocaleDateString("en-US", {

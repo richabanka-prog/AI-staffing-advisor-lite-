@@ -8,9 +8,11 @@ import {
   useLocation,
   useNavigationType
 } from "react-router-dom";
+import { ErrorBoundary } from "react-error-boundary";
 
 import App from "./App";
 import Maintenance from "./pages/Maintenance"
+import Fallback from "./pages/Fallback"
 
 import { FontStyles, GlobalStyle } from "./styles/GlobalStyles";
 
@@ -57,8 +59,10 @@ const AppToRender = MAINTENANCE_MODE ? Maintenance : App
 
 root.render(
   <>
-    <FontStyles />
-    <GlobalStyle />
-    <AppToRender />
+    <ErrorBoundary FallbackComponent={Fallback}>
+      <FontStyles />
+      <GlobalStyle />
+      <AppToRender />
+    </ErrorBoundary>
   </>
 )

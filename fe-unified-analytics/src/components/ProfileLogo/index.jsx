@@ -16,9 +16,8 @@ import DropdownMenuItem from "../common/DropdownMenuItem";
 
 import {
   CURRENCY_KEYS,
-  EMAIL_LS_KEY,
+  LOCAL_STORAGE_KEYS,
   EXCHANGE_VISIBILITY,
-  EXCHANGE_VISIBILITY_LS_KEY,
   EXCHANGE_VISIBILITY_VALUES,
   LOOKER_FILTER_KEYS,
 } from "../../constants/AppConstants";
@@ -55,7 +54,7 @@ const ProfileLogo = () => {
   const [isExchangeSet, toggleExchange] = useState(false)
   const dropdownRef = useRef(null);
 
-  const email = getItemFromLocalStorage(EMAIL_LS_KEY)
+  const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -83,7 +82,7 @@ const ProfileLogo = () => {
       ...Object.fromEntries([...searchParams]),
       [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: jaxValue,
     });
-    setItemInLocalStorage(EXCHANGE_VISIBILITY_LS_KEY, jaxValue)
+    setItemInLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY, jaxValue)
     setIsOpen(false)
   }
 

@@ -95,7 +95,7 @@ const JobCompensation = () => {
 
   const combinedFilters = useMemo(() => {
     const date = globalFilters[LOOKER_FILTER_KEYS.DATE];
-    if (!Object.keys(globalFilters || {})?.length) return LOOKER_FILTER_INITIAL_VALUES;
+    if (!Object.keys(globalFilters || {})?.length) return GLOBAL_FILTERS_INITIAL_VALUES;
     let useOldNewTable = "OLD"
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {

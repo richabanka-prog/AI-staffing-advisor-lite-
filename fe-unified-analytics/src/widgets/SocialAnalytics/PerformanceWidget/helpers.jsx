@@ -6,6 +6,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { Legend, LegendLabel } from "./styles";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const COLORS = [
   "#7681E8",
@@ -243,7 +244,10 @@ export const constructChart = ({
           categories: sortedData.map((item) => item[dateKey]),
         }),
         tickLength: 0.8,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           useHTML: dateKey?.display === "Weekly",
           formatter: function () {
             if (config?.xAxisKeyType !== "date") return this.value;
@@ -259,8 +263,6 @@ export const constructChart = ({
             return formatDateWithTimeFilter({ value: this.value, timeFilter, returnType: "html", weekStartDay: weekStart });
           },
         },
-        lineColor: "#929AAF",
-        lineWidth: 2,
       },
     ],
     yAxis: [

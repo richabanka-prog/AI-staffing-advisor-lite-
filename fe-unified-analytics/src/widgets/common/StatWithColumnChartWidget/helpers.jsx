@@ -4,6 +4,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
+import { CHART_X_AXIS_LABEL_STYLES } from '../../../constants/AppConstants';
 
 const TICK_INTERVAL_PER_DAY = 24 * 3600 * 1000
 
@@ -147,7 +148,10 @@ export const constructChart = ({
         tickInterval: TICK_INTERVAL_PER_DAY,
         minPadding: 0.05,
         maxPadding: 0.05,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
             const d = parseDateToCurrentTimezone(this.value, "T");
             const day = d.getUTCDate();

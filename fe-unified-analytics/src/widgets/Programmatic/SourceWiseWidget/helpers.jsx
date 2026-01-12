@@ -11,6 +11,7 @@ import {
 } from "../../../utils/helpers";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const colors = ["#5C6BC080", "#7FC48580", "#5C6BC0", "#64B4F6", "#4DCFE1", "#7FC485", "#9FA6B2"];
 
@@ -76,12 +77,7 @@ export const constructChartOptions = ({
       lineColor: "rgba(0, 0, 0, 0.12)",
       lineWidth: 1,
       labels: {
-        style: {
-          color: "#777777",
-          fontStyle: "normal",
-          fontWeight: "400",
-          fontSize: "0.8rem",
-        },
+        style: CHART_X_AXIS_LABEL_STYLES,
         useHTML: timeFilter?.display === "Weekly",
         formatter: function () {
           if (!timeFilter || timeFilter?.display === "Daily") {

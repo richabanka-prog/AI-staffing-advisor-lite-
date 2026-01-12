@@ -4,7 +4,7 @@ import {
   getJobNameSuggestions,
   getJobScore,
 } from '../apiHandlers/jobs';
-import { ACCESS_TOKEN_LS_KEY } from '../constants/AppConstants';
+import { LOCAL_STORAGE_KEYS } from '../constants/AppConstants';
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 
 export const useFetchJobsSuggestions = (payload) => {
@@ -14,7 +14,7 @@ export const useFetchJobsSuggestions = (payload) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!payload && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!payload && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     }
   )
 }
@@ -28,7 +28,7 @@ export const useFetchJobScore = (clientId, jobId) => {
     {
       staleTime: Infinity,
       retry: 0,
-      enabled: (!!clientId && !!jobId) && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: (!!clientId && !!jobId) && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }

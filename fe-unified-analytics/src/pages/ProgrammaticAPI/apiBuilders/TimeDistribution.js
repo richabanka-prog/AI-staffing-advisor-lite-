@@ -2,7 +2,7 @@ import TimeDistributionWidget from "../../../widgets/common/TimeDistributionWidg
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  "useOldNewTable",
+  { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ]
 
 const WIDGET_IDENTIFIER = "time_distribution"
@@ -11,7 +11,6 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -20,6 +19,12 @@ export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -31,7 +36,6 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(LOOKER_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
-    ...ADDITIONAL_FILTERS
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -40,6 +44,12 @@ export const buildPayload = ({
     }
     return acc
   }, {})
+
+  ADDITIONAL_FILTERS.forEach((item) => {
+    if (filters[item.globalKey]) {
+      filterMap[item.localKey] = filters[item.globalKey]
+    }
+  })
 
   return {
     filters: filterMap,

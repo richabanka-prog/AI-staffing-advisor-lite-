@@ -54,7 +54,7 @@ export const Arrow = styled.div`
   border-top: 10px solid #e2e8f0;
   transform: rotateZ(180deg);
 `;
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 3rem;

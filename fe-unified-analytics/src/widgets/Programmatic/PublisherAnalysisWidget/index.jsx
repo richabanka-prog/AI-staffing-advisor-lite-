@@ -36,7 +36,7 @@ import DetailedInsights from "../../../components/common/DetailedInsights";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import { DASHBOARD_MAP, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getCurrencyKey } from "../../../utils/helpers";
 import Mixpanel from "../../../services/MixPanel";
 
@@ -281,9 +281,7 @@ const PublisherAnalysisWidget = ({
           (!!config?.viewMore && !!chartOptions?.options) && (
             <DetailedInsightsContainer
               onClick={() =>
-                onDetailedInisights(
-                  DASHBOARD_MAP[config?.viewMoreDbKey]?.dashboardKey,
-                )
+                onDetailedInisights()
               }
             >
               <DetailedInsights />

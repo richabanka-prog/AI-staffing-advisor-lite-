@@ -4,6 +4,7 @@ import {
   TableWidgetContainer,
   Header,
   TitleContainer,
+  Body,
   TableContainer,
   PaginationContainer,
   FiltersContainer
@@ -130,33 +131,35 @@ const TableWidget = ({
           }
         </FiltersContainer>
       </Header>
-      {
-        !!columns?.length && (
-          <TableContainer>
-            <DataTable
-              data={data}
-              columns={columns}
-              headerOptionsEnabled={false}
-              page={page}
-              onPageCountChange={(count) => {
-                setPageCount(count)
-                setPage(1)
-              }}
-            />
-          </TableContainer>
-        )
-      }
-      {
-        (pageCount > 1 && !!data?.length) && (
-          <PaginationContainer>
-            <Pagination
-              pageCount={pageCount}
-              currentPage={page}
-              onPageChange={setPage}
-            />
-          </PaginationContainer>
-        )
-      }
+      <Body>
+        {
+          !!columns?.length && (
+            <TableContainer>
+              <DataTable
+                data={data}
+                columns={columns}
+                headerOptionsEnabled={false}
+                page={page}
+                onPageCountChange={(count) => {
+                  setPageCount(count)
+                  setPage(1)
+                }}
+              />
+            </TableContainer>
+          )
+        }
+        {
+          (pageCount > 1 && !!data?.length) && (
+            <PaginationContainer>
+              <Pagination
+                pageCount={pageCount}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            </PaginationContainer>
+          )
+        }
+      </Body>
     </TableWidgetContainer>
   );
 };

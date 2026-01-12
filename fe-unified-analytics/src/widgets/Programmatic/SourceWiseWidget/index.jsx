@@ -30,7 +30,6 @@ import {
   TIME_OPTIONS,
 } from "./helpers";
 import {
-  DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
@@ -212,7 +211,7 @@ const SourceWiseWidget = ({
               }}
               onClick={() => {
                 if (!isViewMoreDisabled) {
-                  onDetailedInisights(DASHBOARD_MAP.sourceWise.dashboardKey);
+                  onDetailedInisights();
                 }
               }}
             >

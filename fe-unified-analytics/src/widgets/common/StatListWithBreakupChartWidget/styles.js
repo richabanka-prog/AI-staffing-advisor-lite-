@@ -21,6 +21,7 @@ export const Body = styled.div`
   flex-direction: column;
   gap: 1rem;
   overflow-y: auto;
+  flex: 1;
 `;
 export const StatsContiner = styled.div`
   display: flex;

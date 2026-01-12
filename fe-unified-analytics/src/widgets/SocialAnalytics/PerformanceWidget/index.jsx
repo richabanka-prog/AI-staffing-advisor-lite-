@@ -215,7 +215,6 @@ const PerformanceWidget = ({
             )}
           </Filters>
         </TitleContainer>
-
         <ContentContainer>
           {!!chartOptions && <Chart options={chartOptions} />}
           {(!chartOptions || !data?.length) && <WidgetEmptyState />}

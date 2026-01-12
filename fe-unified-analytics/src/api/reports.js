@@ -1,7 +1,7 @@
 import { useQuery } from 'react-query';
 
 import { getReportsData, getUTMTags, getCIFFields } from '../apiHandlers/reports';
-import { ACCESS_TOKEN_LS_KEY } from "../constants/AppConstants"
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants"
 import { getItemFromLocalStorage } from '../helpers/localStorageHelpers';
 
 export const useFetchReportData = (api) => {
@@ -17,7 +17,7 @@ export const useFetchReportData = (api) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     }
   );
 }
@@ -35,7 +35,7 @@ export const useFetchConversionMetrics = (api) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!api.payload && !!api.apiIdentifier && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     }
   );
 }
@@ -48,12 +48,12 @@ export const useFetchCIFFields = ({ clientId, enabled }) => useQuery(
   {
     staleTime: Infinity,
     retry: 1,
-    enabled: !!clientId && !!enabled && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    enabled: !!clientId && !!enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
   },
 );
 
 export const useFetchUtmTags = ({ clientId, params, enabled }) => {
-  const isEnabled = !!clientId && !!enabled && !!params && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+  const isEnabled = !!clientId && !!enabled && !!params && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
 
   return useQuery(
     ['utmTags', { clientId, params }],

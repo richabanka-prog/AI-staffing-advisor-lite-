@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 export const ENTITY_PLURAL = {
   Category: "categories",
@@ -57,11 +58,13 @@ export const constructChartOptions = ({
       offset: 10,
       min: 0,
       max: Math.min(data.length - 1, 7),
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
       labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
         formatter: function () {
           const maxLabelWidth = 30;
           let truncatedText = this.value;
-
           if (this.value.length > maxLabelWidth) {
             truncatedText = this.value.substring(0, maxLabelWidth - 3) + "...";
           }

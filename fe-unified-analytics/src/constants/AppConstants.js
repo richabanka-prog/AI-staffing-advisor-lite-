@@ -42,43 +42,28 @@ export const DEFAULT_COUNTRY_MAP_AMAZON = [
   }
 ]
 
-export const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
-export const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
-export const ADECCO_CLIENT_ID = ["5362df53-ad63-4c7a-9be1-f2b33fc83e74", "78a64614-9ca3-4b42-824c-4aac37237984"]
-export const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35"
-export const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
-export const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
-export const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
 export const MANAGED_SERVICE_ACCOUNT_ID = "8245df89-97a1-49af-91dc-763d42ff5375"
 
 export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
-
 export const STRING_SEPARATOR = "$$$"
-export const API_CACHE_STALE_TIME = 30000
-
-export const CAMPAIGN_PERFORMANCE_VIEW = "entity_performance"
-export const JOB_PERFORMANCE_VIEW = "job_performance"
-export const HOME_DASHBOARD_VIEW = "view_combined_event"
-
 export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
-
-export const LOOKER_USER_ID_KEY = "lookerUserId"
-export const ACCESS_TOKEN_LS_KEY = "accessToken"
-export const REFRESH_TOKEN_LS_KEY = "refreshToken"
-export const EMAIL_LS_KEY = "email"
-export const IDENTITY_PROVIDER_LS_KEY = "identityProvider"
-export const USERNAME_LS_KEY = "username"
-export const TIMEZONE_LS_KEY = "timezone"
-export const LOOKER_USER_ID_LS_KEY = "lookerUserId"
-export const SHOW_MARKET_INSIGHTS_LS_KEY = "showMarketInsights"
-export const SEEN_ROADMAP_FEATURES_LS_KEY = "seenRoadmapFeatures"
-export const SIDEBAR_EXPANSION_LS_KEY = "isSidebarExpanded"
-export const EXCHANGE_VISIBILITY_LS_KEY = "exchangeVisibility"
-export const TABS_IN_DISPLAY_LS_KEY = "tabsInDisplay"
-export const TABS_IN_REPORTS_DROPDOWN_LS_KEY = "tabsInReportsDropdown"
-export const SEEN_COPILOT_PROMO_LS_KEY = "seenCopilotPromo"
-
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
+export const LOOKER_USER_ID_KEY = "lookerUserId"
+
+export const LOCAL_STORAGE_KEYS = {
+  ACCESS_TOKEN: "accessToken",
+  REFRESH_TOKEN: "refreshToken",
+  EMAIL: "email",
+  IDENTITY_PROVIDER: "identityProvider",
+  USERNAME: "username",
+  TIMEZONE: "timezone",
+  LOOKER_USER_ID: "lookerUserId",
+  SEEN_ROADMAP_FEATURES: "seenRoadmapFeatures",
+  SIDEBAR_EXPANSION: "isSidebarExpanded",
+  EXCHANGE_VISIBILITY: "exchangeVisibility",
+  TABS_IN_DISPLAY: "tabsInDisplay",
+  TABS_IN_REPORTS_DROPDOWN: "tabsInReportsDropdown",
+}
 
 export const LOOKER_FILTER_KEYS = {
   ACCOUNT_ID: "accountId",
@@ -627,34 +612,6 @@ export const UNIFIED_ANALYTICS_ORIGIN = {
   PROD: "https://analytics.joveo.com",
 };
 
-export const DASHBOARD_MAP = {
-  campaign: "campaign",
-  client: "client",
-  jobGroup: "jobGroup",
-  marketInsights: "marketInsights",
-  competitorInsights: "competitorInsights",
-  programmatic: {
-    dashboardKey: "client",
-    route: "/"
-  },
-  careerSite: {
-    dashboardKey: "careerSite",
-    route: CAREER_SITE_ROUTE
-  },
-  crm: {
-    dashboardKey: "crm",
-    route: CRM_ROUTE
-  },
-  unifiedView: {
-    dashboardKey: "unified-view",
-    route: UNIFIED_VIEW_ROUTE
-  },
-  jobSite: {
-    dashboardKey: "jobSite",
-    route: JOB_SITE_ROUTE
-  }
-};
-
 export const EXCHANGE_VISIBILITY = {
   NA: "NA",
   OPEN: "OPEN",
@@ -665,7 +622,7 @@ export const EXCHANGE_VISIBILITY_VALUES = {
   CLOSE: "CLOSE"
 };
 
-export const LOOKER_FILTER_INITIAL_VALUES = {
+export const GLOBAL_FILTERS_INITIAL_VALUES = {
   [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
   [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
   [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
@@ -744,7 +701,9 @@ export const MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY = {
   FILTERS: 'FILTERS'
 }
 
-export const REPORTS_TABS = {
-  MAX_LIMIT: '4',
-  MIN_LIMIT: '1',
+export const CHART_X_AXIS_LABEL_STYLES = {
+  color: "#777777",
+  fontStyle: "normal",
+  fontWeight: "400",
+  fontSize: "0.8rem",
 }

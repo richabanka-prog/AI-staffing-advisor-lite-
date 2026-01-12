@@ -176,8 +176,6 @@ const ProgrammaticAPI = ({
     }
     else if (!!config) {
       return
-    } else if (!!config) {
-      return
     }
     onDetailedInsights(id)
   }

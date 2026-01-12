@@ -3,7 +3,7 @@ import React, { useMemo, useState } from "react";
 import {
   LineChartWithBreakupWidgetContainer,
   Header,
-  ContentContainer,
+  Body,
   ChartContainer,
   ChartScoreContainer,
   LabelText,
@@ -71,32 +71,34 @@ const LineChartWithBreakupWidget = ({ data, config }) => {
           )
         }
       </Header>
-      {
-        (!!chartOptions || !!breakupData?.length || !!score) && (
-          <ContentContainer>
-            <ChartContainer>
-              <ChartScoreContainer>
-                <ScoreText>{score.value}</ScoreText>
-                <LabelText>{score.label}</LabelText>
-              </ChartScoreContainer>
-              <Chart options={chartOptions} />
-            </ChartContainer>
-            <BreakupChartContainer>
-              <HorizontalBreakupChart
-                breakup={breakupData}
-                colors={config.colors}
-                legends={legends}
-                horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
-              />
-            </BreakupChartContainer>
-          </ContentContainer>
-        )
-      }
-      {
-        (!chartOptions && !breakupData?.length && !score) && (
-          <WidgetEmptyState />
-        )
-      }
+      <Body>
+        {
+          (!!chartOptions || !!breakupData?.length || !!score) && (
+            <>
+              <ChartContainer>
+                <ChartScoreContainer>
+                  <ScoreText>{score.value}</ScoreText>
+                  <LabelText>{score.label}</LabelText>
+                </ChartScoreContainer>
+                <Chart options={chartOptions} />
+              </ChartContainer>
+              <BreakupChartContainer>
+                <HorizontalBreakupChart
+                  breakup={breakupData}
+                  colors={config.colors}
+                  legends={legends}
+                  horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
+                />
+              </BreakupChartContainer>
+            </>
+          )
+        }
+        {
+          (!chartOptions && !breakupData?.length && !score) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </LineChartWithBreakupWidgetContainer>
   );
 };

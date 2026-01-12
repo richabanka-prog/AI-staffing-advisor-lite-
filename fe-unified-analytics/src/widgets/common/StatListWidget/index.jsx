@@ -3,7 +3,7 @@ import React, { useMemo } from "react";
 import {
   StatListWidgetContainer,
   Header,
-  StatsContainer,
+  Body,
   Insight,
 } from "./styles";
 
@@ -36,36 +36,36 @@ const StatListWidget = ({
           )
         }
       </Header>
-      {
-        !!metrics?.length && (
-          <StatsContainer
-            orientation={orientation}
-          >
-            {
-              metrics.map((item, index) => (
-                <StatsCard
-                  icon={item.icon}
-                  title={item.title}
-                  value={item.value}
-                  actualValue={item.actualValue}
-                  description={item.diff?.text}
-                  key={index}
-                  diffIcon={item.diff?.icon || null}
-                  iconHeight={config?.iconHeight}
-                  iconWidth={config?.iconWidth}
-                  titleAtTop={config?.titleAtTop}
-                  showActualValueOnHover={true}
-                />
-              ))
-            }
-            <Insight>{data.insight}</Insight>
-          </StatsContainer>
-        )
-      }
-      {
-        !metrics?.length && <WidgetEmptyState />
-      }
-    </StatListWidgetContainer>
+      <Body orientation={orientation}>
+        {
+          !!metrics?.length && (
+            <>
+              {
+                metrics.map((item, index) => (
+                  <StatsCard
+                    icon={item.icon}
+                    title={item.title}
+                    value={item.value}
+                    actualValue={item.actualValue}
+                    description={item.diff?.text}
+                    key={index}
+                    diffIcon={item.diff?.icon || null}
+                    iconHeight={config?.iconHeight}
+                    iconWidth={config?.iconWidth}
+                    titleAtTop={config?.titleAtTop}
+                    showActualValueOnHover={true}
+                  />
+                ))
+              }
+              <Insight>{data.insight}</Insight>
+            </>
+          )
+        }
+        {
+          !metrics?.length && <WidgetEmptyState />
+        }
+      </Body>
+    </StatListWidgetContainer >
   );
 };
 

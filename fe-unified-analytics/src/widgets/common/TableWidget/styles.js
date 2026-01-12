@@ -32,6 +32,8 @@ export const FiltersContainer = styled.div`
   align-items: center;
   gap: 1rem;
 `;
+export const Body = styled.div`
+`
 export const TableContainer = styled.div`
   background: #ffffff;
   border: 1px solid #e8eaee;

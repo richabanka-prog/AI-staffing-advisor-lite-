@@ -5,7 +5,6 @@ export const BreakupChartWidgetContainer = styled.div`
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   padding: 1rem 1.5rem;
   background: #ffffff;
-  border-radius: 0.5rem;
   flex: 1;
   height: 100%;
   flex-direction: column;

@@ -4,6 +4,7 @@ import ChartTooltip from '../../../components/common/ChartTooltip';
 
 import { formatNumberThousandSeparatedWithoutCurrency } from '../../../utils/helpers';
 import { formatDateForWidget, parseDateToCurrentTimezone } from '../../../utils/dateHelpers';
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
@@ -16,16 +17,21 @@ const parseSecondsForLabel = (secondsValue) => {
   return parseSeconds(secondsValue)
 }
 
-export const constructChart = ({ data, config, filter }) => {
+export const constructChart = ({ data, config, filter, filters }) => {
   if (!data?.length || !config) return null;
 
-  let yAxisKey, type;
+  let xAxisKey = config?.xAxisKey, yAxisKey, yAxisName = "", type;
 
   if (filter) {
     ({ key: yAxisKey, type } = filter);
-  } else {
+  } else if (config?.yAxisKey && config?.type) {
     yAxisKey = config.yAxisKey;
     type = config.type;
+  } else if (filters?.metrics?.length) {
+    xAxisKey = filters?.dimensions[0];
+    yAxisKey = filters?.metrics[0];
+    type = config?.type;
+    yAxisName = filters?.metrics[0];
   }
 
   return {
@@ -56,7 +62,7 @@ export const constructChart = ({ data, config, filter }) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={type === "date" ? formatDateForWidget(this.x) : this.x}
-            label={filter?.display}
+            label={filter?.display || this.series.name}
             value={value}
           />
         );
@@ -67,11 +73,14 @@ export const constructChart = ({ data, config, filter }) => {
         type: type === "date" ? "datetime" : "category",
         ...(type !== "date" && {
           categories: data.map(
-            (item) => item?.[config?.xAxisKey]
+            (item) => item?.[xAxisKey]
           ),
         }),
         tickLength: 0.8,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
             if (type !== "date") return this.value;
             const d = parseDateToCurrentTimezone(this.value, "T");
@@ -89,14 +98,15 @@ export const constructChart = ({ data, config, filter }) => {
       {
         min: 0,
         title: {
-          enabled: false,
+          text: yAxisName,
+          enabled: yAxisName !== "",
         },
         labels: {
           formatter: function () {
             if (type === "time") return parseSecondsForLabel(this.value);
             if (type === "percentage")
               return `${Number(this.value).toPrecision(2) * 100}%`;
-            return this.value;
+            return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 0);
           },
         },
       },
@@ -106,9 +116,9 @@ export const constructChart = ({ data, config, filter }) => {
     },
     series: [
       {
-        name: "Demand",
+        name: yAxisName,
         data: type === "date" ? data.map((item) => ({
-          x: Date.parse(item[config?.xAxisKey]),
+          x: Date.parse(item[xAxisKey]),
           y: item?.[yAxisKey] || 0,
           color: "#6E78D9",
         })) :

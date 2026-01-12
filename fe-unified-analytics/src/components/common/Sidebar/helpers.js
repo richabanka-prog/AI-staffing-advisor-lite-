@@ -3,15 +3,9 @@ import {
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
-  LOOKER_FILTER_KEYS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
-  ADECCO_ACCOUNT_ID,
-  ADECCO_SUBACCOUNT_ID,
-  ADECCO_CLIENT_ID,
-  UNIFIED_VIEW_IDENTIFIERS,
-  CHATBOT_ANALYTICS_IDENTIFIERS
 } from "../../../constants/AppConstants"
 import {
   CUSTOM_DASHBOARDS_ROUTE,
@@ -144,9 +138,6 @@ export const getSections = (customDashboards, products, filters) => {
     if (item.title === "Reports" && (!doesProgrammaticExist && !doesCRMExist && !doesCSExist)) return false
     if (item.title === "Predictive analytics") {
       if (!doesPAExist) return false
-      const accountId = filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-      const subAccountId = filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
-      // if (accountId !== ADECCO_ACCOUNT_ID || subAccountId !== ADECCO_SUBACCOUNT_ID) return false
       return true
     }
     return true

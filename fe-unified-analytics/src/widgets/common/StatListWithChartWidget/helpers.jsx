@@ -319,6 +319,8 @@ export const constructChart = (data, config, dataMap) => {
       {
         "type": "datetime",
         "tickLength": 0.8,
+        "lineColor": "rgba(0, 0, 0, 0.12)",
+        "lineWidth": 1,
         labels: {
           enabled: false
         },

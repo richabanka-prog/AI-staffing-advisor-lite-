@@ -10,7 +10,7 @@ import {
   getCurrencyKey,
   getDateStringFromMonthAndYear,
 } from "../../../utils/helpers";
-import { CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
+import { CHART_X_AXIS_LABEL_STYLES, CURRENCY_SIGN_TO_KEY_MAP } from "../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { formatDiff } from "../../../utils/formatters";
 
@@ -412,7 +412,10 @@ export const constructChart = ({ data, config, filter, currencySign }) => {
         startOnTick: true,
         endOnTick: true,
         min: xAxisMin,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
             if (hasDummyPoint) {
               if (!!this.isFirst) return ""

@@ -41,21 +41,14 @@ import {
 } from "./helpers";
 import {
   LOOKER_FILTER_KEYS,
-  USERNAME_LS_KEY,
-  TIMEZONE_LS_KEY,
+  LOCAL_STORAGE_KEYS,
   PRODUCTS_MAP,
   PROGRAMMATIC_IDENTIFIERS,
   CURRENCY_KEYS,
-  SEEN_ROADMAP_FEATURES_LS_KEY,
-  SIDEBAR_EXPANSION_LS_KEY,
   COMPETITOR_INSIGHTS_IDENTIFIERS,
   MARKET_INSIGHTS_IDENTIFIERS,
-  EXCHANGE_VISIBILITY_LS_KEY,
   EXCHANGE_VISIBILITY_VALUES,
   UA_PRODUCT_ID,
-  IDENTITY_PROVIDER_LS_KEY,
-  EMAIL_LS_KEY,
-  ACCESS_TOKEN_LS_KEY,
 } from "../constants/AppConstants";
 import { useFetchFilters } from "../api/filters";
 import { getAdvancedFiltersFromFilters } from "./Programmatic/helpers";
@@ -175,7 +168,7 @@ const Pages = () => {
       (item) => item.id
     );
     const seenRoadmapFeatures =
-      JSON.parse(getItemFromLocalStorage(SEEN_ROADMAP_FEATURES_LS_KEY)) || [];
+      JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_ROADMAP_FEATURES)) || [];
     setUnseenRoadmapFeaturesCount(
       roadmapFeatureIds?.filter((id) => !seenRoadmapFeatures.includes(id))
         .length
@@ -231,7 +224,7 @@ const Pages = () => {
   useEffect(() => {
     if (!!userMetadata && !metadata) {
       setMetadata(userMetadata);
-      setItemInLocalStorage(TIMEZONE_LS_KEY, userMetadata.timezone);
+      setItemInLocalStorage(LOCAL_STORAGE_KEYS.TIMEZONE, userMetadata.timezone);
     }
     if (
       !!userMetadata &&
@@ -240,7 +233,7 @@ const Pages = () => {
     ) {
       setSearchParams((prev) => {
         const params = Object.fromEntries([...prev]);
-        const jaxValue = getItemFromLocalStorage(EXCHANGE_VISIBILITY_LS_KEY);
+        const jaxValue = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY);
         const jaxValueFromParams =
           params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY];
         if (!jaxValueFromParams) {
@@ -347,7 +340,7 @@ const Pages = () => {
   }, [searchParams, currentProduct]);
 
   useEffect(() => {
-    const sidebarExpansion = getItemFromLocalStorage(SIDEBAR_EXPANSION_LS_KEY) || "false";
+    const sidebarExpansion = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SIDEBAR_EXPANSION) || "false";
     toggleSidebarExpanded(sidebarExpansion === "true");
   }, []);
 
@@ -409,11 +402,11 @@ const Pages = () => {
 
   const handleUnauthorizedFromBot = async () => {
     const payload = {
-      email: getItemFromLocalStorage(EMAIL_LS_KEY),
+      email: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL),
       productId: UA_PRODUCT_ID,
     };
 
-    const identityProvider = getItemFromLocalStorage(IDENTITY_PROVIDER_LS_KEY);
+    const identityProvider = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.IDENTITY_PROVIDER);
     if (!!identityProvider) {
       payload['identityProvider'] = identityProvider
     }
@@ -421,7 +414,7 @@ const Pages = () => {
     try {
       const response = await getAccessToken(payload);
       if (response?.data?.accessToken) {
-        setItemInLocalStorage(ACCESS_TOKEN_LS_KEY, response.data.accessToken)
+        setItemInLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN, response.data.accessToken)
       }
     } catch (error) {
       console.log({ error })
@@ -453,7 +446,7 @@ const Pages = () => {
             expanded={isSidebarExpanded}
             onSidebarResize={() => {
               toggleSidebarExpanded((sb) => {
-                setItemInLocalStorage(SIDEBAR_EXPANSION_LS_KEY, !sb);
+                setItemInLocalStorage(LOCAL_STORAGE_KEYS.SIDEBAR_EXPANSION, !sb);
                 return !sb;
               });
             }}

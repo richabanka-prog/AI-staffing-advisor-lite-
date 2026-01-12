@@ -3,10 +3,8 @@ import styled from "styled-components";
 export const SupplyDemandWidgetContainer = styled.div`
   padding: 1rem 1.5rem;
   background: #ffffff;
-  border-radius: 0.5rem;
   flex: 1;
   height: 100%;
-
 `;
 export const Header = styled.div`
   display: flex;

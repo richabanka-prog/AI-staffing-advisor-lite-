@@ -19,11 +19,10 @@ import {
   Title,
   FiltersContainer,
   EmptyContainer,
-  HeaderContainer,
+  Header,
   TabsContainer,
   Filters,
   Label,
-  ContentWrapper,
   LockedContainer,
   Body,
   Row,
@@ -364,6 +363,36 @@ const MarketInsights = () => {
     });
   }
 
+  const handleUpdateCategory = (updatedValue) => {
+    const params = Object.fromEntries([...searchParams]);
+    setSearchParams({
+      ...params,
+      [SEARCH_PARAMS_KEYS.CATEGORY_ID]: updatedValue,
+    });
+    const categoryObj = categories.find(
+      (item) => item.id === updatedValue
+    );
+    Mixpanel.trackEvent("Job Category Selected", {
+      "Screen name": "Market Insights",
+      "Job Category Selected": categoryObj.value,
+    });
+  };
+
+  const handleUpdateLocation = (updatedValue) => {
+    const params = Object.fromEntries([...searchParams]);
+    setSearchParams({
+      ...params,
+      [SEARCH_PARAMS_KEYS.LOCATION_ID]: updatedValue,
+    });
+    const locationObj = locations.find(
+      (item) => item.id === updatedValue
+    );
+    Mixpanel.trackEvent("Location Selected", {
+      "Screen name": "Market Insights",
+      "Location Selected": locationObj.value,
+    });
+  };
+
   useEffect(() => {
     if (!selectedTab || !category || !location) return
     if (selectedTab === TABS[1].label && !competitors?.length) return
@@ -372,11 +401,11 @@ const MarketInsights = () => {
       setLocalFilters(getLocalFilters({ selectedTab, competitors }))
     }
   }, [
-    metadata?.apiDashboards,
+    JSON.stringify(metadata?.apiDashboards),
     selectedTab,
-    category,
-    location,
-    competitors,
+    JSON.stringify(category),
+    JSON.stringify(location),
+    JSON.stringify(competitors),
   ])
 
   useEffect(() => {
@@ -432,37 +461,8 @@ const MarketInsights = () => {
     Mixpanel.trackEvent("Market Insights Opened", {});
   }, []);
 
-  const handleUpdateCategory = (updatedValue) => {
-    const params = Object.fromEntries([...searchParams]);
-    setSearchParams({
-      ...params,
-      [SEARCH_PARAMS_KEYS.CATEGORY_ID]: updatedValue,
-    });
-    const categoryObj = categories.find(
-      (item) => item.id === updatedValue
-    );
-    Mixpanel.trackEvent("Job Category Selected", {
-      "Screen name": "Market Insights",
-      "Job Category Selected": categoryObj.value,
-    });
-  };
-
-  const handleUpdateLocation = (updatedValue) => {
-    const params = Object.fromEntries([...searchParams]);
-    setSearchParams({
-      ...params,
-      [SEARCH_PARAMS_KEYS.LOCATION_ID]: updatedValue,
-    });
-    const locationObj = locations.find(
-      (item) => item.id === updatedValue
-    );
-    Mixpanel.trackEvent("Location Selected", {
-      "Screen name": "Market Insights",
-      "Location Selected": locationObj.value,
-    });
-  };
-
-  const canShowCompetitorInsights = (() => {
+  const canShowWidgets = (() => {
+    if (selectedTab === TABS[0].label) return true
     if (selectedTab === TABS[1].label && !!metadata?.showCompetitorInsights) {
       const isClientSelected = !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
       const isCategorySelected = !!categories?.length && !!category
@@ -483,10 +483,10 @@ const MarketInsights = () => {
 
   return (
     <MarketInsightsContainer>
-      <HeaderContainer>
+      <Header>
         <Title>{PAGE_TITLE}</Title>
         <PremiumFeature />
-      </HeaderContainer>
+      </Header>
       <FiltersContainer>
         <Filters>
           <MultiSelectDropdown
@@ -570,51 +570,16 @@ const MarketInsights = () => {
           onTabChange={handleTabChange}
         />
       </TabsContainer>
-      {/* <ContentContainer>
-        <Routes>
-          <Route path={`/${COMPETITOR_INSIGHTS_ROUTE_IDENTIFIER}`} element={
-            <ContentWrapper>
-              {
-                (!!embedUrl && !!hierarchy) && (
-                  <EmbeddedDashboard
-                    embedURL={embedUrl}
-                    lookerFilter={globalFilters}
-                    localWidgetFilters={{ ...combinedFilters, [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId }}
-                  />
-                )
-              }
-              {
-                (!canShowCompetitorInsights && !isLoading) && (
-                  <LockedContainer>
-                    <Locked {...lockTexts} />
-                  </LockedContainer>
-                )
-              }
-            </ContentWrapper>
-          } />
-          <Route path={"/"} element={
-            <>
-              {
-                !!embedUrl && (
-                  <EmbeddedDashboard
-                    embedURL={embedUrl}
-                    lookerFilter={globalFilters}
-                    localWidgetFilters={combinedFilters}
-                  />
-                )
-              }
-            </>
-          } />
-        </Routes>
-        {
-          (!!embedUrl && !isLoading && !!hierarchy) && (
-            <Outlet />
-          )
-        }
-      </ContentContainer> */}
       <Body>
         {
-          (!isLoading && !!widgets?.length) && widgets.map(row => (
+          (!canShowWidgets && !isLoading) && (
+            <LockedContainer>
+              <Locked {...lockTexts} />
+            </LockedContainer>
+          )
+        }
+        {
+          (!isLoading && !!widgets?.length && !!canShowWidgets) && widgets.map(row => (
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (

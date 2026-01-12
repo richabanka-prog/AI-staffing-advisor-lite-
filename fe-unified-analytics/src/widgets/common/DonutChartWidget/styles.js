@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import styled from "styled-components";
 
 export const DonutChartWidgetContainer = styled.div`
   display: flex;

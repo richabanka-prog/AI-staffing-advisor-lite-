@@ -5,6 +5,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import { Legend, LegendLabel } from "./styles";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const COLORS = [
   "#7681E8",
@@ -222,14 +223,11 @@ export const constructChart = ({
         type: "category",
         categories: data.map((item) => item[xAxisKey]),
         tickLength: 0.8,
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
-          style: {
-            fontSize: "12px",
-            color: "#777777",
-          },
+          style: CHART_X_AXIS_LABEL_STYLES,
         },
-        lineColor: "#929AAF",
-        lineWidth: 2,
       },
     ],
     yAxis: [

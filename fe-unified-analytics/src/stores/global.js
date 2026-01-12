@@ -2,8 +2,7 @@ import { create } from "zustand";
 
 import {
   DATE_OPTIONS,
-  EXCHANGE_VISIBILITY,
-  LOOKER_FILTER_INITIAL_VALUES,
+  GLOBAL_FILTERS_INITIAL_VALUES,
   LOOKER_FILTER_KEYS,
 } from "../constants/AppConstants";
 
@@ -79,7 +78,7 @@ export const useGlobalDataStore = create((set) => ({
 export const useGlobalFiltersStore = create((set) => ({
   // embedUrl: "",
   globalFilters: {
-    ...LOOKER_FILTER_INITIAL_VALUES,
+    ...GLOBAL_FILTERS_INITIAL_VALUES,
   },
   currentProduct: null,
   viewMode: "",
@@ -96,7 +95,7 @@ export const useGlobalFiltersStore = create((set) => ({
     if (!filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]) {
       const date =
         filters[LOOKER_FILTER_KEYS.DATE] ||
-        LOOKER_FILTER_INITIAL_VALUES[LOOKER_FILTER_KEYS.DATE];
+        GLOBAL_FILTERS_INITIAL_VALUES[LOOKER_FILTER_KEYS.DATE];
       const dateOption = DATE_OPTIONS.find((item) => item.key === "this month");
       if (date !== dateOption.getDateFilterString()) {
         filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
@@ -106,7 +105,7 @@ export const useGlobalFiltersStore = create((set) => ({
       }
     }
     set((state) => ({
-      globalFilters: { ...LOOKER_FILTER_INITIAL_VALUES, ...filters },
+      globalFilters: { ...GLOBAL_FILTERS_INITIAL_VALUES, ...filters },
     }));
   },
   setCurrentProduct: (currentProduct) => set({ currentProduct }),

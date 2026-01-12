@@ -21,7 +21,7 @@ export const TitleContainer = styled.div`
   align-items: center;
   gap: 1rem;
 `
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;

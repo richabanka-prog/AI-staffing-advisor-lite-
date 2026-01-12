@@ -5,6 +5,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey, getYAxisLabel } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
 
 const COLORS = [
   "#7681E8",
@@ -212,6 +213,7 @@ export const constructChart = ({
         }),
         tickLength: 0.8,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           useHTML: timeFilter?.display === "Weekly",
           formatter: function () {
             if (config?.xAxisKeyType !== "date") return this.value;

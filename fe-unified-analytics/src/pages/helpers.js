@@ -1,9 +1,7 @@
 import {
-  EMAIL_LS_KEY,
-  LOOKER_FILTER_INITIAL_VALUES,
+  GLOBAL_FILTERS_INITIAL_VALUES,
   LOOKER_FILTER_KEYS,
-  IDENTITY_PROVIDER_LS_KEY,
-  ACCESS_TOKEN_LS_KEY,
+  LOCAL_STORAGE_KEYS,
   UA_PRODUCT_ID,
   PROGRAMMATIC_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
@@ -72,14 +70,14 @@ export const processHierarchyData = (hierarchyData, products) => {
 }
 
 export const buildAccessTokenPayload = () => {
-  if (!!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)) return null
+  if (!!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)) return null
 
   const payload = {
-    email: getItemFromLocalStorage(EMAIL_LS_KEY),
+    email: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL),
     productId: UA_PRODUCT_ID,
   };
 
-  const identityProvider = getItemFromLocalStorage(IDENTITY_PROVIDER_LS_KEY);
+  const identityProvider = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.IDENTITY_PROVIDER);
   if (!!identityProvider) {
     payload['identityProvider'] = identityProvider
   }
@@ -94,8 +92,8 @@ export const hasFilterBeenChangedOrApplied = (prev, current) => {
 }
 
 export const hasNavFiltersChanged = (prev, current) => {
-  const prevFull = { ...LOOKER_FILTER_INITIAL_VALUES, ...prev }
-  const currentFull = { ...LOOKER_FILTER_INITIAL_VALUES, ...current }
+  const prevFull = { ...GLOBAL_FILTERS_INITIAL_VALUES, ...prev }
+  const currentFull = { ...GLOBAL_FILTERS_INITIAL_VALUES, ...current }
   return !!currentFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
     (
       (prevFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||

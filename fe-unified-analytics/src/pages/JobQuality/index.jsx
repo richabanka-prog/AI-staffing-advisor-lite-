@@ -52,7 +52,7 @@ import {
   parseJobInsights,
 } from "./helpers";
 import {
-  LOOKER_FILTER_INITIAL_VALUES,
+  GLOBAL_FILTERS_INITIAL_VALUES,
   LOOKER_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   UNIFIED_ANALYTICS_FEEDBACK_EMAIL,
@@ -104,7 +104,7 @@ const JobQuality = () => {
 
   const combinedFilters = useMemo(() => {
     const date = globalFilters[LOOKER_FILTER_KEYS.DATE];
-    if (!Object.keys(globalFilters || {})?.length) return LOOKER_FILTER_INITIAL_VALUES;
+    if (!Object.keys(globalFilters || {})?.length) return GLOBAL_FILTERS_INITIAL_VALUES;
     let useOldNewTable = "OLD"
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {

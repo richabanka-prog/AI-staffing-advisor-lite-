@@ -16,7 +16,7 @@ export const Header = styled.div`
   gap: 1rem;
 `;
 
-export const StatsContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: ${(props) =>
     props.orientation === "horizontal" ? "row" : "column"};

@@ -49,9 +49,7 @@ const CompetitorTrendWidget = ({
   const toggleText = `View ${(chartType === CHART_TYPES[0] ? CHART_TYPES[1] : CHART_TYPES[0])?.toLocaleLowerCase()}`
 
   return (
-    <CompetitorTrendWidgetContainer
-      isEmpty={!data?.length}
-    >
+    <CompetitorTrendWidgetContainer isEmpty={!data?.length}>
       <Header>
         <Title text={config?.title || ""} />
         <Tab

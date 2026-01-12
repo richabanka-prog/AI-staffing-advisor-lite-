@@ -40,7 +40,7 @@ export const Label = styled.span`
   border-radius: 0.8rem;
 `;
 
-export const HeaderContainer = styled.div`
+export const Header = styled.div`
   display: flex;
   gap: 1rem;
   align-items: center;
@@ -75,6 +75,7 @@ export const Body = styled.div`
   padding: 1rem 0;
   height: 100%;
   overflow-y: scroll;
+  position: relative;
 `
 export const Row = styled.div`
   display: flex;
@@ -96,13 +97,6 @@ export const EmptyContainer = styled.div`
   align-items: center;
   justify-content: center;
 `;
-export const ContentWrapper = styled.div`
-  flex: 1;
-  height: 100%;
-  width: 100%;
-  position: relative;
-  min-height: 70vh;
-`
 export const LockedContainer = styled.div`
   flex: 1;
   height: 100%;
