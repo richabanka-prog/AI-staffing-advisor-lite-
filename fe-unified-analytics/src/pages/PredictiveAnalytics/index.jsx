@@ -294,7 +294,7 @@ const PredictiveAnalytics = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' ,  }}>
             <Subheader
               // title="Predictive Analytics"
-              title="Ai Staffing Advisor"
+              title="AI Staffing Advisor"
               showSaveSchedule={false}
               showDatepicker={false}
             />
