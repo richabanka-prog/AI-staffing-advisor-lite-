@@ -23,7 +23,7 @@ import Datepicker from '../Datepicker';
 import SaveOrSchedule from '../SaveSchedule';
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../stores/global";
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
+import { DATE_OPTIONS, GLOBAL_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { formatDate } from '../../../utils/dateHelpers';
 import Mixpanel from '../../../services/MixPanel';
 
@@ -42,8 +42,8 @@ const Subheader = ({
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
-  const { username, weekStart } = useGlobalDataStore(useShallow((state) => ({
-    username: state.username,
+  const { userDetails, weekStart } = useGlobalDataStore(useShallow((state) => ({
+    userDetails: state.userDetails,
     weekStart: state.weekStart
   })))
 
@@ -82,8 +82,8 @@ const Subheader = ({
     }
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      [LOOKER_FILTER_KEYS.DATE]: date,
-      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
+      [GLOBAL_FILTER_KEYS.DATE]: date,
+      [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
     });
     Mixpanel.trackEvent("Date filter selected", {
       [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: currentProduct?.title,
@@ -93,7 +93,7 @@ const Subheader = ({
 
   useEffect(() => {
     if (!!globalFilters) {
-      const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
+      const { [GLOBAL_FILTER_KEYS.DATE]: date } = globalFilters;
       if (date) {
         const [d1, d2] = date.split(" to ");
         const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());
@@ -111,7 +111,7 @@ const Subheader = ({
         {!!showWelcomeText && (
           <>
             <WelcomeTextContainer>
-              <strong>Welcome,</strong>&nbsp;{username}&nbsp;
+              <strong>Welcome,</strong>&nbsp;{userDetails?.name}&nbsp;
               <Icon name="wave" height="24" width="24" />
             </WelcomeTextContainer>
             <Text>{currentProduct?.subtitle || ""}</Text>

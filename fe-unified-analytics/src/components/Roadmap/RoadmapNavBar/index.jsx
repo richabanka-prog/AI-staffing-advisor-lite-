@@ -4,7 +4,7 @@ import { RoadmapNavBarContainer, RoadmapIframeBackButton, RoadmapNavBarHeader } 
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useGlobalDataStore } from "../../../stores/global";
-import { LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
 
 const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) => {
   const navigate = useNavigate();

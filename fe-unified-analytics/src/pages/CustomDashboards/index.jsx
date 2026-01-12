@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useShallow } from "zustand/react/shallow";
 import { useParams } from 'react-router-dom';
 
@@ -7,7 +7,7 @@ import { CustomDashboardsContainer, EmptyContainer } from './styles';
 import EmbeddedDashboard from '../../components/EmbeddedDashboard';
 import Loader from '../../components/common/Loader';
 
-import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
+import { useGlobalFiltersStore } from "../../stores/global";
 import { useFetchCampaigns } from '../../api/careerSite';
 import { buildPayloadForDashboard } from '../CareerAndJobSite/helpers';
 import { CAREER_SITE_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
@@ -18,12 +18,6 @@ const EMPLOYER_BRANDING_ROI_DASHBOARD_ID = "employer_branding_roi";
 
 const CustomDashboards = () => {
   const { dashboardId } = useParams();
-
-  const { metadata } = useGlobalDataStore(
-    useShallow((state) => ({
-      metadata: state.metadata,
-    }))
-  );
 
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({

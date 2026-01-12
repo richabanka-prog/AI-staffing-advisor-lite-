@@ -12,7 +12,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability_trend"
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -36,7 +36,7 @@ export const buildPayload = ({
   filters,
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {

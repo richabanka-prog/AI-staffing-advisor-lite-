@@ -53,7 +53,7 @@ import {
   parseDownloadedFile,
   processVsData,
 } from "./helpers";
-import { LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS, UNIFIED_ANALYTICS_FEEDBACK_EMAIL } from "../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { JOB_COMPENSATION_CONFIG_MAP, MAIN_WIDGET_IDENTIFIER, WIDGET_IDENTIFIER_COMPENSATION_VS } from "./apiBuilder";
 import { useFetchFilters } from "../../api/detailedInsights";
@@ -94,7 +94,7 @@ const JobCompensation = () => {
   const wrapperRef = useRef(null);
 
   const combinedFilters = useMemo(() => {
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE];
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
     if (!Object.keys(globalFilters || {})?.length) return GLOBAL_FILTERS_INITIAL_VALUES;
     let useOldNewTable = "OLD"
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")

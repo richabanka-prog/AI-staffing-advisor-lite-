@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
 import { JOBGROUP_GROUP } from "../constants";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../helpers";
 
@@ -23,7 +23,7 @@ export const buildPayload = ({
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     "useOldNewTable"
   ]
 
@@ -34,7 +34,7 @@ export const buildPayload = ({
     return acc
   }, {})
 
-  const idKey = type === JOBGROUP_GROUP ? LOOKER_FILTER_KEYS.JOB_GROUP_ID : LOOKER_FILTER_KEYS.CAMPAIGN_ID
+  const idKey = type === JOBGROUP_GROUP ? GLOBAL_FILTER_KEYS.JOB_GROUP_ID : GLOBAL_FILTER_KEYS.CAMPAIGN_ID
   filterMap[idKey] = entityId
   const payload = { filters: filterMap }
 

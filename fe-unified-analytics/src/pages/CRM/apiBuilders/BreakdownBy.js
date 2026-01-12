@@ -1,8 +1,8 @@
 import PieChartWidget from "../../../widgets/common/PieChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "breakdownByMetric", localKey: "metric" },
+  { globalKey: "breakdownByMetric", localKey: "breakdownCandidates" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -13,7 +13,7 @@ export const buildQueryKey = ({
   filters,
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -38,7 +38,7 @@ export const buildPayload = ({
   advancedFilterOptions = []
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -121,6 +121,8 @@ export const CONFIG = {
     "#FFC296"
   ],
   orientation: "horizontal",
+  chartHeight: 200,
+  chartWidth: 200,
 }
 
 export const BREAKDOWN_BY_CONFIG_MAP = {

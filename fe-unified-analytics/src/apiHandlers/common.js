@@ -13,6 +13,14 @@ export const getAccessToken = (payload) => {
   });
 };
 
+export const getUserDetails = () => {
+  return unifiedServiceClient.get("/user/info", {
+    headers: {
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
+    },
+  });
+};
+
 export const getProducts = () => {
   return unifiedServiceClient.get("/products", {
     headers: {

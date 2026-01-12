@@ -53,7 +53,7 @@ import {
 } from "./helpers";
 import {
   GLOBAL_FILTERS_INITIAL_VALUES,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   UNIFIED_ANALYTICS_FEEDBACK_EMAIL,
 } from "../../constants/AppConstants";
@@ -103,7 +103,7 @@ const JobQuality = () => {
   const popupRef = useRef(null);
 
   const combinedFilters = useMemo(() => {
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE];
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
     if (!Object.keys(globalFilters || {})?.length) return GLOBAL_FILTERS_INITIAL_VALUES;
     let useOldNewTable = "OLD"
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
@@ -185,9 +185,9 @@ const JobQuality = () => {
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
     const {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "",
     } = params || {};
     if (!(accountId && subAccountId && clientId)) {
       handleNavigateToHome();

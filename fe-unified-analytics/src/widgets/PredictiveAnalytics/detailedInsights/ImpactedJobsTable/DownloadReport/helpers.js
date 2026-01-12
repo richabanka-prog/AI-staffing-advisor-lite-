@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 import { downloadPredictiveAnalyticsTableReport } from "../../../../../apiHandlers/predictiveAnalytics";
 
 export const downloadCSV = async (csvData, selectedTab, format) => {
@@ -44,10 +44,10 @@ export const buildPayload = ({
     filters: {
       insightId: insight.ID,
       orderParam: type.downloadKey,
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: filters[LOOKER_FILTER_KEYS.CLIENT_ID],
-      [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE]
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE]
     }
   }
 }

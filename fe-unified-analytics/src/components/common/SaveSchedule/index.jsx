@@ -22,7 +22,7 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 import { useCreateFilter, useEditFilter } from '../../../api/filters';
 import { REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
-import { DEVICE_SIZES_PX, LOOKER_FILTER_KEYS, LOOKER_USER_ID_KEY } from '../../../constants/AppConstants';
+import { DEVICE_SIZES_PX, GLOBAL_FILTER_KEYS } from '../../../constants/AppConstants';
 import { buildPayloadForDownload, parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable, REPORTS_API_CONFIG_MAP } from '../../../pages/Reports/apiHelpers';
 import Mixpanel from '../../../services/MixPanel';
 import { searchHierarchyData } from '../../../utils/searchHelpers';
@@ -96,7 +96,7 @@ const SaveOrSchedule = ({
 
   const {
     data: { data: schedules = [] } = {},
-  } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
+  } = useFetchSchedules()
 
   const saveSchuduleOptions = useMemo(() => {
     if (!viewMode) {
@@ -158,7 +158,7 @@ const SaveOrSchedule = ({
         toggleSaveFiltersModal(false);
         setSearchParams({
           ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+          [GLOBAL_FILTER_KEYS.FILTER_ID]: data?.filterId,
         });
         Mixpanel.trackEvent("Filter Saved", {
           'Default view': payload.isDefault ? 'Yes' : 'No'
@@ -191,13 +191,13 @@ const SaveOrSchedule = ({
           ...payload,
           dashboardId:
             Object.fromEntries([...searchParams])?.[
-            LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
+            GLOBAL_FILTER_KEYS.DASHBOARD_ID] || ""
         });
         alert("View created successfully");
         toggleSaveFiltersModal(false);
         setSearchParams({
           ...Object.fromEntries([...searchParams]),
-          [LOOKER_FILTER_KEYS.FILTER_ID]: data?.filterId,
+          [GLOBAL_FILTER_KEYS.FILTER_ID]: data?.filterId,
         });
         Mixpanel.trackEvent("Filter Saved", {
           'Default view': payload.isDefault ? 'Yes' : 'No'
@@ -219,7 +219,7 @@ const SaveOrSchedule = ({
   }
 
   const handleScheduleCreateForReports = async ({
-    [LOOKER_FILTER_KEYS.DATE]: date,
+    [GLOBAL_FILTER_KEYS.DATE]: date,
     ...payload
   }) => {
     try {
@@ -233,8 +233,8 @@ const SaveOrSchedule = ({
           type: selectedTab,
           reportId
         })
-        reportRequest.filters.date = date;
-        reportRequest.filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
+        reportRequest.filters[GLOBAL_FILTER_KEYS.DATE] = date;
+        reportRequest.filters[GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND] = date;
         const schedulePayload = {
           reportRequest,
           schedulePlan: payload
@@ -257,7 +257,7 @@ const SaveOrSchedule = ({
     try {
       if (!!payload) {
         const {
-          [LOOKER_FILTER_KEYS.DATE]: date,
+          [GLOBAL_FILTER_KEYS.DATE]: date,
           ...schedulePlan
         } = { ...payload };
         const reportRequest = {
@@ -292,8 +292,8 @@ const SaveOrSchedule = ({
         const reportRequest = {
           filters: {
             ...selection,
-            [LOOKER_FILTER_KEYS.DATE]: payload[LOOKER_FILTER_KEYS.DATE],
-            [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: payload[LOOKER_FILTER_KEYS.DATE]
+            [GLOBAL_FILTER_KEYS.DATE]: payload[GLOBAL_FILTER_KEYS.DATE],
+            [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: payload[GLOBAL_FILTER_KEYS.DATE]
           }
         }
         await editSchedule({ payload: { reportRequest, schedulePlan }, scheduleId: schedule.id });
@@ -349,7 +349,7 @@ const SaveOrSchedule = ({
         setFilterToEdit(null)
         toggleSaveFiltersModal(true)
       } else {
-        const toEdit = views?.find(item => item.filterId === globalFilters[LOOKER_FILTER_KEYS.FILTER_ID])
+        const toEdit = views?.find(item => item.filterId === globalFilters[GLOBAL_FILTER_KEYS.FILTER_ID])
         setFilterToEdit(toEdit)
         setSaveFilterOption(option)
         toggleSaveFiltersModal(true)

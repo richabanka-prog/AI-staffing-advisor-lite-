@@ -31,7 +31,7 @@ import ViewSelection from '../ViewSelection';
 import Loader from '../../common/Loader';
 import EmptyText from '../../common/EmptyText';
 
-import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from '../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from '../../../constants/AppConstants';
 import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 
@@ -73,9 +73,9 @@ const NavbarFilterMobile = ({
   const [isSearching, toggleSearching] = useState(false)
 
   const filteredViews = useMemo(() => {
-    if (!views?.length || !globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID]) return []
+    if (!views?.length || !globalFilters[GLOBAL_FILTER_KEYS.DASHBOARD_ID]) return []
     const reports = REPORTS_TABS.map(item => item.title)
-    const analyticsViews = views.filter(item => item.dashboardId === globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+    const analyticsViews = views.filter(item => item.dashboardId === globalFilters[GLOBAL_FILTER_KEYS.DASHBOARD_ID])
     const reportsViews = views.filter(item => reports.includes(item.dashboardId))
     const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
     return viewsToReturn.map(item => ({ ...item, product: currentProduct }))
@@ -156,7 +156,7 @@ const NavbarFilterMobile = ({
                   <FilterContainer>
                     <DropdownOptionsContainer>
                       <BreadCrumbContainer>
-                        {currentEntity !== LOOKER_FILTER_KEYS.ACCOUNT_ID && (
+                        {currentEntity !== GLOBAL_FILTER_KEYS.ACCOUNT_ID && (
                           <Icon
                             name="arrow-left"
                             onClick={filtersMetadata[currentEntity]?.onBack}

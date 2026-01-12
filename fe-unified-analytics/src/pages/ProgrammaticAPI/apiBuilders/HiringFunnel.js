@@ -1,5 +1,5 @@
 import HiringFunnelWidget from "../../../widgets/common/FunnelWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "hiring_funnel"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 
@@ -34,7 +34,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 
@@ -67,7 +67,7 @@ export const buildFilterProps = ({ filters, config }) => {
   }, {})
 
   const isViewMoreDisabled = (() => {
-    const clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
+    const clientId = filters[GLOBAL_FILTER_KEYS.CLIENT_ID];
     if (!clientId) {
       return true
     }

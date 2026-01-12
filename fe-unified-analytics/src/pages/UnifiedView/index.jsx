@@ -21,7 +21,7 @@ import { alert } from "../../components/common/Toast";
 
 import { buildPayload, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers"
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
-import { LOOKER_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
@@ -58,7 +58,7 @@ const UnifiedView = () => {
 
   const combinedFilters = useMemo(() => {
     let [useOldNewTable, trendUseOldNewTable] = ["OLD", "OLD"]
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -83,7 +83,7 @@ const UnifiedView = () => {
     return combined
   }, [localFilters, globalFilters])
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
 
   const widgets = useMemo(() => {
     const widgetList = metadata?.apiDashboards?.unifiedView?.main || []
@@ -172,13 +172,13 @@ const UnifiedView = () => {
 
   const isLocked = !products?.length ||
     !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey) ||
-    !hierarchy?.[UNIFIED_VIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+    !hierarchy?.[UNIFIED_VIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
-    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    const entity = results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
     return (
       <Upgrade
         entity={entity}

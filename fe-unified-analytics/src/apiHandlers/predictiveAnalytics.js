@@ -1,6 +1,6 @@
 import { unifiedServiceClient } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { LOCAL_STORAGE_KEYS, LOOKER_FILTER_KEYS } from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS } from "../constants/AppConstants";
 
 export const getPredictiveAnalyticsInsightsAndRecommendations = (payload, params) => {
   return unifiedServiceClient.post(`/predictive-analytics/insights-and-recommendations`, payload, {
@@ -21,7 +21,7 @@ export const getPredictiveAnalyticsSuggestions = (payload, params) => {
 };
 
 export const getPredictiveAnalyticsClientSettings = (params) => {
-  return unifiedServiceClient.get(`/predictive-analytics/clients/${params?.[LOOKER_FILTER_KEYS.CLIENT_ID]}/settings`, {
+  return unifiedServiceClient.get(`/predictive-analytics/clients/${params?.[GLOBAL_FILTER_KEYS.CLIENT_ID]}/settings`, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
@@ -30,7 +30,7 @@ export const getPredictiveAnalyticsClientSettings = (params) => {
 };
 
 export const updatePredictiveAnalyticsSettings = ({ payload, params }) => {
-  return unifiedServiceClient.post(`/predictive-analytics/clients/${params?.[LOOKER_FILTER_KEYS.CLIENT_ID]}/settings`, payload, {
+  return unifiedServiceClient.post(`/predictive-analytics/clients/${params?.[GLOBAL_FILTER_KEYS.CLIENT_ID]}/settings`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },

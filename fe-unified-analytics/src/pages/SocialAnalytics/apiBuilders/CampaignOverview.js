@@ -1,5 +1,5 @@
 import CampaignOverviewWidget from "../../../widgets/SocialAnalytics/CampaignOverview";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "campaignOverviewBy", localKey: "campaignParam" },
@@ -11,7 +11,7 @@ const WIDGET_IDENTIFIER = "social_campaign_overview_by"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -36,7 +36,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 

@@ -22,7 +22,7 @@ import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useFetchCampaigns, useFetchLocations } from "../../api/crm";
-import { CRM_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { CRM_IDENTIFIERS, GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import {
   buildPayload,
   getLocalFilters,
@@ -82,7 +82,7 @@ const CRM = () => {
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -98,7 +98,7 @@ const CRM = () => {
     return combined
   }, [localFilters, globalFilters])
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || isCampaignsLoading || isLocationsLoading;
+  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || isCampaignsLoading || isLocationsLoading;
 
   const widgets = useMemo(() => {
     const widgetList = metadata?.apiDashboards?.crm?.main || []
@@ -187,13 +187,13 @@ const CRM = () => {
 
   const isLocked = !products?.length ||
     !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey) ||
-    !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+    !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
-    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    const entity = results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
     return (
       <Upgrade
         entity={entity}

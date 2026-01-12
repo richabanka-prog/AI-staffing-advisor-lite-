@@ -27,7 +27,7 @@ import Locked from "../../components/common/Locked";
 
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { SOCIAL_ANALYTICS_IDENTIFIERS, LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { SOCIAL_ANALYTICS_IDENTIFIERS, GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import { buildPayload, getAdvancedFilterOptions, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
@@ -76,16 +76,16 @@ const SocialAnalytics = () => {
     isLoading: isSegmentsLoading
   } =
     useFetchSuggestions({
-      accountId: globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      subaccountId: globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      clientId: globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+      accountId: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      subaccountId: globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      clientId: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
     });
 
   const {
     data: { data: campaigns = [] } = {},
     isLoading: isCampaignsLoading
   } =
-    useFetchCampaigns(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+    useFetchCampaigns(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions(campaigns)
@@ -93,7 +93,7 @@ const SocialAnalytics = () => {
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -238,13 +238,13 @@ const SocialAnalytics = () => {
 
   const isLocked = !products?.length ||
     !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
     !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
-    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
-    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    const entity = results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
     const isProductNotAccessible = !products?.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
     return (
       <Locked

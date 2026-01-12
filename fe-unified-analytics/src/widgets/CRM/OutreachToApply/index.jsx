@@ -85,7 +85,7 @@ const OutreachToApplyWidget = ({
   }, [data, config]);
 
   const handleCampaignUpdate = (updatedCampaign) => {
-    setSelectedCampaign(updatedCampaign);
+    console.log({ updatedCampaign })
     if (!!onFilterChange && campaignList?.length > 1) {
       onFilterChange({
         field: config?.campaignUpdateFilter,

@@ -25,7 +25,7 @@ import { parseColumnOrder } from "../../../../pages/Reports/helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
 import { useState } from "react";
 import FunnelHeader from "./FunnelHeader";
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "sourceType", localKey: "sourceType" },
@@ -378,7 +378,7 @@ export const buildPayload = ({
   enabled = true
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.field),
   ]
 
@@ -403,6 +403,6 @@ export const buildPayload = ({
     queryKey: [widgetId, filters, searchText],
     payload,
     apiIdentifier: widgetId,
-    enabled: !!enabled && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    enabled: !!enabled && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
   }
 }

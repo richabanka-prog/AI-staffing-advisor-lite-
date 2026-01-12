@@ -54,24 +54,23 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
   };
 
   const handleSelectCampaign = (campaign) => {
-    console.log({campaign, selectedCampaigns});
     if (selectedCampaigns.includes(campaign)) {
       onSelectionChange(selectedCampaigns.filter(name => name !== campaign));
     } else {
       onSelectionChange([...selectedCampaigns, campaign]);
     }
-  }; 
+  };
 
   const SortableHeader = ({ field, children }) => (
-    <th 
+    <th
       className="px-4 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider cursor-pointer hover:bg-table-header/50 transition-colors"
       onClick={() => handleSort(field)}
     >
       <div className="flex items-center space-x-1">
         <span>{children}</span>
         {sortField === field && (
-          sortDirection === "asc" ? 
-            <ChevronUp className="h-3 w-3" /> : 
+          sortDirection === "asc" ?
+            <ChevronUp className="h-3 w-3" /> :
             <ChevronDown className="h-3 w-3" />
         )}
       </div>
@@ -113,11 +112,10 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
               );
 
               return (
-                <tr 
+                <tr
                   key={campaign.campaign}
-                  className={`hover:bg-table-row-hover transition-colors ${
-                    isSelected ? "bg-chip-bg/30" : ""
-                  }`}
+                  className={`hover:bg-table-row-hover transition-colors ${isSelected ? "bg-chip-bg/30" : ""
+                    }`}
                 >
                   <td className="px-4 py-4">
                     <Checkbox
@@ -147,7 +145,7 @@ export function CampaignTable({ campaigns, selectedCampaigns, onSelectionChange,
           </tbody>
         </table>
       </div>
-      
+
       {campaigns.length === 0 && !isLoading && (
         <div className="text-center py-12 text-muted-foreground">
           No campaigns match your current filters.

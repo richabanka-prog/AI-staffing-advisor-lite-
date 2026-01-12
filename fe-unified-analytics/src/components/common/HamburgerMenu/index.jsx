@@ -6,7 +6,7 @@ import {
   CAREER_SITE_IDENTIFIERS,
   COMMON_GLOBAL_FILTERS,
   CRM_IDENTIFIERS,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   MARKET_INSIGHTS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
@@ -77,7 +77,7 @@ const HamburgerMenu = ({
         "?" +
         new URLSearchParams({
           ...params,
-          [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+          [GLOBAL_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
         }).toString()
       );
     },
@@ -90,12 +90,12 @@ const HamburgerMenu = ({
       const params = Object.fromEntries([...searchParams])
       const dashboardId = !!opt.dashboardMapIdentifierKey ? metadata?.dashboards[opt.dashboardMapIdentifierKey].id : ""
       if (!!dashboardId) {
-        params[LOOKER_FILTER_KEYS.DASHBOARD_ID] = metadata?.dashboards[opt.dashboardMapIdentifierKey].id
+        params[GLOBAL_FILTER_KEYS.DASHBOARD_ID] = metadata?.dashboards[opt.dashboardMapIdentifierKey].id
       }
       setCurrentProduct(opt)
       // setSelectedOption(opt)
-      if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+      if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        delete params[GLOBAL_FILTER_KEYS.FILTER_ID]
       }
       if (opt?.globalFilters) {
         const commonFilters = [...COMMON_GLOBAL_FILTERS, ...opt?.globalFilters]

@@ -24,7 +24,7 @@ import Checkbox from '../../Checkbox';
 import ErrorMessage from '../../ErrorMessage';
 import FilterLabel from '../FilterLabel';
 
-import { LOOKER_FILTER_KEYS, STRING_SEPARATOR, EXPANSIONS_TYPES, PUBLISHER_TYPES } from '../../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS, STRING_SEPARATOR, EXPANSIONS_TYPES, PUBLISHER_TYPES } from '../../../../constants/AppConstants';
 import { parseFilterExpressions } from "../../../../utils/helpers"
 import { useGlobalFiltersStore } from '../../../../stores/global';
 import { MULTISELECT_FILTERS } from '../../../AdvancedFilters';
@@ -112,8 +112,8 @@ const SaveFilterForm = ({
     }, {})
     const params = Object.fromEntries([...searchParams])
     const otherFilters = {
-      ...(!!params[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: params[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
-      ...(!!params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
+      ...(!!params[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: params[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
+      ...(!!params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] }),
     }
     const filtersSelected = {
       ...selection.id,

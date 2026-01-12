@@ -1,4 +1,3 @@
-import * as Sentry from "@sentry/react";
 import cronstrue from "cronstrue";
 
 import {
@@ -6,10 +5,8 @@ import {
   CURRENCY_SIGN_TO_KEY_MAP,
   CURRENCY_SIGNS,
   STRING_SEPARATOR,
-  UNIFIED_ANALYTICS_ORIGIN,
   MIXPANEL_ATTRIBUTES_KEY,
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
-  DEVICE_SIZES_PX,
   PROGRAMMATIC_IDENTIFIERS,
   CURRENCY_KEY_TO_SIGN_MAP,
 } from "../constants/AppConstants";
@@ -384,25 +381,6 @@ export const toFilterExpression = (
     };
   }
   return null;
-};
-
-export const withTracing = (operation, payload, params) => {
-  const apiCallSpan = Sentry.startInactiveSpan({
-    name: "Looker API call",
-    op: "http",
-    description: "API call to fetch data from Looker",
-  });
-  return new Promise((resolve, reject) => {
-    operation(payload, params)
-      .then((res) => {
-        apiCallSpan?.finish();
-        resolve(res);
-      })
-      .catch((err) => {
-        apiCallSpan?.finish();
-        reject(err);
-      });
-  });
 };
 
 export const chunkArray = (array, size) => {

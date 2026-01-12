@@ -8,7 +8,7 @@ import {
   getPredictiveAnalyticsSuggestionsV2
 } from "../services/apis"
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers"
-import { LOCAL_STORAGE_KEYS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
+import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 
 export const useFetchPredictiveAnalyticsWidgetsData = (apis) => {
   return useQueries(apis?.map(api => ({
@@ -94,7 +94,7 @@ export const useFetchPredictiveAnalyticsClientSettings = (params) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!params?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!params?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
     }
   );
 };

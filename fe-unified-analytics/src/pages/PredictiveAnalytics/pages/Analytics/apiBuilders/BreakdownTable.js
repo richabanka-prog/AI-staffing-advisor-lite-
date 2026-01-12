@@ -11,7 +11,7 @@ const WIDGET_IDENTIFIER = "predictive_analytics_job_performance_table"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS).filter((key) => ![LOOKER_FILTER_KEYS.DATE, LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND].includes(key)),
+    ...Object.values(GLOBAL_FILTER_KEYS).filter((key) => ![GLOBAL_FILTER_KEYS.DATE, GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND].includes(key)),
     ...advancedFilterOptions?.map((item) => item.field),
   ]
 
@@ -36,7 +36,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.field),
   ]
 

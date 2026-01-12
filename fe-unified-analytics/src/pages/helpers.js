@@ -1,6 +1,6 @@
 import {
   GLOBAL_FILTERS_INITIAL_VALUES,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   LOCAL_STORAGE_KEYS,
   UA_PRODUCT_ID,
   PROGRAMMATIC_IDENTIFIERS,
@@ -86,65 +86,65 @@ export const buildAccessTokenPayload = () => {
 }
 
 export const hasFilterBeenChangedOrApplied = (prev, current) => {
-  return (!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) ||
-    ((!!prev?.[LOOKER_FILTER_KEYS.FILTER_ID] && !!current?.[LOOKER_FILTER_KEYS.FILTER_ID]) &&
-      (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] !== current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+  return (!prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] && !!current?.[GLOBAL_FILTER_KEYS.FILTER_ID]) ||
+    ((!!prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] && !!current?.[GLOBAL_FILTER_KEYS.FILTER_ID]) &&
+      (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] !== current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
 }
 
 export const hasNavFiltersChanged = (prev, current) => {
   const prevFull = { ...GLOBAL_FILTERS_INITIAL_VALUES, ...prev }
   const currentFull = { ...GLOBAL_FILTERS_INITIAL_VALUES, ...current }
-  return !!currentFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
+  return !!currentFull?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] &&
     (
-      (prevFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
-      (prevFull?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
-      (prevFull?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== currentFull?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
-      (prevFull?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== currentFull?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
-      (prevFull?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== currentFull?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
+      (prevFull?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== currentFull?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
+      (prevFull?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== currentFull?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+      (prevFull?.[GLOBAL_FILTER_KEYS.CLIENT_ID] !== currentFull?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) ||
+      (prevFull?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] !== currentFull?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) ||
+      (prevFull?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] !== currentFull?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID])
     )
-  // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+  // (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] === current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
 }
 
 export const hasGlobalFiltersChanged = (prev, current, product) => {
   if (!product) return false
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
-      return !!current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] &&
-        ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
-          (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
-          (prev?.[LOOKER_FILTER_KEYS.CLIENT_ID] !== current?.[LOOKER_FILTER_KEYS.CLIENT_ID]) ||
-          (prev?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] !== current?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) ||
-          (prev?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] !== current?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) ||
-          (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]) ||
-          ((!!prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && !!current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]) &&
-            (prev?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] !== current?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY])) &&
-          (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+      return !!current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] &&
+        ((prev?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
+          (prev?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+          (prev?.[GLOBAL_FILTER_KEYS.CLIENT_ID] !== current?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) ||
+          (prev?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] !== current?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) ||
+          (prev?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] !== current?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) ||
+          (prev?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] !== current?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE]) ||
+          ((!!prev?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] && !!current?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]) &&
+            (prev?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] !== current?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY])) &&
+          (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] === current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
 
     case CAREER_SITE_IDENTIFIERS.productKey:
-      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.SITE_ID] !== current?.[LOOKER_FILTER_KEYS.SITE_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
-    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+      return ((prev?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.SITE_ID] !== current?.[GLOBAL_FILTER_KEYS.SITE_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] !== current?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] === current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
 
     case CRM_IDENTIFIERS.productKey:
-      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
-    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+      return ((prev?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] !== current?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] === current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
 
     case UNIFIED_VIEW_IDENTIFIERS.productKey:
-      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
-    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+      return ((prev?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] !== current?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] === current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
 
     case JOB_SITE_IDENTIFIERS.productKey:
-      return ((prev?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.SITE_ID] !== current?.[LOOKER_FILTER_KEYS.SITE_ID]) ||
-        (prev?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] !== current?.[LOOKER_FILTER_KEYS.CURRENCY_RATE]))
-    // (prev?.[LOOKER_FILTER_KEYS.FILTER_ID] === current?.[LOOKER_FILTER_KEYS.FILTER_ID]))
+      return ((prev?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.SITE_ID] !== current?.[GLOBAL_FILTER_KEYS.SITE_ID]) ||
+        (prev?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] !== current?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE]))
+    // (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] === current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
 
     default:
       return false
@@ -169,7 +169,7 @@ export const hasFiltersChangedInSavedFilter = (filterId, filters, params) => {
 }
 
 export const getWeekStartDay = (filters, accounts) => {
-  const accountId = filters[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+  const accountId = filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
   const account = accounts.find(acc => acc.id === accountId)
   if (typeof account?.weekStartDay === "number") return account.weekStartDay
   return Object.values(account?.weekStartDay || {})[0]

@@ -13,7 +13,7 @@ export const useFetchFilters = (params) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN) && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL),
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
   );
 }

@@ -10,7 +10,7 @@ export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) =
 
   const selection = searchHierarchyData(hierarchyData, filters, product)
   text.selectionText = Object.values(selection?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-  text.selectionBreadcrumb = selection?.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  text.selectionBreadcrumb = selection?.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
   return text
 }
 
@@ -25,48 +25,48 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
     case PROGRAMMATIC_IDENTIFIERS.productKey: {
       const resultsToShow = { ...results }
       if (resultsToShow?.name) {
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
       }
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+      if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view
         }
-      } else if (!!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+      } else if (!!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) {
         selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || resultsToShow?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+        selection.productFilterSelection = resultsToShow?.name?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || resultsToShow?.name?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || results?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "All clients"
       } else {
         selection.productFilterTitle = "Clients"
-        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+        selection.productFilterSelection = results?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "All clients"
       }
       break
     }
     case CAREER_SITE_IDENTIFIERS.productKey: {
       const resultsToShow = { ...results }
       if (resultsToShow?.name) {
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
       }
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+      if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view
         }
-      } else if (!!filters?.[LOOKER_FILTER_KEYS.SITE_ID]) {
+      } else if (!!filters?.[GLOBAL_FILTER_KEYS.SITE_ID]) {
         selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID]
+        selection.productFilterSelection = resultsToShow?.name?.[GLOBAL_FILTER_KEYS.SITE_ID]
       } else {
         selection.productFilterTitle = "Sites"
-        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID] || "All sites"
+        selection.productFilterSelection = resultsToShow?.name?.[GLOBAL_FILTER_KEYS.SITE_ID] || "All sites"
       }
       break
     }
     case CRM_IDENTIFIERS.productKey: {
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+      if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view
@@ -78,8 +78,8 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
       break
     }
     case UNIFIED_VIEW_IDENTIFIERS.productKey: {
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+      if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view
@@ -93,63 +93,63 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
     case JOB_SITE_IDENTIFIERS.productKey: {
       const resultsToShow = { ...results }
       if (resultsToShow?.name) {
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
       }
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+      if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view
         }
-      } else if (!!filters?.[LOOKER_FILTER_KEYS.SITE_ID]) {
+      } else if (!!filters?.[GLOBAL_FILTER_KEYS.SITE_ID]) {
         selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID]
+        selection.productFilterSelection = resultsToShow?.name?.[GLOBAL_FILTER_KEYS.SITE_ID]
       } else {
         selection.productFilterTitle = "Sites"
-        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.SITE_ID] || "All sites"
+        selection.productFilterSelection = resultsToShow?.name?.[GLOBAL_FILTER_KEYS.SITE_ID] || "All sites"
       }
       break
     }
     case SOCIAL_ANALYTICS_IDENTIFIERS.productKey: {
       const resultsToShow = { ...results }
       if (resultsToShow?.name) {
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
       }
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+      if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view
         }
-      } else if (!!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+      } else if (!!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) {
         selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+        selection.productFilterSelection = resultsToShow?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
       } else {
         selection.productFilterTitle = "Clients"
-        selection.productFilterSelection = resultsToShow?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+        selection.productFilterSelection = resultsToShow?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "All clients"
       }
       break
     }
     case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey: {
       const resultsToShow = { ...results }
       if (resultsToShow?.name) {
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.ACCOUNT_ID]
-        delete resultsToShow.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+        delete resultsToShow.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
       }
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+      if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view
         }
-      } else if (!!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+      } else if (!!filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) {
         selection.productFilterTitle = Object.values(resultsToShow?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
-        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+        selection.productFilterSelection = results?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "All clients"
       } else {
         selection.productFilterTitle = "Clients"
-        selection.productFilterSelection = results?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "All clients"
+        selection.productFilterSelection = results?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "All clients"
       }
       break
     }
@@ -186,22 +186,22 @@ const getProgrammaticBreadcrumbText = ({
   if (!selection) return ""
 
   const crumbs = [selectedAccountOption?.value || ""]
-  if (selection[LOOKER_FILTER_KEYS.CLIENT_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.CLIENT_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.CLIENT_ID) {
-    crumbs.push(clientOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.CLIENT_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.CLIENT_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.CLIENT_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.CLIENT_ID) {
+    crumbs.push(clientOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.CLIENT_ID])?.value || "")
   }
 
-  if (selection[LOOKER_FILTER_KEYS.CAMPAIGN_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.CAMPAIGN_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.CAMPAIGN_ID) {
-    crumbs.push(campaignOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.CAMPAIGN_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.CAMPAIGN_ID) {
+    crumbs.push(campaignOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID])?.value || "")
   }
 
-  if (selection[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.JOB_GROUP_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.JOB_GROUP_ID) {
-    crumbs.push(jobGroupOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.JOB_GROUP_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.JOB_GROUP_ID) {
+    crumbs.push(jobGroupOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID])?.value || "")
   }
 
   return crumbs.filter(Boolean).join(" / ")
@@ -218,16 +218,16 @@ const getCareerSiteBreadcrumbText = ({
   if (!selection) return ""
 
   const crumbs = [selectedAccountOption?.value || ""]
-  if (selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID) {
-    crumbs.push(subAccountOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID) {
+    crumbs.push(subAccountOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
   }
 
-  if (selection[LOOKER_FILTER_KEYS.SITE_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.SITE_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.SITE_ID) {
-    crumbs.push(siteOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SITE_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.SITE_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.SITE_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.SITE_ID) {
+    crumbs.push(siteOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.SITE_ID])?.value || "")
   }
 
   return crumbs.filter(Boolean).join(" / ")
@@ -244,16 +244,16 @@ const getCRMBreadcrumbText = ({
   if (!selection) return ""
 
   const crumbs = [selectedAccountOption?.value || ""]
-  if (selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID) {
-    crumbs.push(subAccountOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID) {
+    crumbs.push(subAccountOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
   }
 
-  if (selection[LOOKER_FILTER_KEYS.SITE_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.SITE_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.SITE_ID) {
-    crumbs.push(siteOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SITE_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.SITE_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.SITE_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.SITE_ID) {
+    crumbs.push(siteOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.SITE_ID])?.value || "")
   }
 
   return crumbs.filter(Boolean).join(" / ")
@@ -270,16 +270,16 @@ const getUnifiedViewBreadcrumbText = ({
   if (!selection) return ""
 
   const crumbs = [selectedAccountOption?.value || ""]
-  if (selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID) {
-    crumbs.push(subAccountOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID) {
+    crumbs.push(subAccountOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
   }
 
-  if (selection[LOOKER_FILTER_KEYS.SITE_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.SITE_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.SITE_ID) {
-    crumbs.push(siteOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SITE_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.SITE_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.SITE_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.SITE_ID) {
+    crumbs.push(siteOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.SITE_ID])?.value || "")
   }
 
   return crumbs.filter(Boolean).join(" / ")
@@ -296,16 +296,16 @@ const getJobSiteBreadcrumbText = ({
   if (!selection) return ""
 
   const crumbs = [selectedAccountOption?.value || ""]
-  if (selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID) {
-    crumbs.push(subAccountOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID) {
+    crumbs.push(subAccountOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID])?.value || "")
   }
 
-  if (selection[LOOKER_FILTER_KEYS.SITE_ID]) {
-    crumbs.push(selection[LOOKER_FILTER_KEYS.SITE_ID])
-  } else if (currentEntity === LOOKER_FILTER_KEYS.SITE_ID) {
-    crumbs.push(siteOptions?.find(item => item.id === filters[LOOKER_FILTER_KEYS.SITE_ID])?.value || "")
+  if (selection[GLOBAL_FILTER_KEYS.SITE_ID]) {
+    crumbs.push(selection[GLOBAL_FILTER_KEYS.SITE_ID])
+  } else if (currentEntity === GLOBAL_FILTER_KEYS.SITE_ID) {
+    crumbs.push(siteOptions?.find(item => item.id === filters[GLOBAL_FILTER_KEYS.SITE_ID])?.value || "")
   }
 
   return crumbs.filter(Boolean).join(" / ")
@@ -422,18 +422,18 @@ export const getSelectionText = (hierarchy, globalFilters, product) => {
   if (!filterDetails || !product) return ""
 
 
-  const accountSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || filterDetails?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
+  const accountSelection = filterDetails?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || filterDetails?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "All accounts"
   let productSelection
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
-      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
-        filterDetails?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-        filterDetails?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+      productSelection = filterDetails?.name?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] ||
+        filterDetails?.name?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ||
+        filterDetails?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
         "All clients"
       break
     case CAREER_SITE_IDENTIFIERS.productKey:
-      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SITE_ID] ||
+      productSelection = filterDetails?.name?.[GLOBAL_FILTER_KEYS.SITE_ID] ||
         "All sites"
       break
     case CRM_IDENTIFIERS.productKey:
@@ -443,13 +443,13 @@ export const getSelectionText = (hierarchy, globalFilters, product) => {
       productSelection = ""
       break
     case JOB_SITE_IDENTIFIERS.productKey:
-      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.SITE_ID] ||
+      productSelection = filterDetails?.name?.[GLOBAL_FILTER_KEYS.SITE_ID] ||
         "All sites"
       break
     case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
-      productSelection = filterDetails?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] ||
-        filterDetails?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-        filterDetails?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+      productSelection = filterDetails?.name?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] ||
+        filterDetails?.name?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ||
+        filterDetails?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
         "All clients"
       break
     default:

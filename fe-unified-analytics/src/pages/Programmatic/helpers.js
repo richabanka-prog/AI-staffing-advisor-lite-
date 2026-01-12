@@ -1,5 +1,5 @@
 import { WIDGET_IDENTIFIER as PERFORMANCE_METRICS_WIDGET_IDENTIFIER } from "../ProgrammaticAPI/apiBuilders/PerformanceMetrics";
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants"
 import { JOB_DIMENSION_OPTIONS_HOME } from "../../constants/ReportsConstants";
 
 const PAGE_TYPE = {
@@ -25,10 +25,10 @@ export const getWidgetLocalFilters = (dashboards, globalFilters) => {
   const performanceMetricsWidget = programmaticMain?.find(item => item.widgetId.startsWith(PERFORMANCE_METRICS_WIDGET_IDENTIFIER))
   const config = JSON.parse(performanceMetricsWidget?.widgetConfig || "{}")
   const level = (() => {
-    if (!!globalFilters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || !!globalFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
+    if (!!globalFilters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || !!globalFilters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) {
       return "Jobgroups"
     }
-    if (!!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) {
+    if (!!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) {
       return "Campaigns"
     }
     return config?.defaultFilters?.level || "Clients"
@@ -49,7 +49,7 @@ export const getAdvancedFiltersFromFilters = (filterId, views, options = []) => 
   if (!!currentView) {
     const filtersInView = Object.fromEntries(new URLSearchParams(currentView.value))
     const optionsKeys = options.map(item => item.filter)
-    const globalFilters = [...Object.values(LOOKER_FILTER_KEYS), ...COLUMN_AND_ORDER_FILTER_KEYS]
+    const globalFilters = [...Object.values(GLOBAL_FILTER_KEYS), ...COLUMN_AND_ORDER_FILTER_KEYS]
     const advancedFilters = Object.keys(filtersInView)
       .filter(item => !globalFilters.includes(item) && (options?.length ? !!optionsKeys.includes(item) : true))
       .map(item => ({ [item]: filtersInView[item] }))
@@ -100,11 +100,11 @@ export const searchHierarchyForPerformance = ({
   hierarchy
 }) => {
   let accountId, subAccountId, agencyId, clientId, campaignId, jobGroupId, jobGroupName;
-  if (!!filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID] ||
-    !!filters[LOOKER_FILTER_KEYS.CLIENT_ID]
+  if (!!filters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ||
+    !!filters[GLOBAL_FILTER_KEYS.CLIENT_ID]
   ) {
-    campaignId = filters[LOOKER_FILTER_KEYS.CAMPAIGN_ID];
-    clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
+    campaignId = filters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID];
+    clientId = filters[GLOBAL_FILTER_KEYS.CLIENT_ID];
     if (!!clientId) {
       for (let account of hierarchy) {
         const subAccounts = account.subAccounts
@@ -140,14 +140,14 @@ export const searchHierarchyForPerformance = ({
       }
     }
     return {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-      ...(!!campaignId && { [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId,
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId,
+      [GLOBAL_FILTER_KEYS.AGENCY_ID]: agencyId,
+      ...(!!campaignId && { [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId }),
     }
-  } else if (!!filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID]) {
-    jobGroupId = filters[LOOKER_FILTER_KEYS.JOB_GROUP_ID];
+  } else if (!!filters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) {
+    jobGroupId = filters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID];
 
     for (let account of hierarchy) {
       for (let subAccount of account.subAccounts) {
@@ -170,12 +170,12 @@ export const searchHierarchyForPerformance = ({
       }
     }
     return {
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: agencyId,
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId,
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId,
+      [GLOBAL_FILTER_KEYS.AGENCY_ID]: agencyId,
+      [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+      [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       jobGroupName
     }
   }
@@ -217,7 +217,7 @@ export const buildAdvancedFilterOptions = ({
   cifFields
 }) => {
   const params = globalFilters;
-  const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "" } = params || {};
+  const { [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "" } = params || {};
   if (!clientId) {
     return getAdvancedFilterOptions(publisherFilter).map((item) => ({
       ...item,

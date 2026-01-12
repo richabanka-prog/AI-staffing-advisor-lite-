@@ -18,7 +18,7 @@ const EntityCountSummary = ({ entityCountData }) => {
     globalFilters: state.globalFilters,
   })))
 
-  const stats = getStats({ lookerFilter: globalFilters, entityCountData });
+  const stats = getStats({ globalFilters, entityCountData });
 
   if (!entityCountData) {
     return null;

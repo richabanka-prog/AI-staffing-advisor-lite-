@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import {
   JOB_AGGREGATED_ENTITY_ID_KEY,
   JOB_AGGREGATED_ORIGINAL_JOBS_SCORE_KEY,
@@ -51,7 +51,7 @@ export const buildPayload = ({
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     "useOldNewTable"
   ]
 

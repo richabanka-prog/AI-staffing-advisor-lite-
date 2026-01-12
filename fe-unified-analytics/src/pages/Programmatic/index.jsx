@@ -39,7 +39,7 @@ import CopilotPromo from "../CopilotPromo";
 
 import {
   DEVICE_SIZES_PX,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   EXCHANGE_VISIBILITY,
   PROGRAMMATIC_IDENTIFIERS,
@@ -60,7 +60,7 @@ import {
 } from "./helpers";
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
+import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { getConfig } from "../../components/common/DetailedInsightsAPI/helpers";
@@ -71,6 +71,7 @@ import {
   JOB_QUALITY_ROUTE_IDENTIFIER,
   PROGRAMMATIC_ROUTE,
 } from "../../constants/AppRoutes";
+import { getSelectionText } from "../../components/NavBarFilter/breadcrumbHelpers";
 
 export const Programmatic = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -115,7 +116,7 @@ export const Programmatic = () => {
   } = useFetchEntityCountSummary(buildEntityCountSummaryPayload(globalFilters))
 
   const { data: { data: { fields: cifFields } = {} } = {} } = useFetchCIFFields(
-    globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+    globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
   );
 
   const canShowHeaderContent = useMemo(() => {
@@ -137,7 +138,7 @@ export const Programmatic = () => {
       return country?.defaultCountry || ""
     })()
     let [useOldNewTable, overviewUseOldNewTable, periodOverPeriodUseOldNewTable] = ["OLD", "OLD", "OLD"]
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -212,7 +213,7 @@ export const Programmatic = () => {
     if (!!details) {
       if (!!filters?.type && filters?.type === "View jobs") {
         const commonFilters = COMMON_GLOBAL_FILTERS
-          .filter(item => ![LOOKER_FILTER_KEYS.AGENCY_ID].includes(item))
+          .filter(item => ![GLOBAL_FILTER_KEYS.AGENCY_ID].includes(item))
           .reduce((acc, item) => ({ ...acc, ...(globalFilters[item] && { [item]: globalFilters[item] }) }), {})
         setJobGroupDetails({ ...details, ...commonFilters })
         return
@@ -228,12 +229,12 @@ export const Programmatic = () => {
   useEffect(() => {
     if (!!globalFilters) {
       const {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-        [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId,
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId,
+        [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [GLOBAL_FILTER_KEYS.FILTER_ID]: filterId,
       } = globalFilters;
       let doesFilterHaveAdvancedFilters = false
       if (!!filterId) {
@@ -283,52 +284,29 @@ export const Programmatic = () => {
   }, [jobGroupDetails]);
 
   useEffect(() => {
-    if (hierarchy) {
-      if (
-        (hierarchy?.length === 1 ||
-          metadata?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        hierarchy?.[0]?.clients?.length === 1 &&
-        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === "" &&
-        globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] === "" &&
-        globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] === ""
-      ) {
-        Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: hierarchy?.[0]?.name,
-          [MIXPANEL_ATTRIBUTES_KEY.SUB_ACCOUNT_NAME]: hierarchy?.[0]?.subAccounts?.[0]?.name,
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: hierarchy?.[0]?.subAccounts?.[0]?.clients?.[0]?.name,
-        });
-
-        return;
-      } else if (
-        (hierarchy?.length === 1 ||
-          metadata?.exchangeVisibility === EXCHANGE_VISIBILITY.OPEN) &&
-        globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] === ""
-      ) {
-        Mixpanel.trackEvent("Analytics Screen Opened", {
-          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: hierarchy?.[0]?.name,
-        });
-
-        return;
-      } else {
-        Mixpanel.trackEvent("Analytics Screen Opened", {});
-        return;
-      }
+    if (!!globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] && !!hierarchy) {
+      const selectionText = searchHierarchyData(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS)
+      Mixpanel.trackEvent("Analytics Screen Opened", {
+        [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: selectionText?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [MIXPANEL_ATTRIBUTES_KEY.SUB_ACCOUNT_NAME]: selectionText?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: selectionText?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
+      });
     }
   }, [
-    hierarchy,
-    metadata
+    globalFilters,
+    hierarchy
   ])
 
   useEffect(() => {
     const params = Object.fromEntries([...searchParams])
-    const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID]
+    const filterId = params[GLOBAL_FILTER_KEYS.FILTER_ID]
     if (!!filterId && !!views?.length) {
       const advancedFilters = getAdvancedFiltersFromFilters(filterId, views)
       if (!!advancedFilters?.length) {
         const parsed = advancedFilters.map(item => toFilterExpression(item, advancedFilterOptions)).filter(Boolean)
         setAdvancedFilters(parsed)
       }
-      const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(params[LOOKER_FILTER_KEYS.FILTER_ID], views, params)
+      const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(params[GLOBAL_FILTER_KEYS.FILTER_ID], views, params)
       if (hasGlobalFiltersChanged) {
         setAdvancedFilters([])
       }
@@ -389,13 +367,13 @@ export const Programmatic = () => {
 
   const isLocked = !products?.length ||
     !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) ||
-    !hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+    !hierarchy?.[PROGRAMMATIC_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
-    const entity = results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
+    const entity = results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
     return (
       <Upgrade
         entity={entity}

@@ -9,7 +9,7 @@ import JobRow from '../JobRow';
 import EmptyText from '../../../components/common/EmptyText';
 import Loader from '../../../components/common/Loader';
 
-import { LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const JobDetails = ({
   jobs = [],

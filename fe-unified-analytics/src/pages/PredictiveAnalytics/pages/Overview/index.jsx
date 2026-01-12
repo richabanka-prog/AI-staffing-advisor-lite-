@@ -71,7 +71,7 @@ const Overview = ({
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -80,8 +80,8 @@ const Overview = ({
       }
     }
     const {
-      [LOOKER_FILTER_KEYS.DATE]: dateGlobal,
-      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateProjectedSpendGlobal,
+      [GLOBAL_FILTER_KEYS.DATE]: dateGlobal,
+      [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateProjectedSpendGlobal,
       ...filters
     } = globalFilters
 

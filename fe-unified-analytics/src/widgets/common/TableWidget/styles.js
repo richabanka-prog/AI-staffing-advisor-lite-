@@ -33,6 +33,8 @@ export const FiltersContainer = styled.div`
   gap: 1rem;
 `;
 export const Body = styled.div`
+  height: 100%;
+  /* overflow: auto; */
 `
 export const TableContainer = styled.div`
   background: #ffffff;
@@ -41,7 +43,6 @@ export const TableContainer = styled.div`
   flex: 1;
   height: 100%;
   overflow: auto;
-  border-top: none;
 
   ${EmptyContainer} {
     width: 100%;

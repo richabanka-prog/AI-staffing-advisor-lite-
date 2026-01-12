@@ -8,7 +8,7 @@ import {
   CURRENCY_KEYS,
   CURRENCY_KEY_TO_SIGN_MAP,
   EXCHANGE_VISIBILITY,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   MARKET_INSIGHTS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
 } from "../../constants/AppConstants";
@@ -45,15 +45,15 @@ const getExchangeVisibility = (value, handleChange) => {
 }
 
 export const getCurrencySymbolImg = ({
-  lookerFilter,
+  globalFilters,
   primaryCurrency,
   supportedCurrencies,
 }) => {
-  const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
-    lookerFilter || {};
+  const { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: currencyKey } =
+    globalFilters || {};
 
-  if (!!lookerCurrencyKey && supportedCurrencies.includes(lookerCurrencyKey)) {
-    return CURRENCY_ICON_MAP[lookerCurrencyKey];
+  if (!!currencyKey && supportedCurrencies.includes(currencyKey)) {
+    return CURRENCY_ICON_MAP[currencyKey];
   }
 
   return CURRENCY_ICON_MAP[primaryCurrency];
@@ -72,17 +72,17 @@ export const getAvatarText = (username) => {
     .toUpperCase();
 };
 
-export const getCurrencyLabel = (lookerFilter, primaryCurrency, supportedCurrencies) => {
-  const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
-    lookerFilter || {};
+export const getCurrencyLabel = (globalFilters, primaryCurrency, supportedCurrencies) => {
+  const { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: currencyKey } =
+    globalFilters || {};
 
   let selectedCurrency = primaryCurrency;
 
   if (
-    !!lookerCurrencyKey &&
-    supportedCurrencies.includes(lookerCurrencyKey)
+    !!currencyKey &&
+    supportedCurrencies.includes(currencyKey)
   ) {
-    selectedCurrency = lookerCurrencyKey;
+    selectedCurrency = currencyKey;
   }
 
   return primaryCurrency === selectedCurrency
@@ -90,28 +90,28 @@ export const getCurrencyLabel = (lookerFilter, primaryCurrency, supportedCurrenc
     : "Currency";
 };
 
-export const getCurrencySymbol = (lookerFilter, primaryCurrency, supportedCurrencies) => {
-  const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
-    lookerFilter || {};
+export const getCurrencySymbol = (globalFilters, primaryCurrency, supportedCurrencies) => {
+  const { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: currencyKey } =
+    globalFilters || {};
 
   if (
-    !!lookerCurrencyKey &&
-    supportedCurrencies.includes(lookerCurrencyKey)
+    !!currencyKey &&
+    supportedCurrencies.includes(currencyKey)
   ) {
-    return CURRENCY_KEY_TO_SIGN_MAP[lookerCurrencyKey];
+    return CURRENCY_KEY_TO_SIGN_MAP[currencyKey];
   }
 
   return CURRENCY_KEY_TO_SIGN_MAP[primaryCurrency];
 };
 
-export const getCurrencySubmenuList = (lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency) => {
+export const getCurrencySubmenuList = (globalFilters, primaryCurrency, supportedCurrencies, handleUpdateCurrency) => {
   if (!supportedCurrencies || supportedCurrencies.length === 0) {
     return null;
   }
 
   const currencySubmenuList = supportedCurrencies.map((currency) => ({
     text: `${CURRENCY_LIST_OBJ[currency].currencyName} (${CURRENCY_KEY_TO_SIGN_MAP[currency]})`,
-    isSelected: isSelectedCurrency(CURRENCY_LIST_OBJ[currency].currencyKey, lookerFilter, primaryCurrency, supportedCurrencies),
+    isSelected: isSelectedCurrency(CURRENCY_LIST_OBJ[currency].currencyKey, globalFilters, primaryCurrency, supportedCurrencies),
     onClick: (event) => {
       event.stopPropagation();
       handleUpdateCurrency(CURRENCY_LIST_OBJ[currency].currencyKey);
@@ -121,22 +121,22 @@ export const getCurrencySubmenuList = (lookerFilter, primaryCurrency, supportedC
   return currencySubmenuList;
 };
 
-export const isSelectedCurrency = (currencyKey, lookerFilter, primaryCurrency, supportedCurrencies) => {
-  const { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: lookerCurrencyKey } =
-    lookerFilter || {};
+export const isSelectedCurrency = (selectedCurrencyKey, globalFilters, primaryCurrency, supportedCurrencies) => {
+  const { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: currencyKey } =
+    globalFilters || {};
 
   if (
-    !!lookerCurrencyKey &&
-    supportedCurrencies.includes(lookerCurrencyKey)
+    !!currencyKey &&
+    supportedCurrencies.includes(currencyKey)
   ) {
-    return currencyKey === lookerCurrencyKey;
+    return selectedCurrencyKey === currencyKey;
   }
 
   return currencyKey === primaryCurrency;
 };
 
 export const getMenuItems = ({
-  lookerFilter,
+  globalFilters,
   primaryCurrency,
   supportedCurrencies,
   handleUpdateCurrency,
@@ -169,24 +169,24 @@ export const getMenuItems = ({
       ],
     },
     {
-      text: `${getCurrencyLabel(lookerFilter, primaryCurrency, supportedCurrencies)}
-        (${getCurrencySymbol(lookerFilter, primaryCurrency, supportedCurrencies)}
+      text: `${getCurrencyLabel(globalFilters, primaryCurrency, supportedCurrencies)}
+        (${getCurrencySymbol(globalFilters, primaryCurrency, supportedCurrencies)}
         )`,
       prefixIconRequired: true,
       prefixIconSrc: getCurrencySymbolImg({
-        lookerFilter,
+        globalFilters,
         primaryCurrency,
         supportedCurrencies,
       }),
       prefixIconAltText: "currencyIcon",
       isSeparatorRequired: true,
       endIconSrc: "left",
-      submenu: getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency),
+      submenu: getCurrencySubmenuList(globalFilters, primaryCurrency, supportedCurrencies, handleUpdateCurrency),
       onClick: (event) => {
         event.stopPropagation();
       },
       isDisabled:
-        !getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency) || getCurrencySubmenuList(lookerFilter, primaryCurrency, supportedCurrencies, handleUpdateCurrency).length <= 1,
+        !getCurrencySubmenuList(globalFilters, primaryCurrency, supportedCurrencies, handleUpdateCurrency) || getCurrencySubmenuList(globalFilters, primaryCurrency, supportedCurrencies, handleUpdateCurrency).length <= 1,
     },
     ...((currentProduct?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
       && currentProduct?.apiIdentifierKey !== MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey

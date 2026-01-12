@@ -1,5 +1,5 @@
 import OverviewWidget from "../../../widgets/common/OverviewWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "overviewUseOldNewTable", localKey: "useOldNewTable" }
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "overview"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 
@@ -34,7 +34,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 

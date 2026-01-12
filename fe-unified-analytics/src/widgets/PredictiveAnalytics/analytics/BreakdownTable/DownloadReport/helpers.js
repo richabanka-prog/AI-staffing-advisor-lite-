@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 import { downloadPredictiveAnalyticsTableReport } from "../../../../../apiHandlers/predictiveAnalytics";
 import Mixpanel from "../../../../../services/MixPanel";
 
@@ -43,7 +43,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   let keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.field),
   ]
 

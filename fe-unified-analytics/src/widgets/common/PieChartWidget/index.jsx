@@ -49,10 +49,12 @@ const PieChartWidget = ({
 
   const legends = useMemo(() => {
     if (!parsedData?.length) return [];
-    return parsedData.map((item) => ({
-      color: item.color,
-      label: item.name,
-    }));
+    return parsedData
+      .filter(item => !!item.value)
+      .map((item) => ({
+        color: item.color,
+        label: item.name,
+      }));
   }, [parsedData]);
 
   const handleFilterChange = (opt, filter) => {

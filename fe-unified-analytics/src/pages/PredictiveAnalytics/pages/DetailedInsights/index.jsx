@@ -41,7 +41,7 @@ import { INSIGHT_TAG_MAP } from '../../constants';
 import { useFetchPredictiveAnalyticsWidgetData } from '../../../../api/predictiveAnalytics';
 import { buildPayload, getDetailedInsightsTableWidgetId } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
-import { LOOKER_FILTER_KEYS } from '../../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS } from '../../../../constants/AppConstants';
 import Loader from '../../../../components/common/Loader';
 import Mixpanel from "../../../../services/MixPanel";
 
@@ -82,10 +82,10 @@ const DetailedInsights = ({ data, onClose }) => {
       filters: {
         insightId: data.ID,
         orderParam: "all^_orders",
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
-        [LOOKER_FILTER_KEYS.CURRENCY_RATE]: globalFilters[LOOKER_FILTER_KEYS.CURRENCY_RATE]
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
+        [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE]
       }
     }));
 

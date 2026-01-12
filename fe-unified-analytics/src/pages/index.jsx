@@ -40,7 +40,7 @@ import {
   getWeekStartDay,
 } from "./helpers";
 import {
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   LOCAL_STORAGE_KEYS,
   PRODUCTS_MAP,
   PROGRAMMATIC_IDENTIFIERS,
@@ -67,6 +67,7 @@ import {
   useFetchAccessToken,
   useFetchHierarchies,
   useFetchProducts,
+  useFetchUserDetails,
   useFetchUserMetadata,
 } from "../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../stores/global";
@@ -82,27 +83,29 @@ const Pages = () => {
   let navigate = useNavigate();
 
   const {
+    userDetails,
     products,
     metadata,
     hierarchy,
     views,
+    setUserDetails,
     setProducts,
     setHierarchy,
     setMetadata,
     setViews,
-    setUsername,
     setWeekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
+      userDetails: state.userDetails,
       products: state.products,
       metadata: state.metadata,
       hierarchy: state.hierarchy,
       views: state.views,
+      setUserDetails: state.setUserDetails,
       setProducts: state.setProducts,
       setMetadata: state.setMetadata,
       setHierarchy: state.setHierarchy,
       setViews: state.setViews,
-      setUsername: state.setUsername,
       setWeekStart: state.setWeekStart,
     }))
   );
@@ -132,6 +135,10 @@ const Pages = () => {
   const prevFilters = useRef(null);
 
   useFetchAccessToken(buildAccessTokenPayload());
+
+  const {
+    data: { data: userDetailsRes = {} } = {},
+  } = useFetchUserDetails();
 
   const {
     data: { data: productsRes = [] } = {},
@@ -222,34 +229,40 @@ const Pages = () => {
   ]);
 
   useEffect(() => {
-    if (!!userMetadata && !metadata) {
+    if (!!Object.keys(userDetailsRes)?.length && !userDetails) {
+      setUserDetails(userDetailsRes);
+      setItemInLocalStorage(LOCAL_STORAGE_KEYS.TIMEZONE, userDetailsRes.timezone);
+      if (
+        !!userDetailsRes &&
+        (userDetailsRes?.primaryCurrency?.toLowerCase() !== CURRENCY_KEYS.DOLLAR ||
+          userDetailsRes?.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
+      ) {
+        setSearchParams((prev) => {
+          const params = Object.fromEntries([...prev]);
+          const jaxValue = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY);
+          const jaxValueFromParams =
+            params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY];
+          if (!jaxValueFromParams) {
+            params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] =
+              jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE;
+          }
+          return !!params[GLOBAL_FILTER_KEYS.CURRENCY_RATE]
+            ? params
+            : {
+              ...params,
+              [GLOBAL_FILTER_KEYS.CURRENCY_RATE]:
+                userDetailsRes.primaryCurrency.toLowerCase(),
+            };
+        });
+      }
+    }
+  }, [userDetailsRes, userDetails]);
+
+  useEffect(() => {
+    if (!!userMetadata) {
       setMetadata(userMetadata);
-      setItemInLocalStorage(LOCAL_STORAGE_KEYS.TIMEZONE, userMetadata.timezone);
     }
-    if (
-      !!userMetadata &&
-      (userMetadata?.primaryCurrency.toLowerCase() !== CURRENCY_KEYS.DOLLAR ||
-        userMetadata.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
-    ) {
-      setSearchParams((prev) => {
-        const params = Object.fromEntries([...prev]);
-        const jaxValue = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY);
-        const jaxValueFromParams =
-          params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY];
-        if (!jaxValueFromParams) {
-          params[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] =
-            jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE;
-        }
-        return !!params[LOOKER_FILTER_KEYS.CURRENCY_RATE]
-          ? params
-          : {
-            ...params,
-            [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
-              userMetadata.primaryCurrency.toLowerCase(),
-          };
-      });
-    }
-  }, [userMetadata, setSearchParams, metadata]);
+  }, [userMetadata]);
 
   useEffect(() => {
     if (productsStatus === "success") {
@@ -290,18 +303,17 @@ const Pages = () => {
 
     const params = Object.fromEntries([...searchParams]);
     if (!Object.keys(params).length) return;
-    console.log("Search params in main app", params);
 
     const productHierarchy = hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]?.length
       ? hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]
       : hierarchy[currentProduct?.productKey]
 
-    if (!!productHierarchy?.length && (!params?.[LOOKER_FILTER_KEYS.ACCOUNT_ID])) {
+    if (!!productHierarchy?.length && (!params?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])) {
       const accountDetails = {
         ...params,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
+        [GLOBAL_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
       }
       setSearchParams(accountDetails)
       return
@@ -320,7 +332,7 @@ const Pages = () => {
   useEffect(() => {
     const params = Object.fromEntries([...searchParams]);
     const prev = prevFilters.current;
-    if (!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
+    if (!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
       setViewMode("new");
     } else if (hasFilterBeenChangedOrApplied(prev, params)) {
       setViewMode("");
@@ -330,7 +342,7 @@ const Pages = () => {
       } else {
         setViewMode("new");
         const paramsCopy = { ...params };
-        delete paramsCopy[LOOKER_FILTER_KEYS.FILTER_ID];
+        delete paramsCopy[GLOBAL_FILTER_KEYS.FILTER_ID];
         setSearchParams(paramsCopy);
       }
     } else {
@@ -355,7 +367,7 @@ const Pages = () => {
   const onAdvancedFilterChange = useCallback(
     (advancedFilters, advancedFilterOptions) => {
       const params = Object.fromEntries([...searchParams]);
-      const filterId = params[LOOKER_FILTER_KEYS.FILTER_ID];
+      const filterId = params[GLOBAL_FILTER_KEYS.FILTER_ID];
       const hasGlobalFiltersChanged = hasFiltersChangedInSavedFilter(
         filterId,
         views,
@@ -486,14 +498,14 @@ const Pages = () => {
           } : null
           }
           entityFilters={{
-            "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-            "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-            "CLIENT": globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-            "CAMPAIGN": globalFilters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
-            "JOBGROUP": globalFilters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-            "CURRENCY": globalFilters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] || "",
-            "DATE": globalFilters?.[LOOKER_FILTER_KEYS.DATE] || "",
-            "EXCHANGE_VISIBILITY": globalFilters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
+            "ACCOUNT": globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+            "SUB_ACCOUNT": globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+            "CLIENT": globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
+            "CAMPAIGN": globalFilters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || "",
+            "JOBGROUP": globalFilters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || "",
+            "CURRENCY": globalFilters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] || "",
+            "DATE": globalFilters?.[GLOBAL_FILTER_KEYS.DATE] || "",
+            "EXCHANGE_VISIBILITY": globalFilters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] || "",
           }}
 
           isOpen={(isConvAIFeedbackRoute && !!convAiRedirectParams?.conversationId && isChatbotOpenInitially) ? true : isChatbotOpen}

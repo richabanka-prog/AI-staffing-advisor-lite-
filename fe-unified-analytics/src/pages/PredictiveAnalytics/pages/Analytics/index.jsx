@@ -39,7 +39,7 @@ import {
 } from "./helpers";
 
 import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions, useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { DATE_OPTIONS, GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import Mixpanel from "../../../../services/MixPanel";
@@ -103,7 +103,7 @@ const Analytics = ({
   const combinedFilters = useMemo(() => {
     if (!localFilters) return null
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -230,8 +230,8 @@ const Analytics = ({
     }
     setSearchParams({
       ...Object.fromEntries([...searchParams]),
-      [LOOKER_FILTER_KEYS.DATE]: date,
-      [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
+      [GLOBAL_FILTER_KEYS.DATE]: date,
+      [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: toEndDate,
     });
     Mixpanel.trackEvent("PA Date Filter Applied", {
       'Screen name': "PA Analytics",
@@ -247,7 +247,7 @@ const Analytics = ({
 
   useEffect(() => {
     if (!!globalFilters) {
-      const { [LOOKER_FILTER_KEYS.DATE]: date } = globalFilters;
+      const { [GLOBAL_FILTER_KEYS.DATE]: date } = globalFilters;
       if (date) {
         const [d1, d2] = date.split(" to ");
         const start = parse(d1?.split(" ")[0], "yyyy-MM-dd", new Date());

@@ -22,19 +22,16 @@ import SaveOrSchedule from '../../components/common/SaveSchedule';
 
 import { ALL_PRODUCTS, EXCLUDED_PRODUCTS, TITLE_TEXT, getColumns } from './helpers';
 import { useDeleteScheduleReport, useFetchSchedules } from '../../api/schedules';
-import { LOOKER_USER_ID_KEY, PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
-import { getItemFromLocalStorage } from '../../helpers/localStorageHelpers';
+import { PROGRAMMATIC_IDENTIFIERS } from '../../constants/AppConstants';
 import { useGlobalDataStore } from '../../stores/global';
 
 const Schedules = () => {
   const {
     hierarchy,
     products,
-    metadata,
   } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     products: state.products,
-    metadata: state.metadata,
   })))
 
   const [searchText, setSearchText] = useState("")
@@ -48,7 +45,7 @@ const Schedules = () => {
   const {
     data: { data: schedules = [] } = {},
     isLoading: isSchedulesLoading
-  } = useFetchSchedules({ user_id: getItemFromLocalStorage(LOOKER_USER_ID_KEY) })
+  } = useFetchSchedules()
 
   const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
@@ -67,7 +64,7 @@ const Schedules = () => {
   }, [products])
 
   const filteredSchedules = useMemo(() => {
-    if (!metadata?.dashboards || !productFilterOptions?.length) return []
+    if (!productFilterOptions?.length) return []
     if (!productFilter?.key && !searchText) return schedules
     if (!!searchText) {
       return schedules.filter(schedule => schedule.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase()))
@@ -79,7 +76,7 @@ const Schedules = () => {
       return schedule?.product === product.productKey
     })
     return filtered
-  }, [schedules, searchText, productFilter, productFilterOptions, metadata?.dashboards])
+  }, [schedules, searchText, productFilter, productFilterOptions])
 
   const handleOptionSelect = async (opt, payload) => {
     if (opt.title === "Edit") {

@@ -61,13 +61,11 @@ const cleanUpUACookies = () => {
 
 export const cleanupAllCookies = () => {
   const cookies = document.cookie.split(";");
-  console.log("cookies before cleanup", cookies)
   cookies.forEach(cookie => {
     const eqPos = cookie.indexOf("=");
     const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
     document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
   })
-  console.log("cookies after cleanup", document.cookie)
 }
 
 const getCookie = (cname) => {

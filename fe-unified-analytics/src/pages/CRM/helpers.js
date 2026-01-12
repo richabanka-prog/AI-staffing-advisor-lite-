@@ -1,4 +1,4 @@
-import { COMMON_GLOBAL_FILTERS, CRM_IDENTIFIERS } from "../../constants/AppConstants";
+import { COMMON_GLOBAL_FILTERS, CRM_IDENTIFIERS, GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import {
   TALENT_POOL_CONFIG_MAP,
   BREAKDOWN_BY_CONFIG_MAP,
@@ -18,8 +18,9 @@ const WIDGET_LOCAL_FILTERS = {
   campaigns: "",
   breakdownByMetric: "total^_candidates",
   talentPoolTrendMetric: "total^_candidates",
+  talentPoolTrendLocation: "-NULL",
+  outreachToApplyCampaign: "-NULL",
   campaignBreakdownSort: "All",
-  location: "all",
   locations: ""
 }
 
@@ -44,12 +45,18 @@ export const getLocalFilters = ({ locations = [], campaigns = [] }) => {
 }
 
 export const getOrderedWidgets = (widgets) => {
+  if (!widgets?.length) return []
+  const filteredWidgets = widgets
+    .filter(widget => {
+      const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+      return !!map
+    })
   const orderedWidgets = [
-    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+    ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {
-      const columns = widgets
+      const columns = filteredWidgets
         .filter(widget => widget.widgetPosition.row === row)
         .map(widget => {
           const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
@@ -90,7 +97,7 @@ export const buildPayload = ({
 }
 
 export const buildPayloadForDashboard = ({ filters }) => {
-  if (!filters) return null
+  if (!filters || !filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return null
   let keys = [...COMMON_GLOBAL_FILTERS, ...CRM_IDENTIFIERS.globalFilters]
   const payload = keys.filter(item => !!filters?.[item]).reduce((acc, item) => ({ ...acc, [item]: filters[item] }), {})
   return { filters: payload }

@@ -4,7 +4,7 @@ import {
   CAREER_SITE_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
   COMMON_GLOBAL_FILTERS,
-  LOOKER_FILTER_KEYS
+  GLOBAL_FILTER_KEYS
 } from "../../constants/AppConstants"
 import { CAREER_SITE_ROUTE, JOB_SITE_ROUTE } from "../../constants/AppRoutes";
 import {
@@ -123,15 +123,22 @@ export const getLocalFilters = ({ selectedTab, sources = [], campaigns = [] }) =
 }
 
 export const getOrderedWidgets = (dashboards, selectedTab) => {
+  if (!selectedTab) return []
   const config = TAB_OPTIONS?.find(item => item.title === selectedTab)?.config
   const configMap = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_WIDGETS_CONFIG_MAP : JOB_SITE_WIDGETS_CONFIG_MAP
   const widgets = (dashboards[config?.dashboardMapIdentifierKey]?.main || [])
+  if (!widgets?.length) return []
+  const filteredWidgets = widgets
+    .filter(widget => {
+      const map = Object.keys(configMap).find(key => widget.widgetId.startsWith(key))
+      return !!map
+    })
   const orderedWidgets = [
-    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+    ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {
-      const columns = widgets
+      const columns = filteredWidgets
         .filter(widget => widget.widgetPosition.row === row)
         .map(widget => {
           const map = Object.keys(configMap).find(key => widget.widgetId.startsWith(key))
@@ -227,20 +234,20 @@ export const isProductLocked = ({
 }) => {
   return !products?.length ||
     !hierarchy ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(
       (item) => [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(item.productKey)
     ) ||
     (
       !!hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.length &&
       !hierarchy?.[CAREER_SITE_IDENTIFIERS.productKey]?.find(
-        (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+        (item) => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
       )
     ) ||
     (
       !!hierarchy?.[JOB_SITE_IDENTIFIERS.productKey]?.length &&
       !hierarchy?.[JOB_SITE_IDENTIFIERS.productKey]?.find(
-        (item) => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+        (item) => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
       )
     )
 }

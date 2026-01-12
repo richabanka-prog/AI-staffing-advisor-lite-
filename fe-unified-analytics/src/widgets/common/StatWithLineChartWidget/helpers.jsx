@@ -4,7 +4,6 @@ import { compareAsc, format, subMonths } from "date-fns";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 import {
-  convertNegativePercentageToPositive,
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey,
@@ -36,27 +35,6 @@ const getPrefix = (type) => {
   return "";
 }
 
-const getDiffIcon = (value) => {
-  if (value > 0) {
-    return "greenUp";
-  }
-  if (value < 0) {
-    return "redDown";
-  }
-  return null;
-};
-
-const getDescription = (diffPercentage) => {
-  if (isNaN(diffPercentage)) {
-    return "";
-  }
-  const parsedValue = diffPercentage.toFixed(2);
-  if (parsedValue === 0.00) {
-    return "No change";
-  }
-  return `${convertNegativePercentageToPositive(parsedValue)}% from previous period`
-}
-
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
   const day = date.getUTCDate();
@@ -79,38 +57,6 @@ const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
   return parseSeconds(secondsValue)
 }
 
-const parseScore = (data, config, filter) => {
-  let yAxisKey, type;
-
-  if (filter) {
-    ({ key: yAxisKey, type } = filter);
-  } else {
-    yAxisKey = config.yAxisKey;
-    type = config.yAxisType;
-  }
-  if (!yAxisKey) {
-    return null;
-  }
-  if (config?.scoreType === "percentage") {
-    const value = data[yAxisKey] * 100
-    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
-  }
-  if (config?.currencyRequired) {
-    return data[yAxisKey];
-  }
-  return formatNumberThousandSeparatedWithoutCurrency(data[yAxisKey], "standard", 0, 0)
-}
-
-const getDiffValue = (data, config) => {
-  const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
-  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
-  if (!current?.length) return 0
-  const prevAvg = prev.reduce((acc, item) => acc + item[config?.yAxisKey], 0) / prev.length
-  const currentAvg = current.reduce((acc, item) => acc + item[config?.yAxisKey], 0) / current.length
-  const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
-  return diff
-}
-
 const getDiffPercentage = (data, config) => {
   const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
@@ -120,25 +66,6 @@ const getDiffPercentage = (data, config) => {
   const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
   const diffPercentage = (diff / prevAvg) * 100
   return diffPercentage;
-}
-
-export const getDesciptionFields = (data, config, filter) => {
-  if (config?.options) {
-    return {
-      description: `${config?.scorePrefix} ${filter?.display.startsWith(config?.scorePrefix)
-        ? filter?.display.split(" ").slice(1)
-        : filter?.display
-        }`,
-    };
-  }
-  else if (config?.parseDiffFromPrevious) {
-    const diffValue = getDiffValue(data, config);
-    const diffPercentage = getDiffPercentage(data, config);
-    return {
-      diffIcon: getDiffIcon(diffValue),
-      description: getDescription(diffPercentage),
-    }
-  }
 }
 
 export const getScore = (data, config, filter) => {
@@ -157,20 +84,20 @@ export const getScore = (data, config, filter) => {
     return null;
   }
 
-  let currentData = config?.parseDiffFromPrevious
-    ? data.filter(
-      (item) =>
-        item[config?.prevCurrentKey] ===
-        "Current"
-    )
-    : data;
+  let dataToParse = data
 
-  if (!currentData?.length) {
+  const currentData = data.filter(item => item[config?.prevCurrentKey] === "Current")
+
+  if (config?.parseDiffFromPrevious) {
+    dataToParse = currentData
+  }
+
+  if (!dataToParse?.length) {
     return null;
   }
 
   if (!config?.scoreParseType) {
-    const lastObj = currentData.at(-1)
+    const lastObj = dataToParse.at(-1)
     let value = lastObj[yAxisKey]
     if (config?.currencyKey) {
       const currencyKey = getCurrencyKey([lastObj])
@@ -185,7 +112,7 @@ export const getScore = (data, config, filter) => {
     };
   }
   if (config?.scoreParseType === "sum") {
-    const sum = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0)
+    const sum = dataToParse?.reduce((acc, item) => acc + item[yAxisKey], 0)
     return {
       value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
       diff: formatDiff({
@@ -195,17 +122,18 @@ export const getScore = (data, config, filter) => {
     }
   }
   if (config?.scoreParseType === "averageTime") {
-    const average = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0) / currentData?.length
+    const average = dataToParse?.reduce((acc, item) => acc + item[yAxisKey], 0) / dataToParse?.length
+    const diffPercentage = getDiffPercentage(data, config)
     return {
       value: parseSecondsForLabel(average, 1),
       diff: formatDiff({
-        diff: average,
+        diff: Number(diffPercentage.toFixed(2)),
         type: config?.diffType,
       }),
     }
   }
   if (config?.scoreParseType === "averagePercentage") {
-    const average = currentData?.reduce((acc, item) => acc + item[yAxisKey], 0) / currentData?.length
+    const average = dataToParse?.reduce((acc, item) => acc + item[yAxisKey], 0) / dataToParse?.length
     return {
       value: `${(Number(average) * 100).toFixed(2)} %`,
       diff: formatDiff({

@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants"
 
 const DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER = "predictive_analytics_table_nested"
 
@@ -17,6 +17,6 @@ export const buildPayload = ({
     queryKey,
     payload,
     apiIdentifier: widgetId,
-    enabled: !!filters?.insightId && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    enabled: !!filters?.insightId && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
   }
 }

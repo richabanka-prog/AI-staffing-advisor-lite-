@@ -6,12 +6,13 @@ import {
   getHierarchyData,
   getProducts,
   getUserMetadata,
-  getWidgetData
+  getWidgetData,
+  getUserDetails
 } from '../apiHandlers/common';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/localStorageHelpers';
 import {
   LOCAL_STORAGE_KEYS,
-  LOOKER_FILTER_KEYS
+  GLOBAL_FILTER_KEYS
 } from '../constants/AppConstants';
 
 export const useFetchAccessToken = (params) => {
@@ -32,6 +33,19 @@ export const useFetchAccessToken = (params) => {
     },
   );
 }
+
+export const useFetchUserDetails = () => {
+  return useQuery(
+    ["user-details"],
+    getUserDetails,
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    },
+  );
+}
+
 
 export const useFetchProducts = () => {
   return useQuery(
@@ -72,7 +86,7 @@ export const useFetchHierarchies = (products = []) => {
 
 export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
   return useQuery(
-    ['embedUrl', { productId, dashboardId: params?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || "" }],
+    ['embedUrl', { productId, dashboardId: params?.[GLOBAL_FILTER_KEYS.DASHBOARD_ID] || "" }],
     () => (
       getLookerEmbedURL(productId, params)
     ),

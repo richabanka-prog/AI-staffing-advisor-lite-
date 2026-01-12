@@ -36,7 +36,7 @@ const LineChartWithBreakupWidget = ({ data, config }) => {
 
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
-  }, [data, config]);
+  }, [JSON.stringify({ data, config })]);
 
   return (
     <LineChartWithBreakupWidgetContainer isEmpty={!chartOptions && !breakupData?.length && !score}>

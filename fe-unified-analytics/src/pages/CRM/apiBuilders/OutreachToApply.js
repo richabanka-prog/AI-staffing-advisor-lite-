@@ -1,7 +1,8 @@
 import OutreachToApplyWidget from "../../../widgets/CRM/OutreachToApply";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "outreachToApplyCampaign", localKey: "outreachCampaign" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -12,7 +13,7 @@ export const buildQueryKey = ({
   filters,
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -37,7 +38,7 @@ export const buildPayload = ({
   advancedFilterOptions = []
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -81,19 +82,15 @@ export const CONFIG = {
     email: "CRM__email",
   },
   "campaignsKey": "Campaigns Count",
-  "campaignUpdateFilter": "campaign",
+  "campaignUpdateFilter": "outreachToApplyCampaign",
   "prevCurrentKey": "Prev Current",
   "filterTargets": [
-    {
-      globalKey: "date",
-      localKey: "date",
-    },
     {
       globalKey: "campaigns",
       localKey: "campaigns",
     },
     {
-      globalKey: "campaign",
+      globalKey: "outreachToApplyCampaign",
       localKey: "campaign",
     },
   ],

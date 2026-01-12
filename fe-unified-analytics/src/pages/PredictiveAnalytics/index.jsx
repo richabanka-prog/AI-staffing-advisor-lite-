@@ -231,7 +231,7 @@ const PredictiveAnalytics = () => {
   }, [globalFilters])
 
   const isDemo = useMemo(() => {
-    return ["83939934-7213-456c-9afb-6275252bc907"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+    return ["83939934-7213-456c-9afb-6275252bc907"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
   const isInnerGroup = useMemo(() => {
@@ -239,7 +239,7 @@ const PredictiveAnalytics = () => {
   }, [globalFilters])
 
   const isVitaliaHealth = useMemo(() => {
-    return ["132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+    return ["132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
   const handlePersonaSelect = (personaType, persona) => {
@@ -259,8 +259,8 @@ const PredictiveAnalytics = () => {
       setTimeout(() => {
         setSearchParams(sp => ({
           ...Object.fromEntries([...sp]),
-          [LOOKER_FILTER_KEYS.DATE]: dateString,
-          [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateString,
+          [GLOBAL_FILTER_KEYS.DATE]: dateString,
+          [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: dateString,
         }));
       }, 10)
     }

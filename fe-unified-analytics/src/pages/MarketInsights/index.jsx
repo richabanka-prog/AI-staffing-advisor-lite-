@@ -77,7 +77,7 @@ import {
 import {
   COMPETITOR_INSIGHTS_IDENTIFIERS,
   DEVICE_SIZES_PX,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   MARKET_INSIGHTS_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
@@ -193,7 +193,7 @@ const MarketInsights = () => {
   const combinedFilters = useMemo(() => {
     if (!category || !location || !localFilters) return null
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -464,7 +464,7 @@ const MarketInsights = () => {
   const canShowWidgets = (() => {
     if (selectedTab === TABS[0].label) return true
     if (selectedTab === TABS[1].label && !!metadata?.showCompetitorInsights) {
-      const isClientSelected = !!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]
+      const isClientSelected = !!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
       const isCategorySelected = !!categories?.length && !!category
       const isLocationSelected = !!locations?.length && !!location
       return isClientSelected && isCategorySelected && isLocationSelected
@@ -474,7 +474,7 @@ const MarketInsights = () => {
   const lockTexts = (() => {
     if (selectedTab === TABS[1].label) {
       if (!metadata?.showCompetitorInsights) return TABS[1].unlockTexts.client
-      if (!globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
+      if (!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
       if (!category || !categories?.length) return TABS[1].unlockTexts.category
     }
   })()

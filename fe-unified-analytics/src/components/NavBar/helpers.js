@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { REPORTS_TABS } from "../../constants/ReportsConstants";
 import { getFiltersFromQueryString } from "../../utils/helpers";
 import { alert } from "../common/Toast";
@@ -9,73 +9,73 @@ const getFiltersForView = (payload, searchParams) => {
     case PROGRAMMATIC_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: filters?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] || "",
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: filters?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] || "",
-        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
-        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
-        ...(!!filters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: filters[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] })
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
+        [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: filters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || "",
+        [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: filters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || "",
+        ...(!!payload?.filterId && { [GLOBAL_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: filters[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] })
       }
       return params
     }
     case CAREER_SITE_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-        [LOOKER_FILTER_KEYS.SITE_ID]: filters?.[LOOKER_FILTER_KEYS.SITE_ID] || "",
-        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
-        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
+        [GLOBAL_FILTER_KEYS.SITE_ID]: filters?.[GLOBAL_FILTER_KEYS.SITE_ID] || "",
+        ...(!!payload?.filterId && { [GLOBAL_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
       }
       return params
     }
     case CRM_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
-        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
+        ...(!!payload?.filterId && { [GLOBAL_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
       }
       return params
     }
     case UNIFIED_VIEW_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
-        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
+        ...(!!payload?.filterId && { [GLOBAL_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
       }
       return params
     }
     case JOB_SITE_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.AGENCY_ID]: filters?.[LOOKER_FILTER_KEYS.AGENCY_ID] || "",
-        [LOOKER_FILTER_KEYS.SITE_ID]: filters?.[LOOKER_FILTER_KEYS.SITE_ID] || "",
-        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
-        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
+        [GLOBAL_FILTER_KEYS.SITE_ID]: filters?.[GLOBAL_FILTER_KEYS.SITE_ID] || "",
+        ...(!!payload?.filterId && { [GLOBAL_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
       }
       return params
     }
     case SOCIAL_ANALYTICS_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: filters?.[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
-        ...(!!payload?.filterId && { [LOOKER_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
-        ...(!!filters?.[LOOKER_FILTER_KEYS.CURRENCY_RATE] && { [LOOKER_FILTER_KEYS.CURRENCY_RATE]: filters[LOOKER_FILTER_KEYS.CURRENCY_RATE] }),
-        ...(!!filters?.[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: filters[LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY] })
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || "",
+        ...(!!payload?.filterId && { [GLOBAL_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: filters[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] })
       }
       return params
     }
@@ -120,7 +120,7 @@ export const filterApiUtil = async ({
           filterId: payload.filterId,
           payload: {
             ...payload,
-            dashboardId: payload?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
+            dashboardId: payload?.[GLOBAL_FILTER_KEYS.DASHBOARD_ID] || ""
           }
         });
         alert("View updated successfully")
@@ -135,12 +135,12 @@ export const filterApiUtil = async ({
         await deleteFilter({
           filterId: payload.filterId,
           params: {
-            [LOOKER_FILTER_KEYS.DASHBOARD_ID]: payload?.[LOOKER_FILTER_KEYS.DASHBOARD_ID] || ""
+            [GLOBAL_FILTER_KEYS.DASHBOARD_ID]: payload?.[GLOBAL_FILTER_KEYS.DASHBOARD_ID] || ""
           }
         });
         const params = Object.fromEntries([...searchParams])
-        if (payload.filterId === params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-          delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+        if (payload.filterId === params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+          delete params[GLOBAL_FILTER_KEYS.FILTER_ID]
           setSearchParams(params)
         }
         alert("View deleted successfully")

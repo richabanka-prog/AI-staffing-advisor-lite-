@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants"
 import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../constants/ReportsConstants"
 import { parseColumnsForFields, parseColumnsForFilters } from '../../pages/Reports/apiHelpers';
 
@@ -16,7 +16,7 @@ const buildQueryKey = ({
   columns
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter)
   ]
 
@@ -42,7 +42,7 @@ const buildPayload = ({
   columns
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -97,14 +97,14 @@ export const buildApi = ({
 
 export const buildConversionMetricsPayload = ({ filters }) => {
   const doesFiltersExist = Object.keys(filters || {})?.length
-  if (!doesFiltersExist || !filters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+  if (!doesFiltersExist || !filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) {
     return {
       queryKey: null,
       payload: null,
     }
   }
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
   ]
 
   const filterMap = keys.reduce((acc, key) => {

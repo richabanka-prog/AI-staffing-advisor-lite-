@@ -25,7 +25,7 @@ import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import {
   CAREER_SITE_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   CRM_IDENTIFIERS,
   LOCAL_STORAGE_KEYS,
   DEFAULT_COUNTRY_MAP_AMAZON,
@@ -113,7 +113,7 @@ const CareerAndJobSite = () => {
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -137,7 +137,7 @@ const CareerAndJobSite = () => {
     return combined;
   }, [globalFilters, selectedTab, campaigns, sources, localFilters]);
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || !selectedTab || isCampaignsLoading || isSourcesLoading;
+  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !selectedTab || isCampaignsLoading || isSourcesLoading;
 
   const widgets = useMemo(() => {
     if (!metadata?.apiDashboards || !selectedTab) return []
@@ -218,8 +218,8 @@ const CareerAndJobSite = () => {
 
   const handleTabChange = (tab) => {
     const params = Object.fromEntries([...searchParams]);
-    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-      delete params[LOOKER_FILTER_KEYS.FILTER_ID]
+    if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+      delete params[GLOBAL_FILTER_KEYS.FILTER_ID]
     }
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
     navigate({
@@ -255,8 +255,8 @@ const CareerAndJobSite = () => {
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);
     const entity =
-      results?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-      results?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] ||
+      results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+      results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
       "";
     return (
       <Upgrade entity={entity} {...CAREER_SITE_IDENTIFIERS.unlockDetails} />

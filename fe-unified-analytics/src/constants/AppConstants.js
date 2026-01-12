@@ -28,9 +28,6 @@ import {
   PUBLISHER_ANALYTICS_ROUTE
 } from "./AppRoutes";
 
-export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
-export const AMAZON_DEMO_EMAIL = "amazonwfs@joveodemo.com"
-
 export const DEFAULT_COUNTRY_MAP_AMAZON = [
   {
     email: "vargaspg@amazon.com",
@@ -48,16 +45,12 @@ export const UA_PRODUCT_ID = "UNIFIED_ANALYTICS"
 export const STRING_SEPARATOR = "$$$"
 export const UNIFIED_ANALYTICS_FEEDBACK_EMAIL = "feedback_ua@joveo.com"
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
-export const LOOKER_USER_ID_KEY = "lookerUserId"
 
 export const LOCAL_STORAGE_KEYS = {
   ACCESS_TOKEN: "accessToken",
   REFRESH_TOKEN: "refreshToken",
   EMAIL: "email",
   IDENTITY_PROVIDER: "identityProvider",
-  USERNAME: "username",
-  TIMEZONE: "timezone",
-  LOOKER_USER_ID: "lookerUserId",
   SEEN_ROADMAP_FEATURES: "seenRoadmapFeatures",
   SIDEBAR_EXPANSION: "isSidebarExpanded",
   EXCHANGE_VISIBILITY: "exchangeVisibility",
@@ -65,7 +58,7 @@ export const LOCAL_STORAGE_KEYS = {
   TABS_IN_REPORTS_DROPDOWN: "tabsInReportsDropdown",
 }
 
-export const LOOKER_FILTER_KEYS = {
+export const GLOBAL_FILTER_KEYS = {
   ACCOUNT_ID: "accountId",
   SUB_ACCOUNT_ID: "subAccountId",
   SITE_ID: "websiteId",
@@ -77,7 +70,6 @@ export const LOOKER_FILTER_KEYS = {
   CURRENCY_RATE: "currencyRate",
   DATE: "date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
-  CUSTOM_DASHBOARD: "isCustomDashboard",
   FILTER_ID: "filterId",
   EXCHANGE_VISIBILITY: "exchangeVisibility",
   MANAGER_ID: "managerId",
@@ -86,11 +78,11 @@ export const LOOKER_FILTER_KEYS = {
 };
 
 export const COMMON_GLOBAL_FILTERS = [
-  LOOKER_FILTER_KEYS.CURRENCY_RATE,
-  LOOKER_FILTER_KEYS.DASHBOARD_ID,
-  LOOKER_FILTER_KEYS.DATE,
-  LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
-  LOOKER_FILTER_KEYS.AGENCY_ID
+  GLOBAL_FILTER_KEYS.CURRENCY_RATE,
+  GLOBAL_FILTER_KEYS.DASHBOARD_ID,
+  GLOBAL_FILTER_KEYS.DATE,
+  GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY,
+  GLOBAL_FILTER_KEYS.AGENCY_ID
 ]
 
 const PROGRAMMATIC_UNLOCK_TITLE = "Transparent Programmatic Job Advertising Platform"
@@ -123,15 +115,14 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   icon: "programmatic",
   modelKey: "programmatic",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID,
-    LOOKER_FILTER_KEYS.CAMPAIGN_ID,
-    LOOKER_FILTER_KEYS.JOB_GROUP_ID,
-    LOOKER_FILTER_KEYS.AGENCY_ID,
-    LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY,
-    LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND,
-    LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID,
+    GLOBAL_FILTER_KEYS.CAMPAIGN_ID,
+    GLOBAL_FILTER_KEYS.JOB_GROUP_ID,
+    GLOBAL_FILTER_KEYS.AGENCY_ID,
+    GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY,
+    GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND,
   ],
   subtitle: "Track, manage and forecast your campaign performance",
   unlockDetails: {
@@ -167,9 +158,9 @@ export const CAREER_SITE_IDENTIFIERS = {
   icon: "career-site",
   modelKey: "cs",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SITE_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SITE_ID,
   ],
   subtitle: "Track, manage, and forecast your career site performance, etc",
   unlockDetails: {
@@ -197,8 +188,8 @@ export const CRM_IDENTIFIERS = {
   modelKey: "crm",
   route: CRM_ROUTE,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
   subtitle: "This is the spot to track, manage, and forecast your job performance",
   unlockDetails: {
@@ -226,9 +217,9 @@ export const UNIFIED_VIEW_IDENTIFIERS = {
   dashboardMapIdentifierKey: "unified-view",
   route: UNIFIED_VIEW_ROUTE,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID,
   ],
   subtitle: "Track, manage, and forecast your job performance, etc.",
   unlockDetails: {
@@ -247,9 +238,9 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
   icon: "programmatic",
   modelKey: "marketInsights",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
 }
 
@@ -262,9 +253,9 @@ export const COMPETITOR_INSIGHTS_IDENTIFIERS = {
   icon: "programmatic",
   modelKey: "competitorInsights",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
 }
 
@@ -276,9 +267,9 @@ export const JOB_SITE_IDENTIFIERS = {
   icon: "live-jobs",
   route: JOB_SITE_ROUTE,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SITE_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SITE_ID,
   ],
   isActive: (location) => location.pathname === JOB_SITE_ROUTE
 }
@@ -291,8 +282,8 @@ export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
   icon: "career-site",
   route: CAREER_SITE_ROUTE,
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
   isActive: (location) => location.pathname === JOB_SITE_ROUTE || location.pathname === CAREER_SITE_ROUTE
 }
@@ -306,9 +297,9 @@ export const SOCIAL_ANALYTICS_IDENTIFIERS = {
   icon: "social-analytics",
   modelKey: "socialAnalytics",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
 }
 
@@ -319,9 +310,9 @@ export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
   route: PREDICTIVE_ANALYTICS_ROUTE,
   icon: "predictive-analytics",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
 }
 
@@ -418,52 +409,6 @@ export const DATE_OPTIONS = [
     expandable: true,
     getDateFilterString: () => ""
   },
-  // {
-  //   key: "last week",
-  //   display: "Last week",
-  //   getDateRange: () => {
-  //     try {
-  //       const today = new Date();
-  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-  //         weekStartsOn,
-  //       });
-  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-  //       return [startOfLastWeek, endOfLastWeek];
-  //     } catch (e) {
-  //       const today = new Date();
-  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-  //         weekStartsOn: 1,
-  //       });
-  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-  //       return [startOfLastWeek, endOfLastWeek];
-  //     }
-  //   },
-  //   getDateFilterString: () => {
-  //     try {
-  //       const today = new Date();
-  //       const weekStartsOn = !!localStorage ? (localStorage?.getItem("email") === AMAZON_DEMO_EMAIL ? 0 : 1) : 1
-  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-  //         weekStartsOn,
-  //       });
-  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn });
-  //       return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-  //         endOfLastWeek,
-  //         "end"
-  //       )}`;
-  //     } catch (e) {
-  //       const today = new Date();
-  //       const startOfLastWeek = startOfWeek(subWeeks(today, 1), {
-  //         weekStartsOn: 1,
-  //       });
-  //       const endOfLastWeek = endOfWeek(subWeeks(today, 1), { weekStartsOn: 1 });
-  //       return `${formatDate(startOfLastWeek, "start")} to ${formatDate(
-  //         endOfLastWeek,
-  //         "end"
-  //       )}`;
-  //     }
-  //   },
-  // },
   {
     key: "this month",
     display: "This month",
@@ -623,21 +568,20 @@ export const EXCHANGE_VISIBILITY_VALUES = {
 };
 
 export const GLOBAL_FILTERS_INITIAL_VALUES = {
-  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
-  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-  [LOOKER_FILTER_KEYS.AGENCY_ID]: "",
-  [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-  [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-  [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: "",
-  [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
-  [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-  [LOOKER_FILTER_KEYS.SITE_ID]: "",
-  [LOOKER_FILTER_KEYS.CUSTOM_DASHBOARD]: false,
-  [LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING,
-  [LOOKER_FILTER_KEYS.EXCHANGE_VISIBILITY]: "",
-  [LOOKER_FILTER_KEYS.DATE]: THIS_MONTH_FILTER_STRING,
-  [LOOKER_FILTER_KEYS.FILTER_ID]: "",
-  [LOOKER_FILTER_KEYS.CURRENCY_RATE]: ""
+  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: "",
+  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+  [GLOBAL_FILTER_KEYS.AGENCY_ID]: "",
+  [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
+  [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
+  [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: "",
+  [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: "",
+  [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+  [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+  [GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]: MONTH_DATE_FILTER_STRING,
+  [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: "",
+  [GLOBAL_FILTER_KEYS.DATE]: THIS_MONTH_FILTER_STRING,
+  [GLOBAL_FILTER_KEYS.FILTER_ID]: "",
+  [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: ""
 };
 
 export const DEVICE_SIZES_PX = {

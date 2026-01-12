@@ -11,7 +11,7 @@ import { useAddCampaign, useFetchCampaigns, useUpdateCampaignsMargin } from "./a
 import "./index.css";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { useShallow } from "zustand/react/shallow";
-import { LOCAL_STORAGE_KEYS, LOOKER_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS, SOCIAL_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants";
 import Locked from "../../components/common/Locked";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png";
@@ -50,8 +50,8 @@ const CampaignManager = () => {
   });
 
   const { data: campaignsResponse, isLoading } = useFetchCampaigns({
-    clientId: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID], // Pass actual clientId, not boolean
-    enabled: !!globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] // Only enable when clientId exists
+    clientId: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID], // Pass actual clientId, not boolean
+    enabled: !!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] // Only enable when clientId exists
   });
   const campaigns = campaignsResponse?.data || [];
 
@@ -123,9 +123,9 @@ const CampaignManager = () => {
   const isLocked = !products?.length ||
     !hierarchy ||
     !userEmail.endsWith("@joveo.com") ||
-    !globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
     !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
-    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     return (
@@ -197,7 +197,7 @@ const CampaignManager = () => {
         open={showAddCampaignModal}
         onOpenChange={setShowAddCampaignModal}
         onSave={addCampaign}
-        clientId={globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID]}
+        clientId={globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID]}
       />
     </div>
   );

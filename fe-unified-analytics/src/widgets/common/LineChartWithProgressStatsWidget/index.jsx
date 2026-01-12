@@ -37,7 +37,7 @@ const LineChartWithProgressStatsWidget = ({
 
   const chartOptions = useMemo(() => {
     return constructChart(data, config);
-  }, [data, config]);
+  }, [JSON.stringify({ data, config })]);
 
   return (
     <LineChartWithProgressStatsWidgetContainer isEmpty={!chartOptions && !progressBarStats?.length && !score}>

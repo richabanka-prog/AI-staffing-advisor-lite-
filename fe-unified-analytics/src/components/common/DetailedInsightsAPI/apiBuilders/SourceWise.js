@@ -1,7 +1,7 @@
 import ColumnChartWidget from "../../../../widgets/common/ColumnChartWidget"
 import TableWidget from "../../../../widgets/Programmatic/TableWidget"
 
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants"
 
 const TITLE = "Source wise distribution"
 export const MAIN_WIDGET_IDENTIFIER = "source_wise"
@@ -26,7 +26,7 @@ export const buildQueryKey = ({
   if (!filters) return null
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 
@@ -66,7 +66,7 @@ export const buildPayload = ({
   if (!filters) return null
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 

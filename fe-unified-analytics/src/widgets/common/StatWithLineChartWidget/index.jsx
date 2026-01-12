@@ -109,34 +109,43 @@ const StatWithLineChartWidget = ({
                 <br />
                 {config?.additionalText ? config.additionalText : ""}
               </ScoreText>
-              {/* <LabelText>
-                {
-                  config?.parseDiffFromPrevious ? (
-                    <>
-                      {!!score?.diff?.text && (
-                        <Description>
-                          {score?.diff?.icon && (
-                            <Icon
-                              name={score?.diff?.icon}
-                              alt={"diffIcon"}
-                              style={{
-                                marginRight: "0.25rem",
-                              }}
-                            />
+              <LabelText>
+                <>
+                  {
+                    (config?.parseDiffFromPrevious && !!score?.diff?.text) && (
+                      <>
+                        {
+                          !!score?.diff?.text && (
+                            <Description>
+                              {score?.diff?.icon && (
+                                <Icon
+                                  name={score?.diff?.icon}
+                                  alt={"diffIcon"}
+                                  style={{
+                                    marginRight: "0.25rem",
+                                  }}
+                                />
+                              )
+                              }
+                              {"  "}
+                              {score?.diff?.text}
+                            </Description>
                           )}
-                          {"  "}
-                          {score?.diff?.text}
-                        </Description>
-                      )}
-                    </>
-                  ) : (
-                    `${config?.scorePrefix} ${selectedMetric?.display.startsWith(config?.scorePrefix)
-                      ? selectedMetric?.display.split(" ").slice(1)
-                      : selectedMetric?.display
-                    }`
-                  )
-                }
-              </LabelText> */}
+                      </>
+                    )
+                  }
+                </>
+                <>
+                  {
+                    (config?.scorePrefix) && (
+                      `${config?.scorePrefix} ${selectedMetric?.display.startsWith(config?.scorePrefix)
+                        ? selectedMetric?.display.split(" ").slice(1)
+                        : selectedMetric?.display
+                      }`
+                    )
+                  }
+                </>
+              </LabelText>
             </ChartScoreContainer>
             <ChartContainer>
               {!!chartOptions && <Chart options={chartOptions} />}
@@ -153,12 +162,15 @@ const StatWithLineChartWidget = ({
             </LegendsContainer>
           )}
         </>
-      )}
-      {(
-        !data?.length ||
-        !chartOptions
-      ) && <WidgetEmptyState />}
-    </StatWithLineChartWidgetContainer>
+      )
+      }
+      {
+        (
+          !data?.length ||
+          !chartOptions
+        ) && <WidgetEmptyState />
+      }
+    </StatWithLineChartWidgetContainer >
   );
 };
 

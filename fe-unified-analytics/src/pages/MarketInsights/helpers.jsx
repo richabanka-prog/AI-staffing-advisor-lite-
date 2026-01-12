@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { COMPETITOR_INSIGHTS_IDENTIFIERS, LOOKER_FILTER_KEYS, MARKET_INSIGHTS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { COMPETITOR_INSIGHTS_IDENTIFIERS, GLOBAL_FILTER_KEYS, MARKET_INSIGHTS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import {
   HIRING_DIFFICULTY_CONFIG_MAP,
@@ -77,15 +77,22 @@ export const getLocalFilters = ({ selectedTab, competitors }) => {
 }
 
 export const getOrderedWidgets = (dashboards, selectedTab) => {
+  if (!selectedTab) return []
   const config = TABS?.find(item => item.label === selectedTab)
   const configMap = selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_WIDGETS_CONFIG_MAP : COMPETITOR_INSIGHTS_WIDGETS_CONFIG_MAP
   const widgets = (dashboards[config?.dashboardMapIdentifierKey]?.main || [])
+  if (!widgets?.length) return []
+  const filteredWidgets = widgets
+    .filter(widget => {
+      const map = Object.keys(configMap).find(key => widget.widgetId.startsWith(key))
+      return !!map
+    })
   const orderedWidgets = [
-    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+    ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {
-      const columns = widgets
+      const columns = filteredWidgets
         .filter(widget => widget.widgetPosition.row === row)
         .map(widget => {
           const map = Object.keys(configMap).find(key => widget.widgetId.startsWith(key))
@@ -109,7 +116,7 @@ export const buildPayload = ({
 }) => {
   const productId = selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS.apiIdentifierKey : COMPETITOR_INSIGHTS_IDENTIFIERS.apiIdentifierKey
   if (!widgets?.length || !filters) return []
-  if (selectedTab === TABS[1]?.label && !filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return []
+  if (selectedTab === TABS[1]?.label && !filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return []
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb })
@@ -147,5 +154,5 @@ export const dropdownFormatter = (key, selectedOptionLabel) => (
 
 export const getAgencyId = ({ hierarchy, filters }) => {
   const result = searchHierarchyData(hierarchy, filters, PROGRAMMATIC_IDENTIFIERS);
-  return result?.id?.[LOOKER_FILTER_KEYS.AGENCY_ID] || ""
+  return result?.id?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || ""
 }

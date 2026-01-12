@@ -33,7 +33,7 @@ import BottomModal from '../common/BottomModal';
 import ColumnSelection from '../ColumnSelection';
 import ColumnSelectionMobileView from '../ColumnSelection/Mobile';
 
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import {
   JOB_PERFORMANCE_REPORT_TITLE,
   REPORTS_CONFIG_MAP,
@@ -82,7 +82,7 @@ const JobLevelBreakdown = ({
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
-  } = useFetchCIFFields({ clientId: jobGroupDetails?.[LOOKER_FILTER_KEYS.CLIENT_ID], enabled: !!jobGroupDetails?.[LOOKER_FILTER_KEYS.CLIENT_ID] });
+  } = useFetchCIFFields({ clientId: jobGroupDetails?.[GLOBAL_FILTER_KEYS.CLIENT_ID], enabled: !!jobGroupDetails?.[GLOBAL_FILTER_KEYS.CLIENT_ID] });
 
   const advancedFilterOptions = useMemo(() => {
     const cifs = Object.entries(cifFields || {})
@@ -124,7 +124,7 @@ const JobLevelBreakdown = ({
     if (!jobGroupDetails || !globalFilters) return null
 
     let useOldNewTable = "OLD"
-    const date = globalFilters[LOOKER_FILTER_KEYS.DATE]
+    const date = globalFilters[GLOBAL_FILTER_KEYS.DATE]
     const startDate = parseDateToCurrentTimezone(date?.split(" ")?.[0] || "")
     if (!!startDate) {
       const threeMonthsAgo = startOfMonth(subMonths(new Date(), 3))
@@ -133,19 +133,19 @@ const JobLevelBreakdown = ({
       }
     }
     const {
-      [LOOKER_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
-      [LOOKER_FILTER_KEYS.FILTER_ID]: filterId,
+      [GLOBAL_FILTER_KEYS.DASHBOARD_ID]: dashboardId,
+      [GLOBAL_FILTER_KEYS.FILTER_ID]: filterId,
       ...filters
     } = globalFilters
 
     const combined = {
       ...filters,
-      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      [LOOKER_FILTER_KEYS.AGENCY_ID]: jobGroupDetails?.[LOOKER_FILTER_KEYS.AGENCY_ID],
-      [LOOKER_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CLIENT_ID],
-      [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
-      [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[LOOKER_FILTER_KEYS.JOB_GROUP_ID],
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: jobGroupDetails?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: jobGroupDetails?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.AGENCY_ID]: jobGroupDetails?.[GLOBAL_FILTER_KEYS.AGENCY_ID],
+      [GLOBAL_FILTER_KEYS.CLIENT_ID]: jobGroupDetails[GLOBAL_FILTER_KEYS.CLIENT_ID],
+      [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: jobGroupDetails[GLOBAL_FILTER_KEYS.CAMPAIGN_ID],
+      [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroupDetails[GLOBAL_FILTER_KEYS.JOB_GROUP_ID],
       useOldNewTable,
     }
 

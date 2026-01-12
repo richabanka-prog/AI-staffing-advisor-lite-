@@ -1,9 +1,9 @@
 import LineChartWidget from "../../../widgets/common/LineChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "talentPoolTrendMetric", localKey: "metric" },
-  { globalKey: "location", localKey: "location" },
+  { globalKey: "talentPoolTrendMetric", localKey: "talentPoolCandidates" },
+  { globalKey: "talentPoolTrendLocation", localKey: "talentPoolLocation" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -14,7 +14,7 @@ export const buildQueryKey = ({
   filters,
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -39,7 +39,7 @@ export const buildPayload = ({
   advancedFilterOptions = []
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
   ]
 
@@ -92,7 +92,7 @@ export const CONFIG = {
       "getOptionsFromFilters": true,
       "optionsKey": "locations",
       defaultOption: {
-        key: "all",
+        key: "-NULL",
         display: "All Locations"
       }
     },
@@ -132,7 +132,7 @@ export const CONFIG = {
       localKey: "locations"
     },
     {
-      globalKey: "location",
+      globalKey: "talentPoolTrendLocation",
       localKey: "location"
     },
     {

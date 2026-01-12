@@ -8,7 +8,7 @@ import {
 import Title from "../../../../../components/common/Title"
 import ClickableProgressBarList from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList"
 
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants"
 import {
   QUICK_WINS_CONFIG_MAP,
   RISK_CONFIG_MAP,
@@ -59,7 +59,7 @@ export const buildPayload = ({
     queryKey,
     payload,
     apiIdentifier: widgetId,
-    enabled: !!filters?.insightId && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    enabled: !!filters?.insightId && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
   }
 }
 

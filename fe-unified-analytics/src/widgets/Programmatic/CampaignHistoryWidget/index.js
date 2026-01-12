@@ -30,8 +30,6 @@ const CampaignHistoryWidget = ({
   const month = getCurrentMonth(data, config)
   const activeStatus = getActiveStatus(data, config)
 
-  console.log({ parsedData })
-
   return (
     <CampaignHistoryWidgetContainer>
       <Header>

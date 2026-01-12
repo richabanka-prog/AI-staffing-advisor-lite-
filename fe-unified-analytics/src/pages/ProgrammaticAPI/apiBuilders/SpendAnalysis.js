@@ -2,7 +2,7 @@ import { getDate, isLastDayOfMonth } from "date-fns";
 
 import SpendPredictionWidget from "../../../widgets/Programmatic/SpendPredictionWidget";
 
-import { DATE_OPTIONS, LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { DATE_OPTIONS, GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 const ADDITIONAL_FILTERS = [
@@ -10,29 +10,40 @@ const ADDITIONAL_FILTERS = [
 ]
 
 const NOT_JOB_FIELDS = [
-  "campaign_name",
-  "client_name",
-  "agency_id",
-  "campaign_id",
-  "client_id",
-  "currency_rate",
-  "entity_parameter",
-  "event_publisher_date",
-  "exchange_visibility",
-  "job_group_id",
-  "pixel_config",
-  "publisher_name",
-  "job_group_name",
-  "account_id",
-  "sub_account_id",
-  "old_new_data",
+  "accountId",
+  "subAccountId",
+  "agencyId",
+  "clientId",
+  "campaignId",
+  "jobgroupId",
+  "websiteId",
+  "dateProjectedSpend",
+  "date",
+  "filterId",
+  "exchangeVisibility",
+  "currencyRate",
+  "weekStartDay",
+  "defaultCountry",
+  "useOldNewTable",
+  "overviewUseOldNewTable",
+  "periodOverPeriodUseOldNewTable",
+  "periodSelection",
+  "compareDatePeriod",
+  "sourceWiseDatePeriod",
+  "periodOverPeriodDatePeriod",
+  "performanceBreakdownSort",
+  "performanceBreakdownLevel",
+  "campaignName",
+  "jobgroupName",
+  "publisherName",
+  "publisherType"
 ]
 
 const WIDGET_IDENTIFIER = "spend_analysis"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 
@@ -57,7 +68,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions.map((item) => item.filter),
   ]
 
@@ -90,7 +101,7 @@ export const buildFilterProps = ({ filters, config }) => {
   }, {})
 
   const shouldDisplayBudget = (() => {
-    const dateFilter = filters[LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND]
+    const dateFilter = filters[GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND]
     let isDateValid = dateFilter?.startsWith("this month") ||
       (DATE_OPTIONS.find(
         (item) => item.key === "this month"
@@ -108,9 +119,8 @@ export const buildFilterProps = ({ filters, config }) => {
 
     const filtersApplied = Object.entries(filters)
     const isJobFiltersApplied = filtersApplied.filter(([key]) => {
-      const suffix = key.split(".").pop();
-      return !NOT_JOB_FIELDS.includes(suffix)
-    }).some(([_, value]) => !!value?.value)
+      return !NOT_JOB_FIELDS.includes(key)
+    }).some(([key]) => !!filters[key])
     return isDateValid && (!isJobFiltersApplied)
   })()
 

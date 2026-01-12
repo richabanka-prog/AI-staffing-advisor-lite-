@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../../constants/AppConstants";
 import {
   COMPARISON_CONFIG_MAP,
   HIRING_FUNNEL_CONFIG_MAP,

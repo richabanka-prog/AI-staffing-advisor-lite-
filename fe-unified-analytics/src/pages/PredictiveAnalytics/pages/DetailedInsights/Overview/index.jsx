@@ -24,8 +24,8 @@ import {
 import { useFetchPredictiveAnalyticsWidgetData } from '../../../../../api/predictiveAnalytics';
 import { buildPayload } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../../stores/global';
-import { LOOKER_FILTER_KEYS } from '../../../../../constants/AppConstants';
 import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
+import { GLOBAL_FILTER_KEYS } from '../../../../../constants/AppConstants';
 
 const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   const {
@@ -67,9 +67,9 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
       widgetId: overviewWidget?.widgetId,
       filters: {
         insightId: insight.ID,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       }
     }));
 
@@ -81,9 +81,9 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
       widgetId: timelineWidget?.widgetId,
       filters: {
         insightId: insight.ID,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
       }
     }));
 

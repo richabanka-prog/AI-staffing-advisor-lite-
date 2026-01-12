@@ -2,7 +2,7 @@ import { subMonths } from "date-fns";
 
 import {
   EXCHANGE_VISIBILITY_VALUES,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
 } from "../../constants/AppConstants";
 import {
   CAMPAIGN_REPORT_TITLE,
@@ -48,14 +48,14 @@ const CONVERSION_METRICS_ADDITIONAL_FILTERS = [
 
 export const buildConversionMetricsPayload = ({ filters, enabled = true }) => {
   const doesFiltersExist = Object.keys(filters || {})?.length
-  if (!doesFiltersExist || !filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) {
+  if (!doesFiltersExist || !filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) {
     return {
       queryKey: null,
       payload: null,
     }
   }
-  const keys = Object.values(LOOKER_FILTER_KEYS)
-    .filter(key => ![LOOKER_FILTER_KEYS.DATE, LOOKER_FILTER_KEYS.DATE_PROJECTED_SPEND].includes(key))
+  const keys = Object.values(GLOBAL_FILTER_KEYS)
+    .filter(key => ![GLOBAL_FILTER_KEYS.DATE, GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND].includes(key))
 
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) {
@@ -67,7 +67,7 @@ export const buildConversionMetricsPayload = ({ filters, enabled = true }) => {
   const startDate = subMonths(new Date(), 6)
   const endDate = new Date()
 
-  filterMap[LOOKER_FILTER_KEYS.DATE] = `${formatDate(startDate, "start")} to ${formatDate(endDate, "end")}`
+  filterMap[GLOBAL_FILTER_KEYS.DATE] = `${formatDate(startDate, "start")} to ${formatDate(endDate, "end")}`
 
   CONVERSION_METRICS_ADDITIONAL_FILTERS.forEach((item) => {
     if (filters[item.globalKey]) {

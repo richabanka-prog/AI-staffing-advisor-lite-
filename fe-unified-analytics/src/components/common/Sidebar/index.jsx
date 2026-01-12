@@ -27,7 +27,7 @@ import {
 import { getSections } from "./helpers";
 import {
   JOB_SITE_IDENTIFIERS,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   UNIFIED_VIEW_IDENTIFIERS,
   COMMON_GLOBAL_FILTERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
@@ -76,8 +76,8 @@ const Sidebar = ({
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
       const params = Object.fromEntries([...searchParams]);
-      if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        delete params[LOOKER_FILTER_KEYS.FILTER_ID];
+      if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        delete params[GLOBAL_FILTER_KEYS.FILTER_ID];
       }
       if (opt?.globalFilters) {
         const commonFilters = [...COMMON_GLOBAL_FILTERS, ...opt?.globalFilters];

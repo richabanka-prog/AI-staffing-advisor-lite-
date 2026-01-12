@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants"
 import { REPORTS_CONFIG_MAP } from "../../../../constants/ReportsConstants"
 
 export const MAIN_DB_NOTE_TEXT = "This view will be emailed as a PNG file, with all the filters applied throughout the main dashboard."
@@ -227,7 +227,7 @@ export const getStateFromCronExpression = (cron) => {
 export const getDateRangeFromSchedule = (schedule, query) => {
   const { selection } = schedule;
   if (!!selection) {
-    const date = selection[LOOKER_FILTER_KEYS.DATE]
+    const date = selection[GLOBAL_FILTER_KEYS.DATE]
     return DATE_RANGE_OPTIONS.find(item => item.value === date)
   }
   return null

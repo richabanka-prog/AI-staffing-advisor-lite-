@@ -17,7 +17,6 @@ import FilterChangeModal from "./FilterChangeModal";
 import MultiLevelDropdown from "../common/MultiLevelDropdown";
 
 import {
-  getAgencyOptions,
   getClientOptions,
   getCampaignOptions,
   getJobGroupOptions,
@@ -35,7 +34,7 @@ import {
   CRM_IDENTIFIERS,
   DEVICE_SIZES_PX,
   EXCHANGE_VISIBILITY,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   PROGRAMMATIC_IDENTIFIERS,
   UNIFIED_VIEW_IDENTIFIERS,
@@ -80,18 +79,18 @@ const NavBarFilter = ({
   const [isMobileFilterOpen, toggleMobileFilter] = useState(false);
   const [isAccountsFilterOpen, toggleAccountsFilter] = useState(false)
   const [navFilters, setNavFilters] = useState({
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
-    [LOOKER_FILTER_KEYS.SITE_ID]: "",
-    [LOOKER_FILTER_KEYS.CLIENT_ID]: "",
-    [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: "",
-    [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: ""
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+    [GLOBAL_FILTER_KEYS.SITE_ID]: "",
+    [GLOBAL_FILTER_KEYS.CLIENT_ID]: "",
+    [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: "",
+    [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: ""
   })
   const [searchValue, setSearchValue] = useState("");
   const debouncedInputValue = useDebounce(searchValue, 500);
   const [searchResults, setSearchResults] = useState([])
   const [isSearching, toggleSearching] = useState(false)
-  const [currentEntity, setCurrentEntity] = useState(LOOKER_FILTER_KEYS.ACCOUNT_ID)
+  const [currentEntity, setCurrentEntity] = useState(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
   const [isFilterChangeModalOpen, toggleFilterChangeModal] = useState(false)
   const [currentLevel, setCurrentLevel] = useState("")
 
@@ -103,25 +102,25 @@ const NavBarFilter = ({
   }, [hierarchy, currentProduct]);
 
   const subAccountOptions = useMemo(() => {
-    return getSubAccounts(navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID], accountOptions)
+    return getSubAccounts(navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID], accountOptions)
   }, [accountOptions, navFilters])
 
   const siteOptions = useMemo(() => {
-    return getSites(navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions)
+    return getSites(navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions)
   }, [subAccountOptions, navFilters])
 
   const clientOptions = useMemo(
-    () => getClientOptions(navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions),
+    () => getClientOptions(navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID], subAccountOptions),
     [navFilters, subAccountOptions]
   );
 
   const campaignOptions = useMemo(
-    () => getCampaignOptions(navFilters[LOOKER_FILTER_KEYS.CLIENT_ID], clientOptions),
+    () => getCampaignOptions(navFilters[GLOBAL_FILTER_KEYS.CLIENT_ID], clientOptions),
     [navFilters, clientOptions]
   );
 
   const jobGroupOptions = useMemo(
-    () => getJobGroupOptions(navFilters[LOOKER_FILTER_KEYS.CAMPAIGN_ID], campaignOptions),
+    () => getJobGroupOptions(navFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID], campaignOptions),
     [navFilters, campaignOptions]
   );
 
@@ -134,18 +133,15 @@ const NavBarFilter = ({
 
   const onSubAccountSelect = (option) => {
     const params = Object.fromEntries([...searchParams])
-    params[LOOKER_FILTER_KEYS.ACCOUNT_ID] = option.accountId
-    params[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] = option.id
-    params[LOOKER_FILTER_KEYS.AGENCY_ID] = option.agencyId || ""
-    params[LOOKER_FILTER_KEYS.SITE_ID] = ""
-    params[LOOKER_FILTER_KEYS.CLIENT_ID] = ""
-    params[LOOKER_FILTER_KEYS.CAMPAIGN_ID] = ""
-    params[LOOKER_FILTER_KEYS.JOB_GROUP_ID] = ""
-    if (!!params[LOOKER_FILTER_KEYS.FILTER_ID]) {
-      delete params[LOOKER_FILTER_KEYS.FILTER_ID];
-    }
-    if (!isProductAccessible({ products, hierarchy, globalFilters: params, currentProduct })) {
-      // setEmbedUrl("")
+    params[GLOBAL_FILTER_KEYS.ACCOUNT_ID] = option.accountId
+    params[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] = option.id
+    params[GLOBAL_FILTER_KEYS.AGENCY_ID] = option.agencyId || ""
+    params[GLOBAL_FILTER_KEYS.SITE_ID] = ""
+    params[GLOBAL_FILTER_KEYS.CLIENT_ID] = ""
+    params[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] = ""
+    params[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] = ""
+    if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+      delete params[GLOBAL_FILTER_KEYS.FILTER_ID];
     }
     setSearchParams(params)
     toggleAccountsFilter(false)
@@ -166,49 +162,49 @@ const NavBarFilter = ({
       };
 
       const hasLevelChanged = hasFilterLevelChanged(params, navFilters)
-      if (hasLevelChanged && !!params[LOOKER_FILTER_KEYS.FILTER_ID] && !forceSubmit) {
+      if (hasLevelChanged && !!params[GLOBAL_FILTER_KEYS.FILTER_ID] && !forceSubmit) {
         toggleFilterChangeModal(true)
         return
       }
 
       const selections = searchHierarchyData(hierarchy, updatedSearchParams, currentProduct)
 
-      if (!updatedSearchParams?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) {
-        updatedSearchParams[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] =
-          selections?.id?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
+      if (!updatedSearchParams?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) {
+        updatedSearchParams[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] =
+          selections?.id?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "";
       }
 
       Mixpanel.trackEvent("Navigation Filter Action", {
         [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: currentProduct?.title,
-        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] && {
-          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: selections.name[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        ...(!!selections?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.ACCOUNT_NAME]: selections.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
         }),
-        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] && {
-          [MIXPANEL_ATTRIBUTES_KEY.SUB_ACCOUNT_NAME]: selections.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+        ...(!!selections?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.SUB_ACCOUNT_NAME]: selections.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
         }),
-        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.CLIENT_ID] && {
-          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: !!selections.name[LOOKER_FILTER_KEYS.CLIENT_ID],
+        ...(!!selections?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.CLIENT_NAME]: !!selections.name[GLOBAL_FILTER_KEYS.CLIENT_ID],
         }),
-        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.CAMPAIGN_ID] && {
-          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: !!selections.name[LOOKER_FILTER_KEYS.CAMPAIGN_ID],
+        ...(!!selections?.name?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.CAMPAIGN_NAME]: !!selections.name[GLOBAL_FILTER_KEYS.CAMPAIGN_ID],
         }),
-        ...(!!selections?.name?.[LOOKER_FILTER_KEYS.JOB_GROUP_ID] && {
-          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: !!selections.name[LOOKER_FILTER_KEYS.JOB_GROUP_ID]
+        ...(!!selections?.name?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] && {
+          [MIXPANEL_ATTRIBUTES_KEY.JOB_GROUP_NAME]: !!selections.name[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]
         }),
       });
       if (!!forceSubmit) {
-        delete updatedSearchParams[LOOKER_FILTER_KEYS.FILTER_ID]
+        delete updatedSearchParams[GLOBAL_FILTER_KEYS.FILTER_ID]
       }
       setSearchParams(updatedSearchParams);
     }
   };
 
   const selectedAccountOption = accountOptions?.find(
-    (accountOption) => accountOption.id === globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    (accountOption) => accountOption.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
   );
 
   const selectedSubAccountOption = subAccountOptions?.find(
-    (sa) => sa.id === globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]
+    (sa) => sa.id === globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]
   );
 
   const filtersMetadata = getProductMetadata({
@@ -234,21 +230,21 @@ const NavBarFilter = ({
   useEffect(() => {
     if (!!globalFilters) {
       const {
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-        [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "",
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+        [GLOBAL_FILTER_KEYS.SITE_ID]: siteId = "",
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId = "",
+        [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId = "",
+        [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId = "",
       } = globalFilters;
       setNavFilters(nf => ({
         ...nf,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId,
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
-        [LOOKER_FILTER_KEYS.SITE_ID]: siteId,
-        [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId,
-        [LOOKER_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
-        [LOOKER_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId,
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId,
+        [GLOBAL_FILTER_KEYS.SITE_ID]: siteId,
+        [GLOBAL_FILTER_KEYS.CLIENT_ID]: clientId,
+        [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
+        [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
       }))
     }
   }, [globalFilters, setNavFilters]);
@@ -289,7 +285,7 @@ const NavBarFilter = ({
     filters: navFilters,
     product: currentProduct,
     selectedAccountOption: accountOptions?.find(
-      (accountOption) => accountOption.id === navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+      (accountOption) => accountOption.id === navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
     ),
     currentEntity,
     clientOptions,
@@ -311,7 +307,7 @@ const NavBarFilter = ({
     if (!isProductAccessible({ products, hierarchy, globalFilters, currentProduct })) return false
     if (Object.values(filtersMetadata || {}).length > 2) return true
     if (!views?.length || !currentProduct) return false
-    const currentProductViews = views.filter(item => item.dashboardId === globalFilters[LOOKER_FILTER_KEYS.DASHBOARD_ID])
+    const currentProductViews = views.filter(item => item.dashboardId === globalFilters[GLOBAL_FILTER_KEYS.DASHBOARD_ID])
     return !!currentProductViews?.length
   })()
 

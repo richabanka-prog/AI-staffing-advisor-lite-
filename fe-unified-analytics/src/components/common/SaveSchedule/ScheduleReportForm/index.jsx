@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -29,7 +28,7 @@ import FilterLabel from '../FilterLabel';
 
 import {
   LOCAL_STORAGE_KEYS,
-  LOOKER_FILTER_KEYS,
+  GLOBAL_FILTER_KEYS,
   STRING_SEPARATOR,
 } from '../../../../constants/AppConstants';
 import {
@@ -67,16 +66,14 @@ const ScheduleReportForm = ({
   onClose,
   onSubmit
 }) => {
-  let [searchParams] = useSearchParams();
-
   const {
     hierarchy,
     products,
-    metadata
+    userDetails
   } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     products: state.products,
-    metadata: state.metadata,
+    userDetails: state.userDetails,
   })))
 
   const { currentProduct } = useGlobalFiltersStore(useShallow((state) => ({
@@ -165,13 +162,13 @@ const ScheduleReportForm = ({
 
   const handleSubmit = () => {
     const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
-    const timezone = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.TIMEZONE)
-    const username = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.USERNAME)
+    const timezone = userDetails?.timezone
+    const username = userDetails?.name
 
     const payload = {
       name: formState.name,
       timezone,
-      [LOOKER_FILTER_KEYS.DATE]: formState?.dateRange?.value,
+      [GLOBAL_FILTER_KEYS.DATE]: formState?.dateRange?.value,
       scheduled_plan_destination: [
         {
           address: email,
@@ -223,7 +220,7 @@ const ScheduleReportForm = ({
         selectionText: defaultSelectionText
       }))
     }
-  }, [schedule, selection, currentProduct, hierarchy, metadata?.dashboards, products])
+  }, [schedule, selection, currentProduct, hierarchy, products])
 
   useEffect(() => {
     if (!!formState.name && (schedule?.name !== formState.name)) {
