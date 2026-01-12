@@ -290,6 +290,11 @@ const PredictiveAnalytics = () => {
         const matchingManager = managers.find(m => m.email?.toLowerCase() === userEmail?.toLowerCase());
         personaId = matchingManager?.manager_id || '';
       }
+      setSelectedPersona({ 
+        id: personaId,
+        email: userEmail, 
+        name: username 
+      });
       
       setShowPersonaSelectionDropdown(false);
     } else if (predictiveAnalyticsPermissions?.length >= 3) {
