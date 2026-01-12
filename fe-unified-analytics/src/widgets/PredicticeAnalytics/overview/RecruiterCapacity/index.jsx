@@ -95,9 +95,8 @@ const SORT_BY_OPTIONS = [
 ];
 
 const getUtilizationColor = (utilization) => {
-  if (utilization >= 90) return "#D32F2F"; // Red for Overloaded
-  if (utilization >= 60) return "#F57C00"; // Orange for Underlined
-  return "#388E3C"; // Green for Optimal
+  if (utilization >= 100) return "#D32F2F"; // Red for Overloaded
+  return "#3D4759"; // Green for Optimal
 };
 
 const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
@@ -251,7 +250,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               }}
             />
           </HeaderLeft>
-          <HeaderRight>
+          {/* <HeaderRight>
             <SortByLabel>Sort By</SortByLabel>
             <Dropdown
               idKey="id"
@@ -274,7 +273,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
                 whiteSpace: "nowrap",
               }}
             />
-          </HeaderRight>
+          </HeaderRight> */}
         </HeaderRow>
       </HeaderSection>
       {tableData?.length > 0 ? (
@@ -314,10 +313,10 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               const width = `${utilization}%`;
               return (
                 <UtilizationCell key={`utilization-${row.groupByValue}-${index}`}>
-                  <ProgressBarWrapper>
+                  {/* <ProgressBarWrapper>
                     <ProgressBarFill color={color} width={width} />
-                  </ProgressBarWrapper>
-                  <UtilizationPercentage>{roundedUtilization}%</UtilizationPercentage>
+                  </ProgressBarWrapper> */}
+                  <UtilizationPercentage color={color}>{roundedUtilization}%</UtilizationPercentage>
                 </UtilizationCell>
               );
             })}
@@ -361,7 +360,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             {tableData.map((row, index) => (
               <TableRow key={`bandwidth-${row.groupByValue}-${index}`}>
                 <Badge type={row.bandwidth}>
-                  <BadgeText type={row.bandwidth}>{row.bandwidth || "Under-utilized"}</BadgeText>
+                  <BadgeText type={row.bandwidth}>{row.bandwidth.charAt(0).toUpperCase() + row.bandwidth.slice(1).toLowerCase() || "N/A"}</BadgeText>
                 </Badge>
               </TableRow>
             ))}

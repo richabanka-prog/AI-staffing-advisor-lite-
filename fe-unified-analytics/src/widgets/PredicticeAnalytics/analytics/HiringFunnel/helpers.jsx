@@ -25,7 +25,7 @@ const isStageValid = (stage, config, index) => {
 
 export const constructChart = ({ data, config }) => {
   if (!data?.length || !config) return null
-
+  console.log("dataChartNihant", data, config);
   const categories = [...new Set(data.filter((item, index) => isStageValid(item, config, index)).map(item => item[config.titleKey]))].filter(Boolean)
   const series = [{
     name: config.title,
@@ -38,25 +38,31 @@ export const constructChart = ({ data, config }) => {
   const chartOptions = {
     chart: {
       type: 'bar',
-      height: categories.length * 50,
+      // height: categories.length * 50,
       backgroundColor: 'transparent',
       options3d: {
         enabled: true,
         viewDistance: 10,
-      }
+      },
+      height: 552,
     },
     title: {
       text: null,
     },
     xAxis: {
       categories,
+      opposite: true,
       gridLineWidth: 0,
       labels: {
         useHTML: true,
         formatter: function () {
+          // Access the y value from series data using the position index
+          const yValue = series[0]?.data?.[this.pos]?.y;
           return renderToStaticMarkup(
             <WidgetLabelText>
-              {this.value.toLocaleLowerCase()}
+              {this.value}
+              <br />
+              <strong>{formatNumberThousandSeparatedWithoutCurrency(yValue, "compact")}</strong>
             </WidgetLabelText>
           )
         }
@@ -73,18 +79,19 @@ export const constructChart = ({ data, config }) => {
     },
     plotOptions: {
       bar: {
-        borderRadius: 4,
-        pointWidth: 50,
-        pointPadding: 0.1,
+        borderRadius: 0,
+        pointPadding: 0,
+        groupPadding: 0,
+        borderWidth: 0,
         depth: 100,
         dataLabels: {
-          enabled: true,
+          enabled: false,
           align: 'right',
           inside: false,
           x: 8,
-          formatter: function() {
-            return formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
-          },
+          // formatter: function() {
+          //   return formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
+          // },
           style: {
             fontSize: '14px',
             fontWeight: '600',

@@ -279,10 +279,10 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
                   </Td>
                   <Td>{row.job_count}</Td>
                   <Td>{Math.round(row.avg_ttf)} days</Td>
-                  <Td>{(row.avg_fill_probability * 100).toFixed(1)}%</Td>
+                  <Td>{(row.avg_fill_probability * 100)?.toFixed(1)}%</Td>
                   <Td>
                     <RiskBadge bgColor={riskStyle.bgColor} color={riskStyle.color}>
-                      {(row.high_risk_pct * 100).toFixed(1)}%
+                      {(row.high_risk_pct * 100)?.toFixed(1)}%
                     </RiskBadge>
                   </Td>
                 </Tr>

@@ -8,11 +8,14 @@ export const HiringFunnelContainer = styled.div`
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
   height: 100%;
   flex: 1;
+  width: 600px;
 `;
 export const Header = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  width: 100%;
 `;
 export const Body = styled.div`
   flex: 1;
@@ -20,6 +23,7 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
 `;
 export const InfoContainer = styled.div`
   display: flex;
@@ -36,9 +40,11 @@ export const InfoValue = styled.span`
 `;
 export const Content = styled.div`
   width: 100%;
+  height: 552px;
 `;
 export const ChartContainer = styled.div`
   width: 100%;
+  height: 100%;
 `;
 export const StatsContainer = styled.div`
   width: 100%;

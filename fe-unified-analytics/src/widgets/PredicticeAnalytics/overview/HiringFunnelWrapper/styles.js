@@ -7,9 +7,8 @@ export const WrapperContainer = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
-  width: 100%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
+  width: 600px;
 `;
 
 export const HeaderSection = styled.div`
@@ -19,7 +18,7 @@ export const HeaderSection = styled.div`
   padding: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid #E2E8F0;
-  flex-wrap: wrap;
+  width: 100%;
 `;
 
 export const HeaderLeft = styled.div`

@@ -226,7 +226,7 @@ const RecruiterBandwidthWidget = ({ data }) => {
                       </ProgressText>
                     </ProgressBarContainer>
                   </Td>
-                  <Td>{(recruiter.avg_fill_prob * 100).toFixed(0)}%</Td>
+                  <Td>{(recruiter.avg_fill_prob * 100)?.toFixed(0)}%</Td>
                   <Td>{Math.round(recruiter.avg_ttf)} days</Td>
                   <Td>{recruiter.total_hires}</Td>
                   <Td>

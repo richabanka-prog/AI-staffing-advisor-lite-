@@ -6,7 +6,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability"
+const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability" 
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [
@@ -78,14 +78,14 @@ export const CONFIG = {
       "icon": "calendar-filled",
       "key": "Average Time to Fill(in days)",
       "type": "days",
-      "graphComponent": Graph1Icon
+      // "graphComponent": Graph1Icon
     },
     {
       "title": "Fill probability",
       "icon": "target",
       "key": "Fill Probability",
       "type": "number",
-      "graphComponent": Graph2Icon
+      // "graphComponent": Graph2Icon
     }
   ],
   "orientation": "vertical"

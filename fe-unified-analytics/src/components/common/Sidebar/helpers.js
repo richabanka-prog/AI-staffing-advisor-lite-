@@ -72,7 +72,8 @@ const SECTIONS = [
       },
       {
         ...PREDICTIVE_ANALYTICS_IDENTIFIERS,
-        title: "Predictive analytics",
+        // title: "Predictive analytics",
+        title:"Ai Staffing Advisor",
         route: PREDICTIVE_ANALYTICS_ROUTE,
         icon: "predictive-analytics",
         isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE),

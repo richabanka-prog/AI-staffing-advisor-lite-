@@ -89,8 +89,8 @@ const OrdersOverviewWidget = ({ data }) => {
     },
     {
       label: 'High risk orders',
-      value: `${highRiskPct.toFixed(1)}%`,
-      subText: `Company Avg: ${companyHighRiskPct.toFixed(1)}%`,
+      value: `${highRiskPct?.toFixed(1)}%`,
+      subText: `Company Avg: ${companyHighRiskPct?.toFixed(1)}%`,
       icon: 'target',
       iconColor: '#DC2626',
       bgColor: '#FEF2F2',

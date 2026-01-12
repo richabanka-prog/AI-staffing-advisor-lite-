@@ -143,11 +143,11 @@ const OrdersOverviewWidget = ({ data }) => {
     const veryLowPct = parsePercentage(parsedData["Pct Risk Very Low"]);
 
     return [
-      { label: 'Very high risk', value: veryHighRisk, percentage: veryHighPct.toFixed(0), color: RISK_COLORS.very_high },
-      { label: 'High risk', value: highRisk, percentage: highPct.toFixed(0), color: RISK_COLORS.high },
-      { label: 'Medium risk', value: mediumRisk, percentage: mediumPct.toFixed(0), color: RISK_COLORS.medium },
-      { label: 'Low risk', value: lowRisk, percentage: lowPct.toFixed(0), color: RISK_COLORS.low },
-      { label: 'Very low risk', value: veryLowRisk, percentage: veryLowPct.toFixed(0), color: RISK_COLORS.very_low }
+      { label: 'Very high risk', value: veryHighRisk, percentage: veryHighPct?.toFixed(0), color: RISK_COLORS.very_high },
+      { label: 'High risk', value: highRisk, percentage: highPct?.toFixed(0), color: RISK_COLORS.high },
+      { label: 'Medium risk', value: mediumRisk, percentage: mediumPct?.toFixed(0), color: RISK_COLORS.medium },
+      { label: 'Low risk', value: lowRisk, percentage: lowPct?.toFixed(0), color: RISK_COLORS.low },
+      { label: 'Very low risk', value: veryLowRisk, percentage: veryLowPct?.toFixed(0), color: RISK_COLORS.very_low }
     ];
   }, [parsedData]);
 

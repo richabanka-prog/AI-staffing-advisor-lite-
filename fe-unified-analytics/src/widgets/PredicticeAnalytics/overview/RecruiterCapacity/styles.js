@@ -258,12 +258,13 @@ export const ProgressBarFill = styled.div`
 export const UtilizationPercentage = styled.span`
   text-align: right;
   color: #3D4759;
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 18px;
   white-space: nowrap;
   min-width: 45px;
   flex-shrink: 0;
+  color: ${props => props.color || "#3D4759"};
 `;
 
 export const OrdersColumn = styled.div`
@@ -285,9 +286,10 @@ export const BandwidthColumn = styled.div`
 export const Badge = styled.div`
   padding: 2px 12px;
   background: ${props => {
-    if (props.type === "Overloaded") return "#FFEBEE";
-    if (props.type === "Underlined") return "#FFF3E0";
-    if (props.type === "Optimal") return "#E8F5E9";
+    if (props.type === "overloaded") return "#FFEBEE";
+    if(props.type === "stretched") return "#FFF3E0"
+    if (props.type === "underutilized") return "#EFF3F8";
+    if (props.type === "optimal") return "#E8F5E9";
     return "#E8F5E9";
   }};
   border-radius: 100px;
@@ -300,8 +302,9 @@ export const Badge = styled.div`
 
 export const BadgeText = styled.span`
   color: ${props => {
-    if (props.type === "Overloaded") return "#D32F2F";
-    if (props.type === "Underlined") return "#F57C00";
+    if (props.type === "overloaded") return "#E35141";
+    if(props.type === "stretched") return "#E65100";
+    if (props.type === "underutilized") return "#718096";
     if (props.type === "Optimal") return "#388E3C";
     return "#388E3C";
   }};

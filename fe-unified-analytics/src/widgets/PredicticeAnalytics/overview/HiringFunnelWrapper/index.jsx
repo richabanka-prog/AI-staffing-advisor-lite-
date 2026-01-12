@@ -9,6 +9,7 @@ import {
   HeaderTitle,
   CUSTOM_OPTIONS_CONTAINER_STYLE,
 } from "./styles";
+import Checkbox from "../../../../components/common/Checkbox";
 
 // Base options for recruiter view
 const RECRUITER_GROUP_BY_OPTIONS = [
@@ -34,6 +35,11 @@ const MANAGER_GROUP_BY_OPTIONS = [
 // The chart will show labels on left, bars in middle, and stats on right
 
 const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, suggestions }) => {
+  console.log("dataWrapperNihant", { data, config, filters, widgetId, onFilterChange, suggestions });
+  
+  // State for Show Backfill checkbox
+  const [showBackfill, setShowBackfill] = useState(true);
+  
   // Determine if manager view
   const isManagerView = useMemo(() => {
     const id = widgetId || "";
@@ -43,7 +49,7 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
   const groupByOptions = useMemo(() => {
     return isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
   }, [isManagerView]);
-  
+  console.log("groupByOptionsNihant", groupByOptions);
   // Initialize groupBy from filters prop if available (e.g., hiringFunnelGroupBy), otherwise use default
   const [groupBy, setGroupBy] = useState(() => {
     const options = isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
@@ -124,7 +130,8 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     
     const suggestionsKey = suggestionsKeyMap[groupBy.id];
     if (!suggestionsKey || !suggestions[suggestionsKey]) return [];
-    
+    console.log("suggestionsKeyNihant", suggestionsKey);
+    console.log("suggestionsNihant", suggestions);
     // Get all options from suggestions (all available values, not just from hiring funnel data)
     const options = [...new Set(suggestions[suggestionsKey])]
       .filter(Boolean) // Remove null/undefined/empty
@@ -133,14 +140,14 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
         id: `${groupBy.id}_${index}_${value}`,
         value: value,
       }));
-    
+    console.log("optionsNihant", options);
     // Add "All [option]" as the first option
     const allOption = {
       id: `all_${groupBy.id}`,
       value: getAllOptionLabel(groupBy.value),
       isAllOption: true,
     };
-    
+    console.log("allOptionNihant", allOption);
     return [allOption, ...options];
   }, [suggestions, groupBy.id, groupBy.value]);
   
@@ -258,6 +265,23 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
       });
   }, [data]);
   
+  // Transform config based on showBackfill checkbox
+  // When showBackfill is true, use Total Values (backfillStatKey)
+  // When showBackfill is false, use Original Values (statKey)
+  const transformedConfig = useMemo(() => {
+    if (!config) return null;
+    
+    if (showBackfill) {
+      return {
+        ...config,
+        statKey: config.backfillStatKey || config.statKey,
+        dropKey: config.backfillDropKey || config.dropKey,
+      };
+    }
+    
+    return config;
+  }, [config, showBackfill]);
+  
   // Handle groupBy change
   const handleGroupByChange = (option) => {
     const previousGroupBy = groupBy;
@@ -362,10 +386,19 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
             }}
           />
         </HeaderLeft>
+        <div>
+          <Checkbox
+            id="showBackfill"
+            label="Show backfill"
+            checked={showBackfill}
+            name="showBackfill"
+            onChange={(e) => setShowBackfill(e.target.checked)}
+          />
+        </div>
       </HeaderSection>
       <HiringFunnelWidget
         data={transformedData}
-        config={config}
+        config={transformedConfig}
         filters={filters}
         onFilterChange={onFilterChange}
         hideDrops={true}

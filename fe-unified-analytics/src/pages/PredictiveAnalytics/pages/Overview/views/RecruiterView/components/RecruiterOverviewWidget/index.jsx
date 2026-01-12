@@ -93,11 +93,12 @@ const RecruiterOverviewWidget = ({ data }) => {
   }
 
   const formatValue = (value, isPercentage = false) => {
-    if (!value) return isPercentage ? "0.000%" : "0";
+    if (!value) return isPercentage ? "0%" : "0";
     // Remove % if present and parse as float
-    const numValue = parseFloat(String(value.toFixed(2)).replace('%', ''));
-    if (isNaN(numValue)) return isPercentage ? "0.000%" : "0";
-    return isPercentage ? `${numValue*100}%` : numValue;
+    const numValue = parseFloat(String(value)?.replace('%', ''));
+    if (isNaN(numValue)) return isPercentage ? "0%" : "0";
+    // For percentage: multiply first, then format to avoid floating point issues
+    return isPercentage ? `${(numValue * 100).toFixed(0)}%` : numValue.toFixed(2);
   };
 
 

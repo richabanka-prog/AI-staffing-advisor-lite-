@@ -30,7 +30,7 @@ import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
 import Icon from "../../components/common/Icon";
 import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
-
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER,
@@ -98,7 +98,7 @@ const PredictiveAnalytics = () => {
   const [selectedPersonaType, setSelectedPersonaType] = useState('ta_lead');
   const [selectedPersona, setSelectedPersona] = useState(null);
   const [showPersonaSelectionDropdown, setShowPersonaSelectionDropdown] = useState(true);
-
+  const [PersonalLabel, setPersonaLabel] = useState('Leadership View');
   const {
     data: { data: suggestions = {} } = {},
     isLoading: isSuggestionsLoading
@@ -261,6 +261,11 @@ const PredictiveAnalytics = () => {
     "predictive_analytics_manager_access":'manager',
     "predictive_analytics_recruiter_access":'recruiter',
   }
+  const PERSONA_LABEL_MAP = {
+    "ta_lead":'Leadership View',
+    "manager":'Manager View',
+    "recruiter":'Recruiter View'
+  }
   
   useEffect(() => {
     if (predictiveAnalyticsPermissions?.length<3) {
@@ -269,12 +274,14 @@ const PredictiveAnalytics = () => {
       
       permissions.forEach(permission => {
         setSelectedPersonaType(USER_PERSONA_PERMISSION_MAP[permission]);
+        setPersonaLabel(PERSONA_LABEL_MAP[USER_PERSONA_PERMISSION_MAP[permission]])
       })
       setSelectedPersona({email: getItemFromLocalStorage(EMAIL_LS_KEY) , name: username });
       setShowPersonaSelectionDropdown(false);
     }
     else {
       setSelectedPersonaType('ta_lead');
+      setPersonaLabel('Leadership View');
       setSelectedPersona(null);
     }
   }, [predictiveAnalyticsPermissions])
@@ -284,11 +291,18 @@ const PredictiveAnalytics = () => {
       {
         (!isDetailedInsightsOpen && !isSettings) && (
           <>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' ,  }}>
             <Subheader
-              title="Predictive Analytics"
+              // title="Predictive Analytics"
+              title="Ai Staffing Advisor"
               showSaveSchedule={false}
               showDatepicker={false}
             />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' , backgroundColor: '#E2E8F0', padding: '8px 12px', borderRadius: '16px'}}>
+              <PersonOutlineOutlinedIcon style={{ fontSize: '16px', color:"#3D4759" }} />
+              <span style={{ fontSize: '14px', fontWeight: '500' , color:"#3D4759" }}>{PersonalLabel}</span>
+            </div>
+            </div>
             <TabsContainer>
               {
                 TABS.map((tab, index) => (

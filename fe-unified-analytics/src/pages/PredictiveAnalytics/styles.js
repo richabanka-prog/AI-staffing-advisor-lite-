@@ -43,8 +43,8 @@ export const Body = styled.div`
 
 export const WidgetLabelText = styled.p`
   color: #718096;
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 500;
   text-transform: capitalize;
   font-family: "San Francisco";
 `
