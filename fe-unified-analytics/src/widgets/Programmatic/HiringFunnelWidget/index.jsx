@@ -84,7 +84,6 @@ const HiringFunnelWidget = ({
                 <Stats key={stat.title}>
                   <Tooltip text={stat.title} position="bottom">
                     <Title
-                      title={stat.title}
                       text={stat.title}
                       styles={getTitleStyles(self.length)}
                     />

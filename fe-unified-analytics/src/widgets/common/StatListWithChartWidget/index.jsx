@@ -47,10 +47,10 @@ const StatListWithChartWidget = ({
           {breakdownData.map((item, index) => (
             <Row key={item.title} 
               style={{ 
-                 flexDirection: config?.orientation === "horizontal" ? "row" : "column" ,
+                 flexDirection: orientation === "horizontal" ? "row" : "column" ,
                  alignItems: "start",
-                 justifyContent: config?.orientation === "horizontal" ? "space-between" : "start",
-                 gap: config?.orientation === "horizontal" ? "1rem" : "0"
+                 justifyContent: orientation === "horizontal" ? "space-between" : "start",
+                 gap: orientation === "horizontal" ? "1rem" : "0"
                 }}>
               <StatsContainer
                 orientation={orientation}

@@ -80,7 +80,7 @@ const candidateExperienceQualityConfig = {
   filters: [
      {
         "key": "Avg Response Time",
-        "label": "Avg response time",
+        "label": "Average response time",
         "type": "time"
      },
      {

@@ -70,7 +70,7 @@ export const LineChartSection = styled.div`
 
 export const ChartHeader = styled.div`
   background: #f7fafc;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.5rem;
 `;
 
 export const ChartTitle = styled.div`

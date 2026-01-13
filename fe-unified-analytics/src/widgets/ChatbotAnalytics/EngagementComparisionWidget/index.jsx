@@ -85,7 +85,7 @@ const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilter
             </ChartContainer>
           </BarChartSection>
           <LineChartSection>
-            <ChartHeader style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0px 16px" }}>
+            <ChartHeader style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0px 24px" }}>
               <ChartTitle>{config?.lineChartTitle || ""}</ChartTitle>
               {config?.dayFilters?.length > 0 && (
                 <Dropdown

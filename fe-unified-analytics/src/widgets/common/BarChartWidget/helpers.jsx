@@ -21,6 +21,7 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
     chart: {
       type: "bar",
       height: getChartHeight(uiConfig?.width, config, 200, 220, 260),
+      spacing: [0, 0, 0, 0],
     },
     credits: {
       enabled: false,

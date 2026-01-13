@@ -217,7 +217,7 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
   return {
     chart: {
       height: getChartHeight(uiConfig?.width, config, 200, 220, 280),
-      spacing: [40, 0, 0, 40],
+      spacing: [40, 0, 0, 0],
     },
     credits: {
       enabled: false,

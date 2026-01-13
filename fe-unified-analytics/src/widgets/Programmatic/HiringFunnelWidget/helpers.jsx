@@ -36,7 +36,7 @@ export const getTitleStyles = (count) => {
   return {
     overflow: "hidden",
     wordBreak: "break-all",
-    width: "110px",
+    minWidth: "110px",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   };
