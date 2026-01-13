@@ -79,7 +79,7 @@ const candidateExperienceQualityConfig = {
   color: "#525DC2",
   filters: [
      {
-        "key": "Avg Response Time",
+        "key": "Avg Response Time (sec)",
         "label": "Average response time",
         "type": "time"
      },

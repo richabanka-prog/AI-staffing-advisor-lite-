@@ -110,7 +110,7 @@ const engagementOverviewConfig = {
     },
     {
      title: "Average interaction time",
-     metricKey: "Average Interaction Time (mins)",
+     metricKey: "Average Interaction Time (sec)",
      icon: "clock-blue",
      diffKey: "Avg Interaction Time Diff",
      showDecimal: false,

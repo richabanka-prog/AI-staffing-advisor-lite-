@@ -111,8 +111,8 @@ const qualityConfig = {
       "diffType": "percentage"
     },
     {
-      "title": "Avg response time",
-      "valueKey": "Avg Response Time",
+      "title": "Average response time",
+      "valueKey": "Avg Response Time (sec)",
       "descriptionKey": "Avg Response Time Diff",
       "icon": "postingDuration",
       "type": "seconds",
