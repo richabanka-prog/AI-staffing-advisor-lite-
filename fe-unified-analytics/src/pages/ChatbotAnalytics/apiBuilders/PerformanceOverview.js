@@ -85,7 +85,7 @@ const performanceOverviewConfig = {
   "dataConfig": [
     {
       "title": "Time to complete application",
-      "key": "Time to Complete",
+      "key": "Time to complete (sec)",
       "type": "time",
       "diffType": "reverse",
       "parseType": "weightedAverage",
@@ -93,7 +93,7 @@ const performanceOverviewConfig = {
     },
     {
       "title": "Time saved",
-      "key": "Time Saved",
+      "key": "Time Saved Percent",
       "type": "percentage",
       "diffType": "reverse",
       "parseType": "average",

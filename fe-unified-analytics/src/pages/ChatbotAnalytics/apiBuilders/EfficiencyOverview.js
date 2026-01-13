@@ -79,12 +79,12 @@ const efficiencyOverviewConfig = {
   color: "#525DC2",
   filters: [
      {
-        "key": "Time to Complete",
+        "key": "Time to complete (sec)",
         "label": "Time to complete application",
         "type": "time"
      },
      {
-        "key": "Time Saved",
+        "key": "Time Saved Percent",
         "label": "Time saved",
         "type": "percentage"
      }
