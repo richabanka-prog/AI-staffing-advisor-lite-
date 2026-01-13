@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 import {
   useSearchParams,
@@ -99,6 +99,7 @@ const PredictiveAnalytics = () => {
   const [selectedPersona, setSelectedPersona] = useState(null);
   const [showPersonaSelectionDropdown, setShowPersonaSelectionDropdown] = useState(true);
   const [PersonalLabel, setPersonaLabel] = useState('Leadership View');
+  const hasInitializedPersonaRef = useRef(false);
   const {
     data: { data: suggestions = {} } = {},
     isLoading: isSuggestionsLoading
@@ -268,6 +269,9 @@ const PredictiveAnalytics = () => {
   }
   
   useEffect(() => {
+    // Only run initialization once
+    if (hasInitializedPersonaRef.current) return;
+    
     if (predictiveAnalyticsPermissions?.length > 0 && predictiveAnalyticsPermissions?.length < 3) {
       const permissions = predictiveAnalyticsPermissions;
       const userEmail = getItemFromLocalStorage(EMAIL_LS_KEY);
@@ -290,6 +294,12 @@ const PredictiveAnalytics = () => {
         const matchingManager = managers.find(m => m.email?.toLowerCase() === userEmail?.toLowerCase());
         personaId = matchingManager?.manager_id || '';
       }
+      
+      // Only mark as initialized when we have the ID (lists are loaded)
+      if (personaId) {
+        hasInitializedPersonaRef.current = true;
+      }
+      
       setSelectedPersona({ 
         id: personaId,
         email: userEmail, 
@@ -298,13 +308,13 @@ const PredictiveAnalytics = () => {
       
       setShowPersonaSelectionDropdown(false);
     } else if (predictiveAnalyticsPermissions?.length >= 3) {
+      // For 3 permissions, mark as initialized immediately
+      hasInitializedPersonaRef.current = true;
       setSelectedPersonaType('ta_lead');
       setPersonaLabel('Leadership View');
-      setSelectedPersona(null);
       setShowPersonaSelectionDropdown(true);
     }
   }, [predictiveAnalyticsPermissions, recruiters, managers, username])
-
   return (
     <PredictiveAnalyticsContainer>
       {
