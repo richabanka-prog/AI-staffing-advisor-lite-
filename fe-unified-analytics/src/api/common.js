@@ -7,7 +7,9 @@ import {
   getProducts,
   getUserMetadata,
   getWidgetData,
-  getUserDetails
+  getUserDetails,
+  getDashboards,
+  getWidgetsForDashboard
 } from '../apiHandlers/common';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../helpers/localStorageHelpers';
 import {
@@ -71,6 +73,18 @@ export const useFetchUserMetadata = () => {
   );
 }
 
+export const useFetchDashboards = () => {
+  return useQuery(
+    ['dashboards'],
+    getDashboards,
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    },
+  );
+}
+
 export const useFetchHierarchies = (products = []) => {
   const enabled = !!products?.length && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
   const apis = products.map(product => ({
@@ -98,6 +112,19 @@ export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
     },
   );
 }
+
+export const useFetchWidgetsForDashboard = ({ productId, dashboardId }) => {
+  return useQuery(
+    ['widgets', { productId, dashboardId }],
+    () => getWidgetsForDashboard({ productId, dashboardId }),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!productId && !!dashboardId && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    },
+  );
+}
+
 
 export const useFetchWidgetsData = (apis) => {
   return useQueries(apis.map(api => ({

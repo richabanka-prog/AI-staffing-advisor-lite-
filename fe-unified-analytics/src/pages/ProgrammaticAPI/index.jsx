@@ -12,9 +12,10 @@ import ReportDownloadForm from "../../pages/Reports/ReportDownloadForm";
 import { alert } from "../../components/common/Toast";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
+import Loader from "../../components/common/Loader";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-import { useFetchWidgetsData } from "../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
 import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
@@ -23,6 +24,8 @@ import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
+import { getDashboardIdForProduct } from "../../utils/helpers";
+import { EmptyContainer } from "../styles";
 
 const ProgrammaticAPI = ({
   filters,
@@ -34,8 +37,8 @@ const ProgrammaticAPI = ({
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { metadata } = useGlobalDataStore(useShallow((state) => ({
-    metadata: state.metadata,
+  const { dashboards } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
   })))
 
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
@@ -43,11 +46,19 @@ const ProgrammaticAPI = ({
   const [isDownloading, toggleDownloading] = useState(false);
   const [loadAll, toggleLoadAll] = useState(false);
 
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
+
   const widgets = useMemo(() => {
-    const widgetList = metadata?.apiDashboards?.programmatic?.main || []
+    if (!widgetList?.length) return []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [metadata])
+  }, [JSON.stringify(widgetList)])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -180,8 +191,6 @@ const ProgrammaticAPI = ({
     onDetailedInsights(id)
   }
 
-  if (!metadata?.apiDashboards?.programmatic?.main?.length) return null
-
   return (
     <ProgrammaticAPIContainer onScroll={(e) => {
       const scrolled = e.target.scrollTop
@@ -211,6 +220,13 @@ const ProgrammaticAPI = ({
             }
           </Row>
         ))
+      }
+      {
+        !isWidgetsForDashboardLoading && !widgets?.length && (
+          <EmptyContainer>
+            <Loader size="medium" />
+          </EmptyContainer>
+        )
       }
       {
         isDownloadPopupOpen && (

@@ -28,7 +28,7 @@ import { getSections } from "./helpers";
 import {
   JOB_SITE_IDENTIFIERS,
   GLOBAL_FILTER_KEYS,
-  UNIFIED_VIEW_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
   COMMON_GLOBAL_FILTERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
@@ -38,20 +38,18 @@ import SideSMPOption from "../../../modules/mediaplanner/components/SideSMPOptio
 import Mixpanel from "../../../services/MixPanel";
 
 const Sidebar = ({
-  // dashboardList,
   expanded = false,
   onSidebarResize,
-  // updateDashboard,
 }) => {
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
   let location = useLocation();
   const containerRef = useRef(null);
 
-  const { products, metadata } = useGlobalDataStore(
+  const { products, additionalDashboards } = useGlobalDataStore(
     useShallow((state) => ({
       products: state.products,
-      metadata: state.metadata,
+      additionalDashboards: state.additionalDashboards,
     }))
   );
 
@@ -71,7 +69,7 @@ const Sidebar = ({
     return isHovering;
   }, [expanded, isHovering]);
 
-  const sections = getSections(metadata?.additionalDashboards || [], products, globalFilters);
+  const sections = getSections(additionalDashboards || [], products, globalFilters);
 
   const handleProductSelect = (opt) => {
     if (!!opt?.route) {
@@ -133,7 +131,7 @@ const Sidebar = ({
 
   const shouldShowOverview = (() => {
     const doesHaveAccess = !!products?.find(
-      (item) => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey
+      (item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey
     );
     return doesHaveAccess;
   })();
@@ -165,13 +163,13 @@ const Sidebar = ({
           {!isSalesMediaPlannerRoute && shouldShowOverview && (
             <OverviewContainer>
               <Option
-                icon={UNIFIED_VIEW_IDENTIFIERS.icon}
-                hoverIcon={`${UNIFIED_VIEW_IDENTIFIERS.icon}-active`}
-                text={UNIFIED_VIEW_IDENTIFIERS.display}
-                active={location.pathname === UNIFIED_VIEW_IDENTIFIERS.route}
+                icon={OVERVIEW_IDENTIFIERS.icon}
+                hoverIcon={`${OVERVIEW_IDENTIFIERS.icon}-active`}
+                text={OVERVIEW_IDENTIFIERS.display}
+                active={location.pathname === OVERVIEW_IDENTIFIERS.route}
                 isExpanded={shouldSidebarExpand}
                 onClick={() => {
-                  handleProductSelect(UNIFIED_VIEW_IDENTIFIERS);
+                  handleProductSelect(OVERVIEW_IDENTIFIERS);
                 }}
               />
             </OverviewContainer>

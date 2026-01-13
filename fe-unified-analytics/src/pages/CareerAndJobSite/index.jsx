@@ -17,7 +17,7 @@ import Tab from "../../components/common/Tab";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
-import Upgrade from "../../components/common/Locked";
+import Upgrade from "../Upgrade";
 import { alert } from "../../components/common/Toast";
 import Subheader from "../../components/common/Subheader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
@@ -58,7 +58,8 @@ import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { downloadWidget } from "../../apiHandlers/common";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-import { useFetchWidgetsData } from "../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const CareerAndJobSite = () => {
   let [searchParams] = useSearchParams();
@@ -68,12 +69,12 @@ const CareerAndJobSite = () => {
   const {
     hierarchy,
     products,
-    metadata,
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      metadata: state.metadata,
+      dashboards: state.dashboards,
     }))
   );
 
@@ -94,6 +95,16 @@ const CareerAndJobSite = () => {
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const [tabIdentifiers, setTabIdentifiers] = useState(null);
   const [loadAll, toggleLoadAll] = useState(false);
+
+  const productId = !!selectedTab ? (selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS.productKey : JOB_SITE_IDENTIFIERS.productKey) : ""
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId })
+  });
 
   const {
     data: { data: { data: campaigns } = [] } = {},
@@ -137,13 +148,20 @@ const CareerAndJobSite = () => {
     return combined;
   }, [globalFilters, selectedTab, campaigns, sources, localFilters]);
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !selectedTab || isCampaignsLoading || isSourcesLoading;
+  const isLoading =
+    !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    !selectedTab ||
+    isCampaignsLoading ||
+    isSourcesLoading ||
+    isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
-    if (!metadata?.apiDashboards || !selectedTab) return []
-    const widgetMap = getOrderedWidgets(metadata?.apiDashboards, selectedTab)
+    if (!widgetList?.length || !selectedTab) return []
+    const widgetMap = getOrderedWidgets(widgetList, selectedTab)
     return widgetMap
-  }, [metadata?.apiDashboards, selectedTab])
+  }, [JSON.stringify(widgetList), selectedTab])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -230,12 +248,11 @@ const CareerAndJobSite = () => {
 
   useEffect(() => {
     if (!selectedTab) return
-    const config = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS : JOB_SITE_IDENTIFIERS
-    if (!!metadata?.apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
+    // const config = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS : JOB_SITE_IDENTIFIERS
+    if (!!widgetList?.length) {
       setLocalFilters(getLocalFilters({ sources, campaigns, selectedTab }))
     }
-  }, [metadata?.apiDashboards, JSON.stringify(sources), JSON.stringify(campaigns), selectedTab])
-
+  }, [JSON.stringify(widgetList), JSON.stringify(sources), JSON.stringify(campaigns), selectedTab])
 
   useEffect(() => {
     const tab = TAB_OPTIONS.find((item) => item.route === location.pathname);

@@ -31,12 +31,13 @@ import { SOCIAL_ANALYTICS_IDENTIFIERS, GLOBAL_FILTER_KEYS } from "../../constant
 import { buildPayload, getAdvancedFilterOptions, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
-import { parseFilterExpressions } from "../../utils/helpers";
+import { getDashboardIdForProduct, parseFilterExpressions } from "../../utils/helpers";
 import { useFetchCampaigns, useFetchSocialAnalyticsWidgetData, useFetchSocialAnalyticsWidgetsData, useFetchSuggestions } from "../../api/socialAnalytics";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../apiHandlers/common";
 import { WIDGET_IDENTIFIER as PERFORMANCE_WIDGET_IDENTIFIER, processTotalData } from "./apiBuilders/Performance";
+import { useFetchWidgetsForDashboard } from "../../api/common";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png"
 
@@ -44,13 +45,13 @@ const SocialAnalytics = () => {
   const {
     hierarchy,
     products,
-    metadata,
+    dashboards,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      metadata: state.metadata,
+      dashboards: state.dashboards,
       weekStart: state.weekStart,
     }))
   );
@@ -67,9 +68,16 @@ const SocialAnalytics = () => {
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
-  const [isDbLoading, toggleDbLoading] = useState(false);
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [suggestions, setSuggestions] = useState([])
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: SOCIAL_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   const {
     data: { data: segments = [] } = {},
@@ -124,13 +132,13 @@ const SocialAnalytics = () => {
     };
   }, [globalFilters, localFilters, weekStart, advancedFilters, advancedFilterOptions]);
 
-  const isLoading = !products?.length || !hierarchy || isCampaignsLoading;
+  const isLoading = !products?.length || !hierarchy || isCampaignsLoading || isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
-    const widgetList = metadata?.apiDashboards?.socialAnalytics?.main || []
+    if (!widgetList?.length) return []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [metadata?.apiDashboards])
+  }, [JSON.stringify(widgetList)])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -231,10 +239,10 @@ const SocialAnalytics = () => {
   }, []);
 
   useEffect(() => {
-    if (!!metadata?.apiDashboards?.socialAnalytics?.main?.length && !!campaigns?.length) {
+    if (!!widgets?.length && !!campaigns?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters(campaigns) : lf)
     }
-  }, [metadata?.apiDashboards, campaigns?.length])
+  }, [JSON.stringify(widgets), campaigns?.length])
 
   const isLocked = !products?.length ||
     !hierarchy ||
@@ -256,8 +264,6 @@ const SocialAnalytics = () => {
       />
     )
   }
-
-  if (!metadata?.apiDashboards?.socialAnalytics?.main?.length) return null
 
   return (
     <SocialAnalyticsContainer>

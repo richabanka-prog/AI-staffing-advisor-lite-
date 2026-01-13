@@ -362,7 +362,7 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
       return [...results, ...searchCareerSites(hierarchy, searchValue, filters)]
     case CRM_IDENTIFIERS.productKey:
       return [...results, ...searchCRM(hierarchy, searchValue, filters)]
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return [...results, ...searchUnifiedView(hierarchy, searchValue, filters)]
     case JOB_SITE_IDENTIFIERS.productKey:
       return [...results, ...searchJobSite(hierarchy, searchValue, filters)]

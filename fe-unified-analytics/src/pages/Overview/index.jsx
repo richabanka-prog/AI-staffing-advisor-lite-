@@ -3,7 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { startOfMonth, subMonths, isSameDay, isAfter, subDays, differenceInDays } from "date-fns";
 
 import {
-  UnifiedViewContainer,
+  OverviewContainer,
   Header,
   Body,
   EmptyContainer,
@@ -21,24 +21,25 @@ import { alert } from "../../components/common/Toast";
 
 import { buildPayload, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers"
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
-import { GLOBAL_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, OVERVIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import Mixpanel from "../../services/MixPanel";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../apiHandlers/common";
-import { useFetchWidgetsData } from "../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
-const UnifiedView = () => {
+const Overview = () => {
   const {
     products,
     hierarchy,
-    metadata,
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
       products: state.products,
       hierarchy: state.hierarchy,
-      metadata: state.metadata,
+      dashboards: state.dashboards,
     }))
   );
 
@@ -51,10 +52,17 @@ const UnifiedView = () => {
   );
 
   const [localFilters, setLocalFilters] = useState(null)
-  const [isDbLoading, toggleDbLoading] = useState(false)
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: OVERVIEW_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: OVERVIEW_IDENTIFIERS.productKey })
+  });
 
   const combinedFilters = useMemo(() => {
     let [useOldNewTable, trendUseOldNewTable] = ["OLD", "OLD"]
@@ -83,13 +91,13 @@ const UnifiedView = () => {
     return combined
   }, [localFilters, globalFilters])
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
+  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
-    const widgetList = metadata?.apiDashboards?.unifiedView?.main || []
+    if (!widgetList?.length) return []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [metadata?.apiDashboards])
+  }, [JSON.stringify(widgetList)])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -148,7 +156,7 @@ const UnifiedView = () => {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
         const payload = widget.buildPayload({ filters: combinedFilters })
         const params = { format: opt }
-        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey })
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: OVERVIEW_IDENTIFIERS.apiIdentifierKey })
         parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)
@@ -161,10 +169,10 @@ const UnifiedView = () => {
   }
 
   useEffect(() => {
-    if (!!metadata?.apiDashboards?.unifiedView?.main?.length) {
+    if (!!widgets?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters() : lf)
     }
-  }, [metadata?.apiDashboards])
+  }, [JSON.stringify(widgets)])
 
   useEffect(() => {
     Mixpanel.trackEvent("Overview Analytics Opened", {});
@@ -173,8 +181,8 @@ const UnifiedView = () => {
   const isLocked = !products?.length ||
     !hierarchy ||
     !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
-    !products.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey) ||
-    !hierarchy?.[UNIFIED_VIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
+    !products.find(item => item.productKey === OVERVIEW_IDENTIFIERS.productKey) ||
+    !hierarchy?.[OVERVIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
@@ -182,20 +190,20 @@ const UnifiedView = () => {
     return (
       <Upgrade
         entity={entity}
-        {...UNIFIED_VIEW_IDENTIFIERS.unlockDetails}
+        {...OVERVIEW_IDENTIFIERS.unlockDetails}
       />
     )
   }
 
   return (
-    <UnifiedViewContainer>
+    <OverviewContainer>
       <Header>
         <Subheader
-          entity={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).name}
-          entityType={getSelectedEntityName(hierarchy, globalFilters, UNIFIED_VIEW_IDENTIFIERS).type}
+          entity={getSelectedEntityName(hierarchy, globalFilters, OVERVIEW_IDENTIFIERS).name}
+          entityType={getSelectedEntityName(hierarchy, globalFilters, OVERVIEW_IDENTIFIERS).type}
           filters={combinedFilters}
           showWelcomeText
-          filtersDisabled={isDbLoading}
+          filtersDisabled={isLoading}
         />
       </Header>
       <Body>
@@ -247,8 +255,8 @@ const UnifiedView = () => {
           )
         }
       </Body>
-    </UnifiedViewContainer>
+    </OverviewContainer>
   );
 };
 
-export default UnifiedView;
+export default Overview;

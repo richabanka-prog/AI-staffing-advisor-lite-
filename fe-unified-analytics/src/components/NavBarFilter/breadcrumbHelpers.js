@@ -77,7 +77,7 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
       }
       break
     }
-    case UNIFIED_VIEW_IDENTIFIERS.productKey: {
+    case OVERVIEW_IDENTIFIERS.productKey: {
       if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
         const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
@@ -357,7 +357,7 @@ const getBreadCrumbText = ({
         subAccountOptions,
         siteOptions
       })
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return getUnifiedViewBreadcrumbText({
         selection,
         filters,
@@ -439,7 +439,7 @@ export const getSelectionText = (hierarchy, globalFilters, product) => {
     case CRM_IDENTIFIERS.productKey:
       productSelection = ""
       break
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       productSelection = ""
       break
     case JOB_SITE_IDENTIFIERS.productKey:

@@ -30,7 +30,7 @@ import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from '../../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, OVERVIEW_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -116,7 +116,7 @@ const NavbarFilterDropdown = ({
       case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
       case CAREER_SITE_IDENTIFIERS.productKey: return "small"
       case CRM_IDENTIFIERS.productKey: return "small"
-      case UNIFIED_VIEW_IDENTIFIERS.productKey: return "small"
+      case OVERVIEW_IDENTIFIERS.productKey: return "small"
       case JOB_SITE_IDENTIFIERS.productKey: return "small"
       case SOCIAL_ANALYTICS_IDENTIFIERS.productKey: return "small"
       case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey: return "small"

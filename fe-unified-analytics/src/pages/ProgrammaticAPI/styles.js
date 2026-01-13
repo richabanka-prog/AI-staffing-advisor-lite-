@@ -15,6 +15,15 @@ export const ProgrammaticAPIContainer = styled.div`
   }
 `;
 
+export const EmptyContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+  
+`;
+
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;

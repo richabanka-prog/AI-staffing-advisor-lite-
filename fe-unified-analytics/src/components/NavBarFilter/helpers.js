@@ -5,7 +5,7 @@ import {
   STATUS_OPTIONS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
@@ -190,7 +190,7 @@ export const getCurrentLevel = (navFilters, product) => {
     case CRM_IDENTIFIERS.productKey:
       if (!!navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       if (!!navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return DROPDOWN_ENTITY.SUB_ACCOUNTS
       return DROPDOWN_ENTITY.ACCOUNTS
     case JOB_SITE_IDENTIFIERS.productKey:
@@ -230,7 +230,7 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
         [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
         [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
       }
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return {
         ...navFilters,
         [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
@@ -288,7 +288,7 @@ export const getCurrentEntity = (globalFilters, product) => {
     case CRM_IDENTIFIERS.productKey:
       if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
       return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
       return GLOBAL_FILTER_KEYS.SITE_ID

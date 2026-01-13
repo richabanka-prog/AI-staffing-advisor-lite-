@@ -25,8 +25,8 @@ const CareerSiteReport = ({
   onLoad,
   onDownload
 }) => {
-  const { metadata } = useGlobalDataStore(useShallow((state) => ({
-    metadata: state.metadata,
+  const { reports } = useGlobalDataStore(useShallow((state) => ({
+    reports: state.reports,
   })))
 
   const {
@@ -37,7 +37,7 @@ const CareerSiteReport = ({
       filters,
       columns: columnSelections,
       advancedFilterOptions,
-      reportId: metadata?.reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
 

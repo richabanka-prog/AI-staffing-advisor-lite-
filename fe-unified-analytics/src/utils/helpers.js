@@ -9,6 +9,7 @@ import {
   MIXPANEL_ATTRIBUTES_LOCAL_STORAGE_KEY,
   PROGRAMMATIC_IDENTIFIERS,
   CURRENCY_KEY_TO_SIGN_MAP,
+  GLOBAL_FILTER_KEYS,
 } from "../constants/AppConstants";
 import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
@@ -31,11 +32,13 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   width: "100%",
 };
 
-export const getModel = (models, key) => {
-  if (!models) return ""
-  if (!!key) return models[key]
-  return models[PROGRAMMATIC_IDENTIFIERS.modelKey]
-};
+export const getDashboardIdForProduct = ({ dashboards, filters, productId }) => {
+  if (!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !productId || !dashboards?.length) return ""
+  const productDashboard = dashboards.find(dashboard => dashboard.product === productId)
+  if (!productDashboard) return ""
+  const dashboarId = productDashboard?.dashboards?.find(db => db?.accountId === filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])?.dashboardId || productDashboard?.defaultDashboardId || ""
+  return dashboarId
+}
 
 export const formatNumberThousandSeparated = (
   num,

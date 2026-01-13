@@ -7,7 +7,7 @@ import {
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS
+  OVERVIEW_IDENTIFIERS
 } from "../../constants/AppConstants"
 import { DROPDOWN_ENTITY } from "./helpers"
 
@@ -678,7 +678,7 @@ export const getProductMetadata = ({
         setCurrentEntity,
         navFilters
       })
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return getUnifiedViewMetadata({
         accountOptions,
         subAccountOptions,

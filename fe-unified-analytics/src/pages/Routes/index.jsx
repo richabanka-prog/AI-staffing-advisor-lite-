@@ -16,7 +16,7 @@ import {
   MARKET_INSIGHTS_ROUTE,
   CAREER_SITE_ROUTE,
   CRM_ROUTE,
-  UNIFIED_VIEW_ROUTE,
+  OVERVIEW_ROUTE,
   JOB_SITE_ROUTE,
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
   ERROR_ROUTE,
@@ -36,7 +36,7 @@ import Schedules from "../Schedules";
 import MarketInsights from "../MarketInsights";
 import CareerAndJobSite from "../CareerAndJobSite";
 import CRM from "../CRM";
-import UnifiedView from "../UnifiedView";
+import Overview from "../Overview";
 import ConvAIFeedback from "../ConvAIFeedback";
 import ErrorPage from "../Error";
 import Reports from "../Reports";
@@ -45,7 +45,7 @@ import Programmatic from "../Programmatic";
 import Loader from "../../components/common/Loader";
 import Nav from "../Reports/Nav";
 
-import { PROGRAMMATIC_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
+import { PROGRAMMATIC_IDENTIFIERS, OVERVIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { useGlobalDataStore } from "../../stores/global";
 
 const RoutesWrapper = () => {
@@ -61,7 +61,7 @@ const RoutesWrapper = () => {
       (item) => item?.productKey === PROGRAMMATIC_IDENTIFIERS.productKey
     );
     const overview = products.find(
-      (item) => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey
+      (item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey
     );
     if (!!programmatic) return programmatic.route;
     if (!!overview) return overview.route;
@@ -107,7 +107,7 @@ const RoutesWrapper = () => {
       <Route path={APPLY_ANALYTICS_ROUTE} element={<ApplyAnalytics />} />
       <Route path={CAREER_SITE_ROUTE} element={<CareerAndJobSite />} />
       <Route path={CRM_ROUTE} element={<CRM />} />
-      <Route path={UNIFIED_VIEW_ROUTE} element={<UnifiedView />} />
+      <Route path={OVERVIEW_ROUTE} element={<Overview />} />
       <Route path={JOB_SITE_ROUTE} element={<CareerAndJobSite />} />
       <Route path={CONVERSATIONAL_AI_FEEDBACK_ROUTE} element={<ConvAIFeedback />} />
       <Route path={ERROR_ROUTE} element={<ErrorPage />} />

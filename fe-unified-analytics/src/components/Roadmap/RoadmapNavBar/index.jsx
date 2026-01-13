@@ -4,7 +4,7 @@ import { RoadmapNavBarContainer, RoadmapIframeBackButton, RoadmapNavBarHeader } 
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useGlobalDataStore } from "../../../stores/global";
-import { GLOBAL_FILTER_KEYS, UNIFIED_VIEW_IDENTIFIERS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, OVERVIEW_IDENTIFIERS } from "../../../constants/AppConstants";
 
 const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) => {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
   const defaultRoute = (() => {
     if (!products?.length) return "";
     const unified = products.find(
-      (item) => item?.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey
+      (item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey
     );
     const product = unified || products[0];
     const dashboardId = metadata?.dashboards?.[product?.dashboardMapIdentifierKey]?.id;

@@ -165,7 +165,7 @@ const Reports = ({
   const navigate = useNavigate();
 
   const {
-    products,
+    reports,
     metadata,
     hierarchy,
     views,
@@ -173,6 +173,7 @@ const Reports = ({
   } =
     useGlobalDataStore(
       useShallow((state) => ({
+        reports: state.reports,
         products: state.products,
         metadata: state.metadata,
         hierarchy: state.hierarchy,
@@ -429,9 +430,9 @@ const Reports = ({
   }, [publisherFilter, cifFields, selectedTab, UTMTags, campaigns])
 
   const tabs = useMemo(() => {
-    if (!metadata?.reports?.length) return []
+    if (!reports?.length) return []
     return REPORTS_TABS.filter(item => {
-      if (!metadata?.reports?.find(report => report?.startsWith(item?.identifier))) {
+      if (!reports?.find(report => report?.startsWith(item?.identifier))) {
         return false;
       }
       if ((item.title === TOTAL_STATS_REPORT_TITLE) && (metadata?.showPublisherFilter === true)) {
@@ -439,7 +440,7 @@ const Reports = ({
       }
       return true;
     });
-  }, [metadata]);
+  }, [metadata, reports]);
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -619,7 +620,7 @@ const Reports = ({
       }
       const params = { format }
       const config = REPORTS_API_CONFIG_MAP[selectedTab]
-      const reportId = metadata?.reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
+      const reportId = reports?.find(report => report.startsWith(config.REPORT_API_IDENTIFIER))
       const payload = buildPayloadForDownload({
         filters: combinedFilters,
         columns: columnsSelected,

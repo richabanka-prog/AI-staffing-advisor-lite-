@@ -37,6 +37,14 @@ export const getUserMetadata = () => {
   });
 };
 
+export const getDashboards = () => {
+  return unifiedServiceClient.get("/user/dashboards", {
+    headers: {
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
+    },
+  });
+};
+
 export const getHierarchyData = (productId) => {
   const url = `/${productId}/hierarchy`
   return unifiedServiceClient.get(url, {
@@ -54,6 +62,14 @@ export const getLookerEmbedURL = (productId, params) => {
       embedDomain: window.location.origin,
     },
     params: { ...params },
+  });
+};
+
+export const getWidgetsForDashboard = ({ productId, dashboardId }) => {
+  return unifiedServiceClient.get(`/user/products/${productId}/dashboards/${dashboardId}/widgets`, {
+    headers: {
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
+    },
   });
 };
 

@@ -65,6 +65,7 @@ import {
 } from "../constants/AppRoutes";
 import {
   useFetchAccessToken,
+  useFetchDashboards,
   useFetchHierarchies,
   useFetchProducts,
   useFetchUserDetails,
@@ -88,8 +89,12 @@ const Pages = () => {
     metadata,
     hierarchy,
     views,
+    additionalDashboards,
     setUserDetails,
     setProducts,
+    setDashboards,
+    setAdditionalDashboards,
+    setReports,
     setHierarchy,
     setMetadata,
     setViews,
@@ -101,8 +106,12 @@ const Pages = () => {
       metadata: state.metadata,
       hierarchy: state.hierarchy,
       views: state.views,
+      additionalDashboards: state.additionalDashboards,
       setUserDetails: state.setUserDetails,
       setProducts: state.setProducts,
+      setDashboards: state.setDashboards,
+      setAdditionalDashboards: state.setAdditionalDashboards,
+      setReports: state.setReports,
       setMetadata: state.setMetadata,
       setHierarchy: state.setHierarchy,
       setViews: state.setViews,
@@ -152,6 +161,11 @@ const Pages = () => {
     isLoading: isUserMetadataLoading,
   } = useFetchUserMetadata();
 
+  const {
+    data: { data: dashboardsRes = null } = {},
+    isLoading: isDashboardsLoading,
+  } = useFetchDashboards();
+
   const hierarchyRes = useFetchHierarchies(products);
 
   const {
@@ -194,7 +208,7 @@ const Pages = () => {
         }
         setCurrentProduct(currentRoute);
       } else {
-        const sections = [...getSections(metadata?.additionalDashboards || [], products, globalFilters)];
+        const sections = [...getSections(additionalDashboards || [], products, globalFilters)];
         const selected = sections
           .flatMap((item) => item.options)
           .find((item) => {
@@ -223,7 +237,7 @@ const Pages = () => {
     location,
     products,
     globalFilters,
-    metadata?.additionalDashboards,
+    additionalDashboards,
     currentProduct,
     setSearchParams,
   ]);
@@ -278,6 +292,14 @@ const Pages = () => {
       }
     }
   }, [productsRes, productsError, productsStatus]);
+
+  useEffect(() => {
+    if (!!dashboardsRes && !!Object.keys(dashboardsRes)?.length) {
+      setDashboards(dashboardsRes?.accountDashboard || []);
+      setAdditionalDashboards(dashboardsRes?.additionalDashboards || []);
+      setReports(dashboardsRes?.reports || []);
+    }
+  }, [dashboardsRes]);
 
   useEffect(() => {
     const isValid =

@@ -25,8 +25,8 @@ const CRMReport = ({
   onLoad,
   onDownload
 }) => {
-  const { metadata } = useGlobalDataStore(useShallow((state) => ({
-    metadata: state.metadata,
+  const { reports } = useGlobalDataStore(useShallow((state) => ({
+    reports: state.reports,
   })))
 
   const {
@@ -37,7 +37,7 @@ const CRMReport = ({
       filters,
       columns: columnSelections,
       advancedFilterOptions,
-      reportId: metadata?.reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
 

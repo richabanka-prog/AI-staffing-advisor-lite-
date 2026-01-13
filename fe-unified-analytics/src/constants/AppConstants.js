@@ -13,7 +13,7 @@ import {
   CAREER_SITE_ROUTE,
   CRM_ROUTE,
   PROGRAMMATIC_ROUTE,
-  UNIFIED_VIEW_ROUTE,
+  OVERVIEW_ROUTE,
   JOB_SITE_ROUTE,
   MARKET_INSIGHTS_ROUTE,
   JOB_QUALITY_ROUTE,
@@ -207,7 +207,7 @@ export const CRM_IDENTIFIERS = {
   }
 }
 
-export const UNIFIED_VIEW_IDENTIFIERS = {
+export const OVERVIEW_IDENTIFIERS = {
   productKey: "UNIFIED_VIEW",
   apiIdentifierKey: "unified-view",
   display: "Overview",
@@ -215,7 +215,7 @@ export const UNIFIED_VIEW_IDENTIFIERS = {
   icon: "overview",
   modelKey: "all",
   dashboardMapIdentifierKey: "unified-view",
-  route: UNIFIED_VIEW_ROUTE,
+  route: OVERVIEW_ROUTE,
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
@@ -233,6 +233,7 @@ export const MARKET_INSIGHTS_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "market-insight",
   display: "Programmatic",
+  dashboardIdentifierKey: "MARKET_INSIGHTS",
   dashboardMapIdentifierKey: "marketInsights",
   route: MARKET_INSIGHTS_ROUTE,
   icon: "programmatic",
@@ -248,6 +249,7 @@ export const COMPETITOR_INSIGHTS_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "competitor-insight",
   display: "Programmatic",
+  dashboardIdentifierKey: "COMPETITOR_INSIGHTS",
   dashboardMapIdentifierKey: "competitorInsights",
   route: COMPETITOR_INSIGHTS_ROUTE,
   icon: "programmatic",
@@ -344,9 +346,9 @@ export const PRODUCTS_MAP = {
     id: CRM_IDENTIFIERS.productKey,
     ...CRM_IDENTIFIERS
   },
-  [UNIFIED_VIEW_IDENTIFIERS.productKey]: {
-    id: UNIFIED_VIEW_IDENTIFIERS.productKey,
-    ...UNIFIED_VIEW_IDENTIFIERS
+  [OVERVIEW_IDENTIFIERS.productKey]: {
+    id: OVERVIEW_IDENTIFIERS.productKey,
+    ...OVERVIEW_IDENTIFIERS
   },
   [JOB_SITE_IDENTIFIERS.productKey]: {
     id: JOB_SITE_IDENTIFIERS.productKey,

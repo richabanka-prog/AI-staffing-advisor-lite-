@@ -589,7 +589,7 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
       return searchCareerSites(hierarchyData, filters)
     case CRM_IDENTIFIERS.productKey:
       return searchCRM(hierarchyData, filters)
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return searchUnifiedView(hierarchyData, filters)
     case JOB_SITE_IDENTIFIERS.productKey:
       return searchJobSite(hierarchyData, filters)
@@ -636,7 +636,7 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
       entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
         !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       entityName = searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
         searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
       entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
@@ -690,7 +690,7 @@ export const searchHierarchyAcrossProducts = (hierarchy, filters) => {
     if (!results) {
       const results = searchHierarchyData(hierarchy, filters, CRM_IDENTIFIERS)
       if (!results) {
-        const results = searchHierarchyData(hierarchy, filters, UNIFIED_VIEW_IDENTIFIERS)
+        const results = searchHierarchyData(hierarchy, filters, OVERVIEW_IDENTIFIERS)
         if (!results) {
           return null
         }

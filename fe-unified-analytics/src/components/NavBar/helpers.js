@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants";
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, OVERVIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { REPORTS_TABS } from "../../constants/ReportsConstants";
 import { getFiltersFromQueryString } from "../../utils/helpers";
 import { alert } from "../common/Toast";
@@ -44,7 +44,7 @@ const getFiltersForView = (payload, searchParams) => {
       }
       return params
     }
-    case UNIFIED_VIEW_IDENTIFIERS.productKey: {
+    case OVERVIEW_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
         [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",

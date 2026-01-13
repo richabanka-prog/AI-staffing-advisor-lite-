@@ -37,7 +37,7 @@ import {
   GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   PROGRAMMATIC_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { hasFilterLevelChanged } from "../../pages/helpers"
 import useDebounce from "../../utils/useDebounce";

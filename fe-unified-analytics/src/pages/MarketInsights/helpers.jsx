@@ -76,12 +76,9 @@ export const getLocalFilters = ({ selectedTab, competitors }) => {
   }
 }
 
-export const getOrderedWidgets = (dashboards, selectedTab) => {
-  if (!selectedTab) return []
-  const config = TABS?.find(item => item.label === selectedTab)
+export const getOrderedWidgets = (widgets, selectedTab) => {
+  if (!selectedTab || !widgets?.length) return []
   const configMap = selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_WIDGETS_CONFIG_MAP : COMPETITOR_INSIGHTS_WIDGETS_CONFIG_MAP
-  const widgets = (dashboards[config?.dashboardMapIdentifierKey]?.main || [])
-  if (!widgets?.length) return []
   const filteredWidgets = widgets
     .filter(widget => {
       const map = Object.keys(configMap).find(key => widget.widgetId.startsWith(key))

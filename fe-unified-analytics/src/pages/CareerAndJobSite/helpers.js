@@ -123,11 +123,9 @@ export const getLocalFilters = ({ selectedTab, sources = [], campaigns = [] }) =
   }
 }
 
-export const getOrderedWidgets = (dashboards, selectedTab) => {
-  if (!selectedTab) return []
-  const config = TAB_OPTIONS?.find(item => item.title === selectedTab)?.config
+export const getOrderedWidgets = (widgets, selectedTab) => {
+  if (!selectedTab || !widgets?.length) return []
   const configMap = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_WIDGETS_CONFIG_MAP : JOB_SITE_WIDGETS_CONFIG_MAP
-  const widgets = (dashboards[config?.dashboardMapIdentifierKey]?.main || [])
   if (!widgets?.length) return []
   const filteredWidgets = widgets
     .filter(widget => {

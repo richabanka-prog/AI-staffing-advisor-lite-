@@ -6,7 +6,7 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
   CRM_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS
@@ -25,7 +25,7 @@ export const processHierarchyData = (hierarchyData, products) => {
     [PROGRAMMATIC_IDENTIFIERS.productKey]: [],
     [CAREER_SITE_IDENTIFIERS.productKey]: [],
     [CRM_IDENTIFIERS.productKey]: [],
-    [UNIFIED_VIEW_IDENTIFIERS.productKey]: [],
+    [OVERVIEW_IDENTIFIERS.productKey]: [],
     [JOB_SITE_IDENTIFIERS.productKey]: [],
     [SOCIAL_ANALYTICS_IDENTIFIERS.productKey]: [],
   }
@@ -33,7 +33,7 @@ export const processHierarchyData = (hierarchyData, products) => {
   const programmatic = hierarchyData.find(item => item.data.config.url.includes(PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey))
   const careerSite = hierarchyData.find(item => item.data.config.url.includes(CAREER_SITE_IDENTIFIERS.apiIdentifierKey))
   const crm = hierarchyData.find(item => item.data.config.url.includes(CRM_IDENTIFIERS.apiIdentifierKey))
-  const unifiedView = hierarchyData.find(item => item.data.config.url.includes(UNIFIED_VIEW_IDENTIFIERS.apiIdentifierKey))
+  const unifiedView = hierarchyData.find(item => item.data.config.url.includes(OVERVIEW_IDENTIFIERS.apiIdentifierKey))
   const jobSite = hierarchyData.find(item => item.data.config.url.includes(JOB_SITE_IDENTIFIERS.apiIdentifierKey))
   const socialAnalytics = hierarchyData.find(item => item.data.config.url.includes(SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey))
   const predictiveAnalytics = hierarchyData.find(item => item.data.config.url.includes(PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey))
@@ -51,7 +51,7 @@ export const processHierarchyData = (hierarchyData, products) => {
   }
 
   if (unifiedView?.data?.data?.data?.length) {
-    processed[UNIFIED_VIEW_IDENTIFIERS.productKey] = unifiedView.data.data.data
+    processed[OVERVIEW_IDENTIFIERS.productKey] = unifiedView.data.data.data
   }
 
   if (jobSite?.data?.data?.data?.length) {
@@ -133,7 +133,7 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
         (prev?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] !== current?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE]))
     // (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] === current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
 
-    case UNIFIED_VIEW_IDENTIFIERS.productKey:
+    case OVERVIEW_IDENTIFIERS.productKey:
       return ((prev?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
         (prev?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
         (prev?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] !== current?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE]))

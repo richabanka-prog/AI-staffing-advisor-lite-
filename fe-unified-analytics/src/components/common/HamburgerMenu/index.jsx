@@ -9,7 +9,7 @@ import {
   GLOBAL_FILTER_KEYS,
   MARKET_INSIGHTS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
-  UNIFIED_VIEW_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
 } from "../../../constants/AppConstants";
 
 import {
@@ -19,7 +19,7 @@ import {
   MARKET_INSIGHTS_ROUTE,
   PROGRAMMATIC_ROUTE,
   REPORTS_ROUTE,
-  UNIFIED_VIEW_ROUTE,
+  OVERVIEW_ROUTE,
 } from "../../../constants/AppRoutes";
 import Icon from "../Icon";
 
@@ -123,7 +123,7 @@ const HamburgerMenu = ({
   };
 
   const shouldShowOverview = (() => {
-    const doesHaveAccess = !!products?.find(item => item.productKey === UNIFIED_VIEW_IDENTIFIERS.productKey)
+    const doesHaveAccess = !!products?.find(item => item.productKey === OVERVIEW_IDENTIFIERS.productKey)
     return doesHaveAccess
   })()
 
@@ -131,14 +131,14 @@ const HamburgerMenu = ({
     ...(!!shouldShowOverview ? ([
       {
         name: "Overview",
-        route: UNIFIED_VIEW_ROUTE,
-        iconName: window.location.pathname.includes(UNIFIED_VIEW_ROUTE)
-          ? `${UNIFIED_VIEW_IDENTIFIERS.icon}-active`
-          : UNIFIED_VIEW_IDENTIFIERS.icon,
-        isActive: window.location.pathname.includes(UNIFIED_VIEW_ROUTE),
+        route: OVERVIEW_ROUTE,
+        iconName: window.location.pathname.includes(OVERVIEW_ROUTE)
+          ? `${OVERVIEW_IDENTIFIERS.icon}-active`
+          : OVERVIEW_IDENTIFIERS.icon,
+        isActive: window.location.pathname.includes(OVERVIEW_ROUTE),
         isLink: false,
         iconStyle,
-        onClick: () => handleProductSelect(UNIFIED_VIEW_IDENTIFIERS),
+        onClick: () => handleProductSelect(OVERVIEW_IDENTIFIERS),
       },
     ]) : []),
     {

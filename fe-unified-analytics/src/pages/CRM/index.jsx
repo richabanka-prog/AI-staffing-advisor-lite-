@@ -15,7 +15,7 @@ import Loader from "../../components/common/Loader";
 import WidgetLoader from "../../components/common/WidgetLoader";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
-import Upgrade from "../../components/common/Locked";
+import Upgrade from "../Upgrade";
 import { alert } from "../../components/common/Toast";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 
@@ -34,20 +34,19 @@ import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../util
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../apiHandlers/common";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
-import { useFetchWidgetsData } from "../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const CRM = () => {
   const {
     hierarchy,
-    models,
     products,
-    metadata,
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
-      models: state.models,
       products: state.products,
-      metadata: state.metadata,
+      dashboards: state.dashboards,
     }))
   );
 
@@ -63,6 +62,14 @@ const CRM = () => {
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: CRM_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: CRM_IDENTIFIERS.productKey })
+  });
 
   const {
     data: { data: { data: campaigns } = [] } = {},
@@ -98,13 +105,18 @@ const CRM = () => {
     return combined
   }, [localFilters, globalFilters])
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || isCampaignsLoading || isLocationsLoading;
+  const isLoading = !products?.length
+    || !hierarchy
+    || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+    || isCampaignsLoading
+    || isLocationsLoading
+    || isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
-    const widgetList = metadata?.apiDashboards?.crm?.main || []
+    if (!widgetList?.length) return []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [metadata?.apiDashboards])
+  }, [JSON.stringify(widgetList)])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -176,10 +188,10 @@ const CRM = () => {
   }
 
   useEffect(() => {
-    if (!!metadata?.apiDashboards?.crm?.main?.length) {
+    if (!!widgets?.length) {
       setLocalFilters(getLocalFilters({ locations, campaigns }))
     }
-  }, [metadata?.apiDashboards, JSON.stringify(locations), JSON.stringify(campaigns)])
+  }, [JSON.stringify(widgets), JSON.stringify(locations), JSON.stringify(campaigns)])
 
   useEffect(() => {
     Mixpanel.trackEvent("CRM Analytics Opened", {});
@@ -190,6 +202,8 @@ const CRM = () => {
     !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey) ||
     !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
+
+  console.log({ isLocked, isLoading })
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)

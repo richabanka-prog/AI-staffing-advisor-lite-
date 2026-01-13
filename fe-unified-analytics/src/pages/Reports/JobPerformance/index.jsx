@@ -31,8 +31,8 @@ const JobPerformanceReport = ({
 }) => {
   let [searchParams] = useSearchParams();
 
-  const { metadata } = useGlobalDataStore(useShallow((state) => ({
-    metadata: state.metadata,
+  const { reports } = useGlobalDataStore(useShallow((state) => ({
+    reports: state.reports,
   })))
 
   const {
@@ -43,7 +43,7 @@ const JobPerformanceReport = ({
       filters,
       columns: columnSelections,
       advancedFilterOptions,
-      reportId: metadata?.reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
+      reportId: reports?.find(report => report.startsWith(REPORT_API_IDENTIFIER))
     })
   )
 

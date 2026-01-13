@@ -102,7 +102,8 @@ import { COMPETITOR_INSIGHTS_ROUTE } from "../../constants/AppRoutes";
 import { downloadWidget } from "../../apiHandlers/common";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
-import { useFetchWidgetsData } from "../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -111,11 +112,11 @@ const MarketInsights = () => {
 
   const {
     hierarchy,
-    metadata
+    dashboards
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
-      metadata: state.metadata
+      dashboards: state.dashboards
     }))
   );
 
@@ -136,6 +137,16 @@ const MarketInsights = () => {
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
+
+  const productId = !!selectedTab ? (selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey : COMPETITOR_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey) : ""
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId })
+  });
 
   const agencyId = getAgencyId({ hierarchy, filters: globalFilters })
 
@@ -271,16 +282,16 @@ const MarketInsights = () => {
   }, [JSON.stringify(categoryList), selectedTab, JSON.stringify(locationsList), JSON.stringify(competitorsLocations)])
 
   const isLoading = (() => {
-    if (!metadata?.apiDashboards?.[currentProduct?.dashboardMapIdentifierKey]?.main?.length) return false
-    const apiLoaders = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !hierarchy
+    if (!widgetList?.length) return false
+    const apiLoaders = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !hierarchy || isWidgetsForDashboardLoading
     return apiLoaders
   })()
 
   const widgets = useMemo(() => {
-    if (!metadata?.apiDashboards || !selectedTab) return []
-    const widgetMap = getOrderedWidgets(metadata?.apiDashboards, selectedTab)
+    if (!widgetList?.length || !selectedTab) return []
+    const widgetMap = getOrderedWidgets(widgetList, selectedTab)
     return widgetMap
-  }, [metadata?.apiDashboards, selectedTab])
+  }, [JSON.stringify(widgetList), selectedTab])
 
 
   const configs = useMemo(() => {
@@ -396,12 +407,11 @@ const MarketInsights = () => {
   useEffect(() => {
     if (!selectedTab || !category || !location) return
     if (selectedTab === TABS[1].label && !competitors?.length) return
-    const config = selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS : COMPETITOR_INSIGHTS_IDENTIFIERS
-    if (!!metadata?.apiDashboards?.[config.dashboardMapIdentifierKey]?.main?.length) {
+    if (!!widgets?.length) {
       setLocalFilters(getLocalFilters({ selectedTab, competitors }))
     }
   }, [
-    JSON.stringify(metadata?.apiDashboards),
+    JSON.stringify(widgets),
     selectedTab,
     JSON.stringify(category),
     JSON.stringify(location),
@@ -460,6 +470,8 @@ const MarketInsights = () => {
   useEffect(() => {
     Mixpanel.trackEvent("Market Insights Opened", {});
   }, []);
+
+  console.log({ widgets })
 
   const canShowWidgets = (() => {
     if (selectedTab === TABS[0].label) return true

@@ -16,7 +16,6 @@ import {
   EVENT_REPORT_TITLE,
   SOCIAL_ANALYTICS_REPORT_TITLE
 } from "../../constants/ReportsConstants"
-import { getModel } from "../../utils/helpers";
 import { CAMPAIGN_PERFORMANCE_API_CONFIG } from "./CampaignPerformance/apiHelpers";
 import { CAREER_SITE_API_CONFIG, buildApi } from "./CareerSite/apiHelpers";
 // import { buildCRMReportPayload } from "./CRM/helpers";
