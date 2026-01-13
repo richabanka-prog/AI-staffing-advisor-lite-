@@ -23,7 +23,7 @@ const getPreviousData = (data, config) => {
 export const getStats = (data, config, selection) => {
   if (!data?.length || !config || !selection) return null
 
-  const title = selection.display.toLocaleLowerCase().includes("total") ? selection.display : `Total ${selection.display}`
+  const title = selection?.metric?.display.toLocaleLowerCase().includes("total") ? selection.metric.display : `Total ${selection.metric.display}`
 
   const totalCurrentStat = getCurrentData(data, config)
     .reduce((acc, item) => {
@@ -95,7 +95,7 @@ export const constructChart = (data, config, filter) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDateForWidget(this.x)}
-            label={filter.display}
+            label={filter?.metric?.display}
             value={formatNumberThousandSeparatedWithoutCurrency(this.y)}
           />
         );

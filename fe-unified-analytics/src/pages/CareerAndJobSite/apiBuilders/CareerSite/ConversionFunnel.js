@@ -2,6 +2,7 @@ import FunnelWidget from "../../../../widgets/common/FunnelWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "conversionFunnelSource", localKey: "source" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -81,7 +82,32 @@ export const CONFIG = {
     "statKey": "Values",
     "dropKey": "Drop from previous state",
   },
-  "chartHeight": 240,
+  filters: [
+    {
+      name: "source",
+      type: "trigger",
+      updateKey: "conversionFunnelSource",
+      optionIdKey: "key",
+      optionValueKey: "display",
+      getOptionsFromFilters: true,
+      optionsKey: "sources",
+      defaultOption: {
+        key: "-NULL",
+        display: "All sources",
+      }
+    }
+  ],
+  filterTargets: [
+    {
+      globalKey: "sources",
+      localKey: "sources",
+    },
+    {
+      globalKey: "conversionFunnelSource",
+      localKey: "source",
+    }
+  ],
+  "chartHeight": 220,
   "showLogScale": true
 }
 

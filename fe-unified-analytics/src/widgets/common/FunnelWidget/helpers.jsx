@@ -31,6 +31,21 @@ export const getTitleStyles = (count, size) => {
   };
 }
 
+export const getOptionsFromFilters = ({ filters, filter }) => {
+  const optionsString = filters?.[filter?.optionsKey] || "";
+  if (!optionsString) return [];
+  const parsed = JSON.parse(optionsString);
+  if (!parsed || !parsed?.length) return [filter?.defaultOption];
+  const options = [
+    ...(filter?.defaultOption ? [filter?.defaultOption] : []),
+    ...parsed.map(item => ({
+      key: item,
+      display: item,
+    })),
+  ]
+  return options;
+};
+
 export const parseFunnelData = (data, config, sortOrder) => {
   if (sortOrder) {
     const customSortOrder = sortOrder.split(",");

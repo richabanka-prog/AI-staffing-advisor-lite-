@@ -5,7 +5,6 @@ import {
   Header,
   Body,
   Footer,
-  DetailedInsightsContainer,
   TextContainer,
 } from "./styles";
 import {
@@ -14,7 +13,7 @@ import {
 } from "./helpers";
 
 import Title from "../../../components/common/Title";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
@@ -94,13 +93,7 @@ const JobCompensation = ({
       <Footer>
         {
           (!!config?.viewMore && !!chartOptions && !!data?.length) && (
-            <DetailedInsightsContainer
-              onClick={() =>
-                onDetailedInisights()
-              }
-            >
-              <DetailedInsights />
-            </DetailedInsightsContainer>
+            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
           )
         }
       </Footer>

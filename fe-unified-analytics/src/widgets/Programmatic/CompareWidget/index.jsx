@@ -10,28 +10,21 @@ import {
   LegendContainer,
   Filters,
   Label,
-  DetailedInsightsContainer,
   DownloadContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
 import Download from "../../../components/common/WidgetDownload";
 
 import {
-  DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { TIME_OPTIONS, constructChart } from "./helpers";
 import Mixpanel from "../../../services/MixPanel";
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
 
 const getLegendOption = (option) => {
   const [legend1, legend2] = option.split("vs");
@@ -281,11 +274,7 @@ const CompareWidget = ({
               }
               {
                 !!chartOptions && !!data?.length && (
-                  <DetailedInsightsContainer
-                    onClick={() => onDetailedInisights("compareWidget")}
-                  >
-                    <DetailedInsights />
-                  </DetailedInsightsContainer>
+                  <DetailedInsightsLink onClick={() => onDetailedInisights()} />
                 )
               }
             </>

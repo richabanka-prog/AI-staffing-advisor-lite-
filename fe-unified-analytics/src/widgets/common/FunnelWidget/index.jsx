@@ -1,26 +1,25 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 
 import {
   FunnelContainer,
   Header,
   Body,
   Footer,
-  DetailedInsightsContainer,
   Stat,
   Stats,
   StatsContainer,
   Value,
-  InfoContainer,
-  Arrow,
+  TitleContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import EmptyText from "../../../components/common/EmptyText";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Tooltip from "../../../components/common/Tooltip";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import Chart from "../../../components/common/Chart";
+import Dropdown from "../../../components/common/Dropdown";
 
 import {
   constructChart,
@@ -28,16 +27,18 @@ import {
   isNullData,
   getTitleStyles,
   VIEW_MORE_DISABLED_TEXT,
+  getOptionsFromFilters,
 } from "./helpers";
 
 const FunnelWidget = ({
   data,
   config,
   filters,
+  onFilterChange,
   onDetailedInisights,
   onDownload
 }) => {
-  const [isInfoOpen, toggleInfo] = useState(false);
+  const [selection, setSelection] = useState(null);
   const [chartWidth, setChartWidth] = useState(0);
 
   const chartData = useMemo(() => {
@@ -60,14 +61,57 @@ const FunnelWidget = ({
     return null;
   }, [data, config, filters?.sortOrder, setChartWidth]);
 
+  const handleFilterChange = (opt, filter) => {
+    if (filter?.type !== "trigger") {
+      setSelection(sf => ({ ...sf, [filter?.name]: opt }));
+    } else if (!!onFilterChange) {
+      onFilterChange({
+        field: filter?.updateKey,
+        value: opt[filter.optionIdKey],
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (!!config && !!filters) {
+      if (!!config?.filters?.length) {
+        let newSelection = null;
+        config.filters.forEach(filter => {
+          if (filter?.type === "trigger") {
+            const triggerFilterOptions = !!filter?.getOptionsFromFilters ? getOptionsFromFilters({ filters, filter }) : filter?.options
+            const selected = triggerFilterOptions?.find(o => o?.key === filters[filter?.name] || o?.display === filters[filter?.name])
+            if (!!selected) {
+              newSelection = { ...newSelection, [filter?.name]: selected }
+            }
+          }
+        })
+        setSelection(sf => ({ ...sf, ...newSelection }));
+      }
+    }
+  }, [JSON.stringify(filters), JSON.stringify(config)])
+
   const statWidth = (chartWidth / chartData?.stats?.length)
 
   return (
     <FunnelContainer>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config.title} />
-        }
+        <TitleContainer>
+          {
+            !!config?.showTitle && <Title text={config.title} />
+          }
+          {
+            !!config?.filters?.length && config.filters.map((filter) => (
+              <Dropdown
+                key={filter?.name}
+                options={filter?.options || getOptionsFromFilters({ filters, filter })}
+                idKey={filter?.optionIdKey || "display"}
+                valueKey={filter?.optionValueKey || "display"}
+                selected={selection?.[filter?.name]}
+                onChange={(opt) => handleFilterChange(opt, filter)}
+              />
+            ))
+          }
+        </TitleContainer>
         {
           !!onDownload && <WidgetDownload onDownload={onDownload} />
         }
@@ -115,35 +159,15 @@ const FunnelWidget = ({
       <Footer>
         {
           (!!config?.viewMore && !isNullData(data, config) && !!chartData) && (
-            <DetailedInsightsContainer
-              onMouseEnter={() => {
-                if (filters?.isViewMoreDisabled) {
-                  toggleInfo(true);
-                }
-              }}
-              onMouseLeave={() => {
-                if (filters?.isViewMoreDisabled) {
-                  toggleInfo(false);
-                }
-              }}
+            <DetailedInsightsLink
+              disabled={!!filters?.isViewMoreDisabled}
+              disabledText={VIEW_MORE_DISABLED_TEXT}
               onClick={() => {
                 if (!filters?.isViewMoreDisabled) {
                   onDetailedInisights();
                 }
               }}
-            >
-              {
-                isInfoOpen && (
-                  <>
-                    <InfoContainer>
-                      {VIEW_MORE_DISABLED_TEXT}
-                    </InfoContainer>
-                    <Arrow />
-                  </>
-                )
-              }
-              <DetailedInsights disabled={!!filters?.isViewMoreDisabled} />
-            </DetailedInsightsContainer>
+            />
           )
         }
       </Footer>

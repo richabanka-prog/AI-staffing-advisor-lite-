@@ -39,10 +39,10 @@ const TrafficAndReach = ({
     return constructChart(data, config, selection);
   }, [data, config, selection]);
 
-  const handleVistorsFilterChange = (option) => {
-    if (onFilterChange) {
+  const handleVistorsFilterChange = (option, filter) => {
+    if (!!onFilterChange) {
       onFilterChange({
-        field: config?.updateKey,
+        field: filter?.updateKey,
         value: option.key,
       });
       Mixpanel.trackEvent("Traffic and reach Option selected", {
@@ -54,10 +54,21 @@ const TrafficAndReach = ({
   };
 
   useEffect(() => {
-    if (!!filters?.metric && !!config?.options?.length) {
-      setSelection(config.options.find((item) => item.key === filters.metric));
+    if (!!config && !!filters) {
+      if (!!config?.filters?.length) {
+        let newSelection = null;
+        config.filters.forEach(filter => {
+          if (filters?.[filter?.name]) {
+            const option = filter?.options?.find(o => o?.key === filters[filter?.name])
+            newSelection = { ...newSelection, [filter?.name]: option }
+          } else {
+            newSelection = { ...newSelection, [filter?.name]: filter?.options[0] }
+          }
+        })
+        setSelection(sf => ({ ...sf, ...newSelection }));
+      }
     }
-  }, [config?.options, filters]);
+  }, [JSON.stringify(filters), JSON.stringify(config)])
 
   return (
     <TrafficAndReachContainer isEmpty={!(data?.length || 0)}>
@@ -65,15 +76,16 @@ const TrafficAndReach = ({
         <TitleContainer>
           {config?.showTitle && <Title text={config?.title || ""} />}
           {
-            (!!config?.optionSelection && !!config?.options?.length) && (
+            !!config?.filters?.length && config.filters.map((filter) => (
               <Dropdown
-                options={config?.options}
-                idKey="display"
-                valueKey="display"
-                selected={selection}
-                onChange={handleVistorsFilterChange}
+                key={filter?.name}
+                options={filter?.options}
+                idKey={filter?.optionIdKey || "display"}
+                valueKey={filter?.optionValueKey || "display"}
+                selected={selection?.[filter?.name]}
+                onChange={(opt) => handleVistorsFilterChange(opt, filter)}
               />
-            )
+            ))
           }
         </TitleContainer>
         {

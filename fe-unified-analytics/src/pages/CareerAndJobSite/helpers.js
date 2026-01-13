@@ -97,6 +97,7 @@ const CAREER_SITE_LOCAL_FILTERS = {
   trafficBreakdownByMedium: "device",
   pageWiseMetricsSort: "All",
   talentPoolTrendMetric: "total^_candidates",
+  conversionFunnelSource: "-NULL",
   trafficByCampaign: "All campaigns",
   trafficByMetric: "total^_visitors",
   campaignMetricCampaign: "All campaigns",

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import {
   TimeDistributionContainer,
-  DetailedInsightsContainer,
   InfoContainer,
   Arrow,
   Header,
@@ -18,24 +17,15 @@ import {
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { constructTimeChart } from "./helpers";
-import { DEVICE_SIZES_PX, MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
+import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
-
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
-
-const CUSTOM_OPTIONS_CONTAINER_STYLE = {
-  width: "100%",
-};
 
 const INDEED_CALLOUT_TEXT = [
   "The results exclude data from",
@@ -163,11 +153,7 @@ const TimeDistributionWidget = ({
       <Footer>
         {
           config?.viewMore && !!timeChartOptions && (
-            <DetailedInsightsContainer
-              onClick={() => onDetailedInisights("timeDistribution")}
-            >
-              <DetailedInsights />
-            </DetailedInsightsContainer>
+            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
           )
         }
       </Footer>

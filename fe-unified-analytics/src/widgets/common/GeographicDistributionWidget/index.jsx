@@ -16,7 +16,6 @@ import {
   Arrow,
   InfoTextContainer,
   TitleTextContainer,
-  DetailedInsightsContainer
 } from "./styles";
 
 import {
@@ -34,7 +33,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import Icon from "../../../components/common/Icon";
 import Legends from "./Legends";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
@@ -363,11 +362,7 @@ const GeographicDistributionWidget = ({
       <Footer>
         {
           (config?.viewMore && !!chartOptions && !isLoading && !!data?.length) && (
-            <DetailedInsightsContainer
-              onClick={() => onDetailedInisights("geographicDistribution")}
-            >
-              <DetailedInsights />
-            </DetailedInsightsContainer>
+            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
           )}
       </Footer>
     </GeographicDistributionContainer>

@@ -29,7 +29,7 @@ const ColumnChartWidget = ({
 
   const chartOptions = useMemo(() => {
     return constructChart({ data, config, filter: selection, filters })
-  }, [data, config, selection, filters])
+  }, [JSON.stringify({ data, config, selection, filters })])
 
   const handleFilterChange = (option) => {
     setSelection(option)

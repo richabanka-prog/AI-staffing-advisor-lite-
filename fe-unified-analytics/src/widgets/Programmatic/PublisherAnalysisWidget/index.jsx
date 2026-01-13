@@ -11,7 +11,6 @@ import {
   LegendsContainer,
   LegendContainer,
   Legend,
-  DetailedInsightsContainer,
 } from "./styles";
 import {
   constructChart,
@@ -32,7 +31,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import Tooltip from "../../../components/common/Tooltip";
 import MultiSelectDropdown from "../../../components/common/MultiSelectDropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
@@ -279,13 +278,7 @@ const PublisherAnalysisWidget = ({
       <Footer>
         {
           (!!config?.viewMore && !!chartOptions?.options) && (
-            <DetailedInsightsContainer
-              onClick={() =>
-                onDetailedInisights()
-              }
-            >
-              <DetailedInsights />
-            </DetailedInsightsContainer>
+            <DetailedInsightsLink onClick={() => onDetailedInisights()} />
           )}
       </Footer>
     </PublisherAnalysisContainer>

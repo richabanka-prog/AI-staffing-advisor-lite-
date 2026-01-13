@@ -10,15 +10,12 @@ import {
   LegendContainer,
   Legend,
   Text,
-  DetailedInsightsContainer,
-  InfoContainer,
-  Arrow,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Tooltip from "../../../components/common/Tooltip";
 import Dropdown from "../../../components/common/Dropdown";
-import DetailedInsights from "../../../components/common/DetailedInsights";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 import Chart from "../../../components/common/Chart";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
@@ -34,16 +31,7 @@ import {
 } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
 
-const DROPDOWN_BUTTON_STYLE = {
-  width: "100%",
-  marginTop: "1rem",
-};
-
-const VIEW_MORE_DISABLED_TEXT = [
-  "Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. ",
-  "Detailed Insights",
-  " will remain disabled until this is completed",
-];
+const VIEW_MORE_DISABLED_TEXT = "Non-Joveo stats are currently not configured. Kindly reach out to your CSM to enable them. Detailed Insights will remain disabled until this is completed.";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: "0",
@@ -198,35 +186,15 @@ const SourceWiseWidget = ({
         </LegendsContainer>
         {
           config?.viewMore && !!chartData && !!data?.length && (
-            <DetailedInsightsContainer
-              onMouseEnter={() => {
-                if (isViewMoreDisabled) {
-                  toggleInfo(true);
-                }
-              }}
-              onMouseLeave={() => {
-                if (isViewMoreDisabled) {
-                  toggleInfo(false);
-                }
-              }}
+            <DetailedInsightsLink
+              disabled={isViewMoreDisabled}
+              disabledText={VIEW_MORE_DISABLED_TEXT}
               onClick={() => {
                 if (!isViewMoreDisabled) {
                   onDetailedInisights();
                 }
               }}
-            >
-              {isInfoOpen && (
-                <>
-                  <InfoContainer>
-                    {VIEW_MORE_DISABLED_TEXT[0]}
-                    <strong>{VIEW_MORE_DISABLED_TEXT[1]}</strong>
-                    {VIEW_MORE_DISABLED_TEXT[2]}
-                  </InfoContainer>
-                  <Arrow />
-                </>
-              )}
-              <DetailedInsights disabled={isViewMoreDisabled} />
-            </DetailedInsightsContainer>
+            />
           )
         }
       </Footer>

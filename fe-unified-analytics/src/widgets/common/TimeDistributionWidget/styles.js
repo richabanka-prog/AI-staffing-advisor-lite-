@@ -33,9 +33,6 @@ export const DownloadContainer = styled.div`
   align-items: center;
   gap: 0.8rem;
 `;
-export const DetailedInsightsContainer = styled.a`
-  align-self: flex-end;
-`;
 export const TextContainer = styled.div`
   display: flex;
   gap: 0.4rem;

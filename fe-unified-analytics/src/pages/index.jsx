@@ -231,7 +231,6 @@ const Pages = () => {
   useEffect(() => {
     if (!!Object.keys(userDetailsRes)?.length && !userDetails) {
       setUserDetails(userDetailsRes);
-      setItemInLocalStorage(LOCAL_STORAGE_KEYS.TIMEZONE, userDetailsRes.timezone);
       if (
         !!userDetailsRes &&
         (userDetailsRes?.primaryCurrency?.toLowerCase() !== CURRENCY_KEYS.DOLLAR ||

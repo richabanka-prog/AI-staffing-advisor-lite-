@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import {
   JobQualityContainer,
   Header,
   Footer,
-  Link,
   ScoreBanner,
   BannerText,
   ScoreComparisonBanner,
@@ -13,11 +12,9 @@ import {
   EmptyContainer,
   IconContainer,
   ScoreTitle,
-  InfoContainer,
-  Arrow
 } from "./styles"
 
-import DetailedInsights from '../../../components/common/DetailedInsights';
+import DetailedInsightsLink from '../../../components/common/DetailedInsightsLink';
 import Title from "../../../components/common/Title";
 import Icon from "../../../components/common/Icon";
 import { default as ScoreIndicator } from "../../../components/common/ScoreBanner"
@@ -39,8 +36,6 @@ const JobQualityWidget = ({
   onDetailedInisights,
   onDownload
 }) => {
-  const [isInfoOpen, toggleInfo] = useState(false);
-
   const originalScore = getOriginalScore(data?.[0], config)
   const optimisedScore = getOptimisedScore(data?.[0], config)
   const originalLeft = (() => {
@@ -113,31 +108,15 @@ const JobQualityWidget = ({
             <Footer>
               {
                 config?.viewMore && !!data?.[0] && (
-                  <Link
-                    onMouseEnter={() => {
-                      if (filters?.isViewMoreDisabled) {
-                        toggleInfo(true);
-                      }
-                    }}
-                    onMouseLeave={() => {
-                      if (filters?.isViewMoreDisabled) {
-                        toggleInfo(false);
-                      }
-                    }}
+                  <DetailedInsightsLink
+                    disabled={filters?.isViewMoreDisabled}
+                    disabledText={VIEW_MORE_DISABLED_TEXT}
                     onClick={() => {
                       if (!filters?.isViewMoreDisabled) {
                         onDetailedInisights();
                       }
                     }}
-                  >
-                    {isInfoOpen && (
-                      <>
-                        <InfoContainer>{VIEW_MORE_DISABLED_TEXT}</InfoContainer>
-                        <Arrow />
-                      </>
-                    )}
-                    <DetailedInsights disabled={filters?.isViewMoreDisabled} />
-                  </Link>
+                  />
                 )
               }
             </Footer>

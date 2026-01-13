@@ -76,27 +76,35 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Traffic and reach",
-  "optionSelection": true,
   "plotKey": "Visitors",
   "prevCurrentKey": "Prev Current",
   "xAxisKey": "Event Date",
   "lineChartColor": "#5C6BC0",
-  "options": [
+  filters: [
     {
-      "key": "unique^_visitors",
-      "display": "Unique visitors"
-    },
-    {
-      "key": "total^_visitors",
-      "display": "Total visitors"
-    },
-    {
-      "key": "new^_visitors",
-      "display": "New visitors"
-    },
-    {
-      "key": "returning^_visitors",
-      "display": "Returning visitors"
+      name: "metric",
+      type: "trigger",
+      updateKey: "trafficAndReachMetric",
+      optionIdKey: "key",
+      optionValueKey: "display",
+      "options": [
+        {
+          "key": "unique^_visitors",
+          "display": "Unique visitors"
+        },
+        {
+          "key": "total^_visitors",
+          "display": "Total visitors"
+        },
+        {
+          "key": "new^_visitors",
+          "display": "New visitors"
+        },
+        {
+          "key": "returning^_visitors",
+          "display": "Returning visitors"
+        }
+      ],
     }
   ],
   "filterTargets": [
@@ -105,7 +113,6 @@ export const CONFIG = {
       "localKey": "metric"
     },
   ],
-  "updateKey": "trafficAndReachMetric",
   "chartHeight": 200
 }
 
