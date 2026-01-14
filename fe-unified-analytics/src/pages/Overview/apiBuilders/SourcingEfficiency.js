@@ -76,8 +76,10 @@ export const CONFIG = {
   "showTitle": true,
   "title": "Sourcing Efficiency",
   "prevCurrentKey": "Prev Current",
-  "oversourcedApplicationsKey": "Oversourcedapplications",
+  "oversourcedApplicationsKey": "Oversourced Applications",
+  oversourcedApplicationsDiffKey: "Oversourced Application diff",
   "overspendKey": "Overspend",
+  overspendDiffKey: "Overspend diff",
   "programmaticApplicationsKey": "Applies",
   "talentPoolSourceKey": "ExcessOwnedApplications",
   "colors": [

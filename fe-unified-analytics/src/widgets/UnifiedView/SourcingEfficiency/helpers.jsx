@@ -7,6 +7,7 @@ import {
   formatNumberThousandSeparatedWithoutCurrency,
   formatNumberThousandSeparated,
   getCurrencyKey,
+  getDiffValue,
 } from '../../../utils/helpers';
 import { formatDiff } from '../../../utils/formatters';
 import { ChartLabel, ChartTextContainer, ChartValue } from './styles';
@@ -21,28 +22,6 @@ export const isDataValid = (data, config) => {
   return true
 }
 
-const getDiffValue = (data, config, metric) => {
-  const prev = data?.find(item => item?.[config?.prevCurrentKey] === "Previous")
-  if (!prev) return null
-  const current = data?.find(item => item?.[config?.prevCurrentKey] === "Current")
-  const currentValue = parseInt(current?.[metric?.key])
-  const prevValue = parseInt(prev?.[metric?.key])
-  if (!prevValue) return null
-  const diff = currentValue - prevValue
-  return diff
-}
-
-const getDiffPercentage = (data, config, metric) => {
-  const prev = data?.find(item => item?.[config?.prevCurrentKey] === "Previous")
-  if (!prev) return 0
-  const current = data?.find(item => item?.[config?.prevCurrentKey] === "Current")
-  const diff = parseInt(current?.[metric?.key]) - parseInt(prev?.[metric?.key])
-  const prevValue = parseInt(prev?.[metric?.key])
-  if (!prevValue) return "N/A"
-  const diffPercentage = (diff / prevValue) * 100
-  return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
-}
-
 export const getStats = (data, config) => {
   if (!data?.length || !config) return null
   const current = data.find(item => item?.[config.prevCurrentKey] === "Current")
@@ -50,23 +29,20 @@ export const getStats = (data, config) => {
   const currencyKey = getCurrencyKey(data);
   const labels = config?.labels || ["Oversourced applications", "Overspend"]
   return [
-    { key: config.oversourcedApplicationsKey, title: labels[0], diffType: "normal" },
-    { key: config.overspendKey, currencyKey, title: labels[1], diffType: "reverse" },
+    { key: config.oversourcedApplicationsKey, title: labels[0], diffKey: config.oversourcedApplicationsDiffKey, diffType: "normal" },
+    { key: config.overspendKey, currencyKey, title: labels[1], diffKey: config.overspendDiffKey, diffType: "reverse" },
   ].map(item => {
+    const diffValue = getDiffValue(current?.[item?.diffKey])
     const fields = {
       title: item.title,
       value: !!item?.currencyKey ? formatNumberThousandSeparated(current?.[item.key] || 0, currencyKey) : formatNumberThousandSeparatedWithoutCurrency(current?.[item.key] || 0),
-      diffValue: getDiffValue(data, config, item),
-      diffPercentage: getDiffPercentage(data, config, item),
-      diff: getDiffValue(data, config, item) || "No change from previous period",
     }
     return {
       ...fields,
       diff: formatDiff({
-        diff: fields.diffValue,
+        diff: diffValue,
         type: item?.diffType,
       }),
-      // ...getDesciptionFields(fields)
     }
   })
 }

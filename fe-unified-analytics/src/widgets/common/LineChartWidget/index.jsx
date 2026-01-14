@@ -53,7 +53,11 @@ const LineChartWidget = ({
         config.filters.forEach(filter => {
           if (filter?.type === "trigger") {
             const triggerFilterOptions = !!filter?.getOptionsFromFilters ? getOptionsFromFilters({ filters, filter }) : filter?.options
-            const selected = triggerFilterOptions?.find(o => o?.key === filters[filter?.name])
+            const selected = triggerFilterOptions?.find(o => {
+              if (o?.key === filters[filter?.name]) return true
+              if (!filters[filter?.name] && o?.key === "") return true
+              return false
+            })
             if (!!selected) {
               newSelection = { ...newSelection, [filter?.name]: selected }
             }

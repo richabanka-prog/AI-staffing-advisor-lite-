@@ -86,13 +86,13 @@ export const CONFIG = {
     {
       "name": "location",
       "type": "trigger",
-      "updateKey": "location",
+      "updateKey": "talentPoolTrendLocation",
       "optionIdKey": "key",
       "optionValueKey": "display",
       "getOptionsFromFilters": true,
       "optionsKey": "locations",
       defaultOption: {
-        key: "-NULL",
+        key: "",
         display: "All Locations"
       }
     },

@@ -203,8 +203,6 @@ const CRM = () => {
     !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey) ||
     !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
-  console.log({ isLocked, isLoading })
-
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)
     const entity = results?.name?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || results?.name?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""

@@ -66,15 +66,8 @@ const getDiffPercentage = (data, config, metric) => {
     const diffPercentage = (diff / prevValue) * 100
     return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
   }
-  if (metric?.parseType === "weightedAverage") {
-    const prevValue = calculateWeightedAverage(prev, metric)
-    const currentValue = calculateWeightedAverage(current, metric)
-    const diff = currentValue - prevValue
-    const diffPercentage = prevValue !== 0 ? (diff / prevValue) * 100 : 0
-    return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
-  }
-  const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
-  const currentAvg = current.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / current.length
+  const prevAvg = prev.reduce((a, b) => a + parseFloat(b?.[metric?.key] || 0), 0) / prev.length
+  const currentAvg = current.reduce((a, b) => a + parseFloat(b?.[metric?.key] || 0), 0) / current.length
   const diff = parseFloat(currentAvg) - parseFloat(prevAvg)
   const diffPercentage = (diff / prevAvg) * 100
   return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
