@@ -96,7 +96,10 @@ const engagementOverviewConfig = {
       showDecimal: false,
       showDiffIcon: true,
       isNormalDiff: false,
-      diffType: "percentage"
+      diffType: "percentage",
+      subMetricKey: "Percent of CS Applies",
+      subMetricSuffix: "of total",
+      subMetricType: "percentage"
     },
     {
       title: "Interviews scheduled",

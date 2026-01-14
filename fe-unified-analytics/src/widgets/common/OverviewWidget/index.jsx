@@ -15,6 +15,8 @@ import {
   DescriptionIcon,
   Description,
   TooltipText,
+  SubMetricValue,
+  StatValueContainer,
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
@@ -83,10 +85,20 @@ const OverviewWidget = ({
                     <StatValue>
                       {!!item?.actualValue ? (
                         <Tooltip text={<TooltipText>{item?.actualValue}</TooltipText>} position="left">
-                          {item?.value || <EmptyData>No data</EmptyData>}
+                          {item?.value ? (
+                            <StatValueContainer>
+                              {item.value}
+                              {item?.subMetricValue && <SubMetricValue> ({item.subMetricValue})</SubMetricValue>}
+                            </StatValueContainer>
+                          ) : <EmptyData>No data</EmptyData>}
                         </Tooltip>
                       ) : (
-                        item?.value || <EmptyData>No data</EmptyData>
+                        item?.value ? (
+                          <StatValueContainer>
+                            {item.value}
+                            {item?.subMetricValue && <SubMetricValue>{item.subMetricValue}</SubMetricValue>}
+                          </StatValueContainer>
+                        ) : <EmptyData>No data</EmptyData>
                       )}
                     </StatValue>
                   </Stat>

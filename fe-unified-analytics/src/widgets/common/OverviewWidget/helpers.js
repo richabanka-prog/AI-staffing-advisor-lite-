@@ -1,12 +1,23 @@
 import { getIconUrl } from "../../../constants/ApiRoutes";
 import { UNITS_CONFIG } from "../../../constants/Units";
-import { parseMinutesForLabel } from "../../../utils/dateHelpers";
+import { parseMinutesForLabel, parseSecondsForLabel } from "../../../utils/dateHelpers";
 import { convertNegativePercentageToPositive, formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey } from "../../../utils/helpers";
 
 const getDiffValue = (diffValue, diffType) => {
   if (diffType === "number") return formatNumberThousandSeparatedWithoutCurrency(diffValue, "standard", 0, 0);
   if (diffType === "percentage") return `${formatNumberThousandSeparatedWithoutCurrency(diffValue*100)}%`
   return diffValue;
+}
+
+const getSubMetricValue = ({
+  column,
+  value,
+  suffix,
+  type,
+}) => {
+  if (!column || !value) return null;
+  return `${formatNumberThousandSeparatedWithoutCurrency(value, 
+    'standard', 2, 2)}% ${suffix}`
 }
 
 const getDesciptionFields = (item) => {
@@ -56,6 +67,12 @@ export const parseOverviewData = (data, config) => {
         currency: currencyKey,
         minDecimalNo: item?.showDecimal ? 2 : 0,
       }),
+      subMetricValue: getSubMetricValue({
+        column: item?.subMetricKey,
+        value: data[item?.subMetricKey]*100 || 0,
+        suffix: item?.subMetricSuffix,
+        type: item?.subMetricType,
+      }),
       actualValue: getActualValue({
         column: item.metricKey,
         value: data[item?.metricKey],
@@ -89,7 +106,7 @@ export const getActualValue = ({
 }) => {
   // edge case for time
   if (column.toLocaleLowerCase().includes("time")) {
-    return parseMinutesForLabel(value)
+    return parseSecondsForLabel(value)
   }
   return value;
 }
