@@ -692,6 +692,7 @@ function MainApp() {
     if (location.pathname === SCHEDULES_ROUTE) return false;
     if (!!hierarchy && isCurrentDashboardUADashboard) return true;
     if (location.pathname === UPGRADE_ROUTE) return true;
+    if (location.pathname === CHATBOT_ANALYTICS_ROUTE) return true;
     return false;
   }, [dashboards, hierarchy, isCurrentDashboardUADashboard, location]);
 
