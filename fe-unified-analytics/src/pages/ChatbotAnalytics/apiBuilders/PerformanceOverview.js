@@ -93,11 +93,15 @@ const performanceOverviewConfig = {
     },
     {
       "title": "Time saved",
-      "key": "Time Saved Percent",
-      "type": "percentage",
+      "key": "Time saved (sec)",
+      "type": "time",
       "diffType": "reverse",
-      "parseType": "average",
-      "infoText": "Total hours of manual effort replaced by the chatbot up to the interview scheduling stage."
+      "parseType": "weightedAverage",
+      "weightedKey": "Event Count",
+      "infoText": "Total hours of manual effort replaced by the chatbot up to the interview scheduling stage.",
+      "subMetricKey": "Time Saved Percent",
+      "subMetricType": "percentage",
+      "subMetricParseType": "average",
     }
   ],
   "orientation": "vertical",

@@ -12,6 +12,7 @@ import {
   TooltipText,
   AdditionalInfo,
   TitleContainer,
+  SubMetricValue,
 } from "./styles";
 
 import Icon from "../Icon";
@@ -24,6 +25,7 @@ const StatsCard = ({
   value,
   additionalInfo = null,
   actualValue = null,
+  subMetricValue = null,
   label,
   description,
   screenWidth,
@@ -37,7 +39,7 @@ const StatsCard = ({
 }) => {
   const valueElement = (
     <Value screenWidth={screenWidth}>
-      {value} <AdditionalInfo>{additionalInfo}</AdditionalInfo>
+      {value} {!!subMetricValue && <SubMetricValue>{subMetricValue}</SubMetricValue>} <AdditionalInfo>{additionalInfo}</AdditionalInfo>
     </Value>
   );
 
@@ -46,7 +48,7 @@ const StatsCard = ({
   const valueToRender =
     showActualValueOnHover && actualValue ? (
       <Tooltip text={tooltipText} position="right">
-        <Value screenWidth={screenWidth}>{value}</Value>
+        <Value screenWidth={screenWidth}>{value} {!!subMetricValue && <SubMetricValue>({subMetricValue})</SubMetricValue>}</Value>
       </Tooltip>
     ) : (
       valueElement

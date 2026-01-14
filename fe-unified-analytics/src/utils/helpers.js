@@ -220,10 +220,6 @@ export const formatUAData = ({
     );
   }
 
-  if (column === "Time saved") {
-    return `${formatNumberThousandSeparatedWithoutCurrency(value, type, minDecimalNo, maxDecimal)*100}%`;
-  }
-
   const unit = UNITS_CONFIG.find((item) =>
     column.toLocaleLowerCase().includes(item.name)
   )?.type;

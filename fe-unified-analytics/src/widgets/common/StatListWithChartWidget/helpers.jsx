@@ -145,6 +145,31 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   
 }
 
+const getSubMetricValue = (data, config, dataMap, currency = "usd") => {
+  if (!data?.length || !config) return "";
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return "";
+  let parsed = null
+  if (dataMap?.subMetricParseType === "sum") {
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.subMetricKey], 0)
+  }
+  if (dataMap?.subMetricParseType === "average") {
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.subMetricKey], 0) / current.length
+  }
+  if (dataMap?.subMetricType === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
+  }
+  return parsed || "";
+}
+
+const getSubMetricValueForTooltip = (value, dataMap) => {
+  if (!value || !dataMap) return "";
+  if (dataMap?.subMetricType === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(value*100, "standard", 0, 2)}%`
+  }
+  return value || "";
+}
+
 const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (!data?.length || !config) return "";
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
@@ -196,6 +221,7 @@ export const parseData = (data, config, uiConfig) => {
       title: item?.title || "",
       value: parseValueForCurrent(data, config, item, currency) || "N/A",
       actualValue: getActualValueForCurrent(data, config, item, currency) || "N/A",
+      subMetricValue: getSubMetricValue(data, config, item, currency) || "",
       icon: item?.icon || "",
       diffValue: getDiffValue(data, config, item),
       diffPercentage: getDiffPercentage(data, config, item),
@@ -270,11 +296,13 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
           column: dataMap.title,
           type: "compact",
         });
+        const subValue = this.point?.subValue ? getSubMetricValueForTooltip(this.point.subValue, dataMap) : "";
+        const valueToRender = `${value} ${subValue ? `(${subValue})` : ""}`
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDateForWidget(this.x)}
             label={dataMap.title}
-            value={value}
+            value={valueToRender}
           />
         );
       },
@@ -300,7 +328,8 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
         "type": "areaspline",
         "data": current.map(item => ({
           x: Date.parse(item[config.xAxisKey]),
-          y: parseFloat(item[dataMap.key])
+          y: parseFloat(item[dataMap.key]),
+          subValue: parseFloat(item[dataMap.subMetricKey])
         })),
         "color": gradient,
         "fillOpacity": 0.3,

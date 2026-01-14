@@ -120,3 +120,10 @@ export const InfoArrow = styled.div`
   border-top: 8px solid #e2e8f0;
   transform: rotateZ(180deg);
 `;
+
+export const SubMetricValue = styled.span`
+  font-size: 14px;
+  font-weight: 500;
+  color: #373F50;
+  line-height: 20px;
+`;

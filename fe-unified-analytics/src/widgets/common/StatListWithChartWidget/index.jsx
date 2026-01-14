@@ -61,6 +61,7 @@ const StatListWithChartWidget = ({
                   title={item.title}
                   value={item.value}
                   actualValue={item.actualValue}
+                  subMetricValue={item.subMetricValue}
                   description={item.description}
                   key={index}
                   diffIcon={item.diffIcon || null}
