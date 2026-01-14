@@ -338,6 +338,7 @@ export const CHATBOT_ANALYTICS_IDENTIFIERS = {
   route: CHATBOT_ANALYTICS_ROUTE,
   icon: "hiring-analytics",
   modelKey: "chatbotAnalytics",
+  dashboardMapIdentifierKey: "chatbotAnalytics",
   globalFilters: [
     LOOKER_FILTER_KEYS.ACCOUNT_ID,
     LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
