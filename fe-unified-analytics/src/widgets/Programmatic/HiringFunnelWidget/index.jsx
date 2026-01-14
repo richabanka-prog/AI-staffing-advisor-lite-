@@ -17,6 +17,7 @@ import {
   DiffContainer,
   DiffValue,
   ValueContainer,
+  TitleContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -82,12 +83,19 @@ const HiringFunnelWidget = ({
             {!!chartData?.stats &&
               chartData.stats.map((stat, index, self) => (
                 <Stats key={stat.title}>
-                  <Tooltip text={stat.title} position="bottom">
-                    <Title
-                      text={stat.title}
-                      styles={getTitleStyles(self.length)}
-                    />
-                  </Tooltip>
+                  <TitleContainer>
+                    <Tooltip text={stat.title} position="bottom">
+                      <Title
+                        text={stat.title}
+                        styles={getTitleStyles(self.length)}
+                      />
+                    </Tooltip>
+                    {!!stat.infoText && (
+                      <Tooltip text={stat.infoText} position={config?.tooltipStyle?.position || "bottom"} tooltipStyle={config?.tooltipStyle || {}}>
+                        <Icon name="info" height={14} width={14} />
+                      </Tooltip>
+                    )}
+                  </TitleContainer>
                   {stat.value !== 0 ? (
                     <>
                       {!!config?.showDiff ? (

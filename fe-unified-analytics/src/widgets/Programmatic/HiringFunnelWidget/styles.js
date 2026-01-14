@@ -116,3 +116,8 @@ export const DiffValue = styled.span`
   font-weight: 400;
   line-height: normal;
 `;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;

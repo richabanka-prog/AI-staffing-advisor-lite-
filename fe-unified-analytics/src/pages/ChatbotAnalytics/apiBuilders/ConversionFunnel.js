@@ -82,11 +82,18 @@ const conversionFunnelConfig = {
        "conversionKey": "Conversion from previous state",
        "dropKey": "Drop from previous state",
        "diffSuffix": "from previous period",
-       "diffKey": "Funnel Value Diff"
+       "diffKey": "Funnel Value Diff",
+       "infoTextKey": "Metrics Info"
    },
    "viewMore": false,
    "prevCurrentKey": "Prev Current",
    "showDiff" : true,
+   "tooltipStyle": {
+    backgroundColor: "#FFF",
+    arrowColor: "#FFF",
+    color: "#718096",
+    position: "bottom"
+  }
 }
 
 export const CONVERSION_FUNNEL_CONFIG_MAP = {

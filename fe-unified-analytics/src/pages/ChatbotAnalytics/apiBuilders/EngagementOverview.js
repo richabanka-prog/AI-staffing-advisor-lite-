@@ -79,7 +79,7 @@ const engagementOverviewConfig = {
   diffType: "normal",
   metrics: [
     {
-      title: "Total Conversations",
+      title: "Total conversations",
       metricKey: "Total Conversations",
       icon: "message",
       diffKey: "Total Conversations Diff",

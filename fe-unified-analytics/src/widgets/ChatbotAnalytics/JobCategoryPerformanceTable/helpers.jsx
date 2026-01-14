@@ -2,6 +2,7 @@ import React from "react";
 import { CategoryText, RightAlign } from "./styles";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -17,7 +18,7 @@ const DEFAULT_COLUMNS = [
   { title: "Apply Start", key: "Apply Start", type: "number", size: 150 },
   { title: "Apply Finish", key: "Apply Finish", type: "number", size: 150 },
   { title: "Interviews Scheduled", key: "Interviews Scheduled", type: "number", size: 150 },
-  { title: "Time Saved", key: "Time Saved Percent", type: "percentage", size: 120 },
+  { title: "Time Saved", key: "Time saved (sec)",  type: "time", subMetricKey: "Time Saved Percent", subMetricType: "percentage", size: 120 },
 ];
 
 export const getColumns = (config, data) => {
@@ -38,7 +39,7 @@ export const getColumns = (config, data) => {
     size: col.size || 150,
     cell: (cell) => {
       const value = cell.getValue();
-
+      const subValue = cell.row.original[col.subMetricKey];
       // Handle Job Category column
       if (col.key === "Job Category") {
         return <CategoryText>{value || "N/A"}</CategoryText>;
@@ -64,6 +65,12 @@ export const getColumns = (config, data) => {
         const numValue = parseFloat(value);
         if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
         return <RightAlign>{formatNumberThousandSeparatedWithoutCurrency(numValue)}</RightAlign>;
+      }
+
+      if (col.type === "time") {
+        const numValue = parseFloat(value);
+        if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
+        return <RightAlign>{parseSecondsForLabel(numValue)} {!!subValue ? `(${formatNumberThousandSeparatedWithoutCurrency(subValue*100, "standard", 0, 2)}%)` : ""}</RightAlign>;
       }
 
       return value || "-";

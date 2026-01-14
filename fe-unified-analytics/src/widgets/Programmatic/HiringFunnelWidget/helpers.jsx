@@ -60,6 +60,7 @@ export const parseFunnelData = (data, config, sortOrder) => {
     stats: data.map((item) => ({
       title: item[config.titleKey],
       value: item[config.statKey],
+      infoText: item[config.infoTextKey],
       drop: config?.showDiff
         ? item?.[config?.dropKey]
         : typeof item?.[config.dropKey] === "string"
