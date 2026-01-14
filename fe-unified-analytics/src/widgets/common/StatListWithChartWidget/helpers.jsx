@@ -156,6 +156,11 @@ const getSubMetricValue = (data, config, dataMap, currency = "usd") => {
   if (dataMap?.subMetricParseType === "average") {
     parsed = current.reduce((acc, item) => acc + item[dataMap?.subMetricKey], 0) / current.length
   }
+  if (dataMap?.subMetricParseType === "weightedAverage") {
+    const weightedSum = current.reduce((acc, item) => acc + (parseFloat(item[dataMap?.subMetricKey]) * parseFloat(item[dataMap?.weightedKey])), 0)
+    const totalWeight = current.reduce((acc, item) => acc + parseFloat(item[dataMap?.weightedKey]), 0)
+    parsed = totalWeight > 0 ? weightedSum / totalWeight : 0
+  }
   if (dataMap?.subMetricType === "percentage") {
     return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
   }

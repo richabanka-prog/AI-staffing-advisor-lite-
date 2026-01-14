@@ -101,7 +101,7 @@ const performanceOverviewConfig = {
       "infoText": "Total hours of manual effort replaced by the chatbot up to the interview scheduling stage.",
       "subMetricKey": "Time Saved Percent",
       "subMetricType": "percentage",
-      "subMetricParseType": "average",
+      "subMetricParseType": "weightedAverage",
     }
   ],
   "orientation": "vertical",

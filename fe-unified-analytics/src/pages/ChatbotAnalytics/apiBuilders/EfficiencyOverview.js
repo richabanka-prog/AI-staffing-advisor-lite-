@@ -84,9 +84,11 @@ const efficiencyOverviewConfig = {
         "type": "time"
      },
      {
-        "key": "Time Saved Percent",
+        "key": "Time saved (sec)",
         "label": "Time saved",
-        "type": "percentage"
+        "type": "time",
+        "subMetricKey": "Time Saved Percent",
+        "subMetricType": "percentage",
      }
   ],
   dayFilters: [

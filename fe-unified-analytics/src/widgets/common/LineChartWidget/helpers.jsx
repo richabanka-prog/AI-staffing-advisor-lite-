@@ -13,6 +13,14 @@ const gradient = {
   ],
 };
 
+export const getSubMetricValueForTooltip = (value, selectedFilter) => {
+  if (!value || !selectedFilter) return "";
+  if (selectedFilter?.subMetricType === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(value*100, "standard", 0, 2)}%`;
+  }
+  return value || "";
+}
+
 export const constructChart = (data, config, selectedFilter, uiConfig, selectedDayFilter, filters) => {
   if (!data?.length || !config) return null;
 
@@ -99,12 +107,13 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
           }
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
-
+        const subValue = this.point?.subValue ? getSubMetricValueForTooltip(this.point.subValue, selectedFilter) : "";
+        const valueToRender = `${value} ${subValue ? `(${subValue})` : ""}`
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
             label={yAxisLabel}
-            value={value}
+            value={valueToRender}
           />
         );
       },
@@ -135,6 +144,8 @@ export const constructChart = (data, config, selectedFilter, uiConfig, selectedD
         data: data.map((item) => ({
           x: Date.parse(item[config.xAxisKey]),
           y: item[yAxisKey],
+          subValue: item[selectedFilter?.subMetricKey],
+          subValueType: selectedFilter?.subMetricType,
         })),
         strokeWidth: config?.strokeWidth || 2,
         color: config?.color || gradient,
