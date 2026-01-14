@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
-import { formatDateForWidget, formatDateWithTimeFilter, parseDateToCurrentTimezone, parseMinutesForLabel, parseSeconds, parseSecondsForLabel } from "../../../utils/dateHelpers";
+import { formatDateWithTimeFilter, parseDateToCurrentTimezone, parseSeconds, parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const LabelText = ({ children }) => (
   <p style={{ color: '#718096', fontSize: '0.8rem', fontWeight: 400 }}>
@@ -138,7 +138,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
         },
         formatter: function () {
           if (yAxisType === "time") return parseSecondsForLabel(this.value);
-          if (yAxisType === "timeInMinutes") return parseMinutesForLabel(this.value);
+          if (yAxisType === "timeInSeconds") return parseSecondsForLabel(this.value);
           if (yAxisType === "percentage") return `${this.value}%`
           return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0 , 2);
         },
@@ -150,7 +150,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
       formatter: function () {
         const value = (() => {
           if (yAxisType === "time") return parseSeconds(this.y);
-          if (yAxisType === "timeInMinutes") return parseMinutesForLabel(this.y);
+          if (yAxisType === "timeInSeconds") return parseSecondsForLabel(this.y);
           if (yAxisType === "percentage") {
             return `${Number(this.y).toFixed(2)}%`;
           }
@@ -239,7 +239,7 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
         },
         formatter: function () {
           if (yAxisType === "time") return parseSecondsForLabel(this.value);
-          if (yAxisType === "timeInMinutes") return parseMinutesForLabel(this.value);
+          if (yAxisType === "timeInSeconds") return parseSecondsForLabel(this.value);
           if (yAxisType === "percentage") return `${this.value}%`;
           return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 2);
         },
@@ -284,8 +284,8 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
           let value;
           if (yAxisType === "time") {
             value = parseSeconds(point.y);
-          } else if (yAxisType === "timeInMinutes") {
-            value = parseMinutesForLabel(point.y);
+          } else if (yAxisType === "timeInSeconds") {
+            value = parseSecondsForLabel(point.y);
           } else if (yAxisType === "percentage") {
             value = `${Number(point.y).toFixed(2)}%`;
           } else {

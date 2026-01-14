@@ -97,7 +97,7 @@ const engagementComparisonConfig = {
     {
       "key": "Average Interaction Time (sec)",
       "label": "Average interaction time",
-      "type": "timeInMinutes",
+      "type": "timeInSeconds",
       "parseType": "weightedAverage",
       "weightKey": "Total Conversations"
     }
