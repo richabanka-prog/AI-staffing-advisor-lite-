@@ -275,6 +275,14 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             />
           </HeaderRight> */}
         </HeaderRow>
+        <div sx={{
+          fontSize: "12px",
+          fontWeight: "400",
+          color: "#718096",
+          fontFamily: "San Francisco",
+        }}>
+          Measures workload efficiency relative to optimal capacity, weighted by portfolio risk and candidate pipeline depth.
+        </div>
       </HeaderSection>
       {tableData?.length > 0 ? (
         <TableContainer>
@@ -295,7 +303,6 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             <TableHeaderWithIcons>
               <TableHeaderText>Utilization</TableHeaderText>
               <HeaderIconContainer>
-                <Icon name="info" style={{ width: "12px", height: "12px", cursor: "pointer" }} />
                 <SortButton onClick={() => handleColumnSort("utilization")}>
                   <SortIcon 
                     isAsc={sortBy.id === "utilization" && sortDirection.utilization === "asc"}
@@ -325,7 +332,6 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             <TableHeaderWithIconsRight>
               <TableHeaderText>Orders</TableHeaderText>
               <HeaderIconContainer>
-                <Icon name="info" style={{ width: "12px", height: "12px", cursor: "pointer" }} />
                 <SortButton onClick={() => handleColumnSort("orders")}>
                   <SortIcon 
                     isAsc={sortBy.id === "orders" && sortDirection.orders === "asc"}
@@ -346,7 +352,6 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             <TableHeaderWithIcons>
               <TableHeaderText>Bandwidth</TableHeaderText>
               <HeaderIconContainer>
-                <Icon name="info" style={{ width: "12px", height: "12px", cursor: "pointer" }} />
                 <SortButton onClick={() => handleColumnSort("bandwidth")}>
                   <SortIcon 
                     isAsc={sortBy.id === "bandwidth" && sortDirection.bandwidth === "asc"}

@@ -6,7 +6,8 @@ export const ViewSelectionContainer = styled.div`
   flex-direction: column;
   flex: 1;
   gap: 1rem;
-  overflow-x: auto;
+  overflow-x: hidden;
+  width: 100%;
 `
 export const Header = styled.div`
   display: flex;
@@ -14,7 +15,8 @@ export const Header = styled.div`
 `
 export const ViewsContainer = styled.div`
   max-height: 40vh;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   min-height: ${props => props.containViews ? "5.5rem" : "0"};
 
   @media screen and ${devices.mobile} {

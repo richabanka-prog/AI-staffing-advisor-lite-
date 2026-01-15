@@ -8,6 +8,7 @@ export const ViewContainer = styled.div`
   cursor: pointer;
   border-radius: 0.3rem;
   padding: 1rem;
+  overflow-x: auto;
   background-color: ${props => props.selected ? "#DFE4FF" : "inherit"};
 
   &:hover {

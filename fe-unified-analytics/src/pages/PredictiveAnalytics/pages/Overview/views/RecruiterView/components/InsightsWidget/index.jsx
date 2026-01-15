@@ -485,7 +485,7 @@ const InsightsWidget = forwardRef(({ data }, ref) => {
             isActive={activeTab === 'risky_jobs'}
             onClick={() => setActiveTab('risky_jobs')}
           >
-            Risky Jobs
+            Risky Orders
           </Tab>
         </TabsContainer>
       </Header>

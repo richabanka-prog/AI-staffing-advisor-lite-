@@ -45,14 +45,15 @@ const MetricContent = styled.div`
 const MetricLabel = styled.div`
   font-size: 14px;
   font-weight: 500;
-  color: #3D4759;
+  color: #718096;
+  font-family: "San Francisco";
 `;
 
 const MetricValue = styled.div`
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   color: #3D4759;
-  line-height: 1;
+  font-family: "San Francisco";
 `;
 
 const EmptyState = styled.div`
@@ -83,7 +84,7 @@ const ClientCategoryWidget = ({ data }) => {
     {
       label: 'Primary clients',
       value: primaryClient,
-      icon: 'building',
+      icon: 'calendar-fill',
       iconColor: '#64748B',
       bgColor: '#F1F5F9',
       width: 22,

@@ -79,7 +79,7 @@ export const CONFIG = {
   "iconWidth": 24,
   "metrics": [
     {
-      "title": "Total active jobs",
+      "title": "Total active orders",
       "iconComponent": WorkOutlineIcon,
       "key": "Total Active Jobs",
       "type": "number"

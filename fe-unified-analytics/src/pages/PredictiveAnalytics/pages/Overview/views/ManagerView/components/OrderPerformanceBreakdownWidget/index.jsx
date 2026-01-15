@@ -262,7 +262,7 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
           <Thead>
             <Tr>
               <Th>{getColumnName()}</Th>
-              <Th>Job count</Th>
+              <Th>Orders count</Th>
               <Th>Avg TTF</Th>
               <Th>Avg fill prob</Th>
               <Th>High risk</Th>

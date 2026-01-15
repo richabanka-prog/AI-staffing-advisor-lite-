@@ -50,7 +50,7 @@ const PriorityActionsWidget = ({ data, config, insightsData, onViewDetails, isLo
         // Determine category based on tags
         let category = "Quick Wins"; // default
         if (tags.includes("Risk")) {
-          category = "Risky Jobs";
+          category = "Risky Orders";
         } else if (tags.includes("Quick Win")) {
           category = "Quick Wins";
         }
