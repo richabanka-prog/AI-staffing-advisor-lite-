@@ -2,6 +2,8 @@ import StatWithColumnChartWidget from "../../../../widgets/common/StatWithColumn
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "trafficByCampaign", localKey: "utmCampaign" },
+  { globalKey: "trafficByMetric", localKey: "visitorsByCampaignParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -77,7 +79,7 @@ export const CONFIG = {
   "title": "Traffic by",
   "optionSelection": true,
   "parsePeriods": true,
-  "plotKey": "Visitors By Campaign",
+  "plotKey": "Visitors",
   "prevCurrentKey": "Prev Current",
   "xAxisKey": "Event Date",
   "chartColor": "#5C6BC0",

@@ -86,16 +86,16 @@ export const CONFIG = {
     },
     {
       "display": "Average engaged sessions per user",
-      "key": "Session Duration per User (in sec)",
+      "key": "Session per User",
     },
     {
       "display": "Average engagement time",
-      "key": "Average engagement time (in sec)",
+      "key": "Average engagement time",
       "type": "time"
     },
     {
       "key": "Bounce Rate",
-      "display": "Average bounce rate",
+      "display": "Bounce Rate",
       "type": "percentage"
     }
   ]

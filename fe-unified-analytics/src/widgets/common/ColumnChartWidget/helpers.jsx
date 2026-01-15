@@ -24,9 +24,9 @@ export const constructChart = ({ data, config, filter, filters }) => {
 
   if (filter) {
     ({ key: yAxisKey, type } = filter);
-  } else if (config?.yAxisKey && config?.type) {
+  } else if (config?.yAxisKey) {
     yAxisKey = config.yAxisKey;
-    type = config.type;
+    type = config?.type || "number";
   } else if (filters?.metrics?.length) {
     xAxisKey = filters?.dimensions[0];
     yAxisKey = filters?.metrics[0];

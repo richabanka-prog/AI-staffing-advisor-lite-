@@ -81,16 +81,16 @@ export const CONFIG = {
   "progressBarColorRequired": true,
   "statsConfig": [
     {
-      "label": "Data completeness",
-      "key": "Data completeness",
+      "label": "Organic",
+      "key": "Conversion Organic",
     },
     {
-      "label": "Engagement activity",
-      "key": "Engagement activity",
+      "label": "Programmatic",
+      "key": "Conversion Programmatic",
     },
     {
-      "label": "Relevance",
-      "key": "Relevance",
+      "label": "CRM",
+      "key": "Conversion Crm",
     }
   ]
 }

@@ -2,7 +2,7 @@ import FunnelWidget from "../../../../widgets/common/FunnelWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "conversionFunnelSource", localKey: "source" },
+  { globalKey: "conversionFunnelSource", localKey: "utmSource" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 

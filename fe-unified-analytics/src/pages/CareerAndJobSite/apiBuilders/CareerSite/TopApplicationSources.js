@@ -2,7 +2,7 @@ import PieChartWidget from "../../../../widgets/common/PieChartWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "breakdownByMetric", localKey: "metric" },
+  { globalKey: "topApplicationSourcesCampaign", localKey: "utmCampaignTopSources" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 

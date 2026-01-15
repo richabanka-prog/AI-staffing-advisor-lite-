@@ -46,7 +46,7 @@ const CampaignMetricsWidget = ({
   const handleCampaignFilterChange = (option) => {
     setSelection(option);
     if (!!option) {
-      Mixpanel.trackEvent("Spend And Impact Option selected", {
+      Mixpanel.trackEvent("Campaign Metrics Option selected", {
         [MIXPANEL_ATTRIBUTES_KEY.WIDGET_NAME]: config?.title,
         [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: config?.screenName || "",
         [MIXPANEL_ATTRIBUTES_KEY.SELECTION_MADE]: option,

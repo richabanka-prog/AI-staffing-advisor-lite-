@@ -2,7 +2,7 @@ import TrafficAndReachWidget from "../../../../widgets/CareerSite/TrafficReach";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "trafficAndReachMetric", localKey: "metric" },
+  { globalKey: "trafficAndReachMetric", localKey: "visitorsParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 

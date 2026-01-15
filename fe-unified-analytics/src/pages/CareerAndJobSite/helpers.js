@@ -98,10 +98,10 @@ const CAREER_SITE_LOCAL_FILTERS = {
   pageWiseMetricsSort: "All",
   talentPoolTrendMetric: "total^_candidates",
   conversionFunnelSource: "-NULL",
-  trafficByCampaign: "All campaigns",
+  trafficByCampaign: "-NULL",
   trafficByMetric: "total^_visitors",
   campaignMetricCampaign: "All campaigns",
-  topApplicationSourcesCampaign: "All campaigns",
+  topApplicationSourcesCampaign: "-NULL",
 }
 
 export const JOB_SITE_LOCAL_FILTERS = {

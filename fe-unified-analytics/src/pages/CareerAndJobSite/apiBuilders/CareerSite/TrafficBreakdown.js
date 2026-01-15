@@ -2,7 +2,7 @@ import BarChartWidget from "../../../../widgets/common/BarChartWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "trafficBreakdownByMedium", localKey: "medium" },
+  { globalKey: "trafficBreakdownByMedium", localKey: "mediumParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 

@@ -59,7 +59,7 @@ const StatWithColumnChartWidget = ({
       selection: selections?.[config?.statTargetFilter],
       filter: config?.statTargetFilter,
     });
-  }, [data, config, selections]);
+  }, [JSON.stringify(data), config, JSON.stringify(selections)]);
 
   const handleFilterChange = (opt, filter) => {
     if (filter?.type !== "trigger") {

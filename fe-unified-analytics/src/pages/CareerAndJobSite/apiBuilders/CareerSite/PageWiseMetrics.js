@@ -2,7 +2,7 @@ import TableWidget from "../../../../widgets/common/TableWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
-  { globalKey: "pageWiseMetricsSort", localKey: "sort" },
+  { globalKey: "pageWiseMetricsSort", localKey: "sortBy" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
@@ -121,19 +121,19 @@ export const CONFIG = {
       "display": "All"
     },
     {
-      "key": "High Bounce Rate",
+      "key": "High bounce rate",
       "display": "High bounce rate"
     },
     {
-      "key": "Low Bounce Rate",
+      "key": "Low bounce rate",
       "display": "Low bounce rate"
     },
     {
-      "key": "High Visitors",
+      "key": "High visitors",
       "display": "High visitors"
     },
     {
-      "key": "Low Visitors",
+      "key": "Low visitors",
       "display": "Low visitors"
     }
   ],
