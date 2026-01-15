@@ -15,7 +15,7 @@ const Fallback = () => {
         <p className="error-description">{CONTENT_TEXT}</p>
         <div className="buttons-container">
           <button className="homepage-button" onClick={logoutAndInvalidate}>
-            Login again
+            Try again
           </button>
         </div>
       </ContentContainer>

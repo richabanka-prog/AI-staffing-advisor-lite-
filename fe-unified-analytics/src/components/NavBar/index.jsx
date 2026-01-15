@@ -45,6 +45,7 @@ import Tooltip from "../common/Tooltip";
 import CustomerSelect from "../../modules/mediaplanner/components/CustomerSelect";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS } from "../../constants/AppConstants";
+import { PERMISSIONS } from "../../constants/Permissions";
 
 const NavBar = ({
   saveViewEnabled = true,
@@ -62,10 +63,15 @@ const NavBar = ({
   let navigate = useNavigate();
   let location = useLocation();
 
-  const { metadata, hierarchy } = useGlobalDataStore(
+  const {
+    hierarchy,
+    dashboards,
+    permissions
+  } = useGlobalDataStore(
     useShallow((state) => ({
-      metadata: state.metadata,
       hierarchy: state.hierarchy,
+      dashboards: state.dashboards,
+      permissions: state.permissions,
     }))
   );
 
@@ -95,7 +101,7 @@ const NavBar = ({
         payload,
         editFilter,
         deleteFilter,
-        dashboards: metadata?.dashboards,
+        dashboards,
         navigate,
       });
       Mixpanel.trackEvent("Saved View Selected", {
@@ -142,7 +148,8 @@ const NavBar = ({
   const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
   const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE
   const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
-  const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (!!metadata?.showInsights || email?.endsWith("@joveo.com"))
+  const showInsightsFeature = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
+  const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (showInsightsFeature || email?.endsWith("@joveo.com"))
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);

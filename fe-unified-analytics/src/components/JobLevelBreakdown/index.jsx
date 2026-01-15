@@ -54,11 +54,11 @@ import {
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../stores/global';
 import { parseColumnsForTable } from '../../pages/Reports/apiHelpers';
 import { parseDateToCurrentTimezone } from '../../utils/dateHelpers';
+import { PERMISSIONS } from '../../constants/Permissions';
 
 const JobLevelBreakdown = ({
   jobGroupDetails,
   advancedFiltersFromParent,
-  showPublisherFilter
 }) => {
   let [searchParams] = useSearchParams()
   let navigate = useNavigate();
@@ -67,8 +67,8 @@ const JobLevelBreakdown = ({
     globalFilters: state.globalFilters
   })))
 
-  const { metadata } = useGlobalDataStore(useShallow((state) => ({
-    metadata: state.metadata,
+  const { permissions } = useGlobalDataStore(useShallow((state) => ({
+    permissions: state.permissions,
   })))
 
   const [advancedFilters, setAdvancedFilters] = useState([])
@@ -79,6 +79,10 @@ const JobLevelBreakdown = ({
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
   const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
+
+  const showPublisherFilter = useMemo(() => {
+    return !!permissions?.includes(PERMISSIONS.PUBLISHER_READ)
+  }, [permissions])
 
   const {
     data: { data: { fields: cifFields } = {} } = {},
@@ -336,7 +340,6 @@ const JobLevelBreakdown = ({
       <AdvancedFilters
         filters={advancedFilterOptions}
         onChange={handleFilterSelection}
-        showPublisherFilter={showPublisherFilter}
         value={advancedFilters}
         disabled={isDataLoading}
       />

@@ -31,7 +31,8 @@ import Mixpanel from '../../../services/MixPanel';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
 import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
 import { useFetchFilters } from '../../../api/detailedInsights';
-import { useFetchWidgetsData } from '../../../api/common';
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from '../../../api/common';
+import { getDashboardIdForProduct } from '../../../utils/helpers';
 
 const DetailedInsightsAPI = ({
   filters,
@@ -45,15 +46,23 @@ const DetailedInsightsAPI = ({
   const [widgetToDownload, setWidgetToDownload] = useState(null)
 
   const {
-    metadata,
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      metadata: state.metadata,
+      dashboards: state.dashboards,
     }))
   );
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
     globalFilters: state.globalFilters
   })))
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
 
   const combinedFilters = useMemo(() => {
     if (!widgetFilters) return null
@@ -77,7 +86,6 @@ const DetailedInsightsAPI = ({
       filters: combinedFilters,
       advancedFilterOptions,
       widgetId: dashboardId,
-      filterWidgetApiKey: metadata?.filterWidgetApiKey
     })
   );
 
@@ -101,11 +109,12 @@ const DetailedInsightsAPI = ({
   })()
 
   const widgets = useMemo(() => {
-    const mainWidget = metadata?.apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId))
-    const widgetList = mainWidget?.detailedInsights || []
-    const widgetMap = getOrderedWidgets(widgetList)
+    if (!widgetList?.length) return []
+    const mainWidget = widgetList?.find(item => item.widgetId.startsWith(dashboardId))
+    const detailedInsightsWidgets = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(detailedInsightsWidgets)
     return widgetMap
-  }, [metadata])
+  }, [JSON.stringify(widgetList), dashboardId])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []

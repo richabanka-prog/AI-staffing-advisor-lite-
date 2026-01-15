@@ -140,7 +140,6 @@ export const buildFilterPayload = ({
   filters,
   widgetId,
   advancedFilterOptions,
-  filterWidgetApiKey
 }) => {
   if (!filters) {
     return {
@@ -156,7 +155,6 @@ export const buildFilterPayload = ({
   return {
     queryKey,
     payload,
-    apiIdentifier: filterWidgetApiKey
   }
 }
 

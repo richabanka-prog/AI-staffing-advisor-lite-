@@ -41,7 +41,6 @@ import {
   DEVICE_SIZES_PX,
   GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
-  EXCHANGE_VISIBILITY,
   PROGRAMMATIC_IDENTIFIERS,
   LOCAL_STORAGE_KEYS,
   DEFAULT_COUNTRY_MAP_AMAZON,
@@ -71,7 +70,7 @@ import {
   JOB_QUALITY_ROUTE_IDENTIFIER,
   PROGRAMMATIC_ROUTE,
 } from "../../constants/AppRoutes";
-import { getSelectionText } from "../../components/NavBarFilter/breadcrumbHelpers";
+import { PERMISSIONS } from "../../constants/Permissions";
 
 export const Programmatic = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -82,14 +81,16 @@ export const Programmatic = () => {
     views,
     products,
     weekStart,
-    metadata
+    metadata,
+    permissions
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       views: state.views,
       products: state.products,
       weekStart: state.weekStart,
-      metadata: state.metadata
+      metadata: state.metadata,
+      permissions: state.permissions
     }))
   );
 
@@ -119,6 +120,10 @@ export const Programmatic = () => {
     globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
   );
 
+  const showPublisherFilter = useMemo(() => {
+    return !!permissions?.includes(PERMISSIONS.PUBLISHER_READ)
+  }, [permissions])
+
   const canShowHeaderContent = useMemo(() => {
     return location?.pathname === PROGRAMMATIC_ROUTE
   }, [location?.pathname])
@@ -126,10 +131,10 @@ export const Programmatic = () => {
   const advancedFilterOptions = useMemo(() => {
     return buildAdvancedFilterOptions({
       globalFilters,
-      publisherFilter: metadata?.showPublisherFilter,
+      publisherFilter: showPublisherFilter,
       cifFields
     })
-  }, [metadata?.showPublisherFilter, cifFields, globalFilters])
+  }, [showPublisherFilter, cifFields, globalFilters])
 
   const combinedFilters = useMemo(() => {
     const email = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL)
@@ -408,7 +413,6 @@ export const Programmatic = () => {
               filters={advancedFilterOptions}
               onChange={handleFilterSelection}
               value={advancedFilters}
-              showPublisherFilter={metadata?.showPublisherFilter}
               className="AdvancedFilters_Main"
               disabled={isDbLoading}
             />
@@ -529,7 +533,6 @@ export const Programmatic = () => {
               <JobLevelBreakdown
                 jobGroupDetails={jobGroupDetails}
                 advancedFiltersFromParent={advancedFilters}
-                showPublisherFilter={metadata?.showPublisherFilter}
               />
             </Dialog>
           </Modal>

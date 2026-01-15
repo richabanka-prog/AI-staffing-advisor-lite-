@@ -156,6 +156,7 @@ import useInterval from '../../utils/useInterval';
 import { useFetchCampaigns, useFetchSuggestions } from '../../api/socialAnalytics';
 import { getItemFromLocalStorage, setItemInLocalStorage } from '../../helpers/localStorageHelpers';
 import { searchHierarchyData } from '../../utils/searchHelpers';
+import { PERMISSIONS } from '../../constants/Permissions';
 
 const Reports = ({
   onAdvancedFilterChange = () => { }
@@ -166,19 +167,16 @@ const Reports = ({
 
   const {
     reports,
-    metadata,
+    permissions,
     hierarchy,
     views,
-    publisherFilter,
   } =
     useGlobalDataStore(
       useShallow((state) => ({
         reports: state.reports,
-        products: state.products,
-        metadata: state.metadata,
         hierarchy: state.hierarchy,
         views: state.views,
-        publisherFilter: state.publisherFilter,
+        permissions: state.permissions,
       }))
     );
 
@@ -223,6 +221,10 @@ const Reports = ({
     CRM_REPORT_TITLE,
     SOCIAL_ANALYTICS_REPORT_TITLE,
   ].includes(selectedTab)
+
+  const showPublisherFilter = useMemo(() => {
+    return !!permissions?.includes(PERMISSIONS.PUBLISHER_READ)
+  }, [permissions])
 
   const {
     data: { data: utms } = {},
@@ -374,7 +376,7 @@ const Reports = ({
 
     const cifs = Object.entries(cifFields || {})
     let jobFilters = [
-      ...getBaseAdvancedFilterOptions(metadata?.showPublisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
+      ...getBaseAdvancedFilterOptions(showPublisherFilter, selectedTab).map(item => ({ ...item, key: item.name, filter: item.field, parseKey: item.name }))
     ]
     const config = REPORTS_CONFIG_MAP[selectedTab]
     if (!config.ADDITIONAL_ADVANCED_FILTERS) {
@@ -397,7 +399,7 @@ const Reports = ({
     if (config.DIMENSIONS) {
       jobFilters = [
         ...jobFilters,
-        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, metadata?.showPublisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
+        ...getDimensionFilters(config.DIMENSIONS, selectedTab === EVENT_REPORT_TITLE ? 0 : 3, showPublisherFilter).filter(item => item.field !== 'ip_report.expanded_job_ref_number').map(item => ({
           ...item,
           key: item.name,
           filter: item.field,
@@ -427,7 +429,7 @@ const Reports = ({
     }
 
     return jobFilters
-  }, [publisherFilter, cifFields, selectedTab, UTMTags, campaigns])
+  }, [showPublisherFilter, cifFields, selectedTab, UTMTags, campaigns])
 
   const tabs = useMemo(() => {
     if (!reports?.length) return []
@@ -435,12 +437,12 @@ const Reports = ({
       if (!reports?.find(report => report?.startsWith(item?.identifier))) {
         return false;
       }
-      if ((item.title === TOTAL_STATS_REPORT_TITLE) && (metadata?.showPublisherFilter === true)) {
+      if ((item.title === TOTAL_STATS_REPORT_TITLE) && (showPublisherFilter === true)) {
         return false;
       }
       return true;
     });
-  }, [metadata, reports]);
+  }, [showPublisherFilter, reports]);
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -547,11 +549,11 @@ const Reports = ({
       }
       dimensions = [...dimensions.slice(0, config.UTM_TAGS_LOCATION), utms, ...dimensions.slice(config.UTM_TAGS_LOCATION)]
     }
-    if (publisherFilter) {
+    if (showPublisherFilter) {
       return dimensions
     }
     return dimensions.filter(dimensionOption => dimensionOption.title.toLowerCase() !== 'publisher')
-  }, [selectedTab, publisherFilter, cifFields, UTMTags, JSON.stringify(campaigns)])
+  }, [selectedTab, showPublisherFilter, cifFields, UTMTags, JSON.stringify(campaigns)])
 
   const columnsSelected = useMemo(() => {
     if (isConversionMetricsEnabled && conversionMetricsStatus !== "success") return null
@@ -572,6 +574,7 @@ const Reports = ({
     conversionMetrics,
     conversionMetricsStatus,
     isConversionMetricsEnabled,
+    showPublisherFilter
   ])
 
   const handleFilterSearchTextChange = ({ filter, searchText }) => {
@@ -749,7 +752,7 @@ const Reports = ({
         if (!cols) {
           const config = REPORTS_CONFIG_MAP[selectedTab]
           const defaultDimensions = config.DEFAULT_COLUMNS.dimensions
-            .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? metadata?.showPublisherFilter : true)
+            .filter(item => item.title.toLocaleLowerCase().startsWith("publisher") ? showPublisherFilter : true)
           const defaultMetrics = config.DEFAULT_COLUMNS.metrics
           const order = parseColumnOrder({ dimensions: defaultDimensions, metrics: defaultMetrics })
           return {
@@ -814,13 +817,13 @@ const Reports = ({
     dimensions,
     conversionMetricsStatus,
     conversionMetrics,
-    publisherFilter,
     location,
     campaignsStatus,
     isConversionMetricsEnabled,
     utmsStatus,
     cifFieldsStatus,
     hierarchy,
+    showPublisherFilter,
   ])
 
   useEffect(() => {

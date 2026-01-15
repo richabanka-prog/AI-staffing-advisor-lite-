@@ -77,6 +77,7 @@ import { useFetchRoadmapFeatures } from "../api/roadmap";
 import { CONVERSATIONAL_BOT_ID } from "../constants/Environment";
 import { getAccessToken } from "../apiHandlers/common";
 import { logoutAndValidate } from "../helpers/authHelpers";
+import { PERMISSIONS } from "../constants/Permissions";
 
 const Pages = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -90,6 +91,7 @@ const Pages = () => {
     hierarchy,
     views,
     additionalDashboards,
+    permissions,
     setUserDetails,
     setProducts,
     setDashboards,
@@ -97,6 +99,7 @@ const Pages = () => {
     setReports,
     setHierarchy,
     setMetadata,
+    setPermissions,
     setViews,
     setWeekStart,
   } = useGlobalDataStore(
@@ -107,6 +110,7 @@ const Pages = () => {
       hierarchy: state.hierarchy,
       views: state.views,
       additionalDashboards: state.additionalDashboards,
+      permissions: state.permissions,
       setUserDetails: state.setUserDetails,
       setProducts: state.setProducts,
       setDashboards: state.setDashboards,
@@ -114,6 +118,7 @@ const Pages = () => {
       setReports: state.setReports,
       setMetadata: state.setMetadata,
       setHierarchy: state.setHierarchy,
+      setPermissions: state.setPermissions,
       setViews: state.setViews,
       setWeekStart: state.setWeekStart,
     }))
@@ -174,7 +179,7 @@ const Pages = () => {
   } = useFetchFilters();
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;
-  const isRoadmapFeatureEnabled = !!userMetadata?.showRoadmapFeature;
+  const isRoadmapFeatureEnabled = !!permissions?.includes(PERMISSIONS.ROADMAP_FEATURE);
 
   const { data: roadmapFeatures } = useFetchRoadmapFeatures({
     disable: !isRoadmapFeatureEnabled,
@@ -274,6 +279,9 @@ const Pages = () => {
   useEffect(() => {
     if (!!userMetadata) {
       setMetadata(userMetadata);
+      if (userMetadata?.permissions) {
+        setPermissions(userMetadata?.permissions);
+      }
     }
   }, [userMetadata]);
 
