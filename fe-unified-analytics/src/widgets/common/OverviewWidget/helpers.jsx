@@ -2,6 +2,7 @@ import { getIconUrl } from "../../../constants/ApiRoutes";
 import { UNITS_CONFIG } from "../../../constants/Units";
 import { parseMinutesForLabel, parseSecondsForLabel } from "../../../utils/dateHelpers";
 import { convertNegativePercentageToPositive, formatNumberThousandSeparatedWithoutCurrency, formatUAData, getCurrencyKey } from "../../../utils/helpers";
+import { SubMetricValueBold } from "./styles";
 
 const getDiffValue = (diffValue, diffType) => {
   if (diffType === "number") return formatNumberThousandSeparatedWithoutCurrency(diffValue, "standard", 0, 0);
@@ -16,8 +17,12 @@ const getSubMetricValue = ({
   type,
 }) => {
   if (!column || !value) return null;
-  return `${formatNumberThousandSeparatedWithoutCurrency(value, 
-    'standard', 2, 2)}% ${suffix}`
+  const percentageValue = `${formatNumberThousandSeparatedWithoutCurrency(value, 'standard', 2, 2)}%`;
+  return (
+    <>
+      <SubMetricValueBold>{percentageValue}</SubMetricValueBold> {suffix}
+    </>
+  );
 }
 
 const getDesciptionFields = (item) => {

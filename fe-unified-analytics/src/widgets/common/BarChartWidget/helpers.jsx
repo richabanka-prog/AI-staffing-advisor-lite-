@@ -21,7 +21,7 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
     chart: {
       type: "bar",
       height: getChartHeight(uiConfig?.width, config, 200, 220, 260),
-      spacing: [0, 0, 0, 0],
+      spacing: [0, 30, 0, 0],
     },
     credits: {
       enabled: false,
@@ -103,6 +103,8 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
           align: 'left',
           verticalAlign: 'middle',
           inside: false,
+          overflow: 'allow',
+          crop: false,
         },
         borderRadius: '3px',
         pointWidth: 20,

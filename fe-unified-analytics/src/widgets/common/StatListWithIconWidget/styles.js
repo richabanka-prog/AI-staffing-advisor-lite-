@@ -22,7 +22,6 @@ export const StatsContainer = styled.div`
   gap: ${(props) => (props.isDescriptionRequired ? "3rem" : "1.3rem")};
   align-items: center;
   flex: 1;
-  overflow-y: scroll;
 
   ${StatsCardContainer} {
     gap: 0.2rem;

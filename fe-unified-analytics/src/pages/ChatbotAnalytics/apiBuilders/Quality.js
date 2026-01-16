@@ -116,7 +116,8 @@ const qualityConfig = {
   "tooltipStyle": {
     backgroundColor: "#FFF",
     arrowColor: "#FFF",
-    color: "#718096"
+    color: "#718096",
+    maxWidth: "180px"
   }
 }
 

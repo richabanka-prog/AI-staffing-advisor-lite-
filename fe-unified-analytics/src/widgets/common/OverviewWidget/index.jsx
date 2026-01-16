@@ -76,7 +76,6 @@ const OverviewWidget = ({ data, config, onDownload }) => {
                         </Tooltip>
                         {item?.subMetricValue && (
                           <SubMetricValue>
-                            {" "}
                             ({item.subMetricValue})
                           </SubMetricValue>
                         )}

@@ -82,7 +82,7 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 const pieChartConfig = {
-  colors: ["#F4A582", "#92C47D"],
+  colors: ["#92C47D","#F4A582"],
   showTitle: false,
   totalLabel: "Total questions",
   innerSize: "70%",
