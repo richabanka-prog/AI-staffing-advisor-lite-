@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const SidebarContainer = styled.div`
   width: ${(props) => (!!props.isExpanded ? "14rem" : "5rem")};
@@ -21,10 +20,6 @@ export const SidebarContainer = styled.div`
   }
 
   .CollapseToggleContainer {
-    display: none;
-  }
-
-  @media screen and ${devices.mobile} {
     display: none;
   }
 `;
@@ -64,10 +59,6 @@ export const Title = styled.span`
   font-weight: 600;
   font-size: 1.1rem;
   color: #3d4759;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
 `;
 export const ContentContainer = styled.div`
   display: flex;

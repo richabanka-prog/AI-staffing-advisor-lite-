@@ -1,6 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
-import { MultiLevelDropdownContainer } from "../common/MultiLevelDropdown/styles";
 
 export const NavbarFilterContainer = styled.div`
   display: flex;
@@ -8,12 +6,6 @@ export const NavbarFilterContainer = styled.div`
   gap: 0.8rem;
   position: relative;
   height: 100%;
-
-  @media screen and ${devices.mobile} {
-    .Navbar__dropdown {
-      display: none;
-    }
-  }
 
   .FilterChangeModal {
     display: flex;
@@ -50,22 +42,12 @@ export const NavbarTextContainer = styled.div`
   &:hover {
     background-color: ${props => props.type === "account" ? "#313557" : "#394281"};
   }
-
-  @media screen and ${devices.mobile} {
-   &:first-child {
-    display: none;
-   }
-  }
 `
 
 export const SelectionText = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
   color: #929AAF;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
 `
 export const LabelContainer = styled.div`
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};

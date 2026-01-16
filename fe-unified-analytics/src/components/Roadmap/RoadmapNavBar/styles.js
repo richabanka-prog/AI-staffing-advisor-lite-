@@ -1,14 +1,9 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const RoadmapNavBarContainer = styled.div`
   display: flex;
   align-items: center;
   padding-left: 2rem;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
 `;
 
 export const RoadmapNavBarHeader = styled.span`

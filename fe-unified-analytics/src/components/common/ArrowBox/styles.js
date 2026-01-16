@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const Box = styled.div`
   width: 17rem;
@@ -64,26 +63,5 @@ export const Box = styled.div`
     border-right: 10px solid #fff;
     border-left: none;
     border-bottom: 10px solid transparent;
-  }
-
-  @media screen and ${devices.mobile} {
-    &.arrow-top {
-      top: calc(100% + 10px);
-      right: 0%;
-      z-index: 2;
-      left: auto;
-    }
-
-    &.arrow-top:after {
-      content: " ";
-      position: absolute;
-      top: -10px;
-      left: auto;
-      right: 20px;
-      border-top: none;
-      border-right: 10px solid transparent;
-      border-left: 10px solid transparent;
-      border-bottom: 10px solid #fff;
-    }
   }
 `;

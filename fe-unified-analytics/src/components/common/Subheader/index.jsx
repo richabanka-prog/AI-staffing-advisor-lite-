@@ -145,7 +145,6 @@ const Subheader = ({
           showDatepicker && (
             <Datepicker
               selected={selectedDate}
-              className="Datepicker__mobile"
               onChange={onDateChange}
               disabled={filtersDisabled}
             />

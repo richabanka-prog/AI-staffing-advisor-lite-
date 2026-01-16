@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 import { JobQualityContainer as JobQualityWidgetContainer } from "../../widgets/Programmatic/JobQualityWidget/styles"
 import { EmptyContainer } from "../../components/common/WidgetEmptyState/styles";
 
@@ -16,12 +15,6 @@ export const JobQualityContainer = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  @media screen and ${devices.mobile} {
-    display: block;
-    padding-left: 1rem;
-    height: inherit;
   }
 `;
 export const Header = styled.div`
@@ -80,11 +73,6 @@ export const InfoContainer = styled.div`
   z-index: 1;
   cursor: default;
   background-color: #ffffff;
-
-  @media screen and ${devices.mobile} {
-    top: 3.2rem;
-    left: -8rem;
-  }
 `;
 export const Arrow = styled.div`
   display: initial;
@@ -98,12 +86,6 @@ export const Arrow = styled.div`
   border-right: 10px solid transparent;
   border-top: 10px solid #e2e8f0;
   transform: rotateZ(90deg);
-
-  @media screen and ${devices.mobile} {
-    top: 1.2rem;
-    transform: rotateZ(0deg);
-    left: 1.8rem;
-  }
 `;
 export const Link = styled.a`
   color: #303f9f;
@@ -149,11 +131,6 @@ export const ScoreContainer = styled.div`
   ${EmptyContainer} {
     min-height: 40vh;
   }
-
-  @media screen and ${devices.mobile} {
-    width: 100%;
-    height: calc(-13rem + 100vh);
-  }
 `;
 export const FiltersContainer = styled.div`
   display: flex;
@@ -164,14 +141,6 @@ export const FiltersContainer = styled.div`
 
   .Job-quality__SearchBox {
     width: 20rem;
-  }
-
-  @media screen and ${devices.mobile} {
-    flex-direction: column-reverse;
-
-    .Job-quality__SearchBox {
-      width: 100%;
-    }
   }
 `;
 export const GroupFilter = styled.button`
@@ -195,10 +164,5 @@ export const GroupFilter = styled.button`
     z-index: 2;
     width: 100%;
     border-radius: 0.3rem;
-  }
-
-  @media screen and ${devices.mobile} {
-    width: 100%;
-    justify-content: center;
   }
 `;

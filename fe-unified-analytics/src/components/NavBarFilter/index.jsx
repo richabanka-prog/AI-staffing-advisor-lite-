@@ -12,7 +12,6 @@ import {
 
 import Icon from "../common/Icon";
 import NavbarFilterDropdown from "./NavbarFilterDropdown";
-import NavbarFilterMobile from "./Mobile";
 import FilterChangeModal from "./FilterChangeModal";
 import MultiLevelDropdown from "../common/MultiLevelDropdown";
 
@@ -26,18 +25,14 @@ import {
   getCurrentLevel,
   getCurrentEntity,
   getInitialNavFilters,
-  isFiltersValid,
   getAccountSubAccountOptions,
   isProductAccessible,
 } from "./helpers";
 import {
-  CRM_IDENTIFIERS,
   DEVICE_SIZES_PX,
-  EXCHANGE_VISIBILITY,
   GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   PROGRAMMATIC_IDENTIFIERS,
-  OVERVIEW_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { hasFilterLevelChanged } from "../../pages/helpers"
 import useDebounce from "../../utils/useDebounce";
@@ -46,7 +41,7 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { getProductMetadata } from "./metadataHelpers";
-import { getBreadcrumbTextGlobal, getSelectionText, getSelectionTextBreadcrumbMobile } from "./breadcrumbHelpers";
+import { getBreadcrumbTextGlobal, getSelectionText } from "./breadcrumbHelpers";
 
 const NavBarFilter = ({
   loadingStates,
@@ -76,7 +71,6 @@ const NavBarFilter = ({
   })))
 
   const [isWebFilterOpen, toggleWebFilter] = useState(false);
-  const [isMobileFilterOpen, toggleMobileFilter] = useState(false);
   const [isAccountsFilterOpen, toggleAccountsFilter] = useState(false)
   const [navFilters, setNavFilters] = useState({
     [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: "",
@@ -250,11 +244,11 @@ const NavBarFilter = ({
   }, [globalFilters, setNavFilters]);
 
   useEffect(() => {
-    if (isWebFilterOpen || isMobileFilterOpen) {
+    if (isWebFilterOpen) {
       setNavFilters(nf => getInitialNavFilters(globalFilters, nf, currentProduct))
       setCurrentEntity(getCurrentEntity(globalFilters, currentProduct))
     }
-  }, [isWebFilterOpen, isMobileFilterOpen, globalFilters, currentProduct, setNavFilters])
+  }, [isWebFilterOpen, globalFilters, currentProduct, setNavFilters])
 
   useEffect(() => {
     const search = () => {
@@ -280,28 +274,6 @@ const NavBarFilter = ({
 
   const { accountSelection, productSelection } = getSelectionText(hierarchy, globalFilters, currentProduct)
   const { productFilterTitle = "", productFilterSelection = "" } = getBreadcrumbTextGlobal({ hierarchy, filters: globalFilters, product: currentProduct, views })
-  const breadCrumbTextMobile = getSelectionTextBreadcrumbMobile({
-    hierarchyData: hierarchy,
-    filters: navFilters,
-    product: currentProduct,
-    selectedAccountOption: accountOptions?.find(
-      (accountOption) => accountOption.id === navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
-    ),
-    currentEntity,
-    clientOptions,
-    campaignOptions,
-    jobGroupOptions,
-    accountOptions,
-    subAccountOptions,
-    siteOptions
-  })
-
-  const entityDropdownOptions = (() => {
-    if (!!searchValue) {
-      return filtersMetadata?.[currentEntity]?.options?.filter(item => item?.value?.toLocaleLowerCase().includes(searchValue?.toLocaleLowerCase())) || []
-    }
-    return filtersMetadata?.[currentEntity]?.options || []
-  })()
 
   const shouldShowViewsDropdown = (() => {
     if (!isProductAccessible({ products, hierarchy, globalFilters, currentProduct })) return false
@@ -338,17 +310,12 @@ const NavBarFilter = ({
                 <NavbarTextContainer>
                   <SelectionText>{productFilterTitle}</SelectionText>
                   <LabelContainer
-                    style={{ pointerEvents: (isWebFilterOpen || isMobileFilterOpen) ? "none" : "auto" }}
+                    style={{ pointerEvents: (isWebFilterOpen) ? "none" : "auto" }}
                     onClick={() => {
-                      if (window.innerWidth <= DEVICE_SIZES_PX.MOBILE) {
-                        toggleMobileFilter(!isMobileFilterOpen)
-                      }
-                      else {
-                        toggleWebFilter(!isMobileFilterOpen)
-                      }
+                      toggleWebFilter(!isWebFilterOpen)
                       setSearchValue("")
                     }}
-                    isOpen={isWebFilterOpen || isMobileFilterOpen}
+                    isOpen={isWebFilterOpen}
                   >
                     <Icon name="navbar-filter" alt="saved reports" />
                     {productFilterSelection}
@@ -379,7 +346,6 @@ const NavBarFilter = ({
             loadingStates={{ ...loadingStates, get: isSearching }}
             onFilterChange={(opt, payload) => {
               if (opt === "select") {
-                toggleMobileFilter(false)
                 toggleWebFilter(false)
               }
               onFilterChange(opt, payload)
@@ -387,37 +353,13 @@ const NavBarFilter = ({
           />
         )
       }
-      {/* <NavbarFilterMobile
-        isOpen={isMobileFilterOpen}
-        currentEntity={currentEntity}
-        filtersMetadata={filtersMetadata}
-        navFilters={navFilters}
-        entityDropdownOptions={entityDropdownOptions}
-        breadCrumbText={breadCrumbTextMobile}
-        searchValue={searchValue}
-        onSearchTextChange={(val) => {
-          setSearchValue(val)
-          if (!!val) {
-            toggleSearching(true)
-          }
-        }}
-        searchResults={searchResults}
-        onSubmitAndCancel={(type) => handleSubmitAndCancel(toggleMobileFilter, type)}
-        loadingStates={{ ...loadingStates, get: isSearching }}
-        onFilterChange={(opt, payload) => {
-          if (opt === "select") {
-            toggleMobileFilter(false)
-          }
-          onFilterChange(opt, payload)
-        }}
-      /> */}
       {
         isFilterChangeModalOpen && (
           <FilterChangeModal
             onClose={() => toggleFilterChangeModal(false)}
             onSubmit={() => {
               toggleFilterChangeModal(false)
-              handleSubmitAndCancel(toggleMobileFilter, "submit", true)
+              handleSubmitAndCancel(toggleWebFilter, "submit", true)
             }}
           />
         )

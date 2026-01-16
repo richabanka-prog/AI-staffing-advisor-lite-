@@ -36,13 +36,10 @@ import {
   WidgetContainer,
   TabContainer,
   DownloadContainer,
-  MobileFiltersContainer,
   TabDropdownContainer,
   TabDropdownButton,
   TabDropdownButtonText,
-  ButtonContainer,
   FiltersContainer,
-  ButtonsDropdownContainer,
   PaginationTextContainer,
   PaginationContainer,
   SelectMoreButtonContainer,
@@ -62,15 +59,12 @@ import JobSponsorshipReport from './JobSponsorship';
 import Expansions from './Expansions';
 import EventReport from './Event';
 import TotalStatsReport from './TotalStats';
-import BottomModal from '../../components/common/BottomModal';
-import ColumnSelectionMobileView from '../../components/ColumnSelection/Mobile';
 import Button from '../../components/common/Button';
 import Pagination from '../../components/common/Pagination';
 import ReportDownloadForm from './ReportDownloadForm';
 import SaveOrSchedule from '../../components/common/SaveSchedule';
 import CareerSiteReport from './CareerSite';
 import Nav from './Nav';
-import TabMobile from './TabMobile';
 import MultiLevelDropdown from '../../components/common/MultiLevelDropdown';
 import DisabledReportState from './DisabledReportState';
 import CRMReport from './CRM';
@@ -200,7 +194,6 @@ const Reports = ({
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false)
   const [isTabDropdownOpen, setIsTabDropdownOpen] = useState(false);
-  const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
   const [isScheduleDownloadOptionsOpen, toggleScheduleDownloadOptions] = useState(false)
   const [scheduleDownloadOption, setScheduleDownloadOption] = useState(SCHEDULE_DOWNLOAD_OPTIONS[0])
   const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false)
@@ -1017,50 +1010,6 @@ const Reports = ({
                 fetchSuggestionsFromParent={selectedTab === SOCIAL_ANALYTICS_REPORT_TITLE}
                 className="AdvancedFilters_Reports"
               />
-              <MobileFiltersContainer viewMode={viewMode}>
-                <ButtonContainer>
-                  <Button
-                    text="Download and schedule"
-                    icon={scheduleDownloadOption?.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name ? (isDownloadingReport ? "loading" : "download") : ""}
-                    type="submit"
-                    className={`Report__button ${isDownloadingReport ? " loading-svg" : ""}`}
-                    onClick={() => {
-                      toggleScheduleDownloadOptions(!isScheduleDownloadOptionsOpen);
-                    }}
-                  />
-                  <Button
-                    icon="arrow-down-solid"
-                    className="Report__button Report__button_dropdown-arrow"
-                    type="submit"
-                    onClick={() => {
-                      toggleScheduleDownloadOptions(!isScheduleDownloadOptionsOpen);
-                    }}
-                  />
-                  {
-                    isScheduleDownloadOptionsOpen && (
-                      <ButtonsDropdownContainer>
-                        {
-                          SCHEDULE_DOWNLOAD_OPTIONS.map(opt => (
-                            <Button
-                              key={opt.name}
-                              text={opt.name}
-                              type="submit"
-                              className="Report__button"
-                              onClick={() => {
-                                if (opt.name === SCHEDULE_DOWNLOAD_OPTIONS[0].name) {
-                                  toggleReportDownloadForm(true)
-                                }
-                                setScheduleDownloadOption(opt)
-                                toggleScheduleDownloadOptions(false)
-                              }}
-                            />
-                          ))
-                        }
-                      </ButtonsDropdownContainer>
-                    )
-                  }
-                </ButtonContainer>
-              </MobileFiltersContainer>
             </LeftFilters>
             <RightFilters>
               <FiltersContainer>
@@ -1082,7 +1031,7 @@ const Reports = ({
               {
                 columnSelectionEnabled &&
                 <SelectColumnButton onClick={() => {
-                  window.innerWidth <= DEVICE_SIZES_PX.MOBILE ? setIsColumnSelectionBottomModalOpen(true) : toggleColumnSelection(!isColumnSelectionOpen)
+                  toggleColumnSelection(!isColumnSelectionOpen)
                 }}
                   disabled={isLoading}
                 >
@@ -1295,30 +1244,6 @@ const Reports = ({
                 toggleReportDownloadForm(false)
               }} />
           </Modal>
-        )
-      }
-      {
-        isTabDropdownOpen && (
-          <TabMobile
-            isOpen={isTabDropdownOpen}
-            onClose={() => setIsTabDropdownOpen(false)}
-          />
-        )
-      }
-      {
-        isColumnSelectionBottomModalOpen && (
-          <BottomModal
-            isOpen={isColumnSelectionBottomModalOpen}
-            onClose={() => setIsColumnSelectionBottomModalOpen(false)}
-          >
-            <ColumnSelectionMobileView
-              dimensions={dimensions}
-              metrics={conversionMetrics}
-              selections={columnsSelected}
-              onSubmit={handleColumnSelection}
-              onClose={() => setIsColumnSelectionBottomModalOpen(false)}
-            />
-          </BottomModal>
         )
       }
     </ReportsContainer >

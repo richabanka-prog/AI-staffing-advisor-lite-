@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { SIZES, devices } from "../../constants/AppConstants";
+import { SIZES } from "../../constants/AppConstants";
 
 export const CustomDashboardsContainer = styled.div`
   flex: 1;
@@ -19,14 +19,6 @@ export const CustomDashboardsContainer = styled.div`
     height: calc(-3.5rem + 100vh);
     width: calc(100% + 7rem);
     margin: 0 1.5rem 0 -3.5rem;
-  }
-
-  @media screen and ${devices.tablet} {
-    .embeddedDashboard {
-      height: calc(-11.5rem + 100vh);
-      width: calc(100% + 4rem);
-      margin: 0px 0rem 0 0;
-    }
   }
 
   @media only screen and (min-width: ${SIZES.TABLET}) and (max-width: 1215px) {

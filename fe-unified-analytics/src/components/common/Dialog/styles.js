@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const DialogContainer = styled.div`
   height: 100vh;
@@ -31,11 +30,6 @@ export const DialogContainer = styled.div`
   }
   @media only screen and (min-width: 1440px) {
     min-width: 80vw;
-  }
-
-  @media only screen and ${devices.mobile} {
-    min-width: 90vw;
-    max-width: 90vw;
   }
 `;
 export const Header = styled.div`

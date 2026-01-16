@@ -12,7 +12,6 @@ import {
 
 import Button from '../Button';
 import Icon from '../Icon';
-import BottomModal from '../BottomModal';
 import SaveFiltersForm from './SaveFilterForm';
 import ScheduleReportForm from './ScheduleReportForm';
 import Modal from '../Modal';
@@ -22,12 +21,11 @@ import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 import { useCreateFilter, useEditFilter } from '../../../api/filters';
 import { REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
-import { DEVICE_SIZES_PX, GLOBAL_FILTER_KEYS } from '../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS } from '../../../constants/AppConstants';
 import { buildPayloadForDownload, parseColumnsForFields, parseColumnsForFilters, parseColumnsForTable, REPORTS_API_CONFIG_MAP } from '../../../pages/Reports/apiHelpers';
 import Mixpanel from '../../../services/MixPanel';
 import { searchHierarchyData } from '../../../utils/searchHelpers';
 import { useEditScheduleReport, useFetchSchedules, useScheduleReport, useScheduleReportForReports } from '../../../api/schedules';
-import { getItemFromLocalStorage } from '../../../helpers/localStorageHelpers';
 import { getStateFromCronExpression } from './ScheduleReportForm/helpers';
 import { buildSchedulePayloadForFilters } from './helpers';
 
@@ -58,7 +56,6 @@ const SaveOrSchedule = ({
   filters,
   schedule,
   mode,
-  reportId,
   onClose
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -67,12 +64,10 @@ const SaveOrSchedule = ({
     hierarchy,
     views,
     reports,
-    metadata,
   } = useGlobalDataStore(useShallow((state) => ({
     hierarchy: state.hierarchy,
     views: state.views,
     reports: state.reports,
-    metadata: state.metadata,
   })))
   const {
     currentProduct,
@@ -96,7 +91,7 @@ const SaveOrSchedule = ({
 
   const {
     data: { data: schedules = [] } = {},
-  } = useFetchSchedules()
+  } = useFetchSchedules({ enabled: isOpen })
 
   const saveSchuduleOptions = useMemo(() => {
     if (!viewMode) {
@@ -327,8 +322,6 @@ const SaveOrSchedule = ({
     return schedules?.some(item => item.name === name)
   }
 
-  const isMobile = window.innerWidth <= DEVICE_SIZES_PX.MOBILE
-
   const selection = searchHierarchyData(hierarchy, globalFilters, currentProduct)
 
   const handleOptionSelect = (option) => {
@@ -377,7 +370,7 @@ const SaveOrSchedule = ({
     return <SaveOrScheduleContainer>
       {
         isScheduleModalOpen && (
-          isMobile ? <BottomModal isOpen onClose={handleScheduleModalClose} style={{ height: "auto" }}>
+          <Modal position="center" className="SaveFilterModal" onClose={handleScheduleModalClose}>
             <ScheduleReportForm
               type={type}
               schedule={schedule}
@@ -389,20 +382,7 @@ const SaveOrSchedule = ({
               onClose={handleScheduleModalClose}
               onSubmit={handleScheduleSubmit}
             />
-          </BottomModal> :
-            <Modal position="center" className="SaveFilterModal" onClose={handleScheduleModalClose}>
-              <ScheduleReportForm
-                type={type}
-                schedule={schedule}
-                checkUniqueness={checkScheduleUniqueness}
-                advancedFilters={advancedFilters}
-                advancedFilterOptions={advancedFilterOptions}
-                showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
-                onClose={handleScheduleModalClose}
-                onSubmit={handleScheduleSubmit}
-              />
-            </Modal>
+          </Modal>
         )
       }
     </SaveOrScheduleContainer>
@@ -462,41 +442,26 @@ const SaveOrSchedule = ({
       }
       {
         isSaveFiltersModalOpen && (
-          isMobile ? <BottomModal isOpen onClose={() => toggleSaveFiltersModal(false)} style={{ height: "auto" }}>
+          <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
             <SaveFiltersForm
               type={type}
               title={saveFilterOption?.title}
               selection={selection}
               filter={filterToEdit}
               checkUniqueness={checkFilterUniqueness}
-              isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               advancedFilters={advancedFilters}
               advancedFilterOptions={advancedFilterOptions}
               showAdvancedFilters={showAdvancedFiltersInForm}
+              isLoading={isCreateFilterLoading || isUpdateFilterLoading}
               onSubmit={handleSaveFilter}
               onClose={() => toggleSaveFiltersModal(false)}
             />
-          </BottomModal> :
-            <Modal position="center" className="SaveFilterModal" onClose={() => toggleSaveFiltersModal(false)}>
-              <SaveFiltersForm
-                type={type}
-                title={saveFilterOption?.title}
-                selection={selection}
-                filter={filterToEdit}
-                checkUniqueness={checkFilterUniqueness}
-                advancedFilters={advancedFilters}
-                advancedFilterOptions={advancedFilterOptions}
-                showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isCreateFilterLoading || isUpdateFilterLoading}
-                onSubmit={handleSaveFilter}
-                onClose={() => toggleSaveFiltersModal(false)}
-              />
-            </Modal>
+          </Modal>
         )
       }
       {
         isScheduleModalOpen && (
-          isMobile ? <BottomModal isOpen onClose={() => toggleScheduleModal(false)} style={{ height: "auto" }}>
+          <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
             <ScheduleReportForm
               type={type}
               selection={selection}
@@ -510,22 +475,7 @@ const SaveOrSchedule = ({
               }}
               onSubmit={handleScheduleSubmit}
             />
-          </BottomModal> :
-            <Modal position="center" className="SaveFilterModal" onClose={() => toggleScheduleModal(false)}>
-              <ScheduleReportForm
-                type={type}
-                selection={selection}
-                checkUniqueness={checkScheduleUniqueness}
-                advancedFilters={advancedFilters}
-                advancedFilterOptions={advancedFilterOptions}
-                showAdvancedFilters={showAdvancedFiltersInForm}
-                isLoading={isScheduleLoading || isEditScheduleLoading || isScheduleReportForReportsLoading}
-                onClose={() => {
-                  toggleScheduleModal(false)
-                }}
-                onSubmit={handleScheduleSubmit}
-              />
-            </Modal>
+          </Modal>
         )
       }
     </SaveOrScheduleContainer>

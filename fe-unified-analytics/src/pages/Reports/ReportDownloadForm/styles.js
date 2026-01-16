@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const ReportDownloadFormContainer = styled.div`
   background-color: #FFFFFF;
@@ -13,9 +12,6 @@ export const ReportDownloadFormContainer = styled.div`
   gap: 1rem;
   overflow-y: visible;
 
-  @media screen and ${devices.mobile} {
-    max-width: 100%;
-  }
 `
 export const Header = styled.div`
   font-size: 1.1rem;
@@ -24,12 +20,6 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  @media screen and ${devices.mobile} {
-    img {
-      display: none;
-    }
-  }
 `
 export const Body = styled.div`
   display: flex;

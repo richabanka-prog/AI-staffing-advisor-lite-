@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const DropdownMenuItemElem = styled.div`
   display: flex;
@@ -72,15 +71,6 @@ export const DropdownSubMenuItemListContainer = styled.div`
 
   &:hover {
     display: block;
-  }
-
-  @media screen and ${devices.mobile} {
-    right: auto;
-    left: 0;
-    z-index: 2;
-    max-height: 16rem;
-    overflow: scroll;
-    width: max-content;
   }
 `;
 

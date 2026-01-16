@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const FallbackContainer = styled.div`
   height: 100vh;

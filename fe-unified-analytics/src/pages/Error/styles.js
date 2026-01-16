@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const ErrorContainer = styled.div`
   height: 100vh;
@@ -40,29 +39,6 @@ export const ErrorContainer = styled.div`
       line-height: 1.5rem;
       margin-left: 0.75rem;
       cursor: pointer;
-    }
-  }
-
-  @media screen and ${devices.mobile} {
-    .page-not-found {
-      font-size: 1.5rem;
-      line-height: 2.5rem;
-      margin-top: 1.2rem;
-      margin-bottom: 1rem;
-    }
-
-    .error-description {
-      margin-top: 0;
-      font-size: 1rem;
-      max-width: 60vw;
-    }
-
-    .buttons-container {
-      margin-top: 1rem;
-    }
-
-    .error-text {
-      margin-top: 1rem;
     }
   }
 `;

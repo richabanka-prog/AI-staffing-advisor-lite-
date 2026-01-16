@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../../../constants/AppConstants";
 import { FilterLabelContainer } from "../../../../../components/common/FilterLabel/styles";
 
 export const DownloadReportContainer = styled.div`

@@ -509,24 +509,9 @@ const MarketInsights = () => {
             displayFormatterHtml={
               (selectedOption) => dropdownFormatter("Category", selectedOption?.value)
             }
-            dropdownButtonStyle={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                ? MULTISELECT_DROPDOWN_BUTTON_STYLE
-                : {
-                  ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                  maxWidth: "100%",
-                  width: "100%",
-                }
-            }
-            dropdownMenuStyle={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                ? MULTISELECT_DROPDOWN_MENU_STYLE
-                : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
-            }
+            dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+            dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
             customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-            style={
-              window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
-            }
           />
           {
             selectedTab === TABS[0].label ? (
@@ -544,24 +529,9 @@ const MarketInsights = () => {
                 displayFormatterHtml={
                   (selectedOption) => dropdownFormatter("Location", selectedOption?.value)
                 }
-                dropdownButtonStyle={
-                  window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                    ? MULTISELECT_DROPDOWN_BUTTON_STYLE
-                    : {
-                      ...MULTISELECT_DROPDOWN_BUTTON_STYLE,
-                      maxWidth: "100%",
-                      width: "100%",
-                    }
-                }
-                dropdownMenuStyle={
-                  window.innerWidth > DEVICE_SIZES_PX.MOBILE
-                    ? MULTISELECT_DROPDOWN_MENU_STYLE
-                    : { ...MULTISELECT_DROPDOWN_MENU_STYLE, width: "100%" }
-                }
+                dropdownButtonStyle={MULTISELECT_DROPDOWN_BUTTON_STYLE}
+                dropdownMenuStyle={MULTISELECT_DROPDOWN_MENU_STYLE}
                 customOptionsContainerStyle={MULTISELECT_OPTIONS_CONTAINER_STYLE}
-                style={
-                  window.innerWidth > DEVICE_SIZES_PX.MOBILE ? {} : { width: "100%" }
-                }
               />
             )
           }

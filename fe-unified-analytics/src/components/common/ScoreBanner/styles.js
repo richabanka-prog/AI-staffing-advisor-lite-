@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const ScoreBannerContainer = styled.div`
 
@@ -41,14 +40,4 @@ export const Banner = styled.div`
     border: 5px solid #353535;
     border-color: ${props => props.type === "original" ? "#3A4BC9 transparent transparent transparent" : "#161E2E transparent transparent transparent"};
     }
-
-    @media only screen and ${devices.mobile} {
-      right: 30%;
-
-      &::after {
-        left: 77%;
-      }
-    }
-  
-
 `

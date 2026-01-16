@@ -1,5 +1,4 @@
 import styled from 'styled-components'
-import { devices } from "../../constants/AppConstants";
 
 export const JgBreakdownContainer = styled.div`
   display: flex;
@@ -8,11 +7,6 @@ export const JgBreakdownContainer = styled.div`
   background: #f5f5f5;
   height: 100%;
   padding: 1.5rem;
-
-  @media only screen and ${devices.mobile} {
-    width: 100vw;
-    height: calc(100vh - 3.5rem);
-  }
 
   @media only screen and (min-width: 736px) and (max-width: 960px) {
     width: 95vw;
@@ -69,11 +63,6 @@ export const JgBreakdownContainer = styled.div`
 export const Header = styled.div`
   display: none;
 
-  @media only screen and ${devices.mobile} {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -95,9 +84,6 @@ export const LoaderContainer = styled.div`
   justify-content: center;
   background: #FFFFFF;
 
-  @media only screen and ${devices.mobile} {
-    flex: 1 1 auto;
-  }
 `;
 export const ReportContainer = styled.div`
   background: #FFFFFF;
@@ -110,21 +96,12 @@ export const ReportContainer = styled.div`
   padding: 0.6rem 0;
   overflow: scroll;
 
-  @media only screen and ${devices.mobile} {
-    overflow: auto;
-    flex: 1 1 auto;
-  }
 `
 export const ReportHeader = styled.div`
   padding: 0 0.6rem;
   display: flex;
   align-items: center;
   gap: 0.6rem;
-
-  @media only screen and ${devices.mobile} {
-    flex-direction: column-reverse;
-    flex: 0 1 auto;
-  }
 
   .Job-breakdown__SearchBox {
     flex: 1;
@@ -144,19 +121,11 @@ export const Button = styled.button`
   gap: 0.9rem;
   cursor: ${props => props.disabled ? "not-allowed" : "pointer"};
 
-  @media only screen and ${devices.mobile} {
-    width: 100%;
-    justify-content: center;
-  }
 `;
 export const TableContainer = styled.div`
   border-bottom: 1px solid #E5E7EB;
   flex: 1;
 
-  @media only screen and ${devices.mobile} {
-    flex: 1 1 auto;
-    overflow-y: auto;
-  }
 `
 export const PaginationContainer = styled.div`
   display: flex;
@@ -165,7 +134,4 @@ export const PaginationContainer = styled.div`
   padding: 0 0.6rem;
   justify-self: flex-end;
 
-  @media only screen and ${devices.mobile} {
-    flex: 0 0 auto;
-  }
 `

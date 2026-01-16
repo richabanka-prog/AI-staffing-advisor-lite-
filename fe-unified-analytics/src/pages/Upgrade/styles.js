@@ -1,15 +1,10 @@
 import styled, { css } from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const UpgradeContainer = styled.div`
   padding: 2rem;
   width: 100%;
   height: calc(100vh - 3.4rem);
   overflow: auto;
-
-  @media screen and ${devices.mobile} {
-    padding: 2rem;
-  }
 `
 export const Wrapper = styled.div`
   display: flex;
@@ -25,11 +20,6 @@ export const HeroContainer = styled.div`
   border-left: none;
   border-right: none;
   border-image: radial-gradient(#9A9A9A, #F1F1F1) 1;
-
-  @media screen and ${devices.mobile} {
-    padding-bottom: 2rem;
-  }
-
 `
 export const TextContainer = styled.div`
   display: flex;
@@ -37,10 +27,6 @@ export const TextContainer = styled.div`
   gap: 0.7rem;
   flex: 3;
   padding: 2rem;
-
-  @media screen and ${devices.mobile} {
-    padding: 0;
-  }
 `
 export const Title = styled.div`
   color: #D4980E;
@@ -65,10 +51,6 @@ export const HeroText = styled.div`
   font-weight: 600;
   font-size: 1.6rem;
   padding-top: 0.8rem;
-
-  @media screen and ${devices.mobile} {
-    padding-top: 0;
-  }
 `
 export const Subtext = styled.div`
   color: #637381;
@@ -89,11 +71,6 @@ export const ImageContainer = styled.div`
   height: 600px;
   padding-right: 2rem;
   border-radius: 0.4rem;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
-
   @keyframes slideVertical { 
     from {
       transform: translateY(0px);
@@ -172,10 +149,6 @@ export const ContentTextContainer = styled.div`
   justify-content: center;
   padding: 1rem 25%;
   text-align: center;
-
-  @media screen and ${devices.mobile} {
-    padding: 0;
-  }
 `
 export const VideoContainer = styled.div`
   flex: 1;

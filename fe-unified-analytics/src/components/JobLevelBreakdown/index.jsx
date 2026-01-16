@@ -29,9 +29,7 @@ import Icon from '../common/Icon';
 import Title from '../common/Title';
 import Modal from '../common/Modal';
 import Pagination from '../common/Pagination';
-import BottomModal from '../common/BottomModal';
 import ColumnSelection from '../ColumnSelection';
-import ColumnSelectionMobileView from '../ColumnSelection/Mobile';
 
 import { GLOBAL_FILTER_KEYS } from "../../constants/AppConstants";
 import {
@@ -78,7 +76,6 @@ const JobLevelBreakdown = ({
   const [searchText, setSearchText] = useState("")
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
-  const [isColumnSelectionBottomModalOpen, setIsColumnSelectionBottomModalOpen] = useState(false);
 
   const showPublisherFilter = useMemo(() => {
     return !!permissions?.includes(PERMISSIONS.PUBLISHER_READ)
@@ -408,24 +405,6 @@ const JobLevelBreakdown = ({
           </Modal>
         )
       }
-      {isColumnSelectionBottomModalOpen && (
-        <BottomModal
-          isOpen={isColumnSelectionBottomModalOpen}
-          onClose={() => {
-            setIsColumnSelectionBottomModalOpen(false)
-          }}
-        >
-          <ColumnSelectionMobileView
-            dimensions={dimensions}
-            metrics={jobMetricKeys}
-            selections={columnsSelected}
-            onSubmit={handleColumnSelection}
-            onClose={() => {
-              setIsColumnSelectionBottomModalOpen(false)
-            }}
-          />
-        </BottomModal>
-      )}
     </JgBreakdownContainer>
   );
 }

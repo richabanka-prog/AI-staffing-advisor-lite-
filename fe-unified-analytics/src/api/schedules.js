@@ -10,14 +10,14 @@ import {
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
-export const useFetchSchedules = () => {
+export const useFetchSchedules = ({ enabled = true }) => {
   return useQuery(
     ['schedules'],
     getScheduledReports,
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+      enabled: enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }

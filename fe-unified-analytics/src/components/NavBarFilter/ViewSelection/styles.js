@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 
 export const ViewSelectionContainer = styled.div`
   display: flex;
@@ -18,10 +17,6 @@ export const ViewsContainer = styled.div`
   overflow-x: hidden;
   overflow-y: auto;
   min-height: ${props => props.containViews ? "5.5rem" : "0"};
-
-  @media screen and ${devices.mobile} {
-   max-height: 50vh;
-  }
 `
 export const EmptyContainer = styled.div`
   display: flex;

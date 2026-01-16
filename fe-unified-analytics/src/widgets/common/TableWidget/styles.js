@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../constants/AppConstants";
 import { EmptyContainer } from "../../../components/common/DataTable/styles";
 import { DropdownContainer } from "../../../components/common/Dropdown/styles";
 
@@ -58,8 +57,4 @@ export const PaginationContainer = styled.div`
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;
-
-  @media only screen and ${devices.mobile} {
-    flex: 0 0 auto;
-  }
 `

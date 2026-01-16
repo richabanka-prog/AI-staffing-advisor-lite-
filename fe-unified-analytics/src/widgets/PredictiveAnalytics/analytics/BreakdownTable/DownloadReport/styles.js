@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../../../constants/AppConstants";
 import { FilterLabelContainer, Text } from "../../../../../components/common/FilterLabel/styles";
 import { Box } from "../../../../../components/common/Tooltip/styles"
 

@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../../../constants/AppConstants";
 
 export const ViewContainer = styled.div`
   display: flex;
@@ -36,10 +35,6 @@ export const Selections = styled.div`
   overflow-x: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-
-  @media screen and ${devices.mobile} {
-   width: 85vw;
-  }
 `
 export const Title = styled.h2`
   color: #475569;

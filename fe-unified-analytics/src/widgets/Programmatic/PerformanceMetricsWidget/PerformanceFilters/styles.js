@@ -1,20 +1,10 @@
 import styled from "styled-components";
-import { devices } from "../../../../constants/AppConstants";
 
 export const PerformanceFiltersContainer = styled.div`
   display: flex;
   border-radius: 0.3rem;
   border: 1px solid #cbd5e0;
   overflow-x: scroll;
-
-  @media screen and ${devices.mobile} {
-    width: 100%;
-    margin-left: 0;
-    border: none;
-    margin-right: 0;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-  }
 `;
 export const Filter = styled.div`
   padding: 0.5rem 1rem;
@@ -31,12 +21,6 @@ export const Filter = styled.div`
 
   &:last-child {
     border-right: none;
-  }
-
-  @media screen and ${devices.mobile} {
-    border: 1px solid #cbd5e0;
-    border-radius: 0.3rem;
-    white-space: nowrap; 
   }
 `;
 export const Text = styled.span`

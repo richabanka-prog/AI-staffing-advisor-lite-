@@ -274,16 +274,14 @@ export const Programmatic = () => {
       setDetailedInsightsDb(null);
       toggleDetailedInsights(false);
       toggleJobBreakdown(false);
-      if (window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
-        setJobGroupDetails(null);
-      }
+      setJobGroupDetails(null);
     };
   }, []);
 
   useEffect(() => {
-    if (!!jobGroupDetails && window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
+    if (!!jobGroupDetails) {
       toggleJobBreakdown(true);
-    } else if (window.innerWidth > DEVICE_SIZES_PX.MOBILE) {
+    } else {
       toggleJobBreakdown(false);
     }
   }, [jobGroupDetails]);

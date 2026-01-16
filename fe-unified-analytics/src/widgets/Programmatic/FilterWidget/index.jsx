@@ -330,7 +330,7 @@ const FilterWidget = ({
                 handleSelect={handleSelect}
                 isPreSelectedItem={isPreSelectedItem}
                 handleRadioButtonSelect={handleRadioButtonSelect}
-                collapsible={window.innerWidth < DEVICE_SIZES_PX.MOBILE}
+                collapsible={false}
               />
             ))
           )

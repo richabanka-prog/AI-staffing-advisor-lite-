@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const ReportsContainer = styled.div`
   height: calc(100vh - 3.5rem);
@@ -15,10 +14,6 @@ export const FilterContainer = styled.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-
-  @media screen and ${devices.mobile} {
-    display: block;
-  }
 `;
 export const LeftFilters = styled.div`
   display: flex;
@@ -40,36 +35,12 @@ export const LeftFilters = styled.div`
   .Multiselect {
     top: 4rem !important;
   }
-
-  @media screen and ${devices.mobile} {
-    display: block;
-
-    .SearchFilter {
-      top: 2.5rem !important;
-    }
-
-    .ExtendedFilter {
-      top: 2.5rem !important;
-    }
-
-    .Multiselect {
-      top: 2.5rem !important;
-    }
-  }
 `;
 export const RightFilters = styled.div`
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
   align-items: stretch;
-
-  @media screen and ${devices.mobile} {
-    display: block;
-
-    .Report__button {
-      display: none;
-    }
-  }
 
   .Report__button {
     padding: 0.5rem 0.8rem;
@@ -79,10 +50,6 @@ export const FiltersContainer = styled.div`
   display: flex;
   align-items: stretch;
   gap: 0.5rem;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
 
   .Report__button {
     padding: 0.5rem 0.8rem;
@@ -126,11 +93,6 @@ export const SelectColumnButton = styled.button`
     transition: box-shadow 0.3s;
     transform: scale(${(props) => (props.disabled ? "1" : "1.02")});
   }
-
-  @media screen and ${devices.mobile} {
-    margin-top: 0.75rem;
-    width: 100%;
-  }
 `;
 export const Content = styled.div`
   padding: 2rem;
@@ -140,10 +102,6 @@ export const Content = styled.div`
   gap: 1rem;
   flex : 1;
   overflow: auto;
-
-  @media screen and ${devices.mobile} {
-    padding: 2rem 1rem;
-  }
 `;
 export const WidgetContainer = styled.div`
   overflow-y: scroll;
@@ -158,10 +116,6 @@ export const TabContainer = styled.div`
   a {
     text-decoration: none;
   }
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
 `;
 export const DownloadContainer = styled.div`
   display: flex;
@@ -169,10 +123,6 @@ export const DownloadContainer = styled.div`
   justify-content: space-between;
   flex: 0 0 3rem;
   gap: 1rem;
-
-  @media screen and ${devices.mobile} {
-    display: none;
-  }
 
   @keyframes rotate {
     from {
@@ -202,57 +152,6 @@ export const PaginationContainer = styled.div`
   align-items: center;
   gap: 1rem;
 `
-export const MobileFiltersContainer = styled.div`
-  display: none;
-
-  button:nth-child(2) {
-    flex: 1;
-    width: auto;
-  }
-
-  .Report__button {
-    padding: 0.5rem 0.8rem;
-    justify-content: center;
-  }
-
-  .Report__button-img-filter {
-    img {
-      filter: invert(75%);
-    }
-  }
-
-  @keyframes rotate {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  .loading-svg {
-    img {
-      animation: rotate 3s linear infinite;
-    }
-  }
-
-  .Report__button_dropdown {
-    padding: 0.8rem 0.8rem !important;
-  }
-
-  @media screen and ${devices.mobile} {
-    display: flex;
-    flex: 1;
-    gap: 0.5rem;
-    justify-content: ${props => !!props.viewMode ? "space-between" : "flex-end"};
-    margin-top: 0.75rem;
-    margin-bottom: 0.75rem;
-
-    button {
-      font-size: 0.7rem;
-    }
-  }
-`;
 
 export const ButtonContainer = styled.div`
   display: flex;
@@ -293,14 +192,6 @@ export const ButtonsDropdownContainer = styled.div`
 
 export const TabDropdownContainer = styled.div`
   display: none;
-
-  @media screen and ${devices.mobile} {
-    display: block;
-    border: 1px solid var(--Neutral-300, #e2e6f1);
-    background: var(--White, #fff);
-    box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.04);
-    cursor: pointer;
-  }
 `;
 
 export const Arrow = styled.div`
