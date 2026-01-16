@@ -168,6 +168,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
     },
     plotOptions: {
       column: {
+        minPointLength: 3,
         dataLabels: {
           enabled: !!config.showDataLabels,
           useHTML: true,

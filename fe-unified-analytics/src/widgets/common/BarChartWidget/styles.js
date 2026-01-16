@@ -23,7 +23,9 @@ export const ChartContainer = styled.div`
 
 `
 export const LabelText = styled.p`
-  color: #718096;
-  font-size: 0.8rem;
-  font-weight: 400;
+ color: #3D4759;
+ font-size: 12px;
+ font-weight: 500;
+ line-height: 18px;
+ word-wrap: break-word;
 `

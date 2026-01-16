@@ -107,14 +107,16 @@ export const TooltipText = styled.div`
 `;
 
 export const SubMetricValue = styled.span`
-  font-size: 14px;
-  font-weight: 500;
-  color: #373F50;
-  line-height: 20px;
+  color: #718096;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  word-wrap: break-word;
 `;
 
 export const StatValueContainer = styled.div`
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: end;
   gap: 0.25rem;
 `;

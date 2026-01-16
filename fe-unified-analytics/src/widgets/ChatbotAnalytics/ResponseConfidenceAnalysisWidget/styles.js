@@ -27,7 +27,7 @@ export const Body = styled.div`
 export const ChartsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
   height: 100%;
 `;
 
@@ -119,4 +119,9 @@ export const Footer = styled.div`
 `;
 export const DetailedInsightsContainer = styled.div`
   position: relative;
+`;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 `;

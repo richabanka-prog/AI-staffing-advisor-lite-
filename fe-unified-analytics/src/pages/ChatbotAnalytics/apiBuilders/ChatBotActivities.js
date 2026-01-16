@@ -77,10 +77,12 @@ const chatbotActivitiesConfig = {
   "optionSelection": true,
   "xAxisKey": "Event",
   "yAxisKey": "Event Count",
+  "yAxisPercentageKey": "Event Count Percent",
   "colors": [
       "#525DC2"
   ],
-  "chartHeight": 250
+  "chartHeight": 250,
+  "showDataLabels": true
 }
 
 export const CHATBOT_ACTIVITIES_CONFIG_MAP = {

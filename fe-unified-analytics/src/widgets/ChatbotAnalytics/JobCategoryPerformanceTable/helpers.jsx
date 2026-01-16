@@ -14,11 +14,8 @@ const NUMBER_TYPES = ["number", "percentage", "currency"];
 const DEFAULT_COLUMNS = [
   { title: "Job category", key: "Job Category", type: "text", size: 250 },
   { title: "Conversations", key: "Conversations", type: "number", size: 150 },
-  // { title: "Questions Answered", key: "Questions Answered", type: "number", size: 150 },
   { title: "Apply start", key: "Apply Start", type: "number", size: 150 },
   { title: "Apply finish", key: "Apply Finish", type: "number", size: 150 },
-  { title: "Interviews scheduled", key: "Interviews Scheduled", type: "number", size: 150 },
-  { title: "Time saved", key: "Time saved (sec)",  type: "time", subMetricKey: "Time Saved Percent", subMetricType: "percentage", size: 120 },
 ];
 
 export const getColumns = (config, data) => {

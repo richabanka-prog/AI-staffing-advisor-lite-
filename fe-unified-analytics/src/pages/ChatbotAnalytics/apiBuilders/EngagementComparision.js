@@ -1,5 +1,6 @@
 import EngagementComparisionWidget from "../../../widgets/ChatbotAnalytics/EngagementComparisionWidget";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import LineChartWidget from "../../../widgets/common/LineChartWidget";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
@@ -75,7 +76,10 @@ export const buildFilterProps = ({ filters, config }) => {
 const engagementComparisonConfig = {
   "showTitle": true,
   "title": "Compare engagement by",
-  "metrics": [
+  "xAxisKey": "Period Type",
+  "color": "#525DC2",
+  "secondsDecimalPlaces": 0,
+  "filters": [
     {
       "key": "Applies",
       "label": "Applications",
@@ -89,15 +93,16 @@ const engagementComparisonConfig = {
       "parseType": "sum"
     },
     {
-      "key": "Interviews Scheduled",
-      "label": "Interviews scheduled",
-      "type": "number",
-      "parseType": "sum"
-    },
-    {
       "key": "Average Interaction Time (sec)",
       "label": "Average interaction time",
-      "type": "timeInSeconds",
+      "type": "time",
+      "parseType": "weightedAverage",
+      "weightKey": "Total Conversations"
+    },
+    {
+      "key": "Time to complete (sec)",
+      "label": "Time to complete application",
+      "type": "time",
       "parseType": "weightedAverage",
       "weightKey": "Total Conversations"
     }
@@ -126,16 +131,10 @@ const engagementComparisonConfig = {
       "localKey": "weekStartDay"
     }
   ],
-  "channelColors": {
-    "web": "#7681E8",
-    "sms": "#649EF5",
-    "whatsapp": "#C5E08C"
-  },
-  "strokeWidth": 2,
-  "dateKey": "Period Type",
-  "channelKey": "Channel",
-  "barChartTitle": "Compare",
-  "lineChartTitle": "Trend analysis"
+  "showFilters": true,
+  "showDayFilters": true,
+  "chartHeight": 240,
+  "spacingTop": 20
 }
 
 export const ENGAGEMENT_COMPARISION_CONFIG_MAP = {
@@ -143,7 +142,7 @@ export const ENGAGEMENT_COMPARISION_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: EngagementComparisionWidget,
+  Component: LineChartWidget,
   downloadedFileName: "Compare engagement",
   config: engagementComparisonConfig
 }

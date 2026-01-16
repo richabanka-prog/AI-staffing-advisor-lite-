@@ -86,16 +86,17 @@ const pieChartConfig = {
   showTitle: false,
   totalLabel: "Total questions",
   innerSize: "70%",
-  value1Key: "Qna Answer Low Confidence",
-  value2Key: "Qna Answer High Confidence",
+  value1Key: "Questions covered",
+  value2Key: "Questions uncovered",
   orientation: "vertical",
 }
 
 const lineChartConfig = {
   showTitle: true,
-  title: "Low confidence responses over time",
+  title: "Questions not covered by the knowledge base over time",
   xAxisKey: "Period Type",
-  yAxisKey: "Qna Answer Low Confidence",
+  yAxisKey: "Questions uncovered",
+  yAxisLabel: "Questions uncovered",
   color: "#6E78D9",
   strokeWidth: 2,
   dayFilters: [
@@ -123,12 +124,19 @@ const lineChartConfig = {
 
 const tableConfig = {
       "showTitle": true,
-      "title": "Low confidence questions",
+      "title": "Questions not covered by the knowledge base",
       "pageSize": 5,
+      "tooltipStyle": {
+        "backgroundColor": "#FFF",
+        "arrowColor": "#FFF",
+        "color": "#718096",
+        "position": "bottom"
+      },
       "columns": [
         {
-          "title": "Questions",
-          "key": "Questions",
+          "title": "Questions theme",
+          "infoText": "AI-generated summary of similar questions asked by candidates.",
+          "key": "Questions Theme",
           "type": "text",
           "size": 300,
         },
@@ -167,7 +175,7 @@ export const RESPONSE_CONFIG_DETAILED_INSIGHT_CONFIG_MAP = {
    lineChart: LineChartWidget,
    tableWidget: LowConfidenceTableWidget,
   },
-  downloadedFileName: "Response Confidence Analysis",
+  downloadedFileName: "Knowledge base coverage analysis",
   config: {
     pieChart: pieChartConfig,
     lineChart: lineChartConfig,

@@ -22,13 +22,13 @@ export const getLegends = ({ data, config }) => {
    return [
      {
        color: colors[0],
-       label: "Questions answered with low confidence",
+       label: "Questions covered by the knowledge base",
        value: value1DataSum,
        percentage: value1DataPercentage,
      },
      {
        color: colors[1],
-       label: "Questions answered with high confidence",
+       label: "Questions not covered by the knowledge base",
        value: value2DataSum,
        percentage: value2DataPercentage,
      }
@@ -55,13 +55,13 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
       colorByPoint: true,
       data: [
         {
-          name: "Low confidence",
+          name: "Questions covered",
           y: value1DataSum,
           percentage: value1DataPercentage,
           color: colors[0],
         },
         {
-          name: "High confidence",
+          name: "Questions uncovered",
           y: value2DataSum,
           percentage: value2DataPercentage,
           color: colors[1],
@@ -75,7 +75,7 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
       type: "pie",
       height: getChartHeight(uiConfig?.width, config, 120, 180, 180),
       width: config?.width || 180,
-      spacing: [-20, 0 , 0 ,0]
+      spacing: [10, 0 , 0 ,0]
     },
     title: {
       text: null,

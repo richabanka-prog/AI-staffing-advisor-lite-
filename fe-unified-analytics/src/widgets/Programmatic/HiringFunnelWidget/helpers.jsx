@@ -55,7 +55,6 @@ export const parseFunnelData = (data, config, sortOrder) => {
       return indexA - indexB;
     });
   }
-  console.log({ data });
   return {
     stats: data.map((item) => ({
       title: item[config.titleKey],
@@ -68,6 +67,7 @@ export const parseFunnelData = (data, config, sortOrder) => {
           ? `${item[config.dropKey]} drop`
           : item[config.dropKey]
         : item?.[config.dropKey],
+      conversion: config?.conversionKey && item?.[config.conversionKey] ? `${item?.[config.conversionKey]} conversion` : null,
       diffIcon: getDiffIcon(item?.[config?.diffKey]),
       diffValue: `${
         item?.[config?.diffKey]

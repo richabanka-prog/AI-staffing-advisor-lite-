@@ -14,7 +14,8 @@ import {
   LegendsContainer,
   Value,
   Footer,
-  DetailedInsightsContainer
+  DetailedInsightsContainer,
+  TitleContainer
 } from './styles';
 import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
@@ -22,6 +23,8 @@ import { constructPieChartOptions, constructLineChartOptions, getLegends } from 
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 import DetailedInsights from '../../../components/common/DetailedInsights';
 import WidgetDownload from '../../../components/common/WidgetDownload';
+import Tooltip from '../../../components/common/Tooltip';
+import Icon from '../../../components/common/Icon';
 
 const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedInsights , filters, onDownload }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
@@ -46,7 +49,14 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedIn
   return (
     <ResponseConfidenceAnalysisWidgetContainer>
       <HeaderContainer>
-        {config?.showTitle && <Title text={config?.title || ""} />}
+        <TitleContainer>
+          {config?.showTitle && <Title text={config?.title || ""} />}
+          {!!config?.infoText && (
+            <Tooltip text={config?.infoText} position={config?.tooltipStyle?.position} tooltipStyle={config?.tooltipStyle}>
+              <Icon name="info" height={14} width={14} />
+            </Tooltip>
+          )}
+        </TitleContainer>
         {
           (!!onDownload) && (
             <WidgetDownload onDownload={onDownload} />

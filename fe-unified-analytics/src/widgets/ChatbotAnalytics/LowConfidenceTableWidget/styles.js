@@ -79,3 +79,8 @@ export const Note = styled.p`
   font-weight: 400;
   color: #6A7185;
 `
+export const ColumnTitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;

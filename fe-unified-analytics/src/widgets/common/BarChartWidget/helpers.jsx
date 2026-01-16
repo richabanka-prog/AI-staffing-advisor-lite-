@@ -14,7 +14,7 @@ const getCategories = (data, config) => {
 export const constructChartOptions = ({ data, config, uiConfig }) => {
   if (!config || !data?.length) return null
 
-  const { xAxisKey, yAxisKey } = config
+  const { xAxisKey, yAxisKey, yAxisPercentageKey } = config
   const categories = getCategories(data, config)
 
   return {
@@ -93,10 +93,16 @@ export const constructChartOptions = ({ data, config, uiConfig }) => {
           enabled: !!config.showDataLabels,
           useHTML: true,
           formatter: function () {
+            const percentageValue = data?.[this.point.index]?.[yAxisPercentageKey];
             return renderToStaticMarkup(
-              <LabelText>{this.name}</LabelText>
+              <LabelText>
+                {percentageValue ? `${percentageValue.toFixed(0)}%` : null}
+              </LabelText>
             );
           },
+          align: 'left',
+          verticalAlign: 'middle',
+          inside: false,
         },
         borderRadius: '3px',
         pointWidth: 20,

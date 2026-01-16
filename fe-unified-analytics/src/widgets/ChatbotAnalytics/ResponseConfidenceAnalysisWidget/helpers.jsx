@@ -23,13 +23,13 @@ export const getLegends = ({ data, config }) => {
    return [
      {
        color: colors[0],
-       label: "Questions answered with low confidence",
+       label: "Questions covered by the knowledge base",
        value: value1DataSum,
        percentage: value1DataPercentage,
      },
      {
        color: colors[1],
-       label: "Questions answered with high confidence",
+       label: "Questions not covered by the knowledge base",
        value: value2DataSum,
        percentage: value2DataPercentage,
      }
@@ -56,13 +56,13 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
       colorByPoint: true,
       data: [
         {
-          name: "Low confidence",
+          name: "Questions covered",
           y: value1DataSum,
           percentage: value1DataPercentage,
           color: colors[0],
         },
         {
-          name: "High confidence",
+          name: "Questions uncovered",
           y: value2DataSum,
           percentage: value2DataPercentage,
           color: colors[1],
@@ -74,9 +74,9 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
   return {
     chart: {
       type: "pie",
-      height: getChartHeight(uiConfig?.width, config, 120, 180, 180),
-      width: 280,
-      spacing: [0, 40, 0, 50],
+      height: getChartHeight(uiConfig?.width, config, 120, 180, 160),
+      width: 200,
+      spacing: [0, 40, 0, 0],
     },
     title: {
       text: null,
@@ -191,6 +191,7 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
           fontSize: '12px',
         },
         formatter: function () {
+          if (config?.yAxisType === "percentage") return `${this.value*100}%`;
           return this.value + (config?.yAxisSuffix || '');
         },
       },
@@ -231,12 +232,12 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
         });
         const year = d.getUTCFullYear();
         const formattedDate = `${day} ${month}, ${year}`;
-        const value = this.y.toFixed(1) + (config?.yAxisSuffix || '');
+        const value = config?.yAxisType === "percentage" ? `${(this.y*100).toFixed(2)}%` : this.y.toFixed(1) + (config?.yAxisSuffix || '');
 
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
-            label="Low confidence"
+            label="Questions uncovered"
             value={value}
           />
         );
@@ -266,7 +267,7 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
     },
     series: [
       {
-        name: config?.title || "Low confidence",
+        name: config?.title || "Questions uncovered",
         data: data.map((item) => ({
           x: Date.parse(item[config.xAxisKey]),
           y: item[config.yAxisKey],

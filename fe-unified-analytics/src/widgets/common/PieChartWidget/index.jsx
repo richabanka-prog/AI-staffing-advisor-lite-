@@ -30,9 +30,9 @@ const PieChartWidget = ({ config, data, uiConfig }) => {
 
   return (
     <PieChartWidgetContainer>
-      <HeaderContainer>
+      {config?.showTitle && <HeaderContainer>
         {config?.showTitle && <Title text={config?.title || ""} />}
-      </HeaderContainer>
+      </HeaderContainer>}
       <Body>
        {!!data?.length && <ChartsContainer>
           <PieChartSection orientation={config?.orientation || "row"}>

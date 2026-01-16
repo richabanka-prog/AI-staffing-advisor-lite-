@@ -103,14 +103,6 @@ const qualityConfig = {
       "infoText": "Percentage of conversations where the chatbot successfully helped candidates complete an application, schedule an interview, or get answers."
     },
     {
-      "title": "Questions answered",
-      "valueKey": "Questions Answered",
-      "descriptionKey": "Questions Answered Diff",
-      "icon": "CRM__relevant",
-      "type": "number",
-      "diffType": "percentage"
-    },
-    {
       "title": "Average response time",
       "valueKey": "Avg Response Time (sec)",
       "descriptionKey": "Avg Response Time Diff",

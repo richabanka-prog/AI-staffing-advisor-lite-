@@ -80,7 +80,6 @@ const conversionFunnelConfig = {
        "titleKey": "Funnel Metrics",
        "statKey": "Funnel Value",
        "conversionKey": "Conversion from previous state",
-       "dropKey": "Drop from previous state",
        "diffSuffix": "from previous period",
        "diffKey": "Funnel Value Diff",
        "infoTextKey": "Metrics Info"
@@ -88,6 +87,7 @@ const conversionFunnelConfig = {
    "viewMore": false,
    "prevCurrentKey": "Prev Current",
    "showDiff" : true,
+   "showConversion": true,
    "tooltipStyle": {
     backgroundColor: "#FFF",
     arrowColor: "#FFF",

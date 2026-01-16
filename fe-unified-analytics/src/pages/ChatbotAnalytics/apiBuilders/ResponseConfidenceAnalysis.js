@@ -73,7 +73,14 @@ export const buildFilterProps = ({ filters, config }) => {
 
 const responseConfidenceAnalysisConfig = {
   showTitle: true,
-  title: "Response confidence analysis",
+  title: "Knowledge base coverage analysis",
+  infoText: "Analysis of how many user questions could and could not be answered by the chatbot based on current knowledge base.",
+  tooltipStyle: {
+    backgroundColor: "#FFF",
+    arrowColor: "#FFF",
+    color: "#718096",
+    position: "bottom"
+  },
   viewMore: true,
   widgetId: WIDGET_IDENTIFIER,
   pieChartConfig: {
@@ -81,21 +88,24 @@ const responseConfidenceAnalysisConfig = {
     showTitle: false,
     totalLabel: "Total questions",
     innerSize: "70%",
-    value1Key: "Qna Answer Low Confidence",
-    value2Key: "Qna Answer High Confidence",
+    value1Key: "Questions covered",
+    value1PercentageKey: "Questions covered percent",
+    value2Key: "Questions uncovered",
+    value2PercentageKey: "Questions uncovered percent",
   },
   
   lineChartConfig: {
     showTitle: true,
-    title: "Low confidence responses over time",
+    title: "Uncovered questions over time",
     xAxisKey: "Event Date",
-    yAxisKey: "Qna Answer Low Confidence",
+    yAxisKey: "Questions uncovered percent",
+    yAxisType: "percentage",
     color: "#6E78D9",
     strokeWidth: 2,
     showTotalStat: false,
     showBottomStats: false,
     yAxisSuffix: "%",
-    chartHeight: 150,
+    chartHeight: 120,
   }
 }
 
@@ -105,6 +115,6 @@ export const RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: ResponseConfidenceAnalysisWidget,
-  downloadedFileName: "Response Confidence Analysis",
+  downloadedFileName: "Knowledge base coverage analysis",
   config: responseConfidenceAnalysisConfig
 }

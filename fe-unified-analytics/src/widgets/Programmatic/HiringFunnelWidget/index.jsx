@@ -102,10 +102,10 @@ const HiringFunnelWidget = ({
                         <>
                           <ValueContainer>
                             <Value>{stat.value.toLocaleString("en-US")}</Value>
-                            {index !== 0 && !!stat.drop && (
+                            {index !== 0 && (!!stat.drop || !!stat.conversion) && (
                               <DropContainer>
-                                <Icon name="arrow-down-red" />
-                                <DropValue>{stat?.drop}</DropValue>
+                                {!config?.showConversion ? <Icon name="arrow-down-red" /> : null}
+                                <DropValue>{config?.showConversion ? stat?.conversion : stat?.drop}</DropValue>
                               </DropContainer>
                             )}
                           </ValueContainer>

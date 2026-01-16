@@ -116,7 +116,7 @@ const candidateExperienceQualityConfig = {
   ],
   "showFilters": true,
   "showDayFilters": true,
-  "chartHeight": 400,
+  "chartHeight": 300,
   "spacingTop": 40,
   "filterTargets": [
     {
