@@ -38,9 +38,12 @@ const StatListWidget = ({
                   const isEvenPosition = (index + 1) % 2 === 0;
                   const backgroundColor = isEvenPosition ? '#F7FAFC' : undefined;
                   
+                  // Handle change object (new format) or string (old format)
+                  const changeValue = typeof item.change === 'object' ? item.change?.value : item.change;
+                  const changeIcon = typeof item.change === 'object' ? item.change?.icon : item.changeIcon;
+                  
                   // Use subtext from API data
                   const subtext = item.subtext;
-                  const changeIcon = item.changeIcon;
 
                   return (
                     <Card
@@ -50,7 +53,7 @@ const StatListWidget = ({
                       title={item.title}
                       value={item.value}
                       subtext={subtext}
-                      change={item.change}
+                      change={changeValue}
                       changeIcon={changeIcon}
                       iconHeight={config?.iconHeight || 24}
                       iconWidth={config?.iconWidth || 24}

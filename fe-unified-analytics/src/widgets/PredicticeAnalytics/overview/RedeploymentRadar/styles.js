@@ -215,6 +215,7 @@ export const RecruiterLabel = styled.span`
   display: flex;
   align-items: center;
   gap: 4px;
+  min-width: fit-content;
 `;
 
 export const ArrowIconContainer = styled.div`

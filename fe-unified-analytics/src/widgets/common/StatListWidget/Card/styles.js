@@ -3,11 +3,11 @@ import styled from "styled-components";
 export const CardContainer = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 32px;
   align-items: flex-start;
-  padding: 24px;
+  padding: 20px 24px;
   flex: 1;
-  min-height: 200px;
+  // min-height: 200px;
   border-right: 1px solid #F1F5F9;
   background-color: ${props => props.backgroundColor || 'transparent'};
 
@@ -29,7 +29,7 @@ export const BottomSection = styled.div`
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  margin-top: auto;
+  gap: 4px;
 `;
 
 export const ValueWrapper = styled.div`
@@ -44,7 +44,6 @@ export const SubtextWrapper = styled.div`
   align-items: center;
   min-height: 20px;
   width: 100%;
-  margin-top: 4px;
 `;
 
 export const IconWrapper = styled.div`
@@ -54,19 +53,20 @@ export const IconWrapper = styled.div`
 `;
 
 export const Title = styled.h4`
-  color: #374151;
+  color: #3D4759;
   font-size: 14px;
   font-weight: 500;
-  margin: 0;
-  line-height: 1.4;
+  line-height: 1.6;
+  font-family: 'San Francisco', sans-serif;
 `;
 
 export const Value = styled.h2`
-  color: #3D4759;
+  color: #1A202C;
   font-size: 20px;
   font-weight: 600;
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.6;
+  font-family: 'San Francisco', sans-serif;
 `;
 
 export const SubtextContainer = styled.div`
@@ -79,5 +79,6 @@ export const Subtext = styled.span`
   color: #718096;
   font-size: 12px;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.6;
+  font-family: 'San Francisco', sans-serif;
 `;

@@ -67,7 +67,8 @@ const Overview = ({
     }))
   );
 
-  const [localFilters, setLocalFilters] = useState(null)
+  // Initialize with defaults so filters work on first load and when navigating back
+  const [localFilters, setLocalFilters] = useState(() => getLocalFilters())
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"

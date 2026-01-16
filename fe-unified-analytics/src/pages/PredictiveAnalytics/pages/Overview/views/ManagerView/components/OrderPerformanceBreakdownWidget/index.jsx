@@ -140,10 +140,11 @@ const RiskBadge = styled.span`
   display: inline-block;
   padding: 4px 12px;
   border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   background-color: ${props => props.bgColor};
   color: ${props => props.color};
+  font-family: 'San Francisco', sans-serif;
 `;
 
 const EmptyState = styled.div`
@@ -186,17 +187,29 @@ const OrderPerformanceBreakdownWidget = ({ data }) => {
   const getRiskBadgeStyle = (riskPct) => {
     const percentage = riskPct * 100;
     
-    if (percentage <= 20) {
-      return { bgColor: '#D1FAE5', color: '#065F46' };
-    } else if (percentage <= 40) {
-      return { bgColor: '#D1FAE5', color: '#16A34A' };
-    } else if (percentage <= 60) {
-      return { bgColor: '#FED7AA', color: '#EA580C' };
-    } else if (percentage <= 80) {
-      return { bgColor: '#FED7AA', color: '#C2410C' };
-    } else {
-      return { bgColor: '#FEE2E2', color: '#DC2626' };
+    if(percentage <= 80) {
+      return {
+        bgColor: "#E8F5E9",
+        color:"#388E3C"
+      }
     }
+    else if (percentage > 80) {
+      return {
+        bgColor: "#FFF3E0",
+        color:"#F57C00"
+      }
+    }
+    // if (percentage <= 20) {
+    //   return { bgColor: '#D1FAE5', color: '#065F46' };
+    // } else if (percentage <= 40) {
+    //   return { bgColor: '#D1FAE5', color: '#16A34A' };
+    // } else if (percentage <= 60) {
+    //   return { bgColor: '#FED7AA', color: '#EA580C' };
+    // } else if (percentage <= 80) {
+    //   return { bgColor: '#FED7AA', color: '#C2410C' };
+    // } else {
+    //   return { bgColor: '#FEE2E2', color: '#DC2626' };
+    // }
   };
 
   const getColumnName = () => {

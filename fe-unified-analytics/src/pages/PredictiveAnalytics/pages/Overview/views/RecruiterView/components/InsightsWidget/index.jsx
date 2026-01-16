@@ -428,9 +428,9 @@ const InsightsWidget = forwardRef(({ data }, ref) => {
             const insightKey = `insight-${matchingIndex}`;
             const insightElement = insightRefs.current[insightKey];
             if (insightElement) {
-              insightElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              insightElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } else if (widgetContainerRef.current) {
-              widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
           }, 100);
         }
@@ -440,7 +440,7 @@ const InsightsWidget = forwardRef(({ data }, ref) => {
     },
     scrollToWidget: () => {
       if (widgetContainerRef.current) {
-        widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
   }));
@@ -462,9 +462,9 @@ const InsightsWidget = forwardRef(({ data }, ref) => {
           const insightKey = `insight-${matchingIndex}`;
           const insightElement = insightRefs.current[insightKey];
           if (insightElement) {
-            insightElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            insightElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           } else if (widgetContainerRef.current) {
-            widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            widgetContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         }, 150);
       }

@@ -54,6 +54,11 @@ export const Option = styled.div`
   color: #374151;
   cursor: pointer;
   width: auto;
+  border-bottom: 1px solid #E2E8F0;
+
+  &:last-child {
+    border-bottom: none;
+  }
   /* word-break: break-all; */
 
   &:hover {
@@ -67,6 +72,7 @@ export const SearchBarContainer = styled.div`
   gap: ${props => props.hideIcon ? '0' : '0.5rem'};
   padding: 0.5rem 1rem;
   flex-shrink: 0;
+  border-bottom: 1px solid #E2E8F0;
 `;
 
 export const SearchInput = styled.input`

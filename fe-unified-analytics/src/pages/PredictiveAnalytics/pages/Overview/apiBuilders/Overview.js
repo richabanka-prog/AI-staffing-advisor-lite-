@@ -82,26 +82,33 @@ export const CONFIG = {
       "title": "Total active orders",
       "iconComponent": WorkOutlineIcon,
       "key": "Total Active Jobs",
-      "type": "number"
+      "compareKey": "Total Active Jobs Last Month",
+      "type": "number",
+      "diffType": "normal" // increase is good
     },
     {
       "title": "Risky positions",
       "iconComponent": CPCIcon,
       "key": "Risky Positions",
+      "compareKey": "Risky Positions Last Month",
       "type": "number",
-      "riskyPercentKey": "Risky Percent"
+      "riskyPercentKey": "Risky Percent",
+      "diffType": "reverse" // decrease is good for risky positions
     },
     {
       "title": "Active Recruiters",
       "iconComponent": FileUserIcon,
       "key": "Total Active Recruiters Latest",
-      "type": "number"
+      "compareKey": "Total Active Recruiters Last Month",
+      "type": "number",
+      "diffType": "normal" // increase is good
     },
     {
-      "title": "Avg Order per Recruiter",
+      "title": "Avg Orders per Recruiter",
       "iconComponent": ClipboardListIcon,
       "key": "Avg Orders per Recruiter",
       "type": "number"
+      // No compareKey - user doesn't want change for this metric
     }
   ],
   "orientation": "vertical"

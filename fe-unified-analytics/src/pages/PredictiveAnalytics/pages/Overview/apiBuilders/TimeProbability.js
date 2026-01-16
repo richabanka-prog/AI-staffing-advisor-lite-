@@ -1,12 +1,15 @@
 import TimeProbabilityWidget from "../../../../../widgets/common/StatListWidget/TimeProbabilityWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
-import { Graph1Icon, Graph2Icon } from "../../../../../components/common/icons";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "upToDateParam", localKey: "upToDateParam" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability" 
+// Keep old identifier for widget matching with dashboard config
+const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability"
+// New API endpoint for trend data
+const API_ENDPOINT = "predictive_analytics_time_n_probability_trend_pre_prod" 
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [
@@ -26,7 +29,8 @@ export const buildQueryKey = ({ filters }) => {
     }
   })
 
-  return [WIDGET_IDENTIFIER, filterMap]
+  // Use API_ENDPOINT for query key to ensure proper cache differentiation
+  return [API_ENDPOINT, filterMap]
 }
 
 export const buildPayload = ({
@@ -69,23 +73,28 @@ export const buildFilterProps = ({ filters, config }) => {
 
 export const CONFIG = {
   "showTitle": true,
-  "title": "Time & Probability",
+  "title": "Time & probability",
   "iconHeight": 24,
   "iconWidth": 24,
+  // Enable trend data parsing for the new API
+  "useTrendData": true,
+  "parseFromPrevCurrent": true,
+  "prevCurrentKey": "Prev Current",
+  "dateKey": "Event Date",
   "metrics": [
     {
-      "title": "Avg time to fill",
+      "title": "Avg Time to Fill",
       "icon": "calendar-filled",
       "key": "Average Time to Fill(in days)",
       "type": "days",
-      // "graphComponent": Graph1Icon
+      "diffType": "reverse" // decrease is good for time to fill
     },
     {
-      "title": "Fill probability",
+      "title": "Fill Probability",
       "icon": "target",
       "key": "Fill Probability",
-      "type": "number",
-      // "graphComponent": Graph2Icon
+      "type": "percentage",
+      "diffType": "normal" // increase is good for probability
     }
   ],
   "orientation": "vertical"
@@ -96,6 +105,7 @@ export const TIME_PROBABILITY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
+  apiIdentifier: API_ENDPOINT, // Override to use new API endpoint
   Component: TimeProbabilityWidget,
   downloadedFileName: "Time & Probability",
   config: CONFIG

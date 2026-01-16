@@ -118,6 +118,11 @@ const DropdownWithSearch = ({
               value={searchValue}
               />
             </SearchBarContainer>
+            {
+              filteredOptions.length === 0 && (
+                <Option>No results found</Option>
+              )
+            }
             {fixedSearchBox ? (
               <OptionsList>
                 {filteredOptions.map((option) => (
@@ -133,7 +138,8 @@ const DropdownWithSearch = ({
                   </Option>
                 ))}
               </OptionsList>
-            ) : (
+            ) : 
+            (
               filteredOptions.map((option) => (
                 <Option
                   key={option[idKey]}
@@ -146,7 +152,8 @@ const DropdownWithSearch = ({
                   {option[valueKey]}
                 </Option>
               ))
-            )}
+            )
+            }
           </OptionsContainer>
       )}
     </DropdownContainer>

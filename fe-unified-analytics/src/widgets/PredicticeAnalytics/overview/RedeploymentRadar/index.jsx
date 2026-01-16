@@ -47,6 +47,7 @@ import {
 
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import Icon from "../../../../components/common/Icon";
+import Tooltip from "../../../../components/common/Tooltip";
 
 // Helper function to format date from YYYY-MM-DD to MM/DD/YYYY
 const formatDate = (dateString) => {
@@ -219,7 +220,10 @@ const RedeploymentRadarWidget = ({ data, config }) => {
                     <RoleMetaText title={getTooltipTitle(item.suggestedReassignment?.client)}>{item.suggestedReassignment?.client || 'N/A'}</RoleMetaText>
                   </RoleMeta>
                 </RoleInfo>
-                <RecruiterLabel>Reallocate to : <RecruiterInfo title={getTooltipTitle(item.suggestedReassignment?.reallocateTo)}>{item.suggestedReassignment?.reallocateTo || 'N/A'}</RecruiterInfo></RecruiterLabel>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <RecruiterLabel>Reallocate to :</RecruiterLabel>
+                 <Tooltip text={getTooltipTitle(item.suggestedReassignment?.reallocateTo)} position="left"><RecruiterInfo title={getTooltipTitle(item.suggestedReassignment?.reallocateTo)}>{item.suggestedReassignment?.reallocateTo || 'N/A'}</RecruiterInfo></Tooltip>
+                </div>
               </SectionContainer>
             </CardDetails>
           </RedeploymentCard>

@@ -285,11 +285,7 @@ const RecruiterView = ({ selectedPersona }) => {
     if (insightsWidgetRef.current && action?.originalTitle) {
       // Scroll to widget first
       insightsWidgetRef.current.scrollToWidget();
-      
-      // Then expand the matching insight
-      setTimeout(() => {
-        insightsWidgetRef.current?.expandInsightByTitle(action.originalTitle);
-      }, 300);
+      insightsWidgetRef.current?.expandInsightByTitle(action.originalTitle);
     }
   };
 

@@ -119,7 +119,8 @@ export const buildPayload = ({
     return {
       queryKey,
       payload,
-      apiIdentifier: widget?.widgetId,
+      // Use apiIdentifier from config if available, otherwise fall back to widgetId
+      apiIdentifier: widget?.apiIdentifier || widget?.widgetId,
       enabled,
       suffix
     }

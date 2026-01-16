@@ -5,22 +5,35 @@ import {
   Header,
   ContentWrapper,
   StatsContainer,
+  Divider,
 } from "./styles";
 
 import Title from "../../../../components/common/Title";
 import Card from "./Card";
+import TrendCard from "./TrendCard";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { parseStatList } from "../helpers";
+import { parseTrendStatList } from "./trendHelpers.jsx";
 
 const TimeProbabilityWidget = ({
   data,
   config
 }) => {
+  
+  // Check if this is trend data (has multiple date entries)
+  const isTrendData = config?.useTrendData;
+  
   const metrics = useMemo(() => {
     if (!data?.length || !config) return []
+    
+    // Use trend parsing for new API with trend data
+    if (isTrendData) {
+      return parseTrendStatList({ data, config })
+    }
+    
     return parseStatList({ data, config })
-  }, [data, config])
+  }, [data, config, isTrendData])
 
   return (
     <TimeProbabilityWidgetContainer isEmpty={!metrics?.length}>
@@ -35,6 +48,23 @@ const TimeProbabilityWidget = ({
                 metrics.map((item, index) => {
                   // Check if value is N/A (data is null/undefined)
                   const isValueNA = item.value === "N/A" || item.value === null || item.value === undefined;
+                  
+                  // Use TrendCard for trend data, regular Card otherwise
+                  if (isTrendData) {
+                    return (
+                      <>
+                      
+                      <TrendCard
+                        key={index}
+                        subheading={item.title}
+                        value={item.value}
+                        change={isValueNA ? null : item.change}
+                        chartOptions={isValueNA ? null : item.chartOptions}
+                      />
+                    {index !== metrics.length - 1 && <Divider/>}
+                      </>
+                    );
+                  }
                   
                   // Use subtext from API data
                   const subtext = item.subtext;
