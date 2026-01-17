@@ -75,7 +75,7 @@ const LowConfidenceTableWidget = ({
               <Note>
                 <strong>Note : </strong>
                 {(() => {
-                  const pageSize = 10;
+                  const pageSize = 5;
                   const displayedTotal = totalRows > 500 ? 500 : totalRows;
                   const startRecord = (page - 1) * pageSize + 1;
                   const endRecord = Math.min(page * pageSize, displayedTotal);
