@@ -70,8 +70,8 @@ export const constructChart = ({ data, config, filter, filters }) => {
     },
     xAxis: [
       {
-        type: type === "date" ? "datetime" : "category",
-        ...(type !== "date" && {
+        type: config?.xAxisType === "date" ? "datetime" : "category",
+        ...(config?.xAxisType !== "date" && {
           categories: data.map(
             (item) => item?.[xAxisKey]
           ),
@@ -82,7 +82,7 @@ export const constructChart = ({ data, config, filter, filters }) => {
         labels: {
           style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
-            if (type !== "date") return this.value;
+            if (config?.xAxisType !== "date") return this.value;
             const d = parseDateToCurrentTimezone(this.value, "T");
             const day = d.getUTCDate();
             const month = d.toLocaleDateString("en-US", {
@@ -117,7 +117,7 @@ export const constructChart = ({ data, config, filter, filters }) => {
     series: [
       {
         name: yAxisName,
-        data: type === "date" ? data.map((item) => ({
+        data: config?.xAxisType === "date" ? data.map((item) => ({
           x: Date.parse(item[xAxisKey]),
           y: item?.[yAxisKey] || 0,
           color: "#6E78D9",

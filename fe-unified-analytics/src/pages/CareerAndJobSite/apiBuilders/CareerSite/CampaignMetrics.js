@@ -80,6 +80,7 @@ export const CONFIG = {
   "applicationsKey": "Apply Completed",
   "hiresKey": "Hired",
   "campaignKey": "Utm Campaign",
+  infoText: "Lifetime metrics - Requires custom setup for campaign ROI tracking",
   "filters": [
     {
       "name": "campaign",

@@ -99,7 +99,7 @@ export const CONFIG = {
     },
     {
       "title": "Avg search depth",
-      "icon": "late",
+      "icon": "cpc_blue",
       "key": "Avg Search Depth",
       "diffKey": "Avg search depth diff",
     },

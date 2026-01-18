@@ -314,7 +314,7 @@ const CareerAndJobSite = () => {
       }}>
         {
           (!isLoading && !!widgets?.length) && widgets.map(row => (
-            <Row key={row[0]?.widgetId}>
+            <Row key={row[0]?.widgetId} shouldLimitHeight={selectedTab === TAB_OPTIONS[0]?.title}>
               {
                 row.map(widget => (
                   loaders[widget.widgetId] ? (

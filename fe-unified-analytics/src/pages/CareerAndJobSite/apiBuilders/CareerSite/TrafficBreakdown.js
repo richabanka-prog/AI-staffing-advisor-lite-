@@ -111,6 +111,8 @@ export const CONFIG = {
         {
           "key": "Bounce Rate",
           "display": "Bounce rate",
+          "type": "percentage",
+          convertToPercentage: true,
         },
         {
           "key": "Total Conversions",

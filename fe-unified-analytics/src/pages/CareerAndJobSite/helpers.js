@@ -91,15 +91,15 @@ export const JOB_SITE_WIDGETS_CONFIG_MAP = {
 }
 
 const CAREER_SITE_LOCAL_FILTERS = {
-  trafficAndReachMetric: "total^_visitors",
+  trafficAndReachMetric: "unique^_visitors",
   geographicMetric: "total^visitors",
   breakdownByMetric: "total^_candidates",
   trafficBreakdownByMedium: "device",
-  pageWiseMetricsSort: "All",
+  pageWiseMetricsSort: "High visitors",
   talentPoolTrendMetric: "total^_candidates",
   conversionFunnelSource: "-NULL",
   trafficByCampaign: "-NULL",
-  trafficByMetric: "total^_visitors",
+  trafficByMetric: "unique^_visitors",
   campaignMetricCampaign: "All campaigns",
   topApplicationSourcesCampaign: "-NULL",
 }

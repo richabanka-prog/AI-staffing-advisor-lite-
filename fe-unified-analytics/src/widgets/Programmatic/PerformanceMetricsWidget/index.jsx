@@ -283,6 +283,7 @@ const PerformanceMetrics = ({
   }, [data]);
 
   const columns = useMemo(() => {
+    if (!level?.display) return [];
     let cols = [level?.display, ...COMMON_COLUMNS]
       .filter(item => item === "media spend" ? !!config?.showMediaSpend : true)
       .filter(item => ["CPC", "Target CPA", "CPH", "hires", "CTA %"].includes(item) ? !config?.isAmazonDSP : true)

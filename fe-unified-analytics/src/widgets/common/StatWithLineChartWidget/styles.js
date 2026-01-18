@@ -49,7 +49,7 @@ export const ScoreText = styled.h3`
   font-weight: ${props => props?.isIconPresent ? "600" : "700"};
   font-size: ${props => props?.isIconPresent ? "1.1rem" : "1.5rem"};
 `
-export const LabelText = styled.p`
+export const LabelText = styled.span`
   color: #374151;
   font-size: 0.8rem;
   font-weight: 400;

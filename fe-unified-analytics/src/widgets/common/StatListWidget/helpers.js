@@ -2,6 +2,21 @@ import { formatDiff } from "../../../utils/formatters"
 import { formatNumberThousandSeparatedWithoutCurrency, getDiffValue } from "../../../utils/helpers"
 import { formatPredictiveMetrics } from "../../../utils/predictiveAnalyticsFormatters"
 
+const parseValue = (data, config) => {
+  if (config?.type === "number") {
+    return formatNumberThousandSeparatedWithoutCurrency(
+      data?.[config?.key]
+    )
+  }
+  if (config?.type === "time") {
+    const secondsValue = data?.[config?.key]
+    const date = new Date(secondsValue * 1000);
+    const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
+    return `${hours !== "00" ? hours + "h :" : ""}${mins}m : ${seconds}s`
+  }
+  return data?.[config?.key]
+}
+
 export const parseStatList = ({
   data,
   config
@@ -38,7 +53,7 @@ export const parseStatList = ({
   }
   if (config?.metrics?.length) {
     const metrics = config?.metrics?.map(metric => {
-      let value = data?.[0]?.[metric.key]
+      let value = parseValue(data?.[0], metric)
       if (!value) {
         value = "N/A"
       }

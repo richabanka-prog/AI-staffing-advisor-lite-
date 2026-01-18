@@ -85,22 +85,28 @@ const TimeDistributionWidget = ({
             !!config?.showTitle && (
               <TextContainer>
                 <Title text={config?.title || ""} />
-                <Icon
-                  name="info"
-                  className="InfoIcon"
-                  onMouseEnter={() => toggleHovering(true)}
-                  onMouseLeave={() => toggleHovering(false)}
-                />
-                {isInfoHovering && (
-                  <>
-                    <InfoContainer>
-                      {INDEED_CALLOUT_TEXT[0]}
-                      <strong>{INDEED_CALLOUT_TEXT[1]}</strong>
-                      {INDEED_CALLOUT_TEXT[2]}
-                    </InfoContainer>
-                    <Arrow />
-                  </>
-                )}
+                {
+                  !!config?.showIndeedCallout && (
+                    <Icon
+                      name="info"
+                      className="InfoIcon"
+                      onMouseEnter={() => toggleHovering(true)}
+                      onMouseLeave={() => toggleHovering(false)}
+                    />
+                  )
+                }
+                {
+                  isInfoHovering && (
+                    <>
+                      <InfoContainer>
+                        {INDEED_CALLOUT_TEXT[0]}
+                        <strong>{INDEED_CALLOUT_TEXT[1]}</strong>
+                        {INDEED_CALLOUT_TEXT[2]}
+                      </InfoContainer>
+                      <Arrow />
+                    </>
+                  )
+                }
               </TextContainer>
             )
           }

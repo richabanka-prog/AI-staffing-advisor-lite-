@@ -317,9 +317,9 @@ export const Programmatic = () => {
   }, [searchParams, views, advancedFilterOptions])
 
   useEffect(() => {
-    if (!!metadata?.apiDashboards?.programmatic?.main?.length) {
+    if (!!globalFilters) {
       setLocalFilters(lf => {
-        const localFilters = getWidgetLocalFilters(metadata?.apiDashboards?.programmatic?.main, globalFilters)
+        const localFilters = getWidgetLocalFilters(globalFilters)
         if (!lf) return localFilters
         return {
           ...lf,
@@ -327,7 +327,7 @@ export const Programmatic = () => {
         }
       })
     }
-  }, [metadata, globalFilters])
+  }, [globalFilters])
 
   useEffect(() => {
     const canShowCopilotPromo = (() => {

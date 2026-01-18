@@ -114,25 +114,6 @@ export const CONFIG = {
       "textAlign": "right"
     }
   ],
-  // "legendsTableColumns": [
-  //   {
-  //     "display": "State",
-  //     "filterType": "normal",
-  //     "key": "Event State",
-  //     "type": "string",
-  //     "columnWidth": "20%",
-  //     "textAlign": "left",
-  //   },
-  //   {
-  //     "display": "Trend",
-  //     "filterType": "metricFilter",
-  //     "key": "Diff",
-  //     "type": "diff",
-  //     "diffType": "percentage",
-  //     "columnWidth": "30%",
-  //     "textAlign": "right",
-  //   }
-  // ],
   "options": [
     {
       "key": "Unique Visitors",

@@ -45,7 +45,7 @@ export const StatLabel = styled.p`
   font-weight: 500;
   color: #161E2E;
 `
-export const StatDescriptionContainer = styled.p`
+export const StatDescriptionContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.3rem;

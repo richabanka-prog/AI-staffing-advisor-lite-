@@ -49,6 +49,16 @@ export const Row = styled.div`
   &:first-child {
     max-height: 360px;
   }
+
+  ${({ shouldLimitHeight }) => shouldLimitHeight && `
+    &:last-child {
+      max-height: 100%;
+
+      & > * {
+        max-height: 100%;
+      }
+    }
+  `}
 `;
 export const EmptyContainer = styled.div`
   min-height: 70vh;

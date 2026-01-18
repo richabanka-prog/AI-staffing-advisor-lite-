@@ -79,6 +79,7 @@ export const CONFIG = {
   "viewMore": false,
   "timeSlotKey": "Time Split",
   "showUTCInfo": true,
+  showIndeedCallout: false,
   "options": [
     {
       "key": "Unique Visitors",

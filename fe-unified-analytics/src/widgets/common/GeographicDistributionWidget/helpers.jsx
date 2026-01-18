@@ -285,3 +285,15 @@ export const constructDemographicChart = async ({
     ],
   };
 };
+
+export const getBannerText = ({ data, config, metricFilter, countryFilter }) => {
+  if (!data?.length || !config || !metricFilter || !countryFilter) return "";
+
+  const countryData = data.filter((item) => item[config.countryKey] === countryFilter.display);
+  const current = countryData.filter(item => item?.[config.prevCurrentKey] === "Current")
+  if (!current?.length) return ""
+  const noLocationData = current.filter(item => !item?.[config.hcKey]);
+  const noLocationDataCount = noLocationData.reduce((acc, item) => acc + item?.[metricFilter?.key] || 0, 0);
+  if (noLocationDataCount === 0) return "";
+  return `There are ${noLocationDataCount} ${metricFilter?.display?.toLocaleLowerCase() || ""} with no location data mapped to them.`
+}

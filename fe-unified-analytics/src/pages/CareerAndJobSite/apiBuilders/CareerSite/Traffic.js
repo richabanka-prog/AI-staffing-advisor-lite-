@@ -79,7 +79,6 @@ export const CONFIG = {
   "recordPosition": "last",
   "iconHeight": 24,
   "iconWidth": 24,
-  "isDiffIconRequired": false,
   "metrics": [
     {
       "title": "Unique visitors",

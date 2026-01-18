@@ -1,9 +1,11 @@
 import { CURRENCY_KEYS } from "../../../../constants/AppConstants";
+import { formatDiff } from "../../../../utils/formatters";
 import {
   formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   formatUAData,
   getCurrencyKey,
+  getDiffValue,
 } from "../../../../utils/helpers";
 
 export const getTitle = (column, metricFilter) => {
@@ -78,7 +80,7 @@ export const getDataValue = (dataItem, column, metricFilter, isPercentage = fals
   return dataItem[column.key] || 0;
 };
 
-const getDescription = (value, column, metricFilter, currencyKey = CURRENCY_KEYS.DOLLAR) => {
+const getDescription = (value, column, metricFilter, currencyKey, data) => {
   if (column.type === "string") {
     return {
       description: value,
@@ -111,7 +113,18 @@ const getDescription = (value, column, metricFilter, currencyKey = CURRENCY_KEYS
     }
   }
   if (column.type === "diff") {
-    return getDesciptionFields(value, column, metricFilter);
+    const diffValue = getDiffValue(data?.[metricFilter?.diffKey]);
+    if (!diffValue) return {
+      description: diffValue === null ? "N/A" : "No change",
+    };
+    const diffDescription = formatDiff({
+      diff: diffValue,
+      type: metricFilter?.diffType,
+    });
+    return {
+      diffIcon: diffDescription?.icon,
+      description: !!diffValue ? `${Math.abs(diffValue)}%` : "",
+    }
   }
 };
 
@@ -172,11 +185,24 @@ export const getTotalData = (data, config, metricFilter, countryFilter) => {
       const previous = previousData.reduce((acc, item) => {
         return acc + getDataValue(item, progressValueColumn, metricFilter) || 0;
       }, 0);
-      const diffValue = previous !== 0 ? (current - previous) / previous : null;
+      const diffValue = previous !== 0 ? Number((((current - previous) / previous) * 100).toFixed(2)) : null;
+      const descriptionFields = (() => {
+        if (!diffValue) return {
+          description: diffValue === null ? "N/A" : "No change",
+        };
+        const diffDescription = formatDiff({
+          diff: diffValue,
+          type: metricFilter?.diffType,
+        });
+        return {
+          diffIcon: diffDescription?.icon,
+          description: !!diffValue ? `${Math.abs(diffValue)}%` : "",
+        }
+      })()
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,
-        ...getDescription(diffValue, column, metricFilter),
+        ...descriptionFields,
       };
     }
     else {
@@ -215,7 +241,7 @@ export const parseLegendData = ({
       return {
         width: column.columnWidth,
         textAlign: column.textAlign,
-        ...getDescription(value, column, metricFilter, currencyKey),
+        ...getDescription(value, column, metricFilter, currencyKey, item),
       };
     });
     const progressValueColumn = config?.legendsTableColumns.find(column => column.isProgressValue);

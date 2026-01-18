@@ -16,10 +16,12 @@ import {
   Arrow,
   InfoTextContainer,
   TitleTextContainer,
+  Banner,
 } from "./styles";
 
 import {
   constructDemographicChart,
+  getBannerText,
   getCountriesList,
   getDefaultCountry,
   parseRawData,
@@ -205,6 +207,8 @@ const GeographicDistributionWidget = ({
     }
   }, [filteredData, config, selection, chartOptions]);
 
+  const bannerText = getBannerText({ data, config, metricFilter: selection?.metric, countryFilter: selection?.country });
+
   return (
     <GeographicDistributionContainer>
       <Header>
@@ -342,7 +346,7 @@ const GeographicDistributionWidget = ({
                   />
                 </ChartContainer>
                 <Legends
-                  data={filteredData}
+                  data={data}
                   config={config}
                   countryFilter={selection?.country}
                   metricFilter={selection?.metric}
@@ -361,9 +365,18 @@ const GeographicDistributionWidget = ({
       </Body>
       <Footer>
         {
+          !!config?.showBanner && bannerText && (
+            <Banner>
+              <Icon name="info" alt="info" />
+              {bannerText}
+            </Banner>
+          )
+        }
+        {
           (config?.viewMore && !!chartOptions && !isLoading && !!data?.length) && (
             <DetailedInsightsLink onClick={() => onDetailedInisights()} />
-          )}
+          )
+        }
       </Footer>
     </GeographicDistributionContainer>
   );

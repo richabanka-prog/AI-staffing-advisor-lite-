@@ -122,3 +122,18 @@ export const Arrow = styled.div`
   border-top: 10px solid #e2e8f0;
   transform: rotateZ(180deg);
 `;
+
+export const Banner = styled.div`
+  background: #E8EAF6;
+  border-radius: 0.5rem;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: stretch;
+  color: #6B7280;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 30px;
+  flex: 1;
+`

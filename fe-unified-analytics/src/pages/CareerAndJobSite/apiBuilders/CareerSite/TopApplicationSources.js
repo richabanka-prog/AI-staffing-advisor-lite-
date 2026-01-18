@@ -78,6 +78,7 @@ export const CONFIG = {
   "title": "Top application sources",
   labelKey: "Utm Source",
   valueKey: "Apply Completed",
+  infoText: "Lifetime metrics - Requires custom setup for campaign ROI tracking",
   filters: [
     {
       "name": "campaign",
