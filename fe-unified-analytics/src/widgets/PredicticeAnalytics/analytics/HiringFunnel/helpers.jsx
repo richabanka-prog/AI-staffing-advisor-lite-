@@ -114,6 +114,9 @@ export const constructChart = ({ data, config }) => {
     tooltip: {
       useHTML: true,
       backgroundColor: "rgba(31, 31, 31, 0.9)",
+      style:{
+        opacity: 1,
+      },
       shared: true,
       formatter: function () {
         return renderToStaticMarkup(
@@ -123,6 +126,7 @@ export const constructChart = ({ data, config }) => {
           />
         );
       },
+      
     },
     credits: {
       enabled: false,

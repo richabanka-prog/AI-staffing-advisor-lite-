@@ -280,41 +280,47 @@ const PredictiveAnalytics = () => {
       permissions.forEach(permission => {
         if (USER_PERSONA_PERMISSION_MAP[permission]) {
           personaType = USER_PERSONA_PERMISSION_MAP[permission];
-          setSelectedPersonaType(personaType);
-          setPersonaLabel(PERSONA_LABEL_MAP[personaType]);
+         
         }
       });
-      
       // Find the user's ID from recruiters or managers list based on persona type and email
       let personaId = '';
-      if (personaType === 'recruiter' && recruiters?.length > 0) {
+      if(personaType === 'recruiter' && recruiters?.length === 0) return;
+      if(personaType === 'manager' && managers?.length === 0) return;
+      if (personaType === 'recruiter') {
         const matchingRecruiter = recruiters.find(r => r.email?.toLowerCase() === userEmail?.toLowerCase());
         personaId = matchingRecruiter?.id || '';
-      } else if (personaType === 'manager' && managers?.length > 0) {
-        const matchingManager = managers.find(m => m.email?.toLowerCase() === userEmail?.toLowerCase());
+      } else if (personaType === 'manager') {
+        const matchingManager = managers?.find(m => m.email?.toLowerCase() === userEmail?.toLowerCase());
         personaId = matchingManager?.manager_id || '';
       }
-      
       // Only mark as initialized when we have the ID (lists are loaded)
       if (personaId) {
         hasInitializedPersonaRef.current = true;
+       
       }
-      
-      setSelectedPersona({ 
-        id: personaId,
-        email: userEmail, 
-        name: username 
-      });
-      
+      if(personaType === "ta_lead"){
+        setSelectedPersona(null);
+      } 
+      else{
+        setSelectedPersona({ 
+          id: personaId,
+          email: userEmail, 
+          name: username 
+        });
+      }  
+      setSelectedPersonaType(personaType);
+      setPersonaLabel(PERSONA_LABEL_MAP[personaType]);
       setShowPersonaSelectionDropdown(false);
     } else if (predictiveAnalyticsPermissions?.length >= 3) {
       // For 3 permissions, mark as initialized immediately
       hasInitializedPersonaRef.current = true;
+      setSelectedPersona(null);
       setSelectedPersonaType('ta_lead');
       setPersonaLabel('Leadership View');
       setShowPersonaSelectionDropdown(true);
     }
-  }, [predictiveAnalyticsPermissions, recruiters, managers, username])
+  }, [predictiveAnalyticsPermissions , recruiters , managers])
   return (
     <PredictiveAnalyticsContainer>
       {

@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useRef, useEffect } from "react";
 
-import { DropdownContainer, Button, OptionsContainer, Option, OptionsList } from "./styles";
+import { DropdownContainer, Button, OptionsContainer, Option, OptionsList, ButtonlabelWrapper } from "./styles";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import Tooltip from "../Tooltip";
@@ -86,19 +86,20 @@ const DropdownWithSearch = ({
           }}
           style={dropdownButtonStyle}
         >
+          {/* <ButtonlabelWrapper></ButtonlabelWrapper> */}
           {uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? (
             typeof displayFormatter(displayValue) === "string" ? (
-              displayValue
+              <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>  
             ) : (
-              displayFormatter(displayValue)
+              <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>
             )
           ) : (
             <Tooltip text={displayValue} position="bottom">
               {typeof displayFormatter(displayValue) === "string"
                 ? displayValue.length > 25
-                  ? `${displayValue.substring(0, 25)}...`
-                  : displayValue
-                : displayFormatter(displayValue)}
+                  ? <ButtonlabelWrapper>{`${displayValue.substring(0, 25)}...`}</ButtonlabelWrapper>
+                  : <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>
+                : <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>}
             </Tooltip>
           )}
           <Icon name="arrow-down-solid" />

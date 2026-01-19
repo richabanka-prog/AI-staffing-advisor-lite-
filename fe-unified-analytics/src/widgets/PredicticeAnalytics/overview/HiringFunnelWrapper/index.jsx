@@ -379,6 +379,10 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
               fontSize: "14px",
               fontWeight: "500",
               color: "#718096",
+              maxWidth: "144px",
+              "& .div":{
+                maxWidth: "144px",
+              }
             }}
             customOptionsContainerStyle={{
               ...CUSTOM_OPTIONS_CONTAINER_STYLE,

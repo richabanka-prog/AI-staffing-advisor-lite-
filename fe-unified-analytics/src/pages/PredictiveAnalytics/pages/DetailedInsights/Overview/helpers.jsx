@@ -30,8 +30,8 @@ export const WIDGETS_CONFIG_MAP = {
 
 export const getOverviewWidget = ({ dashboards, insight }) => {
   const tag = JSON.parse(insight.Tags)?.[0]
-  const detailedInsightsDashboards = dashboards.predictiveAnalytics.nestedDashboard
-  const detailedInsightsWidget = detailedInsightsDashboards.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag].identifierKey))
+  const detailedInsightsDashboards = dashboards.predictiveAnalytics?.nestedDashboard
+  const detailedInsightsWidget = detailedInsightsDashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag].identifierKey))
   return {
     ...detailedInsightsWidget,
     ...WIDGETS_CONFIG_MAP[tag],
@@ -40,8 +40,8 @@ export const getOverviewWidget = ({ dashboards, insight }) => {
 }
 
 export const getTimelineWidget = ({ dashboards }) => {
-  const detailedInsightsDashboards = dashboards.predictiveAnalytics.nestedDashboard
-  const timelineWidget = detailedInsightsDashboards.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey))
+  const detailedInsightsDashboards = dashboards.predictiveAnalytics?.nestedDashboard
+  const timelineWidget = detailedInsightsDashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey))
   return {
     ...timelineWidget,
     ...WIDGETS_CONFIG_MAP["Timeline"],

@@ -24,6 +24,13 @@ export const Button = styled.button`
     transform: ${(props) => (props.active ? "rotateX(180deg)" : "initial")};
   }
 `;
+
+export const ButtonlabelWrapper = styled.div`
+  max-width: 100px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+`;
 export const OptionsContainer = styled.div`
   position: absolute;
   left: 0;
