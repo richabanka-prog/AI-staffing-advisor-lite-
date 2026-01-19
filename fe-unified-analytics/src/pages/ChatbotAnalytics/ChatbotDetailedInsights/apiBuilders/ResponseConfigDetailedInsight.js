@@ -12,7 +12,7 @@ const ADDITIONAL_FILTERS = [
 
 const PIE_CHART_WIDGET_IDENTIFIER = "chatbot_analytics_response_confidence_analysis_detailed"
 const LINE_CHART_WIDGET_IDENTIFIER = "chatbot_analytics_low_confidence_response_over_time_detailed"
-const TABLE_WIDGET_IDENTIFIER = "chatbot_analytics_low_confidence_questions_detailed_pre_prod"
+const TABLE_WIDGET_IDENTIFIER = "chatbot_analytics_low_confidence_questions_detailed"
 
 export const buildQueryKey = ({ advancedFilterOptions = [], filters, widgetId }) => {
   const keys = [
