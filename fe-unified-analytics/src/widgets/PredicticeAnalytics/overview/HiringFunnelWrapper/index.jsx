@@ -280,22 +280,8 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
       });
   }, [data]);
   
-  // Transform config based on showBackfill checkbox
-  // When showBackfill is true, use Total Values (backfillStatKey)
-  // When showBackfill is false, use Original Values (statKey)
-  const transformedConfig = useMemo(() => {
-    if (!config) return null;
-    
-    if (showBackfill) {
-      return {
-        ...config,
-        statKey: config.backfillStatKey || config.statKey,
-        dropKey: config.backfillDropKey || config.dropKey,
-      };
-    }
-    
-    return config;
-  }, [config, showBackfill]);
+  // Note: showBackfill is now handled directly in the chart helpers
+  // The config is passed as-is and the helpers use both statKey and backfillStatKey
   
   // Handle groupBy change
   const handleGroupByChange = (option) => {
@@ -425,11 +411,12 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
       </HeaderSection>
       <HiringFunnelWidget
         data={transformedData}
-        config={transformedConfig}
+        config={config}
         filters={filters}
         onFilterChange={onFilterChange}
         hideDrops={true}
         hideHeader={true}
+        showBackfill={showBackfill}
       />
     </WrapperContainer>
   );

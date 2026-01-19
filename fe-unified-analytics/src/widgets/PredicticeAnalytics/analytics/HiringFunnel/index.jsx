@@ -31,14 +31,15 @@ const HiringFunnelWidget = ({
   filters,
   onFilterChange,
   hideDrops = false,
-  hideHeader = false
+  hideHeader = false,
+  showBackfill = false
 }) => {
   const [selectedMetric, setSelectedMetric] = useState(null);
 
   const chartOptions = useMemo(() => {
     if (!data?.length || !config) return null
-    return constructChart({ data, config })
-  }, [data, config])
+    return constructChart({ data, config, showBackfill })
+  }, [data, config, showBackfill])
 
   const withdraws = useMemo(() => {
     if (!data?.length || !config) return null

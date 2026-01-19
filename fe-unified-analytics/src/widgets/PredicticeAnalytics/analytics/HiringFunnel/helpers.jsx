@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../../components/common/ChartTooltip";
 import { WidgetLabelText } from "../../../../pages/PredictiveAnalytics/styles";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../utils/helpers";
+import Icon from "../../../../components/common/Icon";
 
 const COLORS = [
   "#525DC2",
@@ -23,22 +24,74 @@ const isStageValid = (stage, config, index) => {
   return stage[config.titleKey] !== config.withdrawsKey
 }
 
-export const constructChart = ({ data, config }) => {
+// Format drop value - handles both decimal (0.548) and string ("54.8%") formats
+const formatDropValue = (value) => {
+  if (value === null || value === undefined) return null;
+  
+  // If already a string with %, return as is
+  if (typeof value === 'string' && value.includes('%')) {
+    return value;
+  }
+  
+  // If it's a number, convert to percentage
+  if (typeof value === 'number') {
+    // Handle negative values (shouldn't show as drop)
+    if (value <= 0) return null;
+    // Convert decimal to percentage string
+    return `${(value * 100).toFixed(2)}%`;
+  }
+  
+  return null;
+};
+
+export const constructChart = ({ data, config, showBackfill = false }) => {
   if (!data?.length || !config) return null
-  console.log("dataChartNihant", data, config);
+  
   const categories = [...new Set(data.filter((item, index) => isStageValid(item, config, index)).map(item => item[config.titleKey]))].filter(Boolean)
-  const series = [{
-    name: config.title,
+  
+  // Determine which keys to use based on showBackfill
+  const statKey = showBackfill ? (config.backfillStatKey || config.statKey) : config.statKey;
+  const dropKey = showBackfill ? (config.backfillDropKey || config.dropKey) : config.dropKey;
+  
+  // Build series array
+  const series = [];
+  
+  // Add backfill series (grey bars showing difference) if showBackfill is true
+  if (showBackfill && config.backfillStatKey) {
+    series.push({
+      name: "Backfill",
+      data: categories.map((category) => {
+        const item = data.find((item) => item[config.titleKey] === category);
+        const backfillValue = item?.[config.backfillStatKey] || 0;
+        const originalValue = item?.[config.statKey] || 0;
+        // Backfill is the difference between total and original
+        const backfillDiff = Math.max(0, backfillValue - originalValue);
+        return {
+          y: backfillDiff,
+          color: "#CBD5E0", // Grey color for backfill
+        };
+      }),
+      dataLabels: {
+        enabled: false // Values and drop-off shown in xAxis labels
+      }
+    });
+  }
+  
+  // Add original values series
+  series.push({
+    name: showBackfill ? "Original" : config.title,
     data: categories.map((category, index) => ({
       y: data.find(item => item[config.titleKey] === category)?.[config.statKey],
       color: COLORS[index % COLORS.length]
-    }))
-  }]
+    })),
+    dataLabels: {
+      enabled: false // Values and drop-off shown in xAxis labels
+    }
+  });
 
   const chartOptions = {
     chart: {
       type: 'bar',
-      // height: categories.length * 50,
       backgroundColor: 'transparent',
       options3d: {
         enabled: true,
@@ -56,13 +109,29 @@ export const constructChart = ({ data, config }) => {
       labels: {
         useHTML: true,
         formatter: function () {
-          // Access the y value from series data using the position index
-          const yValue = series[0]?.data?.[this.pos]?.y;
+          // Get the value and drop-off based on showBackfill
+          const entry = data?.find((item) => item[config.titleKey] === this.value);
+          const displayValue = showBackfill 
+            ? entry?.[config.backfillStatKey] 
+            : entry?.[config.statKey];
+          const dropValue = showBackfill 
+            ? entry?.[config.backfillDropKey] 
+            : entry?.[config.dropKey];
+          const formattedDrop = formatDropValue(dropValue);
+          
           return renderToStaticMarkup(
             <WidgetLabelText>
               {this.value}
               <br />
-              <strong>{formatNumberThousandSeparatedWithoutCurrency(yValue, "compact")}</strong>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <strong>{formatNumberThousandSeparatedWithoutCurrency(displayValue, "compact")}</strong>
+                {formattedDrop && (
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '2px', color: '#718096', fontSize: '14px' ,}}>
+                    <span style={{ height: '16px' ,width: '16px' , color: '#D32F2F'}}>&#x2193;</span>
+                    {formattedDrop}
+                  </span>
+                )}
+              </span>
             </WidgetLabelText>
           )
         }
@@ -84,22 +153,7 @@ export const constructChart = ({ data, config }) => {
         groupPadding: 0,
         borderWidth: 0,
         depth: 100,
-        dataLabels: {
-          enabled: false,
-          align: 'right',
-          inside: false,
-          x: 8,
-          // formatter: function() {
-          //   return formatNumberThousandSeparatedWithoutCurrency(this.y, "compact");
-          // },
-          style: {
-            fontSize: '14px',
-            fontWeight: '600',
-            color: '#252F3F',
-            textOutline: 'none'
-          }
-        },
-        // groupZPadding: 20,
+        stacking: showBackfill ? "normal" : undefined, // Stack bars when showing backfill
         states: {
           hover: {
             brightness: 0.1
@@ -119,14 +173,29 @@ export const constructChart = ({ data, config }) => {
       },
       shared: true,
       formatter: function () {
+        if (showBackfill && this.points?.length > 1) {
+          const [backfillPoint, originalPoint] = this.points;
+          const multiSeriesList = [
+            {
+              label: "Original",
+              value: originalPoint?.y?.toLocaleString() || "0"
+            },
+            {
+              label: "Backfill",
+              value: backfillPoint?.y?.toLocaleString() || "0"
+            },
+          ];
+          return renderToStaticMarkup(
+            <ChartTooltip title={this.x} multiSeriesList={multiSeriesList} />
+          );
+        }
         return renderToStaticMarkup(
           <ChartTooltip
             label={this.x}
-            value={this.y.toLocaleString()}
+            value={this.y?.toLocaleString() || "0"}
           />
         );
       },
-      
     },
     credits: {
       enabled: false,
