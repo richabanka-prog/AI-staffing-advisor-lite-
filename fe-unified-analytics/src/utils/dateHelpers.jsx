@@ -81,10 +81,18 @@ export const formatDateWithTimeFilter = ({
 export const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
+  const h = parseInt(hours, 10);
+  const m = parseInt(mins, 10);
+  const s = parseInt(seconds, 10);
+  return `${h > 0 ? h + "h " : ""}${m > 0 ? m + "m " : ""}${s}s`;
 }
 
-export const parseSecondsForLabel = (secondsValue) => {
-  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+export const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
+  if (secondsValue <= 60) return `${parseFloat(secondsValue).toFixed(decimalPlaces)}s`
   return parseSeconds(secondsValue)
+}
+
+export const parseMinutesForLabel = (minutesValue) => {
+  if(minutesValue <= 60) return `${(parseSecondsForLabel(minutesValue * 60))}`
+  return `${parseInt(minutesValue / 60)}h ${parseInt(minutesValue % 60)}m`
 }

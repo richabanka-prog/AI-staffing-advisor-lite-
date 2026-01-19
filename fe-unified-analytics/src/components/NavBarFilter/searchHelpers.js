@@ -1,4 +1,4 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import { CAREER_SITE_IDENTIFIERS, CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
 import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
 const searchViews = (views, searchValue, product, dashboards) => {
@@ -308,6 +308,45 @@ const searchPredictiveAnalytics = (hierarchyData, searchValue, filters) => {
   return results.map(item => ({ ...item, product: PREDICTIVE_ANALYTICS_IDENTIFIERS }))
 }
 
+const searchChatbotAnalytics = (hierarchyData, searchValue) => {
+  let results = []
+  const accounts = hierarchyData?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
+  if (!!accounts?.length) {
+    results = [...results, ...accounts.map(item => ({
+      name: item.name, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.id }).toString()
+    }))]
+  }
+
+  for (const account of hierarchyData) {
+    const subAccounts = account.subAccounts
+    if (!!subAccounts?.length) {
+      for (const subAccount of subAccounts) {
+        if (subAccount.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+          const filters = {
+            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+          }
+          results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
+        }
+        const sites = subAccount.sites
+        if (!!sites?.length) {
+          for (const site of sites) {
+            if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
+              const filters = {
+                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+              }
+              results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
+            }
+          }
+        }
+      }
+    }
+  }
+  return results.map(item => ({ ...item, product: CHATBOT_ANALYTICS_IDENTIFIERS }))
+}
+
 export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue = "", product, dashboards, filters }) => {
   if (!product?.productKey || !hierarchyData) return []
 
@@ -331,6 +370,8 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
       return [...results, ...searchSocialAnalytics(hierarchy, searchValue, filters)]
     case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
       return [...results, ...searchPredictiveAnalytics(hierarchy, searchValue, filters)]
+    case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
+      return [...results, ...searchChatbotAnalytics(hierarchy, searchValue)]
     default:
       return results
   }

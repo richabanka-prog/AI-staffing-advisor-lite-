@@ -15,6 +15,8 @@ import {
   DescriptionIcon,
   Description,
   TooltipText,
+  SubMetricValue,
+  StatValueContainer,
 } from "./styles";
 
 import Icon from "../../../components/common/Icon";
@@ -25,11 +27,7 @@ import Tooltip from "../../../components/common/Tooltip";
 
 import { parseOverviewData, getStats } from "./helpers";
 
-const OverviewWidget = ({
-  data,
-  config,
-  onDownload
-}) => {
+const OverviewWidget = ({ data, config, onDownload }) => {
   const overviewData = useMemo(() => {
     if (!data?.length) return [];
     const stats = getStats(data, config);
@@ -40,61 +38,66 @@ const OverviewWidget = ({
   return (
     <OverviewWidgetContainer>
       <Header>
-        {
-          config?.showTitle && <Title text={config?.title} />
-        }
-        {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
-          )
-        }
+        {config?.showTitle && <Title text={config?.title} />}
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       <Body>
-        {
-          !overviewData?.length && <WidgetEmptyState />
-        }
-        {
-          !!overviewData?.length && (
-            <StatsContainer>
-              {
-                overviewData.map((item) => (
-                  <Stat key={item.title}>
-                    <StatDescription>
-                      <Icon name={item.icon} />
-                      <StatTitle>
-                        <Label>{item.title}</Label>
-                        {
-                          item?.description && (
-                            <CalulatedInfo>
-                              {
-                                item?.descriptionImgSrc && (
-                                  <DescriptionIcon
-                                    src={item.descriptionImgSrc}
-                                    alt={item.title}
-                                  />
-                                )
-                              }
-                              <Description>{item.description}</Description>
-                            </CalulatedInfo>
-                          )
-                        }
-                      </StatTitle>
-                    </StatDescription>
-                    <StatValue>
-                      {!!item?.actualValue ? (
-                        <Tooltip text={<TooltipText>{item?.actualValue}</TooltipText>} position="left">
-                          {item?.value || <EmptyData>No data</EmptyData>}
+        {!overviewData?.length && <WidgetEmptyState />}
+        {!!overviewData?.length && (
+          <StatsContainer>
+            {overviewData.map((item) => (
+              <Stat key={item.title}>
+                <StatDescription>
+                  <Icon name={item.icon} />
+                  <StatTitle>
+                    <Label>{item.title}</Label>
+                    {item?.description && (
+                      <CalulatedInfo>
+                        {item?.descriptionImgSrc && (
+                          <DescriptionIcon
+                            src={item.descriptionImgSrc}
+                            alt={item.title}
+                          />
+                        )}
+                        <Description>{item.description}</Description>
+                      </CalulatedInfo>
+                    )}
+                  </StatTitle>
+                </StatDescription>
+                <StatValue>
+                  {!!item?.actualValue ? (
+                    item?.value ? (
+                      <StatValueContainer>
+                        <Tooltip
+                          text={<TooltipText>{item?.actualValue}</TooltipText>}
+                          position="left"
+                        >
+                          {item.value}
                         </Tooltip>
-                      ) : (
-                        item?.value || <EmptyData>No data</EmptyData>
+                        {item?.subMetricValue && (
+                          <SubMetricValue>
+                            ({item.subMetricValue})
+                          </SubMetricValue>
+                        )}
+                      </StatValueContainer>
+                    ) : (
+                      <EmptyData>No data</EmptyData>
+                    )
+                  ) : item?.value ? (
+                    <StatValueContainer>
+                      {item.value}
+                      {item?.subMetricValue && (
+                        <SubMetricValue>{item.subMetricValue}</SubMetricValue>
                       )}
-                    </StatValue>
-                  </Stat>
-                ))
-              }
-            </StatsContainer>
-          )
-        }
+                    </StatValueContainer>
+                  ) : (
+                    <EmptyData>No data</EmptyData>
+                  )}
+                </StatValue>
+              </Stat>
+            ))}
+          </StatsContainer>
+        )}
       </Body>
     </OverviewWidgetContainer>
   );
