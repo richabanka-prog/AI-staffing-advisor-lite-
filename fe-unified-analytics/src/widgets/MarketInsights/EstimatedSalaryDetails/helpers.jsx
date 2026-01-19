@@ -16,7 +16,6 @@ export const constructChart = ({
 
   return {
     chart: {
-      margin: [50, 0, 50, 0],
       height: config?.chartHeight || 250,
       events: {
         load: function () {

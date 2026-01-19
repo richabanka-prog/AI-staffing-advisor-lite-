@@ -85,10 +85,12 @@ export const CONFIG = {
     {
       "title": "# of job postings",
       "key": "# of job postings",
+      type: "number",
     },
     {
       "title": "Market share",
       "key": "Employer Share",
+      alignRight: true,
     }
   ],
 }

@@ -1,8 +1,6 @@
 import styled from "styled-components";
 import { Option } from "../../../components/common/Tab/styles";
 import { LegendsContainer } from "../../common/PieChartWidget/styles";
-import { Text } from "../../../components/common/Title/styles";
-import { DropdownContainer } from "../../../components/common/Dropdown/styles";
 
 export const CompetitorTrendWidgetContainer = styled.div`
   background: #FFFFFF;
@@ -22,10 +20,6 @@ export const Header = styled.div`
 
   ${Option} {
     padding: 0.8rem 1rem;
-  }
-
-  ${Text} {
-    display: none;
   }
 `
 export const DownloadContainer = styled.div`
@@ -61,9 +55,5 @@ export const Body = styled.div`
 
   ${LegendsContainer} {
     flex: 0 1 auto;
-  }
-
-  ${DropdownContainer} {
-    display: none;
   }
 `

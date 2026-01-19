@@ -14,7 +14,6 @@ import {
   Title,
   ProfileContainer,
   LogoContainer,
-  HamburgerMenuContainer,
   AppSwitcher,
   NotificationIcon,
   RoadmapLogo,
@@ -49,8 +48,6 @@ import { PERMISSIONS } from "../../constants/Permissions";
 
 const NavBar = ({
   saveViewEnabled = true,
-  setIsHamburgerMenuOpen,
-  isHamburgerMenuOpen,
   isNavbarFilterVisible,
   roadmapIframeDetails,
   setRoadmapIframeDetails,
@@ -81,16 +78,6 @@ const NavBar = ({
   const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
   const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } =
     useDeleteFilter();
-
-  const handleHamburgerClick = (event) => {
-    event.preventDefault();
-    setIsHamburgerMenuOpen(true);
-  };
-
-  const handleHamburgerClose = (event) => {
-    event.preventDefault();
-    setIsHamburgerMenuOpen(false);
-  };
 
   const handleViewOptionChange = async (opt, payload) => {
     try {
@@ -164,22 +151,6 @@ const NavBar = ({
             <Title>Unified Analytics</Title>
           </TitleContainer>
           <LogoContainer>
-            <HamburgerMenuContainer>
-              {!isHamburgerMenuOpen && (
-                <Icon
-                  name="hamburger"
-                  alt="hamburger"
-                  onClick={handleHamburgerClick}
-                />
-              )}
-              {isHamburgerMenuOpen && (
-                <Icon
-                  name="hamburger-close"
-                  alt="hamburger-close"
-                  onClick={handleHamburgerClose}
-                />
-              )}
-            </HamburgerMenuContainer>
             {isMediaPlannerRoute ? (
               <CustomerSelect />
             ) : (

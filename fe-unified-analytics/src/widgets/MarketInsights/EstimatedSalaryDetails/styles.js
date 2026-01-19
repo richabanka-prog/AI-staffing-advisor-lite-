@@ -33,7 +33,6 @@ export const LegendContainer = styled.div`
   gap: 1.25rem;
   width: 100%;
   overflow-x: scroll;
-  margin-top: 1rem;
 `;
 
 export const Marker = styled.div`
@@ -55,8 +54,10 @@ export const Body = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1rem;
   flex: 1;
+  padding: 1rem;
 `;
 
 export const SubtitleText = styled.p`

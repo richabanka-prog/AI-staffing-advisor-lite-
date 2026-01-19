@@ -74,10 +74,6 @@ export const ProfileContainer = styled.div`
   gap: 0.2rem;
 `;
 
-export const HamburgerMenuContainer = styled.span`
-  display: none;
-`;
-
 export const AppSwitcher = styled.div`
 `;
 

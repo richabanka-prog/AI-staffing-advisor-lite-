@@ -85,6 +85,7 @@ export const CONFIG = {
     {
       "title": "# of job postings",
       "key": "# of job postings",
+      type: "number",
     },
   ],
 }

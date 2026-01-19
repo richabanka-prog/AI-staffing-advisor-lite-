@@ -59,7 +59,7 @@ export const COMPETITOR_INSIGHTS_LOCAL_FILTERS = {
   locationWiseChangesCompetitors: "",
   locationWiseChangesMetric: "job-postings",
   locationWiseChangesCompetitor: "-NULL",
-  topCompetitorsSort: "All",
+  topCompetitorsSort: "High job postings",
 }
 
 export const getLocalFilters = ({ selectedTab, competitors }) => {

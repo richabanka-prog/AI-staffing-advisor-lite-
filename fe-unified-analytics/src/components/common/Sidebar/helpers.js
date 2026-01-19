@@ -1,8 +1,10 @@
 import {
   CAREER_AND_JOB_SITE_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
   CRM_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
@@ -118,6 +120,7 @@ export const getSections = (customDashboards, products, filters) => {
   const customDbs = { ...SECTIONS[1].options[0], expandableOptions: customDashboards }
   const doesCSExist = products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey)
   const doesJSExist = products.find(item => item.productKey === JOB_SITE_IDENTIFIERS.productKey)
+  const doesMIExist = products.find(item => item.dashboardIdentifierKey === MARKET_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey || item.dashboardIdentifierKey === COMPETITOR_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey)
   const doesSAExist = products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey)
   const doesProgrammaticExist = products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
   const doesCRMExist = products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
@@ -133,6 +136,7 @@ export const getSections = (customDashboards, products, filters) => {
   ]
 
   const filteredOtherSection = SECTIONS[1].options.filter(item => {
+    if (item.title === "Market insights" && !doesMIExist) return false
     if (item.title === "Social analytics" && !doesSAExist) return false
     if (item.title === "Chatbot analytics" && !doesCAExist) return false
     if (item.title === "Reports" && (!doesProgrammaticExist && !doesCRMExist && !doesCSExist)) return false

@@ -141,11 +141,6 @@ export const constructChartOptions = (data, config) => {
         pointWidth: 18,
         pointPadding: 1
       },
-      series: {
-        // groupPadding: 0,
-        // pointWidth: 25,
-        // pointPadding: 0.9
-      }
     },
     series: [
       {

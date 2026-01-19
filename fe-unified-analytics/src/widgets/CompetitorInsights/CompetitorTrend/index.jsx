@@ -14,8 +14,6 @@ import Icon from "../../../components/common/Icon/";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import RecruitementSpend from "./RecruitementSpend";
 import MarketShare from "./MarketShare";
-import Title from "../../../components/common/Title";
-import Dropdown from "../../../components/common/Dropdown";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { CHART_TYPES, TAB_OPTIONS } from "./helpers.js";
@@ -51,7 +49,6 @@ const CompetitorTrendWidget = ({
   return (
     <CompetitorTrendWidgetContainer isEmpty={!data?.length}>
       <Header>
-        <Title text={config?.title || ""} />
         <Tab
           options={TAB_OPTIONS}
           displayKey="name"
@@ -76,14 +73,6 @@ const CompetitorTrendWidget = ({
         {
           !!data?.length && (
             <>
-              <Dropdown
-                options={TAB_OPTIONS}
-                idKey={"name"}
-                valueKey={"name"}
-                selected={{ name: selectedTab }}
-                onChange={onTabChange}
-                customOptionsContainerStyle={{ width: "100%", zIndex: 5 }}
-              />
               {
                 selectedTab === TAB_OPTIONS[0].name && (
                   <RecruitementSpend

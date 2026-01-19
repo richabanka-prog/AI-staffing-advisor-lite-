@@ -112,21 +112,21 @@ const MarketInsights = () => {
 
   const {
     hierarchy,
-    dashboards
+    dashboards,
+    products,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
-      dashboards: state.dashboards
+      dashboards: state.dashboards,
+      products: state.products
     }))
   );
 
   const {
     globalFilters,
-    currentProduct,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-      currentProduct: state.currentProduct
     }))
   );
 
@@ -352,7 +352,8 @@ const MarketInsights = () => {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
         const payload = widget.buildPayload({ filters: combinedFilters })
         const params = { format: opt }
-        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: CRM_IDENTIFIERS.apiIdentifierKey })
+        const config = selectedTab === TABS[0].label ? MARKET_INSIGHTS_IDENTIFIERS : COMPETITOR_INSIGHTS_IDENTIFIERS
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: config.apiIdentifierKey })
         parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)
@@ -471,11 +472,10 @@ const MarketInsights = () => {
     Mixpanel.trackEvent("Market Insights Opened", {});
   }, []);
 
-  console.log({ widgets })
-
   const canShowWidgets = (() => {
     if (selectedTab === TABS[0].label) return true
-    if (selectedTab === TABS[1].label && !!metadata?.showCompetitorInsights) {
+    const doesCompetitorInsightsExist = products?.find(item => item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey)
+    if (selectedTab === TABS[1].label && !!doesCompetitorInsightsExist) {
       const isClientSelected = !!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
       const isCategorySelected = !!categories?.length && !!category
       const isLocationSelected = !!locations?.length && !!location
@@ -485,7 +485,8 @@ const MarketInsights = () => {
   })()
   const lockTexts = (() => {
     if (selectedTab === TABS[1].label) {
-      if (!metadata?.showCompetitorInsights) return TABS[1].unlockTexts.client
+      const doesCompetitorInsightsExist = products?.find(item => item.productKey === COMPETITOR_INSIGHTS_IDENTIFIERS.productKey)
+      if (!doesCompetitorInsightsExist) return TABS[1].unlockTexts.client
       if (!globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]) return TABS[1].lockedTexts.client
       if (!category || !categories?.length) return TABS[1].unlockTexts.category
     }

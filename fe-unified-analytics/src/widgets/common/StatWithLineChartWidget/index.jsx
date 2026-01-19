@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   StatWithLineChartWidgetContainer,
   Header,
+  Body,
   ContentContainer,
   ChartContainer,
   ChartScoreContainer,
@@ -74,7 +75,7 @@ const StatWithLineChartWidget = ({
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
           {
-            config?.optionSelection && !!chartOptions && (
+            config?.optionSelection && (
               <Dropdown
                 options={config?.options}
                 idKey={config?.optionIdKey}
@@ -92,84 +93,90 @@ const StatWithLineChartWidget = ({
           )
         }
       </Header>
-      {!!data?.length && !!chartOptions && (
-        <>
-          <ContentContainer isBorder={config?.applyChartBorder}>
-            <ChartScoreContainer isIconPresent={!!config?.icon} isBorder={config?.applyChartBorder} isMulti={!!config?.multi}>
-              <StatsIconContainer>
-                {config?.icon && <Icon name={config?.icon} alt={config?.icon} />}
-              </StatsIconContainer>
-              <ScoreText isIconPresent={!!config?.icon}>
-                {config?.currencyRequired
-                  ? formatNumberThousandSeparated(
-                    score?.value,
-                    CURRENCY_SIGN_TO_KEY_MAP[currencySign]
-                  )
-                  : score?.value}
-                <br />
-                {config?.additionalText ? config.additionalText : ""}
-              </ScoreText>
-              <LabelText>
-                <>
-                  {
-                    (config?.parseDiffFromPrevious && !!score?.diff?.text) && (
-                      <>
-                        {
-                          !!score?.diff?.text && (
-                            <Description>
-                              {score?.diff?.icon && (
-                                <Icon
-                                  name={score?.diff?.icon}
-                                  alt={"diffIcon"}
-                                  style={{
-                                    marginRight: "0.25rem",
-                                  }}
-                                />
-                              )
-                              }
-                              {"  "}
-                              {score?.diff?.text}
-                            </Description>
-                          )}
-                      </>
-                    )
-                  }
-                </>
-                <>
-                  {
-                    (config?.scorePrefix) && (
-                      `${config?.scorePrefix} ${selectedMetric?.display.startsWith(config?.scorePrefix)
-                        ? selectedMetric?.display.split(" ").slice(1)
-                        : selectedMetric?.display
-                      }`
-                    )
-                  }
-                </>
-              </LabelText>
-            </ChartScoreContainer>
-            <ChartContainer>
-              {!!chartOptions && <Chart options={chartOptions} />}
-            </ChartContainer>
-          </ContentContainer>
-          {config?.legends && config?.multi && (
-            <LegendsContainer>
-              {config?.seriesDataMap.map((legend) => (
-                <Legend key={legend.display}>
-                  <Marker color={legend.color} />
-                  <Label>{legend.display}</Label>
-                </Legend>
-              ))}
-            </LegendsContainer>
-          )}
-        </>
-      )
-      }
-      {
-        (
-          !data?.length ||
-          !chartOptions
-        ) && <WidgetEmptyState />
-      }
+      <Body>
+        {
+          (!!data?.length && !!chartOptions) && (
+            <>
+              <ContentContainer isBorder={config?.applyChartBorder}>
+                <ChartScoreContainer isIconPresent={!!config?.icon} isBorder={config?.applyChartBorder} isMulti={!!config?.multi}>
+                  <StatsIconContainer>
+                    {config?.icon && <Icon name={config?.icon} alt={config?.icon} />}
+                  </StatsIconContainer>
+                  <ScoreText isIconPresent={!!config?.icon}>
+                    {config?.currencyRequired
+                      ? formatNumberThousandSeparated(
+                        score?.value,
+                        CURRENCY_SIGN_TO_KEY_MAP[currencySign]
+                      )
+                      : score?.value}
+                    <br />
+                    {config?.additionalText ? config.additionalText : ""}
+                  </ScoreText>
+                  <LabelText>
+                    <>
+                      {
+                        (config?.parseDiffFromPrevious && !!score?.diff?.text) && (
+                          <>
+                            {
+                              !!score?.diff?.text && (
+                                <Description>
+                                  {score?.diff?.icon && (
+                                    <Icon
+                                      name={score?.diff?.icon}
+                                      alt={"diffIcon"}
+                                      style={{
+                                        marginRight: "0.25rem",
+                                      }}
+                                    />
+                                  )
+                                  }
+                                  {"  "}
+                                  {score?.diff?.text}
+                                </Description>
+                              )}
+                          </>
+                        )
+                      }
+                    </>
+                    <>
+                      {
+                        (config?.scorePrefix) && (
+                          `${config?.scorePrefix} ${selectedMetric?.display.startsWith(config?.scorePrefix)
+                            ? selectedMetric?.display.split(" ").slice(1)
+                            : selectedMetric?.display
+                          }`
+                        )
+                      }
+                    </>
+                  </LabelText>
+                </ChartScoreContainer>
+                <ChartContainer>
+                  {!!chartOptions && <Chart options={chartOptions} />}
+                </ChartContainer>
+              </ContentContainer>
+              {
+                config?.legends && config?.multi && (
+                  <LegendsContainer>
+                    {
+                      config?.seriesDataMap.map((legend) => (
+                        <Legend key={legend.display}>
+                          <Marker color={legend.color} />
+                          <Label>{legend.display}</Label>
+                        </Legend>
+                      ))
+                    }
+                  </LegendsContainer>
+                )
+              }
+            </>
+          )
+        }
+        {
+          (!data?.length || !chartOptions) && (
+            <WidgetEmptyState />
+          )
+        }
+      </Body>
     </StatWithLineChartWidgetContainer >
   );
 };

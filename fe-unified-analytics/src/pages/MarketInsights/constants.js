@@ -43,7 +43,7 @@ export const NEW_YORK_LOCATION_ID = "268";
 
 export const MULTISELECT_DROPDOWN_MENU_STYLE = {
   marginTop: "0",
-  zIndex: "3",
+  zIndex: "6",
 };
 
 export const MULTISELECT_OPTIONS_CONTAINER_STYLE = {
