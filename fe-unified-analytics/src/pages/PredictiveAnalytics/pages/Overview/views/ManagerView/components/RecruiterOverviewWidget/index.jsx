@@ -88,7 +88,7 @@ const RecruiterOverviewWidget = ({ data }) => {
     {
       label: 'Avg Orders per Recruiter',
       value: avgOrdersPerRecruiter?.toFixed(1),
-      subText: `Company avg : ${Math.round(companyAvgOrders)}`,
+      subText: `Company Avg. : ${Math.round(companyAvgOrders)}`,
       icon: 'warning',
       iconColor: '#F59E0B',
       bgColor: '#FEF3C7'

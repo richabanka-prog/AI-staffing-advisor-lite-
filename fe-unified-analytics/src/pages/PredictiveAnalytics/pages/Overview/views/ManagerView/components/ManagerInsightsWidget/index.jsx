@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import styled from "styled-components";
 import Icon from "../../../../../../../../components/common/Icon";
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 const WidgetContainer = styled.div`
   background: white;
@@ -157,10 +158,9 @@ const ActionItem = styled.div`
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.625rem 0.75rem;
-  background: #FAFAFA;
-  border-radius: 6px;
-  border-left: 3px solid ${props => props.isImmediate ? '#3730A3' : '#E5E7EB'};
+  padding: 8px 16px;
+  background: #F7FAFC;
+  border-radius: 4px;
 `;
 
 const ActionIcon = styled.div`
@@ -207,7 +207,7 @@ const EmptyState = styled.div`
 
 const ManagerInsightsWidget = ({ data }) => {
   const [activeTab, setActiveTab] = useState('risky_jobs');
-
+  console.log("dataNihant", data);
   // Parse the API response and transform to the expected format
   const insights = useMemo(() => {
     try {
@@ -226,7 +226,8 @@ const ManagerInsightsWidget = ({ data }) => {
           what_happened: item["Title"] || "",
           recommendations: recommendationsData.actions || [],
           description: item["Description"],
-          totalOrders: item["Total Orders"]
+          totalOrders: item["Total Orders"],
+          whyHappened: JSON.parse(item["Why Happened"] || "[]"),
         };
       });
     } catch (error) {
@@ -318,7 +319,25 @@ const ManagerInsightsWidget = ({ data }) => {
                     <InsightDescription>{cleanedDescription}</InsightDescription>
                   </InsightHeaderContent>
                 </InsightHeader>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#3D4759', fontFamily:"San Francisco" , lineHeight: '1.6' }}>Why it happened:</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  {
+                    insight?.whyHappened?.map((item, index) => {
+                      return (
+                        <div key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '14px', fontWeight: 400, color: '#3D4759', fontFamily: "San Francisco", lineHeight: '1.6' }}>
+                          <span style={{ color: '#3D4759', flexShrink: 0 }}>•</span>
+                          <span>{item}</span>
+                        </div>
+                      );
+                    })
+                  }
+                </div>
 
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <div style={{ fontSize: '14px', fontWeight: 600, color: '#3D4759', fontFamily:"San Francisco" , lineHeight: '1.6' }}>Recommended actions:</div>
                 {insight.recommendations && insight.recommendations.length > 0 && (
                   <ActionsList>
                     {insight.recommendations.map((action, actionIndex) => {
@@ -326,7 +345,8 @@ const ManagerInsightsWidget = ({ data }) => {
                       return (
                         <ActionItem key={actionIndex} isImmediate={isImmediate}>
                           <ActionIcon>
-                            <Icon name="ai-large" width={14} height={14} />
+                            {/* <Icon name="ai-large" width={14} height={14} /> */}
+                            <InfoOutlinedIcon  sx={{ fontSize: '14px', color: '#2196F3' }}/>
                           </ActionIcon>
                           <ActionText>{action.action}</ActionText>
                           {isImmediate && (
@@ -340,6 +360,8 @@ const ManagerInsightsWidget = ({ data }) => {
                     })}
                   </ActionsList>
                 )}
+                </div>
+                </div>
               </InsightCard>
             );
           })

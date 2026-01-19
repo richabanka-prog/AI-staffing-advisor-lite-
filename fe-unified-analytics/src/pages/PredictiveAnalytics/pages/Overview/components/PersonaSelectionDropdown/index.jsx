@@ -157,6 +157,7 @@ const SubOptionsContainer = styled.div`
   max-width: 320px;
   z-index: 10001;  /* Higher z-index */
   padding: 4px 0;
+  max-height: 324px;
 `;
 
 const SubOption = styled.div`

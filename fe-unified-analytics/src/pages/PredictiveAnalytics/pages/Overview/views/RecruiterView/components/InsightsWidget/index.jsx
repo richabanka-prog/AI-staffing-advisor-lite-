@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useImperativeHandle, forwardRef, useEffect, useRef } from "react";
 import styled from "styled-components";
 import Icon from "../../../../../../../../components/common/Icon";
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 const WidgetContainer = styled.div`
   background: white;
@@ -197,7 +198,7 @@ const ExpandIcon = styled.div`
 `;
 
 const ExpandedContent = styled.div`
-  padding: 0 1rem 1rem 1rem;
+  padding:12px 16px 12px 16px;
   border-top: 1px solid #F1F5F9;
   background: #FAFAFA;
   display: flex;
@@ -207,14 +208,15 @@ const ExpandedContent = styled.div`
 `;
 
 const Section = styled.div`
-  margin-top: 1rem;
+display: flex;
+flex-direction: column;
+gap: 4px;
 `;
 
 const SectionTitle = styled.div`
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: #64748B;
-  margin-bottom: 0.5rem;
+  color: #3D4759;
 `;
 
 const ActionsList = styled.div`
@@ -225,28 +227,20 @@ const ActionsList = styled.div`
 
 const ActionItem = styled.div`
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem;
-  background: white;
-  border-radius: 6px;
-  border-left: 3px solid ${props => props.isImmediate ? '#3730A3' : '#E5E7EB'};
+  gap: 8px;
+  padding: 8px 16px;
+  background: #EFF3F8;
+  border-radius: 4px;
 `;
 
-const ActionIcon = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #64748B;
-  flex-shrink: 0;
-  margin-top: 2px;
-`;
 
 const ActionText = styled.div`
-  font-size: 13px;
-  color: #475569;
+  font-size: 15px;
+  color: #3D4759;
   line-height: 1.5;
+  font-weight: 500;
   flex: 1;
 `;
 
@@ -254,16 +248,7 @@ const ActionBadgeImmediate = styled.div`
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.25rem 0.625rem;
-  background-color: #E4E8FF;
   color: #3D5AFE;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  flex-shrink: 0;
-  white-space: nowrap;
 `;
 
 const EmptyState = styled.div`
@@ -355,7 +340,8 @@ const InsightsWidget = forwardRef(({ data }, ref) => {
             actions: recommendationsData.actions || [],
             expected_outcome: recommendationsData.expected_outcome || ""
           },
-          totalOrders: item["Total Orders"]
+          totalOrders: item["Total Orders"],
+          whyHappened : JSON.parse(item["Why Happened"] || "[]"),
         };
       });
     } catch (error) {
@@ -538,6 +524,24 @@ const InsightsWidget = forwardRef(({ data }, ref) => {
                 {isExpanded && (
                   <ExpandedContent>
                     {insight.recommendations?.actions && insight.recommendations.actions.length > 0 && (
+                      
+                      <>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#3D4759', fontFamily:"San Francisco" , lineHeight: '1.6' }}>Why it happened:</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  {
+                    insight?.whyHappened?.map((item, index) => {
+                      return (
+                        <div key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '14px', fontWeight: 400, color: '#3D4759', fontFamily: "San Francisco", lineHeight: '1.6' }}>
+                          <span style={{ color: '#3D4759', flexShrink: 0 }}>•</span>
+                          <span>{item}</span>
+                        </div>
+                      );
+                    })
+                  }
+                </div>
+
+                </div>
                       <Section>
                         <SectionTitle>Recommended actions:</SectionTitle>
                         <ActionsList>
@@ -545,14 +549,12 @@ const InsightsWidget = forwardRef(({ data }, ref) => {
                             const isImmediate = action.action_type === 'Immediate';
                             return (
                               <ActionItem key={index} isImmediate={isImmediate}>
-                                <ActionIcon>
-                                  <Icon name="ai-large" width={14} height={14} />
-                                </ActionIcon>
+                                <InfoOutlinedIcon  sx={{ fontSize: '14px', color: '#2196F3' }}/>
                                 <ActionText>{action.action}</ActionText>
                                 {isImmediate && (
                                   <ActionBadgeImmediate>
                                     <Icon name="lightning" width={14} height={14} />
-                                    Immediate fix
+                                    <span style={{ fontSize: '14px', fontWeight: 500, color: '#3D4759', fontFamily: "San Francisco", lineHeight: '1.6' }}>Immediate fix</span>
                                   </ActionBadgeImmediate>
                                 )}
                               </ActionItem>
@@ -560,6 +562,7 @@ const InsightsWidget = forwardRef(({ data }, ref) => {
                           })}
                         </ActionsList>
                       </Section>
+                      </>
                     )}
                   </ExpandedContent>
                 )}

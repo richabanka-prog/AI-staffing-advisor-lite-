@@ -119,9 +119,9 @@ export const CONFIG = {
   title: "Hiring funnel",
   titleKey: "Funnel Stage",
   statKey: "Original Values",
-  dropKey: "Original value drop from previous state",
+  dropKey: "Original Drop From Prev State",
   backfillStatKey: "Total Values",
-  backfillDropKey: "Total value drop from previous state",
+  backfillDropKey: "Total Drop From Prev State",
   withdrawsKey: "Withdrawn",
   options: [
     {
