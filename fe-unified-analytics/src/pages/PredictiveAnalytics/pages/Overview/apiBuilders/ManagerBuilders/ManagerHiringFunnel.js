@@ -10,7 +10,7 @@ const ADDITIONAL_FILTERS = [
 ];
 
 const hiringFunnelFilters = [
-  "clientId",
+  "client",
   "jobType",
   "sourceName",
   "region",
@@ -65,7 +65,7 @@ export const buildPayload = ({ filters }) => {
 
   // Add hiring funnel specific filters (only if they have values)
   // const hiringFunnelFilters = [
-  //   "clientId",
+  //   "client",
   //   "jobType",
   //   "sourceName",
   //   "region",

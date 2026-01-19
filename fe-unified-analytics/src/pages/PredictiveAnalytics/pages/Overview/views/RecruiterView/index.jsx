@@ -12,7 +12,7 @@ import {
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
 import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers";
-import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../../../api/predictiveAnalytics";
+import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 
 import {
@@ -115,11 +115,9 @@ const RecruiterView = ({ selectedPersona }) => {
   // Suggestions should only depend on hierarchy filters, not the second dropdown filter
   const buildSuggestionsPayload = ({ filters }) => {
     if (!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
-    
     // Extract only hierarchy filters, exclude second filter keys
-    const secondFilterKeys = ['clientId', 'costCenter', 'jobCategory', 'jobType', 'region', 'branch', 'recruiterId'];
+    const secondFilterKeys = ['costCenter', 'jobCategory', 'jobType', 'region', 'branch', 'recruiterId'];
     const filteredFilters = { ...filters };
-    
     // Remove second filter keys from the filters object
     secondFilterKeys.forEach(key => {
       delete filteredFilters[key];
@@ -130,6 +128,7 @@ const RecruiterView = ({ selectedPersona }) => {
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.CLIENT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [LOOKER_FILTER_KEYS.RECRUITER]: filteredFilters?.[LOOKER_FILTER_KEYS.ENTITY],
       }
     };
   };
@@ -137,10 +136,9 @@ const RecruiterView = ({ selectedPersona }) => {
   // Fetch suggestions for dropdown options
   const {
     data: { data: suggestions = {} } = {},
-  } = useFetchPredictiveAnalyticsSuggestions(
+  } = useFetchPredictiveAnalyticsSuggestionsV2(
     buildSuggestionsPayload({ filters: combinedFilters })
   );
-
   // Get widgets dynamically from apiDashboards
   const widgets = useMemo(() => {
     const widgetList = apiDashboards?.predictiveAnalytics?.recruiterDashboard || [];
@@ -367,7 +365,7 @@ const RecruiterView = ({ selectedPersona }) => {
                     widgetId={widget.widgetId}
                     selectedPersona={selectedPersona}
                     onFilterChange={handleFilterChange}
-                    suggestions={suggestions}
+                    suggestions={suggestions?.data?.[0]}
                     insightsData={isPriorityActionsWidget ? insightsData : undefined}
                     onViewDetails={isPriorityActionsWidget ? handleViewDetailsFromPriorityActions : undefined}
                     isLoading={isPriorityActionsWidget ? loaders[widget.widgetId] : undefined}

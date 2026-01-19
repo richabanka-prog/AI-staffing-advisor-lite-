@@ -12,7 +12,7 @@ import {
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
 import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers";
-import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestions } from "../../../../../../api/predictiveAnalytics";
+import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 
 import {
@@ -114,9 +114,8 @@ const ManagerView = ({ selectedPersona }) => {
   // Suggestions should only depend on hierarchy filters, not the second dropdown filter
   const buildSuggestionsPayload = ({ filters }) => {
     if (!filters?.[LOOKER_FILTER_KEYS.CLIENT_ID]) return null;
-    
     // Extract only hierarchy filters, exclude second filter keys
-    const secondFilterKeys = ['clientId', 'costCenter', 'jobCategory', 'jobType', 'region', 'branch', 'recruiterId'];
+    const secondFilterKeys = [ 'costCenter', 'jobCategory', 'jobType', 'region', 'branch', 'recruiterId'];
     const filteredFilters = { ...filters };
     
     // Remove second filter keys from the filters object
@@ -129,6 +128,7 @@ const ManagerView = ({ selectedPersona }) => {
         [LOOKER_FILTER_KEYS.ACCOUNT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
         [LOOKER_FILTER_KEYS.CLIENT_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [LOOKER_FILTER_KEYS.MANAGER_ID]: filteredFilters?.[LOOKER_FILTER_KEYS.MANAGER_ID],
       }
     };
   };
@@ -136,7 +136,7 @@ const ManagerView = ({ selectedPersona }) => {
   // Fetch suggestions for dropdown options
   const {
     data: { data: suggestions = {} } = {},
-  } = useFetchPredictiveAnalyticsSuggestions(
+  } = useFetchPredictiveAnalyticsSuggestionsV2(
     buildSuggestionsPayload({ filters: combinedFilters })
   );
 
@@ -435,7 +435,7 @@ const ManagerView = ({ selectedPersona }) => {
                     widgetId={widget.widgetId}
                     selectedPersona={selectedPersona}
                     onFilterChange={handleFilterChange}
-                    suggestions={suggestions}
+                    suggestions={suggestions?.data?.[0]}
                   />
                 )}
               </WidgetWrapper>

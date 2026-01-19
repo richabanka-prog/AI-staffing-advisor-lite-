@@ -35,8 +35,6 @@ const MANAGER_GROUP_BY_OPTIONS = [
 // The chart will show labels on left, bars in middle, and stats on right
 
 const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, suggestions }) => {
-  console.log("dataWrapperNihant", { data, config, filters, widgetId, onFilterChange, suggestions });
-  
   // State for Show Backfill checkbox
   const [showBackfill, setShowBackfill] = useState(true);
   
@@ -49,7 +47,6 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
   const groupByOptions = useMemo(() => {
     return isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
   }, [isManagerView]);
-  console.log("groupByOptionsNihant", groupByOptions);
   // Initialize groupBy from filters prop if available (e.g., hiringFunnelGroupBy), otherwise use default
   const [groupBy, setGroupBy] = useState(() => {
     const options = isManagerView ? MANAGER_GROUP_BY_OPTIONS : RECRUITER_GROUP_BY_OPTIONS;
@@ -90,7 +87,7 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
   // Map groupBy to filter keys for API payload
   const filterKeyMap = {
     recruiter: "recruiterId",
-    client: "clientId",
+    client: "client",
     costCenter: "costCenter",
     jobCategory: "jobCategory",
     jobType: "jobType",
@@ -119,38 +116,55 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     
     // Map groupBy keys to suggestions keys
     const suggestionsKeyMap = {
-      recruiter: "recruiter",
-      client: "client",
-      costCenter: "costCenter",
-      jobCategory: "jobCategory",
-      jobType: "jobType",
-      region: "region",
-      branch: "branch",
+      recruiter: "Recruiter Values",
+      client: "Client Values",
+      costCenter: "Cost Center Values",
+      jobCategory: "Job Category Values",
+      jobType: "Job Type Values",
+      region: "Region Values",
+      branch: "Branch Values",
     };
     
     const suggestionsKey = suggestionsKeyMap[groupBy.id];
     if (!suggestionsKey || !suggestions[suggestionsKey]) return [];
-    console.log("suggestionsKeyNihant", suggestionsKey);
-    console.log("suggestionsNihant", suggestions);
     // Get all options from suggestions (all available values, not just from hiring funnel data)
-    const options = [...new Set(suggestions[suggestionsKey])]
+    const options = [...new Set(JSON.parse(suggestions[suggestionsKey]))]
       .filter(Boolean) // Remove null/undefined/empty
       .sort()
       .map((value, index) => ({
         id: `${groupBy.id}_${index}_${value}`,
         value: value,
       }));
-    console.log("optionsNihant", options);
     // Add "All [option]" as the first option
     const allOption = {
       id: `all_${groupBy.id}`,
       value: getAllOptionLabel(groupBy.value),
       isAllOption: true,
     };
-    console.log("allOptionNihant", allOption);
     return [allOption, ...options];
   }, [suggestions, groupBy.id, groupBy.value]);
   
+  // Helper function to find matching option - client uses id, others use value
+  const findMatchingOption = (options, filterKey, filterValue) => {
+    if (!options?.length || !filterValue) return null;
+    
+    if (filterKey === "client") {
+      // For client filter, we store id so match against id
+      return options.find(opt => opt.id === filterValue);
+    } else {
+      // For other filters, we store value so match against value
+      return options.find(opt => opt.value === filterValue);
+    }
+  };
+
+  // Helper to get the current filter display value for comparison
+  const getCurrentOptionMatchValue = (option, filterKey) => {
+    if (filterKey === "client") {
+      return option?.id;
+    }
+    return option?.value;
+  };
+
   // Sync secondFilter with filters prop from parent (when filter value changes externally)
   // This ensures filter state persists even when data is empty
   useEffect(() => {
@@ -171,7 +185,7 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
         setSecondFilter(allOption);
       } else {
         // Filter has a value, find and set the matching option
-        const matchingOption = secondDropdownOptions.find(opt => opt.value === currentFilterValue);
+        const matchingOption = findMatchingOption(secondDropdownOptions, filterKey, currentFilterValue);
         if (matchingOption) {
           setSecondFilter(matchingOption);
         }
@@ -179,9 +193,9 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     } else if (currentFilterValue && secondDropdownOptions?.length > 0) {
       // Filter value hasn't changed, but options might have loaded - try to find matching option
       // This handles the case when suggestions load after a filter was set
-      const currentOptionValue = secondFilter?.value;
-      if (currentOptionValue !== currentFilterValue) {
-        const matchingOption = secondDropdownOptions.find(opt => opt.value === currentFilterValue);
+      const currentOptionMatchValue = getCurrentOptionMatchValue(secondFilter, filterKey);
+      if (currentOptionMatchValue !== currentFilterValue) {
+        const matchingOption = findMatchingOption(secondDropdownOptions, filterKey, currentFilterValue);
         if (matchingOption) {
           setSecondFilter(matchingOption);
         }
@@ -202,8 +216,8 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
         const filterValueFromProps = filterKey ? filters?.[filterKey] : null;
         
         if (filterValueFromProps) {
-          // Initialize from props if available
-          const matchingOption = secondDropdownOptions.find(opt => opt.value === filterValueFromProps);
+          // Initialize from props if available - use helper for consistent matching
+          const matchingOption = findMatchingOption(secondDropdownOptions, filterKey, filterValueFromProps);
           if (matchingOption) {
             setSecondFilter(matchingOption);
             lastFilterValueRef.current = filterValueFromProps;
@@ -229,7 +243,8 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
       const filterValueFromProps = filterKey ? filters?.[filterKey] : null;
       
       if (filterValueFromProps) {
-        const matchingOption = secondDropdownOptions.find(opt => opt.value === filterValueFromProps);
+        // Use helper for consistent matching
+        const matchingOption = findMatchingOption(secondDropdownOptions, filterKey, filterValueFromProps);
         if (matchingOption) {
           setSecondFilter(matchingOption);
           lastFilterValueRef.current = filterValueFromProps;
@@ -315,9 +330,15 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
     const filterKey = filterKeyMap[groupBy.id];
     
     if (!filterKey || !onFilterChange) return;
-    
+    let newFilterValue = null;
+    if(filterKey === "client"){
+       newFilterValue = option?.isAllOption ? null : (option?.id || null);
+
+    }
+    else{
+       newFilterValue = option?.isAllOption ? null : (option?.value || null);
+    }
     // Update the ref to track the new filter value
-    const newFilterValue = option?.isAllOption ? null : (option?.value || null);
     lastFilterValueRef.current = newFilterValue;
     
     // If "All [option]" is selected, clear the filter (set to null)
@@ -325,7 +346,9 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
       onFilterChange({ field: filterKey, value: null });
     } else {
       // Otherwise, set the selected value
-      onFilterChange({ field: filterKey, value: option?.value || null });
+
+        onFilterChange({ field: filterKey, value: newFilterValue || null });
+      
     }
   };
   

@@ -25,7 +25,7 @@ export const buildQueryKey = ({ filters }) => {
 
   // Add hiring funnel specific filters to query key (so React Query detects changes)
   const hiringFunnelFilters = [
-    "clientId",
+    "client",
     "jobType",
     "sourceName",
     "region",
@@ -59,7 +59,7 @@ export const buildPayload = ({ filters }) => {
 
   // Add hiring funnel specific filters (only if they have values)
   const hiringFunnelFilters = [
-    "clientId",
+    "client",
     "jobType",
     "sourceName",
     "region",
@@ -96,7 +96,7 @@ export const buildFilterProps = ({ filters, config }) => {
   // Include hiring funnel specific filters so the component can sync its state
   // Include null values too so component knows when filter is cleared
   const hiringFunnelFilters = [
-    "clientId",
+    "client",
     "jobType",
     "sourceName",
     "region",

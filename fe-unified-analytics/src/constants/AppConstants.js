@@ -91,6 +91,9 @@ export const LOOKER_FILTER_KEYS = {
   CUSTOM_DASHBOARD: "isCustomDashboard",
   FILTER_ID: "filterId",
   EXCHANGE_VISIBILITY: "exchangeVisibility",
+  MANAGER_ID: "managerId",
+  RECRUITER: "recruiter",
+  ENTITY: "entity",
 };
 
 export const COMMON_GLOBAL_FILTERS = [
