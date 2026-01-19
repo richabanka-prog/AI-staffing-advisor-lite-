@@ -5,7 +5,8 @@ import {
   Header,
   StatsContainer,
   ContentContainer,
-  Row
+  Row,
+  ChartContainer
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -44,7 +45,13 @@ const StatListWithChartWidget = ({
       {!!breakdownData?.length && (
         <ContentContainer>
           {breakdownData.map((item, index) => (
-            <Row key={item.title}>
+            <Row key={item.title} 
+              style={{ 
+                 flexDirection: orientation === "horizontal" ? "row" : "column" ,
+                 alignItems: "start",
+                 justifyContent: orientation === "horizontal" ? "space-between" : "start",
+                 gap: orientation === "horizontal" ? "1rem" : "0"
+                }}>
               <StatsContainer
                 orientation={orientation}
                 isDescriptionRequired={isDescriptionRequired}
@@ -54,6 +61,7 @@ const StatListWithChartWidget = ({
                   title={item.title}
                   value={item.value}
                   actualValue={item.actualValue}
+                  subMetricValue={item.subMetricValue}
                   description={item.description}
                   key={index}
                   diffIcon={item.diffIcon || null}
@@ -61,9 +69,13 @@ const StatListWithChartWidget = ({
                   iconWidth={config?.iconWidth}
                   titleAtTop
                   showActualValueOnHover={true}
+                  infoText={item.infoText}
+                  tooltipStyle={config?.tooltipStyle || {}}
                 />
               </StatsContainer>
-              <Chart options={item.chart} />
+              <ChartContainer orientation={orientation}>
+                <Chart options={item.chart} />
+              </ChartContainer>
             </Row>
           ))}
         </ContentContainer>

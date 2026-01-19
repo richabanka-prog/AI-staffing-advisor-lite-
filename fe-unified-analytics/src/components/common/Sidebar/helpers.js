@@ -10,7 +10,8 @@ import {
   ADECCO_ACCOUNT_ID,
   ADECCO_SUBACCOUNT_ID,
   ADECCO_CLIENT_ID,
-  UNIFIED_VIEW_IDENTIFIERS
+  UNIFIED_VIEW_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS
 } from "../../../constants/AppConstants"
 import {
   CUSTOM_DASHBOARDS_ROUTE,
@@ -20,7 +21,8 @@ import {
   SOCIAL_ANALYTICS_ROUTE,
   CAREER_SITE_ROUTE,
   PROGRAMMATIC_ROUTE,
-  SOCIAL_ANALYTICS_REPORT_ROUTE
+  SOCIAL_ANALYTICS_REPORT_ROUTE,
+  CHATBOT_ANALYTICS_ROUTE
 } from "../../../constants/AppRoutes"
 
 const SECTIONS = [
@@ -77,7 +79,15 @@ const SECTIONS = [
         icon: "predictive-analytics",
         isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE),
         isLocked: false
-      }
+      },
+      {
+        ...CHATBOT_ANALYTICS_IDENTIFIERS,
+        title: "Chatbot analytics",
+        route: CHATBOT_ANALYTICS_ROUTE,
+        icon: "hiring-analytics",
+        isActive: (location) => location.pathname.includes(CHATBOT_ANALYTICS_ROUTE),
+        isLocked: false
+      },
     ]
   }
 ]
@@ -117,6 +127,7 @@ export const getSections = (customDashboards, products, filters) => {
   const doesProgrammaticExist = products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
   const doesCRMExist = products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
   const doesPAExist = products.find(item => item.productKey === PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey)
+  const doesCAExist = products.find(item => item.productKey === CHATBOT_ANALYTICS_IDENTIFIERS.productKey)
   const csJsOption = (!!doesCSExist && !!doesJSExist) ?
     CAREER_AND_JOB_SITE_IDENTIFIERS : (!!doesCSExist ? CAREER_SITE_IDENTIFIERS : (!!doesJSExist ? JOB_SITE_IDENTIFIERS : CAREER_SITE_IDENTIFIERS))
 
@@ -128,6 +139,7 @@ export const getSections = (customDashboards, products, filters) => {
 
   const filteredOtherSection = SECTIONS[1].options.filter(item => {
     if (item.title === "Social analytics" && !doesSAExist) return false
+    if (item.title === "Chatbot analytics" && !doesCAExist) return false
     if (item.title === "Reports" && (!doesProgrammaticExist && !doesCRMExist && !doesCSExist)) return false
     if (item.title === "Predictive analytics") {
       if (!doesPAExist) return false

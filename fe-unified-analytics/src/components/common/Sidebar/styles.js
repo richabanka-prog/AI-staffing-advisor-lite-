@@ -74,6 +74,7 @@ export const ContentContainer = styled.div`
   flex-direction: column;
   gap: 12px;
   height: calc(100vh - 56px);
+  overflow-y: auto;
 `;
 export const OverviewContainer = styled.div`
   img {

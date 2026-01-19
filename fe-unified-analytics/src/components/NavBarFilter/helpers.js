@@ -8,7 +8,8 @@ import {
   UNIFIED_VIEW_IDENTIFIERS,
   JOB_SITE_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
-  PREDICTIVE_ANALYTICS_IDENTIFIERS
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS
 } from "../../constants/AppConstants";
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }]
@@ -214,6 +215,8 @@ export const getCurrentLevel = (navFilters, product) => {
       return DROPDOWN_ENTITY.SITES
     case PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey:
       return DROPDOWN_ENTITY.CLIENT
+    case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
+      return DROPDOWN_ENTITY.CLIENT
     default:
       return ""
   }
@@ -274,6 +277,13 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
         [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
         [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
       };
+    case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
+      return {
+        ...navFilters,
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID] || "",
+      };
     default:
       return ""
   }
@@ -308,6 +318,9 @@ export const getCurrentEntity = (globalFilters, product) => {
       if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]) return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
       return LOOKER_FILTER_KEYS.CLIENT_ID
+    case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
+      if (!globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return LOOKER_FILTER_KEYS.ACCOUNT_ID
+      return LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID
     default:
       return ""
   }
