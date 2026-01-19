@@ -1,4 +1,14 @@
-import { CAREER_SITE_IDENTIFIERS, CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../constants/AppConstants";
+import {
+  CAREER_SITE_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  PROGRAMMATIC_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
+} from "../constants/AppConstants";
 
 const searchProgrammatic = (hierarchy, filters) => {
   let {
@@ -540,9 +550,9 @@ const searchPredictiveAnalytics = (hierarchy, filters) => {
 
 const searchChatbotAnalytics = (hierarchy, filters) => {
   let {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
-    [LOOKER_FILTER_KEYS.SITE_ID]: siteId = "",
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: accountId = "",
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccountId = "",
+    [GLOBAL_FILTER_KEYS.SITE_ID]: siteId = "",
   } = filters || {};
   if (!!accountId && !!hierarchy) {
     for (const account of hierarchy) {
@@ -550,10 +560,10 @@ const searchChatbotAnalytics = (hierarchy, filters) => {
       if (!subAccountId) {
         return {
           id: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
           },
           name: {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
           },
         };
       }
@@ -562,12 +572,12 @@ const searchChatbotAnalytics = (hierarchy, filters) => {
         if (!siteId) {
           return {
             id: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
             },
             name: {
-              [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.name,
-              [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
+              [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.name,
+              [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.name,
             },
           };
         }
@@ -671,10 +681,10 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
               !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     case CHATBOT_ANALYTICS_IDENTIFIERS.productKey:
-      entityName = searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ||
-        searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] || ""
-      entityType = !!searchResults.name[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
-        !!searchResults.name[LOOKER_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
+      entityName = searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||
+        searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || ""
+      entityType = !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
+        !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
     default:
       entityName = ""

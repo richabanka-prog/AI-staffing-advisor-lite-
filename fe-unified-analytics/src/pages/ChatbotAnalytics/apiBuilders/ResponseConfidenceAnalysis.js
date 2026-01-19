@@ -1,5 +1,5 @@
 import ResponseConfidenceAnalysisWidget from "../../../widgets/ChatbotAnalytics/ResponseConfidenceAnalysisWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_response_confidence_analysis"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -35,7 +35,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -84,7 +84,7 @@ const responseConfidenceAnalysisConfig = {
   viewMore: true,
   widgetId: WIDGET_IDENTIFIER,
   pieChartConfig: {
-    colors: ["#92C47D","#F4A582"],
+    colors: ["#92C47D", "#F4A582"],
     showTitle: false,
     totalLabel: "Total questions",
     innerSize: "70%",
@@ -93,7 +93,7 @@ const responseConfidenceAnalysisConfig = {
     value2Key: "Questions uncovered",
     value2PercentageKey: "Questions uncovered percent",
   },
-  
+
   lineChartConfig: {
     showTitle: true,
     title: "Uncovered questions over time",

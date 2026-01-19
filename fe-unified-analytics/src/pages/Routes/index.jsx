@@ -23,6 +23,7 @@ import {
   REPORTS_ROUTE,
   PROGRAMMATIC_ROUTE,
   NOT_FOUND_ROUTE,
+  CHATBOT_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
@@ -41,6 +42,7 @@ import ConvAIFeedback from "../ConvAIFeedback";
 import ErrorPage from "../Error";
 import Reports from "../Reports";
 import Programmatic from "../Programmatic";
+import ChatbotAnalytics from "../ChatbotAnalytics";
 
 import Loader from "../../components/common/Loader";
 import Nav from "../Reports/Nav";
@@ -109,6 +111,7 @@ const RoutesWrapper = () => {
       <Route path={CRM_ROUTE} element={<CRM />} />
       <Route path={OVERVIEW_ROUTE} element={<Overview />} />
       <Route path={JOB_SITE_ROUTE} element={<CareerAndJobSite />} />
+      <Route path={CHATBOT_ANALYTICS_ROUTE} element={<ChatbotAnalytics />} />
       <Route path={CONVERSATIONAL_AI_FEEDBACK_ROUTE} element={<ConvAIFeedback />} />
       <Route path={ERROR_ROUTE} element={<ErrorPage />} />
       {/* <Route

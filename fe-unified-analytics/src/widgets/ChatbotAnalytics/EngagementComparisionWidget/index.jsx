@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { 
-  EngagementComparisionWidgetContainer, 
-  HeaderContainer, 
+import {
+  EngagementComparisionWidgetContainer,
+  HeaderContainer,
   Body,
   ChartsContainer,
   BarChartSection,
@@ -18,7 +18,13 @@ import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 import WidgetDownload from '../../../components/common/WidgetDownload';
 import { constructBarChartOptions, constructLineChartOptions, getBarChartData, getLineChartData } from './helpers';
 
-const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilterChange, onDownload }) => {
+const EngagementComparisionWidget = ({
+  config,
+  data,
+  filters,
+  onFilterChange,
+  onDownload,
+}) => {
   const [selectedMetric, setSelectedMetric] = useState(config?.metrics?.[0] || null);
   const [selectedDayFilter, setSelectedDayFilter] = useState(config?.dayFilters?.[0] || null);
 
@@ -38,12 +44,12 @@ const EngagementComparisionWidget = ({ config, data, uiConfig, filters, onFilter
   }, [data, config, selectedMetric]);
 
   const barChartOptions = useMemo(() => {
-    return constructBarChartOptions({ data: barChartData, config, uiConfig, selectedMetric });
-  }, [barChartData, config, uiConfig, selectedMetric]);
+    return constructBarChartOptions({ data: barChartData, config, selectedMetric });
+  }, [barChartData, config, selectedMetric]);
 
   const lineChartOptions = useMemo(() => {
-    return constructLineChartOptions({ data: lineChartData, config, uiConfig, selectedMetric, selectedDayFilter, filters });
-  }, [lineChartData, config, uiConfig, selectedMetric, selectedDayFilter, filters]);
+    return constructLineChartOptions({ data: lineChartData, config, selectedMetric, selectedDayFilter, filters });
+  }, [lineChartData, config, selectedMetric, selectedDayFilter, filters]);
 
   useEffect(() => {
     if (!!config?.filterTargets && !!filters?.timeFilter) {

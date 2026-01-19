@@ -1,4 +1,14 @@
-import { CAREER_SITE_IDENTIFIERS, CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import {
+  CAREER_SITE_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  PROGRAMMATIC_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
+} from "../../constants/AppConstants"
 import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
 const searchViews = (views, searchValue, product, dashboards) => {
@@ -313,7 +323,7 @@ const searchChatbotAnalytics = (hierarchyData, searchValue) => {
   const accounts = hierarchyData?.filter(item => item.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()))
   if (!!accounts?.length) {
     results = [...results, ...accounts.map(item => ({
-      name: item.name, value: new URLSearchParams({ [LOOKER_FILTER_KEYS.ACCOUNT_ID]: item.id }).toString()
+      name: item.name, value: new URLSearchParams({ [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: item.id }).toString()
     }))]
   }
 
@@ -323,8 +333,8 @@ const searchChatbotAnalytics = (hierarchyData, searchValue) => {
       for (const subAccount of subAccounts) {
         if (subAccount.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
           const filters = {
-            [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-            [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+            [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+            [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
           }
           results.push({ name: subAccount.name, value: new URLSearchParams(filters).toString() })
         }
@@ -333,9 +343,9 @@ const searchChatbotAnalytics = (hierarchyData, searchValue) => {
           for (const site of sites) {
             if (site.name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())) {
               const filters = {
-                [LOOKER_FILTER_KEYS.ACCOUNT_ID]: account.id,
-                [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
-                [LOOKER_FILTER_KEYS.SITE_ID]: site.id
+                [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: account.id,
+                [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: subAccount.id,
+                [GLOBAL_FILTER_KEYS.SITE_ID]: site.id
               }
               results.push({ name: site.name, value: new URLSearchParams(filters).toString() })
             }

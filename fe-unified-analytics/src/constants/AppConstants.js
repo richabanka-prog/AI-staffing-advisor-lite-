@@ -327,9 +327,9 @@ export const CHATBOT_ANALYTICS_IDENTIFIERS = {
   modelKey: "chatbotAnalytics",
   dashboardMapIdentifierKey: "chatbotAnalytics",
   globalFilters: [
-    LOOKER_FILTER_KEYS.ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
-    LOOKER_FILTER_KEYS.CLIENT_ID
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
 }
 

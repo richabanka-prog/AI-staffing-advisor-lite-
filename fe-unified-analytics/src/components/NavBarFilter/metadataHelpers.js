@@ -587,44 +587,44 @@ const getChatbotAnalyticsMetadata = ({
   navFilters
 }) => {
   return {
-    [LOOKER_FILTER_KEYS.ACCOUNT_ID]: {
+    [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: {
       title: DROPDOWN_ENTITY.ACCOUNTS,
       count: accountOptions?.length || 0,
       options: accountOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      selected: navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
       onSelect: (opt) => {
         setNavFilters({
-          [LOOKER_FILTER_KEYS.ACCOUNT_ID]: opt,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: opt,
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
         })
         setSearchValue("")
         if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
         }
       }
     },
-    [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: {
+    [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: {
       title: DROPDOWN_ENTITY.SUB_ACCOUNTS,
       count: subAccountOptions?.length || 0,
       options: subAccountOptions,
-      selected: navFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-      back: LOOKER_FILTER_KEYS.ACCOUNT_ID,
+      selected: navFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      back: GLOBAL_FILTER_KEYS.ACCOUNT_ID,
       onSelect: (opt) => {
         setNavFilters(nf => ({
           ...nf,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: opt,
         }))
         setSearchValue("")
         if (!!opt) {
-          setCurrentEntity(LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID)
+          setCurrentEntity(GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID)
         }
       },
       onBack: () => {
         setSearchValue("")
-        setCurrentEntity(LOOKER_FILTER_KEYS.ACCOUNT_ID)
+        setCurrentEntity(GLOBAL_FILTER_KEYS.ACCOUNT_ID)
         setNavFilters(nf => ({
           ...nf,
-          [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
+          [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: "",
         }))
       }
     },

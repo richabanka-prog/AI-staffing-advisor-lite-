@@ -1,48 +1,48 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 import { InnerText, SubInnerText } from './styles';
 
 
 export const getLegends = ({ data, config }) => {
-   if (!data?.length || !config) return [];
+  if (!data?.length || !config) return [];
 
-   const colors = config.colors || ["#F4A582", "#92C47D"];
-   const value1Key = config?.value1Key || "";
-   const value2Key = config?.value2Key || "";
-   
-   const value1DataSum = data.reduce((acc, item) => acc + (item[value1Key] || 0), 0);
-   const value2DataSum = data.reduce((acc, item) => acc + (item[value2Key] || 0), 0);
-   const totalDataSum = value1DataSum + value2DataSum;
+  const colors = config.colors || ["#F4A582", "#92C47D"];
+  const value1Key = config?.value1Key || "";
+  const value2Key = config?.value2Key || "";
 
-   const value1DataPercentage = totalDataSum > 0 ? (value1DataSum / totalDataSum * 100).toFixed(1) : 0;
-   const value2DataPercentage = totalDataSum > 0 ? (value2DataSum / totalDataSum * 100).toFixed(1) : 0;
+  const value1DataSum = data.reduce((acc, item) => acc + (item[value1Key] || 0), 0);
+  const value2DataSum = data.reduce((acc, item) => acc + (item[value2Key] || 0), 0);
+  const totalDataSum = value1DataSum + value2DataSum;
 
-   return [
-     {
-       color: colors[0],
-       label: "Questions covered by the knowledge base",
-       value: value1DataSum,
-       percentage: value1DataPercentage,
-     },
-     {
-       color: colors[1],
-       label: "Questions not covered by the knowledge base",
-       value: value2DataSum,
-       percentage: value2DataPercentage,
-     }
-   ];
+  const value1DataPercentage = totalDataSum > 0 ? (value1DataSum / totalDataSum * 100).toFixed(1) : 0;
+  const value2DataPercentage = totalDataSum > 0 ? (value2DataSum / totalDataSum * 100).toFixed(1) : 0;
+
+  return [
+    {
+      color: colors[0],
+      label: "Questions covered by the knowledge base",
+      value: value1DataSum,
+      percentage: value1DataPercentage,
+    },
+    {
+      color: colors[1],
+      label: "Questions not covered by the knowledge base",
+      value: value2DataSum,
+      percentage: value2DataPercentage,
+    }
+  ];
 }
 
-export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfig }) => {
+export const constructPieChartOptions = ({ data, config }) => {
   if (!data?.length || !config) return null;
 
   const colors = config.colors || ["#F4A582", "#92C47D"];
   const value1Key = config?.value1Key || "";
   const value2Key = config?.value2Key || "";
-  
+
   const value1DataSum = data.reduce((acc, item) => acc + item[value1Key], 0);
   const value2DataSum = data.reduce((acc, item) => acc + item[value2Key], 0);
   const totalDataSum = value1DataSum + value2DataSum;
@@ -74,7 +74,7 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
   return {
     chart: {
       type: "pie",
-      height: getChartHeight(uiConfig?.width, config, 120, 180, 160),
+      height: config?.chartHeight || 160,
       width: 200,
       spacing: [0, 40, 0, 0],
     },
@@ -158,7 +158,7 @@ export const constructPieChartOptions = ({ data, config, totalQuestions, uiConfi
   };
 };
 
-export const constructLineChartOptions = ({ data, config, uiConfig }) => {
+export const constructLineChartOptions = ({ data, config }) => {
   if (!data?.length || !config) return null;
 
   return {
@@ -191,7 +191,7 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
           fontSize: '12px',
         },
         formatter: function () {
-          if (config?.yAxisType === "percentage") return `${this.value*100}%`;
+          if (config?.yAxisType === "percentage") return `${this.value * 100}%`;
           return this.value + (config?.yAxisSuffix || '');
         },
       },
@@ -232,7 +232,7 @@ export const constructLineChartOptions = ({ data, config, uiConfig }) => {
         });
         const year = d.getUTCFullYear();
         const formattedDate = `${day} ${month}, ${year}`;
-        const value = config?.yAxisType === "percentage" ? `${(this.y*100).toFixed(2)}%` : this.y.toFixed(1) + (config?.yAxisSuffix || '');
+        const value = config?.yAxisType === "percentage" ? `${(this.y * 100).toFixed(2)}%` : this.y.toFixed(1) + (config?.yAxisSuffix || '');
 
         return renderToStaticMarkup(
           <ChartTooltip

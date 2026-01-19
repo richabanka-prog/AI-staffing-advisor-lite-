@@ -1,5 +1,5 @@
 import BarChartWidget from "../../../widgets/common/BarChartWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_popular_chatbot_activities"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -35,7 +35,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -79,7 +79,7 @@ const chatbotActivitiesConfig = {
   "yAxisKey": "Event Count",
   "yAxisPercentageKey": "Event Count Percent",
   "colors": [
-      "#525DC2"
+    "#525DC2"
   ],
   "chartHeight": 250,
   "showDataLabels": true

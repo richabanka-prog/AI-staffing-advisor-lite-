@@ -26,8 +26,8 @@ const LineChartWidget = ({
   const [selection, setSelection] = useState(null);
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selectedFilter, uiConfig, selectedDayFilter, filters);
-  }, [data, config, selectedFilter, uiConfig, selectedDayFilter, filters]);
+    return constructChart(data, config, selectedFilter, selectedDayFilter, filters);
+  }, [data, config, selectedFilter, selectedDayFilter, filters]);
 
   useEffect(() => {
     if (!!config?.filterTargets && !!filters?.timeFilter) {

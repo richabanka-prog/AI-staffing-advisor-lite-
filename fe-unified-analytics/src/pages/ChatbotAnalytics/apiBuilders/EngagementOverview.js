@@ -1,5 +1,5 @@
 import OverviewWidget from "../../../widgets/common/OverviewWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
@@ -9,7 +9,7 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_engagement_overview"
 
 export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -35,7 +35,7 @@ export const buildPayload = ({
   advancedFilterOptions = []
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -106,11 +106,12 @@ const engagementOverviewConfig = {
       diffKey: "Avg Interaction Time Diff",
       showDecimal: false,
       showDiffIcon: true,
+      isNormalDiff: false,
       diffType: "percentage"
     },
     {
       title: "Time to complete application",
-      metricKey: "Time to Complete (sec)",
+      metricKey: "Time to complete (sec)",
       icon: "late",
       diffKey: "Time to Complete Diff",
       showDecimal: false,

@@ -1,3 +1,4 @@
+import { CHATBOT_ANALYTICS_IDENTIFIERS } from "../../constants/AppConstants"
 import {
   ENGAGEMENT_OVERVIEW_CONFIG_MAP,
   CHATBOT_ACTIVITIES_CONFIG_MAP,
@@ -58,23 +59,25 @@ export const getLocalFilters = () => {
 
 
 export const getOrderedWidgets = (widgets) => {
+  if (!widgets?.length) return []
+  const filteredWidgets = widgets
+    .filter(widget => {
+      const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
+      return !!map
+    })
   const orderedWidgets = [
-    ...new Set(widgets.map(widget => widget.widgetPosition.row))
+    ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
   ]
     .sort((a, b) => a - b)
     .map(row => {
-      const columns = widgets
+      const columns = filteredWidgets
         .filter(widget => widget.widgetPosition.row === row)
         .map(widget => {
-          // Sort keys by length (longest first) to match more specific identifiers first
-          const sortedKeys = Object.keys(WIDGETS_CONFIG_MAP).sort((a, b) => b.length - a.length)
-          const map = sortedKeys.find(key => widget.widgetId.startsWith(key))
+          const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
           return {
             ...widget,
             ...WIDGETS_CONFIG_MAP[map],
             widgetId: widget.widgetId,
-            // config: JSON.parse(widget.widgetConfig || "{}")
-            // config: map?.config || {}
           }
         })
       return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)
@@ -84,22 +87,23 @@ export const getOrderedWidgets = (widgets) => {
 
 export const buildPayload = ({
   filters,
-  advancedFilterOptions = [],
   widgets = [],
   enabled = true,
   suffix = ""
 }) => {
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
-  const payload = Object.values(widgets).map((widget, index) => {
-    const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
-    const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, suffix })
+  const productId = CHATBOT_ANALYTICS_IDENTIFIERS.apiIdentifierKey
+  const payload = Object.values(widgets).map((widget) => {
+    const payload = widget?.buildPayload({ filters: filtersWithoutDb })
+    const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, suffix })
 
     return {
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
       enabled,
-      suffix
+      suffix,
+      productId,
     }
   })
 

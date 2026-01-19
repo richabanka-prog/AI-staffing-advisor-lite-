@@ -1,6 +1,4 @@
 import styled from "styled-components";
-import { HiringFunnelContainer } from "../../../widgets/Programmatic/HiringFunnelWidget/styles";
-
 export const DetailedInsightsAPIContainer = styled.div`
   width: 100%;
   height: calc(100vh - 4rem);

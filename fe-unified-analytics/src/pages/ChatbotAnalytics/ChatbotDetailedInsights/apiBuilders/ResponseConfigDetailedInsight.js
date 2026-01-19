@@ -1,5 +1,5 @@
 
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import LowConfidenceTableWidget from "../../../../widgets/ChatbotAnalytics/LowConfidenceTableWidget";
 import LineChartWidget from "../../../../widgets/common/LineChartWidget";
 import PieChartWidget from "../../../../widgets/common/PieChartWidget";
@@ -16,7 +16,7 @@ const TABLE_WIDGET_IDENTIFIER = "chatbot_analytics_low_confidence_questions_deta
 
 export const buildQueryKey = ({ advancedFilterOptions = [], filters, widgetId }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -45,7 +45,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
@@ -82,7 +82,7 @@ export const buildFilterProps = ({ filters, config }) => {
 }
 
 const pieChartConfig = {
-  colors: ["#92C47D","#F4A582"],
+  colors: ["#92C47D", "#F4A582"],
   showTitle: false,
   totalLabel: "Total questions",
   innerSize: "70%",
@@ -101,20 +101,20 @@ const lineChartConfig = {
   strokeWidth: 2,
   dayFilters: [
     {
-       "key": "day",
-       "label": "Daily"
+      "key": "day",
+      "label": "Daily"
     },
     {
-       "key": "week",
-       "label": "Weekly"
+      "key": "week",
+      "label": "Weekly"
     },
     {
-       "key": "month",
-       "label": "Monthly"
+      "key": "month",
+      "label": "Monthly"
     }
- ],
- showDayFilters: true,
- "filterTargets": [
+  ],
+  showDayFilters: true,
+  "filterTargets": [
     {
       "globalKey": "trendFilter",
       "localKey": "timeFilter"
@@ -123,42 +123,42 @@ const lineChartConfig = {
 }
 
 const tableConfig = {
-      "showTitle": true,
-      "title": "Questions not covered by the knowledge base",
-      "pageSize": 5,
-      "tooltipStyle": {
-        "backgroundColor": "#FFF",
-        "arrowColor": "#FFF",
-        "color": "#718096",
-        "position": "bottom"
-      },
-      "columns": [
-        {
-          "title": "Questions theme",
-          "infoText": "AI-generated summary of similar questions asked by candidates.",
-          "key": "Questions Theme",
-          "type": "text",
-          "size": 300,
-        },
-        {
-         "title": "Category",
-         "key": "Category",
-         "type": "text",
-         "size": 200,
-       },
-       {
-         "title": "Sub Category",
-         "key": "Sub Category",
-         "type": "text",
-         "size": 150,
-       },
-        {
-          "title": "No. of times asked",
-          "key": "Asked Count",
-          "type": "number",
-          "size": 150,
-        }
-      ]
+  "showTitle": true,
+  "title": "Questions not covered by the knowledge base",
+  "pageSize": 5,
+  "tooltipStyle": {
+    "backgroundColor": "#FFF",
+    "arrowColor": "#FFF",
+    "color": "#718096",
+    "position": "bottom"
+  },
+  "columns": [
+    {
+      "title": "Questions theme",
+      "infoText": "AI-generated summary of similar questions asked by candidates.",
+      "key": "Questions Theme",
+      "type": "text",
+      "size": 300,
+    },
+    {
+      "title": "Category",
+      "key": "Category",
+      "type": "text",
+      "size": 200,
+    },
+    {
+      "title": "Sub Category",
+      "key": "Sub Category",
+      "type": "text",
+      "size": 150,
+    },
+    {
+      "title": "No. of times asked",
+      "key": "Asked Count",
+      "type": "number",
+      "size": 150,
+    }
+  ]
 }
 
 export const RESPONSE_CONFIG_DETAILED_INSIGHT_CONFIG_MAP = {
@@ -171,9 +171,9 @@ export const RESPONSE_CONFIG_DETAILED_INSIGHT_CONFIG_MAP = {
     tableWidget: TABLE_WIDGET_IDENTIFIER,
   },
   Component: {
-   pieChart: PieChartWidget,
-   lineChart: LineChartWidget,
-   tableWidget: LowConfidenceTableWidget,
+    pieChart: PieChartWidget,
+    lineChart: LineChartWidget,
+    tableWidget: LowConfidenceTableWidget,
   },
   downloadedFileName: "Knowledge base coverage analysis",
   config: {

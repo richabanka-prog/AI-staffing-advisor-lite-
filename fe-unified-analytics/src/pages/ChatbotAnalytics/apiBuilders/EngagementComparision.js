@@ -1,5 +1,5 @@
 import EngagementComparisionWidget from "../../../widgets/ChatbotAnalytics/EngagementComparisionWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 import LineChartWidget from "../../../widgets/common/LineChartWidget";
 
 const ADDITIONAL_FILTERS = [
@@ -11,7 +11,7 @@ const WIDGET_IDENTIFIER = "chatbot_analytics_compare_engagement_by"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -37,7 +37,7 @@ export const buildPayload = ({
   advancedFilterOptions
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]

@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
 import { formatDateWithTimeFilter, parseDateToCurrentTimezone, parseSeconds, parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const LabelText = ({ children }) => (
@@ -11,12 +11,12 @@ const LabelText = ({ children }) => (
 );
 
 export const getBarChartData = ({ data, config, selectedMetric }) => {
-   // Group data by channel and aggregate based on parseType
-   const groupedData = data.reduce((acc, item) => {
+  // Group data by channel and aggregate based on parseType
+  const groupedData = data.reduce((acc, item) => {
     const channel = item?.[config.channelKey];
     const metricValue = item?.[selectedMetric?.key] || 0;
     const weightValue = selectedMetric?.weightKey ? (item?.[selectedMetric.weightKey] || 0) : 1;
-    
+
     if (!acc[channel]) {
       acc[channel] = { sum: 0, count: 0, weightedSum: 0, totalWeight: 0 };
     }
@@ -25,10 +25,10 @@ export const getBarChartData = ({ data, config, selectedMetric }) => {
     acc[channel].weightedSum += metricValue * weightValue;
     acc[channel].totalWeight += weightValue;
     return acc;
-   }, {});
-   
-   // Convert to array and calculate value based on parseType
-   return Object.entries(groupedData)
+  }, {});
+
+  // Convert to array and calculate value based on parseType
+  return Object.entries(groupedData)
     .map(([channel, { sum, count, weightedSum, totalWeight }]) => {
       let value;
       if (selectedMetric?.parseType === "weightedAverage" && selectedMetric?.weightKey) {
@@ -56,7 +56,7 @@ export const getLineChartData = ({ data, config, selectedMetric }) => {
     const channel = item?.[config.channelKey];
     const metricValue = item?.[selectedMetric?.key] || 0;
     const date = item?.[config.dateKey];
-    
+
     if (!acc[channel]) {
       acc[channel] = [];
     }
@@ -79,8 +79,8 @@ export const getLineChartData = ({ data, config, selectedMetric }) => {
   }));
 }
 
-export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetric }) => {
-   if (!config || !data?.length) return null;
+export const constructBarChartOptions = ({ data, config, selectedMetric }) => {
+  if (!config || !data?.length) return null;
 
   const categories = data.map(item => item?.name.charAt(0).toUpperCase() + item?.name.slice(1));
   const label = data?.[0]?.label || "";
@@ -89,7 +89,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
   return {
     chart: {
       type: "column",
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 270),
+      height: config?.chartHeight || 270,
       spacing: [40, 40, 0, 0],
     },
     credits: {
@@ -140,7 +140,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
           if (yAxisType === "time") return parseSecondsForLabel(this.value);
           if (yAxisType === "timeInSeconds") return parseSecondsForLabel(this.value);
           if (yAxisType === "percentage") return `${this.value}%`
-          return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0 , 2);
+          return formatNumberThousandSeparatedWithoutCurrency(this.value, "compact", 0, 2);
         },
       },
     },
@@ -156,7 +156,7 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
           }
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
-        
+
         return renderToStaticMarkup(
           <ChartTooltip
             title={this.x}
@@ -199,8 +199,8 @@ export const constructBarChartOptions = ({ data, config, uiConfig, selectedMetri
   };
 }
 
-export const constructLineChartOptions = ({ data, config , uiConfig, selectedMetric, selectedDayFilter, filters }) => {
-   if (!data?.length || !config) return null;
+export const constructLineChartOptions = ({ data, config, selectedMetric, selectedDayFilter, filters }) => {
+  if (!data?.length || !config) return null;
 
   const yAxisType = selectedMetric?.type || "number";
   const timeFilter = {
@@ -217,7 +217,7 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
 
   return {
     chart: {
-      height: getChartHeight(uiConfig?.width, config, 200, 220, 280),
+      height: config?.chartHeight || 280,
       spacing: [40, 0, 0, 0],
     },
     credits: {
@@ -292,7 +292,7 @@ export const constructLineChartOptions = ({ data, config , uiConfig, selectedMet
           } else {
             value = formatNumberThousandSeparatedWithoutCurrency(point.y, "standard", 0, 2);
           }
-          
+
           return {
             label: point.series.name,
             value: value,

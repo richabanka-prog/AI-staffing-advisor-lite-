@@ -21,28 +21,26 @@ import Title from '../../../components/common/Title';
 import Chart from '../../../components/common/Chart';
 import { constructPieChartOptions, constructLineChartOptions, getLegends } from './helpers';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
-import DetailedInsights from '../../../components/common/DetailedInsights';
+import DetailedInsightsLink from '../../../components/common/DetailedInsightsLink';
 import WidgetDownload from '../../../components/common/WidgetDownload';
 import Tooltip from '../../../components/common/Tooltip';
 import Icon from '../../../components/common/Icon';
 
-const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedInsights , filters, onDownload }) => {
+const ResponseConfidenceAnalysisWidget = ({ config, data, onDetailedInsights, filters, onDownload }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
   const pieChartOptions = useMemo(() => {
-    return constructPieChartOptions({ 
-      data, 
+    return constructPieChartOptions({
+      data,
       config: config?.pieChartConfig,
-      uiConfig 
     });
-  }, [data, config?.pieChartConfig, uiConfig]);
+  }, [data, config?.pieChartConfig]);
 
   const lineChartOptions = useMemo(() => {
-    return constructLineChartOptions({ 
-      data, 
+    return constructLineChartOptions({
+      data,
       config: config?.lineChartConfig,
-      uiConfig 
     });
-  }, [data, config?.lineChartConfig, uiConfig]);
+  }, [data, config?.lineChartConfig]);
 
   const legends = getLegends({ data, config: config?.pieChartConfig });
 
@@ -64,22 +62,22 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedIn
         }
       </HeaderContainer>
       <Body>
-       {!!data?.length && <ChartsContainer>
+        {!!data?.length && <ChartsContainer>
           <PieChartSection>
             {!!pieChartOptions && <Chart options={pieChartOptions} />}
             <LegendsContainer>
-            {
-              !!legends?.length &&
-              legends.map((legend) => (
-                <Legend key={legend.label}>
-                  <Marker color={legend.color} />
-                  <LegendContent>
-                     <Value>{legend.value} ({legend.percentage}%)</Value>
-                    <Label>{legend.label}</Label>
-                  </LegendContent>
-                </Legend>
-              ))}
-          </LegendsContainer>
+              {
+                !!legends?.length &&
+                legends.map((legend) => (
+                  <Legend key={legend.label}>
+                    <Marker color={legend.color} />
+                    <LegendContent>
+                      <Value>{legend.value} ({legend.percentage}%)</Value>
+                      <Label>{legend.label}</Label>
+                    </LegendContent>
+                  </Legend>
+                ))}
+            </LegendsContainer>
           </PieChartSection>
           <LineChartSection>
             {config?.lineChartConfig?.showTitle && (
@@ -120,7 +118,7 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, uiConfig, onDetailedIn
                   </>
                 )
               }
-              <DetailedInsights disabled={!!filters?.isViewMoreDisabled} />
+              <DetailedInsightsLink disabled={!!filters?.isViewMoreDisabled} />
             </DetailedInsightsContainer>
           )
         }

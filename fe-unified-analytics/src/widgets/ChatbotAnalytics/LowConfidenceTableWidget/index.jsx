@@ -21,7 +21,6 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 const LowConfidenceTableWidget = ({
   config,
   data,
-  uiConfig,
   onDownload
 }) => {
   const [page, setPage] = useState(1)
@@ -37,7 +36,7 @@ const LowConfidenceTableWidget = ({
 
   return (
     <LowConfidenceTableWidgetContainer>
-      <Header screenWidth={uiConfig?.width}>
+      <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
         </TitleContainer>
@@ -79,7 +78,7 @@ const LowConfidenceTableWidget = ({
                   const displayedTotal = totalRows > 500 ? 500 : totalRows;
                   const startRecord = (page - 1) * pageSize + 1;
                   const endRecord = Math.min(page * pageSize, displayedTotal);
-                  
+
                   if (totalRows > 500) {
                     return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
                   }

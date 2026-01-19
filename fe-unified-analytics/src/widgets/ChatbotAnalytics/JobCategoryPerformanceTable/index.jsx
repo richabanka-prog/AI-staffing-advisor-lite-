@@ -23,6 +23,7 @@ import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import { getColumns } from "./helpers";
 import Tooltip from "../../../components/common/Tooltip";
 import Icon from "../../../components/common/Icon";
+import { useFetchWidgetData } from "../../../api/common";
 
 const JobCategoryPerformanceTable = ({
   data,
@@ -93,8 +94,8 @@ const JobCategoryPerformanceTable = ({
           />
         </TableWrapper>
       )}
-      {(!filteredData?.length || !columns?.length) && 
-      
+      {(!filteredData?.length || !columns?.length) &&
+
         <WidgetEmptyState />
       }
       {pageCount > 1 && !!data?.length && (
@@ -106,7 +107,7 @@ const JobCategoryPerformanceTable = ({
               const displayedTotal = totalRows > 500 ? 500 : totalRows;
               const startRecord = (page - 1) * pageSize + 1;
               const endRecord = Math.min(page * pageSize, displayedTotal);
-              
+
               if (totalRows > 500) {
                 return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
               }

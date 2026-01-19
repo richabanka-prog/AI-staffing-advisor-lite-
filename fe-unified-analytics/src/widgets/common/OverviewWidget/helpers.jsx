@@ -14,18 +14,18 @@ export const parseOverviewData = (data, config) => {
         currency: currencyKey,
         minDecimalNo: item?.showDecimal ? 2 : 0,
       }),
-      subMetricValue: getSubMetricValue({
-        column: item?.subMetricKey,
-        value: data[item?.subMetricKey] * 100 || 0,
-        suffix: item?.subMetricSuffix,
-        type: item?.subMetricType,
-      }),
-      actualValue: getActualValue({
-        column: item.metricKey,
-        value: data[item?.metricKey],
-        currency: currencyKey,
-        minDecimalNo: item?.showDecimal ? 2 : 0,
-      }),
+      // subMetricValue: getSubMetricValue({
+      //   column: item?.subMetricKey,
+      //   value: data[item?.subMetricKey] * 100 || 0,
+      //   suffix: item?.subMetricSuffix,
+      //   type: item?.subMetricType,
+      // }),
+      // actualValue: getActualValue({
+      //   column: item.metricKey,
+      //   value: data[item?.metricKey],
+      //   currency: currencyKey,
+      //   minDecimalNo: item?.showDecimal ? 2 : 0,
+      // }),
       icon: item?.icon || item.title.toLowerCase()
     }
     return {

@@ -13,7 +13,10 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 
 import { parseData } from "./helpers";
 
-const StatListWithIconWidget = ({ data, config, uiConfig, onDownload }) => {
+const StatListWithIconWidget = ({
+  data,
+  config,
+  onDownload }) => {
   const breakdownData = useMemo(() => {
     return parseData(data, config);
   }, [data, config])

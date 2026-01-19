@@ -1,4 +1,14 @@
-import { CAREER_SITE_IDENTIFIERS, CHATBOT_ANALYTICS_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, UNIFIED_VIEW_IDENTIFIERS } from "../../constants/AppConstants"
+import {
+  CAREER_SITE_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
+  GLOBAL_FILTER_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  PROGRAMMATIC_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
+} from "../../constants/AppConstants"
 import { searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers"
 
 export const getSelectionTextBreadcrumbWeb = (hierarchyData, filters, product) => {
@@ -154,8 +164,8 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
       break
     }
     case CHATBOT_ANALYTICS_IDENTIFIERS.productKey: {
-      if (!!filters?.[LOOKER_FILTER_KEYS.FILTER_ID]) {
-        const view = views?.find(item => item.filterId === filters[LOOKER_FILTER_KEYS.FILTER_ID])?.name
+      if (!!filters?.[GLOBAL_FILTER_KEYS.FILTER_ID]) {
+        const view = views?.find(item => item.filterId === filters[GLOBAL_FILTER_KEYS.FILTER_ID])?.name
         if (!!view) {
           selection.productFilterTitle = Object.values(results?.name || {})?.filter(Boolean)?.join("\xa0\xa0\xa0\xa0>\xa0\xa0\xa0\xa0") || ""
           selection.productFilterSelection = view

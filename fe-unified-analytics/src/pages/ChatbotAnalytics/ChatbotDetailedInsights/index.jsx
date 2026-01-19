@@ -2,12 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import {
-   DetailedInsightsAPIContainer,
-   FilterContainer,
-   LoadingContainer,
-   Row,
-   SkeletonContainer,
-   WidgetsContainer
+  DetailedInsightsAPIContainer,
+  FilterContainer,
+  LoadingContainer,
+  Row,
+  SkeletonContainer,
+  WidgetsContainer
 } from './styles';
 
 import Modal from '../../../components/common/Modal';
@@ -16,16 +16,16 @@ import WidgetLoader from '../../../components/common/WidgetLoader';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
 import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
 
-import { useFetchChatbotAnalyticsWidgetsData } from '../../../api/chatbot';
-import { downloadWidget } from '../../../services/apis';
+import { useFetchWidgetsData } from '../../../api/common';
+import { downloadWidget } from '../../../apiHandlers/common';
 import Mixpanel from '../../../services/MixPanel';
 import { useGlobalDataStore } from '../../../stores/global';
 import {
-   buildPayload,
-   DOWNLOAD_FORMAT_OPTIONS,
-   getLocalFilters,
-   getOrderedWidgets,
-   parseDownloadedFile
+  buildPayload,
+  DOWNLOAD_FORMAT_OPTIONS,
+  getLocalFilters,
+  getOrderedWidgets,
+  parseDownloadedFile
 } from './helpers';
 import { CHATBOT_ANALYTICS_IDENTIFIERS } from '../../../constants/AppConstants';
 
@@ -68,7 +68,7 @@ const ChatbotDetailedInsights = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchChatbotAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: canLoadWidgets
@@ -86,16 +86,16 @@ const ChatbotDetailedInsights = ({
   }, [apiResponse, widgets])
 
   const widgetDataMap = useMemo(() => {
-   if (!widgets?.length) return []
-   const allWidgets = widgets?.flatMap(row => row)
-   const widgetData = allWidgets
-     .reduce((acc, { widgetId }, index) => {
-       const data = apiResponse[index]?.data
-       if (!data) return { ...acc, [widgetId]: [] }
-       return { ...acc, [widgetId]: data?.data?.data || [] }
-     }, {})
-   return widgetData
- }, [apiResponse, widgets])
+    if (!widgets?.length) return []
+    const allWidgets = widgets?.flatMap(row => row)
+    const widgetData = allWidgets
+      .reduce((acc, { widgetId }, index) => {
+        const data = apiResponse[index]?.data
+        if (!data) return { ...acc, [widgetId]: [] }
+        return { ...acc, [widgetId]: data?.data?.data || [] }
+      }, {})
+    return widgetData
+  }, [apiResponse, widgets])
 
   const handleDownload = async (format) => {
     if (!!widgetToDownload) {
@@ -117,22 +117,22 @@ const ChatbotDetailedInsights = ({
   }
 
   const handleFilterChange = (filters) => {
-   if (Array.isArray(filters)) {
-     const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
-     setLocalFilters(lf => ({ ...lf, ...final }))
-   } else {
-     setLocalFilters(lf => ({
-       ...lf,
-       [filters.field]: filters.value
-     }))
-   }
- }
+    if (Array.isArray(filters)) {
+      const final = filters.reduce((acc, { field, value }) => ({ ...acc, [field]: value }), {})
+      setLocalFilters(lf => ({ ...lf, ...final }))
+    } else {
+      setLocalFilters(lf => ({
+        ...lf,
+        [filters.field]: filters.value
+      }))
+    }
+  }
 
   useEffect(() => {
-   if (!!apiDashboards?.chatbotAnalytics?.main?.length) {
-     setLocalFilters(lf => !lf ? getLocalFilters() : lf)
-   }
- }, [apiDashboards])
+    if (!!apiDashboards?.chatbotAnalytics?.main?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
+    }
+  }, [apiDashboards])
 
   const Load = (flex = "1", widgetId) => (
     <LoadingContainer style={{ flex }} key={widgetId}>
@@ -143,7 +143,7 @@ const ChatbotDetailedInsights = ({
   return (
     <DetailedInsightsAPIContainer>
       <WidgetsContainer>
-      {
+        {
           (!apiResponse?.isLoading && !!widgets?.length) && widgets.map(row => (
             <Row key={row[0]?.widgetId}>
               {

@@ -1,7 +1,7 @@
 import React from "react";
 import { CategoryText, RightAlign } from "./styles";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 import { parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const ADDITIONAL_FILTERS = [
@@ -59,7 +59,7 @@ export const getColumns = (config, data) => {
       if (col.type === "time") {
         const numValue = parseFloat(value);
         if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
-        return <RightAlign>{parseSecondsForLabel(numValue)} {!!subValue ? `(${formatNumberThousandSeparatedWithoutCurrency(subValue*100, "standard", 0, 2)}%)` : ""}</RightAlign>;
+        return <RightAlign>{parseSecondsForLabel(numValue)} {!!subValue ? `(${formatNumberThousandSeparatedWithoutCurrency(subValue * 100, "standard", 0, 2)}%)` : ""}</RightAlign>;
       }
 
       return value || "-";
@@ -76,7 +76,7 @@ export const buildPayload = ({
   enabled = true
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ];
@@ -102,6 +102,6 @@ export const buildPayload = ({
     queryKey: [widgetId, filters, searchText],
     payload,
     apiIdentifier: widgetId,
-    enabled: !!enabled && !!filters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]
+    enabled: !!enabled && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
   };
 };
