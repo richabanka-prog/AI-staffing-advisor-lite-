@@ -55,7 +55,7 @@ const Thresholds = ({
     const sliderElement = sliderRefs.current[dragging.rangeId];
     if (!sliderElement) return;
 
-    const value = parseFloat(getSliderValue(e.clientX, sliderElement).toFixed(1));
+    const value = parseFloat(getSliderValue(e.clientX, sliderElement)?.toFixed(1));
 
     const newVal = ranges.map(range => {
       if (range.id === dragging.rangeId) {
@@ -93,8 +93,8 @@ const Thresholds = ({
           return riskMap.map((risk, index) => ({
             ...risk,
             id: risk.label,
-            min: index === 0 ? 0 : parseFloat((index * 0.2).toFixed(1)),
-            max: index === 0 ? 0.2 : parseFloat(((index + 1) * 0.2).toFixed(1))
+            min: index === 0 ? 0 : parseFloat((index * 0.2)?.toFixed(1)),
+            max: index === 0 ? 0.2 : parseFloat(((index + 1) * 0.2)?.toFixed(1))
           }))
         }
         onChange(rr?.reduce((acc, item) => ({ ...acc, [item.label]: { min: item.min, max: item.max } }), {}))

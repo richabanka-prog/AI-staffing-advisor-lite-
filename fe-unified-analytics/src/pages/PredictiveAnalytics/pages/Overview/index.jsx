@@ -21,22 +21,29 @@ import {
 
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Loader from "../../../../components/common/Loader";
+import TALeadView from "./views/TALeadView";
+import RecruiterView from "./views/RecruiterView";
+import ManagerView from "./views/ManagerView";
 
 import {
   buildPayload,
   getLocalFilters,
   getOrderedWidgets,
 } from "./helpers";
+import { RECRUITER_CAPACITY_CONFIG_MAP } from "./apiBuilders/RecruiterCapacity";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
-import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, EMAIL_LS_KEY } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
+import { getItemFromLocalStorage } from "../../../../helpers/commonHelper";
 
 const Overview = ({
   onDetailedInsights,
-  onFilterChange
+  onFilterChange,
+  selectedPersonaType,
+  selectedPersona
 }) => {
   const {
     hierarchy,
@@ -60,7 +67,8 @@ const Overview = ({
     }))
   );
 
-  const [localFilters, setLocalFilters] = useState(null)
+  // Initialize with defaults so filters work on first load and when navigating back
+  const [localFilters, setLocalFilters] = useState(() => getLocalFilters())
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -78,25 +86,52 @@ const Overview = ({
       ...filters
     } = globalFilters
 
+    // For TA Lead view, use current user's email from localStorage
+    // For Recruiter/Manager views, use selectedPersona?.email
+    const entityEmail = selectedPersona?.email || getItemFromLocalStorage(EMAIL_LS_KEY) || "";
+
     return {
       ...filters,
       useOldNewTable,
       weekStartDay: String(weekStart),
+      entity: entityEmail,
       ...localFilters,
     };
   }, [
     globalFilters,
     localFilters,
     weekStart,
+    selectedPersona,
   ]);
 
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.predictiveAnalytics?.overview || []
+    const widgetList = [...(apiDashboards?.predictiveAnalytics?.overview || [])]
+    // Check if Recruiter Capacity widget exists (with or without _pre_prod suffix)
+    const hasRecruiterCapacity = widgetList.some(w => 
+      w.widgetId?.includes('recruiter_capacity')
+    )
+    
+    // Manually add Recruiter Capacity widget for TA Lead view if not present
+    // TA Lead view is the default when selectedPersonaType is not 'recruiter' or 'manager'
+    const isTALeadView = selectedPersonaType !== 'recruiter' && selectedPersonaType !== 'manager'
+    // if (!hasRecruiterCapacity && isTALeadView) {
+    //   const recruiterCapacityWidget = {
+    //     widgetId: "predictive_analytics_region_recruiter_capacity",
+    //     widgetPosition: {
+    //       row: 0,
+    //       column: 0,
+    //       width: "1"
+    //     },
+    //     ...RECRUITER_CAPACITY_CONFIG_MAP
+    //   }
+    //   widgetList.push(recruiterCapacityWidget)
+    // }
+    
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [apiDashboards, selectedPersonaType])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -164,118 +199,50 @@ const Overview = ({
     </LoadingContainer>
   )
 
+  const renderView = () => {
+    // Show loader while data is loading
+    if (isLoading) {
+      return (
+        <EmptyContainer>
+          <Loader size="medium" />
+        </EmptyContainer>
+      );
+    }
+
+    // Render based on selected persona type
+    if (selectedPersonaType === 'recruiter') {
+      return <RecruiterView selectedPersona={selectedPersona} />;
+    }
+
+    if (selectedPersonaType === 'manager') {
+      return <ManagerView selectedPersona={selectedPersona} />;
+    }
+
+    // Default: TA Lead View
+    if (!isLoading && !!widgets?.length) {
+      return (
+        <TALeadView
+          widgets={widgets}
+          loaders={loaders}
+          widgetDataMap={widgetDataMap}
+          configs={configs}
+          combinedFilters={combinedFilters}
+          handleFilterChange={handleFilterChange}
+          onFilterChange={onFilterChange}
+          onDetailedInsights={onDetailedInsights}
+        />
+      );
+    }
+
+    return null;
+  };
+
   return (
     <OverviewContainer>
       <ContentContainer>
-        {
-          (!isLoading && !!widgets?.length) && (
-            <>
-              <Col0
-                style={{ maxHeight: "calc(155vh + 5rem)" }}
-              >
-                <FirstRow>
-                  {
-                    widgets?.[0]?.slice(2, 4)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '300px' }) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: "300px" }} key={widget.widgetId}>
-                          <widget.Component
-                            data={widgetDataMap[widget.widgetId]}
-                            config={configs[widget.widgetId]}
-                          />
-                        </SkeletonContainer>
-                      )
-                    ))
-                  }
-                </FirstRow>
-                <Row>
-                  {
-                    widgets?.[0]?.slice(1, 2)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '600px' }) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: '500px' }} key={widget.widgetId}>
-                          <widget.Component
-                            data={widgetDataMap[widget.widgetId]}
-                            config={configs[widget.widgetId]}
-                            filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
-                            onFilterChange={handleFilterChange}
-                            onGlobalFilterChange={onFilterChange}
-                          />
-                        </SkeletonContainer>
-                      )
-                    ))
-                  }
-                </Row>
-                <Row>
-                  {
-                    widgets?.[0]?.slice(0, 1)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId, { minHeight: '600px' }) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width, minHeight: '500px' }} key={widget.widgetId}>
-                          <widget.Component
-                            data={widgetDataMap[widget.widgetId]}
-                            config={configs[widget.widgetId]}
-                            filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
-                            onFilterChange={handleFilterChange}
-                            onGlobalFilterChange={onFilterChange}
-                          />
-                        </SkeletonContainer>
-                      )
-                    ))
-                  }
-                </Row>
-              </Col0>
-              <Col1
-                style={{ maxHeight: "1400px" }}
-              >
-                <Row
-                  // style={{ height: "50%" }}
-                  style={{ maxHeight: "650px" }}
-                >
-                  {
-                    widgets?.[0]?.slice(4)?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                          <widget.Component
-                            data={widgetDataMap[widget.widgetId]}
-                            config={configs[widget.widgetId]}
-                            filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters: combinedFilters, config: configs[widget.widgetId] }) : null}
-                            onFilterChange={handleFilterChange}
-                            onGlobalFilterChange={onFilterChange}
-                          />
-                        </SkeletonContainer>
-                      )
-                    ))
-                  }
-                </Row>
-                <Row
-                  style={{ maxHeight: "680px" }}
-                // style={{ height: "50%" }}
-                >
-                  {
-                    widgets?.[1]?.map(widget => (
-                      loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                        <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                          <widget.Component
-                            data={widgetDataMap[widget.widgetId]}
-                            config={configs[widget.widgetId]}
-                            onDetailedInsights={onDetailedInsights}
-                          />
-                        </SkeletonContainer>
-                      )
-                    ))
-                  }
-                </Row>
-              </Col1>
-            </>
-          )
-        }
-        {
-          isLoading && (
-            <EmptyContainer>
-              <Loader size="medium" />
-            </EmptyContainer>
-          )
-        }
+        {renderView()}
       </ContentContainer>
-    </OverviewContainer >
+    </OverviewContainer>
   );
 }
 

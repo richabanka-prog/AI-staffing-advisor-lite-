@@ -46,6 +46,7 @@ export const useGlobalDataStore = create((set) => ({
   filterWidgetApiKey: "",
   canUpdatePredictiveAnalyticsSettings: false,
   reports: [],
+  predictiveAnalyticsPermissions: null,
 
   setProducts: (products) => set({ products }),
   setModels: (models) => set({ models }),
@@ -81,6 +82,7 @@ export const useGlobalDataStore = create((set) => ({
   setFilterWidgetApiKey: (filterWidgetApiKey) => set({ filterWidgetApiKey }),
   setCanUpdatePredictiveAnalyticsSettings: (canUpdatePredictiveAnalyticsSettings) => set({ canUpdatePredictiveAnalyticsSettings }),
   setReports: (reports) => set({ reports }),
+  setPredictiveAnalyticsPermissions: (predictiveAnalyticsPermissions) => set({ predictiveAnalyticsPermissions }),
 }));
 
 export const useGlobalFiltersStore = create((set) => ({

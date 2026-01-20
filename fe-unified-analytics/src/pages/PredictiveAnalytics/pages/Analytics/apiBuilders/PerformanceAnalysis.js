@@ -1,4 +1,4 @@
-import PerformanceAnalysis from "../../../../../widgets/PredicticeAnalytics/analytics/PerformanceAnalysis";
+import PerformanceAnalysis from "../../../../../widgets/PredictiveAnalytics/analytics/PerformanceAnalysis";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
