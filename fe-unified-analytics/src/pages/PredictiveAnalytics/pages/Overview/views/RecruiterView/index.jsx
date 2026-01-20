@@ -144,13 +144,15 @@ const RecruiterView = ({ selectedPersona }) => {
   const widgets = useMemo(() => {
     const widgetList = apiDashboards?.predictiveAnalytics?.recruiterDashboard || [];
     // Filter out data-only widgets (row < 0) and hiring funnel from row 3
+    console.log("nishantMishra" ,widgetList)
     const renderableWidgets = widgetList.filter(
       widget => widget.widgetPosition?.row >= 0 && 
       !(widget.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel") && widget.widgetPosition?.row === 3)
     );
+    const hiringFunnelWidgetId = widgetList?.find(w=>w.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel"))?.widgetId
     // Add Hiring Funnel and Priority Actions at row 1 (above Quick Wins/Insights)
     const hiringFunnelWidget = {
-      widgetId: "predictive_analytics_recruiter_hiring_funnel",
+      widgetId: hiringFunnelWidgetId,
       widgetConfig: "string",
       widgetPosition: {
         height: 0,
@@ -187,8 +189,8 @@ const RecruiterView = ({ selectedPersona }) => {
     
     // Add the new widgets at row 1
     widgetsWithNewRow.push(hiringFunnelWidget, priorityActionsWidget);
-    
     const widgetMap = getOrderedWidgets(widgetsWithNewRow);
+    console.log("renderableWidgets" ,{widgetList ,renderableWidgets ,widgetsWithNewRow,widgetMap} )
     return widgetMap;
   }, [apiDashboards]);
 
