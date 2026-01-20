@@ -1,4 +1,4 @@
-import FunnelBottleneck from "../../../../../../widgets/PredicticeAnalytics/detailedInsights/FunnelBottleneck";
+import FunnelBottleneck from "../../../../../../widgets/PredictiveAnalytics/detailedInsights/FunnelBottleneck";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_funnel_bottleneck_nested"
 

@@ -1,4 +1,4 @@
-import QuickWins from "../../../../../../widgets/PredicticeAnalytics/detailedInsights/QuickWins";
+import QuickWins from "../../../../../../widgets/PredictiveAnalytics/detailedInsights/QuickWins";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_job_performance_nested"
 

@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useRef, useEffect } from "react";
 
-import { DropdownContainer, Button, OptionsContainer, Option } from "./styles";
+import { DropdownContainer, Button, OptionsContainer, Option, OptionsList, ButtonlabelWrapper } from "./styles";
 
 import useOnClickOutside from "../../../utils/useOnClickOutside";
 import Tooltip from "../Tooltip";
@@ -26,6 +26,8 @@ const DropdownWithSearch = ({
   dropdownButtonStyle = {},
   style,
   uiConfig,
+  hideSearchIcon = false,
+  fixedSearchBox = false,
 }) => {
   const [isDropdownActive, toggleDropdown] = useState(false);
   const [filteredOptions, setFilteredOptions] = useState([]);
@@ -84,28 +86,32 @@ const DropdownWithSearch = ({
           }}
           style={dropdownButtonStyle}
         >
+          {/* <ButtonlabelWrapper></ButtonlabelWrapper> */}
           {uiConfig && uiConfig?.width < DEVICE_SIZES_PX.MOBILE ? (
             typeof displayFormatter(displayValue) === "string" ? (
-              displayValue
+              <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>  
             ) : (
-              displayFormatter(displayValue)
+              <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>
             )
           ) : (
             <Tooltip text={displayValue} position="bottom">
               {typeof displayFormatter(displayValue) === "string"
                 ? displayValue.length > 25
-                  ? `${displayValue.substring(0, 25)}...`
-                  : displayValue
-                : displayFormatter(displayValue)}
+                  ? <ButtonlabelWrapper>{`${displayValue.substring(0, 25)}...`}</ButtonlabelWrapper>
+                  : <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>
+                : <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>}
             </Tooltip>
           )}
           <Icon name="arrow-down-solid" />
         </Button>
       )}
       {isDropdownActive && options?.length && (
-          <OptionsContainer style={customOptionsContainerStyle}>
-          <SearchBarContainer>
-            <Icon name="search" />
+          <OptionsContainer 
+            style={customOptionsContainerStyle}
+            fixedSearchBox={fixedSearchBox}
+          >
+          <SearchBarContainer hideIcon={hideSearchIcon}>
+            {!hideSearchIcon && <Icon name="search" />}
             <SearchInput
               type="text"
               placeholder="Search"
@@ -113,18 +119,42 @@ const DropdownWithSearch = ({
               value={searchValue}
               />
             </SearchBarContainer>
-            {filteredOptions.map((option) => (
-              <Option
-                key={option[idKey]}
-                style={customOptionStyle}
-                onClick={() => {
-                  onChange(option);
-                  toggleDropdown(false);
-                }}
-              >
-                {option[valueKey]}
-              </Option>
-            ))}
+            {
+              filteredOptions.length === 0 && (
+                <Option>No results found</Option>
+              )
+            }
+            {fixedSearchBox ? (
+              <OptionsList>
+                {filteredOptions.map((option) => (
+                  <Option
+                    key={option[idKey]}
+                    style={customOptionStyle}
+                    onClick={() => {
+                      onChange(option);
+                      toggleDropdown(false);
+                    }}
+                  >
+                    {option[valueKey]}
+                  </Option>
+                ))}
+              </OptionsList>
+            ) : 
+            (
+              filteredOptions.map((option) => (
+                <Option
+                  key={option[idKey]}
+                  style={customOptionStyle}
+                  onClick={() => {
+                    onChange(option);
+                    toggleDropdown(false);
+                  }}
+                >
+                  {option[valueKey]}
+                </Option>
+              ))
+            )
+            }
           </OptionsContainer>
       )}
     </DropdownContainer>

@@ -34,7 +34,7 @@ import {
 } from './styles';
 
 import Icon from '../../../../components/common/Icon';
-import ImpactedJobs from '../../../../widgets/PredicticeAnalytics/detailedInsights/ImpactedJobsTable';
+import ImpactedJobs from '../../../../widgets/PredictiveAnalytics/detailedInsights/ImpactedJobsTable';
 import Overview from './Overview';
 
 import { INSIGHT_TAG_MAP } from '../../constants';

@@ -5,7 +5,8 @@ import {
   getPredictiveAnalyticsSuggestions,
   getWidgetData,
   updatePredictiveAnalyticsSettings,
-  getPredictiveAnalyticsDateRange
+  getPredictiveAnalyticsDateRange,
+  getPredictiveAnalyticsSuggestionsV2
 } from "../services/apis"
 import { getItemFromLocalStorage } from "../helpers/commonHelper"
 import { ACCESS_TOKEN_LS_KEY, LOOKER_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
@@ -65,6 +66,19 @@ export const useFetchPredictiveAnalyticsSuggestions = (payload, params) => {
   return useQuery(
     ["predictive-analytics-suggestions", { payload, params }],
     () => getPredictiveAnalyticsSuggestions(payload, params),
+    {
+      staleTime: Infinity,
+      retry: 1,
+      enabled: !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!payload,
+      keepPreviousData: true
+    }
+  );
+};
+
+export const useFetchPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
+  return useQuery(
+    ["predictive_analytics_filter_value_catalog", { payload, params }],
+    () => getPredictiveAnalyticsSuggestionsV2(payload, params),
     {
       staleTime: Infinity,
       retry: 1,

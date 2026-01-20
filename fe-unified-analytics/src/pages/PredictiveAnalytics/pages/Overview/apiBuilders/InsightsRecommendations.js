@@ -1,4 +1,4 @@
-import InsightsRecommendations from "../../../../../widgets/PredicticeAnalytics/overview/InsightsRecommendations";
+import InsightsRecommendations from "../../../../../widgets/PredictiveAnalytics/overview/InsightsRecommendations";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
