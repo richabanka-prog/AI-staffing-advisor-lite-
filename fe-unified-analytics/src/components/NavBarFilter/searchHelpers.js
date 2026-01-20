@@ -14,7 +14,7 @@ import { REPORTS_TABS } from "../../constants/ReportsConstants"
 const searchViews = (views, searchValue, product, dashboards) => {
   let results = []
   const reportTitles = REPORTS_TABS.map(item => item.title)
-  const dashboardId = dashboards[product.dashboardMapIdentifierKey]?.id
+  const dashboardId = dashboards?.[product.dashboardMapIdentifierKey]?.id
   const productViews = views?.filter(item => {
     if (product.productKey === PROGRAMMATIC_IDENTIFIERS.productKey) {
       if (reportTitles.includes(item.dashboardId)) {
