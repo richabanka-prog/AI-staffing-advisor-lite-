@@ -33,6 +33,7 @@ export const Body = styled.div`
   justify-content: center;
   flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
   height: 100%;
+  overflow: auto;
 `;
 export const ChartContainer = styled.div``;
 export const LegendsContainer = styled.div`
@@ -42,7 +43,7 @@ export const LegendsContainer = styled.div`
   flex: ${props => props.orientation === "horizontal" ? "initial" : "1 1 auto"};
   height: 100%;
   max-height: 10rem;
-  overflow-y: auto;
+  overflow: ${props => props.orientation === "horizontal" ? "visible" : "auto"};
   justify-content: ${props => props.orientation === "horizontal" ? (props.length >= 5 ? "flex-start" : "center") : "flex-start"};
   align-items: flex-start;
 `;

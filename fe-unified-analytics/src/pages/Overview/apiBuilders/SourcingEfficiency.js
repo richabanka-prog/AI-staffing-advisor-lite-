@@ -1,4 +1,4 @@
-import SourcingEfficiencyWidget from "../../../widgets/UnifiedView/SourcingEfficiency";
+import SourcingEfficiencyWidget from "../../../widgets/Overview/SourcingEfficiency";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

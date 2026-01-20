@@ -77,6 +77,9 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Ethnic diversity",
+  showDataLabels: true,
+  dataLabelsFormat: "percentage",
+  yAxisType: "percentage",
   "dataMap": [
     {
       "label": "Asian",

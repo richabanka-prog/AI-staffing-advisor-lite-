@@ -236,7 +236,10 @@ const getYAxisData = (data, config, filter) => {
         text: item?.display,
       },
       visible: true,
+      lineColor: "rgba(0, 0, 0, 0.12)",
+      lineWidth: 1,
       labels: {
+        style: CHART_X_AXIS_LABEL_STYLES,
         formatter: function () {
           if (item?.type === "percentage") {
             return `${Number(this.value).toFixed(0)}${getPrefix(item?.type)}`
@@ -245,7 +248,6 @@ const getYAxisData = (data, config, filter) => {
         },
       },
       gridLineWidth: 0,
-      lineWidth: 1,
       min: 0,
       opposite: index === 0,
     }));
@@ -256,13 +258,15 @@ const getYAxisData = (data, config, filter) => {
       enabled: false,
     },
     visible: config?.enableYAxis ? true : false,
+    lineColor: "rgba(0, 0, 0, 0.12)",
+    lineWidth: 1,
     labels: {
+      style: CHART_X_AXIS_LABEL_STYLES,
       formatter: function () {
         return parseSecondsForLabel(this.value);
       },
     },
     gridLineWidth: 0,
-    lineWidth: 1,
     min: 0,
   }
 }

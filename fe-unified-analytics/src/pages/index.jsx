@@ -206,6 +206,7 @@ const Pages = () => {
       const currentRoute = products.find(
         (item) => location.pathname === item.route
       );
+      console.log({ currentRoute })
       if (!!currentRoute) {
         if (!currentProduct) {
           setCurrentProduct(currentRoute);

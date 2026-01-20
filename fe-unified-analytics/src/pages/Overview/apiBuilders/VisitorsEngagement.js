@@ -1,4 +1,4 @@
-import VisitorsEngagementWidget from "../../../widgets/UnifiedView/VisitorsEngagement";
+import VisitorsEngagementWidget from "../../../widgets/Overview/VisitorsEngagement";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

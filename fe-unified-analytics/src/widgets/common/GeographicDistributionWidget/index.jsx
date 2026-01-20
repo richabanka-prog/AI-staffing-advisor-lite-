@@ -161,13 +161,6 @@ const GeographicDistributionWidget = ({
   }, [config?.options, selection?.metric]);
 
   useEffect(() => {
-    setChartOptions(null);
-    if (!config?.countryFilter) {
-      setSelection(sf => ({ ...sf, country: null }));
-    }
-  }, [selection?.metric, data]);
-
-  useEffect(() => {
     if (!selection?.country) {
       if (!!countriesList?.length && !!config) {
         const defaultCountry = getDefaultCountry(countriesList, filters);
@@ -255,7 +248,7 @@ const GeographicDistributionWidget = ({
           }
           {
             !!config?.countrySelection &&
-            (countriesList && countriesList.length > 1 ? (
+            (!!countriesList?.length ? (
               <Dropdown
                 idKey="display"
                 valueKey="display"

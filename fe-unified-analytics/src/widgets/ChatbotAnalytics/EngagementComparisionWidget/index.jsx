@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+
 import {
   EngagementComparisionWidgetContainer,
   HeaderContainer,
@@ -11,12 +12,19 @@ import {
   Header,
   ChartContainer
 } from './styles';
+
 import Title from '../../../components/common/Title';
 import Dropdown from '../../../components/common/Dropdown';
 import Chart from '../../../components/common/Chart';
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 import WidgetDownload from '../../../components/common/WidgetDownload';
-import { constructBarChartOptions, constructLineChartOptions, getBarChartData, getLineChartData } from './helpers';
+
+import {
+  constructBarChartOptions,
+  constructLineChartOptions,
+  getBarChartData,
+  getLineChartData
+} from './helpers';
 
 const EngagementComparisionWidget = ({
   config,

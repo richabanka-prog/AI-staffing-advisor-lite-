@@ -15,8 +15,8 @@ import {
 
 const WIDGET_LOCAL_FILTERS = {
   performanceTrend: "day",
-  engagementTrend: "day",
-  qualityTrend: "day"
+  engagementComparisonPeriod: "day",
+  candidateExperienceQualityPeriod: "day"
 }
 
 export const WIDGETS_CONFIG_MAP = {

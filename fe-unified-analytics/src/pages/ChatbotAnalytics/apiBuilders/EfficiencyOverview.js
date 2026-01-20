@@ -6,13 +6,12 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "performanceTrend", localKey: "periodParam" }
 ]
 
-const WIDGET_IDENTIFIER = "chatbot_analytics_performance"
+const WIDGET_IDENTIFIER = "chatbot_analytics_performance_pre"
 
 export const buildQueryKey = ({ advancedFilterOptions, filters }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -38,7 +37,6 @@ export const buildPayload = ({
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {

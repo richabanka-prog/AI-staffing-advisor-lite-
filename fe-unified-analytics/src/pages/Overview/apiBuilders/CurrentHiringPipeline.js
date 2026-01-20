@@ -1,4 +1,4 @@
-import CurrentHiringPipelineWidget from "../../../widgets/UnifiedView/CurrentHiringPipeline";
+import CurrentHiringPipelineWidget from "../../../widgets/Overview/CurrentHiringPipeline";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

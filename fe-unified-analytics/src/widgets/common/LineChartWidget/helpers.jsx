@@ -2,8 +2,15 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { formatDateForWidget, formatDateWithTimeFilter, parseDateToCurrentTimezone, parseSecondsForLabel } from "../../../utils/dateHelpers";
 import { CHART_X_AXIS_LABEL_STYLES } from "../../../constants/AppConstants";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+
+export const PERIOD_OPTIONS = [
+  { key: "Daily", display: "Daily" },
+  { key: "Weekly", display: "Weekly" },
+  { key: "Monthly", display: "Monthly" }
+]
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -28,15 +35,18 @@ export const getOptionsFromFilters = ({ filters, filter }) => {
   return options;
 };
 
-export const constructChart = (data, config) => {
+export const constructChart = ({ data, config, selections, filters }) => {
   if (!data?.length || !config) return null;
 
-  const yAxisKey = selectedFilter?.key || config?.yAxisKey;
-  const yAxisLabel = selectedFilter?.label || config?.yAxisLabel;
-  const yAxisType = selectedFilter?.type || "number";
+  const metricFilter = selections?.metric || config?.filters?.find(f => f?.type !== "trigger")
+  const selectedPeriod = selections?.period
+
+  const yAxisKey = metricFilter?.key || config?.yAxisKey;
+  const yAxisLabel = metricFilter?.label || config?.yAxisLabel;
+  const yAxisType = metricFilter?.type || "number";
   const timeFilter = {
-    display: selectedDayFilter?.label || "Daily",
-    key: selectedDayFilter?.key || "day",
+    display: selectedPeriod?.label || "Daily",
+    key: selectedPeriod?.key || "day",
   }
   const weekStartDay = parseInt(filters?.weekStartDay || 1);
 
@@ -109,12 +119,12 @@ export const constructChart = (data, config) => {
           }
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
-        const subValue = this.point?.subValue ? getSubMetricValueForTooltip(this.point.subValue, selectedFilter) : "";
+        const subValue = this.point?.subValue ? getSubMetricValueForTooltip(this.point.subValue, metricFilter) : "";
         const valueToRender = `${value} ${subValue ? `(${subValue})` : ""}`
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
-            label={config?.yAxisLabel || ""}
+            label={config?.yAxisLabel || metricFilter?.display || ""}
             value={this.y}
           />
         );
@@ -127,9 +137,9 @@ export const constructChart = (data, config) => {
     plotOptions: {
       line: {
         marker: {
-          enabled: selectedFilter?.showMarkers || data?.length === 1,
-          radius: selectedFilter?.showMarkers ? 2 : 0,
-          symbol: selectedFilter?.showMarkers ? 'circle' : null,
+          enabled: metricFilter?.showMarkers || data?.length === 1,
+          radius: metricFilter?.showMarkers ? 2 : 0,
+          symbol: metricFilter?.showMarkers ? 'circle' : null,
         },
       },
       series: {
@@ -146,8 +156,8 @@ export const constructChart = (data, config) => {
         data: data.map((item) => ({
           x: Date.parse(item[config.xAxisKey]),
           y: item[yAxisKey],
-          subValue: item[selectedFilter?.subMetricKey],
-          subValueType: selectedFilter?.subMetricType,
+          subValue: item[metricFilter?.subMetricKey],
+          subValueType: metricFilter?.subMetricType,
         })),
         strokeWidth: config?.strokeWidth || 2,
         color: config?.color || gradient,

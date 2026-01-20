@@ -14,7 +14,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import { constructChart, getOptionsFromFilters } from "./helpers";
+import { constructChart, getOptionsFromFilters, PERIOD_OPTIONS } from "./helpers";
 
 const LineChartWidget = ({
   data,
@@ -23,21 +23,17 @@ const LineChartWidget = ({
   onFilterChange,
   onDownload
 }) => {
-  const [selection, setSelection] = useState(null);
+  const [selections, setSelections] = useState(null);
 
   const chartOptions = useMemo(() => {
-    return constructChart(data, config, selectedFilter, selectedDayFilter, filters);
-  }, [data, config, selectedFilter, selectedDayFilter, filters]);
+    return constructChart({ data, config, selections, filters });
+  }, [data, config, JSON.stringify(selections), JSON.stringify(filters)]);
 
-  useEffect(() => {
-    if (!!config?.filterTargets && !!filters?.timeFilter) {
-      setSelectedDayFilter(config?.["dayFilters"]?.find(item => item.key === filters.timeFilter))
-    }
-  }, [config?.filterTargets, filters?.timeFilter])
+  const periodFilter = config?.filters?.find(f => f?.name === "period")
 
   const handleFilterChange = (opt, filter) => {
     if (filter?.type !== "trigger") {
-      setSelection(opt);
+      setSelections(sf => ({ ...sf, [filter?.name]: opt }));
     } else if (!!onFilterChange) {
       onFilterChange({
         field: filter?.updateKey,
@@ -63,7 +59,7 @@ const LineChartWidget = ({
             }
           }
         })
-        setSelection(newSelection);
+        setSelections(selections => ({ ...selections, ...newSelection }));
       }
     }
   }, [JSON.stringify(filters), JSON.stringify(config)])
@@ -72,12 +68,18 @@ const LineChartWidget = ({
     if (!!config) {
       const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
       nonTriggerFilters.forEach(f => {
-        if (!selection?.[f?.name]) {
-          setSelection(sf => ({ ...sf, [f?.name]: f?.options[0] }))
+        if (!selections?.[f?.name]) {
+          setSelections(sf => ({ ...sf, [f?.name]: f?.options?.[0] }))
         }
       })
     }
-  }, [JSON.stringify(config)])
+  }, [JSON.stringify(config), JSON.stringify(selections)])
+
+  useEffect(() => {
+    if (!!filters?.period) {
+      setSelections(sf => ({ ...sf, period: periodFilter?.options?.find(item => item.key === filters.period) }))
+    }
+  }, [filters?.period])
 
   return (
     <LineChartWidgetContainer isEmpty={!data?.length || !chartOptions}>
@@ -93,7 +95,7 @@ const LineChartWidget = ({
                 options={filter?.options || getOptionsFromFilters({ filters, filter })}
                 idKey={filter?.optionIdKey || "display"}
                 valueKey={filter?.optionValueKey || "display"}
-                selected={selection?.[filter?.name]}
+                selected={selections?.[filter?.name]}
                 onChange={(opt) => handleFilterChange(opt, filter)}
               />
             ))

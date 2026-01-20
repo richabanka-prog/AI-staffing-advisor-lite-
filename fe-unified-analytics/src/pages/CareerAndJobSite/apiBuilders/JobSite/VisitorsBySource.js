@@ -86,7 +86,8 @@ export const CONFIG = {
   "labelKey": "Event Source",
   "valueKey": "Total Visitors",
   "orientation": "vertical",
-  "chartHeight": 150
+  "chartHeight": 150,
+  chartWidth: 150,
 }
 
 export const TOTAL_VISITORS_BY_SOURCE_CONFIG_MAP = {

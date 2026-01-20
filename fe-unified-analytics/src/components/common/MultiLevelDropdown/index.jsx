@@ -80,7 +80,7 @@ const MultiLevelDropdown = ({
       <Sections>
         {!!filteredSections?.length &&
           filteredSections.map((section) => (
-            <SectionsContainer key={section.title} style={sectionsContainerStyle}>
+            <SectionsContainer key={section.id} style={sectionsContainerStyle}>
               <TitleContainer>
                 <Title>{section?.title || ""}</Title>
                 <Line />
@@ -91,25 +91,25 @@ const MultiLevelDropdown = ({
                     <OptionContainer key={option.id}>
                       <Option
                         active={
-                        option.id === selected?.id &&
-                        selectedSection?.name === section?.title
-                      }
-                      onClick={() => (!option.disabled && !disableAll) && onSelect(option)}
-                      disabled={option.disabled || disableAll || false}
-                      onMouseEnter={(e) => {
-                        toggleOptionHoverId(option.id)
-                        const childRect = e.currentTarget.getBoundingClientRect();
-                        const parentRect = wrapperRef.current.getBoundingClientRect();
-
-                        const spaceBelow = parentRect.bottom - childRect.bottom;
-                        if (spaceBelow < childRect.height) {
-                          setPosition("top");
-                        } else {
-                          setPosition("bottom");
+                          option.id === selected?.id &&
+                          selectedSection?.name === section?.title
                         }
-                      }}
-                      onMouseLeave={() => toggleOptionHoverId(null)}
-                    >
+                        onClick={() => (!option.disabled && !disableAll) && onSelect(option)}
+                        disabled={option.disabled || disableAll || false}
+                        onMouseEnter={(e) => {
+                          toggleOptionHoverId(option.id)
+                          const childRect = e.currentTarget.getBoundingClientRect();
+                          const parentRect = wrapperRef.current.getBoundingClientRect();
+
+                          const spaceBelow = parentRect.bottom - childRect.bottom;
+                          if (spaceBelow < childRect.height) {
+                            setPosition("top");
+                          } else {
+                            setPosition("bottom");
+                          }
+                        }}
+                        onMouseLeave={() => toggleOptionHoverId(null)}
+                      >
                         {option.display}
                       </Option>
                       {(option.disabled || disableAll) && isOptionHover === option.id && <OptionHoverContainer position={position}>

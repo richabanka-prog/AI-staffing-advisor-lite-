@@ -146,6 +146,14 @@ export const constructChart = ({ data, config, selections }) => {
             />
           );
         }
+        if (!title) {
+          return renderToStaticMarkup(
+            <ChartTooltip
+              label={this.x}
+              value={value}
+            />
+          );
+        }
 
         return renderToStaticMarkup(
           <ChartTooltip
@@ -159,11 +167,11 @@ export const constructChart = ({ data, config, selections }) => {
     plotOptions: {
       bar: {
         dataLabels: {
-          enabled: !!config.showDataLabels,
+          enabled: true,
           useHTML: true,
           formatter: function () {
             return renderToStaticMarkup(
-              <LabelText>{this.name}</LabelText>
+              <LabelText>{config.dataLabelsFormat === "percentage" ? `${this.y}%` : this.y}</LabelText>
             );
           },
         },

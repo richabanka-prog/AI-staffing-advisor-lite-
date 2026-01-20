@@ -109,7 +109,8 @@ export const CONFIG = {
       "display": "Job listing CTR",
       "key": "JobListingCTR"
     }
-  ]
+  ],
+  chartHeight: 200
 }
 
 export const CLICK_THROUGH_RATE_BY_CONFIG_MAP = {

@@ -179,13 +179,17 @@ const ChatbotAnalytics = () => {
     }
   }, [JSON.stringify(widgets)])
 
+  const detailedInsightsTitle = (() => {
+    if (!detailedInsightsDb) return ""
+    const config = getConfig(detailedInsightsDb)?.config || {}
+    return config?.title || ""
+  })()
+
   const isLocked = !products?.length ||
     !hierarchy ||
     !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
     !products.find(item => item.productKey === CHATBOT_ANALYTICS_IDENTIFIERS.productKey) ||
     !hierarchy?.[CHATBOT_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID])
-
-  console.log({ isLocked, isLoading, products, hierarchy, globalFilters })
 
   if (isLocked && !isLoading) {
     return (
@@ -195,12 +199,6 @@ const ChatbotAnalytics = () => {
       />
     )
   }
-
-  const detailedInsightsTitle = (() => {
-    if (!detailedInsightsDb) return ""
-    const config = getConfig(detailedInsightsDb)?.config || {}
-    return config?.title || ""
-  })()
 
   return (
     <ChatbotAnalyticsContainer>

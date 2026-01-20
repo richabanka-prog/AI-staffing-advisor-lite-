@@ -1,4 +1,4 @@
-import ApplyHiresWidget from "../../../widgets/UnifiedView/ApplyHires";
+import ApplyHiresWidget from "../../../widgets/Overview/ApplyHires";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

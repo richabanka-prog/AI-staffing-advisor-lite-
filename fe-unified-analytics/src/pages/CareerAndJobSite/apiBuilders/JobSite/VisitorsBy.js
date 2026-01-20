@@ -78,6 +78,7 @@ export const CONFIG = {
   "optionSelection": false,
   "xAxisKey": "Keyword",
   "yAxisKey": "Visitor",
+  yAxisLabel: "Visitors",
 }
 
 export const VISITORS_BY_CONFIG_MAP = {

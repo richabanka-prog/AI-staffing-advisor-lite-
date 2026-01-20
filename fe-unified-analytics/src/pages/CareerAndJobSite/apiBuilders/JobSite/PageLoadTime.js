@@ -82,6 +82,7 @@ export const CONFIG = {
   "xAxisKey": "Start Date",
   yAxisKey: "Load time (in sec)",
   yAxisType: "time",
+  enableYAxis: true,
   "chartHeight": 270
 }
 

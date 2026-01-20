@@ -18,7 +18,6 @@ const Section = ({
   onSelectExpandedOption,
   onChange
 }) => {
-
   return (
     <SectionContainer>
       <Header>

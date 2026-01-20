@@ -62,7 +62,7 @@ export const constructChart = ({ data, config, filter, filters }) => {
         return renderToStaticMarkup(
           <ChartTooltip
             title={type === "date" ? formatDateForWidget(this.x) : this.x}
-            label={filter?.display || this.series.name}
+            label={filter?.display || config?.yAxisLabel || this.series.name}
             value={value}
           />
         );
@@ -101,7 +101,10 @@ export const constructChart = ({ data, config, filter, filters }) => {
           text: yAxisName,
           enabled: yAxisName !== "",
         },
+        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineWidth: 1,
         labels: {
+          style: CHART_X_AXIS_LABEL_STYLES,
           formatter: function () {
             if (type === "time") return parseSecondsForLabel(this.value);
             if (type === "percentage")
