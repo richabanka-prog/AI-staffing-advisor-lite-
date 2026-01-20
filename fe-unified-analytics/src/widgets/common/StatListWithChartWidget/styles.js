@@ -5,7 +5,7 @@ export const StatListWithChartWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "24px"};
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   height: 100%;
 `;
 export const Header = styled.div`
@@ -32,7 +32,11 @@ export const StatsContainer = styled.div`
     props.orientation === "horizontal" ? "row" : "column"};
   gap: ${(props) => (props.isDescriptionRequired ? "1rem" : "2rem")};
   align-items: center;
-  justify-content: center;
+  justify-content: start;
   flex: 1;
   height: 100%;
+`;
+
+export const ChartContainer = styled.div`
+  width: ${(props) => props.orientation === "vertical" ? "100%" : "fit-content"};
 `;

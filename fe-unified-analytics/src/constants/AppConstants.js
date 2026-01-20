@@ -22,7 +22,8 @@ import {
   STAFFING_ANALYTICS_ROUTE,
   SOCIAL_ANALYTICS_ROUTE,
   PREDICTIVE_ANALYTICS_ROUTE,
-  APPLY_ANALYTICS_ROUTE
+  APPLY_ANALYTICS_ROUTE,
+  CHATBOT_ANALYTICS_ROUTE
 } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
@@ -333,6 +334,21 @@ export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
   ],
 }
 
+export const CHATBOT_ANALYTICS_IDENTIFIERS = {
+  productKey: "CHATBOT_ANALYTICS",
+  apiIdentifierKey: "chatbot-analytics",
+  display: "Chatbot analytics",
+  route: CHATBOT_ANALYTICS_ROUTE,
+  icon: "hiring-analytics",
+  modelKey: "chatbotAnalytics",
+  dashboardMapIdentifierKey: "chatbotAnalytics",
+  globalFilters: [
+    LOOKER_FILTER_KEYS.ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID,
+    LOOKER_FILTER_KEYS.CLIENT_ID
+  ],
+}
+
 export const PRODUCTS_MAP = {
   [PROGRAMMATIC_IDENTIFIERS.productKey]: {
     id: PROGRAMMATIC_IDENTIFIERS.productKey,
@@ -361,6 +377,10 @@ export const PRODUCTS_MAP = {
   [PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey]: {
     id: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
     ...PREDICTIVE_ANALYTICS_IDENTIFIERS
+  },
+  [CHATBOT_ANALYTICS_IDENTIFIERS.productKey]: {
+    id: CHATBOT_ANALYTICS_IDENTIFIERS.productKey,
+    ...CHATBOT_ANALYTICS_IDENTIFIERS
   },
 }
 

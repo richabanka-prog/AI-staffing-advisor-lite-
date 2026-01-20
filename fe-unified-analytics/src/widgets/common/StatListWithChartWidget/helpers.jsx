@@ -10,7 +10,7 @@ import {
   getChartHeight,
   getCurrencyKey,
 } from "../../../utils/helpers";
-import { formatDateForWidget } from "../../../utils/dateHelpers";
+import { formatDateForWidget, parseSecondsForLabel } from "../../../utils/dateHelpers";
 
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
@@ -47,6 +47,13 @@ const calculateAggregatedValue = (data, dataMap) => {
   return denKeySum > 0 ? numKeySum / denKeySum * dataMap?.multiplyValue : "N/A"
 }
 
+const calculateWeightedAverage = (data, metric) => {
+  if (!data?.length) return 0
+  const weightedSum = data.reduce((acc, item) => acc + (parseFloat(item[metric?.key]) * parseFloat(item[metric?.weightedKey])), 0)
+  const totalWeight = data.reduce((acc, item) => acc + parseFloat(item[metric?.weightedKey]), 0)
+  return totalWeight > 0 ? weightedSum / totalWeight : 0
+}
+
 const getDiffValue = (data, config, metric) => {
   const prev = data.filter(item => item[config?.prevCurrentKey] === "Previous")
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
@@ -55,6 +62,12 @@ const getDiffValue = (data, config, metric) => {
     const prevValue = calculateAggregatedValue(prev, metric)
     const currentValue = calculateAggregatedValue(current, metric)
     const diff = parseFloat(currentValue) - parseFloat(prevValue)
+    return isNaN(diff) ? "N/A" : diff
+  }
+  if (metric?.parseType === "weightedAverage") {
+    const prevValue = calculateWeightedAverage(prev, metric)
+    const currentValue = calculateWeightedAverage(current, metric)
+    const diff = currentValue - prevValue
     return isNaN(diff) ? "N/A" : diff
   }
   const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
@@ -72,6 +85,13 @@ const getDiffPercentage = (data, config, metric) => {
     const currentValue = calculateAggregatedValue(current, metric)
     const diff = parseFloat(currentValue) - parseFloat(prevValue)
     const diffPercentage = (diff / prevValue) * 100
+    return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
+  }
+  if (metric?.parseType === "weightedAverage") {
+    const prevValue = calculateWeightedAverage(prev, metric)
+    const currentValue = calculateWeightedAverage(current, metric)
+    const diff = currentValue - prevValue
+    const diffPercentage = prevValue !== 0 ? (diff / prevValue) * 100 : 0
     return `${formatNumberThousandSeparatedWithoutCurrency(diffPercentage)}%`
   }
   const prevAvg = prev.reduce((a, b) => a + parseFloat(b[metric?.key]), 0) / prev.length
@@ -94,12 +114,24 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (dataMap?.parseType === "average") {
     parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
   }
+  if (dataMap?.parseType === "weightedAverage") {
+    // Weighted average: sum(value * weight) / sum(weight)
+    const weightedSum = current.reduce((acc, item) => acc + (parseFloat(item[dataMap?.key]) * parseFloat(item[dataMap?.weightedKey])), 0)
+    const totalWeight = current.reduce((acc, item) => acc + parseFloat(item[dataMap?.weightedKey]), 0)
+    parsed = totalWeight > 0 ? weightedSum / totalWeight : 0
+  }
   if (dataMap?.parseType === "calculate") {
     parsed = calculateAggregatedValue(current, dataMap)
   }
   // type: number, currency
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed, "standard", 0 , 2);
+  }
+  if (dataMap?.type === "time") {
+    return parseSecondsForLabel(parsed)
+  }
+  if (dataMap?.type === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
   }
   if (dataMap?.type === "currency") {
     return formatNumberThousandSeparated(
@@ -113,13 +145,42 @@ const getActualValueForCurrent = (data, config, dataMap, currency = "usd") => {
   
 }
 
+const getSubMetricValue = (data, config, dataMap, currency = "usd") => {
+  if (!data?.length || !config) return "";
+  const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
+  if (!current?.length) return "";
+  let parsed = null
+  if (dataMap?.subMetricParseType === "sum") {
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.subMetricKey], 0)
+  }
+  if (dataMap?.subMetricParseType === "average") {
+    parsed = current.reduce((acc, item) => acc + item[dataMap?.subMetricKey], 0) / current.length
+  }
+  if (dataMap?.subMetricParseType === "weightedAverage") {
+    const weightedSum = current.reduce((acc, item) => acc + (parseFloat(item[dataMap?.subMetricKey]) * parseFloat(item[dataMap?.weightedKey])), 0)
+    const totalWeight = current.reduce((acc, item) => acc + parseFloat(item[dataMap?.weightedKey]), 0)
+    parsed = totalWeight > 0 ? weightedSum / totalWeight : 0
+  }
+  if (dataMap?.subMetricType === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
+  }
+  return parsed || "";
+}
+
+const getSubMetricValueForTooltip = (value, dataMap) => {
+  if (!value || !dataMap) return "";
+  if (dataMap?.subMetricType === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(value*100, "standard", 0, 2)}%`
+  }
+  return value || "";
+}
+
 const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (!data?.length || !config) return "";
   const current = data.filter(item => item[config?.prevCurrentKey] === "Current")
   if (!current?.length) return "N/A";
 
-
-  // parsetype: sum, average
+  // parsetype: sum, average, weightedAverage, calculate
   let parsed = null
   if (dataMap?.parseType === "sum") {
     parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0)
@@ -127,13 +188,23 @@ const parseValueForCurrent = (data, config, dataMap, currency = "usd") => {
   if (dataMap?.parseType === "average") {
     parsed = current.reduce((acc, item) => acc + item[dataMap?.key], 0) / current.length
   }
+  if (dataMap?.parseType === "weightedAverage") {
+    const weightedSum = current.reduce((acc, item) => acc + (parseFloat(item[dataMap?.key]) * parseFloat(item[dataMap?.weightedKey])), 0)
+    const totalWeight = current.reduce((acc, item) => acc + parseFloat(item[dataMap?.weightedKey]), 0)
+    parsed = totalWeight > 0 ? weightedSum / totalWeight : 0
+  }
   if (dataMap?.parseType === "calculate") {
     parsed = calculateAggregatedValue(current, dataMap)
   } 
   // type: number, currency
-
   if (dataMap?.type === "number") {
     return formatNumberThousandSeparatedWithoutCurrency(parsed)
+  }
+  if (dataMap?.type === "time") {
+    return parseSecondsForLabel(parsed)
+  }
+  if (dataMap?.type === "percentage") {
+    return `${formatNumberThousandSeparatedWithoutCurrency(parsed*100, "standard", 0, 2)}%`
   }
   if (dataMap?.type === "currency") {
     return formatUAData({
@@ -155,10 +226,11 @@ export const parseData = (data, config, uiConfig) => {
       title: item?.title || "",
       value: parseValueForCurrent(data, config, item, currency) || "N/A",
       actualValue: getActualValueForCurrent(data, config, item, currency) || "N/A",
+      subMetricValue: getSubMetricValue(data, config, item, currency) || "",
       icon: item?.icon || "",
-      diff: getDiffValue(data, config, item),
       diffValue: getDiffValue(data, config, item),
       diffPercentage: getDiffPercentage(data, config, item),
+      infoText: item?.infoText || "",
     }
     const chart = constructChart(data, config, item, uiConfig)
     return {
@@ -189,7 +261,7 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
     "chart": {
       "type": "areaspline",
       "height": getChartHeight(uiConfig?.width, config, 70, 70, 70),
-      "width": 120,
+      "width": config?.width 
     },
     "credits": {
       "enabled": false
@@ -229,11 +301,13 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
           column: dataMap.title,
           type: "compact",
         });
+        const subValue = this.point?.subValue ? getSubMetricValueForTooltip(this.point.subValue, dataMap) : "";
+        const valueToRender = `${value} ${subValue ? `(${subValue})` : ""}`
         return renderToStaticMarkup(
           <ChartTooltip
             title={formatDateForWidget(this.x)}
             label={dataMap.title}
-            value={value}
+            value={valueToRender}
           />
         );
       },
@@ -259,13 +333,16 @@ export const constructChart = (data, config, dataMap, uiConfig) => {
         "type": "areaspline",
         "data": current.map(item => ({
           x: Date.parse(item[config.xAxisKey]),
-          y: parseFloat(item[dataMap.key])
+          y: parseFloat(item[dataMap.key]),
+          subValue: parseFloat(item[dataMap.subMetricKey])
         })),
         "color": gradient,
         "fillOpacity": 0.3,
         "lineWidth": 2,
         "marker": {
-          "enabled": false
+          "enabled": current?.length === 1,
+          "radius": 2,
+          "symbol": 'circle',
         },
         fillColor: {
           linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
