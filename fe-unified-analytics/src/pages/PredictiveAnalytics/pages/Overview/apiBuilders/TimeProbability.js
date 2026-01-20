@@ -1,4 +1,4 @@
-import TimeProbabilityWidget from "../../../../../widgets/common/StatListWidget/TimeProbabilityWidget";
+import TimeProbabilityWidget from "../../../../../widgets/PredictiveAnalytics/StatListWidgetPredAnalysis/TimeProbabilityWidget";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -7,9 +7,8 @@ const ADDITIONAL_FILTERS = [
 ]
 
 // Keep old identifier for widget matching with dashboard config
-const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability"
+const WIDGET_IDENTIFIER = "predictive_analytics_time_n_probability_trend"
 // New API endpoint for trend data
-const API_ENDPOINT = "predictive_analytics_time_n_probability_trend_pre_prod" 
 
 export const buildQueryKey = ({ filters }) => {
   const keys = [
@@ -30,7 +29,7 @@ export const buildQueryKey = ({ filters }) => {
   })
 
   // Use API_ENDPOINT for query key to ensure proper cache differentiation
-  return [API_ENDPOINT, filterMap]
+  return [ filterMap]
 }
 
 export const buildPayload = ({
@@ -105,7 +104,6 @@ export const TIME_PROBABILITY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  apiIdentifier: API_ENDPOINT, // Override to use new API endpoint
   Component: TimeProbabilityWidget,
   downloadedFileName: "Time & Probability",
   config: CONFIG

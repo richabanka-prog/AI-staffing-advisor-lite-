@@ -1,4 +1,4 @@
-import BreakdownBy from "../../../../../widgets/PredicticeAnalytics/analytics/BreakdownBy";
+import BreakdownBy from "../../../../../widgets/PredictiveAnalytics/analytics/BreakdownBy";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

@@ -1,4 +1,4 @@
-import StatListWidget from "../../../../../widgets/common/StatListWidget";
+import StatListWidget from "../../../../../widgets/PredictiveAnalytics/StatListWidgetPredAnalysis";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 import { 
   WorkOutlineIcon, 

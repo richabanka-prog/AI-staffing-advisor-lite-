@@ -1,5 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
-import RedeploymentRadarWidget from "../../../../../../widgets/PredicticeAnalytics/overview/RedeploymentRadar";
+import RedeploymentRadarWidget from "../../../../../../widgets/PredictiveAnalytics/overview/RedeploymentRadar";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_manager_redeployment_radar";
 

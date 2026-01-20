@@ -26,7 +26,7 @@ import Datepicker from "../../../../components/common/Datepicker";
 import Loader from "../../../../components/common/Loader";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
 import AdvancedFilters from "../../components/AdvancedFilters";
-import SourceAndFunnelWidget from "../../../../widgets/PredicticeAnalytics/analytics/SourceAndFunnel";
+import SourceAndFunnelWidget from "../../../../widgets/PredictiveAnalytics/analytics/SourceAndFunnel";
 
 import {
   buildDateRangePayload,

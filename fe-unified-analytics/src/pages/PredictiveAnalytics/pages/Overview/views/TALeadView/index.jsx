@@ -46,7 +46,7 @@ const TALeadView = ({
           )}
         </Row>
         <Row>
-          {widgets?.[0]?.slice(3, 4)?.map((widget) =>
+          {widgets?.[3]?.map((widget) =>
             loaders[widget.widgetId] ? (
               Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "150px" })
             ) : (
@@ -164,7 +164,7 @@ const TALeadView = ({
           )}
         </Row>
         <Row>
-          {widgets?.[0]?.slice(4)?.map((widget) =>
+          {widgets?.[0]?.slice(3)?.map((widget) =>
             loaders[widget.widgetId] ? (
               Load(widget.widgetPosition.width, widget.widgetId, { height: "500px" })
             ) : (

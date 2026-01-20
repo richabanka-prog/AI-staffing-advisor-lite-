@@ -1,4 +1,4 @@
-import RecruiterCapacityWidget from "../../../../../widgets/PredicticeAnalytics/overview/RecruiterCapacity";
+import RecruiterCapacityWidget from "../../../../../widgets/PredictiveAnalytics/overview/RecruiterCapacity";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

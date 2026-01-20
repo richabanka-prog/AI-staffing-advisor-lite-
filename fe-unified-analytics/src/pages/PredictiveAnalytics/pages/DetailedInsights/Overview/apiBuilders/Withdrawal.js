@@ -1,4 +1,4 @@
-import Withdrawal from "../../../../../../widgets/PredicticeAnalytics/detailedInsights/Withdrawal";
+import Withdrawal from "../../../../../../widgets/PredictiveAnalytics/detailedInsights/Withdrawal";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_withdrawal_insight_nested"
 

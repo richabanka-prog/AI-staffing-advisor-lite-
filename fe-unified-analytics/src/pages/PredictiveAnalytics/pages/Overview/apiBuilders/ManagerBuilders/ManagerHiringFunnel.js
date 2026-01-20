@@ -1,5 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
-import HiringFunnelWidget from "../../../../../../widgets/PredicticeAnalytics/overview/HiringFunnelWrapper";
+import HiringFunnelWidget from "../../../../../../widgets/PredictiveAnalytics/overview/HiringFunnelWrapper";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_manager_hiring_funnel";
 

@@ -1,4 +1,4 @@
-import SourcePerformance from "../../../../../widgets/PredicticeAnalytics/analytics/SourcePerformance";
+import SourcePerformance from "../../../../../widgets/PredictiveAnalytics/analytics/SourcePerformance";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

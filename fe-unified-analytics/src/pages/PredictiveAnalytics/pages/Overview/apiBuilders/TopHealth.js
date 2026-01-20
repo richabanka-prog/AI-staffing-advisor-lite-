@@ -1,4 +1,4 @@
-import TopHealth from "../../../../../widgets/PredicticeAnalytics/overview/TopHealth";
+import TopHealth from "../../../../../widgets/PredictiveAnalytics/overview/TopHealth";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

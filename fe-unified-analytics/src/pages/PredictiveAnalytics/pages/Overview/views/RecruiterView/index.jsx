@@ -137,7 +137,8 @@ const RecruiterView = ({ selectedPersona }) => {
   const {
     data: { data: suggestions = {} } = {},
   } = useFetchPredictiveAnalyticsSuggestionsV2(
-    buildSuggestionsPayload({ filters: combinedFilters })
+    buildSuggestionsPayload({ filters: combinedFilters }) ,
+    {widgetId: apiDashboards.predictiveAnalytics.recruiterDashboard.find(widget=>widget.widgetId?.startsWith('predictive_analytics_filter_value_catalog'))?.widgetId}
   );
   // Get widgets dynamically from apiDashboards
   const widgets = useMemo(() => {
@@ -145,12 +146,11 @@ const RecruiterView = ({ selectedPersona }) => {
     // Filter out data-only widgets (row < 0) and hiring funnel from row 3
     const renderableWidgets = widgetList.filter(
       widget => widget.widgetPosition?.row >= 0 && 
-      !(widget.widgetId === "predictive_analytics_recruiter_hiring_funnel_pre_prod" && widget.widgetPosition?.row === 3)
+      !(widget.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel") && widget.widgetPosition?.row === 3)
     );
-    
     // Add Hiring Funnel and Priority Actions at row 1 (above Quick Wins/Insights)
     const hiringFunnelWidget = {
-      widgetId: "predictive_analytics_recruiter_hiring_funnel_pre_prod",
+      widgetId: "predictive_analytics_recruiter_hiring_funnel",
       widgetConfig: "string",
       widgetPosition: {
         height: 0,
@@ -161,7 +161,7 @@ const RecruiterView = ({ selectedPersona }) => {
     };
     
     const priorityActionsWidget = {
-      widgetId: "predictive_analytics_recruiter_priority_actions_pre_prod",
+      widgetId: "predictive_analytics_recruiter_priority_actions",
       widgetConfig: "string",
       widgetPosition: {
         height: 0,

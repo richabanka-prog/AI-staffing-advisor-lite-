@@ -1,4 +1,4 @@
-import RegionHealthDistribution from "../../../../../widgets/PredicticeAnalytics/overview/RegionHealthDistribution";
+import RegionHealthDistribution from "../../../../../widgets/PredictiveAnalytics/overview/RegionHealthDistribution";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

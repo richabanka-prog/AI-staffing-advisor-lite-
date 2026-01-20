@@ -1,4 +1,4 @@
-import RecruiterOverload from "../../../../../../widgets/PredicticeAnalytics/detailedInsights/RecruiterOverload";
+import RecruiterOverload from "../../../../../../widgets/PredictiveAnalytics/detailedInsights/RecruiterOverload";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_overload_insight_nested"
 

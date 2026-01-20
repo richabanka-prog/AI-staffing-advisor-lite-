@@ -6,7 +6,7 @@ import {
 } from "./styles"
 
 import Title from "../../../../../components/common/Title"
-import ClickableProgressBarList from "../../../../../widgets/PredicticeAnalytics/detailedInsights/ClickableProgressBarList"
+import ClickableProgressBarList from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList"
 
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants"
 import {

@@ -13,6 +13,8 @@ import {
   Arrow,
   InfoText
 } from "./styles";
+import { useShallow } from "zustand/react/shallow";
+
 
 import DataTable from "../../../../components/common/DataTable";
 import Pagination from "../../../../components/common/Pagination";
@@ -33,6 +35,7 @@ import {
 } from "./helpers";
 import { useFetchPredictiveAnalyticsWidgetData } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
+import { useGlobalDataStore } from "../../../../stores/global";
 
 const BreakdownTable = ({
   data,
@@ -66,6 +69,11 @@ const BreakdownTable = ({
       searchText
     }));
 
+    const {
+      apiDashboards
+    } = useGlobalDataStore(useShallow((state) => ({
+      apiDashboards: state.apiDashboards,
+    })));
   const filteredData = useMemo(() => {
     if (!searchText) return data;
     const localResults = data.filter(
@@ -200,7 +208,7 @@ const BreakdownTable = ({
               filters={combinedFilters}
               advancedFilters={advancedFilters}
               advancedFiltersOptions={advancedFiltersOptions}
-              widgetId="predictive_analytics_job_performance_table_pre_prod"
+              widgetId={apiDashboards.predictiveAnalytics.main?.find(widget=>widget.widgetId?.startsWith('predictive_analytics_job_performance_table'))?.widgetId}
             />
           </Modal>
         )

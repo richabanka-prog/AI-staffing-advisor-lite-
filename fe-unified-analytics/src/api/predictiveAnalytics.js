@@ -76,9 +76,8 @@ export const useFetchPredictiveAnalyticsSuggestions = (payload, params) => {
 };
 
 export const useFetchPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
-  console.log("payload", payload , params)
   return useQuery(
-    ["predictive_analytics_filter_value_catalog_pre_prod", { payload, params }],
+    ["predictive_analytics_filter_value_catalog", { payload, params }],
     () => getPredictiveAnalyticsSuggestionsV2(payload, params),
     {
       staleTime: Infinity,

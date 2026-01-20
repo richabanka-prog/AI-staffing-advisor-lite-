@@ -103,7 +103,7 @@ export const getPredictiveAnalyticsSuggestions = (payload, params) => {
 };
 
 export const getPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
-  return unifiedServiceClient.post(`predictive-analytics/widgets/predictive_analytics_filter_value_catalog_pre_prod`, payload, {
+  return unifiedServiceClient.post(`predictive-analytics/widgets/${params?.widgetId}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
     },

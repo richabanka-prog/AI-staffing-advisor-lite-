@@ -1,5 +1,5 @@
 import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
-import PriorityActionsWidget from "../../../../../../widgets/PredicticeAnalytics/overview/PriorityActions";
+import PriorityActionsWidget from "../../../../../../widgets/PredictiveAnalytics/overview/PriorityActions";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_priority_actions";
 

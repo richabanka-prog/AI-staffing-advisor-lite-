@@ -6,14 +6,14 @@ import {
   ContentWrapper,
   StatsContainer,
   Divider,
-} from "./styles";
+} from "./styles.js";
 
-import Title from "../../../../components/common/Title";
-import Card from "./Card";
-import TrendCard from "./TrendCard";
-import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
+import Title from "../../../../components/common/Title/index.jsx";
+import Card from "./Card/index.jsx";
+import TrendCard from "./TrendCard/index.jsx";
+import WidgetEmptyState from "../../../../components/common/WidgetEmptyState/index.jsx";
 
-import { parseStatList } from "../helpers";
+import { parseStatList } from "../helpers.js";
 import { parseTrendStatList } from "./trendHelpers.jsx";
 
 const TimeProbabilityWidget = ({

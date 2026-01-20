@@ -137,7 +137,8 @@ const ManagerView = ({ selectedPersona }) => {
   const {
     data: { data: suggestions = {} } = {},
   } = useFetchPredictiveAnalyticsSuggestionsV2(
-    buildSuggestionsPayload({ filters: combinedFilters })
+    buildSuggestionsPayload({ filters: combinedFilters }) ,
+    {widgetId: apiDashboards.predictiveAnalytics.managerDashboard.find(widget=>widget.widgetId?.startsWith('predictive_analytics_filter_value_catalog'))?.widgetId}
   );
 
   // Get widgets dynamically from apiDashboards
