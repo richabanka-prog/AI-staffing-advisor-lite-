@@ -35,19 +35,9 @@ export const ProgrammaticContainer = styled.div`
     display: none;
   }
 
-  ${(props) =>
-    !!props.isSalesDemo ?
-      css`
-      ${DialogContainer} {
-        width: 1276px;
-        min-width: fit-content;
-      }
-    ` :
-      css`
-      ${DialogContainer} {
-        width: 85vw;
-      }
-    `}
+  ${DialogContainer} {
+    width: 85vw;
+  }
 `;
 export const ContentContainer = styled.div`
   padding: ${props => !props.canShowHeaderContent ? "0" : "2rem 2rem 0 2rem"};

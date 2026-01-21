@@ -4,8 +4,8 @@ import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../helpers";
 
 const JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER = "quality_of_jobs_detailed_insights_job_level_score"
 
-export const getWidgetId = ({ apiDashboards, widgetId }) => {
-  const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER))
+export const getWidgetId = ({ widgets, widgetId }) => {
+  const mainWidget = widgets?.find(item => item.widgetId.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER))
   const widgetList = mainWidget?.detailedInsights || []
   const id = widgetList.find(item => item.widgetId.startsWith(widgetId))?.widgetId
   return id
@@ -14,7 +14,7 @@ export const getWidgetId = ({ apiDashboards, widgetId }) => {
 export const buildPayload = ({
   filters,
   type,
-  apiDashboards,
+  widgets,
   entityId,
   enabled
 }) => {
@@ -38,7 +38,7 @@ export const buildPayload = ({
   filterMap[idKey] = entityId
   const payload = { filters: filterMap }
 
-  const widgetIdentifier = getWidgetId({ apiDashboards, widgetId: JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER })
+  const widgetIdentifier = getWidgetId({ widgets, widgetId: JOB_AGGREGATED_JOB_SCORE_WIDGET_IDENTIFIER })
 
   const queryKey = [widgetIdentifier, filterMap]
 

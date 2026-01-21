@@ -13,10 +13,9 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
   const [prevLocation, setPrevLocation] = useState(null);
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const { products, metadata } = useGlobalDataStore(
+  const { products } = useGlobalDataStore(
     useShallow((state) => ({
       products: state.products,
-      metadata: state.metadata
     }))
   );
 
@@ -26,10 +25,8 @@ const RoadmapNavBar = ({ isRoadmapIframeNavbar, handleRoadmapIframeBackClick }) 
       (item) => item?.productKey === OVERVIEW_IDENTIFIERS.productKey
     );
     const product = unified || products[0];
-    const dashboardId = metadata?.dashboards?.[product?.dashboardMapIdentifierKey]?.id;
     return {
       route: product?.route,
-      dashboardId: dashboardId
     }
   })();
 

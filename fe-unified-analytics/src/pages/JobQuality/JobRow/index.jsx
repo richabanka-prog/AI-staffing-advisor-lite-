@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { useShallow } from 'zustand/react/shallow';
 
 import {
   JobRowContainer,
@@ -29,7 +28,6 @@ import Tooltip from '../../../components/common/Tooltip';
 import DataTable from '../../../components/common/DataTable';
 import Pagination from '../../../components/common/Pagination';
 import Mixpanel from '../../../services/MixPanel';
-import { useGlobalDataStore } from '../../../stores/global';
 import { parseJobsAggregated } from '../helpers';
 import { useFetchWidgetData } from '../../../api/common';
 
@@ -123,17 +121,12 @@ const JobRow = ({
   job,
   filters,
   type,
+  widgets,
   isExpanded,
   onRowExpand,
   onGetScore,
   onExpand
 }) => {
-  const { metadata } = useGlobalDataStore(
-    useShallow((state) => ({
-      metadata: state.metadata,
-    }))
-  );
-
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
   const [searchQuery, setSearchQuery] = useState("")
@@ -150,7 +143,7 @@ const JobRow = ({
     buildPayload({
       filters,
       type,
-      apiDashboards: metadata?.apiDashboards,
+      widgets,
       entityId,
       enabled: isExpanded
     }),

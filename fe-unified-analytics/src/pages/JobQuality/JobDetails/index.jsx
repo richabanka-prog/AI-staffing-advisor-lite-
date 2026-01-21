@@ -12,6 +12,7 @@ import Loader from '../../../components/common/Loader';
 import { GLOBAL_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const JobDetails = ({
+  widgets,
   jobs = [],
   filters,
   type,
@@ -41,6 +42,7 @@ const JobDetails = ({
         (!!jobs?.length && !isLoading) && jobs?.map((job, index) => (
           <JobRow
             key={JSON.stringify(job)}
+            widgets={widgets}
             job={job}
             filters={filters}
             type={type}

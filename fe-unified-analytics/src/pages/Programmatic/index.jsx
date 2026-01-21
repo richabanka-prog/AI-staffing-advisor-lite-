@@ -196,15 +196,6 @@ export const Programmatic = () => {
     };
   }, [globalFilters, advancedFilters, advancedFilterOptions, weekStart, localFilters]);
 
-  const salesDemoDashboards = useMemo(() => {
-    if (!metadata?.isDemoDashboard) return []
-    const dbs = Object.entries(metadata?.detailedInsightsFigmaLinks).map(([key, value]) => ({
-      title: key,
-      iframeSrc: value
-    }))
-    return dbs
-  }, [metadata])
-
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
     Mixpanel.trackEvent("Advance filter change", {
@@ -339,27 +330,6 @@ export const Programmatic = () => {
     }
   }, [showInsights])
 
-  const isSalesDemo = (() => {
-    if (!metadata?.isDemoDashboard) return false
-    if (Object.keys(metadata?.detailedInsightsFigmaLinks).includes(detailedInsightsDb)) return true
-    return false
-  })()
-
-  const salesDemoModalClasses = (() => {
-    if (!metadata?.isDemoDashboard || !Object.keys(metadata?.detailedInsightsFigmaLinks || {})?.length) return {}
-    const keys = Object.keys(metadata?.detailedInsightsFigmaLinks)
-    const classMap = keys.reduce((acc, key) => {
-      acc[key] = "close"
-      return acc
-    }, {})
-    if (!!isDetailedInsightsOpen) {
-      if (keys.includes(detailedInsightsDb)) {
-        classMap[detailedInsightsDb] = "open"
-      }
-    }
-    return classMap
-  })()
-
   const detailedInsightsTitle = (() => {
     if (!detailedInsightsDb) return ""
     const config = getConfig(detailedInsightsDb)
@@ -386,7 +356,7 @@ export const Programmatic = () => {
   }
 
   return (
-    <ProgrammaticContainer isSalesDemo={isSalesDemo}>
+    <ProgrammaticContainer>
       {
         canShowHeaderContent && <EntityCountSummaryData entityCountData={entityCountSummary} />
       }
@@ -481,21 +451,6 @@ export const Programmatic = () => {
           </>
         )
       }
-      {/* {
-        (!!metadata?.isDemoDashboard) && (
-          <>
-            {
-              salesDemoDashboards?.map((item) => (
-                <Modal onClose={() => toggleDetailedInsights(false)} className={salesDemoModalClasses[item.title]}>
-                  <Dialog title={detailedInsightsDb} onClose={() => toggleDetailedInsights(false)}>
-                    <DetailedInsightsFigmaEmbed iframeSrc={item.iframeSrc} />
-                  </Dialog>
-                </Modal>
-              ))
-            }
-          </>
-        )
-      } */}
       {
         (!isLoading && isCopilotPromoOpen) && (
           <Modal className="CopilotPromo" position="center">

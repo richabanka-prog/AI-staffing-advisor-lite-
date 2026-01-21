@@ -55,6 +55,7 @@ import {
   GLOBAL_FILTERS_INITIAL_VALUES,
   GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
+  PROGRAMMATIC_IDENTIFIERS,
   UNIFIED_ANALYTICS_FEEDBACK_EMAIL,
 } from "../../constants/AppConstants";
 import useOnClickOutside from "../../utils/useOnClickOutside";
@@ -62,7 +63,8 @@ import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
-import { useFetchWidgetData } from "../../api/common";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const ICON_STYLE = { cursor: "pointer" };
 
@@ -80,9 +82,9 @@ const JobQuality = () => {
   let navigate = useNavigate();
   let [searchParams] = useSearchParams();
 
-  const { metadata } = useGlobalDataStore(
+  const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
-      metadata: state.metadata,
+      dashboards: state.dashboards,
     }))
   );
 
@@ -101,6 +103,14 @@ const JobQuality = () => {
   const [scoreJob, setScoreJob] = useState(null);
   const [isBetaPopupExpanded, toggleBetaPopup] = useState(false);
   const popupRef = useRef(null);
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
 
   const combinedFilters = useMemo(() => {
     const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
@@ -127,7 +137,7 @@ const JobQuality = () => {
     buildPayload({
       filters: { ...combinedFilters, groupFilter: groupFilter },
       widgetId: JOB_QUALITY_JOBS_AGGREGATED_WIDGET_IDENTIFIER,
-      apiDashboards: metadata?.apiDashboards,
+      widgets: widgetList,
       addAdditionalFilters: true
     }),
   );
@@ -140,7 +150,7 @@ const JobQuality = () => {
     buildPayload({
       filters: combinedFilters,
       widgetId: JOB_QUALITY_SCORE_WIDGET_IDENTIFIER,
-      apiDashboards: metadata?.apiDashboards,
+      widgets: widgetList,
       addAdditionalFilters: false
     }),
   );
@@ -153,7 +163,7 @@ const JobQuality = () => {
     buildPayload({
       filters: combinedFilters,
       widgetId: JOB_QUALITY_JOB_INSIGHTS_WIDGET_IDENTIFIER,
-      apiDashboards: metadata?.apiDashboards,
+      widgets: widgetList,
       addAdditionalFilters: false
     }),
   );
@@ -277,6 +287,7 @@ const JobQuality = () => {
             </GroupFilter>
           </FiltersContainer>
           <JobDetails
+            widgets={widgetList}
             filters={combinedFilters}
             jobs={jobsAggregated?.filter((item) =>
               item[groupFilter]

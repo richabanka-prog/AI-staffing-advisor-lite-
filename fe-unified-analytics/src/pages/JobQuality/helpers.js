@@ -33,8 +33,9 @@ export const parseJobInsights = (data) => {
   return jobInsights
 }
 
-export const getWidgetId = ({ apiDashboards, widgetId }) => {
-  const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER))
+export const getWidgetId = ({ widgets, widgetId }) => {
+  if (!widgets?.length) return ""
+  const mainWidget = widgets?.find(item => item.widgetId.startsWith(JOB_QUALITY_WIDGET_IDENTIFIER))
   const widgetList = mainWidget?.detailedInsights || []
   const id = widgetList.find(item => item.widgetId.startsWith(widgetId))?.widgetId
   return id
@@ -43,7 +44,7 @@ export const getWidgetId = ({ apiDashboards, widgetId }) => {
 export const buildPayload = ({
   filters,
   widgetId,
-  apiDashboards,
+  widgets,
   addAdditionalFilters = false
 }) => {
   if (!filters) return null
@@ -72,7 +73,7 @@ export const buildPayload = ({
 
   const payload = { filters: filterMap }
 
-  const widgetIdentifier = getWidgetId({ apiDashboards, widgetId })
+  const widgetIdentifier = getWidgetId({ widgets, widgetId })
 
   const queryKey = [widgetIdentifier, filters]
 

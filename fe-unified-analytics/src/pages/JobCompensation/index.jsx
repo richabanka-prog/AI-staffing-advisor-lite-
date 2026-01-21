@@ -61,17 +61,18 @@ import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../apiHandlers/common";
 import Mixpanel from "../../services/MixPanel";
-import { useFetchWidgetData, useFetchWidgetsData } from "../../api/common";
+import { useFetchWidgetData, useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
 const JobCompensation = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const {
-    metadata,
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      metadata: state.metadata,
+      dashboards: state.dashboards,
     }))
   );
 
@@ -92,6 +93,14 @@ const JobCompensation = () => {
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const wrapperRef = useRef(null);
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
 
   const combinedFilters = useMemo(() => {
     const date = globalFilters[GLOBAL_FILTER_KEYS.DATE];
@@ -117,7 +126,6 @@ const JobCompensation = () => {
   } = useFetchFilters(
     buildFilterPayload({
       filters: combinedFilters,
-      filterWidgetApiKey: metadata?.filterWidgetApiKey
     })
   );
 
@@ -134,11 +142,12 @@ const JobCompensation = () => {
   }, [])
 
   const widgets = useMemo(() => {
-    const mainWidget = metadata?.apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
-    const widgetList = mainWidget?.detailedInsights || []
-    const widgetMap = getOrderedWidgets(widgetList)
+    if (!widgetList?.length) return []
+    const mainWidget = widgetList?.find(item => item.widgetId.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey))
+    const detailedInsightsWidgets = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(detailedInsightsWidgets)
     return widgetMap
-  }, [metadata?.apiDashboards])
+  }, [widgetList])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []

@@ -52,12 +52,12 @@ const NavBarFilter = ({
 
   const {
     products,
-    metadata,
+    dashboards,
     hierarchy,
     views,
   } = useGlobalDataStore(useShallow((state) => ({
     products: state.products,
-    metadata: state.metadata,
+    dashboards: state.dashboards,
     hierarchy: state.hierarchy,
     views: state.views,
   })))
@@ -263,14 +263,14 @@ const NavBarFilter = ({
         views,
         searchValue: debouncedInputValue,
         product: currentProduct,
-        dashboards: metadata?.dashboards,
+        dashboards,
         filters: globalFilters
       })
       setSearchResults(results)
       toggleSearching(false)
     }
     search()
-  }, [debouncedInputValue, views, hierarchy, currentProduct, metadata?.dashboards, globalFilters])
+  }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards, globalFilters])
 
   const { accountSelection, productSelection } = getSelectionText(hierarchy, globalFilters, currentProduct)
   const { productFilterTitle = "", productFilterSelection = "" } = getBreadcrumbTextGlobal({ hierarchy, filters: globalFilters, product: currentProduct, views })

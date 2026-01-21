@@ -41,9 +41,8 @@ export const getOrderedWidgets = (widgets) => {
 
 export const buildFilterPayload = ({
   filters,
-  filterWidgetApiKey
 }) => {
-  if (!filters || !filterWidgetApiKey) {
+  if (!filters) {
     return {
       queryKey: null,
       payload: null,
@@ -57,7 +56,6 @@ export const buildFilterPayload = ({
   return {
     queryKey,
     payload,
-    apiIdentifier: filterWidgetApiKey,
   }
 }
 
