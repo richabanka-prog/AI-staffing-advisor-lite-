@@ -8,6 +8,9 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
   OVERVIEW_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS,
 } from "../constants/AppConstants";
 
 const searchProgrammatic = (hierarchy, filters) => {
@@ -594,7 +597,11 @@ export const searchHierarchyData = (hierarchy, filters, product = PROGRAMMATIC_I
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       return searchProgrammatic(hierarchyData, filters)
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return searchCareerSites(hierarchyData, filters)
     case CRM_IDENTIFIERS.productKey:
@@ -621,6 +628,9 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
   let entityName = "", entityType = ""
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       entityName = searchResults.name[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] ||
         searchResults.name[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ||
         searchResults.name[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
@@ -632,6 +642,7 @@ export const getSelectedEntityName = (hierarchy, filters, product) => {
             !!searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ? "Sub Account" :
               !!searchResults.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ? "Account" : ""
       break
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       entityName = searchResults.name[GLOBAL_FILTER_KEYS.SITE_ID] ||
         searchResults.name[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] ||

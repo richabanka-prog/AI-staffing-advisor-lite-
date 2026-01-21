@@ -1,4 +1,4 @@
-import { COMPETITOR_INSIGHTS_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { COMPETITOR_INSIGHTS_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS } from "../../constants/AppConstants";
 
 export const DEFAULT_CATEGORY_ID = "132054"
 export const DEFAULT_CATEGORY_LABEL = "Account Manager"
@@ -69,14 +69,12 @@ export const MULTISELECT_DROPDOWN_BUTTON_STYLE = {
 
 export const TABS = [
   {
-    ...PROGRAMMATIC_IDENTIFIERS,
     ...MARKET_INSIGHTS_IDENTIFIERS,
     label: "Overview",
     icon: "chart-in-box",
     activeIcon: "chart-in-box-blue",
   },
   {
-    ...PROGRAMMATIC_IDENTIFIERS,
     ...COMPETITOR_INSIGHTS_IDENTIFIERS,
     label: "Competitive Insights",
     title: "Market insights",

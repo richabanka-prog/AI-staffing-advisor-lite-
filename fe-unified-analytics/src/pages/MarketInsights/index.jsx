@@ -138,7 +138,7 @@ const MarketInsights = () => {
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
 
-  const productId = !!selectedTab ? (selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey : COMPETITOR_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey) : ""
+  const productId = !!selectedTab ? (selectedTab === TABS[0]?.label ? MARKET_INSIGHTS_IDENTIFIERS.productKey : COMPETITOR_INSIGHTS_IDENTIFIERS.productKey) : ""
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},

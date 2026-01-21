@@ -204,47 +204,20 @@ const Pages = () => {
   useEffect(() => {
     if (!!products?.length) {
       const currentRoute = products.find(
-        (item) => location.pathname === item.route
-      );
+        (item) => location.pathname === item.route || (!!item?.isActive && item?.isActive(location))
+      )
       if (!!currentRoute) {
         if (!currentProduct) {
           setCurrentProduct(currentRoute);
           return;
         }
         setCurrentProduct(currentRoute);
-      } else {
-        const sections = [...getSections(additionalDashboards || [], products, globalFilters)];
-        const selected = sections
-          .flatMap((item) => item.options)
-          .find((item) => {
-            if (!!item?.isActive) return item.isActive(location);
-            return true;
-          });
-        if (!currentProduct) {
-          setCurrentProduct(
-            selected?.route === MARKET_INSIGHTS_ROUTE
-              ? location.pathname.includes(COMPETITOR_INSIGHTS_ROUTE)
-                ? { ...selected, ...COMPETITOR_INSIGHTS_IDENTIFIERS }
-                : { ...selected, ...MARKET_INSIGHTS_IDENTIFIERS }
-              : selected
-          );
-        }
-        else if (selected?.display !== currentProduct?.display) {
-          setCurrentProduct(selected);
-        }
-        else if (selected?.title !== currentProduct?.title) {
-          setCurrentProduct(selected);
-        }
       }
     }
   }, [
-    searchParams,
     location,
     products,
-    globalFilters,
-    additionalDashboards,
     currentProduct,
-    setSearchParams,
   ]);
 
   useEffect(() => {

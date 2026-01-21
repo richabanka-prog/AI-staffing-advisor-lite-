@@ -10,7 +10,10 @@ import {
   JOB_SITE_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
-  CHATBOT_ANALYTICS_IDENTIFIERS
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS
 } from "../constants/AppConstants"
 import {
   getItemFromLocalStorage,
@@ -29,6 +32,9 @@ export const processHierarchyData = (hierarchyData, products) => {
     [OVERVIEW_IDENTIFIERS.productKey]: [],
     [JOB_SITE_IDENTIFIERS.productKey]: [],
     [SOCIAL_ANALYTICS_IDENTIFIERS.productKey]: [],
+    [REPORTS_IDENTIFIERS.productKey]: [],
+    [COMPETITOR_INSIGHTS_IDENTIFIERS.productKey]: [],
+    [MARKET_INSIGHTS_IDENTIFIERS.productKey]: [],
   }
 
   const programmatic = hierarchyData.find(item => item.data.config.url.includes(PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey))
@@ -42,6 +48,9 @@ export const processHierarchyData = (hierarchyData, products) => {
 
   if (programmatic?.data?.data?.data?.length) {
     processed[PROGRAMMATIC_IDENTIFIERS.productKey] = programmatic.data.data.data
+    processed[REPORTS_IDENTIFIERS.productKey] = programmatic.data.data.data
+    processed[COMPETITOR_INSIGHTS_IDENTIFIERS.productKey] = programmatic.data.data.data
+    processed[MARKET_INSIGHTS_IDENTIFIERS.productKey] = programmatic.data.data.data
   }
 
   if (careerSite?.data?.data?.data?.length) {
@@ -115,6 +124,9 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
   if (!product) return false
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       return !!current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] &&
         ((prev?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
           (prev?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||
@@ -125,7 +137,7 @@ export const hasGlobalFiltersChanged = (prev, current, product) => {
           ((!!prev?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] && !!current?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]) &&
             (prev?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] !== current?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY])) &&
           (prev?.[GLOBAL_FILTER_KEYS.FILTER_ID] === current?.[GLOBAL_FILTER_KEYS.FILTER_ID]))
-
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return ((prev?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ||
         (prev?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] !== current?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) ||

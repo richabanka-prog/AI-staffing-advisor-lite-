@@ -30,7 +30,7 @@ import { REPORTS_TABS } from '../../../constants/ReportsConstants';
 import { DROPDOWN_ENTITY } from '../helpers';
 import useOnClickOutside from '../../../utils/useOnClickOutside';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, OVERVIEW_IDENTIFIERS } from '../../../constants/AppConstants';
+import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, OVERVIEW_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS, COMPETITOR_INSIGHTS_IDENTIFIERS, REPORTS_IDENTIFIERS } from '../../../constants/AppConstants';
 
 const VIEW_TYPES = [
   { name: "All" },
@@ -113,7 +113,10 @@ const NavbarFilterDropdown = ({
 
   const dropdownType = (() => {
     switch (currentProduct?.productKey) {
-      case PROGRAMMATIC_IDENTIFIERS.productKey: return "large"
+      case PROGRAMMATIC_IDENTIFIERS.productKey:
+      case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+      case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+      case REPORTS_IDENTIFIERS.productKey: return "large"
       case CAREER_SITE_IDENTIFIERS.productKey: return "small"
       case CRM_IDENTIFIERS.productKey: return "small"
       case OVERVIEW_IDENTIFIERS.productKey: return "small"

@@ -8,6 +8,9 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
   OVERVIEW_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS,
 } from "../../constants/AppConstants"
 import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
@@ -367,7 +370,11 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       return [...results, ...searchProgrammatic(hierarchy, searchValue, filters)]
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return [...results, ...searchCareerSites(hierarchy, searchValue, filters)]
     case CRM_IDENTIFIERS.productKey:

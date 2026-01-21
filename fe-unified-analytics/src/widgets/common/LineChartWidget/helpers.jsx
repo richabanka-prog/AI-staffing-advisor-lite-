@@ -41,7 +41,7 @@ export const constructChart = ({ data, config, selections, filters }) => {
   const metricFilter = selections?.metric || config?.filters?.find(f => f?.type !== "trigger")
   const selectedPeriod = selections?.period
 
-  const yAxisKey = metricFilter?.key || config?.yAxisKey;
+  const yAxisKey = config?.yAxisKey || metricFilter?.key;
   const yAxisLabel = metricFilter?.label || config?.yAxisLabel;
   const yAxisType = metricFilter?.type || "number";
   const timeFilter = {

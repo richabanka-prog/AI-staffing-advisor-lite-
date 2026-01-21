@@ -52,10 +52,10 @@ export const Row = styled.div`
 
   ${({ shouldLimitHeight }) => shouldLimitHeight && `
     &:last-child {
-      max-height: 100%;
+      max-height: none;
 
       & > * {
-        max-height: 100%;
+        max-height: none;
       }
     }
   `}

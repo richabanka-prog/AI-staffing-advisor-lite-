@@ -78,6 +78,7 @@ export const CONFIG = {
   "title": "Page wise metrics",
   "sortSelection": true,
   "sortFilterKey": "pageWiseMetricsSort",
+  "showAllEntries": true,
   "columns": [
     {
       "title": "Page",

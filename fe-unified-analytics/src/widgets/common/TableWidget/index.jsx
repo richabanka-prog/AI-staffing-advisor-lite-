@@ -94,7 +94,7 @@ const TableWidget = ({
   }, [filters, config])
 
   return (
-    <TableWidgetContainer>
+    <TableWidgetContainer showAllEntries={!!config?.showAllEntries}>
       <Header>
         <TitleContainer>
           {!!config?.showTitle && <Title text={config?.title || ""} />}
@@ -131,10 +131,10 @@ const TableWidget = ({
           }
         </FiltersContainer>
       </Header>
-      <Body>
+      <Body showAllEntries={!!config?.showAllEntries}>
         {
           !!columns?.length && (
-            <TableContainer>
+            <TableContainer showAllEntries={!!config?.showAllEntries}>
               <DataTable
                 data={data}
                 columns={columns}

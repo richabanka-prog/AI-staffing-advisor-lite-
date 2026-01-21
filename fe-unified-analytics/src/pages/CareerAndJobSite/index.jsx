@@ -320,7 +320,10 @@ const CareerAndJobSite = () => {
                   loaders[widget.widgetId] ? (
                     <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
                   ) : (
-                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                    <WidgetSkeleton
+                      style={{ flex: widget.widgetPosition.width }}
+                      key={widget.widgetId}
+                    >
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}

@@ -25,7 +25,9 @@ import {
   APPLY_ANALYTICS_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
   HIRING_ANALYTICS_ROUTE,
-  PUBLISHER_ANALYTICS_ROUTE
+  PUBLISHER_ANALYTICS_ROUTE,
+  REPORTS_ROUTE,
+  CUSTOM_DASHBOARDS_ROUTE
 } from "./AppRoutes";
 
 export const DEFAULT_COUNTRY_MAP_AMAZON = [
@@ -108,12 +110,9 @@ const OVERVIEW_UNLOCK_TEXT = "Effortlessly integrate internal and third-party da
 export const PROGRAMMATIC_IDENTIFIERS = {
   productKey: "PROGRAMMATIC",
   apiIdentifierKey: "programmatic",
-  display: "Programmatic",
-  title: "Programmatic",
-  dashboardMapIdentifierKey: "client",
+  label: "Programmatic",
   route: PROGRAMMATIC_ROUTE,
   icon: "programmatic",
-  modelKey: "programmatic",
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
@@ -148,15 +147,32 @@ export const PROGRAMMATIC_IDENTIFIERS = {
   }
 }
 
+export const REPORTS_IDENTIFIERS = {
+  productKey: "REPORT",
+  label: "Reports",
+  route: REPORTS_ROUTE,
+  icon: "reports",
+  fetchHierarchy: false,
+  globalFilters: [
+    GLOBAL_FILTER_KEYS.ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
+    GLOBAL_FILTER_KEYS.CLIENT_ID,
+    GLOBAL_FILTER_KEYS.CAMPAIGN_ID,
+    GLOBAL_FILTER_KEYS.JOB_GROUP_ID,
+    GLOBAL_FILTER_KEYS.AGENCY_ID,
+    GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY,
+    GLOBAL_FILTER_KEYS.DATE_PROJECTED_SPEND,
+  ],
+  isActive: (location) => location.pathname.includes(REPORTS_ROUTE),
+  isLocked: false
+}
+
 export const CAREER_SITE_IDENTIFIERS = {
   productKey: "CS",
   apiIdentifierKey: "career-site",
-  display: "Career site",
-  title: "Career site",
-  dashboardMapIdentifierKey: "cs",
+  label: "Career site",
   route: CAREER_SITE_ROUTE,
   icon: "career-site",
-  modelKey: "cs",
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
@@ -181,11 +197,8 @@ export const CAREER_SITE_IDENTIFIERS = {
 export const CRM_IDENTIFIERS = {
   productKey: "CRM",
   apiIdentifierKey: "crm",
-  display: "CRM",
-  title: "CRM",
-  dashboardMapIdentifierKey: "crm",
+  label: "CRM",
   icon: "crm",
-  modelKey: "crm",
   route: CRM_ROUTE,
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
@@ -210,11 +223,8 @@ export const CRM_IDENTIFIERS = {
 export const OVERVIEW_IDENTIFIERS = {
   productKey: "UNIFIED_VIEW",
   apiIdentifierKey: "unified-view",
-  display: "Overview",
-  title: "Overview",
+  label: "Overview",
   icon: "overview",
-  modelKey: "all",
-  dashboardMapIdentifierKey: "unified-view",
   route: OVERVIEW_ROUTE,
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
@@ -230,30 +240,28 @@ export const OVERVIEW_IDENTIFIERS = {
 }
 
 export const MARKET_INSIGHTS_IDENTIFIERS = {
-  productKey: "PROGRAMMATIC",
+  productKey: "MARKET_INSIGHTS",
   apiIdentifierKey: "market-insight",
-  display: "Programmatic",
-  dashboardIdentifierKey: "MARKET_INSIGHTS",
-  dashboardMapIdentifierKey: "marketInsights",
+  label: "Market insights",
   route: MARKET_INSIGHTS_ROUTE,
-  icon: "programmatic",
-  modelKey: "marketInsights",
+  icon: "market-insights",
+  fetchHierarchy: false,
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
+  isActive: (location) => location.pathname.includes(MARKET_INSIGHTS_ROUTE),
+  isLocked: false
 }
 
 export const COMPETITOR_INSIGHTS_IDENTIFIERS = {
-  productKey: "PROGRAMMATIC",
+  productKey: "COMPETITOR_INSIGHTS",
   apiIdentifierKey: "competitor-insight",
-  display: "Programmatic",
-  dashboardIdentifierKey: "COMPETITOR_INSIGHTS",
-  dashboardMapIdentifierKey: "competitorInsights",
+  label: "Competitor insights",
   route: COMPETITOR_INSIGHTS_ROUTE,
+  fetchHierarchy: false,
   icon: "programmatic",
-  modelKey: "competitorInsights",
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
@@ -264,8 +272,7 @@ export const COMPETITOR_INSIGHTS_IDENTIFIERS = {
 export const JOB_SITE_IDENTIFIERS = {
   productKey: "JOB_SITE",
   apiIdentifierKey: "job-site",
-  display: "Job site",
-  dashboardMapIdentifierKey: "jobSite",
+  label: "Job site",
   icon: "live-jobs",
   route: JOB_SITE_ROUTE,
   globalFilters: [
@@ -279,8 +286,7 @@ export const JOB_SITE_IDENTIFIERS = {
 export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
   productKey: "CAREER_AND_JOB_SITE",
   apiIdentifierKey: "job-site",
-  display: "Career & Job site",
-  dashboardMapIdentifierKey: "careerSite",
+  label: "Career & Job site",
   icon: "career-site",
   route: CAREER_SITE_ROUTE,
   globalFilters: [
@@ -293,22 +299,22 @@ export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
 export const SOCIAL_ANALYTICS_IDENTIFIERS = {
   productKey: "SOCIAL_ANALYTICS",
   apiIdentifierKey: "social-analytics",
-  display: "Social analytics",
-  dashboardMapIdentifierKey: "social",
+  label: "Social analytics",
   route: SOCIAL_ANALYTICS_ROUTE,
   icon: "social-analytics",
-  modelKey: "socialAnalytics",
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
+  isActive: (location) => location.pathname.includes(SOCIAL_ANALYTICS_ROUTE),
+  isLocked: false
 }
 
 export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
   productKey: "PREDICTIVE_ANALYTICS",
   apiIdentifierKey: "predictive-analytics",
-  display: "Predictive analytics",
+  label: "Predictive analytics",
   route: PREDICTIVE_ANALYTICS_ROUTE,
   icon: "predictive-analytics",
   globalFilters: [
@@ -316,27 +322,40 @@ export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
+  isLocked: false
 }
 
 export const CHATBOT_ANALYTICS_IDENTIFIERS = {
   productKey: "CHATBOT_ANALYTICS",
   apiIdentifierKey: "chatbot-analytics",
-  display: "Chatbot analytics",
+  label: "Chatbot analytics",
   route: CHATBOT_ANALYTICS_ROUTE,
   icon: "hiring-analytics",
-  modelKey: "chatbotAnalytics",
-  dashboardMapIdentifierKey: "chatbotAnalytics",
   globalFilters: [
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
+  isLocked: false
+}
+
+export const CUSTOM_DASHBOARDS_IDENTIFIERS = {
+  label: "Custom dashboards",
+  expandable: true,
+  route: CUSTOM_DASHBOARDS_ROUTE,
+  icon: "custom-dashboards",
+  isActive: (location) => location.pathname.includes(CUSTOM_DASHBOARDS_ROUTE),
+  isLocked: false
 }
 
 export const PRODUCTS_MAP = {
   [PROGRAMMATIC_IDENTIFIERS.productKey]: {
     id: PROGRAMMATIC_IDENTIFIERS.productKey,
     ...PROGRAMMATIC_IDENTIFIERS
+  },
+  [REPORTS_IDENTIFIERS.productKey]: {
+    id: REPORTS_IDENTIFIERS.productKey,
+    ...REPORTS_IDENTIFIERS
   },
   [CAREER_SITE_IDENTIFIERS.productKey]: {
     id: CAREER_SITE_IDENTIFIERS.productKey,
@@ -354,12 +373,12 @@ export const PRODUCTS_MAP = {
     id: JOB_SITE_IDENTIFIERS.productKey,
     ...JOB_SITE_IDENTIFIERS
   },
-  [MARKET_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey]: {
-    id: MARKET_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey,
+  [MARKET_INSIGHTS_IDENTIFIERS.productKey]: {
+    id: MARKET_INSIGHTS_IDENTIFIERS.productKey,
     ...MARKET_INSIGHTS_IDENTIFIERS
   },
-  [COMPETITOR_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey]: {
-    id: COMPETITOR_INSIGHTS_IDENTIFIERS.dashboardIdentifierKey,
+  [COMPETITOR_INSIGHTS_IDENTIFIERS.productKey]: {
+    id: COMPETITOR_INSIGHTS_IDENTIFIERS.productKey,
     ...COMPETITOR_INSIGHTS_IDENTIFIERS
   },
   [SOCIAL_ANALYTICS_IDENTIFIERS.productKey]: {

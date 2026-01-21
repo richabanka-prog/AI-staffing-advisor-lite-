@@ -208,7 +208,7 @@ export const Programmatic = () => {
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
     Mixpanel.trackEvent("Advance filter change", {
-      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: PROGRAMMATIC_IDENTIFIERS.title,
+      [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: PROGRAMMATIC_IDENTIFIERS.label,
       [MIXPANEL_ATTRIBUTES_KEY.FILTERS]: filters,
     });
   };
@@ -394,7 +394,7 @@ export const Programmatic = () => {
         {
           canShowHeaderContent && (
             <Subheader
-              title={PROGRAMMATIC_IDENTIFIERS.display}
+              title={PROGRAMMATIC_IDENTIFIERS.label}
               entity={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).name}
               entityType={getSelectedEntityName(hierarchy, globalFilters, PROGRAMMATIC_IDENTIFIERS).type}
               advancedFilters={advancedFilters}

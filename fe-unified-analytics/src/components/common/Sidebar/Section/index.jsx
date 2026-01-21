@@ -31,11 +31,11 @@ const Section = ({
           !!options?.length && (
             options.map(option => (
               <Option
-                key={option.title}
+                key={option.label}
                 icon={option.icon}
                 hoverIcon={`${option.icon}-active`}
-                text={option.title}
-                active={option?.title === active?.title}
+                text={option.label}
+                active={option?.label === active?.label}
                 expandable={!!option?.expandable}
                 expandableOptions={option?.expandableOptions || []}
                 isLocked={option?.isLocked || false}

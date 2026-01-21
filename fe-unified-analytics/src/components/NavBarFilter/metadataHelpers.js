@@ -7,7 +7,10 @@ import {
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
   PROGRAMMATIC_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
-  OVERVIEW_IDENTIFIERS
+  OVERVIEW_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS
 } from "../../constants/AppConstants"
 import { DROPDOWN_ENTITY } from "./helpers"
 
@@ -648,6 +651,9 @@ export const getProductMetadata = ({
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       return getProgrammaticMetadata({
         accountOptions,
         subAccountOptions,
@@ -659,6 +665,7 @@ export const getProductMetadata = ({
         setCurrentEntity,
         navFilters
       })
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return getCareerSiteMetadata({
         accountOptions,

@@ -4,8 +4,6 @@ import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 
 import {
   SidebarContainer,
-  Title,
-  Header,
   ContentContainer,
   EmptyContainer,
   OverviewContainer,
@@ -14,7 +12,6 @@ import {
 } from "./styles";
 
 import Section from "./Section";
-import Logo from "../Logo";
 import Loader from "../Loader";
 import Option from "./Section/Option";
 import Icon from "../Icon";
@@ -32,10 +29,8 @@ import {
   COMMON_GLOBAL_FILTERS,
   CAREER_AND_JOB_SITE_IDENTIFIERS,
   CAREER_SITE_IDENTIFIERS,
-  PREDICTIVE_ANALYTICS_IDENTIFIERS,
 } from "../../../constants/AppConstants";
 import SideSMPOption from "../../../modules/mediaplanner/components/SideSMPOption";
-import Mixpanel from "../../../services/MixPanel";
 
 const Sidebar = ({
   expanded = false,
@@ -118,12 +113,10 @@ const Sidebar = ({
       if (!!doesBothCsJsExist && isCurrentProductCsJs && currentProduct?.route !== 'reports') {
         setSelectedOption({
           ...CAREER_AND_JOB_SITE_IDENTIFIERS,
-          title: CAREER_AND_JOB_SITE_IDENTIFIERS.display,
         });
       } else {
         setSelectedOption({
           ...currentProduct,
-          title: currentProduct?.title || currentProduct.display,
         });
       }
     }
@@ -165,7 +158,7 @@ const Sidebar = ({
               <Option
                 icon={OVERVIEW_IDENTIFIERS.icon}
                 hoverIcon={`${OVERVIEW_IDENTIFIERS.icon}-active`}
-                text={OVERVIEW_IDENTIFIERS.display}
+                text={OVERVIEW_IDENTIFIERS.label}
                 active={location.pathname === OVERVIEW_IDENTIFIERS.route}
                 isExpanded={shouldSidebarExpand}
                 onClick={() => {

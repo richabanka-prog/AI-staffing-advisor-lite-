@@ -8,6 +8,9 @@ import {
   PROGRAMMATIC_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
   OVERVIEW_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS,
 } from "../../constants/AppConstants"
 import { searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers"
 
@@ -32,7 +35,10 @@ export const getBreadcrumbTextGlobal = ({ hierarchy, filters, product, views }) 
   }
   if (!product?.productKey || !results) return selection
   switch (product.productKey) {
-    case PROGRAMMATIC_IDENTIFIERS.productKey: {
+    case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       const resultsToShow = { ...results }
       if (resultsToShow?.name) {
         delete resultsToShow.name[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
@@ -197,11 +203,15 @@ export const getSelectionText = (hierarchy, globalFilters, product) => {
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       productSelection = filterDetails?.name?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] ||
         filterDetails?.name?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] ||
         filterDetails?.name?.[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
         "All clients"
       break
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       productSelection = filterDetails?.name?.[GLOBAL_FILTER_KEYS.SITE_ID] ||
         "All sites"

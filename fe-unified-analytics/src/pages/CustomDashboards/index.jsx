@@ -38,7 +38,7 @@ const CustomDashboards = () => {
 
   const { data: { data: campaigns = [] } = [], status: campaignStatus } =
     useFetchCampaigns(
-      buildPayloadForDashboard({ filters: globalFilters, selectedTab: CAREER_SITE_IDENTIFIERS.display }),
+      buildPayloadForDashboard({ filters: globalFilters, selectedTab: CAREER_SITE_IDENTIFIERS.label }),
       shouldFetchCampaigns
     );
 

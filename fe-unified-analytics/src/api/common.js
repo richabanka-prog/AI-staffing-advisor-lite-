@@ -86,8 +86,9 @@ export const useFetchDashboards = () => {
 }
 
 export const useFetchHierarchies = (products = []) => {
+  const productsWithHierarchy = products.filter(product => product?.fetchHierarchy ?? true)
   const enabled = !!products?.length && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
-  const apis = products.map(product => ({
+  const apis = productsWithHierarchy.map(product => ({
     queryKey: ["hierarchy", product?.productKey],
     queryFn: () => getHierarchyData(product?.apiIdentifierKey),
     staleTime: Infinity,

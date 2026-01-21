@@ -1,9 +1,8 @@
-import { useQuery, useQueries } from "react-query";
+import { useQuery } from "react-query";
 
 import { getEntityCount } from "../apiHandlers/programmatic";
-import { getWidgetData } from "../apiHandlers/common";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
-import { LOCAL_STORAGE_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../constants/AppConstants";
+import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 
 export const useFetchEntityCountSummary = ({ payload, pageType }) => {

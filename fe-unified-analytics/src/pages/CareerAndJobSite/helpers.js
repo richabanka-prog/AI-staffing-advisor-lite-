@@ -45,12 +45,12 @@ export const CAREER_SITE_SOURCES_KEY = "Utm Source"
 
 export const TAB_OPTIONS = [
   {
-    title: CAREER_SITE_IDENTIFIERS.display,
+    title: CAREER_SITE_IDENTIFIERS.label,
     config: CAREER_SITE_IDENTIFIERS,
     route: CAREER_SITE_ROUTE,
   },
   {
-    title: JOB_SITE_IDENTIFIERS.display,
+    title: JOB_SITE_IDENTIFIERS.label,
     config: JOB_SITE_IDENTIFIERS,
     route: JOB_SITE_ROUTE,
   },

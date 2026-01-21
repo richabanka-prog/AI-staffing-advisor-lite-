@@ -9,7 +9,7 @@ export const TableWidgetContainer = styled.div`
   gap: 1.5rem;
   padding: 1rem 1.5rem;
   height: 100%;
-  overflow: auto;
+  overflow: ${props => props.showAllEntries ? "visible" : "auto"};
   flex: 1;
 `;
 export const Header = styled.div`
@@ -33,7 +33,10 @@ export const FiltersContainer = styled.div`
 `;
 export const Body = styled.div`
   height: 100%;
-  /* overflow: auto; */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: ${props => props.showAllEntries ? "visible" : "auto"};
 `
 export const TableContainer = styled.div`
   background: #ffffff;
@@ -41,7 +44,7 @@ export const TableContainer = styled.div`
   border-top: none;
   flex: 1;
   height: 100%;
-  overflow: auto;
+  overflow: ${props => props.showAllEntries ? "visible" : "auto"};
 
   ${EmptyContainer} {
     width: 100%;

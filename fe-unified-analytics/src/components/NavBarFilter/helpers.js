@@ -9,7 +9,10 @@ import {
   JOB_SITE_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
   PREDICTIVE_ANALYTICS_IDENTIFIERS,
-  CHATBOT_ANALYTICS_IDENTIFIERS
+  CHATBOT_ANALYTICS_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS,
+  REPORTS_IDENTIFIERS
 } from "../../constants/AppConstants";
 
 const ACCOUNTS = [{ id: "", value: "All Accounts" }]
@@ -182,9 +185,13 @@ export const getCurrentLevel = (navFilters, product) => {
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       if (!!navFilters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID]) return DROPDOWN_ENTITY.JOB_GROUP
       if (!!navFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) return DROPDOWN_ENTITY.CAMPAIGN
       return DROPDOWN_ENTITY.CLIENT
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return DROPDOWN_ENTITY.SITES
     case CRM_IDENTIFIERS.productKey:
@@ -209,6 +216,9 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       return {
         ...navFilters,
         [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
@@ -217,6 +227,7 @@ export const getInitialNavFilters = (globalFilters, navFilters, product) => {
         [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: globalFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || "",
         [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: globalFilters[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || "",
       }
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return {
         ...navFilters,
@@ -276,11 +287,15 @@ export const getCurrentEntity = (globalFilters, product) => {
 
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
+    case MARKET_INSIGHTS_IDENTIFIERS.productKey:
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+    case REPORTS_IDENTIFIERS.productKey: {
       if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
       if (!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID]) return GLOBAL_FILTER_KEYS.CLIENT_ID
       if (!globalFilters[GLOBAL_FILTER_KEYS.CAMPAIGN_ID]) return GLOBAL_FILTER_KEYS.CAMPAIGN_ID
       return GLOBAL_FILTER_KEYS.JOB_GROUP_ID
+    }
     case CAREER_SITE_IDENTIFIERS.productKey:
       if (!globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.ACCOUNT_ID
       if (!globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]) return GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID
