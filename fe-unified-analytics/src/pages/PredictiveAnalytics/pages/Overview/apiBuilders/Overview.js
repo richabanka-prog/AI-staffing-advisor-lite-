@@ -1,5 +1,5 @@
 import StatListWidget from "../../../../../widgets/PredictiveAnalytics/StatListWidgetPredAnalysis";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 import {
   WorkOutlineIcon,
   CPCIcon,

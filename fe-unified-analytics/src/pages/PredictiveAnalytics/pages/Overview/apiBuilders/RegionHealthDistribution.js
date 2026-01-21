@@ -1,5 +1,5 @@
 import RegionHealthDistribution from "../../../../../widgets/PredictiveAnalytics/overview/RegionHealthDistribution";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "regionHealthDimension", localKey: "regionHealthParam" },

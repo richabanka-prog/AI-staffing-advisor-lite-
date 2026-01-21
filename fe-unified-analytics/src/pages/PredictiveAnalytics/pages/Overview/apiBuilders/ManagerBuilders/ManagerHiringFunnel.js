@@ -1,4 +1,4 @@
-import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
 import HiringFunnelWidget from "../../../../../../widgets/PredictiveAnalytics/overview/HiringFunnelWrapper";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_manager_hiring_funnel";
@@ -21,7 +21,7 @@ const hiringFunnelFilters = [
 ];
 
 export const buildQueryKey = ({ filters }) => {
-  const keys = [...Object.values(LOOKER_FILTER_KEYS)];
+  const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) acc[key] = filters[key];
     return acc;
@@ -50,7 +50,7 @@ export const buildQueryKey = ({ filters }) => {
 };
 
 export const buildPayload = ({ filters }) => {
-  const keys = [...Object.values(LOOKER_FILTER_KEYS)];
+  const keys = [...Object.values(GLOBAL_FILTER_KEYS)];
   const filterMap = keys.reduce((acc, key) => {
     if (filters[key]) acc[key] = filters[key];
     return acc;
@@ -81,12 +81,12 @@ export const buildPayload = ({ filters }) => {
       filters[filterKey] !== null &&
       filters[filterKey] !== undefined
     ) {
-      if(filterKey === "recruiterId") {
+      if (filterKey === "recruiterId") {
         filterMap["recruiter"] = filters[filterKey];
       } else {
         filterMap[filterKey] = filters[filterKey];
       }
-      
+
     }
   });
 

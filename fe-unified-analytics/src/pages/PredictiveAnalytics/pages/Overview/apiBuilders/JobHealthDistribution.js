@@ -1,5 +1,5 @@
 import JobHealthDistribution from "../../../../../widgets/PredictiveAnalytics/overview/JobHealthDistribution";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "healthType", localKey: "type" },

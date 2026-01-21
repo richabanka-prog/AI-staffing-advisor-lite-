@@ -43,15 +43,8 @@ import {
 import { TABS } from "./helpers";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
 import {
-  ADECCO_ACCOUNT_ID,
-  ADECCO_SUBACCOUNT_ID,
-  ADECCO_CLIENT_ID,
-  AMS_ACCOUNT_ID,
-  AMS_SUBACCOUNT_ID,
-  AMS_CLIENT_ID,
-  KELLY_CLIENT_ID,
-  LOOKER_FILTER_KEYS,
-  EMAIL_LS_KEY
+  GLOBAL_FILTER_KEYS,
+  LOCAL_STORAGE_KEYS
 } from "../../constants/AppConstants";
 import {
   useFetchPredictiveAnalyticsDateRange,
@@ -61,7 +54,7 @@ import {
 import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { WIDGETS_CONFIG_MAP, buildPayload } from "./pages/Overview/helpers";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
 
 const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
 const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
@@ -235,7 +228,7 @@ const PredictiveAnalytics = () => {
   }, [globalFilters])
 
   const isInnerGroup = useMemo(() => {
-    return ["255610aa-b5b5-4847-811a-06f0561ef177", "132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+    return ["255610aa-b5b5-4847-811a-06f0561ef177", "132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
   const isVitaliaHealth = useMemo(() => {
@@ -284,7 +277,7 @@ const PredictiveAnalytics = () => {
 
     if (predictiveAnalyticsPermissions?.length > 0 && predictiveAnalyticsPermissions?.length < 3) {
       const permissions = predictiveAnalyticsPermissions;
-      const userEmail = getItemFromLocalStorage(EMAIL_LS_KEY);
+      const userEmail = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL);
 
       let personaType = null;
       permissions.forEach(permission => {

@@ -314,7 +314,7 @@ export const SOCIAL_ANALYTICS_IDENTIFIERS = {
 export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
   productKey: "PREDICTIVE_ANALYTICS",
   apiIdentifierKey: "predictive-analytics",
-  label: "Predictive analytics",
+  label: "AI Talent Advisor",
   route: PREDICTIVE_ANALYTICS_ROUTE,
   icon: "predictive-analytics",
   globalFilters: [

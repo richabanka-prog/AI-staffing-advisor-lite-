@@ -55,3 +55,12 @@ export const downloadPredictiveAnalyticsTableReport = (payload, widgetId, format
     responseType: "blob",
   });
 };
+
+export const getPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
+  return unifiedServiceClient.post(`predictive-analytics/widgets/${params?.widgetId}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+    },
+    params
+  });
+};

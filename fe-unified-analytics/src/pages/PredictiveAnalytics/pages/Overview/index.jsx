@@ -32,11 +32,11 @@ import {
 import { RECRUITER_CAPACITY_CONFIG_MAP } from "./apiBuilders/RecruiterCapacity";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
-import { LOOKER_FILTER_KEYS, EMAIL_LS_KEY } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, LOCAL_STORAGE_KEYS } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
-import { getItemFromLocalStorage } from "../../../../helpers/commonHelper";
+import { getItemFromLocalStorage } from "../../../../helpers/localStorageHelpers";
 
 const Overview = ({
   onDetailedInsights,
@@ -87,7 +87,7 @@ const Overview = ({
 
     // For TA Lead view, use current user's email from localStorage
     // For Recruiter/Manager views, use selectedPersona?.email
-    const entityEmail = selectedPersona?.email || getItemFromLocalStorage(EMAIL_LS_KEY) || "";
+    const entityEmail = selectedPersona?.email || getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EMAIL) || "";
 
     return {
       ...filters,

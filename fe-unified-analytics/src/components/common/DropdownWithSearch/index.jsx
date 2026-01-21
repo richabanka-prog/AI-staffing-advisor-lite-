@@ -101,7 +101,7 @@ const DropdownWithSearch = ({
                   : <ButtonlabelWrapper>{displayValue}</ButtonlabelWrapper>
                 : <ButtonlabelWrapper>{displayFormatter(displayValue)}</ButtonlabelWrapper>}
             </Tooltip>
-          }
+          )}
           <Icon name="arrow-down-solid" />
         </Button>
       )}

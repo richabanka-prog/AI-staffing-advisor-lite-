@@ -6,7 +6,7 @@ import {
   updatePredictiveAnalyticsSettings,
   getPredictiveAnalyticsDateRange,
   getPredictiveAnalyticsSuggestionsV2
-} from "../services/apis"
+} from "../apiHandlers/predictiveAnalytics"
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers"
 import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
 

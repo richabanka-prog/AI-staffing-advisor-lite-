@@ -1,5 +1,5 @@
 import InsightsRecommendations from "../../../../../widgets/PredictiveAnalytics/overview/InsightsRecommendations";
-import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
