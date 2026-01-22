@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
-  ResponseConfidenceAnalysisWidgetContainer,
+  KnowledgeBaseConfidenceAnalysisContainer,
   HeaderContainer,
   Body,
   ChartsContainer,
@@ -26,7 +26,7 @@ import WidgetDownload from '../../../components/common/WidgetDownload';
 import Tooltip from '../../../components/common/Tooltip';
 import Icon from '../../../components/common/Icon';
 
-const ResponseConfidenceAnalysisWidget = ({ config, data, onDetailedInsights, filters, onDownload }) => {
+const KnowledgeBaseConfidenceAnalysis = ({ config, data, onDetailedInsights, filters, onDownload }) => {
   const [isInfoOpen, toggleInfo] = useState(false);
   const pieChartOptions = useMemo(() => {
     return constructPieChartOptions({
@@ -45,7 +45,7 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, onDetailedInsights, fi
   const legends = getLegends({ data, config: config?.pieChartConfig });
 
   return (
-    <ResponseConfidenceAnalysisWidgetContainer>
+    <KnowledgeBaseConfidenceAnalysisContainer>
       <HeaderContainer>
         <TitleContainer>
           {config?.showTitle && <Title text={config?.title || ""} />}
@@ -123,9 +123,9 @@ const ResponseConfidenceAnalysisWidget = ({ config, data, onDetailedInsights, fi
           )
         }
       </Footer>}
-    </ResponseConfidenceAnalysisWidgetContainer>
+    </KnowledgeBaseConfidenceAnalysisContainer>
   );
 };
 
-export default ResponseConfidenceAnalysisWidget;
+export default KnowledgeBaseConfidenceAnalysis;
 

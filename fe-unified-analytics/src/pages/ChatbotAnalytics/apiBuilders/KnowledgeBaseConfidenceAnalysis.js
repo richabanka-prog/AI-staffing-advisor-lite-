@@ -1,4 +1,4 @@
-import ResponseConfidenceAnalysisWidget from "../../../widgets/ChatbotAnalytics/ResponseConfidenceAnalysisWidget";
+import KnowledgeBaseConfidenceAnalysis from "../../../widgets/ChatbotAnalytics/KnowledgeBaseConfidenceAnalysis";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -69,7 +69,7 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const responseConfidenceAnalysisConfig = {
+const CONFIG = {
   showTitle: true,
   title: "Knowledge base coverage analysis",
   infoText: "Analysis of how many user questions could and could not be answered by the chatbot based on current knowledge base.",
@@ -107,12 +107,12 @@ const responseConfidenceAnalysisConfig = {
   }
 }
 
-export const RESPONSE_CONFIDENCE_ANALYSIS_CONFIG_MAP = {
+export const KNOWLEDGE_BASE_CONFIDENCE_ANALYSIS_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: ResponseConfidenceAnalysisWidget,
+  Component: KnowledgeBaseConfidenceAnalysis,
   downloadedFileName: "Knowledge base coverage analysis",
-  config: responseConfidenceAnalysisConfig
+  config: CONFIG
 }

@@ -1,4 +1,4 @@
-import StatListWithIconWidget from "../../../widgets/common/StatListWithIconWidget";
+import StatListWidget from "../../../widgets/common/StatListWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -124,7 +124,7 @@ export const QUALITY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: StatListWithIconWidget,
+  Component: StatListWidget,
   downloadedFileName: "Quality",
   config: qualityConfig
 }

@@ -1,4 +1,4 @@
-import JobCategoryPerformanceTable from "../../../widgets/ChatbotAnalytics/JobCategoryPerformanceTable";
+import TableWidget from "../../../widgets/common/TableWidget";
 import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
@@ -95,7 +95,7 @@ export const PERFORMANCE_JOB_CATEGORY_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: JobCategoryPerformanceTable,
+  Component: TableWidget,
   downloadedFileName: "Performance by job category",
   config: performanceJobCategoryConfig
 }
