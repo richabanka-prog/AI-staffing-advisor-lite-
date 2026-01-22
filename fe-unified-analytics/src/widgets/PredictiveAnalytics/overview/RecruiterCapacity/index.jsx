@@ -250,30 +250,6 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               }}
             />
           </HeaderLeft>
-          {/* <HeaderRight>
-            <SortByLabel>Sort By</SortByLabel>
-            <Dropdown
-              idKey="id"
-              valueKey="value"
-              options={SORT_BY_OPTIONS}
-              selected={sortBy}
-              onChange={handleSortByChange}
-              dropdownButtonStyle={{
-                paddingLeft: "16px",
-                paddingRight: "16px",
-                paddingTop: "8px",
-                paddingBottom: "8px",
-                background: "white",
-                borderRadius: "4px",
-                outline: "1px #E2E8F0 solid",
-                outlineOffset: "-1px",
-                fontSize: "14px",
-                fontWeight: "500",
-                minWidth: "110px",
-                whiteSpace: "nowrap",
-              }}
-            />
-          </HeaderRight> */}
         </HeaderRow>
         <div sx={{
           fontSize: "12px",
@@ -351,16 +327,6 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
           <BandwidthColumn>
             <TableHeaderWithIcons>
               <TableHeaderText>Bandwidth</TableHeaderText>
-              <HeaderIconContainer>
-                <SortButton onClick={() => handleColumnSort("bandwidth")}>
-                  <SortIcon 
-                    isAsc={sortBy.id === "bandwidth" && sortDirection.bandwidth === "asc"}
-                    isActive={sortBy.id === "bandwidth"}
-                  >
-                    <Icon name="arrow-down-solid" />
-                  </SortIcon>
-                </SortButton>
-              </HeaderIconContainer>
             </TableHeaderWithIcons>
             {tableData.map((row, index) => (
               <TableRow key={`bandwidth-${row.groupByValue}-${index}`}>
