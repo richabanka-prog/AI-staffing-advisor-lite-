@@ -52,7 +52,9 @@ export const getOrderedWidgets = (widgets) => {
             ...widget,
             ...WIDGETS_CONFIG_MAP[map],
             widgetId: widget.widgetId,
-            config: JSON.parse(widget.widgetConfig || "{}")
+            config: {
+              ...(WIDGETS_CONFIG_MAP[map]?.widgetConfig || JSON.parse(widget.widgetConfig || "{}"))
+            }
           }
         })
       return columns.sort((a, b) => a.widgetPosition.column - b.widgetPosition.column)

@@ -2,7 +2,7 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../../constants/AppConstants";
 
 export const LegendsContainer = styled.div`
-  min-width: 15rem;
+  min-width: 10rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -17,6 +17,10 @@ export const Header = styled.div`
   justify-content: space-between;
   border-bottom: 1px solid #F1F1F1;
   padding-bottom: 0.6rem;
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  z-index: 2;
 `
 export const Title = styled.div`
   color: #8B8B8B;

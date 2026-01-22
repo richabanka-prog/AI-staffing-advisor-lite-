@@ -13,21 +13,16 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 16px 12px 16px;
+  padding: 16px 24px;
   border-bottom: 1px solid #F3F4F6;
 `;
 
 export const MetricsGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem 1.5rem;
-  padding: 16px;
+  gap: 2rem 1rem;
+  padding: 16px 24px;
   flex: 1;
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
 `;
 
 export const MetricCard = styled.div`

@@ -35,16 +35,6 @@ const HiringPipelineWidget = ({ data, config }) => {
       _rowClassName: getRowColorClass(row.Metric)
     }));
   }, [tableData]);
-  
-  if ((!tableData?.length && !stats?.length)) {
-    return (
-      <HiringPipelineWidgetContainer>
-        <EmptyStateContainer>
-          <WidgetEmptyState />
-        </EmptyStateContainer>
-      </HiringPipelineWidgetContainer>
-    );
-  }
  
   return (
     <HiringPipelineWidgetContainer>
@@ -54,8 +44,7 @@ const HiringPipelineWidget = ({ data, config }) => {
         </Header>
       )}
       
-      <ContentContainer>
-        {/* Left side - Stats */}
+      {!!tableData?.length && !!columns?.length && <ContentContainer>
         {config?.stats?.show && stats?.length > 0 && (
           <StatsContainer>
             {stats.map((stat, index) => (
@@ -67,7 +56,6 @@ const HiringPipelineWidget = ({ data, config }) => {
           </StatsContainer>
         )}
         
-        {/* Right side - Table */}
         {tableData?.length > 0 && columns?.length > 0 && (
           <TableContainer>
             <DataTable
@@ -83,7 +71,8 @@ const HiringPipelineWidget = ({ data, config }) => {
             />
           </TableContainer>
         )}
-      </ContentContainer>
+      </ContentContainer>}
+      {!tableData?.length || !columns?.length && <WidgetEmptyState />}
     </HiringPipelineWidgetContainer>
   );
 };

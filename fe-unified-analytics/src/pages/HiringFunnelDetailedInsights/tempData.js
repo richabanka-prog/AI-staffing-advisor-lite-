@@ -11,6 +11,7 @@ export const summaryConfig = {
       type: "string",
       showTrend: true,
       diffType: "reverse",
+      showIcon: false,
     },
     {
       title: "Fill rate",
@@ -19,6 +20,7 @@ export const summaryConfig = {
       type: "percentage",
       showTrend: true,
       diffType: "normal",
+      showIcon: true,
     },
     {
       title: "Time to hire",
@@ -28,6 +30,7 @@ export const summaryConfig = {
       type: "string",
       showTrend: true,
       diffType: "normal",
+      showIcon: false,
     },
     {
       title: "Apply to hire conversion",
@@ -36,6 +39,7 @@ export const summaryConfig = {
       type: "percentage",
       showTrend: true,
       diffType: "normal",
+      showIcon: true,
     },
   ],
 };
@@ -374,4 +378,233 @@ export const historicHiringFunnelConfig = {
       dropKey: "Drop from previous state"
     }
   }
+};
+
+export const applicantOverviewData = [
+    {
+      "Location": "Alabama",
+      "Joveo Country": "United States",
+      "Joveo State": "Alabama",
+      "Hc Key": "us-al",
+      "Applicants": 3456,
+      "Hired": 41,
+      "Hired%": "1.19%",
+      "Rejected": 3415,
+      "Rejected%": "98.81%",
+      "Withdrew": 310,
+    },
+    {
+      "Location": "Colorado",
+      "Joveo Country": "United States",
+      "Joveo State": "Colorado",
+      "Hc Key": "us-co",
+      "Applicants": 456,
+      "Hired": 3,
+      "Hired%": "0.66%",
+      "Rejected": 453,
+      "Rejected%": "99.34%",
+      "Withdrew": 45,
+    },
+    {
+      "Location": "Arizona",
+      "Joveo Country": "United States",
+      "Joveo State": "Arizona",
+      "Hc Key": "us-az",
+      "Applicants": 2322,
+      "Hired": 40,
+      "Hired%": "1.72%",
+      "Rejected": 2282,
+      "Rejected%": "98.28%",
+      "Withdrew": 249,
+    },
+    {
+      "Location": "Florida",
+      "Joveo Country": "United States",
+      "Joveo State": "Florida",
+      "Hc Key": "us-fl",
+      "Applicants": 102,
+      "Hired": 2,
+      "Hired%": "1.96%",
+      "Rejected": 100,
+      "Rejected%": "98.04%",
+      "Withdrew": 12,
+      "highlight": true
+    },
+    {
+      "Location": "Virginia",
+      "Joveo Country": "United States",
+      "Joveo State": "Virginia",
+      "Hc Key": "us-va",
+      "Applicants": 3402,
+      "Hired": 23,
+      "Hired%": "0.68%",
+      "Rejected": 3379,
+      "Rejected%": "0.09%",
+      "Withdrew": 452,
+    },
+    {
+      "Location": "California",
+      "Joveo Country": "United States",
+      "Joveo State": "California",
+      "Hc Key": "us-ca",
+      "Applicants": 2001,
+      "Hired": 45,
+      "Hired%": "2.25%",
+      "Rejected": 1956,
+      "Rejected%": "97.75%",
+      "Withdrew": 168,
+    },
+    {
+      "Location": "Washington",
+      "Joveo Country": "United States",
+      "Joveo State": "Washington",
+      "Hc Key": "us-wa",
+      "Applicants": 3404,
+      "Hired": 17,
+      "Hired%": "0.50%",
+      "Rejected": 3387,
+      "Rejected%": "99.50%",
+      "Withdrew": 258,
+    },
+    {
+      "Location": "Michigan",
+      "Joveo Country": "United States",
+      "Joveo State": "Michigan",
+      "Hc Key": "us-mi",
+      "Applicants": 100,
+      "Hired": 13,
+      "Hired%": "13.00%",
+      "Rejected": 87,
+      "Rejected%": "87.00%",
+      "Withdrew": 5,
+      "highlight": true
+    },
+    {
+      "Location": "Texas",
+      "Joveo Country": "United States",
+      "Joveo State": "Texas",
+      "Hc Key": "us-tx",
+      "Applicants": 5234,
+      "Hired": 89,
+      "Hired%": "1.70%",
+      "Rejected": 5145,
+      "Rejected%": "98.30%",
+      "Withdrew": 412,
+    },
+    {
+      "Location": "New York",
+      "Joveo Country": "United States",
+      "Joveo State": "New York",
+      "Hc Key": "us-ny",
+      "Applicants": 4123,
+      "Hired": 67,
+      "Hired%": "1.63%",
+      "Rejected": 4056,
+      "Rejected%": "98.37%",
+      "Withdrew": 356,
+    },
+  ];
+
+export const applicantOverviewConfig = {
+  title: "Applicants overview by",
+  showTitle: true,
+  mapConfig: {
+    showTitle: false,
+    showLegends: false,
+    optionSelection: true,
+    countrySelection: false,
+    countryKey: "Joveo Country",
+    stateKey: "Joveo State",
+    hcKey: "Hc Key",
+    countries: [
+      { key: "United States", display: "United States" },
+    ],
+  },
+  tableConfig: {
+    columns: [
+      { title: "Location", key: "Location", size: 120, type: "string" },
+      { title: "Applicants", key: "Applicants", size: 100, type: "number", highlight: true, highlightThreshold: 150 },
+      { title: "Hired", key: "Hired", size: 80, type: "number" },
+      { title: "Hired%", key: "Hired%", size: 90, type: "percentage" },
+      { title: "Rejected", key: "Rejected", size: 90, type: "number" },
+      { title: "Rejected%", key: "Rejected%", size: 100, type: "percentage" },
+      { title: "Withdrew", key: "Withdrew", size: 90, type: "number" },
+    ],
+  }
+};
+
+export const hiringFunnelTableConfig = {
+  title: "Hiring funnel",
+  showTitle: true,
+  columns: [
+    { title: "Location", key: "Location", size: 250, type: "string" },
+    { title: "Applicants", key: "Applicants", size: 120, type: "number" },
+    { title: "Hired", key: "Hired", size: 120, type: "number" },
+    { title: "Hired%", key: "Hired%", size: 120, type: "percentage" },
+    { title: "Rejected", key: "Rejected", size: 120, type: "number" },
+    { title: "Rejected%", key: "Rejected%", size: 120, type: "percentage" },
+    { title: "Withdrew", key: "Withdrew", size: 120, type: "number" },
+  ],
+};
+
+export const socialPerformanceData = [
+  [
+    {
+        "career_site_events.event_source": {
+            "value": "CRM"
+        },
+        "visitors_info.total_visitors": {
+            "value": 267,
+            "filterable_value": "267.0"
+        }
+    },
+    {
+        "career_site_events.event_source": {
+            "value": "Direct"
+        },
+        "visitors_info.total_visitors": {
+            "value": 8205,
+            "rendered": "8,205",
+            "filterable_value": "8205.0"
+        }
+    },
+    {
+        "career_site_events.event_source": {
+            "value": "Organic"
+        },
+        "visitors_info.total_visitors": {
+            "value": 13801,
+            "rendered": "13,801",
+            "filterable_value": "13801.0"
+        }
+    },
+    {
+        "career_site_events.event_source": {
+            "value": "Programmatic"
+        },
+        "visitors_info.total_visitors": {
+            "value": 1108,
+            "rendered": "1,108",
+            "filterable_value": "1108.0"
+        }
+    },
+    {
+        "career_site_events.event_source": {
+            "value": "Social"
+        },
+        "visitors_info.total_visitors": {
+            "value": 155,
+            "filterable_value": "155.0"
+        }
+    }
+]
+];
+
+export const socialPerformanceConfig = {
+  title: "Social performance",
+  showTitle: true,
+  columns: [
+    { title: "Metric", key: "Metric", size: 250, type: "string" },
+    { title: "Value", key: "Value", size: 120, type: "number" },
+  ],
 };

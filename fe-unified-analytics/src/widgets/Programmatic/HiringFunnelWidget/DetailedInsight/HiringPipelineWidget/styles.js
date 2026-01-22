@@ -15,19 +15,14 @@ export const Header = styled.div`
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid #f3f4f6;
-  padding: 24px 16px 12px 16px;
+  padding: 16px 24px;
 `;
 
 export const ContentContainer = styled.div`
   display: flex;
   gap: 2rem;
   flex: 1;
-  padding: 16px;
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
+  padding: 16px 24px;
 `;
 
 export const StatsContainer = styled.div`

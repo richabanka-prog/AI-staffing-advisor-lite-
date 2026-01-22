@@ -21,12 +21,17 @@ import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parse
 import { HIRING_FUNNEL_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
-import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+
+// TODO: This will come from metadata API later
+const DEMO_ACCOUNT_IDS = ["a983e5e5-401f-418a-ba74-d01adf0b4a4b"];
 import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
 import BidUpdateWidget from "../../widgets/Programmatic/BidUpdateWidget";
 import InsightWidget from "../../widgets/Programmatic/InsightWidget";
+import PieChartWithLegendsWidget from "../../widgets/common/PieChartWithLegendsWidget";
+import { socialPerformanceConfig, socialPerformanceData } from "../PublisherAnalyticsDetailedInsights/tempData";
 
 const ProgrammaticAPI = ({
   filters,
@@ -136,6 +141,11 @@ const ProgrammaticAPI = ({
     }
   }
 
+  const isDemoAccount = useMemo(() => {
+    const accountId = searchParams.get(LOOKER_FILTER_KEYS.ACCOUNT_ID);
+    return DEMO_ACCOUNT_IDS.includes(accountId);
+  }, [searchParams]);
+
   const handleDetailedInisights = (id) => {
     const config = DASHBOARD_MAP[id]
     if (id.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey)) {
@@ -154,7 +164,7 @@ const ProgrammaticAPI = ({
         search: urlSearchParams,
       });
     } 
-    else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
+    else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER) && !!isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
@@ -162,7 +172,7 @@ const ProgrammaticAPI = ({
         search: urlSearchParams,
       });
     }
-    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER)) {
+    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER) && !!isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
@@ -230,64 +240,33 @@ const ProgrammaticAPI = ({
       toggleLoadAll(scrolled > 300)
     }}>
       {
-        !!widgets?.length && (
-          <>
-            {widgets[0] && (
-              <Row key={widgets[0][0]?.widgetId}>
-                {
-                  widgets[0].map(widget => (
-                    loaders[widget.widgetId] ? Load(widget.widgetPosition.width) : (
-                      <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                        <widget.Component
-                          data={widgetDataMap[widget.widgetId]}
-                          config={configs[widget.widgetId]}
-                          filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters, config: configs[widget.widgetId] }) : null}
-                          onFilterChange={handleFilterChange}
-                          onGlobalFilterChange={handleGlobalFilterChange}
-                          onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
-                          onDownload={() => handleOnDownload(widget.widgetId)}
-                        />
-                      </SkeletonContainer>
-                    )
-                  ))
-                }
-              </Row>
-            )}
-
-            <Row key="bid-update-widget">
-              <SkeletonContainer style={{ flex: "3" }}>
-                <BidUpdateWidget 
-                />
-              </SkeletonContainer>
-              <SkeletonContainer style={{ flex: "1" , overflow: "visible", zIndex: 2}}>
-                <InsightWidget/>
-              </SkeletonContainer>
-            </Row>
-
-            {widgets.slice(1).map(row => (
-              <Row key={row[0]?.widgetId}>
-                {
-                  row.map(widget => (
-                    loaders[widget.widgetId] ? Load(widget.widgetPosition.width) : (
-                      <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
-                        <widget.Component
-                          data={widgetDataMap[widget.widgetId]}
-                          config={configs[widget.widgetId]}
-                          filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters, config: configs[widget.widgetId] }) : null}
-                          onFilterChange={handleFilterChange}
-                          onGlobalFilterChange={handleGlobalFilterChange}
-                          onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
-                          onDownload={() => handleOnDownload(widget.widgetId)}
-                        />
-                      </SkeletonContainer>
-                    )
-                  ))
-                }
-              </Row>
-            ))}
-          </>
-        )
+        !!widgets?.length && widgets.map(row => (
+          <Row key={row[0]?.widgetId}>
+            {
+              row.map(widget => (
+                loaders[widget.widgetId] ? Load(widget.widgetPosition.width) : (
+                  <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                    <widget.Component
+                      data={widgetDataMap[widget.widgetId]}
+                      config={configs[widget.widgetId]}
+                      filters={!!widget?.buildFilterProps ? widget?.buildFilterProps({ filters, config: configs[widget.widgetId] }) : null}
+                      onFilterChange={handleFilterChange}
+                      onGlobalFilterChange={handleGlobalFilterChange}
+                      onDetailedInisights={() => handleDetailedInisights(widget.widgetId)}
+                      onDownload={() => handleOnDownload(widget.widgetId)}
+                    />
+                  </SkeletonContainer>
+                )
+              ))
+            }
+          </Row>
+        ))
       }
+      <Row key="social-performance-widget">
+        <SkeletonContainer style={{ flex: 3 }}>
+          <PieChartWithLegendsWidget  data={socialPerformanceData} config={socialPerformanceConfig}/>
+        </SkeletonContainer>
+      </Row>
       {
         isDownloadPopupOpen && (
           <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>

@@ -24,8 +24,8 @@ import {
 } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { buildAdvancedFilterOptions } from "./helpers";
-import HiringFunnel from "../../pages/HiringFunnelDetailedInsights";
 import PublisherAnalyticsDetailedInsights from "../../pages/PublisherAnalyticsDetailedInsights";
+import HiringFunnelDetailedInsights from "../../pages/HiringFunnelDetailedInsights";
 
 function MainContent({
   isCurrentDashboardUADashboard,
@@ -76,7 +76,7 @@ function MainContent({
         />
         <Route
           path={HIRING_FUNNEL_ROUTE_IDENTIFIER}
-          element={<HiringFunnel/>}
+          element={<HiringFunnelDetailedInsights/>}
         />
         <Route
           path={PUBLISHER_ANALYTICS_ROUTE_IDENTIFIER}

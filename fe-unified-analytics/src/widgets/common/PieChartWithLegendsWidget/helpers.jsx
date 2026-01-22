@@ -2,114 +2,82 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { DEVICE_SIZES_PX } from "../../../constants/AppConstants";
 import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
 
-export const parseOptions = (optionsStr, config) => {
-  const DEFAULT_OPTION = config.defaultOption
-  try {
-    const optionsArr = JSON.parse(optionsStr)
-    if (!optionsArr || !optionsArr?.length === 0) return [DEFAULT_OPTION]
-    return [
-      DEFAULT_OPTION,
-      ...optionsArr
-        .filter(item => !!Object.values(item)[0])
-        .map(item => ({
-          display: Object.values(item)[0],
-          key: Object.values(item)[0]
-        }))
-    ]
-  } catch (e) {
-    return [DEFAULT_OPTION]
-  }
-}
-
-const parseScore = (data, config) => {
-  if (config?.scoreType === "percentage") {
-    const value = data[config.scoreTargetKey][config.scoreValueKey] * 100
-    return `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0)}%`
-  }
-  return formatNumberThousandSeparatedWithoutCurrency(data[config.scoreTargetKey][config.scoreValueKey], "standard", 0, 0)
-}
-
-const parseChartValues = (data, config) => {
-  if (config?.scoreType === "percentage") {
-    return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey]).toFixed(2) * 100)
-  }
-  return parseFloat(Number(data[config.scoreTargetKey][config.scoreValueKey],).toFixed(2))
-}
-
-export const getScore = (data, config) => {
-  if (!data?.length || !config) return null
-
-  if (!config?.scoreParseType) {
-    const lastObj = data.at(-1)
-    return {
-      value: parseScore(lastObj, config),
-      label: config.scoreLabel
-    }
-  }
-  if (config?.scoreParseType === "sum") {
-    const sum = data?.reduce((acc, item) => acc + parseChartValues(item, config), 0)
-    return {
-      value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
-      label: config.scoreLabel
-    }
-  }
-}
-
+/**
+ * Parse data for the pie chart using new flat API format
+ * @param {Array} data - Array of flat objects like { platform: "Instagram", clicks: 100, applies: 50 }
+ * @param {Object} config - Config with labelKey, valueKey, colors etc.
+ * @param {Object} filter - Selected filter option with key property
+ * @returns {Array} Array of { name, value, color } objects for the chart
+ */
 export const parseData = (data, config, filter) => {
   if (!data?.length || !config) return null;
 
   const colors = config?.colors || [];
+  const labelKey = config?.labelKey;
+  
+  // Determine which value key to use based on filter selection or default
+  const valueKey = filter?.key || config?.valueKey || config?.defaultValueKey;
 
-  if (!!config.dataMap?.length) {
-    const dataToParse = data?.[0];
-
-    if (!dataToParse) {
-      return null;
-    }
-
-    return config.dataMap.map((item, index) => ({
-      name: item.label,
-      value: dataToParse[item.dataTargetKey][item.dataValueKey],
-      color: colors[index % colors.length],
-    }));
-  }
-
-  if (
-    (!!filter &&
-      !!Object.keys(filter)?.length &&
-      !!config?.isTriggerLocalFilterRequired) ||
-    !filter
-  ) {
-    return data
-      .filter(item => !!item?.[config?.labelTargetKey]?.[config?.labelValueKey])
-      .map((item, index) => ({
-        name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-        value: item?.[config?.valueTargetKey]?.[config?.valueValueKey],
-        color: colors[index % colors.length],
-      }));
-  }
+  if (!labelKey || !valueKey) return null;
 
   return data
-    .filter(item => !!item?.[config?.labelTargetKey]?.[config?.labelValueKey])
+    .filter(item => !!item?.[labelKey])
     .map((item, index) => ({
-      name: item?.[config?.labelTargetKey]?.[config?.labelValueKey],
-      value: item?.[filter?.targetKey]?.[filter?.valueKey],
+      name: item[labelKey],
+      value: item[valueKey] ?? 0,
       color: colors[index % colors.length],
     }));
+};
+
+/**
+ * Calculate the score/total for display
+ * @param {Array} data - Parsed chart data array
+ * @param {Object} config - Config object
+ * @returns {Object} { value, label } for the score display
+ */
+export const getScore = (data, config) => {
+  if (!data?.length || !config) return null;
+
+  const scoreType = config?.scoreType || "sum";
+  const scoreLabel = config?.scoreLabel || "Total";
+
+  if (scoreType === "sum") {
+    const sum = data.reduce((acc, item) => acc + (item.value || 0), 0);
+    return {
+      value: formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0),
+      label: scoreLabel
+    };
+  }
+
+  if (scoreType === "percentage") {
+    const sum = data.reduce((acc, item) => acc + (item.value || 0), 0);
+    return {
+      value: `${formatNumberThousandSeparatedWithoutCurrency(sum, "standard", 0, 0)}%`,
+      label: scoreLabel
+    };
+  }
+
+  // Default: return last item's value
+  const lastItem = data.at(-1);
+  return {
+    value: formatNumberThousandSeparatedWithoutCurrency(lastItem?.value || 0, "standard", 0, 0),
+    label: scoreLabel
+  };
 };
 
 export const constructChartDataAndLegends = (data, uiConfig, config) => {
   if (!data?.length) return null;
 
+  const chartHeight = config?.chartHeight || getChartHeight(uiConfig?.width, config, 180, 200, 200);
+  const valueKey = config?.valueKey || "value";
   return {
     options: {
       chart: {
         type: "pie",
-        height: getChartHeight(uiConfig?.width, config, 180, 200, 200),
-        width: getChartHeight(uiConfig?.width, config, 180, 200, 200)
+        height: chartHeight,
+        width: chartHeight
       },
       title: {
         text: null,
@@ -124,9 +92,9 @@ export const constructChartDataAndLegends = (data, uiConfig, config) => {
         useHTML: true,
         backgroundColor: "rgba(31, 31, 31, 0.9)",
         formatter: function () {
-          const value = config?.valueType === "percentage" ?
-            `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
-            : formatNumberThousandSeparatedWithoutCurrency(this.y)
+          const value = config?.valueType === "percentage"
+            ? `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
+            : formatNumberThousandSeparatedWithoutCurrency(this.y);
           return renderToStaticMarkup(
             <ChartTooltip
               title={this.key}
@@ -150,7 +118,7 @@ export const constructChartDataAndLegends = (data, uiConfig, config) => {
           colorByPoint: true,
           data: data.map((item) => ({
             name: item.name,
-            y: item.value,
+            y: item[valueKey],
             color: item.color,
           })),
         },

@@ -4,19 +4,21 @@ import { ValueText } from "../../../components/common/HorizontalBreakupChart/sty
 export const StatListBreakupChartWidgetContainer = styled.div`
   display: flex;
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.5rem;
   background: #ffffff;
   flex: 1;
   height: 100%;
   flex-direction: column;
-  justify-content: space-between;
+  border-radius: 1rem;
 `;
 export const Header = styled.div``;
+
 export const ContentContainer = styled.div`
   display: flex;
   width: 100%;
   flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
   gap: 1rem;
+  padding: 0 2rem;
 `;
 export const StatsContiner = styled.div`
   display: flex;
@@ -29,12 +31,16 @@ export const StatsContiner = styled.div`
   }
 `;
 export const StatTitle = styled.div`
-  color: #3D4759;
-  font-size: 0.9rem;
-  font-weight: 400;
+ color: #3D4759;
+ font-size: 14px;
+ font-weight: 400;
+ line-height: 2rem;
+ word-wrap: break-word;
 `;
 export const StatValue = styled.div`
-  color: #3D4759;
-  font-size: 1.5rem;
-  font-weight: 700;
+ color: #3D4759;
+ font-size: 24px;
+ font-weight: 700;
+ line-height: 36px;
+ word-wrap: break-word;
 `;

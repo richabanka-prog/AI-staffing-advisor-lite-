@@ -1,3 +1,51 @@
+import { 
+  convertNegativePercentageToPositive, 
+  formatUAData,
+  formatNumberThousandSeparatedWithoutCurrency 
+} from "../../../../../utils/helpers";
+
+const getTrendType = ({ diffValue, isReverse }) => {
+  if (diffValue === 0) return 'neutral';
+  const isPositive = diffValue > 0;
+  if (isReverse) {
+    return isPositive ? 'negative' : 'positive';
+  }
+  return isPositive ? 'positive' : 'negative';
+};
+
+const getDescriptionFields = ({ diff, diffValue, isReverse }) => {
+  if (diffValue === 0) {
+    return {
+      change: "No change from last month",
+      trendType: 'neutral'
+    };
+  }
+  
+  if (diffValue !== null && diffValue !== undefined) {
+    const trendType = getTrendType({ diffValue, isReverse });
+    
+    return {
+      change: `${convertNegativePercentageToPositive(diff)} from last month`,
+      trendType
+    };
+  }
+  
+  return { change: "", trendType: 'neutral' };
+};
+
+const getFormattedValue = ({ value, metricKey, suffix }) => {
+  if (value === null || value === undefined) return "N/A";
+  
+  if (suffix) {
+    const formattedNum = formatNumberThousandSeparatedWithoutCurrency(value);
+    return `${formattedNum} ${suffix}`;
+  }
+  return formatUAData({
+    column: metricKey,
+    value
+  });
+};
+
 export const parseData = ({ data, config }) => {
   if (!data?.length || !config?.metrics) return [];
   
@@ -7,46 +55,26 @@ export const parseData = ({ data, config }) => {
   return config.metrics.map(metric => {
     const value = currentData[metric.metricKey];
     const diff = currentData[metric.diffKey];
+    const diffValue = diff ? parseFloat(diff.toString().replace('%', '')) : 0;
     
-    // Format value based on type
-    let formattedValue = value;
-    if (metric.type === "percentage") {
-      formattedValue = `${value}%`;
-    } else if (metric.suffix) {
-      formattedValue = `${value} ${metric.suffix}`;
-    }
+    const formattedValue = getFormattedValue({
+      value,
+      metricKey: metric.metricKey,
+      suffix: metric.suffix
+    });
     
-    // Determine trend direction and color
-    let trendType = 'neutral';
-    let trendText = '';
-    
-    if (diff && diff !== null) {
-      const isNegative = diff.toString().includes('-');
-      const isPositive = !isNegative && diff !== '0';
-      
-      // For reverse type metrics (like Time to Fill), positive change is bad
-      if (metric.diffType === 'reverse') {
-        trendType = isPositive ? 'negative' : isNegative ? 'positive' : 'neutral';
-      } else {
-        trendType = isPositive ? 'positive' : isNegative ? 'negative' : 'neutral';
-      }
-      
-      // Format trend text
-      if (metric.type === 'percentage' || diff.toString().includes('%')) {
-        trendText = `${diff} last month`;
-      } else {
-        const diffNum = Math.abs(parseFloat(diff));
-        const unit = metric.suffix === 'DAYS' ? (diffNum === 1 ? 'Day' : 'Days') : '';
-        trendText = `${isNegative ? '' : '+'}${diffNum} ${unit} last month`.trim();
-      }
-    }
+    const descriptionFields = getDescriptionFields({
+      diff,
+      diffValue,
+      isReverse: metric.diffType === 'reverse'
+    });
     
     return {
       title: metric.title,
       value: formattedValue,
-      change: trendText,
-      trendType,
-      showTrend: metric.showTrend
+      showTrend: metric.showTrend,
+      showIcon: metric.showIcon,
+      ...descriptionFields
     };
   });
 };
@@ -58,6 +86,6 @@ export const getTrendIcon = (trendType) => {
     case 'negative':
       return 'redDown';
     default:
-      return 'neutral';
+      return null;
   }
 };

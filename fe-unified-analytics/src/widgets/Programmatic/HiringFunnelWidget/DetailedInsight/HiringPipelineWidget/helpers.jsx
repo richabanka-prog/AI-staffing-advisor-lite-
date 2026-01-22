@@ -73,7 +73,6 @@ export const parseHiringPipelineData = ({ data, config }) => {
 };
 
 export const parseStatsData = ({ statsData, config }) => {
-  console.log({statsData, config});
   if (!statsData || !config?.stats?.items) return [];  
   return config.stats.items.map(item => {
     const value = statsData[item.key];

@@ -1,7 +1,8 @@
 import PieChartWithLegendsWidget from "../../widgets/common/PieChartWithLegendsWidget";
 import StatListBreakupChartWidget from "../../widgets/common/StatListWithBreakupWidget";
+import TableWidget from "../../widgets/common/TableWidget";
 import CompareWidget from "../../widgets/SocialAnalytics/CompareWidget";
-import { breakdownByConfig } from "./tempData";
+import { breakdownByConfig, jobQualityConfig, jobQualityData } from "./tempData";
 import { breakdownByData } from "./tempData";
 import { slotsAndPostingUtilizationConfig } from "./tempData";
 import { slotsAndPostingUtilizationData } from "./tempData";
@@ -49,5 +50,17 @@ import {
         data: slotsAndPostingUtilizationData,
         config: slotsAndPostingUtilizationConfig,
       }
+   ],
+   [
+    {
+      widgetId: "job-quality",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: TableWidget,
+      data: jobQualityData,
+      config: jobQualityConfig,
+    }
    ]
  ];

@@ -60,7 +60,7 @@ export const constructColumnStep = (data, config) => {
      chart: {
        type: 'columnrange',
        inverted: true,
-       height: Math.max(ganttData.length * 50 + 100, 250),
+       height: Math.max(ganttData.length * 30 + 80, 200),
        // margin: [20, 80, 60, 200],
      },
      title: {
@@ -127,6 +127,7 @@ export const constructColumnStep = (data, config) => {
      },
      plotOptions: {
        columnrange: {
+        pointWidth: 15,
          dataLabels: {
            enabled: false,
          },

@@ -43,7 +43,7 @@ const SummaryWidget = ({ data, config }) => {
             <MetricValue>{metric.value}</MetricValue>
             {metric.showTrend && metric.change && (
               <MetricChange trendType={metric.trendType}>
-                <Icon name={getTrendIcon(metric.trendType)} />
+                {metric.showIcon && <Icon name={getTrendIcon(metric.trendType)} />}
                 {metric.change}
               </MetricChange>
             )}

@@ -8,11 +8,14 @@ import {
   historicHiringFunnelData,
   summaryConfig,
   summaryData,
+  applicantOverviewData,
+  applicantOverviewConfig,
 } from "./tempData";
 import SummaryWidget from "../../widgets/Programmatic/HiringFunnelWidget/DetailedInsight/SummaryWidget";
 import HiringPipelineWidget from "../../widgets/Programmatic/HiringFunnelWidget/DetailedInsight/HiringPipelineWidget";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import HistoricHiringFunnelWidget from "../../widgets/Programmatic/HiringFunnelWidget/DetailedInsight/HistoricHiringFunnelWidget";
+import ApplicantOverviewWidget from "../../widgets/Programmatic/HiringFunnelWidget/DetailedInsight/ApplicantOverviewWidget";
 
 export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
   [
@@ -62,6 +65,18 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       Component: HistoricHiringFunnelWidget,
       data: historicHiringFunnelData,
       config: historicHiringFunnelConfig,
+    }
+  ],
+  [
+    {
+      widgetId: "applicant-overview",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: ApplicantOverviewWidget,
+      data: applicantOverviewData,
+      config: applicantOverviewConfig,
     }
   ]
 ];
