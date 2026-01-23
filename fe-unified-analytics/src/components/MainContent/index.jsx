@@ -16,7 +16,7 @@ import { useFetchCIFFields } from "../../api/reports";
 import {
   CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER,
   DETAILED_INSIGHTS_ROUTE_IDENTIFIER,
-  HIRING_FUNNEL_ROUTE_IDENTIFIER,
+  HIRING_ANALYTICS_ROUTE_IDENTIFIER,
   JOBS_BREAKDOWN_ROUTE,
   JOB_COMPENSATION_ROUTE_IDENTIFIER,
   JOB_QUALITY_ROUTE_IDENTIFIER,
@@ -25,7 +25,7 @@ import {
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { buildAdvancedFilterOptions } from "./helpers";
 import PublisherAnalyticsDetailedInsights from "../../pages/PublisherAnalyticsDetailedInsights";
-import HiringFunnelDetailedInsights from "../../pages/HiringFunnelDetailedInsights";
+import HiringAnalytics from "../../pages/HiringAnalytics";
 
 function MainContent({
   isCurrentDashboardUADashboard,
@@ -75,12 +75,12 @@ function MainContent({
           }
         />
         <Route
-          path={HIRING_FUNNEL_ROUTE_IDENTIFIER}
-          element={<HiringFunnelDetailedInsights/>}
+          path={HIRING_ANALYTICS_ROUTE_IDENTIFIER}
+          element={<HiringAnalytics />}
         />
         <Route
           path={PUBLISHER_ANALYTICS_ROUTE_IDENTIFIER}
-          element={<PublisherAnalyticsDetailedInsights/>}
+          element={<PublisherAnalyticsDetailedInsights />}
         />
         <Route
           path={JOB_COMPENSATION_ROUTE_IDENTIFIER}

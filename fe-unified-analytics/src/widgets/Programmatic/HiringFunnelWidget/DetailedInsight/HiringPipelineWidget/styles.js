@@ -23,16 +23,16 @@ export const ContentContainer = styled.div`
   gap: 2rem;
   flex: 1;
   padding: 16px 24px;
+
+  table {
+    width: 100% !important;
+  }
 `;
 
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-
-  @media (max-width: 1024px) {
-    min-width: auto;
-  }
 `;
 
 export const StatCard = styled.div`

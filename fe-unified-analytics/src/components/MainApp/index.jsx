@@ -117,7 +117,7 @@ import {
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
   PUBLISHER_ANALYTICS_ROUTE,
-  HIRING_FUNNEL_ROUTE,
+  HIRING_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -694,7 +694,7 @@ function MainApp() {
   const isNavbarFilterVisible = useMemo(() => {
     if (!dashboards || !hierarchy) return false;
     if (location.pathname === SCHEDULES_ROUTE) return false;
-    if (location.pathname === HIRING_FUNNEL_ROUTE) return false;
+    if (location.pathname === HIRING_ANALYTICS_ROUTE) return false;
     if (location.pathname === PUBLISHER_ANALYTICS_ROUTE) return false;
     if (!!hierarchy && isCurrentDashboardUADashboard) return true;
     if (location.pathname === UPGRADE_ROUTE) return true;

@@ -1,13 +1,13 @@
 import styled from "styled-components";
 import { devices } from "../../constants/AppConstants";
-import { HiringFunnelContainer as HiringFunnelWidgetContainer } from "../../widgets/Programmatic/HiringFunnelWidget/styles";
 
-export const HiringFunnelDetailedInsightsContainer = styled.div`
+export const HiringAnalyticsContainer = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
   padding: 2rem 0 0 0;
   height: calc(100vh - 3.5rem);
+  overflow-x: hidden;
 
   .DownloadModal {
     display: flex;
@@ -59,36 +59,37 @@ export const ContentContainer = styled.div`
 `;
 
 export const FilterContainer = styled.div`
-  width: 20%;
+  width: max(20%, 350px) !important;
   height: 100%;
-`;
-
-export const WidgetsContainer = styled.div`
-  width: 75%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  flex: 3;
-  overflow: auto;
-
-  ${HiringFunnelWidgetContainer} {
-    border-radius: 1rem;
-  }
 `;
 
 export const SkeletonContainer = styled.div`
   width: 100%;
   height: 100%;
-  /* flex: 1; */
+  flex: 1;
   border-radius: 1rem;
   background-color: #ffffff;
-  min-width: 0;
 `;
 
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
-  flex: 1;
-  max-height: ${({ isLoading, index }) => (!isLoading && index === 0) ? "max(41vh, 400px)" : "none"};
+
+  & > * {
+    width: 100%;
+    min-height: 350px;
+    height: 100%;
+  }
 `;
+
+export const LoadingContainer = styled.div`
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  background-color: #ffffff;
+`;
+

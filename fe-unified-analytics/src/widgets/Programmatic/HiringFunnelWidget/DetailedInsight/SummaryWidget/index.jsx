@@ -18,8 +18,8 @@ import Icon from "../../../../../components/common/Icon";
 const SummaryWidget = ({ data, config }) => {
   const metrics = useMemo(() => {
     return parseData({ data, config });
-  }, [data, config]); 
-  
+  }, [data, config]);
+
   if (!metrics?.length) {
     return (
       <SummaryWidgetContainer>
@@ -27,7 +27,7 @@ const SummaryWidget = ({ data, config }) => {
       </SummaryWidgetContainer>
     );
   }
-  
+
   return (
     <SummaryWidgetContainer>
       {config?.showTitle && (
@@ -35,7 +35,7 @@ const SummaryWidget = ({ data, config }) => {
           <Title text={config?.title || "Summary"} />
         </Header>
       )}
-      
+
       <MetricsGrid>
         {metrics.map((metric, index) => (
           <MetricCard key={index}>

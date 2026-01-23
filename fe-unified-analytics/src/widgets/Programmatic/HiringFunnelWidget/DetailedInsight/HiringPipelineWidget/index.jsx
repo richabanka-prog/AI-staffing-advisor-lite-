@@ -14,28 +14,21 @@ import {
 import Title from "../../../../../components/common/Title";
 import DataTable from "../../../../../components/common/DataTable";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
-import { parseHiringPipelineData, parseStatsData, getRowColorClass } from "./helpers";
+import { parseStatsData, getRowColorClass, getColumns, parseTableData } from "./helpers";
 
 const HiringPipelineWidget = ({ data, config }) => {
   const [page, setPage] = useState(1);
-  const [pageCount, setPageCount] = useState(1);
-  
-  const { tableData, columns } = useMemo(() => {
-    return parseHiringPipelineData({ data: data?.tableData, config });
-  }, [data, config]);
-  
+
+  const tableData = parseTableData(data, config)
+
+  const columns = useMemo(() => {
+    return getColumns({ data: tableData, config });
+  }, [tableData, config]);
+
   const stats = useMemo(() => {
-    return parseStatsData({ statsData: data?.statsData, config });
+    return parseStatsData({ data, config });
   }, [data, config]);
-  
-  // Add row class names for styling
-  const processedTableData = useMemo(() => {
-    return tableData.map(row => ({
-      ...row,
-      _rowClassName: getRowColorClass(row.Metric)
-    }));
-  }, [tableData]);
- 
+
   return (
     <HiringPipelineWidgetContainer>
       {config?.showTitle && (
@@ -43,7 +36,7 @@ const HiringPipelineWidget = ({ data, config }) => {
           <Title text={config?.title || "Current hiring pipeline"} />
         </Header>
       )}
-      
+
       {!!tableData?.length && !!columns?.length && <ContentContainer>
         {config?.stats?.show && stats?.length > 0 && (
           <StatsContainer>
@@ -55,18 +48,18 @@ const HiringPipelineWidget = ({ data, config }) => {
             ))}
           </StatsContainer>
         )}
-        
+
         {tableData?.length > 0 && columns?.length > 0 && (
           <TableContainer>
             <DataTable
-              data={processedTableData}
+              data={tableData}
               columns={columns}
               headerOptionsEnabled={false}
-              page={page}
-              onPageCountChange={(count) => {
-                setPageCount(count);
-                setPage(1);
-              }}
+              // page={page}
+              // onPageCountChange={(count) => {
+              //   setPageCount(count);
+              //   setPage(1);
+              // }}
               tableAdditionalWidth={0}
             />
           </TableContainer>

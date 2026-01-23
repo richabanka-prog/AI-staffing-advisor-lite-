@@ -6,7 +6,7 @@ import { getItemFromLocalStorage } from '../helpers/commonHelper';
 
 export const useFetchWidgetData = (api) => {
   return useQuery(
-    api.queryKey,
+    api?.queryKey,
     () => getWidgetData({
       productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
       payload: api.payload,
@@ -18,7 +18,7 @@ export const useFetchWidgetData = (api) => {
     {
       staleTime: Infinity,
       retry: 1,
-      enabled: !!api?.payload && !!api?.queryKey && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+      enabled: !!api?.payload && !!api?.queryKey && !!getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY) && !!api?.apiIdentifier
     },
   );
 }

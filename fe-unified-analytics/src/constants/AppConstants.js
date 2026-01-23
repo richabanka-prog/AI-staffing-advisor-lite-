@@ -24,7 +24,7 @@ import {
   PREDICTIVE_ANALYTICS_ROUTE,
   APPLY_ANALYTICS_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
-  HIRING_FUNNEL_ROUTE,
+  HIRING_ANALYTICS_ROUTE,
   PUBLISHER_ANALYTICS_ROUTE
 } from "./AppRoutes";
 
@@ -162,7 +162,7 @@ export const PROGRAMMATIC_IDENTIFIERS = {
     || location.pathname === JOB_COMPENSATION_ROUTE
     || location.pathname === STAFFING_ANALYTICS_ROUTE
     || location.pathname === APPLY_ANALYTICS_ROUTE
-    || location.pathname === HIRING_FUNNEL_ROUTE
+    || location.pathname === HIRING_ANALYTICS_ROUTE
     || location.pathname === PUBLISHER_ANALYTICS_ROUTE
   ),
   isLocked: (products) => {

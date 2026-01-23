@@ -1,91 +1,72 @@
 import React from 'react';
 import { RightAlign } from "./styles";
 import {
-  formatNumberThousandSeparated, 
+  formatNumberThousandSeparated,
   formatNumberThousandSeparatedWithoutCurrency,
   getCurrencyKey
 } from "../../../../../utils/helpers";
 
 const NUMBER_TYPES = ["number", "percentage", "currency"];
 
-export const parseHiringPipelineData = ({ data, config }) => {
-  if (!data?.length || !config?.table?.columns) return { tableData: [], columns: [] };
-  
-  // Process table data - it's already in the right format
-  const tableData = data;
-  
-  // Process columns from config using exact reference structure
-  const columns = config.table.columns.map((col) => ({
-    header: () => {
-      if (NUMBER_TYPES.includes(col.type)) {
-        return <RightAlign>{col.title}</RightAlign>;
-      }
-      return col.title;
-    },
-    accessorFn: (row) => {
-      return row[col.key];
-    },
+export const parseTableData = (data, config) => {
+  if (!data?.length || !config?.table?.columns) return [];
+  const rows = config?.table?.columns?.map(column => {
+    return [
+      column.title,
+      ...data.map(row => {
+        const value = row[column.key]
+        if (column.type === "time") {
+          return value;
+        }
+        if (column.type === "number") {
+          return formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
+        }
+        return value
+      })
+    ]
+  })
+  return rows
+}
+
+export const getColumns = ({ data, config }) => {
+  if (!data?.length || !config?.table?.columns) return []
+
+  const columns = data[0]
+
+  const columnsConfig = columns.map((col, index) => ({
+    header: NUMBER_TYPES.includes(col.type) ? (
+      <RightAlign>{col}</RightAlign>
+    ) : (
+      col
+    ),
+    accessorFn: (row) => row[index],
     id: `${JSON.stringify(col)}`,
     backgroundColor: "#F9FAFB",
     cell: (cell) => {
-      const value = cell.getValue();
-      
-      // Handle empty values
-      if (!value && value !== 0) {
-        if (NUMBER_TYPES.includes(col?.type)) {
-          return <RightAlign>-</RightAlign>;
-        }
-        return "-";
+      if (!cell.getValue() && cell.getValue() !== 0) {
+        return <RightAlign>-</RightAlign>;
       }
-      
-      // Handle different column types
-      if (!NUMBER_TYPES.includes(col?.type)) {
-        return value;
-      }
-      
-      // Format numbers
-      let formatted = value;
-      
-      if (col.type === "number") {
-        formatted = formatNumberThousandSeparatedWithoutCurrency(value);
-      } else if (col.type === "currency") {
-        const currency = getCurrencyKey(data) || "$";
-        formatted = formatNumberThousandSeparated(value, currency, "standard", 2, 2, "-");
-      } else if (col.type === "percentage") {
-        if (typeof value === "string" && value.includes("%")) {
-          formatted = value;
-        } else {
-          formatted = `${formatNumberThousandSeparatedWithoutCurrency(value)}%`;
-        }
-      } else if (col.type === "time") {
-        formatted = value; // Time values like "4 Days", "23h" are already formatted
-      }
-      
-      return <RightAlign>{formatted}</RightAlign>;
+      return cell.getValue()
     },
     sortingFn: "alphanumeric",
   }));
-  
-  return {
-    tableData,
-    columns
-  };
+
+  return columnsConfig
 };
 
-export const parseStatsData = ({ statsData, config }) => {
-  if (!statsData || !config?.stats?.items) return [];  
+export const parseStatsData = ({ data, config }) => {
+  if (!data?.length || !config?.stats?.items) return [];
   return config.stats.items.map(item => {
-    const value = statsData[item.key];
-    let formattedValue = value;
-    
-    // Format based on type
-    if (item.type === 'number' && typeof value === 'number') {
-      formattedValue = value.toLocaleString();
+    if (item?.sum) {
+      return {
+        title: item.title,
+        value: formatNumberThousandSeparatedWithoutCurrency(data.reduce((acc, row) => acc + parseFloat(row?.[item.key] || 0), 0))
+      };
     }
-    
+
     return {
       title: item.title,
-      value: formattedValue
+      value: formatNumberThousandSeparatedWithoutCurrency(data?.[0]?.[item.key] || 0)
     };
   });
 };

@@ -36,6 +36,7 @@ export const MetricTitle = styled.h4`
  font-size: 14px;
  font-weight: 500;
  line-height: 30px;
+ white-space: nowrap;
 `;
 
 export const MetricValue = styled.h2`

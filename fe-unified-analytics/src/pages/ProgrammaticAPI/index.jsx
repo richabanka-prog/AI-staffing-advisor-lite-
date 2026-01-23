@@ -17,14 +17,13 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER } from "./helpers";
-import { HIRING_FUNNEL_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
-import { useGlobalDataStore } from "../../stores/global";
+import { buildPayload, getOrderedWidgets, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, HIRING_FUNNEL_WIDGET_IDENTIFIER } from "./helpers";
+import { HIRING_ANALYTICS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 
-// TODO: This will come from metadata API later
-const DEMO_ACCOUNT_IDS = ["a983e5e5-401f-418a-ba74-d01adf0b4a4b"];
+const DEMO_ACCOUNT_IDS = ["ad906451-0ab4-4f2b-b2ea-07ceea8111ed"];
 import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
@@ -43,6 +42,10 @@ const ProgrammaticAPI = ({
     apiDashboards: state.apiDashboards,
     apiDurationTimer: state.apiDurationTimer,
     setApiDurationTimer: state.setApiDurationTimer
+  })))
+
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters
   })))
 
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
@@ -137,9 +140,9 @@ const ProgrammaticAPI = ({
   }
 
   const isDemoAccount = useMemo(() => {
-    const accountId = searchParams.get(LOOKER_FILTER_KEYS.ACCOUNT_ID);
+    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
     return DEMO_ACCOUNT_IDS.includes(accountId);
-  }, [searchParams]);
+  }, [globalFilters]);
 
   const handleDetailedInisights = (id) => {
     const config = DASHBOARD_MAP[id]
@@ -158,12 +161,12 @@ const ProgrammaticAPI = ({
         pathname: JOB_QUALITY_ROUTE,
         search: urlSearchParams,
       });
-    } 
+    }
     else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER) && !!isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
-        pathname: HIRING_FUNNEL_ROUTE,
+        pathname: HIRING_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
     }
@@ -175,7 +178,7 @@ const ProgrammaticAPI = ({
         search: urlSearchParams,
       });
     }
-    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER)){
+    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({

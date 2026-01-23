@@ -137,7 +137,7 @@ const ApplicantOverviewWidget = ({
           {config?.showTitle && (
             <Title text={config?.title || "Applicants overview by"} />
           )}
-          {metricOptions?.length > 0 && (
+          {/* {metricOptions?.length > 0 && (
             <Dropdown
               idKey="key"
               valueKey="display"
@@ -147,7 +147,7 @@ const ApplicantOverviewWidget = ({
               customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
               dropdownButtonStyle={DROPDOWN_STYLE}
             />
-          )}
+          )} */}
           {countriesList?.length > 0 && (
             <Dropdown
               idKey="key"
