@@ -32,7 +32,7 @@ export const WIDGETS_CONFIG_MAP = {
 
 export const HIRING_FUNNEL_WIDGET_IDENTIFIER = "hiring_funnel"
 export const HIRING_FUNNEL_WIDGET_IDENTIFIER_DEMO = "hiring_funnel"
-export const PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER = "publisher_analysis_pre_prod"
+export const PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER = "publisher_analysis"
 export const SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER = "sales_demo_social_performance"
 
 export const getOrderedWidgets = (widgets) => {

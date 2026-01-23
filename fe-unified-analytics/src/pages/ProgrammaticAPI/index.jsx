@@ -17,13 +17,12 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { buildPayload, getOrderedWidgets, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, HIRING_FUNNEL_WIDGET_IDENTIFIER } from "./helpers";
-import { HIRING_ANALYTICS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
+import { buildPayload, getOrderedWidgets, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, HIRING_FUNNEL_WIDGET_IDENTIFIER, SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER } from "./helpers";
+import { HIRING_ANALYTICS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 
-const DEMO_ACCOUNT_IDS = ["ad906451-0ab4-4f2b-b2ea-07ceea8111ed"];
 import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
@@ -38,10 +37,12 @@ const ProgrammaticAPI = ({
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { apiDashboards, apiDurationTimer, setApiDurationTimer } = useGlobalDataStore(useShallow((state) => ({
+  const { apiDashboards, apiDurationTimer, setApiDurationTimer, demoAccounts, demoDashboards } = useGlobalDataStore(useShallow((state) => ({
     apiDashboards: state.apiDashboards,
     apiDurationTimer: state.apiDurationTimer,
-    setApiDurationTimer: state.setApiDurationTimer
+    setApiDurationTimer: state.setApiDurationTimer,
+    demoAccounts: state.demoAccounts,
+    demoDashboards: state.demoDashboards,
   })))
 
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
@@ -56,10 +57,14 @@ const ProgrammaticAPI = ({
   const runTimer = useRef(null);
 
   const widgets = useMemo(() => {
-    const widgetList = apiDashboards?.programmatic?.main || []
+    if (!globalFilters || !demoAccounts?.length) return []
+    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+    const isDemoAccount = demoAccounts.includes(accountId);
+    const dbs = isDemoAccount ? demoDashboards : apiDashboards;
+    const widgetList = dbs?.programmatic?.main || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [apiDashboards, demoDashboards, demoAccounts, globalFilters])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -141,8 +146,8 @@ const ProgrammaticAPI = ({
 
   const isDemoAccount = useMemo(() => {
     const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
-    return DEMO_ACCOUNT_IDS.includes(accountId);
-  }, [globalFilters]);
+    return demoAccounts.includes(accountId);
+  }, [globalFilters, demoAccounts]);
 
   const handleDetailedInisights = (id) => {
     const config = DASHBOARD_MAP[id]
@@ -170,7 +175,7 @@ const ProgrammaticAPI = ({
         search: urlSearchParams,
       });
     }
-    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER)) {
+    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER) && !!isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
@@ -178,7 +183,7 @@ const ProgrammaticAPI = ({
         search: urlSearchParams,
       });
     }
-    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER)) {
+    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER) && !!isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({

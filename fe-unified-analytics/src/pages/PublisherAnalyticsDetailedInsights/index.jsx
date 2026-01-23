@@ -42,12 +42,12 @@ export const PublisherAnalyticsDetailedInsights = ({
   const {
     hierarchy,
     products,
-    apiDashboards,
+    demoDashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      apiDashboards: state.apiDashboards,
+      demoDashboards: state.demoDashboards,
     }))
   );
 
@@ -103,11 +103,11 @@ export const PublisherAnalyticsDetailedInsights = ({
   })();
 
   const widgets = useMemo(() => {
-    const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId));
+    const mainWidget = demoDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId));
     const widgetList = mainWidget?.detailedInsights || [];
     const widgetMap = getOrderedWidgets(widgetList);
     return widgetMap;
-  }, [apiDashboards, dashboardId]);
+  }, [demoDashboards, dashboardId]);
 
   const configs = useMemo(() => {
     if (!widgets?.length) return {};
@@ -176,10 +176,10 @@ export const PublisherAnalyticsDetailedInsights = ({
   }, []);
 
   useEffect(() => {
-    if (!!apiDashboards?.programmatic?.main?.length) {
+    if (!!demoDashboards?.programmatic?.main?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters() : lf);
     }
-  }, [apiDashboards]);
+  }, [demoDashboards]);
 
   const Load = (flex = "1", key) => (
     <LoadingContainer style={{ flex }} key={key}>

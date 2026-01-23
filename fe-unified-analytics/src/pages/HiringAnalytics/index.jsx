@@ -30,10 +30,10 @@ export const HiringAnalytics = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { filterWidgetApiKey, apiDashboards } = useGlobalDataStore(
+  const { filterWidgetApiKey, demoDashboards } = useGlobalDataStore(
     useShallow((state) => ({
       filterWidgetApiKey: state.filterWidgetApiKey,
-      apiDashboards: state.apiDashboards
+      demoDashboards: state.demoDashboards
     }))
   );
 
@@ -76,11 +76,11 @@ export const HiringAnalytics = () => {
   }, [filterDataRes])
 
   const widgets = useMemo(() => {
-    const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith("hiring_funnel"))
+    const mainWidget = demoDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith("hiring_funnel"))
     const widgetList = mainWidget?.detailedInsights || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [demoDashboards])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []

@@ -192,7 +192,9 @@ function MainApp() {
     setFilterWidgetApiKey,
     setCanUpdatePredictiveAnalyticsSettings,
     setReports,
-    setPredictiveAnalyticsPermissions
+    setPredictiveAnalyticsPermissions,
+    setDemoAccounts,
+    setDemoDashboards
   } = useGlobalDataStore();
 
   const {
@@ -373,6 +375,8 @@ function MainApp() {
       setFilterWidgetApiKey(userMetadata?.filterWidgetApiKey || "")
       setCanUpdatePredictiveAnalyticsSettings(userMetadata?.canUpdatePredictiveAnalyticsSettings || false)
       setReports(userMetadata?.reports || [])
+      setDemoAccounts(userMetadata?.demoAccounts || [])
+      setDemoDashboards(userMetadata?.demoApiDashboards || {})
     }
     if (
       !!userMetadata &&

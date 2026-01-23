@@ -450,7 +450,7 @@ export const Programmatic = ({
           </>
         )
       }
-      {
+      {/* {
         (!!isDemoDashboard) && (
           <>
             {
@@ -464,7 +464,7 @@ export const Programmatic = ({
             }
           </>
         )
-      }
+      } */}
       {isJobBreakdownOpen && (
         <Modal onClose={() => toggleJobBreakdown(false)}>
           <Dialog
