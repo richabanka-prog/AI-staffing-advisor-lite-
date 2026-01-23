@@ -17,8 +17,8 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER } from "./helpers";
-import { HIRING_FUNNEL_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
+import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER } from "./helpers";
+import { HIRING_FUNNEL_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore } from "../../stores/global";
 import { downloadWidget } from "../../services/apis";
 import { DASHBOARD_MAP, LOOKER_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
@@ -28,10 +28,6 @@ const DEMO_ACCOUNT_IDS = ["a983e5e5-401f-418a-ba74-d01adf0b4a4b"];
 import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
-import BidUpdateWidget from "../../widgets/Programmatic/BidUpdateWidget";
-import InsightWidget from "../../widgets/Programmatic/InsightWidget";
-import PieChartWithLegendsWidget from "../../widgets/common/PieChartWithLegendsWidget";
-import { socialPerformanceConfig, socialPerformanceData } from "../PublisherAnalyticsDetailedInsights/tempData";
 
 const ProgrammaticAPI = ({
   filters,
@@ -100,7 +96,6 @@ const ProgrammaticAPI = ({
       }, {})
     return widgetData
   }, [apiResponse, widgets])
-
 
   const handleOnDownload = (id) => {
     toggleDownloadPopup(true)
@@ -172,11 +167,19 @@ const ProgrammaticAPI = ({
         search: urlSearchParams,
       });
     }
-    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER) && !!isDemoAccount) {
+    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
         pathname: PUBLISHER_ANALYTICS_ROUTE,
+        search: urlSearchParams,
+      });
+    }
+    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER)){
+      const params = Object.fromEntries([...searchParams]);
+      const urlSearchParams = "?" + new URLSearchParams(params).toString();
+      navigate({
+        pathname: SOCIAL_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
     }
@@ -262,11 +265,6 @@ const ProgrammaticAPI = ({
           </Row>
         ))
       }
-      <Row key="social-performance-widget">
-        <SkeletonContainer style={{ flex: 3 }}>
-          <PieChartWithLegendsWidget  data={socialPerformanceData} config={socialPerformanceConfig}/>
-        </SkeletonContainer>
-      </Row>
       {
         isDownloadPopupOpen && (
           <Modal position="center" className="WidgetDownloadModal" onClose={toggleDownloadPopup}>

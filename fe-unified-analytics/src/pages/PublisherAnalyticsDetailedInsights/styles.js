@@ -92,3 +92,20 @@ export const Row = styled.div`
   flex: 1;
   max-height: ${({ isLoading, index }) => (!isLoading && index === 0) ? "max(41vh, 400px)" : "none"};
 `;
+
+export const EmptyContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+`;
+
+export const LoadingContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 1rem;
+  min-height: 300px;
+`;

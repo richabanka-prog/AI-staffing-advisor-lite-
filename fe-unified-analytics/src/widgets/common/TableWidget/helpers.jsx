@@ -1,6 +1,6 @@
 import React from "react";
 import { CategoryText, RightAlign } from "./styles";
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getCurrencyKey } from "../../../utils/helpers";
 import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
 import { parseSecondsForLabel } from "../../../utils/dateHelpers";
 
@@ -16,6 +16,7 @@ export const getColumns = (config, data) => {
   if (!data?.length) return [];
 
   const columnsConfig = config?.columns || [];
+  const currency = getCurrencyKey(data);
 
   return columnsConfig.map((col) => ({
     header: () => {
@@ -62,6 +63,10 @@ export const getColumns = (config, data) => {
         const numValue = parseFloat(value);
         if (isNaN(numValue)) return <RightAlign>-</RightAlign>;
         return <RightAlign>{parseSecondsForLabel(numValue)} {!!subValue ? `(${formatNumberThousandSeparatedWithoutCurrency(subValue*100, "standard", 0, 2)}%)` : ""}</RightAlign>;
+      }
+
+      if (col.type === "currency") {
+        return <RightAlign>{formatNumberThousandSeparated(value, currency, "standard", 2, 2)}</RightAlign>;
       }
 
       return value || "-";

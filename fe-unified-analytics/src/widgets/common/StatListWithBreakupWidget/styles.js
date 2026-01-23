@@ -11,7 +11,11 @@ export const StatListBreakupChartWidgetContainer = styled.div`
   flex-direction: column;
   border-radius: 1rem;
 `;
-export const Header = styled.div``;
+export const Header = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
 
 export const ContentContainer = styled.div`
   display: flex;

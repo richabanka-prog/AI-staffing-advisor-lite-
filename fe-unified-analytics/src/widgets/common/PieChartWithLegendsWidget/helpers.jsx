@@ -67,7 +67,7 @@ export const getScore = (data, config) => {
   };
 };
 
-export const constructChartDataAndLegends = (data, uiConfig, config) => {
+export const constructChartDataAndLegends = (data, selectedFilter, uiConfig, config) => {
   if (!data?.length) return null;
 
   const chartHeight = config?.chartHeight || getChartHeight(uiConfig?.width, config, 180, 200, 200);
@@ -98,7 +98,8 @@ export const constructChartDataAndLegends = (data, uiConfig, config) => {
           return renderToStaticMarkup(
             <ChartTooltip
               title={this.key}
-              label={value}
+              label={selectedFilter?.display}
+              value={value}
             />
           );
         },

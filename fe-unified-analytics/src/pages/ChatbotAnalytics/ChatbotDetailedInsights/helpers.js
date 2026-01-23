@@ -100,7 +100,6 @@ export const getOrderedWidgets = (widgets) => {
    const { dashboardId, filterId, ...filtersWithoutDb } = filters
    const payload = Object.values(widgets).map((widget) => {
      const widgetPayload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
-     // Pass widgetId to buildQueryKey to create unique query keys per widget
      const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, suffix, widgetId: widget?.widgetId })
  
      return {

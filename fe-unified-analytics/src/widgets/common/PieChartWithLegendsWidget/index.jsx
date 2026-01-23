@@ -16,6 +16,8 @@ import {
   StatContainer,
   StatValue,
   StatLabel,
+  Footer,
+  DetailedInsightsContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -28,6 +30,8 @@ import { constructChartDataAndLegends, getScore, parseData } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import { getDropdownOptionsStyles } from "../../../utils/helpers";
 import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
+import WidgetDownload from "../../../components/common/WidgetDownload";
+import DetailedInsights from "../../../components/common/DetailedInsights";
 
 const PieChartWithLegendsWidget = ({
   config,
@@ -35,6 +39,8 @@ const PieChartWithLegendsWidget = ({
   uiConfig,
   filters,
   onFilterChange,
+  onDownload,
+  onDetailedInisights,
 }) => {
   const [selection, setSelection] = useState(null);
   const [isInfoHovering, toggleHovering] = useState(false);
@@ -51,8 +57,8 @@ const PieChartWithLegendsWidget = ({
   const isEmptyData = !parsedData?.length || parsedData?.every((item) => !item.value);
 
   const chartOptions = useMemo(() => {
-    return constructChartDataAndLegends(parsedData, uiConfig, config);
-  }, [parsedData, uiConfig, config]);
+    return constructChartDataAndLegends(parsedData,selection, uiConfig, config);
+  }, [parsedData, selection, uiConfig, config]);
 
   const score = useMemo(() => {
     if (!config?.showStat || !parsedData?.length) return null;
@@ -123,17 +129,19 @@ const PieChartWithLegendsWidget = ({
               )}
             </IconContainer>
           )}
+          {config?.optionSelection && options?.length > 0 && (
+            <Dropdown
+              options={options}
+              idKey="key"
+              valueKey="display"
+              selected={selection}
+              onChange={handleDropdownUpdate}
+              {...getDropdownOptionsStyles(uiConfig)}
+            />
+          )}
         </TitleContainer>
-        {config?.optionSelection && options?.length > 0 && (
-          <Dropdown
-            options={options}
-            idKey="key"
-            valueKey="display"
-            selected={selection}
-            onChange={handleDropdownUpdate}
-            {...getDropdownOptionsStyles(uiConfig)}
-          />
-        )}
+       
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       
       {config?.showStat && score && (
@@ -160,6 +168,29 @@ const PieChartWithLegendsWidget = ({
       )}
 
       {isEmptyData && <WidgetEmptyState />}
+      <Footer>
+        {!!config?.viewMore && !isEmptyData && !!chartOptions && (
+          <DetailedInsightsContainer
+            onMouseEnter={() => {
+              if (filters?.isViewMoreDisabled) {
+                toggleInfo(true);
+              }
+            }}
+            onMouseLeave={() => {
+              if (filters?.isViewMoreDisabled) {
+                toggleInfo(false);
+              }
+            }}
+            onClick={() => {
+              if (!filters?.isViewMoreDisabled) {
+                onDetailedInisights();
+              }
+            }}
+          >
+            <DetailedInsights disabled={!!filters?.isViewMoreDisabled} />
+          </DetailedInsightsContainer>
+        )}
+      </Footer>
     </PieChartWithLegendsWidgetContainer>
   );
 };

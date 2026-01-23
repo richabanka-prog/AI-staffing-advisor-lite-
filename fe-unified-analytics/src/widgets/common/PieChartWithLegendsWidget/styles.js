@@ -5,10 +5,11 @@ export const PieChartWithLegendsWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => props.isEmpty ? "0" : "1.5rem"};
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.5rem;
   background: #ffffff;
   height: 100%;
   flex: 1;
+  border-radius: 1rem;
 `;
 export const Header = styled.div`
   width: 100%;
@@ -17,6 +18,7 @@ export const Header = styled.div`
   gap: 1rem;
   align-items: center;
   padding-right: 0.7rem;
+  justify-content: space-between;
 
   ${(props) =>
     !!props.screenWidth &&
@@ -29,7 +31,7 @@ export const Header = styled.div`
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.8rem;
 `
 export const ContentContainer = styled.div`
   display: flex;
@@ -131,4 +133,12 @@ export const StatLabel = styled.div`
   font-size: 0.8rem;
   font-weight: 400;
   line-height: normal;
+`;
+export const Footer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+`;
+export const DetailedInsightsContainer = styled.div`
+  position: relative;
 `;

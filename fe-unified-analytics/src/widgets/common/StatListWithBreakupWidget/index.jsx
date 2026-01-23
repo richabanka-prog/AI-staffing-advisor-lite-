@@ -12,17 +12,18 @@ import {
 import Title from "../../../components/common/Title";
 import HorizontalBreakupChart from "../../../components/common/HorizontalBreakupChart";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
-
+import WidgetDownload from "../../../components/common/WidgetDownload";
 import { parseData } from "./helpers";
 
 
-const StatListBreakupChartWidget = ({ data, config, uiConfig }) => {
+const StatListBreakupChartWidget = ({ data, config, uiConfig, onDownload }) => {
   const breakupData = parseData(data, config);
 
   return (
     <StatListBreakupChartWidgetContainer isEmpty={!data?.length}>
       <Header>
         {!!config?.showTitle && <Title text={config?.title || ""} />}
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
       {
         !!breakupData?.length && (
