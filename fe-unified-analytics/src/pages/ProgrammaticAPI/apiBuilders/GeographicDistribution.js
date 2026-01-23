@@ -69,26 +69,25 @@ const geographicDistributionConfig = {
   "stateKey": "Joveo State",
   "hcKey": "Hc Key",
   "viewMore": true,
-  "showLegends": true,
   "width": 350,
   "height": 280,
   "options": [
-      {
-          "key": "Spend",
-          "display": "Spend"
-      },
-      {
-          "key": "Clicks",
-          "display": "Clicks"
-      },
-      {
-          "key": "Applies",
-          "display": "Applies"
-      },
-      {
-          "key": "Hires",
-          "display": "Hires"
-      }
+    {
+      "key": "Spend",
+      "display": "Spend"
+    },
+    {
+      "key": "Clicks",
+      "display": "Clicks"
+    },
+    {
+      "key": "Applies",
+      "display": "Applies"
+    },
+    {
+      "key": "Hires",
+      "display": "Hires"
+    }
   ]
 }
 

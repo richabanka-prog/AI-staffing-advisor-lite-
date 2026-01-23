@@ -35,6 +35,8 @@ export const TitleContainer = styled.div`
 
 export const Body = styled.div`
   flex: 1;
+  display: flex;
+  justify-content: center;
 `;
 
 export const Footer = styled.div`
