@@ -2,7 +2,7 @@ import styled, { css } from "styled-components";
 import { DEVICE_SIZES_PX } from "../../../../constants/AppConstants";
 
 export const LegendsContainer = styled.div`
-  min-width: 10rem;
+  min-width: 12rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;

@@ -61,7 +61,7 @@ export const buildFilterProps = ({ filters, config }) => {
 
 const geographicDistributionConfig = {
   "showTitle": true,
-  "showLegends": false,
+  "showLegends": true,
   "title": "Geographic distribution on",
   "optionSelection": true,
   "countrySelection": true,
