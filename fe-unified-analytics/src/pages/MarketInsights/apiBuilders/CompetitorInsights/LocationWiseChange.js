@@ -81,7 +81,7 @@ export const CONFIG = {
   "title": "Location wise change",
   "optionSelection": true,
   "xAxisKey": "Location",
-  "yAxisKey": "% changes in avg salary",
+  "yAxisKey": "% Changes",
   "yAxisType": "percentage",
   "tooltipKey": "Client Wise Changes",
   "showDataLabels": true,
