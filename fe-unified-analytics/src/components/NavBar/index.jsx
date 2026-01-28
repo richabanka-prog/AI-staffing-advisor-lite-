@@ -205,7 +205,7 @@ const NavBar = ({
                       name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
                       style={{ height: 20, width: 20, filter: "brightness(2)" }}
                     />
-                    <InsightText animate={animateCopilot}>Copilot</InsightText>
+                    <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
                   </InsightIconContainer>
                 </div>
               )
