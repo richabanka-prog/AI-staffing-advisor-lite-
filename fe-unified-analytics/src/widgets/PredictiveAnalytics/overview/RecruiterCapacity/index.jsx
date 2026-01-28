@@ -33,6 +33,7 @@ import {
 import Dropdown from "../../../../components/common/Dropdown";
 import Icon from "../../../../components/common/Icon";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 // Helper function to parse API data
 const parseApiData = (apiData, groupByKey) => {
@@ -346,7 +347,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
           minHeight: "400px",
           width: "100%"
         }}>
-          <WidgetEmptyState />
+          <EmptyStateWithSVG />
         </div>
       )}
     </RecruiterCapacityContainer>

@@ -21,6 +21,7 @@ import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
 import { constructChart, PLOT_LEGENDS } from './helpers';
+import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 const QuickWins = ({
   data,
@@ -48,7 +49,7 @@ const QuickWins = ({
           )
         }
         {
-          !chartOptions && <WidgetEmptyState />
+          !chartOptions && <EmptyStateWithSVG />
         }
         {
           !!data?.length && (

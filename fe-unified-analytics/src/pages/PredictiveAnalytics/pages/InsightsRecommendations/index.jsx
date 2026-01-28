@@ -32,7 +32,7 @@ import Switch from '../../../../components/common/Switch';
 import Dropdown from '../../../../components/common/Dropdown';
 import AdvancedFilters from '../../components/AdvancedFilters';
 import Loader from '../../../../components/common/Loader';
-import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
+// import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 import Overview from './widgets/Overview';
 
 import { buildInsightsPayload, getAdvancedFilterOptions, filterInsights, buildSuggestionsPayload } from "./helpers";
@@ -40,6 +40,7 @@ import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from '../../constants';
 import { useGlobalFiltersStore } from '../../../../stores/global';
 import { useFetchInsightsAndRecommendations, useFetchPredictiveAnalyticsSuggestions } from '../../../../api/predictiveAnalytics';
 import Mixpanel from '../../../../services/MixPanel';
+import EmptyStateWithSVG from '../../components/EmptyStateWithSVG';
 
 const ICON_MAP = {
   "Critical": "critical",
@@ -217,12 +218,12 @@ const InsightsRecommendations = ({
         {
           (!isInsightsLoading && !!insights?.length) && (
             <>
-              <Overview
+              {/* <Overview
                 data={insights}
                 config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
                 filters={advancedFilters}
                 onFilterChange={handleFilterChange}
-              />
+              /> */}
               <Header>
                 <FiltersContainer>
                   {
@@ -244,7 +245,7 @@ const InsightsRecommendations = ({
                     )
                   }
                   <RightContainer>
-                    <Dropdown
+                    {/* <Dropdown
                       idKey="display"
                       valueKey="display"
                       options={[
@@ -261,10 +262,10 @@ const InsightsRecommendations = ({
                         padding: "4px 8px",
                         fontSize: "14px",
                       }}
-                    />
+                    /> */}
                     <Switch
                       value={sortOnPriority}
-                      label="Sort on priority"
+                      label="Sort by priority"
                       onChange={() => setSortOnPriority(!sortOnPriority)}
                     />
                   </RightContainer>
@@ -295,12 +296,31 @@ const InsightsRecommendations = ({
                         )
                       } */}
                       <CardWrapper>
-                        <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
+                        {/* <CardIcon bgColor={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.bgColor}>
                           <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
-                        </CardIcon>
+                        </CardIcon> */}
                         <CardContent>
+                          <div style={{display: "flex", flexDirection: "row", gap: "16px"}}>
+                          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                           <CardTitle>{insight.Title}</CardTitle>
                           <CardDescription>{insight.Description}</CardDescription>
+                         </div>
+                         <div style={{ display: "flex", flexDirection: "row", gap: "4px" }}>
+                         <CardTag
+                            bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
+                            color={PRIORITY_COLOR_MAP[insight.Priority]?.color}
+                          >{PRIORITY_COLOR_MAP[insight.Priority]?.label || insight.Priority}</CardTag>
+                          {
+                              isTangible && (
+                                <ImmediateTag>
+                                  <Icon name="lightning" height={12} width={12} />
+                                  Immediate fix
+                                  {/* <TangibleTitle></TangibleTitle> */}
+                                </ImmediateTag>
+                              )
+                            }
+                            </div>
+                          </div>
                           <InfoContainer>
                             <CardDescription style={{ color: "#718096", fontSize: "12px", whiteSpace: "nowrap" }}>{format(new Date(insight["Insight Date"]), "PP")}</CardDescription>
                             {
@@ -312,22 +332,11 @@ const InsightsRecommendations = ({
                                 >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
                               ))
                             }
-                            {
-                              isTangible && (
-                                <ImmediateTag>
-                                  <Icon name="lightning" height={12} width={12} />
-                                  Immediate fix
-                                  {/* <TangibleTitle></TangibleTitle> */}
-                                </ImmediateTag>
-                              )
-                            }
+                            
                           </InfoContainer>
                         </CardContent>
                         <RightContainer style={{ flex: "0" }}>
-                          <CardTag
-                            bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
-                            color={PRIORITY_COLOR_MAP[insight.Priority]?.color}
-                          >{PRIORITY_COLOR_MAP[insight.Priority]?.label || insight.Priority}</CardTag>
+                          
                           <Icon name="arrow-right" style={{ alignSelf: "flex-start" }} />
                         </RightContainer>
                       </CardWrapper>
@@ -348,7 +357,7 @@ const InsightsRecommendations = ({
         {
           !isInsightsLoading && !filteredInsights?.length && (
             <EmptyContainer>
-              <WidgetEmptyState />
+              <EmptyStateWithSVG />
             </EmptyContainer>
           )
         }

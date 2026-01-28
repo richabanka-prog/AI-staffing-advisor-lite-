@@ -23,6 +23,7 @@ import Chart from '../../../../components/common/Chart';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
 import { constructChart, parseMetrics, TABS, constructLegends } from './helpers';
+import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -142,7 +143,7 @@ const SourcePerformanceBreakdown = ({
           )
         }
         {
-          !chartOptions && <WidgetEmptyState />
+          !chartOptions && <EmptyStateWithSVG />
         }
       </Body>
     </SourcePerformanceBreakdownContainer>

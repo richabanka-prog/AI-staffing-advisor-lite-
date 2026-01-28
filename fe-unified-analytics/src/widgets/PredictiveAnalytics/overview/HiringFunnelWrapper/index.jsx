@@ -402,7 +402,7 @@ const HiringFunnelWrapper = ({ data, config, filters, widgetId, onFilterChange, 
         <div>
           <Checkbox
             id="showBackfill"
-            label="Show backfill"
+            label="Show missed events"
             checked={showBackfill}
             name="showBackfill"
             onChange={(e) => setShowBackfill(e.target.checked)}

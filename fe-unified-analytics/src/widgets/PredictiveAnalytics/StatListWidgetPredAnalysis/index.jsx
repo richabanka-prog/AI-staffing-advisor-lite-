@@ -13,6 +13,7 @@ import Card from "./Card";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
 import { parseStatList } from "./helpers";
+import EmptyStateWithSVG from "../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const StatListWidget = ({
   data,
@@ -69,7 +70,7 @@ const StatListWidget = ({
         )
       }
       {
-        !metrics?.length && <WidgetEmptyState />
+        !metrics?.length && <EmptyStateWithSVG />
       }
     </StatListWidgetContainer>
   );

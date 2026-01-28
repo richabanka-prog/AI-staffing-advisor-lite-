@@ -25,6 +25,7 @@ import { useFetchPredictiveAnalyticsWidgetData } from '../../../../../api/predic
 import { buildPayload } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../../stores/global';
 import { LOOKER_FILTER_KEYS } from '../../../../../constants/AppConstants';
+import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
 
 const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   const {
@@ -121,7 +122,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
       {
         !isDetailedInsightsLoading && !analytics?.length && (
           <EmptyContainer>
-            <WidgetEmptyState />
+            <EmptyStateWithSVG />
           </EmptyContainer>
         )
       }

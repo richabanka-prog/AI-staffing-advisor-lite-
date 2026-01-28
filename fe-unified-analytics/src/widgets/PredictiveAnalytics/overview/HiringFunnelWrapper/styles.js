@@ -9,7 +9,9 @@ export const WrapperContainer = styled.div`
   height: 100%;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   width: 100%;
+  border: 1px solid #E2E8F0;
 `;
+
 
 export const HeaderSection = styled.div`
   display: flex;

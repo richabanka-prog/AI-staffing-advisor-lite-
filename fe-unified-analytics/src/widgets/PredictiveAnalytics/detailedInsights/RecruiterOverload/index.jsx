@@ -18,6 +18,7 @@ import Chart from "../../../../components/common/Chart";
 
 import { constructChart, LEGENDS } from "./helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const RecruiterOverload = ({ data, config }) => {
   const chartOptions = useMemo(() => {
@@ -54,7 +55,7 @@ const RecruiterOverload = ({ data, config }) => {
           )
         }
         {
-          !chartOptions && <WidgetEmptyState />
+          !chartOptions && <EmptyStateWithSVG />
         }
       </Body>
     </RecruiterOverloadContainer>

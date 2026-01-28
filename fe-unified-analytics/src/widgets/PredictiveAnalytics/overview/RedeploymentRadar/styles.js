@@ -188,6 +188,7 @@ export const RoleMetaText = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  max-width: 80px;
 `;
 
 export const Separator = styled.div`
@@ -321,6 +322,9 @@ export const ColumnValue = styled.span`
   font-size: ${props => props.fontSize || '14px'};
   font-weight: ${props => props.fontWeight || '500'};
   line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
 
@@ -366,5 +370,15 @@ export const EmptyStateContainer = styled.div`
   align-items: center;
   height: 100%;
   flex: 1;
+`;
+export const ColumnValueCategory = styled.span`
+  color: ${props => props.urgent ? '#D32F2F' : props.color || '#3D4759'};
+  font-size: ${props => props.fontSize || '14px'};
+  font-weight: ${props => props.fontWeight || '500'};
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100px;
 `;
 

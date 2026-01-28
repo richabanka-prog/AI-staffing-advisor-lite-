@@ -18,15 +18,18 @@ import {
   CategoryBadge,
   ViewDetailsContainer,
   ViewDetailsText,
-  ActionCardContent,
   ActionTitle,
   ActionDescription,
+  ActionCardContentContainer,
+  ActionCardContentLeft,
+  ActionCardContentRight,
   EmptyStateContainer,
 } from "./styles";
 
 import Icon from "../../../../components/common/Icon";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import WidgetLoader from "../../../../components/common/WidgetLoader";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const PRIORITY_FILTERS = [
   { id: "all", label: "All" },
@@ -161,7 +164,7 @@ console.log("filteredActionsNishant", filteredActions.map((action) => action.rec
             {filteredActions.map((action) => {
               const priorityStyle = getPriorityBadgeStyle(action.priority);
               return (
-                <ActionCard key={action.id}>
+                <ActionCard key={action.id} onClick={() => handleViewDetails(action)}>
                   <ActionCardHeader>
                     <BadgesContainer>
                       <PriorityBadge style={priorityStyle}>
@@ -169,22 +172,27 @@ console.log("filteredActionsNishant", filteredActions.map((action) => action.rec
                       </PriorityBadge>
                       <CategoryBadge>{action.category}</CategoryBadge>
                     </BadgesContainer>
-                    <ViewDetailsContainer onClick={() => handleViewDetails(action)}>
+                    {/* <ViewDetailsContainer onClick={() => handleViewDetails(action)}>
                       <ViewDetailsText>View Details</ViewDetailsText>
                       <Icon name="blueLeft" style={{ width: "12px", height: "11px" }} />
-                    </ViewDetailsContainer>
+                    </ViewDetailsContainer> */}
                   </ActionCardHeader>
-                  <ActionCardContent>
+                  <ActionCardContentContainer>
+                  <ActionCardContentLeft>
                     <ActionTitle>{action.recommendations.actions.filter((action) => action.action_type === "Immediate")[0].action}</ActionTitle>
                     <ActionDescription>{action.title}</ActionDescription>
-                  </ActionCardContent>
+                  </ActionCardContentLeft>
+                  <ActionCardContentRight>
+                    <Icon name="chevron-right-blue"/>
+                  </ActionCardContentRight>
+                  </ActionCardContentContainer>
                 </ActionCard>
               );
             })}
           </ActionsList>
         ) : (
           <EmptyStateContainer>
-            <WidgetEmptyState />
+            <EmptyStateWithSVG />
           </EmptyStateContainer>
         )}
       </Body>
