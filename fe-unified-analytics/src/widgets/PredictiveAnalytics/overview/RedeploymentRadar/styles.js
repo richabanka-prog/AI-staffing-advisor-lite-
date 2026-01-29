@@ -145,7 +145,7 @@ export const CardDetails = styled.div`
 `;
 
 export const SectionContainer = styled.div`
-  width: 220px;
+  width: 300px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -188,7 +188,7 @@ export const RoleMetaText = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 80px;
+  max-width: 150px;
 `;
 
 export const Separator = styled.div`
@@ -203,7 +203,7 @@ export const RecruiterInfo = styled.span`
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  max-width: 100px;
+  max-width: 150px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -379,6 +379,6 @@ export const ColumnValueCategory = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 100px;
+  max-width: 150px;
 `;
 

@@ -32,6 +32,7 @@ import Switch from '../../../../components/common/Switch';
 import Dropdown from '../../../../components/common/Dropdown';
 import AdvancedFilters from '../../components/AdvancedFilters';
 import Loader from '../../../../components/common/Loader';
+import { Box, Divider } from "@mui/material"
 // import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 import Overview from './widgets/Overview';
 
@@ -300,12 +301,12 @@ const InsightsRecommendations = ({
                           <Icon name={INSIGHT_TAG_MAP[JSON.parse(insight.Tags)[0]]?.icon || ICON_MAP[JSON.parse(insight.Tags)[0]]} />
                         </CardIcon> */}
                         <CardContent>
-                          <div style={{display: "flex", flexDirection: "row", gap: "16px"}}>
-                          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                          <Box sx={{display: "flex", flexDirection: "row", gap: "16px"}}>
+                          <Box sx={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                           <CardTitle>{insight.Title}</CardTitle>
-                          <CardDescription>{insight.Description}</CardDescription>
-                         </div>
-                         <div style={{ display: "flex", flexDirection: "row", gap: "4px" }}>
+                          {/* <CardDescription>{insight.Description}</CardDescription> */}
+                         </Box>
+                         <Box sx={{ display: "flex", flexDirection: "row", gap: "4px" }}>
                          <CardTag
                             bgColor={PRIORITY_COLOR_MAP[insight.Priority]?.bgColor}
                             color={PRIORITY_COLOR_MAP[insight.Priority]?.color}
@@ -319,12 +320,14 @@ const InsightsRecommendations = ({
                                 </ImmediateTag>
                               )
                             }
-                            </div>
-                          </div>
+                            </Box>
+                          </Box>
+                          <Divider sx={{ borderStyle :"dashed"}}/>
                           <InfoContainer>
                             <CardDescription style={{ color: "#718096", fontSize: "12px", whiteSpace: "nowrap" }}>{format(new Date(insight["Insight Date"]), "PP")}</CardDescription>
                             {
-                              JSON.parse(insight.Tags).map((tag) => (
+                              // TO : DO add this when key changes for tags and focus areas ask @shalini 
+                              JSON.parse(insight.Tags)[0]?.map((tag) => (
                                 <CardTag
                                   key={tag}
                                   bgColor="#E2E8F0"
@@ -332,13 +335,20 @@ const InsightsRecommendations = ({
                                 >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
                               ))
                             }
+                            {
+                              JSON.parse(insight.Tags).slice(1)?.map((tag) => (
+                                <CardTag
+                                  key={tag}
+                                  bgColor="#fff"
+                                  color="#3D4759"
+                                >{INSIGHT_TAG_MAP[tag]?.label || tag}</CardTag>
+                              ))
+                            }
                             
                           </InfoContainer>
                         </CardContent>
-                        <RightContainer style={{ flex: "0" }}>
                           
                           <Icon name="arrow-right" style={{ alignSelf: "flex-start" }} />
-                        </RightContainer>
                       </CardWrapper>
                     </Card>
                   )

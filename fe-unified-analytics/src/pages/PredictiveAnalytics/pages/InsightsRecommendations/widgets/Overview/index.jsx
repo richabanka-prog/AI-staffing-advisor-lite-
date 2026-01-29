@@ -18,9 +18,10 @@ import {
   Content,
 } from "./styles";
 
-import WidgetEmptyState from "../../../../../../components/common/WidgetEmptyState";
+// import WidgetEmptyState from "../../../../../../components/common/WidgetEmptyState";
 
 import { getClientChart, getCostCenterChart } from "./helpers";
+import EmptyStateWithSVG from "../../../../components/EmptyStateWithSVG";
 
 const LEGENDS = [
   { label: "High priority", color: "#7681E8" },
@@ -50,7 +51,7 @@ const Overview = ({ data, config, filters, onFilterChange }) => {
             }
             {
               !clientChart && (
-                <WidgetEmptyState />
+                <EmptyStateWithSVG />
               )
             }
           </Body>
@@ -67,7 +68,7 @@ const Overview = ({ data, config, filters, onFilterChange }) => {
             }
             {
               !costCenterChart && (
-                <WidgetEmptyState />
+                <EmptyStateWithSVG />
               )
             }
           </Body>

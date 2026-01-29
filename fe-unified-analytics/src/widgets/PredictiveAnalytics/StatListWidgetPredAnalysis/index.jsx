@@ -23,6 +23,7 @@ const StatListWidget = ({
     if (!data?.length || !config) return []
     return parseStatList({ data, config })
   }, [data, config])
+  console.log("StatListWidget", {metrics, data, config});
 
   return (
     <StatListWidgetContainer isEmpty={!metrics?.length}>

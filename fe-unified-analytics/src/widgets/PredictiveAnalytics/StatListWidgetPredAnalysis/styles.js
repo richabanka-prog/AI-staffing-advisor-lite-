@@ -13,8 +13,8 @@ export const StatListWidgetContainer = styled.div`
 export const Header = styled.div`
   padding: 12px 24px;
   border-bottom: 1px solid #E2E6F1;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
+  // border-top-left-radius: 12px;
+  // border-top-right-radius: 12px;
 `;
 
 export const ContentWrapper = styled.div`
