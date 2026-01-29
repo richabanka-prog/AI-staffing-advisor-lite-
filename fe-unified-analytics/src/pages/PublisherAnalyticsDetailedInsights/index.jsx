@@ -20,7 +20,7 @@ import {
   LoadingContainer,
 } from "./styles";
 
-import { LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY } from "../../constants/AppConstants";
+import { LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";

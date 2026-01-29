@@ -13,6 +13,43 @@ import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const FUNNEL_WIDGET_IDENTIFIER = "sales_demo_historic_hiring_funnel"
 
+export const DOWNLOAD_FORMAT_OPTIONS = [
+  {
+    name: "Excel spreadsheet",
+    value: "xlsx"
+  },
+  {
+    name: "TXT (Tab Separated Values)",
+    value: "txt"
+  },
+  {
+    name: "CSV",
+    value: "csv"
+  },
+  {
+    name: "JSON",
+    value: "json"
+  },
+  {
+    name: "HTML",
+    value: "html"
+  },
+  {
+    name: "Markdown",
+    value: "md"
+  },
+]
+
+export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
+  const href = window.URL.createObjectURL(response.data);
+  const link = document.createElement('a');
+  link.href = href;
+  link.setAttribute('download', `${name}.${fileFormat}`)
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
 export const FILTER_CONFIG = {
   title: "Funnel metrics",
   inputType: "checkbox",
@@ -238,6 +275,7 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       Component: SummaryWidget,
       // data: summaryData,
       config: summaryConfig,
+      downloadedFileName: "Hiring Summary",
     },
     {
       widgetId: "sales_demo_current_hiring_pipeline",
@@ -248,6 +286,7 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       Component: HiringPipelineWidget,
       // data: hiringPipelineData,
       config: hiringPipelineConfig,
+      downloadedFileName: "Current Hiring Pipeline",
     }
   ],
   [
@@ -274,6 +313,7 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       Component: HistoricHiringFunnelWidget,
       // data: historicHiringFunnelData,
       config: historicHiringFunnelConfig,
+      downloadedFileName: "Historic Hiring Funnel",
     }
   ],
   [
@@ -286,6 +326,7 @@ export const HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS = [
       Component: ApplicantOverviewWidget,
       // data: applicantOverviewData,
       config: applicantOverviewConfig,
+      downloadedFileName: "Applicants Overview",
     }
   ]
 ];

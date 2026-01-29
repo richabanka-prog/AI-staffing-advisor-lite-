@@ -19,12 +19,17 @@ import Icon from "../../components/common/Icon";
 import Title from "../../components/common/Title";
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import Modal from "../../components/common/Modal";
+import ReportDownloadForm from "../Reports/ReportDownloadForm";
+import { alert } from "../../components/common/Toast";
 
-import { HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS, FILTER_CONFIG, buildFilterPayload, buildPayload, processWidgetData, getOrderedWidgets } from "./helpers";
+import { HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS, FILTER_CONFIG, buildFilterPayload, buildPayload, buildPayloadForWidget, processWidgetData, getOrderedWidgets, parseDownloadedFile, DOWNLOAD_FORMAT_OPTIONS } from "./helpers";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
+import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import { useFetchWidgetData } from "../../api/detailedInsights";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
 import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
+import { downloadWidget } from "../../services/apis";
 
 export const HiringAnalytics = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -46,6 +51,9 @@ export const HiringAnalytics = () => {
   );
 
   const [localFilters, setLocalFilters] = useState(null)
+  const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false)
+  const [isDownloading, toggleDownloading] = useState(false)
+  const [widgetToDownload, setWidgetToDownload] = useState(null)
 
   const combinedFilters = useMemo(() => {
     if (!localFilters) return null
@@ -154,6 +162,25 @@ export const HiringAnalytics = () => {
     // setFilterWidgetSelections(finalFilters)
   };
 
+  const handleDownload = async (format) => {
+    if (!!widgetToDownload) {
+      toggleDownloading(true)
+      try {
+        const widget = widgets?.flatMap(row => row).find(w => w.widgetId === widgetToDownload)
+        const payload = buildPayloadForWidget({ filters: combinedFilters, widgetId: widget.widgetId })
+        const params = { format }
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey })
+        parseDownloadedFile({ response, format, name: widget.downloadedFileName || "Hiring Analytics" })
+        toggleDownloading(false)
+        toggleDownloadPopup(false)
+      } catch (error) {
+        console.log("Error during widget download", error)
+        alert("Error in downloading report. Please try again later.", "error")
+        toggleDownloading(false)
+      }
+    }
+  };
+
   useEffect(() => {
     if (!!widgets.length) {
       setLocalFilters(lf => !lf ? {
@@ -211,6 +238,10 @@ export const HiringAnalytics = () => {
                               config={configs[widget.widgetId]}
                               filters={widget.filters}
                               onFilterChange={widget.onFilterChange}
+                              onDownload={widget.widgetId !== "filter-widget" ? () => {
+                                toggleDownloadPopup(true)
+                                setWidgetToDownload(widget.widgetId)
+                              } : undefined}
                             />
                           </SkeletonContainer>
                         ))
@@ -261,6 +292,10 @@ export const HiringAnalytics = () => {
                               config={configs[widget.widgetId]}
                               filters={widget.filters}
                               onFilterChange={widget.onFilterChange}
+                              onDownload={widget.widgetId !== "filter-widget" ? () => {
+                                toggleDownloadPopup(true)
+                                setWidgetToDownload(widget.widgetId)
+                              } : undefined}
                             />
                           </SkeletonContainer>
                         )
@@ -283,6 +318,10 @@ export const HiringAnalytics = () => {
                             config={configs[widget.widgetId]}
                             filters={widget.filters}
                             onFilterChange={widget.onFilterChange}
+                            onDownload={widget.widgetId !== "filter-widget" ? () => {
+                              toggleDownloadPopup(true)
+                              setWidgetToDownload(widget.widgetId)
+                            } : undefined}
                           />
                         </SkeletonContainer>
                       )
@@ -294,6 +333,20 @@ export const HiringAnalytics = () => {
           )
         }
       </ContentContainer>
+      {
+        isDownloadPopupOpen && (
+          <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
+            <ReportDownloadForm
+              options={DOWNLOAD_FORMAT_OPTIONS}
+              showLoadingIcon
+              isLoading={isDownloading}
+              onSubmit={handleDownload}
+              onClose={() => {
+                toggleDownloadPopup(false)
+              }} />
+          </Modal>
+        )
+      }
     </HiringAnalyticsContainer >
   );
 };

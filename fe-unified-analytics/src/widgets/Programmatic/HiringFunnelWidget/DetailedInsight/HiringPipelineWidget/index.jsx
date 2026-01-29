@@ -14,12 +14,15 @@ import {
 import Title from "../../../../../components/common/Title";
 import DataTable from "../../../../../components/common/DataTable";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../../../components/common/WidgetDownload";
 import { parseStatsData, getRowColorClass, getColumns, parseTableData } from "./helpers";
 
-const HiringPipelineWidget = ({ data, config }) => {
+const HiringPipelineWidget = ({ data, config, onDownload }) => {
   const [page, setPage] = useState(1);
 
-  const tableData = parseTableData(data, config)
+  const tableData = useMemo(() => {
+    return parseTableData(data, config);
+  }, [data, config]);
 
   const columns = useMemo(() => {
     return getColumns({ data: tableData, config });
@@ -29,11 +32,13 @@ const HiringPipelineWidget = ({ data, config }) => {
     return parseStatsData({ data, config });
   }, [data, config]);
 
+  
   return (
     <HiringPipelineWidgetContainer>
-      {config?.showTitle && (
+      {(config?.showTitle) && (
         <Header>
           <Title text={config?.title || "Current hiring pipeline"} />
+          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </Header>
       )}
 

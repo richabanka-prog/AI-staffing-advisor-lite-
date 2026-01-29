@@ -56,7 +56,15 @@ export const buildFilterProps = ({ filters, config }) => {
     return acc
   }, {})
 
-  return filterProps
+  const isViewMoreDisabled = (() => {
+    const clientId = filters[LOOKER_FILTER_KEYS.CLIENT_ID];
+    if (!clientId) {
+      return true
+    }
+    return false
+  })()
+
+  return { ...filterProps, isViewMoreDisabled }
 }
 
 export const socialPerformanceConfig = {
@@ -66,6 +74,7 @@ export const socialPerformanceConfig = {
    colors: ["#525DC2", "#649EF5", "#59CEE0", "#85CB8B"],
    labelKey: "Platform",
    defaultValueKey: "Clicks",
+   viewMoreDisabledText: "Kindly choose a specific client to access detailed analytics.",
    optionFilters: [
      {
        display: "Clicks",
@@ -82,6 +91,7 @@ export const socialPerformanceConfig = {
      {
        display: "Spend",
        key: "Spend",
+       type: "currency",
      },
      {
        display: "Apply Starts",

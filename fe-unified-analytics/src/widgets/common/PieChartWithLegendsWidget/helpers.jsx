@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
-import { formatNumberThousandSeparatedWithoutCurrency, getChartHeight } from "../../../utils/helpers";
+import { formatNumberThousandSeparated, formatNumberThousandSeparatedWithoutCurrency, getChartHeight, getCurrencyKey } from "../../../utils/helpers";
 
 /**
  * Parse data for the pie chart using new flat API format
@@ -16,6 +16,7 @@ export const parseData = (data, config, filter) => {
 
   const colors = config?.colors || [];
   const labelKey = config?.labelKey;
+  const currency = getCurrencyKey(data);
   
   // Determine which value key to use based on filter selection or default
   const valueKey = filter?.key || config?.valueKey || config?.defaultValueKey;
@@ -28,6 +29,7 @@ export const parseData = (data, config, filter) => {
       name: item[labelKey],
       value: item[valueKey] ?? 0,
       color: colors[index % colors.length],
+      currency,
     }));
 };
 
@@ -69,6 +71,7 @@ export const getScore = (data, config) => {
 
 export const constructChartDataAndLegends = (data, selectedFilter, uiConfig, config) => {
   if (!data?.length) return null;
+  const currency = data[0]?.currency;
 
   const chartHeight = config?.chartHeight || getChartHeight(uiConfig?.width, config, 180, 200, 200);
   const valueKey = config?.valueKey || "value";
@@ -92,8 +95,10 @@ export const constructChartDataAndLegends = (data, selectedFilter, uiConfig, con
         useHTML: true,
         backgroundColor: "rgba(31, 31, 31, 0.9)",
         formatter: function () {
-          const value = config?.valueType === "percentage"
+          const value = selectedFilter?.type === "percentage"
             ? `${formatNumberThousandSeparatedWithoutCurrency(this.y)}%`
+            : selectedFilter?.type === "currency"
+              ? formatNumberThousandSeparated(this.y, currency, "standard", 0, 0)
             : formatNumberThousandSeparatedWithoutCurrency(this.y);
           return renderToStaticMarkup(
             <ChartTooltip

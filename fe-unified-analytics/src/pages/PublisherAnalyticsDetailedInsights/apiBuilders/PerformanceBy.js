@@ -125,6 +125,6 @@ export const PERFORMANCE_BY_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: CompareWidget,
-  downloadedFileName: "Publisher Performance",
+  downloadedFileName: "Performance by",
   config: performanceByConfig
 }

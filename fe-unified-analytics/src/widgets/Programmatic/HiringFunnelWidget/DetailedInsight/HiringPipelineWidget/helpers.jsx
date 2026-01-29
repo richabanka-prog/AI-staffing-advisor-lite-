@@ -6,7 +6,7 @@ import {
   getCurrencyKey
 } from "../../../../../utils/helpers";
 
-const NUMBER_TYPES = ["number", "percentage", "currency"];
+const NUMBER_TYPES = ["number", "percentage", "currency", "time"];
 
 export const parseTableData = (data, config) => {
   if (!data?.length || !config?.table?.columns) return [];
@@ -30,9 +30,8 @@ export const parseTableData = (data, config) => {
 
 export const getColumns = ({ data, config }) => {
   if (!data?.length || !config?.table?.columns) return []
-
   const columns = data[0]
-
+  
   const columnsConfig = columns.map((col, index) => ({
     header: NUMBER_TYPES.includes(col.type) ? (
       <RightAlign>{col}</RightAlign>
@@ -50,7 +49,6 @@ export const getColumns = ({ data, config }) => {
     },
     sortingFn: "alphanumeric",
   }));
-
   return columnsConfig
 };
 

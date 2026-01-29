@@ -94,6 +94,7 @@ const breakdownByConfig = {
     {
       display: "Spend",
       key: "Spend",
+      type: "currency",
     }
   ],
   orientation: "horizontal",
@@ -106,6 +107,6 @@ export const BREAKDOWN_BY_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: PieChartWithLegendsWidget,
-  downloadedFileName: "Source Breakdown",
+  downloadedFileName: "Breakdown by",
   config: breakdownByConfig
 }

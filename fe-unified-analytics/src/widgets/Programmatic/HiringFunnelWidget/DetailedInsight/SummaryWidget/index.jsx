@@ -11,11 +11,12 @@ import {
 
 import Title from "../../../../../components/common/Title";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../../../components/common/WidgetDownload";
 import { parseData } from "./helpers";
 import { getTrendIcon } from "./helpers";
 import Icon from "../../../../../components/common/Icon";
 
-const SummaryWidget = ({ data, config }) => {
+const SummaryWidget = ({ data, config, onDownload }) => {
   const metrics = useMemo(() => {
     return parseData({ data, config });
   }, [data, config]);
@@ -30,9 +31,10 @@ const SummaryWidget = ({ data, config }) => {
 
   return (
     <SummaryWidgetContainer>
-      {config?.showTitle && (
+      {(config?.showTitle) && (
         <Header>
           <Title text={config?.title || "Summary"} />
+          {!!onDownload && <WidgetDownload onDownload={onDownload} />}
         </Header>
       )}
 

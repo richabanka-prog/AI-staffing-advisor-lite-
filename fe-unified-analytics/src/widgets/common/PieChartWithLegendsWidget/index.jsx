@@ -18,6 +18,8 @@ import {
   StatLabel,
   Footer,
   DetailedInsightsContainer,
+  ViewMoreInfoContainer,
+  ViewMoreArrow,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -33,6 +35,9 @@ import { onTrackMixPanelEvent } from "../../../helpers/eventHandler";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import DetailedInsights from "../../../components/common/DetailedInsights";
 
+const DEFAULT_VIEW_MORE_DISABLED_TEXT =
+  "Kindly choose a specific client to access detailed analytics.";
+
 const PieChartWithLegendsWidget = ({
   config,
   data,
@@ -44,7 +49,7 @@ const PieChartWithLegendsWidget = ({
 }) => {
   const [selection, setSelection] = useState(null);
   const [isInfoHovering, toggleHovering] = useState(false);
-
+  const [isInfoOpen, toggleInfo] = useState(false);
   // Get dropdown options from config
   const options = useMemo(() => {
     return config?.optionFilters || config?.options || [];
@@ -187,6 +192,14 @@ const PieChartWithLegendsWidget = ({
               }
             }}
           >
+            {isInfoOpen && (
+              <>
+                <ViewMoreInfoContainer>
+                  {config?.viewMoreDisabledText || DEFAULT_VIEW_MORE_DISABLED_TEXT}
+                </ViewMoreInfoContainer>
+                <ViewMoreArrow />
+              </>
+            )}
             <DetailedInsights disabled={!!filters?.isViewMoreDisabled} />
           </DetailedInsightsContainer>
         )}

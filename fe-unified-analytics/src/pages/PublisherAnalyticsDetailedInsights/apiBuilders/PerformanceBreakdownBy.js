@@ -74,7 +74,6 @@ export const buildFilterProps = ({ filters, config }) => {
 const performanceBreakdownByConfig = {
   showTitle: true,
   title: "Performance breakdown",
-  bottomNote: "CPA through slots and postings is up to 30% higher, transitioning to performance publishers can optimize spending and lower recruitment costs.",
   filterTargets: [],
   enableSearch: false,
   columns: [

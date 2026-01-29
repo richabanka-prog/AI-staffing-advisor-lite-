@@ -21,6 +21,7 @@ import Dropdown from "../../../../../components/common/Dropdown";
 import Loader from "../../../../../components/common/Loader";
 import DataTable from "../../../../../components/common/DataTable";
 import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState";
+import WidgetDownload from "../../../../../components/common/WidgetDownload";
 
 const DROPDOWN_STYLE = {
   minWidth: "8rem"
@@ -39,6 +40,7 @@ const METRIC_TYPES_FOR_MAP = ["number"];
 const ApplicantOverviewWidget = ({
   data,
   config,
+  onDownload,
 }) => {
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [selectedMetric, setSelectedMetric] = useState(null);
@@ -160,6 +162,7 @@ const ApplicantOverviewWidget = ({
             />
           )}
         </TitleContainer>
+        {!!onDownload && <WidgetDownload onDownload={onDownload} />}
       </Header>
 
       <ContentContainer>

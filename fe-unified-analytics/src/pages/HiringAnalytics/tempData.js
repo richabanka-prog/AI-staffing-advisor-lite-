@@ -7,11 +7,11 @@ export const summaryConfig = {
       title: "Time to fill",
       metricKey: "Time to Fill",
       diffKey: "Time to Fill Diff",
-      suffix: "DAYS",
+      suffix: "days",
       type: "string",
       showTrend: true,
       diffType: "reverse",
-      showIcon: false,
+      showIcon: true,
     },
     {
       title: "Fill rate",
@@ -26,11 +26,11 @@ export const summaryConfig = {
       title: "Time to hire",
       metricKey: "Time to Hire",
       diffKey: "Time to Hire Diff",
-      suffix: "DAYS",
+      suffix: "days",
       type: "string",
       showTrend: true,
       diffType: "normal",
-      showIcon: false,
+      showIcon: true,
     },
     {
       title: "Apply to hire conversion",
@@ -183,59 +183,6 @@ export const hiringFunnelTableConfig = {
     { title: "Withdrew", key: "Withdrew", size: 120, type: "number" },
   ],
 };
-
-export const socialPerformanceData = [
-  [
-    {
-      "career_site_events.event_source": {
-        "value": "CRM"
-      },
-      "visitors_info.total_visitors": {
-        "value": 267,
-        "filterable_value": "267.0"
-      }
-    },
-    {
-      "career_site_events.event_source": {
-        "value": "Direct"
-      },
-      "visitors_info.total_visitors": {
-        "value": 8205,
-        "rendered": "8,205",
-        "filterable_value": "8205.0"
-      }
-    },
-    {
-      "career_site_events.event_source": {
-        "value": "Organic"
-      },
-      "visitors_info.total_visitors": {
-        "value": 13801,
-        "rendered": "13,801",
-        "filterable_value": "13801.0"
-      }
-    },
-    {
-      "career_site_events.event_source": {
-        "value": "Programmatic"
-      },
-      "visitors_info.total_visitors": {
-        "value": 1108,
-        "rendered": "1,108",
-        "filterable_value": "1108.0"
-      }
-    },
-    {
-      "career_site_events.event_source": {
-        "value": "Social"
-      },
-      "visitors_info.total_visitors": {
-        "value": 155,
-        "filterable_value": "155.0"
-      }
-    }
-  ]
-];
 
 export const socialPerformanceConfig = {
   title: "Social performance",
