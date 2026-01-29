@@ -51,7 +51,7 @@ export const hiringPipelineConfig = {
     show: true,
     items: [
       {
-        title: "Current open req",
+        title: "Current open requisitions",
         key: "Job Count",
         type: "number",
       },
@@ -62,7 +62,7 @@ export const hiringPipelineConfig = {
         sum: true
       },
       {
-        title: "Estimate hire in next 30 days",
+        title: "Estimate hires in next 30 days",
         key: "Estimate Hire",
         type: "number",
         sum: true
@@ -81,7 +81,7 @@ export const hiringPipelineConfig = {
         type: "number"
       },
       {
-        "title": "Percentage of active candidates",
+        "title": "Active candidates",
         key: "Active Candidates",
         // type: "percentage"
       },
@@ -160,7 +160,7 @@ export const applicantOverviewConfig = {
   tableConfig: {
     columns: [
       { title: "Location", key: "State", size: 120, type: "string" },
-      { title: "Applicants", key: "Applicants", size: 100, type: "number", highlight: true, highlightThreshold: 150 },
+      { title: "Applicants", key: "Applicants", size: 100, type: "number", highlight: false, highlightThreshold: 150 },
       { title: "Hired", key: "Hired", size: 80, type: "number" },
       { title: "Hired%", key: "Hired Percent", size: 90, type: "percentage" },
       { title: "Rejected", key: "Rejected", size: 90, type: "number" },

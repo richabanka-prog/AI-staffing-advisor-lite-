@@ -32,7 +32,7 @@ export const ContentContainer = styled.div`
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 `;
 
 export const StatCard = styled.div`
@@ -62,10 +62,13 @@ export const TableContainer = styled.div`
   flex: 1;
   height: 100%;
   overflow: auto;
-  border-top: none;
 
   ${ThContainer} {
-    padding: 0.6rem 0.5rem 0.6rem 1rem;
+    padding: 1rem 0.75rem;
+  }
+
+  td {
+    padding: 1rem 0.75rem !important;
   }
 `;
 

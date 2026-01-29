@@ -66,6 +66,7 @@ const HiringPipelineWidget = ({ data, config, onDownload }) => {
               //   setPage(1);
               // }}
               tableAdditionalWidth={0}
+              sortingEnabled={false}
             />
           </TableContainer>
         )}

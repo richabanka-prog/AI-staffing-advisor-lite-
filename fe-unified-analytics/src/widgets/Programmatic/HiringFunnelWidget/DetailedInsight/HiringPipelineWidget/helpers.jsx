@@ -1,55 +1,80 @@
 import React from 'react';
 import { RightAlign } from "./styles";
-import {
-  formatNumberThousandSeparated,
-  formatNumberThousandSeparatedWithoutCurrency,
-  getCurrencyKey
-} from "../../../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../../utils/helpers";
+import { parseSecondsForLabel } from '../../../../../utils/dateHelpers';
 
-const NUMBER_TYPES = ["number", "percentage", "currency", "time"];
+const formatPercentage = (value, total) => {
+  if (!total || total === 0) return "0%";
+  const percentage = (value / total) * 100;
+  return `${Math.round(percentage)}%`;
+};
 
 export const parseTableData = (data, config) => {
   if (!data?.length || !config?.table?.columns) return [];
-  const rows = config?.table?.columns?.map(column => {
-    return [
-      column.title,
-      ...data.map(row => {
-        const value = row[column.key]
-        if (column.type === "time") {
-          return value;
-        }
-        if (column.type === "number") {
-          return formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
-        }
-        return value
-      })
-    ]
-  })
-  return rows
-}
+  
+  const stageColumn = config.table.columns[0];
+  const stageKey = stageColumn?.key;
+  const stageNames = data.map(row => row[stageKey]);
+  const metricColumns = config.table.columns.slice(1);
+  const totalCandidates = data.reduce((sum, row) => sum + (parseFloat(row["Candidates"]) || 0), 0);
+  
+  const rows = metricColumns.map(column => {
+    const row = { metric: column.title };
+    
+    data.forEach((dataRow, index) => {
+      const stageName = stageNames[index];
+      const value = dataRow[column.key];
+      
+      if (column.type === "time") {
+        row[stageName] = parseSecondsForLabel(value);
+      } else if (column.type === "number") {
+        row[stageName] = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
+      } else if (column.key === "Active Candidates") {
+        row[stageName] = formatPercentage(value, totalCandidates);
+      } else {
+        row[stageName] = value;
+      }
+    });
+    
+    return row;
+  });
+  
+  rows._stageNames = stageNames;
+  return rows;
+};
 
 export const getColumns = ({ data, config }) => {
-  if (!data?.length || !config?.table?.columns) return []
-  const columns = data[0]
+  if (!data?.length || !config?.table?.columns) return [];
   
-  const columnsConfig = columns.map((col, index) => ({
-    header: NUMBER_TYPES.includes(col.type) ? (
-      <RightAlign>{col}</RightAlign>
-    ) : (
-      col
-    ),
-    accessorFn: (row) => row[index],
-    id: `${JSON.stringify(col)}`,
-    backgroundColor: "#F9FAFB",
-    cell: (cell) => {
-      if (!cell.getValue() && cell.getValue() !== 0) {
-        return <RightAlign>-</RightAlign>;
-      }
-      return cell.getValue()
-    },
-    sortingFn: "alphanumeric",
-  }));
-  return columnsConfig
+  const stageNames = data._stageNames || [];
+  
+  const columns = [
+    {
+      header: config.table.columns[0]?.title || "Stage",
+      accessorFn: (row) => row.metric,
+      id: "metric",
+      backgroundColor: "#F9FAFB",
+      cell: (cell) => cell.getValue() || "-",
+      sortingFn: "alphanumeric",
+    }
+  ];
+  
+  stageNames.forEach((stageName, index) => {
+    columns.push({
+      header: <RightAlign>{stageName}</RightAlign>,
+      accessorFn: (row) => row[stageName],
+      id: `stage_${index}`,
+      backgroundColor: "#F9FAFB",
+      cell: (cell) => {
+        const value = cell.getValue();
+        if (!value && value !== 0) return <RightAlign>-</RightAlign>;
+        return <RightAlign>{value}</RightAlign>;
+      },
+      sortingFn: "alphanumeric",
+    });
+  });
+  
+  return columns;
 };
 
 export const parseStatsData = ({ data, config }) => {
