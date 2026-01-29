@@ -12,13 +12,14 @@ import {
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../../../stores/global";
 import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../../../utils/dateHelpers";
-import { useFetchPredictiveAnalyticsWidgetsData, useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
+import { useFetchPredictiveAnalyticsSuggestionsV2 } from "../../../../../../api/predictiveAnalytics";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 
 import {
   buildPayload,
   getOrderedWidgets,
 } from "../../helpers";
+import { useFetchWidgetsData } from "../../../../../../api/common";
 
 const ManagerViewContainer = styled.div`
   display: flex;
@@ -284,7 +285,7 @@ const ManagerView = ({ selectedPersona }) => {
   }, [widgets, apiDashboards]);
 
   // Fetch widget data from API (including assignment_end_tracker)
-  const apiResponse = useFetchPredictiveAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgetsForApi,
     enabled: !isLoading && !!selectedPersona,

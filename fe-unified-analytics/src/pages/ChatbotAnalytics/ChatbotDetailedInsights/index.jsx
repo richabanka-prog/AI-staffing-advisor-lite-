@@ -16,7 +16,7 @@ import WidgetLoader from '../../../components/common/WidgetLoader';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
 import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
 
-import { useFetchWidgetsData } from '../../../api/common';
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from '../../../api/common';
 import { downloadWidget } from '../../../apiHandlers/common';
 import Mixpanel from '../../../services/MixPanel';
 import { useGlobalDataStore } from '../../../stores/global';
@@ -28,6 +28,7 @@ import {
   parseDownloadedFile
 } from './helpers';
 import { CHATBOT_ANALYTICS_IDENTIFIERS } from '../../../constants/AppConstants';
+import { getDashboardIdForProduct } from '../../../utils/helpers';
 
 const ChatbotDetailedInsights = ({
   filters,
@@ -38,7 +39,13 @@ const ChatbotDetailedInsights = ({
   const [isDownloading, toggleDownloading] = useState(false)
   const [widgetToDownload, setWidgetToDownload] = useState(null)
 
-  const { apiDashboards } = useGlobalDataStore(useShallow((state) => ({ apiDashboards: state.apiDashboards })))
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: CHATBOT_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   const combinedFilters = useMemo(() => {
     return {
@@ -53,11 +60,12 @@ const ChatbotDetailedInsights = ({
   })()
 
   const widgets = useMemo(() => {
-    const mainWidget = apiDashboards?.chatbotAnalytics?.main?.find(item => item.widgetId.startsWith(dashboardId))
-    const widgetList = mainWidget?.detailedInsights || []
-    const widgetMap = getOrderedWidgets(widgetList)
+    if (!widgetList?.length) return []
+    const mainWidget = widgetList?.find(item => item.widgetId.startsWith(dashboardId))
+    const detailedInsightsWidgets = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(detailedInsightsWidgets)
     return widgetMap
-  }, [apiDashboards])
+  }, [JSON.stringify(widgetList), dashboardId])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -129,10 +137,10 @@ const ChatbotDetailedInsights = ({
   }
 
   useEffect(() => {
-    if (!!apiDashboards?.chatbotAnalytics?.main?.length) {
+    if (!!widgets?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters() : lf)
     }
-  }, [apiDashboards])
+  }, [JSON.stringify(widgets)])
 
   const Load = (flex = "1", widgetId) => (
     <LoadingContainer style={{ flex }} key={widgetId}>

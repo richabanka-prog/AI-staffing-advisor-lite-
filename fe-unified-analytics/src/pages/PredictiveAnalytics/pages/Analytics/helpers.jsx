@@ -1,5 +1,5 @@
 import { isSameDay } from "date-fns";
-import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../constants";
 import {
   ACTIVE_JOBS_CONFIG_MAP,
@@ -343,6 +343,7 @@ export const buildPayload = ({
   enabled = true,
   suffix = ""
 }) => {
+  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey
   const payload = Object.values(widgets).map((widget) => {
     if (!enabled) {
       return {
@@ -362,7 +363,8 @@ export const buildPayload = ({
       payload,
       apiIdentifier: widget?.widgetId,
       enabled,
-      suffix
+      suffix,
+      productId,
     }
   })
 

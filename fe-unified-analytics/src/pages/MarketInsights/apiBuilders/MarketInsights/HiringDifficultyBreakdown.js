@@ -77,6 +77,7 @@ export const buildFilterProps = ({ filters, config }) => {
 export const CONFIG = {
   "showTitle": true,
   "title": "Hiring difficulty breakdown",
+  titleAtTop: true,
   "iconHeight": 24,
   "iconWidth": 24,
   "titleKey": "Title",
@@ -93,5 +94,5 @@ export const HIRING_DIFFICULTY_BREAKDOWN_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: StatListWidget,
   downloadedFileName: "Hiring Difficulty Breakdown",
-  config: CONFIG
+  config: CONFIG,
 }

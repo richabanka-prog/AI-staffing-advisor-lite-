@@ -15,24 +15,25 @@ import {
 import Title from '../../../../../components/common/Title';
 import Loader from '../../../../../components/common/Loader';
 import WidgetEmptyState from '../../../../../components/common/WidgetEmptyState';
+import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
 
 import {
   getOverviewWidget,
   constructSections,
   getTimelineWidget
 } from './helpers';
-import { useFetchPredictiveAnalyticsWidgetData } from '../../../../../api/predictiveAnalytics';
 import { buildPayload } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../../stores/global';
-import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
-import { GLOBAL_FILTER_KEYS } from '../../../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from '../../../../../constants/AppConstants';
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from '../../../../../api/common';
+import { getDashboardIdForProduct } from '../../../../../utils/helpers';
 
 const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   const {
-    metadata,
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
-      metadata: state.metadata,
+      dashboards: state.dashboards,
     }))
   );
 
@@ -44,15 +45,23 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
     }))
   );
 
+  const {
+    data: { data: { nestedDashboard: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
+
   const overviewWidget = useMemo(() => {
-    if (!metadata?.apiDashboards || !insight) return null
-    return getOverviewWidget({ dashboards: metadata?.apiDashboards, insight })
-  }, [metadata?.apiDashboards, insight])
+    if (!widgetList?.length || !insight) return null
+    return getOverviewWidget({ dashboards: widgetList, insight })
+  }, [JSON.stringify(widgetList), insight])
 
   const timelineWidget = useMemo(() => {
-    if (!metadata?.apiDashboards || !insight) return null
-    return getTimelineWidget({ dashboards: metadata?.apiDashboards })
-  })
+    if (!widgetList?.length || !insight) return null
+    return getTimelineWidget({ dashboards: widgetList })
+  }, [JSON.stringify(widgetList), insight])
 
   const sections = useMemo(() => {
     if (!insight) return []
@@ -63,7 +72,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
     data: { data: { data: analytics = [] } = {} } = {},
     isLoading: isDetailedInsightsLoading
   } =
-    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+    useFetchWidgetData(buildPayload({
       widgetId: overviewWidget?.widgetId,
       filters: {
         insightId: insight.ID,
@@ -77,7 +86,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
     data: { data: { data: timeline = [] } = {} } = {},
     isLoading: isTimelineLoading
   } =
-    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+    useFetchWidgetData(buildPayload({
       widgetId: timelineWidget?.widgetId,
       filters: {
         insightId: insight.ID,

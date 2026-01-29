@@ -1,4 +1,4 @@
-import { useQueries, useQuery, useMutation, useQueryClient } from "react-query"
+import { useQuery, useMutation, useQueryClient } from "react-query"
 import {
   getPredictiveAnalyticsClientSettings,
   getPredictiveAnalyticsInsightsAndRecommendations,
@@ -8,44 +8,7 @@ import {
   getPredictiveAnalyticsSuggestionsV2
 } from "../apiHandlers/predictiveAnalytics"
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers"
-import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../constants/AppConstants"
-
-export const useFetchPredictiveAnalyticsWidgetsData = (apis) => {
-  return useQueries(apis?.map(api => ({
-    queryKey: api?.queryKey,
-    queryFn: () => getWidgetData({
-      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
-      payload: api?.payload,
-      apiIdentifier: api?.apiIdentifier,
-      params: {
-        format: "json"
-      }
-    }),
-    staleTime: Infinity,
-    retry: 1,
-    enabled: !!api.payload && !!api.queryKey && !!api.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
-  })))
-}
-
-export const useFetchPredictiveAnalyticsWidgetData = (api) => {
-  return useQuery(
-    api?.queryKey,
-    () => getWidgetData({
-      productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey,
-      payload: api?.payload,
-      apiIdentifier: api?.apiIdentifier,
-      params: {
-        format: "json"
-      },
-      suffix: api?.suffix
-    }),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled: !!api?.payload && !!api?.apiIdentifier && !!api?.enabled && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
-    }
-  )
-};
+import { LOCAL_STORAGE_KEYS, GLOBAL_FILTER_KEYS } from "../constants/AppConstants"
 
 export const useFetchInsightsAndRecommendations = (api) => {
   return useQuery(

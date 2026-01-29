@@ -33,8 +33,10 @@ import {
   parsePinnedColumns,
   buildPayload
 } from "./helpers";
-import { useFetchPredictiveAnalyticsWidgetData } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
+import { PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore } from "../../../../stores/global";
 
 const BreakdownTable = ({
@@ -58,10 +60,24 @@ const BreakdownTable = ({
   const [isInfoHovering, toggleHovering] = useState(false)
 
   const {
+    dashboards,
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+  })));
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
+
+  const {
     data: { data: { data: table = [] } = {} } = {},
     isLoading: isDetailedInsightsTableLoading
   } =
-    useFetchPredictiveAnalyticsWidgetData(buildPayload({
+    useFetchWidgetData(buildPayload({
       widgetId,
       advancedFilterOptions: advancedFiltersOptions,
       filters: combinedFilters,
@@ -69,11 +85,6 @@ const BreakdownTable = ({
       searchText
     }));
 
-    const {
-      apiDashboards
-    } = useGlobalDataStore(useShallow((state) => ({
-      apiDashboards: state.apiDashboards,
-    })));
   const filteredData = useMemo(() => {
     if (!searchText) return data;
     const localResults = data.filter(
@@ -209,7 +220,7 @@ const BreakdownTable = ({
               filters={combinedFilters}
               advancedFilters={advancedFilters}
               advancedFiltersOptions={advancedFiltersOptions}
-              widgetId={apiDashboards.predictiveAnalytics.main?.find(widget=>widget.widgetId?.startsWith('predictive_analytics_job_performance_table'))?.widgetId}
+              widgetId={widgetList?.find(widget => widget.widgetId?.startsWith('predictive_analytics_job_performance_table'))?.widgetId}
             />
           </Modal>
         )

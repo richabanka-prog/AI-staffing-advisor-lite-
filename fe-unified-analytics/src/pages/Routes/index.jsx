@@ -24,6 +24,7 @@ import {
   PROGRAMMATIC_ROUTE,
   NOT_FOUND_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
+  ROADMAP_ROUTE,
 } from "../../constants/AppRoutes";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
@@ -43,6 +44,7 @@ import ErrorPage from "../Error";
 import Reports from "../Reports";
 import Programmatic from "../Programmatic";
 import ChatbotAnalytics from "../ChatbotAnalytics";
+import Roadmap from "../Roadmap";
 
 import Loader from "../../components/common/Loader";
 import Nav from "../Reports/Nav";
@@ -50,7 +52,12 @@ import Nav from "../Reports/Nav";
 import { PROGRAMMATIC_IDENTIFIERS, OVERVIEW_IDENTIFIERS } from "../../constants/AppConstants";
 import { useGlobalDataStore } from "../../stores/global";
 
-const RoutesWrapper = () => {
+const RoutesPage = ({
+  roadmapFeatures,
+  roadmapIframeDetails,
+  setRoadmapIframeDetails,
+  setSeenRoadmapFeatures,
+}) => {
   let [searchParams] = useSearchParams();
 
   const { products } = useGlobalDataStore(useShallow((state) => ({
@@ -114,7 +121,7 @@ const RoutesWrapper = () => {
       <Route path={CHATBOT_ANALYTICS_ROUTE} element={<ChatbotAnalytics />} />
       <Route path={CONVERSATIONAL_AI_FEEDBACK_ROUTE} element={<ConvAIFeedback />} />
       <Route path={ERROR_ROUTE} element={<ErrorPage />} />
-      {/* <Route
+      <Route
         path={ROADMAP_ROUTE}
         element={
           <Roadmap
@@ -124,7 +131,7 @@ const RoutesWrapper = () => {
             setSeenRoadmapFeatures={setSeenRoadmapFeatures}
           />
         }
-      /> */}
+      />
       <Route path={`${REPORTS_ROUTE}/*`} element={<Reports />} />
       <Route path={`${PROGRAMMATIC_ROUTE}/*`} element={<Programmatic />} />
       {
@@ -139,4 +146,4 @@ const RoutesWrapper = () => {
   );
 }
 
-export default RoutesWrapper;
+export default RoutesPage;

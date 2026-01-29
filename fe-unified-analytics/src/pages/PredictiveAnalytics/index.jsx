@@ -49,12 +49,12 @@ import {
 import {
   useFetchPredictiveAnalyticsDateRange,
   useFetchPredictiveAnalyticsSuggestions,
-  useFetchPredictiveAnalyticsWidgetsData
 } from "../../api/predictiveAnalytics";
 import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { WIDGETS_CONFIG_MAP, buildPayload } from "./pages/Overview/helpers";
 import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
+import { useFetchWidgetsData } from "../../api/common";
 
 const ADECCO_ACCOUNT_ID = "8c1874f4-6ea3-4142-aba6-9f88da695ce0"
 const ADECCO_SUBACCOUNT_ID = "0f432f4e-59ae-4ca8-a109-a984396a3150"
@@ -152,7 +152,7 @@ const PredictiveAnalytics = () => {
   }, [apiDashboards]);
 
   // Fetch manager/recruiter data from API
-  const dataWidgetResponses = useFetchPredictiveAnalyticsWidgetsData(
+  const dataWidgetResponses = useFetchWidgetsData(
     buildPayload({
       filters: globalFilters,
       widgets: dataWidgets,

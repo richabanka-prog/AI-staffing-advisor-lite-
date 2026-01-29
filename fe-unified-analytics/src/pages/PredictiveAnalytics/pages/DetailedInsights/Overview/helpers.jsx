@@ -8,7 +8,7 @@ import {
 import Title from "../../../../../components/common/Title"
 import ClickableProgressBarList from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList"
 
-import { GLOBAL_FILTER_KEYS } from "../../../../../constants/AppConstants"
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../constants/AppConstants"
 import {
   QUICK_WINS_CONFIG_MAP,
   RISK_CONFIG_MAP,
@@ -30,8 +30,7 @@ export const WIDGETS_CONFIG_MAP = {
 
 export const getOverviewWidget = ({ dashboards, insight }) => {
   const tag = JSON.parse(insight.Tags)?.[0]
-  const detailedInsightsDashboards = dashboards.predictiveAnalytics?.nestedDashboard
-  const detailedInsightsWidget = detailedInsightsDashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag].identifierKey))
+  const detailedInsightsWidget = dashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP[tag].identifierKey))
   return {
     ...detailedInsightsWidget,
     ...WIDGETS_CONFIG_MAP[tag],
@@ -40,8 +39,7 @@ export const getOverviewWidget = ({ dashboards, insight }) => {
 }
 
 export const getTimelineWidget = ({ dashboards }) => {
-  const detailedInsightsDashboards = dashboards.predictiveAnalytics?.nestedDashboard
-  const timelineWidget = detailedInsightsDashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey))
+  const timelineWidget = dashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey))
   return {
     ...timelineWidget,
     ...WIDGETS_CONFIG_MAP["Timeline"],
@@ -53,13 +51,15 @@ export const buildPayload = ({
   filters,
   widgetId
 }) => {
+  const productId = PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey
   const queryKey = [widgetId, filters]
   const payload = { filters }
   return {
     queryKey,
     payload,
     apiIdentifier: widgetId,
-    enabled: !!filters?.insightId && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+    enabled: !!filters?.insightId && !!filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+    productId,
   }
 }
 

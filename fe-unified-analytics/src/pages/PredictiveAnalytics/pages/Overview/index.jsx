@@ -32,11 +32,12 @@ import {
 import { RECRUITER_CAPACITY_CONFIG_MAP } from "./apiBuilders/RecruiterCapacity";
 
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
-import { GLOBAL_FILTER_KEYS, LOCAL_STORAGE_KEYS } from "../../../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, LOCAL_STORAGE_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
-import { useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
 import { getItemFromLocalStorage } from "../../../../helpers/localStorageHelpers";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
 const Overview = ({
   onDetailedInsights,
@@ -47,13 +48,13 @@ const Overview = ({
   const {
     hierarchy,
     products,
-    metadata,
+    dashboards,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      metadata: state.metadata,
+      dashboards: state.dashboards,
       weekStart: state.weekStart,
     }))
   );
@@ -68,6 +69,14 @@ const Overview = ({
 
   // Initialize with defaults so filters work on first load and when navigating back
   const [localFilters, setLocalFilters] = useState(() => getLocalFilters())
+
+  const {
+    data: { data: { overview: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   const combinedFilters = useMemo(() => {
     let useOldNewTable = "OLD"
@@ -106,7 +115,7 @@ const Overview = ({
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {
-    const widgetList = [...(apiDashboards?.predictiveAnalytics?.overview || [])]
+    if (!widgetList?.length) return []
     // Check if Recruiter Capacity widget exists (with or without _pre_prod suffix)
     const hasRecruiterCapacity = widgetList.some(w =>
       w.widgetId?.includes('recruiter_capacity')
@@ -130,7 +139,7 @@ const Overview = ({
 
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards, selectedPersonaType])
+  }, [JSON.stringify(widgetList), selectedPersonaType])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -141,7 +150,7 @@ const Overview = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchPredictiveAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading,
@@ -183,10 +192,10 @@ const Overview = ({
   }
 
   useEffect(() => {
-    if (!!metadata?.apiDashboards?.predictiveAnalytics?.main?.length) {
-      setLocalFilters(lf => !lf ? getLocalFilters(metadata?.apiDashboards) : lf)
+    if (!!widgets?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
     }
-  }, [metadata?.apiDashboards])
+  }, [JSON.stringify(widgets)])
 
   useEffect(() => {
     Mixpanel.trackEvent("PA Overview Page Opened");

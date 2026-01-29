@@ -53,7 +53,6 @@ import {
   LOCATION_ID_COMPETITOR,
   LOCATION_LABEL_COMPETITOR,
   CATEGORY_ID_COMPETITOR,
-  CATEGORY_ID_IN_LOCATION_MAPPING,
   DEFAULT_CATEGORY_ID,
   DEFAULT_CATEGORY_LABEL,
   DEFAULT_LOCATION_ID,
@@ -76,7 +75,6 @@ import {
 
 import {
   COMPETITOR_INSIGHTS_IDENTIFIERS,
-  DEVICE_SIZES_PX,
   GLOBAL_FILTER_KEYS,
   MARKET_INSIGHTS_IDENTIFIERS,
 } from "../../constants/AppConstants";
@@ -104,6 +102,7 @@ import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
 import { getDashboardIdForProduct } from "../../utils/helpers";
+import { HIRING_DIFFICULTY_BREAKDOWN_CONFIG_MAP } from "./apiBuilders/MarketInsights/HiringDifficultyBreakdown";
 
 const MarketInsights = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -563,7 +562,7 @@ const MarketInsights = () => {
         }
         {
           (!isLoading && !!widgets?.length && !!canShowWidgets) && widgets.map(row => (
-            <Row key={row[0]?.widgetId}>
+            <Row key={row[0]?.widgetId} id={row[0]?.widgetId}>
               {
                 row.map(widget => (
                   loaders[widget.widgetId] ? (

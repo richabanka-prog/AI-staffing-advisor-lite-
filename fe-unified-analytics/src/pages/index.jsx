@@ -477,7 +477,12 @@ const Pages = () => {
         }
         isRoadmapRoute={!!isRoadmapRoute}
       >
-        <Routes />
+        <Routes
+          roadmapFeatures={roadmapFeatures}
+          roadmapIframeDetails={roadmapIframeDetails}
+          setRoadmapIframeDetails={setRoadmapIframeDetails}
+          setSeenRoadmapFeatures={setSeenRoadmapFeatures}
+        />
         {
           (isProductsLoading || isUserMetadataLoading) &&
           !isMediaPlannerRoute && (

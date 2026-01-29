@@ -38,12 +38,13 @@ import ImpactedJobs from '../../../../widgets/PredictiveAnalytics/detailedInsigh
 import Overview from './Overview';
 
 import { INSIGHT_TAG_MAP } from '../../constants';
-import { useFetchPredictiveAnalyticsWidgetData } from '../../../../api/predictiveAnalytics';
 import { buildPayload, getDetailedInsightsTableWidgetId } from './helpers';
 import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../stores/global';
-import { GLOBAL_FILTER_KEYS } from '../../../../constants/AppConstants';
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from '../../../../constants/AppConstants';
 import Loader from '../../../../components/common/Loader';
 import Mixpanel from "../../../../services/MixPanel";
+import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
 const ICON_MAP = {
   "Critical": "critical",
@@ -66,19 +67,25 @@ const DetailedInsights = ({ data, onClose }) => {
   );
 
   const {
-    metadata,
-  } = useGlobalDataStore(
-    useShallow((state) => ({
-      metadata: state.metadata,
-    }))
-  );
+    dashboards,
+  } = useGlobalDataStore(useShallow((state) => ({
+    dashboards: state.dashboards,
+  })));
+
+  const {
+    data: { data: { nestedDashboard: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   const {
     data: { data: { data: table = [] } = {} } = {},
     isLoading: isDetailedInsightsTableLoading
   } =
-    useFetchPredictiveAnalyticsWidgetData(buildPayload({
-      widgetId: getDetailedInsightsTableWidgetId(metadata?.apiDashboards),
+    useFetchWidgetData(buildPayload({
+      widgetId: getDetailedInsightsTableWidgetId(widgetList),
       filters: {
         insightId: data.ID,
         orderParam: "all^_orders",
@@ -132,6 +139,8 @@ const DetailedInsights = ({ data, onClose }) => {
       console.error("Error in parsing tag", error)
     }
   }, [JSON.stringify(data)]);
+
+  console.log({ widgetList })
 
   return (
     <DetailedInsightsContainer>
@@ -253,7 +262,7 @@ const DetailedInsights = ({ data, onClose }) => {
               searchedTableText={searchedTableText}
               setSearchedTableText={handleSearchTableTextChange}
               insight={data}
-              widgetId={getDetailedInsightsTableWidgetId(apiDashboards)}
+              widgetId={getDetailedInsightsTableWidgetId(widgetList)}
             />
           )}
         </div>

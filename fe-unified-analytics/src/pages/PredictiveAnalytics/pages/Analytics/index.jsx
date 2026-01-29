@@ -38,11 +38,13 @@ import {
   getWidgetConfigBasedOnDate
 } from "./helpers";
 
-import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions, useFetchPredictiveAnalyticsWidgetsData } from "../../../../api/predictiveAnalytics";
-import { DATE_OPTIONS, GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
+import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions } from "../../../../api/predictiveAnalytics";
+import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../constants/AppConstants";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../../../stores/global";
 import { formatDate, parseDateToCurrentTimezone } from "../../../../utils/dateHelpers";
 import Mixpanel from "../../../../services/MixPanel";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../api/common";
+import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
 const Analytics = ({
   advancedFilters,
@@ -53,13 +55,13 @@ const Analytics = ({
   const {
     hierarchy,
     products,
-    metadata,
+    dashboards,
     weekStart,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
+      dashboards: state.dashboards,
       products: state.products,
-      metadata: state.metadata,
       weekStart: state.weekStart,
     }))
   );
@@ -75,6 +77,14 @@ const Analytics = ({
   const [localFilters, setLocalFilters] = useState(null)
   const [selectedDate, setSelectedDate] = useState(null);
   const [dateRange, setDateRange] = useState(null);
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+  });
 
   const {
     data: { data: suggestions = {} } = {},
@@ -152,10 +162,10 @@ const Analytics = ({
   const isLoading = !products?.length || !hierarchy;
 
   const widgets = useMemo(() => {
-    const widgetList = metadata?.apiDashboards?.predictiveAnalytics?.main || []
+    if (!widgetList?.length) return []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [metadata?.apiDashboards])
+  }, [JSON.stringify(widgetList)])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -166,7 +176,7 @@ const Analytics = ({
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchPredictiveAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     advancedFilterOptions: advancedFilterOptions?.filter(item => ({ field: item.field })),
     widgets: widgets?.flatMap(row => row),
@@ -240,10 +250,10 @@ const Analytics = ({
   };
 
   useEffect(() => {
-    if (!!metadata?.apiDashboards?.predictiveAnalytics?.main?.length) {
-      setLocalFilters(lf => !lf ? getLocalFilters(metadata?.apiDashboards) : lf)
+    if (!!widgets?.length) {
+      setLocalFilters(lf => !lf ? getLocalFilters() : lf)
     }
-  }, [metadata?.apiDashboards])
+  }, [JSON.stringify(widgets)])
 
   useEffect(() => {
     if (!!globalFilters) {
