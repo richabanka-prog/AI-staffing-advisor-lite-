@@ -81,9 +81,9 @@ export const hiringPipelineConfig = {
         type: "number"
       },
       {
-        "title": "Active candidates",
-        key: "Active Candidates",
-        // type: "percentage"
+        "title": "Percentage of active candidates",
+        key: "Active Candidate Percent",
+        type: "percentage"
       },
       {
         "title": "Average time in stage",

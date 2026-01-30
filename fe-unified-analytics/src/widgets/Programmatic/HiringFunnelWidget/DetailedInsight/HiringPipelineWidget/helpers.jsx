@@ -3,10 +3,8 @@ import { RightAlign } from "./styles";
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../../../utils/helpers";
 import { parseSecondsForLabel } from '../../../../../utils/dateHelpers';
 
-const formatPercentage = (value, total) => {
-  if (!total || total === 0) return "0%";
-  const percentage = (value / total) * 100;
-  return `${Math.round(percentage)}%`;
+export const isNullOrUndefined = (value) => {
+  return value === null || value === undefined;
 };
 
 export const parseTableData = (data, config) => {
@@ -26,11 +24,11 @@ export const parseTableData = (data, config) => {
       const value = dataRow[column.key];
       
       if (column.type === "time") {
-        row[stageName] = parseSecondsForLabel(value);
+        row[stageName] = isNullOrUndefined(value) ? "-" : parseSecondsForLabel(value);
       } else if (column.type === "number") {
-        row[stageName] = formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
-      } else if (column.key === "Active Candidates") {
-        row[stageName] = formatPercentage(value, totalCandidates);
+        row[stageName] = isNullOrUndefined(value) ? "-" : formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 0);
+      } else if (column.type === "percentage") {
+        row[stageName] = isNullOrUndefined(value) ? "-" : `${formatNumberThousandSeparatedWithoutCurrency(value, "standard", 0, 2)}%`;
       } else {
         row[stageName] = value;
       }
