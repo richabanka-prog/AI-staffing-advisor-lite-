@@ -12,6 +12,7 @@ import ApplicantOverviewWidget from "../../widgets/Programmatic/HiringFunnelWidg
 import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
 
 const FUNNEL_WIDGET_IDENTIFIER = "sales_demo_historic_hiring_funnel"
+const PIPELINE_WIDGET_IDENTIFIER = "sales_demo_current_hiring_pipeline"
 
 export const DOWNLOAD_FORMAT_OPTIONS = [
   {
@@ -156,13 +157,16 @@ export const buildQueryKeyForWidget = ({
     return acc
   }, {})
 
-  if (widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER)) {
+  if (widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER) || widgetId.startsWith(PIPELINE_WIDGET_IDENTIFIER)) {
     if (!filters?.hiringFunnelFilter) return null
     const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
     rows.forEach((row, index) => {
       filterMap[`row${index + 1}`] = filters[row]
     })
     filterMap["statSelection"] = filters?.hiringFunnelFilter
+    if (filters?.sortOrder) {
+      filterMap["sortOrder"] = filters.sortOrder
+    }
   }
 
   const identifier = (() => {
@@ -205,7 +209,7 @@ export const buildPayloadForWidget = ({
     }
     return acc
   }, {})
-  if (widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER)) {
+  if (widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER) || widgetId.startsWith(PIPELINE_WIDGET_IDENTIFIER)) {
     if (!filters?.hiringFunnelFilter) return null
     const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
     rows.forEach((row, index) => {

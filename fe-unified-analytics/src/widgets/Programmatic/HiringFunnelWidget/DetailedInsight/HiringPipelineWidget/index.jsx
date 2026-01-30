@@ -17,16 +17,18 @@ import WidgetEmptyState from "../../../../../components/common/WidgetEmptyState"
 import WidgetDownload from "../../../../../components/common/WidgetDownload";
 import { parseStatsData, getRowColorClass, getColumns, parseTableData } from "./helpers";
 
-const HiringPipelineWidget = ({ data, config, onDownload }) => {
+const HiringPipelineWidget = ({ data, config, filters, onDownload }) => {
   const [page, setPage] = useState(1);
 
+  const sortOrder = filters?.sortOrder?.split(",").filter(Boolean) || [];
+
   const tableData = useMemo(() => {
-    return parseTableData(data, config);
-  }, [data, config]);
+    return parseTableData(data, config, sortOrder);
+  }, [data, config, sortOrder]);
 
   const columns = useMemo(() => {
-    return getColumns({ data: tableData, config });
-  }, [tableData, config]);
+    return getColumns({ data: tableData, config, sortOrder });
+  }, [tableData, config, sortOrder]);
 
   const stats = useMemo(() => {
     return parseStatsData({ data, config });

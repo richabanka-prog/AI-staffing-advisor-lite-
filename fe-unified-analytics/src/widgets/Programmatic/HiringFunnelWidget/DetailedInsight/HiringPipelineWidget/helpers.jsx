@@ -7,19 +7,34 @@ export const isNullOrUndefined = (value) => {
   return value === null || value === undefined;
 };
 
-export const parseTableData = (data, config) => {
+export const parseTableData = (data, config, sortOrder = []) => {
   if (!data?.length || !config?.table?.columns) return [];
   
   const stageColumn = config.table.columns[0];
   const stageKey = stageColumn?.key;
-  const stageNames = data.map(row => row[stageKey]);
+  
+  // Sort data based on sortOrder if provided
+  let sortedData = [...data];
+  if (sortOrder.length > 0) {
+    sortedData = sortedData.sort((a, b) => {
+      const aIndex = sortOrder.indexOf(a[stageKey]);
+      const bIndex = sortOrder.indexOf(b[stageKey]);
+      // Items not in sortOrder go to the end
+      if (aIndex === -1 && bIndex === -1) return 0;
+      if (aIndex === -1) return 1;
+      if (bIndex === -1) return -1;
+      return aIndex - bIndex;
+    });
+  }
+  
+  const stageNames = sortedData.map(row => row[stageKey]);
   const metricColumns = config.table.columns.slice(1);
-  const totalCandidates = data.reduce((sum, row) => sum + (parseFloat(row["Candidates"]) || 0), 0);
+  const totalCandidates = sortedData.reduce((sum, row) => sum + (parseFloat(row["Candidates"]) || 0), 0);
   
   const rows = metricColumns.map(column => {
     const row = { metric: column.title };
     
-    data.forEach((dataRow, index) => {
+    sortedData.forEach((dataRow, index) => {
       const stageName = stageNames[index];
       const value = dataRow[column.key];
       
@@ -41,9 +56,10 @@ export const parseTableData = (data, config) => {
   return rows;
 };
 
-export const getColumns = ({ data, config }) => {
+export const getColumns = ({ data, config, sortOrder = [] }) => {
   if (!data?.length || !config?.table?.columns) return [];
   
+  // stageNames are already sorted in parseTableData based on sortOrder
   const stageNames = data._stageNames || [];
   
   const columns = [

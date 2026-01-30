@@ -236,7 +236,7 @@ export const HiringAnalytics = () => {
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
                               config={configs[widget.widgetId]}
-                              filters={widget.filters}
+                              filters={combinedFilters}
                               onFilterChange={widget.onFilterChange}
                               onDownload={widget.widgetId !== "filter-widget" ? () => {
                                 toggleDownloadPopup(true)
@@ -290,7 +290,7 @@ export const HiringAnalytics = () => {
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
                               config={configs[widget.widgetId]}
-                              filters={widget.filters}
+                              filters={combinedFilters}
                               onFilterChange={widget.onFilterChange}
                               onDownload={widget.widgetId !== "filter-widget" ? () => {
                                 toggleDownloadPopup(true)
@@ -316,7 +316,7 @@ export const HiringAnalytics = () => {
                           <widget.Component
                             data={widgetDataMap[widget.widgetId]}
                             config={configs[widget.widgetId]}
-                            filters={widget.filters}
+                            filters={combinedFilters}
                             onFilterChange={widget.onFilterChange}
                             onDownload={widget.widgetId !== "filter-widget" ? () => {
                               toggleDownloadPopup(true)
