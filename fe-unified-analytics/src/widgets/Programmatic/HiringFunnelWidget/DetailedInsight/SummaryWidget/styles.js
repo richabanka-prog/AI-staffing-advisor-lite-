@@ -61,6 +61,10 @@ export const MetricChange = styled.div`
         return '#059669';
       case 'negative':
         return '#DC2626';
+      case 'positiveTime':
+        return '#DC2626';
+      case 'negativeTime':
+        return '#059669';
       default:
         return '#6B7280';
     }
