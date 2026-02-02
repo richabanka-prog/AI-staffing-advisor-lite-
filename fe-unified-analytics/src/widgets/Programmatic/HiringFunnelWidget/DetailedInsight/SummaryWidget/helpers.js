@@ -3,6 +3,7 @@ import {
   formatUAData,
   formatNumberThousandSeparatedWithoutCurrency 
 } from "../../../../../utils/helpers";
+import { parseDaysForLabel } from "../../../../../utils/dateHelpers";
 
 const getTrendType = ({ diffValue, isReverse }) => {
   if (diffValue === 0) return 'neutral';
@@ -33,8 +34,12 @@ const getDescriptionFields = ({ diff, diffValue, isReverse }) => {
   return { change: "", trendType: 'neutral' };
 };
 
-const getFormattedValue = ({ value, metricKey, suffix }) => {
+const getFormattedValue = ({ value, metricKey, suffix, type }) => {
   if (value === null || value === undefined) return "N/A";
+
+  if (type === "days") {
+    return parseDaysForLabel(value);
+  }
   
   if (suffix) {
     const formattedNum = formatNumberThousandSeparatedWithoutCurrency(value);
@@ -60,7 +65,8 @@ export const parseData = ({ data, config }) => {
     const formattedValue = getFormattedValue({
       value,
       metricKey: metric.metricKey,
-      suffix: metric.suffix
+      suffix: metric.suffix,
+      type: metric.type
     });
     
     const descriptionFields = getDescriptionFields({
