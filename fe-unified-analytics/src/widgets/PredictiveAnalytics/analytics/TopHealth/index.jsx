@@ -23,6 +23,7 @@ import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 
 import { METRICS, parseTopHealthEntities } from './helpers';
 import { HEALTH_ICON_MAP } from '../../../../pages/PredictiveAnalytics/constants';
+import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 const TopHealth = ({
   data,
@@ -79,7 +80,7 @@ const TopHealth = ({
           )
         }
         {
-          !clients?.length && <WidgetEmptyState />
+          !clients?.length && <EmptyStateWithSVG />
         }
       </Body>
     </TopHealthContainer>

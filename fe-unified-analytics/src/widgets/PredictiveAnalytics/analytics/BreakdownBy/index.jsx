@@ -17,6 +17,7 @@ import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 import SearchBox from '../../../../components/common/SearchBox';
 
 import { constructChart } from './helpers';
+import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -166,7 +167,7 @@ const BreakdownBy = ({
         }
         {
           !data?.length && (
-            <WidgetEmptyState />
+            <EmptyStateWithSVG />
           )
         }
       </Body>

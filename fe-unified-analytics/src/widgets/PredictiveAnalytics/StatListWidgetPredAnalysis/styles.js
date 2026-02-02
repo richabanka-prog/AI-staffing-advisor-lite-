@@ -5,15 +5,16 @@ export const StatListWidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-radius: 10px;
+  border-radius: 12px;
+  border: 1px solid #E2E6F1;
   overflow: hidden;
 `;
 
 export const Header = styled.div`
   padding: 12px 24px;
   border-bottom: 1px solid #E2E6F1;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  // border-top-left-radius: 12px;
+  // border-top-right-radius: 12px;
 `;
 
 export const ContentWrapper = styled.div`

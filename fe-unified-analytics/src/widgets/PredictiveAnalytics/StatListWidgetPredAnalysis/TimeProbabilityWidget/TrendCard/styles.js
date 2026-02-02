@@ -6,7 +6,8 @@ export const TrendCardContainer = styled.div`
   justify-content: space-between;
   align-items: center;
   padding: 0;
-  gap:108px;
+  width:100%;
+  // gap:108px;
 `;
 
 export const LeftSection = styled.div`
@@ -14,14 +15,13 @@ export const LeftSection = styled.div`
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  flex: 1;
+  // flex: 1;
 `;
 export const RightSection = styled.div`
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex-shrink: 0;
-  min-width: 100px;
 `;
 
 export const Subheading = styled.h4`
@@ -64,8 +64,8 @@ export const ChangeText = styled.span`
 `;
 
 export const ChartWrapper = styled.div`
-  width: 100px;
-  height: 56px;
+  width: 156px;
+  height: 86px;
   .highcharts-container {
     overflow: visible !important;
   }

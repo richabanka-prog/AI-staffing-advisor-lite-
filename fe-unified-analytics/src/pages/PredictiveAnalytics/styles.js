@@ -19,9 +19,14 @@ export const PredictiveAnalyticsContainer = styled.div`
 
 export const TabsContainer = styled.div`
   display: flex;
-  gap: 1rem;
+  justify-content: space-between;
   border-bottom: 1px solid #E2E8F0;
 `;
+
+export const TabsWrapper = styled.div`
+  display: flex;
+  gap: 1rem;
+`
 
 export const Tab = styled.button`
   font-size: 14px;
@@ -33,6 +38,11 @@ export const Tab = styled.button`
   font-weight: ${props => props.isActive ? '600' : '400'};
   border-bottom: ${props => props.isActive ? '2px solid #303F9F' : 'none'};
 `;
+
+export const SettingPersonaWrapper = styled.div`
+  display: flex;
+  gap: 1rem;
+`
 
 export const Body = styled.div`
   height: 100%;

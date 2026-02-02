@@ -6,7 +6,7 @@ import { formatDateForWidget } from "../../../../utils/dateHelpers";
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
-    [0, "#0EA5E9"],
+    [0, "#E8EAF6"],
     [1, "#FFFFFF00"],
   ],
 };
@@ -27,8 +27,8 @@ const constructMiniChart = (data, config) => {
   return {
     chart: {
       type: "area",
-      height: 56,
-      width: 100,
+      height: 84,
+      width: 156,
       margin: [2, 0, 2, 0],
       backgroundColor: "transparent",
     },
@@ -54,12 +54,15 @@ const constructMiniChart = (data, config) => {
       labels: {
         enabled: false,
       },
-      lineWidth: 0,
-      tickLength: 0,
-      visible: false,
+      // lineWidth: 0,
+      // tickLength: 0,
+      // visible: false,
+      lineColor: "#C5CAE9",
+        lineWidth: 1,
+        tickLength: 0,
     },
     tooltip: {
-      enabled: false,
+      // enabled: true,
       // useHTML: true,
       // backgroundColor: "rgba(31, 31, 31, 0.9)",
       // formatter: function () {
@@ -71,6 +74,19 @@ const constructMiniChart = (data, config) => {
       //     <ChartTooltip title={formattedDate} label={label} value={value} />
       //   );
       // },
+
+      style: {
+        opacity: 1,
+        fontSize: "10px",
+        zIndex: 999
+      },
+      shape: "callout",
+      formatter: function () {
+        const formattedDate = formatDateForWidget(this.x);
+        const label = config.title;
+        const value = formatPredictiveMetrics({ value: this.y, column: label });
+        return `${formattedDate}<br/> <b>${label}: ${value}</b>`;
+      },
     },
     legend: {
       enabled: false,
@@ -101,7 +117,7 @@ const constructMiniChart = (data, config) => {
           y: parseFloat(item[config.key]),
         })),
         color: gradient,
-        lineColor: "#2196F3",
+        lineColor: "#303F9F",
       },
     ],
   };

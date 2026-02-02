@@ -5,6 +5,7 @@ import ChartTooltip from "../../../components/common/ChartTooltip";
 import { formatPredictiveMetrics } from "../../../utils/predictiveAnalyticsFormatters"
 import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers"
 
+
 const gradient = {
   linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
   stops: [
@@ -13,7 +14,17 @@ const gradient = {
   ],
 };
 
-const constructChart = (data, config) => {
+const gradientPrimary = {
+  linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
+  stops: [
+    [0, "#E8EAF6"],
+    [1, "#FFFFFF00"],
+  ],
+};
+
+const constructChart = (data, config  ) => {
+  const colorChart = config?.showPrimaryGradient ? gradientPrimary : gradient
+  const lineColor = config?.showPrimaryGradient ? "#303F9F" :"#388E3C"
   if (!data?.length || !config) return null;
 
   const parsedData = (() => {
@@ -54,26 +65,31 @@ const constructChart = (data, config) => {
         labels: {
           enabled: false
         },
-        lineColor: "rgba(0, 0, 0, 0.12)",
+        lineColor: "#C5CAE9",
         lineWidth: 1,
         tickLength: 0,
       }
     ],
     tooltip: {
       useHTML: true,
-      backgroundColor: "rgba(31, 31, 31, 0.9)",
+      style:{
+        fontSize: "10px",
+        fontFamily: "San Francisco"
+      },
       formatter: function () {
         const formattedDate = formatDateForWidget(this.x);
         const label = this.series.name
         const value = formatPredictiveMetrics({ value: this.y, column: label })
 
-        return renderToStaticMarkup(
-          <ChartTooltip
-            title={formattedDate}
-            label={label}
-            value={value}
-          />
-        );
+        return `${formattedDate}<br/> <b>${label}: ${value}</b>`
+
+        // return renderToStaticMarkup(
+        //   <ChartTooltip
+        //     title={formattedDate}
+        //     label={label}
+        //     value={value}
+        //   />
+        // );
       },
     },
     "legend": {
@@ -98,7 +114,8 @@ const constructChart = (data, config) => {
           x: Date.parse(item[config.dateKey]),
           y: parseFloat(item[config.key])
         })),
-        "color": gradient
+        "color": colorChart,
+        lineColor : lineColor
       }
     ]
   }
@@ -172,7 +189,7 @@ const parseDiff = (data, config) => {
 
 export const parseStat = ({
   data,
-  config
+  config ,
 }) => {
   if (!data?.length || !config) return null
 

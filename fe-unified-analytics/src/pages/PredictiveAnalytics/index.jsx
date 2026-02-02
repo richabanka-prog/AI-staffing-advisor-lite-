@@ -19,6 +19,8 @@ import {
   Tab,
   Body,
   EmptyContainer,
+  TabsWrapper,
+  SettingPersonaWrapper,
 } from "./styles";
 
 import Analytics from "./pages/Analytics";
@@ -339,6 +341,7 @@ const PredictiveAnalytics = () => {
             </div>
             </div>
             <TabsContainer>
+              <TabsWrapper>
               {
                 TABS.map((tab, index) => (
                   <Tab
@@ -358,9 +361,13 @@ const PredictiveAnalytics = () => {
                   </Tab>
                 ))
               }
+              </TabsWrapper>
+              <SettingPersonaWrapper>
               {
-                activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
-                  <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
+                // activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
+                  isInnerGroup && showPersonaSelectionDropdown && (
+
+                  // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
                     <PersonaSelectionDropdown
                       recruiters={recruiters}
                       managers={managers}
@@ -368,15 +375,15 @@ const PredictiveAnalytics = () => {
                       selectedPersonaType={selectedPersonaType}
                       selectedPersona={selectedPersona}
                     />
-                  </div>
+                  // </div>
                 )
               }
               {
                 !!canUpdatePredictiveAnalyticsSettings && (
                   <Tab
-                    style={{
-                      marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
-                    }}
+                    // style={{
+                    //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
+                    // }}
                     isActive={isSettings}
                     onClick={() => {
                       const params = Object.fromEntries([...searchParams]);
@@ -398,6 +405,7 @@ const PredictiveAnalytics = () => {
                   </Tab>
                 )
               }
+              </SettingPersonaWrapper>
             </TabsContainer>
             <Body>
               {

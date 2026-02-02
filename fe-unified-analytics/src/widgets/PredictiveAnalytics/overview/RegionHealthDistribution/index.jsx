@@ -16,6 +16,7 @@ import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
 import { RISK_LABEL_MAP, FILL_PROBABILITY_LABEL_MAP } from "../../../../pages/PredictiveAnalytics/constants";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 // Helper function to get proper label from either risk or probability maps
 const getLabel = (value) => {
@@ -151,7 +152,7 @@ const RegionHealthDistribution = ({
           )
         }
         {
-          (!chartOptions && !data?.length) && <WidgetEmptyState />
+          (!chartOptions && !data?.length) && <EmptyStateWithSVG />
         }
         {
           !!chartOptions && (

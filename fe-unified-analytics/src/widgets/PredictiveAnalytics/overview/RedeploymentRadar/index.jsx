@@ -43,11 +43,13 @@ import {
   CurrentRoleTitle,
   CurrentRoleClient,
   EmptyStateContainer,
+  ColumnValueCategory
 } from "./styles";
 
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 import Icon from "../../../../components/common/Icon";
 import Tooltip from "../../../../components/common/Tooltip";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 // Helper function to format date from YYYY-MM-DD to MM/DD/YYYY
 const formatDate = (dateString) => {
@@ -173,7 +175,7 @@ const RedeploymentRadarWidget = ({ data, config }) => {
     if (!redeploymentData?.length) {
       return (
         <EmptyStateContainer>
-          <WidgetEmptyState />
+          <EmptyStateWithSVG />
         </EmptyStateContainer>
       );
     }
@@ -200,24 +202,32 @@ const RedeploymentRadarWidget = ({ data, config }) => {
                   <RoleLabel>Current Role</RoleLabel>
                   <RoleTitle title={getTooltipTitle(item.currentRole?.title)}>{item.currentRole?.title || 'N/A'}</RoleTitle>
                   <RoleMeta>
-                    <RoleMetaText title={getTooltipTitle(item.currentRole?.category)}>{item.currentRole?.category || 'N/A'}</RoleMetaText>
+                    <Tooltip text={getTooltipTitle(item.currentRole?.category)} position="right">
+                      <RoleMetaText >{item.currentRole?.category || 'N/A'}</RoleMetaText>
+                    </Tooltip>
                     <Separator />
-                    <RoleMetaText title={getTooltipTitle(item.currentRole?.client)}>{item.currentRole?.client || 'N/A'}</RoleMetaText>
+                    <Tooltip text={getTooltipTitle(item.currentRole?.client)} position="right">
+                    <RoleMetaText >{item.currentRole?.client || 'N/A'}</RoleMetaText>
+                    </Tooltip>
                   </RoleMeta>
                 </RoleInfo>
                 <RecruiterLabel>Recruiter : <RecruiterInfo title={getTooltipTitle(item.currentRole?.recruiter)}>{item.currentRole?.recruiter || 'N/A'}</RecruiterInfo></RecruiterLabel>
               </SectionContainer>
               <ArrowIconContainer>
-                <Icon name="arrow-right" width={24} height={24} />
+                <Icon name="arrow-full-right" width={16} height={16} style={{ filter: 'brightness(0)' }} />
               </ArrowIconContainer>
               <SectionContainer>
                 <RoleInfo>
                   <RoleLabel>Suggested Re-assignment</RoleLabel>
                   <RoleTitle title={getTooltipTitle(item.suggestedReassignment?.title)}>{item.suggestedReassignment?.title || 'N/A'}</RoleTitle>
                   <RoleMeta>
-                    <RoleMetaText title={getTooltipTitle(item.suggestedReassignment?.category)}>{item.suggestedReassignment?.category || 'N/A'}</RoleMetaText>
+                    <Tooltip text={getTooltipTitle(item.suggestedReassignment?.category)} position="right">
+                      <RoleMetaText title={getTooltipTitle(item.suggestedReassignment?.category)}>{item.suggestedReassignment?.category || 'N/A'}</RoleMetaText>
+                    </Tooltip>
                     <Separator />
+                    <Tooltip text={getTooltipTitle(item.suggestedReassignment?.client)} position="right">
                     <RoleMetaText title={getTooltipTitle(item.suggestedReassignment?.client)}>{item.suggestedReassignment?.client || 'N/A'}</RoleMetaText>
+                    </Tooltip>
                   </RoleMeta>
                 </RoleInfo>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -236,7 +246,7 @@ const RedeploymentRadarWidget = ({ data, config }) => {
     if (!assignmentEndData?.length) {
       return (
         <EmptyStateContainer>
-          <WidgetEmptyState />
+          <EmptyStateWithSVG />
         </EmptyStateContainer>
       );
     }
@@ -269,7 +279,9 @@ const RedeploymentRadarWidget = ({ data, config }) => {
               </NameColumn>
               <RightColumnsContainer>
                 <CategoryColumn>
-                  <ColumnValue title={getTooltipTitle(item.jobCategory)}>{item.jobCategory}</ColumnValue>
+                  <Tooltip text={getTooltipTitle(item.jobCategory)} position="top">
+                  <ColumnValueCategory title={getTooltipTitle(item.jobCategory)}>{item.jobCategory}</ColumnValueCategory>
+                  </Tooltip>
                 </CategoryColumn>
                 <DateColumn>
                   <ColumnValue>{item.endDate}</ColumnValue>
@@ -284,7 +296,7 @@ const RedeploymentRadarWidget = ({ data, config }) => {
             <AssignmentEndDetails>
               <RoleLabel>Current Role</RoleLabel>
               <CurrentRoleTitle title={getTooltipTitle(item.currentRole?.title)}>
-                {item.currentRole?.title || 'N/A'} <CurrentRoleClient title={getTooltipTitle(item.currentRole?.client)}>@{item.currentRole?.client || 'N/A'}</CurrentRoleClient>
+                {item.currentRole?.title || 'N/A'} <CurrentRoleClient title={getTooltipTitle(item.currentRole?.client)}>@&nbsp;{item.currentRole?.client || 'N/A'}</CurrentRoleClient>
               </CurrentRoleTitle>
               <RecruiterLabel>From Recruiter <RecruiterInfo title={getTooltipTitle(item.recruiter)}>{item.recruiter || 'N/A'}</RecruiterInfo></RecruiterLabel>
             </AssignmentEndDetails>

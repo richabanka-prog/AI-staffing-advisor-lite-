@@ -82,7 +82,8 @@ export const CONFIG = {
   parseFromPrevCurrent: true,
   type: "average",
   diffType: "reverse",
-  dynamicTitle: true
+  dynamicTitle: true,
+  showPrimaryGradient : true
 }
 
 export const RISKY_POSITIONS_CONFIG_MAP = {

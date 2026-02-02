@@ -82,7 +82,8 @@ export const CONFIG = {
   parseFromPrevCurrent: true,
   type: "average",
   diffType: "normal",
-  dynamicTitle: true
+  dynamicTitle: true,
+  showPrimaryGradient: true
 }
 
 export const ACTIVE_JOBS_CONFIG_MAP = {

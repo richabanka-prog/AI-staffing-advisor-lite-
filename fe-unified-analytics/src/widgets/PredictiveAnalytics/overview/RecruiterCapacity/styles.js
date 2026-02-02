@@ -286,10 +286,10 @@ export const BandwidthColumn = styled.div`
 export const Badge = styled.div`
   padding: 2px 12px;
   background: ${props => {
-    if (props.type === "overloaded") return "#FFEBEE";
-    if(props.type === "stretched") return "#FFF3E0"
-    if (props.type === "underutilized") return "#EFF3F8";
-    if (props.type === "optimal") return "#E8F5E9";
+    if (props.type === "Overloaded") return "#FFEBEE";
+    if(props.type === "Stretched") return "#FFF3E0"
+    if (props.type === "Underutilized") return "#EFF3F8";
+    if (props.type === "Optimal") return "#E8F5E9";
     return "#E8F5E9";
   }};
   border-radius: 100px;
@@ -302,9 +302,9 @@ export const Badge = styled.div`
 
 export const BadgeText = styled.span`
   color: ${props => {
-    if (props.type === "overloaded") return "#E35141";
-    if(props.type === "stretched") return "#E65100";
-    if (props.type === "underutilized") return "#718096";
+    if (props.type === "Overloaded") return "#E35141";
+    if(props.type === "Stretched") return "#E65100";
+    if (props.type === "Underutilized") return "#718096";
     if (props.type === "Optimal") return "#388E3C";
     return "#388E3C";
   }};

@@ -140,6 +140,7 @@ export const ActionsList = styled.div`
 `;
 
 export const ActionCard = styled.div`
+  cursor: pointer;
   align-self: stretch;
   padding: 16px;
   border-radius: 8px;
@@ -150,7 +151,13 @@ export const ActionCard = styled.div`
   align-items: flex-start;
   gap: 12px;
   display: flex;
+  transition: box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  }
 `;
+
 
 export const ActionCardHeader = styled.div`
   align-self: stretch;
@@ -203,13 +210,23 @@ export const ViewDetailsText = styled.span`
   line-height: 20px;
 `;
 
-export const ActionCardContent = styled.div`
-  align-self: stretch;
+export const ActionCardContentContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+`;
+export const ActionCardContentLeft = styled.div`
+  display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 8px;
+  gap: 4px;
+`;
+export const ActionCardContentRight = styled.div`
   display: flex;
+  justify-content: flex-end;
+  align-items: center;
 `;
 
 export const ActionTitle = styled.div`
@@ -218,6 +235,7 @@ export const ActionTitle = styled.div`
   font-weight: 600;
   line-height: 24px;
 `;
+
 
 export const ActionDescription = styled.div`
   color: #718096;
