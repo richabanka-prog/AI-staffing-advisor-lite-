@@ -158,15 +158,13 @@ export const buildQueryKeyForWidget = ({
   }, {})
 
   if (widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER) || widgetId.startsWith(PIPELINE_WIDGET_IDENTIFIER)) {
-    if (!filters?.hiringFunnelFilter) return null
+    if (filters?.hiringFunnelFilter) {
+      filterMap["statSelection"] = filters.hiringFunnelFilter
+    }
     const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
     rows.forEach((row, index) => {
       filterMap[`row${index + 1}`] = filters[row]
     })
-    filterMap["statSelection"] = filters?.hiringFunnelFilter
-    if (filters?.sortOrder) {
-      filterMap["sortOrder"] = filters.sortOrder
-    }
   }
 
   const identifier = (() => {
@@ -210,28 +208,14 @@ export const buildPayloadForWidget = ({
     return acc
   }, {})
   if (widgetId.startsWith(FUNNEL_WIDGET_IDENTIFIER) || widgetId.startsWith(PIPELINE_WIDGET_IDENTIFIER)) {
-    if (!filters?.hiringFunnelFilter) return null
+    if (filters?.hiringFunnelFilter) {
+      filterMap["statSelection"] = filters.hiringFunnelFilter
+    }
     const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
     rows.forEach((row, index) => {
       filterMap[`row${index + 1}`] = filters[row]
     })
-    filterMap["statSelection"] = filters?.hiringFunnelFilter
   }
-
-  // ADDITIONAL_FILTERS.forEach((item) => {
-  //   if (filters[item.globalKey]) {
-  //     filterMap[item.localKey] = filters[item.globalKey]
-  //   }
-  // })
-
-  const rows = Object.keys(filters).filter(key => key.startsWith("row") && !!filters[key])
-  rows.forEach((row, index) => {
-    filterMap[`row${index + 1}`] = filters[row]
-  })
-
-  // if (type === "filter") {
-  //   filterMap["widgetFilter"] = FILTER_WIDGET_IDENTIFIER
-  // }
 
   return {
     filters: filterMap,

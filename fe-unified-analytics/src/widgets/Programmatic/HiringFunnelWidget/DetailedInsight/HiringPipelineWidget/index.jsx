@@ -20,7 +20,7 @@ import { parseStatsData, getRowColorClass, getColumns, parseTableData } from "./
 const HiringPipelineWidget = ({ data, config, filters, onDownload }) => {
   const [page, setPage] = useState(1);
 
-  const sortOrder = filters?.sortOrder?.split(",").filter(Boolean) || [];
+  const sortOrder = filters?.hiringFunnelFilter?.split(",").filter(Boolean) || [];
 
   const tableData = useMemo(() => {
     return parseTableData(data, config, sortOrder);
