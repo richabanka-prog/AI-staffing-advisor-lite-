@@ -30,7 +30,7 @@ const CopilotPromo = ({
     <PromoContainer>
       {onClose && (
         <CloseButton onClick={onClose} aria-label="Close">
-          <Icon name="close" width="12" height="12" style={{ cursor: 'pointer' }} onClick={onClose} />
+          <Icon name="close" width="12" height="12" style={{ cursor: 'pointer' }} />
         </CloseButton>
       )}
 
