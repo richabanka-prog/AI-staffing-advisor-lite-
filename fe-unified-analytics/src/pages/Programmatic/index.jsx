@@ -330,7 +330,8 @@ export const Programmatic = ({
 
   useEffect(() => {
     const canShowCopilotPromo = (() => {
-      const seenCopilotPromo = JSON.parse(getItemFromLocalStorage(SEEN_COPILOT_PROMO_LS_KEY) || "{}")
+      const seenCopilotPromo = JSON.parse(getItemFromLocalStorage(SEEN_COPILOT_PROMO_LS_KEY) || "{}") || {}
+      console.log({ seenCopilotPromo })
       return !Object.keys(seenCopilotPromo)?.length || !seenCopilotPromo.seen
     })()
     if (canShowCopilotPromo) {
@@ -491,10 +492,13 @@ export const Programmatic = ({
               onClose={() => {
                 toggleCopilotPromo(false)
                 const seen = JSON.parse(getItemFromLocalStorage(SEEN_COPILOT_PROMO_LS_KEY) || "{}") || {}
+                console.log({ seen })
                 if (!seen.seen) {
                   if (seen.count === 1) {
+                    console.log("setting seen to true")
                     setItemInLocalStorage(SEEN_COPILOT_PROMO_LS_KEY, JSON.stringify({ seen: true }))
                   } else if (!seen.count) {
+                    console.log("setting seen to false and count to 1")
                     setItemInLocalStorage(SEEN_COPILOT_PROMO_LS_KEY, JSON.stringify({ seen: false, count: 1 }))
                   }
                 }
