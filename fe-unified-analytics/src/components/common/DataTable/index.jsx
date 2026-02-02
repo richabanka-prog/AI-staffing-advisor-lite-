@@ -34,7 +34,8 @@ const DataTable = ({
   onPinnedColumnsChange,
   tableContainerStyle = {},
   tableAdditionalWidth = 0,
-  isLoading = false
+  isLoading = false,
+  emptyStateWithSVG = false 
 }) => {
   // const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -269,12 +270,13 @@ const DataTable = ({
             (!table.getRowModel().rows.length && !isLoading) && (
               <tr>
                 <td colSpan={columns.length}>
+                {emptyStateWithSVG?<EmptyContainer>
+                <EmptyStateWithSVG/>
+              </EmptyContainer>
+              :
                 <EmptyContainer>
-                  <EmptyStateWithSVG/>
-                </EmptyContainer>
-                  {/* <EmptyContainer>
-                    <EmptyText />
-                  </EmptyContainer> */}
+                  <EmptyText />
+                </EmptyContainer>}
                 </td>
               </tr>
             )
