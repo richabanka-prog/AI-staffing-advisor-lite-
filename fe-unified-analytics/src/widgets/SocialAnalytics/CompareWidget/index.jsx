@@ -23,7 +23,6 @@ import Download from "../../../components/common/WidgetDownload";
 import DropdownWithMultiSelect from "../../../components/common/DropdownWithMultiSelect";
 
 import {
-  DEVICE_SIZES_PX,
   MIXPANEL_ATTRIBUTES_KEY,
 } from "../../../constants/AppConstants";
 import { constructChart, getLegend, getLegendOption, normaliseData } from "./helpers";
