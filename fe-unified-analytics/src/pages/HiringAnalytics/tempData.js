@@ -27,7 +27,7 @@ export const summaryConfig = {
       diffKey: "Time to Hire Diff",
       type: "days",
       showTrend: true,
-      diffType: "normal",
+      diffType: "reverse",
       showIcon: true,
     },
     {
