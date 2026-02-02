@@ -1,3 +1,4 @@
+
 import styled, { css } from 'styled-components';
 import { Base } from '../../../../components/common/Switch/styles';
 
@@ -6,7 +7,7 @@ export const Container = styled.div`
   flex-direction: column;
   gap: 20px;
   flex: 1;
-  height: calc(100% - 5rem);
+  height: calc(100% - 7rem);
 `;
 export const TopHeader = styled.div`
   
@@ -24,7 +25,6 @@ export const FiltersContainer = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px solid #E2E8F0;
 `;
 
 export const RightContainer = styled.div`
@@ -52,16 +52,15 @@ export const Tab = styled.button`
   font-weight: 500;
   color: #3D4759;
   padding: 4px 12px;
-  // border-radius: 100px;
-  // border: 1px solid #E2E8F0;
+  border-radius: 100px;
+  border: 1px solid #E2E8F0;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
   white-space: nowrap;
     ${({ selected }) => selected && css`
-      // background:#C5CAE9;
+      background:#C5CAE9;
       color: #303F9F;
       font-weight: 600;
-      border-bottom: 2px solid #303F9F;
     `}
     .tab-count {
     color: #B0B0B0;
@@ -80,7 +79,6 @@ export const EmptyContainer = styled.div`
 `;
 
 export const Body = styled.div`
-background: #FFFFFF;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -88,22 +86,17 @@ background: #FFFFFF;
   height: 100%;
   min-height: 60vh;
   overflow-y: auto;
-  border: 1px solid #E2E8F0;
-  border-radius: 1rem;
-  padding: 1rem;
-  overflow-y: hidden;
-
 `;
 
 export const CardList = styled.div`
-  
+  background: #FFFFFF;
   padding: 1rem;
+  border-radius: 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   flex: 1;
-  overflow-y: auto;
-  
+  border: 1px solid #E2E8F0;
 
 `;
 
@@ -142,7 +135,7 @@ export const CardContent = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 6px;
 `;
 
 export const CardTitle = styled.div`
@@ -160,7 +153,7 @@ export const CardDescription = styled.div`
 export const CardTag = styled.div`
   display: inline-block;
   padding: 2px 10px;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
   align-self: flex-start;
@@ -168,7 +161,6 @@ export const CardTag = styled.div`
   color: ${({ color }) => color};
   white-space: nowrap;
 `;
-
 
 export const InfoContainer = styled.div`
   display: flex;
