@@ -64,7 +64,7 @@ const CopilotPromo = ({
             ))
           }
         </FeaturesContainer>
-        <Button text="Ask Joveo" type="submit" onClick={onAskCopilot} />
+        <Button text="Ask Joveo" type="submit" onClick={onAskCopilot} style={{ marginTop: "1rem" }} />
       </ContentSection>
 
       <PreviewSection>

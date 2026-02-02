@@ -284,7 +284,7 @@ export const HiringAnalytics = () => {
                       row.map((widget) => (
                         (loaders[widget.widgetId] || isFilterDataLoading) ? Load(widget.widgetPosition.width, widget.widgetId) : (
                           <SkeletonContainer
-                            style={{ flex: widget.widgetPosition.width }}
+                            style={{ flex: widget.widgetPosition.width, overflowX: "hidden" }}
                             key={widget.widgetId}
                           >
                             <widget.Component

@@ -12,7 +12,7 @@ export const ContentSection = styled.div`
   padding: 2rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 2rem;
   flex: 1;
 `;
 
@@ -41,7 +41,7 @@ export const NewBadge = styled.div`
 export const HeaderSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 `;
 
 export const Title = styled.h2`
@@ -80,7 +80,7 @@ export const FeatureIconWrapper = styled.div`
 export const FeatureContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.3rem;
 `;
 
 export const FeatureTitle = styled.span`

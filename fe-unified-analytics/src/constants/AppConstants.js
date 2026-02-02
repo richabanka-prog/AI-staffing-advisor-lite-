@@ -700,14 +700,14 @@ export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
 
 export const DEVICE_SIZES_PX = {
   MOBILE_SMALL: 320,
-  MOBILE: 736,
+  MOBILE: 720,
   TABLET: 1024,
   DESKTOP: 2560,
 }
 
 export const SIZES = {
   MOBILE_SMALL: '320px',
-  MOBILE: '736px',
+  MOBILE: '720px',
   TABLET: '1024px',
   DESKTOP: '2560px',
 };
