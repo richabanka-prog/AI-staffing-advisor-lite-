@@ -59,6 +59,7 @@ import {
 import DropdownWithMultiSelect from "../../../../components/common/DropdownWithMultiSelect";
 import { css } from "styled-components";
 import Checkbox from "../../../../components/common/Checkbox";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -236,7 +237,7 @@ const SourceAndFunnelWidget = ({
               </LegendsContainer>
             </>
           )}
-          {!sourceChartOptions && <WidgetEmptyState />}
+          {!sourceChartOptions && <EmptyStateWithSVG />}
         </Body>
         <Separator />
         <Body>
@@ -262,7 +263,7 @@ const SourceAndFunnelWidget = ({
               }
             </div>
             <Checkbox
-              label="Show backfill"
+              label="Show missed events"
               checked={showBackfill}
               onClick={(e) => {
                 toggleBackfill(!showBackfill)

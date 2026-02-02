@@ -18,7 +18,7 @@ const calculateMetricChange = (currentValue, compareValue, diffType) => {
 
   if (current === compare) {
     return {
-      value: "0 from last month",
+      value: `0 % (${Math.abs(Math.round(compareValue))})`,
       icon: null,
     };
   }

@@ -15,6 +15,7 @@ import WidgetEmptyState from "../../../../components/common/WidgetEmptyState/ind
 
 import { parseStatList } from "../helpers.js";
 import { parseTrendStatList } from "./trendHelpers.jsx";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG/index.jsx";
 
 const TimeProbabilityWidget = ({
   data,
@@ -89,7 +90,7 @@ const TimeProbabilityWidget = ({
         )
       }
       {
-        !metrics?.length && <WidgetEmptyState />
+        !metrics?.length && <EmptyStateWithSVG />
       }
     </TimeProbabilityWidgetContainer>
   );

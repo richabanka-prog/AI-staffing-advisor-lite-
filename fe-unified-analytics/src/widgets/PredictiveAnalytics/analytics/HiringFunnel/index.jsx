@@ -18,6 +18,7 @@ import Dropdown from "../../../../components/common/Dropdown";
 import {
   constructChart,
 } from "./helpers";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   left: 0,
@@ -100,7 +101,7 @@ const HiringFunnelWidget = ({
           )
         }
         {
-          !chartOptions && <WidgetEmptyState />
+          !chartOptions && <EmptyStateWithSVG />
         }
       </Body>
     </HiringFunnelContainer>

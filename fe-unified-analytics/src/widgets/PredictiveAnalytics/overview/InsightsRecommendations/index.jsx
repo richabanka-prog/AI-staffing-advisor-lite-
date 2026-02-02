@@ -11,6 +11,7 @@ import Title from '../../../../components/common/Title';
 import Icon from '../../../../components/common/Icon';
 import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 import Card from './Card';
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const InsightsRecommendations = ({
   data,
@@ -43,7 +44,7 @@ const InsightsRecommendations = ({
           ))
         }
         {
-          !data?.length && <WidgetEmptyState />
+          !data?.length && <EmptyStateWithSVG />
         }
       </Body>
     </InsightsRecommendationsContainer>

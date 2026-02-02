@@ -18,6 +18,7 @@ import EmptyText from '../EmptyText';
 import Loader from '../Loader';
 
 import { DATE_SORT_TYPES } from '../../../constants/ReportsConstants';
+import EmptyStateWithSVG from '../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 const DataTable = ({
   data,
@@ -33,7 +34,8 @@ const DataTable = ({
   onPinnedColumnsChange,
   tableContainerStyle = {},
   tableAdditionalWidth = 0,
-  isLoading = false
+  isLoading = false,
+  emptyStateWithSVG = false 
 }) => {
   // const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
@@ -268,9 +270,13 @@ const DataTable = ({
             (!table.getRowModel().rows.length && !isLoading) && (
               <tr>
                 <td colSpan={columns.length}>
-                  <EmptyContainer>
-                    <EmptyText />
-                  </EmptyContainer>
+                {emptyStateWithSVG?<EmptyContainer>
+                <EmptyStateWithSVG/>
+              </EmptyContainer>
+              :
+                <EmptyContainer>
+                  <EmptyText />
+                </EmptyContainer>}
                 </td>
               </tr>
             )

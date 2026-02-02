@@ -18,6 +18,7 @@ import Chart from "../../../../components/common/Chart";
 
 import { constructChart, PLOT_LEGENDS } from "./helpers";
 import { formatPredictiveMetrics } from "../../../../utils/predictiveAnalyticsFormatters";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const Withdrawal = ({ data, config }) => {
   const chartOptions = useMemo(() => {
@@ -49,7 +50,7 @@ const Withdrawal = ({ data, config }) => {
           )
         }
         {
-          !chartOptions && <WidgetEmptyState />
+          !chartOptions && <EmptyStateWithSVG />
         }
       </Body>
     </WithdrawalContainer>

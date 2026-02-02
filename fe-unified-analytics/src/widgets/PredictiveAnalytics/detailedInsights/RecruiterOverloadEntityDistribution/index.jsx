@@ -16,6 +16,7 @@ import Chart from "../../../../components/common/Chart";
 import WidgetEmptyState from "../../../../components/common/WidgetEmptyState";
 
 import { constructChart } from "./helpers";
+import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
 const RecruiterOverloadEntityDistributionChartWidget = ({
   config,
@@ -52,7 +53,7 @@ const RecruiterOverloadEntityDistributionChartWidget = ({
         )
       }
       {(!data || !chartOptions) && (
-        <WidgetEmptyState />
+        <EmptyStateWithSVG />
       )}
     </RecruiterOverloadEntityDistributionChartWidgetContainer>
   );

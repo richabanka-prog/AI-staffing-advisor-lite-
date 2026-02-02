@@ -32,6 +32,7 @@ export const ContentWrapper = styled.div`
 export const StatsContainer = styled.div`
   display: flex;
   flex-direction: row;
+  width:100%;
   gap:24px;
 `;
 

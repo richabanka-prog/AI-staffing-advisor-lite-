@@ -69,7 +69,7 @@ export const SkeletonContainer = styled.div`
   width: 100%;
   height: 100%;
   flex: 1;
-  border-radius: 1rem;
+  border-radius: 12px;
   overflow: hidden;
   background-color: #ffffff;
   min-height: 350px;
@@ -79,6 +79,6 @@ flex: 1;
 display: flex;
 justify-content: center;
 align-items: center;
-border-radius: 1rem;
+border-radius: 12px;
 background-color: #ffffff;
 `;

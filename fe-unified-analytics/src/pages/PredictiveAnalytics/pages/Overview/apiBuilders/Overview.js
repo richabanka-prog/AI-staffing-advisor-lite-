@@ -108,7 +108,7 @@ export const CONFIG = {
       "iconComponent": ClipboardListIcon,
       "key": "Avg Orders per Recruiter",
       "type": "number"
-      // No compareKey - user doesn't want change for this metric
+      // No compareKey 
     }
   ],
   "orientation": "vertical"

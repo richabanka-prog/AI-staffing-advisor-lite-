@@ -28,6 +28,7 @@ import WidgetEmptyState from '../../../../components/common/WidgetEmptyState';
 import Icon from '../../../../components/common/Icon';
 
 import { BOTTLENECK_MESSAGE, constructChart, constructStats, LEGENDS } from './helpers';
+import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
 
 const FunnelBottleneck = ({
   data,
@@ -135,7 +136,7 @@ const FunnelBottleneck = ({
           )
         }
         {
-          !chartOptions && <WidgetEmptyState />
+          !chartOptions && <EmptyStateWithSVG />
         }
         {
           !!data?.length && (

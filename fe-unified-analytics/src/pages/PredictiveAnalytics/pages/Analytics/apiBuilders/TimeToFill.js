@@ -82,6 +82,7 @@ export const CONFIG = {
   parseFromPrevCurrent: true,
   type: "average",
   diffType: "reverse",
+  showPrimaryGradient : true
   // dynamicTitle: true
 }
 
