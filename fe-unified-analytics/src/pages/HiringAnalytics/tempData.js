@@ -62,7 +62,7 @@ export const hiringPipelineConfig = {
         sum: true
       },
       {
-        title: "Estimate hires in next 30 days",
+        title: "Estimated hires in next 30 days",
         key: "Estimate Hire",
         type: "number",
         sum: true
