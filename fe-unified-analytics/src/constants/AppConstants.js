@@ -76,6 +76,7 @@ export const SIDEBAR_EXPANSION_LS_KEY = "isSidebarExpanded"
 export const EXCHANGE_VISIBILITY_LS_KEY = "exchangeVisibility"
 export const TABS_IN_DISPLAY_LS_KEY = "tabsInDisplay"
 export const TABS_IN_REPORTS_DROPDOWN_LS_KEY = "tabsInReportsDropdown"
+export const SEEN_COPILOT_PROMO_LS_KEY = "seenCopilotPromo"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 

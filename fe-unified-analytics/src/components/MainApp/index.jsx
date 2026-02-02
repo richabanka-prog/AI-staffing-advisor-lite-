@@ -1029,6 +1029,7 @@ function MainApp() {
                 <MainContent
                   isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
                   onAdvancedFilterChange={onAdvancedFilterChange}
+                  onCopilotOpen={() => toggleChatbot(!isChatbotOpen)}
                 />
               }
             />

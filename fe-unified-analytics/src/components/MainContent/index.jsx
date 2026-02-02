@@ -30,6 +30,7 @@ import HiringAnalytics from "../../pages/HiringAnalytics";
 function MainContent({
   isCurrentDashboardUADashboard,
   onAdvancedFilterChange,
+  onCopilotOpen
 }) {
   const {
     globalFilters,
@@ -113,6 +114,7 @@ function MainContent({
                 onAdvancedFilterChange(advFilters, advancedFilterOptions)
               }}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              onCopilotOpen={onCopilotOpen}
             />
           }
         />
