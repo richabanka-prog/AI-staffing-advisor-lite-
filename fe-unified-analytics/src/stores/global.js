@@ -47,6 +47,8 @@ export const useGlobalDataStore = create((set) => ({
   canUpdatePredictiveAnalyticsSettings: false,
   reports: [],
   predictiveAnalyticsPermissions: null,
+  demoAccounts: [],
+  demoDashboards: null,
 
   setProducts: (products) => set({ products }),
   setModels: (models) => set({ models }),
@@ -83,6 +85,8 @@ export const useGlobalDataStore = create((set) => ({
   setCanUpdatePredictiveAnalyticsSettings: (canUpdatePredictiveAnalyticsSettings) => set({ canUpdatePredictiveAnalyticsSettings }),
   setReports: (reports) => set({ reports }),
   setPredictiveAnalyticsPermissions: (predictiveAnalyticsPermissions) => set({ predictiveAnalyticsPermissions }),
+  setDemoAccounts: (demoAccounts) => set({ demoAccounts }),
+  setDemoDashboards: (demoDashboards) => set({ demoDashboards }),
 }));
 
 export const useGlobalFiltersStore = create((set) => ({

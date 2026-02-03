@@ -39,6 +39,7 @@ import {
   EMAIL_LS_KEY,
   DEFAULT_COUNTRY_MAP_AMAZON,
   COMMON_GLOBAL_FILTERS,
+  SEEN_COPILOT_PROMO_LS_KEY,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../../components/MainApp/helpers"
@@ -48,15 +49,17 @@ import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { onTrackMixPanelEvent } from "../../helpers/eventHandler";
-import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/commonHelper";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { getConfig } from "../../components/common/DetailedInsightsAPI/helpers";
+import CopilotPromo from "../../components/CopilotPromo";
 
 export const Programmatic = ({
   advancedFilters,
   advancedFilterOptions,
   setAdvancedFilters,
   isCurrentDashboardUADashboard,
+  onCopilotOpen
 }) => {
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -98,6 +101,7 @@ export const Programmatic = ({
   const [detailedInsightsDb, setDetailedInsightsDb] = useState(null)
   const [jobGroupDetails, setJobGroupDetails] = useState(null)
   const [isDbLoading, toggleDbLoading] = useState(false);
+  const [isCopilotPromoOpen, toggleCopilotPromo] = useState(false);
   const prevFilters = useRef(null);
 
   const {
@@ -324,6 +328,16 @@ export const Programmatic = ({
     }
   }, [apiDashboards, globalFilters])
 
+  useEffect(() => {
+    const canShowCopilotPromo = (() => {
+      const seenCopilotPromo = JSON.parse(getItemFromLocalStorage(SEEN_COPILOT_PROMO_LS_KEY) || "{}") || {}
+      return !Object.keys(seenCopilotPromo)?.length || !seenCopilotPromo.seen
+    })()
+    if (canShowCopilotPromo) {
+      toggleCopilotPromo(true)
+    }
+  }, [])
+
   const isSalesDemo = (() => {
     if (!isDemoDashboard) return false
     if (Object.keys(detailedInsightsFigmaLinks).includes(detailedInsightsDb)) return true
@@ -450,7 +464,7 @@ export const Programmatic = ({
           </>
         )
       }
-      {
+      {/* {
         (!!isDemoDashboard) && (
           <>
             {
@@ -464,22 +478,48 @@ export const Programmatic = ({
             }
           </>
         )
-      }
-      {isJobBreakdownOpen && (
-        <Modal onClose={() => toggleJobBreakdown(false)}>
-          <Dialog
-            subtitle={`Job group : ${jobGroupDetails?.jobGroupName || ""}`}
-            title="Job level breakdown"
-            onClose={() => toggleJobBreakdown(false)}
-          >
-            <JobLevelBreakdown
-              jobGroupDetails={jobGroupDetails}
-              advancedFiltersFromParent={advancedFilters}
-              showPublisherFilter={publisherFilter}
+      } */}
+      {
+        (!isLoading && isCopilotPromoOpen) && (
+          <Modal className="CopilotPromo" position="center">
+            <CopilotPromo
+              onAskCopilot={() => {
+                toggleCopilotPromo(false)
+                onCopilotOpen()
+                setItemInLocalStorage(SEEN_COPILOT_PROMO_LS_KEY, JSON.stringify({ seen: true }))
+              }}
+              onClose={() => {
+                toggleCopilotPromo(false)
+                const seen = JSON.parse(getItemFromLocalStorage(SEEN_COPILOT_PROMO_LS_KEY) || "{}") || {}
+                if (!seen.seen) {
+                  if (seen.count === 1) {
+                    setItemInLocalStorage(SEEN_COPILOT_PROMO_LS_KEY, JSON.stringify({ seen: true }))
+                  } else if (!seen.count) {
+                    setItemInLocalStorage(SEEN_COPILOT_PROMO_LS_KEY, JSON.stringify({ seen: false, count: 1 }))
+                  }
+                }
+              }}
             />
-          </Dialog>
-        </Modal>
-      )}
+          </Modal>
+        )
+      }
+      {
+        isJobBreakdownOpen && (
+          <Modal onClose={() => toggleJobBreakdown(false)}>
+            <Dialog
+              subtitle={`Job group : ${jobGroupDetails?.jobGroupName || ""}`}
+              title="Job level breakdown"
+              onClose={() => toggleJobBreakdown(false)}
+            >
+              <JobLevelBreakdown
+                jobGroupDetails={jobGroupDetails}
+                advancedFiltersFromParent={advancedFilters}
+                showPublisherFilter={publisherFilter}
+              />
+            </Dialog>
+          </Modal>
+        )
+      }
     </ProgrammaticContainer>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 
 import {
   Header,
@@ -20,8 +20,7 @@ import Title from "../../../components/common/Title";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
-import { buildPayload, getColumns } from "./helpers";
-import { useFetchChatbotAnalyticsWidgetData } from "../../../api/chatbot";
+import { getColumns } from "./helpers";
 import Tooltip from "../../../components/common/Tooltip";
 import Icon from "../../../components/common/Icon";
 
@@ -35,40 +34,18 @@ const JobCategoryPerformanceTable = ({
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
   const [searchText, setSearchText] = useState("");
-  const [searchApiEnabled, toggleSearchApi] = useState(false);
-
-  const {
-    data: { data: { data: searchResults = [] } = {} } = {},
-    isLoading: isSearchLoading,
-  } = useFetchChatbotAnalyticsWidgetData(
-    buildPayload({
-      widgetId,
-      filters,
-      enabled: searchApiEnabled,
-      searchText,
-    })
-  );
 
   const filteredData = useMemo(() => {
     if (!searchText) return data;
     const localResults = data?.filter((item) =>
       item?.[config?.searchKey]?.toLowerCase().includes(searchText.toLowerCase())
     );
-    if (!localResults?.length) return searchResults;
     return localResults;
-  }, [data, searchText, searchResults]);
+  }, [data, searchText]);
 
   const columns = useMemo(() => {
     return getColumns(config, filteredData);
   }, [config, filteredData]);
-
-  useEffect(() => {
-    if (!!searchText && !filteredData?.length) {
-      toggleSearchApi(true);
-    } else {
-      toggleSearchApi(false);
-    }
-  }, [searchText, filteredData?.length]);
 
   const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
 
@@ -107,7 +84,7 @@ const JobCategoryPerformanceTable = ({
             columns={columns}
             headerOptionsEnabled={false}
             page={page}
-            isLoading={isSearchLoading}
+            isLoading={false}
             onPageCountChange={(count) => {
               setPageCount(count);
               setPage(1);

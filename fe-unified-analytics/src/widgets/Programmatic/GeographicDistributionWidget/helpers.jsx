@@ -144,7 +144,7 @@ export const constructDemographicChart = async ({
   //   }
   //   return containerWidth * 0.5
   // })()
-
+  
   return {
     chart: {
       map: mapData,
@@ -158,6 +158,7 @@ export const constructDemographicChart = async ({
           : [32, 32, 0, 32],
       zoomType: "null",
       marginBottom: 50,
+      width: config?.width
     },
     mapNavigation: {
       enableButtons: false,

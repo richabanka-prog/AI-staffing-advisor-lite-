@@ -16,16 +16,21 @@ import { useFetchCIFFields } from "../../api/reports";
 import {
   CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER,
   DETAILED_INSIGHTS_ROUTE_IDENTIFIER,
+  HIRING_ANALYTICS_ROUTE_IDENTIFIER,
   JOBS_BREAKDOWN_ROUTE,
   JOB_COMPENSATION_ROUTE_IDENTIFIER,
   JOB_QUALITY_ROUTE_IDENTIFIER,
+  PUBLISHER_ANALYTICS_ROUTE_IDENTIFIER,
 } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { buildAdvancedFilterOptions } from "./helpers";
+import PublisherAnalyticsDetailedInsights from "../../pages/PublisherAnalyticsDetailedInsights";
+import HiringAnalytics from "../../pages/HiringAnalytics";
 
 function MainContent({
   isCurrentDashboardUADashboard,
   onAdvancedFilterChange,
+  onCopilotOpen
 }) {
   const {
     globalFilters,
@@ -71,6 +76,14 @@ function MainContent({
           }
         />
         <Route
+          path={HIRING_ANALYTICS_ROUTE_IDENTIFIER}
+          element={<HiringAnalytics />}
+        />
+        <Route
+          path={PUBLISHER_ANALYTICS_ROUTE_IDENTIFIER}
+          element={<PublisherAnalyticsDetailedInsights />}
+        />
+        <Route
           path={JOB_COMPENSATION_ROUTE_IDENTIFIER}
           element={<JobCompensation />}
         />
@@ -101,6 +114,7 @@ function MainContent({
                 onAdvancedFilterChange(advFilters, advancedFilterOptions)
               }}
               isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
+              onCopilotOpen={onCopilotOpen}
             />
           }
         />

@@ -10,18 +10,10 @@ const ADDITIONAL_FILTERS = [
 
 const NUMBER_TYPES = ["number", "percentage", "currency"];
 
-// Default columns configuration
-const DEFAULT_COLUMNS = [
-  { title: "Job category", key: "Job Category", type: "text", size: 250 },
-  { title: "Conversations", key: "Conversations", type: "number", size: 150 },
-  { title: "Apply start", key: "Apply Start", type: "number", size: 150 },
-  { title: "Apply finish", key: "Apply Finish", type: "number", size: 150 },
-];
-
 export const getColumns = (config, data) => {
   if (!data?.length) return [];
 
-  const columnsConfig = config?.columns || DEFAULT_COLUMNS;
+  const columnsConfig = config?.columns || [];
 
   return columnsConfig.map((col) => ({
     header: () => {

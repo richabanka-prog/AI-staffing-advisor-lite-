@@ -61,9 +61,13 @@ const Th = ({
                 </ImageContainer>
               )
             }
-            <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
-              <Icon name="arrow-down-solid" alt="sort" />
-            </ImageContainer>
+            {
+              sortingEnabled && (
+                <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
+                  <Icon name="arrow-down-solid" alt="sort" />
+                </ImageContainer>
+              )
+            }
           </OptionsContainer>
         )
       }
