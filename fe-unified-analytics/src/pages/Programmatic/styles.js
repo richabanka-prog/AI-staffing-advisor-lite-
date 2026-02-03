@@ -11,6 +11,12 @@ export const ProgrammaticContainer = styled.div`
   overflow-y: auto;
   height: 100%;
 
+  .CopilotPromo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .SearchFilter {
     top: 2.5rem !important;
   }

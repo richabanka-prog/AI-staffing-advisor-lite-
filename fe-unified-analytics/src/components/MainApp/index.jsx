@@ -116,6 +116,8 @@ import {
   APPLY_ANALYTICS_ROUTE,
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
+  PUBLISHER_ANALYTICS_ROUTE,
+  HIRING_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -190,7 +192,9 @@ function MainApp() {
     setFilterWidgetApiKey,
     setCanUpdatePredictiveAnalyticsSettings,
     setReports,
-    setPredictiveAnalyticsPermissions
+    setPredictiveAnalyticsPermissions,
+    setDemoAccounts,
+    setDemoDashboards
   } = useGlobalDataStore();
 
   const {
@@ -371,6 +375,8 @@ function MainApp() {
       setFilterWidgetApiKey(userMetadata?.filterWidgetApiKey || "")
       setCanUpdatePredictiveAnalyticsSettings(userMetadata?.canUpdatePredictiveAnalyticsSettings || false)
       setReports(userMetadata?.reports || [])
+      setDemoAccounts(userMetadata?.demoAccounts || [])
+      setDemoDashboards(userMetadata?.demoApiDashboards || {})
     }
     if (
       !!userMetadata &&
@@ -692,6 +698,8 @@ function MainApp() {
   const isNavbarFilterVisible = useMemo(() => {
     if (!dashboards || !hierarchy) return false;
     if (location.pathname === SCHEDULES_ROUTE) return false;
+    if (location.pathname === HIRING_ANALYTICS_ROUTE) return false;
+    if (location.pathname === PUBLISHER_ANALYTICS_ROUTE) return false;
     if (!!hierarchy && isCurrentDashboardUADashboard) return true;
     if (location.pathname === UPGRADE_ROUTE) return true;
     if (location.pathname === CHATBOT_ANALYTICS_ROUTE) return true;
@@ -1021,6 +1029,7 @@ function MainApp() {
                 <MainContent
                   isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
                   onAdvancedFilterChange={onAdvancedFilterChange}
+                  onCopilotOpen={() => toggleChatbot(!isChatbotOpen)}
                 />
               }
             />

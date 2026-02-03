@@ -83,7 +83,13 @@ const performanceJobCategoryConfig = {
     arrowColor: "#FFF",
     backgroundColor: "#FFF",
     position: "bottom",
-  }
+  },
+  columns: [
+    { title: "Job category", key: "Job Category", type: "text", size: 250 },
+    { title: "Conversations", key: "Conversations", type: "number", size: 150 },
+    { title: "Apply start", key: "Apply Start", type: "number", size: 150 },
+    { title: "Apply finish", key: "Apply Finish", type: "number", size: 150 },
+  ]
 }
 
 export const PERFORMANCE_JOB_CATEGORY_CONFIG_MAP = {

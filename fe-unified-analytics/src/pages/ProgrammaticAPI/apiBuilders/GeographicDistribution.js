@@ -59,11 +59,44 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
+const geographicDistributionConfig = {
+  "showTitle": true,
+  "showLegends": true,
+  "title": "Geographic distribution on",
+  "optionSelection": true,
+  "countrySelection": true,
+  "countryKey": "Joveo Country",
+  "stateKey": "Joveo State",
+  "hcKey": "Hc Key",
+  "viewMore": true,
+  "width": 350,
+  "height": 280,
+  "options": [
+    {
+      "key": "Spend",
+      "display": "Spend"
+    },
+    {
+      "key": "Clicks",
+      "display": "Clicks"
+    },
+    {
+      "key": "Applies",
+      "display": "Applies"
+    },
+    {
+      "key": "Hires",
+      "display": "Hires"
+    }
+  ]
+}
+
 export const GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: GeographicDistributionWidget,
-  downloadedFileName: "Geographic distribution"
+  downloadedFileName: "Geographic distribution",
+  widgetConfig: geographicDistributionConfig
 }

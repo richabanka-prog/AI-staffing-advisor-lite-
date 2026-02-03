@@ -23,7 +23,9 @@ import {
   SOCIAL_ANALYTICS_ROUTE,
   PREDICTIVE_ANALYTICS_ROUTE,
   APPLY_ANALYTICS_ROUTE,
-  CHATBOT_ANALYTICS_ROUTE
+  CHATBOT_ANALYTICS_ROUTE,
+  HIRING_ANALYTICS_ROUTE,
+  PUBLISHER_ANALYTICS_ROUTE
 } from "./AppRoutes";
 
 export const AMAZON_DEMO_AGENCY_ID = "amazondemo"
@@ -74,6 +76,7 @@ export const SIDEBAR_EXPANSION_LS_KEY = "isSidebarExpanded"
 export const EXCHANGE_VISIBILITY_LS_KEY = "exchangeVisibility"
 export const TABS_IN_DISPLAY_LS_KEY = "tabsInDisplay"
 export const TABS_IN_REPORTS_DROPDOWN_LS_KEY = "tabsInReportsDropdown"
+export const SEEN_COPILOT_PROMO_LS_KEY = "seenCopilotPromo"
 
 export const PUBLISHER_FILTERS = ["Publisher name", "Publisher type"]
 
@@ -160,6 +163,8 @@ export const PROGRAMMATIC_IDENTIFIERS = {
     || location.pathname === JOB_COMPENSATION_ROUTE
     || location.pathname === STAFFING_ANALYTICS_ROUTE
     || location.pathname === APPLY_ANALYTICS_ROUTE
+    || location.pathname === HIRING_ANALYTICS_ROUTE
+    || location.pathname === PUBLISHER_ANALYTICS_ROUTE
   ),
   isLocked: (products) => {
     return !products?.length ||
@@ -695,14 +700,14 @@ export const GLOBAL_FILTERS_SUGGESTIONS_MAP = {
 
 export const DEVICE_SIZES_PX = {
   MOBILE_SMALL: 320,
-  MOBILE: 736,
+  MOBILE: 720,
   TABLET: 1024,
   DESKTOP: 2560,
 }
 
 export const SIZES = {
   MOBILE_SMALL: '320px',
-  MOBILE: '736px',
+  MOBILE: '720px',
   TABLET: '1024px',
   DESKTOP: '2560px',
 };

@@ -69,7 +69,7 @@ const HiringFunnelWidget = ({
   }, [data, config, filters?.sortOrder]);
 
   return (
-    <HiringFunnelContainer>
+    <HiringFunnelContainer isWidgetCombined={config?.isWidgetCombined}>
       <Header>
         {!!config?.showTitle && <Title text={config.title} />}
         {!!onDownload && <WidgetDownload onDownload={onDownload} />}
