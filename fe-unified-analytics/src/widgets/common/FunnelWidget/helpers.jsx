@@ -174,11 +174,11 @@ export const constructChart = ({ data, config, onLoad }) => {
       text: "",
     },
     xAxis: {
-      plotLines: data.map((item, index) => ({
-        value: index + 1,
-        color: "#CBD5E0",
-        width: 1,
-      })),
+      // plotLines: data.map((item, index) => ({
+      //   value: index + 1,
+      //   color: "#CBD5E0",
+      //   width: 1,
+      // })),
       lineWidth: 0,
       tickLength: 0,
       minPadding: 0,

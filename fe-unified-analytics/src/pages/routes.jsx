@@ -25,32 +25,32 @@ import {
   NOT_FOUND_ROUTE,
   CHATBOT_ANALYTICS_ROUTE,
   ROADMAP_ROUTE,
-} from "../../constants/AppRoutes";
+} from "../constants/AppRoutes";
 
-const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
-const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
-import StaffingAnalytics from "../StaffingAnalytics";
-import SocialAnalytics from "../SocialAnalytics";
-import PredictiveAnalytics from "../PredictiveAnalytics";
-import CampaignMargin from "../../pages/CampaignMargin";
-import ApplyAnalytics from "../ApplyAnalytics";
-import Schedules from "../Schedules";
-import MarketInsights from "../MarketInsights";
-import CareerAndJobSite from "../CareerAndJobSite";
-import CRM from "../CRM";
-import Overview from "../Overview";
-import ConvAIFeedback from "../ConvAIFeedback";
-import ErrorPage from "../Error";
-import Reports from "../Reports";
-import Programmatic from "../Programmatic";
-import ChatbotAnalytics from "../ChatbotAnalytics";
-import Roadmap from "../Roadmap";
+const JobFeedInjestion = lazy(() => import("./JobFeedInjestion"));
+const MediaPlanner = lazy(() => import("../modules/mediaplanner"));
+import StaffingAnalytics from "./StaffingAnalytics";
+import SocialAnalytics from "./SocialAnalytics";
+import PredictiveAnalytics from "./PredictiveAnalytics";
+import CampaignMargin from "./CampaignMargin";
+import ApplyAnalytics from "./ApplyAnalytics";
+import Schedules from "./Schedules";
+import MarketInsights from "./MarketInsights";
+import CareerAndJobSite from "./CareerAndJobSite";
+import CRM from "./CRM";
+import Overview from "./Overview";
+import ConvAIFeedback from "./ConvAIFeedback";
+import ErrorPage from "./Error";
+import Reports from "./Reports";
+import Programmatic from "./Programmatic";
+import ChatbotAnalytics from "./ChatbotAnalytics";
+import Roadmap from "./Roadmap";
 
-import Loader from "../../components/common/Loader";
-import Nav from "../Reports/Nav";
+import Loader from "../components/common/Loader";
+import Nav from "./Reports/Nav";
 
-import { PROGRAMMATIC_IDENTIFIERS, OVERVIEW_IDENTIFIERS } from "../../constants/AppConstants";
-import { useGlobalDataStore } from "../../stores/global";
+import { PROGRAMMATIC_IDENTIFIERS, OVERVIEW_IDENTIFIERS } from "../constants/AppConstants";
+import { useGlobalDataStore } from "../stores/global";
 
 const RoutesPage = ({
   roadmapFeatures,

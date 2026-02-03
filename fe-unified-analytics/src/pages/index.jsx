@@ -23,7 +23,7 @@ import {
 import NavBar from "../components/NavBar";
 import Loader from "../components/common/Loader";
 import Sidebar from "../components/common/Sidebar";
-import Routes from "./Routes";
+import Routes from "./routes";
 
 import {
   getItemFromLocalStorage,

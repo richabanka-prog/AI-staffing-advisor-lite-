@@ -69,54 +69,46 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const qualityConfig = {
+const config = {
   "showTitle": true,
   "title": "Quality",
   "titleAtTop": true,
-  "singleRecord": true,
-  "recordPosition": "last",
-  "descriptionSuffix": " from previous period",
   "iconHeight": 24,
   "iconWidth": 24,
-  "isDiffIconRequired": true,
-  "descriptionDefaultText": "No change from previous period",
-  "dataConfig": [
+  parseDiffFromPrevious: true,
+  prevCurrentKey: "Prev Current",
+  "metrics": [
     {
       "title": "Candidate satisfaction score",
-      "valueKey": "Candidate satisfaction score",
-      "descriptionKey": "Avg Rating Diff",
-      "icon": "star-solid-grey",
+      "key": "Candidate satisfaction score",
+      "diffKey": "Avg Rating Diff",
+      "icon": "thumbUpDark",
       "additionalInfoKey": "Candidates",
-      "type": "number",
-      "diffType": "percentage",
-      "maxValue": 5
+      // "maxValue": 5
     },
     {
       "title": "Resolution rate",
-      "valueKey": "Resolution Rate",
-      "descriptionKey": "Resolution Rate Diff",
+      "key": "Resolution Rate",
+      "diffKey": "Resolution Rate Diff",
       "icon": "win",
-      "type": "percentage",
-      "diffType": "percentage",
       "infoText": "Percentage of conversations where the chatbot successfully helped candidates complete an application, schedule an interview, or get answers."
     },
     {
       "title": "Average response time",
-      "valueKey": "Avg Response Time (sec)",
-      "descriptionKey": "Avg Response Time Diff",
+      "key": "Avg Response Time (sec)",
+      "diffKey": "Avg Response Time Diff",
       "icon": "postingDuration",
       "type": "seconds",
-      "diffType": "percentage"
-    }
+    },
   ],
   "orientation": "vertical",
-  "secondsDecimalPlaces": 2,
-  "tooltipStyle": {
-    backgroundColor: "#FFF",
-    arrowColor: "#FFF",
-    color: "#718096",
-    maxWidth: "180px"
-  }
+  // "secondsDecimalPlaces": 2,
+  // "tooltipStyle": {
+  //   backgroundColor: "#FFF",
+  //   arrowColor: "#FFF",
+  //   color: "#718096",
+  //   maxWidth: "180px"
+  // }
 }
 
 export const QUALITY_CONFIG_MAP = {
@@ -126,5 +118,5 @@ export const QUALITY_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: StatListWidget,
   downloadedFileName: "Quality",
-  config: qualityConfig
+  config
 }

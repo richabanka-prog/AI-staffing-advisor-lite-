@@ -78,44 +78,29 @@ const engagementOverviewConfig = {
   metrics: [
     {
       title: "Total conversations",
-      metricKey: "Total Conversations",
-      icon: "message",
+      key: "Total Conversations",
       diffKey: "Total Conversations Diff",
-      showDecimal: false,
-      showDiffIcon: true,
-      diffType: "percentage"
+      icon: "message",
     },
     {
       title: "Applies",
-      metricKey: "Applies",
+      key: "Applies",
       icon: "cpc",
       diffKey: "Applies Diff",
-      showDecimal: false,
-      showDiffIcon: true,
-      diffType: "percentage",
-      subMetricKey: "Percent of CS Applies",
-      subMetricSuffix: "of total career site applies",
-      subMetricType: "percentage"
     },
     {
       title: "Average interaction time",
-      metricKey: "Average Interaction Time (sec)",
+      key: "Average Interaction Time (sec)",
       icon: "clock-blue",
       diffKey: "Avg Interaction Time Diff",
-      showDecimal: false,
-      showDiffIcon: true,
-      isNormalDiff: false,
-      diffType: "percentage"
+      diffType: "reverse"
     },
     {
       title: "Time to complete application",
-      metricKey: "Time to complete (sec)",
+      key: "Time to complete (sec)",
       icon: "late",
       diffKey: "Time to Complete Diff",
-      showDecimal: false,
-      showDiffIcon: true,
-      isNormalDiff: false,
-      diffType: "percentage"
+      diffType: "reverse"
     }
   ],
 };

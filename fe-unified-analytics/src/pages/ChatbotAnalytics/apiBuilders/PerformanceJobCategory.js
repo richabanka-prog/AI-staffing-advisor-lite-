@@ -69,25 +69,35 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const performanceJobCategoryConfig = {
+const config = {
   "showTitle": true,
   "title": "Performance by job category",
   "subtitle": "Detailed breakdown of chatbot effectiveness across different categories",
   "searchKey": "Job Category",
-  filterTargets: [],
-  "infoText": "Metrics are shown only for job categories with completed applications.",
-  "tooltipStyle": {
-    color: "#718096",
-    arrowColor: "#FFF",
-    backgroundColor: "#FFF",
-    position: "bottom",
-  },
-  columns: [
-    { title: "Job category", key: "Job Category", type: "text", size: 250 },
-    { title: "Conversations", key: "Conversations", type: "number", size: 150 },
-    { title: "Apply start", key: "Apply Start", type: "number", size: 150 },
-    { title: "Apply finish", key: "Apply Finish", type: "number", size: 150 },
-  ]
+  "columns": [
+    {
+      "title": "Job category",
+      "key": "Job Category",
+    },
+    {
+      "title": "Conversations",
+      "key": "Conversations",
+      "type": "number",
+      size: 200
+    },
+    {
+      "title": "Apply start",
+      "key": "Apply Start",
+      "type": "number",
+      size: 200
+    },
+    {
+      "title": "Apply finish",
+      "key": "Apply Finish",
+      "type": "number",
+      size: 200
+    },
+  ],
 }
 
 export const PERFORMANCE_JOB_CATEGORY_CONFIG_MAP = {
@@ -97,5 +107,5 @@ export const PERFORMANCE_JOB_CATEGORY_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: TableWidget,
   downloadedFileName: "Performance by job category",
-  config: performanceJobCategoryConfig
+  config
 }

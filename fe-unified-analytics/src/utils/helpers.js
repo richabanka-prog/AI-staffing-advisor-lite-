@@ -14,6 +14,7 @@ import {
 import { CAREER_SITE_ROUTE, CRM_ROUTE, MARKET_INSIGHTS_ROUTE, REPORTS_ROUTE, JOB_SITE_ROUTE } from "../constants/AppRoutes";
 import { UNITS_CONFIG } from "../constants/Units";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
+import { parseSecondsForLabel } from "./dateHelpers";
 
 const COMMA_ESCAPE = "^,";
 const SPACE_ESCAPE = "^ ^ ";

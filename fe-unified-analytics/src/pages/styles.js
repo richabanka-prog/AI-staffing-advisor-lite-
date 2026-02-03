@@ -18,3 +18,10 @@ export const Body = styled.div`
   transition: ${props => props.isRoadmapRoute ? "none" : "margin-left 0.3s ease-out"};
   height: calc(100vh - 3.5rem);
 `;
+
+export const Fallback = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+`;

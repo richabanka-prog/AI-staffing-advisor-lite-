@@ -7,4 +7,4 @@ export { PERFORMANCE_OVERVIEW_CONFIG_MAP } from "./PerformanceOverview";
 export { PERFORMANCE_JOB_CATEGORY_CONFIG_MAP } from "./PerformanceJobCategory";
 export { QUALITY_CONFIG_MAP } from "./Quality";
 export { CANDIDATE_EXPERIENCE_QUALITY_CONFIG_MAP } from "./CandidateExperienceQuality";
-export { KNOWLEDGE_BASE_CONFIDENCE_ANALYSIS_CONFIG_MAP } from "./KnowledgeBaseConfidenceAnalysis";
+export { KNOWLEDGE_BASE_CONFIDENCE_ANALYSIS_CONFIG_MAP } from "./KnowledgeBaseCoverageAnalysis";
