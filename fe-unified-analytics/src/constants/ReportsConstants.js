@@ -30,10 +30,6 @@ export const CAREER_SITE_REPORT_TITLE = "Career Site Overview"
 export const CRM_REPORT_TITLE = "CRM Overview"
 export const SOCIAL_ANALYTICS_REPORT_TITLE = "Social Analytics"
 
-const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
-const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
-const EXPANSIONS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the expansions report"
-const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the non-joveo stats report"
 const SOCIAL_ANALYTICS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the social analytics report"
 
 export const REPORTS_TABS_SELECTED_LS_KEY = "reportsTabsSelected"
@@ -59,7 +55,6 @@ export const REPORTS_TABS = [
     title: JOB_PERFORMANCE_REPORT_TITLE,
     redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${JOB_PERFORMANCE_REPORT_ROUTE}`,
-    disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT,
     group: "Programmatic",
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "job_performance",
@@ -76,7 +71,6 @@ export const REPORTS_TABS = [
     title: EXPANSIONS_REPORT_TITLE,
     redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${EXPANSIONS_REPORT_ROUTE}`,
-    disabledText: EXPANSIONS_REPORT_DISABLED_TEXT,
     group: "Programmatic",
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "expansions"
@@ -85,7 +79,6 @@ export const REPORTS_TABS = [
     title: EVENT_REPORT_TITLE,
     redirect: EVENT_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${EVENT_REPORT_ROUTE}`,
-    disabledText: EVENT_REPORT_DISABLED_TEXT,
     group: "Programmatic",
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "event"
@@ -94,7 +87,6 @@ export const REPORTS_TABS = [
     title: TOTAL_STATS_REPORT_TITLE,
     redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${TOTAL_STATS_REPORT_ROUTE}`,
-    disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT,
     group: "Programmatic",
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "non_joveo_stats"
