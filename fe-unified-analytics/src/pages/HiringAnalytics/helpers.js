@@ -9,7 +9,7 @@ import HiringPipelineWidget from "../../widgets/Programmatic/HiringFunnelWidget/
 import FilterWidget from "../../widgets/Programmatic/FilterWidget";
 import HistoricHiringFunnelWidget from "../../widgets/Programmatic/HiringFunnelWidget/DetailedInsight/HistoricHiringFunnelWidget";
 import ApplicantOverviewWidget from "../../widgets/Programmatic/HiringFunnelWidget/DetailedInsight/ApplicantOverviewWidget";
-import { LOOKER_FILTER_KEYS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 
 const FUNNEL_WIDGET_IDENTIFIER = "sales_demo_historic_hiring_funnel"
 const PIPELINE_WIDGET_IDENTIFIER = "sales_demo_current_hiring_pipeline"
@@ -40,6 +40,8 @@ export const DOWNLOAD_FORMAT_OPTIONS = [
     value: "md"
   },
 ]
+
+export const HIRING_FUNNEL_DASHBOARD_ID = "hiring_funnel_sales_demo"
 
 export const parseDownloadedFile = ({ response, format: fileFormat, name }) => {
   const href = window.URL.createObjectURL(response.data);
@@ -105,14 +107,17 @@ export const buildFilterPayload = ({
   filters,
   widgetId,
   advancedFilterOptions = [],
-  filterWidgetApiKey
 }) => {
-  if (!filters) return null
+  if (!filters) {
+    return {
+      queryKey: null,
+      payload: null,
+    }
+  }
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
-    "date"
   ]
 
   const filterMap = keys.reduce((acc, key) => {
@@ -127,12 +132,11 @@ export const buildFilterPayload = ({
     filterMap[`row${index + 1}`] = filters[row]
   })
 
-  filterMap["widgetFilter"] = "hiringfunnel"
+  filterMap["widgetFilter"] = widgetId
 
   return {
-    queryKey: ["hiringfunnel", filterMap],
+    queryKey: [widgetId, filterMap],
     payload: { filters: filterMap },
-    apiIdentifier: filterWidgetApiKey
   }
 }
 
@@ -145,7 +149,7 @@ export const buildQueryKeyForWidget = ({
   if (!filters) return null
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
@@ -196,7 +200,7 @@ export const buildPayloadForWidget = ({
   if (!filters) return null
 
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...advancedFilterOptions?.map((item) => item.filter),
     "date"
   ]
@@ -230,6 +234,7 @@ export const buildPayload = ({
 }) => {
   if (!filters || !widgets?.length) return []
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const payload = Object.values(widgets).map((widget) => {
     const payload = buildPayloadForWidget({ filters: filtersWithoutDb, advancedFilterOptions, type: widget.widgetId.includes("table") ? "table" : "graph", widgetId: widget?.widgetId })
     const queryKey = buildQueryKeyForWidget({ filters: filtersWithoutDb, advancedFilterOptions, type: widget.widgetId.includes("table") ? "table" : "graph", widgetId: widget?.widgetId })
@@ -237,7 +242,8 @@ export const buildPayload = ({
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
-      enabled
+      enabled,
+      productId,
     }
   })
 

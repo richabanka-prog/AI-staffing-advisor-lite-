@@ -1,10 +1,12 @@
 import styled from "styled-components";
+import { TextContainer } from "../InfoPopup/styles";
 
 export const StatsCardContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
   align-self: flex-start;
+  overflow: visible;
 `;
 export const StatsContainer = styled.div`
   display: flex;
@@ -15,6 +17,16 @@ export const Title = styled.h4`
   color: #374151;
   font-size: 0.9rem;
   font-weight: 500;
+`;
+export const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  ${TextContainer} {
+    right: -3rem;
+    left: auto;
+  }
 `;
 export const ValueLabelContainer = styled.div`
   display: flex;
@@ -56,12 +68,6 @@ export const TooltipText = styled.div`
   font-size: 0.8rem;
   font-weight: 500;
   color: #fff;
-`;
-
-export const TitleContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 `;
 
 export const InfoContainer = styled.div`

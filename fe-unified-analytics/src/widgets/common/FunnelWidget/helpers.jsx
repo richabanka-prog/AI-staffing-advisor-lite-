@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
 import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatDiff } from "../../../utils/formatters";
 
 export const VIEW_MORE_DISABLED_TEXT =
   "Kindly choose a specific client to access detailed analytics. The Hiring Funnel details cannot be merged across multiple Mojo clients or instances.";
@@ -46,28 +47,37 @@ export const getOptionsFromFilters = ({ filters, filter }) => {
   return options;
 };
 
-export const parseFunnelData = (data, config, sortOrder) => {
+export const parseFunnelData = ({ data, config, sortOrder }) => {
+  if (!data?.length || !config) return { stats: [], parsedData: [] };
+  const dataConfig = config?.dataConfig;
   if (sortOrder) {
     const customSortOrder = sortOrder.split(",");
 
 
     data.sort((a, b) => {
-      const titleA = a[config.titleKey];
-      const titleB = b[config.titleKey];
+      const titleA = a[dataConfig.titleKey];
+      const titleB = b[dataConfig.titleKey];
       const indexA = customSortOrder.indexOf(titleA);
       const indexB = customSortOrder.indexOf(titleB);
       return indexA - indexB;
     });
   }
+  const dataToParse = !!config?.parseDiffFromPrevious ? data.filter(item => item[config.prevCurrentKey] === "Current") : data;
+  const dropSuffix = dataConfig.dropSuffix || "drop";
+  const diffSuffix = dataConfig.diffSuffix || "from previous period";
   return {
-    stats: data.map((item) => ({
-      title: item[config.titleKey],
-      value: item[config.statKey],
-      drop: typeof (item?.[config.dropKey]) === "string" ? (item?.[config.dropKey]?.includes("%") ? `${item[config.dropKey]} drop` : item[config.dropKey]) : item?.[config.dropKey],
+    stats: dataToParse.map((item) => ({
+      title: item[dataConfig.titleKey],
+      value: item[dataConfig.statKey],
+      drop: item[dataConfig.dropKey] ? `${item[dataConfig.dropKey]} ${dropSuffix}` : null,
+      diff: formatDiff({
+        diff: item[dataConfig.diffKey],
+        suffix: diffSuffix,
+      })
     })),
-    parsedData: data.map((item) => ({
-      name: item[config.titleKey],
-      value: item[config.statKey],
+    parsedData: dataToParse.map((item) => ({
+      name: item[dataConfig.titleKey],
+      value: item[dataConfig.statKey],
     })),
   };
 };
@@ -156,6 +166,7 @@ const getSeriesData = (data, config) => {
 };
 
 export const constructChart = ({ data, config, onLoad }) => {
+  if (!data?.length || !config) return null;
   const seriesMaxValue = Math.max(...data.map((dataObj) => dataObj.value));
 
   return {

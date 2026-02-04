@@ -4,7 +4,7 @@ import {
   useState,
   useRef,
 } from "react";
-import { Routes, Route, useSearchParams, useLocation } from "react-router-dom";
+import { Routes, Route, useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import {
   differenceInDays,
@@ -26,26 +26,24 @@ import EntityCountSummaryData from "../../components/EntityCountSummaryData";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import Modal from "../../components/common/Modal";
 import Dialog from "../../components/common/Dialog";
-import JobLevelBreakdown from "../../components/JobLevelBreakdown";
 import Loader from "../../components/common/Loader";
 import Upgrade from "../Upgrade";
-import DetailedInsightsFigmaEmbed from "../../components/SalesDemo/DetailedInsightsFigmaEmbed";
 import DetailedInsightsAPI from "../../components/common/DetailedInsightsAPI";
 import ProgrammaticAPI from "../ProgrammaticAPI";
 import JobQuality from "../JobQuality";
 import JobCompensation from "../JobCompensation";
 import CustomDashboards from "../CustomDashboards";
-import CopilotPromo from "../CopilotPromo";
+import CopilotPromo from "../../components/CopilotPromo";
+import HiringAnalytics from "../HiringAnalytics";
+import PublisherAnalytics from "../PublisherAnalytics";
 
 import {
-  DEVICE_SIZES_PX,
   GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   PROGRAMMATIC_IDENTIFIERS,
   LOCAL_STORAGE_KEYS,
   DEFAULT_COUNTRY_MAP_AMAZON,
   COMMON_GLOBAL_FILTERS,
-  SEEN_COPILOT_PROMO_LS_KEY,
 } from "../../constants/AppConstants";
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers";
 import { hasFiltersChangedInSavedFilter } from "../helpers"
@@ -60,28 +58,34 @@ import {
 import { useFetchEntityCountSummary } from "../../api/programmatic";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { getSelectedEntityName, searchHierarchyAcrossProducts, searchHierarchyData } from "../../utils/searchHelpers";
-import { getItemFromLocalStorage } from "../../helpers/localStorageHelpers";
+import { getItemFromLocalStorage, setItemInLocalStorage } from "../../helpers/localStorageHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { getConfig } from "../../components/common/DetailedInsightsAPI/helpers";
 import { useFetchCIFFields } from "../../api/reports";
 import {
   CUSTOM_DASHBOARDS_ROUTE_IDENTIFIER,
+  HIRING_ANALYTICS_ROUTE_IDENTIFIER,
   JOB_COMPENSATION_ROUTE_IDENTIFIER,
+  JOB_PERFORMANCE_REPORT_ROUTE,
   JOB_QUALITY_ROUTE_IDENTIFIER,
   PROGRAMMATIC_ROUTE,
+  PUBLISHER_ANALYTICS_ROUTE_IDENTIFIER,
+  REPORTS_ROUTE,
 } from "../../constants/AppRoutes";
 import { PERMISSIONS } from "../../constants/Permissions";
 
-export const Programmatic = () => {
+export const Programmatic = ({
+  onCopilotOpen,
+}) => {
   let [searchParams, setSearchParams] = useSearchParams();
-  const location = useLocation();
+  const location = useLocation()
+  const navigate = useNavigate()
 
   const {
     hierarchy,
     views,
     products,
     weekStart,
-    metadata,
     permissions
   } = useGlobalDataStore(
     useShallow((state) => ({
@@ -89,7 +93,6 @@ export const Programmatic = () => {
       views: state.views,
       products: state.products,
       weekStart: state.weekStart,
-      metadata: state.metadata,
       permissions: state.permissions
     }))
   );
@@ -104,10 +107,8 @@ export const Programmatic = () => {
 
   const [advancedFilters, setAdvancedFilters] = useState([])
   const [isDetailedInsightsOpen, toggleDetailedInsights] = useState(false);
-  const [isJobBreakdownOpen, toggleJobBreakdown] = useState(false);
   const [localFilters, setLocalFilters] = useState(null)
   const [detailedInsightsDb, setDetailedInsightsDb] = useState(null)
-  const [jobGroupDetails, setJobGroupDetails] = useState(null)
   const [isDbLoading, toggleDbLoading] = useState(false);
   const [isCopilotPromoOpen, toggleCopilotPromo] = useState(false);
   const prevFilters = useRef(null);
@@ -206,15 +207,20 @@ export const Programmatic = () => {
 
   const handleGlobalFilterChange = (filters) => {
     const details = searchHierarchyForPerformance({ filters, hierarchy: hierarchy[PROGRAMMATIC_IDENTIFIERS.productKey] })
+    const params = Object.fromEntries([...searchParams])
     if (!!details) {
       if (!!filters?.type && filters?.type === "View jobs") {
-        const commonFilters = COMMON_GLOBAL_FILTERS
-          .filter(item => ![GLOBAL_FILTER_KEYS.AGENCY_ID].includes(item))
-          .reduce((acc, item) => ({ ...acc, ...(globalFilters[item] && { [item]: globalFilters[item] }) }), {})
-        setJobGroupDetails({ ...details, ...commonFilters })
+        const filters = {
+          ...params,
+          ...details
+        }
+        navigate({
+          pathname: `/${REPORTS_ROUTE}/${JOB_PERFORMANCE_REPORT_ROUTE}`,
+          search: `?${new URLSearchParams(filters).toString()}`
+        })
         return
       }
-      const params = Object.fromEntries([...searchParams])
+
       setSearchParams({
         ...params,
         ...details
@@ -264,18 +270,8 @@ export const Programmatic = () => {
     return () => {
       setDetailedInsightsDb(null);
       toggleDetailedInsights(false);
-      toggleJobBreakdown(false);
-      setJobGroupDetails(null);
     };
   }, []);
-
-  useEffect(() => {
-    if (!!jobGroupDetails) {
-      toggleJobBreakdown(true);
-    } else {
-      toggleJobBreakdown(false);
-    }
-  }, [jobGroupDetails]);
 
   useEffect(() => {
     if (!!globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] && !!hierarchy) {
@@ -322,7 +318,7 @@ export const Programmatic = () => {
 
   useEffect(() => {
     const canShowCopilotPromo = (() => {
-      const seenCopilotPromo = JSON.parse(getItemFromLocalStorage(SEEN_COPILOT_PROMO_LS_KEY) || "{}") || {}
+      const seenCopilotPromo = JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO) || "{}") || {}
       return !Object.keys(seenCopilotPromo)?.length || !seenCopilotPromo.seen
     })()
     if (canShowCopilotPromo && !!showInsights) {
@@ -402,6 +398,14 @@ export const Programmatic = () => {
                 element={<CustomDashboards />}
               />
               <Route
+                path={HIRING_ANALYTICS_ROUTE_IDENTIFIER}
+                element={<HiringAnalytics />}
+              />
+              <Route
+                path={PUBLISHER_ANALYTICS_ROUTE_IDENTIFIER}
+                element={<PublisherAnalytics />}
+              />
+              <Route
                 path="/"
                 exact
                 element={
@@ -420,7 +424,6 @@ export const Programmatic = () => {
                   />
                 }
               />
-              {/* <Route path="*" element={<Navigate to="404" />} /> */}
             </Routes>
           )
         }
@@ -433,22 +436,16 @@ export const Programmatic = () => {
         }
       </ContentContainer>
       {
-        !isSalesDemo && (
-          <>
-            {
-              isDetailedInsightsOpen && (
-                <Modal onClose={() => toggleDetailedInsights(false)}>
-                  <Dialog title={detailedInsightsTitle} onClose={() => toggleDetailedInsights(false)}>
-                    <DetailedInsightsAPI
-                      filters={combinedFilters}
-                      dashboardId={detailedInsightsDb}
-                      advancedFilterOptions={advancedFilterOptions}
-                    />
-                  </Dialog>
-                </Modal>
-              )
-            }
-          </>
+        isDetailedInsightsOpen && (
+          <Modal onClose={() => toggleDetailedInsights(false)}>
+            <Dialog title={detailedInsightsTitle} onClose={() => toggleDetailedInsights(false)}>
+              <DetailedInsightsAPI
+                filters={combinedFilters}
+                dashboardId={detailedInsightsDb}
+                advancedFilterOptions={advancedFilterOptions}
+              />
+            </Dialog>
+          </Modal>
         )
       }
       {
@@ -458,36 +455,20 @@ export const Programmatic = () => {
               onAskCopilot={() => {
                 toggleCopilotPromo(false)
                 onCopilotOpen()
-                setItemInLocalStorage(SEEN_COPILOT_PROMO_LS_KEY, JSON.stringify({ seen: true }))
+                setItemInLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO, JSON.stringify({ seen: true }))
               }}
               onClose={() => {
                 toggleCopilotPromo(false)
-                const seen = JSON.parse(getItemFromLocalStorage(SEEN_COPILOT_PROMO_LS_KEY) || "{}") || {}
+                const seen = JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO) || "{}") || {}
                 if (!seen.seen) {
                   if (seen.count === 1) {
-                    setItemInLocalStorage(SEEN_COPILOT_PROMO_LS_KEY, JSON.stringify({ seen: true }))
+                    setItemInLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO, JSON.stringify({ seen: true }))
                   } else if (!seen.count) {
-                    setItemInLocalStorage(SEEN_COPILOT_PROMO_LS_KEY, JSON.stringify({ seen: false, count: 1 }))
+                    setItemInLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO, JSON.stringify({ seen: false, count: 1 }))
                   }
                 }
               }}
             />
-          </Modal>
-        )
-      }
-      {
-        isJobBreakdownOpen && (
-          <Modal onClose={() => toggleJobBreakdown(false)}>
-            <Dialog
-              subtitle={`Job group : ${jobGroupDetails?.jobGroupName || ""}`}
-              title="Job level breakdown"
-              onClose={() => toggleJobBreakdown(false)}
-            >
-              <JobLevelBreakdown
-                jobGroupDetails={jobGroupDetails}
-                advancedFiltersFromParent={advancedFilters}
-              />
-            </Dialog>
           </Modal>
         )
       }

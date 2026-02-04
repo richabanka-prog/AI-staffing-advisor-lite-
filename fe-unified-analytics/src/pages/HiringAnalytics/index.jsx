@@ -10,7 +10,6 @@ import {
   HomeButtonLink,
   FilterContainer,
   Row,
-  SkeletonContainer,
   TitleContainer,
   LoadingContainer,
 } from "./styles";
@@ -22,23 +21,34 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import Modal from "../../components/common/Modal";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import { alert } from "../../components/common/Toast";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 
-import { HIRING_FUNNEL_DETAILED_INSIGHTS_WIDGETS, FILTER_CONFIG, buildFilterPayload, buildPayload, buildPayloadForWidget, processWidgetData, getOrderedWidgets, parseDownloadedFile, DOWNLOAD_FORMAT_OPTIONS } from "./helpers";
+import {
+  FILTER_CONFIG,
+  buildFilterPayload,
+  buildPayload,
+  buildPayloadForWidget,
+  processWidgetData,
+  getOrderedWidgets,
+  parseDownloadedFile,
+  DOWNLOAD_FORMAT_OPTIONS,
+  HIRING_FUNNEL_DASHBOARD_ID,
+} from "./helpers";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
-import { useFetchWidgetData } from "../../api/detailedInsights";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
-import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import { downloadWidget } from "../../services/apis";
+import { downloadWidget } from "../../apiHandlers/common";
+import { useFetchWidgetsData, useFetchWidgetData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
+import { useFetchFilters } from "../../api/detailedInsights";
 
 export const HiringAnalytics = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { filterWidgetApiKey, demoDashboards } = useGlobalDataStore(
+  const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
-      filterWidgetApiKey: state.filterWidgetApiKey,
-      demoDashboards: state.demoDashboards
+      dashboards: state.dashboards
     }))
   );
 
@@ -55,6 +65,14 @@ export const HiringAnalytics = () => {
   const [isDownloading, toggleDownloading] = useState(false)
   const [widgetToDownload, setWidgetToDownload] = useState(null)
 
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
+
   const combinedFilters = useMemo(() => {
     if (!localFilters) return null
     const finalFilters = {
@@ -67,11 +85,11 @@ export const HiringAnalytics = () => {
   const {
     data: { data: { data: filterDataRes = [] } = {} } = {},
     isLoading: isFilterDataLoading
-  } = useFetchWidgetData(
+  } = useFetchFilters(
     buildFilterPayload({
-      filters: globalFilters,
-      widgetId: "hiring_funnel_sales_demo_prod",
-      filterWidgetApiKey
+      filters: combinedFilters,
+      widgetId: "hiringfunnel",
+      // widgetId: getHiringFunnelDashboardId({ widgets: widgetList }),
     })
   );
 
@@ -84,11 +102,12 @@ export const HiringAnalytics = () => {
   }, [filterDataRes])
 
   const widgets = useMemo(() => {
-    const mainWidget = demoDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith("hiring_funnel"))
-    const widgetList = mainWidget?.detailedInsights || []
-    const widgetMap = getOrderedWidgets(widgetList)
+    if (!widgetList?.length) return []
+    const mainWidget = widgetList?.find(item => item.widgetId.startsWith(HIRING_FUNNEL_DASHBOARD_ID))
+    const detailedInsightsWidgets = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(detailedInsightsWidgets)
     return widgetMap
-  }, [demoDashboards])
+  }, [widgetList])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []
@@ -99,7 +118,7 @@ export const HiringAnalytics = () => {
     return widgetsConfig
   }, [widgets])
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
     enabled: !!widgets?.length
@@ -189,12 +208,6 @@ export const HiringAnalytics = () => {
     }
   }, [JSON.stringify(widgets)])
 
-  const Load = (flex = "1", widgetId) => (
-    <LoadingContainer style={{ flex }} key={widgetId}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   return (
     <HiringAnalyticsContainer>
       <Header>
@@ -228,11 +241,10 @@ export const HiringAnalytics = () => {
                   <Row key={row[0]?.widgetId} index={index}>
                     {
                       row.map((widget) => (
-                        (loaders[widget.widgetId]) ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer
-                            style={{ flex: widget.widgetPosition.width }}
-                            key={widget.widgetId}
-                          >
+                        (loaders[widget.widgetId]) ? (
+                          <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                        ) : (
+                          <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                             <widget.Component
                               data={widgetDataMap[widget.widgetId]}
                               config={configs[widget.widgetId]}
@@ -243,7 +255,7 @@ export const HiringAnalytics = () => {
                                 setWidgetToDownload(widget.widgetId)
                               } : undefined}
                             />
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         ))
                       )
                     }
@@ -267,7 +279,6 @@ export const HiringAnalytics = () => {
                                 config={FILTER_CONFIG}
                                 // filters={filterWidgetSelections}
                                 onFilterChange={(filters) => {
-                                  console.log("in filter change", filters)
                                   setLocalFilters((sf) => ({
                                     ...sf,
                                     ...filters,
@@ -282,8 +293,10 @@ export const HiringAnalytics = () => {
                     }
                     {
                       row.map((widget) => (
-                        (loaders[widget.widgetId] || isFilterDataLoading) ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                          <SkeletonContainer
+                        (loaders[widget.widgetId] || isFilterDataLoading) ? (
+                          <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                        ) : (
+                          <WidgetSkeleton
                             style={{ flex: widget.widgetPosition.width, overflowX: "hidden" }}
                             key={widget.widgetId}
                           >
@@ -297,7 +310,7 @@ export const HiringAnalytics = () => {
                                 setWidgetToDownload(widget.widgetId)
                               } : undefined}
                             />
-                          </SkeletonContainer>
+                          </WidgetSkeleton>
                         )
                       ))
                     }
@@ -308,8 +321,10 @@ export const HiringAnalytics = () => {
                 widgets.slice(2).map((row, index) => (
                   <Row key={row[0]?.widgetId} index={index}>
                     {row.map((widget) => (
-                      (loaders[widget.widgetId]) ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                        <SkeletonContainer
+                      (loaders[widget.widgetId]) ? (
+                        <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                      ) : (
+                        <WidgetSkeleton
                           style={{ flex: widget.widgetPosition.width }}
                           key={widget.widgetId}
                         >
@@ -323,7 +338,7 @@ export const HiringAnalytics = () => {
                               setWidgetToDownload(widget.widgetId)
                             } : undefined}
                           />
-                        </SkeletonContainer>
+                        </WidgetSkeleton>
                       )
                     ))}
                   </Row>

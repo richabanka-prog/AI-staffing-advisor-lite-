@@ -163,7 +163,7 @@ const MarketInsights = () => {
     isLoading: isMiLocationsLoading
   } =
     useFetchMarketLocations(
-      buildMILocationsPayload({ categoryId: category }),
+      buildMILocationsPayload({ categoryId: category, filters: globalFilters }),
       selectedTab === TABS[0].label
     );
 

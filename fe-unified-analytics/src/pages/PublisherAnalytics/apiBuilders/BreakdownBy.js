@@ -1,15 +1,15 @@
-import CompareWidget from "../../../widgets/SocialAnalytics/CompareWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import PieChartWidget from "../../../widgets/common/PieChartWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "sales_demo_performance_by"
+const WIDGET_IDENTIFIER = "sales_demo_breakdown_by"
 
 export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -35,7 +35,7 @@ export const buildPayload = ({
   advancedFilterOptions = []
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -71,36 +71,27 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const performanceByConfig = {
-  showTitle: true,
-  title: "Performance by",
-  height: 200,
-  optionSelection: true,
-  plotRatio: true,
-  legends: false,
-  multiColor: false,
-  xAxisKey: "Publisher Name",
-  plotRatio: true,
-  filters: [
+const breakdownByConfig = {
+  "showTitle": true,
+  "title": "Breakdown by",
+  "optionSelection": true,
+  "colors": [
+    "#6E79D8",
+    "#7BDFEF",
+    "#59CEE0",
+    "#C5E08C",
+    "#9FA6B2"
+  ],
+  "labelKey": "Publisher Category",
+  "filters": [
     {
-      name: "metrics",
-      selectionType: "multi",
-      options: [
+      "name": "metric",
+      "optionIdKey": "key",
+      "optionValueKey": "display",
+      "options": [
         {
           display: "Applies",
           key: "Applies",
-        },
-        {
-          display: "CPA",
-          key: "CPA",
-        },
-        {
-          display: "CPC",
-          key: "CPC",
-        },
-        {
-          display: "CPH",
-          key: "CPH",
         },
         {
           display: "Clicks",
@@ -113,18 +104,22 @@ const performanceByConfig = {
         {
           display: "Spend",
           key: "Spend",
+          type: "currency",
         }
       ],
-    },
+    }
   ],
+  "orientation": "horizontal",
+  "chartHeight": 180,
+  "chartWidth": 180
 }
 
-export const PERFORMANCE_BY_CONFIG_MAP = {
+export const BREAKDOWN_BY_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: CompareWidget,
-  downloadedFileName: "Performance by",
-  config: performanceByConfig
+  Component: PieChartWidget,
+  downloadedFileName: "Breakdown by",
+  config: breakdownByConfig
 }

@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
 
 export const HiringAnalyticsContainer = styled.div`
   position: relative;
@@ -13,12 +12,6 @@ export const HiringAnalyticsContainer = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-  }
-
-  @media screen and ${devices.mobile} {
-    display: block;
-    padding-left: 1rem;
-    height: inherit;
   }
 `;
 
@@ -61,14 +54,8 @@ export const ContentContainer = styled.div`
 export const FilterContainer = styled.div`
   width: max(20%, 350px) !important;
   height: 100%;
-`;
-
-export const SkeletonContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  flex: 1;
   border-radius: 1rem;
-  background-color: #ffffff;
+  overflow: hidden;
 `;
 
 export const Row = styled.div`

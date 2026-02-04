@@ -2,62 +2,59 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
+import {
+  Body,
+  Header,
+  PublisherAnalyticsContainer,
+  HomeButtomText,
+  HomeButtonLink,
+  Row,
+  TitleContainer,
+  EmptyContainer,
+} from "./styles";
+
 import Icon from "../../components/common/Icon";
 import Title from "../../components/common/Title";
 import Loader from "../../components/common/Loader";
 import WidgetLoader from "../../components/common/WidgetLoader";
+import WidgetSkeleton from "../../components/common/WidgetSkeleton";
+import Modal from "../../components/common/Modal";
+import ReportDownloadForm from "../../pages/Reports/ReportDownloadForm";
+import { alert } from "../../components/common/Toast";
 
-import {
-  ContentContainer,
-  Header,
-  PublisherAnalyticsDetailedInsightsContainer,
-  HomeButtomText,
-  HomeButtonLink,
-  Row,
-  SkeletonContainer,
-  TitleContainer,
-  EmptyContainer,
-  LoadingContainer,
-} from "./styles";
 
-import { LOOKER_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, MIXPANEL_ATTRIBUTES_KEY, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import { PROGRAMMATIC_ROUTE } from "../../constants/AppRoutes";
 import Mixpanel from "../../services/MixPanel";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
-import { buildPayload, getOrderedWidgets, getLocalFilters } from "./helpers";
-import { useFetchProgrammaticWidgetsData } from "../../api/programmatic";
-import Modal from "../../components/common/Modal";
-import ReportDownloadForm from "../../pages/Reports/ReportDownloadForm";
+import { buildPayload, getOrderedWidgets, getLocalFilters, PUBLISHER_ANALYSIS_DASHBOARD_ID } from "./helpers";
 import { DOWNLOAD_FORMAT_OPTIONS } from "./helpers";
-import { downloadWidget } from "../../services/apis";
+import { downloadWidget } from "../../apiHandlers/common";
 import { parseDownloadedFile } from "./helpers";
-import { alert } from "../../components/common/Toast";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
+import { getDashboardIdForProduct } from "../../utils/helpers";
 
-export const PublisherAnalyticsDetailedInsights = ({
-  dashboardId = "publisher_analysis_sales_demo",
-}) => {
+export const PublisherAnalytics = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const {
     hierarchy,
     products,
-    demoDashboards,
+    dashboards,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       products: state.products,
-      demoDashboards: state.demoDashboards,
+      dashboards: state.dashboards,
     }))
   );
 
   const {
     globalFilters,
-    setEmbedUrl,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-      setEmbedUrl: state.setEmbedUrl,
     }))
   );
 
@@ -65,6 +62,14 @@ export const PublisherAnalyticsDetailedInsights = ({
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
+
+  const {
+    data: { data: { main: widgetList = [] } = {} } = {},
+    isLoading: isWidgetsForDashboardLoading,
+  } = useFetchWidgetsForDashboard({
+    productId: PROGRAMMATIC_IDENTIFIERS.productKey,
+    dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
+  });
 
   const handleDownload = async (format) => {
     if (!!widgetToDownload) {
@@ -88,7 +93,7 @@ export const PublisherAnalyticsDetailedInsights = ({
   const isLoading = !products?.length || !hierarchy;
 
   const combinedFilters = useMemo(() => {
-    const { [LOOKER_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters;
+    const { [GLOBAL_FILTER_KEYS.DATE]: dateGlobal, ...filters } = globalFilters;
 
     return {
       ...filters,
@@ -97,17 +102,13 @@ export const PublisherAnalyticsDetailedInsights = ({
     };
   }, [globalFilters, localFilters]);
 
-  const canLoadWidgets = (() => {
-    if (!dashboardId) return false;
-    return true;
-  })();
-
   const widgets = useMemo(() => {
-    const mainWidget = demoDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId));
-    const widgetList = mainWidget?.detailedInsights || [];
-    const widgetMap = getOrderedWidgets(widgetList);
-    return widgetMap;
-  }, [demoDashboards, dashboardId]);
+    if (!widgetList?.length) return []
+    const mainWidget = widgetList?.find(item => item.widgetId.startsWith(PUBLISHER_ANALYSIS_DASHBOARD_ID))
+    const detailedInsightsWidgets = mainWidget?.detailedInsights || []
+    const widgetMap = getOrderedWidgets(detailedInsightsWidgets)
+    return widgetMap
+  }, [widgetList]);
 
   const configs = useMemo(() => {
     if (!widgets?.length) return {};
@@ -118,10 +119,10 @@ export const PublisherAnalyticsDetailedInsights = ({
     return widgetsConfig;
   }, [widgets]);
 
-  const apiResponse = useFetchProgrammaticWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
-    enabled: canLoadWidgets
+    enabled: !!widgets?.length
   }));
 
   const loaders = useMemo(() => {
@@ -150,7 +151,6 @@ export const PublisherAnalyticsDetailedInsights = ({
   const handleNavigateToHome = () => {
     const params = Object.fromEntries([...searchParams]);
     const urlSearchParams = "?" + new URLSearchParams(params).toString();
-    setEmbedUrl("");
     navigate({
       pathname: PROGRAMMATIC_ROUTE,
       search: urlSearchParams,
@@ -176,19 +176,13 @@ export const PublisherAnalyticsDetailedInsights = ({
   }, []);
 
   useEffect(() => {
-    if (!!demoDashboards?.programmatic?.main?.length) {
+    if (!!widgets?.length) {
       setLocalFilters(lf => !lf ? getLocalFilters() : lf);
     }
-  }, [demoDashboards]);
-
-  const Load = (flex = "1", key) => (
-    <LoadingContainer style={{ flex }} key={key}>
-      <WidgetLoader />
-    </LoadingContainer>
-  );
+  }, [widgets]);
 
   return (
-    <PublisherAnalyticsDetailedInsightsContainer>
+    <PublisherAnalyticsContainer>
       <Header>
         <HomeButtonLink>
           <Icon
@@ -211,12 +205,14 @@ export const PublisherAnalyticsDetailedInsights = ({
           />
         </TitleContainer>
       </Header>
-      <ContentContainer>
+      <Body>
         {(!isLoading && !!widgets?.length) && widgets.map(row => (
           <Row key={row[0]?.widgetId}>
             {row.map(widget => (
-              loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+              loaders[widget.widgetId] ? (
+                <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+              ) : (
+                <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                   <widget.Component
                     data={widgetDataMap[widget.widgetId]}
                     config={configs[widget.widgetId]}
@@ -228,7 +224,7 @@ export const PublisherAnalyticsDetailedInsights = ({
                       setWidgetToDownload(widget.widgetId)
                     }}
                   />
-                </SkeletonContainer>
+                </WidgetSkeleton>
               )
             ))}
           </Row>
@@ -238,7 +234,7 @@ export const PublisherAnalyticsDetailedInsights = ({
             <Loader size="medium" />
           </EmptyContainer>
         )}
-      </ContentContainer>
+      </Body>
       {
         isDownloadPopupOpen && (
           <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
@@ -253,8 +249,8 @@ export const PublisherAnalyticsDetailedInsights = ({
           </Modal>
         )
       }
-    </PublisherAnalyticsDetailedInsightsContainer>
+    </PublisherAnalyticsContainer>
   );
 };
 
-export default PublisherAnalyticsDetailedInsights;
+export default PublisherAnalytics;

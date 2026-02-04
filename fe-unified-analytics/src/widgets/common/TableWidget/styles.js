@@ -14,12 +14,22 @@ export const TableWidgetContainer = styled.div`
 `;
 export const Header = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
 
   ${DropdownContainer} {
     z-index: 4;
   }
+`;
+export const Subtitle = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #718096;
+`;
+export const TitleSubtitleContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 `;
 export const TitleContainer = styled.div`
   display: flex;
@@ -56,8 +66,13 @@ export const RightAlign = styled.div`
 `;
 export const PaginationContainer = styled.div`
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   padding: 0 0.6rem;
   justify-self: flex-end;
+`
+export const Note = styled.p`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #6A7185;
 `

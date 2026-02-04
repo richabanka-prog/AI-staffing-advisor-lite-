@@ -67,7 +67,7 @@ const LineChartWidget = ({
   useEffect(() => {
     if (!!config) {
       const nonTriggerFilters = config?.filters?.filter(f => f?.type !== "trigger")
-      nonTriggerFilters.forEach(f => {
+      nonTriggerFilters?.forEach(f => {
         if (!selections?.[f?.name]) {
           setSelections(sf => ({ ...sf, [f?.name]: f?.options?.[0] }))
         }

@@ -1,8 +1,6 @@
 import styled from "styled-components";
-import { devices } from "../../constants/AppConstants";
-import { HiringFunnelContainer as HiringFunnelWidgetContainer } from "../../widgets/Programmatic/HiringFunnelWidget/styles";
 
-export const PublisherAnalyticsDetailedInsightsContainer = styled.div`
+export const PublisherAnalyticsContainer = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
@@ -13,12 +11,6 @@ export const PublisherAnalyticsDetailedInsightsContainer = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-  }
-
-  @media screen and ${devices.mobile} {
-    display: block;
-    padding-left: 1rem;
-    height: inherit;
   }
 `;
 
@@ -48,7 +40,7 @@ export const TitleContainer = styled.div`
   gap: 0.5rem;
 `;
 
-export const ContentContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
   height: calc(100vh - 3.5rem);
@@ -56,34 +48,6 @@ export const ContentContainer = styled.div`
   overflow-y: auto;
   gap: 1.5rem;
   padding: 2rem;
-`;
-
-export const FilterContainer = styled.div`
-  width: 20%;
-  height: 100%;
-`;
-
-export const WidgetsContainer = styled.div`
-  width: 75%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  flex: 3;
-  overflow: auto;
-
-  ${HiringFunnelWidgetContainer} {
-    border-radius: 1rem;
-  }
-`;
-
-export const SkeletonContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  /* flex: 1; */
-  border-radius: 1rem;
-  background-color: #ffffff;
-  min-width: 0;
 `;
 
 export const Row = styled.div`
@@ -99,13 +63,4 @@ export const EmptyContainer = styled.div`
   align-items: center;
   height: 100%;
   width: 100%;
-`;
-
-export const LoadingContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #ffffff;
-  border-radius: 1rem;
-  min-height: 300px;
 `;

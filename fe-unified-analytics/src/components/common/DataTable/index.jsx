@@ -37,7 +37,6 @@ const DataTable = ({
   isLoading = false,
   emptyStateWithSVG = false
 }) => {
-  // const [columns, setColumns] = useState([])
   const [sorting, setSorting] = useState([])
 
   const columns = useMemo(() => {
@@ -241,6 +240,7 @@ const DataTable = ({
                 >
                   <Th
                     header={header}
+                    infoText={columns[index].infoText}
                     isLastHeaderColumn={index === headers.length - 1}
                     render={flexRender}
                     optionsEnabled={headerOptionsEnabled}

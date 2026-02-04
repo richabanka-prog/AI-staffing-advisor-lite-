@@ -41,6 +41,11 @@ export const ThContainer = styled.div`
   }
 
 `
+export const HeaderContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`
 export const ImageContainer = styled.div`
   cursor: pointer;
   padding: 0.3rem;

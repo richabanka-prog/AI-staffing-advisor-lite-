@@ -5,6 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 import {
   ProgrammaticAPIContainer,
   Row,
+  EmptyContainer
 } from "./styles";
 
 import Modal from "../../components/common/Modal";
@@ -16,16 +17,14 @@ import Loader from "../../components/common/Loader";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
-import { buildPayload, getOrderedWidgets, parseDownloadedFile } from "./helpers";
-import { JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE } from "../../constants/AppRoutes";
-import { useGlobalDataStore } from "../../stores/global";
+import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER } from "./helpers";
+import { HIRING_ANALYTICS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
+import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { downloadWidget } from "../../apiHandlers/common";
 import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
-import Mixpanel from "../../services/MixPanel";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
 import { getDashboardIdForProduct } from "../../utils/helpers";
-import { EmptyContainer } from "../styles";
 
 const ProgrammaticAPI = ({
   filters,
@@ -39,6 +38,10 @@ const ProgrammaticAPI = ({
 
   const { dashboards } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
+  })))
+
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters,
   })))
 
   const [isDownloadPopupOpen, toggleDownloadPopup] = useState(false);
@@ -138,13 +141,12 @@ const ProgrammaticAPI = ({
     }
   }
 
-  const isDemoAccount = useMemo(() => {
-    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
-    return demoAccounts.includes(accountId);
-  }, [globalFilters, demoAccounts]);
+  // const isDemoAccount = useMemo(() => {
+  //   const accountId = globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
+  //   return demoAccounts.includes(accountId);
+  // }, [globalFilters, demoAccounts]);
 
   const handleDetailedInisights = (id) => {
-    const config = DASHBOARD_MAP[id]
     if (id.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
@@ -160,32 +162,33 @@ const ProgrammaticAPI = ({
         pathname: JOB_QUALITY_ROUTE,
         search: urlSearchParams,
       });
+      return
     }
-    else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER) && !!isDemoAccount) {
+    else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
         pathname: HIRING_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
+      return
     }
-    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER) && !!isDemoAccount) {
+    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
         pathname: PUBLISHER_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
+      return
     }
-    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER) && !!isDemoAccount) {
+    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER)) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
         pathname: SOCIAL_ANALYTICS_ROUTE,
         search: urlSearchParams,
       });
-    }
-    else if (!!config) {
       return
     }
     onDetailedInsights(id)

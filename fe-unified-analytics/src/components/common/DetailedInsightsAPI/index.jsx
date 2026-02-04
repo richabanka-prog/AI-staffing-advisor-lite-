@@ -52,9 +52,6 @@ const DetailedInsightsAPI = ({
       dashboards: state.dashboards,
     }))
   );
-  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
-    globalFilters: state.globalFilters
-  })))
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},

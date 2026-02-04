@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { FunnelContainer } from "../../../widgets/common/FunnelWidget/styles";
+import { FunnelWidgetContainer } from "../../../widgets/common/FunnelWidget/styles";
 
 export const DetailedInsightsAPIContainer = styled.div`
   width: 100%;
@@ -27,7 +27,7 @@ export const WidgetsContainer = styled.div`
   flex: 3;
   overflow: auto;
 
-  ${FunnelContainer} {
+  ${FunnelWidgetContainer} {
     border-radius: 1rem;
   }
 `;

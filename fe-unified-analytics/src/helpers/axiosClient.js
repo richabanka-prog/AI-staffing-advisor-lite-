@@ -25,13 +25,6 @@ export const unifiedServiceClient = axios.create({
   },
 });
 
-export const unifiedAnalyticsClient = axios.create({
-  baseURL: "/unified-analytics/v1",
-  headers: {
-    accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
-  },
-});
-
 export const campaignManagementClient = axios.create({
   baseURL: "/campaign-management/v1",
   headers: {
@@ -69,7 +62,6 @@ userClient.interceptors.response.use(
 );
 
 [
-  unifiedAnalyticsClient,
   unifiedServiceClient,
   campaignManagementClient,
   jobLocationServiceClient,

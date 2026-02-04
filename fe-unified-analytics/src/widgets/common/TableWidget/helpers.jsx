@@ -60,5 +60,6 @@ export const getColumns = ({ data, config, filter }) => {
     },
     sortingFn: "alphanumeric",
     size: !!col?.size ? col.size : col.type === "number" ? SIMPLE_TABLE_WIDGET_COLUMN_SIZE.NUMBER : "auto",
+    infoText: col?.infoText || "",
   }));
 };

@@ -72,6 +72,13 @@ const OverviewWidget = ({ data, config, onDownload }) => {
                       <Tooltip text={item?.actualValue || item?.value || "No data"} position="left">
                         {item?.value || <EmptyData>No data</EmptyData>}
                       </Tooltip>
+                      {
+                        !!item?.description?.value && (
+                          <CalulatedInfo>
+                            <Description>(<strong>{item?.description?.value}</strong> {item?.description?.suffix})</Description>
+                          </CalulatedInfo>
+                        )
+                      }
                     </StatValue>
                   </Stat>
                 ))

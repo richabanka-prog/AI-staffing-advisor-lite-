@@ -18,15 +18,16 @@ export const Header = styled.div`
 `;
 export const Body = styled.div`
   display: flex;
-  flex-direction: column;
+  flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
   gap: 1rem;
   overflow-y: auto;
   flex: 1;
 `;
-export const StatsContiner = styled.div`
+export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  flex: 1;
 
   ${ValueText} {
     font-size: 1.4rem;

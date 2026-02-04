@@ -58,6 +58,7 @@ export const LOCAL_STORAGE_KEYS = {
   EXCHANGE_VISIBILITY: "exchangeVisibility",
   TABS_IN_DISPLAY: "tabsInDisplay",
   TABS_IN_REPORTS_DROPDOWN: "tabsInReportsDropdown",
+  SEEN_COPILOT_PROMO: "seenCopilotPromo",
 }
 
 export const GLOBAL_FILTER_KEYS = {

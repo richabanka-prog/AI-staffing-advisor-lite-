@@ -159,7 +159,7 @@ export const searchHierarchyForPerformance = ({
               clientId = client.id;
               agencyId = client.agencyId
               campaignId = campaign.id;
-              jobGroupName = jobGroup.name
+              // jobGroupName = jobGroup.name
               break;
             }
           }
@@ -173,7 +173,7 @@ export const searchHierarchyForPerformance = ({
       [GLOBAL_FILTER_KEYS.AGENCY_ID]: agencyId,
       [GLOBAL_FILTER_KEYS.CAMPAIGN_ID]: campaignId,
       [GLOBAL_FILTER_KEYS.JOB_GROUP_ID]: jobGroupId,
-      jobGroupName
+      // jobGroupName
     }
   }
 }

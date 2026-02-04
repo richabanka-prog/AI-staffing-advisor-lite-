@@ -14,7 +14,7 @@ import {
 } from "./styles";
 
 import { getColumns } from "./helpers";
-import { constructDemographicChart } from "../../../GeographicDistributionWidget/helpers";
+import { constructDemographicChart } from "../../../../common/GeographicDistributionWidget/helpers";
 
 import Title from "../../../../../components/common/Title";
 import Dropdown from "../../../../../components/common/Dropdown";
@@ -98,8 +98,10 @@ const ApplicantOverviewWidget = ({
         const res = await constructDemographicChart({
           data,
           config: chartConfig,
-          filter,
-          country: selectedCountry.display,
+          selection: {
+            metric: filter,
+            country: selectedCountry,
+          },
           containerWidth: containerRef.current?.clientWidth || 400
         });
 

@@ -88,41 +88,6 @@ export const TitleTextContainer = styled.div`
   gap: 0.5rem;
 `;
 
-export const InfoContainer = styled.div`
-  position: relative;
-`;
-
-export const InfoTextContainer = styled.div`
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  color: #252f3f;
-  font-weight: 400;
-  font-size: 0.8rem;
-  line-height: 1.5rem;
-  position: absolute;
-  top: 1.7rem;
-  left: -9rem;
-  width: 18rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem;
-  z-index: 5;
-  background-color: #ffffff;
-`;
-export const Arrow = styled.div`
-  position: absolute;
-  top: 1.4rem;
-  right: 0;
-  left: -1.5px;
-  width: 0;
-  height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid #e2e8f0;
-  transform: rotateZ(180deg);
-`;
-
 export const Banner = styled.div`
   background: #E8EAF6;
   border-radius: 0.5rem;

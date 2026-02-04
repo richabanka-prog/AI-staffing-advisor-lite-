@@ -1,6 +1,7 @@
 export const formatDiff = ({
   diff,
   type = "normal",
+  suffix = "from previous period",
   defaultDescription = "No change from previous period",
   showPercentage = true
 }) => {
@@ -20,7 +21,7 @@ export const formatDiff = ({
 
     return {
       icon,
-      text: `${abs}${showPercentage ? "%" : ""} from previous period`
+      text: `${abs}${showPercentage ? "%" : ""} ${suffix}`
     }
   }
 }

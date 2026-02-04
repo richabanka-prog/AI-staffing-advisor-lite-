@@ -73,7 +73,9 @@ const config = {
   "showTitle": true,
   "title": "Performance by job category",
   "subtitle": "Detailed breakdown of chatbot effectiveness across different categories",
-  "searchKey": "Job Category",
+  "infoText": "Metrics are shown only for job categories with completed applications.",
+  searchEnabled: true,
+  "searchPlaceholder": "Search by job category",
   "columns": [
     {
       "title": "Job category",

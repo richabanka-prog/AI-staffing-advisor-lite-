@@ -1,9 +1,9 @@
-import { unifiedAnalyticsClient } from "../helpers/axiosClient";
+import { unifiedServiceClient } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const getFilters = (params) => {
-  return unifiedAnalyticsClient.get("/filters", {
+  return unifiedServiceClient.get("/user/filters", {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
@@ -12,7 +12,7 @@ export const getFilters = (params) => {
 };
 
 export const createFilter = (payload) => {
-  return unifiedAnalyticsClient.post("/filters", payload, {
+  return unifiedServiceClient.post("/user/filters", payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     }
@@ -20,7 +20,7 @@ export const createFilter = (payload) => {
 };
 
 export const editFilter = ({ filterId, payload }) => {
-  return unifiedAnalyticsClient.put(`/filter/${filterId}`, payload, {
+  return unifiedServiceClient.put(`/user/filter/${filterId}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
@@ -28,7 +28,7 @@ export const editFilter = ({ filterId, payload }) => {
 };
 
 export const deleteFilter = ({ filterId, params }) => {
-  return unifiedAnalyticsClient.delete(`/filter/${filterId}`, {
+  return unifiedServiceClient.delete(`/user/filter/${filterId}`, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },

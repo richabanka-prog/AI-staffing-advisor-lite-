@@ -1,15 +1,15 @@
-import TableWidget from "../../../widgets/common/TableWidget";
-import { LOOKER_FILTER_KEYS } from "../../../constants/AppConstants";
+import StatListWithBreakupChartWidget from "../../../widgets/common/StatListWithBreakupChartWidget";
+import { GLOBAL_FILTER_KEYS } from "../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "sales_demo_performance_breakdown"
+const WIDGET_IDENTIFIER = "sales_demo_slots_and_postings_utilisation"
 
 export const buildQueryKey = ({ advancedFilterOptions = [], filters }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -35,7 +35,7 @@ export const buildPayload = ({
   advancedFilterOptions = []
 }) => {
   const keys = [
-    ...Object.values(LOOKER_FILTER_KEYS),
+    ...Object.values(GLOBAL_FILTER_KEYS),
     ...(advancedFilterOptions?.map((item) => item.filter) || []),
     "date"
   ]
@@ -71,30 +71,41 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const performanceBreakdownByConfig = {
+const slotsAndPostingsConfig = {
   showTitle: true,
-  title: "Performance breakdown",
-  filterTargets: [],
-  enableSearch: false,
-  columns: [
-    { title: "Publisher Name", key: "Publisher Name", type: "text", size: 200 },
-    { title: "Type", key: "Publisher Bid Type", type: "text", size: 100 },
-    { title: "Clicks", key: "Clicks", type: "number", size: 100 },
-    { title: "Applies", key: "Applies", type: "number", size: 100 },
-    { title: "Hires", key: "Hires", type: "number", size: 100 },
-    { title: "CPC", key: "CPC", type: "currency", size: 100 },
-    { title: "CPA", key: "CPA", type: "currency", size: 100 },
-    { title: "CPH", key: "CPH", type: "currency", size: 100 },
-    { title: "Spend", key: "Spend", type: "currency", size: 100 },
+  title: "Slots and posting utilization",
+  orientation: "horizontal",
+  dataType: "flat",
+  dataMap: [
+    {
+      label: "Total Slots",
+      key: "Total Slots",
+      breakup: [
+        { label: "Utilized", key: "Utilised Slots" },
+        { label: "Vacant", key: "Vacant Slots" }
+      ]
+    },
+    {
+      label: "Total Postings",
+      key: "Total Postings",
+      breakup: [
+        { label: "Utilized", key: "Utilised Postings" },
+        { label: "Vacant", key: "Vacant Postings" }
+      ]
+    }
+  ],
+  colors: [
+    "#525DC2",
+    "#A0AEC0"
   ]
 }
 
-export const PERFORMANCE_BREAKDOWN_BY_CONFIG_MAP = {
+export const SLOTS_AND_POSTINGS_CONFIG_MAP = {
   buildFilterProps,
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: TableWidget,
-  downloadedFileName: "Performance Breakdown",
-  config: performanceBreakdownByConfig
+  Component: StatListWithBreakupChartWidget,
+  downloadedFileName: "Slots and Posting Utilization",
+  config: slotsAndPostingsConfig
 }

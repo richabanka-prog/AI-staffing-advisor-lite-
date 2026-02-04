@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from "react";
 
 import {
-  FunnelContainer,
+  FunnelWidgetContainer,
   Header,
   Body,
   Footer,
@@ -20,6 +20,7 @@ import Tooltip from "../../../components/common/Tooltip";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import Chart from "../../../components/common/Chart";
 import Dropdown from "../../../components/common/Dropdown";
+import Icon from "../../../components/common/Icon";
 
 import {
   constructChart,
@@ -48,7 +49,7 @@ const FunnelWidget = ({
         return null;
       }
 
-      const parsed = parseFunnelData(data, config?.dataConfig, filters?.sortOrder);
+      const parsed = parseFunnelData({ data, config, sortOrder: filters?.sortOrder });
       const stats = parsed.stats;
       const options = constructChart({ data: parsed.parsedData, config, onLoad: setChartWidth });
 
@@ -93,7 +94,7 @@ const FunnelWidget = ({
   const statWidth = (chartWidth / chartData?.stats?.length)
 
   return (
-    <FunnelContainer>
+    <FunnelWidgetContainer>
       <Header>
         <TitleContainer>
           {
@@ -138,6 +139,10 @@ const FunnelWidget = ({
                         <>
                           <Value>{stat.value.toLocaleString("en-US")}</Value>
                           {index !== 0 ? <Stat>{stat.drop}</Stat> : null}
+                          {stat.diff ? <Stat>
+                            {stat.diff.icon && <Icon name={stat.diff.icon} />}
+                            {stat.diff.text}
+                          </Stat> : null}
                         </>
                       ) : (
                         <EmptyText text="No data" style={{ width: "max-content" }} />
@@ -171,7 +176,7 @@ const FunnelWidget = ({
           )
         }
       </Footer>
-    </FunnelContainer>
+    </FunnelWidgetContainer>
   );
 };
 

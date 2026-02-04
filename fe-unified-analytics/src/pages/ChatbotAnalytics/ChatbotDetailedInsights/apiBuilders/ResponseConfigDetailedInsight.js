@@ -1,9 +1,8 @@
 
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
-import LowConfidenceTableWidget from "../../../../widgets/ChatbotAnalytics/LowConfidenceTableWidget";
 import LineChartWidget from "../../../../widgets/common/LineChartWidget";
 import PieChartWidget from "../../../../widgets/common/PieChartWidget";
-import TableWidget from "../../../../widgets/Programmatic/TableWidget";
+import TableWidget from "../../../../widgets/common/TableWidget";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
@@ -171,7 +170,7 @@ export const RESPONSE_CONFIG_DETAILED_INSIGHT_CONFIG_MAP = {
   Component: {
     pieChart: PieChartWidget,
     lineChart: LineChartWidget,
-    tableWidget: LowConfidenceTableWidget,
+    tableWidget: TableWidget,
   },
   downloadedFileName: "Knowledge base coverage analysis",
   config: {

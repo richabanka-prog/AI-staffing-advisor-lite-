@@ -78,11 +78,11 @@ export const CONFIG = {
   "labelKey": "Difficulty Category",
   "dataMap": [
     {
-      "title": "On track",
+      "label": "On track",
       "key": "On Track",
     },
     {
-      "title": "At risk",
+      "label": "At risk",
       "key": "At Risk",
     }
   ],

@@ -18,14 +18,13 @@ import {
 import Icon from "../Icon";
 import EmptyText from "../EmptyText";
 import Tooltip from "../Tooltip";
+import InfoPopup from "../InfoPopup";
 
 const StatsCard = ({
   icon,
   title,
   value,
-  additionalInfo = null,
   actualValue = null,
-  subMetricValue = null,
   label,
   description,
   diffIcon = null,
@@ -34,9 +33,17 @@ const StatsCard = ({
   titleAtTop = false,
   showActualValueOnHover = false,
   infoText = null,
-  tooltipStyle = {},
 }) => {
-  const valueElement = <Value>{value}</Value>;
+  const valueElement = (
+    <>
+      <Value>{value}</Value>
+      {
+        !!description && (
+          <Description>{description}</Description>
+        )
+      }
+    </>
+  );
 
   const tooltipText = <TooltipText>{actualValue}</TooltipText>;
 
@@ -56,7 +63,14 @@ const StatsCard = ({
       )}
       <StatsContainer>
         {!!titleAtTop ? (
-          <Title>{title}</Title>
+          <TitleContainer>
+            <Title>{title}</Title>
+            {
+              !!infoText && (
+                <InfoPopup text={infoText} />
+              )
+            }
+          </TitleContainer>
         ) : (
           valueToRender
         )}

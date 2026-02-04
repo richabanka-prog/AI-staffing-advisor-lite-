@@ -69,12 +69,11 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const engagementOverviewConfig = {
+const config = {
   showTitle: true,
   title: "Engagement overview",
   prevCurrentKey: "Prev Current",
   parseDiffFromPrevious: false,
-  diffType: "normal",
   metrics: [
     {
       title: "Total conversations",
@@ -87,6 +86,8 @@ const engagementOverviewConfig = {
       key: "Applies",
       icon: "cpc",
       diffKey: "Applies Diff",
+      descriptionKey: "Percent of CS Applies",
+      descriptionSuffix: "of total career site applies",
     },
     {
       title: "Average interaction time",
@@ -112,5 +113,5 @@ export const ENGAGEMENT_OVERVIEW_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: OverviewWidget,
   downloadedFileName: "Engagement overview",
-  config: engagementOverviewConfig
+  config
 }

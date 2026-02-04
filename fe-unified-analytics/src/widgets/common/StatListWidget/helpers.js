@@ -43,6 +43,7 @@ export const parseStatList = ({
         title: metric.title,
         value: value,
         icon: metric.icon,
+        infoText: metric?.infoText || "",
         diff: formatDiff({
           diff,
           type: metric?.diffType,
@@ -70,6 +71,7 @@ export const parseStatList = ({
         title: metric.title,
         value: value,
         icon: metric.icon,
+        infoText: metric?.infoText || "",
         diff: formatDiff({
           diff,
           type: metric?.diffType,

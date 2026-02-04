@@ -117,9 +117,6 @@ export const Footer = styled.div`
   justify-content: flex-end;
   align-items: center;
 `;
-export const DetailedInsightsContainer = styled.div`
-  position: relative;
-`;
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;

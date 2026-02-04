@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const FunnelContainer = styled.div`
+export const FunnelWidgetContainer = styled.div`
   background: #ffffff;
   padding: 1rem 1.5rem;
   display: flex;

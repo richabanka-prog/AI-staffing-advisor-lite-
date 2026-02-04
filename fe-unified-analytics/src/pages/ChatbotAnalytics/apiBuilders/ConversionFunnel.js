@@ -69,29 +69,19 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const conversionFunnelConfig = {
+const config = {
   "showTitle": true,
-  "showLogScale": false,
   "title": "Conversion funnel",
-  "viewMore": true,
   "dataConfig": {
     "titleKey": "Funnel Metrics",
     "statKey": "Funnel Value",
-    "conversionKey": "Conversion from previous state",
-    "diffSuffix": "from previous period",
+    "dropKey": "Conversion from previous state",
+    "dropSuffix": "conversion",
     "diffKey": "Funnel Value Diff",
-    "infoTextKey": "Metrics Info"
+    "diffSuffix": "from previous period"
   },
-  "viewMore": false,
+  parseDiffFromPrevious: true,
   "prevCurrentKey": "Prev Current",
-  "showDiff": true,
-  "showConversion": true,
-  "tooltipStyle": {
-    backgroundColor: "#FFF",
-    arrowColor: "#FFF",
-    color: "#718096",
-    position: "bottom"
-  }
 }
 
 export const CONVERSION_FUNNEL_CONFIG_MAP = {
@@ -101,5 +91,5 @@ export const CONVERSION_FUNNEL_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: FunnelWidget,
   downloadedFileName: "Conversion funnel",
-  config: conversionFunnelConfig
+  config
 }

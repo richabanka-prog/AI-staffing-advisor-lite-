@@ -1,3 +1,4 @@
+import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants"
 import {
   PERFORMANCE_BY_CONFIG_MAP,
   BREAKDOWN_BY_CONFIG_MAP,
@@ -31,6 +32,8 @@ export const DOWNLOAD_FORMAT_OPTIONS = [
     value: "md"
   },
 ]
+
+export const PUBLISHER_ANALYSIS_DASHBOARD_ID = "publisher_analysis"
 
 const WIDGET_LOCAL_FILTERS = {
 }
@@ -97,6 +100,7 @@ export const buildPayload = ({
   suffix = ""
 }) => {
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
+  const productId = PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey
   const payload = Object.values(widgets).map((widget) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, suffix })
@@ -106,7 +110,8 @@ export const buildPayload = ({
       payload,
       apiIdentifier: widget?.widgetId,
       enabled,
-      suffix
+      suffix,
+      productId,
     }
   })
 

@@ -62,6 +62,8 @@ import {
   COMPETITOR_INSIGHTS_ROUTE,
   MEDIA_PLANNER_ROUTE_IDENTIFIER,
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
+  HIRING_ANALYTICS_ROUTE,
+  PUBLISHER_ANALYTICS_ROUTE,
 } from "../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -90,7 +92,6 @@ const Pages = () => {
     metadata,
     hierarchy,
     views,
-    additionalDashboards,
     permissions,
     setUserDetails,
     setProducts,
@@ -361,6 +362,8 @@ const Pages = () => {
   const isNavbarFilterVisible = useMemo(() => {
     if (!metadata || !hierarchy) return false;
     if (location.pathname === SCHEDULES_ROUTE) return false;
+    if (location.pathname === HIRING_ANALYTICS_ROUTE) return false;
+    if (location.pathname === PUBLISHER_ANALYTICS_ROUTE) return false;
     if (!!hierarchy) return true;
     return false;
   }, [hierarchy, location, metadata]);
@@ -482,6 +485,7 @@ const Pages = () => {
           roadmapIframeDetails={roadmapIframeDetails}
           setRoadmapIframeDetails={setRoadmapIframeDetails}
           setSeenRoadmapFeatures={setSeenRoadmapFeatures}
+          onCopilotOpen={() => toggleChatbot(true)}
         />
         {
           (isProductsLoading || isUserMetadataLoading) &&

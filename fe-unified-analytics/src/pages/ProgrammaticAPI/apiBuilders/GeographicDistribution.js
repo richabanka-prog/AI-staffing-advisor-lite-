@@ -69,9 +69,9 @@ export const buildFilterProps = ({ filters, config }) => {
   return filterProps
 }
 
-const geographicDistributionConfig = {
+const config = {
   "showTitle": true,
-  "showLegends": true,
+  "showLegends": false,
   "title": "Geographic distribution on",
   "optionSelection": true,
   "countrySelection": true,
@@ -108,5 +108,5 @@ export const GEOGRAPHIC_DISTRIBUTION_CONFIG_MAP = {
   identifierKey: WIDGET_IDENTIFIER,
   Component: GeographicDistributionWidget,
   downloadedFileName: "Geographic distribution",
-  widgetConfig: geographicDistributionConfig
+  config
 }

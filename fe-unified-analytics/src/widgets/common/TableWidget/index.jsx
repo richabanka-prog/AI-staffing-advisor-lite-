@@ -4,10 +4,13 @@ import {
   TableWidgetContainer,
   Header,
   TitleContainer,
+  TitleSubtitleContainer,
   Body,
+  Subtitle,
   TableContainer,
   PaginationContainer,
-  FiltersContainer
+  FiltersContainer,
+  Note,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -16,6 +19,8 @@ import Pagination from "../../../components/common/Pagination";
 import Filters from "./Filters";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import Dropdown from "../../../components/common/Dropdown";
+import InfoPopup from "../../../components/common/InfoPopup";
+import SearchBox from "../../../components/common/SearchBox";
 
 import { getColumns } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -32,6 +37,7 @@ const TableWidget = ({
   const [sortSelection, setSortSelection] = useState(null);
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
+  const [searchText, setSearchText] = useState("");
 
   const columns = useMemo(() => {
     return getColumns({ data, config, filter: selectedFilter });
@@ -93,27 +99,37 @@ const TableWidget = ({
     }
   }, [filters, config])
 
+  const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
+
   return (
     <TableWidgetContainer showAllEntries={!!config?.showAllEntries}>
       <Header>
-        <TitleContainer>
-          {!!config?.showTitle && <Title text={config?.title || ""} />}
-          {
-            !!config?.optionSelection && (
-              !!config?.filters?.length && config.filters.map(filter => (
-                <Dropdown
-                  key={filter.name}
-                  options={options}
-                  idKey={filter?.optionIdKey || "display"}
-                  valueKey={filter?.optionValueKey || "display"}
-                  selected={selectedFilter?.[filter?.name]}
-                  onChange={(opt) => handleFilterChange(opt, filter)}
-                  customOptionsContainerStyle={{ width: "100%", maxHeight: "25vh" }}
-                />
+        <TitleSubtitleContainer>
+          <TitleContainer>
+            {!!config?.showTitle && <Title text={config?.title || ""} />}
+            {
+              !!config?.infoText && (
+                <InfoPopup text={config?.infoText} />
               )
-              ))
-          }
-        </TitleContainer>
+            }
+            {
+              !!config?.optionSelection && (
+                !!config?.filters?.length && config.filters.map(filter => (
+                  <Dropdown
+                    key={filter.name}
+                    options={options}
+                    idKey={filter?.optionIdKey || "display"}
+                    valueKey={filter?.optionValueKey || "display"}
+                    selected={selectedFilter?.[filter?.name]}
+                    onChange={(opt) => handleFilterChange(opt, filter)}
+                    customOptionsContainerStyle={{ width: "100%", maxHeight: "25vh" }}
+                  />
+                )
+                ))
+            }
+          </TitleContainer>
+          <Subtitle>{config?.subtitle}</Subtitle>
+        </TitleSubtitleContainer>
         <FiltersContainer>
           {
             (!!config?.sortSelection) && (
@@ -133,6 +149,18 @@ const TableWidget = ({
       </Header>
       <Body showAllEntries={!!config?.showAllEntries}>
         {
+          config?.searchEnabled && (
+            <SearchBox
+              placeholder={config?.searchPlaceholder}
+              value={searchText}
+              autoFocus={false}
+              clearIcon={true}
+              onChange={setSearchText}
+              searchBoxContainerStyle={{ padding: "0.3rem 1rem", width: "50%" }}
+            />
+          )
+        }
+        {
           !!columns?.length && (
             <TableContainer showAllEntries={!!config?.showAllEntries}>
               <DataTable
@@ -140,6 +168,7 @@ const TableWidget = ({
                 columns={columns}
                 headerOptionsEnabled={false}
                 page={page}
+                searchText={searchText}
                 onPageCountChange={(count) => {
                   setPageCount(count)
                   setPage(1)
@@ -151,6 +180,20 @@ const TableWidget = ({
         {
           (pageCount > 1 && !!data?.length) && (
             <PaginationContainer>
+              <Note>
+                <strong>Note : </strong>
+                {(() => {
+                  const pageSize = 10;
+                  const displayedTotal = totalRows > 500 ? 500 : totalRows;
+                  const startRecord = (page - 1) * pageSize + 1;
+                  const endRecord = Math.min(page * pageSize, displayedTotal);
+
+                  if (totalRows > 500) {
+                    return `Showing ${startRecord}-${endRecord} of first 500 records (${totalRows} total).`;
+                  }
+                  return `Showing ${startRecord}-${endRecord} of ${totalRows} records.`;
+                })()}
+              </Note>
               <Pagination
                 pageCount={pageCount}
                 currentPage={page}

@@ -3,18 +3,15 @@ import { useShallow } from 'zustand/react/shallow';
 
 import {
   DetailedInsightsAPIContainer,
-  FilterContainer,
-  LoadingContainer,
   Row,
-  SkeletonContainer,
-  WidgetsContainer
+  Body
 } from './styles';
 
 import Modal from '../../../components/common/Modal';
 import { alert } from '../../../components/common/Toast';
 import WidgetLoader from '../../../components/common/WidgetLoader';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
-import FilterWidget from '../../../widgets/Programmatic/FilterWidget';
+import WidgetSkeleton from '../../../components/common/WidgetSkeleton';
 
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from '../../../api/common';
 import { downloadWidget } from '../../../apiHandlers/common';
@@ -40,11 +37,19 @@ const ChatbotDetailedInsights = ({
   const [widgetToDownload, setWidgetToDownload] = useState(null)
 
   const {
+    dashboards,
+  } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+    }))
+  );
+
+  const {
     data: { data: { main: widgetList = [] } = {} } = {},
     isLoading: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: CHATBOT_ANALYTICS_IDENTIFIERS.productKey,
-    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
+    dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: CHATBOT_ANALYTICS_IDENTIFIERS.productKey })
   });
 
   const combinedFilters = useMemo(() => {
@@ -142,22 +147,18 @@ const ChatbotDetailedInsights = ({
     }
   }, [JSON.stringify(widgets)])
 
-  const Load = (flex = "1", widgetId) => (
-    <LoadingContainer style={{ flex }} key={widgetId}>
-      <WidgetLoader />
-    </LoadingContainer>
-  )
-
   return (
     <DetailedInsightsAPIContainer>
-      <WidgetsContainer>
+      <Body>
         {
           (!apiResponse?.isLoading && !!widgets?.length) && widgets.map(row => (
             <Row key={row[0]?.widgetId}>
               {
                 row.map(widget => (
-                  loaders[widget.widgetId] ? Load(widget.widgetPosition.width, widget.widgetId) : (
-                    <SkeletonContainer style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
+                  loaders[widget.widgetId] ? (
+                    <WidgetLoader style={{ flex: widget.widgetPosition.width }} key={widget.widgetId} />
+                  ) : (
+                    <WidgetSkeleton style={{ flex: widget.widgetPosition.width }} key={widget.widgetId}>
                       <widget.Component
                         data={widgetDataMap[widget.widgetId]}
                         config={configs[widget.widgetId]}
@@ -173,28 +174,28 @@ const ChatbotDetailedInsights = ({
                         }}
                         widgetId={widget.widgetId}
                       />
-                    </SkeletonContainer>
+                    </WidgetSkeleton>
                   )
                 ))
               }
             </Row>
           ))
         }
-      </WidgetsContainer>
-      {
-        isDownloadPopupOpen && (
-          <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
-            <ReportDownloadForm
-              options={DOWNLOAD_FORMAT_OPTIONS}
-              showLoadingIcon
-              isLoading={isDownloading}
-              onSubmit={handleDownload}
-              onClose={() => {
-                toggleDownloadPopup(false)
-              }} />
-          </Modal>
-        )
-      }
+        {
+          isDownloadPopupOpen && (
+            <Modal position="center" className="DownloadModal" onClose={toggleDownloadPopup}>
+              <ReportDownloadForm
+                options={DOWNLOAD_FORMAT_OPTIONS}
+                showLoadingIcon
+                isLoading={isDownloading}
+                onSubmit={handleDownload}
+                onClose={() => {
+                  toggleDownloadPopup(false)
+                }} />
+            </Modal>
+          )
+        }
+      </Body>
     </DetailedInsightsAPIContainer>
   );
 }

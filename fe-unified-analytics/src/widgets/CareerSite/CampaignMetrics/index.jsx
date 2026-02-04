@@ -4,9 +4,6 @@ import {
   CampaignMetricsWidgetContainer,
   Header,
   TitleContainer,
-  InfoContainer,
-  IconContainer,
-  Arrow,
   Body,
   SpendContainer,
   SpendValueContainer,
@@ -23,6 +20,7 @@ import ProgressBar from "../../../components/common/ProgressBar";
 import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import InfoPopup from "../../../components/common/InfoPopup";
 
 import { parseData, parseOptions } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -36,7 +34,6 @@ const CampaignMetricsWidget = ({
 }) => {
   const [options, setOptions] = useState([])
   const [selection, setSelection] = useState(null);
-  const [isInfoHovering, toggleHovering] = useState(false)
 
   const stats = useMemo(() => {
     if (!data?.length || !config || !selection) return null
@@ -73,26 +70,7 @@ const CampaignMetricsWidget = ({
           {!!config?.showTitle && <Title text={config?.title || ""} />}
           {
             !!config?.infoText && (
-              <IconContainer>
-                <Icon
-                  name="info"
-                  onMouseEnter={() => toggleHovering(true)}
-                  onMouseLeave={() => toggleHovering(false)}
-                  height="18"
-                  width="18"
-                  style={{ cursor: "pointer", paddingTop: "0.1rem" }}
-                />
-                {
-                  isInfoHovering && (
-                    <>
-                      <InfoContainer>
-                        <p>{config?.infoText || ""}</p>
-                      </InfoContainer>
-                      <Arrow />
-                    </>
-                  )
-                }
-              </IconContainer>
+              <InfoPopup text={config?.infoText || ""} />
             )
           }
           {

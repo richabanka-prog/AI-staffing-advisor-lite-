@@ -83,7 +83,8 @@ const config = {
       "key": "Candidate satisfaction score",
       "diffKey": "Avg Rating Diff",
       "icon": "thumbUpDark",
-      "additionalInfoKey": "Candidates",
+      "descriptionKey": "Candidates",
+      "descriptionSuffix": "candidates",
       // "maxValue": 5
     },
     {
@@ -102,13 +103,6 @@ const config = {
     },
   ],
   "orientation": "vertical",
-  // "secondsDecimalPlaces": 2,
-  // "tooltipStyle": {
-  //   backgroundColor: "#FFF",
-  //   arrowColor: "#FFF",
-  //   color: "#718096",
-  //   maxWidth: "180px"
-  // }
 }
 
 export const QUALITY_CONFIG_MAP = {

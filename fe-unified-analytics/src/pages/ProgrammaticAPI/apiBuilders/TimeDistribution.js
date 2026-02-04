@@ -75,5 +75,5 @@ export const TIME_DISTRIBUTION_CONFIG_MAP = {
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
   Component: TimeDistributionWidget,
-  downloadedFileName: "Time distribution"
+  downloadedFileName: "Time distribution",
 }

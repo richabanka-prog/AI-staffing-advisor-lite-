@@ -22,12 +22,16 @@ export const buildCategoriesPayload = ({ filters }) => {
   return payload;
 };
 
-export const buildMILocationsPayload = ({ categoryId }) => {
-  if (!categoryId) return null;
+export const buildMILocationsPayload = ({ categoryId, filters }) => {
+  if (!categoryId || !filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return null;
 
   const payload = {
     filters: {
-      talentProfileId: categoryId
+      talentProfileId: categoryId,
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
+      ...(filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] && { [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters[GLOBAL_FILTER_KEYS.AGENCY_ID] }),
+      ...(filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] && { [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters[GLOBAL_FILTER_KEYS.CLIENT_ID] })
     }
   };
   return payload;
@@ -38,6 +42,8 @@ export const buildCompetitorsLocationsPayload = ({ filters }) => {
 
   const payload = {
     filters: {
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters[GLOBAL_FILTER_KEYS.CLIENT_ID] || ""
     },
@@ -50,6 +56,8 @@ export const buildCompetitorsPayload = ({ filters }) => {
 
   const payload = {
     filters: {
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters[GLOBAL_FILTER_KEYS.CLIENT_ID] || ""
     },
@@ -62,6 +70,8 @@ export const buildLastUpdatedAtPayload = ({ filters }) => {
 
   const payload = {
     filters: {
+      [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
+      [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
       [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters[GLOBAL_FILTER_KEYS.CLIENT_ID] || ""
     },

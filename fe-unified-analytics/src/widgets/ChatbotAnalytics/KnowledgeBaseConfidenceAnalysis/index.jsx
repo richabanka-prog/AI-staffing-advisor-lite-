@@ -14,7 +14,6 @@ import {
   LegendsContainer,
   Value,
   Footer,
-  DetailedInsightsContainer,
   TitleContainer
 } from './styles';
 import Title from '../../../components/common/Title';
@@ -26,8 +25,13 @@ import WidgetDownload from '../../../components/common/WidgetDownload';
 import Tooltip from '../../../components/common/Tooltip';
 import Icon from '../../../components/common/Icon';
 
-const KnowledgeBaseConfidenceAnalysis = ({ config, data, onDetailedInsights, filters, onDownload }) => {
-  const [isInfoOpen, toggleInfo] = useState(false);
+const KnowledgeBaseConfidenceAnalysis = ({
+  config,
+  data,
+  filters,
+  onDownload,
+  onDetailedInsights,
+}) => {
   const pieChartOptions = useMemo(() => {
     return constructPieChartOptions({
       data,
@@ -88,42 +92,14 @@ const KnowledgeBaseConfidenceAnalysis = ({ config, data, onDetailedInsights, fil
         </ChartsContainer>}
         {!data?.length && <WidgetEmptyState />}
       </Body>
-      {config?.viewMore && !!data?.length && <Footer>
-        {
-          (!!config?.viewMore && data?.length) && (
-            <DetailedInsightsContainer
-              onMouseEnter={() => {
-                if (filters?.isViewMoreDisabled) {
-                  toggleInfo(true);
-                }
-              }}
-              onMouseLeave={() => {
-                if (filters?.isViewMoreDisabled) {
-                  toggleInfo(false);
-                }
-              }}
-              onClick={() => {
-                if (!filters?.isViewMoreDisabled) {
-                  onDetailedInsights(config?.widgetId);
-                }
-              }}
-            >
-              {
-                isInfoOpen && (
-                  <>
-                    <InfoContainer>
-                      {VIEW_MORE_DISABLED_TEXT}
-                    </InfoContainer>
-                    <Arrow />
-                  </>
-                )
-              }
-              <DetailedInsightsLink disabled={!!filters?.isViewMoreDisabled} />
-            </DetailedInsightsContainer>
-          )
-        }
-      </Footer>}
-    </KnowledgeBaseConfidenceAnalysisContainer>
+      {
+        config?.viewMore && !!data?.length && (
+          <Footer>
+            <DetailedInsightsLink onClick={onDetailedInsights} />
+          </Footer>
+        )
+      }
+    </KnowledgeBaseConfidenceAnalysisContainer >
   );
 };
 

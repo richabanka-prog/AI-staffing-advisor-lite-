@@ -109,7 +109,7 @@ export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
       staleTime: 0,
       cacheTime: 0,
       retry: 1,
-      enabled
+      enabled: !!productId && !!params?.[GLOBAL_FILTER_KEYS.DASHBOARD_ID] && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }

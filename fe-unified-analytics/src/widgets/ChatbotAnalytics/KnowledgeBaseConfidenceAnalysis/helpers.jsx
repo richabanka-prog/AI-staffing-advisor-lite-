@@ -1,10 +1,11 @@
 import React from 'react';
 import { renderToStaticMarkup } from "react-dom/server";
 import ChartTooltip from '../../../components/common/ChartTooltip';
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
-import { formatDateForWidget, parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
+
 import { InnerText, SubInnerText } from './styles';
 
+import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { parseDateToCurrentTimezone } from "../../../utils/dateHelpers";
 
 export const getLegends = ({ data, config }) => {
   if (!data?.length || !config) return [];

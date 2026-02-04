@@ -12,9 +12,6 @@ import {
   CountryFilterContainer,
   ContentContainer,
   ChartContainer,
-  InfoContainer,
-  Arrow,
-  InfoTextContainer,
   TitleTextContainer,
   Banner,
 } from "./styles";
@@ -36,6 +33,7 @@ import WidgetDownload from "../../../components/common/WidgetDownload";
 import Icon from "../../../components/common/Icon";
 import Legends from "./Legends";
 import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
+import InfoPopup from "../../../components/common/InfoPopup";
 
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
@@ -69,7 +67,6 @@ const GeographicDistributionWidget = ({
   });
   const [chartOptions, setChartOptions] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [isInfoHovering, toggleHovering] = useState(false);
   const [isCountryDropdownOpen, toggleCountryDropdown] = useState(false);
 
   const filteredData = useMemo(() => {
@@ -212,24 +209,7 @@ const GeographicDistributionWidget = ({
             }
             {
               !!config?.infoText && (
-                <InfoContainer>
-                  <Icon
-                    name="info"
-                    className="InfoIcon"
-                    onMouseEnter={() => toggleHovering(true)}
-                    onMouseLeave={() => toggleHovering(false)}
-                  />
-                  {
-                    isInfoHovering && (
-                      <>
-                        <InfoTextContainer>
-                          {config?.infoText || ""}
-                        </InfoTextContainer>
-                        <Arrow />
-                      </>
-                    )
-                  }
-                </InfoContainer>
+                <InfoPopup text={config?.infoText || ""} />
               )
             }
           </TitleTextContainer>

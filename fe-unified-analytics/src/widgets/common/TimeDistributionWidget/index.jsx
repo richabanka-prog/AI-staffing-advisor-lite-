@@ -2,26 +2,21 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import {
   TimeDistributionContainer,
-  InfoContainer,
-  Arrow,
   Header,
   TextContainer,
   DownloadContainer,
   Body,
   Footer,
   TitleContainer,
-  GlobeIconContainer,
-  GlobeIconArrow,
-  GlobeIconTextContainer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
 import Dropdown from "../../../components/common/Dropdown";
 import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
-import Icon from "../../../components/common/Icon";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import Chart from "../../../components/common/Chart";
 import WidgetDownload from "../../../components/common/WidgetDownload";
+import InfoPopup from "../../../components/common/InfoPopup";
 
 import { constructTimeChart } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -41,8 +36,6 @@ const TimeDistributionWidget = ({
   onDownload
 }) => {
   const [timeFilter, setTimeFilter] = useState(null);
-  const [isInfoHovering, toggleHovering] = useState(false);
-  const [isGlobeHovering, toggleGlobeHovering] = useState(false);
 
   useEffect(() => {
     if (config?.options?.length && !timeFilter) {
@@ -87,24 +80,7 @@ const TimeDistributionWidget = ({
                 <Title text={config?.title || ""} />
                 {
                   !!config?.showIndeedCallout && (
-                    <Icon
-                      name="info"
-                      className="InfoIcon"
-                      onMouseEnter={() => toggleHovering(true)}
-                      onMouseLeave={() => toggleHovering(false)}
-                    />
-                  )
-                }
-                {
-                  isInfoHovering && (
-                    <>
-                      <InfoContainer>
-                        {INDEED_CALLOUT_TEXT[0]}
-                        <strong>{INDEED_CALLOUT_TEXT[1]}</strong>
-                        {INDEED_CALLOUT_TEXT[2]}
-                      </InfoContainer>
-                      <Arrow />
-                    </>
+                    <InfoPopup text={INDEED_CALLOUT_TEXT.join(" ")} />
                   )
                 }
               </TextContainer>
@@ -123,24 +99,11 @@ const TimeDistributionWidget = ({
           }
         </TitleContainer>
         <DownloadContainer>
-          <GlobeIconContainer inViewMore={config?.viewMore}>
-            <Icon
-              className="GlobeIcon"
-              name="globe"
-              onMouseEnter={() => toggleGlobeHovering(true)}
-              onMouseLeave={() => toggleGlobeHovering(false)}
-            />
-            {
-              isGlobeHovering && (
-                <>
-                  <GlobeIconTextContainer>
-                    Results are in UTC timezone
-                  </GlobeIconTextContainer>
-                  <GlobeIconArrow />
-                </>
-              )
-            }
-          </GlobeIconContainer>
+          <InfoPopup
+            text="Results are in UTC timezone"
+            className="GlobeIconTextContainer"
+            icon="globe"
+          />
           {
             (!!onDownload) && (
               <WidgetDownload onDownload={onDownload} />

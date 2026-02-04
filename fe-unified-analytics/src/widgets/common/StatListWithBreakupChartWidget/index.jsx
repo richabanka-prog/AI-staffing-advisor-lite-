@@ -4,7 +4,7 @@ import {
   StatListWithBreakupChartWidgetContainer,
   Header,
   Body,
-  StatsContiner,
+  StatsContainer,
   StatValue,
   StatTitle,
 } from "./styles";
@@ -23,6 +23,8 @@ const StatListWithBreakupChartWidget = ({
 }) => {
   const breakupData = useMemo(() => parseData(data, config), [data, config]);
 
+  const orientation = config?.orientation || "vertical";
+
   return (
     <StatListWithBreakupChartWidgetContainer isEmpty={!data?.length}>
       <Header>
@@ -33,13 +35,13 @@ const StatListWithBreakupChartWidget = ({
           )
         }
       </Header>
-      <Body>
+      <Body orientation={orientation}>
         {
           !!breakupData?.length && (
             <>
               {
                 breakupData.map(item => (
-                  <StatsContiner key={item.label}>
+                  <StatsContainer key={item.label}>
                     <StatTitle>{item.label}</StatTitle>
                     <StatValue>{item.value}</StatValue>
                     <HorizontalBreakupChart
@@ -47,7 +49,7 @@ const StatListWithBreakupChartWidget = ({
                       colors={config.colors}
                       horizontalBreakupChartContainerStyle={{ paddingTop: "5rem" }}
                     />
-                  </StatsContiner>
+                  </StatsContainer>
                 ))
               }
             </>

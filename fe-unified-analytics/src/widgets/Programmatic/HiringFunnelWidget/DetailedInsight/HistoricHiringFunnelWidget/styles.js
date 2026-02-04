@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { FunnelWidgetContainer } from "../../../../common/FunnelWidget/styles";
 
 export const HiringFunnelContainer = styled.div`
   background: #ffffff;
@@ -16,6 +17,10 @@ export const Header = styled.div`
 `;
 export const Body = styled.div`
   flex: 1;
+
+  ${FunnelWidgetContainer} {
+    height: auto;
+  }
 `;
 export const Footer = styled.div`
   display: flex;

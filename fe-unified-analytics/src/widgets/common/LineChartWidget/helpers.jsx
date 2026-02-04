@@ -119,8 +119,6 @@ export const constructChart = ({ data, config, selections, filters }) => {
           }
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
-        const subValue = this.point?.subValue ? getSubMetricValueForTooltip(this.point.subValue, metricFilter) : "";
-        const valueToRender = `${value} ${subValue ? `(${subValue})` : ""}`
         return renderToStaticMarkup(
           <ChartTooltip
             title={formattedDate}
