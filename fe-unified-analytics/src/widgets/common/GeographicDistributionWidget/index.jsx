@@ -96,17 +96,14 @@ const GeographicDistributionWidget = ({
     if (option.key === MORE_OPTION.key) {
       toggleCountryDropdown(!isCountryDropdownOpen);
     } else {
-      if (onCountryChange) {
+      if (onFilterChange) {
         const payload = {
-          ...config.filtersToUpdate.reduce(
-            (acc, lf) => ({ ...acc, [lf.name]: option.display }),
-            {}
-          ),
+          [config.countryFilterUpdateKey]: option.display,
         };
-        setSelectedCountry(option);
+        setSelection(sf => ({ ...sf, country: option }));
         toggleCountryDropdown(false);
         setChartOptions(null);
-        onCountryChange("viewMoreFilters", payload);
+        onFilterChange(payload);
       }
     }
   };
@@ -155,7 +152,7 @@ const GeographicDistributionWidget = ({
     if (config?.options?.length && !selection?.metric) {
       setSelection(sf => ({ ...sf, metric: config?.options[0] }));
     }
-  }, [config?.options, selection?.metric]);
+  }, [config?.options, selection?.metric, JSON.stringify(filters)]);
 
   useEffect(() => {
     if (!selection?.country) {
@@ -163,7 +160,9 @@ const GeographicDistributionWidget = ({
         const defaultCountry = getDefaultCountry(countriesList, filters);
         setSelection(sf => ({ ...sf, country: defaultCountry }));
         if (config.countryFilter) {
-          onCountryFilterChange(defaultCountry);
+          onFilterChange({
+            [config.countryFilterUpdateKey]: defaultCountry.display,
+          });
         }
       }
     }
@@ -178,6 +177,7 @@ const GeographicDistributionWidget = ({
           data: filteredData,
           config,
           selection,
+          filters,
         });
         setIsLoading(false);
         setChartOptions(res);
@@ -195,59 +195,60 @@ const GeographicDistributionWidget = ({
     ) {
       get();
     }
-  }, [filteredData, config, selection, chartOptions]);
+  }, [filteredData, config, selection, chartOptions, JSON.stringify(filters)]);
 
   const bannerText = getBannerText({ data, config, metricFilter: selection?.metric, countryFilter: selection?.country });
+
+  console.log({ data, config, filters, chartOptions, filteredData, selection })
 
   return (
     <GeographicDistributionContainer>
       <Header>
-        <TitleContainer>
-          <TitleTextContainer>
-            {
-              !!config?.showTitle && <Title text={config?.title || ""} />
-            }
-            {
-              !!config?.infoText && (
-                <InfoPopup text={config?.infoText || ""} />
-              )
-            }
-          </TitleTextContainer>
-          {
-            !!config?.optionSelection && (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={config?.options}
-                selected={selection?.metric}
-                onChange={(option) => handleFilterChange(option, "metric")}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                dropdownButtonStyle={{ minWidth: "7rem" }}
-              />
-            )
-          }
-          {
-            !!config?.countrySelection &&
-            (!!countriesList?.length ? (
-              <Dropdown
-                idKey="display"
-                valueKey="display"
-                options={countriesList}
-                selected={selection?.country}
-                onChange={(option) => handleFilterChange(option, "country")}
-                customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
-                style={{ zIndex: 3 }}
-              />
-            ) : selection?.country && !!selection?.country?.display ? (
-              <span className="Demographic__label">
-                {selection?.country?.display}
-              </span>
-            ) : null)
-          }
-        </TitleContainer>
         {
-          (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
+          (!!config?.showTitle || !!config?.optionSelection || !!config?.countrySelection) && (
+            <TitleContainer>
+              <TitleTextContainer>
+                {
+                  !!config?.showTitle && <Title text={config?.title || ""} />
+                }
+                {
+                  !!config?.infoText && (
+                    <InfoPopup text={config?.infoText || ""} />
+                  )
+                }
+              </TitleTextContainer>
+              {
+                !!config?.optionSelection && (
+                  <Dropdown
+                    idKey="display"
+                    valueKey="display"
+                    options={config?.options}
+                    selected={selection?.metric}
+                    onChange={(option) => handleFilterChange(option, "metric")}
+                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                    dropdownButtonStyle={{ minWidth: "7rem" }}
+                  />
+                )
+              }
+              {
+                !!config?.countrySelection &&
+                (!!countriesList?.length ? (
+                  <Dropdown
+                    idKey="display"
+                    valueKey="display"
+                    options={countriesList}
+                    selected={selection?.country}
+                    onChange={(option) => handleFilterChange(option, "country")}
+                    customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                    style={{ zIndex: 3 }}
+                  />
+                ) : selection?.country && !!selection?.country?.display ? (
+                  <span className="Demographic__label">
+                    {selection?.country?.display}
+                  </span>
+                ) : null)
+              }
+            </TitleContainer>
           )
         }
         {
@@ -284,7 +285,10 @@ const GeographicDistributionWidget = ({
                     onClose={() => toggleCountryDropdown(false)}
                     customOptionsContainerStyle={{
                       ...CUSTOM_OPTIONS_CONTAINER_STYLE,
-                      minWidth: "14rem",
+                      minWidth: "7rem",
+                      right: "1rem",
+                      maxWidth: "10rem",
+                      left: "auto",
                     }}
                     customOptionStyle={{
                       padding: "1rem 0.8rem",
@@ -294,6 +298,11 @@ const GeographicDistributionWidget = ({
               }
             </CountryFilterContainer>
           )}
+        {
+          (!!onDownload) && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
       </Header>
       <Body>
         {

@@ -79,8 +79,8 @@ const config = {
   "stateKey": "Joveo State",
   "hcKey": "Hc Key",
   "viewMore": true,
-  "width": 350,
-  "height": 280,
+  "chartWidth": 350,
+  "chartHeight": 320,
   "options": [
     {
       "key": "Spend",

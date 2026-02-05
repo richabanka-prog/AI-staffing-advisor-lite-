@@ -84,11 +84,12 @@ const parseDataForCountry = ({
   data,
   config,
   selection,
-  mapData
+  mapData,
+  filters
 }) => {
   const geometries = mapData.objects.default.geometries;
   const country = selection?.country?.display;
-  const metricKey = !config?.metricKey ? selection?.metric?.key : config?.metricKey;
+  const metricKey = !config?.metricKey ? (selection?.metric?.key || filters?.metric) : config?.metricKey;
   return data
     .filter((item) => item[config.countryKey] === country)
     .map((item) => {
@@ -123,13 +124,14 @@ const parseDataForCountry = ({
 export const constructDemographicChart = async ({
   data,
   config,
-  selection
+  selection,
+  filters
 }) => {
   if (!data?.length || !config || !selection?.country) return null
 
 
   const isValid = (() => {
-    if (!selection?.metric && !config?.metricKey) return false
+    if (!selection?.metric && !config?.metricKey && !filters?.metric) return false
     return true
   })()
 
@@ -160,7 +162,8 @@ export const constructDemographicChart = async ({
     data,
     config,
     selection,
-    mapData
+    mapData,
+    filters
   });
 
   const colorAxisRequired = isColorAxisRequired(demographicData);
@@ -211,11 +214,11 @@ export const constructDemographicChart = async ({
         const value = formatUAData({
           value: this.point.value,
           currency: currencyKey,
-          column: selection?.metric?.display,
+          column: selection?.metric?.display || filters?.metric,
           type: "standard",
         });
         return renderToStaticMarkup(
-          <ChartTooltip title={this.key} label={config?.metric || selection?.metric?.display} value={value} />
+          <ChartTooltip title={this.key} label={config?.metric || selection?.metric?.display || filters?.metric} value={value} />
         );
       },
     },
@@ -235,7 +238,7 @@ export const constructDemographicChart = async ({
           return formatUAData({
             value: this.value,
             currency: currencyKey,
-            column: config?.metric || selection?.metric?.display,
+            column: config?.metric || selection?.metric?.display || filters?.metric,
             type: "compact",
           });
         },

@@ -85,11 +85,10 @@ const config = {
       "icon": "thumbUpDark",
       "descriptionKey": "Candidates",
       "descriptionSuffix": "candidates",
-      // "maxValue": 5
     },
     {
       "title": "Resolution rate",
-      "key": "Resolution Rate",
+      "key": "Resolution Rate API",
       "diffKey": "Resolution Rate Diff",
       "icon": "win",
       "infoText": "Percentage of conversations where the chatbot successfully helped candidates complete an application, schedule an interview, or get answers."

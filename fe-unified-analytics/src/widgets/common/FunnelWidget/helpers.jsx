@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import ChartTooltip from "../../../components/common/ChartTooltip";
 
-import { formatNumberThousandSeparatedWithoutCurrency } from "../../../utils/helpers";
+import { formatNumberThousandSeparatedWithoutCurrency, getDiffValue } from "../../../utils/helpers";
 import { formatDiff } from "../../../utils/formatters";
 
 export const VIEW_MORE_DISABLED_TEXT =
@@ -71,7 +71,7 @@ export const parseFunnelData = ({ data, config, sortOrder }) => {
       value: item[dataConfig.statKey],
       drop: item[dataConfig.dropKey] ? `${item[dataConfig.dropKey]} ${dropSuffix}` : null,
       diff: formatDiff({
-        diff: item[dataConfig.diffKey],
+        diff: getDiffValue(item[dataConfig.diffKey]),
         suffix: diffSuffix,
       })
     })),

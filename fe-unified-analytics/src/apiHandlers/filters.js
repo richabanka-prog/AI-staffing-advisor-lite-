@@ -3,7 +3,7 @@ import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
 export const getFilters = (params) => {
-  return unifiedServiceClient.get("/user/filters", {
+  return unifiedServiceClient.get("/users/filters", {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
@@ -12,7 +12,7 @@ export const getFilters = (params) => {
 };
 
 export const createFilter = (payload) => {
-  return unifiedServiceClient.post("/user/filters", payload, {
+  return unifiedServiceClient.post("/users/filters", payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     }
@@ -20,7 +20,7 @@ export const createFilter = (payload) => {
 };
 
 export const editFilter = ({ filterId, payload }) => {
-  return unifiedServiceClient.put(`/user/filter/${filterId}`, payload, {
+  return unifiedServiceClient.put(`/users/filter/${filterId}`, payload, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
@@ -28,7 +28,7 @@ export const editFilter = ({ filterId, payload }) => {
 };
 
 export const deleteFilter = ({ filterId, params }) => {
-  return unifiedServiceClient.delete(`/user/filter/${filterId}`, {
+  return unifiedServiceClient.delete(`/users/filter/${filterId}`, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },

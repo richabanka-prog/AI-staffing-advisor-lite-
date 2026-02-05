@@ -14,7 +14,7 @@ export const getAccessToken = (payload) => {
 };
 
 export const getUserDetails = () => {
-  return unifiedServiceClient.get("/user/info", {
+  return unifiedServiceClient.get("/users/info", {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
@@ -30,7 +30,7 @@ export const getProducts = () => {
 };
 
 export const getUserMetadata = () => {
-  return unifiedServiceClient.get("/user/metadata/V2", {
+  return unifiedServiceClient.get("/users/metadata/V2", {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
@@ -38,7 +38,7 @@ export const getUserMetadata = () => {
 };
 
 export const getDashboards = () => {
-  return unifiedServiceClient.get("/user/dashboards", {
+  return unifiedServiceClient.get("/users/dashboards", {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
@@ -66,7 +66,7 @@ export const getLookerEmbedURL = (productId, params) => {
 };
 
 export const getWidgetsForDashboard = ({ productId, dashboardId }) => {
-  return unifiedServiceClient.get(`/user/products/${productId}/dashboards/${dashboardId}/widgets`, {
+  return unifiedServiceClient.get(`/users/products/${productId}/dashboards/${dashboardId}/widgets`, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },

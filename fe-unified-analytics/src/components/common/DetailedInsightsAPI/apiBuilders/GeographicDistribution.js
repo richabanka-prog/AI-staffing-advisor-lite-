@@ -137,24 +137,23 @@ export const FILTER_CONFIG = {
 
 export const WIDGET_CONFIG = {
   "showTitle": false,
-  "title": "Geographic distribution on",
-  "optionSelection": false,
-  "countrySelection": false,
   "viewMore": false,
   "countryKey": "Joveo Country",
   "stateKey": "Joveo State",
-  "hcKey": "HC Key",
+  "hcKey": "Hc Key",
   "countryFilter": true,
   "filterTargets": [
     {
-      "localKey": "metrics"
+      globalKey: "geographicDistributionCountryFilter",
+      localKey: "country"
+    },
+    {
+      globalKey: "geographicDistributionFilter",
+      localKey: "metric"
     }
   ],
-  filtersToUpdate: [
-    {
-      name: "geographicDistributionCountryFilter",
-    },
-  ],
+  countryFilterUpdateKey: "geographicDistributionCountryFilter",
+  chartHeight: 280,
 }
 
 export const TABLE_CONFIG = {
