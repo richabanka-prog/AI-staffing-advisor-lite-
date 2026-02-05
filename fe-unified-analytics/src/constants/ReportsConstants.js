@@ -159,6 +159,12 @@ export const TOTAL_STATS_ADVANCED_FILTERS = [
 
 export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
+    title: "Subaccount",
+    options: [
+      { name: "Subaccount ID", key: "Sub Account ID" }
+    ]
+  },
+  {
     title: "Client",
     options: [
       { name: "Client name", key: "Client" },
@@ -202,6 +208,12 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
 ]
 
 export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
+  {
+    title: "Subaccount",
+    options: [
+      { name: "Subaccount ID", key: "Sub Account ID" }
+    ]
+  },
   {
     title: "Job",
     options: [
