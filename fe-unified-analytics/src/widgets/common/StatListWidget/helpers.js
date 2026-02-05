@@ -44,6 +44,7 @@ export const parseStatList = ({
         value: value,
         icon: metric.icon,
         infoText: metric?.infoText || "",
+        description: metric?.descriptionKey ? `(${current[metric.descriptionKey]} ${metric?.descriptionSuffix})` : null,
         diff: formatDiff({
           diff,
           type: metric?.diffType,

@@ -199,8 +199,6 @@ const GeographicDistributionWidget = ({
 
   const bannerText = getBannerText({ data, config, metricFilter: selection?.metric, countryFilter: selection?.country });
 
-  console.log({ data, config, filters, chartOptions, filteredData, selection })
-
   return (
     <GeographicDistributionContainer>
       <Header>

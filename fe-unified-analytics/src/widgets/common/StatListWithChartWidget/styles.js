@@ -16,7 +16,7 @@ export const Header = styled.div`
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
   justify-content: space-between;
   height: 100%;
   overflow-y: scroll;
@@ -30,7 +30,7 @@ export const StatsContainer = styled.div`
   display: flex;
   flex-direction: ${(props) =>
     props.orientation === "horizontal" ? "row" : "column"};
-  gap: ${(props) => (props.isDescriptionRequired ? "1rem" : "2rem")};
+  gap: 1.5rem;
   align-items: center;
   justify-content: start;
   flex: 1;

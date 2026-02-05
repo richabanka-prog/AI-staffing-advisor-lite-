@@ -43,17 +43,18 @@ const StatListWidget = ({
               {
                 metrics.map((item, index) => (
                   <StatsCard
+                    key={index}
                     icon={item.icon}
                     title={item.title}
                     value={item.value}
                     actualValue={item.actualValue}
-                    description={item.diff?.text}
-                    key={index}
+                    diff={item.diff?.text}
                     diffIcon={item.diff?.icon || null}
                     iconHeight={config?.iconHeight}
                     iconWidth={config?.iconWidth}
                     titleAtTop={config?.titleAtTop}
                     infoText={item?.infoText}
+                    description={item.description}
                     showActualValueOnHover={true}
                   />
                 ))

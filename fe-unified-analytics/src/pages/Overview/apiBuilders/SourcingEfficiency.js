@@ -81,7 +81,7 @@ export const CONFIG = {
   "overspendKey": "Overspend",
   overspendDiffKey: "Overspend diff",
   "programmaticApplicationsKey": "Applies",
-  "talentPoolSourceKey": "ExcessOwnedApplications",
+  "talentPoolSourceKey": "Excess Owned Applications",
   "colors": [
     "#525DC2",
     "#64B5F6"

@@ -42,6 +42,7 @@ export const ThContainer = styled.div`
 
 `
 export const HeaderContainer = styled.div`
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 0.5rem;

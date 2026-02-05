@@ -51,6 +51,21 @@ export const Stats = styled.div`
     border-right: 0px solid rgb(226, 232, 240);
   }
 `;
+export const ValueContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+`;
+export const DiffContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+`;
+export const DiffValueContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+`;
 export const Value = styled.span`
   font-size: 1.1rem;
   font-weight: 600;
@@ -58,9 +73,15 @@ export const Value = styled.span`
   width: max-content;
   word-break: break-all;
 `;
-export const Stat = styled.span`
-  font-size: 0.9rem;
+export const Drop = styled.span`
+  font-size: 0.8rem;
   font-weight: 400;
-  color: #7f7f7f;
+  color: #6B7280;
+  word-break: break-all;
+`;
+export const Diff = styled.span`
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #6A7185;
   word-break: break-all;
 `;

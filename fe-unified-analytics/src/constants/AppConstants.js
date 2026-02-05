@@ -323,7 +323,9 @@ export const PREDICTIVE_ANALYTICS_IDENTIFIERS = {
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
-  isLocked: false
+  isLocked: false,
+  isActive: (location) => location.pathname.includes(PREDICTIVE_ANALYTICS_ROUTE)
+
 }
 
 export const CHATBOT_ANALYTICS_IDENTIFIERS = {
@@ -337,7 +339,8 @@ export const CHATBOT_ANALYTICS_IDENTIFIERS = {
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
-  isLocked: false
+  isLocked: false,
+  isActive: (location) => location.pathname.includes(CHATBOT_ANALYTICS_ROUTE)
 }
 
 export const CUSTOM_DASHBOARDS_IDENTIFIERS = {

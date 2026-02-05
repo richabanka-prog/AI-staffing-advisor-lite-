@@ -5,10 +5,14 @@ import {
   Header,
   Body,
   Footer,
-  Stat,
+  Drop,
+  Diff,
+  DiffContainer,
+  ValueContainer,
   Stats,
   StatsContainer,
   Value,
+  DiffValueContainer,
   TitleContainer,
 } from "./styles";
 
@@ -136,14 +140,23 @@ const FunnelWidget = ({
                         />
                       </Tooltip>
                       {stat.value !== 0 ? (
-                        <>
-                          <Value>{stat.value.toLocaleString("en-US")}</Value>
-                          {index !== 0 ? <Stat>{stat.drop}</Stat> : null}
-                          {stat.diff ? <Stat>
-                            {stat.diff.icon && <Icon name={stat.diff.icon} />}
-                            {stat.diff.text}
-                          </Stat> : null}
-                        </>
+                        !!stat.diff ? (
+                          <DiffValueContainer>
+                            <ValueContainer>
+                              <Value>{stat.value}</Value>
+                              <Drop>{stat.drop}</Drop>
+                            </ValueContainer>
+                            <DiffContainer>
+                              {stat.diff.icon && <Icon name={stat.diff.icon} />}
+                              <Diff>{stat.diff.text}</Diff>
+                            </DiffContainer>
+                          </DiffValueContainer>
+                        ) : (
+                          <>
+                            <Value>{stat.value}</Value>
+                            {index !== 0 ? <Drop>{stat.drop}</Drop> : null}
+                          </>
+                        )
                       ) : (
                         <EmptyText text="No data" style={{ width: "max-content" }} />
                       )}
@@ -176,7 +189,7 @@ const FunnelWidget = ({
           )
         }
       </Footer>
-    </FunnelWidgetContainer>
+    </FunnelWidgetContainer >
   );
 };
 

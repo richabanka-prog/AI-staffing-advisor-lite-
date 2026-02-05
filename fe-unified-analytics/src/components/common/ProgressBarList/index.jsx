@@ -20,15 +20,6 @@ const ProgressBarList = ({ data }) => {
           <ProgressBar
             value={dataObj.value}
             color={!!dataObj?.color ? dataObj.color : "#6E78D9"}
-            progressBarStyle={{
-              height: "2.1px",
-              borderRadius: "0",
-            }}
-            baseBarStyle={{
-              height: "2px",
-              borderRadius: "0",
-              backgroundColor: "#F1F1F1",
-            }}
           />
         </StatContainer>
       ))}

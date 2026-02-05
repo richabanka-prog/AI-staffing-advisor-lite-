@@ -22,8 +22,7 @@ import { constructPieChartOptions, constructLineChartOptions, getLegends } from 
 import WidgetEmptyState from '../../../components/common/WidgetEmptyState';
 import DetailedInsightsLink from '../../../components/common/DetailedInsightsLink';
 import WidgetDownload from '../../../components/common/WidgetDownload';
-import Tooltip from '../../../components/common/Tooltip';
-import Icon from '../../../components/common/Icon';
+import InfoPopup from '../../../components/common/InfoPopup';
 
 const KnowledgeBaseConfidenceAnalysis = ({
   config,
@@ -53,11 +52,11 @@ const KnowledgeBaseConfidenceAnalysis = ({
       <HeaderContainer>
         <TitleContainer>
           {config?.showTitle && <Title text={config?.title || ""} />}
-          {!!config?.infoText && (
-            <Tooltip text={config?.infoText} position={config?.tooltipStyle?.position} tooltipStyle={config?.tooltipStyle}>
-              <Icon name="info" height={14} width={14} />
-            </Tooltip>
-          )}
+          {
+            !!config?.infoText && (
+              <InfoPopup text={config?.infoText || ""} />
+            )
+          }
         </TitleContainer>
         {
           (!!onDownload) && (

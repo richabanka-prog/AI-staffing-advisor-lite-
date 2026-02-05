@@ -68,12 +68,12 @@ export const parseFunnelData = ({ data, config, sortOrder }) => {
   return {
     stats: dataToParse.map((item) => ({
       title: item[dataConfig.titleKey],
-      value: item[dataConfig.statKey],
+      value: !!config?.parseDiffFromPrevious ? formatNumberThousandSeparatedWithoutCurrency(item[dataConfig.statKey], "compact") : item[dataConfig.statKey],
       drop: item[dataConfig.dropKey] ? `${item[dataConfig.dropKey]} ${dropSuffix}` : null,
-      diff: formatDiff({
+      diff: !!config?.parseDiffFromPrevious ? formatDiff({
         diff: getDiffValue(item[dataConfig.diffKey]),
         suffix: diffSuffix,
-      })
+      }) : null,
     })),
     parsedData: dataToParse.map((item) => ({
       name: item[dataConfig.titleKey],

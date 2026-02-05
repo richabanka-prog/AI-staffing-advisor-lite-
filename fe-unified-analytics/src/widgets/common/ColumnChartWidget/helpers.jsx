@@ -55,13 +55,13 @@ export const constructChart = ({ data, config, filter, filters }) => {
         const value = (() => {
           if (type === "time") return parseSeconds(this.y);
           if (type === "percentage")
-            return `${Number(this.y).toPrecision(2) * 100}%`;
+            return `${(Number(this.y) * 100).toFixed(2)}%`;
           return formatNumberThousandSeparatedWithoutCurrency(this.y);
         })();
 
         return renderToStaticMarkup(
           <ChartTooltip
-            title={type === "date" ? formatDateForWidget(this.x) : this.x}
+            title={config?.xAxisType === "date" ? formatDateForWidget(this.x) : this.x}
             label={filter?.display || config?.yAxisLabel || this.series.name}
             value={value}
           />

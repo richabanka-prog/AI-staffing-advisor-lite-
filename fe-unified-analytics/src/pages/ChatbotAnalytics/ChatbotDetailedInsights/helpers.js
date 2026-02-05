@@ -98,10 +98,11 @@ export const buildPayload = ({
   enabled = true,
   suffix = ""
 }) => {
+  if (!filters || !widgets?.length) return []
   const { dashboardId, filterId, ...filtersWithoutDb } = filters
   const productId = CHATBOT_ANALYTICS_IDENTIFIERS.apiIdentifierKey
   const payload = Object.values(widgets).map((widget) => {
-    const widgetPayload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions })
+    const widgetPayload = widget?.buildPayload({ filters: filtersWithoutDb, advancedFilterOptions, widgetId: widget?.widgetId })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, advancedFilterOptions, suffix, widgetId: widget?.widgetId })
 
     return {

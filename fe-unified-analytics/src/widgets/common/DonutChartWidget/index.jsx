@@ -9,6 +9,12 @@ import {
   Legend,
   Marker,
   Label,
+  LegendContent,
+  Value,
+  CustomLegendsContainer,
+  CustomLegend,
+  CustomMarker,
+  CustomLegendLabel,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -35,8 +41,11 @@ const DonutChartWidget = ({
   const legends = useMemo(() => {
     if (!parsedData?.length || !config) return [];
     return parsedData.map((item) => ({
+      value: item.value,
       color: item.color,
       label: item.name,
+      legendLabel: item.legendLabel,
+      percentage: item.percentage,
     }));
   }, [parsedData, config]);
 
@@ -45,12 +54,10 @@ const DonutChartWidget = ({
   return (
     <DonutChartWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
       <Header>
-        {
-          !!config?.showTitle && <Title text={config?.title || ""} />
-        }
+        <Title text={config?.title || ""} />
         {
           (!!onDownload) && (
-            <WidgetDownload onDownload={onDownload} />
+            <WidgetDownload onDownload={onDownload} style={{ alignSelf: "flex-end" }} />
           )
         }
       </Header>
@@ -61,15 +68,37 @@ const DonutChartWidget = ({
               <ChartContainer>
                 <Chart options={chartOptions} />
               </ChartContainer>
-              <LegendsContainer>
-                {!!legends?.length &&
-                  legends.map((legend) => (
-                    <Legend key={legend.label}>
-                      <Marker color={legend.color} />
-                      <Label>{legend.label}</Label>
-                    </Legend>
-                  ))}
-              </LegendsContainer>
+              {
+                (!!legends?.length && !!config?.customLegends) && (
+                  <CustomLegendsContainer>
+                    {
+                      legends.map((legend) => (
+                        <CustomLegend key={legend.label}>
+                          <CustomMarker color={legend.color} />
+                          <LegendContent>
+                            <Value>{legend.value} ({legend.percentage}%)</Value>
+                            <CustomLegendLabel>{legend.legendLabel}</CustomLegendLabel>
+                          </LegendContent>
+                        </CustomLegend>
+                      ))
+                    }
+                  </CustomLegendsContainer>
+                )
+              }
+              {
+                (!!legends?.length && !config?.customLegends) && (
+                  <LegendsContainer>
+                    {
+                      legends.map((legend) => (
+                        <Legend key={legend.label}>
+                          <Marker color={legend.color} />
+                          <Label>{legend.label}</Label>
+                        </Legend>
+                      ))
+                    }
+                  </LegendsContainer>
+                )
+              }
             </>
           )
         }

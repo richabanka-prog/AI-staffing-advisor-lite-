@@ -120,3 +120,9 @@ export const SubMetricValue = styled.span`
   color: #373F50;
   line-height: 20px;
 `;
+
+export const ValueContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`;

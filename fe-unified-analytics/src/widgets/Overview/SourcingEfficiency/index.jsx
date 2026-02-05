@@ -60,13 +60,13 @@ const SourcingEfficiencyWidget = ({
                 <StatsCard
                   title={stats?.[0].title}
                   value={stats?.[0].value || "N/A"}
-                  description={stats?.[0].diff?.text}
+                  diff={stats?.[0].diff?.text}
                   diffIcon={stats?.[0].diff?.icon}
                 />
                 <StatsCard
                   title={stats?.[1].title}
                   value={stats?.[1].value || "N/A"}
-                  description={stats?.[1].diff?.text}
+                  diff={stats?.[1].diff?.text}
                   diffIcon={stats?.[1].diff?.icon}
                 />
               </StatsContainer>

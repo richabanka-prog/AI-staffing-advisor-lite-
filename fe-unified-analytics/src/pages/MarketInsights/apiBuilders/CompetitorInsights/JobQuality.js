@@ -84,7 +84,6 @@ export const CONFIG = {
   "convertToPercentage": true,
   "showEntryForEmptyValues": true,
   "emptyValueTooltipText": "No data available",
-  "showDataLabels": false,
   "colors": [
     "#4FAD53",
     "#D3D57C",

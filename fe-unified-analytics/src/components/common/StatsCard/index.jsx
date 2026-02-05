@@ -13,6 +13,7 @@ import {
   AdditionalInfo,
   TitleContainer,
   SubMetricValue,
+  ValueContainer
 } from "./styles";
 
 import Icon from "../Icon";
@@ -25,6 +26,7 @@ const StatsCard = ({
   title,
   value,
   actualValue = null,
+  diff,
   label,
   description,
   diffIcon = null,
@@ -50,19 +52,26 @@ const StatsCard = ({
   const valueToRender =
     showActualValueOnHover && actualValue ? (
       <Tooltip text={tooltipText} position="right">
-        <Value>{value}</Value>
+        <ValueContainer>
+          <Value>{value}</Value>
+          {
+            description && <Description>{description}</Description>
+          }
+        </ValueContainer>
       </Tooltip>
     ) : (
       valueElement
     );
 
-  return (
-    <StatsCardContainer>
-      {!!icon && (
-        <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
-      )}
-      <StatsContainer>
-        {!!titleAtTop ? (
+  if (titleAtTop) {
+    return (
+      <StatsCardContainer>
+        {
+          !!icon && (
+            <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
+          )
+        }
+        <StatsContainer>
           <TitleContainer>
             <Title>{title}</Title>
             {
@@ -71,50 +80,112 @@ const StatsCard = ({
               )
             }
           </TitleContainer>
-        ) : (
-          valueToRender
-        )}
-        {!!value || !!description ? (
-          <>
-            <ValueLabelContainer>
-              {!!titleAtTop ? (
-                valueToRender
-              ) : (
+          {
+            (!!value || !!description) && (
+              <>
+                <ValueLabelContainer>
+                  {valueToRender}
+                  {
+                    !!label && (
+                      <LabelContainer>
+                        <LabelText>{label}</LabelText>
+                      </LabelContainer>
+                    )
+                  }
+                </ValueLabelContainer>
+                {
+                  !!diff && (
+                    <Description>
+                      {diffIcon && (
+                        <Icon
+                          name={diffIcon}
+                          alt={diffIcon}
+                          style={{ marginRight: "0.25rem" }}
+                        />
+                      )}
+                      {"  "}
+                      {diff}
+                    </Description>
+                  )
+                }
+              </>
+            )
+          }
+          {
+            !(!value || !!diff) && (
+              <EmptyText
+                text="No data available"
+                style={{
+                  color: "var(--Plain-Gray-400, #9FA6B2)",
+                  fontSize: "0.9rem",
+                  fontWeight: 500,
+                  width: "max-content",
+                }}
+              />
+            )
+          }
+        </StatsContainer>
+      </StatsCardContainer>
+    )
+  }
+
+  return (
+    <StatsCardContainer>
+      {
+        !!icon && (
+          <Icon name={icon} alt={icon} height={iconHeight} width={iconWidth} />
+        )
+      }
+      <StatsContainer>
+        {valueToRender}
+        {
+          (!!value || !!description) && (
+            <>
+              <ValueLabelContainer>
                 <Title>{title}</Title>
-              )}
-              {!!label && (
-                <LabelContainer>
-                  <LabelText>{label}</LabelText>
-                </LabelContainer>
-              )}
-            </ValueLabelContainer>
-            {!!description && (
-              <Description>
-                {diffIcon && (
-                  <Icon
-                    name={diffIcon}
-                    alt={diffIcon}
-                    style={{
-                      marginRight: "0.25rem",
-                    }}
-                  />
-                )}
-                {"  "}
-                {description}
-              </Description>
-            )}
-          </>
-        ) : (
-          <EmptyText
-            text="No data available"
-            style={{
-              color: "var(--Plain-Gray-400, #9FA6B2)",
-              fontSize: "0.9rem",
-              fontWeight: 500,
-              width: "max-content",
-            }}
-          />
-        )}
+                {
+                  !!label && (
+                    <LabelContainer>
+                      <LabelText>{label}</LabelText>
+                    </LabelContainer>
+                  )
+                }
+              </ValueLabelContainer>
+              {
+                !!diff && (
+                  <Description>
+                    {
+                      diffIcon && (
+                        <Icon
+                          name={diffIcon}
+                          alt={diffIcon}
+                          style={{
+                            marginRight: "0.25rem",
+                          }}
+                        />
+                      )
+                    }
+                    {"  "}
+                    {diff}
+                  </Description>
+                )
+              }
+            </>
+          )
+        }
+        {
+          !(!value || !!diff) && (
+            <EmptyText
+              text="No data available"
+              style={{
+                color: "var(--Plain-Gray-400, #9FA6B2)",
+                fontSize: "0.9rem",
+                fontWeight: 500,
+                width: "max-content",
+              }}
+            />
+          )
+        }
       </StatsContainer>
     </StatsCardContainer>
   );

@@ -53,6 +53,7 @@ const ChatbotDetailedInsights = ({
   });
 
   const combinedFilters = useMemo(() => {
+    if (!localFilters) return null
     return {
       ...filters,
       ...localFilters,

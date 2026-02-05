@@ -140,8 +140,6 @@ const DetailedInsights = ({ data, onClose }) => {
     }
   }, [JSON.stringify(data)]);
 
-  console.log({ widgetList })
-
   return (
     <DetailedInsightsContainer>
       <Header>

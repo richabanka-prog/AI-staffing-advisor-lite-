@@ -167,7 +167,7 @@ export const constructChart = ({ data, config, selections }) => {
     plotOptions: {
       bar: {
         dataLabels: {
-          enabled: true,
+          enabled: config?.showDataLabels,
           useHTML: true,
           formatter: function () {
             return renderToStaticMarkup(

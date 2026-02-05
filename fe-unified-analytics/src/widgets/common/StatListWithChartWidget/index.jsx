@@ -27,8 +27,6 @@ const StatListWithChartWidget = ({
 
   const orientation = config?.orientation || "horizontal";
 
-  const isDescriptionRequired = Boolean(config?.dataMap?.[0]?.diffKey || !!config?.prevCurrentKey);
-
   return (
     <StatListWithChartWidgetContainer isEmpty={!breakdownData?.length}>
       <Header>
@@ -46,16 +44,13 @@ const StatListWithChartWidget = ({
               {
                 breakdownData.map((item, index) => (
                   <Row key={item.title}>
-                    <StatsContainer
-                      orientation={orientation}
-                      isDescriptionRequired={isDescriptionRequired}
-                    >
+                    <StatsContainer orientation={orientation}>
                       <StatsCard
                         icon={item.icon}
                         title={item.title}
                         value={item.value}
                         actualValue={item.actualValue}
-                        description={item.diff?.text}
+                        diff={item.diff?.text}
                         key={index}
                         diffIcon={item.diff?.icon || null}
                         iconHeight={config?.iconHeight}

@@ -18,12 +18,13 @@ export const parseOverviewData = (data, config) => {
         value: data[item?.descriptionKey],
         suffix: item?.descriptionSuffix,
       },
-      // actualValue: getActualValue({
-      //   column: item.metricKey,
-      //   value: data[item?.metricKey],
-      //   currency: currencyKey,
-      //   minDecimalNo: item?.showDecimal ? 2 : 0,
-      // }),
+      actualValue: formatUAData({
+        column: item.key,
+        type: "standard",
+        value: data[item?.key],
+        currency: currencyKey,
+        minDecimalNo: item?.showDecimal ? 2 : 0,
+      }),
       icon: item?.icon || item.title.toLowerCase()
     }
     return {

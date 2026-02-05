@@ -63,6 +63,10 @@ export const StatValue = styled.div`
   font-size: 0.9rem;
   white-space: nowrap;
   color: #252f3f;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: flex-end;
 `;
 export const Label = styled.div`
   font-style: normal;
