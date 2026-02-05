@@ -18,10 +18,10 @@ import Loader from "../../components/common/Loader";
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
 import { buildPayload, getOrderedWidgets, HIRING_FUNNEL_WIDGET_IDENTIFIER, parseDownloadedFile, PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER, SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER } from "./helpers";
-import { HIRING_ANALYTICS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
+import { HIRING_ANALYTICS_ROUTE, JOB_COMPENSATION_ROUTE, JOB_QUALITY_ROUTE, PUBLISHER_ANALYTICS_ROUTE, SOCIAL_ANALYTICS_ROUTE } from "../../constants/AppRoutes";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { downloadWidget } from "../../apiHandlers/common";
-import { PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
+import { GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS } from "../../constants/AppConstants";
 import { JOB_COMPENSATION_CONFIG_MAP } from "../../pages/JobCompensation/apiBuilder";
 import { JOB_QUALITY_WIDGET_IDENTIFIER } from "../JobQuality/helpers";
 import { getDashboardIdForProduct } from "../../utils/helpers";
@@ -36,8 +36,12 @@ const ProgrammaticAPI = ({
   let [searchParams] = useSearchParams();
   let navigate = useNavigate();
 
-  const { dashboards } = useGlobalDataStore(useShallow((state) => ({
+  const {
+    dashboards,
+    demoAccounts,
+  } = useGlobalDataStore(useShallow((state) => ({
     dashboards: state.dashboards,
+    demoAccounts: state.demoAccounts,
   })))
 
   const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
@@ -141,10 +145,10 @@ const ProgrammaticAPI = ({
     }
   }
 
-  // const isDemoAccount = useMemo(() => {
-  //   const accountId = globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
-  //   return demoAccounts.includes(accountId);
-  // }, [globalFilters, demoAccounts]);
+  const isDemoAccount = useMemo(() => {
+    const accountId = globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
+    return demoAccounts.includes(accountId);
+  }, [globalFilters, demoAccounts]);
 
   const handleDetailedInisights = (id) => {
     if (id.startsWith(JOB_COMPENSATION_CONFIG_MAP.identifierKey)) {
@@ -164,7 +168,7 @@ const ProgrammaticAPI = ({
       });
       return
     }
-    else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER)) {
+    else if (id.startsWith(HIRING_FUNNEL_WIDGET_IDENTIFIER) && isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
@@ -173,7 +177,7 @@ const ProgrammaticAPI = ({
       });
       return
     }
-    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER)) {
+    else if (id.startsWith(PUBLISHER_ANALYTICS_WIDGET_IDENTIFIER) && isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
@@ -182,7 +186,7 @@ const ProgrammaticAPI = ({
       });
       return
     }
-    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER)) {
+    else if (id.startsWith(SOCIAL_PERFORMANCE_WIDGET_IDENTIFIER) && isDemoAccount) {
       const params = Object.fromEntries([...searchParams]);
       const urlSearchParams = "?" + new URLSearchParams(params).toString();
       navigate({
@@ -225,7 +229,7 @@ const ProgrammaticAPI = ({
         ))
       }
       {
-        !isWidgetsForDashboardLoading && !widgets?.length && (
+        isWidgetsForDashboardLoading && !widgets?.length && (
           <EmptyContainer>
             <Loader size="medium" />
           </EmptyContainer>

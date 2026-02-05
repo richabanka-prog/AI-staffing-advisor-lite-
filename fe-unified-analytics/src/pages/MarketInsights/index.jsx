@@ -282,7 +282,13 @@ const MarketInsights = () => {
 
   const isLoading = (() => {
     if (!widgetList?.length) return false
-    const apiLoaders = isCompetitorsLoading || isCompetitorsLocationsLoading || isCategoriesLoading || isMiLocationsLoading || !hierarchy || isWidgetsForDashboardLoading
+    const apiLoaders = isCompetitorsLoading
+      || isCompetitorsLocationsLoading
+      || isCategoriesLoading
+      || isMiLocationsLoading
+      || !hierarchy
+      || isWidgetsForDashboardLoading
+      || !products?.length
     return apiLoaders
   })()
 

@@ -29,28 +29,40 @@ import {
 
 const JobFeedInjestion = lazy(() => import("./JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../modules/mediaplanner"));
-import StaffingAnalytics from "./StaffingAnalytics";
-import SocialAnalytics from "./SocialAnalytics";
-import PredictiveAnalytics from "./PredictiveAnalytics";
-import CampaignMargin from "./CampaignMargin";
-import ApplyAnalytics from "./ApplyAnalytics";
-import Schedules from "./Schedules";
-import MarketInsights from "./MarketInsights";
-import CareerAndJobSite from "./CareerAndJobSite";
-import CRM from "./CRM";
-import Overview from "./Overview";
-import ConvAIFeedback from "./ConvAIFeedback";
-import ErrorPage from "./Error";
-import Reports from "./Reports";
-import Programmatic from "./Programmatic";
-import ChatbotAnalytics from "./ChatbotAnalytics";
-import Roadmap from "./Roadmap";
+const PredictiveAnalytics = lazy(() => import("./PredictiveAnalytics"));
+const StaffingAnalytics = lazy(() => import("./StaffingAnalytics"));
+const SocialAnalytics = lazy(() => import("./SocialAnalytics"));
+const CampaignMargin = lazy(() => import("./CampaignMargin"));
+const ApplyAnalytics = lazy(() => import("./ApplyAnalytics"));
+const Schedules = lazy(() => import("./Schedules"));
+const MarketInsights = lazy(() => import("./MarketInsights"));
+const CareerAndJobSite = lazy(() => import("./CareerAndJobSite"));
+const CRM = lazy(() => import("./CRM"));
+const Overview = lazy(() => import("./Overview"));
+const ConvAIFeedback = lazy(() => import("./ConvAIFeedback"));
+const ErrorPage = lazy(() => import("./Error"));
+const Reports = lazy(() => import("./Reports"));
+const Programmatic = lazy(() => import("./Programmatic"));
+const ChatbotAnalytics = lazy(() => import("./ChatbotAnalytics"));
+const Roadmap = lazy(() => import("./Roadmap"));
 
 import Loader from "../components/common/Loader";
 import Nav from "./Reports/Nav";
 
 import { PROGRAMMATIC_IDENTIFIERS, OVERVIEW_IDENTIFIERS } from "../constants/AppConstants";
 import { useGlobalDataStore } from "../stores/global";
+
+const SuspendedRoute = ({ children }) => {
+  return (
+    <Suspense fallback={
+      < Fallback >
+        <Loader size="medium" />
+      </Fallback >
+    }>
+      {children}
+    </Suspense >
+  )
+}
 
 const RoutesPage = ({
   roadmapFeatures,
@@ -83,58 +95,52 @@ const RoutesPage = ({
       <Route
         path={SMP_JOB_INGESTION_ROUTE_IDENTIFIER}
         element={
-          <Suspense
-            fallback={
-              <Fallback>
-                <Loader size="medium" />
-              </Fallback>
-            }
-          >
+          <SuspendedRoute>
             <JobFeedInjestion />
-          </Suspense>
+          </SuspendedRoute>
         }
       />
       <Route
         path={`${MEDIA_PLANNER_ROUTE}/*`}
         element={
-          <Suspense
-            fallback={
-              <Fallback>
-                <Loader size="medium" />
-              </Fallback>
-            }
-          >
+          <SuspendedRoute>
             <MediaPlanner />
-          </Suspense>
+          </SuspendedRoute>
         }
       />
-      <Route path={SCHEDULES_ROUTE} element={<Schedules />} />
-      <Route path={STAFFING_ANALYTICS_ROUTE} element={<StaffingAnalytics />} />
-      <Route path={`${MARKET_INSIGHTS_ROUTE}/*`} element={<MarketInsights />} />
-      <Route path={SOCIAL_ANALYTICS_ROUTE} element={<SocialAnalytics />} />
-      <Route path={`${PREDICTIVE_ANALYTICS_ROUTE}/*`} element={<PredictiveAnalytics />} />
-      <Route path={CAMPAIGN_MARGIN_ROUTE} element={<CampaignMargin />} />
-      <Route path={APPLY_ANALYTICS_ROUTE} element={<ApplyAnalytics />} />
-      <Route path={CAREER_SITE_ROUTE} element={<CareerAndJobSite />} />
-      <Route path={CRM_ROUTE} element={<CRM />} />
-      <Route path={OVERVIEW_ROUTE} element={<Overview />} />
-      <Route path={JOB_SITE_ROUTE} element={<CareerAndJobSite />} />
-      <Route path={CHATBOT_ANALYTICS_ROUTE} element={<ChatbotAnalytics />} />
+      <Route path={SCHEDULES_ROUTE} element={<SuspendedRoute><Schedules /></SuspendedRoute>} />
+      <Route path={STAFFING_ANALYTICS_ROUTE} element={<SuspendedRoute><StaffingAnalytics /></SuspendedRoute>} />
+      <Route path={`${MARKET_INSIGHTS_ROUTE}/*`} element={<SuspendedRoute><MarketInsights /></SuspendedRoute>} />
+      <Route path={SOCIAL_ANALYTICS_ROUTE} element={<SuspendedRoute><SocialAnalytics /></SuspendedRoute>} />
+      <Route path={`${PREDICTIVE_ANALYTICS_ROUTE}/*`} element={<SuspendedRoute><PredictiveAnalytics /></SuspendedRoute>} />
+      <Route path={CAMPAIGN_MARGIN_ROUTE} element={<SuspendedRoute><CampaignMargin /></SuspendedRoute>} />
+      <Route path={APPLY_ANALYTICS_ROUTE} element={<SuspendedRoute><ApplyAnalytics /></SuspendedRoute>} />
+      <Route path={CAREER_SITE_ROUTE} element={<SuspendedRoute><CareerAndJobSite /></SuspendedRoute>} />
+      <Route path={CRM_ROUTE} element={<SuspendedRoute><CRM /></SuspendedRoute>} />
+      <Route path={OVERVIEW_ROUTE} element={<SuspendedRoute><Overview /></SuspendedRoute>} />
+      <Route path={JOB_SITE_ROUTE} element={<SuspendedRoute><CareerAndJobSite /></SuspendedRoute>} />
+      <Route path={CHATBOT_ANALYTICS_ROUTE} element={<SuspendedRoute><ChatbotAnalytics /></SuspendedRoute>} />
       <Route path={CONVERSATIONAL_AI_FEEDBACK_ROUTE} element={<ConvAIFeedback />} />
-      <Route path={ERROR_ROUTE} element={<ErrorPage />} />
+      <Route path={ERROR_ROUTE} element={<SuspendedRoute><ErrorPage /></SuspendedRoute>} />
       <Route
         path={ROADMAP_ROUTE}
         element={
-          <Roadmap
-            roadmapFeatures={roadmapFeatures}
-            roadmapIframeDetails={roadmapIframeDetails}
-            setRoadmapIframeDetails={setRoadmapIframeDetails}
-            setSeenRoadmapFeatures={setSeenRoadmapFeatures}
-          />
+          <SuspendedRoute>
+            <Roadmap
+              roadmapFeatures={roadmapFeatures}
+              roadmapIframeDetails={roadmapIframeDetails}
+              setRoadmapIframeDetails={setRoadmapIframeDetails}
+              setSeenRoadmapFeatures={setSeenRoadmapFeatures}
+            />
+          </SuspendedRoute>
         }
       />
-      <Route path={`${REPORTS_ROUTE}/*`} element={<Reports />} />
-      <Route path={`${PROGRAMMATIC_ROUTE}/*`} element={<Programmatic onCopilotOpen={onCopilotOpen} />} />
+      <Route path={`${REPORTS_ROUTE}/*`} element={<SuspendedRoute><Reports /></SuspendedRoute>} />
+      <Route path={`${PROGRAMMATIC_ROUTE}/*`} element={
+        <SuspendedRoute>
+          <Programmatic onCopilotOpen={onCopilotOpen} />
+        </SuspendedRoute>
+      } />
       {
         !!products?.length && (
           <>

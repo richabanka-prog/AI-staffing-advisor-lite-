@@ -14,6 +14,7 @@ import {
   StatContainer,
   StatValue,
   StatLabel,
+  Footer,
 } from "./styles";
 
 import Title from "../../../components/common/Title";
@@ -22,6 +23,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import InfoPopup from "../../../components/common/InfoPopup";
+import DetailedInsightsLink from "../../../components/common/DetailedInsightsLink";
 
 import { constructChart, getScore, parseData, getOptionsFromFilters } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
@@ -32,7 +34,8 @@ const PieChartWidget = ({
   data,
   filters,
   onFilterChange,
-  onDownload
+  onDownload,
+  onDetailedInisights
 }) => {
   const [selection, setSelection] = useState(null);
 
@@ -169,6 +172,21 @@ const PieChartWidget = ({
           )
         }
       </Body>
+      <Footer>
+        {
+          !!config?.viewMore && !!chartOptions && !!data?.length && (
+            <DetailedInsightsLink
+              disabled={!!filters?.isViewMoreDisabled}
+              disabledText={config?.viewMoreDisabledText || ""}
+              onClick={() => {
+                if (!filters?.isViewMoreDisabled) {
+                  onDetailedInisights();
+                }
+              }}
+            />
+          )
+        }
+      </Footer>
     </PieChartWidgetContainer>
   );
 };

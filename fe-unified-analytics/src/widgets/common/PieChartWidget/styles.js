@@ -80,3 +80,9 @@ export const StatLabel = styled.div`
   font-weight: 400;
   line-height: normal;
 `;
+
+export const Footer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+`;

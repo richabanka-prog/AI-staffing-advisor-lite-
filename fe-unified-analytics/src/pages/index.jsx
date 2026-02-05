@@ -97,6 +97,7 @@ const Pages = () => {
     setProducts,
     setDashboards,
     setAdditionalDashboards,
+    setDemoAccounts,
     setReports,
     setHierarchy,
     setMetadata,
@@ -116,6 +117,7 @@ const Pages = () => {
       setProducts: state.setProducts,
       setDashboards: state.setDashboards,
       setAdditionalDashboards: state.setAdditionalDashboards,
+      setDemoAccounts: state.setDemoAccounts,
       setReports: state.setReports,
       setMetadata: state.setMetadata,
       setHierarchy: state.setHierarchy,
@@ -279,6 +281,7 @@ const Pages = () => {
     if (!!dashboardsRes && !!Object.keys(dashboardsRes)?.length) {
       setDashboards(dashboardsRes?.accountDashboard || []);
       setAdditionalDashboards(dashboardsRes?.additionalDashboards || []);
+      setDemoAccounts(dashboardsRes?.demoAccounts || []);
       setReports(dashboardsRes?.reports || []);
     }
   }, [dashboardsRes]);
