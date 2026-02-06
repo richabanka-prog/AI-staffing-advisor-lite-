@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams, useLocation } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -29,10 +29,13 @@ import {
   isProductAccessible,
 } from "./helpers";
 import {
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
   DEVICE_SIZES_PX,
   GLOBAL_FILTER_KEYS,
   MIXPANEL_ATTRIBUTES_KEY,
   PROGRAMMATIC_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
 } from "../../constants/AppConstants";
 import { hasFilterLevelChanged } from "../../pages/helpers"
 import useDebounce from "../../utils/useDebounce";
@@ -41,14 +44,16 @@ import { useGlobalDataStore, useGlobalFiltersStore } from "../../stores/global";
 import { searchHierarchyAndViews } from "./searchHelpers";
 import { searchHierarchyData } from "../../utils/searchHelpers";
 import { getProductMetadata } from "./metadataHelpers";
-import { getBreadcrumbTextGlobal, getSelectionText } from "./breadcrumbHelpers";
+import { getBreadcrumbText, getSelectionText } from "./breadcrumbHelpers";
+import { CAREER_SITE_ROUTE_IDENTIFIER, CRM_ROUTE_IDENTIFIER, PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER, REPORTS_ROUTE_IDENTIFIER, SOCIAL_ANALYTICS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes";
 
 const NavBarFilter = ({
   loadingStates,
   isNavbarFilterVisible,
   onFilterChange
 }) => {
-  let [searchParams, setSearchParams] = useSearchParams();
+  let [searchParams, setSearchParams] = useSearchParams()
+  let location = useLocation()
 
   const {
     products,
@@ -90,10 +95,24 @@ const NavBarFilter = ({
 
   const accountOptions = useMemo(() => {
     if (!!currentProduct && !!hierarchy) {
-      const accounts = hierarchy?.[currentProduct?.productKey]
+      const accounts = (() => {
+        if (location.pathname.startsWith(PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER)) {
+          return hierarchy?.[PROGRAMMATIC_IDENTIFIERS?.productKey]
+        }
+        if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CAREER_SITE_ROUTE_IDENTIFIER}`)) {
+          return hierarchy?.[CAREER_SITE_IDENTIFIERS?.productKey]
+        }
+        if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CRM_ROUTE_IDENTIFIER}`)) {
+          return hierarchy?.[CRM_IDENTIFIERS?.productKey]
+        }
+        if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`)) {
+          return hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS?.productKey]
+        }
+        return hierarchy?.[currentProduct?.productKey]
+      })()
       return getAccounts(accounts)
     }
-  }, [hierarchy, currentProduct]);
+  }, [hierarchy, currentProduct, location]);
 
   const subAccountOptions = useMemo(() => {
     return getSubAccounts(navFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID], accountOptions)
@@ -212,7 +231,8 @@ const NavBarFilter = ({
     setNavFilters,
     setSearchValue,
     setCurrentEntity,
-    navFilters
+    navFilters,
+    location
   })
 
   useEffect(() => {
@@ -272,14 +292,14 @@ const NavBarFilter = ({
     search()
   }, [debouncedInputValue, views, hierarchy, currentProduct, dashboards, globalFilters])
 
-  const { accountSelection, productSelection } = getSelectionText(hierarchy, globalFilters, currentProduct)
-  const { productFilterTitle = "", productFilterSelection = "" } = getBreadcrumbTextGlobal({ hierarchy, filters: globalFilters, product: currentProduct, views })
+  const { accountSelection } = getSelectionText(hierarchy, globalFilters, currentProduct, location)
+  const { productFilterTitle = "", productFilterSelection = "" } = getBreadcrumbText({ hierarchy, filters: globalFilters, product: currentProduct, views, location })
 
   const shouldShowViewsDropdown = (() => {
     if (!isProductAccessible({ products, hierarchy, globalFilters, currentProduct })) return false
     if (Object.values(filtersMetadata || {}).length > 2) return true
     if (!views?.length || !currentProduct) return false
-    const currentProductViews = views.filter(item => item.dashboardId === globalFilters[GLOBAL_FILTER_KEYS.DASHBOARD_ID])
+    const currentProductViews = views.filter(item => !!item?.dashboardId && (item.dashboardId === globalFilters[GLOBAL_FILTER_KEYS.DASHBOARD_ID]))
     return !!currentProductViews?.length
   })()
 

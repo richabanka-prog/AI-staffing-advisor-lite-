@@ -105,7 +105,7 @@ const candidateExperienceQualityConfig = {
     {
       name: "period",
       type: "trigger",
-      updateKey: "qualityTrend",
+      updateKey: "candidateExperienceQualityPeriod",
       optionIdKey: "key",
       optionValueKey: "display",
       options: [

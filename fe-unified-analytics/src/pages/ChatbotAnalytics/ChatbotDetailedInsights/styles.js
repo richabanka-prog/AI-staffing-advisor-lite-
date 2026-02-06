@@ -24,9 +24,24 @@ export const Body = styled.div`
   overflow-y: scroll;
 `;
 
+
+export const EmptyContainer = styled.div`
+  min-height: 70vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
 export const Row = styled.div`
   display: flex;
   gap: 1.5rem;
   flex: 1;
   max-height: ${({ isLoading, index }) => (!isLoading && index === 0) ? "max(41vh, 400px)" : "none"};
+
+  & > * {
+    width: 100%;
+    min-height: 350px;
+    height: 100%;
+  }
 `;

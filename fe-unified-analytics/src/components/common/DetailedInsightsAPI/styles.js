@@ -17,6 +17,8 @@ export const DetailedInsightsAPIContainer = styled.div`
 export const FilterContainer = styled.div`
   width: 20%;
   height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
 `;
 export const WidgetsContainer = styled.div`
   width: 75%;

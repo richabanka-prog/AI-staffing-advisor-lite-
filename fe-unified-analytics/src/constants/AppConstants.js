@@ -133,15 +133,15 @@ export const PROGRAMMATIC_IDENTIFIERS = {
     productTitle: PROGRAMMATIC_PRODUCT_TITLE,
     productText: PROGRAMMATIC_PRODUCT_TEXT
   },
-  isActive: (location) => (
-    location.pathname === PROGRAMMATIC_ROUTE
-    || location.pathname === JOB_QUALITY_ROUTE
-    || location.pathname === JOB_COMPENSATION_ROUTE
-    || location.pathname === STAFFING_ANALYTICS_ROUTE
-    || location.pathname === APPLY_ANALYTICS_ROUTE
-    || location.pathname === HIRING_ANALYTICS_ROUTE
-    || location.pathname === PUBLISHER_ANALYTICS_ROUTE
-  ),
+  isActive: (location) => ([
+    PROGRAMMATIC_ROUTE,
+    JOB_QUALITY_ROUTE,
+    JOB_COMPENSATION_ROUTE,
+    STAFFING_ANALYTICS_ROUTE,
+    APPLY_ANALYTICS_ROUTE,
+    HIRING_ANALYTICS_ROUTE,
+    PUBLISHER_ANALYTICS_ROUTE
+  ].includes(location.pathname)),
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === PROGRAMMATIC_IDENTIFIERS.productKey)
@@ -188,11 +188,6 @@ export const CAREER_SITE_IDENTIFIERS = {
     productTitle: CAREER_SITE_PRODUCT_TITLE,
     productText: CAREER_SITE_PRODUCT_TEXT
   },
-  isActive: (location) => location.pathname === CAREER_SITE_ROUTE,
-  isLocked: (products) => {
-    return !products?.length ||
-      !products.find(item => item.productKey === CAREER_SITE_IDENTIFIERS.productKey)
-  }
 }
 
 export const CRM_IDENTIFIERS = {
@@ -237,7 +232,8 @@ export const OVERVIEW_IDENTIFIERS = {
     bannerSrc: "Overview_widgets.png",
     unlockTitle: OVERVIEW_UNLOCK_TITLE,
     unlockText: OVERVIEW_UNLOCK_TEXT,
-  }
+  },
+  isActive: (location) => location.pathname === OVERVIEW_ROUTE,
 }
 
 export const MARKET_INSIGHTS_IDENTIFIERS = {
@@ -281,7 +277,6 @@ export const JOB_SITE_IDENTIFIERS = {
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SITE_ID,
   ],
-  isActive: (location) => location.pathname === JOB_SITE_ROUTE
 }
 
 export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
@@ -294,7 +289,10 @@ export const CAREER_AND_JOB_SITE_IDENTIFIERS = {
     GLOBAL_FILTER_KEYS.ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
   ],
-  isActive: (location) => location.pathname === JOB_SITE_ROUTE || location.pathname === CAREER_SITE_ROUTE
+  isActive: (location) => ([
+    JOB_SITE_ROUTE,
+    CAREER_SITE_ROUTE
+  ].includes(location.pathname)),
 }
 
 export const SOCIAL_ANALYTICS_IDENTIFIERS = {
@@ -308,7 +306,7 @@ export const SOCIAL_ANALYTICS_IDENTIFIERS = {
     GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID,
     GLOBAL_FILTER_KEYS.CLIENT_ID
   ],
-  isActive: (location) => location.pathname.includes(SOCIAL_ANALYTICS_ROUTE),
+  isActive: (location) => location.pathname.startsWith(SOCIAL_ANALYTICS_ROUTE),
   isLocked: false
 }
 

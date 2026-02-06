@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { TextContainer } from "../InfoPopup/styles";
+import { Text as EmptyText } from "../EmptyText/styles";
 
 export const StatsCardContainer = styled.div`
   display: flex;
@@ -12,6 +13,13 @@ export const StatsContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+
+  ${EmptyText} {
+    color: #9FA6B2;
+    font-size: 0.8rem;
+    font-weight: 500;
+    width: max-content;
+  } 
 `;
 export const Title = styled.h4`
   color: #374151;

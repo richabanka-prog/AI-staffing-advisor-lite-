@@ -14,7 +14,7 @@ import Dropdown from "../../../components/common/Dropdown";
 import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 
-import { constructChart, getOptionsFromFilters, PERIOD_OPTIONS } from "./helpers";
+import { constructChart, getOptionsFromFilters } from "./helpers";
 
 const LineChartWidget = ({
   data,

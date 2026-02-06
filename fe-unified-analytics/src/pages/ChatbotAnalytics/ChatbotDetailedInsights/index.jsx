@@ -4,7 +4,8 @@ import { useShallow } from 'zustand/react/shallow';
 import {
   DetailedInsightsAPIContainer,
   Row,
-  Body
+  Body,
+  EmptyContainer
 } from './styles';
 
 import Modal from '../../../components/common/Modal';
@@ -12,6 +13,7 @@ import { alert } from '../../../components/common/Toast';
 import WidgetLoader from '../../../components/common/WidgetLoader';
 import ReportDownloadForm from '../../../pages/Reports/ReportDownloadForm';
 import WidgetSkeleton from '../../../components/common/WidgetSkeleton';
+import Loader from '../../../components/common/Loader';
 
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from '../../../api/common';
 import { downloadWidget } from '../../../apiHandlers/common';
@@ -148,6 +150,8 @@ const ChatbotDetailedInsights = ({
     }
   }, [JSON.stringify(widgets)])
 
+  const isLoading = isWidgetsForDashboardLoading;
+
   return (
     <DetailedInsightsAPIContainer>
       <Body>
@@ -181,6 +185,13 @@ const ChatbotDetailedInsights = ({
               }
             </Row>
           ))
+        }
+        {
+          isLoading && (
+            <EmptyContainer>
+              <Loader size="medium" />
+            </EmptyContainer>
+          )
         }
         {
           isDownloadPopupOpen && (

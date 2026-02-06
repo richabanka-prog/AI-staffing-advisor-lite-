@@ -55,6 +55,7 @@ const StatListWidget = ({
                     titleAtTop={config?.titleAtTop}
                     infoText={item?.infoText}
                     description={item.description}
+                    showDiff={item.showDiff}
                     showActualValueOnHover={true}
                   />
                 ))

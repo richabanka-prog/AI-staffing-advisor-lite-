@@ -35,6 +35,7 @@ const StatsCard = ({
   titleAtTop = false,
   showActualValueOnHover = false,
   infoText = null,
+  showDiff = false,
 }) => {
   const valueElement = (
     <>
@@ -94,7 +95,7 @@ const StatsCard = ({
                   }
                 </ValueLabelContainer>
                 {
-                  !!diff && (
+                  (!!diff && !!showDiff) && (
                     <Description>
                       {diffIcon && (
                         <Icon
@@ -112,16 +113,8 @@ const StatsCard = ({
             )
           }
           {
-            !(!value || !!diff) && (
-              <EmptyText
-                text="No data available"
-                style={{
-                  color: "var(--Plain-Gray-400, #9FA6B2)",
-                  fontSize: "0.9rem",
-                  fontWeight: 500,
-                  width: "max-content",
-                }}
-              />
+            (!!showDiff && !diff) && (
+              <EmptyText text="No data available" />
             )
           }
         </StatsContainer>
@@ -152,7 +145,7 @@ const StatsCard = ({
                 }
               </ValueLabelContainer>
               {
-                !!diff && (
+                (!!diff && !!showDiff) && (
                   <Description>
                     {
                       diffIcon && (
@@ -174,16 +167,8 @@ const StatsCard = ({
           )
         }
         {
-          !(!value || !!diff) && (
-            <EmptyText
-              text="No data available"
-              style={{
-                color: "var(--Plain-Gray-400, #9FA6B2)",
-                fontSize: "0.9rem",
-                fontWeight: 500,
-                width: "max-content",
-              }}
-            />
+          (!!showDiff && !diff) && (
+            <EmptyText text="No data available" />
           )
         }
       </StatsContainer>

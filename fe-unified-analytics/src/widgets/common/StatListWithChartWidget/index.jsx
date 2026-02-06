@@ -57,6 +57,7 @@ const StatListWithChartWidget = ({
                         iconWidth={config?.iconWidth}
                         titleAtTop
                         showActualValueOnHover={true}
+                        showDiff={!!config?.parseDiffFromPrevious}
                       />
                     </StatsContainer>
                     <Chart options={item.chart} />

@@ -12,6 +12,7 @@ import {
   COMPETITOR_INSIGHTS_IDENTIFIERS,
   REPORTS_IDENTIFIERS
 } from "../../constants/AppConstants"
+import { CAREER_SITE_ROUTE_IDENTIFIER, CRM_ROUTE_IDENTIFIER, PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER, REPORTS_ROUTE_IDENTIFIER, SOCIAL_ANALYTICS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes"
 import { DROPDOWN_ENTITY } from "./helpers"
 
 const getProgrammaticMetadata = ({
@@ -157,6 +158,78 @@ const getProgrammaticMetadata = ({
   }
 }
 
+const getReportsMetadata = ({
+  accountOptions,
+  subAccountOptions,
+  clientOptions,
+  campaignOptions,
+  jobGroupOptions,
+  siteOptions,
+  setNavFilters,
+  setSearchValue,
+  setCurrentEntity,
+  navFilters,
+  location
+}) => {
+  if (location.pathname.startsWith(PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER)) {
+    return getProgrammaticMetadata({
+      accountOptions,
+      subAccountOptions,
+      clientOptions,
+      campaignOptions,
+      jobGroupOptions,
+      setNavFilters,
+      setSearchValue,
+      setCurrentEntity,
+      navFilters
+    })
+  }
+  if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CAREER_SITE_ROUTE_IDENTIFIER}`)) {
+    return getCareerSiteMetadata({
+      accountOptions,
+      subAccountOptions,
+      siteOptions,
+      setNavFilters,
+      setSearchValue,
+      setCurrentEntity,
+      navFilters
+    })
+  }
+  if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CRM_ROUTE_IDENTIFIER}`)) {
+    return getCRMMetadata({
+      accountOptions,
+      subAccountOptions,
+      setNavFilters,
+      setSearchValue,
+      setCurrentEntity,
+      navFilters
+    })
+  }
+  if (location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`)) {
+    return getSocialAnalyticsMetadata({
+      accountOptions,
+      subAccountOptions,
+      clientOptions,
+      setNavFilters,
+      setSearchValue,
+      setCurrentEntity,
+      navFilters
+    })
+  }
+  return getProgrammaticMetadata({
+    accountOptions,
+    subAccountOptions,
+    clientOptions,
+    campaignOptions,
+    jobGroupOptions,
+    setNavFilters,
+    setSearchValue,
+    setCurrentEntity,
+    navFilters
+  })
+
+}
+
 const getCareerSiteMetadata = ({
   accountOptions,
   subAccountOptions,
@@ -288,6 +361,7 @@ const getCRMMetadata = ({
     },
   }
 }
+
 const getJobSiteMetaData = ({
   accountOptions,
   subAccountOptions,
@@ -645,7 +719,8 @@ export const getProductMetadata = ({
   setNavFilters,
   setSearchValue,
   setCurrentEntity,
-  navFilters
+  navFilters,
+  location
 }) => {
   if (!product) return null
 
@@ -653,7 +728,6 @@ export const getProductMetadata = ({
     case PROGRAMMATIC_IDENTIFIERS.productKey:
     case MARKET_INSIGHTS_IDENTIFIERS.productKey:
     case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
-    case REPORTS_IDENTIFIERS.productKey: {
       return getProgrammaticMetadata({
         accountOptions,
         subAccountOptions,
@@ -665,7 +739,20 @@ export const getProductMetadata = ({
         setCurrentEntity,
         navFilters
       })
-    }
+    case REPORTS_IDENTIFIERS.productKey:
+      return getReportsMetadata({
+        accountOptions,
+        subAccountOptions,
+        clientOptions,
+        campaignOptions,
+        jobGroupOptions,
+        siteOptions,
+        setNavFilters,
+        setSearchValue,
+        setCurrentEntity,
+        navFilters,
+        location
+      })
     case CAREER_SITE_IDENTIFIERS.productKey:
       return getCareerSiteMetadata({
         accountOptions,

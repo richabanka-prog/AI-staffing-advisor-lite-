@@ -30,7 +30,7 @@ export const Body = styled.div`
   flex-direction: ${props => props.orientation === "horizontal" ? "row" : "column"};
   align-items: center;
   gap: 1rem;
-  justify-content: ${props => props.orientation === "horizontal" ? "flex-start" : "center"};
+  justify-content: ${props => props.orientation === "horizontal" ? "center" : "center"};
   flex: ${props => props.orientation === "horizontal" ? "1" : "1 1 auto"};
   height: 100%;
   overflow: auto;

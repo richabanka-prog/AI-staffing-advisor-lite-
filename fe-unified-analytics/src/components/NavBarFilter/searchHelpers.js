@@ -12,6 +12,7 @@ import {
   COMPETITOR_INSIGHTS_IDENTIFIERS,
   REPORTS_IDENTIFIERS,
 } from "../../constants/AppConstants"
+import { CAREER_SITE_ROUTE_IDENTIFIER, CRM_ROUTE_IDENTIFIER, PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER, REPORTS_ROUTE_IDENTIFIER, SOCIAL_ANALYTICS_ROUTE_IDENTIFIER } from "../../constants/AppRoutes"
 import { REPORTS_TABS } from "../../constants/ReportsConstants"
 
 const searchViews = (views, searchValue, product, dashboards) => {
@@ -371,9 +372,19 @@ export const searchHierarchyAndViews = ({ hierarchyData, views = [], searchValue
   switch (product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
     case MARKET_INSIGHTS_IDENTIFIERS.productKey:
-    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
-    case REPORTS_IDENTIFIERS.productKey: {
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey: {
       return [...results, ...searchProgrammatic(hierarchy, searchValue, filters)]
+    }
+    case REPORTS_IDENTIFIERS.productKey: {
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CAREER_SITE_ROUTE_IDENTIFIER}`)) {
+        return [...results, ...searchCareerSites(hierarchy, searchValue, filters)]
+      }
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CRM_ROUTE_IDENTIFIER}`)) {
+        return [...results, ...searchCRM(hierarchy, searchValue, filters)]
+      }
+      if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`)) {
+        return [...results, ...searchSocialAnalytics(hierarchy, searchValue, filters)]
+      }
     }
     case CAREER_SITE_IDENTIFIERS.productKey:
       return [...results, ...searchCareerSites(hierarchy, searchValue, filters)]

@@ -123,7 +123,7 @@ export const constructChart = ({ data, config, selections, filters }) => {
           <ChartTooltip
             title={formattedDate}
             label={config?.yAxisLabel || metricFilter?.display || ""}
-            value={this.y}
+            value={value}
           />
         );
       },
