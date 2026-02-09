@@ -194,7 +194,8 @@ function MainApp() {
     setReports,
     setPredictiveAnalyticsPermissions,
     setDemoAccounts,
-    setDemoDashboards
+    setDemoDashboards,
+    setShowInsights
   } = useGlobalDataStore();
 
   const {
@@ -366,6 +367,7 @@ function MainApp() {
       setAdditionalDashboards(userMetadata.additionalDashboards);
       setShowMarketInsights(userMetadata?.showMarketInsights);
       setShowCompetitorInsights(userMetadata?.showCompetitorInsights);
+      setShowInsights(userMetadata?.showInsights);
       setAccountCount(userMetadata?.accountCount || 0);
       setWeekStartForAccounts(userMetadata?.weekStartDays);
       setIsDemoDashboard(!!userMetadata?.isDemoDashboard);

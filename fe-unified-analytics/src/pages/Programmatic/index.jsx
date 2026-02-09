@@ -72,7 +72,8 @@ export const Programmatic = ({
     weekStart,
     isDemoDashboard,
     detailedInsightsFigmaLinks,
-    apiDashboards
+    apiDashboards,
+    showInsights
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
@@ -83,7 +84,8 @@ export const Programmatic = ({
       weekStart: state.weekStart,
       isDemoDashboard: state.isDemoDashboard,
       detailedInsightsFigmaLinks: state.detailedInsightsFigmaLinks,
-      apiDashboards: state.apiDashboards
+      apiDashboards: state.apiDashboards,
+      showInsights: state.showInsights
     }))
   );
 
@@ -333,10 +335,10 @@ export const Programmatic = ({
       const seenCopilotPromo = JSON.parse(getItemFromLocalStorage(SEEN_COPILOT_PROMO_LS_KEY) || "{}") || {}
       return !Object.keys(seenCopilotPromo)?.length || !seenCopilotPromo.seen
     })()
-    if (canShowCopilotPromo) {
+    if (canShowCopilotPromo && !!showInsights) {
       toggleCopilotPromo(true)
     }
-  }, [])
+  }, [showInsights])
 
   const isSalesDemo = (() => {
     if (!isDemoDashboard) return false
