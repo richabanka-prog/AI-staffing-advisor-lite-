@@ -136,7 +136,7 @@ const NavBar = ({
   const isConvAIFeedbackRoute = location.pathname === CONVERSATIONAL_AI_FEEDBACK_ROUTE
   const isProgrammaticRoute = location.pathname === PROGRAMMATIC_ROUTE;
   const showInsightsFeature = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
-  const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (showInsightsFeature || email?.endsWith("@joveo.com"))
+  const isInsightsFeatureEnabled = (isProgrammaticRoute || isConvAIFeedbackRoute) && (showInsightsFeature)
 
   const handleRoadmapIframeBackClick = () => {
     setRoadmapIframeDetails(null);
