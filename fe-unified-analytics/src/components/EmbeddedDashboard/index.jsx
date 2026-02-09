@@ -10,7 +10,7 @@ import { useGlobalDataStore } from "../../stores/global";
 
 const getLookerFilterWithoutDashboardId = (lookerFilter) => {
   const lookerFilterCopy = { ...lookerFilter };
-  delete lookerFilterCopy[GLOBAL_FILTER_KEYS.DASHBOARD_ID];
+  delete lookerFilterCopy.dashboardId;
   return lookerFilterCopy;
 };
 

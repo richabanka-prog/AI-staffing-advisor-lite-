@@ -101,7 +101,7 @@ export const useFetchHierarchies = (products = []) => {
 
 export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
   return useQuery(
-    ['embedUrl', { productId, dashboardId: params?.[GLOBAL_FILTER_KEYS.DASHBOARD_ID] || "" }],
+    ['embedUrl', { productId, dashboardId: params?.dashboardId || "" }],
     () => (
       getLookerEmbedURL(productId, params)
     ),
@@ -109,7 +109,7 @@ export const useFetchEmbeddedUrl = (productId, params, enabled = false) => {
       staleTime: 0,
       cacheTime: 0,
       retry: 1,
-      enabled: !!productId && !!params?.[GLOBAL_FILTER_KEYS.DASHBOARD_ID] && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
+      enabled: !!productId && !!params?.dashboardId && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
     },
   );
 }

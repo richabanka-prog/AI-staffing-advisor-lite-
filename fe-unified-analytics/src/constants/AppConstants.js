@@ -69,7 +69,6 @@ export const GLOBAL_FILTER_KEYS = {
   CLIENT_ID: "clientId",
   CAMPAIGN_ID: "campaignId",
   JOB_GROUP_ID: "jobgroupId",
-  DASHBOARD_ID: "dashboardId",
   CURRENCY_RATE: "currencyRate",
   DATE: "date",
   DATE_PROJECTED_SPEND: "dateProjectedSpend",
