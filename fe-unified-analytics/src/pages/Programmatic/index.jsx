@@ -332,7 +332,7 @@ export const Programmatic = ({
     return config?.title || ""
   })()
 
-  const isLoading = !products?.length || !hierarchy;
+  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
 
   const isLocked = !products?.length ||
     !hierarchy ||

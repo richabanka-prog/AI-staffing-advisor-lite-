@@ -66,15 +66,18 @@ export const parseFunnelData = ({ data, config, sortOrder }) => {
   const dropSuffix = dataConfig.dropSuffix || "drop";
   const diffSuffix = dataConfig.diffSuffix || "from previous period";
   return {
-    stats: dataToParse.map((item) => ({
-      title: item[dataConfig.titleKey],
-      value: !!config?.parseDiffFromPrevious ? formatNumberThousandSeparatedWithoutCurrency(item[dataConfig.statKey], "compact") : item[dataConfig.statKey],
-      drop: item[dataConfig.dropKey] ? `${item[dataConfig.dropKey]} ${dropSuffix}` : null,
-      diff: !!config?.parseDiffFromPrevious ? formatDiff({
-        diff: getDiffValue(item[dataConfig.diffKey]),
-        suffix: diffSuffix,
-      }) : null,
-    })),
+    stats: dataToParse.map((item) => {
+      const value = formatNumberThousandSeparatedWithoutCurrency(item[dataConfig.statKey], !!config?.parseDiffFromPrevious ? "compact" : "standard")
+      return {
+        title: item[dataConfig.titleKey],
+        value,
+        drop: item[dataConfig.dropKey] ? `${item[dataConfig.dropKey]} ${dropSuffix}` : null,
+        diff: !!config?.parseDiffFromPrevious ? formatDiff({
+          diff: getDiffValue(item[dataConfig.diffKey]),
+          suffix: diffSuffix,
+        }) : null,
+      }
+    }),
     parsedData: dataToParse.map((item) => ({
       name: item[dataConfig.titleKey],
       value: item[dataConfig.statKey],

@@ -141,14 +141,8 @@ const RoutesPage = ({
           <Programmatic onCopilotOpen={onCopilotOpen} />
         </SuspendedRoute>
       } />
-      {
-        !!products?.length && (
-          <>
-            <Route path="/" exact element={<Nav to={`${defaultRoute}?${searchParams.toString()}`} />} />
-            <Route path="*" element={<Navigate to={NOT_FOUND_ROUTE} />} />
-          </>
-        )
-      }
+      <Route path="/" exact element={<Nav to={`${defaultRoute}?${searchParams.toString()}`} />} />
+      <Route path="*" element={<Nav to={NOT_FOUND_ROUTE} />} />
     </Routes>
   );
 }

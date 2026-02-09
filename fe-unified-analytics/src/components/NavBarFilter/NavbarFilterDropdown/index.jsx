@@ -120,6 +120,7 @@ const NavbarFilterDropdown = ({
       case PROGRAMMATIC_IDENTIFIERS.productKey:
       case MARKET_INSIGHTS_IDENTIFIERS.productKey:
       case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
+        return "large"
       case REPORTS_IDENTIFIERS.productKey: {
         if (location.pathname.startsWith(`/${PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER}`)) {
           return "large"

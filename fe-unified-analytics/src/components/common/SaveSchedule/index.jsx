@@ -123,11 +123,16 @@ const SaveOrSchedule = ({
     const fields = parseColumnsForFields(columnSelections, config.ADDITIONAL_FIELDS_IN_API)
     const columnFilters = parseColumnsForFilters(columnSelections)
     const order = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
-    const filterStringWithFields = `${payload.value}&${new URLSearchParams({ fields, columnFilters: JSON.stringify(columnFilters), order: JSON.stringify(order) }).toString()}`
+    // const filterStringWithFields = `${payload.value}&${new URLSearchParams({ fields, columnFilters: JSON.stringify(columnFilters), order: JSON.stringify(order) }).toString()}`
 
     const payloadWithFields = {
       ...payload,
-      value: filterStringWithFields,
+      filters: {
+        ...payload.filters,
+        ...columnFilters,
+      },
+      fields,
+      order,
     }
 
     try {
@@ -147,7 +152,7 @@ const SaveOrSchedule = ({
       } else {
         const { data } = await createFilter({
           ...payloadWithFields,
-          dashboardId: selectedTab
+          product: currentProduct?.productKey
         });
         alert("View created successfully");
         toggleSaveFiltersModal(false);
@@ -184,9 +189,7 @@ const SaveOrSchedule = ({
       } else {
         const { data } = await createFilter({
           ...payload,
-          dashboardId:
-            Object.fromEntries([...searchParams])?.[
-            GLOBAL_FILTER_KEYS.DASHBOARD_ID] || ""
+          productId: currentProduct?.productKey,
         });
         alert("View created successfully");
         toggleSaveFiltersModal(false);

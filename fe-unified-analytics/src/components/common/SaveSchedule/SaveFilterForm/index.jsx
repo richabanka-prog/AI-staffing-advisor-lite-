@@ -122,7 +122,7 @@ const SaveFilterForm = ({
     }
     onSubmit({
       name,
-      value: new URLSearchParams(filtersSelected).toString(),
+      filters: filtersSelected,
       isDefault,
     })
   }

@@ -224,33 +224,10 @@ const Pages = () => {
   ]);
 
   useEffect(() => {
-    if (!!Object.keys(userDetailsRes)?.length && !userDetails) {
+    if (!!Object.keys(userDetailsRes)?.length) {
       setUserDetails(userDetailsRes);
-      if (
-        !!userDetailsRes &&
-        (userDetailsRes?.primaryCurrency?.toLowerCase() !== CURRENCY_KEYS.DOLLAR ||
-          userDetailsRes?.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
-      ) {
-        setSearchParams((prev) => {
-          const params = Object.fromEntries([...prev]);
-          const jaxValue = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY);
-          const jaxValueFromParams =
-            params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY];
-          if (!jaxValueFromParams) {
-            params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] =
-              jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE;
-          }
-          return !!params[GLOBAL_FILTER_KEYS.CURRENCY_RATE]
-            ? params
-            : {
-              ...params,
-              [GLOBAL_FILTER_KEYS.CURRENCY_RATE]:
-                userDetailsRes.primaryCurrency.toLowerCase(),
-            };
-        });
-      }
     }
-  }, [userDetailsRes, userDetails]);
+  }, [JSON.stringify(userDetailsRes)]);
 
   useEffect(() => {
     if (!!userMetadata) {
@@ -258,8 +235,12 @@ const Pages = () => {
       if (userMetadata?.permissions) {
         setPermissions(userMetadata?.permissions);
       }
+      if (!!userMetadata?.weekStartDays?.length) {
+        const weekStart = getWeekStartDay(globalFilters, userMetadata?.weekStartDays);
+        setWeekStart(weekStart);
+      }
     }
-  }, [userMetadata]);
+  }, [userMetadata, globalFilters]);
 
   useEffect(() => {
     if (productsStatus === "success") {
@@ -305,34 +286,55 @@ const Pages = () => {
   }, [filtersData]);
 
   useEffect(() => {
-    if (!views || isFiltersLoading || !currentProduct || !hierarchy) return;
+    if (!views || isFiltersLoading || !currentProduct || !hierarchy || !userDetails) return;
 
     const params = Object.fromEntries([...searchParams]);
-    if (!Object.keys(params).length) return;
+    if (location.pathname == "/") return;
 
-    const productHierarchy = hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]?.length
-      ? hierarchy[PROGRAMMATIC_IDENTIFIERS?.productKey]
-      : hierarchy[currentProduct?.productKey]
+    let paramsToSet = { ...params }
+    let shouldSetParams = false;
 
-    if (!!productHierarchy?.length && (!params?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])) {
+    if (
+      (userDetails?.primaryCurrency?.toLowerCase() !== CURRENCY_KEYS.DOLLAR ||
+        userDetails?.exchangeVisibility === EXCHANGE_VISIBILITY_VALUES.OPEN)
+    ) {
+      const jaxValue = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.EXCHANGE_VISIBILITY);
+      const jaxValueFromParams = paramsToSet[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY];
+      const currencyFromParams = paramsToSet[GLOBAL_FILTER_KEYS.CURRENCY_RATE];
+      if (!jaxValueFromParams) {
+        paramsToSet[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] = jaxValue || EXCHANGE_VISIBILITY_VALUES.CLOSE;
+        shouldSetParams = true;
+      }
+      if (!currencyFromParams) {
+        paramsToSet[GLOBAL_FILTER_KEYS.CURRENCY_RATE] = userDetails.primaryCurrency.toLowerCase();
+        shouldSetParams = true;
+      }
+    }
+
+    const productHierarchy = !!hierarchy?.[currentProduct?.productKey]?.length
+      ? hierarchy?.[currentProduct?.productKey]
+      : hierarchy?.[PROGRAMMATIC_IDENTIFIERS?.productKey];
+
+    if (!!productHierarchy?.length && (!paramsToSet?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID])) {
       const accountDetails = {
-        ...params,
+        ...paramsToSet,
         [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: productHierarchy?.[0]?.id,
         [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.id || "",
         [GLOBAL_FILTER_KEYS.AGENCY_ID]: productHierarchy?.[0]?.subAccounts?.[0]?.agencyId || "",
       }
-      setSearchParams(accountDetails)
-      return
+      paramsToSet = accountDetails;
     }
-    const weekStart = getWeekStartDay(params, metadata?.weekStartDays);
-    setWeekStart(weekStart);
+    if (shouldSetParams) {
+      setSearchParams(paramsToSet);
+    }
   }, [
     searchParams,
     views,
     hierarchy,
     isFiltersLoading,
     currentProduct,
-    metadata?.weekStartDays,
+    userDetails,
+    location.pathname
   ]);
 
   useEffect(() => {
@@ -491,7 +493,7 @@ const Pages = () => {
           onCopilotOpen={() => toggleChatbot(true)}
         />
         {
-          (isProductsLoading || isUserMetadataLoading) &&
+          (isProductsLoading) &&
           !isMediaPlannerRoute && (
             <EmptyContainer>
               <Loader size="medium" />
@@ -499,7 +501,7 @@ const Pages = () => {
           )
         }
         {
-          (!isProductsLoading || !isUserMetadataLoading) && (
+          (!isProductsLoading) && (
             <Outlet />
           )
         }
