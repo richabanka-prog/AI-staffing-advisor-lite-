@@ -145,7 +145,7 @@ export const filterData = (data, config, metricFilter, countryFilter) => {
         "Current"
     )
     : sorted;
-  const filteredData = currentSorted.filter(item => !!item[config.hcKey] && !!item[config.stateKey]);
+  const filteredData = currentSorted.filter(item => !!item[config.stateKey]);
   return filteredData;
 }
 
