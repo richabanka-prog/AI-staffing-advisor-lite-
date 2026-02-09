@@ -100,7 +100,7 @@ const engagementComparisonConfig = {
       "weightKey": "Total Conversations"
     },
     {
-      "key": "Time to complete (sec)",
+      "key": "Time to Complete (sec)",
       "label": "Time to complete application",
       "type": "time",
       "parseType": "weightedAverage",
@@ -108,18 +108,18 @@ const engagementComparisonConfig = {
     }
   ],
   dayFilters: [
-     {
-        "key": "day",
-        "label": "Daily"
-     },
-     {
-        "key": "week",
-        "label": "Weekly"
-     },
-     {
-        "key": "month",
-        "label": "Monthly"
-     }
+    {
+      "key": "day",
+      "label": "Daily"
+    },
+    {
+      "key": "week",
+      "label": "Weekly"
+    },
+    {
+      "key": "month",
+      "label": "Monthly"
+    }
   ],
   "filterTargets": [
     {
