@@ -161,7 +161,8 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Subaccount",
     options: [
-      { name: "Subaccount ID", key: "Sub Account ID" }
+      { name: "Subaccount ID", key: "Sub Account ID" },
+      { name: "Subaccount name", key: "subAccount" },
     ]
   },
   {
@@ -211,7 +212,8 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Subaccount",
     options: [
-      { name: "Subaccount ID", key: "Sub Account ID" }
+      { name: "Subaccount ID", key: "Sub Account ID" },
+      { name: "Subaccount name", key: "subAccount" },
     ]
   },
   {
