@@ -36,8 +36,6 @@ const JobPerformanceReport = ({
   filters,
   advancedFilterOptions,
   columnSelections,
-  page,
-  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
@@ -83,8 +81,10 @@ const JobPerformanceReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
-        backgroundColor:
-          "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        align: "left",
+        size: item.minSize,
+        minSize: item.minSize || 120,
+        backgroundColor: "#F7FAFC",
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
@@ -98,12 +98,14 @@ const JobPerformanceReport = ({
         },
         sortingFn: item.sortingFn || "alphanumeric",
       })),
-      ...metrics.map((item) => ({
-        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+      ...metrics.map(item => ({
+        header: item.label,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
-        backgroundColor:
-          "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        align: "right",
+        size: item.minSize,
+        minSize: item.minSize || 120,
+        backgroundColor: "#F7FAFC",
         cell: (cell) => {
           if (item.label === EXPANSIONS_COLUMN) {
             let link = null;
@@ -158,24 +160,31 @@ const JobPerformanceReport = ({
 
   return (
     <JobPerformanceContainer>
-      {isLoading && !isError && (
-        <ReportsLoader isDownloading={isDownloading} onDownload={onDownload} />
-      )}
-      {isError && !columns?.length && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
-      )}
-      {!isLoading && !!columns?.length && (
-        <DataTable
-          data={data}
-          columns={columns}
-          pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
-        />
-      )}
+      {
+        (isLoading && !isError) && (
+          <ReportsLoader
+            isDownloading={isDownloading}
+            onDownload={onDownload}
+          />
+        )
+      }
+      {
+        (isError && !columns?.length) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        (!isLoading && !!columns?.length) && (
+          <DataTable
+            data={data}
+            columns={columns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
+            enableResizing={true}
+          />
+        )
+      }
     </JobPerformanceContainer>
   );
 };

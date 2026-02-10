@@ -107,6 +107,20 @@ export const Content = styled.div`
 export const WidgetContainer = styled.div`
   overflow-y: scroll;
   flex: 1 1 auto;
+  background: #ffffff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+`;
+export const WidgetHeader = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  position: sticky;
+  top: 0;
 `;
 export const TabContainer = styled.div`
   display: flex;
@@ -121,7 +135,7 @@ export const TabContainer = styled.div`
 export const DownloadContainer = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex: 0 0 3rem;
   gap: 1rem;
 
@@ -146,19 +160,6 @@ export const DownloadContainer = styled.div`
       height: 16px;
     }
   }
-`;
-
-export const PaginationTextContainer = styled.div`
-  display: flex;
-  align-items: center;
-  color: #374151;
-  font-weight: 400;
-  font-size: 0.8rem;
-`;
-export const PaginationContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
 `;
 
 export const ButtonContainer = styled.div`

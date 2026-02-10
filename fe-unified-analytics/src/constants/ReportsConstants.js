@@ -192,56 +192,45 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Client",
     options: [
-      { name: "Client name", key: "Client name" },
-      { name: "Client ID", key: "Client ID" },
-    ],
+      { name: "Client name", key: "Client name", minSize: 150 },
+      { name: "Client ID", key: "Client ID", minSize: 180 }
+    ]
   },
   {
     title: "Campaign",
     options: [
-      { name: "Campaign name", key: "Campaign name" },
-      { name: "Campaign ID", key: "Campaign ID" },
-    ],
+      { name: "Campaign name", key: "Campaign name", minSize: 180 },
+      { name: "Campaign ID", key: "Campaign ID", minSize: 150 }
+    ]
   },
   {
     title: "Job group",
     options: [
-      { name: "Job group name", key: "Job group name" },
-      { name: "Job group ID", key: "Job group ID" },
-    ],
+      { name: "Job group name", key: "Job group name", minSize: 200 },
+      { name: "Job group ID", key: "Job group ID", minSize: 150 }
+    ]
   },
   {
     title: "Publisher",
-    options: [{ name: "Publisher name", key: "Publisher name" }],
+    options: [
+      { name: "Publisher name", key: "Publisher name", minSize: 180 },
+    ]
   },
   {
     title: "Date",
     options: [
-      {
-        name: "Day wise",
-        key: "Day wise",
-        sortingFn: "dateSortingFn",
-        sortType: DATE_SORT_TYPES.DAY,
-      },
-      {
-        name: "Week wise",
-        key: "Week wise",
-        sortingFn: "dateSortingFn",
-        sortType: DATE_SORT_TYPES.WEEK,
-      },
-      {
-        name: "Month wise",
-        key: "Month wise",
-        sortingFn: "dateSortingFn",
-        sortType: DATE_SORT_TYPES.MONTH,
-      },
-    ],
+      { name: "Day wise", key: "Day wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY, minSize: 120 },
+      { name: "Week wise", key: "Week wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK, minSize: 180 },
+      { name: "Month wise", key: "Month wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH, minSize: 100 },
+    ]
   },
   {
     title: "Week",
-    options: [{ name: "Week number", key: "Week number" }],
-  },
-];
+    options: [
+      { name: "Week number", key: "Week number", minSize: 120 },
+    ]
+  }
+]
 
 export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
@@ -254,7 +243,7 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Job title", key: "Job title", mojoKey: "title" },
+      { name: "Job title", key: "Job title", mojoKey: "title", minSize: 250 },
       { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
       { name: "Job company", key: "Job company", mojoKey: "company" },
     ],
@@ -663,50 +652,50 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Clicks",
     options: [
-      { name: "Clicks", key: "Clicks" },
-      { name: "CPC", key: "CPC" },
-      { name: "Latent clicks", key: "Latent clicks" },
-      { name: "Foreign clicks", key: "Foreign clicks" },
-      { name: "Bot clicks", key: "Bot clicks" },
-      { name: "Duplicate clicks", key: "Duplicate clicks" },
+      { name: "Clicks", key: "Clicks", minSize: 100},
+      { name: "CPC", key: "CPC", minSize: 120 },
+      { name: "Latent clicks", key: "Latent clicks", minSize: 120 },
+      { name: "Foreign clicks", key: "Foreign clicks", minSize: 120 },
+      { name: "Bot clicks", key: "Bot clicks", minSize: 120 },
+      { name: "Duplicate clicks", key: "Duplicate clicks", minSize: 120 },
     ],
   },
   {
     title: "Applies",
     options: [
-      { name: "Applies", key: "Applies" },
-      { name: "CPA", key: "CPA" },
-      { name: "Target CPA", key: "Target CPA" },
-      { name: "CPAS", key: "CPAS" },
-      { name: "CTA (%)", key: "CTA (%)" },
-      { name: "Apply starts", key: "Apply starts" },
-      { name: "Average apply time (minute)", key: "Average apply time (minute)" },
-      { name: "CTAS (%)", key: "CTAS (%)" },
+      { name: "Applies", key: "Applies", minSize: 120 },
+      { name: "CPA", key: "CPA", minSize: 120 },
+      { name: "Target CPA", key: "Target CPA", minSize: 120 },
+      { name: "CPAS", key: "CPAS", minSize: 120 },
+      { name: "CTA (%)", key: "CTA (%)", minSize: 120 },
+      { name: "Apply starts", key: "Apply starts", minSize: 120 },
+      { name: "Average apply time (minute)", key: "Average apply time (minute)", minSize: 120 },
+      { name: "CTAS (%)", key: "CTAS (%)", minSize: 120 },
     ],
   },
   {
     title: "Spend",
     options: [
-      { name: "Spend", key: "Spend" },
-      { name: "Media spend", key: "Media spend" },
-    ],
+      { name: "Spend", key: "Spend", minSize: 120 },
+      { name: "Media spend", key: "Media spend", minSize: 120 },
+    ]
   },
   {
     title: "Hires",
     options: [
-      { name: "Hires", key: "Hires" },
-      { name: "CPH", key: "CPH" },
-      { name: "ATH (%)", key: "ATH (%)" },
-      { name: "Average time to hire (days)", key: "Average time to hire (days)" },
-    ],
+      { name: "Hires", key: "Hires", minSize: 120 },
+      { name: "CPH", key: "CPH", minSize: 120 },
+      { name: "ATH (%)", key: "ATH (%)", minSize: 120 },
+      { name: "Average time to hire (days)", key: "Average time to hire (days)", minSize: 120 },
+    ]
   },
   {
     title: "Goals",
     options: [
-      { name: "Spend goal", key: "Spend goal" },
-      { name: "CPA goal", key: "CPA goal" },
-      { name: "COE goal", key: "Apply goal" },
-    ],
+      { name: "Spend goal", key: "Spend goal", minSize: 120 },
+      { name: "CPA goal", key: "CPA goal", minSize: 120 },
+      { name: "COE goal", key: "Apply goal", minSize: 120 },
+    ]
   },
 ];
 
@@ -929,42 +918,50 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
   dimensions: [
     {
       title: "Client",
-      options: [{ name: "Client name", key: "Client name" }],
+      options: [
+        { name: "Client name", key: "Client name" , size: 150, minSize: 150, maxSize: 500},
+      ]
     },
     {
       title: "Campaign",
-      options: [{ name: "Campaign name", key: "Campaign name" }],
+      options: [
+        { name: "Campaign name", key: "Campaign name" , size: 180, minSize: 150, maxSize: 500},
+      ]
     },
     {
       title: "Job group",
-      options: [{ name: "Job group name", key: "Job group name" }],
+      options: [
+        { name: "Job group name", key: "Job group name" , size: 150, minSize: 150, maxSize: 400},
+      ]
     },
   ],
   metrics: [
     {
       title: "Clicks",
       options: [
-        { name: "Clicks", key: "Clicks" },
-        { name: "CPC", key: "CPC" },
+        { name: "Clicks", key: "Clicks" , size: 100, minSize: 80, maxSize: 200},
+        { name: "CPC", key: "CPC" , size: 120, minSize: 80, maxSize: 200}
       ],
     },
     {
       title: "Spend",
-      options: [{ name: "Spend", key: "Spend" }],
+      options: [
+        { name: "Spend", key: "Spend" , size: 120, minSize: 80, maxSize: 200},
+      ]
     },
     {
       title: "Hires",
       options: [
-        { name: "Hires", key: "Hires" },
-        { name: "CPH", key: "CPH" },
-      ],
+        { name: "Hires", key: "Hires" , size: 120, minSize: 80, maxSize: 200},
+        { name: "CPH", key: "CPH" , size: 120, minSize: 80, maxSize: 200},
+      ]
     },
     {
       title: "Applies",
       options: [
-        { name: "Applies", key: "Applies" },
-        { name: "CPA", key: "CPA" },
-        { name: "CTA", key: "CTA (%)" },
+        { name: "Applies", key: "Applies" , size: 120, minSize: 80, maxSize: 200},
+        { name: "CPA", key: "CPA" , size: 120, minSize: 80, maxSize: 200},
+        { name: "CTA", key: "CTA (%)" , size: 120, minSize: 80, maxSize: 200},
       ],
     },
   ],

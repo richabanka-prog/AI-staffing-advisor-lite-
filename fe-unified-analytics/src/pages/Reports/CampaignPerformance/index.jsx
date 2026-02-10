@@ -20,8 +20,6 @@ const CampaignPerformanceReport = ({
   filters,
   advancedFilterOptions,
   columnSelections,
-  page,
-  onPageCountChange,
   isDownloading,
   onLoad,
   onDownload,
@@ -60,10 +58,12 @@ const CampaignPerformanceReport = ({
     return [
       ...dimensions.map((item) => ({
         header: item.label,
+        align: "left",
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
-        backgroundColor:
-          "linear-gradient(0deg, #E8EAF6, #E8EAF6),linear-gradient(0deg, #C1CAFF, #C1CAFF)",
+        backgroundColor: "#F7FAFC",
+        size: item.minSize || 120,
+        minSize: item.minSize || 120,
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
@@ -74,11 +74,13 @@ const CampaignPerformanceReport = ({
         sortingFn: item.sortingFn || "alphanumeric",
       })),
       ...metrics.map((item, index) => ({
-        header: <div style={{ textAlign: "right", flex: 1 }}>{item.label}</div>,
+        header: item.label,
+        align: "right",
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
-        backgroundColor:
-          "linear-gradient(0deg, #E0F2F1, #E0F2F1),linear-gradient(0deg, #9EDFDC, #9EDFDC)",
+        backgroundColor: "#F7FAFC",
+        size: item.minSize || 120,
+        minSize: item.minSize || 120,
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;
@@ -101,24 +103,31 @@ const CampaignPerformanceReport = ({
 
   return (
     <CampaignPerformanceContainer>
-      {isLoading && !isError && (
-        <ReportsLoader isDownloading={isDownloading} onDownload={onDownload} />
-      )}
-      {isError && !columns?.length && (
-        <EmptyContainer>
-          <EmptyText />
-        </EmptyContainer>
-      )}
-      {!isLoading && !!columns?.length && (
-        <DataTable
-          data={data}
-          columns={columns}
-          pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
-        />
-      )}
+      {
+        (isLoading && !isError) && (
+          <ReportsLoader
+            isDownloading={isDownloading}
+            onDownload={onDownload}
+          />
+        )
+      }
+      {
+        (isError && !columns?.length) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        (!isLoading && !!columns?.length) && (
+          <DataTable
+            data={data}
+            columns={columns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
+            enableResizing={true}
+          />
+        )
+      }
     </CampaignPerformanceContainer>
   );
 };

@@ -11,8 +11,9 @@ export const TableContainer = styled.div`
     min-width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    background-color: #ffffff;
-    border: 1px solid #e8e8e8;
+    background-color: #FFFFFF;
+    border: 1px solid #EDF2F7;
+    table-layout: fixed;
   }
 
   .tr {
@@ -25,18 +26,42 @@ export const TableContainer = styled.div`
     height: 30px;
   }
 
+  th, .th {
+    position: relative;
+  }
+
   .resizer {
     position: absolute;
-    right: 0;
-    top: 0;
-    width: 5px;
-    height: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 1px;
+    height: 60%;
+    width: 3px;
+    border-radius: 5px 0 0 5px;
+    background: transparent;
     cursor: col-resize;
     user-select: none;
     touch-action: none;
+    opacity: 0;
+    transition: opacity 0.2s, background-color 0.2s;
+  }
+
+  .resizer.ltr {
+    right: 0;
+  }
+
+  .resizer.rtl {
+    left: 0;
   }
 
   .resizer.isResizing {
+    background: #CBD5E0;
+    opacity: 1;
+  }
+
+  th:hover .resizer,
+  .th:hover .resizer {
+    background: #CBD5E0;
     opacity: 1;
   }
 
@@ -45,7 +70,8 @@ export const TableContainer = styled.div`
       opacity: 0;
     }
 
-    *:hover > .resizer {
+    th:hover .resizer,
+    .th:hover .resizer {
       opacity: 1;
     }
   }
@@ -77,4 +103,17 @@ export const Thead = styled.thead`
     top: 0;
     z-index: 1;
   }
+`;
+
+export const InfiniteScrollLoader = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  color: #718096;
+  font-size: 0.875rem;
+  position: sticky;
+  left: 0;
+  width: 100%;
 `;

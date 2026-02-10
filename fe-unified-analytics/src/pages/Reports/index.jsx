@@ -35,8 +35,7 @@ import {
   TabDropdownButton,
   TabDropdownButtonText,
   FiltersContainer,
-  PaginationTextContainer,
-  PaginationContainer,
+  ButtonsDropdownContainer,
   SelectMoreButtonContainer,
   SelectMoreButtonText,
   SelectMoreContainer,
@@ -45,25 +44,24 @@ import {
 import CampaignPerformanceReport from "./CampaignPerformance";
 import Tab from "../../components/common/Tab";
 import Datepicker from "../../components/common/Datepicker";
-import Modal from "../../components/common/Modal";
-import Icon from "../../components/common/Icon";
-import ColumnSelection from "../../components/ColumnSelection";
-import AdvancedFilters from "../../components/AdvancedFilters";
-import JobPerformanceReport from "./JobPerformance";
-import JobSponsorshipReport from "./JobSponsorship";
-import Expansions from "./Expansions";
-import EventReport from "./Event";
-import TotalStatsReport from "./TotalStats";
-import Button from "../../components/common/Button";
-import Pagination from "../../components/common/Pagination";
-import ReportDownloadForm from "../../components/common/ReportDownloadForm";
-import SaveOrSchedule from "../../components/common/SaveSchedule";
-import CareerSiteReport from "./CareerSite";
-import Nav from "./Nav";
-import MultiLevelDropdown from "../../components/common/MultiLevelDropdown";
-import DisabledReportState from "./DisabledReportState";
-import CRMReport from "./CRM";
-import SocialAnalyticsReport from "./SocialAnalytics";
+import Modal from '../../components/common/Modal';
+import Icon from '../../components/common/Icon';
+import ColumnSelection from '../../components/ColumnSelection';
+import AdvancedFilters from '../../components/AdvancedFilters';
+import JobPerformanceReport from './JobPerformance';
+import JobSponsorshipReport from './JobSponsorship';
+import Expansions from './Expansions';
+import EventReport from './Event';
+import TotalStatsReport from './TotalStats';
+import Button from '../../components/common/Button';
+import ReportDownloadForm from './ReportDownloadForm';
+import SaveOrSchedule from '../../components/common/SaveSchedule';
+import CareerSiteReport from './CareerSite';
+import Nav from './Nav';
+import MultiLevelDropdown from '../../components/common/MultiLevelDropdown';
+import DisabledReportState from './DisabledReportState';
+import CRMReport from './CRM';
+import SocialAnalyticsReport from './SocialAnalytics';
 
 import {
   CAMPAIGN_REPORT_TITLE,
@@ -173,16 +171,12 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   const [isLoading, toggleLoading] = useState(false);
   const [isDownloadingReport, setIsDownloadingReport] = useState(false);
   const [isTabDropdownOpen, setIsTabDropdownOpen] = useState(false);
-  const [isScheduleDownloadOptionsOpen, toggleScheduleDownloadOptions] = useState(false);
-  const [scheduleDownloadOption, setScheduleDownloadOption] = useState(
-    SCHEDULE_DOWNLOAD_OPTIONS[0]
-  );
-  const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false);
-  const [page, setPage] = useState(1);
-  const [pageCount, setPageCount] = useState(1);
-  const [isReportDownloadFormOpen, toggleReportDownloadForm] = useState(false);
-  const [isDownloadInQueue, toggleDownloadInQueue] = useState(false);
-  const [downloadFormat, setDownloadFormat] = useState("");
+  const [isScheduleDownloadOptionsOpen, toggleScheduleDownloadOptions] = useState(false)
+  const [scheduleDownloadOption, setScheduleDownloadOption] = useState(SCHEDULE_DOWNLOAD_OPTIONS[0])
+  const [isInitialColumnsSet, toggleInitialColumnsSet] = useState(false)
+  const [isReportDownloadFormOpen, toggleReportDownloadForm] = useState(false)
+  const [isDownloadInQueue, toggleDownloadInQueue] = useState(false)
+  const [downloadFormat, setDownloadFormat] = useState("")
   const [isSelectMoreOpen, toggleSelectMore] = useState(false);
   const [tabsInDisplay, setTabsInDisplay] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
@@ -579,11 +573,10 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   };
 
   const handleTabChange = (tab) => {
-    setSelectedTab(tab.title);
-    toggleInitialColumnsSet(false);
-    setAdvancedFilters([]);
-    setColumnSelections(null);
-    setPage(1);
+    setSelectedTab(tab.title)
+    toggleInitialColumnsSet(false)
+    setAdvancedFilters([])
+    setColumnSelections(null)
     const params = Object.fromEntries([...searchParams]);
     if (!!params[GLOBAL_FILTER_KEYS.FILTER_ID]) {
       delete params[GLOBAL_FILTER_KEYS.FILTER_ID];
@@ -1108,168 +1101,96 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
           </FilterContainer>
           <WidgetContainer>
             <Routes>
-              <Route
-                path={CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <CampaignPerformanceReport
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    isDownloading={isDownloadingReport}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
-              <Route
-                path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <JobPerformanceReport
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    isDownloading={isDownloadingReport}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
-              <Route
-                path={JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <JobSponsorshipReport
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    isDownloading={isDownloadingReport}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
-              <Route
-                path={EXPANSIONS_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <Expansions
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    isDownloading={isDownloadingReport}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
-              <Route
-                path={EVENT_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <EventReport
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    isDownloading={isDownloadingReport}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
-              <Route
-                path={TOTAL_STATS_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <TotalStatsReport
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    isDownloading={isDownloadingReport}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
-              <Route
-                path={CAREER_SITE_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <CareerSiteReport
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    isDownloading={isDownloadingReport}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
-              <Route
-                path={CRM_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <CRMReport
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    isDownloading={isDownloadingReport}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
-              <Route
-                path={SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER}
-                element={
-                  <SocialAnalyticsReport
-                    filters={combinedFilters}
-                    advancedFilterOptions={advancedFilterOptions}
-                    columnSelections={columnsSelected}
-                    page={page}
-                    onPageCountChange={(count) => {
-                      setPageCount(count);
-                      setPage(1);
-                    }}
-                    isDownloading={isDownloadingReport}
-                    onLoad={toggleLoading}
-                    onDownload={() => toggleReportDownloadForm(true)}
-                  />
-                }
-              />
+              <Route path={CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
+                <CampaignPerformanceReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
+                <JobPerformanceReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER} element={
+                <JobSponsorshipReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={EXPANSIONS_REPORT_ROUTE_IDENTIFIER} element={
+                <Expansions
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={EVENT_REPORT_ROUTE_IDENTIFIER} element={
+                <EventReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={TOTAL_STATS_REPORT_ROUTE_IDENTIFIER} element={
+                <TotalStatsReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={CAREER_SITE_REPORT_ROUTE_IDENTIFIER} element={
+                <CareerSiteReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={CRM_REPORT_ROUTE_IDENTIFIER} element={
+                <CRMReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
+              <Route path={SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER} element={
+                <SocialAnalyticsReport
+                  filters={combinedFilters}
+                  advancedFilterOptions={advancedFilterOptions}
+                  columnSelections={columnsSelected}
+                  isDownloading={isDownloadingReport}
+                  onLoad={toggleLoading}
+                  onDownload={() => toggleReportDownloadForm(true)}
+                />
+              } />
               <Route
                 path={""}
                 element={
@@ -1282,22 +1203,9 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
             </Routes>
             {!!selectedTab && !isConversionMetricsLoading && <Outlet />}
           </WidgetContainer>
-          {!isLoading && (
-            <DownloadContainer>
-              <PaginationTextContainer>
-                <p>
-                  <strong>Note:&nbsp;</strong>Showing first 5000 records
-                </p>
-              </PaginationTextContainer>
-              <PaginationContainer>
-                {pageCount > 1 && (
-                  <Pagination
-                    currentPage={page}
-                    pageCount={pageCount}
-                    itemsPerPage={25}
-                    onPageChange={setPage}
-                  />
-                )}
+          {
+            !isLoading && (
+              <DownloadContainer>
                 <Button
                   text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
                   icon={isDownloadingReport ? "loading" : "download"}
@@ -1305,39 +1213,36 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   className={`Report__button ${isDownloadingReport ? "loading-svg" : ""}`}
                   onClick={() => toggleReportDownloadForm(true)}
                 />
-              </PaginationContainer>
-            </DownloadContainer>
-          )}
-        </Content>
-      )}
-      {isColumnSelectionOpen && (
-        <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>
-          <ColumnSelection
-            dimensions={dimensions}
-            metrics={conversionMetrics}
-            selections={columnsSelected}
-            onSubmit={handleColumnSelection}
-            onClose={() => {
-              toggleColumnSelection(false);
-            }}
-          />
-        </Modal>
-      )}
-      {isReportDownloadFormOpen && (
-        <Modal
-          position="center"
-          className="ColumnSelectionModal"
-          onClose={toggleReportDownloadForm}
-        >
-          <ReportDownloadForm
-            onSubmit={handleReportDownload}
-            onClose={() => {
-              toggleReportDownloadForm(false);
-            }}
-          />
-        </Modal>
-      )}
-    </ReportsContainer>
+              </DownloadContainer>
+            )
+          }
+        </Content>)}
+      {
+        isColumnSelectionOpen && (
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleColumnSelection}>
+            <ColumnSelection
+              dimensions={dimensions}
+              metrics={conversionMetrics}
+              selections={columnsSelected}
+              onSubmit={handleColumnSelection}
+              onClose={() => {
+                toggleColumnSelection(false)
+              }} />
+          </Modal>
+        )
+      }
+      {
+        isReportDownloadFormOpen && (
+          <Modal position="center" className="ColumnSelectionModal" onClose={toggleReportDownloadForm}>
+            <ReportDownloadForm
+              onSubmit={handleReportDownload}
+              onClose={() => {
+                toggleReportDownloadForm(false)
+              }} />
+          </Modal>
+        )
+      }
+    </ReportsContainer >
   );
 };
 
