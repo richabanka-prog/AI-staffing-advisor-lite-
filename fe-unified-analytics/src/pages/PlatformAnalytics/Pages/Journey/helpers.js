@@ -69,6 +69,47 @@ export const SUMMARY_WIDGET = [
   ],
 ];
 
+export const TOTAL_AI_SAVINGS_WIDGET = [
+  [
+    {
+      widgetId: "interview-time-saved",
+      widgetPosition: {
+        width: 2,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: InterviewTimeSavedData,
+    },
+    {
+      widgetId: "scheduling-time-saved",
+      widgetPosition: {
+        width: 2,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: SchedulingTimeSavedData,
+    },
+    {
+      widgetId: "bot-conversations",
+      widgetPosition: {
+        width: 3,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: BotConversationsData,
+    },
+    {
+      widgetId: "total-savings",
+      widgetPosition: {
+        width: 3,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: TotalSavingsData,
+    },
+  ],
+];
+
 export const INSIGHT_WIDGETS = [
   [
     {
@@ -162,47 +203,6 @@ export const TIME_IN_STAGE_WIDGETS = [
       Component: SimpleTableWidget,
       data: SourceToHireJourneyData,
       // config: AIvsManualConfig,
-    },
-  ],
-];
-
-export const TOTAL_AI_SAVINGS_WIDGET = [
-  [
-    {
-      widgetId: "interview-time-saved",
-      widgetPosition: {
-        width: 2,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: InterviewTimeSavedData,
-    },
-    {
-      widgetId: "scheduling-time-saved",
-      widgetPosition: {
-        width: 2,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: SchedulingTimeSavedData,
-    },
-    {
-      widgetId: "bot-conversations",
-      widgetPosition: {
-        width: 3,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: BotConversationsData,
-    },
-    {
-      widgetId: "total-savings",
-      widgetPosition: {
-        width: 3,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: TotalSavingsData,
     },
   ],
 ];

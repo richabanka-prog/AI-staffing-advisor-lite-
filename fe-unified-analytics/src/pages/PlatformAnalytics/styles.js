@@ -7,7 +7,7 @@ export const HCAContainer = styled.div`
   padding-bottom: 0;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
   overflow-x: hidden;
 
   .WidgetDownloadModal {
@@ -19,6 +19,7 @@ export const HCAContainer = styled.div`
 export const FiltersContainer = styled.div`
   display: flex;
   align-items: center;
+  gap: 1rem;
   /* justify-content: space-between; */
   /* padding-top: 1rem; */
 `

@@ -34,6 +34,42 @@ export const AvgTimeToBookData = {
   showDiffIcon: true,
 }
 
+export const HoursSavedData = {
+  title: "Hours Saved",
+  value: "1,240 hrs",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
+export const RescheduleRateData = {
+  title: "Reschedule Rate",
+  value: "4.8%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
+export const NoShowRateData = {
+  title: "No-show Rate",
+  value: "8%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
+export const CancelRateData = {
+  title: "Cancel Rate",
+  value: "3%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
 export const ReminderImpactConfig = {
   showTitle: true,
   title: "Reminder Impact",
@@ -334,7 +370,7 @@ export const ReminderImpactChartData = [
   {
     name: "Without Reminder",
     count: 76,
-  }, ,
+  },
 ]
 
 export const ReminderImpactChartConfig = {
@@ -345,42 +381,6 @@ export const ReminderImpactChartConfig = {
   label: "Shows",
   colors: ["#6E78D9", "#649EF5"],
 };
-
-export const HoursSavedData = {
-  title: "Hours Saved",
-  value: "1,240 hrs",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
-
-export const RescheduleRateData = {
-  title: "Reschedule Rate",
-  value: "4.8%",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
-
-export const NoShowRateData = {
-  title: "No-show Rate",
-  value: "8%",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
-
-export const CancelRateData = {
-  title: "Cancel Rate",
-  value: "3%",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
 
 export const BreadownByTableData = {
   title: "Breakdown by",

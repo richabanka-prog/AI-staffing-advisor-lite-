@@ -16,6 +16,14 @@ import {
   ReEngagementConfig,
   WeeklyTrendData,
   WeeklyTrendConfig,
+  TalentPoolData,
+  TalentPoolConfig,
+  BreakdownByData,
+  BreakdownByConfig,
+  GeographicData,
+  GeographicConfig,
+  TalentPoolTrendData,
+  TalentPoolTrendConfig,
 } from "../../Data/campaigns";
 
 import HiringFunnelWidget from "../../Widgets/Common/HiringFunnel";
@@ -25,6 +33,10 @@ import LineWithColumnChart from "../../Widgets/Common/LineWithColumnChart";
 import ColumnChart from "../../Widgets/Common/ColumnChart";
 import BarChart from "../../Widgets/Common/BarChart";
 import InsightWidget from "../../Widgets/Common/Insight";
+import StatListWithIconWidget from "../../Widgets/Common/StatListWithIconWidget";
+import PieChartWidget from "../../Widgets/Common/PieChartWithLegendsWidget";
+import GeographicWidget from "../../Widgets/Common/GeographicDistributionWidget";
+import LineChartWidget from "../../Widgets/Common/LineChart";
 
 export const SUMMARY_WIDGET = [
   [
@@ -105,6 +117,53 @@ export const INTERVIEW_FUNNEL_WIDGETS = [
   ],
 ]
 
+export const TALENT_POOL_WIDGETS = [
+  [
+    {
+      widgetId: "talent-pool",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: StatListWithIconWidget,
+      data: TalentPoolData,
+      config: TalentPoolConfig,
+    },
+    {
+      widgetId: "breakdown-by",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: PieChartWidget,
+      data: BreakdownByData,
+      config: BreakdownByConfig,
+    },
+    {
+      widgetId: "geographic",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: GeographicWidget,
+      data: GeographicData,
+      config: GeographicConfig,
+    },
+  ],
+  [
+    {
+      widgetId: "talent-pool-trend",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: LineChartWidget,
+      data: TalentPoolTrendData,
+      config: TalentPoolTrendConfig,
+    },
+  ]
+]
+
 export const PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS = [
   [
     {
@@ -128,9 +187,6 @@ export const PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS = [
       config: SourceAttributionConfig,
     },
   ],
-];
-
-export const TABLE_WIDGET = [
   [
     {
       widgetId: "breakdown-by",

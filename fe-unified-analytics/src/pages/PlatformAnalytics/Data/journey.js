@@ -34,6 +34,43 @@ export const AITimeSavedData = {
   showDiffIcon: true,
 }
 
+
+export const InterviewTimeSavedData = {
+  title: "Interview Time Saved",
+  value: "2,340 hours",
+  color: "#1A202C",
+  diff: "15% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
+export const SchedulingTimeSavedData = {
+  title: "Scheduling Saved",
+  value: "1,240 hours",
+  color: "#1A202C",
+  diff: "10% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
+export const BotConversationsData = {
+  title: "Bot Conversations",
+  value: "21,073",
+  color: "#1A202C",
+  diff: "5% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
+export const TotalSavingsData = {
+  title: "Total AI Savings",
+  value: "$143,200",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
 export const BiggestLeakConfig = {
   showTitle: true,
   title: "Biggest Leak",
@@ -176,6 +213,8 @@ export const AIvsManualConfig = {
   labelKey: "title",
   valueKey: "value",
   label: "Days",
+  text: "73% faster with AI",
+  textColor: "#22c55e",
 };
 
 export const TimeInStageData = [
@@ -215,6 +254,24 @@ export const TimeInStageConfig = {
 
 export const SourceToHireJourneyData = {
   title: "Source to hire journey",
+  filters: [
+    {
+      key: "All sources",
+      title: "All sources",
+    },
+    {
+      key: "Referrals",
+      title: "Referrals",
+    },
+    {
+      key: "LinkedIn",
+      title: "LinkedIn",
+    },
+    {
+      key: "Indeed",
+      title: "Indeed",
+    },
+  ],
   columns: [
     {
       key: "Source",
@@ -232,23 +289,6 @@ export const SourceToHireJourneyData = {
       key: "Cost/Hire",
       type: "text",
     },
-    // {
-    //   key: "Average cost (per source)",
-    //   type: "currencyWithTooltip",
-    //   tooltipText: "Facebook Ads $52<br>Indeed hiring Events $34<br>LinkedIn Ads $16"
-    // },
-    // {
-    //   key: "Attended",
-    //   type: "number",
-    // },
-    // {
-    //   key: "Interviewed",
-    //   type: "number",
-    // },
-    // {
-    //   key: "Hired",
-    //   type: "number",
-    // },
   ],
   rows: [
     ["Referrals", "18 days", "8.2%", "$210", "$34", 1389, 234, 187],
@@ -256,62 +296,11 @@ export const SourceToHireJourneyData = {
     ["Campaigns", "28 days", "4.5%", "$340", "$31", 987, 167, 123],
     ["LinkedIn", "36 days", "3.1%", "$470", "$29", 1298, 223, 168],
     ["Indeed", "41 days", "1.9%", "$520", "$37", 892, 145, 108],
-    // ["VA Health Expo", "/virginia-health", 1923, "Online", "$26", 1167, 198, 154],
-    // ["TN Valley Fair", "/tennessee-health", 1634, "Hiring", "$33", 1023, 176, 132],
-    // ["South Atlantic", "/south-atlantic-health", 2234, "Online", "$24", 1456, 267, 198],
-    // ["Texas Regional Fair", "/texas-regional", 1198, "Mixer", "$42", 734, 123, 89],
-    // ["Florida Coastal Event", "/florida-coastal", 987, "Mixer", "$38", 612, 98, 76],
   ],
-};
-
-export const InterviewTimeSavedData = {
-  title: "Interview Time Saved",
-  value: "2,340 hours",
-  color: "#1A202C",
-  diff: "15% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
-
-export const SchedulingTimeSavedData = {
-  title: "Scheduling Saved",
-  value: "1,240 hours",
-  color: "#1A202C",
-  diff: "10% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
-
-export const BotConversationsData = {
-  title: "Bot Conversations",
-  value: "21,073",
-  color: "#1A202C",
-  diff: "5% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
-
-export const TotalSavingsData = {
-  title: "Total AI Savings",
-  value: "$143,200",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
 }
 
 export const BreadownByTableData = {
-  title: "Breakdown by",
-  // filters: [
-  //   {
-  //     key: "Division",
-  //     title: "Division",
-  //   },
-  //   {
-  //     key: "Hospitals",
-  //     title: "Hospitals",
-  //   }
-  // ],
+  title: "Breakdown",
   columns: [
     {
       key: "Division",

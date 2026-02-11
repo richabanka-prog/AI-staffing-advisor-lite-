@@ -27,3 +27,13 @@ export const LabelText = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
 `
+export const TextContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`
+export const Text = styled.p`
+  color: ${props => props.textColor || "#22c55e"};
+  font-size: 1rem;
+  font-weight: 600;
+`

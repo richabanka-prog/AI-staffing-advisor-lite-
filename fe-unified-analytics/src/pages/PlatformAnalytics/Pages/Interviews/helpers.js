@@ -14,7 +14,6 @@ import {
   AvgCompetencyScoresConfig,
   DropOffByQuestionData,
   DropOffByQuestionConfig,
-  SourceQualityTableData,
   TimeSavedData,
   AIQualityCheckData,
   AverageDurationData,
@@ -22,7 +21,7 @@ import {
   BreadownByTableData,
   PassRateByJobCategoryData,
   PassRateByJobCategoryConfig,
-  KBCoverageData,
+  ConnectionAndTechnicalIssuesData,
   KnowledgeBaseCoverageData,
   KnowledgeBaseCoverageConfig,
   PostInterviewSatisfactionData,
@@ -46,6 +45,7 @@ import InsightWidget from "../../Widgets/Common/Insight";
 import DonutWithLineChart from "../../Widgets/Common/DonutWithLineChart";
 import RatingDistribution from "../../Widgets/Common/RatingDistribution";
 import DonutChart from "../../Widgets/Common/DonutChart";
+import VsStat from "../../Widgets/Common/VsStat";
 
 export const SUMMARY_WIDGET = [
   [
@@ -84,6 +84,47 @@ export const SUMMARY_WIDGET = [
       },
       Component: StatCardWidget,
       data: AverageScoreData,
+    },
+  ],
+];
+
+export const EFFICIENCY_WIDGETS = [
+  [
+    {
+      widgetId: "time-saved",
+      widgetPosition: {
+        width: 2,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: TimeSavedData,
+    },
+    {
+      widgetId: "ai-quality-check",
+      widgetPosition: {
+        width: 2,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: AIQualityCheckData,
+    },
+    {
+      widgetId: "average-duration",
+      widgetPosition: {
+        width: 3,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: AverageDurationData,
+    },
+    {
+      widgetId: "completion-rate",
+      widgetPosition: {
+        width: 3,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: CompletionRateData,
     },
   ],
 ];
@@ -185,44 +226,6 @@ export const CANDIDATE_EXPERIENCE_WIDGETS = [
   ],
 ];
 
-export const SOURCE_QUALITY_MATRIX_WIDGETS = [
-  [
-    {
-      widgetId: "source-quality-matrix",
-      widgetPosition: {
-        width: 1,
-        height: 1,
-      },
-      Component: SimpleTableWidget,
-      data: SourceQualityTableData,
-    },
-  ],
-]
-
-export const PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS = [
-  [
-    // {
-    //   widgetId: "pass-rate-by-job",
-    //   widgetPosition: {
-    //     width: 2,
-    //     height: 1,
-    //   },
-    //   Component: ColumnChart,
-    //   data: PassRateByJobCategoryData,
-    //   config: PassRateByJobCategoryConfig,
-    // },
-    {
-      widgetId: "kb-coverage",
-      widgetPosition: {
-        width: 2,
-        height: 1,
-      },
-      Component: StatWithList,
-      data: KBCoverageData,
-    },
-  ],
-];
-
 export const USAGE_ANALYTICS_WIDGETS = [
   [
     {
@@ -258,13 +261,13 @@ export const USAGE_ANALYTICS_WIDGETS = [
   ],
   [
     {
-      widgetId: "kb-coverage",
+      widgetId: "connection-technical-issues",
       widgetPosition: {
         width: 1,
         height: 1,
       },
       Component: StatWithList,
-      data: KBCoverageData,
+      data: ConnectionAndTechnicalIssuesData,
     },
     {
       widgetId: "avg-duration-vs-expected",
@@ -272,7 +275,7 @@ export const USAGE_ANALYTICS_WIDGETS = [
         width: 1,
         height: 1,
       },
-      Component: StatWithList,
+      Component: VsStat,
       data: AverageDurationVsExpectedData,
     },
     {
@@ -284,47 +287,6 @@ export const USAGE_ANALYTICS_WIDGETS = [
       Component: BarChart,
       data: IncompleteInterviewReasonsData,
       config: IncompleteInterviewReasonsConfig,
-    },
-  ],
-];
-
-export const EFFICIENCY_WIDGETS = [
-  [
-    {
-      widgetId: "time-saved",
-      widgetPosition: {
-        width: 2,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: TimeSavedData,
-    },
-    {
-      widgetId: "ai-quality-check",
-      widgetPosition: {
-        width: 2,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: AIQualityCheckData,
-    },
-    {
-      widgetId: "average-duration",
-      widgetPosition: {
-        width: 3,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: AverageDurationData,
-    },
-    {
-      widgetId: "completion-rate",
-      widgetPosition: {
-        width: 3,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: CompletionRateData,
     },
   ],
 ];

@@ -34,6 +34,49 @@ export const BotResolutionData = {
   showDiffIcon: true,
 }
 
+export const DeliveryRateData = {
+  title: "Delivery Rate",
+  value: "94.2%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+  progressColor: "rgb(34, 197, 94)",
+  progress: 94.2
+}
+
+export const ReadRateData = {
+  title: "Read Rate",
+  value: "52.3%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  progressColor: "rgb(67, 97, 238)",
+  progress: 52.3
+}
+
+export const ResponseRateData = {
+  title: "Response Rate",
+  value: "26.2%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+  progressColor: "rgb(67, 97, 238)",
+  progress: 26.2
+}
+
+export const OptOutRateData = {
+  title: "Opt Out Rate",
+  value: "0.8%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+  progressColor: "rgb(67, 97, 238)",
+  progress: 0.8
+}
+
 export const HandoffResponseTimeConfig = {
   showTitle: true,
   title: "Handoff Response Risk",
@@ -160,7 +203,6 @@ export const TopHandoffReasonsData = [
 export const TopHandoffReasonsConfig = {
   showTitle: true,
   title: "Top Handoff Reasons",
-  optionSelection: true,
   valueKey: "drop",
   labelKey: "title",
   label: "PCT",
@@ -177,78 +219,372 @@ export const AverageResponseAfterHandoffData = {
 
 export const ChannelPerformanceData = [
   {
-    Division: "Texas",
-    Target: 892,
-    Current: 567,
+    Channel: "WhatsApp",
+    Deliery: 892,
+    Read: 567,
+    Response: 456,
   },
   {
-    Division: "Florida",
-    Target: 734,
-    Current: 589,
+    Channel: "SMS",
+    Deliery: 1243,
+    Read: 987,
+    Response: 789,
   },
   {
-    Division: "Gulf Coast",
-    Target: 567,
-    Current: 423,
-  },
-  {
-    Division: "North Carolina",
-    Target: 445,
-    Current: 334,
-  },
-  {
-    Division: "Tennessee",
-    Target: 398,
-    Current: 298,
-  },
+    Channel: "Email",
+    Deliery: 1023,
+    Read: 789,
+    Response: 678,
+  }
 ];
 
 export const ChannelPerformanceConfig = {
   showTitle: true,
-  showSubtitle: true,
-  width: "200px",
-  title: "Channel Performance",
-  subTitle:
-    "Texas Division is 325 hires behind target, followed by Florida (145) and Gulf Coast (144), consider starting new campaigns and plan for events to fill this defecit.",
-  subTitleHeading: "5 of 14 Divisions Below Q3 Hiring Target",
-  colors: ["#3f51b5", "#2196f3"],
-  valueKeys: ["Target", "Current"],
-  columnKey: "Division",
-  orientation: "horizontal",
+  colors: ["#7681E8", "rgb(131,178,249)", "rgb(124,224,240)"],
+  labelKey: "Channel",
+  valueKeys: ["Deliery", "Read", "Response"],
 };
 
-export const TemplatePerformanceData = [
-  {
-    title: "Interview Confirm + tips",
-    value: 52,
-  },
-  {
-    title: "Screening Invite",
-    value: 38,
-  },
-  {
-    title: "Schedule Reminder",
-    value: 34,
-  },
-  {
-    title: "Generic Reminder",
-    value: 24,
-  },
-  {
-    title: "Followup nudge",
-    value: 21,
-  },
-]
+export const TemplatePerformanceData = {
+  title: "Template Breakdown",
+  columns: [
+    {
+      key: "Template",
+      type: "textBold",
+    },
+    {
+      key: "Sent",
+      type: "text",
+    },
+    {
+      key: "Delivery",
+      type: "text",
+    },
+    {
+      key: "Read",
+      type: "text",
+    },
+    {
+      key: "Response",
+      type: "text",
+    },
+    {
+      key: "Click",
+      type: "text",
+    },
+    {
+      key: "Opt-out",
+      type: "text",
+    },
+  ],
+  rows: [
+    [
+      "Interview Confirm + Tips",
+      "4,200",
+      "96%",
+      "68%",
+      "52%",
+      "34%",
+      "0.2%",
+    ],
+    [
+      "Screening Invite",
+      "6,800",
+      "94%",
+      "55%",
+      "38%",
+      "29%",
+      "0.5%",
+    ],
+    [
+      "Schedule Reminder",
+      "3,100",
+      "95%",
+      "62%",
+      "34%",
+      "41%",
+      "0.5%",
+    ],
+    [
+      "Status Update",
+      "5,400",
+      "93%",
+      "48%",
+      "24%",
+      "15%",
+      "0.9%",
+    ],
+    [
+      "Follow-up Nudge",
+      "2,100",
+      "96%",
+      "68%",
+      "52%",
+      "34%",
+      "0.2%",
+    ],
+  ],
+};
 
-export const TemplatePerformanceConfig = {
+export const KnowledgeBaseCoverageConfig = {
   showTitle: true,
-  title: "Template Performance",
-  valueKey: "value",
-  labelKey: "title",
-  label: "Response",
+  title: "Knowledge base coverage analysis",
+  infoText: "% of candidate questions answered by the knowledge base during interviews.",
+  tooltipStyle: {
+    backgroundColor: "#FFF",
+    arrowColor: "#FFF",
+    color: "#718096",
+    position: "bottom"
+  },
+  viewMore: true,
+  // widgetId: WIDGET_IDENTIFIER,
+  pieChartConfig: {
+    colors: ["#92C47D", "#F4A582"],
+    showTitle: false,
+    totalLabel: "Total questions",
+    innerSize: "70%",
+    value1Key: "Questions covered",
+    value1PercentageKey: "Questions covered percent",
+    value2Key: "Questions uncovered",
+    value2PercentageKey: "Questions uncovered percent",
+  },
+
+  lineChartConfig: {
+    showTitle: true,
+    title: "Uncovered questions over time",
+    xAxisKey: "Event Date",
+    yAxisKey: "Questions uncovered percent",
+    yAxisType: "percentage",
+    color: "#6E78D9",
+    strokeWidth: 2,
+    showTotalStat: false,
+    showBottomStats: false,
+    yAxisSuffix: "%",
+    chartHeight: 120,
+  }
 }
 
-export const responseTimeHeatmapData = [
+export const KnowledgeBaseCoverageData = [
+  {
+    "Event Date": "2026-01-01",
+    "Questions uncovered": 10,
+    "Questions covered": 5,
+    "Questions uncovered percent": 0.666667,
+    "Questions covered percent": 0.333333
+  },
+  {
+    "Event Date": "2026-01-02",
+    "Questions uncovered": 11,
+    "Questions covered": 12,
+    "Questions uncovered percent": 0.478261,
+    "Questions covered percent": 0.521739
+  },
+  {
+    "Event Date": "2026-01-03",
+    "Questions uncovered": 8,
+    "Questions covered": 7,
+    "Questions uncovered percent": 0.533333,
+    "Questions covered percent": 0.466667
+  },
+  {
+    "Event Date": "2026-01-04",
+    "Questions uncovered": 10,
+    "Questions covered": 14,
+    "Questions uncovered percent": 0.416667,
+    "Questions covered percent": 0.583333
+  },
+  {
+    "Event Date": "2026-01-05",
+    "Questions uncovered": 11,
+    "Questions covered": 10,
+    "Questions uncovered percent": 0.52381,
+    "Questions covered percent": 0.47619
+  },
+  {
+    "Event Date": "2026-01-06",
+    "Questions uncovered": 24,
+    "Questions covered": 30,
+    "Questions uncovered percent": 0.444444,
+    "Questions covered percent": 0.555556
+  },
+  {
+    "Event Date": "2026-01-07",
+    "Questions uncovered": 13,
+    "Questions covered": 28,
+    "Questions uncovered percent": 0.317073,
+    "Questions covered percent": 0.682927
+  },
+  {
+    "Event Date": "2026-01-08",
+    "Questions uncovered": 26,
+    "Questions covered": 37,
+    "Questions uncovered percent": 0.412698,
+    "Questions covered percent": 0.587302
+  },
+  {
+    "Event Date": "2026-01-09",
+    "Questions uncovered": 16,
+    "Questions covered": 31,
+    "Questions uncovered percent": 0.340426,
+    "Questions covered percent": 0.659574
+  },
+  {
+    "Event Date": "2026-01-10",
+    "Questions uncovered": 18,
+    "Questions covered": 48,
+    "Questions uncovered percent": 0.272727,
+    "Questions covered percent": 0.727273
+  },
+  {
+    "Event Date": "2026-01-11",
+    "Questions uncovered": 8,
+    "Questions covered": 17,
+    "Questions uncovered percent": 0.32,
+    "Questions covered percent": 0.68
+  },
+  {
+    "Event Date": "2026-01-12",
+    "Questions uncovered": 19,
+    "Questions covered": 20,
+    "Questions uncovered percent": 0.487179,
+    "Questions covered percent": 0.512821
+  },
+  {
+    "Event Date": "2026-01-13",
+    "Questions uncovered": 6,
+    "Questions covered": 18,
+    "Questions uncovered percent": 0.25,
+    "Questions covered percent": 0.75
+  },
+  {
+    "Event Date": "2026-01-14",
+    "Questions uncovered": 12,
+    "Questions covered": 27,
+    "Questions uncovered percent": 0.307692,
+    "Questions covered percent": 0.692308
+  },
+  {
+    "Event Date": "2026-01-15",
+    "Questions uncovered": 10,
+    "Questions covered": 16,
+    "Questions uncovered percent": 0.384615,
+    "Questions covered percent": 0.615385
+  },
+  {
+    "Event Date": "2026-01-16",
+    "Questions uncovered": 9,
+    "Questions covered": 20,
+    "Questions uncovered percent": 0.310345,
+    "Questions covered percent": 0.689655
+  },
+  {
+    "Event Date": "2026-01-17",
+    "Questions uncovered": 7,
+    "Questions covered": 4,
+    "Questions uncovered percent": 0.636364,
+    "Questions covered percent": 0.363636
+  },
+  {
+    "Event Date": "2026-01-18",
+    "Questions uncovered": 5,
+    "Questions covered": 32,
+    "Questions uncovered percent": 0.135135,
+    "Questions covered percent": 0.864865
+  },
+  {
+    "Event Date": "2026-01-19",
+    "Questions uncovered": 10,
+    "Questions covered": 19,
+    "Questions uncovered percent": 0.344828,
+    "Questions covered percent": 0.655172
+  },
+  {
+    "Event Date": "2026-01-20",
+    "Questions uncovered": 10,
+    "Questions covered": 28,
+    "Questions uncovered percent": 0.263158,
+    "Questions covered percent": 0.736842
+  },
+  {
+    "Event Date": "2026-01-21",
+    "Questions uncovered": 9,
+    "Questions covered": 15,
+    "Questions uncovered percent": 0.375,
+    "Questions covered percent": 0.625
+  },
+  {
+    "Event Date": "2026-01-22",
+    "Questions uncovered": 14,
+    "Questions covered": 22,
+    "Questions uncovered percent": 0.388889,
+    "Questions covered percent": 0.611111
+  },
+  {
+    "Event Date": "2026-01-23",
+    "Questions uncovered": 18,
+    "Questions covered": 24,
+    "Questions uncovered percent": 0.428571,
+    "Questions covered percent": 0.571429
+  },
+  {
+    "Event Date": "2026-01-24",
+    "Questions uncovered": 23,
+    "Questions covered": 34,
+    "Questions uncovered percent": 0.403509,
+    "Questions covered percent": 0.596491
+  },
+  {
+    "Event Date": "2026-01-25",
+    "Questions uncovered": 7,
+    "Questions covered": 20,
+    "Questions uncovered percent": 0.259259,
+    "Questions covered percent": 0.740741
+  },
+  {
+    "Event Date": "2026-01-26",
+    "Questions uncovered": 20,
+    "Questions covered": 33,
+    "Questions uncovered percent": 0.377358,
+    "Questions covered percent": 0.622642
+  },
+  {
+    "Event Date": "2026-01-27",
+    "Questions uncovered": 21,
+    "Questions covered": 25,
+    "Questions uncovered percent": 0.456522,
+    "Questions covered percent": 0.543478
+  },
+  {
+    "Event Date": "2026-01-28",
+    "Questions uncovered": 15,
+    "Questions covered": 16,
+    "Questions uncovered percent": 0.483871,
+    "Questions covered percent": 0.516129
+  },
+  {
+    "Event Date": "2026-01-29",
+    "Questions uncovered": 13,
+    "Questions covered": 22,
+    "Questions uncovered percent": 0.371429,
+    "Questions covered percent": 0.628571
+  },
+  {
+    "Event Date": "2026-01-30",
+    "Questions uncovered": 9,
+    "Questions covered": 12,
+    "Questions uncovered percent": 0.428571,
+    "Questions covered percent": 0.571429
+  },
+  {
+    "Event Date": "2026-01-31",
+    "Questions uncovered": 12,
+    "Questions covered": 5,
+    "Questions uncovered percent": 0.705882,
+    "Questions covered percent": 0.294118
+  }
+]
+
+export const ResponseTimeHeatmapData = [
   {
     "Time Split": "00:00 - 03:00",
     "Currency": "₹",
@@ -355,40 +691,13 @@ export const responseTimeHeatmapData = [
   }
 ]
 
-export const responseTimeHeatmapConfig = {
+export const ResponseTimeHeatmapConfig = {
   showTitle: true,
   title: "Response Rate Heatmap",
   valueKey: "Response",
   timeSlotKey: "Time Split",
   chartHeight: 280,
   label: "Response rate on"
-};
-
-export const optOutRateData = [
-  {
-    Week: "W1",
-    Value: 1.2,
-  },
-  {
-    Week: "W2",
-    Value: 1.5,
-  },
-  {
-    Week: "W3",
-    Value: 1.3,
-  },
-  {
-    Week: "W4",
-    Value: 1.4,
-  },
-];
-export const optOutRateConfig = {
-  showTitle: true,
-  title: "Opt-out Rate",
-  colors: ["#388E3C"],
-  valueKey: "Value",
-  columnKey: "Week",
-  label: "Opt-out Rate",
 };
 
 export const BreadownByTableData = {
@@ -486,3 +795,5 @@ export const BreadownByTableData = {
     ],
   ],
 };
+
+

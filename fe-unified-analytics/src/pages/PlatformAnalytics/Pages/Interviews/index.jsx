@@ -3,10 +3,8 @@ import {
   INSIGHT_WIDGETS,
   INTERVIEW_FUNNEL_WIDGETS,
   DROP_OFF_WIDGETS,
-  SOURCE_QUALITY_MATRIX_WIDGETS,
   EFFICIENCY_WIDGETS,
   TABLE_WIDGET,
-  PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS,
   KNOWLEDGE_BASE_COVERAGE_WIDGETS,
   CANDIDATE_EXPERIENCE_WIDGETS,
   USAGE_ANALYTICS_WIDGETS,
@@ -23,6 +21,7 @@ import {
 export const Interviews = ({ setSelectedTab }) => {
   return (
     <ContentContainer>
+      <InsightTitle>Summary</InsightTitle>
       {!!SUMMARY_WIDGET?.length &&
         SUMMARY_WIDGET.map((row, index) => (
           <Row
@@ -128,21 +127,6 @@ export const Interviews = ({ setSelectedTab }) => {
             ))}
           </Row>
         ))}
-
-      {/* <InsightTitle>Pass Rate by Job & KB Coverage</InsightTitle>
-      {!!PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS?.length &&
-        PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS.map((row, index) => (
-          <Row key={row[0]?.widgetId} index={index}>
-            {row.map((widget) => (
-              <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width }}
-                key={widget.widgetId}
-              >
-                <widget.Component data={widget.data} config={widget.config} />
-              </SkeletonContainer>
-            ))}
-          </Row>
-        ))} */}
       <InsightTitle>Knowledge base coverage</InsightTitle>
       {!!KNOWLEDGE_BASE_COVERAGE_WIDGETS?.length &&
         KNOWLEDGE_BASE_COVERAGE_WIDGETS.map((row, index) => (

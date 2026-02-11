@@ -34,31 +34,41 @@ export const AverageScoreData = {
   showDiffIcon: true,
 }
 
-export const PostInterviewSatisfactionConfig = {
-  showTitle: true,
-  title: "Post-Interview Satisfaction",
-  infoText: "Average candidate satisfaction rating based on completed interview feedback.",
-  tooltipStyle: {
-    backgroundColor: "#FFF",
-    arrowColor: "#FFF",
-    color: "#718096",
-    position: "bottom",
-  },
-};
+export const TimeSavedData = {
+  title: "Time Saved",
+  value: "2,340 hrs",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
 
-export const PostInterviewSatisfactionData = {
-  average: 4.2,
-  max: 5,
-  responsesCount: 1840,
-  responsesText: "avg candidate rating (1,840 responses)",
-  distribution: [
-    { rating: 5, label: "5★", percentage: 42, color: "#5DBB63" },
-    { rating: 4, label: "4★", percentage: 33, color: "#7BC96F" },
-    { rating: 3, label: "3★", percentage: 15, color: "#F2B94B" },
-    { rating: 2, label: "2★", percentage: 7, color: "#E26B5B" },
-    { rating: 1, label: "1★", percentage: 3, color: "#E05555" },
-  ],
-};
+export const AIQualityCheckData = {
+  title: "AI Quality Check",
+  value: "87%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
+export const AverageDurationData = {
+  title: "Average Duration",
+  value: "11 min",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
+
+export const CompletionRateData = {
+  title: "Completion Rate",
+  value: "91%",
+  color: "#1A202C",
+  diff: "25% from last month",
+  diffValue: 25,
+  showDiffIcon: true,
+}
 
 export const CompetencyPredictorConfig = {
   showTitle: true,
@@ -176,6 +186,21 @@ export const AvgCompetencyScoresConfig = {
   valueKey: "value",
   labelKey: "title",
   label: "Score",
+  optionSelection: true,
+  options: [
+    {
+      key: "All",
+      title: "All Job categories",
+    },
+    {
+      key: "RN",
+      title: "Communication",
+    },
+    {
+      key: "CNA",
+      title: "CNA",
+    },
+  ],
 };
 
 export const DropOffByQuestionData = [
@@ -209,40 +234,30 @@ export const DropOffByQuestionConfig = {
   label: "Drops",
 };
 
-export const SourceQualityTableData = {
-  title: "Source Quality",
-  columns: [
-    {
-      key: "Source",
-      type: "textBold",
-    },
-    {
-      key: "Volume",
-      type: "text",
-    },
-    {
-      key: "Avg Score",
-      type: "number",
-    },
-    {
-      key: "Pass Rate",
-      type: "text",
-    },
-    {
-      key: "Hire Rate",
-      type: "text",
-    },
-    {
-      key: "Cost/Hire",
-      type: "number",
-    },
-  ],
-  rows: [
-    ["Referrals", "620", "3.8/5", "78%", "34%", "$210", 234, 187],
-    ["Career Site", "1,140", "3.2/5", "67%", "22%", "$380", 189, 142],
-    ["LinkedIn", "390", "3.6/5", "71%", "28%", "$470", 167, 123],
-    ["Indeed", "1,850", "2.8/5", "52%", "14%", "$520", 223, 168],
-    ["Agency", "231", "3.1/5", "61%", "31%", "$2,100", 223, 168],
+
+export const PostInterviewSatisfactionConfig = {
+  showTitle: true,
+  title: "Post-Interview Satisfaction",
+  infoText: "Average candidate satisfaction rating based on completed interview feedback.",
+  tooltipStyle: {
+    backgroundColor: "#FFF",
+    arrowColor: "#FFF",
+    color: "#718096",
+    position: "bottom",
+  },
+};
+
+export const PostInterviewSatisfactionData = {
+  average: 4.2,
+  max: 5,
+  responsesCount: 1840,
+  responsesText: "avg candidate rating (1,840 responses)",
+  distribution: [
+    { rating: 5, label: "5★", percentage: 42, color: "#5DBB63" },
+    { rating: 4, label: "4★", percentage: 33, color: "#7BC96F" },
+    { rating: 3, label: "3★", percentage: 15, color: "#F2B94B" },
+    { rating: 2, label: "2★", percentage: 7, color: "#E26B5B" },
+    { rating: 1, label: "1★", percentage: 3, color: "#E05555" },
   ],
 };
 
@@ -277,7 +292,99 @@ export const PassRateByJobCategoryConfig = {
   label: "Pass Rate",
 };
 
-export const KBCoverageData = {
+export const InterviewModeData = [
+  {
+    name: "Voice only",
+    count: 68,
+  },
+  {
+    name: "Video",
+    count: 32,
+  },
+]
+
+export const InterviewModeConfig = {
+  showTitle: true,
+  title: "Interview Mode",
+  labelKey: "name",
+  valueKey: "count",
+  innerText: "Total interviews",
+  colors: ["#6E78D9", "#649EF5"],
+}
+
+export const DeviceSplitData = [
+  {
+    name: "Mobile",
+    count: 30,
+  },
+  {
+    name: "Desktop",
+    count: 70,
+  },
+  {
+    name: "Tablet",
+    count: 10,
+  },
+]
+
+export const DeviceSplitConfig = {
+  showTitle: true,
+  title: "Device Split",
+  labelKey: "name",
+  valueKey: "count",
+  innerText: "Total interviews",
+  colors: ["#6E78D9", "#649EF5"],
+}
+
+
+export const PreferredInterviewTimeData = [
+  {
+    title: "6AM",
+    drop: 58,
+  },
+  {
+    title: "8AM",
+    drop: 72,
+  },
+  {
+    title: "10AM",
+    drop: 61,
+  },
+  {
+    title: "12PM",
+    drop: 78,
+  },
+  {
+    title: "2PM",
+    drop: 45,
+  },
+  {
+    title: "4PM",
+    drop: 45,
+  },
+  {
+    title: "6PM",
+    drop: 45,
+  },
+  {
+    title: "8PM",
+    drop: 45,
+  },
+  {
+    title: "10PM",
+    drop: 45,
+  },
+]
+
+export const PreferredInterviewTimeConfig = {
+  showTitle: true,
+  title: "Preferred Interview Time",
+  valueKey: "drop",
+  labelKey: "title",
+  label: "Preferred Time",
+};
+
+export const ConnectionAndTechnicalIssuesData = {
   title: "Connection and technical issues",
   stat: "3.2%",
   statText: "sessions with connectivity issues",
@@ -288,48 +395,44 @@ export const KBCoverageData = {
 
 export const AverageDurationVsExpectedData = {
   title: "Average Duration vs Expected",
-  stat: "11min vs 15min",
-  statText: "sessions with connectivity issues",
+  stats: [
+    { value: "11 min", label: "Actual avg", color: "rgb(67, 97, 238)", },
+    { value: "15 min", label: "Expected", color: "#9ca3af" },
+  ],
   text: "27% faster than configured",
   textColor: "rgb(34, 197, 94)",
-  color: "rgb(67, 97, 238)",
 }
 
-export const TimeSavedData = {
-  title: "Time Saved",
-  value: "2,340 hrs",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
+export const IncompleteInterviewReasonsData = [
+  {
+    title: "Candidate Quit",
+    drop: 58,
+  },
+  {
+    title: "Technical error",
+    drop: 72,
+  },
+  {
+    title: "Timed out",
+    drop: 61,
+  },
+  {
+    title: "Connection lost",
+    drop: 78,
+  },
+  {
+    title: "Browser issue",
+    drop: 45,
+  },
+]
 
-export const AIQualityCheckData = {
-  title: "AI Quality Check",
-  value: "87%",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
-
-export const AverageDurationData = {
-  title: "Average Duration",
-  value: "11 min",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
-
-export const CompletionRateData = {
-  title: "Completion Rate",
-  value: "91%",
-  color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
-  showDiffIcon: true,
-}
+export const IncompleteInterviewReasonsConfig = {
+  showTitle: true,
+  title: "Incomplete Interview Reasons",
+  valueKey: "drop",
+  labelKey: "title",
+  label: "Pass Rate",
+};
 
 export const KnowledgeBaseCoverageConfig = {
   showTitle: true,
@@ -680,125 +783,10 @@ export const BreadownByTableData = {
 };
 
 
-export const InterviewModeData = [
-  {
-    name: "Voice only",
-    count: 68,
-  },
-  {
-    name: "Video",
-    count: 32,
-  },
-]
-
-export const InterviewModeConfig = {
-  showTitle: true,
-  title: "Interview Mode",
-  labelKey: "name",
-  valueKey: "count",
-  innerText: "Total interviews",
-  colors: ["#6E78D9", "#649EF5"],
-}
-
-export const DeviceSplitData = [
-  {
-    name: "Mobile",
-    count: 30,
-  },
-  {
-    name: "Desktop",
-    count: 70,
-  },
-  {
-    name: "Tablet",
-    count: 10,
-  },
-]
-
-export const DeviceSplitConfig = {
-  showTitle: true,
-  title: "Device Split",
-  labelKey: "name",
-  valueKey: "count",
-  innerText: "Total interviews",
-  colors: ["#6E78D9", "#649EF5"],
-}
 
 
-export const PreferredInterviewTimeData = [
-  {
-    title: "6AM",
-    drop: 58,
-  },
-  {
-    title: "8AM",
-    drop: 72,
-  },
-  {
-    title: "10AM",
-    drop: 61,
-  },
-  {
-    title: "12PM",
-    drop: 78,
-  },
-  {
-    title: "2PM",
-    drop: 45,
-  },
-  {
-    title: "4PM",
-    drop: 45,
-  },
-  {
-    title: "6PM",
-    drop: 45,
-  },
-  {
-    title: "8PM",
-    drop: 45,
-  },
-  {
-    title: "10PM",
-    drop: 45,
-  },
-]
 
-export const PreferredInterviewTimeConfig = {
-  showTitle: true,
-  title: "Preferred Interview Time",
-  valueKey: "drop",
-  labelKey: "title",
-  label: "Preferred Time",
-};
 
-export const IncompleteInterviewReasonsData = [
-  {
-    title: "Candidate Quit",
-    drop: 58,
-  },
-  {
-    title: "Technical error",
-    drop: 72,
-  },
-  {
-    title: "Timed out",
-    drop: 61,
-  },
-  {
-    title: "Connection lost",
-    drop: 78,
-  },
-  {
-    title: "Browser issue",
-    drop: 45,
-  },
-]
 
-export const IncompleteInterviewReasonsConfig = {
-  showTitle: true,
-  title: "Incomplete Interview Reasons",
-  valueKey: "drop",
-  labelKey: "title",
-  label: "Pass Rate",
-};
+
+

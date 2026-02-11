@@ -19,11 +19,14 @@ import {
   ChannelPerformanceData,
   ChannelPerformanceConfig,
   TemplatePerformanceData,
-  TemplatePerformanceConfig,
-  responseTimeHeatmapData,
-  responseTimeHeatmapConfig,
-  optOutRateData,
-  optOutRateConfig,
+  ResponseTimeHeatmapData,
+  ResponseTimeHeatmapConfig,
+  OptOutRateData,
+  DeliveryRateData,
+  ReadRateData,
+  ResponseRateData,
+  KnowledgeBaseCoverageData,
+  KnowledgeBaseCoverageConfig,
 } from "../../Data/messaging";
 import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import StatCardWidget from "../../Widgets/Common/StatCard";
@@ -33,6 +36,8 @@ import TimeDistributionWidget from "../../Widgets/Common/TimeDistributionWidget"
 import LineChartWidget from "../../Widgets/Common/LineChart";
 import BarChart from "../../Widgets/Common/BarChart";
 import InsightWidget from "../../Widgets/Common/Insight";
+import DonutWithLineChart from "../../Widgets/Common/DonutWithLineChart";
+import MultipleColumnChart from "../../Widgets/Common/MultipleColumnChart";
 
 export const SUMMARY_WIDGET = [
   [
@@ -74,6 +79,47 @@ export const SUMMARY_WIDGET = [
     },
   ],
 ];
+
+export const CHANNEL_METRICS_WIDGETS = [
+  [
+    {
+      widgetId: "delivery-rate",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: StatCardWidget,
+      data: DeliveryRateData,
+    },
+    {
+      widgetId: "read-rate",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: StatCardWidget,
+      data: ReadRateData,
+    },
+    {
+      widgetId: "response-rate",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: StatCardWidget,
+      data: ResponseRateData,
+    },
+    {
+      widgetId: "opt-out-rate",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: StatCardWidget,
+      data: OptOutRateData,
+    },
+  ]
+]
 
 export const INSIGHT_WIDGETS = [
   [
@@ -156,30 +202,49 @@ export const BOT_VS_RECRUITER_WIDGETS = [
   ]
 ]
 
-export const CHANNEL_AND_TEMPLATE_PERFORMANCE_WIDGETS = [
+export const CHANNEL_COMPARISON_WIDGETS = [
   [
-    // {
-    //   widgetId: "channel-performance",
-    //   widgetPosition: {
-    //     width: 2,
-    //     height: 1,
-    //   },
-    //   Component: InsightMultipleColumnChart,
-    //   data: ChannelPerformanceData,
-    //   config: ChannelPerformanceConfig,
-    // },
+    {
+      widgetId: "channel-performance",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: MultipleColumnChart,
+      data: ChannelPerformanceData,
+      config: ChannelPerformanceConfig,
+    },
+  ]
+]
+
+export const TEMPLATE_PERFORMANCE_WIDGETS = [
+  [
     {
       widgetId: "template-performance",
       widgetPosition: {
         width: 2,
         height: 1,
       },
-      Component: BarChart,
+      Component: SimpleTableWidget,
       data: TemplatePerformanceData,
-      config: TemplatePerformanceConfig,
     },
   ]
 ]
+
+export const KNOWLEDGE_BASE_COVERAGE_WIDGETS = [
+  [
+    {
+      widgetId: "knowledge-base-coverage",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: DonutWithLineChart,
+      data: KnowledgeBaseCoverageData,
+      config: KnowledgeBaseCoverageConfig,
+    },
+  ],
+];
 
 export const SEND_TIME_AND_OPT_OUT_WIDGETS = [
   [
@@ -190,18 +255,8 @@ export const SEND_TIME_AND_OPT_OUT_WIDGETS = [
         height: 1,
       },
       Component: TimeDistributionWidget,
-      data: responseTimeHeatmapData,
-      config: responseTimeHeatmapConfig,
-    },
-    {
-      widgetId: "opt-out-rate",
-      widgetPosition: {
-        width: 2,
-        height: 1,
-      },
-      Component: LineChartWidget,
-      data: optOutRateData,
-      config: optOutRateConfig,
+      data: ResponseTimeHeatmapData,
+      config: ResponseTimeHeatmapConfig,
     },
   ]
 ]

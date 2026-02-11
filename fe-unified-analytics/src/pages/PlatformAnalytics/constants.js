@@ -2,7 +2,7 @@ export const HCA_TABS = [
   {
     title: "Journey",
     key: "journey",
-    page: "Connected Intelligence"
+    page: "Conversational Recruiting"
   },
   {
     title: "Interviewer",
@@ -22,81 +22,75 @@ export const HCA_TABS = [
   {
     title: "Campaigns",
     key: "campaigns",
-    page: "Campaign insights"
+    page: "AI Campaigns insights"
   }
 ]
 
 export const HCA_ADVANCED_FILTERS = {
-  "overview": [
+  "journey": [
     {
-      title: "Division",
-      key: "division"
+      placeholder: "Select source",
+      name: "source",
+      options: [
+        { display: "All sources" },
+        { display: "Referrals" },
+        { display: "Indeed" },
+        { display: "LinkedIn" },
+      ]
     },
     {
-      title: "Hospital Name",
-      key: "hospital_name"
-    },
-    {
-      title: "CES Name",
-      key: "ces_name"
+      placeholder: "Select location",
+      name: "jc",
+      options: [
+        { display: "All Job categories" },
+        { display: "RN" },
+        { display: "CNA" },
+      ]
     }
   ],
-  "events": [
+  "interviews": [
     {
-      title: "Division",
-      key: "division"
+      placeholder: "Select facilty",
+      name: "facility",
+      options: [
+        { display: "All facilities" },
+        { display: "Dallas General" },
+        { display: "Houston Medical" },
+        { display: "Austin General" },
+      ]
     },
     {
-      title: "Hospital Name",
-      key: "hospital_name"
-    },
-    {
-      title: "CES Name",
-      key: "ces_name"
-    },
-    {
-      title: "Event Type",
-      key: "event_type"
-    },
-    {
-      title: "Event Name",
-      key: "event_name"
+      placeholder: "Select location",
+      name: "jc",
+      options: [
+        { display: "All Job categories" },
+        { display: "RN" },
+        { display: "CNA" },
+      ]
     }
   ],
-  "landing-pages": [
+  "messaging": [
     {
-      title: "Division",
-      key: "division"
+      placeholder: "Select facilty",
+      name: "facility",
+      options: [
+        { display: "All facilities" },
+        { display: "Dallas General" },
+        { display: "Houston Medical" },
+        { display: "Austin General" },
+      ]
     },
-    {
-      title: "Hospital Name",
-      key: "hospital_name"
-    },
-    {
-      title: "CES Name",
-      key: "ces_name"
-    },
-    {
-      title: "Landing Page Name",
-      key: "landing_page_name"
-    }
   ],
-  "campaigns": [
+  "scheduling": [
     {
-      title: "Division",
-      key: "division"
+      placeholder: "Select facilty",
+      name: "facility",
+      options: [
+        { display: "All facilities" },
+        { display: "Dallas General" },
+        { display: "Houston Medical" },
+        { display: "Austin General" },
+      ]
     },
-    {
-      title: "Hospital Name",
-      key: "hospital_name"
-    },
-    {
-      title: "CES Name",
-      key: "ces_name"
-    },
-    {
-      title: "Campaign Name",
-      key: "campaign_name"
-    }
   ]
 }

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { css } from "styled-components";
 import Subheader from "../../components/common/Subheader";
 import Tab from "../../components/common/Tab";
-import { HCA_TABS } from "./constants";
+import { HCA_ADVANCED_FILTERS, HCA_TABS } from "./constants";
 import {
   FiltersContainer,
   HCAContainer,
@@ -10,11 +10,13 @@ import {
   TabsContainer
 } from "./styles";
 import CampaignsPage from "./Pages/Campaigns";
-import AdvancedFilters from "./Widgets/AdvancedFilters";
 import Journey from "./Pages/Journey";
 import Interviews from "./Pages/Interviews";
 import Scheduling from "./Pages/Scheduling";
 import Messaging from "./Pages/Messaging";
+import Dropdown from "../../components/common/Dropdown";
+import Icon from "../../components/common/Icon";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 const TAB_CUSTOM_STYLES = (props) => css`
     background: ${props.active ? "#303F9F" : "#FFFFFF"};
@@ -38,13 +40,28 @@ const TAB_CUSTOM_STYLES = (props) => css`
 `;
 
 const ConnectedIntelligence = () => {
+  const location = useLocation();
   const [selectedTab, setSelectedTab] = useState(null);
-  const [advancedFilters, setAdvancedFilters] = useState([]);
-  const [scrollToBottom, setScrollToBottom] = useState(false);
+  const [advancedFilters, setAdvancedFilters] = useState({
+    journey: {
+      source: { display: "All sources" },
+      jc: { display: "All Job categories" },
+    },
+    interviews: {
+      facility: { display: "All facilities" },
+      jc: { display: "All Job categories" },
+    },
+    messaging: {
+      facility: { display: "All facilities" },
+    },
+    scheduling: {
+      facility: { display: "All facilities" },
+    }
+  });
 
   useEffect(() => {
-    setSelectedTab(HCA_TABS[0]);
-  }, []);
+    setSelectedTab(HCA_TABS.find(item => item.key === location.pathname.split("/").pop()));
+  }, [location]);
 
   return (
     <HCAContainer>
@@ -53,28 +70,35 @@ const ConnectedIntelligence = () => {
           title={selectedTab?.page}
           showSaveSchedule={false}
         />
-        <TabsContainer>
-          <Tab
-            options={HCA_TABS}
-            selected={selectedTab?.title}
-            onTabChange={setSelectedTab}
-            tabOptionStyle={TAB_CUSTOM_STYLES}
-          />
-        </TabsContainer>
       </HeaderContainer>
       <FiltersContainer>
-        <AdvancedFilters
-          tab={selectedTab?.key}
-          onChange={setAdvancedFilters}
-          value={advancedFilters}
-          disabled={false}
-        />
+        {
+          !!HCA_ADVANCED_FILTERS[selectedTab?.key]?.length && (
+            <Icon name="filter" alt="filter" className="FilterIcon" />
+          )
+        }
+        {
+          !!HCA_ADVANCED_FILTERS[selectedTab?.key]?.map((item) => item.options)?.length && (
+            HCA_ADVANCED_FILTERS[selectedTab?.key]?.map((item) => (
+              <Dropdown
+                options={item.options}
+                idKey="display"
+                valueKey="display"
+                selected={advancedFilters[selectedTab?.key][item.name]}
+                onChange={(option) => setAdvancedFilters({ ...advancedFilters, [selectedTab?.key]: { ...advancedFilters[selectedTab?.key], [item.name]: option } })}
+              />
+            ))
+          )
+        }
       </FiltersContainer>
-      {!!selectedTab && selectedTab?.title === "Journey" && <Journey setSelectedTab={setSelectedTab} />}
-      {!!selectedTab && selectedTab?.title === "Interviewer" && <Interviews setSelectedTab={setSelectedTab} />}
-      {!!selectedTab && selectedTab?.title === "Messaging" && <Messaging setSelectedTab={setSelectedTab} />}
-      {!!selectedTab && selectedTab?.title === "Scheduling" && <Scheduling setSelectedTab={setSelectedTab} />}
-      {!!selectedTab && selectedTab?.title === "Campaigns" && <CampaignsPage />}
+      <Routes>
+        <Route path={`journey`} element={<Journey />} />
+        <Route path={`interviews`} element={<Interviews />} />
+        <Route path={`messaging`} element={<Messaging />} />
+        <Route path={`scheduling`} element={<Scheduling />} />
+        <Route path={`campaigns`} element={<CampaignsPage />} />
+        <Route path="*" element={<Navigate to={`journey`} />} />
+      </Routes>
     </HCAContainer>
   );
 };

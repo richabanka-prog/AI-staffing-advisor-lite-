@@ -14,7 +14,7 @@ import Pagination from "../../../../../components/common/Pagination";
 import { getColumns } from "./helpers";
 import Dropdown from "../../../../../components/common/Dropdown";
 
-const SimpleTableWidget = ({ data, setScrollToBottom = () => {}, setSelectedTab = () => {} , style = {} }) => {
+const SimpleTableWidget = ({ data, setScrollToBottom = () => { }, setSelectedTab = () => { }, style = {} }) => {
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
   const [selectedFilter, setSelectedFilter] = useState(null)
@@ -27,7 +27,7 @@ const SimpleTableWidget = ({ data, setScrollToBottom = () => {}, setSelectedTab 
   }
 
   useEffect(() => {
-    if( !!data && !!data?.filters) {
+    if (!!data && !!data?.filters) {
       setSelectedFilter(data?.filters[0])
     }
   }, [data])
@@ -36,7 +36,7 @@ const SimpleTableWidget = ({ data, setScrollToBottom = () => {}, setSelectedTab 
     <SimpleTableWidgetContainer style={style}>
       <Header >
         <Title text={data?.title} />
-        {data?.filters && 
+        {!!data?.filters?.length &&
           <Dropdown
             options={data?.filters}
             onChange={handleFilterChange}
@@ -44,8 +44,8 @@ const SimpleTableWidget = ({ data, setScrollToBottom = () => {}, setSelectedTab 
             placeholder="Select filter"
             idKey="key"
             valueKey="title"
-            style={{zIndex: 5 }}
-        />}
+            style={{ zIndex: 5 }}
+          />}
       </Header>
       {
         !!columns?.length && (

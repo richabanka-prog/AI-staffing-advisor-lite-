@@ -3,13 +3,14 @@ import {
   INSIGHT_WIDGETS,
   INTERVIEW_FUNNEL_WIDGETS,
   PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS,
-  TABLE_WIDGET,
+  TALENT_POOL_WIDGETS,
 } from "./helpers"
 import { InsightsContainer, Row, SkeletonContainer, ContentContainer, InsightRow, InsightTitle } from "./styles"
 
 export const CampaignsPage = ({ setSelectedTab }) => {
   return (
     <ContentContainer>
+      <InsightTitle>Summary</InsightTitle>
       {!!SUMMARY_WIDGET?.length &&
         SUMMARY_WIDGET.map((row, index) => (
           <Row
@@ -59,23 +60,37 @@ export const CampaignsPage = ({ setSelectedTab }) => {
             </Row>
           ))}
       </InsightsContainer>
+      <InsightTitle>Talent Pool</InsightTitle>
+      {!!TALENT_POOL_WIDGETS?.length &&
+        TALENT_POOL_WIDGETS.map((row, index) => (
+          <Row key={row[0]?.widgetId} index={index}>
+            {row.map((widget) => (
+              <SkeletonContainer
+                style={{ flex: widget.widgetPosition.width }}
+                key={widget.widgetId}
+              >
+                <widget.Component data={widget.data} config={widget.config} />
+              </SkeletonContainer>
+            ))}
+          </Row>
+        ))}
       <InsightTitle>Performance and Source Attribution</InsightTitle>
-      <InsightsContainer>
-        {!!PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS?.length &&
-          PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS.map((row, index) => (
-            <Row key={row[0]?.widgetId} index={index}>
-              {row.map((widget) => (
-                <SkeletonContainer
-                  style={{ width: widget.widgetPosition.width, flex: "1" }}
-                  key={widget.widgetId}
-                >
-                  <widget.Component data={widget.data} config={widget.config} />
-                </SkeletonContainer>
-              ))}
-            </Row>
-          ))}
-      </InsightsContainer>
-      <InsightTitle>Campaign Table and Re-engagement</InsightTitle>
+      {/* <InsightsContainer> */}
+      {!!PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS?.length &&
+        PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS.map((row, index) => (
+          <Row key={row[0]?.widgetId} index={index}>
+            {row.map((widget) => (
+              <SkeletonContainer
+                style={{ width: widget.widgetPosition.width, flex: "1" }}
+                key={widget.widgetId}
+              >
+                <widget.Component data={widget.data} config={widget.config} />
+              </SkeletonContainer>
+            ))}
+          </Row>
+        ))}
+      {/* </InsightsContainer> */}
+      {/* <InsightTitle>Campaign Table</InsightTitle>
       {!!TABLE_WIDGET?.length &&
         TABLE_WIDGET.map((row, index) => (
           <Row key={row[0]?.widgetId} index={index}>
@@ -88,7 +103,7 @@ export const CampaignsPage = ({ setSelectedTab }) => {
               </SkeletonContainer>
             ))}
           </Row>
-        ))}
+        ))} */}
     </ContentContainer>
   )
 }

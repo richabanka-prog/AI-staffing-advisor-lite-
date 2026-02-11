@@ -19,6 +19,7 @@ import {
 export const Scheduling = ({ setSelectedTab }) => {
   return (
     <ContentContainer>
+      <InsightTitle>Summary</InsightTitle>
       {!!SUMMARY_WIDGET?.length &&
         SUMMARY_WIDGET.map((row, index) => (
           <Row

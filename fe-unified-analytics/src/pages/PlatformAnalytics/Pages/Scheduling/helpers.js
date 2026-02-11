@@ -75,6 +75,47 @@ export const SUMMARY_WIDGET = [
   ],
 ];
 
+export const EFFICIENCY_WIDGETS = [
+  [
+    {
+      widgetId: "hours-saved",
+      widgetPosition: {
+        width: 2,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: HoursSavedData,
+    },
+    {
+      widgetId: "reschedule-rate",
+      widgetPosition: {
+        width: 2,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: RescheduleRateData,
+    },
+    {
+      widgetId: "no-show-rate",
+      widgetPosition: {
+        width: 3,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: NoShowRateData,
+    },
+    {
+      widgetId: "cancel-rate",
+      widgetPosition: {
+        width: 3,
+        height: 0.5,
+      },
+      Component: StatCardWidget,
+      data: CancelRateData,
+    },
+  ],
+];
+
 export const INSIGHT_WIDGETS = [
   [
     {
@@ -181,47 +222,6 @@ export const OUTCOMES_SLOTS_WIDGETS = [
     },
   ],
 ]
-
-export const EFFICIENCY_WIDGETS = [
-  [
-    {
-      widgetId: "hours-saved",
-      widgetPosition: {
-        width: 2,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: HoursSavedData,
-    },
-    {
-      widgetId: "reschedule-rate",
-      widgetPosition: {
-        width: 2,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: RescheduleRateData,
-    },
-    {
-      widgetId: "no-show-rate",
-      widgetPosition: {
-        width: 3,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: NoShowRateData,
-    },
-    {
-      widgetId: "cancel-rate",
-      widgetPosition: {
-        width: 3,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: CancelRateData,
-    },
-  ],
-];
 
 export const TABLE_WIDGET = [
   [

@@ -30,6 +30,7 @@ import {
   SOCIAL_ANALYTICS_ROUTE,
   TEAM_PERFORMANCE_ROUTE,
   SOURCER_PERFORMANCE_ROUTE,
+  PLATFORM_ANALYTICS_ROUTE,
 } from "./AppRoutes";
 
 export const DEFAULT_COUNTRY_MAP_AMAZON = [
@@ -214,7 +215,7 @@ export const CRM_IDENTIFIERS = {
     productTitle: CRM_PRODUCT_TITLE,
     productText: CRM_PRODUCT_TEXT
   },
-  isActive: (location) => location.pathname === CRM_ROUTE,
+  isActive: (location) => location.pathname === `${PLATFORM_ANALYTICS_ROUTE}/campaigns`,
   isLocked: (products) => {
     return !products?.length ||
       !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey)
