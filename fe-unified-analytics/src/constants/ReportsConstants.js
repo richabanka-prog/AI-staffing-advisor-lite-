@@ -296,6 +296,12 @@ export const JOB_SPONSORSHIP_DIMENSIONS_GROUPS = [
 
 export const EXPANSIONS_DIMENSION_GROUPS = [
   {
+    title: "Client",
+    options: [
+      { name: "Client name", key: "Client" },
+    ]
+  },
+  {
     title: "Job",
     options: [
       { name: "Original Req ID", key: "Original Req ID", mojoKey: "refNumber" },
@@ -350,6 +356,12 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
 ]
 
 export const EVENT_DIMENSION_GROUPS = [
+  {
+    title: "Client",
+    options: [
+      { name: "Client name", key: "Client" },
+    ]
+  },
   {
     title: "Job",
     options: [
