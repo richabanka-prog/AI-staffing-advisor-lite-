@@ -16,13 +16,14 @@ import {
 import Title from "../../../components/common/Title";
 import DataTable from "../../../components/common/DataTable";
 import Pagination from "../../../components/common/Pagination";
-import Filters from "./Filters";
+import { default as SortFilters } from "./Filters";
 import WidgetDownload from "../../../components/common/WidgetDownload";
 import Dropdown from "../../../components/common/Dropdown";
 import InfoPopup from "../../../components/common/InfoPopup";
 import SearchBox from "../../../components/common/SearchBox";
+import WidgetEmptyState from "../../../components/common/WidgetEmptyState";
 
-import { getColumns } from "./helpers";
+import { getColumns, getOptionsFromFilters } from "./helpers";
 import { MIXPANEL_ATTRIBUTES_KEY } from "../../../constants/AppConstants";
 import Mixpanel from "../../../services/MixPanel";
 
@@ -47,13 +48,11 @@ const TableWidget = ({
     if (!config?.filters?.length) return []
     const entityFilter = config?.filters?.find(f => f?.name === "entity")
     if (!!entityFilter) {
-      return [
-        entityFilter?.defaultOption,
-        ...filters?.[entityFilter?.optionsKey]
-      ]
+      const opts = getOptionsFromFilters({ filters, filter: entityFilter })
+      return opts
     }
     return []
-  }, [config, filters])
+  }, [config, JSON.stringify(filters)])
 
   const handleFilterChange = (opt, filter) => {
     onFilterChange([{
@@ -97,7 +96,7 @@ const TableWidget = ({
         [entityFilter?.name]: selected
       })
     }
-  }, [filters, config])
+  }, [filters, config, options])
 
   const totalRows = data?.[0]?.["Row Count"] || data?.length || 0;
 
@@ -133,7 +132,7 @@ const TableWidget = ({
         <FiltersContainer>
           {
             (!!config?.sortSelection) && (
-              <Filters
+              <SortFilters
                 options={config?.sortOptions}
                 selected={sortSelection}
                 onChange={onSortFilterChange}
@@ -200,6 +199,11 @@ const TableWidget = ({
                 onPageChange={setPage}
               />
             </PaginationContainer>
+          )
+        }
+        {
+          (!data?.length && !columns?.length) && (
+            <WidgetEmptyState />
           )
         }
       </Body>

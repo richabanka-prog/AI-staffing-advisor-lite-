@@ -5,6 +5,21 @@ import { SIMPLE_TABLE_WIDGET_COLUMN_SIZE } from "../../../constants/AppConstants
 
 const NUMBER_TYPES = ["number", "percentage", "currency"];
 
+export const getOptionsFromFilters = ({ filters, filter }) => {
+  const optionsString = filters?.[filter?.optionsKey] || "";
+  if (!optionsString) return [];
+  const parsed = typeof optionsString === "string" ? JSON.parse(optionsString) : !!optionsString?.length ? optionsString : [];
+  if (!parsed || !parsed?.length) return [filter?.defaultOption];
+  const options = [
+    ...(filter?.defaultOption ? [filter?.defaultOption] : []),
+    ...parsed.map(item => ({
+      [filter?.optionIdKey || "key"]: typeof item === "string" ? item : item?.key,
+      [filter?.optionValueKey || "display"]: typeof item === "string" ? item : item?.value,
+    })),
+  ]
+  return options;
+};
+
 const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
