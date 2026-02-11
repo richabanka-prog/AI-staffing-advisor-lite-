@@ -682,12 +682,12 @@ export const BreadownByTableData = {
 
 export const InterviewModeData = [
   {
-    name: "Recruiter handoff",
-    count: 30,
+    name: "Voice only",
+    count: 68,
   },
   {
-    name: "Bot resolved",
-    count: 70,
+    name: "Video",
+    count: 32,
   },
 ]
 
@@ -702,12 +702,16 @@ export const InterviewModeConfig = {
 
 export const DeviceSplitData = [
   {
-    name: "Recruiter handoff",
+    name: "Mobile",
     count: 30,
   },
   {
-    name: "Bot resolved",
+    name: "Desktop",
     count: 70,
+  },
+  {
+    name: "Tablet",
+    count: 10,
   },
 ]
 
@@ -723,23 +727,39 @@ export const DeviceSplitConfig = {
 
 export const PreferredInterviewTimeData = [
   {
-    title: "RN",
+    title: "6AM",
     drop: 58,
   },
   {
-    title: "CNA",
+    title: "8AM",
     drop: 72,
   },
   {
-    title: "Allied",
+    title: "10AM",
     drop: 61,
   },
   {
-    title: "Admin",
+    title: "12PM",
     drop: 78,
   },
   {
-    title: "Physician",
+    title: "2PM",
+    drop: 45,
+  },
+  {
+    title: "4PM",
+    drop: 45,
+  },
+  {
+    title: "6PM",
+    drop: 45,
+  },
+  {
+    title: "8PM",
+    drop: 45,
+  },
+  {
+    title: "10PM",
     drop: 45,
   },
 ]
@@ -750,4 +770,35 @@ export const PreferredInterviewTimeConfig = {
   valueKey: "drop",
   labelKey: "title",
   label: "Preferred Time",
+};
+
+export const IncompleteInterviewReasonsData = [
+  {
+    title: "Candidate Quit",
+    drop: 58,
+  },
+  {
+    title: "Technical error",
+    drop: 72,
+  },
+  {
+    title: "Timed out",
+    drop: 61,
+  },
+  {
+    title: "Connection lost",
+    drop: 78,
+  },
+  {
+    title: "Browser issue",
+    drop: 45,
+  },
+]
+
+export const IncompleteInterviewReasonsConfig = {
+  showTitle: true,
+  title: "Incomplete Interview Reasons",
+  valueKey: "drop",
+  labelKey: "title",
+  label: "Pass Rate",
 };

@@ -34,6 +34,8 @@ import {
   PreferredInterviewTimeData,
   PreferredInterviewTimeConfig,
   AverageDurationVsExpectedData,
+  IncompleteInterviewReasonsData,
+  IncompleteInterviewReasonsConfig,
 } from "../../Data/interview";
 import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import StatCardWidget from "../../Widgets/Common/StatCard";
@@ -280,8 +282,8 @@ export const USAGE_ANALYTICS_WIDGETS = [
         height: 1,
       },
       Component: BarChart,
-      data: PassRateByJobCategoryData,
-      config: PassRateByJobCategoryConfig,
+      data: IncompleteInterviewReasonsData,
+      config: IncompleteInterviewReasonsConfig,
     },
   ],
 ];

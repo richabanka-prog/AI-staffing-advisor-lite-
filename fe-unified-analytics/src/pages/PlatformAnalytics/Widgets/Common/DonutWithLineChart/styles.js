@@ -33,7 +33,7 @@ export const ChartsContainer = styled.div`
 
 export const PieChartSection = styled.div`
   display: flex;
-  justify-content: center;
+  /* justify-content: center; */
   align-items: center;
 `;
 
