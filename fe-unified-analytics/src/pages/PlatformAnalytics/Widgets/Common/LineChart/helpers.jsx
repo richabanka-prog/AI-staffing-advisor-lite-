@@ -85,20 +85,14 @@ export const constructAreaChart = ({ data, config }) => {
         data: data.map((item, index) => ({
           name: item[config.columnKey],
           y: item[config.valueKey],
-          color: config?.colors[index],
+          color: "#5C6BC0",
         })),
         showInLegend: false,
         marker: {
           enabled: false,
         },
         lineWidth: 4,
-        fillColor: {
-          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
-          stops: [
-            [0, 'rgba(56, 142, 60, 0.16)'],
-            [1, 'rgba(56, 142, 60, 0.04)']
-          ]
-        },
+        color: "#5C6BC0",
       },
     ],
   };

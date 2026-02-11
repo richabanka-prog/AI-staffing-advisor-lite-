@@ -36,6 +36,20 @@ export const Journey = ({ setSelectedTab }) => {
             ))}
           </Row>
         ))}
+      <InsightTitle>Total AI Savings</InsightTitle>
+      {!!TOTAL_AI_SAVINGS_WIDGET?.length &&
+        TOTAL_AI_SAVINGS_WIDGET.map((row, index) => (
+          <Row key={row[0]?.widgetId} index={index} minHeight={"auto"}>
+            {row.map((widget) => (
+              <SkeletonContainer
+                style={{ flex: widget.widgetPosition.width }}
+                key={widget.widgetId}
+              >
+                <widget.Component data={widget.data} config={widget.config} />
+              </SkeletonContainer>
+            ))}
+          </Row>
+        ))}
       <InsightTitle>Insights</InsightTitle>
       <InsightsContainer>
         {!!INSIGHT_WIDGETS?.length &&
@@ -86,20 +100,6 @@ export const Journey = ({ setSelectedTab }) => {
       {!!TIME_IN_STAGE_WIDGETS?.length &&
         TIME_IN_STAGE_WIDGETS.map((row, index) => (
           <Row key={row[0]?.widgetId} index={index}>
-            {row.map((widget) => (
-              <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width }}
-                key={widget.widgetId}
-              >
-                <widget.Component data={widget.data} config={widget.config} />
-              </SkeletonContainer>
-            ))}
-          </Row>
-        ))}
-      <InsightTitle>Total AI Savings</InsightTitle>
-      {!!TOTAL_AI_SAVINGS_WIDGET?.length &&
-        TOTAL_AI_SAVINGS_WIDGET.map((row, index) => (
-          <Row key={row[0]?.widgetId} index={index} minHeight={"auto"}>
             {row.map((widget) => (
               <SkeletonContainer
                 style={{ flex: widget.widgetPosition.width }}

@@ -34,88 +34,20 @@ export const AvgCostPerHireData = {
   showDiffIcon: true,
 }
 
-export const ReEngagementOpportunityData = [
-  // {
-  //   Division: "Texas",
-  //   Cost: 156,
-  // },
-  // {
-  //   Division: "Florida",
-  //   Cost: 189,
-  // },
-  // {
-  //   Division: "Gulf Coast",
-  //   Cost: 167,
-  // },
-  // {
-  //   Division: "North Carolina",
-  //   Cost: 378,
-  // },
-  // {
-  //   Division: "Tennessee",
-  //   Cost: 234,
-  // },
-];
-
 export const ReEngagementOpportunityConfig = {
   showTitle: true,
-  showSubtitle: true,
   title: "Re-engagement Opportunity",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
+  color: "rgb(67, 97, 238)",
+  heroText: "30-60 days = sweet spot",
   subTitle: "2,340 nurses inactive 30-60 days — the sweet spot. Targeted WhatsApp campaign could yield ~150 applications.",
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
 };
-
-export const CampaignVsOrganicData = [
-  // {
-  //   Division: "Texas",
-  //   Cost: 156,
-  // },
-  // {
-  //   Division: "Florida",
-  //   Cost: 189,
-  // },
-  // {
-  //   Division: "Gulf Coast",
-  //   Cost: 167,
-  // },
-  // {
-  //   Division: "North Carolina",
-  //   Cost: 378,
-  // },
-  // {
-  //   Division: "Tennessee",
-  //   Cost: 234,
-  // },
-];
 
 export const CampaignVsOrganicConfig = {
   showTitle: true,
-  showSubtitle: true,
   title: "Campaign vs Organic",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  subTitle: "Campaigns deliver 2.1x more hires per dollar than organic job board postings for RN roles.",
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  heroText: "2.1x ROI",
+  color: "rgb(34, 197, 94)",
+  subTitle: "Campaigns deliver 2.1x more hires per dollar than organic job board postings for RN roles. CNA Referral Drive leads at $89/hire."
 };
 
 export const HiringFunnelData = [

@@ -3,9 +3,7 @@ import {
   CandidatesReachedData,
   ApplicationsData,
   AvgCostPerHireData,
-  ReEngagementOpportunityData,
   ReEngagementOpportunityConfig,
-  CampaignVsOrganicData,
   CampaignVsOrganicConfig,
   HiringFunnelData,
   HiringFunnelConfig,
@@ -21,13 +19,12 @@ import {
 } from "../../Data/campaigns";
 
 import HiringFunnelWidget from "../../Widgets/Common/HiringFunnel";
-import InsightBarChartWidget from "../../Widgets/Common/InsightBarChart";
 import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import StatCardWidget from "../../Widgets/Common/StatCard";
-import InsightMultipleColumnChart from "../../Widgets/Common/InsightMultipleColumnChart";
 import LineWithColumnChart from "../../Widgets/Common/LineWithColumnChart";
 import ColumnChart from "../../Widgets/Common/ColumnChart";
 import BarChart from "../../Widgets/Common/BarChart";
+import InsightWidget from "../../Widgets/Common/Insight";
 
 export const SUMMARY_WIDGET = [
   [
@@ -75,21 +72,19 @@ export const INSIGHT_WIDGETS = [
     {
       widgetId: "re-engagement-opportunity",
       widgetPosition: {
-        //   width: "50em",
+        width: 1,
         height: 1,
       },
-      Component: InsightMultipleColumnChart,
-      data: ReEngagementOpportunityData,
+      Component: InsightWidget,
       config: ReEngagementOpportunityConfig,
     },
     {
       widgetId: "campaign-vs-organic",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: CampaignVsOrganicData,
+      Component: InsightWidget,
       config: CampaignVsOrganicConfig,
     },
   ],

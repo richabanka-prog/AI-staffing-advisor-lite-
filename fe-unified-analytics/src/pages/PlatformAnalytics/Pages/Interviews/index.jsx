@@ -6,7 +6,10 @@ import {
   SOURCE_QUALITY_MATRIX_WIDGETS,
   EFFICIENCY_WIDGETS,
   TABLE_WIDGET,
-  PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS
+  PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS,
+  KNOWLEDGE_BASE_COVERAGE_WIDGETS,
+  CANDIDATE_EXPERIENCE_WIDGETS,
+  USAGE_ANALYTICS_WIDGETS,
 } from "./helpers";
 import {
   InsightsContainer,
@@ -33,6 +36,20 @@ export const Interviews = ({ setSelectedTab }) => {
                 key={widget.widgetId}
               >
                 <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
+              </SkeletonContainer>
+            ))}
+          </Row>
+        ))}
+      <InsightTitle>Efficiency</InsightTitle>
+      {!!EFFICIENCY_WIDGETS?.length &&
+        EFFICIENCY_WIDGETS.map((row, index) => (
+          <Row key={row[0]?.widgetId} index={index} minHeight={"auto"}>
+            {row.map((widget) => (
+              <SkeletonContainer
+                style={{ flex: widget.widgetPosition.width }}
+                key={widget.widgetId}
+              >
+                <widget.Component data={widget.data} config={widget.config} />
               </SkeletonContainer>
             ))}
           </Row>
@@ -83,9 +100,23 @@ export const Interviews = ({ setSelectedTab }) => {
             ))}
           </Row>
         ))}
-      <InsightTitle>Source Quality Matrix</InsightTitle>
-      {!!SOURCE_QUALITY_MATRIX_WIDGETS?.length &&
-        SOURCE_QUALITY_MATRIX_WIDGETS.map((row, index) => (
+      <InsightTitle>Candidate Experience</InsightTitle>
+      {!!CANDIDATE_EXPERIENCE_WIDGETS?.length &&
+        CANDIDATE_EXPERIENCE_WIDGETS.map((row, index) => (
+          <Row key={row[0]?.widgetId} index={index}>
+            {row.map((widget) => (
+              <SkeletonContainer
+                style={{ flex: widget.widgetPosition.width }}
+                key={widget.widgetId}
+              >
+                <widget.Component data={widget.data} config={widget.config} />
+              </SkeletonContainer>
+            ))}
+          </Row>
+        ))}
+      <InsightTitle>Usage Analytics</InsightTitle>
+      {!!USAGE_ANALYTICS_WIDGETS?.length &&
+        USAGE_ANALYTICS_WIDGETS.map((row, index) => (
           <Row key={row[0]?.widgetId} index={index}>
             {row.map((widget) => (
               <SkeletonContainer
@@ -98,7 +129,7 @@ export const Interviews = ({ setSelectedTab }) => {
           </Row>
         ))}
 
-      <InsightTitle>Pass Rate by Job & KB Coverage</InsightTitle>
+      {/* <InsightTitle>Pass Rate by Job & KB Coverage</InsightTitle>
       {!!PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS?.length &&
         PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS.map((row, index) => (
           <Row key={row[0]?.widgetId} index={index}>
@@ -111,12 +142,11 @@ export const Interviews = ({ setSelectedTab }) => {
               </SkeletonContainer>
             ))}
           </Row>
-        ))}
-
-      <InsightTitle>Efficiency</InsightTitle>
-      {!!EFFICIENCY_WIDGETS?.length &&
-        EFFICIENCY_WIDGETS.map((row, index) => (
-          <Row key={row[0]?.widgetId} index={index} minHeight={"auto"}>
+        ))} */}
+      <InsightTitle>Knowledge base coverage</InsightTitle>
+      {!!KNOWLEDGE_BASE_COVERAGE_WIDGETS?.length &&
+        KNOWLEDGE_BASE_COVERAGE_WIDGETS.map((row, index) => (
+          <Row key={row[0]?.widgetId} index={index}>
             {row.map((widget) => (
               <SkeletonContainer
                 style={{ flex: widget.widgetPosition.width }}

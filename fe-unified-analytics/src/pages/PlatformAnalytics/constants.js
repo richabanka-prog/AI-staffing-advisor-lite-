@@ -5,7 +5,7 @@ export const HCA_TABS = [
     page: "Connected Intelligence"
   },
   {
-    title: "Interviews",
+    title: "Interviewer",
     key: "interviews",
     page: "AI Interviewer insights"
   },

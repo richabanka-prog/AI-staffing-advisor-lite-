@@ -71,7 +71,7 @@ const ConnectedIntelligence = () => {
         />
       </FiltersContainer>
       {!!selectedTab && selectedTab?.title === "Journey" && <Journey setSelectedTab={setSelectedTab} />}
-      {!!selectedTab && selectedTab?.title === "Interviews" && <Interviews setSelectedTab={setSelectedTab} />}
+      {!!selectedTab && selectedTab?.title === "Interviewer" && <Interviews setSelectedTab={setSelectedTab} />}
       {!!selectedTab && selectedTab?.title === "Messaging" && <Messaging setSelectedTab={setSelectedTab} />}
       {!!selectedTab && selectedTab?.title === "Scheduling" && <Scheduling setSelectedTab={setSelectedTab} />}
       {!!selectedTab && selectedTab?.title === "Campaigns" && <CampaignsPage />}

@@ -5,11 +5,8 @@ import {
   CandidatesReachedData,
   RecruiterAdoptionData,
   BotResolutionData,
-  HandoffResponseTimeData,
   HandoffResponseTimeConfig,
-  OptimalSendTimeData,
   OptimalSendTimeConfig,
-  InactiveRecruitersData,
   InactiveRecruitersConfig,
   HiringFunnelData,
   HiringFunnelConfig,
@@ -28,8 +25,6 @@ import {
   optOutRateData,
   optOutRateConfig,
 } from "../../Data/messaging";
-import InsightMultipleColumnChart from "../../Widgets/Common/InsightMultipleColumnChart";
-import InsightBarChartWidget from "../../Widgets/Common/InsightBarChart";
 import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import StatCardWidget from "../../Widgets/Common/StatCard";
 import StatWithList from "../../Widgets/Common/StatWithList";
@@ -37,6 +32,7 @@ import DonutChart from "../../Widgets/Common/DonutChart";
 import TimeDistributionWidget from "../../Widgets/Common/TimeDistributionWidget";
 import LineChartWidget from "../../Widgets/Common/LineChart";
 import BarChart from "../../Widgets/Common/BarChart";
+import InsightWidget from "../../Widgets/Common/Insight";
 
 export const SUMMARY_WIDGET = [
   [
@@ -84,31 +80,28 @@ export const INSIGHT_WIDGETS = [
     {
       widgetId: "handoff-response-time",
       widgetPosition: {
-        //   width: "50em",
+        width: 1,
         height: 1,
       },
-      Component: InsightMultipleColumnChart,
-      data: HandoffResponseTimeData,
+      Component: InsightWidget,
       config: HandoffResponseTimeConfig,
     },
     {
       widgetId: "optimal-send-time",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: OptimalSendTimeData,
+      Component: InsightWidget,
       config: OptimalSendTimeConfig,
     },
     {
       widgetId: "inactive-recruiters",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: InactiveRecruitersData,
+      Component: InsightWidget,
       config: InactiveRecruitersConfig,
     },
   ],
@@ -165,16 +158,16 @@ export const BOT_VS_RECRUITER_WIDGETS = [
 
 export const CHANNEL_AND_TEMPLATE_PERFORMANCE_WIDGETS = [
   [
-    {
-      widgetId: "channel-performance",
-      widgetPosition: {
-        width: 2,
-        height: 1,
-      },
-      Component: InsightMultipleColumnChart,
-      data: ChannelPerformanceData,
-      config: ChannelPerformanceConfig,
-    },
+    // {
+    //   widgetId: "channel-performance",
+    //   widgetPosition: {
+    //     width: 2,
+    //     height: 1,
+    //   },
+    //   Component: InsightMultipleColumnChart,
+    //   data: ChannelPerformanceData,
+    //   config: ChannelPerformanceConfig,
+    // },
     {
       widgetId: "template-performance",
       widgetPosition: {

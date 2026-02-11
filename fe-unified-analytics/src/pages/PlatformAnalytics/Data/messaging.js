@@ -34,129 +34,29 @@ export const BotResolutionData = {
   showDiffIcon: true,
 }
 
-export const HandoffResponseTimeData = [
-  // {
-  //   Division: "Texas",
-  //   Target: 892,
-  //   Current: 567,
-  // },
-  // {
-  //   Division: "Florida",
-  //   Target: 734,
-  //   Current: 589,
-  // },
-  // {
-  //   Division: "Gulf Coast",
-  //   Target: 567,
-  //   Current: 423,
-  // },
-  // {
-  //   Division: "North Carolina",
-  //   Target: 445,
-  //   Current: 334,
-  // },
-  // {
-  //   Division: "Tennessee",
-  //   Target: 398,
-  //   Current: 298,
-  // },
-];
-
 export const HandoffResponseTimeConfig = {
   showTitle: true,
-  showSubtitle: true,
-  width: "200px",
-  title: "Handoff Response Time",
-  subTitle: "Candidates waiting >2hrs after recruiter handoff are 3x more likely to go unresponsive. 4 recruiters avg >8hr response time.",
-  // subTitleHeading: "5 of 14 Divisions Below Q3 Hiring Target",
-  colors: ["#3f51b5", "#2196f3"],
-  valueKeys: ["Target", "Current"],
-  columnKey: "Division",
-  orientation: "horizontal",
-};
+  title: "Handoff Response Risk",
+  heroText: "3x more likely to ghost",
+  color: "rgb(239, 68, 68)",
+  subTitle: "Candidates waiting over 2 hours after bot-to-recruiter handoff are 3x more likely to go unresponsive. 4 recruiters currently averaging over 8 hours — coaching recommended.",
 
-export const OptimalSendTimeData = [
-  // {
-  //   Division: "Texas",
-  //   Cost: 156,
-  // },
-  // {
-  //   Division: "Florida",
-  //   Cost: 189,
-  // },
-  // {
-  //   Division: "Gulf Coast",
-  //   Cost: 167,
-  // },
-  // {
-  //   Division: "North Carolina",
-  //   Cost: 378,
-  // },
-  // {
-  //   Division: "Tennessee",
-  //   Cost: 234,
-  // },
-];
+};
 
 export const OptimalSendTimeConfig = {
   showTitle: true,
-  showSubtitle: true,
-  title: "Optimal Send Time",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  subTitle: "Night-shift nurses respond 2.8x more to messages sent 6-7 AM. 68% of RN messages sent at 10 AM — shifting could add ~40 responses/week.",
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  title: "Send Time Optimization",
+  color: "rgb(67, 97, 238)",
+  heroText: "+40 responses/week",
+  subTitle: "Night-shift nurses respond 2.8x more to messages at 6-7 AM. Currently 68% of RN messages go out at 10 AM. Shifting send time could add ~40 weekly responses.",
 };
-
-export const InactiveRecruitersData = [
-  // {
-  //   Division: "Texas",
-  //   Cost: 156,
-  // },
-  // {
-  //   Division: "Florida",
-  //   Cost: 189,
-  // },
-  // {
-  //   Division: "Gulf Coast",
-  //   Cost: 167,
-  // },
-  // {
-  //   Division: "North Carolina",
-  //   Cost: 378,
-  // },
-  // {
-  //   Division: "Tennessee",
-  //   Cost: 234,
-  // },
-];
 
 export const InactiveRecruitersConfig = {
   showTitle: true,
-  showSubtitle: true,
   title: "Inactive Recruiters",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  subTitle: "4 recruiters inactive 14+ days. 127 candidates uncontacted — ~18 potential hires sitting idle.",
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  heroText: "127 candidates idle",
+  color: "rgb(239, 68, 68)",
+  subTitle: "4 recruiters haven't sent messages in 14+ days. They own 127 uncontacted candidates — approximately 18 potential hires sitting in limbo.",
 };
 
 export const HiringFunnelData = [

@@ -34,129 +34,28 @@ export const AvgTimeToBookData = {
   showDiffIcon: true,
 }
 
-export const ReminderImpactData = [
-  // {
-  //   Division: "Texas",
-  //   Target: 892,
-  //   Current: 567,
-  // },
-  // {
-  //   Division: "Florida",
-  //   Target: 734,
-  //   Current: 589,
-  // },
-  // {
-  //   Division: "Gulf Coast",
-  //   Target: 567,
-  //   Current: 423,
-  // },
-  // {
-  //   Division: "North Carolina",
-  //   Target: 445,
-  //   Current: 334,
-  // },
-  // {
-  //   Division: "Tennessee",
-  //   Target: 398,
-  //   Current: 298,
-  // },
-];
-
 export const ReminderImpactConfig = {
   showTitle: true,
-  showSubtitle: true,
-  width: "200px",
   title: "Reminder Impact",
-  subTitle: "WhatsApp reminders improved show rates 76% → 93%. All-hospital rollout could prevent ~80 no-shows/month, saving ~60 HM hours.",
-  // subTitleHeading: "5 of 14 Divisions Below Q3 Hiring Target",
-  colors: ["#3f51b5", "#2196f3"],
-  valueKeys: ["Target", "Current"],
-  columnKey: "Division",
-  orientation: "horizontal",
+  heroText: "76% → 93% show rate",
+  color: "rgb(34, 197, 94)",
+  subTitle: "WhatsApp reminders at Dallas General improved show rates by 17 points. Rolling out to all 12 hospitals could prevent ~80 no-shows/month, saving ~60 hiring manager hours.",
 };
-
-export const AdoptionGapData = [
-  // {
-  //   Division: "Texas",
-  //   Cost: 156,
-  // },
-  // {
-  //   Division: "Florida",
-  //   Cost: 189,
-  // },
-  // {
-  //   Division: "Gulf Coast",
-  //   Cost: 167,
-  // },
-  // {
-  //   Division: "North Carolina",
-  //   Cost: 378,
-  // },
-  // {
-  //   Division: "Tennessee",
-  //   Cost: 234,
-  // },
-];
 
 export const AdoptionGapConfig = {
   showTitle: true,
-  showSubtitle: true,
   title: "Adoption Gap",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  subTitle: "3 facilities at 0% AI scheduling adoption (OKC, Tulsa South, Plano). Est. waste: 120 coordinator hours/month in manual booking.",
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  heroText: "3 facilities at 0%",
+  color: "rgb(239, 68, 68)",
+  subTitle: "OKC, Tulsa South, and Plano still manually coordinating all interviews. Estimated waste: 120 coordinator hours/month in back-and-forth scheduling.",
 };
 
-export const SlotOptimisationData = [
-  // {
-  //   Division: "Texas",
-  //   Cost: 156,
-  // },
-  // {
-  //   Division: "Florida",
-  //   Cost: 189,
-  // },
-  // {
-  //   Division: "Gulf Coast",
-  //   Cost: 167,
-  // },
-  // {
-  //   Division: "North Carolina",
-  //   Cost: 378,
-  // },
-  // {
-  //   Division: "Tennessee",
-  //   Cost: 234,
-  // },
-];
-
-export const SlotOptimisationConfig = {
+export const MondayMorningConfig = {
   showTitle: true,
-  showSubtitle: true,
-  title: "Slot Optimisation",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  subTitle: "Monday 7 AM at Dallas General: 3.2x avg no-show rate. Consider removing early Monday slots for this market.",
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  title: "Monday Mornings",
+  color: "rgb(67, 97, 238)",
+  heroText: "3.2x avg no-shows",
+  subTitle: "Monday 7 AM slots at Dallas General have 3.2x the average no-show rate. Consider removing early Monday slots or adding extra reminders for this time block."
 };
 
 export const HiringFunnelData = [

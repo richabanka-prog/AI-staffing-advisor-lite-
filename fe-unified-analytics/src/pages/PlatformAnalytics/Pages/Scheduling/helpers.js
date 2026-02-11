@@ -5,12 +5,9 @@ import {
   SelfServiceData,
   ShowRateData,
   AvgTimeToBookData,
-  ReminderImpactData,
   ReminderImpactConfig,
-  AdoptionGapData,
   AdoptionGapConfig,
-  SlotOptimisationData,
-  SlotOptimisationConfig,
+  MondayMorningConfig,
   HiringFunnelData,
   HiringFunnelConfig,
   BreadownByTableData,
@@ -29,14 +26,13 @@ import {
   ShowRateTrendData,
   ShowRateTrendConfig,
 } from "../../Data/scheduling";
-import InsightMultipleColumnChart from "../../Widgets/Common/InsightMultipleColumnChart";
-import InsightBarChartWidget from "../../Widgets/Common/InsightBarChart";
 import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import StatCardWidget from "../../Widgets/Common/StatCard";
 import DonutChart from "../../Widgets/Common/DonutChart";
 import TimeDistributionWidget from "../../Widgets/Common/TimeDistributionWidget";
 import LineChartWidget from "../../Widgets/Common/LineChart";
 import ColumnChart from "../../Widgets/Common/ColumnChart";
+import InsightWidget from "../../Widgets/Common/Insight";
 
 export const SUMMARY_WIDGET = [
   [
@@ -84,32 +80,29 @@ export const INSIGHT_WIDGETS = [
     {
       widgetId: "reminder-impact",
       widgetPosition: {
-        //   width: "50em",
+        width: 1,
         height: 1,
       },
-      Component: InsightMultipleColumnChart,
-      data: ReminderImpactData,
+      Component: InsightWidget,
       config: ReminderImpactConfig,
     },
     {
       widgetId: "adoption-gap",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: AdoptionGapData,
+      Component: InsightWidget,
       config: AdoptionGapConfig,
     },
     {
-      widgetId: "slot-optimisation",
+      widgetId: "monday-morning",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: SlotOptimisationData,
-      config: SlotOptimisationConfig,
+      Component: InsightWidget,
+      config: MondayMorningConfig,
     },
   ],
 ];

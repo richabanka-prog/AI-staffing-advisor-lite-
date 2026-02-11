@@ -36,6 +36,26 @@ export const Scheduling = ({ setSelectedTab }) => {
             ))}
           </Row>
         ))}
+      <InsightTitle>Efficiency</InsightTitle>
+      <InsightsContainer>
+        {!!EFFICIENCY_WIDGETS?.length &&
+          EFFICIENCY_WIDGETS.map((row, index) => (
+            <Row
+              key={row[0]?.widgetId}
+              index={index}
+              minHeight={row[0]?.widgetPosition.height}
+            >
+              {row.map((widget) => (
+                <SkeletonContainer
+                  style={{ flex: widget.widgetPosition.width }}
+                  key={widget.widgetId}
+                >
+                  <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
+                </SkeletonContainer>
+              ))}
+            </Row>
+          ))}
+      </InsightsContainer>
       <InsightTitle>Insights</InsightTitle>
       <InsightsContainer>
         {!!INSIGHT_WIDGETS?.length &&
@@ -92,26 +112,6 @@ export const Scheduling = ({ setSelectedTab }) => {
       <InsightsContainer>
         {!!OUTCOMES_SLOTS_WIDGETS?.length &&
           OUTCOMES_SLOTS_WIDGETS.map((row, index) => (
-            <Row
-              key={row[0]?.widgetId}
-              index={index}
-              minHeight={row[0]?.widgetPosition.height}
-            >
-              {row.map((widget) => (
-                <SkeletonContainer
-                  style={{ flex: widget.widgetPosition.width }}
-                  key={widget.widgetId}
-                >
-                  <widget.Component data={widget.data} config={widget.config} setSelectedTab={setSelectedTab} />
-                </SkeletonContainer>
-              ))}
-            </Row>
-          ))}
-      </InsightsContainer>
-      <InsightTitle>Efficiency</InsightTitle>
-      <InsightsContainer>
-        {!!EFFICIENCY_WIDGETS?.length &&
-          EFFICIENCY_WIDGETS.map((row, index) => (
             <Row
               key={row[0]?.widgetId}
               index={index}

@@ -18,13 +18,46 @@ import {
   SOCIAL_ANALYTICS_REPORT_ROUTE,
 } from "../../../constants/AppRoutes"
 
+const INTERVIEWER_IDENTIFIERS = {
+  title: "Interviewer",
+  display: "Interviewer",
+  route: PLATFORM_ANALYTICS_ROUTE,
+  dashboardMapIdentifierKey: "client",
+  icon: "team-performance-chart",
+  modelKey: "teamPerformance",
+  isActive: (location) => location.pathname.includes(PLATFORM_ANALYTICS_ROUTE),
+  isLocked: false
+}
+
+const MESSAGING_IDENTIFIERS = {
+  title: "Messaging",
+  display: "Messaging",
+  route: PLATFORM_ANALYTICS_ROUTE,
+  dashboardMapIdentifierKey: "client",
+  icon: "team-performance-chart",
+  modelKey: "teamPerformance",
+  isActive: (location) => location.pathname.includes(PLATFORM_ANALYTICS_ROUTE),
+  isLocked: false
+}
+
+const SCHEDULING_IDENTIFIERS = {
+  title: "Scheduling",
+  display: "Scheduling",
+  route: PLATFORM_ANALYTICS_ROUTE,
+  dashboardMapIdentifierKey: "client",
+  icon: "team-performance-chart",
+  modelKey: "teamPerformance",
+  isActive: (location) => location.pathname.includes(PLATFORM_ANALYTICS_ROUTE),
+  isLocked: false
+}
+
 const SECTIONS = [
   {
     title: "Products",
     options: [
       PROGRAMMATIC_IDENTIFIERS,
       CAREER_SITE_IDENTIFIERS,
-      CRM_IDENTIFIERS
+      CRM_IDENTIFIERS,
     ]
   },
   {
@@ -83,7 +116,10 @@ export const getSections = (customDashboards, products, filters) => {
   const productOptions = [
     PROGRAMMATIC_IDENTIFIERS,
     csJsOption,
-    CRM_IDENTIFIERS
+    CRM_IDENTIFIERS,
+    INTERVIEWER_IDENTIFIERS,
+    MESSAGING_IDENTIFIERS,
+    SCHEDULING_IDENTIFIERS,
   ]
 
   const filteredOtherSection = SECTIONS[1].options.filter(item => {

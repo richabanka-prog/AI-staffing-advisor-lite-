@@ -1,7 +1,4 @@
 import HiringFunnelWidget from "../../Widgets/Common/HiringFunnel";
-
-import InsightMultipleColumnChart from "../../Widgets/Common/InsightMultipleColumnChart";
-import InsightBarChartWidget from "../../Widgets/Common/InsightBarChart";
 import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import StatCardWidget from "../../Widgets/Common/StatCard";
 import {
@@ -9,12 +6,9 @@ import {
   FullJourneyHiresData,
   AvgTimeToHireData,
   AITimeSavedData,
-  BiggestLeakData,
   BiggestLeakConfig,
-  ConnectedValueData,
-  ConnectedValueConfig,
-  SpeedGainData,
-  SpeedGainConfig,
+  FullAIValueConfig,
+  SpeedAdvantageConfig,
   StageDropOffAnalysisData,
   StageDropOffAnalysisConfig,
   AIvsManualData,
@@ -32,6 +26,7 @@ import {
 } from "../../Data/journey";
 import ColumnChart from "../../Widgets/Common/ColumnChart";
 import BarChart from "../../Widgets/Common/BarChart";
+import InsightWidget from "../../Widgets/Common/Insight";
 
 export const SUMMARY_WIDGET = [
   [
@@ -79,32 +74,29 @@ export const INSIGHT_WIDGETS = [
     {
       widgetId: "biggest-leak",
       widgetPosition: {
-        //   width: "50em",
+        width: 1,
         height: 1,
       },
-      Component: InsightMultipleColumnChart,
-      data: BiggestLeakData,
+      Component: InsightWidget,
       config: BiggestLeakConfig,
     },
     {
-      widgetId: "connected-value",
+      widgetId: "full-ai-value",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: ConnectedValueData,
-      config: ConnectedValueConfig,
+      Component: InsightWidget,
+      config: FullAIValueConfig,
     },
     {
-      widgetId: "speed-gain",
+      widgetId: "speed-advantage",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: SpeedGainData,
-      config: SpeedGainConfig,
+      Component: InsightWidget,
+      config: SpeedAdvantageConfig,
     },
   ],
 ];

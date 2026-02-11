@@ -1,12 +1,14 @@
-import styled, { css } from "styled-components";
+// styles.js
+import styled from "styled-components";
 
-export const CampaignOverviewWidgetContainer = styled.div`
+export const WidgetContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${(props) => (props.isEmpty ? "0" : "1.5rem")};
   padding: 0.8rem 1rem;
   background: #ffffff;
   height: 100%;
+  border-left: ${props => props.color ? `5px solid ${props.color}` : "none"};
   flex: 1;
 `;
 
@@ -23,47 +25,21 @@ export const TitleContainer = styled.div`
   gap: 4px;
 `;
 
-export const ContentContainer = styled.div`
-  display: flex;
-  flex-direction: ${(props) =>
-    props.orientation === "horizontal" ? "row" : "column"};
-  align-items: center;
-  gap: 2.5rem;
-  justify-content: center;
-  flex: 1;
-`;
-
-export const LegendsContainer = styled.div`
+export const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  max-height: 220px;
-  overflow: auto;
+  align-items: flex-start;
+  gap: 1.5rem;
+  justify-content: center;
+  flex: 1;
+  padding: 1rem;
 `;
 
-export const Legend = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-`;
-
-export const LegendContent = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-`;
-
-export const Marker = styled.div`
-  background: ${(props) => props.color || "red"};
-  width: 0.9rem;
-  height: 0.5rem;
-  border-radius: 0.3rem;
-`;
-
-export const Label = styled.div`
-  color: #3d4759;
-  font-size: 0.9rem;
-  font-weight: 400;
+export const HeroText = styled.div`
+  color: ${props => props.color || "#6b7280"};
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
 `;
 
 export const SubtitleContainer = styled.div`
@@ -77,15 +53,6 @@ export const SubtitleContainer = styled.div`
   align-items: flex-start;
   flex-shrink: 0;
   align-self: stretch;
-`;
-
-export const SubtitleHeading = styled.div`
-overflow: hidden;
-  color: #E53935;
-  text-overflow: ellipsis;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
 `;
 
 export const SubtitleText = styled.div`

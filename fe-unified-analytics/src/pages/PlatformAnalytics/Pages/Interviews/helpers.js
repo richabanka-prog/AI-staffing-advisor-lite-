@@ -5,12 +5,9 @@ import {
   JobsActiveData,
   PassRateData,
   AverageScoreData,
-  CompetencyPredictorData,
   CompetencyPredictorConfig,
-  KBCoverageGapData,
   KBCoverageGapConfig,
-  SourceQualityData,
-  SourceQualityConfig,
+  CertificationDropOffConfig,
   HiringFunnelData,
   HiringFunnelConfig,
   AvgCompetencyScoresData,
@@ -26,14 +23,27 @@ import {
   PassRateByJobCategoryData,
   PassRateByJobCategoryConfig,
   KBCoverageData,
+  KnowledgeBaseCoverageData,
+  KnowledgeBaseCoverageConfig,
+  PostInterviewSatisfactionData,
+  PostInterviewSatisfactionConfig,
+  InterviewModeData,
+  InterviewModeConfig,
+  DeviceSplitData,
+  DeviceSplitConfig,
+  PreferredInterviewTimeData,
+  PreferredInterviewTimeConfig,
+  AverageDurationVsExpectedData,
 } from "../../Data/interview";
-import InsightMultipleColumnChart from "../../Widgets/Common/InsightMultipleColumnChart";
-import InsightBarChartWidget from "../../Widgets/Common/InsightBarChart";
 import SimpleTableWidget from "../../Widgets/Common/SimpleTableWidget";
 import StatCardWidget from "../../Widgets/Common/StatCard";
 import StatWithList from "../../Widgets/Common/StatWithList";
 import BarChart from "../../Widgets/Common/BarChart";
 import ColumnChart from "../../Widgets/Common/ColumnChart";
+import InsightWidget from "../../Widgets/Common/Insight";
+import DonutWithLineChart from "../../Widgets/Common/DonutWithLineChart";
+import RatingDistribution from "../../Widgets/Common/RatingDistribution";
+import DonutChart from "../../Widgets/Common/DonutChart";
 
 export const SUMMARY_WIDGET = [
   [
@@ -81,32 +91,29 @@ export const INSIGHT_WIDGETS = [
     {
       widgetId: "competency-predictor",
       widgetPosition: {
-        //   width: "50em",
+        width: 1,
         height: 1,
       },
-      Component: InsightMultipleColumnChart,
-      data: CompetencyPredictorData,
+      Component: InsightWidget,
       config: CompetencyPredictorConfig,
     },
     {
       widgetId: "kb-coverage-gap",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: KBCoverageGapData,
+      Component: InsightWidget,
       config: KBCoverageGapConfig,
     },
     {
-      widgetId: "source-quality",
+      widgetId: "certification-drop-off",
       widgetPosition: {
-        width: "45rem",
+        width: 1,
         height: 1,
       },
-      Component: InsightBarChartWidget,
-      data: SourceQualityData,
-      config: SourceQualityConfig,
+      Component: InsightWidget,
+      config: CertificationDropOffConfig,
     },
   ],
 ];
@@ -151,6 +158,31 @@ export const DROP_OFF_WIDGETS = [
   ],
 ];
 
+export const CANDIDATE_EXPERIENCE_WIDGETS = [
+  [
+    {
+      widgetId: "post-interview-satisfaction",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: RatingDistribution,
+      data: PostInterviewSatisfactionData,
+      config: PostInterviewSatisfactionConfig,
+    },
+    {
+      widgetId: "pass-rate-by-job",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: ColumnChart,
+      data: PassRateByJobCategoryData,
+      config: PassRateByJobCategoryConfig,
+    },
+  ],
+];
+
 export const SOURCE_QUALITY_MATRIX_WIDGETS = [
   [
     {
@@ -167,16 +199,16 @@ export const SOURCE_QUALITY_MATRIX_WIDGETS = [
 
 export const PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS = [
   [
-    {
-      widgetId: "pass-rate-by-job",
-      widgetPosition: {
-        width: 2,
-        height: 1,
-      },
-      Component: ColumnChart,
-      data: PassRateByJobCategoryData,
-      config: PassRateByJobCategoryConfig,
-    },
+    // {
+    //   widgetId: "pass-rate-by-job",
+    //   widgetPosition: {
+    //     width: 2,
+    //     height: 1,
+    //   },
+    //   Component: ColumnChart,
+    //   data: PassRateByJobCategoryData,
+    //   config: PassRateByJobCategoryConfig,
+    // },
     {
       widgetId: "kb-coverage",
       widgetPosition: {
@@ -185,6 +217,71 @@ export const PASS_RATE_BY_JOB_AND_KB_COVERAGE_WIDGETS = [
       },
       Component: StatWithList,
       data: KBCoverageData,
+    },
+  ],
+];
+
+export const USAGE_ANALYTICS_WIDGETS = [
+  [
+    {
+      widgetId: "interview-mode",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: DonutChart,
+      data: InterviewModeData,
+      config: InterviewModeConfig,
+    },
+    {
+      widgetId: "device-split",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: DonutChart,
+      data: DeviceSplitData,
+      config: DeviceSplitConfig,
+    },
+    {
+      widgetId: "preferred-interview-time",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: ColumnChart,
+      data: PreferredInterviewTimeData,
+      config: PreferredInterviewTimeConfig,
+    },
+  ],
+  [
+    {
+      widgetId: "kb-coverage",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: StatWithList,
+      data: KBCoverageData,
+    },
+    {
+      widgetId: "avg-duration-vs-expected",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: StatWithList,
+      data: AverageDurationVsExpectedData,
+    },
+    {
+      widgetId: "incomplete-interview-reasons",
+      widgetPosition: {
+        width: 2,
+        height: 1,
+      },
+      Component: BarChart,
+      data: PassRateByJobCategoryData,
+      config: PassRateByJobCategoryConfig,
     },
   ],
 ];
@@ -226,6 +323,21 @@ export const EFFICIENCY_WIDGETS = [
       },
       Component: StatCardWidget,
       data: CompletionRateData,
+    },
+  ],
+];
+
+export const KNOWLEDGE_BASE_COVERAGE_WIDGETS = [
+  [
+    {
+      widgetId: "knowledge-base-coverage",
+      widgetPosition: {
+        width: 1,
+        height: 1,
+      },
+      Component: DonutWithLineChart,
+      data: KnowledgeBaseCoverageData,
+      config: KnowledgeBaseCoverageConfig,
     },
   ],
 ];

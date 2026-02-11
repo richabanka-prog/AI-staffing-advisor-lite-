@@ -34,129 +34,54 @@ export const AverageScoreData = {
   showDiffIcon: true,
 }
 
-export const CompetencyPredictorData = [
-  {
-    Division: "Texas",
-    Target: 892,
-    Current: 567,
+export const PostInterviewSatisfactionConfig = {
+  showTitle: true,
+  title: "Post-Interview Satisfaction",
+  infoText: "Average candidate satisfaction rating based on completed interview feedback.",
+  tooltipStyle: {
+    backgroundColor: "#FFF",
+    arrowColor: "#FFF",
+    color: "#718096",
+    position: "bottom",
   },
-  {
-    Division: "Florida",
-    Target: 734,
-    Current: 589,
-  },
-  {
-    Division: "Gulf Coast",
-    Target: 567,
-    Current: 423,
-  },
-  {
-    Division: "North Carolina",
-    Target: 445,
-    Current: 334,
-  },
-  {
-    Division: "Tennessee",
-    Target: 398,
-    Current: 298,
-  },
-];
+};
+
+export const PostInterviewSatisfactionData = {
+  average: 4.2,
+  max: 5,
+  responsesCount: 1840,
+  responsesText: "avg candidate rating (1,840 responses)",
+  distribution: [
+    { rating: 5, label: "5★", percentage: 42, color: "#5DBB63" },
+    { rating: 4, label: "4★", percentage: 33, color: "#7BC96F" },
+    { rating: 3, label: "3★", percentage: 15, color: "#F2B94B" },
+    { rating: 2, label: "2★", percentage: 7, color: "#E26B5B" },
+    { rating: 1, label: "1★", percentage: 3, color: "#E05555" },
+  ],
+};
 
 export const CompetencyPredictorConfig = {
   showTitle: true,
-  showSubtitle: true,
-  width: "200px",
   title: "Competency Predictor",
-  subTitle: "Candidates scoring 4+ on Client Focus have 91% human-round pass rate vs. 54% for <3. Strongest predictor of hiring success.",
-  // subTitleHeading: "5 of 14 Divisions Below Q3 Hiring Target",
-  colors: ["#3f51b5", "#2196f3"],
-  valueKeys: ["Target", "Current"],
-  columnKey: "Division",
-  orientation: "horizontal",
+  heroText: "91% vs 54%",
+  color: "rgb(34, 197, 94)",
+  subTitle: "Candidates scoring 4+ on Client Focus have 91% human-round pass rate vs. 54% for those below 3. This is the strongest predictor of hiring success for nursing roles.",
 };
-
-export const KBCoverageGapData = [
-  {
-    Division: "Texas",
-    Cost: 156,
-  },
-  {
-    Division: "Florida",
-    Cost: 189,
-  },
-  {
-    Division: "Gulf Coast",
-    Cost: 167,
-  },
-  {
-    Division: "North Carolina",
-    Cost: 378,
-  },
-  {
-    Division: "Tennessee",
-    Cost: 234,
-  },
-];
 
 export const KBCoverageGapConfig = {
   showTitle: true,
-  showSubtitle: true,
   title: "KB Coverage Gap",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  subTitle: "14% of candidate questions unanswered. Top gaps: Shift differential pay (38), Tuition reimbursement (27), Weekend rotation policy (19)",
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  heroText: "14% unanswered",
+  color: "rgb(239, 68, 68)",
+  subTitle: "Top gaps: Shift differential pay (38 queries), Tuition reimbursement (27), Weekend rotation policy (19). Adding these 3 topics would resolve 84 candidate questions/month.",
 };
 
-export const SourceQualityData = [
-  {
-    Division: "Texas",
-    Cost: 156,
-  },
-  {
-    Division: "Florida",
-    Cost: 189,
-  },
-  {
-    Division: "Gulf Coast",
-    Cost: 167,
-  },
-  {
-    Division: "North Carolina",
-    Cost: 378,
-  },
-  {
-    Division: "Tennessee",
-    Cost: 234,
-  },
-];
-
-export const SourceQualityConfig = {
+export const CertificationDropOffConfig = {
   showTitle: true,
-  showSubtitle: true,
-  title: "Source Quality",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  subTitle: "Referrals score 3.8/5 avg — 1.0 points higher than Indeed (2.8/5). Consider increasing referral bonus for RN roles.",
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  title: "Certification Drop-off",
+  heroText: "18% drop at Q3",
+  color: "rgb(239, 68, 68)",
+  subTitle: "Question 3 (certification verification) causes 18% of all drop-offs. Consider simplifying the question wording or adding clarifying prompts for Medical Assistant interviews.",
 };
 
 export const HiringFunnelData = [
@@ -206,7 +131,7 @@ export const HiringFunnelData = [
 
 export const HiringFunnelConfig = {
   showTitle: true,
-  title: "Hiring funnel",
+  title: "Interview funnel",
   viewMore: true,
   dataConfig: {
     titleKey: "Metric",
@@ -353,27 +278,21 @@ export const PassRateByJobCategoryConfig = {
 };
 
 export const KBCoverageData = {
-  title: "Knowledge Base Coverage",
-  stat: "86%",
-  statText: "answered by KB",
-  color: "#6E78D9",
-  metrics: [
-    {
-      label: "Shift differential pay",
-      value: "38 instances",
-      color: "red"
-    },
-    {
-      label: "Tuition reimbursement",
-      value: "27 instances",
-      color: "red"
-    },
-    {
-      label: "Weekend rotation policy",
-      value: "19 instances",
-      color: "red"
-    },
-  ],
+  title: "Connection and technical issues",
+  stat: "3.2%",
+  statText: "sessions with connectivity issues",
+  text: "↓ from 5.1% last month",
+  textColor: "rgb(34, 197, 94)",
+  color: "rgb(34, 197, 94)",
+}
+
+export const AverageDurationVsExpectedData = {
+  title: "Average Duration vs Expected",
+  stat: "11min vs 15min",
+  statText: "sessions with connectivity issues",
+  text: "27% faster than configured",
+  textColor: "rgb(34, 197, 94)",
+  color: "rgb(67, 97, 238)",
 }
 
 export const TimeSavedData = {
@@ -411,6 +330,264 @@ export const CompletionRateData = {
   diffValue: 25,
   showDiffIcon: true,
 }
+
+export const KnowledgeBaseCoverageConfig = {
+  showTitle: true,
+  title: "Knowledge base coverage analysis",
+  infoText: "% of candidate questions answered by the knowledge base during interviews.",
+  tooltipStyle: {
+    backgroundColor: "#FFF",
+    arrowColor: "#FFF",
+    color: "#718096",
+    position: "bottom"
+  },
+  viewMore: true,
+  // widgetId: WIDGET_IDENTIFIER,
+  pieChartConfig: {
+    colors: ["#92C47D", "#F4A582"],
+    showTitle: false,
+    totalLabel: "Total questions",
+    innerSize: "70%",
+    value1Key: "Questions covered",
+    value1PercentageKey: "Questions covered percent",
+    value2Key: "Questions uncovered",
+    value2PercentageKey: "Questions uncovered percent",
+  },
+
+  lineChartConfig: {
+    showTitle: true,
+    title: "Uncovered questions over time",
+    xAxisKey: "Event Date",
+    yAxisKey: "Questions uncovered percent",
+    yAxisType: "percentage",
+    color: "#6E78D9",
+    strokeWidth: 2,
+    showTotalStat: false,
+    showBottomStats: false,
+    yAxisSuffix: "%",
+    chartHeight: 120,
+  }
+}
+
+export const KnowledgeBaseCoverageData = [
+  {
+    "Event Date": "2026-01-01",
+    "Questions uncovered": 10,
+    "Questions covered": 5,
+    "Questions uncovered percent": 0.666667,
+    "Questions covered percent": 0.333333
+  },
+  {
+    "Event Date": "2026-01-02",
+    "Questions uncovered": 11,
+    "Questions covered": 12,
+    "Questions uncovered percent": 0.478261,
+    "Questions covered percent": 0.521739
+  },
+  {
+    "Event Date": "2026-01-03",
+    "Questions uncovered": 8,
+    "Questions covered": 7,
+    "Questions uncovered percent": 0.533333,
+    "Questions covered percent": 0.466667
+  },
+  {
+    "Event Date": "2026-01-04",
+    "Questions uncovered": 10,
+    "Questions covered": 14,
+    "Questions uncovered percent": 0.416667,
+    "Questions covered percent": 0.583333
+  },
+  {
+    "Event Date": "2026-01-05",
+    "Questions uncovered": 11,
+    "Questions covered": 10,
+    "Questions uncovered percent": 0.52381,
+    "Questions covered percent": 0.47619
+  },
+  {
+    "Event Date": "2026-01-06",
+    "Questions uncovered": 24,
+    "Questions covered": 30,
+    "Questions uncovered percent": 0.444444,
+    "Questions covered percent": 0.555556
+  },
+  {
+    "Event Date": "2026-01-07",
+    "Questions uncovered": 13,
+    "Questions covered": 28,
+    "Questions uncovered percent": 0.317073,
+    "Questions covered percent": 0.682927
+  },
+  {
+    "Event Date": "2026-01-08",
+    "Questions uncovered": 26,
+    "Questions covered": 37,
+    "Questions uncovered percent": 0.412698,
+    "Questions covered percent": 0.587302
+  },
+  {
+    "Event Date": "2026-01-09",
+    "Questions uncovered": 16,
+    "Questions covered": 31,
+    "Questions uncovered percent": 0.340426,
+    "Questions covered percent": 0.659574
+  },
+  {
+    "Event Date": "2026-01-10",
+    "Questions uncovered": 18,
+    "Questions covered": 48,
+    "Questions uncovered percent": 0.272727,
+    "Questions covered percent": 0.727273
+  },
+  {
+    "Event Date": "2026-01-11",
+    "Questions uncovered": 8,
+    "Questions covered": 17,
+    "Questions uncovered percent": 0.32,
+    "Questions covered percent": 0.68
+  },
+  {
+    "Event Date": "2026-01-12",
+    "Questions uncovered": 19,
+    "Questions covered": 20,
+    "Questions uncovered percent": 0.487179,
+    "Questions covered percent": 0.512821
+  },
+  {
+    "Event Date": "2026-01-13",
+    "Questions uncovered": 6,
+    "Questions covered": 18,
+    "Questions uncovered percent": 0.25,
+    "Questions covered percent": 0.75
+  },
+  {
+    "Event Date": "2026-01-14",
+    "Questions uncovered": 12,
+    "Questions covered": 27,
+    "Questions uncovered percent": 0.307692,
+    "Questions covered percent": 0.692308
+  },
+  {
+    "Event Date": "2026-01-15",
+    "Questions uncovered": 10,
+    "Questions covered": 16,
+    "Questions uncovered percent": 0.384615,
+    "Questions covered percent": 0.615385
+  },
+  {
+    "Event Date": "2026-01-16",
+    "Questions uncovered": 9,
+    "Questions covered": 20,
+    "Questions uncovered percent": 0.310345,
+    "Questions covered percent": 0.689655
+  },
+  {
+    "Event Date": "2026-01-17",
+    "Questions uncovered": 7,
+    "Questions covered": 4,
+    "Questions uncovered percent": 0.636364,
+    "Questions covered percent": 0.363636
+  },
+  {
+    "Event Date": "2026-01-18",
+    "Questions uncovered": 5,
+    "Questions covered": 32,
+    "Questions uncovered percent": 0.135135,
+    "Questions covered percent": 0.864865
+  },
+  {
+    "Event Date": "2026-01-19",
+    "Questions uncovered": 10,
+    "Questions covered": 19,
+    "Questions uncovered percent": 0.344828,
+    "Questions covered percent": 0.655172
+  },
+  {
+    "Event Date": "2026-01-20",
+    "Questions uncovered": 10,
+    "Questions covered": 28,
+    "Questions uncovered percent": 0.263158,
+    "Questions covered percent": 0.736842
+  },
+  {
+    "Event Date": "2026-01-21",
+    "Questions uncovered": 9,
+    "Questions covered": 15,
+    "Questions uncovered percent": 0.375,
+    "Questions covered percent": 0.625
+  },
+  {
+    "Event Date": "2026-01-22",
+    "Questions uncovered": 14,
+    "Questions covered": 22,
+    "Questions uncovered percent": 0.388889,
+    "Questions covered percent": 0.611111
+  },
+  {
+    "Event Date": "2026-01-23",
+    "Questions uncovered": 18,
+    "Questions covered": 24,
+    "Questions uncovered percent": 0.428571,
+    "Questions covered percent": 0.571429
+  },
+  {
+    "Event Date": "2026-01-24",
+    "Questions uncovered": 23,
+    "Questions covered": 34,
+    "Questions uncovered percent": 0.403509,
+    "Questions covered percent": 0.596491
+  },
+  {
+    "Event Date": "2026-01-25",
+    "Questions uncovered": 7,
+    "Questions covered": 20,
+    "Questions uncovered percent": 0.259259,
+    "Questions covered percent": 0.740741
+  },
+  {
+    "Event Date": "2026-01-26",
+    "Questions uncovered": 20,
+    "Questions covered": 33,
+    "Questions uncovered percent": 0.377358,
+    "Questions covered percent": 0.622642
+  },
+  {
+    "Event Date": "2026-01-27",
+    "Questions uncovered": 21,
+    "Questions covered": 25,
+    "Questions uncovered percent": 0.456522,
+    "Questions covered percent": 0.543478
+  },
+  {
+    "Event Date": "2026-01-28",
+    "Questions uncovered": 15,
+    "Questions covered": 16,
+    "Questions uncovered percent": 0.483871,
+    "Questions covered percent": 0.516129
+  },
+  {
+    "Event Date": "2026-01-29",
+    "Questions uncovered": 13,
+    "Questions covered": 22,
+    "Questions uncovered percent": 0.371429,
+    "Questions covered percent": 0.628571
+  },
+  {
+    "Event Date": "2026-01-30",
+    "Questions uncovered": 9,
+    "Questions covered": 12,
+    "Questions uncovered percent": 0.428571,
+    "Questions covered percent": 0.571429
+  },
+  {
+    "Event Date": "2026-01-31",
+    "Questions uncovered": 12,
+    "Questions covered": 5,
+    "Questions uncovered percent": 0.705882,
+    "Questions covered percent": 0.294118
+  }
+]
 
 export const BreadownByTableData = {
   title: "Breakdown by",
@@ -500,4 +677,77 @@ export const BreadownByTableData = {
       "Pharmacy Techs, Imagin Techs, ICU RNs, MED/Surg RNs",
     ],
   ],
+};
+
+
+export const InterviewModeData = [
+  {
+    name: "Recruiter handoff",
+    count: 30,
+  },
+  {
+    name: "Bot resolved",
+    count: 70,
+  },
+]
+
+export const InterviewModeConfig = {
+  showTitle: true,
+  title: "Interview Mode",
+  labelKey: "name",
+  valueKey: "count",
+  innerText: "Total interviews",
+  colors: ["#6E78D9", "#649EF5"],
+}
+
+export const DeviceSplitData = [
+  {
+    name: "Recruiter handoff",
+    count: 30,
+  },
+  {
+    name: "Bot resolved",
+    count: 70,
+  },
+]
+
+export const DeviceSplitConfig = {
+  showTitle: true,
+  title: "Device Split",
+  labelKey: "name",
+  valueKey: "count",
+  innerText: "Total interviews",
+  colors: ["#6E78D9", "#649EF5"],
+}
+
+
+export const PreferredInterviewTimeData = [
+  {
+    title: "RN",
+    drop: 58,
+  },
+  {
+    title: "CNA",
+    drop: 72,
+  },
+  {
+    title: "Allied",
+    drop: 61,
+  },
+  {
+    title: "Admin",
+    drop: 78,
+  },
+  {
+    title: "Physician",
+    drop: 45,
+  },
+]
+
+export const PreferredInterviewTimeConfig = {
+  showTitle: true,
+  title: "Preferred Interview Time",
+  valueKey: "drop",
+  labelKey: "title",
+  label: "Preferred Time",
 };

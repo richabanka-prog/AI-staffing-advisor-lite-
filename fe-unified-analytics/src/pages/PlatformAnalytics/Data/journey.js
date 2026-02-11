@@ -34,128 +34,28 @@ export const AITimeSavedData = {
   showDiffIcon: true,
 }
 
-export const BiggestLeakData = [
-  {
-    Division: "Texas",
-    Target: 892,
-    Current: 567,
-  },
-  {
-    Division: "Florida",
-    Target: 734,
-    Current: 589,
-  },
-  {
-    Division: "Gulf Coast",
-    Target: 567,
-    Current: 423,
-  },
-  {
-    Division: "North Carolina",
-    Target: 445,
-    Current: 334,
-  },
-  {
-    Division: "Tennessee",
-    Target: 398,
-    Current: 298,
-  },
-];
-
 export const BiggestLeakConfig = {
   showTitle: true,
-  showSubtitle: true,
   title: "Biggest Leak",
-  subTitle: "Screened → Interviewed: 46% drop. Candidates contacted within 24hrs are 3x more likely to complete AI interview. Current avg: 3.2 days.",
-  // subTitleHeading: "5 of 14 Divisions Below Q3 Hiring Target",
-  colors: ["#3f51b5", "#2196f3"],
-  valueKeys: ["Target", "Current"],
-  columnKey: "Division",
-  orientation: "horizontal",
+  heroText: "46% drop at Screen → Interview",
+  color: "rgb(239, 68, 68)",
+  subTitle: "Candidates contacted within 24 hours of screening are 3x more likely to complete AI interview. Current average gap: 3.2 days. Reducing to under 1 day could recover ~180 candidates/month.",
 };
 
-export const ConnectedValueData = [
-  {
-    Division: "Texas",
-    Cost: 156,
-  },
-  {
-    Division: "Florida",
-    Cost: 189,
-  },
-  {
-    Division: "Gulf Coast",
-    Cost: 167,
-  },
-  {
-    Division: "North Carolina",
-    Cost: 378,
-  },
-  {
-    Division: "Tennessee",
-    Cost: 234,
-  },
-];
-
-export const ConnectedValueConfig = {
+export const FullAIValueConfig = {
   showTitle: true,
-  showSubtitle: true,
-  title: "Connected Value",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  subTitle: "Full AI journey: 4.1% hire rate, $890/hire. No AI: 1.3%, $4,700. Saves $3,810 per hire → $1.33M/month.",
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  title: "Full AI Value",
+  color: "rgb(34, 197, 94)",
+  heroText: "$3,810 saved per hire",
+  subTitle: "Full AI journey: 4.1% hire rate at $890/hire. Without AI: 1.3% at $4,700. For 350 monthly hires, the connected flow saves $1.33M/month."
 };
 
-export const SpeedGainData = [
-  {
-    Division: "Texas",
-    Cost: 156,
-  },
-  {
-    Division: "Florida",
-    Cost: 189,
-  },
-  {
-    Division: "Gulf Coast",
-    Cost: 167,
-  },
-  {
-    Division: "North Carolina",
-    Cost: 378,
-  },
-  {
-    Division: "Tennessee",
-    Cost: 234,
-  },
-];
-
-export const SpeedGainConfig = {
+export const SpeedAdvantageConfig = {
   showTitle: true,
-  showSubtitle: true,
-  title: "Speed Gain",
-  subTitleHeading: "Optimization Insights",
-  colors: ["#6E78D9"],
-  subTitle: "Post-apply → scheduled: 3.8 days with AI vs. 14 days manual. 73% faster.",
-  // subTitle: `
-  //   <span style="color: #388E3C; font-weight: 600; font-size: 14px;">Indeed Events deliver 31% lower CPA than LinkedIn</span> 
-  //   across Nursing campaigns. Texas ($156 cost-per-hire) vs 
-  //   North Carolina ($378). 
-  //   Reallocate $147K LinkedIn→Indeed for <span style="color: #388E3C; font-weight: 600; font-size: 14px;">234 additional hires quarterly</span>.
-  // `,
-  valueKey: "Cost",
-  seriesName: "Cost per Hire (Lower the better)",
-  columnKey: "Division",
-  orientation: "horizontal",
+  title: "Speed Advantage",
+  color: "rgb(67, 97, 238)",
+  heroText: "73% faster",
+  subTitle: "Post-apply to scheduled interview takes 3.8 days with AI vs. 14 days with manual process. This speed advantage is strongest for RN roles (2.9 days AI vs. 16 days manual).",
 };
 
 export const HiringFunnelData = [
@@ -212,7 +112,7 @@ export const HiringFunnelData = [
 
 export const HiringFunnelConfig = {
   showTitle: true,
-  title: "Hiring funnel",
+  title: "Conversational recruiting funnel",
   viewMore: true,
   dataConfig: {
     titleKey: "Metric",
