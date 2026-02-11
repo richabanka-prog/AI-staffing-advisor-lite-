@@ -22,7 +22,7 @@ const Th = ({
   const sortingIcon = sortingEnabled && (
     <OptionsContainer className={isLastHeaderColumn && 'lastColumnOption'} isActive={header.column.getIsSorted()}>
       <ImageContainer sort={header.column.getIsSorted()} onClick={header.column.getToggleSortingHandler()}>
-        <Icon name="arrow-down" alt="sort" />
+        <Icon name="arrow-down" alt="sort" height={8} width={8} />
       </ImageContainer>
     </OptionsContainer>
   );

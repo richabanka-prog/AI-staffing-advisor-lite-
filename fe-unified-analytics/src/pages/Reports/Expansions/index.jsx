@@ -8,18 +8,14 @@ import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
 
-import { EXPANSIONS_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
-import { useFetchReportData } from "../../../api/reports";
-import {
-  formatNumberThousandSeparated,
-  formatUAData,
-  getCurrencySign,
-  parseCurrency,
-} from "../../../utils/helpers";
-import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
-import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
-import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
-import { useGlobalDataStore } from "../../../stores/global";
+import { EXPANSIONS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
+import { useFetchReportData } from '../../../api/reports';
+import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
+import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
+import { EXPANSIONS_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
+import { useGlobalDataStore } from '../../../stores/global';
+import { calculateColumnSize } from '../../../helpers/commonHelper';
 
 const ExpansionsReport = ({
   filters,
@@ -68,9 +64,10 @@ const ExpansionsReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
+        align: "left",
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
@@ -88,9 +85,10 @@ const ExpansionsReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
+        align: "right",
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           let formatted = "";
           if (item.label.toLocaleLowerCase() === "spend") {

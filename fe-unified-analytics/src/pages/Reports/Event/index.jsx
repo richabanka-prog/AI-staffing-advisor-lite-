@@ -20,6 +20,7 @@ import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { EVENT_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
+import { calculateColumnSize } from "../../../helpers/commonHelper";
 
 const EventReport = ({
   filters,
@@ -65,9 +66,10 @@ const EventReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
+        align: "left",
         backgroundColor:"#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({
             value: cell.getValue(),
@@ -90,9 +92,10 @@ const EventReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
+        align: "right",
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           let formatted = "";
           if (item.label.toLocaleLowerCase() === "spend") {

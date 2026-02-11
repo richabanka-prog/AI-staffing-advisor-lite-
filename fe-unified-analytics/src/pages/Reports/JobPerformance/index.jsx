@@ -9,24 +9,14 @@ import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
 
-import {
-  EXPANSIONS_REPORT_ROUTE,
-  JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
-} from "../../../constants/AppRoutes";
-import { useFetchReportData } from "../../../api/reports";
-import {
-  formatNumberThousandSeparated,
-  formatUAData,
-  getCurrencySign,
-  parseCurrency,
-} from "../../../utils/helpers";
-import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
-import {
-  JOB_PERFORMANCE_REPORT_TITLE,
-  REPORTS_CONFIG_MAP,
-} from "../../../constants/ReportsConstants";
-import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
-import { useGlobalDataStore } from "../../../stores/global";
+import { EXPANSIONS_REPORT_ROUTE, JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
+import { useFetchReportData } from '../../../api/reports';
+import { formatNumberThousandSeparated, formatUAData, getCurrencySign, parseCurrency } from '../../../utils/helpers'
+import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
+import { JOB_PERFORMANCE_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
+import { useGlobalDataStore } from '../../../stores/global';
+import { calculateColumnSize } from '../../../helpers/commonHelper';
 
 const JOB_REQ_ID_KEY = "Job req ID";
 const EXPANSIONS_COLUMN = "No of expansions";
@@ -82,19 +72,15 @@ const JobPerformanceReport = ({
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
         align: "left",
-        size: item.minSize,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         backgroundColor: "#F7FAFC",
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
             return <div style={{ textAlign: "right" }}>{formatted}</div>;
           }
-          return index === 0 || index === 1 ? (
-            <div style={{ minWidth: "16rem", wordBreak: "break-word" }}>{formatted}</div>
-          ) : (
-            formatted
-          );
+          return (index === 0 || index === 1) ? <div>{formatted}</div> : formatted
         },
         sortingFn: item.sortingFn || "alphanumeric",
       })),
@@ -103,8 +89,8 @@ const JobPerformanceReport = ({
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
         align: "right",
-        size: item.minSize,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         backgroundColor: "#F7FAFC",
         cell: (cell) => {
           if (item.label === EXPANSIONS_COLUMN) {

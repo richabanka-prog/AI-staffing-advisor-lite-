@@ -137,6 +137,7 @@ const DataTable = ({
                     border: "1px solid #EDF2F7",
                     borderLeft: index === 0 ? "1px solid #EDF2F7" : "none",
                     background: cols[index]?.backgroundColor,
+                    overflow: "hidden",
                     ...getPinningStyles(header.column, true),
                   }}
                 >

@@ -8,16 +8,14 @@ import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
 
-import { SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
-import { useFetchReportData } from "../../../api/reports";
-import { formatUAData, getCurrencySign } from "../../../utils/helpers";
-import {
-  SOCIAL_ANALYTICS_REPORT_TITLE,
-  REPORTS_CONFIG_MAP,
-} from "../../../constants/ReportsConstants";
-import { useGlobalDataStore } from "../../../stores/global";
-import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
-import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
+import { SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
+import { useFetchReportData } from '../../../api/reports';
+import { formatUAData, getCurrencySign } from '../../../utils/helpers'
+import { SOCIAL_ANALYTICS_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { useGlobalDataStore } from '../../../stores/global';
+import { parseColumnsForTable, parsePinnedColumns } from '../apiHelpers';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
+import { calculateColumnSize } from '../../../helpers/commonHelper';
 
 const SocialAnalyticsReport = ({
   filters,
@@ -66,9 +64,10 @@ const SocialAnalyticsReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
+        align: "left",
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
@@ -82,9 +81,10 @@ const SocialAnalyticsReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: `${JSON.stringify(item)}`,
+        align: "right",
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;

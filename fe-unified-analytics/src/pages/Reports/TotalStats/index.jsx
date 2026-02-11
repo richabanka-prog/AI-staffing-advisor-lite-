@@ -62,9 +62,10 @@ const TotalStatsReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
+        align: "left",
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
@@ -82,9 +83,10 @@ const TotalStatsReport = ({
         header: item.label,
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
+        align: "right",
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;

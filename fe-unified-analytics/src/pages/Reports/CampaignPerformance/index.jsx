@@ -8,13 +8,14 @@ import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
 import EmptyText from "../../../components/common/EmptyText";
 
-import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
-import { useFetchReportData } from "../../../api/reports";
-import { formatUAData, getCurrencySign } from "../../../utils/helpers";
-import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
-import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from "../../../constants/ReportsConstants";
-import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
-import { useGlobalDataStore } from "../../../stores/global";
+import { CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER } from '../../../constants/AppRoutes';
+import { useFetchReportData } from '../../../api/reports';
+import { formatUAData, getCurrencySign } from '../../../utils/helpers'
+import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers"
+import { CAMPAIGN_REPORT_TITLE, REPORTS_CONFIG_MAP } from '../../../constants/ReportsConstants';
+import { buildApi, REPORT_API_IDENTIFIER } from './apiHelpers';
+import { useGlobalDataStore } from '../../../stores/global';
+import { calculateColumnSize } from '../../../helpers/commonHelper';
 
 const CampaignPerformanceReport = ({
   filters,
@@ -62,8 +63,8 @@ const CampaignPerformanceReport = ({
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: cell.column.columnDef.header, placeholder: "-", type: "standard" })}`;
           if (typeof cell.getValue() === "number") {
@@ -79,8 +80,8 @@ const CampaignPerformanceReport = ({
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({ value: cell.getValue(), currency, column: metrics[index].label, placeholder: "-", type: "standard" })}`;
           return <div style={{ textAlign: "right" }}>{formatted}</div>;

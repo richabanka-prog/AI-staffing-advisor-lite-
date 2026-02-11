@@ -4,6 +4,7 @@ export const OptionsContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 0.1rem;
+  flex-shrink: 0;
   visibility: ${props => props.isActive ? "visible" : "hidden"};
 `
 
@@ -46,5 +47,11 @@ export const ImageContainer = styled.div`
   cursor: pointer;
   padding: 0.3rem;
   border-radius: 0.2rem;
+  flex-shrink: 0;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transform: ${(props) => (props.sort === "desc" ? "rotateX(180deg)" : "initial")};
 `

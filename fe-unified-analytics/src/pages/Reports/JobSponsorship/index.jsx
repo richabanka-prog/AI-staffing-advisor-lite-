@@ -14,6 +14,7 @@ import { formatUAData } from "../../../utils/helpers";
 import { parseColumnsForTable, parsePinnedColumns } from "../apiHelpers";
 import { buildApi, REPORT_API_IDENTIFIER } from "./apiHelpers";
 import { useGlobalDataStore } from "../../../stores/global";
+import { calculateColumnSize } from "../../../helpers/commonHelper";
 
 const JobSponsorshipReport = ({
   filters,
@@ -58,8 +59,9 @@ const JobSponsorshipReport = ({
         accessorFn: (row) => row[item.dataTargetKey],
         id: JSON.stringify(item),
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        align: "left",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({
             value: cell.getValue(),
@@ -79,8 +81,9 @@ const JobSponsorshipReport = ({
         accessorFn: (row) => row[item.dataTargetKey] || "",
         id: `${JSON.stringify(item)}`,
         backgroundColor: "#F7FAFC",
-        size: item.minSize || 120,
-        minSize: item.minSize || 120,
+        align: "right",
+        size: item?.size ? item?.size : calculateColumnSize(item.label),
+        minSize: calculateColumnSize(item.label),
         cell: (cell) => {
           const formatted = `${formatUAData({
             value: cell.getValue(),
