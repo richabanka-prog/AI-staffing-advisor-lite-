@@ -41,8 +41,16 @@ const EstimatedSalaryWidget = ({
       lowMarketCompensation,
       medianMarketCompensation,
       highMarketCompensation,
+      config
     });
-  }, [currency, lowMarketCompensation, medianMarketCompensation, highMarketCompensation]);
+  }, [
+    data,
+    currency,
+    lowMarketCompensation,
+    medianMarketCompensation,
+    highMarketCompensation,
+    config
+  ]);
 
   return (
     <EstimatedSalaryWidgetContainer>

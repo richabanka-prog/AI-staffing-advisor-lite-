@@ -89,6 +89,7 @@ export const parseStatList = ({
     value: item?.[config?.valueKey],
     icon: item?.[config?.iconKey],
     diff: { text: item?.[config?.descriptionKey] },
+    showDiff: !!item?.[config?.descriptionKey]
   }))
   return metrics
 }

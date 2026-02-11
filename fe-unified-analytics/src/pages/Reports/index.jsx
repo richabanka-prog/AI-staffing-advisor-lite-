@@ -331,7 +331,7 @@ const Reports = ({
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters)
-    onTrackMixPanelEvent(
+    Mixpanel.trackEvent(
       "Advance filter change",
       {
         "Screen name": "Reports",

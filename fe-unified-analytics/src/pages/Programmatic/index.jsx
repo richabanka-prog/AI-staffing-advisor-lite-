@@ -321,10 +321,11 @@ export const Programmatic = ({
       const seenCopilotPromo = JSON.parse(getItemFromLocalStorage(LOCAL_STORAGE_KEYS.SEEN_COPILOT_PROMO) || "{}") || {}
       return !Object.keys(seenCopilotPromo)?.length || !seenCopilotPromo.seen
     })()
+    const showInsights = !!permissions?.includes(PERMISSIONS.INSIGHTS_FEATURE);
     if (canShowCopilotPromo && !!showInsights) {
       toggleCopilotPromo(true)
     }
-  }, [showInsights])
+  }, [JSON.stringify(permissions)])
 
   const detailedInsightsTitle = (() => {
     if (!detailedInsightsDb) return ""

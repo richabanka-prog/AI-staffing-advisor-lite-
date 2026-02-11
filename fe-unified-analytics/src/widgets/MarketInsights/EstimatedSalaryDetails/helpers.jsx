@@ -55,7 +55,7 @@ export const constructChart = ({
             useHTML: false,
             align: "left",
             rotation: 0,
-            y: -10,
+            y: 0,
             x: 10,
             verticalAlign: "top",
             style: {
