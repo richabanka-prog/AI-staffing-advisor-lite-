@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled, { css } from "styled-components";
 
 export const DetailedInsightsContainer = styled.div`
   display: flex;
@@ -13,7 +13,7 @@ export const Header = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-`
+`;
 export const Body = styled.div`
   display: flex;
   flex-direction: column;
@@ -21,24 +21,24 @@ export const Body = styled.div`
   /* flex: 1; */
   height: 100%;
   overflow: auto;
-`
+`;
 export const BackContainer = styled.div`
   display: flex;
   align-items: center;
   align-self: baseline;
   gap: 0.5rem;
   cursor: pointer;
-`
+`;
 export const BackText = styled.div`
   font-size: 14px;
   font-weight: 500;
-  color: #303F9F;
-`
+  color: #303f9f;
+`;
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-`
+`;
 export const IconContainer = styled.div`
   display: flex;
   align-items: center;
@@ -47,35 +47,35 @@ export const IconContainer = styled.div`
   height: 40px;
   border-radius: 0.8rem;
   background: ${({ bgColor }) => bgColor};
-`
+`;
 export const TitleSubtitle = styled.div`
   display: flex;
   flex-direction: column;
-`
+`;
 export const Title = styled.div`
   font-size: 1.2rem;
   font-weight: 600;
-  color: #3D4759;
-`
+  color: #3d4759;
+`;
 export const Subtitle = styled.div`
   font-size: 14px;
   font-weight: 400;
-  color: #3D4759;
-`
+  color: #3d4759;
+`;
 
 export const TopRow = styled.div`
   background: #fff;
   display: flex;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   align-items: center;
+  padding: 24px;
 `;
 
 export const TopCol = styled.div`
   flex: 1;
   display: flex;
   gap: 1rem;
-  padding: 1rem;
 `;
 
 export const TextContainer = styled.div`
@@ -90,7 +90,7 @@ export const TopLabel = styled.div`
 `;
 
 export const TopValue = styled.div`
-  color: #1A202C;
+  color: #1a202c;
   font-size: 14px;
   font-weight: 400;
 `;
@@ -113,17 +113,17 @@ export const SectionContent = styled.div`
 export const SectionTitle = styled.div`
   font-size: 14px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const SectionText = styled.div`
   font-size: 14px;
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 400;
 `;
 
 export const List = styled.ol`
-  color: #3D4759;
+  color: #3d4759;
   font-size: 14px;
   font-weight: 400;
   list-style: disc;
@@ -139,14 +139,14 @@ export const RecommendationsSection = styled.div`
 export const RecommendationsTitle = styled.div`
   font-size: 16px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const RecommendationCard = styled.div`
-  border: 1.5px solid #B5D0FF;
+  border: 1.5px solid #b5d0ff;
   border-radius: 10px;
   padding: 1rem;
-  background: #FCFCFF;
+  background: #fcfcff;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -155,7 +155,7 @@ export const RecommendationCard = styled.div`
 
 export const RecommendationIcon = styled.div`
   font-size: 20px;
-  color: #6E78D9;
+  color: #6e78d9;
   margin-top: 2px;
 `;
 
@@ -169,18 +169,18 @@ export const RecommendationContent = styled.div`
 export const RecommendationTitle = styled.div`
   font-size: 14px;
   font-weight: 600;
-  color: #3D4759;
+  color: #3d4759;
 `;
 
 export const RecommendationText = styled.div`
   font-size: 14px;
-  color: #3D4759;
+  color: #3d4759;
   font-weight: 400;
 `;
 export const ImmediateFix = styled.div`
   font-size: 14px;
   font-weight: 500;
-  color: #3D4759;
+  color: #3d4759;
   display: flex;
   align-items: center;
   gap: 0.5rem;

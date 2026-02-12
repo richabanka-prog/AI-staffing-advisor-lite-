@@ -1,4 +1,10 @@
-import React, { useMemo, useState, useRef, useCallback, useEffect } from "react";
+import React, {
+  useMemo,
+  useState,
+  useRef,
+  useCallback,
+  useEffect,
+} from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -30,12 +36,12 @@ import {
   SectionContent,
   Body,
   EmptyContainer,
-  ImmediateFix
-} from './styles';
+  ImmediateFix,
+} from "./styles";
 
-import Icon from '../../../../components/common/Icon';
-import ImpactedJobs from '../../../../widgets/PredictiveAnalytics/detailedInsights/ImpactedJobsTable';
-import Overview from './Overview';
+import Icon from "../../../../components/common/Icon";
+import ImpactedJobs from "../../../../widgets/PredictiveAnalytics/detailedInsights/ImpactedJobsTable";
+import Overview from "./Overview";
 
 import { INSIGHT_TAG_MAP } from '../../constants';
 import { buildPayload, getDetailedInsightsTableWidgetId } from './helpers';
@@ -47,23 +53,21 @@ import { useFetchWidgetData, useFetchWidgetsForDashboard } from "../../../../api
 import { getDashboardIdForProduct } from "../../../../utils/helpers";
 
 const ICON_MAP = {
-  "Critical": "critical",
+  Critical: "critical",
   "Conversion drop": "trend-down-yellow",
   "Quick wins": "check-circle",
-  "Proactive": "proactive",
-}
+  Proactive: "proactive",
+};
 
 const DetailedInsights = ({ data, onClose }) => {
-  const [searchedTableText, setSearchedTableText] = useState("")
-  const [shouldScrollToTable, setShouldScrollToTable] = useState(false)
+  const [searchedTableText, setSearchedTableText] = useState("");
+  const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
   const tableRef = useRef(null);
 
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-    }))
+    })),
   );
 
   const {
@@ -107,13 +111,14 @@ const DetailedInsights = ({ data, onClose }) => {
   const totalOrders = data?.["Total Orders"]
 
   const entityAffected = (() => {
-    const entity = data.Category
+    const entity = data.Category;
     if (entity === "client") {
-      return `${Object.keys(costCenterOrderMap).length} active cost centers affected`
+      return `${Object.keys(costCenterOrderMap).length
+        } active cost centers affected`;
     } else {
-      return `${Object.keys(clientOrderMap).length} clients affected`
+      return `${Object.keys(clientOrderMap).length} clients affected`;
     }
-  })()
+  })();
 
   // Single handler for search text changes
   const handleSearchTableTextChange = useCallback((searchText) => {
@@ -122,21 +127,24 @@ const DetailedInsights = ({ data, onClose }) => {
 
   useEffect(() => {
     if (shouldScrollToTable && tableRef.current) {
-      tableRef.current.parentNode.scrollTo({ top: tableRef.current.offsetTop - tableRef.current.parentNode.offsetTop, behavior: "smooth" })
+      tableRef.current.parentNode.scrollTo({
+        top: tableRef.current.offsetTop - tableRef.current.parentNode.offsetTop,
+        behavior: "smooth",
+      });
       setShouldScrollToTable(false);
     }
   }, [shouldScrollToTable]);
 
   useEffect(() => {
     try {
-      const tag = JSON.parse(data.Tags)[0]
-      if (!!tag) {
+      const insightTag = data.tag;
+      if (!!insightTag) {
         Mixpanel.trackEvent("PA Insight Opened", {
-          "Insight Type": tag,
+          "Insight Type": insightTag,
         });
       }
     } catch (error) {
-      console.error("Error in parsing tag", error)
+      console.error("Error in parsing tag", error);
     }
   }, [JSON.stringify(data)]);
 
@@ -147,97 +155,212 @@ const DetailedInsights = ({ data, onClose }) => {
           <Icon name="arrow-circle-left" height="20" width="20" />
           <BackText>Back to insights</BackText>
         </BackContainer>
-        <TitleContainer>
-          <IconContainer bgColor={INSIGHT_TAG_MAP[tag]?.bgColor}>
-            <Icon name={INSIGHT_TAG_MAP[tag]?.icon || ICON_MAP[tag]} />
-          </IconContainer>
-          <TitleSubtitle>
-            <Title>{data.Title}</Title>
-            <Subtitle>{data.Description}</Subtitle>
-          </TitleSubtitle>
-        </TitleContainer>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "20px",
+            backgroundColor: "#ffffff",
+            padding: "16px",
+            borderRadius: "8px",
+          }}
+        >
+          <Box sx={{ display: "flex", gap: "8px" }}>
+            <Typography variant="subtitle2Medium" color="text.darker">
+              {data.Title}
+            </Typography>
+            <PriorityChip insightPriority={data.Priority} />
+          </Box>
+          <Box sx={{ display: "flex", gap: "8px" }}>
+            <TagWithIcon>
+              {TAG_ICON_MAP[data.tag] ?? null}
+              <Typography variant="body2Medium" color="text.dark">
+                {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
+              </Typography>
+            </TagWithIcon>
+            <FocusAreasList>
+              {data.focus_areas?.map((focusArea, index) => (
+                <FocusAreaItem key={focusArea}>
+                  <Typography variant="body2Medium" color="text.darker">
+                    {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+                  </Typography>
+                </FocusAreaItem>
+              ))}
+            </FocusAreasList>
+          </Box>
+        </Box>
       </Header>
       <Body>
         <Overview
           insight={data}
           onSearchTableTextChange={handleSearchTableTextChange}
           setShouldScrollToTable={setShouldScrollToTable} // Pass the scroll state setter
+          entityAffected={entityAffected}
+          jobCategoriesAffected={jobCategoriesAffected}
+          orders={orders}
+          totalOrders={totalOrders}
         />
-        <TopRow>
-          <TopCol>
-            <Icon name="building" />
-            <TextContainer>
-              <TopLabel>
-                {data.Category === "client" ? "Cost centers" : "Clients"}
-              </TopLabel>
-              <TopValue>{entityAffected}</TopValue>
-            </TextContainer>
-          </TopCol>
-          <span
-            style={{ width: "1px", height: "50%", background: "#E2E8F0" }}
-          />
-          <TopCol>
-            <Icon name="building" />
-            <TextContainer>
-              <TopLabel>Order categories</TopLabel>
-              <TopValue>
-                {Object.keys(jobCategoriesAffected).length} order categories
-                affected
-              </TopValue>
-            </TextContainer>
-          </TopCol>
-          <span
-            style={{ width: "1px", height: "50%", background: "#E2E8F0" }}
-          />
-          <TopCol>
-            <Icon name="CRM__hire" />
-            <TextContainer>
-              <TopLabel>Orders</TopLabel>
-              <TopValue>
-                {orders?.length} orders affected{" "}
-                {totalOrders ? `(out of ${totalOrders})` : ""}
-              </TopValue>
-            </TextContainer>
-          </TopCol>
-        </TopRow>
-        <Section>
-          <SectionContent>
-            <SectionTitle>What happened:</SectionTitle>
-            <SectionText>{whatHappened}</SectionText>
-          </SectionContent>
-          <SectionContent>
-            <SectionTitle>Why it happened:</SectionTitle>
-            <SectionText>Perfect storm of factors:</SectionText>
-            <List>
-              {whyHappened.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </List>
-          </SectionContent>
-        </Section>
-        <RecommendationsSection>
-          <RecommendationsTitle>Recommendations</RecommendationsTitle>
-          {recommendations.actions.map((rec, idx) => (
-            <RecommendationCard key={idx}>
-              <RecommendationIcon>
-                <Icon name="ai" />
-              </RecommendationIcon>
-              <RecommendationContent>
-                <RecommendationTitle>{rec.action}</RecommendationTitle>
-                {/* <RecommendationText>{rec.text}</RecommendationText> */}
-                {
-                  rec.action_type === "Tangible" && (
+        <Box
+          sx={{
+            padding: "24px",
+            backgroundColor: "#ffffff",
+            borderRadius: "8px",
+            border: "1px solid",
+            borderColor: "border.light",
+            display: "flex",
+            flexDirection: "row",
+            gap: "24px",
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "24px",
+              border: "1px solid",
+              borderColor: "border.light",
+              borderRadius: "8px",
+              padding: "20px",
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "20px",
+              }}
+            >
+              <Typography variant="subtitle2SemiBold" color="text.darker">
+                What happened:
+              </Typography>
+              <Typography variant="body1Regular" color="text.darker">
+                {whatHappened}
+              </Typography>
+            </Box>
+            <Divider />
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "20px",
+              }}
+            >
+              <Typography variant="subtitle2SemiBold" color="text.darker">
+                Why it happened:
+              </Typography>
+              <Box>
+                <Typography variant="body1Regular" color="text.dark">
+                  Perfect storm of factors:
+                </Typography>
+                {whyHappened.map((item, idx) => (
+                  <Typography
+                    variant="body1Regular"
+                    key={idx}
+                    color="text.dark"
+                  >
+                    {idx + 1}.&nbsp;
+                    {item}
+                  </Typography>
+                ))}
+              </Box>
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "24px",
+              border: "1px solid",
+              borderColor: "rgb(185, 169, 247)",
+              borderRadius: "8px",
+              padding: "20px",
+            }}
+          >
+            <Typography variant="subtitle2Medium" color="text.darker">
+              Recommendations
+            </Typography>
+            {recommendations.map((rec, idx) => (
+              <>
+                <Box
+                  sx={{ display: "flex", flexDirection: "column", gap: "8px" }}
+                >
+                  <Box
+                    sx={{ display: "flex", alignItems: "center", gap: "4px" }}
+                  >
+                    <Icon name="ai" />
+                    <Typography variant="subtitle2SemiBold" color="text.darker">
+                      {rec.actionLabel}
+                    </Typography>
+                  </Box>
+
+                  <Typography variant="body1Regular" color="text.dark">
+                    {rec.actionDescription}
+                  </Typography>
+                  {rec.actionType === "Tangible" && (
                     <ImmediateFix>
                       <Icon name="lightning" />
                       Immediate fix
                     </ImmediateFix>
-                  )
-                }
-              </RecommendationContent>
-            </RecommendationCard>
-          ))}
-        </RecommendationsSection>
-        <Section>
+                  )}
+                </Box>
+                {idx !== recommendations.length - 1 && <Divider />}
+              </>
+            ))}
+          </Box>
+        </Box>
+        <Box
+          sx={{
+            padding: "24px",
+            backgroundColor: "success.lighter",
+            borderRadius: "8px",
+            border: "1px solid",
+            borderColor: "success.light",
+          }}
+        >
+          <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
+            <Typography variant="subtitle2SemiBold" color="text.darker">
+              Predicted Impact
+            </Typography>
+            <AutoAwesomeOutlinedIcon
+              sx={{ fontSize: "20px", color: "success.main" }}
+            />
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              gap: "16px",
+              marginTop: "16px",
+            }}
+          >
+            {data?.expected_outcome?.map((item, idx) => {
+              const key = Object.keys(item)[0];
+              const value = item[key];
+              return (
+                <Box
+                  key={idx}
+                  sx={{
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                    padding: "16px",
+                    backgroundColor: "#F7F8FA",
+                    borderRadius: "8px",
+                  }}
+                >
+                  <Typography variant="body1Regular" color="text.dark">
+                    {key}
+                  </Typography>
+                  <Typography variant="h6" color="text.darker">
+                    {value}
+                  </Typography>
+                </Box>
+              );
+            })}
+          </Box>
+        </Box>
+
+        {/* <Section>
           <RecommendationsTitle>Expected outcome</RecommendationsTitle>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <RecommendationIcon>
@@ -247,7 +370,7 @@ const DetailedInsights = ({ data, onClose }) => {
               {recommendations.expected_outcome}
             </RecommendationText>
           </div>
-        </Section>
+        </Section> */}
         <div style={{ height: "100%" }} ref={tableRef}>
           {!!isDetailedInsightsTableLoading ? (
             <EmptyContainer>

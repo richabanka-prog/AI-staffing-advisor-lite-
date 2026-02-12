@@ -1,32 +1,95 @@
+import React, { useState } from "react";
 import {
   Section,
   SectionHeader,
   SectionBody,
   Subtitle,
-} from "./styles"
+  TabsContainer,
+  Tab,
+} from "./styles";
 
-import Title from "../../../../../components/common/Title"
-import ClickableProgressBarList from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList"
+import Title from "../../../../../components/common/Title";
+import ClickableProgressBarList from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList";
 
 import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../../../constants/AppConstants"
+// Tabbed Section Component for merged entity/category views
+const TabbedProgressSection = ({
+  tag,
+  entityData,
+  categoryData,
+  entityLabel,
+  onSearchTableTextChange,
+  setShouldScrollToTable,
+}) => {
+  const [activeTab, setActiveTab] = useState("entity");
+
+  return (
+    <Section>
+      <SectionHeader>
+        {/* <Title text={`${tag} orders by`} /> */}
+        <Typography variant="subtitle2Medium" color="text.darker">
+          {`${tag} orders by`}
+        </Typography>
+        <Typography variant="body1Regular" color="text.main">
+          Click on a {activeTab === "entity" ? entityLabel : "category"} to see
+          its orders details below
+        </Typography>
+        {/* <Subtitle>
+          Click on a {activeTab === "entity" ? entityLabel : "category"} to see
+          its orders details below
+        </Subtitle> */}
+      </SectionHeader>
+      <TabsContainer>
+        <Tab
+          active={activeTab === "entity"}
+          onClick={() => setActiveTab("entity")}
+        >
+          {entityLabel === "cost centers" ? "Cost centers" : "Clients"}
+        </Tab>
+        <Divider orientation="vertical" flexItem />
+        <Tab
+          active={activeTab === "category"}
+          onClick={() => setActiveTab("category")}
+        >
+          Categories
+        </Tab>
+      </TabsContainer>
+      <SectionBody
+        length={
+          activeTab === "entity" ? entityData?.length : categoryData?.length
+        }
+      >
+        <ClickableProgressBarList
+          data={activeTab === "entity" ? entityData : categoryData}
+          onSearchTableTextChange={onSearchTableTextChange}
+          setShouldScrollToTable={setShouldScrollToTable}
+        />
+      </SectionBody>
+    </Section>
+  );
+};
+
+export { TabbedProgressSection };
+
+import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 import {
   QUICK_WINS_CONFIG_MAP,
   RISK_CONFIG_MAP,
   WITHDRAWAL_CONFIG_MAP,
   FUNNEL_BOTTLENECK_CONFIG_MAP,
   RECRUITER_OVERLOAD_CONFIG_MAP,
-  TIMELINE_CONFIG_MAP
-} from "./apiBuilders"
+  TIMELINE_CONFIG_MAP,
+} from "./apiBuilders";
+import { Divider, Typography } from "@mui/material";
 
 export const WIDGETS_CONFIG_MAP = {
   "Quick Win": QUICK_WINS_CONFIG_MAP,
-  "Risk": RISK_CONFIG_MAP,
-  "Withdrawal": WITHDRAWAL_CONFIG_MAP,
+  Risk: RISK_CONFIG_MAP,
+  Withdrawal: WITHDRAWAL_CONFIG_MAP,
   "Funnel Bottleneck": FUNNEL_BOTTLENECK_CONFIG_MAP,
   "Recruiter Overload": RECRUITER_OVERLOAD_CONFIG_MAP,
-  "Timeline": TIMELINE_CONFIG_MAP
-}
-
+  Timeline: TIMELINE_CONFIG_MAP,
+};
 
 export const getOverviewWidget = ({ dashboards, insight }) => {
   const tag = JSON.parse(insight.Tags)?.[0]
@@ -34,18 +97,20 @@ export const getOverviewWidget = ({ dashboards, insight }) => {
   return {
     ...detailedInsightsWidget,
     ...WIDGETS_CONFIG_MAP[tag],
-    config: WIDGETS_CONFIG_MAP[tag]?.config || WIDGETS_CONFIG_MAP[tag].getConfig(insight)
-  }
-}
+    config:
+      WIDGETS_CONFIG_MAP[tag]?.config ||
+      WIDGETS_CONFIG_MAP[tag].getConfig(insight),
+  };
+};
 
 export const getTimelineWidget = ({ dashboards }) => {
   const timelineWidget = dashboards?.find(dashboard => dashboard.widgetId.startsWith(WIDGETS_CONFIG_MAP["Timeline"].identifierKey))
   return {
     ...timelineWidget,
     ...WIDGETS_CONFIG_MAP["Timeline"],
-    config: WIDGETS_CONFIG_MAP["Timeline"]?.config
-  }
-}
+    config: WIDGETS_CONFIG_MAP["Timeline"]?.config,
+  };
+};
 
 export const buildPayload = ({
   filters,
@@ -64,82 +129,66 @@ export const buildPayload = ({
 }
 
 export const constructEntityProgressBarList = ({ insight }) => {
-  if (!insight) return []
-  const key = insight?.Category === "client" ? "Cost Center Order Map" : "Client Order Map"
-  const entities = JSON.parse(insight[key])
-  const total = Object.values(entities).reduce((acc, curr) => acc + curr, 0)
+  if (!insight) return [];
+  const key =
+    insight?.Category === "client"
+      ? "Cost Center Order Map"
+      : "Client Order Map";
+  const entities = JSON.parse(insight[key]);
+  const total = Object.values(entities).reduce((acc, curr) => acc + curr, 0);
 
-  const progressBarList = Object.keys(entities).map(entity => ({
+  const progressBarList = Object.keys(entities).map((entity) => ({
     name: entity.toLocaleLowerCase(),
     value: (entities[entity] / total) * 100,
     displayValue: entities[entity],
-    color: "#649EF5"
-  }))
+    color: "#649EF5",
+  }));
 
-  return progressBarList.sort((a, b) => b.value - a.value)
-}
+  return progressBarList.sort((a, b) => b.value - a.value);
+};
 
 export const constructCategoriesProgressBarList = ({ insight }) => {
-  if (!insight) return []
-  const categories = JSON.parse(insight["Job Categories Affeted"])
-  const total = Object.values(categories).reduce((acc, curr) => acc + curr, 0)
+  if (!insight) return [];
+  const categories = JSON.parse(insight["Job Categories Affeted"]);
+  const total = Object.values(categories).reduce((acc, curr) => acc + curr, 0);
 
-  const progressBarList = Object.keys(categories).map(category => ({
+  const progressBarList = Object.keys(categories).map((category) => ({
     name: category,
     value: (categories[category] / total) * 100,
     displayValue: categories[category],
-    color: "#649EF5"
-  }))
+    color: "#649EF5",
+  }));
 
-  return progressBarList.sort((a, b) => b.value - a.value)
-}
+  return progressBarList.sort((a, b) => b.value - a.value);
+};
 
-export const constructSections = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
-  if (!insight) return []
-  const tag = JSON.parse(insight.Tags)?.[0]
-  const category = insight?.Category
-  const entity = category === "client" ? "cost centers" : "clients"
-  const entityHeader = `${tag} orders by ${entity}`
-  const entitySubheader = `Click on a ${entity} to see its orders details below`
-  const jobCategoriesProgressList = constructCategoriesProgressBarList({ insight })
-  const categorySection = (
-    <Section>
-      <SectionHeader>
-        <Title text={`${tag} orders by categories`} />
-        <Subtitle>Click on a category to see its orders details below</Subtitle>
-      </SectionHeader>
-      <SectionBody length={jobCategoriesProgressList.length}>
-        <ClickableProgressBarList
-          data={jobCategoriesProgressList}
-          onSearchTableTextChange={onSearchTableTextChange}
-          setShouldScrollToTable={setShouldScrollToTable}
-        />
-      </SectionBody>
-    </Section>
-  )
-  switch (tag) {
-    default: {
-      const entityProgressBarList = constructEntityProgressBarList({ insight })
-      const entitySection = (
-        <Section>
-          <SectionHeader>
-            <Title text={entityHeader} />
-            <Subtitle>{entitySubheader}</Subtitle>
-          </SectionHeader>
-          <SectionBody length={entityProgressBarList.length}>
-            <ClickableProgressBarList
-              data={entityProgressBarList}
-              onSearchTableTextChange={onSearchTableTextChange}
-              setShouldScrollToTable={setShouldScrollToTable}
-            />
-          </SectionBody>
-        </Section>
-      )
-      return [
-        entitySection,
-        categorySection,
-      ]
-    }
+export const constructSections = ({
+  insight,
+  onSearchTableTextChange,
+  setShouldScrollToTable,
+}) => {
+  if (!insight) return [];
+  const tag = insight.tag;
+  const category = insight?.Category;
+  const entityLabel = category === "client" ? "cost centers" : "clients";
 
-  }
-}
+  const entityProgressBarList = constructEntityProgressBarList({ insight });
+  const jobCategoriesProgressList = constructCategoriesProgressBarList({
+    insight,
+  });
+
+  // Return single tabbed section that combines entity and category views
+  const tabbedSection = (
+    <TabbedProgressSection
+      key="tabbed-section"
+      tag={tag}
+      entityData={entityProgressBarList}
+      categoryData={jobCategoriesProgressList}
+      entityLabel={entityLabel}
+      onSearchTableTextChange={onSearchTableTextChange}
+      setShouldScrollToTable={setShouldScrollToTable}
+    />
+  );
+
+  return [tabbedSection];
+};

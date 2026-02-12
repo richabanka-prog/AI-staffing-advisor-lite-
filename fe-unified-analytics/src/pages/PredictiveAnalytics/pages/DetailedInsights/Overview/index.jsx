@@ -1,4 +1,4 @@
-import { Fragment, useMemo } from 'react';
+import { Fragment, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -10,7 +10,7 @@ import {
   Sections,
   EmptyContainer,
   OverviewWrapper,
-} from './styles';
+} from "./styles";
 
 import Title from '../../../../../components/common/Title';
 import Loader from '../../../../../components/common/Loader';
@@ -37,12 +37,10 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
     }))
   );
 
-  const {
-    globalFilters,
-  } = useGlobalFiltersStore(
+  const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
-    }))
+    })),
   );
 
   const {
@@ -64,9 +62,13 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
   }, [JSON.stringify(widgetList), insight])
 
   const sections = useMemo(() => {
-    if (!insight) return []
-    return constructSections({ insight, onSearchTableTextChange, setShouldScrollToTable })
-  }, [insight, onSearchTableTextChange, setShouldScrollToTable])
+    if (!insight) return [];
+    return constructSections({
+      insight,
+      onSearchTableTextChange,
+      setShouldScrollToTable,
+    });
+  }, [insight, onSearchTableTextChange, setShouldScrollToTable]);
 
   const {
     data: { data: { data: analytics = [] } = {} } = {},
@@ -98,45 +100,85 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
 
   return (
     <OverviewContainer>
-      {
-        (!isDetailedInsightsLoading && !isTimelineLoading && !!analytics?.length) && (
+      {!isDetailedInsightsLoading &&
+        !isTimelineLoading &&
+        !!analytics?.length && (
           <OverviewWrapper fullRow={!!overviewWidget?.fullRow}>
             <WidgetContainer fullRow={!!overviewWidget?.fullRow}>
-              <overviewWidget.Component data={analytics} config={overviewWidget.config} insight={insight} />
+              <overviewWidget.Component
+                data={analytics}
+                config={overviewWidget.config}
+                insight={insight}
+              />
             </WidgetContainer>
             <Sections fullRow={!!overviewWidget?.fullRow}>
-              {
-                sections?.map((Section, index) => (
-                  <Fragment key={index}>
-                    {Section}
-                  </Fragment>
-                ))
-              }
+              {sections?.map((Section, index) => (
+                <Fragment key={index}>{Section}</Fragment>
+              ))}
             </Sections>
           </OverviewWrapper>
-        )
-      }
-      {
-        (!isTimelineLoading && !isDetailedInsightsLoading && !!timeline?.length) && (
-          <timelineWidget.Component data={timeline} config={timelineWidget?.config} />
-        )
-      }
-      {
-        isDetailedInsightsLoading && (
-          <EmptyContainer>
-            <Loader size="medium" />
-          </EmptyContainer>
-        )
-      }
-      {
-        !isDetailedInsightsLoading && !analytics?.length && (
-          <EmptyContainer>
-            <EmptyStateWithSVG />
-          </EmptyContainer>
-        )
-      }
+        )}
+      <TopRow>
+        <TopCol>
+          <Icon name="building" />
+          <TextContainer>
+            {/* <TopLabel> */}
+            <Typography variant="subtitle2Regular" color="text.main">
+              {insight.Category === "client" ? "Cost centers" : "Clients"}
+            </Typography>
+            {/* </TopLabel> */}
+            <Typography variant="body1Regular" color="text.darker">
+              {entityAffected}
+            </Typography>
+          </TextContainer>
+        </TopCol>
+        <span style={{ width: "1px", height: "50%", background: "#E2E8F0" }} />
+        <TopCol>
+          <Icon name="building" />
+          <TextContainer>
+            <Typography variant="subtitle2Regular" color="text.main">
+              Order categories
+            </Typography>
+            <Typography variant="body1Regular" color="text.darker">
+              {Object.keys(jobCategoriesAffected).length} order categories
+              affected
+            </Typography>
+          </TextContainer>
+        </TopCol>
+        <span style={{ width: "1px", height: "50%", background: "#E2E8F0" }} />
+        <TopCol>
+          <Icon name="CRM__hire" />
+          <TextContainer>
+            <Typography variant="subtitle2Regular" color="text.main">
+              Orders
+            </Typography>
+            <Typography variant="body1Regular" color="text.darker">
+              {orders?.length} orders affected{" "}
+              {totalOrders ? `(out of ${totalOrders})` : ""}
+            </Typography>
+          </TextContainer>
+        </TopCol>
+      </TopRow>
+      {!isTimelineLoading &&
+        !isDetailedInsightsLoading &&
+        !!timeline?.length && (
+          <timelineWidget.Component
+            data={timeline}
+            config={timelineWidget?.config}
+          />
+        )}
+      {isDetailedInsightsLoading && (
+        <EmptyContainer>
+          <Loader size="medium" />
+        </EmptyContainer>
+      )}
+      {!isDetailedInsightsLoading && !analytics?.length && (
+        <EmptyContainer>
+          <EmptyStateWithSVG />
+        </EmptyContainer>
+      )}
     </OverviewContainer>
   );
-}
+};
 
 export default Overview;
