@@ -172,6 +172,7 @@ function MainApp() {
     hierarchy,
     views,
     weekStartForAccounts,
+    demoAccounts,
     setApiDashboards,
     setApiDurationTimer,
     setIsFirstLoad,
@@ -827,6 +828,11 @@ function MainApp() {
     messageId: searchParams.get("messageId")
   }
 
+  const conversationChatbotAPIVersion = (() => {
+    if (!demoAccounts?.length || !globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return "v1";
+    return demoAccounts.includes(globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ? "v4" : "v1";
+  })()
+
   return (
     <MainAppContainer>
       <Wrapper isSidebarExpanded={isSidebarExpanded}>
@@ -849,6 +855,7 @@ function MainApp() {
             messageId: convAiRedirectParams?.messageId || ""
           } : null
           }
+          apiVersion={conversationChatbotAPIVersion}
           entityFilters={{
             "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
             "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
