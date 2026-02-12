@@ -287,6 +287,10 @@ const PredictiveAnalytics = () => {
     return ["132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
+  const isAvionteDummyClient = useMemo(() => {
+    return ["10df07ef-6dff-4219-98ce-5064f8d6ebb3"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+  })
+
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
@@ -461,12 +465,8 @@ const PredictiveAnalytics = () => {
               </SettingPersonaWrapper>
             </TabsContainer>
             <Body>
-              {(isAdecco ||
-                isAMS ||
-                isKelly ||
-                isDemo ||
-                isInnerGroup ||
-                isVitaliaHealth) && (
+              {
+                (isAdecco || isAMS || isKelly || isDemo || isInnerGroup || isVitaliaHealth || isAvionteDummyClient) && (
                   <Routes>
                     <Route
                       path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
@@ -596,13 +596,10 @@ const PredictiveAnalytics = () => {
                     />
                     <Route path="*" element={<Navigate to="/404" />} />
                   </Routes>
-                )}
-              {!isAdecco &&
-                !isAMS &&
-                !isKelly &&
-                !isDemo &&
-                !isInnerGroup &&
-                !isVitaliaHealth && (
+                )
+              }
+              {
+                (!isAdecco && !isAMS && !isKelly && !isDemo && !isInnerGroup && !isVitaliaHealth && !isAvionteDummyClient) && (
                   <EmptyContainer>
                     <h1>
                       Predictive analytics is not available for this
