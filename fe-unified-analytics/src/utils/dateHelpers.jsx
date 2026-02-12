@@ -81,10 +81,40 @@ export const formatDateWithTimeFilter = ({
 export const parseSeconds = (secondsValue) => {
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
-  return `${hours !== "00" ? hours + "h " : ""}${mins}m  ${seconds}s`
+  const h = parseInt(hours, 10);
+  const m = parseInt(mins, 10);
+  const s = parseInt(seconds, 10);
+  return `${h > 0 ? h + "h " : ""}${m > 0 ? m + "m " : ""}${s}s`;
 }
 
-export const parseSecondsForLabel = (secondsValue) => {
-  if (secondsValue <= 60) return `${parseInt(secondsValue)}s`
+export const parseSecondsForLabel = (secondsValue, decimalPlaces = 0) => {
+  if (secondsValue <= 60) return `${parseFloat(secondsValue).toFixed(decimalPlaces)}s`
   return parseSeconds(secondsValue)
+}
+
+export const parseMinutesForLabel = (minutesValue) => {
+  if(minutesValue <= 60) return `${(parseSecondsForLabel(minutesValue * 60))}`
+  return `${parseInt(minutesValue / 60)}h ${parseInt(minutesValue % 60)}m`
+}
+
+export const parseDaysForLabel = (daysValue) => {
+  if (daysValue === null || daysValue === undefined) return "-";
+  
+  const days = parseFloat(daysValue);
+  
+  if (days < 1) {
+    const hours = Math.round(days * 24);
+    return hours === 1 ? `${hours} hour` : `${hours} hours`;
+  }
+  
+  const wholeDays = Math.floor(days);
+  const remainingHours = Math.round((days - wholeDays) * 24);
+  
+  if (remainingHours === 0) {
+    return wholeDays === 1 ? `${wholeDays} day` : `${wholeDays} days`;
+  }
+  const daysLabel = wholeDays === 1 ? `${wholeDays} day` : `${wholeDays} days`;
+  const hoursLabel = remainingHours === 1 ? `${remainingHours} hour` : `${remainingHours} hours`;
+  
+  return `${daysLabel} ${hoursLabel}`;
 }

@@ -18,6 +18,8 @@ export const Header = styled.div`
 export const TitleContainer = styled.div`
   display: flex;
   align-items: center;
+  position: relative;
+  z-index: 3;
   gap: 1rem;
 
   .Demographic__label {
@@ -33,6 +35,8 @@ export const TitleContainer = styled.div`
 
 export const Body = styled.div`
   flex: 1;
+  display: flex;
+  justify-content: center;
 `;
 
 export const Footer = styled.div`
@@ -82,6 +86,7 @@ export const ContentContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 2rem;
+  margin-top: 1rem;
 `
 export const ChartContainer = styled.div`
 `;

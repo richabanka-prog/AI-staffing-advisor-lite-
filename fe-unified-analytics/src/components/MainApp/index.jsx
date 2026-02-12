@@ -115,6 +115,9 @@ import {
   PREDICTIVE_ANALYTICS_ROUTE,
   APPLY_ANALYTICS_ROUTE,
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
+  CHATBOT_ANALYTICS_ROUTE,
+  PUBLISHER_ANALYTICS_ROUTE,
+  HIRING_ANALYTICS_ROUTE,
 } from "../../constants/AppRoutes";
 import {
   useFetchAccessToken,
@@ -138,6 +141,7 @@ import { CONVERSATIONAL_BOT_ID } from "../../constants/Environment";
 import ApplyAnalytics from "../../pages/ApplyAnalytics";
 import { getAccessToken } from "../../services/apis";
 import { logoutAndValidate } from "../../helpers/authHelper";
+import ChatbotAnalytics from "../../pages/ChatbotAnalytics";
 
 const JobFeedInjestion = lazy(() => import("../../pages/JobFeedInjestion"));
 const MediaPlanner = lazy(() => import("../../modules/mediaplanner"));
@@ -168,6 +172,7 @@ function MainApp() {
     hierarchy,
     views,
     weekStartForAccounts,
+    demoAccounts,
     setApiDashboards,
     setApiDurationTimer,
     setIsFirstLoad,
@@ -187,7 +192,11 @@ function MainApp() {
     setDetailedInsightsFigmaLinks,
     setFilterWidgetApiKey,
     setCanUpdatePredictiveAnalyticsSettings,
-    setReports
+    setReports,
+    setPredictiveAnalyticsPermissions,
+    setDemoAccounts,
+    setDemoDashboards,
+    setShowInsights
   } = useGlobalDataStore();
 
   const {
@@ -359,14 +368,18 @@ function MainApp() {
       setAdditionalDashboards(userMetadata.additionalDashboards);
       setShowMarketInsights(userMetadata?.showMarketInsights);
       setShowCompetitorInsights(userMetadata?.showCompetitorInsights);
+      setShowInsights(userMetadata?.showInsights);
       setAccountCount(userMetadata?.accountCount || 0);
       setWeekStartForAccounts(userMetadata?.weekStartDays);
       setIsDemoDashboard(!!userMetadata?.isDemoDashboard);
       setDetailedInsightsFigmaLinks(userMetadata?.detailedInsightsFigmaLinks || {});
       setApiDashboards(userMetadata?.apiDashboards || {})
+      setPredictiveAnalyticsPermissions(userMetadata?.predictiveAnalyticsPermissions || [])
       setFilterWidgetApiKey(userMetadata?.filterWidgetApiKey || "")
       setCanUpdatePredictiveAnalyticsSettings(userMetadata?.canUpdatePredictiveAnalyticsSettings || false)
       setReports(userMetadata?.reports || [])
+      setDemoAccounts(userMetadata?.demoAccounts || [])
+      setDemoDashboards(userMetadata?.demoApiDashboards || {})
     }
     if (
       !!userMetadata &&
@@ -688,8 +701,11 @@ function MainApp() {
   const isNavbarFilterVisible = useMemo(() => {
     if (!dashboards || !hierarchy) return false;
     if (location.pathname === SCHEDULES_ROUTE) return false;
+    if (location.pathname === HIRING_ANALYTICS_ROUTE) return false;
+    if (location.pathname === PUBLISHER_ANALYTICS_ROUTE) return false;
     if (!!hierarchy && isCurrentDashboardUADashboard) return true;
     if (location.pathname === UPGRADE_ROUTE) return true;
+    if (location.pathname === CHATBOT_ANALYTICS_ROUTE) return true;
     return false;
   }, [dashboards, hierarchy, isCurrentDashboardUADashboard, location]);
 
@@ -812,6 +828,11 @@ function MainApp() {
     messageId: searchParams.get("messageId")
   }
 
+  const conversationChatbotAPIVersion = (() => {
+    if (!demoAccounts?.length || !globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) return "v1";
+    return demoAccounts.includes(globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]) ? "v4" : "v1";
+  })()
+
   return (
     <MainAppContainer>
       <Wrapper isSidebarExpanded={isSidebarExpanded}>
@@ -834,6 +855,7 @@ function MainApp() {
             messageId: convAiRedirectParams?.messageId || ""
           } : null
           }
+          apiVersion={conversationChatbotAPIVersion}
           entityFilters={{
             "ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID] || "",
             "SUB_ACCOUNT": globalFilters?.[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
@@ -991,6 +1013,10 @@ function MainApp() {
                 <CareerAndJobSite localWidgetFilters={localWidgetFilters} />
               }
             />
+            <Route
+              path={CHATBOT_ANALYTICS_ROUTE}
+              element={<ChatbotAnalytics />}
+            />
             <Route path={ERROR_ROUTE} element={<ErrorPage />} />
             <Route
               path={ROADMAP_ROUTE}
@@ -1012,6 +1038,7 @@ function MainApp() {
                 <MainContent
                   isCurrentDashboardUADashboard={isCurrentDashboardUADashboard}
                   onAdvancedFilterChange={onAdvancedFilterChange}
+                  onCopilotOpen={() => toggleChatbot(!isChatbotOpen)}
                 />
               }
             />

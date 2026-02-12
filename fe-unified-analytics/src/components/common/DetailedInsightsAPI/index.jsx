@@ -17,7 +17,7 @@ import WidgetLoader from '../WidgetLoader';
 import { alert } from '../Toast';
 
 import { useFetchWidgetData } from '../../../api/detailedInsights';
-import { useGlobalDataStore } from '../../../stores/global';
+import { useGlobalDataStore, useGlobalFiltersStore } from '../../../stores/global';
 import {
   buildFilterPayload,
   buildPayload,
@@ -32,7 +32,7 @@ import { downloadWidget } from '../../../services/apis';
 import Mixpanel from '../../../services/MixPanel';
 import { useFetchProgrammaticWidgetsData } from '../../../api/programmatic';
 import { MAIN_WIDGET_IDENTIFIER as HIRING_FUNNEL_WIDGET_IDENTIFIER } from './apiBuilders/HiringFunnel';
-import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY } from '../../../constants/AppConstants';
+import { PROGRAMMATIC_IDENTIFIERS, MIXPANEL_ATTRIBUTES_KEY, LOOKER_FILTER_KEYS } from '../../../constants/AppConstants';
 
 const DetailedInsightsAPI = ({
   filters,
@@ -47,13 +47,20 @@ const DetailedInsightsAPI = ({
 
   const {
     apiDashboards,
-    filterWidgetApiKey
+    filterWidgetApiKey,
+    demoDashboards,
+    demoAccounts
   } = useGlobalDataStore(
     useShallow((state) => ({
       apiDashboards: state.apiDashboards,
-      filterWidgetApiKey: state.filterWidgetApiKey
+      filterWidgetApiKey: state.filterWidgetApiKey,
+      demoDashboards: state.demoDashboards,
+      demoAccounts: state.demoAccounts
     }))
   );
+  const { globalFilters } = useGlobalFiltersStore(useShallow((state) => ({
+    globalFilters: state.globalFilters
+  })))
 
   const combinedFilters = useMemo(() => {
     if (!widgetFilters) return null
@@ -101,11 +108,15 @@ const DetailedInsightsAPI = ({
   })()
 
   const widgets = useMemo(() => {
-    const mainWidget = apiDashboards?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId))
+    const accountId = globalFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID];
+    const isDemoAccount = demoAccounts?.includes(accountId);
+    const dbs = isDemoAccount ? demoDashboards : apiDashboards;
+    
+    const mainWidget = dbs?.programmatic?.main?.find(item => item.widgetId.startsWith(dashboardId))
     const widgetList = mainWidget?.detailedInsights || []
     const widgetMap = getOrderedWidgets(widgetList)
     return widgetMap
-  }, [apiDashboards])
+  }, [apiDashboards, demoDashboards, demoAccounts, globalFilters, dashboardId])
 
   const configs = useMemo(() => {
     if (!widgets?.length) return []

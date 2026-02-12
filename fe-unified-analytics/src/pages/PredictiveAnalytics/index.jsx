@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 import {
   useSearchParams,
@@ -19,6 +19,8 @@ import {
   Tab,
   Body,
   EmptyContainer,
+  TabsWrapper,
+  SettingPersonaWrapper,
 } from "./styles";
 
 import Analytics from "./pages/Analytics";
@@ -29,7 +31,8 @@ import Subheader from "../../components/common/Subheader";
 import Overview from "./pages/Overview";
 import Nav from "../Reports/Nav";
 import Icon from "../../components/common/Icon";
-
+import PersonaSelectionDropdown from "./pages/Overview/components/PersonaSelectionDropdown";
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import {
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE,
   PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER,
@@ -47,21 +50,34 @@ import {
   AMS_SUBACCOUNT_ID,
   AMS_CLIENT_ID,
   KELLY_CLIENT_ID,
-  LOOKER_FILTER_KEYS
+  LOOKER_FILTER_KEYS,
+  EMAIL_LS_KEY
 } from "../../constants/AppConstants";
-import { useFetchPredictiveAnalyticsDateRange, useFetchPredictiveAnalyticsSuggestions } from "../../api/predictiveAnalytics";
+import {
+  useFetchPredictiveAnalyticsDateRange,
+  useFetchPredictiveAnalyticsSuggestions,
+  useFetchPredictiveAnalyticsWidgetsData
+} from "../../api/predictiveAnalytics";
 import { buildDateRangePayload, buildSuggestionsPayload, getAdvancedFilterOptions } from "./pages/Analytics/helpers";
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers";
+import { WIDGETS_CONFIG_MAP, buildPayload } from "./pages/Overview/helpers";
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const {
-    canUpdatePredictiveAnalyticsSettings
+    username,
+    apiDashboards,
+    canUpdatePredictiveAnalyticsSettings,
+    predictiveAnalyticsPermissions
   } = useGlobalDataStore(
     useShallow((state) => ({
+      username: state.username,
+      apiDashboards: state.apiDashboards,
       canUpdatePredictiveAnalyticsSettings: state.canUpdatePredictiveAnalyticsSettings,
+      predictiveAnalyticsPermissions: state.predictiveAnalyticsPermissions,
     }))
   );
 
@@ -81,7 +97,11 @@ const PredictiveAnalytics = () => {
   const [selectedView, toggleSelectedView] = useState(null);
   const [analyticsAdvancedFilters, setAnalyticsAdvancedFilters] = useState([]);
   const [insightsAdvancedFilters, setInsightsAdvancedFilters] = useState([]);
-
+  const [selectedPersonaType, setSelectedPersonaType] = useState('ta_lead');
+  const [selectedPersona, setSelectedPersona] = useState(null);
+  const [showPersonaSelectionDropdown, setShowPersonaSelectionDropdown] = useState(true);
+  const [PersonalLabel, setPersonaLabel] = useState('Leadership View');
+  const hasInitializedPersonaRef = useRef(false);
   const {
     data: { data: suggestions = {} } = {},
     isLoading: isSuggestionsLoading
@@ -93,6 +113,87 @@ const PredictiveAnalytics = () => {
     isLoading: isDateRangeLoading
   } =
     useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
+
+  // Find manager/recruiter data widgets from apiDashboards
+  const dataWidgets = useMemo(() => {
+    const managerDashboard = apiDashboards?.predictiveAnalytics?.managerDashboard || [];
+    const recruiterDashboard = apiDashboards?.predictiveAnalytics?.recruiterDashboard || [];
+    const allWidgets = [...managerDashboard, ...recruiterDashboard];
+
+    const managerDataWidget = allWidgets.find(
+      (w) => w.widgetId?.startsWith("predictive_analytics_recruiter_manager_data")
+    );
+    const recruiterDataWidget = allWidgets.find(
+      (w) => w.widgetId?.startsWith("predictive_analytics_recruiter_data")
+    );
+
+    const widgets = [];
+
+    if (managerDataWidget) {
+      // Get identifier without _pre_prod suffix
+      const identifier = managerDataWidget.widgetId?.replace(/_pre_prod$/, "");
+      const config = WIDGETS_CONFIG_MAP[identifier] || WIDGETS_CONFIG_MAP["predictive_analytics_recruiter_manager_data"];
+      if (config) {
+        widgets.push({ ...managerDataWidget, ...config, widgetId: managerDataWidget.widgetId, dataType: 'manager' });
+      }
+    }
+
+    if (recruiterDataWidget) {
+      // Get identifier without _pre_prod suffix
+      const identifier = recruiterDataWidget.widgetId?.replace(/_pre_prod$/, "");
+      const config = WIDGETS_CONFIG_MAP[identifier] || WIDGETS_CONFIG_MAP["predictive_analytics_recruiter_data"];
+      if (config) {
+        widgets.push({ ...recruiterDataWidget, ...config, widgetId: recruiterDataWidget.widgetId, dataType: 'recruiter' });
+      }
+    }
+
+    return widgets;
+  }, [apiDashboards]);
+
+  // Fetch manager/recruiter data from API
+  const dataWidgetResponses = useFetchPredictiveAnalyticsWidgetsData(
+    buildPayload({
+      filters: globalFilters,
+      widgets: dataWidgets,
+      enabled: dataWidgets.length > 0,
+    })
+  );
+
+  // Transform API responses to dropdown format - Managers
+  const managers = useMemo(() => {
+    const managerWidgetIndex = dataWidgets.findIndex((w) => w.dataType === 'manager');
+    if (managerWidgetIndex === -1) return [];
+
+    const response = dataWidgetResponses[managerWidgetIndex];
+    if (response?.isLoading || !response?.data) return [];
+
+    const data = response?.data?.data?.data || [];
+
+    return data.map((item) => ({
+      manager_id: item["Manager ID"],
+      manager_name: item["Manager Name"],
+      email: item["Manager Email"],
+      clientId: item["Client ID"],
+    }));
+  }, [dataWidgetResponses, dataWidgets]);
+
+  // Transform API responses to dropdown format - Recruiters
+  const recruiters = useMemo(() => {
+    const recruiterWidgetIndex = dataWidgets.findIndex((w) => w.dataType === 'recruiter');
+    if (recruiterWidgetIndex === -1) return [];
+
+    const response = dataWidgetResponses[recruiterWidgetIndex];
+    if (response?.isLoading || !response?.data) return [];
+
+    const data = response?.data?.data?.data || [];
+
+    return data.map((item) => ({
+      id: item["Recruiter ID"],
+      name: item["Recruiter Name"],
+      email: item["Recruiter Email"],
+      clientId: item["Client ID"],
+    }));
+  }, [dataWidgetResponses, dataWidgets]);
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions({ suggestions, allSuggestions: suggestions, advancedFilters: analyticsAdvancedFilters })
@@ -126,12 +227,19 @@ const PredictiveAnalytics = () => {
   }, [globalFilters])
 
   const isInnerGroup = useMemo(() => {
-    return ["255610aa-b5b5-4847-811a-06f0561ef177"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
+    return ["255610aa-b5b5-4847-811a-06f0561ef177", "132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
 
   const isVitaliaHealth = useMemo(() => {
     return ["132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
   }, [globalFilters])
+
+  const handlePersonaSelect = (personaType, persona) => {
+    setSelectedPersonaType(personaType);
+    setSelectedPersona(persona);
+    
+    // Add any additional logic needed when persona changes
+  };
 
   useEffect(() => {
     if (!!clientDateRange?.length) {
@@ -150,17 +258,90 @@ const PredictiveAnalytics = () => {
     }
   }, [JSON.stringify(clientDateRange)])
 
+
+  const USER_PERSONA_PERMISSION_MAP = {
+    "predictive_analytics_ta_lead_access":'ta_lead',
+    "predictive_analytics_manager_access":'manager',
+    "predictive_analytics_recruiter_access":'recruiter',
+  }
+  const PERSONA_LABEL_MAP = {
+    "ta_lead":'Leadership View',
+    "manager":'Manager View',
+    "recruiter":'Recruiter View'
+  }
+  
+  useEffect(() => {
+    // Only run initialization once
+    if (hasInitializedPersonaRef.current) return;
+    
+    if (predictiveAnalyticsPermissions?.length > 0 && predictiveAnalyticsPermissions?.length < 3) {
+      const permissions = predictiveAnalyticsPermissions;
+      const userEmail = getItemFromLocalStorage(EMAIL_LS_KEY);
+      
+      let personaType = null;
+      permissions.forEach(permission => {
+        if (USER_PERSONA_PERMISSION_MAP[permission]) {
+          personaType = USER_PERSONA_PERMISSION_MAP[permission];
+         
+        }
+      });
+      // Find the user's ID from recruiters or managers list based on persona type and email
+      let personaId = '';
+      if(personaType === 'recruiter' && recruiters?.length === 0) return;
+      if(personaType === 'manager' && managers?.length === 0) return;
+      if (personaType === 'recruiter') {
+        const matchingRecruiter = recruiters.find(r => r.email?.toLowerCase() === userEmail?.toLowerCase());
+        personaId = matchingRecruiter?.id || '';
+      } else if (personaType === 'manager') {
+        const matchingManager = managers?.find(m => m.email?.toLowerCase() === userEmail?.toLowerCase());
+        personaId = matchingManager?.manager_id || '';
+      }
+      // Only mark as initialized when we have the ID (lists are loaded)
+      if (personaId) {
+        hasInitializedPersonaRef.current = true;
+       
+      }
+      if(personaType === "ta_lead"){
+        setSelectedPersona(null);
+      } 
+      else{
+        setSelectedPersona({ 
+          id: personaId,
+          email: userEmail, 
+          name: username 
+        });
+      }  
+      setSelectedPersonaType(personaType);
+      setPersonaLabel(PERSONA_LABEL_MAP[personaType]);
+      setShowPersonaSelectionDropdown(false);
+    } else if (predictiveAnalyticsPermissions?.length >= 3) {
+      // For 3 permissions, mark as initialized immediately
+      hasInitializedPersonaRef.current = true;
+      setSelectedPersona(null);
+      setSelectedPersonaType('ta_lead');
+      setPersonaLabel('Leadership View');
+      setShowPersonaSelectionDropdown(true);
+    }
+  }, [predictiveAnalyticsPermissions , recruiters , managers])
   return (
     <PredictiveAnalyticsContainer>
       {
         (!isDetailedInsightsOpen && !isSettings) && (
           <>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' ,  }}>
             <Subheader
-              title="Predictive Analytics"
+              // title="Predictive Analytics"
+              title="AI Talent Advisor"
               showSaveSchedule={false}
               showDatepicker={false}
             />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' , backgroundColor: '#E2E8F0', padding: '8px 12px', borderRadius: '16px'}}>
+              <PersonOutlineOutlinedIcon style={{ fontSize: '16px', color:"#3D4759" }} />
+              <span style={{ fontSize: '14px', fontWeight: '500' , color:"#3D4759" }}>{PersonalLabel}</span>
+            </div>
+            </div>
             <TabsContainer>
+              <TabsWrapper>
               {
                 TABS.map((tab, index) => (
                   <Tab
@@ -180,12 +361,29 @@ const PredictiveAnalytics = () => {
                   </Tab>
                 ))
               }
+              </TabsWrapper>
+              <SettingPersonaWrapper>
+              {
+                // activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
+                  isInnerGroup && showPersonaSelectionDropdown && (
+
+                  // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
+                    <PersonaSelectionDropdown
+                      recruiters={recruiters}
+                      managers={managers}
+                      onSelect={handlePersonaSelect}
+                      selectedPersonaType={selectedPersonaType}
+                      selectedPersona={selectedPersona}
+                    />
+                  // </div>
+                )
+              }
               {
                 !!canUpdatePredictiveAnalyticsSettings && (
                   <Tab
-                    style={{
-                      marginLeft: "auto",
-                    }}
+                    // style={{
+                    //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
+                    // }}
                     isActive={isSettings}
                     onClick={() => {
                       const params = Object.fromEntries([...searchParams]);
@@ -207,6 +405,7 @@ const PredictiveAnalytics = () => {
                   </Tab>
                 )
               }
+              </SettingPersonaWrapper>
             </TabsContainer>
             <Body>
               {
@@ -214,6 +413,8 @@ const PredictiveAnalytics = () => {
                   <Routes>
                     <Route path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER} element={
                       <Overview
+                        selectedPersonaType={selectedPersonaType}
+                        selectedPersona={selectedPersona}
                         onDetailedInsights={(insight) => {
                           if (insight) {
                             setInsightData(insight)

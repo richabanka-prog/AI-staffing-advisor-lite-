@@ -1,4 +1,4 @@
-import JobHealthDistribution from "../../../../../widgets/PredicticeAnalytics/overview/JobHealthDistribution";
+import JobHealthDistribution from "../../../../../widgets/PredictiveAnalytics/overview/JobHealthDistribution";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [

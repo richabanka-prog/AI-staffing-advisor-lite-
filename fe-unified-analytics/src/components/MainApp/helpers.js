@@ -16,7 +16,8 @@ import {
   MARKET_INSIGHTS_IDENTIFIERS,
   COMPETITOR_INSIGHTS_IDENTIFIERS,
   SOCIAL_ANALYTICS_IDENTIFIERS,
-  PREDICTIVE_ANALYTICS_IDENTIFIERS
+  PREDICTIVE_ANALYTICS_IDENTIFIERS,
+  CHATBOT_ANALYTICS_IDENTIFIERS
 } from "../../constants/AppConstants"
 import {
   REPORTS_TABS
@@ -53,7 +54,8 @@ export const processHierarchyData = (hierarchyData, products) => {
   const jobSite = hierarchyData.find(item => item.data.config.url.includes(JOB_SITE_IDENTIFIERS.apiIdentifierKey))
   const socialAnalytics = hierarchyData.find(item => item.data.config.url.includes(SOCIAL_ANALYTICS_IDENTIFIERS.apiIdentifierKey))
   const predictiveAnalytics = hierarchyData.find(item => item.data.config.url.includes(PREDICTIVE_ANALYTICS_IDENTIFIERS.apiIdentifierKey))
-
+  const chatbotAnalytics = hierarchyData.find(item => item.data.config.url.includes(CHATBOT_ANALYTICS_IDENTIFIERS.apiIdentifierKey))
+  
   if (programmatic?.data?.data?.data?.length) {
     processed[PROGRAMMATIC_IDENTIFIERS.productKey] = programmatic.data.data.data
   }
@@ -80,6 +82,10 @@ export const processHierarchyData = (hierarchyData, products) => {
 
   if (predictiveAnalytics?.data?.data?.data?.length) {
     processed[PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey] = predictiveAnalytics.data.data.data
+  }
+
+  if (chatbotAnalytics?.data?.data?.data?.length) {
+    processed[CHATBOT_ANALYTICS_IDENTIFIERS.productKey] = chatbotAnalytics.data.data.data
   }
 
   return processed

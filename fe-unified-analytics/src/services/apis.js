@@ -102,6 +102,14 @@ export const getPredictiveAnalyticsSuggestions = (payload, params) => {
   });
 };
 
+export const getPredictiveAnalyticsSuggestionsV2 = (payload, params) => {
+  return unifiedServiceClient.post(`predictive-analytics/widgets/${params?.widgetId}`, payload, {
+    headers: {
+      accessToken: getItemFromLocalStorage(ACCESS_TOKEN_LS_KEY)
+    },
+    params
+  });
+};
 export const getPredictiveAnalyticsClientSettings = (params) => {
   return unifiedServiceClient.get(`/predictive-analytics/clients/${params?.[LOOKER_FILTER_KEYS.CLIENT_ID]}/settings`, {
     headers: {

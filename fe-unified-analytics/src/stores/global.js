@@ -21,6 +21,7 @@ export const useGlobalDataStore = create((set) => ({
   exchangeVisibility: EXCHANGE_VISIBILITY.NA,
   showMarketInsights: false,
   showCompetitorInsights: false,
+  showInsights: false,
   accountCount: 0,
   weekStartForAccounts: null,
   weekStart: 0,
@@ -46,6 +47,9 @@ export const useGlobalDataStore = create((set) => ({
   filterWidgetApiKey: "",
   canUpdatePredictiveAnalyticsSettings: false,
   reports: [],
+  predictiveAnalyticsPermissions: null,
+  demoAccounts: [],
+  demoDashboards: null,
 
   setProducts: (products) => set({ products }),
   setModels: (models) => set({ models }),
@@ -60,6 +64,7 @@ export const useGlobalDataStore = create((set) => ({
   setPrimaryCurrency: (primaryCurrency) => set({ primaryCurrency }),
   setExchangeVisibility: (exchangeVisibility) => set({ exchangeVisibility }),
   setShowMarketInsights: (showMarketInsights) => set({ showMarketInsights }),
+  setShowInsights: (showInsights) => set({ showInsights }),
   setShowCompetitorInsights: (showCompetitorInsights) =>
     set({ showCompetitorInsights }),
   setAccountCount: (accountCount) => set({ accountCount }),
@@ -81,6 +86,9 @@ export const useGlobalDataStore = create((set) => ({
   setFilterWidgetApiKey: (filterWidgetApiKey) => set({ filterWidgetApiKey }),
   setCanUpdatePredictiveAnalyticsSettings: (canUpdatePredictiveAnalyticsSettings) => set({ canUpdatePredictiveAnalyticsSettings }),
   setReports: (reports) => set({ reports }),
+  setPredictiveAnalyticsPermissions: (predictiveAnalyticsPermissions) => set({ predictiveAnalyticsPermissions }),
+  setDemoAccounts: (demoAccounts) => set({ demoAccounts }),
+  setDemoDashboards: (demoDashboards) => set({ demoDashboards }),
 }));
 
 export const useGlobalFiltersStore = create((set) => ({

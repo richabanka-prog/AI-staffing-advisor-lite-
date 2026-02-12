@@ -1,4 +1,4 @@
-import HiringFunnel from "../../../../../widgets/PredicticeAnalytics/analytics/HiringFunnel";
+import HiringFunnel from "../../../../../widgets/PredictiveAnalytics/analytics/HiringFunnel";
 import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
