@@ -1,36 +1,36 @@
 export const ActiveCampaignsData = {
   title: "Active Campaigns",
-  value: "14",
+  value: "17",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "3 new this month",
+  diffValue: 21,
   showDiffIcon: true,
 }
 
 export const CandidatesReachedData = {
   title: "Candidates Reached",
-  value: "18,200",
+  value: "22,450",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "31% from last month",
+  diffValue: 31,
   showDiffIcon: true,
 }
 
 export const ApplicationsData = {
   title: "Applications",
-  value: "2,140",
+  value: "2,680",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "24% from last month",
+  diffValue: 24,
   showDiffIcon: true,
 }
 
 export const AvgCostPerHireData = {
   title: "Avg Cost/Hire",
-  value: "$340",
+  value: "$312",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "11% lower than last month",
+  diffValue: 11,
   showDiffIcon: true,
 }
 
@@ -38,46 +38,46 @@ export const ReEngagementOpportunityConfig = {
   showTitle: true,
   title: "Re-engagement Opportunity",
   color: "rgb(67, 97, 238)",
-  heroText: "30-60 days = sweet spot",
-  subTitle: "2,340 nurses inactive 30-60 days — the sweet spot. Targeted WhatsApp campaign could yield ~150 applications.",
+  heroText: "30–60 days = peak window",
+  subTitle: "2,870 nurses inactive 30–60 days show 19% re-engagement rate. A targeted WhatsApp campaign to this cohort could yield ~180 new applications at <$40/applicant.",
 };
 
 export const CampaignVsOrganicConfig = {
   showTitle: true,
   title: "Campaign vs Organic",
-  heroText: "2.1x ROI",
+  heroText: "2.4x ROI advantage",
   color: "rgb(34, 197, 94)",
-  subTitle: "Campaigns deliver 2.1x more hires per dollar than organic job board postings for RN roles. CNA Referral Drive leads at $89/hire."
+  subTitle: "Campaigns produce 2.4x more hires per dollar than organic postings for nursing roles. CNA Referral Drive leads at $78/hire — 6x more efficient than the Allied Email Blast."
 };
 
 export const HiringFunnelData = [
   {
     Metric: "Reached",
     SortBy: 0,
-    Values: 18200,
+    Values: 22450,
     "Conversion from previous state": null,
     "Drop from previous state": null,
   },
   {
     Metric: "Engaged",
     SortBy: 1,
-    Values: 8400,
-    "Conversion from previous state": "25.0%",
-    "Drop from previous state": "54%",
+    Values: 9870,
+    "Conversion from previous state": "44.0%",
+    "Drop from previous state": "56.0%",
   },
   {
     Metric: "Applied",
     SortBy: 2,
-    Values: 2140,
-    "Conversion from previous state": "58.4%",
-    "Drop from previous state": "75%",
+    Values: 2680,
+    "Conversion from previous state": "27.2%",
+    "Drop from previous state": "72.8%",
   },
   {
     Metric: "Hired",
     SortBy: 3,
-    Values: 111,
-    "Conversion from previous state": "67.3%",
-    "Drop from previous state": "95%",
+    Values: 143,
+    "Conversion from previous state": "5.3%",
+    "Drop from previous state": "94.7%",
   },
 ];
 
@@ -97,13 +97,13 @@ export const HiringFunnelConfig = {
 
 export const TalentPoolData = [
   {
-    "Total candidates": 1718624,
-    "Active candidates": 1561,
-    "Active Diff": "2377.78%",
-    "Relevant candidates": 2000,
-    "Relevant Diff": "-6.50%",
-    "Outreach candidates": 16905,
-    "Outreach Diff": "1425.72%"
+    "Total candidates": 1842360,
+    "Active candidates": 2134,
+    "Active Diff": "18.4%",
+    "Relevant candidates": 3280,
+    "Relevant Diff": "12.6%",
+    "Outreach candidates": 19420,
+    "Outreach Diff": "34.2%"
   }
 ]
 
@@ -143,24 +143,24 @@ export const TalentPoolConfig = {
 
 export const BreakdownByData = [
   {
-    "Source": "CRM Talent 2017",
-    "Candidates": 564987
+    "Source": "CRM Talent 2024",
+    "Candidates": 612480
   },
   {
-    "Source": "Others",
-    "Candidates": 401523
+    "Source": "ATS Import",
+    "Candidates": 428760
   },
   {
-    "Source": "ATS",
-    "Candidates": 364808
+    "Source": "Career Site",
+    "Candidates": 341220
   },
   {
-    "Source": "CRM Talent 2018",
-    "Candidates": 205764
+    "Source": "CRM Talent 2023",
+    "Candidates": 278340
   },
   {
-    "Source": "CRM Talent 2016",
-    "Candidates": 181542
+    "Source": "Event Registrations",
+    "Candidates": 181560
   }
 ]
 
@@ -204,383 +204,103 @@ export const BreakdownByConfig = {
 
 export const GeographicData = [
   {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
     "Joveo State": "Texas",
     "Hc Key": "us-tx",
-    "Clicks": 21839,
-    "Applies": 476,
-    "Spend": 3033321.66,
-    "Hires": 0
+    "Clicks": 28430,
+    "Applies": 624,
+    "Spend": 42870.50,
+    "Hires": 47
   },
   {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "New York",
-    "Hc Key": "us-ny",
-    "Clicks": 20288,
-    "Applies": 328,
-    "Spend": 2341031.72,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Illinois",
-    "Hc Key": "us-il",
-    "Clicks": 18287,
-    "Applies": 582,
-    "Spend": 2311405.86,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Pennsylvania",
-    "Hc Key": "us-pa",
-    "Clicks": 15953,
-    "Applies": 269,
-    "Spend": 1866674.91,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Georgia",
-    "Hc Key": "us-ga",
-    "Clicks": 15853,
-    "Applies": 468,
-    "Spend": 2644271.23,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "North Carolina",
-    "Hc Key": "us-nc",
-    "Clicks": 12536,
-    "Applies": 260,
-    "Spend": 1631501.43,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "California",
-    "Hc Key": "us-ca",
-    "Clicks": 9930,
-    "Applies": 368,
-    "Spend": 2070652.65,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
     "Joveo State": "Florida",
     "Hc Key": "us-fl",
-    "Clicks": 7526,
-    "Applies": 238,
-    "Spend": 1065372.77,
-    "Hires": 0
+    "Clicks": 19870,
+    "Applies": 487,
+    "Spend": 31420.80,
+    "Hires": 32
   },
   {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Ohio",
-    "Hc Key": "us-oh",
-    "Clicks": 6138,
-    "Applies": 255,
-    "Spend": 1026826.4,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Indiana",
-    "Hc Key": "us-in",
-    "Clicks": 5685,
-    "Applies": 264,
-    "Spend": 786643.88,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Louisiana",
-    "Hc Key": "us-la",
-    "Clicks": 5499,
-    "Applies": 160,
-    "Spend": 971470.99,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Missouri",
-    "Hc Key": "us-mo",
-    "Clicks": 4899,
-    "Applies": 176,
-    "Spend": 756264.92,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "New Hampshire",
-    "Hc Key": "us-nh",
-    "Clicks": 4797,
-    "Applies": 71,
-    "Spend": 497210.24,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "South Carolina",
-    "Hc Key": "us-sc",
-    "Clicks": 4279,
-    "Applies": 172,
-    "Spend": 680997.66,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Kentucky",
-    "Hc Key": "us-ky",
-    "Clicks": 3559,
-    "Applies": 240,
-    "Spend": 714345.61,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Arkansas",
-    "Hc Key": "us-ar",
-    "Clicks": 3098,
-    "Applies": 192,
-    "Spend": 449376.77,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Connecticut",
-    "Hc Key": "us-ct",
-    "Clicks": 2873,
-    "Applies": 57,
-    "Spend": 345979.34,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Michigan",
-    "Hc Key": "us-mi",
-    "Clicks": 2763,
-    "Applies": 144,
-    "Spend": 539198.28,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Tennessee",
-    "Hc Key": "us-tn",
-    "Clicks": 2318,
-    "Applies": 72,
-    "Spend": 304165.45,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Colorado",
-    "Hc Key": "us-co",
-    "Clicks": 2240,
-    "Applies": 91,
-    "Spend": 471763.99,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Virginia",
-    "Hc Key": "us-va",
-    "Clicks": 1898,
-    "Applies": 162,
-    "Spend": 260440.83,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Maine",
-    "Hc Key": "us-me",
-    "Clicks": 1888,
-    "Applies": 45,
-    "Spend": 195831.14,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Wisconsin",
-    "Hc Key": "us-wi",
-    "Clicks": 1443,
-    "Applies": 68,
-    "Spend": 208214,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Delaware",
-    "Hc Key": "us-de",
-    "Clicks": 1178,
-    "Applies": 50,
-    "Spend": 145855.67,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "New Mexico",
-    "Hc Key": "us-nm",
-    "Clicks": 967,
-    "Applies": 53,
-    "Spend": 198385.53,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Iowa",
-    "Hc Key": "us-ia",
-    "Clicks": 909,
-    "Applies": 27,
-    "Spend": 189168.14,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Massachusetts",
-    "Hc Key": "us-ma",
-    "Clicks": 856,
-    "Applies": 17,
-    "Spend": 92013.56,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Montana",
-    "Hc Key": "us-mt",
-    "Clicks": 517,
-    "Applies": 26,
-    "Spend": 85147.08,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
     "Joveo State": "Oklahoma",
     "Hc Key": "us-ok",
-    "Clicks": 387,
-    "Applies": 304,
-    "Spend": 31451.92,
-    "Hires": 0
+    "Clicks": 14560,
+    "Applies": 312,
+    "Spend": 21840.60,
+    "Hires": 18
   },
   {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
-    "Joveo State": "Maryland",
-    "Hc Key": "us-md",
-    "Clicks": 355,
-    "Applies": 49,
-    "Spend": 28580.98,
-    "Hires": 0
+    "Joveo State": "Tennessee",
+    "Hc Key": "us-tn",
+    "Clicks": 11230,
+    "Applies": 268,
+    "Spend": 17640.30,
+    "Hires": 14
   },
   {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
-    "Joveo State": "Washington",
-    "Hc Key": "us-wa",
-    "Clicks": 341,
-    "Applies": 107,
-    "Spend": 40706.29,
-    "Hires": 0
+    "Joveo State": "North Carolina",
+    "Hc Key": "us-nc",
+    "Clicks": 9870,
+    "Applies": 234,
+    "Spend": 14280.90,
+    "Hires": 11
   },
   {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
-    "Joveo State": "Arizona",
-    "Hc Key": "us-az",
-    "Clicks": 221,
-    "Applies": 39,
-    "Spend": 6284.59,
-    "Hires": 0
+    "Joveo State": "Georgia",
+    "Hc Key": "us-ga",
+    "Clicks": 8240,
+    "Applies": 198,
+    "Spend": 12560.40,
+    "Hires": 9
   },
   {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
-    "Joveo State": "Mississippi",
-    "Hc Key": "us-ms",
-    "Clicks": 130,
-    "Applies": 19,
-    "Spend": 14621.41,
-    "Hires": 0
+    "Joveo State": "Louisiana",
+    "Hc Key": "us-la",
+    "Clicks": 6780,
+    "Applies": 156,
+    "Spend": 9840.20,
+    "Hires": 6
   },
   {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
-    "Joveo State": "Rhode Island",
-    "Hc Key": "us-ri",
-    "Clicks": 107,
-    "Applies": 22,
-    "Spend": 4859.64,
-    "Hires": 0
+    "Joveo State": "Arkansas",
+    "Hc Key": "us-ar",
+    "Clicks": 4320,
+    "Applies": 112,
+    "Spend": 6420.70,
+    "Hires": 4
   },
   {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
-    "Joveo State": "Washington, D.C.",
-    "Hc Key": "us-dc",
-    "Clicks": 33,
-    "Applies": 2,
-    "Spend": 7593.86,
-    "Hires": 0
+    "Joveo State": "South Carolina",
+    "Hc Key": "us-sc",
+    "Clicks": 3180,
+    "Applies": 78,
+    "Spend": 4890.30,
+    "Hires": 2
   },
   {
-    "Currency": "₹",
+    "Currency": "$",
     "Joveo Country": "United States",
-    "Joveo State": "Kansas",
-    "Hc Key": "us-ks",
-    "Clicks": 31,
-    "Applies": 5,
-    "Spend": 7811.36,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "Alaska",
-    "Hc Key": "us-ak",
-    "Clicks": 11,
-    "Applies": 3,
-    "Spend": 135.26,
-    "Hires": 0
-  },
-  {
-    "Currency": "₹",
-    "Joveo Country": "United States",
-    "Joveo State": "New Jersey",
-    "Hc Key": "us-nj",
-    "Clicks": 5,
-    "Applies": 0,
-    "Spend": 0,
+    "Joveo State": "Alabama",
+    "Hc Key": "us-al",
+    "Clicks": 2140,
+    "Applies": 54,
+    "Spend": 3210.40,
     "Hires": 0
   }
 ]
@@ -604,130 +324,37 @@ export const GeographicConfig = {
 }
 
 export const TalentPoolTrendData = [
-  {
-    "Date": "2025-12-01",
-    "Candidates": 1708040
-  },
-  {
-    "Date": "2025-12-02",
-    "Candidates": 1708386
-  },
-  {
-    "Date": "2025-12-03",
-    "Candidates": 1708597
-  },
-  {
-    "Date": "2025-12-04",
-    "Candidates": 1708740
-  },
-  {
-    "Date": "2025-12-05",
-    "Candidates": 1708941
-  },
-  {
-    "Date": "2025-12-06",
-    "Candidates": 1709091
-  },
-  {
-    "Date": "2025-12-07",
-    "Candidates": 1709183
-  },
-  {
-    "Date": "2025-12-08",
-    "Candidates": 1709319
-  },
-  {
-    "Date": "2025-12-09",
-    "Candidates": 1709356
-  },
-  {
-    "Date": "2025-12-10",
-    "Candidates": 1709546
-  },
-  {
-    "Date": "2025-12-11",
-    "Candidates": 1709736
-  },
-  {
-    "Date": "2025-12-12",
-    "Candidates": 1709889
-  },
-  {
-    "Date": "2025-12-13",
-    "Candidates": 1709998
-  },
-  {
-    "Date": "2025-12-14",
-    "Candidates": 1710132
-  },
-  {
-    "Date": "2025-12-15",
-    "Candidates": 1710390
-  },
-  {
-    "Date": "2025-12-16",
-    "Candidates": 1710568
-  },
-  {
-    "Date": "2025-12-17",
-    "Candidates": 1710699
-  },
-  {
-    "Date": "2025-12-18",
-    "Candidates": 1710830
-  },
-  {
-    "Date": "2025-12-19",
-    "Candidates": 1710946
-  },
-  {
-    "Date": "2025-12-20",
-    "Candidates": 1711023
-  },
-  {
-    "Date": "2025-12-21",
-    "Candidates": 1711100
-  },
-  {
-    "Date": "2025-12-22",
-    "Candidates": 1711203
-  },
-  {
-    "Date": "2025-12-23",
-    "Candidates": 1711301
-  },
-  {
-    "Date": "2025-12-24",
-    "Candidates": 1711406
-  },
-  {
-    "Date": "2025-12-25",
-    "Candidates": 1711456
-  },
-  {
-    "Date": "2025-12-26",
-    "Candidates": 1711543
-  },
-  {
-    "Date": "2025-12-27",
-    "Candidates": 1711613
-  },
-  {
-    "Date": "2025-12-28",
-    "Candidates": 1711712
-  },
-  {
-    "Date": "2025-12-29",
-    "Candidates": 1711836
-  },
-  {
-    "Date": "2025-12-30",
-    "Candidates": 1711939
-  },
-  {
-    "Date": "2025-12-31",
-    "Candidates": 1711993
-  }
+  { "Date": "2025-12-01", "Candidates": 1810240 },
+  { "Date": "2025-12-02", "Candidates": 1811420 },
+  { "Date": "2025-12-03", "Candidates": 1812890 },
+  { "Date": "2025-12-04", "Candidates": 1813560 },
+  { "Date": "2025-12-05", "Candidates": 1814980 },
+  { "Date": "2025-12-06", "Candidates": 1815420 },
+  { "Date": "2025-12-07", "Candidates": 1815890 },
+  { "Date": "2025-12-08", "Candidates": 1817230 },
+  { "Date": "2025-12-09", "Candidates": 1818640 },
+  { "Date": "2025-12-10", "Candidates": 1819780 },
+  { "Date": "2025-12-11", "Candidates": 1821340 },
+  { "Date": "2025-12-12", "Candidates": 1822120 },
+  { "Date": "2025-12-13", "Candidates": 1822780 },
+  { "Date": "2025-12-14", "Candidates": 1823410 },
+  { "Date": "2025-12-15", "Candidates": 1825230 },
+  { "Date": "2025-12-16", "Candidates": 1826780 },
+  { "Date": "2025-12-17", "Candidates": 1827940 },
+  { "Date": "2025-12-18", "Candidates": 1829120 },
+  { "Date": "2025-12-19", "Candidates": 1830480 },
+  { "Date": "2025-12-20", "Candidates": 1831230 },
+  { "Date": "2025-12-21", "Candidates": 1831890 },
+  { "Date": "2025-12-22", "Candidates": 1833240 },
+  { "Date": "2025-12-23", "Candidates": 1834180 },
+  { "Date": "2025-12-24", "Candidates": 1834720 },
+  { "Date": "2025-12-25", "Candidates": 1834980 },
+  { "Date": "2025-12-26", "Candidates": 1835620 },
+  { "Date": "2025-12-27", "Candidates": 1836340 },
+  { "Date": "2025-12-28", "Candidates": 1837480 },
+  { "Date": "2025-12-29", "Candidates": 1838920 },
+  { "Date": "2025-12-30", "Candidates": 1840340 },
+  { "Date": "2025-12-31", "Candidates": 1842360 }
 ]
 
 export const TalentPoolTrendConfig = {
@@ -742,43 +369,38 @@ export const TalentPoolTrendConfig = {
 }
 
 
-
-
-
-
-
 export const PerformanceData = [
   {
-    name: "TX Nursing Summit",
-    count: 1200,
+    name: "CNA Referral Drive",
+    count: 1480,
   },
   {
-    name: "FL Health Fair",
-    count: 950,
+    name: "RN Night Shift",
+    count: 1120,
   },
   {
-    name: "Gulf Coast RN",
-    count: 800,
+    name: "Dallas Urgent Care",
+    count: 980,
   },
   {
-    name: "Central TX Med",
-    count: 1100,
+    name: "Houston ER Blitz",
+    count: 870,
   },
   {
-    name: "NC Health Unite",
-    count: 740,
+    name: "Allied Health Push",
+    count: 640,
   },
   {
-    name: "VA Health Expo",
-    count: 820,
+    name: "OK General Drive",
+    count: 520,
   },
   {
-    name: "TN Valley Fair",
-    count: 810,
+    name: "Tulsa Weekend RN",
+    count: 410,
   },
   {
-    name: "South Atlantic",
-    count: 1250,
+    name: "Brand Awareness Q1",
+    count: 280,
   },
 ]
 
@@ -793,23 +415,23 @@ export const PerformanceConfig = {
 export const SourceAttributionData = [
   {
     name: "Indeed Events",
-    count: 5800,
+    count: 6840,
   },
   {
     name: "Facebook/Meta",
-    count: 4600,
+    count: 5230,
   },
   {
     name: "LinkedIn",
-    count: 2800,
+    count: 3410,
   },
   {
     name: "Google Ads",
-    count: 1600,
+    count: 2180,
   },
   {
     name: "Programmatic",
-    count: 1200,
+    count: 1560,
   },
 ]
 
@@ -856,56 +478,65 @@ export const BreadownByTableData = {
   rows: [
     [
       "CNA Referral Drive",
-      "5,200",
-      "8.2%",
-      "412",
-      "38",
-      "$89",
+      "6,240",
+      "9.1%",
+      "524",
+      "48",
+      "$78",
       "On-Track",
     ],
     [
       "RN Night Shift",
-      "3,800",
-      "6.1%",
-      "310",
-      "22",
-      "$210",
+      "4,380",
+      "7.2%",
+      "362",
+      "26",
+      "$195",
       "On-Track",
     ],
     [
       "Dallas Urgent Care",
-      "2,900",
-      "7.4%",
-      "280",
-      "19",
-      "$190",
+      "3,420",
+      "8.1%",
+      "318",
+      "23",
+      "$172",
+      "On-Track",
+    ],
+    [
+      "Houston ER Blitz",
+      "2,870",
+      "6.8%",
+      "248",
+      "18",
+      "$224",
       "On-Track",
     ],
     [
       "Allied Email Blast",
-      "4,100",
-      "2.1%",
-      "145",
-      "4",
-      "$1,800",
+      "4,680",
+      "1.8%",
+      "134",
+      "3",
+      "$2,140",
       "Critical",
     ],
     [
       "OK General Drive",
-      "2,200",
-      "3.2%",
-      "92",
-      "5",
-      "$1,540",
+      "2,540",
+      "2.9%",
+      "98",
+      "4",
+      "$1,680",
       "Critical",
     ],
     [
       "Brand Awareness Q1",
-      "8,400",
-      "0.4%",
-      "7",
-      "3",
-      "$2,100",
+      "9,200",
+      "0.3%",
+      "12",
+      "2",
+      "$3,450",
       "Behind",
     ],
   ],
@@ -914,15 +545,15 @@ export const BreadownByTableData = {
 export const ReEngagementData = [
   {
     name: "30 - 60 Days",
-    count: 18,
+    count: 19,
   },
   {
     name: "60 - 90 Days",
-    count: 9,
+    count: 8,
   },
   {
     name: "90+ Days",
-    count: 4,
+    count: 3,
   },
 ]
 
@@ -937,23 +568,23 @@ export const ReEngagementConfig = {
 export const WeeklyTrendData = [
   {
     name: "W1",
-    applications: 480,
-    hires: 22,
-  },
-  {
-    name: "W2",
-    applications: 520,
+    applications: 540,
     hires: 28,
   },
   {
+    name: "W2",
+    applications: 620,
+    hires: 34,
+  },
+  {
     name: "W3",
-    applications: 610,
-    hires: 31,
+    applications: 710,
+    hires: 41,
   },
   {
     name: "W4",
-    applications: 530,
-    hires: 30,
+    applications: 810,
+    hires: 40,
   },
 ]
 
@@ -979,5 +610,3 @@ export const WeeklyTrendConfig = {
     }
   ]
 };
-
-

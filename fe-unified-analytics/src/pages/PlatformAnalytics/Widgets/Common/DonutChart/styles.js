@@ -17,6 +17,10 @@ export const Header = styled.div`
 `;
 
 export const Body = styled.div`
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
 `;
 
 export const ChartContainer = styled.div`

@@ -92,7 +92,7 @@ export const Messaging = ({ setSelectedTab }) => {
       <InsightsContainer>
         {!!BOT_VS_RECRUITER_WIDGETS?.length &&
           BOT_VS_RECRUITER_WIDGETS.map((row, index) => (
-            <Row key={row[0]?.widgetId} index={index}>
+            <Row key={row[0]?.widgetId} index={index} style={{ maxHeight: "100%" }}>
               {row.map((widget) => (
                 <SkeletonContainer
                   style={{ width: widget.widgetPosition.width, flex: "1" }}

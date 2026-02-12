@@ -1,81 +1,81 @@
 export const TotalScheduledData = {
   title: "Total Scheduled",
-  value: "1,870",
+  value: "2,247",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "22% from last month",
+  diffValue: 22,
   showDiffIcon: true,
 }
 
 export const SelfServiceData = {
   title: "Self Service",
-  value: "72%",
+  value: "76%",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "8% from last month",
+  diffValue: 8,
   showDiffIcon: true,
 }
 
 export const ShowRateData = {
   title: "Show Rate",
-  value: "84%",
+  value: "86%",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "4% from last month",
+  diffValue: 4,
   showDiffIcon: true,
 }
 
 export const AvgTimeToBookData = {
   title: "Avg Time to Book",
-  value: "5.1 hrs",
+  value: "4.3 hrs",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "18% faster than last month",
+  diffValue: 18,
   showDiffIcon: true,
 }
 
 export const HoursSavedData = {
   title: "Hours Saved",
-  value: "1,240 hrs",
+  value: "1,480 hrs",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "16% from last month",
+  diffValue: 16,
   showDiffIcon: true,
 }
 
 export const RescheduleRateData = {
   title: "Reschedule Rate",
-  value: "4.8%",
+  value: "5.2%",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "0.6% from last month",
+  diffValue: -0.6,
   showDiffIcon: true,
 }
 
 export const NoShowRateData = {
   title: "No-show Rate",
-  value: "8%",
+  value: "6.8%",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "1.4% from last month",
+  diffValue: -1.4,
   showDiffIcon: true,
 }
 
 export const CancelRateData = {
   title: "Cancel Rate",
-  value: "3%",
+  value: "2.7%",
   color: "#1A202C",
-  diff: "25% from last month",
-  diffValue: 25,
+  diff: "0.3% from last month",
+  diffValue: -0.3,
   showDiffIcon: true,
 }
 
 export const ReminderImpactConfig = {
   showTitle: true,
   title: "Reminder Impact",
-  heroText: "76% → 93% show rate",
+  heroText: "78% → 94% show rate",
   color: "rgb(34, 197, 94)",
-  subTitle: "WhatsApp reminders at Dallas General improved show rates by 17 points. Rolling out to all 12 hospitals could prevent ~80 no-shows/month, saving ~60 hiring manager hours.",
+  subTitle: "Automated WhatsApp reminders lifted show rates by 16 points at Dallas General. Scaling to all facilities could prevent ~95 no-shows/month, saving 70+ hiring manager hours.",
 };
 
 export const AdoptionGapConfig = {
@@ -83,65 +83,65 @@ export const AdoptionGapConfig = {
   title: "Adoption Gap",
   heroText: "3 facilities at 0%",
   color: "rgb(239, 68, 68)",
-  subTitle: "OKC, Tulsa South, and Plano still manually coordinating all interviews. Estimated waste: 120 coordinator hours/month in back-and-forth scheduling.",
+  subTitle: "Oklahoma City, Tulsa South, and Plano are still fully manual. Combined waste: 140 coordinator hours/month in scheduling back-and-forth.",
 };
 
 export const MondayMorningConfig = {
   showTitle: true,
   title: "Monday Mornings",
   color: "rgb(67, 97, 238)",
-  heroText: "3.2x avg no-shows",
-  subTitle: "Monday 7 AM slots at Dallas General have 3.2x the average no-show rate. Consider removing early Monday slots or adding extra reminders for this time block."
+  heroText: "2.8x avg no-shows",
+  subTitle: "Monday 7 AM slots carry 2.8x the average no-show rate. Consider removing early Monday availability or adding a same-day confirmation prompt."
 };
 
 export const HiringFunnelData = [
   {
     Metric: "Link Sent",
     SortBy: 0,
-    Values: 2600,
+    Values: 3120,
     "Conversion from previous state": null,
     "Drop from previous state": null,
   },
   {
     Metric: "Opened",
     SortBy: 1,
-    Values: 2340,
-    "Conversion from previous state": "25.0%",
-    "Drop from previous state": "10%",
+    Values: 2808,
+    "Conversion from previous state": "90.0%",
+    "Drop from previous state": "10.0%",
   },
   {
     Metric: "Booked",
     SortBy: 2,
-    Values: 1870,
-    "Conversion from previous state": "58.4%",
-    "Drop from previous state": "20%",
+    Values: 2247,
+    "Conversion from previous state": "80.0%",
+    "Drop from previous state": "20.0%",
   },
   {
     Metric: "Reminded",
     SortBy: 3,
-    Values: 1780,
-    "Conversion from previous state": "67.3%",
-    "Drop from previous state": "5%",
+    Values: 2135,
+    "Conversion from previous state": "95.0%",
+    "Drop from previous state": "5.0%",
   },
   {
     Metric: "Showed Up",
     SortBy: 4,
-    Values: 1580,
-    "Conversion from previous state": "20.0%",
-    "Drop from previous state": "11%",
+    Values: 1897,
+    "Conversion from previous state": "88.9%",
+    "Drop from previous state": "11.1%",
   },
   {
     Metric: "Completed",
     SortBy: 5,
-    Values: 1520,
-    "Conversion from previous state": "10.6%",
-    "Drop from previous state": "4%",
+    Values: 1821,
+    "Conversion from previous state": "96.0%",
+    "Drop from previous state": "4.0%",
   },
 ];
 
 export const HiringFunnelConfig = {
   showTitle: true,
-  title: "Hiring funnel",
+  title: "Scheduling pipeline",
   viewMore: true,
   dataConfig: {
     titleKey: "Metric",
@@ -156,27 +156,27 @@ export const HiringFunnelConfig = {
 export const SelfScheduleVsManualData = [
   {
     Month: "Aug",
-    Value: 42,
+    Value: 38,
   },
   {
     Month: "Sep",
-    Value: 48,
+    Value: 45,
   },
   {
     Month: "Oct",
-    Value: 58,
+    Value: 54,
   },
   {
     Month: "Nov",
-    Value: 62,
+    Value: 61,
   },
   {
     Month: "Dec",
-    Value: 68,
+    Value: 69,
   },
   {
     Month: "Jan",
-    Value: 72,
+    Value: 76,
   }
 ];
 
@@ -193,19 +193,19 @@ export const SelfScheduleVsManualConfig = {
 export const ShowRateTrendData = [
   {
     Week: "W1",
-    Value: 79,
-  },
-  {
-    Week: "W2",
     Value: 81,
   },
   {
+    Week: "W2",
+    Value: 83,
+  },
+  {
     Week: "W3",
-    Value: 82,
+    Value: 85,
   },
   {
     Week: "W4",
-    Value: 84,
+    Value: 86,
   },
 ];
 export const ShowRateTrendConfig = {
@@ -221,19 +221,19 @@ export const ShowRateTrendConfig = {
 export const SchedulingOutcomesData = [
   {
     name: "Showed",
-    count: 70,
+    count: 84,
   },
   {
     name: "Cancelled",
-    count: 50,
+    count: 3,
   },
   {
     name: "Rescheduled",
-    count: 30,
+    count: 6,
   },
   {
     name: "No-show",
-    count: 23,
+    count: 7,
   },
 ]
 
@@ -251,104 +251,104 @@ export const SlotPopularityData = [
     "Time Split": "00:00 - 03:00",
     "Currency": "₹",
     "Response": {
-      "Monday": 317,
-      "Tuesday": 315,
-      "Wednesday": 310,
-      "Thursday": 367,
-      "Friday": 289,
-      "Saturday": 274,
-      "Sunday": 292
+      "Monday": 142,
+      "Tuesday": 138,
+      "Wednesday": 151,
+      "Thursday": 167,
+      "Friday": 128,
+      "Saturday": 89,
+      "Sunday": 74
     },
   },
   {
     "Time Split": "03:00 - 06:00",
     "Currency": "₹",
     "Response": {
-      "Monday": 275,
-      "Tuesday": 262,
-      "Wednesday": 269,
-      "Thursday": 303,
-      "Friday": 239,
-      "Saturday": 235,
-      "Sunday": 236
+      "Monday": 198,
+      "Tuesday": 212,
+      "Wednesday": 205,
+      "Thursday": 221,
+      "Friday": 189,
+      "Saturday": 112,
+      "Sunday": 96
     },
   },
   {
     "Time Split": "06:00 - 09:00",
     "Currency": "₹",
     "Response": {
-      "Monday": 218,
-      "Tuesday": 256,
-      "Wednesday": 222,
-      "Thursday": 238,
-      "Friday": 240,
-      "Saturday": 222,
-      "Sunday": 188
+      "Monday": 68,
+      "Tuesday": 78,
+      "Wednesday": 82,
+      "Thursday": 80,
+      "Friday": 72,
+      "Saturday": 0,
+      "Sunday": 0
     },
   },
   {
     "Time Split": "09:00 - 12:00",
     "Currency": "₹",
     "Response": {
-      "Monday": 259,
-      "Tuesday": 304,
-      "Wednesday": 305,
-      "Thursday": 286,
-      "Friday": 304,
-      "Saturday": 231,
-      "Sunday": 210
+      "Monday": 89,
+      "Tuesday": 92,
+      "Wednesday": 94,
+      "Thursday": 91,
+      "Friday": 88,
+      "Saturday": 0,
+      "Sunday": 0
     },
   },
   {
     "Time Split": "12:00 - 15:00",
     "Currency": "₹",
     "Response": {
-      "Monday": 325,
-      "Tuesday": 372,
-      "Wednesday": 364,
-      "Thursday": 386,
-      "Friday": 374,
-      "Saturday": 247,
-      "Sunday": 253
+      "Monday": 91,
+      "Tuesday": 93,
+      "Wednesday": 95,
+      "Thursday": 92,
+      "Friday": 87,
+      "Saturday": 0,
+      "Sunday": 0
     },
   },
   {
     "Time Split": "15:00 - 18:00",
     "Currency": "₹",
     "Response": {
-      "Monday": 417,
-      "Tuesday": 437,
-      "Wednesday": 395,
-      "Thursday": 464,
-      "Friday": 454,
-      "Saturday": 273,
-      "Sunday": 316
+      "Monday": 86,
+      "Tuesday": 90,
+      "Wednesday": 92,
+      "Thursday": 89,
+      "Friday": 84,
+      "Saturday": 0,
+      "Sunday": 0
     },
   },
   {
     "Time Split": "18:00 - 21:00",
     "Currency": "₹",
     "Response": {
-      "Monday": 402,
-      "Tuesday": 416,
-      "Wednesday": 390,
-      "Thursday": 454,
-      "Friday": 431,
-      "Saturday": 304,
-      "Sunday": 301
+      "Monday": 74,
+      "Tuesday": 82,
+      "Wednesday": 85,
+      "Thursday": 81,
+      "Friday": 71,
+      "Saturday": 0,
+      "Sunday": 0
     },
   },
   {
     "Time Split": "21:00 - 24:00",
     "Currency": "₹",
     "Response": {
-      "Monday": 337,
-      "Tuesday": 360,
-      "Wednesday": 363,
-      "Thursday": 413,
-      "Friday": 356,
-      "Saturday": 272,
-      "Sunday": 343
+      "Monday": 89,
+      "Tuesday": 92,
+      "Wednesday": 94,
+      "Thursday": 91,
+      "Friday": 88,
+      "Saturday": 0,
+      "Sunday": 0
     },
   }
 ]
@@ -359,17 +359,17 @@ export const SlotPopularityConfig = {
   valueKey: "Response",
   timeSlotKey: "Time Split",
   chartHeight: 300,
-  label: "Response rate on"
+  label: "Show rate on"
 };
 
 export const ReminderImpactChartData = [
   {
     name: "With Reminder",
-    count: 93,
+    count: 94,
   },
   {
     name: "Without Reminder",
-    count: 76,
+    count: 78,
   },
 ]
 
@@ -390,15 +390,15 @@ export const BreadownByTableData = {
       type: "textBold",
     },
     {
-      key: "Hospitals",
+      key: "Scheduled",
       type: "number",
     },
     {
-      key: "Jobs Active (Total)",
+      key: "Self-Service Rate",
       type: "text",
     },
     {
-      key: "Progress",
+      key: "Adoption",
       type: "progressBar",
     },
     {
@@ -406,68 +406,68 @@ export const BreadownByTableData = {
       type: "chip",
     },
     {
-      key: "Applications",
-      type: "number",
-    },
-    {
-      key: "Avg time to hire",
+      key: "Show Rate",
       type: "text",
     },
     {
-      key: "Critical roles",
+      key: "Avg Time to Book",
+      type: "text",
+    },
+    {
+      key: "Top Issue",
       type: "textWithTooltip",
     },
   ],
   rows: [
     [
-      "TX Nursing Summit",
-      76,
-      "567 (892)",
-      "64%",
-      "Behind",
-      1247,
-      "42 Days",
-      "ICU RNs, OR Techs...",
-    ],
-    [
-      "FL Health Fair",
-      51,
-      "589 (734)",
-      "80%",
+      "Dallas General",
+      812,
+      "82%",
+      "89%",
       "On-Track",
-      967,
-      "38 Days",
-      "ER Nurses",
+      "92%",
+      "3.4 hrs",
+      "Monday early no-shows",
     ],
     [
-      "Gulf Coast RN",
-      32,
-      "423 (567)",
-      "75%",
-      "Critical",
-      834,
-      "51 Days",
-      "ICU RNs, Med/Surg...",
+      "Houston Medical Center",
+      548,
+      "74%",
+      "81%",
+      "On-Track",
+      "88%",
+      "4.1 hrs",
+      "Rescheduling frequency",
     ],
     [
-      "NC Health Unite",
-      23,
-      "334 (445)",
-      "75%",
+      "Oklahoma City",
+      0,
+      "0%",
+      "0%",
       "Critical",
-      789,
-      "47 Days",
-      "Imaging Techs, RNs...",
+      "-",
+      "Manual",
+      "No adoption — fully manual",
     ],
     [
-      "TN Valley Fair",
-      18,
-      "298 (398)",
-      "75%",
+      "Tulsa South",
+      0,
+      "0%",
+      "0%",
       "Critical",
-      876,
-      "44 Days",
-      "Pharmacy Techs, Imagin Techs, ICU RNs, MED/Surg RNs",
+      "-",
+      "Manual",
+      "No adoption — fully manual",
+    ],
+    [
+      "Plano Center",
+      0,
+      "0%",
+      "0%",
+      "Critical",
+      "-",
+      "Manual",
+      "No adoption — fully manual",
     ],
   ],
 };
