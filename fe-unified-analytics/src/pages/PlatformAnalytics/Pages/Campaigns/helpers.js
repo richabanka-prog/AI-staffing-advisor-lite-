@@ -67,15 +67,15 @@ export const SUMMARY_WIDGET = [
       Component: StatCardWidget,
       data: ApplicationsData,
     },
-    {
-      widgetId: "avg-cost-per-hire",
-      widgetPosition: {
-        width: 3,
-        height: 0.5,
-      },
-      Component: StatCardWidget,
-      data: AvgCostPerHireData,
-    },
+    // {
+    //   widgetId: "avg-cost-per-hire",
+    //   widgetPosition: {
+    //     width: 3,
+    //     height: 0.5,
+    //   },
+    //   Component: StatCardWidget,
+    //   data: AvgCostPerHireData,
+    // },
   ],
 ];
 
@@ -176,16 +176,16 @@ export const PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS = [
       data: PerformanceData,
       config: PerformanceConfig,
     },
-    {
-      widgetId: "source-attribution",
-      widgetPosition: {
-        width: 2,
-        height: 1,
-      },
-      Component: BarChart,
-      data: SourceAttributionData,
-      config: SourceAttributionConfig,
-    },
+    // {
+    //   widgetId: "source-attribution",
+    //   widgetPosition: {
+    //     width: 2,
+    //     height: 1,
+    //   },
+    //   Component: BarChart,
+    //   data: SourceAttributionData,
+    //   config: SourceAttributionConfig,
+    // },
   ],
   [
     {

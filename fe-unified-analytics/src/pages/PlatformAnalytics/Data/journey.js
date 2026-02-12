@@ -96,13 +96,13 @@ export const SpeedAdvantageConfig = {
 };
 
 export const HiringFunnelData = [
-  {
-    Metric: "Sources",
-    SortBy: 0,
-    Values: 22450,
-    "Conversion from previous state": null,
-    "Drop from previous state": null,
-  },
+  // {
+  //   Metric: "Sources",
+  //   SortBy: 0,
+  //   Values: 22450,
+  //   "Conversion from previous state": null,
+  //   "Drop from previous state": null,
+  // },
   {
     Metric: "Applied",
     SortBy: 1,

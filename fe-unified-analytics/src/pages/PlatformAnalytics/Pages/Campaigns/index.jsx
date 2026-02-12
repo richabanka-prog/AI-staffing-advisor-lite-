@@ -74,7 +74,7 @@ export const CampaignsPage = ({ setSelectedTab }) => {
             ))}
           </Row>
         ))}
-      <InsightTitle>Performance and Source Attribution</InsightTitle>
+      <InsightTitle>Performance</InsightTitle>
       {/* <InsightsContainer> */}
       {!!PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS?.length &&
         PERFORANCE_AND_SOURCE_ATTRIBUTION_WIDGETS.map((row, index) => (

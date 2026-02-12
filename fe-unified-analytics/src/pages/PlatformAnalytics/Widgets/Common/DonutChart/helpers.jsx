@@ -18,9 +18,8 @@ export const constructPieChart = ({ data, config }) => {
   return {
     chart: {
       type: "pie",
-      height: config?.height || 350,
-      width: config?.width || 350,
-      spacing: [0, 0, 0, 0],
+      height: config?.chartHeight || 350,
+      width: config?.chartWidth || 350,
     },
     credits: {
       enabled: false,
@@ -61,6 +60,7 @@ export const constructPieChart = ({ data, config }) => {
         dataLabels: [
           {
             enabled: true,
+            alignTo: 'connectors',
             formatter: function () {
               return `<p style="word-wrap: break-word;">
                         <p style="font-size: 12px; font-weight: 500; color: #777777;">${this.key}</div>

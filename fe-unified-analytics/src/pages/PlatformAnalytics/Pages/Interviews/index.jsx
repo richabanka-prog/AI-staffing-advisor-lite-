@@ -141,7 +141,7 @@ export const Interviews = ({ setSelectedTab }) => {
             ))}
           </Row>
         ))}
-      <InsightTitle>Facility Breakdown</InsightTitle>
+      {/* <InsightTitle>Facility Breakdown</InsightTitle>
       {!!TABLE_WIDGET?.length &&
         TABLE_WIDGET.map((row, index) => (
           <Row key={row[0]?.widgetId} index={index}>
@@ -154,7 +154,7 @@ export const Interviews = ({ setSelectedTab }) => {
               </SkeletonContainer>
             ))}
           </Row>
-        ))}
+        ))} */}
     </ContentContainer>
   );
 };

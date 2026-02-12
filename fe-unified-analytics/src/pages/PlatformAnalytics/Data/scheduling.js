@@ -244,6 +244,8 @@ export const SchedulingOutcomesConfig = {
   valueKey: "count",
   innerText: "Total",
   colors: ["#6E78D9", "#649EF5"],
+  chartHeight: 280,
+  chartWidth: 280,
 }
 
 export const SlotPopularityData = [
