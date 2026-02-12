@@ -23,7 +23,7 @@ const INTERVIEWER_IDENTIFIERS = {
   display: "Interviewer",
   route: `${PLATFORM_ANALYTICS_ROUTE}/interviews`,
   dashboardMapIdentifierKey: "client",
-  icon: "team-performance-chart",
+  icon: "interviewer",
   modelKey: "teamPerformance",
   isActive: (location) => location.pathname.includes(`${PLATFORM_ANALYTICS_ROUTE}/interviews`),
   isLocked: false
@@ -34,7 +34,7 @@ const MESSAGING_IDENTIFIERS = {
   display: "Messaging",
   route: `${PLATFORM_ANALYTICS_ROUTE}/messaging`,
   dashboardMapIdentifierKey: "client",
-  icon: "team-performance-chart",
+  icon: "messaging",
   modelKey: "teamPerformance",
   isActive: (location) => location.pathname.includes(`${PLATFORM_ANALYTICS_ROUTE}/messaging`),
   isLocked: false
@@ -45,7 +45,7 @@ const SCHEDULING_IDENTIFIERS = {
   display: "Scheduling",
   route: `${PLATFORM_ANALYTICS_ROUTE}/scheduling`,
   dashboardMapIdentifierKey: "client",
-  icon: "team-performance-chart",
+  icon: "scheduling",
   modelKey: "teamPerformance",
   isActive: (location) => location.pathname.includes(`${PLATFORM_ANALYTICS_ROUTE}/scheduling`),
   isLocked: false
@@ -56,7 +56,7 @@ const JOURNEY_IDENTIFIERS = {
   display: "Journey",
   route: `${PLATFORM_ANALYTICS_ROUTE}/journey`,
   dashboardMapIdentifierKey: "client",
-  icon: "team-performance-chart",
+  icon: "journey",
   modelKey: "teamPerformance",
   isActive: (location) => location.pathname.includes(`${PLATFORM_ANALYTICS_ROUTE}/journey`),
   isLocked: false
