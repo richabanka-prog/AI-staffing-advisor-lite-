@@ -29,6 +29,8 @@ const JobPerformanceReport = ({
   isDownloading,
   onLoad,
   onDownload,
+  tableSearchText,
+  onTotalRecordsChange,
 }) => {
   let [searchParams] = useSearchParams();
 
@@ -50,6 +52,10 @@ const JobPerformanceReport = ({
       reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
     })
   );
+
+  useEffect(() => {
+    onTotalRecordsChange?.(data?.length ?? 0);
+  }, [data, onTotalRecordsChange]);
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
@@ -168,6 +174,7 @@ const JobPerformanceReport = ({
             columns={columns}
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
+            searchText={tableSearchText}
           />
         )
       }

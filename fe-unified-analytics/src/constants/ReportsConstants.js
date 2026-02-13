@@ -80,6 +80,7 @@ export const REPORTS_TABS = [
     disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "job_performance",
+    placeholder: "Search by job title, req ID ..."
   },
   {
     title: JOB_SPONSORSHIP_REPORT_TITLE,
@@ -919,19 +920,19 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Client",
       options: [
-        { name: "Client name", key: "Client name" , size: 150, size: 150, maxSize: 500},
+        { name: "Client name", key: "Client name" , size: 150},
       ]
     },
     {
       title: "Campaign",
       options: [
-        { name: "Campaign name", key: "Campaign name" , size: 180, size: 150, maxSize: 500},
+        { name: "Campaign name", key: "Campaign name" , size: 180},
       ]
     },
     {
       title: "Job group",
       options: [
-        { name: "Job group name", key: "Job group name" , size: 150, size: 150, maxSize: 400},
+        { name: "Job group name", key: "Job group name" , size: 150},
       ]
     },
   ],

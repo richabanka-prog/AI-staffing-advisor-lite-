@@ -25,6 +25,8 @@ const CareerSiteReport = ({
   isDownloading,
   onLoad,
   onDownload,
+  tableSearchText,
+  onTotalRecordsChange,
 }) => {
   const { reports } = useGlobalDataStore(
     useShallow((state) => ({
@@ -44,6 +46,10 @@ const CareerSiteReport = ({
       reportId: reports?.find((report) => report.startsWith(REPORT_API_IDENTIFIER)),
     })
   );
+
+  useEffect(() => {
+    onTotalRecordsChange?.(data?.length ?? 0);
+  }, [data, onTotalRecordsChange]);
 
   const columns = useMemo(() => {
     if (!columnSelections?.dimensions || !columnSelections?.metrics) return [];
@@ -136,6 +142,7 @@ const CareerSiteReport = ({
             columns={columns}
             pinnedColumns={parsePinnedColumns(columnSelections)}
             enableResizing={true}
+            searchText={tableSearchText}
           />
         )
       }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from 'react';
 
 import {
   Header,
@@ -75,6 +75,10 @@ const MultiselectList = ({
     }
   };
 
+  const totalSelectedOptions = useMemo(() => {
+    return value?.reduce((acc, item) => acc + (item.options?.length ?? 0), 0) ?? 0
+  }, [value])
+
   useEffect(() => {
     if (value?.length) {
       setOpenSections(value.map((item) => item.title));
@@ -84,8 +88,7 @@ const MultiselectList = ({
   return (
     <MultiselectContainer>
       <Header type={type}>
-        <span>{title}</span>
-        {/* <span>{max}</span> */}
+        <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>{title} <span style={{ fontWeight: "400", fontSize: "0.9rem" }}>({totalSelectedOptions} selected)</span></div>
       </Header>
       <SectionContainer>
         {!!options?.length &&

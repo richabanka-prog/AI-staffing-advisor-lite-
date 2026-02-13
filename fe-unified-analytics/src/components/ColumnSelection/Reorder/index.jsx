@@ -70,6 +70,10 @@ const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, o
     onChange(newOptions);
   };
 
+  const totalScrolls = useMemo(() => {
+    return order?.reduce((acc, item) => acc + item.options.length, 0)
+  }, [order])
+
   useEffect(() => {
     if (!order?.length) {
       setOptions([
@@ -84,7 +88,7 @@ const Reorder = ({ title, valueKey = "name", frozen = [], scrolls = [], order, o
   return (
     <ReorderContainer>
       <Header>
-        <span>{title}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>{title} <span style={{ fontWeight: "400", fontSize: "0.9rem" }}>({totalScrolls})</span></div>
       </Header>
       <DragDropContext onDragEnd={onReorder}>
         <SectionContainer>

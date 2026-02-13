@@ -6,12 +6,19 @@ export const OptionsContainer = styled.div`
   gap: 0.1rem;
   flex-shrink: 0;
   visibility: ${props => props.isActive ? "visible" : "hidden"};
+
+  ${(props) =>
+    !props.isActive &&
+    `
+    img {
+      filter: brightness(1.8) contrast(0.9) saturate(0.6);
+    }
+  `}
 `
 
 export const ThContainer = styled.div`
   display: flex;
   align-items: center;
-  position: relative;
   font-size: 0.9rem;
   font-weight: 500;
   color: #374151;

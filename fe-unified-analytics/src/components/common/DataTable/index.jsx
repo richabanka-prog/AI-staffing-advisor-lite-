@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 import {
   useReactTable,
   getCoreRowModel,
@@ -52,9 +52,13 @@ const DataTable = ({
     setColumnPinning({ left: pinnedColumns, right: [] });
   }, [pinnedColumns]);
 
-  useEffect(() => {
-    onPinnedColumnsChange?.(columnPinning.left);
-  }, [columnPinning, onPinnedColumnsChange]);
+  const handleColumnPinningChange = useCallback((updater) => {
+    setColumnPinning((currentPinning) => {
+      const newPinning = updater instanceof Function ? updater(currentPinning) : updater;
+      onPinnedColumnsChange?.(newPinning.left);
+      return newPinning;
+    });
+  }, [onPinnedColumnsChange]);
 
   const table = useReactTable({
     data: visibleData,
@@ -66,7 +70,7 @@ const DataTable = ({
     getSortedRowModel: getSortedRowModel(),
     state: { globalFilter: searchText, sorting, columnPinning },
     onSortingChange: setSorting,
-    onColumnPinningChange: setColumnPinning,
+    onColumnPinningChange: handleColumnPinningChange,
     sortingFns: {
       dateSortingFn: (rowA, rowB, columnId) => {
         const { key, sortType } = JSON.parse(columnId);
@@ -116,7 +120,7 @@ const DataTable = ({
       position: 'sticky',
       left: `${column.getStart('left')}px`,
       zIndex: isHeader ? 4 : 2,
-      boxShadow: column.getIsLastColumn('left') ? '3px 0 6px 0 rgba(0, 0, 0, 0.08)' : undefined,
+      boxShadow: column.getIsLastColumn('left') ? '4px 0 8px -2px rgba(0, 0, 0, 0.08)' : undefined,
     };
   };
 
@@ -135,8 +139,9 @@ const DataTable = ({
                   style={{
                     width: header.getSize(),
                     border: "1px solid #EDF2F7",
-                    borderLeft: index === 0 ? "1px solid #EDF2F7" : "none",
-                    background: cols[index]?.backgroundColor,
+                    borderLeft: "none",
+                    borderRight: index === headers.length - 1 ? "none" : "1px solid #EDF2F7",
+                    background: header.column.columnDef.backgroundColor,
                     overflow: "hidden",
                     ...getPinningStyles(header.column, true),
                   }}
@@ -148,7 +153,7 @@ const DataTable = ({
                     render={flexRender}
                     sortingEnabled={sortingEnabled}
                     isPinned={!!header.column.getIsPinned()}
-                    align={cols[index]?.align}
+                    align={header.column.columnDef.align}
                   />
                   {enableResizing && (
                     <div
@@ -189,16 +194,14 @@ const DataTable = ({
               </td>
             </tr>
           )}
-          {rows.map((row) => (
+          {rows.map((row, rowIndex) => (
             <tr key={row.id}>
               {row.getVisibleCells().map((cell, index, self) => (
                 <Td
                   key={cell.id}
                   style={{
                     width: cell.column.getSize(),
-                    borderRight: "1px solid #EDF2F7",
-                    borderBottom: "1px solid #EDF2F7",
-                    borderLeft: index === 0 ? "1px solid #EDF2F7" : "none",
+                    borderRight: index === self.length - 1 ? "none" : "1px solid #EDF2F7",
                     overflow: "hidden",
                     ...getPinningStyles(cell.column, false),
                   }}

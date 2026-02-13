@@ -105,14 +105,16 @@ export const Content = styled.div`
   overflow: auto;
 `;
 export const WidgetContainer = styled.div`
-  overflow-y: scroll;
   flex: 1 1 auto;
-  background: #ffffff;
+  min-height: 0;
+  background: ${props => !props.isLoading ? "#FFF" : "transparent"};
   border-radius: 8px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   position: relative;
+  overflow: hidden;
+  padding: ${props => !props.isLoading ? "24px" : "0"};
 `;
 export const WidgetHeader = styled.div`
   display: flex;
@@ -303,3 +305,33 @@ export const EmptyContainer = styled.div`
   flex: 1;
   width: 100%;
 `;
+export const TableHeaderContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: #ffffff;
+  z-index: 1;
+  gap: 1rem;
+`;
+
+export const ReportContentWrapper = styled.div`
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+`;
+
+export const ButtonsContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
+
+export const PaginationTextContainer = styled.div`
+  display: flex;
+  align-items: center;
+  color: #374151;
+  font-weight: 400;
+  font-size: 0.8rem;
+  padding-bottom: 1rem;
+`

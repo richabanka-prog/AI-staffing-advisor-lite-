@@ -5,6 +5,10 @@ export const TableContainer = styled.div`
   border-collapse: separate;
   border-spacing: 0;
   overflow-x: scroll;
+  overflow-y: auto;
+  border-bottom: 1px solid #EDF2F7;
+  border-right: 1px solid #EDF2F7;
+  border-left: 1px solid #EDF2F7;
 
   table,
   .divTable {
@@ -88,8 +92,10 @@ export const EmptyContainer = styled.div`
 
 export const Thead = styled.thead`
   position: sticky;
-  top: -1px;
+  top: 0;
   z-index: 3;
+  background: #FFFFFF;
+  /* box-shadow: 0 1px 0 0 #EDF2F7; */
 
   .tr,
   tr {

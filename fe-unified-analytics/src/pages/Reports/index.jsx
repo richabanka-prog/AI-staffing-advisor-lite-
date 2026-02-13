@@ -26,7 +26,6 @@ import {
   FilterContainer,
   LeftFilters,
   RightFilters,
-  SelectColumnButton,
   Content,
   WidgetContainer,
   TabContainer,
@@ -39,7 +38,10 @@ import {
   SelectMoreButtonContainer,
   SelectMoreButtonText,
   SelectMoreContainer,
-} from "./styles";
+  TableHeaderContainer,
+  ReportContentWrapper,
+  PaginationTextContainer,
+} from './styles'
 
 import CampaignPerformanceReport from "./CampaignPerformance";
 import Tab from "../../components/common/Tab";
@@ -48,6 +50,7 @@ import Modal from '../../components/common/Modal';
 import Icon from '../../components/common/Icon';
 import ColumnSelection from '../../components/ColumnSelection';
 import AdvancedFilters from '../../components/AdvancedFilters';
+import SearchBox from '../../components/common/SearchBox';
 import JobPerformanceReport from './JobPerformance';
 import JobSponsorshipReport from './JobSponsorship';
 import Expansions from './Expansions';
@@ -181,6 +184,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
   const [tabsInDisplay, setTabsInDisplay] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
   const [locationState, setLocationState] = useState(null);
+  const [tableSearchText, setTableSearchText] = useState('');
+  const [reportTotalRecords, setReportTotalRecords] = useState(null);
 
   const prevFilters = useRef(null);
 
@@ -992,6 +997,10 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
     setTabsInDisplay(tabsToSet);
   }, [tabs]);
 
+  useEffect(() => {
+    setReportTotalRecords(null);
+  }, [selectedTab]);
+
   return (
     <ReportsContainer>
       <TabContainer>
@@ -1085,21 +1094,48 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   showAdvancedFiltersInForm={true}
                 />
               </FiltersContainer>
-              <Datepicker selected={selectedDate} onChange={onDateChange} disabled={isLoading} />
-              {columnSelectionEnabled && (
-                <SelectColumnButton
-                  onClick={() => {
-                    toggleColumnSelection(!isColumnSelectionOpen);
-                  }}
-                  disabled={isLoading}
-                >
-                  <Icon name="column" />
-                  <span>Manage columns</span>
-                </SelectColumnButton>
-              )}
+              <Datepicker
+                selected={selectedDate}
+                onChange={onDateChange}
+                disabled={isLoading}
+              />
+              
             </RightFilters>
           </FilterContainer>
-          <WidgetContainer>
+          <WidgetContainer isLoading={isLoading}>
+            <TableHeaderContainer>
+              {!isLoading && (
+                <>
+                  <SearchBox
+                    placeholder={tabs?.find(item => item.title === selectedTab)?.searchPlaceholder || "Search in table"}
+                    value={tableSearchText}
+                    autoFocus={false}
+                    clearIcon={true}
+                    onChange={setTableSearchText}
+                    searchBoxContainerStyle={{ width: "30%", minWidth: "8rem" }}
+                  />
+                  <ButtonsContainer>
+                    {columnSelectionEnabled && (
+                      <Icon
+                        name="columns"
+                        onClick={() => {
+                          window.innerWidth <= DEVICE_SIZES_PX.MOBILE
+                            ? setIsColumnSelectionBottomModalOpen(true)
+                            : toggleColumnSelection(!isColumnSelectionOpen);
+                        }}
+                        style={{ cursor: "pointer" }}
+                      />
+                    )}
+                    <Button
+                      icon={isDownloadingReport ? "loader" : "download-dark"}
+                      onClick={() => !isDownloadingReport && toggleReportDownloadForm(true)}
+                      style={{ cursor: isDownloadingReport ? "wait" : "pointer", border: "none", boxShadow: "none", padding: "0" }}
+                    />
+                  </ButtonsContainer>
+                </>
+              )}
+            </TableHeaderContainer>
+            <ReportContentWrapper>
             <Routes>
               <Route path={CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
                 <CampaignPerformanceReport
@@ -1109,6 +1145,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  tableSearchText={tableSearchText}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route path={JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER} element={
@@ -1119,6 +1157,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  tableSearchText={tableSearchText}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route path={JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER} element={
@@ -1129,6 +1169,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  tableSearchText={tableSearchText}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route path={EXPANSIONS_REPORT_ROUTE_IDENTIFIER} element={
@@ -1139,6 +1181,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  tableSearchText={tableSearchText}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route path={EVENT_REPORT_ROUTE_IDENTIFIER} element={
@@ -1149,6 +1193,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  tableSearchText={tableSearchText}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route path={TOTAL_STATS_REPORT_ROUTE_IDENTIFIER} element={
@@ -1159,6 +1205,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  tableSearchText={tableSearchText}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route path={CAREER_SITE_REPORT_ROUTE_IDENTIFIER} element={
@@ -1169,6 +1217,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route path={CRM_REPORT_ROUTE_IDENTIFIER} element={
@@ -1179,6 +1228,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  tableSearchText={tableSearchText}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route path={SOCIAL_ANALYTICS_REPORT_ROUTE_IDENTIFIER} element={
@@ -1189,6 +1240,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                   isDownloading={isDownloadingReport}
                   onLoad={toggleLoading}
                   onDownload={() => toggleReportDownloadForm(true)}
+                  tableSearchText={tableSearchText}
+                  onTotalRecordsChange={setReportTotalRecords}
                 />
               } />
               <Route
@@ -1201,19 +1254,18 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
               />
               <Route path="*" element={<Navigate to="/404" />} />
             </Routes>
-            {!!selectedTab && !isConversionMetricsLoading && <Outlet />}
+            {
+              (!!selectedTab && !isConversionMetricsLoading) && (
+                <Outlet />
+              )
+            }
+            </ReportContentWrapper>
           </WidgetContainer>
           {
-            !isLoading && (
-              <DownloadContainer>
-                <Button
-                  text={`${isDownloadingReport ? "Downloading" : "Download now"}`}
-                  icon={isDownloadingReport ? "loading" : "download"}
-                  type="submit"
-                  className={`Report__button ${isDownloadingReport ? "loading-svg" : ""}`}
-                  onClick={() => toggleReportDownloadForm(true)}
-                />
-              </DownloadContainer>
+            !isLoading && reportTotalRecords !== null && (
+              <PaginationTextContainer>
+                <p style={{ color: "#718096" }}><b>Note : </b>Total {reportTotalRecords} record{reportTotalRecords !== 1 ? 's' : ''}.</p>
+              </PaginationTextContainer>
             )
           }
         </Content>)}
