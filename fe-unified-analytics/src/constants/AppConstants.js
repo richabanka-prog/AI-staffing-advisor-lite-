@@ -638,14 +638,14 @@ export const GLOBAL_FILTERS_INITIAL_VALUES = {
 
 export const DEVICE_SIZES_PX = {
   MOBILE_SMALL: 320,
-  MOBILE: 720,
+  MOBILE: 736,
   TABLET: 1024,
   DESKTOP: 2560,
 }
 
 export const SIZES = {
   MOBILE_SMALL: '320px',
-  MOBILE: '720px',
+  MOBILE: '736px',
   TABLET: '1024px',
   DESKTOP: '2560px',
 };

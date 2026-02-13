@@ -188,7 +188,7 @@ const NavBar = ({
                       width="20"
                       style={{ filter: "brightness(2)" }}
                     />
-                    <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
+                    <InsightText animate={animateCopilot}>Copilot</InsightText>
                   </InsightIconContainer>
                 </div>
               )
@@ -223,7 +223,7 @@ const NavBar = ({
                 </RoadmapLogo>
               </Link>
             )}
-            <AppSwitcher id="app-switch" />
+            <AppSwitcher id="app-switch"/>
             <ProfileLogo />
           </>
         )}

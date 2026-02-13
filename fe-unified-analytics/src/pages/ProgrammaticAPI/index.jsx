@@ -106,6 +106,7 @@ const ProgrammaticAPI = ({
     return widgetData
   }, [apiResponse, widgets])
 
+
   const handleOnDownload = (id) => {
     toggleDownloadPopup(true)
     setWidgetToDownload(id)

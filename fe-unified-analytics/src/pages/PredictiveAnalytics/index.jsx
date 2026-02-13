@@ -276,20 +276,25 @@ const PredictiveAnalytics = () => {
   }, [globalFilters]);
 
   const isDemo = useMemo(() => {
-    return ["83939934-7213-456c-9afb-6275252bc907"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
-  }, [globalFilters])
+    return ["83939934-7213-456c-9afb-6275252bc907"].includes(
+      globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID],
+    );
+  }, [globalFilters]);
 
   const isInnerGroup = useMemo(() => {
-    return ["255610aa-b5b5-4847-811a-06f0561ef177", "132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
-  }, [globalFilters])
+    return [
+      "255610aa-b5b5-4847-811a-06f0561ef177",
+      "132552b8-070f-486a-9abb-c55a51a8d23b",
+      "8ee2d026-5a01-4b28-b9c4-bdcedf306918",
+    ].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  }, [globalFilters]);
 
   const isVitaliaHealth = useMemo(() => {
-    return ["132552b8-070f-486a-9abb-c55a51a8d23b", "8ee2d026-5a01-4b28-b9c4-bdcedf306918"].includes(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID])
-  }, [globalFilters])
-
-  const isAvionteDummyClient = useMemo(() => {
-    return ["10df07ef-6dff-4219-98ce-5064f8d6ebb3"].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID])
-  })
+    return [
+      "132552b8-070f-486a-9abb-c55a51a8d23b",
+      "8ee2d026-5a01-4b28-b9c4-bdcedf306918",
+    ].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  }, [globalFilters]);
 
   const handlePersonaSelect = (personaType, persona) => {
     setSelectedPersonaType(personaType);
@@ -465,8 +470,12 @@ const PredictiveAnalytics = () => {
               </SettingPersonaWrapper>
             </TabsContainer>
             <Body>
-              {
-                (isAdecco || isAMS || isKelly || isDemo || isInnerGroup || isVitaliaHealth || isAvionteDummyClient) && (
+              {(isAdecco ||
+                isAMS ||
+                isKelly ||
+                isDemo ||
+                isInnerGroup ||
+                isVitaliaHealth) && (
                   <Routes>
                     <Route
                       path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
@@ -596,10 +605,13 @@ const PredictiveAnalytics = () => {
                     />
                     <Route path="*" element={<Navigate to="/404" />} />
                   </Routes>
-                )
-              }
-              {
-                (!isAdecco && !isAMS && !isKelly && !isDemo && !isInnerGroup && !isVitaliaHealth && !isAvionteDummyClient) && (
+                )}
+              {!isAdecco &&
+                !isAMS &&
+                !isKelly &&
+                !isDemo &&
+                !isInnerGroup &&
+                !isVitaliaHealth && (
                   <EmptyContainer>
                     <h1>
                       Predictive analytics is not available for this

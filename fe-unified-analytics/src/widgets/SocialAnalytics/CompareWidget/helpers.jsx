@@ -98,7 +98,7 @@ export const constructChart = ({
     return null;
   }
 
-  const xAxisKey = entityFilter?.xAxisKey || config?.xAxisKey;
+  const xAxisKey = entityFilter?.xAxisKey;
 
   let series = [];
 

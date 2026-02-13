@@ -196,7 +196,6 @@ const BreakdownTable = ({
               }}
               pinnedColumns={parsePinnedColumns(columnsSelected)}
               onPinnedColumnsChange={setPinnedColumns}
-              emptyStateWithSVG={true}
             />
           </TableContainer>
         )

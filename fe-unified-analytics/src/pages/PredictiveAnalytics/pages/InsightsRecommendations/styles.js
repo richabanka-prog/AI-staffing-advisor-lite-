@@ -6,7 +6,7 @@ export const Container = styled.div`
   flex-direction: column;
   gap: 20px;
   flex: 1;
-  height: calc(100% - 7rem);
+  height: calc(100% - 5rem);
 `;
 export const TopHeader = styled.div``;
 
@@ -50,8 +50,8 @@ export const Tab = styled.button`
   font-weight: 500;
   color: #3d4759;
   padding: 4px 12px;
-  border-radius: 100px;
-  border: 1px solid #E2E8F0;
+  // border-radius: 100px;
+  // border: 1px solid #E2E8F0;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
   white-space: nowrap;
@@ -96,7 +96,6 @@ export const Body = styled.div`
 
 export const CardList = styled.div`
   padding: 1rem;
-  border-radius: 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -139,7 +138,7 @@ export const CardContent = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 16px;
 `;
 
 export const CardTitle = styled.div`
@@ -157,7 +156,7 @@ export const CardDescription = styled.div`
 export const CardTag = styled.div`
   display: inline-block;
   padding: 2px 10px;
-  border-radius: 12px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 500;
   align-self: flex-start;
