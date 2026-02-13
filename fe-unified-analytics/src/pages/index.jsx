@@ -93,6 +93,7 @@ const Pages = () => {
     hierarchy,
     views,
     permissions,
+    demoAccounts,
     setUserDetails,
     setProducts,
     setDashboards,
@@ -113,6 +114,7 @@ const Pages = () => {
       views: state.views,
       additionalDashboards: state.additionalDashboards,
       permissions: state.permissions,
+      demoAccounts: state.demoAccounts,
       setUserDetails: state.setUserDetails,
       setProducts: state.setProducts,
       setDashboards: state.setDashboards,
@@ -452,6 +454,11 @@ const Pages = () => {
     messageId: searchParams.get("messageId")
   }
 
+  const conversationChatbotAPIVersion = (() => {
+    if (!demoAccounts?.length || !globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) return "v1";
+    return demoAccounts.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ? "v4" : "v1";
+  })()
+
   return (
     <PagesContainer>
       <NavBar
@@ -513,6 +520,7 @@ const Pages = () => {
             messageId: convAiRedirectParams?.messageId || ""
           } : null
           }
+          apiVersion={conversationChatbotAPIVersion}
           entityFilters={{
             "ACCOUNT": globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
             "SUB_ACCOUNT": globalFilters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",

@@ -45,7 +45,7 @@ export const constructChart = ({ data, config, selections, filters }) => {
   const yAxisLabel = metricFilter?.label || config?.yAxisLabel;
   const yAxisType = metricFilter?.type || "number";
   const timeFilter = {
-    display: selectedPeriod?.label || "Daily",
+    display: selectedPeriod?.display || selectedPeriod?.label || "Daily",
     key: selectedPeriod?.key || "day",
   }
   const weekStartDay = parseInt(filters?.weekStartDay || 1);
