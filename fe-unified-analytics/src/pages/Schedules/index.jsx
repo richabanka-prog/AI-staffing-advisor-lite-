@@ -45,7 +45,7 @@ const Schedules = () => {
   const {
     data: { data: schedules = [] } = {},
     isLoading: isSchedulesLoading
-  } = useFetchSchedules()
+  } = useFetchSchedules({})
 
   const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
@@ -59,7 +59,7 @@ const Schedules = () => {
         ?.map(product => ({
           ...product,
           key: product.id,
-          display: product.display
+          display: product.label
         }))] || []
   }, [products])
 
@@ -181,7 +181,6 @@ const Schedules = () => {
           <SaveOrSchedule
             mode="edit"
             schedule={scheduleToEdit}
-            type={!!scheduleToEdit?.lookml_dashboard_id ? "dashboard" : "reports"}
             onClose={() => {
               setScheduleToEdit(null)
               toggleScheduleEditing(false)

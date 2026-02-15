@@ -434,7 +434,7 @@ const Reports = ({
         return false;
       }
       return true;
-    });
+    }).map(item => ({ ...item, id: reports.find(report => report?.startsWith(item?.identifier)) }));
   }, [showPublisherFilter, reports]);
 
   const combinedFilters = useMemo(() => {
@@ -1018,6 +1018,7 @@ const Reports = ({
                   filters={combinedFilters}
                   columnSelections={columnsSelected}
                   selectedTab={selectedTab}
+                  reportId={tabs?.find(item => item.title === selectedTab)?.id}
                   advancedFilters={advancedFilters}
                   advancedFilterOptions={advancedFilterOptions}
                   showAdvancedFiltersInForm={true}

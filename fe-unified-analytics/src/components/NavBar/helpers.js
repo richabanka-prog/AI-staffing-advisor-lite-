@@ -1,15 +1,30 @@
-import { CAREER_SITE_IDENTIFIERS, CRM_IDENTIFIERS, JOB_SITE_IDENTIFIERS, GLOBAL_FILTER_KEYS, PROGRAMMATIC_IDENTIFIERS, SOCIAL_ANALYTICS_IDENTIFIERS, OVERVIEW_IDENTIFIERS, REPORTS_IDENTIFIERS, MARKET_INSIGHTS_IDENTIFIERS, COMPETITOR_INSIGHTS_IDENTIFIERS } from "../../constants/AppConstants";
+import {
+  CAREER_SITE_IDENTIFIERS,
+  CRM_IDENTIFIERS,
+  JOB_SITE_IDENTIFIERS,
+  GLOBAL_FILTER_KEYS,
+  PROGRAMMATIC_IDENTIFIERS,
+  SOCIAL_ANALYTICS_IDENTIFIERS,
+  OVERVIEW_IDENTIFIERS,
+  REPORTS_IDENTIFIERS,
+  MARKET_INSIGHTS_IDENTIFIERS,
+  COMPETITOR_INSIGHTS_IDENTIFIERS
+} from "../../constants/AppConstants";
+import {
+  CAREER_SITE_ROUTE_IDENTIFIER,
+  PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER,
+  REPORTS_ROUTE_IDENTIFIER,
+  SOCIAL_ANALYTICS_ROUTE_IDENTIFIER,
+} from "../../constants/AppRoutes";
 import { REPORTS_TABS } from "../../constants/ReportsConstants";
-import { getFiltersFromQueryString } from "../../utils/helpers";
 import { alert } from "../common/Toast";
 
 const getFiltersForView = (payload, searchParams) => {
-  const filters = getFiltersFromQueryString(payload?.value)
+  const filters = payload?.filters
   switch (payload.product.productKey) {
     case PROGRAMMATIC_IDENTIFIERS.productKey:
     case MARKET_INSIGHTS_IDENTIFIERS.productKey:
-    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey:
-    case REPORTS_IDENTIFIERS.productKey: {
+    case COMPETITOR_INSIGHTS_IDENTIFIERS.productKey: {
       const params = {
         ...Object.fromEntries([...searchParams]),
         [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
@@ -21,6 +36,27 @@ const getFiltersForView = (payload, searchParams) => {
         ...(!!payload?.filterId && { [GLOBAL_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
         ...(!!filters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
         ...(!!filters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] && { [GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY]: filters[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] })
+      }
+      return params
+    }
+    case REPORTS_IDENTIFIERS.productKey: {
+      const params = {
+        ...Object.fromEntries([...searchParams]),
+        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: filters?.[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID] || "",
+        [GLOBAL_FILTER_KEYS.AGENCY_ID]: filters?.[GLOBAL_FILTER_KEYS.AGENCY_ID] || "",
+        ...(!!payload?.filterId && { [GLOBAL_FILTER_KEYS.FILTER_ID]: payload?.filterId }),
+        ...(!!filters?.[GLOBAL_FILTER_KEYS.CURRENCY_RATE] && { [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: filters[GLOBAL_FILTER_KEYS.CURRENCY_RATE] }),
+      }
+      if (window.location.pathname.startsWith(`/${PROGRAMMATIC_REPORT_ROUTE_IDENTIFIER}`)) {
+        params[GLOBAL_FILTER_KEYS.CLIENT_ID] = filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || ""
+        params[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] = filters?.[GLOBAL_FILTER_KEYS.CAMPAIGN_ID] || ""
+        params[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] = filters?.[GLOBAL_FILTER_KEYS.JOB_GROUP_ID] || ""
+        params[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] = filters?.[GLOBAL_FILTER_KEYS.EXCHANGE_VISIBILITY] || ""
+      } else if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${CAREER_SITE_ROUTE_IDENTIFIER}`)) {
+        params[GLOBAL_FILTER_KEYS.SITE_ID] = filters?.[GLOBAL_FILTER_KEYS.SITE_ID] || ""
+      } else if (window.location.pathname.startsWith(`/${REPORTS_ROUTE_IDENTIFIER}/${SOCIAL_ANALYTICS_ROUTE_IDENTIFIER}`)) {
+        params[GLOBAL_FILTER_KEYS.CLIENT_ID] = filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID] || ""
       }
       return params
     }
@@ -121,10 +157,7 @@ export const filterApiUtil = async ({
       try {
         await editFilter({
           filterId: payload.filterId,
-          payload: {
-            ...payload,
-            dashboardId: payload?.[GLOBAL_FILTER_KEYS.DASHBOARD_ID] || ""
-          }
+          payload
         });
         alert("View updated successfully")
       } catch (error) {
@@ -137,9 +170,7 @@ export const filterApiUtil = async ({
       try {
         await deleteFilter({
           filterId: payload.filterId,
-          params: {
-            [GLOBAL_FILTER_KEYS.DASHBOARD_ID]: payload?.[GLOBAL_FILTER_KEYS.DASHBOARD_ID] || ""
-          }
+          params
         });
         const params = Object.fromEntries([...searchParams])
         if (payload.filterId === params[GLOBAL_FILTER_KEYS.FILTER_ID]) {

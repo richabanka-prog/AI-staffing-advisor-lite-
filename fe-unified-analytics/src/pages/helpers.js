@@ -18,7 +18,6 @@ import {
 import {
   getItemFromLocalStorage,
 } from "../helpers/localStorageHelpers";
-import { getFiltersFromQueryString } from "../utils/helpers";
 
 export const processHierarchyData = (hierarchyData, products) => {
   if (!hierarchyData || !hierarchyData?.length || !products?.length) {
@@ -178,7 +177,7 @@ export const hasFilterLevelChanged = (prev, current, product = PROGRAMMATIC_IDEN
 
 export const hasFiltersChangedInSavedFilter = (filterId, filters, params) => {
   const filter = filters?.find(item => item?.filterId === filterId)
-  const filterMap = getFiltersFromQueryString(filter?.value)
+  const filterMap = filter?.filters
   if (!!filterMap) {
     const hasChanged = hasNavFiltersChanged(filterMap, params)
     return hasChanged

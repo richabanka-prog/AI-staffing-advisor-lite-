@@ -299,7 +299,7 @@ const NavBarFilter = ({
     if (!isProductAccessible({ products, hierarchy, globalFilters, currentProduct })) return false
     if (Object.values(filtersMetadata || {}).length > 2) return true
     if (!views?.length || !currentProduct) return false
-    const currentProductViews = views.filter(item => !!item?.dashboardId && (item.dashboardId === globalFilters[GLOBAL_FILTER_KEYS.DASHBOARD_ID]))
+    const currentProductViews = views.filter(item => !!item?.productId && (item.productId === currentProduct?.productKey))
     return !!currentProductViews?.length
   })()
 

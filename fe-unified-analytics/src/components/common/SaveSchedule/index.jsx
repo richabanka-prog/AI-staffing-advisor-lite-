@@ -55,6 +55,7 @@ const SaveOrSchedule = ({
   showAdvancedFiltersInForm = false,
   filters,
   schedule,
+  reportId,
   mode,
   onClose
 }) => {
@@ -123,7 +124,6 @@ const SaveOrSchedule = ({
     const fields = parseColumnsForFields(columnSelections, config.ADDITIONAL_FIELDS_IN_API)
     const columnFilters = parseColumnsForFilters(columnSelections)
     const order = parseColumnsForTable({ dimensions: [columnSelections?.order[0]], metrics: [columnSelections?.order[1]] })
-    // const filterStringWithFields = `${payload.value}&${new URLSearchParams({ fields, columnFilters: JSON.stringify(columnFilters), order: JSON.stringify(order) }).toString()}`
 
     const payloadWithFields = {
       ...payload,
@@ -131,8 +131,12 @@ const SaveOrSchedule = ({
         ...payload.filters,
         ...columnFilters,
       },
-      fields,
-      order,
+      reportConfig: {
+        fields,
+        order,
+        name: reportId || ""
+      },
+      productId: currentProduct?.productKey || ""
     }
 
     try {
@@ -150,10 +154,7 @@ const SaveOrSchedule = ({
           'Default view': payload.isDefault ? 'Yes' : 'No'
         });
       } else {
-        const { data } = await createFilter({
-          ...payloadWithFields,
-          product: currentProduct?.productKey
-        });
+        const { data } = await createFilter(payloadWithFields);
         alert("View created successfully");
         toggleSaveFiltersModal(false);
         setSearchParams({
@@ -187,10 +188,11 @@ const SaveOrSchedule = ({
           'Default view': payload.isDefault ? 'Yes' : 'No'
         });
       } else {
-        const { data } = await createFilter({
+        const payloadWithProductId = {
           ...payload,
           productId: currentProduct?.productKey,
-        });
+        }
+        const { data } = await createFilter(payloadWithProductId);
         alert("View created successfully");
         toggleSaveFiltersModal(false);
         setSearchParams({

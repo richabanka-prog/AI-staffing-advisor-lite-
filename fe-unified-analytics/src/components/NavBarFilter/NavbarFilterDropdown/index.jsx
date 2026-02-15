@@ -76,10 +76,9 @@ const NavbarFilterDropdown = ({
   const searchBarRef = useRef(null)
 
   const filteredViews = useMemo(() => {
-    if (!views?.length || !globalFilters[GLOBAL_FILTER_KEYS.DASHBOARD_ID]) return []
-    const reports = REPORTS_TABS.map(item => item.title)
-    const analyticsViews = views.filter(item => item.dashboardId === globalFilters[GLOBAL_FILTER_KEYS.DASHBOARD_ID])
-    const reportsViews = views.filter(item => reports.includes(item.dashboardId))
+    if (!views?.length) return []
+    const analyticsViews = views.filter(item => item.productId !== REPORTS_IDENTIFIERS.productKey)
+    const reportsViews = views.filter(item => item.productId === REPORTS_IDENTIFIERS.productKey)
     const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
     return viewsToReturn.map(item => ({ ...item, product: currentProduct }))
   }, [views, selectedTab, globalFilters, currentProduct])
