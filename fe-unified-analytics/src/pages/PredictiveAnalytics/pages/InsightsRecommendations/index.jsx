@@ -47,7 +47,6 @@ import {
   buildSuggestionsPayload,
 } from "./helpers";
 import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
-import { MOCKcurrentInsights } from "./mockdata";
 import { useGlobalFiltersStore } from "../../../../stores/global";
 import {
   useFetchInsightsAndRecommendations,
@@ -69,6 +68,12 @@ const CUSTOM_OPTIONS_CONTAINER_STYLE = {
   maxHeight: "30vh",
 };
 
+const VIEW_OPTIONS = [
+  { key: "all", display: "All" },
+  { key: "client", display: "Client" },
+  { key: "costCenter", display: "Cost Center" },
+];
+
 const InsightsRecommendations = ({
   insight,
   onDetailedInsights,
@@ -84,6 +89,16 @@ const InsightsRecommendations = ({
       globalFilters: state.globalFilters,
     })),
   );
+  console.log("insightsRecommendations", {
+    insight,
+    onDetailedInsights,
+    selectedView,
+    onSelectedViewChange,
+    onAdvancedFiltersChange,
+    advancedFilters,
+    selectedPersonaType,
+    selectedPersona,
+  });
   const [selectedTab, setSelectedTab] = useState("All");
   const [sortOnPriority, setSortOnPriority] = useState(true);
   const [insightFromOverview, setInsightFromOverview] = useState(null);
@@ -124,34 +139,56 @@ const InsightsRecommendations = ({
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
-  const {
-    data: { data: { data: apiInsights = [] } = {} } = {},
-    isPending: isInsightsLoading
-  } = useFetchInsightsAndRecommendations(
-    buildInsightsPayload({ filters: globalFilters }),
-  );
-
-  // TODO: Remove mock data and use apiInsights when API is ready
-  // Pass persona type and ID to get persona-specific insights
-  console.log("selectedPersonaType", { selectedPersonaType, selectedPersona });
-  const insights = useMemo(() => {
-    const personaConfig = {
+  // Build persona-specific payload
+  const insightsPayload = useMemo(() => {
+    return buildInsightsPayload({
+      filters: globalFilters,
       personaType: selectedPersonaType,
       managerId:
         selectedPersonaType === "manager" ? selectedPersona?.id : undefined,
       recruiterId:
         selectedPersonaType === "recruiter" ? selectedPersona?.id : undefined,
-    };
-    return MOCKcurrentInsights(personaConfig);
-  }, [selectedPersonaType, selectedPersona]);
-  console.log("selectedPersonaTypeinsights", insights);
+    });
+  }, [globalFilters, selectedPersonaType, selectedPersona]);
+
+  const {
+    data: { data: { data: insights = [] } = {} } = {},
+    isLoading: isInsightsLoading,
+  } = useFetchInsightsAndRecommendations(insightsPayload);
+
+  console.log("insights", { insights, insightsPayload });
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions(suggestions, insights, advancedFilters);
   }, [suggestions, insights, advancedFilters]);
 
   const filteredInsights = useMemo(() => {
-    if (!selectedView) return [];
+    // For manager and recruiter views, skip cost_center/client filtering
+    // Just apply sorting if needed
+    if (selectedPersonaType === "manager" || selectedPersonaType === "recruiter") {
+      let result = [...(insights || [])];
+      if (sortOnPriority) {
+        result = result.sort((a, b) => {
+          const priorityOrder = { high: 1, medium: 2, low: 3 };
+          return (priorityOrder[a.Priority] || 4) - (priorityOrder[b.Priority] || 4);
+        });
+      }
+      return result;
+    }
+
+    // For TA Lead view, apply full filtering
+    if (!selectedView || selectedView.key === "all") {
+      // If "All" is selected, return all insights with sorting
+      let result = [...(insights || [])];
+      if (sortOnPriority) {
+        result = result.sort((a, b) => {
+          const priorityOrder = { high: 1, medium: 2, low: 3 };
+          return (priorityOrder[a.Priority] || 4) - (priorityOrder[b.Priority] || 4);
+        });
+      }
+      return result;
+    }
+
     const filtered = filterInsights({
       insights,
       advancedFilters,
@@ -159,7 +196,8 @@ const InsightsRecommendations = ({
       sortOnPriority,
     });
     return filtered;
-  }, [insights, advancedFilters, selectedView, sortOnPriority]);
+  }, [insights, advancedFilters, selectedView, sortOnPriority, selectedPersonaType]);
+  console.log("filteredInsights", { filteredInsights, insights, advancedFilters, selectedView, sortOnPriority });
 
   const tabs = useMemo(() => {
     if (!filteredInsights?.length) return [];
@@ -192,7 +230,7 @@ const InsightsRecommendations = ({
   const uniqueFocusAreas = useMemo(() => {
     if (!filteredInsights?.length) return [];
     const allFocusAreas = filteredInsights.flatMap(
-      (insight) => insight.focus_areas || [],
+      (insight) => JSON.parse(insight.focus_areas) || [],
     );
     return [...new Set(allFocusAreas)];
   }, [filteredInsights]);
@@ -231,10 +269,27 @@ const InsightsRecommendations = ({
     // Filter by immediate actions only
     if (immediateActionsOnly) {
       result = result.filter((insight) => {
-        // const recommendations = JSON.parse(insight?.Recommendations || "[]");
-        const recommendations = insight?.Recommendations || [];
+        // Handle recommendations - could be array (Recommendations) or JSON string (actions)
+        let recommendations = [];
+        if (Array.isArray(insight?.Recommendations)) {
+          recommendations = insight.Recommendations;
+        } else if (Array.isArray(insight?.actions)) {
+          recommendations = insight.actions;
+        } else if (typeof insight?.actions === "string") {
+          try {
+            let jsonString = insight.actions;
+            if (jsonString.includes('""')) {
+              jsonString = jsonString.replace(/""/g, '"');
+            }
+            recommendations = JSON.parse(jsonString);
+          } catch {
+            recommendations = [];
+          }
+        }
         return recommendations?.some(
-          (recommendation) => recommendation.actionType === "Tangible",
+          (recommendation) =>
+            recommendation.actionType === "Tangible" ||
+            recommendation.action_type === "Tangible",
         );
       });
     }
@@ -332,12 +387,12 @@ const InsightsRecommendations = ({
   }, [insightFromOverview, JSON.stringify(tabs)]);
 
   useEffect(() => {
-    if (insights?.length) {
+    if (insights?.length && selectedPersonaType === "ta_lead") {
       onSelectedViewChange((sv) =>
-        !sv ? { key: "client", display: "Client" } : sv,
+        !sv ? { key: "all", display: "All" } : sv,
       );
     }
-  }, [insights]);
+  }, [insights, selectedPersonaType]);
 
   useEffect(() => {
     const doesTabExist = tabs.find((tab) => tab.key === selectedTab);
@@ -359,6 +414,7 @@ const InsightsRecommendations = ({
   return (
     <Container>
       <TopHeader>
+
         <AdvancedFilters
           filters={advancedFilterOptions}
           disabled={false}
@@ -393,6 +449,21 @@ const InsightsRecommendations = ({
                       </Tab>
                     ))}
                   </TabsRow>
+                )}
+                {selectedPersonaType === "ta_lead" && (
+                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <Typography variant="body2" color="text.secondary">
+                      View by:
+                    </Typography>
+                    <Dropdown
+                      idKey="key"
+                      valueKey="display"
+                      options={VIEW_OPTIONS}
+                      selected={selectedView || VIEW_OPTIONS[0]}
+                      onChange={(option) => onSelectedViewChange(option)}
+                      customOptionsContainerStyle={CUSTOM_OPTIONS_CONTAINER_STYLE}
+                    />
+                  </Box>
                 )}
               </FiltersContainer>
               {!!uniqueFocusAreas?.length && (

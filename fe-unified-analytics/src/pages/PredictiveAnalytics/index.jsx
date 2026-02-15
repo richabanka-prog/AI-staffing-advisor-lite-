@@ -297,6 +297,7 @@ const PredictiveAnalytics = () => {
   }, [globalFilters]);
 
   const handlePersonaSelect = (personaType, persona) => {
+    console.log("personaType", personaType, persona);
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
 

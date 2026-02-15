@@ -96,7 +96,7 @@ export const getAdvancedFilterOptions = (suggestions, insights, advancedFilters 
   ]
 };
 
-export const buildInsightsPayload = ({ filters }) => {
+export const buildInsightsPayload = ({ filters, personaType, managerId, recruiterId }) => {
   const keys = [
     ...Object.values(GLOBAL_FILTER_KEYS),
   ]
@@ -108,8 +108,18 @@ export const buildInsightsPayload = ({ filters }) => {
     return acc
   }, {})
 
+  // Add managerId for manager view
+  if (personaType === "manager" && managerId) {
+    filterMap.managerId = managerId;
+  }
+
+  // Add recruiterId for recruiter view
+  if (personaType === "recruiter" && recruiterId) {
+    filterMap.recruiterId = recruiterId;
+  }
+
   return {
-    queryKey: ["insights-and-recommendations", filterMap],
+    queryKey: ["insights-and-recommendations", filterMap, personaType, managerId, recruiterId],
     payload: {
       filters: filterMap,
     },

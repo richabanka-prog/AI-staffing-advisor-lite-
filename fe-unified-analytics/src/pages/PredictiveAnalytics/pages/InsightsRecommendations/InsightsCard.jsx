@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import format from "date-fns/format";
 import { Box, Divider, Typography } from "@mui/material";
 
@@ -45,6 +45,20 @@ export const TAG_ICON_MAP = {
   Withdrawal: <FileInput height={16} width={16} />,
   "Recruiter Overload": <User height={16} width={16} />,
 };
+
+// Helper to safely parse JSON that may contain NaN values
+const safeJsonParse = (jsonString, fallback = {}) => {
+  if (!jsonString || typeof jsonString !== "string") {
+    return fallback;
+  }
+  try {
+    // Replace NaN with null before parsing (NaN is not valid JSON)
+    const sanitized = jsonString.replace(/:\s*NaN/g, ": null");
+    return JSON.parse(sanitized);
+  } catch {
+    return fallback;
+  }
+};
 /**
  * InsightsCard - Modular component for rendering insight cards
  * @param {Object} insight - The insight data
@@ -52,13 +66,59 @@ export const TAG_ICON_MAP = {
  * @param {Function} onClick - Click handler for the card
  */
 const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
-  const recommendations = insight?.Recommendations || [];
+  // Handle focus_areas - could be array or JSON string
+  const focusAreas = useMemo(() => {
+    if (Array.isArray(insight?.focus_areas)) {
+      return insight.focus_areas;
+    }
+    try {
+      return JSON.parse(insight?.focus_areas || "[]");
+    } catch {
+      return [];
+    }
+  }, [insight?.focus_areas]);
+
+  // Handle recommendations - could be array (Recommendations) or JSON string (actions)
+  const recommendations = useMemo(() => {
+    // If Recommendations is already an array, use it directly
+    if (Array.isArray(insight?.Recommendations)) {
+      return insight.Recommendations;
+    }
+    // If actions is already an array, use it directly
+    if (Array.isArray(insight?.actions)) {
+      return insight.actions;
+    }
+    // Try to parse actions as JSON string
+    if (typeof insight?.actions === "string") {
+      try {
+        // Fix double-escaped quotes if present
+        let jsonString = insight.actions;
+        if (jsonString.includes('""')) {
+          jsonString = jsonString.replace(/""/g, '"');
+        }
+        return JSON.parse(jsonString);
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  }, [insight?.Recommendations, insight?.actions]);
+  // Handle both field naming conventions: action_type (API) and actionType (mock)
   const isTangible = recommendations?.some(
-    (recommendation) => recommendation.actionType === "Tangible",
+    (recommendation) =>
+      recommendation.action_type === "Tangible" ||
+      recommendation.actionType === "Tangible",
   );
   const tangibleCount = recommendations?.filter(
-    (recommendation) => recommendation.actionType === "Tangible",
+    (recommendation) =>
+      recommendation.action_type === "Tangible" ||
+      recommendation.actionType === "Tangible",
   ).length;
+
+  const getInitials = (name) => {
+    if (!name) return "??";
+    return name.slice(0, 2).toUpperCase();
+  };
   const ImmediateTagChip = () => {
     return (
       <Box
@@ -122,15 +182,15 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
                     }}
                   >
                     <Typography variant="body1Medium" color="primary.main">
-                      {insight.entityInitials || "??"}
+                      {getInitials(insight.Entity) || "??"}
                     </Typography>
                   </Avatar>
                   <Typography variant="subtitle2SemiBold" color="text.darker">
                     {insight.Entity}
                   </Typography>
-                  <BandwidthChip type={insight.recruiterBandwidth}>
+                  <BandwidthChip type={insight.recruiter_bandwidth}>
                     <Typography variant="body2Medium">
-                      {insight.recruiterBandwidth}
+                      {insight.recruiter_bandwidth}
                     </Typography>
                   </BandwidthChip>
                   {isTangible ? <ImmediateTagChip /> : null}
@@ -138,13 +198,13 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
                 <CardRow gap="12px">
                   <OrdersAffected>
                     <OrdersText>
-                      {insight.affected_orders}/{insight.total_orders} Orders
+                      {insight.affected_orders}/{insight["Total Orders"]} Orders
                       Affected
                     </OrdersText>
                     <ProgressBar>
                       <ProgressFill
                         percentage={
-                          (insight.affected_orders / insight.total_orders) * 100
+                          (insight.affected_orders / insight["Total Orders"]) * 100
                         }
                       />
                     </ProgressBar>
@@ -170,7 +230,7 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
                 </Typography>
               </TagWithIcon>
               <FocusAreasList>
-                {insight.focus_areas?.map((focusArea, index) => (
+                {focusAreas?.map((focusArea, index) => (
                   <FocusAreaItem key={focusArea}>
                     <Typography variant="body2Medium" color="text.darker">
                       {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
@@ -193,22 +253,29 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
           <CardContent>
             {/* Row 1: Order Name, Priority, Immediate Fix */}
             <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <CardRow style={{ justifyContent: "space-between" }}>
-                <CardRow gap="12px" style={{ flex: 1 }}>
-                  <Typography variant="subtitle2SemiBold" color="text.darker">
-                    {insight.jobDetails?.orderName || insight.Title}
-                  </Typography>
-                  <PriorityChip insightPriority={insight.Priority} />
-                  {isTangible ? <ImmediateTagChip /> : null}
-                </CardRow>
-                <Icon name="arrow-right" />
-              </CardRow>
+              {(() => {
+                const orderDetails = safeJsonParse(insight.order_details, {});
+                return (
+                  <>
+                    <CardRow style={{ justifyContent: "space-between" }}>
+                      <CardRow gap="12px" style={{ flex: 1 }}>
+                        <Typography variant="subtitle2SemiBold" color="text.darker">
+                          {orderDetails?.job_name || orderDetails?.orderName || insight.Title}
+                        </Typography>
+                        <PriorityChip insightPriority={insight.Priority} />
+                        {isTangible ? <ImmediateTagChip /> : null}
+                      </CardRow>
+                      <Icon name="arrow-right" />
+                    </CardRow>
 
-              {/* Subtitle: Category | Client Name */}
-              <Typography variant="body1Regular" color="text.main">
-                {insight.jobDetails?.category} |{" "}
-                {insight.jobDetails?.clientName}
-              </Typography>
+                    {/* Subtitle: Category | Client Name */}
+                    <Typography variant="body1Regular" color="text.main">
+                      {orderDetails?.job_category || orderDetails?.category || "N/A"} |&nbsp;
+                      {orderDetails?.job_company || orderDetails?.clientName || "N/A"}
+                    </Typography>
+                  </>
+                );
+              })()}
             </Box>
             <Divider sx={{ borderStyle: "dashed" }} />
 
@@ -221,7 +288,7 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
                 </Typography>
               </TagWithIcon>
               <FocusAreasList>
-                {insight.focus_areas?.map((focusArea) => (
+                {focusAreas?.map((focusArea) => (
                   <FocusAreaItem key={focusArea}>
                     <Typography variant="body2Medium" color="text.darker">
                       {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
@@ -311,7 +378,7 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
               </Typography>
             </Box>
             <FocusAreasList>
-              {insight.focus_areas?.map((focusArea) => (
+              {focusAreas?.map((focusArea) => (
                 <FocusAreaItem key={focusArea}>
                   <Typography variant="body2Medium" color="text.darker">
                     {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}

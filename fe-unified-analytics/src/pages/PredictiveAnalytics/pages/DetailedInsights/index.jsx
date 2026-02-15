@@ -59,6 +59,36 @@ const ICON_MAP = {
   Proactive: "proactive",
 };
 
+// Helper to safely parse JSON that may contain NaN, single quotes (Python-style), or double-escaped quotes
+const safeJsonParse = (jsonString, fallback = []) => {
+  if (!jsonString || typeof jsonString !== "string") {
+    return fallback;
+  }
+  try {
+    // First try direct parse
+    return JSON.parse(jsonString);
+  } catch {
+    try {
+      // Handle Python-style arrays with single quotes: ['item1', 'item2']
+      let sanitized = jsonString;
+      // Replace NaN with null
+      sanitized = sanitized.replace(/:\s*NaN/g, ": null");
+      // Replace double-escaped quotes
+      if (sanitized.includes('""')) {
+        sanitized = sanitized.replace(/""/g, '"');
+      }
+      // Replace single quotes with double quotes for Python-style arrays
+      // This regex handles: ['text', 'text'] -> ["text", "text"]
+      if (sanitized.startsWith("[") && sanitized.includes("'")) {
+        sanitized = sanitized.replace(/'/g, '"');
+      }
+      return JSON.parse(sanitized);
+    } catch {
+      return fallback;
+    }
+  }
+};
+
 const DetailedInsights = ({ data, onClose }) => {
   const [searchedTableText, setSearchedTableText] = useState("");
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
@@ -93,22 +123,65 @@ const DetailedInsights = ({ data, onClose }) => {
       filters: {
         insightId: data.ID,
         orderParam: "all^_orders",
-        [GLOBAL_FILTER_KEYS.ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[GLOBAL_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID],
-        [GLOBAL_FILTER_KEYS.CURRENCY_RATE]: globalFilters[GLOBAL_FILTER_KEYS.CURRENCY_RATE]
-      }
-    }));
+        [LOOKER_FILTER_KEYS.ACCOUNT_ID]:
+          globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]:
+          globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+        [LOOKER_FILTER_KEYS.CLIENT_ID]:
+          globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+        [LOOKER_FILTER_KEYS.CURRENCY_RATE]:
+          globalFilters[LOOKER_FILTER_KEYS.CURRENCY_RATE],
+      },
+    }),
+    );
+  console.log("detailsInishgts", {
+    data,
+    table,
+  });
+  const tag = data.tag;
+  const clientOrderMap = safeJsonParse(data["Client Order Map"], {});
+  const costCenterOrderMap = safeJsonParse(data["Cost Center Order Map"], {});
+  const jobCategoriesAffected = safeJsonParse(data["Job Categories Affeted"], {});
+  const whatHappened = data["What Happened"];
+  const whyHappened = safeJsonParse(data["Why Happened"], []);
+  const orders = safeJsonParse(data["Order Ids"], []);
+  const totalOrders = data?.["Total Orders"];
 
-  const tag = JSON.parse(data.Tags)[0]
-  const clientOrderMap = JSON.parse(data["Client Order Map"])
-  const costCenterOrderMap = JSON.parse(data["Cost Center Order Map"])
-  const jobCategoriesAffected = JSON.parse(data["Job Categories Affeted"])
-  const whatHappened = data["What Happened"]
-  const whyHappened = JSON.parse(data["Why Happened"])
-  const recommendations = JSON.parse(data["Recommendations"])
-  const orders = JSON.parse(data["Order Ids"])
-  const totalOrders = data?.["Total Orders"]
+  // Handle recommendations - could be array (Recommendations) or JSON string (actions)
+  const recommendations = useMemo(() => {
+    if (Array.isArray(data?.Recommendations)) {
+      return data.Recommendations;
+    }
+    if (Array.isArray(data?.actions)) {
+      return data.actions;
+    }
+    if (typeof data?.actions === "string") {
+      return safeJsonParse(data.actions, []);
+    }
+    return [];
+  }, [data?.Recommendations, data?.actions]);
+
+  // Handle expected_outcome - could be array or JSON string
+  const expectedOutcome = useMemo(() => {
+    if (Array.isArray(data?.expected_outcome)) {
+      return data.expected_outcome;
+    }
+    if (typeof data?.expected_outcome === "string") {
+      return safeJsonParse(data.expected_outcome, []);
+    }
+    return [];
+  }, [data?.expected_outcome]);
+
+  // Handle focus_areas - could be array or JSON string
+  const focusAreas = useMemo(() => {
+    if (Array.isArray(data?.focus_areas)) {
+      return data.focus_areas;
+    }
+    if (typeof data?.focus_areas === "string") {
+      return safeJsonParse(data.focus_areas, []);
+    }
+    return [];
+  }, [data?.focus_areas]);
 
   const entityAffected = (() => {
     const entity = data.Category;
@@ -179,7 +252,7 @@ const DetailedInsights = ({ data, onClose }) => {
               </Typography>
             </TagWithIcon>
             <FocusAreasList>
-              {data.focus_areas?.map((focusArea, index) => (
+              {focusAreas?.map((focusArea, index) => (
                 <FocusAreaItem key={focusArea}>
                   <Typography variant="body2Medium" color="text.darker">
                     {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
@@ -274,38 +347,50 @@ const DetailedInsights = ({ data, onClose }) => {
               borderColor: "rgb(185, 169, 247)",
               borderRadius: "8px",
               padding: "20px",
+              maxHeight: "350px",
+              overflowY: "auto",
             }}
           >
             <Typography variant="subtitle2Medium" color="text.darker">
               Recommendations
             </Typography>
-            {recommendations.map((rec, idx) => (
-              <>
-                <Box
-                  sx={{ display: "flex", flexDirection: "column", gap: "8px" }}
-                >
-                  <Box
-                    sx={{ display: "flex", alignItems: "center", gap: "4px" }}
-                  >
-                    <Icon name="ai" />
-                    <Typography variant="subtitle2SemiBold" color="text.darker">
-                      {rec.actionLabel}
-                    </Typography>
-                  </Box>
+            {recommendations.map((rec, idx) => {
+              // Handle both formats:
+              // New API: { heading, action, action_type }
+              // Old mock: { actionLabel, actionDescription, actionType }
+              const label = rec.heading || rec.actionLabel;
+              const description = rec.action || rec.actionDescription;
+              const isTangible = rec.action_type === "Tangible" || rec.actionType === "Tangible";
 
-                  <Typography variant="body1Regular" color="text.dark">
-                    {rec.actionDescription}
-                  </Typography>
-                  {rec.actionType === "Tangible" && (
-                    <ImmediateFix>
-                      <Icon name="lightning" />
-                      Immediate fix
-                    </ImmediateFix>
-                  )}
-                </Box>
-                {idx !== recommendations.length - 1 && <Divider />}
-              </>
-            ))}
+              return (
+                <React.Fragment key={idx}>
+                  <Box
+                    sx={{ display: "flex", flexDirection: "column", gap: "8px" }}
+                  >
+                    <Box
+                      sx={{ display: "flex", alignItems: "center", gap: "4px" }}
+                    >
+                      <Icon name="ai" />
+                      <Typography variant="subtitle2SemiBold" color="text.darker">
+                        {label}
+                      </Typography>
+                    </Box>
+                    <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
+                      <Typography variant="body1Regular" color="text.dark">
+                        {description}
+                      </Typography>
+                      {isTangible && (
+                        <ImmediateFix>
+                          <Icon name="lightning" />
+                          Immediate fix
+                        </ImmediateFix>
+                      )}
+                    </Box>
+                  </Box>
+                  {idx !== recommendations.length - 1 && <Divider />}
+                </React.Fragment>
+              );
+            })}
           </Box>
         </Box>
         <Box
@@ -332,9 +417,12 @@ const DetailedInsights = ({ data, onClose }) => {
               marginTop: "16px",
             }}
           >
-            {data?.expected_outcome?.map((item, idx) => {
-              const key = Object.keys(item)[0];
-              const value = item[key];
+            {expectedOutcome?.map((item, idx) => {
+              // Handle both formats: 
+              // New API format: { heading: "Reduce high-risk orders by", quantity: "1 orders" }
+              // Old format: { "Increase Fill probability by": "25%" }
+              const key = item.heading || Object.keys(item)[0];
+              const value = item.quantity || item[Object.keys(item)[0]];
               return (
                 <Box
                   key={idx}

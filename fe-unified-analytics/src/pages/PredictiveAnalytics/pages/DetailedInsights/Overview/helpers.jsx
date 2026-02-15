@@ -82,6 +82,30 @@ import {
 } from "./apiBuilders";
 import { Divider, Typography } from "@mui/material";
 
+// Helper to safely parse JSON that may contain NaN, single quotes (Python-style), or double-escaped quotes
+const safeJsonParse = (jsonString, fallback = {}) => {
+  if (!jsonString || typeof jsonString !== "string") {
+    return fallback;
+  }
+  try {
+    return JSON.parse(jsonString);
+  } catch {
+    try {
+      let sanitized = jsonString;
+      sanitized = sanitized.replace(/:\s*NaN/g, ": null");
+      if (sanitized.includes('""')) {
+        sanitized = sanitized.replace(/""/g, '"');
+      }
+      if (sanitized.startsWith("[") && sanitized.includes("'")) {
+        sanitized = sanitized.replace(/'/g, '"');
+      }
+      return JSON.parse(sanitized);
+    } catch {
+      return fallback;
+    }
+  }
+};
+
 export const WIDGETS_CONFIG_MAP = {
   "Quick Win": QUICK_WINS_CONFIG_MAP,
   Risk: RISK_CONFIG_MAP,
@@ -134,8 +158,10 @@ export const constructEntityProgressBarList = ({ insight }) => {
     insight?.Category === "client"
       ? "Cost Center Order Map"
       : "Client Order Map";
-  const entities = JSON.parse(insight[key]);
+  const entities = safeJsonParse(insight[key], {});
   const total = Object.values(entities).reduce((acc, curr) => acc + curr, 0);
+
+  if (total === 0) return [];
 
   const progressBarList = Object.keys(entities).map((entity) => ({
     name: entity.toLocaleLowerCase(),
@@ -149,8 +175,10 @@ export const constructEntityProgressBarList = ({ insight }) => {
 
 export const constructCategoriesProgressBarList = ({ insight }) => {
   if (!insight) return [];
-  const categories = JSON.parse(insight["Job Categories Affeted"]);
+  const categories = safeJsonParse(insight["Job Categories Affeted"], {});
   const total = Object.values(categories).reduce((acc, curr) => acc + curr, 0);
+
+  if (total === 0) return [];
 
   const progressBarList = Object.keys(categories).map((category) => ({
     name: category,
