@@ -91,7 +91,16 @@ const Overview = () => {
     return combined
   }, [localFilters, globalFilters])
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || isWidgetsForDashboardLoading;
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === OVERVIEW_IDENTIFIERS.productKey) ||
+    !hierarchy?.[OVERVIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
+
+  const isLoading = !products?.length
+    || !hierarchy
+    || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
+    || isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
     if (!widgetList?.length) return []
@@ -111,7 +120,7 @@ const Overview = () => {
   const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    enabled: !isLoading && !isLocked,
   }));
 
   const loaders = useMemo(() => {
@@ -177,12 +186,6 @@ const Overview = () => {
   useEffect(() => {
     Mixpanel.trackEvent("Overview Analytics Opened", {});
   }, [])
-
-  const isLocked = !products?.length ||
-    !hierarchy ||
-    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
-    !products.find(item => item.productKey === OVERVIEW_IDENTIFIERS.productKey) ||
-    !hierarchy?.[OVERVIEW_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)

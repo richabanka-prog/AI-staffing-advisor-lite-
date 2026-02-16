@@ -2,9 +2,11 @@ import React, { useEffect, useMemo } from "react";
 import { useShallow } from 'zustand/react/shallow';
 
 import { JobSponsorshipContainer } from "./styles";
+import { EmptyContainer } from '../styles';
 
 import DataTable from "../../../components/common/DataTable";
 import ReportsLoader from "../../../components/common/ReportsLoader";
+import EmptyText from "../../../components/common/EmptyText";
 
 import { JOB_SPONSORSHIP_REPORT_ROUTE_IDENTIFIER } from "../../../constants/AppRoutes";
 import { useFetchReportData } from "../../../api/reports";
@@ -29,7 +31,8 @@ const JobSponsorshipReport = ({
 
   const {
     data: { data: { data: data = [] } = {} } = {},
-    status
+    isLoading,
+    isError,
   } = useFetchReportData(
     buildApi({
       filters,
@@ -95,27 +98,38 @@ const JobSponsorshipReport = ({
   }, []);
 
   useEffect(() => {
-    onLoad(status !== "success");
-  }, [status, onLoad]);
+    onLoad(isLoading);
+  }, [isLoading, onLoad]);
 
   return (
     <JobSponsorshipContainer>
-      {status !== "success" && (
-        <ReportsLoader
-          isDownloading={isDownloading}
-          onDownload={onDownload}
-        />
-      )}
-      {status === "success" && !!columns?.length && (
-        <DataTable
-          data={data}
-          columns={columns}
-          pinnedColumns={parsePinnedColumns(columnSelections)}
-          page={page}
-          pageSize={25}
-          onPageCountChange={onPageCountChange}
-        />
-      )}
+      {
+        isLoading && !isError && (
+          <ReportsLoader
+            isDownloading={isDownloading}
+            onDownload={onDownload}
+          />
+        )
+      }
+      {
+        (isError && !columns?.length) && (
+          <EmptyContainer>
+            <EmptyText />
+          </EmptyContainer>
+        )
+      }
+      {
+        (!isLoading && !!columns?.length) && (
+          <DataTable
+            data={data}
+            columns={columns}
+            pinnedColumns={parsePinnedColumns(columnSelections)}
+            page={page}
+            pageSize={25}
+            onPageCountChange={onPageCountChange}
+          />
+        )
+      }
     </JobSponsorshipContainer>
   );
 };

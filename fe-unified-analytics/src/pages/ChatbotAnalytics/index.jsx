@@ -92,7 +92,16 @@ const ChatbotAnalytics = () => {
     };
   }, [globalFilters, localFilters, weekStart]);
 
-  const isLoading = !products?.length || !hierarchy || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || isWidgetsForDashboardLoading;
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === CHATBOT_ANALYTICS_IDENTIFIERS.productKey) ||
+    !hierarchy?.[CHATBOT_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID])
+
+  const isLoading = !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
     if (!widgetList?.length) return []
@@ -112,7 +121,7 @@ const ChatbotAnalytics = () => {
   const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    enabled: !isLoading && !isLocked,
   }));
 
   const loaders = useMemo(() => {
@@ -184,12 +193,6 @@ const ChatbotAnalytics = () => {
     const config = getConfig(detailedInsightsDb)?.config || {}
     return config?.title || ""
   })()
-
-  const isLocked = !products?.length ||
-    !hierarchy ||
-    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
-    !products.find(item => item.productKey === CHATBOT_ANALYTICS_IDENTIFIERS.productKey) ||
-    !hierarchy?.[CHATBOT_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID])
 
   if (isLocked && !isLoading) {
     return (

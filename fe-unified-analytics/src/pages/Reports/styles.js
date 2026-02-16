@@ -285,3 +285,12 @@ export const SelectMoreButtonText = styled.span`
   font-weight: 500;
   color: #303F9F;
 `;
+
+export const EmptyContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+  width: 100%;
+`;

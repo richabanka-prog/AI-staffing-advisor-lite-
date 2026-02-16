@@ -24,6 +24,7 @@ import NavBar from "../components/NavBar";
 import Loader from "../components/common/Loader";
 import Sidebar from "../components/common/Sidebar";
 import Routes from "./routes";
+import Fallback from "./Fallback";
 
 import {
   getItemFromLocalStorage,
@@ -157,11 +158,13 @@ const Pages = () => {
 
   const {
     data: { data: userDetailsRes = {} } = {},
+    isLoading: isUserDetailsLoading,
+    isError: isUserDetailsError,
   } = useFetchUserDetails();
 
   const {
     data: { data: productsRes = [] } = {},
-    isError: productsError,
+    isError: isProductsError,
     status: productsStatus,
     isLoading: isProductsLoading,
   } = useFetchProducts();
@@ -169,11 +172,13 @@ const Pages = () => {
   const {
     data: { data: userMetadata = null } = {},
     isLoading: isUserMetadataLoading,
+    isError: isUserMetadataError,
   } = useFetchUserMetadata();
 
   const {
     data: { data: dashboardsRes = null } = {},
     isLoading: isDashboardsLoading,
+    isError: isDashboardsError,
   } = useFetchDashboards();
 
   const hierarchyRes = useFetchHierarchies(products);
@@ -246,7 +251,7 @@ const Pages = () => {
 
   useEffect(() => {
     if (productsStatus === "success") {
-      if (!!productsError) {
+      if (!!isProductsError) {
         navigate(NOT_FOUND_ROUTE);
       } else if (!!productsRes?.length) {
         setProducts(
@@ -258,7 +263,7 @@ const Pages = () => {
         navigate(NOT_FOUND_ROUTE);
       }
     }
-  }, [productsRes, productsError, productsStatus]);
+  }, [productsRes, isProductsError, productsStatus]);
 
   useEffect(() => {
     if (!!dashboardsRes && !!Object.keys(dashboardsRes)?.length) {
@@ -459,6 +464,9 @@ const Pages = () => {
     return demoAccounts.includes(globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID]) ? "v4" : "v1";
   })()
 
+  const isError = isUserDetailsError || isProductsError || isUserMetadataError || isDashboardsError;
+  const isLoading = isUserDetailsLoading || isProductsLoading || isUserMetadataLoading || isDashboardsLoading;
+
   return (
     <PagesContainer>
       <NavBar
@@ -470,7 +478,7 @@ const Pages = () => {
         onCopilotSelect={() => toggleChatbot(!isChatbotOpen)}
       />
       {
-        !isRoadmapRoute && (
+        (!isRoadmapRoute && !isProductsError) && (
           <Sidebar
             expanded={isSidebarExpanded}
             onSidebarResize={() => {
@@ -484,31 +492,33 @@ const Pages = () => {
       }
       <Body
         isSidebarExpanded={isSidebarExpanded}
-        doesHaveFilters={
-          !!(
-            location?.pathname === PROGRAMMATIC_ROUTE ||
-            location?.pathname.startsWith(MARKET_INSIGHTS_ROUTE)
-          )
-        }
         isRoadmapRoute={!!isRoadmapRoute}
       >
-        <Routes
-          roadmapFeatures={roadmapFeatures}
-          roadmapIframeDetails={roadmapIframeDetails}
-          setRoadmapIframeDetails={setRoadmapIframeDetails}
-          setSeenRoadmapFeatures={setSeenRoadmapFeatures}
-          onCopilotOpen={() => toggleChatbot(true)}
-        />
         {
-          (isProductsLoading) &&
-          !isMediaPlannerRoute && (
+          (!isError) && (
+            <Routes
+              roadmapFeatures={roadmapFeatures}
+              roadmapIframeDetails={roadmapIframeDetails}
+              setRoadmapIframeDetails={setRoadmapIframeDetails}
+              setSeenRoadmapFeatures={setSeenRoadmapFeatures}
+              onCopilotOpen={() => toggleChatbot(true)}
+            />
+          )
+        }
+        {
+          (isLoading && !isMediaPlannerRoute) && (
             <EmptyContainer>
               <Loader size="medium" />
             </EmptyContainer>
           )
         }
         {
-          (!isProductsLoading) && (
+          isError && (
+            <Fallback />
+          )
+        }
+        {
+          (!isLoading && !isError) && (
             <Outlet />
           )
         }

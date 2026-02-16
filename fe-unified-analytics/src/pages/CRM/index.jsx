@@ -105,6 +105,12 @@ const CRM = () => {
     return combined
   }, [localFilters, globalFilters])
 
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey) ||
+    !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
+
   const isLoading = !products?.length
     || !hierarchy
     || !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]
@@ -130,7 +136,7 @@ const CRM = () => {
   const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    enabled: !isLoading && !isLocked,
   }));
 
   const loaders = useMemo(() => {
@@ -196,12 +202,6 @@ const CRM = () => {
   useEffect(() => {
     Mixpanel.trackEvent("CRM Analytics Opened", {});
   }, []);
-
-  const isLocked = !products?.length ||
-    !hierarchy ||
-    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
-    !products.find(item => item.productKey === CRM_IDENTIFIERS.productKey) ||
-    !hierarchy?.[CRM_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)

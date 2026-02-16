@@ -132,7 +132,18 @@ const SocialAnalytics = () => {
     };
   }, [globalFilters, localFilters, weekStart, advancedFilters, advancedFilterOptions]);
 
-  const isLoading = !products?.length || !hierarchy || isCampaignsLoading || isWidgetsForDashboardLoading;
+  const isLocked = !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
+    !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
+    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
+
+
+  const isLoading = !products?.length ||
+    !hierarchy ||
+    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] ||
+    isCampaignsLoading ||
+    isWidgetsForDashboardLoading;
 
   const widgets = useMemo(() => {
     if (!widgetList?.length) return []
@@ -166,7 +177,7 @@ const SocialAnalytics = () => {
     filters: combinedFilters,
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    enabled: !isLoading && !isLocked,
   }));
 
   const loaders = useMemo(() => {
@@ -243,12 +254,6 @@ const SocialAnalytics = () => {
       setLocalFilters(lf => !lf ? getLocalFilters(campaigns) : lf)
     }
   }, [JSON.stringify(widgets), campaigns?.length])
-
-  const isLocked = !products?.length ||
-    !hierarchy ||
-    !globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID] || !globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] ||
-    !products.find(item => item.productKey === SOCIAL_ANALYTICS_IDENTIFIERS.productKey) ||
-    !hierarchy?.[SOCIAL_ANALYTICS_IDENTIFIERS.productKey]?.find(item => item?.id === globalFilters[GLOBAL_FILTER_KEYS.ACCOUNT_ID]);
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters)

@@ -148,6 +148,8 @@ const CareerAndJobSite = () => {
     return combined;
   }, [globalFilters, selectedTab, campaigns, sources, localFilters]);
 
+  const isLocked = isProductLocked({ products, hierarchy, globalFilters, currentProduct });
+
   const isLoading =
     !products?.length ||
     !hierarchy ||
@@ -175,7 +177,7 @@ const CareerAndJobSite = () => {
   const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     widgets: widgets?.flatMap(row => row),
-    enabled: !isLoading,
+    enabled: !isLoading && !isLocked,
     selectedTab,
     loadAll,
   }));
@@ -266,8 +268,6 @@ const CareerAndJobSite = () => {
   }, []);
 
   const doesBothCsJsExist = products?.filter(item => [CAREER_SITE_IDENTIFIERS.productKey, JOB_SITE_IDENTIFIERS.productKey].includes(item.productKey))?.length == 2
-
-  const isLocked = isProductLocked({ products, hierarchy, globalFilters, currentProduct });
 
   if (isLocked && !isLoading) {
     const results = searchHierarchyAcrossProducts(hierarchy, globalFilters);
