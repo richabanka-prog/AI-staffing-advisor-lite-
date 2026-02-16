@@ -82,3 +82,48 @@ align-items: center;
 border-radius: 12px;
 background-color: #ffffff;
 `;
+export const TALeadViewContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  width: 100%;
+`;
+
+export const HealthTabsCard = styled.div`
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  overflow: hidden;
+`;
+
+export const HealthTabsHeader = styled.div`
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 0.5rem 0.8rem 0 0.8rem;
+`;
+
+export const HealthTab = styled.button`
+  font-size: 14px;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: ${props => props.isActive ? '#303F9F' : '#3D4759'};
+  font-weight: ${props => props.isActive ? '600' : '400'};
+  border-bottom: ${props => props.isActive ? '2px solid #303F9F' : '2px solid transparent'};
+  transition: color 0.2s, border-bottom-color 0.2s;
+
+  &:hover {
+    color: #303F9F;
+  }
+`;
+
+export const HealthTabContent = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+`;

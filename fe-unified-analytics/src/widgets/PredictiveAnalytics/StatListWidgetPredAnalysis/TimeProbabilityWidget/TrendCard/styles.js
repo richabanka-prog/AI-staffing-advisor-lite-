@@ -8,6 +8,8 @@ export const TrendCardContainer = styled.div`
   padding: 0;
   width:100%;
   // gap:108px;
+  padding-top: 16px;
+  padding-bottom: 16px;
 `;
 
 export const LeftSection = styled.div`

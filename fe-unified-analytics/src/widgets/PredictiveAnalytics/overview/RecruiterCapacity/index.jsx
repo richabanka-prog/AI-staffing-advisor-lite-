@@ -25,6 +25,7 @@ import {
   ProgressBarFill,
   UtilizationPercentage,
   OrdersColumn,
+  RecruitersColumn,
   BandwidthColumn,
   Badge,
   BadgeText,
@@ -43,6 +44,7 @@ const parseApiData = (apiData, groupByKey) => {
   // Map groupBy filter values to API field names
   const fieldMapping = {
     client: "Client",
+    team: "Team",
     cost_center: "Cost Center",
     job_category: "Job Category",
     job_type: "Job Type",
@@ -61,6 +63,7 @@ const parseApiData = (apiData, groupByKey) => {
     const widgetFieldName = groupByKey === "region" ? "region" : 
                            groupByKey === "branch" ? "branch" :
                            groupByKey === "client" ? "client" :
+                           groupByKey === "team" ? "team" :
                            groupByKey === "cost_center" ? "costCenter" :
                            groupByKey === "job_category" ? "jobCategory" :
                            groupByKey === "job_type" ? "jobType" : "groupByValue";
@@ -82,6 +85,7 @@ const parseApiData = (apiData, groupByKey) => {
 
 const GROUP_BY_OPTIONS = [
   { id: "client", value: "Client", filterValue: "client" },
+  { id: "team", value: "Team", filterValue: "team" },
   { id: "costCenter", value: "Cost Center", filterValue: "cost_center" },
   { id: "jobCategory", value: "Job Category", filterValue: "job_category" },
   { id: "jobType", value: "Job Type", filterValue: "job_type" },
@@ -92,6 +96,7 @@ const GROUP_BY_OPTIONS = [
 const SORT_BY_OPTIONS = [
   { id: "utilization", value: "Utilization" },
   { id: "orders", value: "Orders" },
+  { id: "recruiters", value: "No. of Recruiters" },
   { id: "bandwidth", value: "Bandwidth" },
 ];
 
@@ -116,7 +121,7 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
 
   const [groupBy, setGroupBy] = useState(getInitialGroupBy);
   const [sortBy, setSortBy] = useState(SORT_BY_OPTIONS.find(opt => opt.id === "orders") || SORT_BY_OPTIONS[1]);
-  const [sortDirection, setSortDirection] = useState({ utilization: null, orders: "desc", bandwidth: null });
+  const [sortDirection, setSortDirection] = useState({ utilization: null, orders: "desc", recruiters: null, bandwidth: null });
 
   // Update filter when groupBy changes
   const handleGroupByChange = (option) => {
@@ -180,12 +185,17 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
         case "orders":
           result = (b.orders || 0) - (a.orders || 0);
           break;
+        case "recruiters":
+          result = (b.recruiters || 0) - (a.recruiters || 0);
+          break;
         case "bandwidth":
           const bandwidthOrder = { 
-            "Overloaded": 3, 
-            "Over-utilized": 3,
-            "Underlined": 2,
+            "Overloaded": 4, 
+            "Over-utilized": 4,
+            "Stretched": 3,
+            "Underutilized": 2,
             "Under-utilized": 2,
+            "Underlined": 2,
             "Optimal": 1 
           };
           result = (bandwidthOrder[b.bandwidth] || 0) - (bandwidthOrder[a.bandwidth] || 0);
@@ -203,12 +213,16 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
     return groupBy.filterValue === "region" ? "region" : 
            groupBy.filterValue === "branch" ? "branch" :
            groupBy.filterValue === "client" ? "client" :
+           groupBy.filterValue === "team" ? "team" :
            groupBy.filterValue === "cost_center" ? "costCenter" :
            groupBy.filterValue === "job_category" ? "jobCategory" :
            groupBy.filterValue === "job_type" ? "jobType" : "groupByValue";
   };
 
   const getGroupByLabel = () => {
+    if (groupBy.filterValue === "team") {
+      return "Manager";
+    }
     return groupBy.value;
   };
 
@@ -325,9 +339,39 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
               </TableRow>
             ))}
           </OrdersColumn>
+          <RecruitersColumn>
+            <TableHeaderWithIconsRight>
+              <TableHeaderText>No. of Recruiters</TableHeaderText>
+              <HeaderIconContainer>
+                <SortButton onClick={() => handleColumnSort("recruiters")}>
+                  <SortIcon 
+                    isAsc={sortBy.id === "recruiters" && sortDirection.recruiters === "asc"}
+                    isActive={sortBy.id === "recruiters"}
+                  >
+                    <Icon name="arrow-down-solid" />
+                  </SortIcon>
+                </SortButton>
+              </HeaderIconContainer>
+            </TableHeaderWithIconsRight>
+            {tableData.map((row, index) => (
+              <TableRow key={`recruiters-${row.groupByValue}-${index}`}>
+                <TableCellRight>{row.recruiters || 0}</TableCellRight>
+              </TableRow>
+            ))}
+          </RecruitersColumn>
           <BandwidthColumn>
             <TableHeaderWithIcons>
               <TableHeaderText>Bandwidth</TableHeaderText>
+              <HeaderIconContainer>
+                <SortButton onClick={() => handleColumnSort("bandwidth")}>
+                  <SortIcon 
+                    isAsc={sortBy.id === "bandwidth" && sortDirection.bandwidth === "asc"}
+                    isActive={sortBy.id === "bandwidth"}
+                  >
+                    <Icon name="arrow-down-solid" />
+                  </SortIcon>
+                </SortButton>
+              </HeaderIconContainer>
             </TableHeaderWithIcons>
             {tableData.map((row, index) => (
               <TableRow key={`bandwidth-${row.groupByValue}-${index}`}>

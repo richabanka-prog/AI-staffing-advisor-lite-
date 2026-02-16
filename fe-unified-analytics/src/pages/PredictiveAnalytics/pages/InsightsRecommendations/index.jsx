@@ -105,6 +105,13 @@ const InsightsRecommendations = ({
   const [selectedFocusAreas, setSelectedFocusAreas] = useState([]);
   const [immediateActionsOnly, setImmediateActionsOnly] = useState(false);
 
+  // Capture focus_area query param from the URL on first render,
+  // before any effects can modify the URL search params.
+  const initialFocusAreaRef = useRef(
+    new URLSearchParams(window.location.search).get("focus_area"),
+  );
+  const hasAppliedFocusAreaParam = useRef(false);
+
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -235,6 +242,23 @@ const InsightsRecommendations = ({
     return [...new Set(allFocusAreas)];
   }, [filteredInsights]);
 
+  // Apply focus_area query param when uniqueFocusAreas data becomes available
+  useEffect(() => {
+    if (hasAppliedFocusAreaParam.current) return;
+    const focusAreaParam = initialFocusAreaRef.current;
+    if (!focusAreaParam || uniqueFocusAreas.length === 0) return;
+
+    const matchingArea = uniqueFocusAreas.find(
+      (area) => area.toLowerCase() === focusAreaParam.toLowerCase(),
+    );
+    if (matchingArea) {
+      setSelectedFocusAreas((prev) =>
+        prev.includes(matchingArea) ? prev : [...prev, matchingArea],
+      );
+    }
+    hasAppliedFocusAreaParam.current = true;
+  }, [uniqueFocusAreas]);
+
   // Update scroll buttons on mount and when focus areas change
   useEffect(() => {
     updateScrollButtons();
@@ -261,9 +285,14 @@ const InsightsRecommendations = ({
 
     // Filter by selected focus areas (if any selected)
     if (selectedFocusAreas.length > 0) {
-      result = result.filter((insight) =>
-        insight.focus_areas?.some((area) => selectedFocusAreas.includes(area)),
-      );
+      result = result.filter((insight) => {
+        let areas = insight.focus_areas;
+        if (!areas) return false;
+        if (!Array.isArray(areas)) {
+          try { areas = JSON.parse(areas); } catch { return false; }
+        }
+        return areas.some((area) => selectedFocusAreas.includes(area));
+      });
     }
 
     // Filter by immediate actions only

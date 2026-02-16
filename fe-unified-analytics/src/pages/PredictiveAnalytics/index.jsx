@@ -303,9 +303,9 @@ const PredictiveAnalytics = () => {
   }, [globalFilters]);
 
   const handlePersonaSelect = (personaType, persona) => {
-    console.log("personaType", personaType, persona);
     setSelectedPersonaType(personaType);
     setSelectedPersona(persona);
+    setPersonaLabel(PERSONA_LABEL_MAP[personaType] || "Leadership View");
 
     // Add any additional logic needed when persona changes
   };
@@ -495,6 +495,9 @@ const PredictiveAnalytics = () => {
                               setInsightData(insight);
                             }
                             const params = Object.fromEntries([...searchParams]);
+                            if (insight?.["Tag Focus Value"]) {
+                              params.focus_area = insight["Tag Focus Value"];
+                            }
                             const urlSearchParams =
                               "?" + new URLSearchParams(params).toString();
                             const route = TABS.find(

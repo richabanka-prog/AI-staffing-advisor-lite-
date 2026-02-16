@@ -275,6 +275,15 @@ export const OrdersColumn = styled.div`
   display: inline-flex;
 `;
 
+export const RecruitersColumn = styled.div`
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+  min-width: 0;
+`;
+
 export const BandwidthColumn = styled.div`
   flex: 1 1 0;
   flex-direction: column;
