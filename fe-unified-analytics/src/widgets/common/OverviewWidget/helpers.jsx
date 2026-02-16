@@ -112,7 +112,7 @@ export const getActualValue = ({
   value,
 }) => {
   // edge case for time
-  if (column.toLocaleLowerCase().includes("time")) {
+  if (column.toLocaleLowerCase().includes("time") && !!value) {
     return parseSecondsForLabel(value)
   }
   return value;

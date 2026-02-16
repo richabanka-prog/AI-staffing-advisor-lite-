@@ -87,7 +87,7 @@ const qualityConfig = {
       "title": "Candidate satisfaction score",
       "valueKey": "Candidate satisfaction score",
       "descriptionKey": "Avg Rating Diff",
-      "icon": "thumbUpDark",
+      "icon": "star-solid-grey",
       "additionalInfoKey": "Candidates",
       "type": "number",
       "diffType": "percentage",
@@ -95,7 +95,7 @@ const qualityConfig = {
     },
     {
       "title": "Resolution rate",
-      "valueKey": "Resolution Rate", 
+      "valueKey": "Resolution Rate",
       "descriptionKey": "Resolution Rate Diff",
       "icon": "win",
       "type": "percentage",
