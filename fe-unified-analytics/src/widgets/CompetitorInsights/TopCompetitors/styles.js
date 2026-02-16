@@ -28,9 +28,14 @@ export const TableContainer = styled.div`
   border: 1px solid #e8eaee;
   border-top: none;
   flex: 1;
-  height: 100%;
   overflow: auto;
   border-top: none;
+  min-height: 320px;
+  max-height: 40vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 
   ${EmptyContainer} {
     width: 100%;

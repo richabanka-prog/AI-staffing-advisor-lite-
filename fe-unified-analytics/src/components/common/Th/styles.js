@@ -60,5 +60,5 @@ export const ImageContainer = styled.div`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transform: ${(props) => (props.sort === "desc" ? "rotateX(180deg)" : "initial")};
+  transform: ${props => props.sort === "asc" ? "rotate(180deg)" : "rotate(0deg)"};
 `

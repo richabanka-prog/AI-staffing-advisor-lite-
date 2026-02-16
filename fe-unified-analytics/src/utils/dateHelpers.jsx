@@ -64,6 +64,7 @@ export const formatDateWithTimeFilter = ({
 };
 
 export const parseSeconds = (secondsValue) => {
+  if (secondsValue === null || secondsValue === undefined) return "-";
   const date = new Date(secondsValue * 1000);
   const [hours, mins, seconds] = date.toISOString().slice(11, 19).split(":");
   const h = parseInt(hours, 10);

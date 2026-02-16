@@ -49,7 +49,7 @@ const DataTable = ({
   });
 
   useEffect(() => {
-    setColumnPinning({ left: pinnedColumns, right: [] });
+    if (!!pinnedColumns?.length) setColumnPinning({ left: pinnedColumns, right: [] });
   }, [pinnedColumns]);
 
   const handleColumnPinningChange = useCallback((updater) => {
@@ -142,7 +142,7 @@ const DataTable = ({
                     borderLeft: "none",
                     borderRight: index === headers.length - 1 ? "none" : "1px solid #EDF2F7",
                     background: header.column.columnDef.backgroundColor,
-                    overflow: "hidden",
+                    overflow: "visible",
                     ...getPinningStyles(header.column, true),
                   }}
                 >

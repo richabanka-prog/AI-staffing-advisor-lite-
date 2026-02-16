@@ -82,6 +82,7 @@ const ReportDownloadForm = ({
           type="submit"
           className={isLoading ? "loading-svg" : ""}
           onClick={handleSubmit}
+          disabled={isLoading}
         />
       </Footer>
     </ReportDownloadFormContainer>

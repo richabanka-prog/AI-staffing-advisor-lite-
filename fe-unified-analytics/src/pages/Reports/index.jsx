@@ -609,14 +609,13 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
         return;
       }
       setIsDownloadingReport(true);
-      toggleReportDownloadForm(false);
-      if (
-        (!["success", "idle"].includes(conversionMetricsStatus) && !!isConversionMetricsEnabled) ||
-        !columnsSelected
-      ) {
-        toggleDownloadInQueue(true);
-        setDownloadFormat(format);
-        return;
+      toggleReportDownloadForm(false)
+      if ((!["success", "idle"].includes(conversionMetricsStatus) && !!isConversionMetricsEnabled) || !columnsSelected) {
+        toggleDownloadInQueue(true)
+        setDownloadFormat(format)
+        setIsDownloadingReport(false);
+        toggleReportDownloadForm(false);
+        return
       }
       const params = { format };
       const config = REPORTS_API_CONFIG_MAP[selectedTab];
@@ -631,7 +630,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
       const response = await downloadReport({ payload, apiIdentifier: reportId, params });
       openFile(response, selectedTab, format);
       setIsDownloadingReport(false);
-      toggleDownloadInQueue(false);
+      toggleDownloadInQueue(false)
+      toggleReportDownloadForm(false);
       Mixpanel.trackEvent("Detailed Report Downloaded", {
         "Report Type": selectedTab,
         Filters: advancedFilters,
@@ -639,7 +639,8 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
       });
     } catch (error) {
       setIsDownloadingReport(false);
-      toggleDownloadInQueue(false);
+      toggleDownloadInQueue(false)
+      toggleReportDownloadForm(false);
     }
   };
 
@@ -1127,7 +1128,7 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
                       />
                     )}
                     <Button
-                      icon={isDownloadingReport ? "loader" : "download-dark"}
+                      icon="download-dark"
                       onClick={() => !isDownloadingReport && toggleReportDownloadForm(true)}
                       style={{ cursor: isDownloadingReport ? "wait" : "pointer", border: "none", boxShadow: "none", padding: "0" }}
                     />
@@ -1285,12 +1286,17 @@ const Reports = ({ onAdvancedFilterChange = () => {} }) => {
       }
       {
         isReportDownloadFormOpen && (
-          <Modal position="center" className="ColumnSelectionModal" onClose={toggleReportDownloadForm}>
+          <Modal
+            position="center"
+            className="ColumnSelectionModal"
+            onClose={() => !isDownloadingReport && toggleReportDownloadForm(false)}
+          >
             <ReportDownloadForm
+              showLoadingIcon={true}
+              isLoading={isDownloadingReport}
               onSubmit={handleReportDownload}
-              onClose={() => {
-                toggleReportDownloadForm(false)
-              }} />
+              onClose={() => !isDownloadingReport && toggleReportDownloadForm(false)}
+            />
           </Modal>
         )
       }

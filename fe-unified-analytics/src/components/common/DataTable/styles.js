@@ -2,9 +2,10 @@ import styled from "styled-components";
 
 export const TableContainer = styled.div`
   height: 100%;
+  min-width: 0;
   border-collapse: separate;
   border-spacing: 0;
-  overflow-x: scroll;
+  overflow-x: auto;
   overflow-y: auto;
   border-bottom: 1px solid #EDF2F7;
   border-right: 1px solid #EDF2F7;
