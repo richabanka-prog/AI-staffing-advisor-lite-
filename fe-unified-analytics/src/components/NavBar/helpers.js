@@ -155,9 +155,12 @@ export const filterApiUtil = async ({
 
     case "edit":
       try {
+        const { product, ...rest } = payload
         await editFilter({
           filterId: payload.filterId,
-          payload
+          payload: {
+            ...rest,
+          }
         });
         alert("View updated successfully")
       } catch (error) {
@@ -168,9 +171,10 @@ export const filterApiUtil = async ({
       break
     case "delete":
       try {
+        const productId = payload.product.productKey
         await deleteFilter({
           filterId: payload.filterId,
-          params
+          productId,
         });
         const params = Object.fromEntries([...searchParams])
         if (payload.filterId === params[GLOBAL_FILTER_KEYS.FILTER_ID]) {

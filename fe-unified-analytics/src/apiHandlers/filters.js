@@ -27,11 +27,10 @@ export const editFilter = ({ filterId, payload }) => {
   });
 };
 
-export const deleteFilter = ({ filterId, params }) => {
-  return unifiedServiceClient.delete(`/users/filter/${filterId}`, {
+export const deleteFilter = ({ filterId, productId }) => {
+  return unifiedServiceClient.delete(`/users/products/${productId}/filter/${filterId}`, {
     headers: {
       accessToken: getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN),
     },
-    params,
   });
 };
