@@ -296,6 +296,12 @@ const PredictiveAnalytics = () => {
     ].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
   }, [globalFilters]);
 
+  const isAvionteDummyClient = useMemo(() => {
+    return [
+      "10df07ef-6dff-4219-98ce-5064f8d6ebb3",
+    ].includes(globalFilters?.[LOOKER_FILTER_KEYS.CLIENT_ID]);
+  }, [globalFilters]);
+
   const handlePersonaSelect = (personaType, persona) => {
     console.log("personaType", personaType, persona);
     setSelectedPersonaType(personaType);
@@ -476,7 +482,7 @@ const PredictiveAnalytics = () => {
                 isKelly ||
                 isDemo ||
                 isInnerGroup ||
-                isVitaliaHealth) && (
+                isVitaliaHealth || isAvionteDummyClient) && (
                   <Routes>
                     <Route
                       path={PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER}
@@ -612,7 +618,7 @@ const PredictiveAnalytics = () => {
                 !isKelly &&
                 !isDemo &&
                 !isInnerGroup &&
-                !isVitaliaHealth && (
+                !isVitaliaHealth && !isAvionteDummyClient && (
                   <EmptyContainer>
                     <h1>
                       Predictive analytics is not available for this
