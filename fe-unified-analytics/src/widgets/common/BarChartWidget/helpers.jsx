@@ -170,8 +170,20 @@ export const constructChart = ({ data, config, selections }) => {
           enabled: config?.showDataLabels,
           useHTML: true,
           formatter: function () {
+            if (!config?.dataLabelKey) {
+              return renderToStaticMarkup(
+                <LabelText>{config.dataLabelsFormat === "percentage" ? `${this.y}%` : this.y}</LabelText>
+              );
+            }
+            const entry = data.find(item => item[config.xAxisKey] === this.key)
+            const value = entry?.[config.dataLabelKey]
+            if (config?.dataLabelType === "percentage") {
+              return renderToStaticMarkup(
+                <LabelText>{Number(value).toFixed(2)}%</LabelText>
+              );
+            }
             return renderToStaticMarkup(
-              <LabelText>{config.dataLabelsFormat === "percentage" ? `${this.y}%` : this.y}</LabelText>
+              <LabelText>{value}</LabelText>
             );
           },
         },

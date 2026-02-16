@@ -80,7 +80,9 @@ const chatbotActivitiesConfig = {
     "#525DC2"
   ],
   "chartHeight": 250,
-  "showDataLabels": true
+  "showDataLabels": true,
+  dataLabelKey: "Event Count Percent",
+  dataLabelType: "percentage",
 }
 
 export const CHATBOT_ACTIVITIES_CONFIG_MAP = {
