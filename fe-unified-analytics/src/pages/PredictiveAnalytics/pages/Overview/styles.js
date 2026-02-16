@@ -8,6 +8,17 @@ export const OverviewContainer = styled.div`
   height: calc(100% - 5rem);
   overflow-y: auto;
   padding-top: 1rem;
+  scrollbar-width: thin;
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
 `;
 export const ContentContainer = styled.div`
   display: flex;
@@ -126,4 +137,25 @@ export const HealthTabContent = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
+`;
+
+export const ColumnsWrapper = styled.div`
+  display: flex;
+  gap: 1.5rem;
+  align-items: stretch;
+`;
+
+export const LeftColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 3;
+  min-width: 0;
+`;
+
+export const RightColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 2;
+  min-width: 0;
 `;

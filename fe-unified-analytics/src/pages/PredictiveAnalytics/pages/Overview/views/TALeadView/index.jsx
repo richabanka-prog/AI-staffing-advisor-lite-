@@ -8,10 +8,14 @@ import {
   HealthTabsHeader,
   HealthTab,
   HealthTabContent,
+  ColumnsWrapper,
+  LeftColumn,
+  RightColumn,
 } from "../../styles";
 import WidgetLoader from "../../../../../../components/common/WidgetLoader";
 
 const QUICK_INSIGHTS_IDENTIFIER = "predictive_analytics_quick_insights";
+const TIME_PROBABILITY_IDENTIFIER = "predictive_analytics_time_n_probability_trend";
 
 const HEALTH_TABS = [
   { key: "order", title: "Order Health Distribution" },
@@ -43,6 +47,15 @@ const TALeadView = ({
     if (!widgets?.length) return null;
     for (const row of widgets) {
       const found = row?.find((w) => w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER));
+      if (found) return found;
+    }
+    return null;
+  }, [widgets]);
+
+  const timeProbabilityWidget = useMemo(() => {
+    if (!widgets?.length) return null;
+    for (const row of widgets) {
+      const found = row?.find((w) => w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER));
       if (found) return found;
     }
     return null;
@@ -95,17 +108,17 @@ const TALeadView = ({
               </SkeletonContainer>
             )
           )}
-          {widgets?.[3]?.map((widget) =>
-            loaders[widget.widgetId] ? (
-              Load(2, widget.widgetId, { minHeight: "200px" })
+          {timeProbabilityWidget && (
+            loaders[timeProbabilityWidget.widgetId] ? (
+              Load(2, timeProbabilityWidget.widgetId, { minHeight: "200px" })
             ) : (
               <SkeletonContainer
                 style={{ flex: 2, minHeight: "200px" }}
-                key={widget.widgetId}
+                key={timeProbabilityWidget.widgetId}
               >
-                <widget.Component
-                  data={widgetDataMap[widget.widgetId]}
-                  config={configs[widget.widgetId]}
+                <timeProbabilityWidget.Component
+                  data={widgetDataMap[timeProbabilityWidget.widgetId]}
+                  config={configs[timeProbabilityWidget.widgetId]}
                 />
               </SkeletonContainer>
             )
@@ -129,95 +142,93 @@ const TALeadView = ({
             )}
           </Row>
         )}
-        <Row>
-          {widgets?.[1]?.filter((w) => !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER))?.map((widget) =>
-            loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId, { height: "500px" })
-            ) : (
-              <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, maxHeight: "950px" }}
-                key={widget.widgetId}
-              >
-                <widget.Component
-                  data={widgetDataMap[widget.widgetId]}
-                  config={configs[widget.widgetId]}
-                  onDetailedInsights={onDetailedInsights}
-                />
-              </SkeletonContainer>
-            )
-          )}
-        </Row>
-        <Row>
-          {widgets?.[2]?.map((widget) =>
-            loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId, { minHeight: "488px" })
-            ) : (
-              <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, maxHeight: "488px", overflowY: "auto" }}
-                key={widget.widgetId}
-              >
-                <widget.Component
-                  data={widgetDataMap[widget.widgetId]}
-                  config={configs[widget.widgetId]}
-                  filters={
-                    !!widget?.buildFilterProps
-                      ? widget?.buildFilterProps({
+        <ColumnsWrapper>
+          <LeftColumn>
+            {widgets?.[1]?.filter((w) => !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER) && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+              loaders[widget.widgetId] ? (
+                Load(1, widget.widgetId, { minHeight: "520px" })
+              ) : (
+                <SkeletonContainer
+                  style={{ maxHeight: "520px" }}
+                  key={widget.widgetId}
+                >
+                  <widget.Component
+                    data={widgetDataMap[widget.widgetId]}
+                    config={configs[widget.widgetId]}
+                    onDetailedInsights={onDetailedInsights}
+                  />
+                </SkeletonContainer>
+              )
+            )}
+            {widgets?.[2]?.filter((w) => !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+              loaders[widget.widgetId] ? (
+                Load(1, widget.widgetId, { minHeight: "488px" })
+              ) : (
+                <SkeletonContainer
+                  style={{ maxHeight: "488px", overflowY: "auto" }}
+                  key={widget.widgetId}
+                >
+                  <widget.Component
+                    data={widgetDataMap[widget.widgetId]}
+                    config={configs[widget.widgetId]}
+                    filters={
+                      !!widget?.buildFilterProps
+                        ? widget?.buildFilterProps({
+                            filters: combinedFilters,
+                            config: configs[widget.widgetId],
+                          })
+                        : null
+                    }
+                    onFilterChange={handleFilterChange}
+                    onGlobalFilterChange={onFilterChange}
+                  />
+                </SkeletonContainer>
+              )
+            )}
+            <HealthTabsCard>
+              <HealthTabsHeader>
+                {HEALTH_TABS.map((tab) => (
+                  <HealthTab
+                    key={tab.key}
+                    isActive={activeHealthTab === tab.key}
+                    onClick={() => setActiveHealthTab(tab.key)}
+                  >
+                    {tab.title}
+                  </HealthTab>
+                ))}
+              </HealthTabsHeader>
+              {activeHealthTab === "order" && renderHealthWidget(orderHealthWidget)}
+              {activeHealthTab === "region" && renderHealthWidget(regionHealthWidget)}
+            </HealthTabsCard>
+          </LeftColumn>
+          <RightColumn>
+            {widgets?.[0]?.slice(3)?.filter((w) => !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+              loaders[widget.widgetId] ? (
+                Load(1, widget.widgetId, { height: "100%" })
+              ) : (
+                <SkeletonContainer
+                  style={{ flex: 1,maxHeight: "1100px" }}
+                  key={widget.widgetId}
+                >
+                  <widget.Component
+                    data={widgetDataMap[widget.widgetId]}
+                    config={configs[widget.widgetId]}
+                    filters={
+                      !!widget?.buildFilterProps
+                        ? widget?.buildFilterProps({
                           filters: combinedFilters,
                           config: configs[widget.widgetId],
                         })
-                      : null
-                  }
-                  onFilterChange={handleFilterChange}
-                  onGlobalFilterChange={onFilterChange}
-                />
-              </SkeletonContainer>
-            )
-          )}
-        </Row>
-        <Row>
-          <HealthTabsCard>
-            <HealthTabsHeader>
-              {HEALTH_TABS.map((tab) => (
-                <HealthTab
-                  key={tab.key}
-                  isActive={activeHealthTab === tab.key}
-                  onClick={() => setActiveHealthTab(tab.key)}
-                >
-                  {tab.title}
-                </HealthTab>
-              ))}
-            </HealthTabsHeader>
-            {activeHealthTab === "order" && renderHealthWidget(orderHealthWidget)}
-            {activeHealthTab === "region" && renderHealthWidget(regionHealthWidget)}
-          </HealthTabsCard>
-        </Row>
-        <Row>
-          {widgets?.[0]?.slice(3)?.map((widget) =>
-            loaders[widget.widgetId] ? (
-              Load(widget.widgetPosition.width, widget.widgetId, { height: "500px" })
-            ) : (
-              <SkeletonContainer
-                style={{ flex: widget.widgetPosition.width, maxHeight: "950px" }}
-                key={widget.widgetId}
-              >
-                <widget.Component
-                  data={widgetDataMap[widget.widgetId]}
-                  config={configs[widget.widgetId]}
-                  filters={
-                    !!widget?.buildFilterProps
-                      ? widget?.buildFilterProps({
-                        filters: combinedFilters,
-                        config: configs[widget.widgetId],
-                      })
-                      : null
-                  }
-                  onFilterChange={handleFilterChange}
-                  onGlobalFilterChange={onFilterChange}
-                />
-              </SkeletonContainer>
-            )
-          )}
-        </Row>
+                        : null
+                    }
+                    onFilterChange={handleFilterChange}
+                    onGlobalFilterChange={onFilterChange}
+                  />
+                </SkeletonContainer>
+              )
+            )}
+          </RightColumn>
+        </ColumnsWrapper>
     </TALeadViewContainer>
   );
 };

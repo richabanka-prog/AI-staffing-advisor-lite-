@@ -266,12 +266,12 @@ const RecruiterCapacityWidget = ({ data, config, filters, onFilterChange }) => {
             />
           </HeaderLeft>
         </HeaderRow>
-        <div sx={{
-          fontSize: "12px",
-          fontWeight: "400",
-          color: "#718096",
-          fontFamily: "San Francisco",
-        }}>
+          <div style={{
+            fontSize: "12px",
+            fontWeight: "400",
+            color: "#718096",
+            marginBottom: "8px",
+          }}>
           Measures workload efficiency relative to optimal capacity, weighted by portfolio risk and candidate pipeline depth.
         </div>
       </HeaderSection>
