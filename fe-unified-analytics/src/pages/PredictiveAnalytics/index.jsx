@@ -636,6 +636,7 @@ const PredictiveAnalytics = () => {
               toggleDetailedInsights(false);
               setInsightSelected(null);
             }}
+            personaType={selectedPersonaType}
           />
         )}
         <Routes>

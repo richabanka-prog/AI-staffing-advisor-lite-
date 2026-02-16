@@ -428,12 +428,6 @@ const InsightsRecommendations = ({
       <Body>
         {!isInsightsLoading && !!insights?.length && (
           <>
-            {/* <Overview
-                data={insights}
-                config={{ clientFilterKey: "client", costCenterFilterKey: "costCenter", priorityFilterKey: "priority" }}
-                filters={advancedFilters}
-                onFilterChange={handleFilterChange}
-              /> */}
             <Header>
               <FiltersContainer>
                 {!!tabs?.length && (
