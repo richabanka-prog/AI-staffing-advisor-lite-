@@ -168,42 +168,42 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Client",
     options: [
-      { name: "Client name", key: "Client" },
+      { name: "Client name", key: "Client name" },
       { name: "Client ID", key: "Client ID" }
     ]
   },
   {
     title: "Campaign",
     options: [
-      { name: "Campaign name", key: "Campaign" },
+      { name: "Campaign name", key: "Campaign name" },
       { name: "Campaign ID", key: "Campaign ID" }
     ]
   },
   {
     title: "Job group",
     options: [
-      { name: "Job group name", key: "Job group" },
+      { name: "Job group name", key: "Job group name" },
       { name: "Job group ID", key: "Job Group ID" }
     ]
   },
   {
     title: "Publisher",
     options: [
-      { name: "Publisher name", key: "Publisher" },
+      { name: "Publisher name", key: "Publisher name" },
     ]
   },
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "Date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
-      { name: "Week wise", key: "Week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
-      { name: "Month wise", key: "Month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
+      { name: "Day wise", key: "Day wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "Week wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "Month wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
     title: "Week",
     options: [
-      { name: "Week number", key: "Week Num" },
+      { name: "Week number", key: "Week number" },
     ]
   }
 ]
@@ -219,68 +219,68 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Job",
     options: [
-      { name: "Job title", key: "Job Title", mojoKey: "title" },
-      { name: "Req ID", key: "Job Req Id", mojoKey: "refNumber" },
+      { name: "Job title", key: "Job title", mojoKey: "title" },
+      { name: "Req ID", key: "Req ID", mojoKey: "refNumber" },
       { name: "Job company", key: "Job company", mojoKey: "company" },
     ]
   },
   {
     title: "Job location(Client/Joveo)",
     options: [
-      { name: "Zip", key: "Job Zip", mojoKey: "zip" },
-      { name: "Job City", key: "Job City", mojoKey: "city" },
-      { name: "Joveo City", key: "Joveo City", mojoKey: "city" },
-      { name: "Job State", key: "Job State", mojoKey: "state" },
-      { name: "Joveo State", key: "Joveo State", mojoKey: "state" },
-      { name: "Job Country", key: "Job Country", mojoKey: "country" },
-      { name: "Joveo Country", key: "Joveo Country", mojoKey: "country" },
+      { name: "Job zip", key: "Job zip", mojoKey: "zip" },
+      { name: "Job city", key: "Job city", mojoKey: "city" },
+      { name: "Joveo city", key: "Joveo city", mojoKey: "city" },
+      { name: "Job state", key: "Job state", mojoKey: "state" },
+      { name: "Joveo state", key: "Joveo state", mojoKey: "state" },
+      { name: "Job country", key: "Job country", mojoKey: "country" },
+      { name: "Joveo country", key: "Joveo country", mojoKey: "country" },
     ]
   },
   {
     title: "Job category",
     options: [
-      { name: "Category", key: "Job Category", mojoKey: "category" },
+      { name: "Category", key: "Category", mojoKey: "category" },
     ]
   },
   {
     title: "Client",
     options: [
-      { name: "Client name", key: "Client" },
+      { name: "Client name", key: "Client name" },
       { name: "Client ID", key: "Client ID" }
     ]
   },
   {
     title: "Campaign",
     options: [
-      { name: "Campaign name", key: "Campaign" },
+      { name: "Campaign name", key: "Campaign name" },
       { name: "Campaign ID", key: "Campaign ID" }
     ]
   },
   {
     title: "Job group",
     options: [
-      { name: "Job group name", key: "Job group" },
-      { name: "Job group ID", key: "Job Group ID" }
+      { name: "Job group name", key: "Job group name" },
+      { name: "Job group ID", key: "Job group ID" }
     ]
   },
   {
     title: "Publisher",
     options: [
-      { name: "Publisher name", key: "Publisher" },
+      { name: "Publisher name", key: "Publisher name" },
     ]
   },
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "Date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
-      { name: "Week wise", key: "Week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
-      { name: "Month wise", key: "Month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
+      { name: "Day wise", key: "Day wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "Week wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "Month wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
     title: "Week",
     options: [
-      { name: "Week number", key: "Week Num" },
+      { name: "Week number", key: "Week number" },
     ]
   }
 ]
@@ -289,7 +289,7 @@ export const JOB_SPONSORSHIP_DIMENSIONS_GROUPS = [
   {
     title: "Event",
     options: [
-      { name: "Event date", key: "Event Date" }
+      { name: "Event date", key: "Event date" }
     ]
   },
 ]
@@ -298,14 +298,14 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
   {
     title: "Client",
     options: [
-      { name: "Client name", key: "Client" },
+      { name: "Client name", key: "Client name" },
     ]
   },
   {
     title: "Job",
     options: [
-      { name: "Original Req ID", key: "Original Req ID", mojoKey: "refNumber" },
-      { name: "Expanded Req ID", key: "Expanded Req ID" },
+      { name: "Original req ID", key: "Original req ID", mojoKey: "refNumber" },
+      { name: "Expanded req ID", key: "Expanded req ID" },
       { name: "Original job title", key: "Original job title", mojoKey: "title" },
       { name: "Expanded job title", key: "Expanded job title" },
       { name: "Job company", key: "Job company", mojoKey: "company" },
@@ -314,17 +314,17 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
   {
     title: "Job location",
     options: [
-      { name: "Original Zip", key: "Original Zip", mojoKey: "zip" },
-      { name: "Expanded Zip", key: "Expanded Zip" },
-      { name: "Original City", key: "Original City", mojoKey: "city" },
-      { name: "Expanded Job City", key: "Expanded Job City" },
-      { name: "Expanded Joveo City", key: "Expanded Joveo City" },
-      { name: "Original State", key: "Original State", mojoKey: "state" },
-      { name: "Expanded Job State", key: "Expanded Job State" },
-      { name: "Expanded Joveo State", key: "Expanded Joveo State" },
-      { name: "Original Country", key: "Original Country", mojoKey: "country" },
-      { name: "Expanded Job Country", key: "Expanded Job Country" },
-      { name: "Expanded Joveo Country", key: "Expanded Joveo Country" },
+      { name: "Original zip", key: "Original zip", mojoKey: "zip" },
+      { name: "Expanded zip", key: "Expanded zip" },
+      { name: "Original city", key: "Original city", mojoKey: "city" },
+      { name: "Expanded job city", key: "Expanded job city" },
+      { name: "Expanded joveo city", key: "Expanded joveo city" },
+      { name: "Original state", key: "Original state", mojoKey: "state" },
+      { name: "Expanded job state", key: "Expanded job state" },
+      { name: "Expanded joveo state", key: "Expanded joveo state" },
+      { name: "Original country", key: "Original country", mojoKey: "country" },
+      { name: "Expanded job country", key: "Expanded job country" },
+      { name: "Expanded joveo country", key: "Expanded joveo country" },
     ]
   },
   {
@@ -336,21 +336,21 @@ export const EXPANSIONS_DIMENSION_GROUPS = [
   {
     title: "Publisher",
     options: [
-      { name: "Publisher name", key: "Publisher" }
+      { name: "Publisher name", key: "Publisher name" }
     ]
   },
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "Date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
-      { name: "Week wise", key: "Week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
-      { name: "Month wise", key: "Month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
+      { name: "Day wise", key: "Day wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "Week wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "Month wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
     title: "Week",
     options: [
-      { name: "Week number", key: "Week Num" },
+      { name: "Week number", key: "Week number" },
     ]
   }
 ]
@@ -359,47 +359,47 @@ export const EVENT_DIMENSION_GROUPS = [
   {
     title: "Client",
     options: [
-      { name: "Client name", key: "Client" },
+      { name: "Client name", key: "Client name" },
     ]
   },
   {
     title: "Job",
     options: [
-      { name: "Job Req ID", key: "Job Req ID", mojoKey: "refNumber", },
-      { name: "Expanded Req ID", key: "Expanded Req ID", mojoKey: "refNumber", },
-      { name: "Job Title", key: "Job Title", mojoKey: "title", },
+      { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber", },
+      { name: "Expanded req ID", key: "Expanded req ID", mojoKey: "refNumber", },
+      { name: "Job title", key: "Job title", mojoKey: "title", },
       { name: "Job company", key: "Job company", mojoKey: "company" },
-      { name: "Job City", key: "Job City", mojoKey: "city", },
-      { name: "Joveo City", key: "Joveo City", mojoKey: "city", },
-      { name: "Job Country", key: "Job Country", mojoKey: "country", },
-      { name: "Joveo Country", key: "Joveo Country", mojoKey: "country", },
-      { name: "Job State", key: "Job State", mojoKey: "state", },
-      { name: "Joveo State", key: "Joveo State", mojoKey: "state", },
+      { name: "Job city", key: "Job city", mojoKey: "city", },
+      { name: "Joveo city", key: "Joveo city", mojoKey: "city", },
+      { name: "Job country", key: "Job country", mojoKey: "country", },
+      { name: "Joveo country", key: "Joveo country", mojoKey: "country", },
+      { name: "Job state", key: "Job state", mojoKey: "state", },
+      { name: "Joveo state", key: "Joveo state", mojoKey: "state", },
     ],
   },
   {
     title: "Publisher",
     options: [
-      { name: "Publisher Name", key: "Publisher", mojoKey: "title", },
+      { name: "Publisher name", key: "Publisher name", mojoKey: "title", },
     ],
   },
   {
     title: "Click",
     options: [
-      { name: "Conversion Click ID", key: "Conversion Click ID", mojoKey: "refNumber", },
+      { name: "Conversion click ID", key: "Conversion click ID", mojoKey: "refNumber", },
     ],
   },
   {
     title: "Event",
     options: [
-      { name: "Event City", key: "Event City", mojoKey: "city", },
-      { name: "Event Timestamp Time", key: "Event Timestamp Time", mojoKey: "title", },
+      { name: "Event city", key: "Event city", mojoKey: "city", },
+      { name: "Event timestamp time", key: "Event timestamp time", mojoKey: "title", },
       { name: "Event IP", key: "Event IP", mojoKey: "title", },
       { name: "Click ID", key: "Click ID", mojoKey: "title", },
-      { name: "Device Type", key: "Device Type", mojoKey: "title", },
-      { name: "Event Operating System", key: "Event Operating System", mojoKey: "refNumber", },
-      { name: "Event Type", key: "Event Type", mojoKey: "refNumber", },
-      { name: "Event Count", key: "Event Count", mojoKey: "title", },
+      { name: "Device type", key: "Device type", mojoKey: "title", },
+      { name: "Event operating system", key: "Event operating system", mojoKey: "refNumber", },
+      { name: "Event type", key: "Event type", mojoKey: "refNumber", },
+      { name: "Event count", key: "Event count", mojoKey: "title", },
     ],
   },
 ];
@@ -416,10 +416,10 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
   {
     title: "Job location(Client/Joveo)",
     options: [
-      { name: "Job Zip", key: "Job Zip", mojoKey: "zip" },
-      { name: "Job City", key: "Job City", mojoKey: "city" },
-      { name: "Job State", key: "Job State", mojoKey: "state" },
-      { name: "Job Country", key: "Job Country", mojoKey: "country" },
+      { name: "Job zip", key: "Job zip", mojoKey: "zip" },
+      { name: "Job city", key: "Job city", mojoKey: "city" },
+      { name: "Job state", key: "Job state", mojoKey: "state" },
+      { name: "Job country", key: "Job country", mojoKey: "country" },
     ]
   },
   {
@@ -431,36 +431,36 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
   {
     title: "Client",
     options: [
-      { name: "Client name", key: "Client" },
+      { name: "Client name", key: "Client name" },
       { name: "Client ID", key: "Client ID" }
     ]
   },
   {
     title: "Campaign",
     options: [
-      { name: "Campaign name", key: "Campaign" },
+      { name: "Campaign name", key: "Campaign name" },
       { name: "Campaign ID", key: "Campaign ID" }
     ]
   },
   {
     title: "Job group",
     options: [
-      { name: "Job group name", key: "Job group" },
-      { name: "Job group ID", key: "Job Group ID" }
+      { name: "Job group name", key: "Job group name" },
+      { name: "Job group ID", key: "Job group ID" }
     ]
   },
   {
     title: "Date",
     options: [
-      { name: "Day wise", key: "Date", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
-      { name: "Week wise", key: "Week", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
-      { name: "Month wise", key: "Month", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
+      { name: "Day wise", key: "Day wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.DAY },
+      { name: "Week wise", key: "Week wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.WEEK },
+      { name: "Month wise", key: "Month wise", sortingFn: "dateSortingFn", sortType: DATE_SORT_TYPES.MONTH },
     ]
   },
   {
     title: "Week",
     options: [
-      { name: "Week number", key: "Week Num" },
+      { name: "Week number", key: "Week number" },
     ]
   }
 ]
@@ -617,10 +617,10 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Clicks", key: "Clicks" },
       { name: "CPC", key: "CPC" },
-      { name: "Latent clicks", key: "Latent Clicks" },
-      { name: "Foreign clicks", key: "Foreign Clicks" },
-      { name: "Bot clicks", key: "Bot Clicks" },
-      { name: "Duplicate clicks", key: "Duplicate Clicks" },
+      { name: "Latent clicks", key: "Latent clicks" },
+      { name: "Foreign clicks", key: "Foreign clicks" },
+      { name: "Bot clicks", key: "Bot clicks" },
+      { name: "Duplicate clicks", key: "Duplicate clicks" },
     ],
   },
   {
@@ -630,9 +630,9 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "CPA", key: "CPA" },
       { name: "Target CPA", key: "Target CPA" },
       { name: "CPAS", key: "CPAS" },
-      { name: "CTA", key: "CTA (%)" },
-      { name: "Apply starts", key: "Apply Starts" },
-      { name: "Average Apply Time (Minute)", key: "Average Apply Duration(mins)" },
+      { name: "CTA (%)", key: "CTA (%)" },
+      { name: "Apply starts", key: "Apply starts" },
+      { name: "Average apply time (minute)", key: "Average apply time (minute)" },
       { name: "CTAS", key: "CTAS" },
     ],
   },
@@ -640,7 +640,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
     title: "Spend",
     options: [
       { name: "Spend", key: "Spend" },
-      { name: "Media Spend", key: "Media Spend" },
+      { name: "Media spend", key: "Media spend" },
     ]
   },
   {
@@ -649,15 +649,15 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "Hires", key: "Hires" },
       { name: "CPH", key: "CPH" },
       { name: "ATH", key: "ATH" },
-      { name: "Avg. Time to Hire (Days)", key: "Average Time To Hire(days)" }
+      { name: "Average time to hire (days)", key: "Average time to hire (days)" }
     ]
   },
   {
     title: "Goals",
     options: [
-      { name: "Spend goal", key: "Budget" },
-      { name: "CPA goal", key: "CPA Goal" },
-      { name: "COE goal", key: "Apply Goal" },
+      { name: "Spend goal", key: "Spend goal" },
+      { name: "CPA goal", key: "CPA goal" },
+      { name: "COE goal", key: "Apply goal" },
     ]
   },
 ]
@@ -666,7 +666,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
   {
     title: "Expansions",
     options: [
-      { name: "No of expansions", key: "No Of Expansions" },
+      { name: "No of expansions", key: "No of expansions" },
     ]
   },
   {
@@ -674,10 +674,10 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Clicks", key: "Clicks" },
       { name: "CPC", key: "CPC" },
-      { name: "Latent clicks", key: "Latent Clicks" },
-      { name: "Foreign clicks", key: "Foreign Clicks" },
-      { name: "Bot clicks", key: "Bot Clicks" },
-      { name: "Duplicate clicks", key: "Duplicate Clicks" },
+      { name: "Latent clicks", key: "Latent clicks" },
+      { name: "Foreign clicks", key: "Foreign clicks" },
+      { name: "Bot clicks", key: "Bot clicks" },
+      { name: "Duplicate clicks", key: "Duplicate clicks" },
     ]
   },
   {
@@ -687,9 +687,9 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "CPA", key: "CPA" },
       { name: "Target CPA", key: "Target CPA" },
       { name: "CPAS", key: "CPAS" },
-      { name: "CTA", key: "CTA (%)" },
-      { name: "Apply starts", key: "Apply Starts" },
-      { name: "Average Apply Time (Minute)", key: "Average Apply Duration(mins)" },
+      { name: "CTA (%)", key: "CTA (%)" },
+      { name: "Apply starts", key: "Apply starts" },
+      { name: "Average apply time (minute)", key: "Average apply time (minute)" },
       { name: "CTAS", key: "CTAS" },
     ]
   },
@@ -697,7 +697,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
     title: "Spend",
     options: [
       { name: "Spend", key: "Spend" },
-      { name: "Media Spend", key: "Media Spend" },
+      { name: "Media spend", key: "Media spend" },
     ]
   },
   {
@@ -706,7 +706,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "Hires", key: "Hires" },
       { name: "CPH", key: "CPH" },
       { name: "ATH", key: "ATH" },
-      { name: "Avg. Time to Hire (Days)", key: "Average Time To Hire(days)" }
+      { name: "Average time to hire (days)", key: "Average time to hire (days)" }
     ]
   }
 ]
@@ -715,8 +715,8 @@ export const JOB_SPONSORSHIP_METRIC_GROUPS = [
   {
     title: "Jobs",
     options: [
-      { name: "Sponsored Jobs Count", key: "Sponsored Jobs Count" },
-      { name: "Total Jobs Count", key: "Total Jobs Count" },
+      { name: "Sponsored jobs count", key: "Sponsored jobs count" },
+      { name: "Total jobs count", key: "Total jobs count" },
     ]
   },
 ]
@@ -727,10 +727,10 @@ export const EXPANSIONS_METRIC_GROUPS = [
     options: [
       { name: "Clicks", key: "Clicks" },
       { name: "CPC", key: "CPC" },
-      { name: "Latent clicks", key: "Latent Clicks" },
-      { name: "Foreign clicks", key: "Foreign Clicks" },
-      { name: "Bot clicks", key: "Bot Clicks" },
-      { name: "Duplicate clicks", key: "Duplicate Clicks" },
+      { name: "Latent clicks", key: "Latent clicks" },
+      { name: "Foreign clicks", key: "Foreign clicks" },
+      { name: "Bot clicks", key: "Bot clicks" },
+      { name: "Duplicate clicks", key: "Duplicate clicks" },
     ]
   },
   {
@@ -738,16 +738,16 @@ export const EXPANSIONS_METRIC_GROUPS = [
     options: [
       { name: "Applies", key: "Applies" },
       { name: "CPA", key: "CPA" },
-      { name: "CTA", key: "CTA (%)" },
-      { name: "Apply starts", key: "Apply Starts" },
-      { name: "Average Apply Time (Minute)", key: "Average Apply Duration(mins)" },
+      { name: "CTA (%)", key: "CTA (%)" },
+      { name: "Apply starts", key: "Apply starts" },
+      { name: "Average apply time (minute)", key: "Average apply time (minute)" },
     ]
   },
   {
     title: "Spend",
     options: [
       { name: "Spend", key: "Spend" },
-      { name: "Media Spend", key: "Media Spend" },
+      { name: "Media spend", key: "Media spend" },
     ]
   },
   {
@@ -756,7 +756,7 @@ export const EXPANSIONS_METRIC_GROUPS = [
       { name: "Hires", key: "Hires" },
       { name: "CPH", key: "CPH" },
       { name: "ATH", key: "ATH" },
-      { name: "Avg. Time to Hire (Days)", key: "Average Time To Hire(days)" }
+      { name: "Average time to hire (days)", key: "Average time to hire (days)" }
     ]
   }
 ]
@@ -766,7 +766,7 @@ export const EVENT_METRIC_GROUPS = [
     title: "Spend",
     options: [
       { name: "Spend", key: "Spend" },
-      { name: "Media Spend", key: "Media Spend" },
+      { name: "Media spend", key: "Media spend" },
     ]
   },
 ]
@@ -783,8 +783,8 @@ export const TOTAL_STATS_METRIC_GROUPS = [
     title: "Applies",
     options: [
       { name: "Applies", key: "Applies" },
-      { name: "CTA", key: "CTA (%)" },
-      { name: "Apply starts", key: "Apply Starts" },
+      { name: "CTA (%)A", key: "CTA (%)" },
+      { name: "Apply starts", key: "Apply starts" },
     ]
   },
   {
@@ -888,19 +888,19 @@ export const CAMPAIGN_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Client",
       options: [
-        { name: "Client name", key: "Client" }
+        { name: "Client name", key: "Client name" }
       ]
     },
     {
       title: "Campaign",
       options: [
-        { name: "Campaign name", key: "Campaign" }
+        { name: "Campaign name", key: "Campaign name" }
       ]
     },
     {
       title: "Job group",
       options: [
-        { name: "Job group name", key: "Job group" },
+        { name: "Job group name", key: "Job group name" },
       ]
     },
   ],
@@ -941,8 +941,8 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Job title", key: "Job Title", mojoKey: "title" },
-        { name: "Req ID", key: "Job Req Id", mojoKey: "refNumber" }
+        { name: "Job title", key: "Job title", mojoKey: "title" },
+        { name: "Req ID", key: "Req ID", mojoKey: "refNumber" }
       ]
     },
   ],
@@ -950,7 +950,7 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
     {
       title: "Expansions",
       options: [
-        { name: "No of expansions", key: "No Of Expansions" },
+        { name: "No of expansions", key: "No of expansions" },
       ]
     },
     {
@@ -989,7 +989,7 @@ export const JOB_SPONSORSHIP_COLUMN_DEFAULTS = {
     {
       title: "Event",
       options: [
-        { name: "Event date", key: "Event Date" }
+        { name: "Event date", key: "Event date" }
       ]
     },
   ],
@@ -997,8 +997,8 @@ export const JOB_SPONSORSHIP_COLUMN_DEFAULTS = {
     {
       title: "Jobs",
       options: [
-        { name: "Sponsored Jobs Count", key: "Sponsored Jobs Count" },
-        { name: "Total Jobs Count", key: "Total Jobs Count" },
+        { name: "Sponsored jobs count", key: "Sponsored jobs count" },
+        { name: "Total jobs count", key: "Total jobs count" },
       ]
     },
   ]
@@ -1009,8 +1009,8 @@ export const EXPANSIONS_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Original Req ID", key: "Original Req ID", mojoKey: "refNumber" },
-        { name: "Expanded Req ID", key: "Expanded Req ID" },
+        { name: "Original req ID", key: "Original req ID", mojoKey: "refNumber" },
+        { name: "Expanded req ID", key: "Expanded req ID" },
         { name: "Original job title", key: "Original job title", mojoKey: "title" },
         { name: "Expanded job title", key: "Expanded job title" },
       ]
@@ -1018,8 +1018,8 @@ export const EXPANSIONS_COLUMN_DEFAULTS = {
     {
       title: "Job location",
       options: [
-        { name: "Original City", key: "Original City", mojoKey: "city" },
-        { name: "Expanded Job City", key: "Expanded Job City" },
+        { name: "Original city", key: "Original city", mojoKey: "city" },
+        { name: "Expanded job city", key: "Expanded job city" },
       ]
     }
   ],
@@ -1049,7 +1049,7 @@ export const EXPANSIONS_COLUMN_DEFAULTS = {
       options: [
         { name: "Applies", key: "Applies" },
         { name: "CPA", key: "CPA" },
-        { name: "CTA", key: "CTA (%)" },
+        { name: "CTA (%)", key: "CTA (%)" },
       ]
     },
   ]
@@ -1060,30 +1060,30 @@ export const EVENT_COLUMN_DEFAULTS = {
     {
       title: "Job",
       options: [
-        { name: "Job Req ID", key: "Job Req ID", mojoKey: "refNumber" },
+        { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
         {
-          name: "Expanded Req ID", key: "Expanded Req ID", mojoKey: "refNumber"
+          name: "Expanded req ID", key: "Expanded req ID", mojoKey: "refNumber"
         },
-        { name: "Job Title", key: "Job Title", mojoKey: "title" },
-        { name: "Job City", key: "Job City", mojoKey: "city" },
+        { name: "Job title", key: "Job title", mojoKey: "title" },
+        { name: "Job city", key: "Job city", mojoKey: "city" },
       ],
     },
     {
       title: "Publisher",
       options: [
-        { name: "Publisher Name", key: "Publisher", mojoKey: "title" },
+        { name: "Publisher name", key: "Publisher name", mojoKey: "title" },
       ],
     },
     {
       title: "Event",
       options: [
-        { name: "Event Timestamp Time", key: "Event Timestamp Time", mojoKey: "title" },
+        { name: "Event timestamp time", key: "Event timestamp time", mojoKey: "title" },
         { name: "Event IP", key: "Event IP", mojoKey: "title" },
         { name: "Click ID", key: "Click ID", mojoKey: "title" },
-        { name: "Device Type", key: "Device Type", mojoKey: "title" },
-        { name: "Event Operating System", key: "Event Operating System", mojoKey: "refNumber" },
-        { name: "Event Type", key: "Event Type", mojoKey: "refNumber" },
-        { name: "Event Count", key: "Event Count", mojoKey: "title" },
+        { name: "Device type", key: "Device type", mojoKey: "title" },
+        { name: "Event operating system", key: "Event operating system", mojoKey: "refNumber" },
+        { name: "Event type", key: "Event type", mojoKey: "refNumber" },
+        { name: "Event count", key: "Event count", mojoKey: "title" },
       ],
     },
   ],
@@ -1124,7 +1124,7 @@ export const TOTAL_STATS_COLUMN_DEFAULTS = {
       title: "Applies",
       options: [
         { name: "Applies", key: "Applies" },
-        { name: "CTA", key: "CTA (%)" },
+        { name: "CTA (%)", key: "CTA (%)" },
       ]
     },
   ]

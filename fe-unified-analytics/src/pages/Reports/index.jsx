@@ -533,7 +533,7 @@ const Reports = ({
 
     return keys
       .filter(item => item.title !== "Goals")
-      .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media Spend") }) : item)
+      .map(item => item.title === "Spend" ? ({ ...item, options: item.options.filter(opt => opt.name !== "Media spend") }) : item)
   }, [
     selectedTab,
     conversionMetricKeys
