@@ -331,6 +331,7 @@ const Reports = ({
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters)
+    setViewMode("update");
     Mixpanel.trackEvent(
       "Advance filter change",
       {
@@ -834,14 +835,6 @@ const Reports = ({
       setLocationState(null)
     }
   }, [location.state, advancedFilterOptions, locationState])
-
-  useEffect(() => {
-    onAdvancedFilterChange(advancedFilters, advancedFilterOptions)
-  }, [
-    JSON.stringify(advancedFilterOptions),
-    JSON.stringify(advancedFilters),
-    onAdvancedFilterChange
-  ])
 
   useEffect(() => {
     Mixpanel.trackEvent("Reports Screen Opened", {});

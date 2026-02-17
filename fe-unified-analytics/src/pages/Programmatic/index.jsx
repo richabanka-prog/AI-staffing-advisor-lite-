@@ -86,22 +86,26 @@ export const Programmatic = ({
     views,
     products,
     weekStart,
-    permissions
+    permissions,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
       views: state.views,
       products: state.products,
       weekStart: state.weekStart,
-      permissions: state.permissions
+      permissions: state.permissions,
     }))
   );
 
   const {
     globalFilters,
+    viewMode,
+    setViewMode,
   } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
+      viewMode: state.viewMode,
+      setViewMode: state.setViewMode,
     }))
   );
 
@@ -199,6 +203,7 @@ export const Programmatic = ({
 
   const handleFilterSelection = (filters) => {
     setAdvancedFilters(filters);
+    setViewMode("update");
     Mixpanel.trackEvent("Advance filter change", {
       [MIXPANEL_ATTRIBUTES_KEY.SCREEN_NAME]: PROGRAMMATIC_IDENTIFIERS.label,
       [MIXPANEL_ATTRIBUTES_KEY.FILTERS]: filters,

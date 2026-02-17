@@ -16,7 +16,7 @@ export const useGlobalDataStore = create((set) => ({
   reports: [],
   hierarchy: null,
   views: [],
-  weekStart: 0,
+  weekStart: 1,
   permissions: [],
   isSMPDataLoading: false,
   selectedSMPCustomerId: null,

@@ -44,7 +44,7 @@ export const getAdvancedFiltersFromFilters = (filterId, views, options = []) => 
   if (!filterId || !views?.length) return []
   const currentView = views.find(item => item.filterId === filterId)
   if (!!currentView) {
-    const filtersInView = Object.fromEntries(new URLSearchParams(currentView.value))
+    const filtersInView = currentView.filters
     const optionsKeys = options.map(item => item.filter)
     const globalFilters = [...Object.values(GLOBAL_FILTER_KEYS), ...COLUMN_AND_ORDER_FILTER_KEYS]
     const advancedFilters = Object.keys(filtersInView)

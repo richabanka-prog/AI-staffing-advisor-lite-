@@ -218,9 +218,8 @@ export const getColumnsFromFilters = ({
   if (!filterId || !views?.length || !dimensions?.length || !metrics?.length) return []
   const currentView = views.find(item => item.filterId === filterId)
   if (!!currentView) {
-    const filtersInView = Object.fromEntries(new URLSearchParams(currentView.value))
-    const columnsToBeSelected = filtersInView["fields"]?.split(",") || []
-    const order = JSON.parse(filtersInView["order"] || "[]")
+    const columnsToBeSelected = currentView.reportConfigs.fields
+    const order = currentView.reportConfigs.order
     const selectedDimensions = dimensions
       .filter(item => !!item.options.find(opt => columnsToBeSelected.includes(opt.key)))
       .map(item => ({ ...item, options: item.options.filter(opt => columnsToBeSelected.includes(opt.key)) }))

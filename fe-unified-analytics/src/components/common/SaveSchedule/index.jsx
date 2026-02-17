@@ -131,7 +131,7 @@ const SaveOrSchedule = ({
         ...payload.filters,
         ...columnFilters,
       },
-      reportConfig: {
+      reportConfigs: {
         fields,
         order,
         name: reportId || ""

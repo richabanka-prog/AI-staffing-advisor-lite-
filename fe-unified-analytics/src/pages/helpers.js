@@ -187,7 +187,8 @@ export const hasFiltersChangedInSavedFilter = (filterId, filters, params) => {
 
 export const getWeekStartDay = (filters, accounts) => {
   const accountId = filters[GLOBAL_FILTER_KEYS.ACCOUNT_ID];
+  if (!accountId) return 1;
   const account = accounts.find(acc => acc.id === accountId)
-  if (typeof account?.weekStartDay === "number") return account.weekStartDay
-  return Object.values(account?.weekStartDay || {})[0]
+  if (!account) return 1;
+  return parseInt(account?.weekStartDay || 1)
 }
