@@ -85,7 +85,6 @@ const engagementOverviewConfig = {
       diffKey: "Total Conversations Diff",
       showDecimal: false,
       showDiffIcon: true,
-      isNormalDiff: true,
       diffType: "percentage"
     },
     {
@@ -95,31 +94,29 @@ const engagementOverviewConfig = {
       diffKey: "Applies Diff",
       showDecimal: false,
       showDiffIcon: true,
-      isNormalDiff: false,
       diffType: "percentage",
       subMetricKey: "Percent of CS Applies",
       subMetricSuffix: "of total career site applies",
       subMetricType: "percentage"
     },
     {
-     title: "Average interaction time",
-     metricKey: "Average Interaction Time (sec)",
-     icon: "clock-blue",
-     diffKey: "Avg Interaction Time Diff",
-     showDecimal: false,
-     showDiffIcon: true,
-     isNormalDiff: false,
-     diffType: "percentage"
+      title: "Average interaction time",
+      metricKey: "Average Interaction Time (sec)",
+      icon: "clock-blue",
+      diffKey: "Avg Interaction Time Diff",
+      showDecimal: false,
+      showDiffIcon: true,
+      diffType: "percentage"
     },
     {
-     title: "Time to complete application",
-     metricKey: "Time to complete (sec)",
-     icon: "late",
-     diffKey: "Time to Complete Diff",
-     showDecimal: false,
-     showDiffIcon: true,
-     isNormalDiff: false,
-     diffType: "percentage"
+      title: "Time to complete application",
+      metricKey: "Time to Complete (sec)",
+      icon: "late",
+      diffKey: "Time to Complete Diff",
+      showDecimal: false,
+      showDiffIcon: true,
+      isNormalDiff: false,
+      diffType: "percentage"
     }
   ],
 };

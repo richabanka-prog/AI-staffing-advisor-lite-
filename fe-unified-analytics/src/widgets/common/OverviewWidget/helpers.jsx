@@ -6,7 +6,7 @@ import { SubMetricValueBold } from "./styles";
 
 const getDiffValue = (diffValue, diffType) => {
   if (diffType === "number") return formatNumberThousandSeparatedWithoutCurrency(diffValue, "standard", 0, 0);
-  if (diffType === "percentage") return `${formatNumberThousandSeparatedWithoutCurrency(diffValue*100)}%`
+  if (diffType === "percentage") return `${formatNumberThousandSeparatedWithoutCurrency(diffValue * 100)}%`
   return diffValue;
 }
 
@@ -25,7 +25,7 @@ const getSubMetricValue = ({
   );
 }
 
-const getDesciptionFields = (item) => {
+const getDesciptionFields = (item, isReverseDiff) => {
   if (item.diffValue === 0) {
     return {
       description: "No change from previous period"
@@ -39,6 +39,8 @@ const getDesciptionFields = (item) => {
     })()
     let img = ""
     if (unit?.type === "currency") {
+      img = diffValue >= 0 ? getIconUrl("redUp") : getIconUrl("greenDown")
+    } else if (isReverseDiff) {
       img = diffValue >= 0 ? getIconUrl("redUp") : getIconUrl("greenDown")
     } else {
       img = diffValue >= 0 ? getIconUrl("greenUp") : getIconUrl("redDown")
@@ -74,7 +76,7 @@ export const parseOverviewData = (data, config) => {
       }),
       subMetricValue: getSubMetricValue({
         column: item?.subMetricKey,
-        value: data[item?.subMetricKey]*100 || 0,
+        value: data[item?.subMetricKey] * 100 || 0,
         suffix: item?.subMetricSuffix,
         type: item?.subMetricType,
       }),
@@ -88,7 +90,7 @@ export const parseOverviewData = (data, config) => {
     }
     return {
       ...fields,
-      ...getDesciptionFields(fields)
+      ...getDesciptionFields(fields, item?.isNormalDiff === false)
     }
   }) || []
 };
@@ -110,7 +112,7 @@ export const getActualValue = ({
   value,
 }) => {
   // edge case for time
-  if (column.toLocaleLowerCase().includes("time")) {
+  if (column.toLocaleLowerCase().includes("time") && !!value) {
     return parseSecondsForLabel(value)
   }
   return value;

@@ -56,27 +56,28 @@ export const parseFunnelData = (data, config, sortOrder) => {
     });
   }
   return {
-    stats: data.map((item) => ({
-      title: item[config.titleKey],
-      value: item[config.statKey],
-      infoText: item[config.infoTextKey],
-      drop: config?.showDiff
-        ? item?.[config?.dropKey]
-        : typeof item?.[config.dropKey] === "string"
-        ? item?.[config.dropKey]?.includes("%")
-          ? `${item[config.dropKey]} drop`
-          : item[config.dropKey]
-        : item?.[config.dropKey],
-      conversion: config?.conversionKey && item?.[config.conversionKey] ? `${item?.[config.conversionKey]} conversion` : null,
-      diffIcon: getDiffIcon(item?.[config?.diffKey]),
-      diffValue: `${
-        item?.[config?.diffKey]
-          ? convertNegativePercentageToPositive(
-              (item?.[config?.diffKey] * 100).toFixed(2)
-            ) + "%"
-          : "No change"
-      } ${config?.diffSuffix}`,
-    })),
+    stats: data.map((item) => {
+      const diffValue = (() => {
+        if (item?.[config?.diffKey] === null) return "No data"
+        if (!item?.[config?.diffKey]) return `No change ${config?.diffSuffix}`
+        return `${convertNegativePercentageToPositive((item?.[config?.diffKey] * 100).toFixed(2))}% ${config?.diffSuffix}`
+      })()
+      return {
+        title: item[config.titleKey],
+        value: item[config.statKey],
+        infoText: item[config.infoTextKey],
+        drop: config?.showDiff
+          ? item?.[config?.dropKey]
+          : typeof item?.[config.dropKey] === "string"
+            ? item?.[config.dropKey]?.includes("%")
+              ? `${item[config.dropKey]} drop`
+              : item[config.dropKey]
+            : item?.[config.dropKey],
+        conversion: config?.conversionKey && item?.[config.conversionKey] ? `${item?.[config.conversionKey]} conversion` : null,
+        diffIcon: getDiffIcon(item?.[config?.diffKey]),
+        diffValue,
+      }
+    }),
     parsedData: data.map((item) => ({
       name: item[config.titleKey],
       value: item[config.statKey],
