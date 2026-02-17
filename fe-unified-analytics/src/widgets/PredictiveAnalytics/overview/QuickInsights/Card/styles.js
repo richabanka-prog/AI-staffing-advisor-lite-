@@ -11,10 +11,10 @@ export const CardContainer = styled.div`
   width: ${({ $width }) => ($width ? `${$width}px` : "340px")};
   flex-shrink: 0;
   cursor: pointer;
-  transition: box-shadow 0.15s ease-in-out;
+  transition: box-shadow 0.2s ease-in-out;
 
   &:hover {
-    box-shadow: 0 4px 12px rgba(16, 30, 54, 0.08);
+    box-shadow: 0 4px 16px rgba(82, 93, 194, 0.16);
   }
 `;
 

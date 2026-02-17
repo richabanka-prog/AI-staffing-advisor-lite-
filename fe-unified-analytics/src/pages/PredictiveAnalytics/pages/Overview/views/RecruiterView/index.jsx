@@ -38,7 +38,7 @@ const Row = styled.div`
 
 const WidgetWrapper = styled.div`
   flex: ${props => props.flex || 1};
-  min-height: 300px;
+  min-height: ${props => props.$noMinHeight ? 'auto' : '300px'};
   height: ${props => props.fixedHeight ? `${props.fixedHeight}px` : 'auto'};
   display: flex;
   flex-direction: column;
@@ -159,15 +159,23 @@ const RecruiterView = ({ selectedPersona }) => {
       widget => widget.widgetPosition?.row >= 0 &&
         !(widget.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel") && widget.widgetPosition?.row === 3)
     );
+
+    // Find quick insights widget to reposition to row 1 (below overview)
+    const quickInsightsWidget = renderableWidgets.find(w =>
+      w.widgetId?.includes('quick_insights')
+    );
+    const shiftAmount = quickInsightsWidget ? 2 : 1;
+    const hiringFunnelRow = quickInsightsWidget ? 2 : 1;
+
     const hiringFunnelWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel"))?.widgetId
-    // Add Hiring Funnel and Priority Actions at row 1 (above Quick Wins/Insights)
+    // Add Hiring Funnel and Priority Actions below quick insights
     const hiringFunnelWidget = {
       widgetId: hiringFunnelWidgetId,
       widgetConfig: "string",
       widgetPosition: {
         height: 0,
         width: 2,
-        row: 1,
+        row: hiringFunnelRow,
         column: 0
       }
     };
@@ -178,26 +186,36 @@ const RecruiterView = ({ selectedPersona }) => {
       widgetPosition: {
         height: 0,
         width: 2,
-        row: 1,
+        row: hiringFunnelRow,
         column: 2
       }
     };
 
-    // Insert at row 1, and shift widgets at row 1 and above down by 1
+    // Reposition quick insights to row 1, shift other widgets down
     const widgetsWithNewRow = renderableWidgets.map(widget => {
+      if (quickInsightsWidget && widget.widgetId === quickInsightsWidget.widgetId) {
+        return {
+          ...widget,
+          widgetPosition: {
+            ...widget.widgetPosition,
+            row: 1,
+            column: 0
+          }
+        };
+      }
       if (widget.widgetPosition.row >= 1) {
         return {
           ...widget,
           widgetPosition: {
             ...widget.widgetPosition,
-            row: widget.widgetPosition.row + 1
+            row: widget.widgetPosition.row + shiftAmount
           }
         };
       }
       return widget;
     });
 
-    // Add the new widgets at row 1
+    // Add the new widgets
     widgetsWithNewRow.push(hiringFunnelWidget, priorityActionsWidget);
     const widgetMap = getOrderedWidgets(widgetsWithNewRow);
     console.log("renderableWidgets", { widgetList, renderableWidgets, widgetsWithNewRow, widgetMap })
@@ -348,6 +366,7 @@ const RecruiterView = ({ selectedPersona }) => {
             // Render widget component dynamically
             // Set fixed height of 700px for hiring funnel widget
             const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
+            const isQuickInsights = widget.widgetId?.includes('quick_insights');
             const fixedHeight = isHiringFunnel ? 700 : null;
 
             // Check if this is the Insights widget to pass ref
@@ -360,6 +379,7 @@ const RecruiterView = ({ selectedPersona }) => {
                 key={widget.widgetId}
                 flex={widgetWidth}
                 fixedHeight={fixedHeight}
+                $noMinHeight={isQuickInsights}
               >
                 {widget.Component && (
                   <widget.Component

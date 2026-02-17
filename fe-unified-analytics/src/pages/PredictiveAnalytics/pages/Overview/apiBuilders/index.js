@@ -18,6 +18,7 @@ export { MANAGER_REALLOCATION_RECOMMENDATIONS_CONFIG_MAP } from "./ManagerBuilde
 export { MANAGER_REDEPLOYMENT_RADAR_CONFIG_MAP } from "./ManagerBuilders/ManagerRedeploymentRadar";
 export { MANAGER_HIRING_FUNNEL_CONFIG_MAP } from "./ManagerBuilders/ManagerHiringFunnel";
 export { MANAGER_ASSIGNMENT_END_TRACKER_CONFIG_MAP } from "./ManagerBuilders/ManagerAssignmentEndTracker";
+export { MANAGER_QUICK_INSIGHTS_CONFIG_MAP } from "./ManagerBuilders/ManagerQuickInsights";
 
 export { RECRUITER_ORDERS_OVERVIEW_CONFIG_MAP } from "./RecruiterBuilder/RecruiterOrdersOverview";
 export { RECRUITER_PERFORMANCE_OVERVIEW_CONFIG_MAP } from "./RecruiterBuilder/RecruiterPerformanceOverview";
@@ -26,3 +27,4 @@ export { RECRUITER_CLIENT_CATEGORY_CONFIG_MAP } from "./RecruiterBuilder/Recruit
 export { RECRUITER_INSIGHTS_CONFIG_MAP } from "./RecruiterBuilder/RecruiterInsights";
 export { RECRUITER_HIRING_FUNNEL_CONFIG_MAP } from "./RecruiterBuilder/HiringFunnel";
 export { RECRUITER_PRIORITY_ACTIONS_CONFIG_MAP } from "./RecruiterBuilder/PriorityActions";
+export { RECRUITER_QUICK_INSIGHTS_CONFIG_MAP } from "./RecruiterBuilder/RecruiterQuickInsights";

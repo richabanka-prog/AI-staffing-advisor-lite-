@@ -236,9 +236,16 @@ const InsightsRecommendations = ({
   // Get unique focus areas from all insights
   const uniqueFocusAreas = useMemo(() => {
     if (!filteredInsights?.length) return [];
-    const allFocusAreas = filteredInsights.flatMap(
-      (insight) => JSON.parse(insight.focus_areas) || [],
-    );
+    const allFocusAreas = filteredInsights.flatMap((insight) => {
+      if (Array.isArray(insight?.focus_areas)) {
+        return insight.focus_areas;
+      }
+      try {
+        return JSON.parse(insight?.focus_areas || "[]");
+      } catch {
+        return [];
+      }
+    });
     return [...new Set(allFocusAreas)];
   }, [filteredInsights]);
 
