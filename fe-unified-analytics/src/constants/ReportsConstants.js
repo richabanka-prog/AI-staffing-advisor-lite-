@@ -183,7 +183,7 @@ export const CAMPAIGN_PERFORMANCE_DIMENSION_GROUPS = [
     title: "Job group",
     options: [
       { name: "Job group name", key: "Job group name" },
-      { name: "Job group ID", key: "Job Group ID" }
+      { name: "Job group ID", key: "Job group ID" }
     ]
   },
   {
@@ -239,7 +239,7 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
   {
     title: "Job category",
     options: [
-      { name: "Category", key: "Category", mojoKey: "category" },
+      { name: "Job category", key: "Job category", mojoKey: "category" },
     ]
   },
   {
