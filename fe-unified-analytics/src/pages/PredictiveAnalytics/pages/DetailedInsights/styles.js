@@ -66,21 +66,32 @@ export const Subtitle = styled.div`
 export const TopRow = styled.div`
   background: #fff;
   display: flex;
+  gap: 32px;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   align-items: center;
   padding: 24px;
+  padding-right: 32px;
 `;
 
 export const TopCol = styled.div`
   flex: 1;
   display: flex;
-  gap: 1rem;
+  align-items: flex-start;
+  gap: 8px;
 `;
 
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 8px;
+`;
+
+export const TopDivider = styled.span`
+  width: 1px;
+  height: 72px;
+  background: #e2e8f0;
+  flex-shrink: 0;
 `;
 
 export const TopLabel = styled.div`

@@ -348,6 +348,34 @@ const InsightsRecommendations = ({
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
   const paginatedInsights = insightsByTab?.slice(startIndex, endIndex) || [];
+  const paginatedInsightsWithKeys = useMemo(() => {
+    const seenKeys = new Map();
+
+    return paginatedInsights.map((item, index) => {
+      const baseKey =
+        item?.ID ||
+        item?.id ||
+        item?.insight_id ||
+        item?.insightId ||
+        [
+          item?.Title,
+          item?.Entity,
+          item?.tag,
+          item?.["Insight Date"],
+        ]
+          .filter(Boolean)
+          .join("|") ||
+        `insight-${startIndex + index}`;
+
+      const duplicateCount = seenKeys.get(baseKey) || 0;
+      seenKeys.set(baseKey, duplicateCount + 1);
+
+      return {
+        insight: item,
+        key: duplicateCount === 0 ? baseKey : `${baseKey}-${duplicateCount}`,
+      };
+    });
+  }, [paginatedInsights, startIndex]);
 
   // Reset to first page when filters change
   useEffect(() => {
@@ -575,9 +603,9 @@ const InsightsRecommendations = ({
         {!!insightsByTab?.length && (
           <>
             <CardList>
-              {paginatedInsights.map((insight) => (
+              {paginatedInsightsWithKeys.map(({ insight, key }) => (
                 <InsightsCard
-                  key={insight?.Title || insight?.ID}
+                  key={key}
                   insight={insight}
                   personaType={selectedPersonaType}
                   onClick={() => onDetailedInsights(insight)}

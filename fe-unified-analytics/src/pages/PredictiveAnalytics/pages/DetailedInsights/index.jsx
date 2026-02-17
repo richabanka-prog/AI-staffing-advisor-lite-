@@ -543,7 +543,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
               flexDirection: "column",
               gap: "24px",
               border: "1px solid",
-              borderColor: "rgb(185, 169, 247)",
+              borderColor: "#1976D2",
               borderRadius: "8px",
               padding: "20px",
               maxHeight: "350px",

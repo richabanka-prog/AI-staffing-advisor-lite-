@@ -20,13 +20,19 @@ import EmptyStateWithSVG from '../../../components/EmptyStateWithSVG';
 import {
   getOverviewWidget,
   constructSections,
-  getTimelineWidget
-} from './helpers';
-import { buildPayload } from './helpers';
-import { useGlobalDataStore, useGlobalFiltersStore } from '../../../../../stores/global';
-import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from '../../../../../constants/AppConstants';
-import { useFetchWidgetData, useFetchWidgetsForDashboard } from '../../../../../api/common';
-import { getDashboardIdForProduct } from '../../../../../utils/helpers';
+  getTimelineWidget,
+} from "./helpers";
+import { useFetchPredictiveAnalyticsWidgetData } from "../../../../../api/predictiveAnalytics";
+import { buildPayload } from "./helpers";
+import {
+  useGlobalDataStore,
+  useGlobalFiltersStore,
+} from "../../../../../stores/global";
+import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
+import EmptyStateWithSVG from "../../../components/EmptyStateWithSVG";
+import { TextContainer, TopCol, TopDivider, TopRow } from "../styles";
+import Icon from "../../../../../components/common/Icon";
+import { Typography } from "@mui/material";
 
 const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
   const {
@@ -120,39 +126,55 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
         )}
       <TopRow>
         <TopCol>
-          <Icon name="building" />
+          <Icon name="building" height={24} width={24} />
           <TextContainer>
-            {/* <TopLabel> */}
-            <Typography variant="subtitle2Regular" color="text.main">
+            <Typography
+              variant="subtitle2Regular"
+              sx={{ color: "#718096", lineHeight: "24px" }}
+            >
               {insight.Category === "client" ? "Cost centers" : "Clients"}
             </Typography>
-            {/* </TopLabel> */}
-            <Typography variant="body1Regular" color="text.darker">
+            <Typography
+              variant="body1Regular"
+              sx={{ color: "#1A202C", lineHeight: "20px" }}
+            >
               {entityAffected}
             </Typography>
           </TextContainer>
         </TopCol>
-        <span style={{ width: "1px", height: "50%", background: "#E2E8F0" }} />
+        <TopDivider />
         <TopCol>
-          <Icon name="building" />
+          <Icon name="building" height={24} width={24} />
           <TextContainer>
-            <Typography variant="subtitle2Regular" color="text.main">
+            <Typography
+              variant="subtitle2Regular"
+              sx={{ color: "#718096", lineHeight: "24px" }}
+            >
               Order categories
             </Typography>
-            <Typography variant="body1Regular" color="text.darker">
+            <Typography
+              variant="body1Regular"
+              sx={{ color: "#1A202C", lineHeight: "20px" }}
+            >
               {Object.keys(jobCategoriesAffected).length} order categories
               affected
             </Typography>
           </TextContainer>
         </TopCol>
-        <span style={{ width: "1px", height: "50%", background: "#E2E8F0" }} />
+        <TopDivider />
         <TopCol>
-          <Icon name="CRM__hire" />
+          <Icon name="CRM__hire" height={24} width={24} />
           <TextContainer>
-            <Typography variant="subtitle2Regular" color="text.main">
+            <Typography
+              variant="subtitle2Regular"
+              sx={{ color: "#718096", lineHeight: "24px" }}
+            >
               Orders
             </Typography>
-            <Typography variant="body1Regular" color="text.darker">
+            <Typography
+              variant="body1Regular"
+              sx={{ color: "#1A202C", lineHeight: "20px" }}
+            >
               {orders?.length} orders affected{" "}
               {totalOrders ? `(out of ${totalOrders})` : ""}
             </Typography>

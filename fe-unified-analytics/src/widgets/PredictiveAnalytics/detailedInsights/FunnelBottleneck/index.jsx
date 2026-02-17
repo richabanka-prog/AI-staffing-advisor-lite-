@@ -29,6 +29,7 @@ import Icon from '../../../../components/common/Icon';
 
 import { BOTTLENECK_MESSAGE, constructChart, constructStats, LEGENDS } from './helpers';
 import EmptyStateWithSVG from '../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG';
+import { fontGrid } from '@mui/material/styles/cssUtils';
 
 const FunnelBottleneck = ({
   data,
@@ -86,6 +87,8 @@ const FunnelBottleneck = ({
                         wordBreak: "break-all",
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
+                        fontSize:"13px", 
+                        fontWeight: 500,     
                         color: stat.isBottleneck ? "#D32F2F" : "#374151",
                         cursor: stat.isBottleneck ? "pointer" : "default",
                       }}

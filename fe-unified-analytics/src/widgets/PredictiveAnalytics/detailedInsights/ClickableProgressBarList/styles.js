@@ -4,14 +4,13 @@ export const ProgressBarListContainer = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 32px;
 `;
 
 export const StatContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  flex: 1;
+  gap: 6px;
   cursor: pointer;
 `;
 export const LabelContainer = styled.div`
@@ -20,7 +19,9 @@ export const LabelContainer = styled.div`
   justify-content: space-between;
 `;
 export const LabelText = styled.p`
-  color: #374151;
-  font-size: 0.8rem;
-  font-weight: 400;
+  margin: 0;
+  color: ${props => (props.isValue ? "#1A202C" : "#718096")};
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: ${props => (props.isValue ? 600 : 400)};
 `;

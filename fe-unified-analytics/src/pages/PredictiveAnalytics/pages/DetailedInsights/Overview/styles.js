@@ -1,6 +1,5 @@
 import styled from "styled-components";
 import {
-  LabelText,
   ProgressBarListContainer,
 } from "../../../../../widgets/PredictiveAnalytics/detailedInsights/ClickableProgressBarList/styles";
 
@@ -37,12 +36,12 @@ export const Sections = styled.div`
 
 export const Section = styled.div`
   background: #fff;
-  padding: 1rem;
+  padding: 24px;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 32px;
   max-height: calc(60vh - 0.5rem);
   flex: 1;
   min-width: 220px;
@@ -51,15 +50,12 @@ export const Section = styled.div`
     max-height: calc(62vh);
   }
 
-  ${LabelText} {
-    text-transform: capitalize;
-  }
 `;
 
 export const SectionHeader = styled.div`
   display: flex;
   flex-direction: column;
-  /* gap: 0.5rem; */
+  gap: 4px;
 `;
 export const Subtitle = styled.div`
   font-size: 12px;
@@ -69,7 +65,7 @@ export const Subtitle = styled.div`
 export const SectionBody = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0;
   flex: 1;
   overflow: hidden;
 
@@ -83,27 +79,36 @@ export const ChartContainer = styled.div``;
 
 export const TabsContainer = styled.div`
   display: flex;
-  flex-direction: row;
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1px solid #cbd5e0;
   border-radius: 8px;
-  gap: 0;
-  width: fit-content;
+  overflow: hidden;
+  width: max-content;
+  height: 32px;
 `;
 
 export const Tab = styled.button`
-  padding: 10px 16px;
+  height: 32px;
+  padding: 0 16px;
   font-size: 14px;
-  font-weight: 600;
+  line-height: 20px;
+  font-weight: ${(props) => (props.active ? 600 : 500)};
   color: #3d4759;
-  background: ${(props) => (props.active ? "#F7F8FA" : "transparent")};
+  background: ${(props) => (props.active ? "#eff3f8" : "#ffffff")};
   border: none;
-  border-radius: 6px;
+  border-right: 1px solid #cbd5e0;
   cursor: pointer;
   transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:last-child {
+    border-right: none;
+  }
 
   &:hover {
-    background: ${(props) =>
-      props.active ? "#F7F8FA" : "rgba(247, 248, 250, 0.5)"};
+    background: ${(props) => (props.active ? "#eff3f8" : "#f8fafc")};
   }
 `;

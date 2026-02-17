@@ -22,17 +22,34 @@ const TabbedProgressSection = ({
   setShouldScrollToTable,
 }) => {
   const [activeTab, setActiveTab] = useState("entity");
+  const helperText =
+    tag === "Funnel Bottleneck"
+      ? "Click on a category to see its orders details below"
+      : `Click on a ${activeTab === "entity" ? entityLabel : "category"} to see its orders details below`;
 
   return (
     <Section>
       <SectionHeader>
         {/* <Title text={`${tag} orders by`} /> */}
-        <Typography variant="subtitle2Medium" color="text.darker">
+        <Typography
+          sx={{
+            fontSize: "16px",
+            fontWeight: 500,
+            lineHeight: "24px",
+            color: "#1A202C",
+          }}
+        >
           {`${tag} orders by`}
         </Typography>
-        <Typography variant="body1Regular" color="text.main">
-          Click on a {activeTab === "entity" ? entityLabel : "category"} to see
-          its orders details below
+        <Typography
+          sx={{
+            fontSize: "14px",
+            fontWeight: 400,
+            lineHeight: "20px",
+            color: "#718096",
+          }}
+        >
+          {helperText}
         </Typography>
         {/* <Subtitle>
           Click on a {activeTab === "entity" ? entityLabel : "category"} to see
@@ -44,9 +61,8 @@ const TabbedProgressSection = ({
           active={activeTab === "entity"}
           onClick={() => setActiveTab("entity")}
         >
-          {entityLabel === "cost centers" ? "Cost centers" : "Clients"}
+          {entityLabel === "cost centers" ? "Cost Centers" : "Client"}
         </Tab>
-        <Divider orientation="vertical" flexItem />
         <Tab
           active={activeTab === "category"}
           onClick={() => setActiveTab("category")}
@@ -80,7 +96,7 @@ import {
   RECRUITER_OVERLOAD_CONFIG_MAP,
   TIMELINE_CONFIG_MAP,
 } from "./apiBuilders";
-import { Divider, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 
 // Helper to safely parse JSON that may contain NaN, single quotes (Python-style), or double-escaped quotes
 const safeJsonParse = (jsonString, fallback = {}) => {
@@ -167,7 +183,7 @@ export const constructEntityProgressBarList = ({ insight }) => {
     name: entity.toLocaleLowerCase(),
     value: (entities[entity] / total) * 100,
     displayValue: entities[entity],
-    color: "#649EF5",
+    color: "#3D5AFE",
   }));
 
   return progressBarList.sort((a, b) => b.value - a.value);
@@ -184,7 +200,7 @@ export const constructCategoriesProgressBarList = ({ insight }) => {
     name: category,
     value: (categories[category] / total) * 100,
     displayValue: categories[category],
-    color: "#649EF5",
+    color: "#3D5AFE",
   }));
 
   return progressBarList.sort((a, b) => b.value - a.value);

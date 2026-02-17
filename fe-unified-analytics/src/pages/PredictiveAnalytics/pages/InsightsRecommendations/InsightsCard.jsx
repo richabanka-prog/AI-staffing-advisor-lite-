@@ -29,11 +29,10 @@ import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
 import {
   TriangleAlert,
   FileInput,
-  // Funnel,
+  Filter,
   User,
   CircleCheckBig,
 } from "lucide-react";
-// import { Funnel } from "lucide-react";
 import Avatar from "@mui/material/Avatar";
 import PriorityChip from "./components/PriorityChip";
 
@@ -41,7 +40,7 @@ import PriorityChip from "./components/PriorityChip";
 export const TAG_ICON_MAP = {
   "Quick Wins": <CircleCheckBig height={16} width={16} />,
   Risk: <TriangleAlert height={16} width={16} />,
-  // "Funnel Bottleneck": <Funnel height={16} width={16} />,
+  "Funnel Bottleneck": <Filter height={16} width={16} />,
   Withdrawal: <FileInput height={16} width={16} />,
   "Recruiter Overload": <User height={16} width={16} />,
 };

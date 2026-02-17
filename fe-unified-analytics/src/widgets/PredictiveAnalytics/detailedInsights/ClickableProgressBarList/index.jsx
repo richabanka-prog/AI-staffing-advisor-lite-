@@ -22,11 +22,20 @@ const ClickableProgressBarList = ({ data, onSearchTableTextChange = () => {}, se
         <StatContainer key={dataObj.name} onClick={() => handleStatContainerClick(dataObj.name)}>
           <LabelContainer>
             <LabelText>{dataObj.name}</LabelText>
-            <LabelText>{dataObj.displayValue || dataObj.value}</LabelText>
+            <LabelText isValue>{dataObj.displayValue || dataObj.value}</LabelText>
           </LabelContainer>
           <ProgressBar
             value={dataObj.value}
-            color={!!dataObj?.color ? dataObj.color : "#6E78D9"}
+            color={dataObj?.color || "#3D5AFE"}
+            baseBarStyle={{
+              height: "6px",
+              borderRadius: "100px",
+              backgroundColor: "#E4E8FF",
+            }}
+            progressBarStyle={{
+              height: "6px",
+              borderRadius: "100px",
+            }}
           />
         </StatContainer>
       ))}

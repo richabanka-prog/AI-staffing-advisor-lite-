@@ -49,7 +49,7 @@ export const Tab = styled.button`
   font-size: 14px;
   font-weight: 500;
   color: #3d4759;
-  padding: 4px 12px;
+  padding: 8px 12px;
   // border-radius: 100px;
   // border: 1px solid #E2E8F0;
   cursor: pointer;
@@ -95,7 +95,6 @@ export const Body = styled.div`
 `;
 
 export const CardList = styled.div`
-  padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -420,6 +419,8 @@ export const FocusAreaItem = styled.span`
   &::before {
     content: "•";
     color: #718096;
+    font-size: 30px;
+    line-height: 1;
   }
 
   &:first-child::before {
