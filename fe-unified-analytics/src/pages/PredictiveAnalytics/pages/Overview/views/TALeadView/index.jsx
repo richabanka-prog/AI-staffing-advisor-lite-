@@ -155,6 +155,16 @@ const TALeadView = ({
                   <widget.Component
                     data={widgetDataMap[widget.widgetId]}
                     config={configs[widget.widgetId]}
+                    filters={
+                      !!widget?.buildFilterProps
+                        ? widget?.buildFilterProps({
+                            filters: combinedFilters,
+                            config: configs[widget.widgetId],
+                          })
+                        : null
+                    }
+                    onFilterChange={handleFilterChange}
+                    onGlobalFilterChange={onFilterChange}
                     onDetailedInsights={onDetailedInsights}
                   />
                 </SkeletonContainer>

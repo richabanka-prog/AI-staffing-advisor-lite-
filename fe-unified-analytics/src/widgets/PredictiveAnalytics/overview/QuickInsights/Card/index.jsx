@@ -47,7 +47,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
   }
 
   return (
-    <CardContainer $width={cardWidth}>
+    <CardContainer $width={cardWidth} onClick={redirectToDetailedInsightsWithTag}>
       <CardHeader>
         <IconChip bgColor={tagConfig.bgColor}>
           <Icon name={tagConfig.icon} width={20} height={20} />
@@ -81,7 +81,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
             </MetricItem>
           </Tooltip>
         </MetricsGroup>
-        <ChevronButton onClick={redirectToDetailedInsightsWithTag}>
+        <ChevronButton>
           <Icon name="arrow-right" width={24} height={24} style={{ color: "#525DC2" }} />
         </ChevronButton>
       </MetricsRow>
