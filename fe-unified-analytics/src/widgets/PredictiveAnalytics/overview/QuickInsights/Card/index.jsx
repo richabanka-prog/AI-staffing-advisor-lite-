@@ -35,7 +35,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
   const description = insight["Description"] || "";
 
   const affectedClients = insight["Affected Clients"] ?? 0;
-  const affectedJobs = insight["Affected Jobs"] ?? 0;
+  const affectedJobs = insight["Affected Orders"] ?? 0;
   const affectedCostCenters = insight["Affected Cost Centers"] ?? 0;
 
   console.log("insight", insight);
