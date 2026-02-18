@@ -38,7 +38,7 @@ const CampaignMetricsWidget = ({
   const stats = useMemo(() => {
     if (!data?.length || !config || !selection) return null
     return parseData(data, config, selection)
-  }, [data, config, selection])
+  }, [JSON.stringify(data), JSON.stringify(config), JSON.stringify(selection)])
 
   const handleCampaignFilterChange = (option) => {
     setSelection(option);
@@ -53,13 +53,13 @@ const CampaignMetricsWidget = ({
 
   useEffect(() => {
     setOptions(parseOptions(filters?.[config?.filters?.[0]?.optionsListKey] || [], config));
-  }, [filters, config])
+  }, [JSON.stringify(filters), JSON.stringify(config)])
 
   useEffect(() => {
     if (!!options?.length) {
       setSelection(options?.find((item) => item?.key === filters?.campaign) || options?.[0]);
     }
-  }, [options, filters]);
+  }, [JSON.stringify(options), JSON.stringify(filters)]);
 
   const isDataEmpty = !!stats?.isEmpty
 

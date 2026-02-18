@@ -98,7 +98,7 @@ const config = {
     },
     {
       title: "Time to complete application",
-      key: "Time to complete (sec)",
+      key: "Time to Complete",
       icon: "late",
       diffKey: "Time to Complete Diff",
       diffType: "reverse"

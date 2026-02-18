@@ -88,14 +88,14 @@ const config = {
     },
     {
       "title": "Resolution rate",
-      "key": "Resolution Rate API",
+      "key": "Resolution Rate",
       "diffKey": "Resolution Rate Diff",
       "icon": "win",
       "infoText": "Percentage of conversations where the chatbot successfully helped candidates complete an application, schedule an interview, or get answers."
     },
     {
       "title": "Average response time",
-      "key": "Avg Response Time (sec)",
+      "key": "Avg Response Time",
       "diffKey": "Avg Response Time Diff",
       "icon": "postingDuration",
       "type": "seconds",
