@@ -6,6 +6,7 @@ import React, {
   useRef,
 } from "react";
 import { useShallow } from "zustand/react/shallow";
+import { useSearchParams } from "react-router-dom";
 
 import {
   Container,
@@ -85,6 +86,7 @@ const InsightsRecommendations = ({
   selectedPersonaType,
   selectedPersona,
 }) => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const { globalFilters } = useGlobalFiltersStore(
     useShallow((state) => ({
       globalFilters: state.globalFilters,
@@ -112,6 +114,11 @@ const InsightsRecommendations = ({
     new URLSearchParams(window.location.search).get("focus_area"),
   );
   const hasAppliedFocusAreaParam = useRef(false);
+
+  const initialTagRef = useRef(
+    new URLSearchParams(window.location.search).get("tag"),
+  );
+  const hasAppliedTagParam = useRef(false);
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
@@ -338,6 +345,20 @@ const InsightsRecommendations = ({
     hasAppliedFocusAreaParam.current = true;
   }, [uniqueFocusAreas]);
 
+  useEffect(() => {
+    if (hasAppliedTagParam.current) return;
+    const tagParam = initialTagRef.current;
+    if (!tagParam || tabs.length === 0) return;
+
+    const matchingTab = tabs.find(
+      (tab) => tab.key.toLowerCase() === tagParam.toLowerCase(),
+    );
+    if (matchingTab) {
+      setSelectedTab(matchingTab.key);
+    }
+    hasAppliedTagParam.current = true;
+  }, [tabs]);
+
   // Update scroll buttons on mount and when focus areas change
   useEffect(() => {
     updateScrollButtons();
@@ -463,9 +484,21 @@ const InsightsRecommendations = ({
       if (tabs.find((t) => t.key === tag)) {
         setSelectedTab(tag);
         return;
-      } else {
-        setSelectedTab("All");
       }
+
+      const tagParam = initialTagRef.current;
+      if (tagParam && tabs.length > 0) {
+        const matchingTab = tabs.find(
+          (t) => t.key.toLowerCase() === tagParam.toLowerCase(),
+        );
+        if (matchingTab) {
+          setSelectedTab(matchingTab.key);
+          hasAppliedTagParam.current = true;
+          return;
+        }
+      }
+
+      setSelectedTab("All");
     }
   }, [insightFromOverview, JSON.stringify(tabs)]);
 
@@ -519,7 +552,19 @@ const InsightsRecommendations = ({
                       <Tab
                         key={tab.key}
                         selected={selectedTab === tab.key}
-                        onClick={() => setSelectedTab(tab.key)}
+                        onClick={() => {
+                          setSelectedTab(tab.key);
+                          setSearchParams((prev) => {
+                            const params = new URLSearchParams(prev);
+                            if (tab.key === "All") {
+                              params.delete("tag");
+                            } else {
+                              params.set("tag", tab.key);
+                            }
+                            return params;
+                          });
+                          initialTagRef.current = tab.key === "All" ? null : tab.key;
+                        }}
                       >
                         {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
                         {` (${tab.count})`}

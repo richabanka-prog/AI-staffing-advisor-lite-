@@ -495,8 +495,11 @@ const PredictiveAnalytics = () => {
                               setInsightData(insight);
                             }
                             const params = Object.fromEntries([...searchParams]);
-                            if (insight?.["Tag Focus Value"]) {
-                              params.focus_area = insight["Tag Focus Value"];
+                            if (insight?.["Insight Group"] === 'focus_area') {
+                              params.focus_area = insight["Insight Group Value"];
+                            }
+                            if (insight?.["Insight Group"] === 'tag') {
+                              params.tag = insight["Insight Group Value"];
                             }
                             const urlSearchParams =
                               "?" + new URLSearchParams(params).toString();
