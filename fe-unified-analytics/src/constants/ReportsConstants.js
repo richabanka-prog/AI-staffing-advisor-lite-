@@ -220,7 +220,7 @@ export const JOB_PERFORMANCE_DIMENSION_GROUPS = [
     title: "Job",
     options: [
       { name: "Job title", key: "Job title", mojoKey: "title" },
-      { name: "Req ID", key: "Req ID", mojoKey: "refNumber" },
+      { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
       { name: "Job company", key: "Job company", mojoKey: "company" },
     ]
   },
@@ -409,7 +409,7 @@ export const TOTAL_STATS_DIMENSION_GROUPS = [
     title: "Job",
     options: [
       { name: "Job title", key: "Job title", mojoKey: "title" },
-      { name: "Req ID", key: "Req ID", mojoKey: "refNumber" },
+      { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" },
       { name: "Job company", key: "Job company", mojoKey: "company" },
     ]
   },
@@ -942,7 +942,7 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
       title: "Job",
       options: [
         { name: "Job title", key: "Job title", mojoKey: "title" },
-        { name: "Req ID", key: "Req ID", mojoKey: "refNumber" }
+        { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" }
       ]
     },
   ],
@@ -1103,7 +1103,7 @@ export const TOTAL_STATS_COLUMN_DEFAULTS = {
       title: "Job",
       options: [
         { name: "Job title", key: "Job title", mojoKey: "title" },
-        { name: "Req ID", key: "Req ID", mojoKey: "refNumber" }
+        { name: "Job req ID", key: "Job req ID", mojoKey: "refNumber" }
       ]
     },
   ],
