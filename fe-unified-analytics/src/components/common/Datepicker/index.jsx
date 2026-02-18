@@ -286,7 +286,7 @@ const Datepicker = ({
                 display: "flex",
                 justifyContent: "space-between",
                 right: "0rem",
-                zIndex: 4,
+                zIndex: 9999,
                 border: "1px solid #CBD5E0",
                 borderRadius: "4px",
                 padding: "0.5rem",

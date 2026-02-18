@@ -99,6 +99,7 @@ const config = {
       "diffKey": "Avg Response Time Diff",
       "icon": "postingDuration",
       "type": "seconds",
+      diffType: "reverse"
     },
   ],
   "orientation": "vertical",

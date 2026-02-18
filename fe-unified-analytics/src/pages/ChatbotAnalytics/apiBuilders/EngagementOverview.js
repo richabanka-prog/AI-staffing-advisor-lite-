@@ -94,7 +94,6 @@ const config = {
       key: "Average Interaction Time (sec)",
       icon: "clock-blue",
       diffKey: "Avg Interaction Time Diff",
-      diffType: "reverse"
     },
     {
       title: "Time to complete application",

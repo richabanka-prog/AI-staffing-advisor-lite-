@@ -5,6 +5,9 @@ export const formatDiff = ({
   defaultDescription = "No change from previous period",
   showPercentage = true
 }) => {
+  if (diff === null) return {
+    text: "No data"
+  }
   if (diff === 0) {
     return {
       text: defaultDescription
