@@ -89,7 +89,7 @@ export const Row = styled.div`
 
   & > * {
     width: 100%;
-    min-height: 450px;
+    min-height: ${({ size }) => size === "small" ? "350px" : "450px"};
     height: 100%;
   }
 

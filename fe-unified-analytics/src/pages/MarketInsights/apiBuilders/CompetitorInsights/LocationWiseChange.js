@@ -138,7 +138,7 @@ export const CONFIG = {
     "#C5E08C",
     "#9FA6B2"
   ],
-  "chartHeight": 300
+  "chartHeight": 320
 }
 
 export const LOCATION_WISE_CHANGES_CONFIG_MAP = {

@@ -91,7 +91,7 @@ export const CONFIG = {
     "#ED8C8C",
     "#E74B4B"
   ],
-  "chartHeight": 300
+  "chartHeight": 320
 }
 
 export const JOB_QUALITY_CONFIG_MAP = {

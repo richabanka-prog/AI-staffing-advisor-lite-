@@ -567,8 +567,8 @@ const MarketInsights = () => {
           )
         }
         {
-          (!isLoading && !!widgets?.length && !!canShowWidgets) && widgets.map(row => (
-            <Row key={row[0]?.widgetId} id={row[0]?.widgetId}>
+          (!isLoading && !!widgets?.length && !!canShowWidgets) && widgets.map((row, index) => (
+            <Row key={row[0]?.widgetId} size={([1, 3].includes(index) && selectedTab === TABS[0].label) ? "small" : "large"}>
               {
                 row.map(widget => (
                   loaders[widget.widgetId] ? (
