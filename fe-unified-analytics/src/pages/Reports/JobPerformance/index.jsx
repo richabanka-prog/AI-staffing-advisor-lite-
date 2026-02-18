@@ -85,8 +85,9 @@ const JobPerformanceReport = ({
             const value = cell.getValue()
             if (!!value) {
               link = <Link
-                to={{ pathname: EXPANSIONS_REPORT_ROUTE, search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
+                to={{ pathname: `/reports/${EXPANSIONS_REPORT_ROUTE}`, search: new URLSearchParams(Object.fromEntries([...searchParams])).toString() }}
                 state={{ key: EXPANSIONS_JOB_REQ_ID_FILTER_TITLE, matcher: "is", value: cell.row.original[JOB_REQ_ID_KEY] }}
+                style={{ color: '#1976d2', textDecoration: 'underline', cursor: 'pointer' }}
               >{value}</Link>
             }
             return <div style={{ textAlign: "right" }}>{link || "N/A"}</div>
