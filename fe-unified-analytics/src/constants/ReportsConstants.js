@@ -393,7 +393,7 @@ export const EVENT_DIMENSION_GROUPS = [
     title: "Event",
     options: [
       { name: "Event city", key: "Event city", mojoKey: "city", },
-      { name: "Event timestamp time", key: "Event timestamp time", mojoKey: "title", },
+      { name: "Event timestamp", key: "U", mojoKey: "title", },
       { name: "Event IP", key: "Event IP", mojoKey: "title", },
       { name: "Click ID", key: "Click ID", mojoKey: "title", },
       { name: "Device type", key: "Device type", mojoKey: "title", },
@@ -493,15 +493,15 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "UTM parameters",
     options: [
-      { name: "UTM Medium", key: "UTM Medium" },
-      { name: "UTM Campaign", key: "UTM Campaign" },
-      { name: "UTM Source", key: "UTM Source" },
-      { name: "UTM Source Type", key: "UTM Source Type" },
-      { name: "UTM Audience", key: "UTM Audience" },
-      { name: "UTM Content", key: "UTM Content" },
-      { name: "UTM Job ID", key: "UTM Job ID" },
-      { name: "UTM Page", key: "UTM Page" },
-      { name: "UTM Term", key: "UTM Term" }
+      { name: "UTM medium", key: "UTM medium" },
+      { name: "UTM campaign", key: "UTM campaign" },
+      { name: "UTM source", key: "UTM source" },
+      { name: "UTM source type", key: "UTM source type" },
+      { name: "UTM audience", key: "UTM audience" },
+      { name: "UTM content", key: "UTM content" },
+      { name: "UTM job ID", key: "UTM job ID" },
+      { name: "UTM page", key: "UTM page" },
+      { name: "UTM term", key: "UTM term" }
     ]
   },
   {
@@ -515,9 +515,9 @@ export const CAREER_SITE_DIMENSION_GROUPS = [
   {
     title: "Device info",
     options: [
-      { name: "Device type", key: "Device Type" },
-      { name: "Browser type", key: "Browser Type" },
-      { name: "Operating System", key: "Operating System" }
+      { name: "Device type", key: "Device type" },
+      { name: "Browser type", key: "Browser type" },
+      { name: "Operating system", key: "Operating system" }
     ]
   }
 ]
@@ -567,7 +567,7 @@ export const SOCIAL_ANALYTICS_DIMENSION_GROUPS = [
   {
     title: "Campaign",
     options: [
-      { name: "Campaign name", key: "Campaign Name", size: 280 },
+      { name: "Campaign name", key: "Campaign name", size: 280 },
     ]
   },
   {
@@ -800,29 +800,29 @@ export const CAREER_SITE_METRIC_GROUPS = [
   {
     title: "Traffic",
     options: [
-      { name: "Unique visitors", key: "Unique Visitors" },
-      { name: "Total visitors", key: "Total Visitors" },
-      { name: "New visitors", key: "New Visitors" },
-      { name: "Returning visitors", key: "Returning Visitors" },
-      { name: "Page views", key: "Page Views" }
+      { name: "Unique visitors", key: "Unique visitors" },
+      { name: "Total visitors", key: "Total visitors" },
+      { name: "New visitors", key: "New visitors" },
+      { name: "Returning visitors", key: "Returning visitors" },
+      { name: "Page views", key: "Page views" }
     ],
   },
   {
     title: "Engagement",
     options: [
-      { name: "Average session duration", type: "seconds", key: "Average Session Duration" },
-      { name: "Sessions per user", key: "Sessions Per User" },
-      { name: "Bounce rate", type: "percentage", key: "Bounce Rate" },
-      { name: "Scroll depth", type: "percentage", key: "Scroll Depth" }
+      { name: "Average session duration", type: "seconds", key: "Average session duration" },
+      { name: "Sessions per user", key: "Sessions per user" },
+      { name: "Bounce rate", type: "percentage", key: "Bounce rate" },
+      { name: "Scroll depth", type: "percentage", key: "Scroll depth" }
     ],
   },
   {
     title: "Conversion",
     options: [
-      { name: "Visited jobs page", type: "percentage", key: "Visited Jobs Page" },
-      { name: "Started application", type: "percentage", key: "Started Application" },
-      { name: "Completed application", type: "percentage", key: "Completed Application" },
-      { name: "Conversion rate", type: "percentage", key: "Conversion Rate" },
+      { name: "Visited jobs page", type: "percentage", key: "Visited jobs page" },
+      { name: "Started application", type: "percentage", key: "Started application" },
+      { name: "Completed application", type: "percentage", key: "Completed application" },
+      { name: "Conversion rate", type: "percentage", key: "Conversion rate" },
     ]
   }
 ]
@@ -831,20 +831,20 @@ export const CRM_METRIC_GROUPS = [
   {
     title: "Engagement",
     options: [
-      { name: "Delivery Rate", type: "percentageFromFraction", key: "Delivery Rate" },
-      { name: "Open Rate", type: "percentageFromFraction", key: "Open Rate" },
-      { name: "Click Rate", type: "percentageFromFraction", key: "Click Rate" },
-      { name: "Unsubscribe Rate", type: "percentageFromFraction", key: "Unsubscribe Rate" },
-      { name: "Messages Sent", key: "Messages Sent" }
+      { name: "Delivery rate", type: "percentageFromFraction", key: "Delivery rate" },
+      { name: "Open rate", type: "percentageFromFraction", key: "Open rate" },
+      { name: "Click rate", type: "percentageFromFraction", key: "Click rate" },
+      { name: "Unsubscribe rate", type: "percentageFromFraction", key: "Unsubscribe rate" },
+      { name: "Messages sent", key: "Messages sent" }
     ],
   },
   {
     title: "Conversion",
     options: [
-      { name: "Apply Start", key: "Apply Start" },
-      { name: "Apply Finish", key: "Apply Finish" },
+      { name: "Apply start", key: "Apply start" },
+      { name: "Apply finish", key: "Apply finish" },
       { name: "Shortlisted", key: "Shortlisted" },
-      { name: "Call Screened", key: "Call Screened" },
+      { name: "Call screened", key: "Call screened" },
       { name: "Interview", key: "Interview" },
       { name: "Hires", key: "Hires" }
     ]
@@ -869,16 +869,16 @@ export const SOCIAL_ANALYTICS_METRIC_GROUPS = [
   {
     title: "Conversion",
     options: [
-      { name: "Conversion rate", key: "Conversion Rate", type: "percentage" },
+      { name: "Conversion rate", key: "Conversion rate", type: "percentage" },
     ]
   },
   {
     title: "Cost",
     options: [
-      { name: "Total spend", key: "Total Spend" },
+      { name: "Total spend", key: "Total spend" },
       { name: "CPC", key: "CPC" },
       { name: "CPM", key: "CPM" },
-      { name: "Cost per Conversion", key: "Cost Per Conversion" },
+      { name: "Cost per conversion", key: "Cost per conversion" },
     ]
   }
 ]
@@ -1077,7 +1077,7 @@ export const EVENT_COLUMN_DEFAULTS = {
     {
       title: "Event",
       options: [
-        { name: "Event timestamp time", key: "Event timestamp time", mojoKey: "title" },
+        { name: "Event timestamp", key: "Event timestamp", mojoKey: "title" },
         { name: "Event IP", key: "Event IP", mojoKey: "title" },
         { name: "Click ID", key: "Click ID", mojoKey: "title" },
         { name: "Device type", key: "Device type", mojoKey: "title" },
@@ -1143,22 +1143,22 @@ export const CAREER_SITE_COLUMN_DEFAULTS = {
     {
       title: "Traffic",
       options: [
-        { name: "Unique visitors", key: "Unique Visitors" },
-        { name: "Total visitors", key: "Total Visitors" },
+        { name: "Unique visitors", key: "Unique visitors" },
+        { name: "Total visitors", key: "Total visitors" },
       ],
     },
     {
       title: "Engagement",
       options: [
-        { name: "Bounce rate", type: "percentage", key: "Bounce Rate" },
-        { name: "Average session duration", type: "seconds", key: "Average Session Duration" },
+        { name: "Bounce rate", type: "percentage", key: "Bounce rate" },
+        { name: "Average session duration", type: "seconds", key: "Average session duration" },
       ]
     },
     {
       title: "Conversion",
       options: [
-        { name: "Started application", type: "percentage", key: "Started Application" },
-        { name: "Completed application", type: "percentage", key: "Completed Application" },
+        { name: "Started application", type: "percentage", key: "Started application" },
+        { name: "Completed application", type: "percentage", key: "Completed application" },
       ],
     },
   ]
@@ -1177,8 +1177,8 @@ export const CRM_COLUMN_DEFAULTS = {
     {
       title: "Engagement",
       options: [
-        { name: "Delivery Rate", type: "percentageFromFraction", key: "Delivery Rate" },
-        { name: "Open Rate", type: "percentageFromFraction", key: "Open Rate" }
+        { name: "Delivery rate", type: "percentageFromFraction", key: "Delivery rate" },
+        { name: "Open rate", type: "percentageFromFraction", key: "Open rate" }
       ],
     }
   ]
@@ -1211,15 +1211,15 @@ export const SOCIAL_ANALYTICS_COLUMN_DEFAULTS = {
     {
       title: "Conversion",
       options: [
-        { name: "Conversion rate", key: "Conversion Rate", type: "percentage" },
+        { name: "Conversion rate", key: "Conversion rate", type: "percentage" },
       ]
     },
     {
       title: "Cost",
       options: [
-        { name: "Total spend", key: "Total Spend" },
+        { name: "Total spend", key: "Total spend" },
         { name: "CPC", key: "CPC" },
-        { name: "Cost per Conversion", key: "Cost Per Conversion" },
+        { name: "Cost per conversion", key: "Cost per conversion" },
       ]
     }
   ]
