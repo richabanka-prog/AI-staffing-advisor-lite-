@@ -1,7 +1,7 @@
 import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
 import PriorityActionsWidget from "../../../../../../widgets/PredictiveAnalytics/overview/PriorityActions";
 
-const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_priority_actions";
+const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_priority_actions_pre_prod";
 
 // Additional filters specific to recruiter widgets
 const ADDITIONAL_FILTERS = [
@@ -64,7 +64,7 @@ export const RECRUITER_PRIORITY_ACTIONS_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: PriorityActionsWidget,
+  Component: null,
   downloadedFileName: "RecruiterPriorityActions",
   config: CONFIG,
 };

@@ -188,12 +188,6 @@ const ManagerView = ({ selectedPersona }) => {
       w.widgetId?.includes('recruiters_performance')
     );
 
-    // Find the insights widget (quick wins) - use specific match to avoid matching quick_insights
-    const insightsWidget = repositionedWidgets.find(w =>
-      w.widgetId?.startsWith('predictive_analytics_manager_insights')
-    );
-
-    // Find the widgets that should be in the same row between recruiter bandwidth and quick wins
     const hiringFunnelWidget = repositionedWidgets.find(w =>
       w.widgetId?.includes('hiring_funnel')
     );
@@ -204,19 +198,13 @@ const ManagerView = ({ selectedPersona }) => {
       w.widgetId?.includes('assignment_end_tracker')
     );
 
-    // If recruiter performance and insights exist, place hiring_funnel and redeployment_radar between them
-    if (hiringFunnelWidget && redeploymentRadarWidget && recruiterPerformanceWidget && insightsWidget) {
-      // Target row: below recruiter performance (row 1), above insights (row 2)
+    if (hiringFunnelWidget && redeploymentRadarWidget && recruiterPerformanceWidget) {
       const targetRow = recruiterPerformanceWidget.widgetPosition.row + 1;
-      const insightsRow = insightsWidget.widgetPosition.row;
 
-      // Set widths to 40% (hiring_funnel) and 60% (redeployment_radar) - 2:3 ratio
-      const hiringFunnelWidth = 2; // 40% of total width
-      const redeploymentRadarWidth = 3; // 60% of total width
+      const hiringFunnelWidth = 2;
+      const redeploymentRadarWidth = 3;
 
-      // Update widget positions
       const updatedWidgets = repositionedWidgets.map(widget => {
-        // Place hiring_funnel and redeployment_radar at target row (row 2)
         if (widget.widgetId === hiringFunnelWidget.widgetId) {
           return {
             ...widget,
@@ -239,20 +227,17 @@ const ManagerView = ({ selectedPersona }) => {
             }
           };
         }
-        // Hide assignment_end_tracker if it exists (it's combined in redeployment_radar widget)
         if (widget.widgetId === assignmentEndTrackerWidget?.widgetId) {
           return {
             ...widget,
             widgetPosition: {
               ...widget.widgetPosition,
-              row: -1, // Hide it by moving to negative row
+              row: -1,
               column: -1
             }
           };
         }
-        // Shift insights and all widgets at or below insights row down by 1
-        // But don't shift hiring_funnel or redeployment_radar (they're being moved to targetRow)
-        if (widget.widgetPosition.row >= insightsRow &&
+        if (widget.widgetPosition.row >= targetRow &&
           widget.widgetId !== hiringFunnelWidget.widgetId &&
           widget.widgetId !== redeploymentRadarWidget.widgetId &&
           widget.widgetId !== assignmentEndTrackerWidget?.widgetId) {
@@ -268,7 +253,6 @@ const ManagerView = ({ selectedPersona }) => {
       });
 
       const widgetMap = getOrderedWidgets(updatedWidgets);
-      // Filter out rows with row < 0 (like assignment_end_tracker) from rendering
       return widgetMap.filter(row =>
         row.length > 0 && row[0]?.widgetPosition?.row >= 0
       );
