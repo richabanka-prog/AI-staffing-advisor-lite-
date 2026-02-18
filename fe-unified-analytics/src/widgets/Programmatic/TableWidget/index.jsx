@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from "react";
 
-import { TableWidgetContainer, PaginationContainer, DownloadContainer } from "./styles";
+import { TableWidgetContainer, PaginationContainer, Header } from "./styles";
 
 import Table from "../../../components/common/Table";
 import Pagination from "../../../components/common/Pagination";
 import Icon from "../../../components/common/Icon";
-import Download from "../../../components/common/WidgetDownload";
+import WidgetDownload from "../../../components/common/WidgetDownload";
 import SearchBox from "../../../components/common/SearchBox";
 
 import {
@@ -288,14 +288,21 @@ const TableWidget = ({
 
   return (
     <TableWidgetContainer empty={!tableData?.length}>
-      {config?.search && (
-        <SearchBox
-          placeholder={getPlaceHolderText()}
-          value={searchText}
-          onChange={handleSearch}
-          searchBoxContainerStyle={{ padding: "0.5rem 1rem" }}
-        />
-      )}
+      <Header hasSearch={!!config?.search}>
+        {config?.search && (
+          <SearchBox
+            placeholder={getPlaceHolderText()}
+            value={searchText}
+            onChange={handleSearch}
+            searchBoxContainerStyle={{ padding: "0.5rem 1rem" }}
+          />
+        )}
+        {
+          !!onDownload && (
+            <WidgetDownload onDownload={onDownload} />
+          )
+        }
+      </Header>
       <Table
         columns={columnHeaders}
         data={tableData}
@@ -311,13 +318,6 @@ const TableWidget = ({
           />
         </PaginationContainer>
       )}
-      {
-        !!onDownload && (
-          <DownloadContainer>
-            <Download onDownload={onDownload} />
-          </DownloadContainer>
-        )
-      }
     </TableWidgetContainer>
   );
 };
