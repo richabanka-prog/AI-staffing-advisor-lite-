@@ -196,7 +196,9 @@ export const ImmediateFix = styled.div`
   align-items: center;
   gap: 0.5rem;
   white-space: nowrap;
-  padding-left: 1rem;
+  border: 1px solid #CBD5E0;
+  border-radius: 8px;
+  padding: 4px 8px;
 `;
 export const EmptyContainer = styled.div`
   width: 100%;
@@ -206,4 +208,7 @@ export const EmptyContainer = styled.div`
   flex: 1;
   height: 100%;
   min-height: 40vh;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
 `;

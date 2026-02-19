@@ -332,6 +332,7 @@ export const BandwidthChip = styled.div`
       case "Optimal":
         return "#D1FAE5";
       case "Stretched":
+      case "Streched": // API typo: support both spellings
         return "#FFF3E0";
       default:
         return "#E2E8F0";
@@ -346,6 +347,7 @@ export const BandwidthChip = styled.div`
       case "Optimal":
         return "#388E3C";
       case "Stretched":
+      case "Streched": // API typo: support both spellings
         return "#F57C00";
       default:
         return "#388E3C";

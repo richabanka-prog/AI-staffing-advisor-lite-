@@ -4,6 +4,7 @@ import { LOOKER_FILTER_KEYS } from "../../../../../../constants/AppConstants";
 const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_quick_insights";
 
 const ADDITIONAL_FILTERS = [
+  { globalKey: "recruiterId", localKey: "recruiterId" },
   { globalKey: "entity", localKey: "entity" },
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
 ];

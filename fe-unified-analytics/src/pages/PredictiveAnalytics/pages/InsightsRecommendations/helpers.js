@@ -136,6 +136,33 @@ const parseOrderMap = (orderMapString) => {
   }
 };
 
+/**
+ * Returns true if the insight has at least one recommendation with immediate (Tangible) action.
+ * Handles Recommendations array, actions array, or actions JSON string.
+ */
+export const insightHasImmediateAction = (insight) => {
+  let recommendations = [];
+  if (Array.isArray(insight?.Recommendations)) {
+    recommendations = insight.Recommendations;
+  } else if (Array.isArray(insight?.actions)) {
+    recommendations = insight.actions;
+  } else if (typeof insight?.actions === "string") {
+    try {
+      let jsonString = insight.actions;
+      if (jsonString.includes('""')) {
+        jsonString = jsonString.replace(/""/g, '"');
+      }
+      recommendations = JSON.parse(jsonString);
+    } catch {
+      recommendations = [];
+    }
+  }
+  return recommendations?.some(
+    (rec) =>
+      rec.actionType === "Tangible" || rec.action_type === "Tangible",
+  );
+};
+
 const getRelatedEntities = (insights, filter, selectedView) => {
   if (filter.field === "client" && selectedView.key === "costCenter") {
     const clientInsight = insights.find(insight =>

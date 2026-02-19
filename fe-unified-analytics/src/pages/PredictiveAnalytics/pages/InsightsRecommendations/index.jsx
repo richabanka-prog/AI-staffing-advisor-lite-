@@ -45,6 +45,7 @@ import {
   getAdvancedFilterOptions,
   filterInsights,
   buildSuggestionsPayload,
+  insightHasImmediateAction,
 } from "./helpers";
 import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
 import { useGlobalFiltersStore } from "../../../../stores/global";
@@ -233,10 +234,81 @@ const InsightsRecommendations = ({
     return [all, ...tags];
   }, [filteredInsights]);
 
-  // Get unique focus areas from all insights
-  const uniqueFocusAreas = useMemo(() => {
+  // Tab counts updated by focus area and immediate actions only (same logic as insightsByTab, per tab)
+  const tabsWithFilteredCounts = useMemo(() => {
+    if (!tabs?.length || !filteredInsights?.length) return tabs || [];
+    return tabs.map((tab) => {
+      let subset =
+        tab.key === "All"
+          ? filteredInsights
+          : filteredInsights.filter((insight) => insight.tag === tab.key);
+      if (selectedFocusAreas.length > 0) {
+        subset = subset.filter((insight) => {
+          let areas = insight.focus_areas;
+          if (!areas) return false;
+          if (!Array.isArray(areas)) {
+            try {
+              areas = JSON.parse(areas);
+            } catch {
+              return false;
+            }
+          }
+          return areas.some((area) => selectedFocusAreas.includes(area));
+        });
+      }
+      if (immediateActionsOnly) {
+        subset = subset.filter(insightHasImmediateAction);
+      }
+      return { ...tab, count: subset.length };
+    });
+  }, [
+    tabs,
+    filteredInsights,
+    selectedFocusAreas,
+    immediateActionsOnly,
+  ]);
+
+  const insightsByTab = useMemo(() => {
     if (!filteredInsights?.length) return [];
-    const allFocusAreas = filteredInsights.flatMap((insight) => {
+
+    let result = filteredInsights;
+
+    // Filter by selected tab
+    if (selectedTab !== "All") {
+      result = result.filter((insight) => insight.tag === selectedTab);
+    }
+
+    // Filter by selected focus areas (if any selected)
+    if (selectedFocusAreas.length > 0) {
+      result = result.filter((insight) => {
+        let areas = insight.focus_areas;
+        if (!areas) return false;
+        if (!Array.isArray(areas)) {
+          try { areas = JSON.parse(areas); } catch { return false; }
+        }
+        return areas.some((area) => selectedFocusAreas.includes(area));
+      });
+    }
+
+    // Filter by immediate actions only
+    if (immediateActionsOnly) {
+      result = result.filter(insightHasImmediateAction);
+    }
+
+    return result;
+  }, [filteredInsights, selectedTab, selectedFocusAreas, immediateActionsOnly]);
+
+  // Whether at least one insight in current tab has an immediate (Tangible) action
+  const hasImmediateActionsInTab = useMemo(
+    () =>
+      !!insightsByTab?.length &&
+      insightsByTab.some(insightHasImmediateAction),
+    [insightsByTab],
+  );
+
+  // Get unique focus areas from insights in the current tab (so only focus areas present in insightsByTab)
+  const uniqueFocusAreas = useMemo(() => {
+    const allFocusAreas = insightsByTab.flatMap((insight) => {
       if (Array.isArray(insight?.focus_areas)) {
         return insight.focus_areas;
       }
@@ -247,7 +319,7 @@ const InsightsRecommendations = ({
       }
     });
     return [...new Set(allFocusAreas)];
-  }, [filteredInsights]);
+  }, [insightsByTab]);
 
   // Apply focus_area query param when uniqueFocusAreas data becomes available
   useEffect(() => {
@@ -279,59 +351,6 @@ const InsightsRecommendations = ({
       };
     }
   }, [uniqueFocusAreas, updateScrollButtons]);
-
-  const insightsByTab = useMemo(() => {
-    if (!filteredInsights?.length) return [];
-
-    let result = filteredInsights;
-
-    // Filter by selected tab
-    if (selectedTab !== "All") {
-      result = result.filter((insight) => insight.tag === selectedTab);
-    }
-
-    // Filter by selected focus areas (if any selected)
-    if (selectedFocusAreas.length > 0) {
-      result = result.filter((insight) => {
-        let areas = insight.focus_areas;
-        if (!areas) return false;
-        if (!Array.isArray(areas)) {
-          try { areas = JSON.parse(areas); } catch { return false; }
-        }
-        return areas.some((area) => selectedFocusAreas.includes(area));
-      });
-    }
-
-    // Filter by immediate actions only
-    if (immediateActionsOnly) {
-      result = result.filter((insight) => {
-        // Handle recommendations - could be array (Recommendations) or JSON string (actions)
-        let recommendations = [];
-        if (Array.isArray(insight?.Recommendations)) {
-          recommendations = insight.Recommendations;
-        } else if (Array.isArray(insight?.actions)) {
-          recommendations = insight.actions;
-        } else if (typeof insight?.actions === "string") {
-          try {
-            let jsonString = insight.actions;
-            if (jsonString.includes('""')) {
-              jsonString = jsonString.replace(/""/g, '"');
-            }
-            recommendations = JSON.parse(jsonString);
-          } catch {
-            recommendations = [];
-          }
-        }
-        return recommendations?.some(
-          (recommendation) =>
-            recommendation.actionType === "Tangible" ||
-            recommendation.action_type === "Tangible",
-        );
-      });
-    }
-
-    return result;
-  }, [filteredInsights, selectedTab, selectedFocusAreas, immediateActionsOnly]);
 
   // Handle focus area chip click
   const handleFocusAreaClick = (focusArea) => {
@@ -494,9 +513,9 @@ const InsightsRecommendations = ({
           <>
             <Header>
               <FiltersContainer>
-                {!!tabs?.length && (
+                {!!tabsWithFilteredCounts?.length && (
                   <TabsRow>
-                    {tabs.map((tab) => (
+                    {tabsWithFilteredCounts.map((tab) => (
                       <Tab
                         key={tab.key}
                         selected={selectedTab === tab.key}
@@ -524,47 +543,49 @@ const InsightsRecommendations = ({
                   </Box>
                 )}
               </FiltersContainer>
-              {!!uniqueFocusAreas?.length && (
+              {!!insightsByTab?.length && (
                 <FocusAreasContainer>
-                  <FocusAreasLeft>
-                    <FocusAreasLabel>My focus areas :</FocusAreasLabel>
-                    <FocusAreasChipsWrapper>
-                      {canScrollLeft && (
-                        <ScrollButton
-                          onClick={() => handleScrollFocusAreas("left")}
-                        >
-                          <Icon
-                            name="chevron-left-black"
-                            height={14}
-                            width={14}
-                          />
-                        </ScrollButton>
-                      )}
-                      <FocusAreasChipsContainer ref={focusAreasRef}>
-                        {uniqueFocusAreas.map((focusArea) => (
-                          <FocusAreaChip
-                            key={focusArea}
-                            selected={selectedFocusAreas.includes(focusArea)}
-                            onClick={() => handleFocusAreaClick(focusArea)}
+                  {!!uniqueFocusAreas?.length ? (
+                    <FocusAreasLeft>
+                      <FocusAreasLabel>My focus areas :</FocusAreasLabel>
+                      <FocusAreasChipsWrapper>
+                        {canScrollLeft && (
+                          <ScrollButton
+                            onClick={() => handleScrollFocusAreas("left")}
                           >
-                            {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
-                            <Icon name="info" height={14} width={14} />
-                          </FocusAreaChip>
-                        ))}
-                      </FocusAreasChipsContainer>
-                      {canScrollRight && (
-                        <ScrollButton
-                          onClick={() => handleScrollFocusAreas("right")}
-                        >
-                          <Icon
-                            name="chevron-right-blue"
-                            height={14}
-                            width={14}
-                          />
-                        </ScrollButton>
-                      )}
-                    </FocusAreasChipsWrapper>
-                  </FocusAreasLeft>
+                            <Icon
+                              name="chevron-left-black"
+                              height={14}
+                              width={14}
+                            />
+                          </ScrollButton>
+                        )}
+                        <FocusAreasChipsContainer ref={focusAreasRef}>
+                          {uniqueFocusAreas.map((focusArea) => (
+                            <FocusAreaChip
+                              key={focusArea}
+                              selected={selectedFocusAreas.includes(focusArea)}
+                              onClick={() => handleFocusAreaClick(focusArea)}
+                            >
+                              {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+                              <Icon name="info" height={14} width={14} />
+                            </FocusAreaChip>
+                          ))}
+                        </FocusAreasChipsContainer>
+                        {canScrollRight && (
+                          <ScrollButton
+                            onClick={() => handleScrollFocusAreas("right")}
+                          >
+                            <Icon
+                              name="chevron-right-blue"
+                              height={14}
+                              width={14}
+                            />
+                          </ScrollButton>
+                        )}
+                      </FocusAreasChipsWrapper>
+                    </FocusAreasLeft>
+                  ) : null}
                   <SwitchesContainer>
                     <Box
                       sx={{ display: "flex", alignItems: "center", gap: "8px" }}
@@ -579,27 +600,40 @@ const InsightsRecommendations = ({
                         Sort by Priority
                       </Typography>
                     </Box>
-                    <Box
-                      sx={{ display: "flex", alignItems: "center", gap: "8px" }}
-                    >
-                      <Switch
-                        checked={immediateActionsOnly}
-                        // value={immediateActionsOnly}
-                        label="Immediate actions only"
-                        onChange={() =>
-                          setImmediateActionsOnly(!immediateActionsOnly)
-                        }
-                      />
-                      <Typography variant="body1Regular" color="text.dark">
-                        Immediate actions only
-                      </Typography>
-                    </Box>
+                    {hasImmediateActionsInTab && (
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "8px",
+                        }}
+                      >
+                        <Switch
+                          checked={immediateActionsOnly}
+                          // value={immediateActionsOnly}
+                          label="Immediate actions only"
+                          onChange={() =>
+                            setImmediateActionsOnly(!immediateActionsOnly)
+                          }
+                        />
+                        <Typography variant="body1Regular" color="text.dark">
+                          Immediate actions only
+                        </Typography>
+                      </Box>
+                    )}
                   </SwitchesContainer>
                 </FocusAreasContainer>
               )}
             </Header>
           </>
         )}
+        {!isInsightsLoading &&
+          !!filteredInsights?.length &&
+          !insightsByTab?.length && (
+            <EmptyContainer>
+              <EmptyStateWithSVG text="No Insights and recommendations to show here" />
+            </EmptyContainer>
+          )}
         {!!insightsByTab?.length && (
           <>
             <CardList>

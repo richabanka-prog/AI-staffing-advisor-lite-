@@ -43,7 +43,7 @@ import Icon from "../../../../components/common/Icon";
 import ImpactedJobs from "../../../../widgets/PredictiveAnalytics/detailedInsights/ImpactedJobsTable";
 import Overview from "./Overview";
 
-import { INSIGHT_TAG_MAP } from "../../constants";
+import { INSIGHT_TAG_MAP, FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../constants";
 import { useFetchPredictiveAnalyticsWidgetData } from "../../../../api/predictiveAnalytics";
 import { buildPayload, getDetailedInsightsTableWidgetId, getFunnelBottleneckWidgetId, FUNNEL_BOTTLENECK_CONFIG } from "./helpers";
 import {
@@ -52,8 +52,9 @@ import {
 } from "../../../../stores/global";
 import { LOOKER_FILTER_KEYS } from "../../../../constants/AppConstants";
 import Loader from "../../../../components/common/Loader";
+import WidgetLoader from "../../../../components/common/WidgetLoader";
 import Mixpanel from "../../../../services/MixPanel";
-import { Box, Divider, Typography } from "@mui/material";
+import { Box, Button, Collapse, Divider, Skeleton, Typography } from "@mui/material";
 import {
   FocusAreaItem,
   FocusAreasList,
@@ -66,7 +67,7 @@ import {
 } from "../InsightsRecommendations/styles";
 import { TAG_ICON_MAP } from "../InsightsRecommendations/InsightsCard";
 import Avatar from "@mui/material/Avatar";
-import FunnelBottleneck from "../../../../widgets/PredictiveAnalytics/detailedInsights/FunnelBottleneck";
+import OrderFunnelAnalysis from "../../../../widgets/PredictiveAnalytics/detailedInsights/OrderFunnelAnalysis";
 import PriorityChip from "../InsightsRecommendations/components/PriorityChip";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 const ICON_MAP = {
@@ -92,21 +93,18 @@ const safeJsonParse = (jsonString, fallback = []) => {
     return fallback;
   }
   try {
-    // First try direct parse
-    return JSON.parse(jsonString);
+    // Sanitize NaN before first parse (NaN is not valid JSON; API may send it for missing numbers)
+    const sanitized = jsonString.replace(/:\s*NaN\b/g, ": null");
+    return JSON.parse(sanitized);
   } catch {
     try {
-      // Handle Python-style arrays with single quotes: ['item1', 'item2']
       let sanitized = jsonString;
-      // Replace NaN with null
-      sanitized = sanitized.replace(/:\s*NaN/g, ": null");
-      // Replace double-escaped quotes
+      sanitized = sanitized.replace(/:\s*NaN\b/g, ": null");
       if (sanitized.includes('""')) {
         sanitized = sanitized.replace(/""/g, '"');
       }
-      // Replace single quotes with double quotes for Python-style arrays
-      // This regex handles: ['text', 'text'] -> ["text", "text"]
-      if (sanitized.startsWith("[") && sanitized.includes("'")) {
+      // Python-style single quotes: arrays ['a','b'] or objects {'key': 'val'}
+      if ((sanitized.startsWith("[") || sanitized.startsWith("{")) && sanitized.includes("'")) {
         sanitized = sanitized.replace(/'/g, '"');
       }
       return JSON.parse(sanitized);
@@ -116,9 +114,18 @@ const safeJsonParse = (jsonString, fallback = []) => {
   }
 };
 
+const ORDER_DETAIL_FIELDS = [
+  { key: "Cost Center", label: "Cost Center" },
+  { key: "Region", label: "Region" },
+  { key: "Branch", label: "Branch" },
+  { key: "Order Location", label: "Location" },
+  { key: "Days Open", label: "Days open" },
+];
+
 const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
   const [searchedTableText, setSearchedTableText] = useState("");
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
+  const [orderDetailsExpanded, setOrderDetailsExpanded] = useState(false);
   const tableRef = useRef(null);
 
   const { globalFilters } = useGlobalFiltersStore(
@@ -162,30 +169,42 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
     }),
     );
 
-  // Funnel data API call for recruiter view
+  // Funnel data API call for recruiter view (OrderFunnelAnalysis)
+  const funnelPayloadFilters = useMemo(
+    () => ({
+      insightId: data.ID,
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]:
+        globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]:
+        globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.CLIENT_ID]:
+        globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+    }),
+    [
+      data.ID,
+      globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+    ],
+  );
+
   const {
     data: { data: { data: funnelData = [] } = {} } = {},
     isLoading: isFunnelDataLoading,
+    isFetching: isFunnelDataFetching,
   } = useFetchWidgetData(
     buildPayload({
-      widgetId: getFunnelBottleneckWidgetId(widgetList),
-      filters: {
-        insightId: data.ID,
-        [LOOKER_FILTER_KEYS.ACCOUNT_ID]:
-          globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]:
-          globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
-        [LOOKER_FILTER_KEYS.CLIENT_ID]:
-          globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
-      },
+      widgetId: getFunnelBottleneckWidgetId(apiDashboards),
+      filters: funnelPayloadFilters,
     }),
   );
 
-  console.log("detailsInishgts", {
-    data,
-    table,
-    funnelData,
-  });
+  const isFunnelLoading = (isFunnelDataLoading || isFunnelDataFetching) && !funnelData?.length;
+  // #region agent log
+  const _funnelWidgetId = getFunnelBottleneckWidgetId(apiDashboards);
+  const _funnelPayloadEnabled = !!(funnelPayloadFilters?.insightId && funnelPayloadFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
+  fetch("http://127.0.0.1:7337/ingest/785ca16b-b59a-4246-bbaa-32fbd5e83ffc", { method: "POST", headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "73f33a" }, body: JSON.stringify({ sessionId: "73f33a", location: "DetailedInsights/index.jsx:funnel-state", message: "funnel query state", data: { widgetId: _funnelWidgetId, payloadEnabled: _funnelPayloadEnabled, funnelDataLength: funnelData?.length ?? 0, isFunnelDataLoading, isFunnelDataFetching, isFunnelLoading }, timestamp: Date.now(), hypothesisId: "H1-H5" }) }).catch(() => { });
+  // #endregion
   const tag = data.tag;
   const clientOrderMap = safeJsonParse(data["Client Order Map"], {});
   const costCenterOrderMap = safeJsonParse(data["Cost Center Order Map"], {});
@@ -230,6 +249,34 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
     }
     return [];
   }, [data?.focus_areas]);
+
+  const firstTableRow = useMemo(
+    () => (Array.isArray(table) && table.length > 0 ? table[0] : null),
+    [table],
+  );
+
+  const recruiterSummaryMetrics = useMemo(() => {
+    if (!firstTableRow) return null;
+    const fillProb = firstTableRow["Fill Probability"];
+    const fillProbLabel = firstTableRow["Fill Probability Label"];
+    const fillProbPct = fillProb != null ? Math.round(Number(fillProb) * 100) : null;
+    const fillProbColor =
+      fillProbLabel
+        ? Object.values(FILL_PROBABILITY_LABEL_MAP).find((item) => item?.label === fillProbLabel)?.color ?? "#E2E8F0"
+        : "#E2E8F0";
+    const rawTimeToFill = firstTableRow["Average Time to Fill(in days)"];
+    const timeToFill =
+      rawTimeToFill != null && rawTimeToFill !== ""
+        ? Math.round(Number(rawTimeToFill) * 100) / 100
+        : rawTimeToFill;
+    const riskLabel = firstTableRow["Risk Group Label"];
+    const riskEntry =
+      riskLabel &&
+      (RISK_LABEL_MAP[riskLabel] ??
+        Object.values(RISK_LABEL_MAP).find((r) => r?.label?.toLowerCase() === String(riskLabel).toLowerCase()));
+    const riskStyle = riskEntry ?? { bgColor: "#E2E8F0", color: "#718096" };
+    return { fillProbPct, fillProbLabel, fillProbColor, timeToFill, riskLabel, riskStyle };
+  }, [firstTableRow]);
 
   const entityAffected = (() => {
     const entity = data.Category;
@@ -277,57 +324,104 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
           <BackText>Back to insights list</BackText>
         </BackContainer >
         {/* Manager View Header */}
-        {
-          personaType === "manager" && (
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "20px",
-                backgroundColor: "#ffffff",
-                padding: "16px",
-                borderRadius: "8px",
-              }}
-            >
-              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <Box sx={{ display: "flex", gap: "12px", alignItems: "center" }}>
-                  <Avatar
-                    sx={{
-                      backgroundColor: "primary.lighter",
-                      height: "40px",
-                      width: "40px",
-                    }}
-                  >
-                    <Typography variant="body1Medium" color="primary.main">
-                      {getInitials(data.Entity)}
-                    </Typography>
-                  </Avatar>
-                  <Typography variant="subtitle2SemiBold" color="text.darker">
-                    {data.Entity}
+        {personaType === "manager" && (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px",
+              backgroundColor: "#ffffff",
+              padding: "16px",
+              borderRadius: "8px",
+            }}
+          >
+            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <Box sx={{ display: "flex", gap: "12px", alignItems: "center" }}>
+                <Avatar
+                  sx={{
+                    backgroundColor: "primary.lighter",
+                    height: "40px",
+                    width: "40px",
+                  }}
+                >
+                  <Typography variant="body1Medium" color="primary.main">
+                    {getInitials(data.Entity)}
                   </Typography>
-                  <BandwidthChip type={data.recruiter_bandwidth}>
-                    <Typography variant="body2Medium">
-                      {data.recruiter_bandwidth}
+                </Avatar>
+                <Typography variant="subtitle2SemiBold" color="text.darker">
+                  {data.Entity}
+                </Typography>
+                <BandwidthChip type={data.recruiter_bandwidth}>
+                  <Typography variant="body2Medium">
+                    {data.recruiter_bandwidth}
+                  </Typography>
+                </BandwidthChip>
+                <PriorityChip insightPriority={data.Priority} />
+              </Box>
+              <OrdersAffected>
+                <OrdersText>
+                  {data.affected_orders}/{data["Total Orders"]} Orders Affected
+                </OrdersText>
+                <ProgressBar>
+                  <ProgressFill
+                    percentage={
+                      (data.affected_orders / data["Total Orders"]) * 100
+                    }
+                  />
+                </ProgressBar>
+              </OrdersAffected>
+            </Box>
+            <Typography variant="body1Regular" color="text.main">
+              {data.Title}
+            </Typography>
+            <Box sx={{ display: "flex", gap: "8px" }}>
+              <TagWithIcon>
+                {TAG_ICON_MAP[data.tag] ?? null}
+                <Typography variant="body2Medium" color="text.dark">
+                  {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
+                </Typography>
+              </TagWithIcon>
+              <FocusAreasList>
+                {focusAreas?.map((focusArea) => (
+                  <FocusAreaItem key={focusArea}>
+                    <Typography variant="body2Medium" color="text.darker">
+                      {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
                     </Typography>
-                  </BandwidthChip>
-                  <PriorityChip insightPriority={data.Priority} />
-                </Box>
-                <OrdersAffected>
-                  <OrdersText>
-                    {data.affected_orders}/{data["Total Orders"]} Orders Affected
-                  </OrdersText>
-                  <ProgressBar>
-                    <ProgressFill
-                      percentage={
-                        (data.affected_orders / data["Total Orders"]) * 100
-                      }
-                    />
-                  </ProgressBar>
-                </OrdersAffected>
+                  </FocusAreaItem>
+                ))}
+              </FocusAreasList>
+            </Box>
+          </Box>
+        )}
+        {/* Recruiter View Header */}
+        {personaType === "recruiter" && (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px",
+              backgroundColor: "#ffffff",
+              padding: "16px",
+              borderRadius: "8px",
+            }}
+          >
+            <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              <Box sx={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                <Typography variant="subtitle2Medium" color="text.darker">
+                  {firstTableRow?.["Order Title"] ?? data.Title}
+                </Typography>
+                <Typography variant="body2Regular" color="text.main">
+                  (ID: {firstTableRow?.["Order ID"] ?? data.ID})
+                </Typography>
+                <Icon name="copy" style={{ cursor: "pointer" }} />
+                <PriorityChip insightPriority={data.Priority} />
               </Box>
               <Typography variant="body1Regular" color="text.main">
-                {data.Title}
+                {firstTableRow?.["Order Category"] ?? "N/A"} |&nbsp;
+                {firstTableRow?.["Order Company"] ?? "N/A"}
               </Typography>
+            </Box>
+            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <Box sx={{ display: "flex", gap: "8px" }}>
                 <TagWithIcon>
                   {TAG_ICON_MAP[data.tag] ?? null}
@@ -345,83 +439,149 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
                   ))}
                 </FocusAreasList>
               </Box>
+              <Button
+                variant="outlined"
+                onClick={() => setOrderDetailsExpanded((prev) => !prev)}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "8px 16px",
+                  border: "1px solid",
+                  borderColor: "border.main",
+                  borderRadius: "8px",
+                  color: "#303F9F",
+                  fontWeight: 500,
+                  fontSize: "14px",
+                  textTransform: "none",
+                  "&:hover": {
+                    borderColor: "#303F9F",
+                    backgroundColor: "action.hover",
+                  },
+                }}
+              >
+                View Order Details
+                <Icon
+                  name="chevron-down"
+                  style={{
+                    transform: orderDetailsExpanded ? "rotate(180deg)" : "none",
+                    transition: "transform 0.2s ease",
+                  }}
+                />
+              </Button>
             </Box>
-          )
-        }
-        {/* Recruiter View Header */}
-        {
-          personaType === "recruiter" && (() => {
-            const orderDetails = safeJsonParse(data.order_details, {});
-            return (
+            <Collapse in={orderDetailsExpanded} timeout="auto">
+              <Box
+                sx={{
+                  padding: "20px",
+                  background: "#F7FAFC",
+                  borderRadius: "4px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  {ORDER_DETAIL_FIELDS.map(({ key, label }) => {
+                    const value = firstTableRow?.[key];
+                    const displayValue = value != null && value !== "" ? String(value) : "N/A";
+                    return (
+                      <Box key={key} sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                        <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
+                          {label}
+                        </Typography>
+                        <Typography sx={{ color: "#1A202C", fontSize: 16, fontWeight: 500, lineHeight: "24px" }}>
+                          {displayValue}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
+                </Box>
+              </Box>
+            </Collapse>
+          </Box>
+        )}
+        {/* TA Lead View Header (default) */}
+        {personaType === "ta_lead" && (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px",
+              backgroundColor: "#ffffff",
+              padding: "16px",
+              borderRadius: "8px",
+            }}
+          >
+            <Box sx={{ display: "flex", gap: "8px" }}>
+              <Typography variant="subtitle2Medium" color="text.darker">
+                {data.Title}
+              </Typography>
+              <PriorityChip insightPriority={data.Priority} />
+            </Box>
+            <Box sx={{ display: "flex", gap: "8px" }}>
+              <TagWithIcon>
+                {TAG_ICON_MAP[data.tag] ?? null}
+                <Typography variant="body2Medium" color="text.dark">
+                  {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
+                </Typography>
+              </TagWithIcon>
+              <FocusAreasList>
+                {focusAreas?.map((focusArea, index) => (
+                  <FocusAreaItem key={focusArea}>
+                    <Typography variant="body2Medium" color="text.darker">
+                      {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+                    </Typography>
+                  </FocusAreaItem>
+                ))}
+              </FocusAreasList>
               <Box
                 sx={{
                   display: "flex",
-                  flexDirection: "column",
-                  gap: "20px",
-                  backgroundColor: "#ffffff",
-                  padding: "16px",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "8px 16px",
+                  border: "1px solid",
+                  borderColor: "border.main",
                   borderRadius: "8px",
+                  cursor: "pointer",
+                  "&:hover": {
+                    backgroundColor: "action.hover",
+                  },
                 }}
               >
-                <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                  <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <Box sx={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                      <Typography variant="subtitle2Medium" color="text.darker">
-                        {orderDetails?.job_name || orderDetails?.orderName || data.Title}
-                      </Typography>
-                      <Typography variant="body2Regular" color="text.main">
-                        (ID: {orderDetails?.job_id || data.ID})
-                      </Typography>
-                      <Icon name="copy" style={{ cursor: "pointer" }} />
-                      <PriorityChip insightPriority={data.Priority} />
-                    </Box>
-                    <Typography variant="body1Regular" color="text.main">
-                      {orderDetails?.job_category || orderDetails?.category || "N/A"} |&nbsp;
-                      {orderDetails?.job_company || orderDetails?.clientName || "N/A"}
-                    </Typography>
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      padding: "8px 16px",
-                      border: "1px solid",
-                      borderColor: "border.main",
-                      borderRadius: "8px",
-                      cursor: "pointer",
-                      "&:hover": {
-                        backgroundColor: "action.hover",
-                      },
-                    }}
-                  >
-                    <Typography variant="body2Medium" color="text.darker">
-                      View Order Details
-                    </Typography>
-                    <Icon name="chevron-down" />
-                  </Box>
-                </Box>
-                <Box sx={{ display: "flex", gap: "8px" }}>
-                  <TagWithIcon>
-                    {TAG_ICON_MAP[data.tag] ?? null}
-                    <Typography variant="body2Medium" color="text.dark">
-                      {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
-                    </Typography>
-                  </TagWithIcon>
-                  <FocusAreasList>
-                    {focusAreas?.map((focusArea) => (
-                      <FocusAreaItem key={focusArea}>
-                        <Typography variant="body2Medium" color="text.darker">
-                          {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
-                        </Typography>
-                      </FocusAreaItem>
-                    ))}
-                  </FocusAreasList>
-                </Box>
+                <Typography variant="body2Medium" color="text.darker">
+                  View Order Details
+                </Typography>
+                <Icon name="chevron-down" />
               </Box>
-            );
-          })()
-        }
+            </Box>
+            <Box sx={{ display: "flex", gap: "8px" }}>
+              <TagWithIcon>
+                {TAG_ICON_MAP[data.tag] ?? null}
+                <Typography variant="body2Medium" color="text.dark">
+                  {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
+                </Typography>
+              </TagWithIcon>
+              <FocusAreasList>
+                {focusAreas?.map((focusArea) => (
+                  <FocusAreaItem key={focusArea}>
+                    <Typography variant="body2Medium" color="text.darker">
+                      {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+                    </Typography>
+                  </FocusAreaItem>
+                ))}
+              </FocusAreasList>
+            </Box>
+          </Box>
+        )}
         {/* TA Lead View Header (default) */}
         {
           personaType === "ta_lead" && (
@@ -463,15 +623,112 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
         }
       </Header >
       <Body>
-        <Overview
-          insight={data}
-          onSearchTableTextChange={handleSearchTableTextChange}
-          setShouldScrollToTable={setShouldScrollToTable} // Pass the scroll state setter
-          entityAffected={entityAffected}
-          jobCategoriesAffected={jobCategoriesAffected}
-          orders={orders}
-          totalOrders={totalOrders}
-        />
+        {
+          personaType !== "recruiter" && <Overview
+            insight={data}
+            onSearchTableTextChange={handleSearchTableTextChange}
+            setShouldScrollToTable={setShouldScrollToTable} // Pass the scroll state setter
+            entityAffected={entityAffected}
+            jobCategoriesAffected={jobCategoriesAffected}
+            orders={orders}
+            totalOrders={totalOrders}
+          />
+        }
+        {personaType === "recruiter" && (isDetailedInsightsTableLoading || (firstTableRow && recruiterSummaryMetrics)) && (
+          <Box
+            sx={{
+              padding: "24px",
+              backgroundColor: "#ffffff",
+              borderRadius: "12px",
+              border: "1px solid",
+              borderColor: "#E2E8F0",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+              minHeight: 80,
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            {isDetailedInsightsTableLoading ? (
+              <WidgetLoader />
+            ) : (
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: "32px",
+                  alignItems: "flex-start",
+                  flexWrap: "wrap",
+                  width: "100%",
+                }}
+              >
+                <Box sx={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
+                    Fill Probability
+                  </Typography>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <Typography sx={{ color: "#1A202C", fontSize: 16, fontWeight: 500, lineHeight: "24px" }}>
+                      {recruiterSummaryMetrics.fillProbPct != null ? `${recruiterSummaryMetrics.fillProbPct}%` : "—"}
+                      {recruiterSummaryMetrics.fillProbLabel ? ` | ${recruiterSummaryMetrics.fillProbLabel}` : ""}
+                    </Typography>
+                    <Box
+                      sx={{
+                        width: 49,
+                        height: 6,
+                        borderRadius: "100px",
+                        backgroundColor: "#E2E8F0",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          width: `${Math.min(100, recruiterSummaryMetrics.fillProbPct ?? 0)}%`,
+                          height: "100%",
+                          borderRadius: "100px",
+                          backgroundColor: recruiterSummaryMetrics.fillProbColor,
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                </Box>
+                <Box sx={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
+                    Time to Fill
+                  </Typography>
+                  <Typography sx={{ color: "#1A202C", fontSize: 16, fontWeight: 500, lineHeight: "24px" }}>
+                    {recruiterSummaryMetrics.timeToFill != null && recruiterSummaryMetrics.timeToFill !== ""
+                      ? `${recruiterSummaryMetrics.timeToFill} days`
+                      : "—"}
+                  </Typography>
+                </Box>
+                <Box sx={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <Typography sx={{ color: "#718096", fontSize: 14, fontWeight: 400, lineHeight: "20px" }}>
+                    Risk
+                  </Typography>
+                  {recruiterSummaryMetrics.riskLabel ? (
+                    <Box
+                      component="span"
+                      sx={{
+                        padding: "4px 8px",
+                        borderRadius: "8px",
+                        backgroundColor: recruiterSummaryMetrics.riskStyle.bgColor,
+                        color: recruiterSummaryMetrics.riskStyle.color,
+                        fontSize: 12,
+                        fontWeight: 500,
+                        lineHeight: "18px",
+                        alignSelf: "flex-start",
+                      }}
+                    >
+                      {recruiterSummaryMetrics.riskLabel}
+                    </Box>
+                  ) : (
+                    <Typography sx={{ color: "#1A202C", fontSize: 16, fontWeight: 500, lineHeight: "24px" }}>—</Typography>
+                  )}
+                </Box>
+              </Box>
+            )}
+          </Box>
+        )}
         <Box
           sx={{
             padding: "24px",
@@ -493,6 +750,10 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
               borderColor: "border.light",
               borderRadius: "8px",
               padding: "20px",
+              height: "400px",
+              minHeight: "400px",
+              overflowY: "auto",
+              flex: 1,
             }}
           >
             <Box
@@ -546,8 +807,10 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
               borderColor: "#1976D2",
               borderRadius: "8px",
               padding: "20px",
-              maxHeight: "350px",
+              height: "400px",
+              minHeight: "400px",
               overflowY: "auto",
+              flex: 1,
             }}
           >
             <Typography variant="subtitle2Medium" color="text.darker">
@@ -564,7 +827,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
               return (
                 <React.Fragment key={idx}>
                   <Box
-                    sx={{ display: "flex", flexDirection: "column", gap: "8px" }}
+                    sx={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}
                   >
                     <Box
                       sx={{ display: "flex", alignItems: "center", gap: "4px" }}
@@ -574,8 +837,8 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
                         {label}
                       </Typography>
                     </Box>
-                    <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}>
-                      <Typography variant="body1Regular" color="text.dark">
+                    <Box sx={{ display: "flex", flexDirection: "row", gap: "0px" }}>
+                      <Typography variant="body1Regular" color="text.dark" style={{ width: isTangible ? "70%" : "100%" }}>
                         {description}
                       </Typography>
                       {isTangible && (
@@ -587,11 +850,12 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
                     </Box>
                   </Box>
                   {idx !== recommendations.length - 1 && <Divider />}
-                </React.Fragment>
+                </React.Fragment >
               );
-            })}
-          </Box>
-        </Box>
+            })
+            }
+          </Box >
+        </Box >
         <Box
           sx={{
             padding: "24px",
@@ -659,57 +923,65 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
           </div>
         </Section> */}
         {/* For TA Lead and Manager views: show ImpactedJobs table */}
-        {(personaType === "ta_lead" || personaType === "manager") && (
-          <div style={{ height: "100%" }} ref={tableRef}>
-            {!!isDetailedInsightsTableLoading ? (
-              <EmptyContainer>
-                <Loader size="medium" />
-              </EmptyContainer>
-            ) : (
-              <ImpactedJobs
-                data={table}
-                config={{}}
-                searchedTableText={searchedTableText}
-                setSearchedTableText={handleSearchTableTextChange}
-                insight={data}
-                widgetId={getDetailedInsightsTableWidgetId(widgetList)}
-              />
-            )}
-          </div>
-        )}
+        {
+          (personaType === "ta_lead" || personaType === "manager") && (
+            <div style={{ height: "100%" }} ref={tableRef}>
+              {!!isDetailedInsightsTableLoading ? (
+                <EmptyContainer>
+                  <Loader size="medium" />
+                </EmptyContainer>
+              ) : (
+                <ImpactedJobs
+                  data={table}
+                  config={{}}
+                  searchedTableText={searchedTableText}
+                  setSearchedTableText={handleSearchTableTextChange}
+                  insight={data}
+                  widgetId={getDetailedInsightsTableWidgetId(widgetList)}
+                />
+              )}
+            </div>
+          )
+        }
         {/* For Recruiter view: show Job Funnel Analysis */}
-        {personaType === "recruiter" && (
-          <>
-            {isFunnelDataLoading ? (
-              <EmptyContainer>
-                <Loader size="medium" />
-              </EmptyContainer>
-            ) : funnelData?.length > 0 ? (
-              <FunnelBottleneck
-                data={funnelData}
-                config={FUNNEL_BOTTLENECK_CONFIG}
-                insight={data}
-              />
-            ) : (
-              <Box
-                sx={{
-                  padding: "24px",
-                  backgroundColor: "#ffffff",
-                  borderRadius: "8px",
-                  border: "1px solid",
-                  borderColor: "border.light",
-                  textAlign: "center",
-                }}
-              >
-                <Typography variant="body1Regular" color="text.main">
-                  No funnel analysis data available for this job order.
-                </Typography>
-              </Box>
-            )}
-          </>
-        )}
-      </Body >
-    </DetailedInsightsContainer >
+        {
+          personaType === "recruiter" && (() => {
+            // #region agent log
+            const _branch = isFunnelLoading ? "loader" : funnelData?.length > 0 ? "chart" : "empty";
+            fetch("http://127.0.0.1:7337/ingest/785ca16b-b59a-4246-bbaa-32fbd5e83ffc", { method: "POST", headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "73f33a" }, body: JSON.stringify({ sessionId: "73f33a", location: "DetailedInsights/index.jsx:recruiter-branch", message: "recruiter funnel branch", data: { branch: _branch, isFunnelLoading, funnelDataLength: funnelData?.length ?? 0 }, timestamp: Date.now(), hypothesisId: "H4" }) }).catch(() => { });
+            // #endregion
+            return (
+              <>
+                {isFunnelLoading ? (
+                  <EmptyContainer>
+                    <WidgetLoader />
+                  </EmptyContainer>
+                ) : funnelData?.length > 0 ? (
+                  <OrderFunnelAnalysis
+                    data={funnelData}
+                    config={FUNNEL_BOTTLENECK_CONFIG}
+                  />
+                ) : (
+                  <Box
+                    sx={{
+                      padding: "24px",
+                      backgroundColor: "#ffffff",
+                      borderRadius: "8px",
+                      border: "1px solid",
+                      borderColor: "border.light",
+                      textAlign: "center",
+                    }}
+                  >
+                    <Typography variant="body1Regular" color="text.main">
+                      No funnel analysis data available for this job order.
+                    </Typography>
+                  </Box>
+                )}
+              </>
+            );
+          })()}
+      </Body>
+    </DetailedInsightsContainer>
   );
 };
 

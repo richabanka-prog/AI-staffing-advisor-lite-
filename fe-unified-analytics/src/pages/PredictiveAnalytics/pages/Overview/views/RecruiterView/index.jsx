@@ -21,6 +21,7 @@ import {
 } from "../../helpers";
 import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../../../../../api/common";
 import { getDashboardIdForProduct } from "../../../../../../utils/helpers";
+import { RECRUITER_QUICK_INSIGHTS_CONFIG_MAP } from "../../apiBuilders/RecruiterBuilder/RecruiterQuickInsights";
 
 const RecruiterViewContainer = styled.div`
   display: flex;
@@ -236,8 +237,17 @@ const RecruiterView = ({ selectedPersona }) => {
     widgetsWithNewRow.push(hiringFunnelWidget, allOrdersWidget, priorityActionsWidget);
     const widgetMap = getOrderedWidgets(widgetsWithNewRow);
     console.log("renderableWidgets", { widgetList, renderableWidgets, widgetsWithNewRow, widgetMap })
-    return widgetMap;
+    return widgetMap.map((row) =>
+      row.map((widget) =>
+        widget.widgetId?.includes("quick_insights")
+          ? { ...widget, ...RECRUITER_QUICK_INSIGHTS_CONFIG_MAP }
+          : widget
+      )
+    );
   }, [recruiterDashboard]);
+    // Recruiter dashboard may use same quick_insights widgetId as TA Lead; force recruiter config so recruiterId is in payload
+    
+  
 
   // Build configs map
   const configs = useMemo(() => {

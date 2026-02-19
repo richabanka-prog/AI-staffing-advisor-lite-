@@ -13,7 +13,7 @@ export const getFunnelBottleneckWidgetId = (widgets) => {
 
 export const FUNNEL_BOTTLENECK_CONFIG = {
   showTitle: true,
-  title: "Job Funnel Analysis",
+  title: "Order Funnel Analysis",
   labelKey: "Funnel Metric",
   valueKey: "Funnel Value",
   dropKey: "Drop from previous state",
