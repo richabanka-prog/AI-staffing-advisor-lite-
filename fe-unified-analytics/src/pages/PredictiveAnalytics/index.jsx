@@ -69,6 +69,10 @@ const AMS_ACCOUNT_ID = "50630b15-4356-465d-a8ef-ea345c24ab35"
 const AMS_SUBACCOUNT_ID = "bde0e863-955b-4b17-bf6e-d2912d089eb3"
 const AMS_CLIENT_ID = ["a33582ae-024d-4ead-a666-3e78628758d3"]
 const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
+import { getItemFromLocalStorage } from "../../helpers/commonHelper";
+import Mixpanel from "../../services/MixPanel";
+import { CssBaseline, ThemeProvider } from "@mui/material";
+import { IrisTheme } from "@joveo/react-iris";
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -412,25 +416,29 @@ const PredictiveAnalytics = () => {
             </div>
             <TabsContainer>
               <TabsWrapper>
-                {
-                  TABS.map((tab, index) => (
-                    <Tab
-                      key={tab.title}
-                      isActive={activeTab?.title === tab.title}
-                      onClick={() => {
-                        setLocalFilters(null)
-                        const params = Object.fromEntries([...searchParams]);
-                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                        navigate({
-                          pathname: tab.route,
-                          search: urlSearchParams,
-                        });
-                      }}
-                    >
-                      {tab?.title}
-                    </Tab>
-                  ))
-                }
+                {TABS.map((tab, index) => (
+                  <Tab
+                    key={tab.title}
+                    isActive={activeTab?.title === tab.title}
+                    onClick={() => {
+                      setLocalFilters(null);
+                      const params = Object.fromEntries([...searchParams]);
+                      // Insights-only params: clear when switching to Overview or Analytics
+                      if (tab.title !== "Insights and recommendations") {
+                        delete params.focus_area;
+                        delete params.tag;
+                      }
+                      const urlSearchParams =
+                        "?" + new URLSearchParams(params).toString();
+                      navigate({
+                        pathname: tab.route,
+                        search: urlSearchParams,
+                      });
+                    }}
+                  >
+                    {tab?.title}
+                  </Tab>
+                ))}
               </TabsWrapper>
               <SettingPersonaWrapper>
                 {
@@ -447,32 +455,36 @@ const PredictiveAnalytics = () => {
                     // </div>
                   )
                 }
-                {
-                  !!canUpdatePredictiveAnalyticsSettings && (
-                    <Tab
-                      // style={{
-                      //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
-                      // }}
-                      isActive={isSettings}
-                      onClick={() => {
-                        const params = Object.fromEntries([...searchParams]);
-                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                        navigate({
-                          pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
-                          search: urlSearchParams,
-                        });
-                      }}
-                    >
-                      <div style={{
+                {!!canUpdatePredictiveAnalyticsSettings && (
+                  <Tab
+                    // style={{
+                    //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
+                    // }}
+                    isActive={isSettings}
+                    onClick={() => {
+                      const params = Object.fromEntries([...searchParams]);
+                      delete params.focus_area;
+                      delete params.tag;
+                      const urlSearchParams =
+                        "?" + new URLSearchParams(params).toString();
+                      navigate({
+                        pathname:
+                          PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+                        search: urlSearchParams,
+                      });
+                    }}
+                  >
+                    <div
+                      style={{
                         display: "flex",
                         alignItems: "center",
                         gap: "0.5rem",
                       }}>
-                        <Icon name="settings-filled" height={16} width={16} />
-                        Settings
-                      </div>
-                    </Tab>
-                  )
+                      <Icon name="settings-filled" height={16} width={16} />
+                      Settings
+                    </div>
+                  </Tab>
+                )
                 }
               </SettingPersonaWrapper>
             </TabsContainer>
@@ -497,9 +509,6 @@ const PredictiveAnalytics = () => {
                             const params = Object.fromEntries([...searchParams]);
                             if (insight?.["Insight Group"] === 'focus_area') {
                               params.focus_area = insight["Insight Group Value"];
-                            }
-                            if (insight?.["Insight Group"] === 'tag') {
-                              params.tag = insight["Insight Group Value"];
                             }
                             const urlSearchParams =
                               "?" + new URLSearchParams(params).toString();
@@ -558,7 +567,7 @@ const PredictiveAnalytics = () => {
                           advancedFilters={analyticsAdvancedFilters}
                           onAdvancedFiltersChange={(filters) => {
                             setAnalyticsAdvancedFilters(filters);
-                            Mixpanel.trackEvent("PA Filters Applied", {
+                            Mixpanel?.trackEvent?.("PA Filters Applied", {
                               "Filter Name": filters
                                 ?.map((item) => item.key)
                                 .join(", "),
@@ -586,7 +595,7 @@ const PredictiveAnalytics = () => {
                           onSelectedViewChange={toggleSelectedView}
                           onAdvancedFiltersChange={(filters) => {
                             setInsightsAdvancedFilters(filters);
-                            Mixpanel.trackEvent("PA Filters Applied", {
+                            Mixpanel?.trackEvent?.("PA Filters Applied", {
                               "Filter Name": filters
                                 ?.map((item) => item.key)
                                 .join(", "),
@@ -643,6 +652,7 @@ const PredictiveAnalytics = () => {
               setInsightSelected(null);
             }}
             personaType={selectedPersonaType}
+            selectedPersona={selectedPersona}
           />
         )}
         <Routes>

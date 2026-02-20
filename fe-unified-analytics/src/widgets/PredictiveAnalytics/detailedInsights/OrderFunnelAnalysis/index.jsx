@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 
 import Chart from "../../../../components/common/Chart";
+import Checkbox from "../../../../components/common/Checkbox";
 import Icon from "../../../../components/common/Icon";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
@@ -9,6 +10,7 @@ import {
   HeaderSection,
   HeaderLeft,
   HeaderTitle,
+  HeaderRight,
   Body,
   StatsContainer,
   Stats,
@@ -23,6 +25,7 @@ import { constructStats, constructChart } from "./helpers";
 
 const OrderFunnelAnalysis = ({ data, config }) => {
   const [chartWidth, setChartWidth] = useState(0);
+  const [showMissedEvents, setShowMissedEvents] = useState(false);
 
   const sortedData = useMemo(() => {
     if (!data?.length) return [];
@@ -46,9 +49,10 @@ const OrderFunnelAnalysis = ({ data, config }) => {
             data: sortedData,
             config,
             onLoad: setChartWidth,
+            showMissedEvents,
           })
         : null,
-    [sortedData, config],
+    [sortedData, config, showMissedEvents],
   );
 
   const statWidth = stats?.length ? chartWidth / stats.length : 0;
@@ -61,6 +65,14 @@ const OrderFunnelAnalysis = ({ data, config }) => {
         <HeaderLeft>
           <HeaderTitle>Hiring funnel</HeaderTitle>
         </HeaderLeft>
+        <HeaderRight>
+          <Checkbox
+            id="order-funnel-show-missed-events"
+            label="Show missed events"
+            checked={showMissedEvents}
+            onChange={() => setShowMissedEvents((prev) => !prev)}
+          />
+        </HeaderRight>
       </HeaderSection>
 
       <Body>

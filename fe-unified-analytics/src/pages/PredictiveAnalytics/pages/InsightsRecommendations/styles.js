@@ -206,7 +206,7 @@ export const ImmediateTag = styled.div`
 export const FocusAreasContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 48px;
+  justify-content: space-between;
   gap: 12px;
   padding: 12px 0;
 `;
@@ -215,7 +215,9 @@ export const FocusAreasLeft = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 55%;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
 `;
 
 export const FocusAreasLabel = styled.span`
@@ -238,7 +240,9 @@ export const FocusAreasChipsContainer = styled.div`
   align-items: center;
   gap: 8px;
   overflow-x: auto;
+  overflow-y: hidden;
   flex: 1;
+  min-width: 0;
   scroll-behavior: smooth;
 
   /* Hide scrollbar */

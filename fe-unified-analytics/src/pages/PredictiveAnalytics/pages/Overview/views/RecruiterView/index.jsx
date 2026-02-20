@@ -58,7 +58,7 @@ const LoadingContainer = styled.div`
   flex: ${props => props.flex || 1};
 `;
 
-const RecruiterView = ({ selectedPersona }) => {
+const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
   const {
     hierarchy,
     products,
@@ -369,6 +369,7 @@ const RecruiterView = ({ selectedPersona }) => {
                       widgetId={widget.widgetId}
                       selectedPersona={selectedPersona}
                       onFilterChange={handleFilterChange}
+                      onDetailedInsights={onDetailedInsights}
                       suggestions={suggestions?.data?.[0]}
                       {...(isAllOrdersWidget && priorityActionsId
                         ? { priorityActionsData: widgetDataMap[priorityActionsId] }

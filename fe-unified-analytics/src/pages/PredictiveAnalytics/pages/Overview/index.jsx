@@ -219,11 +219,21 @@ const Overview = ({
 
     // Render based on selected persona type
     if (selectedPersonaType === 'recruiter') {
-      return <RecruiterView selectedPersona={selectedPersona} />;
+      return (
+        <RecruiterView
+          selectedPersona={selectedPersona}
+          onDetailedInsights={onDetailedInsights}
+        />
+      );
     }
 
     if (selectedPersonaType === 'manager') {
-      return <ManagerView selectedPersona={selectedPersona} />;
+      return (
+        <ManagerView
+          selectedPersona={selectedPersona}
+          onDetailedInsights={onDetailedInsights}
+        />
+      );
     }
 
     // Default: TA Lead View

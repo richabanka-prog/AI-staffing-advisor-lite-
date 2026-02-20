@@ -2,6 +2,7 @@ import { GLOBAL_FILTER_KEYS, PREDICTIVE_ANALYTICS_IDENTIFIERS } from "../../../.
 
 const DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER = "predictive_analytics_table_nested"
 const FUNNEL_BOTTLENECK_WIDGET_IDENTIFIER = "predictive_analytics_funnel_bottleneck_nested"
+const RECRUITER_HIRING_FUNNEL_WIDGET_IDENTIFIER = "predictive_analytics_recruiter_hiring_funnel"
 
 export const getDetailedInsightsTableWidgetId = (widgets) => {
   return widgets?.find(item => item?.widgetId.startsWith(DETAILED_INSIGHTS_TABLE_WIDGET_IDENTIFIER))?.widgetId || ""
@@ -9,6 +10,11 @@ export const getDetailedInsightsTableWidgetId = (widgets) => {
 
 export const getFunnelBottleneckWidgetId = (widgets) => {
   return widgets?.find(item => item?.widgetId.startsWith(FUNNEL_BOTTLENECK_WIDGET_IDENTIFIER))?.widgetId || ""
+}
+
+export const getRecruiterHiringFunnelWidgetId = (dashboards) => {
+  const recruiterDashboard = dashboards?.predictiveAnalytics?.recruiterDashboard
+  return recruiterDashboard?.find(item => item?.widgetId?.startsWith(RECRUITER_HIRING_FUNNEL_WIDGET_IDENTIFIER))?.widgetId || ""
 }
 
 export const FUNNEL_BOTTLENECK_CONFIG = {
@@ -19,6 +25,16 @@ export const FUNNEL_BOTTLENECK_CONFIG = {
   dropKey: "Drop from previous state",
   overallValueKey: "Healthy Funnel Value",
   overallDropKey: "Healthy Drop from previous state",
+}
+
+/** Config for recruiter hiring funnel API (Original Values, Total Values, Sort By, Funnel Stage). */
+export const RECRUITER_HIRING_FUNNEL_CONFIG = {
+  showTitle: true,
+  title: "Hiring funnel",
+  labelKey: "Funnel Stage",
+  valueKey: "Original Values",
+  dropKey: "Original Drop From Prev State",
+  totalValueKey: "Total Values",
 }
 
 export const buildPayload = ({

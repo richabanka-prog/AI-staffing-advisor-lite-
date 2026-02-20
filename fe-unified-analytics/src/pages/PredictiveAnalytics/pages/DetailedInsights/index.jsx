@@ -45,7 +45,11 @@ import Overview from "./Overview";
 
 import { INSIGHT_TAG_MAP, FILL_PROBABILITY_LABEL_MAP, RISK_LABEL_MAP } from "../../constants";
 import { useFetchPredictiveAnalyticsWidgetData } from "../../../../api/predictiveAnalytics";
-import { buildPayload, getDetailedInsightsTableWidgetId, getFunnelBottleneckWidgetId, FUNNEL_BOTTLENECK_CONFIG } from "./helpers";
+import { buildPayload, getDetailedInsightsTableWidgetId, getFunnelBottleneckWidgetId, getRecruiterHiringFunnelWidgetId, RECRUITER_HIRING_FUNNEL_CONFIG } from "./helpers";
+import {
+  buildPayload as buildRecruiterHiringFunnelPayload,
+  buildQueryKey as buildRecruiterHiringFunnelQueryKey,
+} from "../Overview/apiBuilders/RecruiterBuilder/HiringFunnel";
 import {
   useGlobalDataStore,
   useGlobalFiltersStore,
@@ -122,7 +126,7 @@ const ORDER_DETAIL_FIELDS = [
   { key: "Days Open", label: "Days open" },
 ];
 
-const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
+const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPersona }) => {
   const [searchedTableText, setSearchedTableText] = useState("");
   const [shouldScrollToTable, setShouldScrollToTable] = useState(false);
   const [orderDetailsExpanded, setOrderDetailsExpanded] = useState(false);
@@ -200,11 +204,6 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
   );
 
   const isFunnelLoading = (isFunnelDataLoading || isFunnelDataFetching) && !funnelData?.length;
-  // #region agent log
-  const _funnelWidgetId = getFunnelBottleneckWidgetId(apiDashboards);
-  const _funnelPayloadEnabled = !!(funnelPayloadFilters?.insightId && funnelPayloadFilters?.[LOOKER_FILTER_KEYS.ACCOUNT_ID]);
-  fetch("http://127.0.0.1:7337/ingest/785ca16b-b59a-4246-bbaa-32fbd5e83ffc", { method: "POST", headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "73f33a" }, body: JSON.stringify({ sessionId: "73f33a", location: "DetailedInsights/index.jsx:funnel-state", message: "funnel query state", data: { widgetId: _funnelWidgetId, payloadEnabled: _funnelPayloadEnabled, funnelDataLength: funnelData?.length ?? 0, isFunnelDataLoading, isFunnelDataFetching, isFunnelLoading }, timestamp: Date.now(), hypothesisId: "H1-H5" }) }).catch(() => { });
-  // #endregion
   const tag = data.tag;
   const clientOrderMap = safeJsonParse(data["Client Order Map"], {});
   const costCenterOrderMap = safeJsonParse(data["Cost Center Order Map"], {});
@@ -213,6 +212,38 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
   const whyHappened = safeJsonParse(data["Why Happened"], []);
   const orders = safeJsonParse(data["Order Ids"], []);
   const totalOrders = data?.["Total Orders"];
+  const firstOrderId = orders?.[0];
+
+  // Recruiter hiring funnel API (overview widget with single orderId) – used when recruiter and firstOrderId exist
+  const recruiterHiringFunnelApi = useMemo(() => {
+    const widgetId = getRecruiterHiringFunnelWidgetId(apiDashboards);
+    if (personaType !== "recruiter" || !widgetId) {
+      return { queryKey: ["recruiter-hiring-funnel-disabled"], payload: null, apiIdentifier: widgetId || "disabled", enabled: false };
+    }
+    const filters = {
+      [LOOKER_FILTER_KEYS.ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID]: globalFilters[LOOKER_FILTER_KEYS.SUB_ACCOUNT_ID],
+      [LOOKER_FILTER_KEYS.CLIENT_ID]: globalFilters[LOOKER_FILTER_KEYS.CLIENT_ID],
+      recruiterId: selectedPersona?.id,
+    };
+    const payloadResult = buildRecruiterHiringFunnelPayload({ filters, orderId: firstOrderId });
+    return {
+      queryKey: buildRecruiterHiringFunnelQueryKey({ filters, orderId: firstOrderId }),
+      payload: payloadResult,
+      apiIdentifier: widgetId,
+      enabled: firstOrderId != null && firstOrderId !== "",
+    };
+  }, [personaType, apiDashboards, firstOrderId, globalFilters, selectedPersona?.id]);
+
+  const {
+    data: recruiterHiringFunnelResponse,
+    isLoading: isRecruiterHiringFunnelLoading,
+    isFetching: isRecruiterHiringFunnelFetching,
+  } = useFetchPredictiveAnalyticsWidgetData(recruiterHiringFunnelApi);
+
+  const recruiterHiringFunnelData = recruiterHiringFunnelResponse?.data?.data ?? [];
+  const isRecruiterHiringFunnelLoadingState = (isRecruiterHiringFunnelLoading || isRecruiterHiringFunnelFetching) && !recruiterHiringFunnelData?.length;
+  const showRecruiterHiringFunnel = personaType === "recruiter" && firstOrderId != null && firstOrderId !== "" && recruiterHiringFunnelData?.length > 0;
 
   // Handle recommendations - could be array (Recommendations) or JSON string (actions)
   const recommendations = useMemo(() => {
@@ -923,63 +954,54 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead" }) => {
           </div>
         </Section> */}
         {/* For TA Lead and Manager views: show ImpactedJobs table */}
-        {
-          (personaType === "ta_lead" || personaType === "manager") && (
-            <div style={{ height: "100%" }} ref={tableRef}>
-              {!!isDetailedInsightsTableLoading ? (
-                <EmptyContainer>
-                  <Loader size="medium" />
-                </EmptyContainer>
-              ) : (
-                <ImpactedJobs
-                  data={table}
-                  config={{}}
-                  searchedTableText={searchedTableText}
-                  setSearchedTableText={handleSearchTableTextChange}
-                  insight={data}
-                  widgetId={getDetailedInsightsTableWidgetId(widgetList)}
-                />
-              )}
-            </div>
-          )
-        }
-        {/* For Recruiter view: show Job Funnel Analysis */}
-        {
-          personaType === "recruiter" && (() => {
-            // #region agent log
-            const _branch = isFunnelLoading ? "loader" : funnelData?.length > 0 ? "chart" : "empty";
-            fetch("http://127.0.0.1:7337/ingest/785ca16b-b59a-4246-bbaa-32fbd5e83ffc", { method: "POST", headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "73f33a" }, body: JSON.stringify({ sessionId: "73f33a", location: "DetailedInsights/index.jsx:recruiter-branch", message: "recruiter funnel branch", data: { branch: _branch, isFunnelLoading, funnelDataLength: funnelData?.length ?? 0 }, timestamp: Date.now(), hypothesisId: "H4" }) }).catch(() => { });
-            // #endregion
-            return (
-              <>
-                {isFunnelLoading ? (
-                  <EmptyContainer>
-                    <WidgetLoader />
-                  </EmptyContainer>
-                ) : funnelData?.length > 0 ? (
-                  <OrderFunnelAnalysis
-                    data={funnelData}
-                    config={FUNNEL_BOTTLENECK_CONFIG}
-                  />
-                ) : (
-                  <Box
-                    sx={{
-                      padding: "24px",
-                      backgroundColor: "#ffffff",
-                      borderRadius: "8px",
-                      border: "1px solid",
-                      borderColor: "border.light",
-                      textAlign: "center",
-                    }}
-                  >
-                    <Typography variant="body1Regular" color="text.main">
-                      No funnel analysis data available for this job order.
-                    </Typography>
-                  </Box>
-                )}
-              </>
-            );
-          })()}
+        {(personaType === "ta_lead" || personaType === "manager") && (
+          <div style={{ height: "100%" }} ref={tableRef}>
+            {!!isDetailedInsightsTableLoading ? (
+              <EmptyContainer>
+                <Loader size="medium" />
+              </EmptyContainer>
+            ) : (
+              <ImpactedJobs
+                data={table}
+                config={{}}
+                searchedTableText={searchedTableText}
+                setSearchedTableText={handleSearchTableTextChange}
+                insight={data}
+                widgetId={getDetailedInsightsTableWidgetId(apiDashboards)}
+              />
+            )}
+          </div>
+        )}
+        {/* For Recruiter view: show recruiter hiring funnel (orderId API) in OrderFunnelAnalysis only */}
+        {personaType === "recruiter" && (
+          <>
+            {isRecruiterHiringFunnelLoadingState ? (
+              <EmptyContainer>
+                <WidgetLoader />
+              </EmptyContainer>
+            ) : recruiterHiringFunnelData?.length > 0 ? (
+              <OrderFunnelAnalysis
+                data={recruiterHiringFunnelData}
+                config={RECRUITER_HIRING_FUNNEL_CONFIG}
+              />
+            ) : (
+              <Box
+                sx={{
+                  padding: "24px",
+                  backgroundColor: "#ffffff",
+                  borderRadius: "8px",
+                  border: "1px solid",
+                  borderColor: "border.light",
+                  textAlign: "center",
+                }}
+              >
+                <Typography variant="body1Regular" color="text.main">
+                  No funnel analysis data available for this job order.
+                </Typography>
+              </Box>
+            )}
+          </>
+        )}
       </Body>
     </DetailedInsightsContainer>
   );

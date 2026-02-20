@@ -38,6 +38,12 @@ export const HeaderRight = styled.div`
   margin-left: auto;
   display: flex;
   align-items: center;
+
+  & span {
+    color: #303f9f;
+    font-size: 14px;
+    font-weight: 500;
+  }
 `;
 
 export const CUSTOM_OPTIONS_CONTAINER_STYLE = {
@@ -77,7 +83,8 @@ export const Stats = styled.div`
 
 export const ValueContainer = styled.div`
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.3rem;
 `;
 
@@ -95,14 +102,12 @@ export const Value = styled.span`
   font-size: 18px;
   font-weight: 600;
   color: #1a202c;
-  word-break: break-all;
 `;
 
 export const Drop = styled.span`
   font-size: 12px;
   font-weight: 400;
   color: #718096;
-  word-break: break-all;
 `;
 
 export const ChartContainer = styled.div`

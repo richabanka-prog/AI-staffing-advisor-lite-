@@ -174,45 +174,34 @@ const InsightsRecommendations = ({
   console.log("insights", { insights, insightsPayload });
 
   const advancedFilterOptions = useMemo(() => {
-    return getAdvancedFilterOptions(suggestions, insights, advancedFilters);
-  }, [suggestions, insights, advancedFilters]);
-
-  const filteredInsights = useMemo(() => {
-    // For manager and recruiter views, skip cost_center/client filtering
-    // Just apply sorting if needed
-    if (selectedPersonaType === "manager" || selectedPersonaType === "recruiter") {
-      let result = [...(insights || [])];
-      if (sortOnPriority) {
-        result = result.sort((a, b) => {
-          const priorityOrder = { high: 1, medium: 2, low: 3 };
-          return (priorityOrder[a.Priority] || 4) - (priorityOrder[b.Priority] || 4);
-        });
-      }
-      return result;
-    }
-
-    // For TA Lead view, apply full filtering
-    if (!selectedView || selectedView.key === "all") {
-      // If "All" is selected, return all insights with sorting
-      let result = [...(insights || [])];
-      if (sortOnPriority) {
-        result = result.sort((a, b) => {
-          const priorityOrder = { high: 1, medium: 2, low: 3 };
-          return (priorityOrder[a.Priority] || 4) - (priorityOrder[b.Priority] || 4);
-        });
-      }
-      return result;
-    }
-
-    const filtered = filterInsights({
+    return getAdvancedFilterOptions(
+      suggestions,
       insights,
       advancedFilters,
-      selectedView,
+      selectedPersonaType,
+    );
+  }, [suggestions, insights, advancedFilters, selectedPersonaType]);
+
+  const filteredInsights = useMemo(() => {
+    // For manager and recruiter, apply advanced filters (jobs/recruiter, priority, recruiter_bandwidth) via filterInsights with view "all"
+    if (selectedPersonaType === "manager" || selectedPersonaType === "recruiter") {
+      return filterInsights({
+        insights: insights || [],
+        advancedFilters,
+        selectedView: { key: "all" },
+        sortOnPriority,
+      });
+    }
+
+    // For TA Lead view, apply full filtering (including when View by is "All")
+    const effectiveView = selectedView || VIEW_OPTIONS[0];
+    return filterInsights({
+      insights: insights || [],
+      advancedFilters,
+      selectedView: effectiveView,
       sortOnPriority,
     });
-    return filtered;
   }, [insights, advancedFilters, selectedView, sortOnPriority, selectedPersonaType]);
-  console.log("filteredInsights", { filteredInsights, insights, advancedFilters, selectedView, sortOnPriority });
 
   const tabs = useMemo(() => {
     if (!filteredInsights?.length) return [];
@@ -240,40 +229,6 @@ const InsightsRecommendations = ({
       }));
     return [all, ...tags];
   }, [filteredInsights]);
-
-  // Tab counts updated by focus area and immediate actions only (same logic as insightsByTab, per tab)
-  const tabsWithFilteredCounts = useMemo(() => {
-    if (!tabs?.length || !filteredInsights?.length) return tabs || [];
-    return tabs.map((tab) => {
-      let subset =
-        tab.key === "All"
-          ? filteredInsights
-          : filteredInsights.filter((insight) => insight.tag === tab.key);
-      if (selectedFocusAreas.length > 0) {
-        subset = subset.filter((insight) => {
-          let areas = insight.focus_areas;
-          if (!areas) return false;
-          if (!Array.isArray(areas)) {
-            try {
-              areas = JSON.parse(areas);
-            } catch {
-              return false;
-            }
-          }
-          return areas.some((area) => selectedFocusAreas.includes(area));
-        });
-      }
-      if (immediateActionsOnly) {
-        subset = subset.filter(insightHasImmediateAction);
-      }
-      return { ...tab, count: subset.length };
-    });
-  }, [
-    tabs,
-    filteredInsights,
-    selectedFocusAreas,
-    immediateActionsOnly,
-  ]);
 
   const insightsByTab = useMemo(() => {
     if (!filteredInsights?.length) return [];
@@ -445,21 +400,20 @@ const InsightsRecommendations = ({
 
   const handleFilterChange = useCallback(
     (filters) => {
-      const view = selectedView.key;
-      let newView = view;
-
-      if (view === "client" && filters.costCenter) {
-        onSelectedViewChange({ key: "costCenter", display: "Cost center" });
-        newView = "costCenter";
-      } else if (view === "costCenter" && filters.client) {
-        onSelectedViewChange({ key: "client", display: "Client" });
-        newView = "client";
+      if (selectedPersonaType === "ta_lead") {
+        const view = selectedView.key;
+        if (view === "client" && filters.costCenter) {
+          onSelectedViewChange({ key: "costCenter", display: "Cost center" });
+        } else if (view === "costCenter" && filters.client) {
+          onSelectedViewChange({ key: "client", display: "Client" });
+        }
       }
 
       const updatedAdvancedFilterOptions = getAdvancedFilterOptions(
         suggestions,
         insights,
         advancedFilters,
+        selectedPersonaType,
       );
 
       onAdvancedFiltersChange([
@@ -470,12 +424,12 @@ const InsightsRecommendations = ({
             matcher: "is",
             value: filters[filter.field],
             field: filter.field,
-            label: filters[filter.field].toLocaleLowerCase(),
+            label: String(filters[filter.field] ?? "").toLowerCase(),
           })),
       ]);
       setInsightFromOverview(null);
     },
-    [selectedView, suggestions, insights, advancedFilters],
+    [selectedPersonaType, selectedView, suggestions, insights, advancedFilters, onSelectedViewChange, onAdvancedFiltersChange],
   );
 
   useEffect(() => {
@@ -510,10 +464,20 @@ const InsightsRecommendations = ({
     }
   }, [insights, selectedPersonaType]);
 
+  const prevPersonaRef = useRef(selectedPersonaType);
+  useEffect(() => {
+    if (prevPersonaRef.current !== selectedPersonaType) {
+      prevPersonaRef.current = selectedPersonaType;
+      onAdvancedFiltersChange([]);
+    }
+  }, [selectedPersonaType, onAdvancedFiltersChange]);
+
   useEffect(() => {
     const doesTabExist = tabs.find((tab) => tab.key === selectedTab);
     if (!!filteredInsights?.length && !doesTabExist) {
       setSelectedTab("All");
+      setSelectedFocusAreas([]);
+      setImmediateActionsOnly(false);
     }
   }, [JSON.stringify(filteredInsights), tabs, selectedTab]);
 
@@ -546,14 +510,16 @@ const InsightsRecommendations = ({
           <>
             <Header>
               <FiltersContainer>
-                {!!tabsWithFilteredCounts?.length && (
+                {!!tabs?.length && (
                   <TabsRow>
-                    {tabsWithFilteredCounts.map((tab) => (
+                    {tabs.map((tab) => (
                       <Tab
                         key={tab.key}
                         selected={selectedTab === tab.key}
                         onClick={() => {
                           setSelectedTab(tab.key);
+                          setSelectedFocusAreas([]);
+                          setImmediateActionsOnly(false);
                           setSearchParams((prev) => {
                             const params = new URLSearchParams(prev);
                             if (tab.key === "All") {
@@ -573,7 +539,7 @@ const InsightsRecommendations = ({
                   </TabsRow>
                 )}
                 {selectedPersonaType === "ta_lead" && (
-                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "0.5rem" }}>
                     <Typography variant="body2" color="text.secondary">
                       View by:
                     </Typography>
@@ -590,47 +556,49 @@ const InsightsRecommendations = ({
               </FiltersContainer>
               {!!insightsByTab?.length && (
                 <FocusAreasContainer>
-                  {!!uniqueFocusAreas?.length ? (
-                    <FocusAreasLeft>
-                      <FocusAreasLabel>My focus areas :</FocusAreasLabel>
-                      <FocusAreasChipsWrapper>
-                        {canScrollLeft && (
-                          <ScrollButton
-                            onClick={() => handleScrollFocusAreas("left")}
-                          >
-                            <Icon
-                              name="chevron-left-black"
-                              height={14}
-                              width={14}
-                            />
-                          </ScrollButton>
-                        )}
-                        <FocusAreasChipsContainer ref={focusAreasRef}>
-                          {uniqueFocusAreas.map((focusArea) => (
-                            <FocusAreaChip
-                              key={focusArea}
-                              selected={selectedFocusAreas.includes(focusArea)}
-                              onClick={() => handleFocusAreaClick(focusArea)}
+                  <Box sx={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center" }}>
+                    {!!uniqueFocusAreas?.length ? (
+                      <FocusAreasLeft>
+                        <FocusAreasLabel>My focus areas :</FocusAreasLabel>
+                        <FocusAreasChipsWrapper>
+                          {canScrollLeft && (
+                            <ScrollButton
+                              onClick={() => handleScrollFocusAreas("left")}
                             >
-                              {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
-                              <Icon name="info" height={14} width={14} />
-                            </FocusAreaChip>
-                          ))}
-                        </FocusAreasChipsContainer>
-                        {canScrollRight && (
-                          <ScrollButton
-                            onClick={() => handleScrollFocusAreas("right")}
-                          >
-                            <Icon
-                              name="chevron-right-blue"
-                              height={14}
-                              width={14}
-                            />
-                          </ScrollButton>
-                        )}
-                      </FocusAreasChipsWrapper>
-                    </FocusAreasLeft>
-                  ) : null}
+                              <Icon
+                                name="chevron-left-black"
+                                height={14}
+                                width={14}
+                              />
+                            </ScrollButton>
+                          )}
+                          <FocusAreasChipsContainer ref={focusAreasRef}>
+                            {uniqueFocusAreas.map((focusArea) => (
+                              <FocusAreaChip
+                                key={focusArea}
+                                selected={selectedFocusAreas.includes(focusArea)}
+                                onClick={() => handleFocusAreaClick(focusArea)}
+                              >
+                                {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+                                <Icon name="info" height={14} width={14} />
+                              </FocusAreaChip>
+                            ))}
+                          </FocusAreasChipsContainer>
+                          {canScrollRight && (
+                            <ScrollButton
+                              onClick={() => handleScrollFocusAreas("right")}
+                            >
+                              <Icon
+                                name="chevron-right-blue"
+                                height={14}
+                                width={14}
+                              />
+                            </ScrollButton>
+                          )}
+                        </FocusAreasChipsWrapper>
+                      </FocusAreasLeft>
+                    ) : null}
+                  </Box>
                   <SwitchesContainer>
                     <Box
                       sx={{ display: "flex", alignItems: "center", gap: "8px" }}

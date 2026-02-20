@@ -57,7 +57,7 @@ const LoadingContainer = styled.div`
   flex: ${props => props.flex || 1};
 `;
 
-const ManagerView = ({ selectedPersona }) => {
+const ManagerView = ({ selectedPersona, onDetailedInsights }) => {
   const {
     hierarchy,
     products,
@@ -456,6 +456,7 @@ const ManagerView = ({ selectedPersona }) => {
                     widgetId={widget.widgetId}
                     selectedPersona={selectedPersona}
                     onFilterChange={handleFilterChange}
+                    onDetailedInsights={onDetailedInsights}
                     suggestions={suggestions?.data?.[0]}
                   />
                 )}
