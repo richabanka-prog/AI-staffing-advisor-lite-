@@ -1,5 +1,5 @@
 import { GLOBAL_FILTER_KEYS } from "../../../../../../constants/AppConstants";
-import HiringFunnelWidget from "../../../../../../widgets/PredictiveAnalytics/overview/HiringFunnelWrapper";
+import RecruiterHiringFunnelWrapper from "../../../../../../widgets/PredictiveAnalytics/overview/RecruiterHiringFunnelWrapper";
 
 const WIDGET_IDENTIFIER = "predictive_analytics_recruiter_hiring_funnel";
 
@@ -154,7 +154,7 @@ export const RECRUITER_HIRING_FUNNEL_CONFIG_MAP = {
   buildPayload,
   buildQueryKey,
   identifierKey: WIDGET_IDENTIFIER,
-  Component: HiringFunnelWidget,
+  Component: RecruiterHiringFunnelWrapper,
   downloadedFileName: "RecruiterHiringFunnel",
   config: CONFIG,
 };

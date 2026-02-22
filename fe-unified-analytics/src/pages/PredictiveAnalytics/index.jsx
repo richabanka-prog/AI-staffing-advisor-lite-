@@ -72,7 +72,7 @@ const KELLY_CLIENT_ID = ["d1a405ec-3c37-4615-9c27-c3e1e44b73dc"]
 import { getItemFromLocalStorage } from "../../helpers/commonHelper";
 import Mixpanel from "../../services/MixPanel";
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { IrisTheme } from "@joveo/react-iris";
+import { appTheme } from "../../styles/theme";
 
 const PredictiveAnalytics = () => {
   let [searchParams, setSearchParams] = useSearchParams();
@@ -398,7 +398,7 @@ const PredictiveAnalytics = () => {
     }
   }, [predictiveAnalyticsPermissions, recruiters, managers])
   return (
-    <ThemeProvider theme={IrisTheme}>
+    <ThemeProvider theme={appTheme}>
       <CssBaseline />
       <PredictiveAnalyticsContainer>
         {!isDetailedInsightsOpen && !isSettings && (
@@ -509,6 +509,12 @@ const PredictiveAnalytics = () => {
                             const params = Object.fromEntries([...searchParams]);
                             if (insight?.["Insight Group"] === 'focus_area') {
                               params.focus_area = insight["Insight Group Value"];
+                            }
+                            if (insight?.["Insight Group"] === 'tag') {
+                              params.tag = insight["Insight Group Value"];
+                            }
+                            if (insight?.openDetailedView === true && insight?.insight_id) {
+                              params.open_insight_id = insight.insight_id;
                             }
                             const urlSearchParams =
                               "?" + new URLSearchParams(params).toString();

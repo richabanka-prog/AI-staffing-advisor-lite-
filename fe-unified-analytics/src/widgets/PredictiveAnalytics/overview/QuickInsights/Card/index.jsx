@@ -64,7 +64,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
         <MetricsGroup>
           <Tooltip text="Cost centers affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
             <MetricItem>
-              <Icon name="building" width={16} height={16} />
+              <img src="/li_landmark.svg" alt="" width={16} height={16} />
               <MetricValue>{affectedCostCenters}</MetricValue>
             </MetricItem>
           </Tooltip>
@@ -76,7 +76,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
           </Tooltip>
           <Tooltip text="Jobs affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
             <MetricItem>
-              <Icon name="people" width={24} height={24} />
+              <img src="/work_outline_24px.svg" alt="" width={18} height={18} />
               <MetricValue>{affectedJobs}</MetricValue>
             </MetricItem>
           </Tooltip>

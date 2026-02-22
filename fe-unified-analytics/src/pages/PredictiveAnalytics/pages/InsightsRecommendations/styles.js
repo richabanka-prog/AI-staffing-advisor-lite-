@@ -79,6 +79,16 @@ export const EmptyContainer = styled.div`
   justify-content: center;
 `;
 
+export const RecruiterEmptyContent = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  min-height: 0;
+`;
+
 export const Body = styled.div`
   background: #ffffff;
   display: flex;

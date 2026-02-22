@@ -40,6 +40,8 @@ import {
 } from "./styles";
 
 import Icon from "../../../../components/common/Icon";
+import Tooltip from "../../../../components/common/Tooltip";
+import { alert as toastAlert } from "../../../../components/common/Toast";
 import ImpactedJobs from "../../../../widgets/PredictiveAnalytics/detailedInsights/ImpactedJobsTable";
 import Overview from "./Overview";
 
@@ -73,6 +75,7 @@ import { TAG_ICON_MAP } from "../InsightsRecommendations/InsightsCard";
 import Avatar from "@mui/material/Avatar";
 import OrderFunnelAnalysis from "../../../../widgets/PredictiveAnalytics/detailedInsights/OrderFunnelAnalysis";
 import PriorityChip from "../InsightsRecommendations/components/PriorityChip";
+import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 const ICON_MAP = {
   Critical: "critical",
@@ -444,7 +447,31 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                 <Typography variant="body2Regular" color="text.main">
                   (ID: {firstTableRow?.["Order ID"] ?? data.ID})
                 </Typography>
-                <Icon name="copy" style={{ cursor: "pointer" }} />
+                <Tooltip text="Copy" position="top">
+                  <Box
+                    component="button"
+                    type="button"
+                    onClick={() => {
+                      const idToCopy = String(firstTableRow?.["Order ID"] ?? data.ID ?? "");
+                      if (idToCopy && navigator.clipboard?.writeText) {
+                        navigator.clipboard
+                          .writeText(idToCopy)
+                      }
+                    }}
+                    sx={{
+                      padding: 0,
+                      border: "none",
+                      background: "none",
+                      cursor: "pointer",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                    aria-label="Copy ID"
+                  >
+                    <Icon name="copy" />
+                  </Box>
+                </Tooltip>
                 <PriorityChip insightPriority={data.Priority} />
               </Box>
               <Typography variant="body1Regular" color="text.main">
@@ -989,15 +1016,19 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                 sx={{
                   padding: "24px",
                   backgroundColor: "#ffffff",
-                  borderRadius: "8px",
-                  border: "1px solid",
-                  borderColor: "border.light",
-                  textAlign: "center",
+                  borderRadius: "12px",
+                  border: "1px solid #E2E8F0",
+                  minHeight: 346,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
-                <Typography variant="body1Regular" color="text.main">
-                  No funnel analysis data available for this job order.
-                </Typography>
+                <EmptyStateWithSVG
+                  text="No hiring funnel insights to show"
+                  subtext="Looks like there are currently no hiring funnel insights. Check back later for updates!"
+                />
               </Box>
             )}
           </>

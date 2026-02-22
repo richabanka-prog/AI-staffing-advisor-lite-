@@ -29,9 +29,9 @@ const OrderFunnelAnalysis = ({ data, config }) => {
 
   const sortedData = useMemo(() => {
     if (!data?.length) return [];
-    return [...data].sort(
-      (a, b) => (a["Sort By"] ?? 0) - (b["Sort By"] ?? 0),
-    );
+    return [...data]
+      .filter((row) => row["Funnel Stage"] !== "Withdrawn")
+      .sort((a, b) => (a["Sort By"] ?? 0) - (b["Sort By"] ?? 0));
   }, [data]);
 
   const stats = useMemo(

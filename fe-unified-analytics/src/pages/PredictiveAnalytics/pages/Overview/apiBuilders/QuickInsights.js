@@ -3,7 +3,6 @@ import { LOOKER_FILTER_KEYS } from "../../../../../constants/AppConstants";
 
 const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" },
-  { globalKey: "recruiterCapacityParam", localKey: "recruiterCapacityParam" },
 ]
 
 const WIDGET_IDENTIFIER = "predictive_analytics_quick_insights_pre_prod"
@@ -25,10 +24,6 @@ export const buildQueryKey = ({ filters }) => {
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
-
-  if (!filterMap.recruiterCapacityParam) {
-    filterMap.recruiterCapacityParam = "client"
-  }
 
   return [WIDGET_IDENTIFIER, filterMap]
 }
@@ -52,10 +47,6 @@ export const buildPayload = ({
       filterMap[item.localKey] = filters[item.globalKey]
     }
   })
-
-  if (!filterMap.recruiterCapacityParam) {
-    filterMap.recruiterCapacityParam = "client"
-  }
 
   return {
     filters: filterMap,

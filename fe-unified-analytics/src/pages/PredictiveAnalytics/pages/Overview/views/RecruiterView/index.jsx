@@ -167,25 +167,12 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
       w.widgetId?.includes('quick_insights')
     );
     const shiftAmount = quickInsightsWidget ? 2 : 1;
-    const hiringFunnelRow = quickInsightsWidget ? 2 : 1;
+    const allOrdersRow = quickInsightsWidget ? 2 : 1;
+    const hiringFunnelRow = allOrdersRow + 1;
 
     const hiringFunnelWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_hiring_funnel"))?.widgetId
-    // Add Hiring Funnel and Priority Actions below quick insights
-    const hiringFunnelWidget = {
-      widgetId: hiringFunnelWidgetId,
-      widgetConfig: "string",
-      widgetPosition: {
-        height: 0,
-        width: 2,
-        row: hiringFunnelRow,
-        column: 0
-      }
-    };
-
     const allOrdersWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_order_details"))?.widgetId || "predictive_analytics_recruiter_order_details_pre_prod";
     const priorityActionsWidgetId = widgetList?.find(w => w.widgetId?.startsWith("predictive_analytics_recruiter_priority_actions"))?.widgetId || "predictive_analytics_recruiter_priority_actions_pre_prod";
-
-    const allOrdersRow = hiringFunnelRow + 1;
 
     const allOrdersWidget = {
       widgetId: allOrdersWidgetId,
@@ -206,6 +193,17 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
         width: 0,
         row: allOrdersRow,
         column: 1
+      }
+    };
+
+    const hiringFunnelWidget = {
+      widgetId: hiringFunnelWidgetId,
+      widgetConfig: "string",
+      widgetPosition: {
+        height: 0,
+        width: 2,
+        row: hiringFunnelRow,
+        column: 0
       }
     };
 
@@ -233,8 +231,8 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
       return widget;
     });
 
-    // Add the new widgets
-    widgetsWithNewRow.push(hiringFunnelWidget, allOrdersWidget, priorityActionsWidget);
+    // Add the new widgets: All Orders + Priority Actions first, then Hiring Funnel last
+    widgetsWithNewRow.push(allOrdersWidget, priorityActionsWidget, hiringFunnelWidget);
     const widgetMap = getOrderedWidgets(widgetsWithNewRow);
     console.log("renderableWidgets", { widgetList, renderableWidgets, widgetsWithNewRow, widgetMap })
     return widgetMap.map((row) =>
@@ -341,6 +339,8 @@ const RecruiterView = ({ selectedPersona, onDetailedInsights }) => {
               const isHiringFunnel = widget.widgetId?.includes('hiring_funnel');
               const isQuickInsights = widget.widgetId?.includes('quick_insights');
               const fixedHeight = isHiringFunnel ? 700 : null;
+
+
 
               const isAllOrdersWidget = widget.widgetId?.startsWith('predictive_analytics_recruiter_order_details');
               const priorityActionsId = allWidgetsFlat.find(

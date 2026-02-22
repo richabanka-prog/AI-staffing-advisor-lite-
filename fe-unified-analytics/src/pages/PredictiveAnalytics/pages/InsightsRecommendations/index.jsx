@@ -16,6 +16,7 @@ import {
   CardList,
   FiltersContainer,
   EmptyContainer,
+  RecruiterEmptyContent,
   Body,
   TopHeader,
   FocusAreasContainer,
@@ -204,7 +205,9 @@ const InsightsRecommendations = ({
   }, [insights, advancedFilters, selectedView, sortOnPriority, selectedPersonaType]);
 
   const tabs = useMemo(() => {
-    if (!filteredInsights?.length) return [];
+    if (!filteredInsights?.length) {
+      return [{ label: "All", key: "All", count: 0 }];
+    }
     const all = {
       label: "All",
       key: "All",
@@ -268,8 +271,8 @@ const InsightsRecommendations = ({
     [insightsByTab],
   );
 
-  // Get unique focus areas from insights in the current tab (so only focus areas present in insightsByTab)
-  const uniqueFocusAreas = useMemo(() => {
+  // Get focus areas with counts from insights in the current tab (Map: focusArea -> count)
+  const focusAreasWithCount = useMemo(() => {
     const allFocusAreas = insightsByTab.flatMap((insight) => {
       if (Array.isArray(insight?.focus_areas)) {
         return insight.focus_areas;
@@ -280,8 +283,17 @@ const InsightsRecommendations = ({
         return [];
       }
     });
-    return [...new Set(allFocusAreas)];
+    const map = new Map();
+    allFocusAreas.forEach((area) => {
+      map.set(area, (map.get(area) ?? 0) + 1);
+    });
+    return map;
   }, [insightsByTab]);
+
+  const uniqueFocusAreas = useMemo(
+    () => [...focusAreasWithCount.keys()],
+    [focusAreasWithCount],
+  );
 
   // Apply focus_area query param when uniqueFocusAreas data becomes available
   useEffect(() => {
@@ -381,6 +393,24 @@ const InsightsRecommendations = ({
     immediateActionsOnly,
     selectedPersonaType,
   ]);
+
+  // Open Detailed Insights drawer when open_insight_id is in URL (e.g. from Priority Actions View Details)
+  useEffect(() => {
+    const openInsightId = searchParams.get("open_insight_id");
+    if (!openInsightId || isInsightsLoading || !insights?.length) return;
+
+    const fullInsight = insights.find(
+      (i) => i?.ID === openInsightId || i?.insight_id === openInsightId || i?.insightId === openInsightId
+    );
+    if (fullInsight && onDetailedInsights) {
+      onDetailedInsights(fullInsight);
+    }
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete("open_insight_id");
+      return next;
+    });
+  }, [insights, isInsightsLoading, searchParams, onDetailedInsights, setSearchParams]);
 
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
@@ -506,6 +536,69 @@ const InsightsRecommendations = ({
         />
       </TopHeader>
       <Body>
+        {!isInsightsLoading && filteredInsights?.length === 0 && (
+            <>
+              <Header>
+                <FiltersContainer>
+                  {!!tabs?.length && (
+                    <TabsRow>
+                      {tabs.map((tab) => (
+                        <Tab
+                          key={tab.key}
+                          selected={selectedTab === tab.key}
+                          onClick={() => {
+                            setSelectedTab(tab.key);
+                            setSelectedFocusAreas([]);
+                            setImmediateActionsOnly(false);
+                            setSearchParams((prev) => {
+                              const params = new URLSearchParams(prev);
+                              if (tab.key === "All") {
+                                params.delete("tag");
+                              } else {
+                                params.set("tag", tab.key);
+                              }
+                              return params;
+                            });
+                            initialTagRef.current = tab.key === "All" ? null : tab.key;
+                          }}
+                        >
+                          {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                          {` (${tab.count})`}
+                        </Tab>
+                      ))}
+                    </TabsRow>
+                  )}
+                </FiltersContainer>
+              </Header>
+              <RecruiterEmptyContent>
+                <EmptyStateWithSVG
+                  text="No Insights and recommendations to show here"
+                  subtext="Looks like there are currently no insights available for your orders. Check back later for updates!"
+                />
+              </RecruiterEmptyContent>
+              <PaginationContainer>
+                <ItemsPerPage>
+                  Items per page:
+                  <Dropdown
+                    idKey="value"
+                    valueKey="label"
+                    options={[{ value: 0, label: "0" }]}
+                    selected={{ value: 0, label: "0" }}
+                    onChange={() => {}}
+                  />
+                </ItemsPerPage>
+                <PaginationInfo>1 of 1</PaginationInfo>
+                <PaginationControls>
+                  <PaginationButton disabled>
+                    <Icon name="arrow-left" height={14} width={14} />
+                  </PaginationButton>
+                  <PaginationButton disabled>
+                    <Icon name="arrow-right" height={14} width={14} />
+                  </PaginationButton>
+                </PaginationControls>
+              </PaginationContainer>
+            </>
+          )}
         {!isInsightsLoading && !!insights?.length && (
           <>
             <Header>
@@ -579,7 +672,8 @@ const InsightsRecommendations = ({
                                 selected={selectedFocusAreas.includes(focusArea)}
                                 onClick={() => handleFocusAreaClick(focusArea)}
                               >
-                                {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+                                {INSIGHT_TAG_MAP[focusArea]?.label || focusArea} 
+                                ({focusAreasWithCount.get(focusArea) ?? 0})
                                 <Icon name="info" height={14} width={14} />
                               </FocusAreaChip>
                             ))}
@@ -697,11 +791,6 @@ const InsightsRecommendations = ({
         {isInsightsLoading && (
           <EmptyContainer>
             <Loader size="medium" />
-          </EmptyContainer>
-        )}
-        {!isInsightsLoading && !filteredInsights?.length && (
-          <EmptyContainer>
-            <EmptyStateWithSVG />
           </EmptyContainer>
         )}
       </Body>

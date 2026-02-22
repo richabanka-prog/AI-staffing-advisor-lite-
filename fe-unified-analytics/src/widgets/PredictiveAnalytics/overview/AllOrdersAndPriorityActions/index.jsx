@@ -24,6 +24,11 @@ import {
   PriorityTitleRow,
   AIIconContainer,
   PrioritySubtitle,
+  ShowingActionsContent,
+  ShowingActionsLabel,
+  ShowingActionsOrderTitle,
+  ClearFilterButton,
+  RiskBadge,
   FilterTabsContainer,
   FilterButtonGroup,
   FilterButton,
@@ -31,7 +36,6 @@ import {
   ActionItem,
   ActionItemHeader,
   BadgesContainer,
-  ActionTypeBadge,
   PriorityLevelBadge,
   ViewDetailsLink,
   ViewDetailsText,
@@ -84,7 +88,15 @@ const formatTimeToFill = (value) => {
   return num.toFixed(1) + "d";
 };
 
-const AllOrders = ({ data, priorityActionsData, config }) => {
+const WarningIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
+    <path d="M8 2L14 12H2L8 2Z" stroke="#1A202C" strokeWidth="1.5" strokeLinejoin="round" fill="none" />
+    <path d="M8 6V9" stroke="#1A202C" strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="8" cy="10.5" r="1" fill="#1A202C" />
+  </svg>
+);
+
+const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) => {
   const [selectedOrderIndex, setSelectedOrderIndex] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(6);
@@ -99,7 +111,8 @@ const AllOrders = ({ data, priorityActionsData, config }) => {
       heading: item.heading || "",
       action: item.action || "",
       actionType: item.action_type || "",
-      priorityLevel: item.priority_level || "",
+      priorityLevel: item.priority_level || item.priority || "",
+      tag: item.tag || "",
       category: item.category || "",
       orderRef: item.order_ref || item.order_title || "",
     }));
@@ -255,18 +268,36 @@ const AllOrders = ({ data, priorityActionsData, config }) => {
         <VerticalDivider />
 
         <RightPanel>
-          <RightPanelHeader>
+          <RightPanelHeader $hasSelectedOrder={!!selectedOrder}>
             <PriorityTitleRow>
-              <AIIconContainer>
-                <Icon name="ai" />
-              </AIIconContainer>
-              <PanelTitle>My Priority actions</PanelTitle>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <AIIconContainer>
+                  <Icon name="ai" />
+                </AIIconContainer>
+                <PanelTitle>My Priority actions</PanelTitle>
+              </div>
+              {selectedOrder && (
+                <ClearFilterButton
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedOrderIndex(null);
+                  }}
+                >
+                  Clear Filter
+                </ClearFilterButton>
+              )}
             </PriorityTitleRow>
-            <PrioritySubtitle>
-              {selectedOrder
-                ? "Priority actions for selected order"
-                : "Top priority orders across all orders"}
-            </PrioritySubtitle>
+            {selectedOrder ? (
+              <ShowingActionsContent>
+                <ShowingActionsLabel>Showing actions for:</ShowingActionsLabel>
+                <ShowingActionsOrderTitle>{selectedOrder.title}</ShowingActionsOrderTitle>
+              </ShowingActionsContent>
+            ) : (
+              <PrioritySubtitle>
+                Top priority orders across all orders
+              </PrioritySubtitle>
+            )}
           </RightPanelHeader>
 
           <ActionsList>
@@ -294,11 +325,26 @@ const AllOrders = ({ data, priorityActionsData, config }) => {
                           {formatPriorityLabel(action.priorityLevel)}
                         </PriorityLevelBadge>
                       )}
-                      {action.actionType && (
-                        <ActionTypeBadge>{action.actionType}</ActionTypeBadge>
+                      {(action.tag || "").toLowerCase() === "risk" && (
+                        <RiskBadge>
+                          <WarningIcon />
+                          <span>Risks</span>
+                        </RiskBadge>
                       )}
                     </BadgesContainer>
-                    <ViewDetailsLink>
+                    <ViewDetailsLink
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (onDetailedInsights) {
+                          onDetailedInsights({
+                            openDetailedView: true,
+                            insight_id: action.insightId,
+                            "Insight Group": "tag",
+                            "Insight Group Value": action.tag || "Risk",
+                          });
+                        }
+                      }}
+                    >
                       <ViewDetailsText>View Details</ViewDetailsText>
                       <Icon
                         name="blueLeft"

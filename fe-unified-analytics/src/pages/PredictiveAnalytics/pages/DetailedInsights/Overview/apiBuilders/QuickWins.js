@@ -7,10 +7,10 @@ export const CONFIG = {
   "title": "Client job performance",
   labelKey: "Job ID",
   titleKey: "Job Title",
-  timeToFillKey: "Average Time to Fill(in days)",
+  timeToFillKey: "Average Time to Fill (in days)",
   fillProbabilityKey: "Fill Probability",
   riskScoreKey: "Risk Score",
-  entityAvgTimeToFillKey: "Entity Average Time to Fill(in days)",
+  entityAvgTimeToFillKey: "Entity Average Time to Fill (in days)",
   entityFillProbabilityKey: "Entity Fill Probability",
 }
 

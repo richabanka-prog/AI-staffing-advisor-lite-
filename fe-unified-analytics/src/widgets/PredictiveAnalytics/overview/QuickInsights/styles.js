@@ -53,7 +53,6 @@ export const ViewAllContainer = styled.div`
 `;
 
 export const CarouselViewport = styled.div`
-  overflow: hidden;
   width: 100%;
   position: relative;
 `;

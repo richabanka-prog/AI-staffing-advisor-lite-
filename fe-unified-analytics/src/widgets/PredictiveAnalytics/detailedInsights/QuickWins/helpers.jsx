@@ -16,6 +16,7 @@ export const constructChart = ({ data, config, insight }) => {
   const orderIds = JSON.parse(insight?.["Order Ids"]).map((id) =>
     id.toString(),
   );
+
   const series = config.legends.map((legend) => {
     const name = legend.label;
     const seriesData = categories.map((category) => {
@@ -65,12 +66,6 @@ export const constructChart = ({ data, config, insight }) => {
           dashStyle: "ShortDash",
           value: data?.[0]?.[config.entityAvgTimeToFillKey],
           width: 2,
-          // label: {
-          //   text: `Avg. time to fill: ${formatPredictiveMetrics({ value: data?.[0]?.[config.entityAvgTimeToFillKey], column: "Time to fill" })}`,
-          //   style: {
-          //     fontSize: "12px",
-          //   }
-          // }
         },
       ],
     },

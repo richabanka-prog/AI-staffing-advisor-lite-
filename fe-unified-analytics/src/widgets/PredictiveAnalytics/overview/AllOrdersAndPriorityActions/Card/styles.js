@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 export const CardContainer = styled.div`
+  position: relative;
   background: #FFFFFF;
   border: 1px solid ${({ $selected }) => ($selected ? "#303F9F" : "#CBD5E0")};
   border-radius: 8px;
@@ -16,6 +17,20 @@ export const CardContainer = styled.div`
   &:hover {
     box-shadow: 0 4px 16px rgba(82, 93, 194, 0.16);
   }
+`;
+
+export const SelectedBadge = styled.div`
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #303F9F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 `;
 
 export const CardBody = styled.div`

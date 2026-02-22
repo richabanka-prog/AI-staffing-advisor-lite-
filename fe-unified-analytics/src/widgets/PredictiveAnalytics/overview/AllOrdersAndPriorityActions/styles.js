@@ -188,16 +188,17 @@ export const RightPanel = styled.div`
 `;
 
 export const RightPanelHeader = styled.div`
-  padding: 20px 32px 0 32px;
+  padding: ${({ $hasSelectedOrder }) => ($hasSelectedOrder ? "20px 32px" : "20px 32px 0")};
   display: flex;
-  flex-direction: column;
-  gap: 0;
+  flex-direction: column;=
   flex-shrink: 0;
+  background: ${({ $hasSelectedOrder }) => ($hasSelectedOrder ? "#F7FAFC" : "transparent")};
 `;
 
 export const PriorityTitleRow = styled.div`
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
 `;
 
@@ -217,6 +218,65 @@ export const PrioritySubtitle = styled.p`
   line-height: 20px;
   color: #718096;
   margin: 0;
+`;
+
+export const ShowingActionsContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+export const ShowingActionsLabel = styled.p`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #718096;
+  margin: 0;
+`;
+
+export const ShowingActionsOrderTitle = styled.p`
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #303F9F;
+  margin: 0;
+  word-wrap: break-word;
+`;
+
+export const ClearFilterButton = styled.button`
+  padding: 8px 16px;
+  background: white;
+  border-radius: 4px;
+  outline: 1px solid #E2E8F0;
+  outline-offset: -1px;
+  color: #303F9F;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  border: none;
+
+  &:hover {
+    background: #F7FAFC;
+  }
+`;
+
+export const RiskBadge = styled.div`
+  padding: 6px 8px;
+  background: #EFF3F8;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #1A202C;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 `;
 
 export const FilterTabsContainer = styled.div`

@@ -110,7 +110,7 @@ const RegionHealthDistribution = ({
         setSelectedMetric(option || null)
       }
     }
-  }, [JSON.stringify(config), JSON.stringify(filters)])
+  }, [JSON.stringify(config), JSON.stringify(filters)]);
 
   return (
     <RegionHealthDistributionContainer isEmpty={!chartOptions || !data?.length}>
