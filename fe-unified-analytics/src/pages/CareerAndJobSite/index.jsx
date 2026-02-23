@@ -224,7 +224,7 @@ const CareerAndJobSite = () => {
         const widget = widgets?.flatMap(row => row).find(widget => widget.widgetId === widgetToDownload)
         const payload = widget.buildPayload({ filters: combinedFilters })
         const params = { format: opt }
-        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: CRM_IDENTIFIERS.apiIdentifierKey })
+        const response = await downloadWidget({ payload, apiIdentifier: widget.widgetId, params, productId: currentProduct?.apiIdentifierKey })
         parseDownloadedFile({ response, format: opt, name: widget.downloadedFileName })
         toggleDownloading(false)
         toggleDownloadPopup(false)
@@ -250,7 +250,6 @@ const CareerAndJobSite = () => {
 
   useEffect(() => {
     if (!selectedTab) return
-    // const config = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS : JOB_SITE_IDENTIFIERS
     if (!!widgetList?.length) {
       setLocalFilters(getLocalFilters({ sources, campaigns, selectedTab }))
     }

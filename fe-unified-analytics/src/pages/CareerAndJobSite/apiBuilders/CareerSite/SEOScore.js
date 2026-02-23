@@ -5,7 +5,7 @@ const ADDITIONAL_FILTERS = [
   { globalKey: "useOldNewTable", localKey: "useOldNewTable" }
 ]
 
-const WIDGET_IDENTIFIER = "job_site_seo_score"
+const WIDGET_IDENTIFIER = "cs_seo_score"
 
 export const buildQueryKey = ({
   advancedFilterOptions = [],
