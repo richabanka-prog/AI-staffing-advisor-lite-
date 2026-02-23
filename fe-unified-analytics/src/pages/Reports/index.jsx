@@ -214,6 +214,7 @@ const Reports = ({
   const [isSelectMoreOpen, toggleSelectMore] = useState(false);
   const [tabsInDisplay, setTabsInDisplay] = useState([]);
   const [suggestions, setSuggestions] = useState([])
+  const [locationState, setLocationState] = useState(null)
 
   const prevFilters = useRef(null);
 
@@ -709,6 +710,8 @@ const Reports = ({
     const tab = REPORTS_TABS.find(item => item.route === location.pathname)
     const toSet = tab?.title || CAMPAIGN_REPORT_TITLE
     setSelectedTab(toSet)
+    setLocationState(null)
+    setColumnSelections(null)
   }, [location.pathname])
 
   useEffect(() => {
@@ -750,7 +753,7 @@ const Reports = ({
   ])
 
   useEffect(() => {
-    if (!selectedTab || !!isInitialColumnsSet) return
+    if (!selectedTab || !!isInitialColumnsSet || !hierarchy) return
     const hasSelectedTabBeenUpdated = (() => {
       const tab = REPORTS_TABS.find(item => item.title === selectedTab)
       if (!location?.pathname?.includes(tab.redirect)) return false
@@ -847,19 +850,24 @@ const Reports = ({
     isConversionMetricsEnabled,
     utmsStatus,
     cifFieldsStatus,
+    hierarchy,
   ])
 
   useEffect(() => {
     if (!!location.state) {
-      const opt = advancedFilterOptions.find(item => item.name === location.state.key)
+      setLocationState(location.state)
+    }
+    if (!!locationState) {
+      const opt = advancedFilterOptions.find(item => item.name === locationState.key)
       if (!!opt) {
         setAdvancedFilters(af => [
           ...af,
-          ...[location.state]
+          ...[locationState]
         ])
       }
+      setLocationState(null)
     }
-  }, [location.state, advancedFilterOptions])
+  }, [location.state, advancedFilterOptions, locationState])
 
   useEffect(() => {
     onAdvancedFilterChange(advancedFilters, advancedFilterOptions)

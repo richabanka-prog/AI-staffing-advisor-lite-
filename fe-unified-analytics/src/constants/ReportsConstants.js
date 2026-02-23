@@ -393,7 +393,7 @@ export const EVENT_DIMENSION_GROUPS = [
     title: "Event",
     options: [
       { name: "Event city", key: "Event city", mojoKey: "city", },
-      { name: "Event timestamp", key: "U", mojoKey: "title", },
+      { name: "Event timestamp", key: "Event timestamp", mojoKey: "title", },
       { name: "Event IP", key: "Event IP", mojoKey: "title", },
       { name: "Click ID", key: "Click ID", mojoKey: "title", },
       { name: "Device type", key: "Device type", mojoKey: "title", },
@@ -978,7 +978,7 @@ export const JOB_PERFORMANCE_COLUMN_DEFAULTS = {
       options: [
         { name: "Applies", key: "Applies" },
         { name: "CPA", key: "CPA" },
-        { name: "CTA", key: "CTA (%)" },
+        { name: "CTA (%)", key: "CTA (%)" },
       ]
     },
   ]
