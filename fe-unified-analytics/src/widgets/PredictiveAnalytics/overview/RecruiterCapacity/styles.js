@@ -299,7 +299,7 @@ export const Badge = styled.div`
   padding: 2px 12px;
   background: ${props => {
     if (props.type === "Overloaded") return "#FFEBEE";
-    if(props.type === "Stretched") return "#FFF3E0"
+    if(props.type === "Stretched" || props.type === "Streched") return "#FFF3E0"
     if (props.type === "Underutilized") return "#EFF3F8";
     if (props.type === "Optimal") return "#E8F5E9";
     return "#E8F5E9";
@@ -315,7 +315,7 @@ export const Badge = styled.div`
 export const BadgeText = styled.span`
   color: ${props => {
     if (props.type === "Overloaded") return "#E35141";
-    if(props.type === "Stretched") return "#E65100";
+    if(props.type === "Stretched" || props.type === "Streched") return "#E65100";
     if (props.type === "Underutilized") return "#718096";
     if (props.type === "Optimal") return "#388E3C";
     return "#388E3C";
