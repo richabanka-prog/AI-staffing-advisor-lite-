@@ -218,7 +218,7 @@ const CRM = () => {
     <CRMContainer>
       <Header>
         <Subheader
-          title="CRM"
+          title={CRM_IDENTIFIERS.label}
           entity={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).name}
           entityType={getSelectedEntityName(hierarchy, globalFilters, CRM_IDENTIFIERS).type}
           filters={combinedFilters}

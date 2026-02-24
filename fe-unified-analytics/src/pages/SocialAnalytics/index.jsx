@@ -274,7 +274,7 @@ const SocialAnalytics = () => {
     <SocialAnalyticsContainer>
       <HeaderContainer>
         <Subheader
-          title="Social Analytics"
+          title={SOCIAL_ANALYTICS_IDENTIFIERS.label}
           entity={
             getSelectedEntityName(
               hierarchy,

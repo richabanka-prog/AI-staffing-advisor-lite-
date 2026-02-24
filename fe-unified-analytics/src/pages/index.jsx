@@ -46,8 +46,6 @@ import {
   PRODUCTS_MAP,
   PROGRAMMATIC_IDENTIFIERS,
   CURRENCY_KEYS,
-  COMPETITOR_INSIGHTS_IDENTIFIERS,
-  MARKET_INSIGHTS_IDENTIFIERS,
   EXCHANGE_VISIBILITY_VALUES,
   UA_PRODUCT_ID,
 } from "../constants/AppConstants";
@@ -55,12 +53,9 @@ import { useFetchFilters } from "../api/filters";
 import { getAdvancedFiltersFromFilters } from "./Programmatic/helpers";
 import { toFilterExpression } from "../utils/helpers";
 import {
-  MARKET_INSIGHTS_ROUTE,
   NOT_FOUND_ROUTE,
-  PROGRAMMATIC_ROUTE,
   SCHEDULES_ROUTE,
   ROADMAP_ROUTE,
-  COMPETITOR_INSIGHTS_ROUTE,
   MEDIA_PLANNER_ROUTE_IDENTIFIER,
   CONVERSATIONAL_AI_FEEDBACK_ROUTE,
   HIRING_ANALYTICS_ROUTE,
@@ -75,7 +70,6 @@ import {
   useFetchUserMetadata,
 } from "../api/common";
 import { useGlobalDataStore, useGlobalFiltersStore } from "../stores/global";
-import { getSections } from "../components/common/Sidebar/helpers";
 import { useFetchRoadmapFeatures } from "../api/roadmap";
 import { CONVERSATIONAL_BOT_ID } from "../constants/Environment";
 import { getAccessToken } from "../apiHandlers/common";
@@ -216,12 +210,18 @@ const Pages = () => {
       const currentRoute = products.find(
         (item) => location.pathname === item.route || (!!item?.isActive && item?.isActive(location))
       )
+      const lockedRoute = (() => {
+        const prods = Object.values(PRODUCTS_MAP).filter(item => !!item.isLocked)
+        return prods.find(item => !!item.isActive ? item.isActive(location) : item.route === location.pathname)
+      })()
       if (!!currentRoute) {
         if (!currentProduct) {
           setCurrentProduct(currentRoute);
           return;
         }
         setCurrentProduct(currentRoute);
+      } else if (!!lockedRoute) {
+        setCurrentProduct(lockedRoute);
       }
     }
   }, [
@@ -252,7 +252,7 @@ const Pages = () => {
   useEffect(() => {
     if (productsStatus === "success") {
       if (!!isProductsError) {
-        navigate(NOT_FOUND_ROUTE);
+        navigate(NOT_FOUND_ROUTE); as
       } else if (!!productsRes?.length) {
         setProducts(
           productsRes

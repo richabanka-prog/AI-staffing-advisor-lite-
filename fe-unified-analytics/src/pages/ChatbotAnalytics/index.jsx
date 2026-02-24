@@ -207,7 +207,7 @@ const ChatbotAnalytics = () => {
     <ChatbotAnalyticsContainer>
       <HeaderContainer>
         <Subheader
-          title="Chatbot Analytics"
+          title={CHATBOT_ANALYTICS_IDENTIFIERS.label}
           entity={getSelectedEntityName(hierarchy, globalFilters, CHATBOT_ANALYTICS_IDENTIFIERS).name}
           entityType={getSelectedEntityName(hierarchy, globalFilters, CHATBOT_ANALYTICS_IDENTIFIERS).type}
           filters={combinedFilters}

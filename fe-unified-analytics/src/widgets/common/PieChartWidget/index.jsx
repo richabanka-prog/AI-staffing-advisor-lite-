@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 
 import {
   PieChartWidgetContainer,
@@ -38,6 +38,7 @@ const PieChartWidget = ({
   onDetailedInisights
 }) => {
   const [selection, setSelection] = useState(null);
+  const bodyRef = useRef(null);
 
   const parsedData = parseData({ data, config, selection, filters });
   const isEmptyData = parsedData?.every((item) => !item.value);
@@ -107,6 +108,15 @@ const PieChartWidget = ({
   }, [JSON.stringify(config)])
 
   const orientation = config?.orientation || "horizontal"
+  const justify = (() => {
+    if (config?.orientation != "horizontal") return "center"
+    if (!!bodyRef?.current) {
+      const { clientWidth } = bodyRef?.current
+      const minWidth = (config?.chartWidth || 220) + 100
+      return clientWidth > minWidth ? "center" : "flex-start"
+    }
+    return "center"
+  })()
 
   return (
     <PieChartWidgetContainer isEmpty={!data?.length || !chartOptions || isEmptyData}>
@@ -139,7 +149,7 @@ const PieChartWidget = ({
           )
         }
       </Header>
-      <Body orientation={orientation}>
+      <Body orientation={orientation} ref={bodyRef} justify={justify}>
         {
           (!!config?.showStat && !!data?.length) && (
             <StatContainer>

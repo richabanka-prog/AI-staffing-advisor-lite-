@@ -44,7 +44,8 @@ import { TABS } from "./helpers";
 import { useGlobalFiltersStore, useGlobalDataStore } from "../../stores/global";
 import {
   GLOBAL_FILTER_KEYS,
-  LOCAL_STORAGE_KEYS
+  LOCAL_STORAGE_KEYS,
+  PREDICTIVE_ANALYTICS_IDENTIFIERS
 } from "../../constants/AppConstants";
 import {
   useFetchPredictiveAnalyticsDateRange,
@@ -331,8 +332,7 @@ const PredictiveAnalytics = () => {
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', }}>
               <Subheader
-                // title="Predictive Analytics"
-                title="AI Talent Advisor"
+                title={PREDICTIVE_ANALYTICS_IDENTIFIERS.label}
                 showSaveSchedule={false}
                 showDatepicker={false}
               />
@@ -343,32 +343,32 @@ const PredictiveAnalytics = () => {
             </div>
             <TabsContainer>
               <TabsWrapper>
-              {
-                TABS.map((tab, index) => (
-                  <Tab
-                    key={tab.title}
-                    isActive={activeTab?.title === tab.title}
-                    onClick={() => {
-                      setLocalFilters(null)
-                      const params = Object.fromEntries([...searchParams]);
-                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                      navigate({
-                        pathname: tab.route,
-                        search: urlSearchParams,
-                      });
-                    }}
-                  >
-                    {tab?.title}
-                  </Tab>
-                ))
-              }
+                {
+                  TABS.map((tab, index) => (
+                    <Tab
+                      key={tab.title}
+                      isActive={activeTab?.title === tab.title}
+                      onClick={() => {
+                        setLocalFilters(null)
+                        const params = Object.fromEntries([...searchParams]);
+                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                        navigate({
+                          pathname: tab.route,
+                          search: urlSearchParams,
+                        });
+                      }}
+                    >
+                      {tab?.title}
+                    </Tab>
+                  ))
+                }
               </TabsWrapper>
               <SettingPersonaWrapper>
-              {
-                // activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
+                {
+                  // activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER && isInnerGroup && showPersonaSelectionDropdown && (
                   isInnerGroup && showPersonaSelectionDropdown && (
 
-                  // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
+                    // <div style={{ marginLeft: "auto", marginRight: "1rem" }}>
                     <PersonaSelectionDropdown
                       recruiters={recruiters}
                       managers={managers}
@@ -376,36 +376,36 @@ const PredictiveAnalytics = () => {
                       selectedPersonaType={selectedPersonaType}
                       selectedPersona={selectedPersona}
                     />
-                  // </div>
-                )
-              }
-              {
-                !!canUpdatePredictiveAnalyticsSettings && (
-                  <Tab
-                    // style={{
-                    //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
-                    // }}
-                    isActive={isSettings}
-                    onClick={() => {
-                      const params = Object.fromEntries([...searchParams]);
-                      const urlSearchParams = "?" + new URLSearchParams(params).toString();
-                      navigate({
-                        pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
-                        search: urlSearchParams,
-                      });
-                    }}
-                  >
-                    <div style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                    }}>
-                      <Icon name="settings-filled" height={16} width={16} />
-                      Settings
-                    </div>
-                  </Tab>
-                )
-              }
+                    // </div>
+                  )
+                }
+                {
+                  !!canUpdatePredictiveAnalyticsSettings && (
+                    <Tab
+                      // style={{
+                      //   marginLeft: activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER ? "0" : "auto",
+                      // }}
+                      isActive={isSettings}
+                      onClick={() => {
+                        const params = Object.fromEntries([...searchParams]);
+                        const urlSearchParams = "?" + new URLSearchParams(params).toString();
+                        navigate({
+                          pathname: PREDICTIVE_ANALYTICS_SETTINGS_ROUTE_IDENTIFIER,
+                          search: urlSearchParams,
+                        });
+                      }}
+                    >
+                      <div style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                      }}>
+                        <Icon name="settings-filled" height={16} width={16} />
+                        Settings
+                      </div>
+                    </Tab>
+                  )
+                }
               </SettingPersonaWrapper>
             </TabsContainer>
             <Body>

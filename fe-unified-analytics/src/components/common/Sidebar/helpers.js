@@ -87,11 +87,11 @@ export const getSections = (customDashboards, products, filters) => {
   ]
 
   const filteredOtherSection = SECTIONS[1].options.filter(item => {
-    if (item.label === "Market insights" && !doesMIExist) return false
-    if (item.label === "Social analytics" && !doesSAExist) return false
-    if (item.label === "Chatbot analytics" && !doesCAExist) return false
-    if (item.label === "Reports" && (!doesProgrammaticExist && !doesCRMExist && !doesCSExist)) return false
-    if (item.label === "Predictive analytics") {
+    if (item.label === MARKET_INSIGHTS_IDENTIFIERS.label && !doesMIExist) return false
+    if (item.label === SOCIAL_ANALYTICS_IDENTIFIERS.label && !doesSAExist) return false
+    if (item.label === CHATBOT_ANALYTICS_IDENTIFIERS.label && !doesCAExist) return false
+    if (item.label === REPORTS_IDENTIFIERS.label && (!doesProgrammaticExist && !doesCRMExist && !doesCSExist)) return false
+    if (item.label === PREDICTIVE_ANALYTICS_IDENTIFIERS.label) {
       if (!doesPAExist) return false
       return true
     }

@@ -27,6 +27,7 @@ export const ThreeDotsButton = styled.div`
 
   img {
       filter: invert(50%);
+      opacity: 0.5;
     }
 
   &:hover {

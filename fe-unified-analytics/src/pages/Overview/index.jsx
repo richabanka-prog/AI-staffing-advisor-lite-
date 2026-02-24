@@ -16,7 +16,8 @@ import WidgetLoader from "../../components/common/WidgetLoader";
 import WidgetSkeleton from "../../components/common/WidgetSkeleton";
 import ReportDownloadForm from "../Reports/ReportDownloadForm";
 import Modal from "../../components/common/Modal";
-import Upgrade from "../../components/common/Locked";
+import Upgrade from "../Upgrade";
+
 import { alert } from "../../components/common/Toast";
 
 import { buildPayload, getLocalFilters, getOrderedWidgets, parseDownloadedFile } from "./helpers"

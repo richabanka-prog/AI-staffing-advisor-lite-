@@ -158,7 +158,7 @@ export const buildPayload = ({
   enabled = true,
   suffix = "",
   selectedTab = "",
-  loadAll = false
+  page = 1
 }) => {
   if (!widgets?.length || !filters) return []
   const productId = selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS.apiIdentifierKey : JOB_SITE_IDENTIFIERS.apiIdentifierKey
@@ -166,13 +166,13 @@ export const buildPayload = ({
   const payload = Object.values(widgets).map((widget, index) => {
     const payload = widget?.buildPayload({ filters: filtersWithoutDb })
     const queryKey = widget?.buildQueryKey({ filters: filtersWithoutDb, suffix })
-    const isAllEnabled = loadAll || index <= 7
+    const isWidgetEnabled = index <= (page * 5)
 
     return {
       queryKey,
       payload,
       apiIdentifier: widget?.widgetId,
-      enabled: enabled && isAllEnabled,
+      enabled: enabled && isWidgetEnabled,
       suffix,
       productId,
     }

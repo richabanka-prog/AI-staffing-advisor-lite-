@@ -94,7 +94,7 @@ const CareerAndJobSite = () => {
   const [isDownloading, toggleDownloading] = useState(false);
   const [widgetToDownload, setWidgetToDownload] = useState(null);
   const [tabIdentifiers, setTabIdentifiers] = useState(null);
-  const [loadAll, toggleLoadAll] = useState(false);
+  const [page, setPage] = useState(1);
 
   const productId = !!selectedTab ? (selectedTab === TAB_OPTIONS[0]?.title ? CAREER_SITE_IDENTIFIERS.productKey : JOB_SITE_IDENTIFIERS.productKey) : ""
 
@@ -179,7 +179,7 @@ const CareerAndJobSite = () => {
     widgets: widgets?.flatMap(row => row),
     enabled: !isLoading && !isLocked,
     selectedTab,
-    loadAll,
+    page,
   }));
 
   const loaders = useMemo(() => {
@@ -259,6 +259,7 @@ const CareerAndJobSite = () => {
     const tab = TAB_OPTIONS.find((item) => item.route === location.pathname);
     const toSet = tab?.title;
     setSelectedTab(toSet);
+    setPage(1);
     setTabIdentifiers(tab?.config);
   }, [location.pathname]);
 
@@ -296,7 +297,7 @@ const CareerAndJobSite = () => {
           )
         }
         <Subheader
-          title={doesBothCsJsExist ? "" : currentProduct?.display}
+          title={doesBothCsJsExist ? "" : currentProduct?.label}
           entity={
             getSelectedEntityName(hierarchy, globalFilters, tabIdentifiers).name
           }
@@ -309,7 +310,7 @@ const CareerAndJobSite = () => {
       </Header>
       <Body onScroll={(e) => {
         const scrolled = e.target.scrollTop
-        toggleLoadAll(scrolled > 300)
+        setPage(p => scrolled > (300 * p) && (scrolled < (300 * (p + 1))) ? p + 1 : p)
       }}>
         {
           (!isLoading && !!widgets?.length) && widgets.map(row => (
