@@ -20,7 +20,6 @@ export const Body = styled.div`
   gap: 1rem;
   /* flex: 1; */
   height: 100%;
-  overflow: auto;
 `;
 export const BackContainer = styled.div`
   display: flex;

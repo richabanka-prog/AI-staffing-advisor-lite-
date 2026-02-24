@@ -7,6 +7,8 @@ export const Container = styled.div`
   gap: 20px;
   flex: 1;
   height: calc(100% - 5rem);
+  min-height: 0;
+  overflow-y: auto;
 `;
 export const TopHeader = styled.div``;
 
@@ -42,6 +44,7 @@ export const TabsRow = styled.div`
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
+  height: 100%;
 `;
 
 export const Tab = styled.button`
@@ -101,7 +104,6 @@ export const Body = styled.div`
   border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 1rem;
-  overflow-y: hidden;
 `;
 
 export const CardList = styled.div`
@@ -109,7 +111,6 @@ export const CardList = styled.div`
   flex-direction: column;
   gap: 1rem;
   flex: 1;
-  overflow-y: auto;
 `;
 
 export const Card = styled.div`

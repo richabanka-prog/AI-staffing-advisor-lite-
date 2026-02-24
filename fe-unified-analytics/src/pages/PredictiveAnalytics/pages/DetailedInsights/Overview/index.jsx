@@ -33,11 +33,19 @@ import EmptyStateWithSVG from "../../../components/EmptyStateWithSVG";
 import { TextContainer, TopCol, TopDivider, TopRow } from "../styles";
 import Icon from "../../../../../components/common/Icon";
 import { Typography } from "@mui/material";
+import JobOutlineIcon from "../../../../../components/common/icons/JobOutlineIcon";
 
-const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) => {
-  const {
-    dashboards,
-  } = useGlobalDataStore(
+const Overview = ({
+  insight,
+  onSearchTableTextChange,
+  setShouldScrollToTable,
+  entityAffected,
+  jobCategoriesAffected,
+  orders,
+  totalOrders,
+}) => {
+  console.log("insight", insight);
+  const { dashboards } = useGlobalDataStore(
     useShallow((state) => ({
       dashboards: state.dashboards,
     }))
@@ -126,7 +134,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
         )}
       <TopRow>
         <TopCol>
-          <Icon name="building" height={24} width={24} />
+          {insight.Category === "client" ? <LandmarkIcon width={24} height={24} /> : <Icon name="building" height={24} width={24} />}
           <TextContainer>
             <Typography
               variant="subtitle2Regular"
@@ -144,13 +152,13 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
         </TopCol>
         <TopDivider />
         <TopCol>
-          <Icon name="building" height={24} width={24} />
+          <JobOutlineIcon width={24} height={24} />
           <TextContainer>
             <Typography
               variant="subtitle2Regular"
               sx={{ color: "#718096", lineHeight: "24px" }}
             >
-              Order categories
+              Orders categories
             </Typography>
             <Typography
               variant="body1Regular"

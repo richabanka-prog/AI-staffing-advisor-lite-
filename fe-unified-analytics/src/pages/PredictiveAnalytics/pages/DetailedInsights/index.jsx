@@ -76,7 +76,7 @@ import Avatar from "@mui/material/Avatar";
 import OrderFunnelAnalysis from "../../../../widgets/PredictiveAnalytics/detailedInsights/OrderFunnelAnalysis";
 import PriorityChip from "../InsightsRecommendations/components/PriorityChip";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
-import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
+import PredictedImpactIcon from "../../components/PredictedImpactIcon";
 const ICON_MAP = {
   Critical: "critical",
   "Conversion drop": "trend-down-yellow",
@@ -895,7 +895,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                         {label}
                       </Typography>
                     </Box>
-                    <Box sx={{ display: "flex", flexDirection: "row", gap: "0px" }}>
+                    <Box sx={{ display: "flex", flexDirection: "row", gap: "0px", alignItems: "center", justifyContent: "space-between" }}>
                       <Typography variant="body1Regular" color="text.dark" style={{ width: isTangible ? "70%" : "100%" }}>
                         {description}
                       </Typography>
@@ -927,9 +927,12 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
             <Typography variant="subtitle2SemiBold" color="text.darker">
               Predicted Impact
             </Typography>
-            <AutoAwesomeOutlinedIcon
-              sx={{ fontSize: "20px", color: "success.main" }}
-            />
+            <Box
+              component="span"
+              sx={{ display: "inline-flex", color: "success.main" }}
+            >
+              <PredictedImpactIcon width={14} height={20} />
+            </Box>
           </Box>
           <Box
             sx={{

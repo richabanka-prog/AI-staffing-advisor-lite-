@@ -14,8 +14,26 @@ import {
 } from './styles';
 
 import Icon from '../../../../../components/common/Icon';
+import { LandmarkIcon, JobOutlineIcon } from '../../../../../components/common/icons';
 import Tooltip from '../../../../../components/common/Tooltip';
+import {
+  QuickWinIcon,
+  RiskIcon,
+  WithdrawalIcon,
+  FunnelBottleneckIcon,
+  FocusAreaIcon,
+  RecruiterOverloadIcon,
+} from '../icons';
 import { INSIGHT_TAG_MAP } from "../../../../../pages/PredictiveAnalytics/constants";
+
+const INSIGHT_TAG_ICON_MAP = {
+  QuickWin: QuickWinIcon,
+  Risk: RiskIcon,
+  Withdrawal: WithdrawalIcon,
+  FunnelBottleneck: FunnelBottleneckIcon,
+  FocusArea: FocusAreaIcon,
+  RecruiterOverload: RecruiterOverloadIcon,
+};
 
 const DEFAULT_TAG_STYLE = { bgColor: "#E8EAF6", icon: "info" };
 const METRIC_TOOLTIP_STYLE = {
@@ -28,8 +46,9 @@ const METRIC_TOOLTIP_STYLE = {
 };
 
 const Card = ({ insight, onClick, cardWidth }) => {
-  const tagKey = insight["Tag Focus Value"] || "";
+  const tagKey = insight["Insight Group Value"] || "";
   const tagConfig = INSIGHT_TAG_MAP[tagKey] || DEFAULT_TAG_STYLE;
+  const TagIconComponent = tagConfig.iconSvg ? INSIGHT_TAG_ICON_MAP[tagConfig.iconSvg] : null;
 
   const heading = insight["Heading"] || "";
   const description = insight["Description"] || "";
@@ -37,10 +56,6 @@ const Card = ({ insight, onClick, cardWidth }) => {
   const affectedClients = insight["Affected Clients"] ?? 0;
   const affectedJobs = insight["Affected Orders"] ?? 0;
   const affectedCostCenters = insight["Affected Cost Centers"] ?? 0;
-
-  console.log("insight", insight);
-  console.log("tagKey", tagKey);
-  console.log("tagConfig", tagConfig);
 
   const redirectToDetailedInsightsWithTag = () => {
     onClick?.(insight);
@@ -50,7 +65,11 @@ const Card = ({ insight, onClick, cardWidth }) => {
     <CardContainer $width={cardWidth} onClick={redirectToDetailedInsightsWithTag}>
       <CardHeader>
         <IconChip bgColor={tagConfig.bgColor}>
-          <Icon name={tagConfig.icon} width={20} height={20} />
+          {TagIconComponent ? (
+            <TagIconComponent width={40} height={40} />
+          ) : (
+            <Icon name={tagConfig.icon} width={20} height={20} />
+          )}
         </IconChip>
         <TextBlock>
           <Heading>{heading}</Heading>
@@ -64,7 +83,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
         <MetricsGroup>
           <Tooltip text="Cost centers affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
             <MetricItem>
-              <img src="/li_landmark.svg" alt="" width={16} height={16} />
+              <LandmarkIcon width={16} height={16} />
               <MetricValue>{affectedCostCenters}</MetricValue>
             </MetricItem>
           </Tooltip>
@@ -76,7 +95,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
           </Tooltip>
           <Tooltip text="Jobs affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
             <MetricItem>
-              <img src="/work_outline_24px.svg" alt="" width={18} height={18} />
+              <JobOutlineIcon width={18} height={18} />
               <MetricValue>{affectedJobs}</MetricValue>
             </MetricItem>
           </Tooltip>

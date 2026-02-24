@@ -38,7 +38,7 @@ import PriorityChip from "./components/PriorityChip";
 
 // Tag icons mapping
 export const TAG_ICON_MAP = {
-  "Quick Wins": <CircleCheckBig height={16} width={16} />,
+  "Quick Win": <CircleCheckBig height={16} width={16} />,
   Risk: <TriangleAlert height={16} width={16} />,
   "Funnel Bottleneck": <Filter height={16} width={16} />,
   Withdrawal: <FileInput height={16} width={16} />,
@@ -124,6 +124,7 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
         sx={{
           display: "flex",
           alignItems: "center",
+          justifyContent: "space-between",
           gap: "4px",
           py: "4px",
           px: "8px",

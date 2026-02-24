@@ -42,7 +42,6 @@ export const Section = styled.div`
   display: flex;
   flex-direction: column;
   gap: 32px;
-  max-height: calc(60vh - 0.5rem);
   flex: 1;
   min-width: 220px;
 

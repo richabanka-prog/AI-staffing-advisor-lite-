@@ -41,6 +41,7 @@ import { Box, Switch, Typography } from "@mui/material";
 import Dropdown from "../../../../components/common/Dropdown";
 import AdvancedFilters from "../../components/AdvancedFilters";
 import Loader from "../../../../components/common/Loader";
+import FocusAreaTooltip from "../../components/FocusAreaTooltip";
 
 import {
   buildInsightsPayload,
@@ -57,6 +58,43 @@ import {
 } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
+
+const FOCUS_AREA_TOOLTIPS = {
+  "Order Management":
+    "Portfolio-level order lifecycle actions including untouched, stale, and requirement reviews.",
+  "Untouched Order":
+    "Orders with zero candidate activity requiring immediate sourcing initiation.",
+  "Stale Order":
+    "Orders open 180+ days needing strategic review for recovery or closure decision.",
+  "Funnel Bottleneck":
+    "Candidates stuck at specific stages requiring intervention to unblock progression.",
+  Withdrawal:
+    "High candidate drop-off rate requiring root cause analysis and pipeline replenishment.",
+  Sourcing:
+    "Actions to increase candidate volume or improve sourcing quality and targeting.",
+  Compensation:
+    "Salary transparency or market-rate adjustments needed to improve candidate attraction.",
+  "Client Communication":
+    "Strategic client relationship management to improve processes and set realistic expectations.",
+  "Recruiter Management":
+    "Direct recruiter oversight including coaching, capacity planning, and performance optimization.",
+};
+
+const FOCUS_AREA_TOOLTIPS_RECRUITER = {
+  "Client Communication":
+    "Client engagement required to accelerate approvals, feedback, or expectation alignment.",
+};
+
+const TAB_TOOLTIPS = {
+  "Funnel Bottleneck":
+    "Orders that have candidates stuck at specific funnel stage.",
+  Withdrawal: "Orders with high candidate drop-off.",
+  Risk: "Orders with high likelihood of unfilled positions.",
+  "Quick Win":
+    "Low-risk orders that can be closed quickly with focused attention.",
+  "Recruiter Overload":
+    "Recruiters managing significantly more orders than optimal capacity.",
+};
 
 const ICON_MAP = {
   Critical: "critical",
@@ -126,6 +164,7 @@ const InsightsRecommendations = ({
   const [itemsPerPage, setItemsPerPage] = useState(10);
 
   const focusAreasRef = useRef(null);
+  const insightsBodyRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -394,6 +433,11 @@ const InsightsRecommendations = ({
     selectedPersonaType,
   ]);
 
+  // Scroll insights area to top when page changes (e.g. after clicking pagination)
+  useEffect(() => {
+    insightsBodyRef.current?.scrollTo({ top: 0, behavior: "auto" });
+  }, [currentPage]);
+
   // Open Detailed Insights drawer when open_insight_id is in URL (e.g. from Priority Actions View Details)
   useEffect(() => {
     const openInsightId = searchParams.get("open_insight_id");
@@ -535,37 +579,53 @@ const InsightsRecommendations = ({
           }}
         />
       </TopHeader>
-      <Body>
+      <Body ref={insightsBodyRef}>
         {!isInsightsLoading && filteredInsights?.length === 0 && (
             <>
               <Header>
                 <FiltersContainer>
                   {!!tabs?.length && (
                     <TabsRow>
-                      {tabs.map((tab) => (
-                        <Tab
-                          key={tab.key}
-                          selected={selectedTab === tab.key}
-                          onClick={() => {
-                            setSelectedTab(tab.key);
-                            setSelectedFocusAreas([]);
-                            setImmediateActionsOnly(false);
-                            setSearchParams((prev) => {
-                              const params = new URLSearchParams(prev);
-                              if (tab.key === "All") {
-                                params.delete("tag");
-                              } else {
-                                params.set("tag", tab.key);
-                              }
-                              return params;
-                            });
-                            initialTagRef.current = tab.key === "All" ? null : tab.key;
-                          }}
-                        >
-                          {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
-                          {` (${tab.count})`}
-                        </Tab>
-                      ))}
+                      {tabs.map((tab) => {
+                        const tabButton = (
+                          <Tab
+                            key={tab.key}
+                            selected={selectedTab === tab.key}
+                            onClick={() => {
+                              setSelectedTab(tab.key);
+                              setSelectedFocusAreas([]);
+                              setImmediateActionsOnly(false);
+                              setSearchParams((prev) => {
+                                const params = new URLSearchParams(prev);
+                                if (tab.key === "All") {
+                                  params.delete("tag");
+                                } else {
+                                  params.set("tag", tab.key);
+                                }
+                                return params;
+                              });
+                              initialTagRef.current =
+                                tab.key === "All" ? null : tab.key;
+                            }}
+                          >
+                            {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                            {` (${tab.count})`}
+                          </Tab>
+                        );
+                        return TAB_TOOLTIPS[tab.key] ? (
+                          <FocusAreaTooltip
+                            key={tab.key}
+                            title={
+                              INSIGHT_TAG_MAP[tab.label]?.label || tab.label
+                            }
+                            description={TAB_TOOLTIPS[tab.key]}
+                          >
+                            {tabButton}
+                          </FocusAreaTooltip>
+                        ) : (
+                          tabButton
+                        );
+                      })}
                     </TabsRow>
                   )}
                 </FiltersContainer>
@@ -605,30 +665,46 @@ const InsightsRecommendations = ({
               <FiltersContainer>
                 {!!tabs?.length && (
                   <TabsRow>
-                    {tabs.map((tab) => (
-                      <Tab
-                        key={tab.key}
-                        selected={selectedTab === tab.key}
-                        onClick={() => {
-                          setSelectedTab(tab.key);
-                          setSelectedFocusAreas([]);
-                          setImmediateActionsOnly(false);
-                          setSearchParams((prev) => {
-                            const params = new URLSearchParams(prev);
-                            if (tab.key === "All") {
-                              params.delete("tag");
-                            } else {
-                              params.set("tag", tab.key);
-                            }
-                            return params;
-                          });
-                          initialTagRef.current = tab.key === "All" ? null : tab.key;
-                        }}
-                      >
-                        {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
-                        {` (${tab.count})`}
-                      </Tab>
-                    ))}
+                    {tabs.map((tab) => {
+                      const tabButton = (
+                        <Tab
+                          key={tab.key}
+                          selected={selectedTab === tab.key}
+                          onClick={() => {
+                            setSelectedTab(tab.key);
+                            setSelectedFocusAreas([]);
+                            setImmediateActionsOnly(false);
+                            setSearchParams((prev) => {
+                              const params = new URLSearchParams(prev);
+                              if (tab.key === "All") {
+                                params.delete("tag");
+                              } else {
+                                params.set("tag", tab.key);
+                              }
+                              return params;
+                            });
+                            initialTagRef.current =
+                              tab.key === "All" ? null : tab.key;
+                          }}
+                        >
+                          {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                          {` (${tab.count})`}
+                        </Tab>
+                      );
+                      return TAB_TOOLTIPS[tab.key] ? (
+                        <FocusAreaTooltip
+                          key={tab.key}
+                          title={
+                            INSIGHT_TAG_MAP[tab.label]?.label || tab.label
+                          }
+                          description={TAB_TOOLTIPS[tab.key]}
+                        >
+                          {tabButton}
+                        </FocusAreaTooltip>
+                      ) : (
+                        tabButton
+                      );
+                    })}
                   </TabsRow>
                 )}
                 {selectedPersonaType === "ta_lead" && (
@@ -667,15 +743,40 @@ const InsightsRecommendations = ({
                           )}
                           <FocusAreasChipsContainer ref={focusAreasRef}>
                             {uniqueFocusAreas.map((focusArea) => (
-                              <FocusAreaChip
+                              <span
                                 key={focusArea}
-                                selected={selectedFocusAreas.includes(focusArea)}
-                                onClick={() => handleFocusAreaClick(focusArea)}
+                                style={{ flexShrink: 0 }}
                               >
-                                {INSIGHT_TAG_MAP[focusArea]?.label || focusArea} 
-                                ({focusAreasWithCount.get(focusArea) ?? 0})
-                                <Icon name="info" height={14} width={14} />
-                              </FocusAreaChip>
+                                <FocusAreaTooltip
+                                  title={
+                                    (FOCUS_AREA_TOOLTIPS[focusArea] ||
+                                      FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea])
+                                      ? INSIGHT_TAG_MAP[focusArea]?.label ||
+                                        focusArea
+                                      : undefined
+                                  }
+                                  description={
+                                    focusArea === "Client Communication" &&
+                                    selectedPersonaType === "recruiter"
+                                      ? FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea]
+                                      : FOCUS_AREA_TOOLTIPS[focusArea] || undefined
+                                  }
+                                >
+                                  <FocusAreaChip
+                                    selected={selectedFocusAreas.includes(
+                                      focusArea
+                                    )}
+                                    onClick={() =>
+                                      handleFocusAreaClick(focusArea)
+                                    }
+                                  >
+                                    {INSIGHT_TAG_MAP[focusArea]?.label ||
+                                      focusArea}{" "}
+                                    ({focusAreasWithCount.get(focusArea) ?? 0})
+                                    <Icon name="info" height={14} width={14} />
+                                  </FocusAreaChip>
+                                </FocusAreaTooltip>
+                              </span>
                             ))}
                           </FocusAreasChipsContainer>
                           {canScrollRight && (
@@ -766,6 +867,11 @@ const InsightsRecommendations = ({
                   ]}
                   selected={{ value: itemsPerPage, label: `${itemsPerPage}` }}
                   onChange={(option) => handleItemsPerPageChange(option.value)}
+                  customOptionsContainerStyle={{
+                    bottom: "100%",
+                    top: "auto",
+                    marginBottom: "8px",
+                  }}
                 />
               </ItemsPerPage>
               <PaginationInfo>
