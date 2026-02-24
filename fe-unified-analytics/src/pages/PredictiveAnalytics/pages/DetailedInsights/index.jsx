@@ -362,68 +362,102 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
           <Box
             sx={{
               display: "flex",
-              flexDirection: "column",
-              gap: "20px",
+              justifyContent: "space-between",
+              alignItems: "center",
+              padding: "16px 32px 16px 16px",
               backgroundColor: "#ffffff",
-              padding: "16px",
               borderRadius: "8px",
+              border: "1px solid #E2E8F0",
             }}
           >
-            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <Box sx={{ display: "flex", gap: "12px", alignItems: "center" }}>
-                <Avatar
-                  sx={{
-                    backgroundColor: "primary.lighter",
-                    height: "40px",
-                    width: "40px",
-                  }}
-                >
-                  <Typography variant="body1Medium" color="primary.main">
-                    {getInitials(data.Entity)}
-                  </Typography>
-                </Avatar>
-                <Typography variant="subtitle2SemiBold" color="text.darker">
-                  {data.Entity}
-                </Typography>
-                <BandwidthChip type={data.recruiter_bandwidth}>
-                  <Typography variant="body2Medium">
-                    {data.recruiter_bandwidth}
-                  </Typography>
-                </BandwidthChip>
-                <PriorityChip insightPriority={data.Priority} />
-              </Box>
-              <OrdersAffected>
-                <OrdersText>
-                  {data.affected_orders}/{data["Total Orders"]} Orders Affected
-                </OrdersText>
-                <ProgressBar>
-                  <ProgressFill
-                    percentage={
-                      (data.affected_orders / data["Total Orders"]) * 100
-                    }
-                  />
-                </ProgressBar>
-              </OrdersAffected>
-            </Box>
-            <Typography variant="body1Regular" color="text.main">
-              {data.Title}
-            </Typography>
-            <Box sx={{ display: "flex", gap: "8px" }}>
-              <TagWithIcon>
-                {TAG_ICON_MAP[data.tag] ?? null}
-                <Typography variant="body2Medium" color="text.dark">
-                  {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
-                </Typography>
-              </TagWithIcon>
-              <FocusAreasList>
-                {focusAreas?.map((focusArea) => (
-                  <FocusAreaItem key={focusArea}>
-                    <Typography variant="body2Medium" color="text.darker">
-                      {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+            <Box sx={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+              <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: "24px" }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <Avatar
+                      sx={{
+                        backgroundColor: "primary.lighter",
+                        height: "32px",
+                        width: "32px",
+                        fontSize: "14px",
+                        fontWeight: 500,
+                      }}
+                    >
+                      <Typography variant="body2Medium" color="primary.main">
+                        {getInitials(data.Entity)}
+                      </Typography>
+                    </Avatar>
+                    <Typography sx={{ color: "#1A202C", fontSize: "16px", fontWeight: 600, lineHeight: "24px" }}>
+                      {data.Entity}
                     </Typography>
-                  </FocusAreaItem>
-                ))}
-              </FocusAreasList>
+                  </Box>
+                  <BandwidthChip type={data.recruiter_bandwidth}>
+                    <Typography variant="body2Medium">{data.recruiter_bandwidth}</Typography>
+                  </BandwidthChip>
+                  <PriorityChip insightPriority={data.Priority} />
+                </Box>
+                <Typography sx={{ color: "#718096", fontSize: "14px", fontWeight: 400, lineHeight: "20px" }}>
+                  {data.Title}
+                </Typography>
+              </Box>
+              <Box sx={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+                <TagWithIcon>
+                  {TAG_ICON_MAP[data.tag] ?? null}
+                  <Typography variant="body2Medium" color="text.dark">
+                    {INSIGHT_TAG_MAP[data.tag]?.label || data.tag}
+                  </Typography>
+                </TagWithIcon>
+                <Box component="span" sx={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                  {focusAreas?.map((focusArea, index) => (
+                    <Box component="span" key={focusArea} sx={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                      {index > 0 && (
+                        <Box
+                          component="span"
+                          sx={{
+                            width: "8px",
+                            height: "8px",
+                            borderRadius: "9999px",
+                            backgroundColor: "#718096",
+                          }}
+                        />
+                      )}
+                      <Typography sx={{ color: "#1A202C", fontSize: "14px", fontWeight: 400, lineHeight: "20px" }}>
+                        {INSIGHT_TAG_MAP[focusArea]?.label || focusArea}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+            </Box>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: "8px", minWidth: "120px", alignSelf: "stretch", justifyContent: "center" }}>
+              <OrdersText
+                style={{
+                  textAlign: "right",
+                  width: "100%",
+                  fontSize: "12px",
+                  fontWeight: 400,
+                }}
+              >
+                {data.affected_orders}/{data["Total Orders"]} Orders affected
+              </OrdersText>
+              <Box
+                sx={{
+                  alignSelf: "stretch",
+                  height: "6px",
+                  backgroundColor: "#E8EAF6",
+                  borderRadius: "100px",
+                  overflow: "hidden",
+                }}
+              >
+                <Box
+                  sx={{
+                    height: "100%",
+                    width: `${(data.affected_orders / data["Total Orders"]) * 100}%`,
+                    backgroundColor: "#D32F2F",
+                    borderRadius: "100px",
+                  }}
+                />
+              </Box>
             </Box>
           </Box>
         )}

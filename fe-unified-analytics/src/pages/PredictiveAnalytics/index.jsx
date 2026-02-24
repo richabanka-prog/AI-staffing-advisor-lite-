@@ -403,7 +403,7 @@ const PredictiveAnalytics = () => {
       <PredictiveAnalyticsContainer>
         {!isDetailedInsightsOpen && !isSettings && (
           <>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", width: "100%" }}>
               <Subheader
                 title={PREDICTIVE_ANALYTICS_IDENTIFIERS.label}
                 showSaveSchedule={false}
@@ -413,6 +413,19 @@ const PredictiveAnalytics = () => {
                 <PersonOutlineOutlinedIcon style={{ fontSize: '16px', color: "#3D4759" }} />
                 <span style={{ fontSize: '14px', fontWeight: '500', color: "#3D4759" }}>{PersonalLabel}</span>
               </div>
+              {activeTab?.route === PREDICTIVE_ANALYTICS_OVERVIEW_ROUTE_IDENTIFIER &&
+                clientDateRange?.[0]?.["Max Date"] && (
+                  <div style={{ marginLeft: "auto", fontSize: "14px", display: "flex", alignItems: "center", gap: "4px" }}>
+                    <span style={{ fontWeight: 400 }}>Last updated on: </span>
+                    <span style={{ fontWeight: 500 }}>
+                      {new Date(clientDateRange[0]["Max Date"]).toLocaleDateString(undefined, {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </span>
+                  </div>
+                )}
             </div>
             <TabsContainer>
               <TabsWrapper>
