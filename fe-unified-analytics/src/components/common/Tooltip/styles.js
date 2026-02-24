@@ -96,7 +96,7 @@ export const Box = styled.div`
 
     &::after{
         position: absolute;
-        left: calc(50% - 4.5px);
+        left: var(--arrowLeft, calc(50% - 4.5px));
         top: 100%;
         content: '';
         width: 1px;
