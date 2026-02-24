@@ -1,5 +1,6 @@
 import { GLOBAL_FILTER_KEYS } from "../../../../constants/AppConstants";
 import { PRIORITY_COLOR_MAP } from "../../constants";
+import { INSIGHTS_AND_RECOMMENDATIONS_CONFIG_MAP } from "./apiBuilders";
 
 const priorityFilterOption = () => ({
   id: 4,
@@ -377,4 +378,47 @@ export const buildSuggestionsPayload = ({ filters }) => {
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: filters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]
     }
   }
+}
+
+// Widget-based data fetching helpers
+export const INSIGHTS_WIDGETS_CONFIG_MAP = {
+  [INSIGHTS_AND_RECOMMENDATIONS_CONFIG_MAP.identifierKey]: INSIGHTS_AND_RECOMMENDATIONS_CONFIG_MAP,
+};
+
+export const getInsightsWidget = (apiDashboards) => {
+  const insightsDashboard = apiDashboards?.predictiveAnalytics?.insights || [];
+  
+  if (!insightsDashboard.length) return null;
+  
+  const widget = insightsDashboard.find((w) =>
+    w.widgetId?.startsWith("predictive_analytics_insights_and_recommendation")
+  );
+  
+  if (!widget) return null;
+  
+  const identifier = widget.widgetId?.replace(/_pre_prod$/, "");
+  const config = INSIGHTS_WIDGETS_CONFIG_MAP[identifier];
+  
+  if (!config) return null;
+  
+  return {
+    ...widget,
+    ...config,
+    widgetId: widget.widgetId,
+  };
+};
+
+export const buildInsightsWidgetPayload = ({ filters, widget, enabled = true }) => {
+  if (!widget) return null;
+  
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters;
+  const payload = widget.buildPayload({ filters: filtersWithoutDb });
+  const queryKey = widget.buildQueryKey({ filters: filtersWithoutDb });
+  
+  return {
+    queryKey,
+    payload,
+    apiIdentifier: widget.widgetId,
+    enabled,
+  };
 }

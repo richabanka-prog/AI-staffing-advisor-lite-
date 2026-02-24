@@ -5,6 +5,7 @@ export { QUICK_INSIGHTS_CONFIG_MAP } from "./QuickInsights";
 export { JOB_HEALTH_DISTRIBUTION_CONFIG_MAP } from "./JobHealthDistribution";
 export { REGION_HEALTH_DISTRIBUTION_CONFIG_MAP } from "./RegionHealthDistribution";
 export { RECRUITER_CAPACITY_CONFIG_MAP } from "./RecruiterCapacity";
+export { DATE_RANGE_CONFIG_MAP } from "./DateRange";
 
 
 

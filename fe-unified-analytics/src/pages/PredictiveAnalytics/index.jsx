@@ -45,11 +45,9 @@ import {
   PREDICTIVE_ANALYTICS_IDENTIFIERS
 } from "../../constants/AppConstants";
 import {
-  useFetchPredictiveAnalyticsDateRange,
   useFetchPredictiveAnalyticsSuggestions,
 } from "../../api/predictiveAnalytics";
 import {
-  buildDateRangePayload,
   buildSuggestionsPayload,
   getAdvancedFilterOptions,
 } from "./pages/Analytics/helpers";
@@ -127,11 +125,32 @@ const PredictiveAnalytics = () => {
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
-  const {
-    data: { data: { data: clientDateRange = [] } = {} } = {},
-    isPending: isDateRangeLoading
-  } =
-    useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
+  const dateRangeWidget = useMemo(() => {
+    return getDateRangeWidget(apiDashboards);
+  }, [apiDashboards]);
+
+  const dateRangeWidgetPayload = useMemo(() => {
+    return buildDateRangeWidgetPayload({
+      filters: globalFilters,
+      widget: dateRangeWidget,
+      enabled: !!dateRangeWidget,
+    });
+  }, [globalFilters, dateRangeWidget]);
+
+  const { data: dateRangeResponse, isLoading: isDateRangeLoading } =
+    useFetchPredictiveAnalyticsWidgetData(dateRangeWidgetPayload);
+
+  const clientDateRange = useMemo(() => {
+    const data = dateRangeResponse?.data?.data || [];
+    if (data.length && typeof data[0] === "string") {
+      try {
+        return JSON.parse(data[0]);
+      } catch {
+        return data;
+      }
+    }
+    return data;
+  }, [dateRangeResponse]);
 
   // Find manager/recruiter data widgets from apiDashboards
   const dataWidgets = useMemo(() => {

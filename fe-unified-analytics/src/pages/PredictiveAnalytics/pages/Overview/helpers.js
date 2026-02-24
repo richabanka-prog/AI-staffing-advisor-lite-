@@ -25,6 +25,7 @@ import {
   QUICK_INSIGHTS_CONFIG_MAP,
   MANAGER_QUICK_INSIGHTS_CONFIG_MAP,
   ALL_ORDERS_CONFIG_MAP,
+  DATE_RANGE_CONFIG_MAP,
 } from "./apiBuilders";
 import { MANAGER_DATA_CONFIG_MAP } from "./apiBuilders/ManagerBuilders/ManagerData";
 import { RECRUITER_DATA_CONFIG_MAP } from "./apiBuilders/RecruiterBuilder/RecruiterData";
@@ -71,6 +72,9 @@ export const WIDGETS_CONFIG_MAP = {
   // Manager and Recruiter Data
   [MANAGER_DATA_CONFIG_MAP.identifierKey]: MANAGER_DATA_CONFIG_MAP,
   [RECRUITER_DATA_CONFIG_MAP.identifierKey]: RECRUITER_DATA_CONFIG_MAP,
+
+  // Date Range
+  [DATE_RANGE_CONFIG_MAP.identifierKey]: DATE_RANGE_CONFIG_MAP,
 }
 export const getLocalFilters = () => {
   return {
@@ -83,7 +87,9 @@ export const getOrderedWidgets = (widgets) => {
   const filteredWidgets = widgets
     .filter(widget => {
       const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
-      return !!map
+      if (!map) return false
+      const config = WIDGETS_CONFIG_MAP[map]
+      return !!config?.Component
     })
   const orderedWidgets = [
     ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
@@ -132,3 +138,44 @@ export const buildPayload = ({
 
   return payload;
 }
+
+export const getDateRangeWidget = (apiDashboards) => {
+  const overview = apiDashboards?.predictiveAnalytics?.overview || [];
+  const dateRangeWidget = overview.find((w) =>
+    w.widgetId?.startsWith("predictive_analytics_date_range")
+  );
+
+  if (!dateRangeWidget) return null;
+
+  const identifier = dateRangeWidget.widgetId?.replace(/_pre_prod$/, "");
+  const config = WIDGETS_CONFIG_MAP[identifier] || WIDGETS_CONFIG_MAP["predictive_analytics_date_range"];
+
+  if (!config) return null;
+
+  return {
+    ...dateRangeWidget,
+    ...config,
+  };
+};
+
+export const buildDateRangeWidgetPayload = ({ filters, widget, enabled = true }) => {
+  if (!widget) {
+    return {
+      queryKey: ["date_range_disabled"],
+      payload: null,
+      apiIdentifier: null,
+      enabled: false,
+    };
+  }
+
+  const { dashboardId, filterId, ...filtersWithoutDb } = filters;
+  const payload = widget?.buildPayload?.({ filters: filtersWithoutDb });
+  const queryKey = widget?.buildQueryKey?.({ filters: filtersWithoutDb });
+
+  return {
+    queryKey,
+    payload,
+    apiIdentifier: widget?.widgetId,
+    enabled: enabled && !!payload,
+  };
+};

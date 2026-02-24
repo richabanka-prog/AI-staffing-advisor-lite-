@@ -44,17 +44,18 @@ import Loader from "../../../../components/common/Loader";
 import FocusAreaTooltip from "../../components/FocusAreaTooltip";
 
 import {
-  buildInsightsPayload,
   getAdvancedFilterOptions,
   filterInsights,
   buildSuggestionsPayload,
   insightHasImmediateAction,
+  getInsightsWidget,
+  buildInsightsWidgetPayload,
 } from "./helpers";
 import { INSIGHT_TAG_MAP, PRIORITY_COLOR_MAP } from "../../constants";
-import { useGlobalFiltersStore } from "../../../../stores/global";
+import { useGlobalFiltersStore, useGlobalDataStore } from "../../../../stores/global";
 import {
-  useFetchInsightsAndRecommendations,
   useFetchPredictiveAnalyticsSuggestions,
+  useFetchPredictiveAnalyticsWidgetData,
 } from "../../../../api/predictiveAnalytics";
 import Mixpanel from "../../../../services/MixPanel";
 import EmptyStateWithSVG from "../../components/EmptyStateWithSVG";
@@ -131,16 +132,12 @@ const InsightsRecommendations = ({
       globalFilters: state.globalFilters,
     })),
   );
-  console.log("insightsRecommendations", {
-    insight,
-    onDetailedInsights,
-    selectedView,
-    onSelectedViewChange,
-    onAdvancedFiltersChange,
-    advancedFilters,
-    selectedPersonaType,
-    selectedPersona,
-  });
+
+  const { dashboards } = useGlobalDataStore(
+    useShallow((state) => ({
+      dashboards: state.dashboards,
+    })),
+  );
   const [selectedTab, setSelectedTab] = useState("All");
   const [sortOnPriority, setSortOnPriority] = useState(true);
   const [insightFromOverview, setInsightFromOverview] = useState(null);
@@ -194,24 +191,47 @@ const InsightsRecommendations = ({
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
-  // Build persona-specific payload
-  const insightsPayload = useMemo(() => {
-    return buildInsightsPayload({
-      filters: globalFilters,
-      personaType: selectedPersonaType,
-      managerId:
-        selectedPersonaType === "manager" ? selectedPersona?.id : undefined,
-      recruiterId:
-        selectedPersonaType === "recruiter" ? selectedPersona?.id : undefined,
-    });
+  // Get the insights widget from apiDashboards
+  const insightsWidget = useMemo(() => {
+    return getInsightsWidget(apiDashboards);
+  }, [apiDashboards]);
+
+  // Build combined filters with persona info
+  const combinedFilters = useMemo(() => {
+    const filters = { ...globalFilters };
+
+    if (selectedPersonaType === "manager" && selectedPersona?.id) {
+      filters.managerId = selectedPersona.id;
+    }
+    if (selectedPersonaType === "recruiter" && selectedPersona?.id) {
+      filters.recruiterId = selectedPersona.id;
+    }
+
+    return filters;
   }, [globalFilters, selectedPersonaType, selectedPersona]);
 
-  const {
-    data: { data: { data: insights = [] } = {} } = {},
-    isLoading: isInsightsLoading,
-  } = useFetchInsightsAndRecommendations(insightsPayload);
+  // Build widget payload
+  const widgetPayload = useMemo(() => {
+    return buildInsightsWidgetPayload({
+      filters: combinedFilters,
+      widget: insightsWidget,
+      enabled: !!insightsWidget,
+    });
+  }, [combinedFilters, insightsWidget]);
 
-  console.log("insights", { insights, insightsPayload });
+  // Fetch insights using the widget API
+  const {
+    data: insightsResponse,
+    isLoading: isInsightsLoading,
+  } = useFetchPredictiveAnalyticsWidgetData(widgetPayload);
+
+  // Parse the response data
+  const insights = useMemo(() => {
+    const data = insightsResponse?.data?.data || [];
+    return data;
+  }, [insightsResponse]);
+
+  console.log("insights", { insights, widgetPayload, insightsWidget });
 
   const advancedFilterOptions = useMemo(() => {
     return getAdvancedFilterOptions(
@@ -581,84 +601,84 @@ const InsightsRecommendations = ({
       </TopHeader>
       <Body ref={insightsBodyRef}>
         {!isInsightsLoading && filteredInsights?.length === 0 && (
-            <>
-              <Header>
-                <FiltersContainer>
-                  {!!tabs?.length && (
-                    <TabsRow>
-                      {tabs.map((tab) => {
-                        const tabButton = (
-                          <Tab
-                            key={tab.key}
-                            selected={selectedTab === tab.key}
-                            onClick={() => {
-                              setSelectedTab(tab.key);
-                              setSelectedFocusAreas([]);
-                              setImmediateActionsOnly(false);
-                              setSearchParams((prev) => {
-                                const params = new URLSearchParams(prev);
-                                if (tab.key === "All") {
-                                  params.delete("tag");
-                                } else {
-                                  params.set("tag", tab.key);
-                                }
-                                return params;
-                              });
-                              initialTagRef.current =
-                                tab.key === "All" ? null : tab.key;
-                            }}
-                          >
-                            {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
-                            {` (${tab.count})`}
-                          </Tab>
-                        );
-                        return TAB_TOOLTIPS[tab.key] ? (
-                          <FocusAreaTooltip
-                            key={tab.key}
-                            title={
-                              INSIGHT_TAG_MAP[tab.label]?.label || tab.label
-                            }
-                            description={TAB_TOOLTIPS[tab.key]}
-                          >
-                            {tabButton}
-                          </FocusAreaTooltip>
-                        ) : (
-                          tabButton
-                        );
-                      })}
-                    </TabsRow>
-                  )}
-                </FiltersContainer>
-              </Header>
-              <RecruiterEmptyContent>
-                <EmptyStateWithSVG
-                  text="No Insights and recommendations to show here"
-                  subtext="Looks like there are currently no insights available for your orders. Check back later for updates!"
+          <>
+            <Header>
+              <FiltersContainer>
+                {!!tabs?.length && (
+                  <TabsRow>
+                    {tabs.map((tab) => {
+                      const tabButton = (
+                        <Tab
+                          key={tab.key}
+                          selected={selectedTab === tab.key}
+                          onClick={() => {
+                            setSelectedTab(tab.key);
+                            setSelectedFocusAreas([]);
+                            setImmediateActionsOnly(false);
+                            setSearchParams((prev) => {
+                              const params = new URLSearchParams(prev);
+                              if (tab.key === "All") {
+                                params.delete("tag");
+                              } else {
+                                params.set("tag", tab.key);
+                              }
+                              return params;
+                            });
+                            initialTagRef.current =
+                              tab.key === "All" ? null : tab.key;
+                          }}
+                        >
+                          {INSIGHT_TAG_MAP[tab.label]?.label || tab.label}
+                          {` (${tab.count})`}
+                        </Tab>
+                      );
+                      return TAB_TOOLTIPS[tab.key] ? (
+                        <FocusAreaTooltip
+                          key={tab.key}
+                          title={
+                            INSIGHT_TAG_MAP[tab.label]?.label || tab.label
+                          }
+                          description={TAB_TOOLTIPS[tab.key]}
+                        >
+                          {tabButton}
+                        </FocusAreaTooltip>
+                      ) : (
+                        tabButton
+                      );
+                    })}
+                  </TabsRow>
+                )}
+              </FiltersContainer>
+            </Header>
+            <RecruiterEmptyContent>
+              <EmptyStateWithSVG
+                text="No Insights and recommendations to show here"
+                subtext="Looks like there are currently no insights available for your orders. Check back later for updates!"
+              />
+            </RecruiterEmptyContent>
+            <PaginationContainer>
+              <ItemsPerPage>
+                Items per page:
+                <Dropdown
+                  idKey="value"
+                  valueKey="label"
+                  options={[{ value: 0, label: "0" }]}
+                  selected={{ value: 0, label: "0" }}
+                  onChange={() => { }}
                 />
-              </RecruiterEmptyContent>
-              <PaginationContainer>
-                <ItemsPerPage>
-                  Items per page:
-                  <Dropdown
-                    idKey="value"
-                    valueKey="label"
-                    options={[{ value: 0, label: "0" }]}
-                    selected={{ value: 0, label: "0" }}
-                    onChange={() => {}}
-                  />
-                </ItemsPerPage>
-                <PaginationInfo>1 of 1</PaginationInfo>
-                <PaginationControls>
-                  <PaginationButton disabled>
-                    <Icon name="arrow-left" height={14} width={14} />
-                  </PaginationButton>
-                  <PaginationButton disabled>
-                    <Icon name="arrow-right" height={14} width={14} />
-                  </PaginationButton>
-                </PaginationControls>
-              </PaginationContainer>
-            </>
-          )}
+              </ItemsPerPage>
+              <PaginationInfo>1 of 1</PaginationInfo>
+              <PaginationControls>
+                <PaginationButton disabled>
+                  <Icon name="arrow-left" height={14} width={14} />
+                </PaginationButton>
+                <PaginationButton disabled>
+                  <Icon name="arrow-right" height={14} width={14} />
+                </PaginationButton>
+              </PaginationControls>
+            </PaginationContainer>
+          </>
+        )}
         {!isInsightsLoading && !!insights?.length && (
           <>
             <Header>
@@ -752,12 +772,12 @@ const InsightsRecommendations = ({
                                     (FOCUS_AREA_TOOLTIPS[focusArea] ||
                                       FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea])
                                       ? INSIGHT_TAG_MAP[focusArea]?.label ||
-                                        focusArea
+                                      focusArea
                                       : undefined
                                   }
                                   description={
                                     focusArea === "Client Communication" &&
-                                    selectedPersonaType === "recruiter"
+                                      selectedPersonaType === "recruiter"
                                       ? FOCUS_AREA_TOOLTIPS_RECRUITER[focusArea]
                                       : FOCUS_AREA_TOOLTIPS[focusArea] || undefined
                                   }
