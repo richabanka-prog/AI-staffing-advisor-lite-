@@ -905,6 +905,7 @@ const Reports = ({
   const isClientReportsDisabled = useMemo(() => {
     const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "", [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "" } = globalFilters || {};
     if (clientId) return false;
+    if (selectedTab === CAMPAIGN_REPORT_TITLE) return false;
     const isManagedServiceAccount = accountId === MANAGED_SERVICE_ACCOUNT_ID;
     return selectedTab === EVENT_REPORT_TITLE || isManagedServiceAccount;
   }, [globalFilters, selectedTab]);
