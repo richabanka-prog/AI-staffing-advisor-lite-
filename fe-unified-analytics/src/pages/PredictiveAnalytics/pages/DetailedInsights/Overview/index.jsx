@@ -34,6 +34,7 @@ import { TextContainer, TopCol, TopDivider, TopRow } from "../styles";
 import Icon from "../../../../../components/common/Icon";
 import { Typography } from "@mui/material";
 import JobOutlineIcon from "../../../../../components/common/icons/JobOutlineIcon";
+import { LandmarkIcon } from "../../../../../components/common/icons";
 
 const Overview = ({
   insight,

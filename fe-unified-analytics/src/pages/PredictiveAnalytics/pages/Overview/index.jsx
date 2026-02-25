@@ -238,9 +238,11 @@ const Overview = ({
 
     // Default: TA Lead View
     if (!isLoading && !!widgets?.length) {
+      // Filter out negative rows for rendering (those are data-only widgets)
+      const renderableWidgets = widgets.filter(row => row?.[0]?.widgetPosition?.row >= 0);
       return (
         <TALeadView
-          widgets={widgets}
+          widgets={renderableWidgets}
           loaders={loaders}
           widgetDataMap={widgetDataMap}
           configs={configs}

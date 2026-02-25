@@ -93,7 +93,7 @@ const TALeadView = ({
   return (
     <TALeadViewContainer>
         <Row>
-          {widgets?.[0]?.slice(2, 3)?.map((widget) =>
+          {widgets?.[0]?.slice(2, 3)?.filter(w => w.Component)?.map((widget) =>
             loaders[widget.widgetId] ? (
               Load(3, widget.widgetId, { minHeight: "200px" })
             ) : (
@@ -144,7 +144,7 @@ const TALeadView = ({
         )}
         <ColumnsWrapper>
           <LeftColumn>
-            {widgets?.[1]?.filter((w) => !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER) && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+            {widgets?.[1]?.filter((w) => w.Component && !w.widgetId?.includes(QUICK_INSIGHTS_IDENTIFIER) && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
               loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { minHeight: "520px" })
               ) : (
@@ -170,7 +170,7 @@ const TALeadView = ({
                 </SkeletonContainer>
               )
             )}
-            {widgets?.[2]?.filter((w) => !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+            {widgets?.[2]?.filter((w) => w.Component && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
               loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { minHeight: "488px" })
               ) : (
@@ -212,7 +212,7 @@ const TALeadView = ({
             </HealthTabsCard>
           </LeftColumn>
           <RightColumn>
-            {widgets?.[0]?.slice(3)?.filter((w) => !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
+            {widgets?.[0]?.slice(3)?.filter((w) => w.Component && !w.widgetId?.includes(TIME_PROBABILITY_IDENTIFIER))?.map((widget) =>
               loaders[widget.widgetId] ? (
                 Load(1, widget.widgetId, { height: "100%" })
               ) : (

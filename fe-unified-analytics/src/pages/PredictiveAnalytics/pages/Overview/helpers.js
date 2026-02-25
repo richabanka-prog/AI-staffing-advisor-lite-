@@ -87,9 +87,7 @@ export const getOrderedWidgets = (widgets) => {
   const filteredWidgets = widgets
     .filter(widget => {
       const map = Object.keys(WIDGETS_CONFIG_MAP).find(key => widget.widgetId.startsWith(key))
-      if (!map) return false
-      const config = WIDGETS_CONFIG_MAP[map]
-      return !!config?.Component
+      return !!map
     })
   const orderedWidgets = [
     ...new Set(filteredWidgets.map(widget => widget.widgetPosition.row))
