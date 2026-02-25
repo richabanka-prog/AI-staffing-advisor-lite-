@@ -99,6 +99,7 @@ import {
   MIXPANEL_ATTRIBUTES_KEY,
   COMMON_GLOBAL_FILTERS,
   PROGRAMMATIC_IDENTIFIERS,
+  MANAGED_SERVICE_ACCOUNT_ID,
 } from '../../constants/AppConstants';
 import { parseFilterExpressions, toFilterExpression } from "../../utils/helpers"
 import { formatDate, parseDateToCurrentTimezone } from "../../utils/dateHelpers"
@@ -902,8 +903,12 @@ const Reports = ({
   }, isDownloadInQueue ? 1000 : null);
 
   const isClientReportsDisabled = useMemo(() => {
-    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "" } = globalFilters || {};
-    return !clientId
+    const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "", [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "" } = globalFilters || {};
+    const isManagedServiceAccount = accountId === MANAGED_SERVICE_ACCOUNT_ID;
+    if (!clientId && selectedTab !== EVENT_REPORT_TITLE) {
+      return isManagedServiceAccount;
+    }
+    return !clientId;
   }, [globalFilters]);
 
   const tabsDropdownOptions = useMemo(() => {

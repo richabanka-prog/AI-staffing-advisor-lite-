@@ -30,6 +30,11 @@ export const CAREER_SITE_REPORT_TITLE = "Career Site Overview"
 export const CRM_REPORT_TITLE = "CRM Overview"
 export const SOCIAL_ANALYTICS_REPORT_TITLE = "Social Analytics"
 
+const CAMPAIGN_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
+const JOB_PERFORMANCE_REPORT_DISABLED_TEXT = "Select the instance and client to enable the job performance report"
+const EVENT_REPORT_DISABLED_TEXT = "Select the instance and client to enable the event report"
+const EXPANSIONS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the expansions report"
+const TOTAL_STATS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the non-joveo stats report"
 const SOCIAL_ANALYTICS_REPORT_DISABLED_TEXT = "Select the instance and client to enable the social analytics report"
 
 export const REPORTS_TABS_SELECTED_LS_KEY = "reportsTabsSelected"
@@ -48,6 +53,7 @@ export const REPORTS_TABS = [
     redirect: CAMPAIGN_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${CAMPAIGN_PERFORMANCE_REPORT_ROUTE}`,
     group: "Programmatic",
+    disabledText: CAMPAIGN_PERFORMANCE_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "campaign_performance"
   },
@@ -56,6 +62,7 @@ export const REPORTS_TABS = [
     redirect: JOB_PERFORMANCE_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${JOB_PERFORMANCE_REPORT_ROUTE}`,
     group: "Programmatic",
+    disabledText: JOB_PERFORMANCE_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "job_performance",
   },
@@ -72,6 +79,7 @@ export const REPORTS_TABS = [
     redirect: EXPANSIONS_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${EXPANSIONS_REPORT_ROUTE}`,
     group: "Programmatic",
+    disabledText: EXPANSIONS_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "expansions"
   },
@@ -80,6 +88,7 @@ export const REPORTS_TABS = [
     redirect: EVENT_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${EVENT_REPORT_ROUTE}`,
     group: "Programmatic",
+    disabledText: EVENT_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "event"
   },
@@ -88,6 +97,7 @@ export const REPORTS_TABS = [
     redirect: TOTAL_STATS_REPORT_ROUTE_IDENTIFIER,
     route: `/reports/${TOTAL_STATS_REPORT_ROUTE}`,
     group: "Programmatic",
+    disabledText: TOTAL_STATS_REPORT_DISABLED_TEXT,
     productKey: PROGRAMMATIC_IDENTIFIERS.productKey,
     identifier: "non_joveo_stats"
 
@@ -633,7 +643,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
       { name: "CTA (%)", key: "CTA (%)" },
       { name: "Apply starts", key: "Apply starts" },
       { name: "Average apply time (minute)", key: "Average apply time (minute)" },
-      { name: "CTAS", key: "CTAS" },
+      { name: "CTAS (%)", key: "CTAS (%)" },
     ],
   },
   {
@@ -648,7 +658,7 @@ export const CAMPAIGN_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Hires", key: "Hires" },
       { name: "CPH", key: "CPH" },
-      { name: "ATH", key: "ATH" },
+      { name: "ATH (%)", key: "ATH (%)" },
       { name: "Average time to hire (days)", key: "Average time to hire (days)" }
     ]
   },
@@ -690,7 +700,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
       { name: "CTA (%)", key: "CTA (%)" },
       { name: "Apply starts", key: "Apply starts" },
       { name: "Average apply time (minute)", key: "Average apply time (minute)" },
-      { name: "CTAS", key: "CTAS" },
+      { name: "CTAS (%)", key: "CTAS (%)" },
     ]
   },
   {
@@ -705,7 +715,7 @@ export const JOB_PERFORMANCE_METRIC_GROUPS = [
     options: [
       { name: "Hires", key: "Hires" },
       { name: "CPH", key: "CPH" },
-      { name: "ATH", key: "ATH" },
+      { name: "ATH (%)", key: "ATH (%)" },
       { name: "Average time to hire (days)", key: "Average time to hire (days)" }
     ]
   }
@@ -755,7 +765,7 @@ export const EXPANSIONS_METRIC_GROUPS = [
     options: [
       { name: "Hires", key: "Hires" },
       { name: "CPH", key: "CPH" },
-      { name: "ATH", key: "ATH" },
+      { name: "ATH (%)", key: "ATH (%)" },
       { name: "Average time to hire (days)", key: "Average time to hire (days)" }
     ]
   }
@@ -791,7 +801,7 @@ export const TOTAL_STATS_METRIC_GROUPS = [
     title: "Hires",
     options: [
       { name: "Hires", key: "Hires" },
-      { name: "ATH", key: "ATH" },
+      { name: "ATH (%)", key: "ATH (%)" },
     ]
   }
 ]
