@@ -93,7 +93,7 @@ const Card = ({ insight, onClick, cardWidth }) => {
               <MetricValue>{affectedClients}</MetricValue>
             </MetricItem>
           </Tooltip>
-          <Tooltip text="Jobs affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
+          <Tooltip text="Orders affected" tooltipStyle={METRIC_TOOLTIP_STYLE}>
             <MetricItem>
               <JobOutlineIcon width={18} height={18} />
               <MetricValue>{affectedJobs}</MetricValue>

@@ -73,7 +73,7 @@ export const DropContainer = styled.div`
   }
 `;
 export const Value = styled.span`
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   color: #3D5AFE;
   width: max-content;

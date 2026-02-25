@@ -24,8 +24,8 @@ const TabbedProgressSection = ({
   const [activeTab, setActiveTab] = useState("entity");
   const helperText =
     tag === "Funnel Bottleneck"
-      ? "Click on a category to see its orders details below"
-      : `Click on a ${activeTab === "entity" ? entityLabel : "category"} to see its orders details below`;
+      ? "Click on client / category to see its orders details below"
+      : `Click on ${activeTab === "entity" ? entityLabel : "client / category"} to see its orders details below`;
 
   return (
     <Section>
@@ -61,7 +61,7 @@ const TabbedProgressSection = ({
           active={activeTab === "entity"}
           onClick={() => setActiveTab("entity")}
         >
-          {entityLabel === "cost centers" ? "Cost Centers" : "Client"}
+          {entityLabel === "cost centers" ? "Cost Centers" : "Clients"}
         </Tab>
         <Tab
           active={activeTab === "category"}
@@ -180,7 +180,7 @@ export const constructEntityProgressBarList = ({ insight }) => {
   if (total === 0) return [];
 
   const progressBarList = Object.keys(entities).map((entity) => ({
-    name: entity.toLocaleLowerCase(),
+    name: entity,
     value: (entities[entity] / total) * 100,
     displayValue: entities[entity],
     color: "#3D5AFE",

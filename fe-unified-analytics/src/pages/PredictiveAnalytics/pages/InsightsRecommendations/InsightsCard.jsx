@@ -186,7 +186,7 @@ const InsightsCard = ({ insight, personaType = "ta_lead", onClick }) => {
                     </Typography>
                   </Avatar>
                   <Typography variant="subtitle2SemiBold" color="text.darker">
-                    {insight.Entity}
+                    {insight.Category == 'recruiter' ? insight.recruiter_name : insight.Entity}
                   </Typography>
                   <BandwidthChip type={insight.recruiter_bandwidth}>
                     <Typography variant="body2Medium">

@@ -91,7 +91,7 @@ const ClientCategoryWidget = ({ data }) => {
       height: 22
     },
     {
-      label: 'Primary job category',
+      label: 'Primary Order category',
       value: primaryJobCategory,
       icon: 'target',
       iconColor: '#64748B',

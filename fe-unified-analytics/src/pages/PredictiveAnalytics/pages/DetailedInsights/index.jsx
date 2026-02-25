@@ -388,7 +388,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
                       </Typography>
                     </Avatar>
                     <Typography sx={{ color: "#1A202C", fontSize: "16px", fontWeight: 600, lineHeight: "24px" }}>
-                      {data.Entity}
+                      {data.Category == 'recruiter' ? data.recruiter_name : data.Entity}
                     </Typography>
                   </Box>
                   <BandwidthChip type={data.recruiter_bandwidth}>

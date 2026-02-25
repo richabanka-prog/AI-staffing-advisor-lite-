@@ -25,7 +25,7 @@ export const EmptyContainer = styled.div`
   min-height: 60vh;
 `;
 export const WidgetContainer = styled.div`
-  flex: ${(props) => (props.fullRow ? "0" : "2")};
+  flex: ${(props) => (props.fullRow ? "0" : "3")};
 `;
 export const Sections = styled.div`
   flex: ${(props) => (props.fullRow ? "0" : "1")};
