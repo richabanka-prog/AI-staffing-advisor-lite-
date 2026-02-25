@@ -904,12 +904,10 @@ const Reports = ({
 
   const isClientReportsDisabled = useMemo(() => {
     const { [LOOKER_FILTER_KEYS.CLIENT_ID]: clientId = "", [LOOKER_FILTER_KEYS.ACCOUNT_ID]: accountId = "" } = globalFilters || {};
+    if (clientId) return false;
     const isManagedServiceAccount = accountId === MANAGED_SERVICE_ACCOUNT_ID;
-    if (!clientId && selectedTab !== EVENT_REPORT_TITLE) {
-      return isManagedServiceAccount;
-    }
-    return !clientId;
-  }, [globalFilters]);
+    return selectedTab === EVENT_REPORT_TITLE || isManagedServiceAccount;
+  }, [globalFilters, selectedTab]);
 
   const tabsDropdownOptions = useMemo(() => {
     const filteredTabs = tabs.filter(tab => !tabsInDisplay.find(t => t.title === tab.title));
