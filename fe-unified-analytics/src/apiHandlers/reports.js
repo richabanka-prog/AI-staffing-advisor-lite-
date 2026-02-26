@@ -1,4 +1,4 @@
-import { unifiedServiceClient } from "../helpers/axiosClient";
+import { unifiedServiceClient, campaignManagementClient } from "../helpers/axiosClient";
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
 
