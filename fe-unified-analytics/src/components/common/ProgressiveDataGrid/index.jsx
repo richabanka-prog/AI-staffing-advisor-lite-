@@ -23,7 +23,7 @@ const ProgressiveDataGrid = ({ data, color }) => {
                   dataObj?.rowData?.map((row) => {
                     return <LabelTextContainer key={JSON.stringify(row)} style={{ width: row.width }}>
                       <LabelContainer style={{ justifyContent: row.textAlign === "right" ? "flex-end" : "flex-start" }}>
-                        {row?.diffIcon && <Icon name={row.diffIcon} />}
+                        {row?.diffIcon && <Icon name={row.diffIcon} height="5" width="10" />}
                         <LabelText className="LabelText">{row?.description || ""}</LabelText>
                       </LabelContainer>
                     </LabelTextContainer>

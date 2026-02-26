@@ -144,7 +144,7 @@ const DetailedInsights = ({ data, onClose }) => {
     <DetailedInsightsContainer>
       <Header>
         <BackContainer onClick={onClose}>
-          <Icon name="arrow-circle-left" />
+          <Icon name="arrow-circle-left" height="20" width="20" />
           <BackText>Back to insights</BackText>
         </BackContainer>
         <TitleContainer>

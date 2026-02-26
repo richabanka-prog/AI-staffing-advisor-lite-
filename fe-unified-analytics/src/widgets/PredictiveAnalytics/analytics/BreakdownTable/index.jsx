@@ -167,11 +167,15 @@ const BreakdownTable = ({
                 Mixpanel.trackEvent("PA Managed Columns Accessed");
                 toggleColumnSelection(true)
               }}
+              height="24"
+              width="24"
               style={{ cursor: "pointer" }}
             />
             <Icon
               name="download-dark"
               onClick={() => toggleDownloadReport(true)}
+              height="20"
+              width="20"
               style={{ cursor: "pointer" }}
             />
           </ButtonsContainer>

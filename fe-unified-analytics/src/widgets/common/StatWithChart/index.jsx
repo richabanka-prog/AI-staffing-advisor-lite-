@@ -41,7 +41,7 @@ const StatWithChartWidget = ({
             {
               !!stat?.diff && (
                 <Change>
-                  <Icon name={stat.diff.icon} />
+                  <Icon name={stat.diff.icon} height="5" width="10" />
                   {stat.diff.value}
                 </Change>
               )

@@ -24,7 +24,7 @@ const InsightsRecommendations = ({
         <InfoContainer>
           <Title text={config?.title || ""} />
           <div style={{ display: "flex", alignItems: "center" }}>
-            <Icon name="ai" />
+            <Icon name="ai" height="32" width="32" />
             <InfoText>Powered by AI</InfoText>
           </div>
         </InfoContainer>
