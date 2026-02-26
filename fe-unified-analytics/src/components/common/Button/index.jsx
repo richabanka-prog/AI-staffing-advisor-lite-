@@ -13,7 +13,7 @@ const Button = ({
     <ButtonContainer {...props}>
       {
         !!icon && (
-          <Icon name={icon} alt={icon} />
+          <Icon name={icon} alt={icon} width="10" height="6" />
         )
       }
       {

@@ -170,7 +170,7 @@ const OutreachToApplyWidget = ({
                       <DiffProgressBarContainer>
                         <DiffFromLastMonthContainer>
                           {!!item.diff?.icon && (
-                            <Icon name={item.diff?.icon} alt={item.diff?.icon} />
+                            <Icon name={item.diff?.icon} alt={item.diff?.icon} height="5" width="10" />
                           )}{" "}
                           <DiffFromLastMonthText>
                             {item?.diff?.text}

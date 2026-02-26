@@ -187,7 +187,9 @@ const NavBar = ({
                   >
                     <Icon
                       name={animateCopilot ? "insightsIcon-white" : "insightsIcon"}
-                      style={{ height: 20, width: 20, filter: "brightness(2)" }}
+                      height="20"
+                      width="20"
+                      style={{ filter: "brightness(2)" }}
                     />
                     <InsightText animate={animateCopilot}>Ask Joveo</InsightText>
                   </InsightIconContainer>
@@ -204,6 +206,8 @@ const NavBar = ({
                     <Icon
                       name="giftbox"
                       alt="roadmap-logo"
+                      height="24"
+                      width="24"
                       style={{
                         cursor: "pointer",
                         display: "flex",

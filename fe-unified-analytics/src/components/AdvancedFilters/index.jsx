@@ -255,7 +255,7 @@ const AdvancedFilters = ({
 
   return (
     <AdvancedFilterContainer className={className}>
-      <Icon name="filter" alt="filter" className="FilterIcon" />
+      <Icon name="filter" alt="filter" className="FilterIcon" height="24" width="16" />
       <FilterContainer ref={containerRef}>
         {
           filtersToDisplay?.map((item, index) => (

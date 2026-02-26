@@ -125,7 +125,7 @@ const StatWithColumnChartWidget = ({
               <StatDescriptionContainer>
                 {
                   stats?.description?.icon && (
-                    <Icon name={stats?.description?.icon} />
+                    <Icon name={stats?.description?.icon} height="5" width="10" />
                   )
                 }
                 <StatDescriptionText>{stats?.description?.text}</StatDescriptionText>

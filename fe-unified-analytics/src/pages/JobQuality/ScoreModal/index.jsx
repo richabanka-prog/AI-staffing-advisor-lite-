@@ -162,7 +162,7 @@ const ScoreModal = ({
                           (currentStage === index + 1)
                             ? <Loader size="small" height="32" width="32" />
                             : (currentStage > index + 1)
-                              ? <Icon name="checked-green" alt="checked" />
+                              ? <Icon name="checked-green" alt="checked" height="24" width="24" />
                               : <Bullet />
                         }
                       </IconContainer>

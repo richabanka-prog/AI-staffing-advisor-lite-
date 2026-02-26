@@ -25,6 +25,8 @@ const ScoreBanner = ({
       <Icon
         name={length === "long" ? "originalScoreLong" : "originalScore"}
         className={ogScore >= 90 ? "Position__right" : ""}
+        width="20"
+        height="100%"
         alt="score banner"
       />
     </ScoreIndicator>
@@ -34,7 +36,7 @@ const ScoreBanner = ({
       {
         length === "short" ? "Optimal score" : (
           <Banner type={type} position={optScore >= 90 ? "right" : "center"}>
-            <Icon name="optimiseWhite" alt="optmised" />
+            <Icon name="optimiseWhite" alt="optmised" width="14" height="20" />
             Optimised score: {optmisedScore}
           </Banner>
         )
@@ -42,6 +44,8 @@ const ScoreBanner = ({
       <Icon
         name={length === "long" ? "optimisedScoreLong" : "optimisedScore"}
         className={optScore >= 90 ? "Position__right" : ""}
+        width="20"
+        height="100%"
         alt="score banner"
       />
     </ScoreIndicator>

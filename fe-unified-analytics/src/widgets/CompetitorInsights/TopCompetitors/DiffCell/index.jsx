@@ -24,7 +24,7 @@ const DiffCell = ({
         {
           parsedData.diffIcon && (
             <>
-              <Icon name={parsedData.diffIcon} />
+              <Icon name={parsedData.diffIcon} height="5" width="10" />
               <DiffValue isPositive={parsedData.diffIcon === "greenUp"}>
                 {parsedData.diffValue}
               </DiffValue>

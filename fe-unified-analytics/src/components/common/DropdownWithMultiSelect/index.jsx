@@ -126,7 +126,7 @@ const DropdownWithMultiSelect = ({
                 : displayFormatter(displayValue, true)}
             </Tooltip>
           }
-          <Icon name="arrow-down-solid" />
+          <Icon name="arrow-down-solid" height="6" width="10" />
         </Button>
       )}
       {isDropdownActive && options?.length && (

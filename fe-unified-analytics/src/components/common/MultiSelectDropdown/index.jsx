@@ -226,7 +226,7 @@ const MultiSelectDropdown = ({
         >
           {getDropdownControlText()}
         </DropdownControlText>
-        {!isDisabled && <Icon name="arrow-down-solid" />}
+        {!isDisabled && <Icon name="arrow-down-solid" height="6" width="10" />}
       </DropdownControl>
       {isDropdownActive && (
         <DropdownMenu

@@ -147,7 +147,7 @@ const FunnelWidget = ({
                               <Drop>{stat.drop}</Drop>
                             </ValueContainer>
                             <DiffContainer>
-                              {stat.diff.icon && <Icon name={stat.diff.icon} />}
+                              {stat.diff.icon && <Icon name={stat.diff.icon} height="5" width="10" />}
                               <Diff>{stat.diff.text}</Diff>
                             </DiffContainer>
                           </DiffValueContainer>

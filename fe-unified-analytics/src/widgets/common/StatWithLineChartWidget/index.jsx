@@ -100,7 +100,7 @@ const StatWithLineChartWidget = ({
               <ContentContainer isBorder={config?.applyChartBorder}>
                 <ChartScoreContainer isIconPresent={!!config?.icon} isBorder={config?.applyChartBorder} isMulti={!!config?.multi}>
                   <StatsIconContainer>
-                    {config?.icon && <Icon name={config?.icon} alt={config?.icon} />}
+                    {config?.icon && <Icon name={config?.icon} alt={config?.icon} height="20" width="24" />}
                   </StatsIconContainer>
                   <ScoreText isIconPresent={!!config?.icon}>
                     {config?.currencyRequired
@@ -124,6 +124,8 @@ const StatWithLineChartWidget = ({
                                     <Icon
                                       name={score?.diff?.icon}
                                       alt={"diffIcon"}
+                                      height="5"
+                                      width="10"
                                       style={{
                                         marginRight: "0.25rem",
                                       }}

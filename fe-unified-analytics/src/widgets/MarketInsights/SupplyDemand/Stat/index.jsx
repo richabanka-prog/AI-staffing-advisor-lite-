@@ -20,7 +20,7 @@ const Stat = ({
 }) => {
   return (
     <StatContainer>
-      <Icon name={icon} alt={icon} style={{ height: "24px", width: "24px" }} />
+      <Icon name={icon} alt={icon} height="24" width="24" />
       <StatsContainer>
         <Title>{title}</Title>
         <ValueText>

@@ -285,6 +285,8 @@ const JobCompensation = () => {
           <Icon
             name="arrow-circle-left"
             onClick={handleNavigateToHome}
+            height="20"
+            width="20"
             style={{ cursor: "pointer" }}
           />{" "}
           <HomeButtomText onClick={handleNavigateToHome}>Home</HomeButtomText>

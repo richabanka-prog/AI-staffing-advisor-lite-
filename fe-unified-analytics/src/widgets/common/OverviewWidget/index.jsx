@@ -48,7 +48,7 @@ const OverviewWidget = ({ data, config, onDownload }) => {
                 overviewData.map((item) => (
                   <Stat key={item.title}>
                     <StatDescription>
-                      <Icon name={item.icon} />
+                      <Icon name={item.icon} height="18" width="18" />
                       <StatTitle>
                         <Label>{item.title}</Label>
                         {
@@ -58,6 +58,8 @@ const OverviewWidget = ({ data, config, onDownload }) => {
                                 item?.diff?.icon && (
                                   <Icon
                                     name={item?.diff?.icon}
+                                    height="5"
+                                    width="10"
                                     alt={item?.diff?.icon}
                                   />
                                 )

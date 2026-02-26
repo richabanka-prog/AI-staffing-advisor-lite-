@@ -106,7 +106,7 @@ const TrafficAndReach = ({
                     <StatDescriptionContainer>
                       {
                         stats?.diff?.icon && (
-                          <Icon name={stats?.diff?.icon} />
+                          <Icon name={stats?.diff?.icon} height="5" width="10" />
                         )
                       }
                       <StatDescriptionText>{stats?.diff?.text}</StatDescriptionText>

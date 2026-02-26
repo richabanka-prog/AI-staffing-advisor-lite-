@@ -331,7 +331,7 @@ export const constructChart = (data, config, dataMap) => {
           <ChartTooltip
             title={formatDateForWidget(this.x)}
             label={dataMap.title}
-            value={valueToRender}
+            value={value}
           />
         );
       },

@@ -36,6 +36,8 @@ const getExchangeVisibility = (value, handleChange) => {
       <Icon
         className="dropdown-menu-item-icon jax"
         name="jax"
+        height="24"
+        width="24"
         alt="JAX visibility toggle"
       />
       <JAXItemText>Exchange visibility</JAXItemText>

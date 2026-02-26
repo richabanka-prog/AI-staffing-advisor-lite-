@@ -81,7 +81,7 @@ const Dropdown = ({
                 : displayFormatter(displayValue)}
             </Tooltip>
           }
-          <Icon name="arrow-down-solid" />
+          <Icon name="arrow-down-solid" width="10" height="6" />
         </Button>
       )}
       {isDropdownActive && options?.length && (

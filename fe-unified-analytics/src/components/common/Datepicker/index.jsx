@@ -301,8 +301,8 @@ const Datepicker = ({
                     onClick={() => onOptionChange(opt)}
                   >
                     {opt.display}
-                    {!!opt?.expandable && <Icon name="arrow-right" />}
-                    {dateOption?.key === opt.key && <Icon name="tick" />}
+                    {!!opt?.expandable && <Icon name="arrow-right" height="24" width="24" />}
+                    {dateOption?.key === opt.key && <Icon name="tick" height="12" width="16" />}
                   </Option>
                 ))}
               </OptionsContainer>

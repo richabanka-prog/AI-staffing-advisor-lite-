@@ -99,6 +99,8 @@ const FilterGroup = ({
                                     : "dragAndDrop"
                                 }
                                 alt="Drag and Drop icon"
+                                height="7"
+                                width="14"
                               />
                             </DragAndDropIconContainer>
                           </Option>

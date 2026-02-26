@@ -133,9 +133,16 @@ export const DownloadContainer = styled.div`
     }
   }
 
+  img {
+      width: 8px;
+      height: 13px;
+    }
+
   .loading-svg {
     img {
       animation: rotate 3s linear infinite;
+      width: 16px;
+      height: 16px;
     }
   }
 `;

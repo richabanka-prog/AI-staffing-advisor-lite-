@@ -322,7 +322,7 @@ const NavBarFilter = ({
                 isOpen={isAccountsFilterOpen}
               >
                 {accountSelection}
-                <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
+                <Icon name="arrow-left" alt="arrow" height="24" width="24" className="SelectView__arrow" />
               </LabelContainer>
             </NavbarTextContainer>
             {
@@ -337,9 +337,9 @@ const NavBarFilter = ({
                     }}
                     isOpen={isWebFilterOpen}
                   >
-                    <Icon name="navbar-filter" alt="saved reports" />
+                    <Icon name="navbar-filter" alt="saved reports" height="20" width="20" />
                     {productFilterSelection}
-                    <Icon name="arrow-left" alt="arrow" className="SelectView__arrow" />
+                    <Icon name="arrow-left" alt="arrow" height="24" width="24" className="SelectView__arrow" />
                   </LabelContainer>
                 </NavbarTextContainer>
               )

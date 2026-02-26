@@ -220,7 +220,7 @@ const Sidebar = ({
         className="CollapseToggleContainer"
       >
         <Tooltip text={expanded ? "Collapse" : "Expand"}>
-          <Icon name={`arrow-${expanded ? "left" : "right"}`} />
+          <Icon name={`arrow-${expanded ? "left" : "right"}`} height="12" width="16" />
         </Tooltip>
       </CollapseToggleContainer>
     </SidebarContainer>

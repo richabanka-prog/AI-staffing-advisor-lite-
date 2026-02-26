@@ -24,13 +24,13 @@ const Pagination = ({
           disabled={currentPage === 1}
           onClick={() => changeToPage(currentPage - 1)}
         >
-          <Icon name="arrow-left" />
+          <Icon name="arrow-left" height="24" width="24" />
         </Button>
         <Button
           disabled={currentPage === pageCount}
           onClick={() => changeToPage(currentPage + 1)}
         >
-          <Icon name="arrow-right" />
+          <Icon name="arrow-right" height="24" width="24" />
         </Button>
       </div>
     </PaginationContainer>
