@@ -111,7 +111,7 @@ const RecruiterOverviewWidget = ({ data }) => {
     {
       label: 'Hires',
       value: totalHires,
-      companyAvg: `Company Avg. : ${formatValue(companyAvgHires)}`,
+      companyAvg: `Benchmark : ${formatValue(companyAvgHires)}`,
       icon: 'CRM__hire',
       iconColor: '#6366F1',
       bgColor: '#EEF2FF'
@@ -119,7 +119,7 @@ const RecruiterOverviewWidget = ({ data }) => {
     {
       label: 'Withdrawal rate',
       value: formatValue(withdrawalRate, true),
-      companyAvg: `Company Avg. : ${formatValue(companyAvgWithdrawalRate, true)}`,
+      companyAvg: `Benchmark : ${formatValue(companyAvgWithdrawalRate, true)}`,
       icon: 'warning',
       iconColor: '#64748B',
       bgColor: '#F1F5F9'

@@ -40,8 +40,8 @@ const TALeadView = ({
     </LoadingContainer>
   );
 
-  const orderHealthWidget = widgets?.[0]?.[0];
-  const regionHealthWidget = widgets?.[0]?.[1];
+  const orderHealthWidget = widgets?.[0]?.[1];
+  const regionHealthWidget = widgets?.[0]?.[0];
 
   const quickInsightsWidget = useMemo(() => {
     if (!widgets?.length) return null;

@@ -21,7 +21,7 @@ export const constructChart = ({ data, config, insight }) => {
     const name = legend.label;
     const seriesData = categories.map((category) => {
       const entry = data.find((item) => item[config.labelKey] === category);
-      const avgTimeToFill = Number(Number(entry[config.timeToFillKey]).toFixed(2));
+      const avgTimeToFill = Math.round(Number(entry[config.timeToFillKey]));
       const fillProbability = entry[config.fillProbabilityKey];
       const color = (() => {
         if (orderIds.includes(entry["Job ID"])) {

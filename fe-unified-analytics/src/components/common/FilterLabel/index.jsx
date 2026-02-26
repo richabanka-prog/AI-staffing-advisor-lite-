@@ -9,6 +9,7 @@ import {
 import Tooltip from '../Tooltip';
 import Icon from '../Icon';
 import { STRING_SEPARATOR } from '../../../constants/AppConstants';
+import zIndex from '@mui/material/styles/zIndex';
 
 const FilterLabel = ({
   label,
@@ -50,7 +51,7 @@ const FilterLabel = ({
       onMouseLeave={() => toggleHovering(false)}
     >
       <Text bold>{label}</Text>
-      <Tooltip text={text?.replaceAll(STRING_SEPARATOR, ", ")}>
+      <Tooltip text={text?.replaceAll(STRING_SEPARATOR, ", ")} position="bottom">
         <Text>{labelText}</Text>
       </Tooltip>
       <RemoveContainer show={!disabled && isHovering} onClick={(e) => {

@@ -70,6 +70,7 @@ export const TooltipContent = styled.span`
     left: 50%;
     bottom: calc(100% + 5px);
     display: flex;
+    z-index: 9999;
     align-items: center;
     justify-content: center;
     width: 200px;

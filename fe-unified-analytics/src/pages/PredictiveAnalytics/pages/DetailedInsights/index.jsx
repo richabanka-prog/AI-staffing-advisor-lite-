@@ -293,7 +293,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
     if (!firstTableRow) return null;
     const fillProb = firstTableRow["Fill Probability"];
     const fillProbLabel = firstTableRow["Fill Probability Label"];
-    const fillProbPct = fillProb != null ? Math.round(Number(fillProb) * 100) : null;
+    const fillProbPct = fillProb != null ? parseFloat((Number(fillProb) * 100).toFixed(1)) : null;
     const fillProbColor =
       fillProbLabel
         ? Object.values(FILL_PROBABILITY_LABEL_MAP).find((item) => item?.label === fillProbLabel)?.color ?? "#E2E8F0"
@@ -301,7 +301,7 @@ const DetailedInsights = ({ data, onClose, personaType = "ta_lead", selectedPers
     const rawTimeToFill = firstTableRow["Average Time to Fill(in days)"];
     const timeToFill =
       rawTimeToFill != null && rawTimeToFill !== ""
-        ? Math.round(Number(rawTimeToFill) * 100) / 100
+        ? Math.round(Number(rawTimeToFill))
         : rawTimeToFill;
     const riskLabel = firstTableRow["Risk Group Label"];
     const riskEntry =

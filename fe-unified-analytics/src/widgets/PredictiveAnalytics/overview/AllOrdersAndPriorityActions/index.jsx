@@ -50,7 +50,7 @@ import OrderCard from "./Card";
 import Icon from "../../../../components/common/Icon";
 import EmptyStateWithSVG from "../../../../pages/PredictiveAnalytics/components/EmptyStateWithSVG";
 
-const ITEMS_PER_PAGE_OPTIONS = [6, 10, 20];
+const ITEMS_PER_PAGE_OPTIONS = [5, 10, 20];
 
 const PRIORITY_FILTER_OPTIONS = ["All", "High", "Medium", "Low"];
 
@@ -78,14 +78,14 @@ const formatFillProbability = (value) => {
   if (value == null || value === "") return "-";
   const num = Number(value);
   if (isNaN(num)) return "-";
-  return Math.round(num * 100) + "%";
+  return parseFloat((num * 100).toFixed(1)) + "%";
 };
 
 const formatTimeToFill = (value) => {
   if (value == null || value === "") return "-";
   const num = Number(value);
   if (isNaN(num)) return "-";
-  return num.toFixed(1) + "d";
+  return Math.round(num) + "d";
 };
 
 const WarningIcon = () => (
@@ -200,7 +200,7 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
       <ContentArea>
         <LeftPanel>
           <LeftPanelHeader>
-            <PanelTitle>My Job Orders</PanelTitle>
+            <PanelTitle>My Orders</PanelTitle>
             <StatsRow>
               <StatText>{orders.length} active Orders</StatText>
               {immediateActionCount > 0 && (
@@ -363,7 +363,9 @@ const AllOrders = ({ data, priorityActionsData, config, onDetailedInsights }) =>
               ))
             ) : (
               <EmptyStateContainer>
-                <EmptyStateWithSVG />
+                <EmptyStateWithSVG 
+                  text="No priority actions to show here"
+                  subtext="There is no action required matching your selected order"/>
               </EmptyStateContainer>
             )}
           </ActionsList>

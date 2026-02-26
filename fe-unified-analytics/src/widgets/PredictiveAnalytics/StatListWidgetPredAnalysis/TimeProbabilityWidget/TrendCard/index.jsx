@@ -27,10 +27,12 @@ const TrendCard = ({
         <Subheading>{subheading}</Subheading>
         <ValueRow>
           <Value>{value}</Value>
+        </ValueRow>
+        <ValueRow>
           {change && (
             <ChangeContainer>
               <Icon name={change.icon} height="5" width="10" />
-              <ChangeText>{change.value}</ChangeText>
+              <ChangeText>{change.value} from last month</ChangeText>
             </ChangeContainer>
           )}
         </ValueRow>

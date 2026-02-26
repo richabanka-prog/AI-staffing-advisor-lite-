@@ -1,10 +1,10 @@
 import styled from "styled-components";
 
 export const CardContainer = styled.div`
-  display: flex;
+  display: grid;
   flex-direction: column;
   gap: 32px;
-  align-items: flex-start;
+  align-items: start;
   padding: 20px 24px;
   flex: 1;
   // min-height: 200px;
@@ -22,6 +22,7 @@ export const TopSection = styled.div`
   align-items: flex-start;
   gap: 8px;
   width: 100%;
+  min-height: 70px;
 `;
 
 export const BottomSection = styled.div`

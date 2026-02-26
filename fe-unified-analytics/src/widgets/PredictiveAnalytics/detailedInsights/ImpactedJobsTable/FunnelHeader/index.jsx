@@ -16,7 +16,7 @@ const FunnelHeader = ({ onToggleBackfill, showBackfill, header }) => {
         </SwitchLabel>
         <Switch value={showBackfill} onChange={handleToggleBackfill} />
         <SwitchLabel htmlFor="backfill-toggle">
-          Backfill
+          Missed events
         </SwitchLabel>
       </SwitchContainer>
     </HeaderContainer>

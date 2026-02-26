@@ -82,7 +82,7 @@ const ClientCategoryWidget = ({ data }) => {
 
   const metrics = [
     {
-      label: 'Primary clients',
+      label: 'Primary client',
       value: primaryClient,
       icon: 'calendar-fill',
       iconColor: '#64748B',
@@ -91,7 +91,7 @@ const ClientCategoryWidget = ({ data }) => {
       height: 22
     },
     {
-      label: 'Primary Order category',
+      label: 'Primary order category',
       value: primaryJobCategory,
       icon: 'target',
       iconColor: '#64748B',

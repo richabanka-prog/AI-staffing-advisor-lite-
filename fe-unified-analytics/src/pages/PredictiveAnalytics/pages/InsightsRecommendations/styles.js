@@ -99,7 +99,6 @@ export const Body = styled.div`
   gap: 1rem;
   flex: 1;
   height: 100%;
-  min-height: 60vh;
   overflow-y: auto;
   border: 1px solid #e2e8f0;
   border-radius: 1rem;

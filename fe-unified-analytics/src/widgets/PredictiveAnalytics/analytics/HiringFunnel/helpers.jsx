@@ -181,7 +181,7 @@ export const constructChart = ({ data, config, showBackfill = false }) => {
               value: originalPoint?.y?.toLocaleString() || "0"
             },
             {
-              label: "Backfill",
+              label: "Missed Events",
               value: backfillPoint?.y?.toLocaleString() || "0"
             },
           ];

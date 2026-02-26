@@ -22,11 +22,7 @@ const TabbedProgressSection = ({
   setShouldScrollToTable,
 }) => {
   const [activeTab, setActiveTab] = useState("entity");
-  const helperText =
-    tag === "Funnel Bottleneck"
-      ? "Click on client / category to see its orders details below"
-      : `Click on ${activeTab === "entity" ? entityLabel : "client / category"} to see its orders details below`;
-
+  const helperText = "Click on clients / categories to see its orders details below"
   return (
     <Section>
       <SectionHeader>

@@ -90,16 +90,16 @@ const PerformanceOverviewWidget = ({ data }) => {
   const metrics = [
     {
       label: 'Avg time to fill',
-      value: `${avgTTF?.toFixed(1)} days`,
-      companyAvg: `Company Avg. : ${companyAvgTTF?.toFixed(0)} days`,
+      value: `${Math.round(avgTTF)} days`,
+      companyAvg: `Benchmark : ${Math.round(companyAvgTTF)} days`,
       icon: 'target',
       iconColor: '#6366F1',
       bgColor: '#fff'
     },
     {
       label: 'Fill probability',
-      value: `${avgFillProb?.toFixed(1)}%`,
-      companyAvg: `Company Avg. : ${companyAvgFillProb?.toFixed(1)}%`,
+      value: `${parseFloat(avgFillProb?.toFixed(1))}%`,
+      companyAvg: `Benchmark : ${parseFloat(companyAvgFillProb?.toFixed(1))}%`,
       icon: 'cpa',
       iconColor: '#8B5CF6',
       bgColor: '#F7FAFC'
@@ -107,7 +107,7 @@ const PerformanceOverviewWidget = ({ data }) => {
     {
       label: 'Avg risk score',
       value: `${avgRiskScore?.toFixed(0)}%`,
-      companyAvg: `Company Avg. : ${companyAvgRiskScore?.toFixed(1)}%`,
+      companyAvg: `Benchmark : ${companyAvgRiskScore?.toFixed(1)}%`,
       icon: 'cpc',
       iconColor: '#F59E0B',
       bgColor: '#fff'
