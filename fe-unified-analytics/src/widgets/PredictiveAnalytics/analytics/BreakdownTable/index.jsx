@@ -67,7 +67,7 @@ const BreakdownTable = ({
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
@@ -75,7 +75,7 @@ const BreakdownTable = ({
 
   const {
     data: { data: { data: table = [] } = {} } = {},
-    isLoading: isDetailedInsightsTableLoading
+    isPending: isDetailedInsightsTableLoading
   } =
     useFetchWidgetData(buildPayload({
       widgetId,

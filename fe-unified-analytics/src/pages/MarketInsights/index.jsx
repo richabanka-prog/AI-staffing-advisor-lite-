@@ -141,7 +141,7 @@ const MarketInsights = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId })
@@ -282,14 +282,12 @@ const MarketInsights = () => {
 
   const isLoading = (() => {
     if (!widgetList?.length) return false
-    const apiLoaders = isCompetitorsLoading
-      || isCompetitorsLocationsLoading
-      || isCategoriesLoading
-      || isMiLocationsLoading
-      || !hierarchy
+    const commonLoaders = !hierarchy
       || isWidgetsForDashboardLoading
       || !products?.length
-    return apiLoaders
+      || isCategoriesLoading
+    const apiLoaders = selectedTab === TABS[0].label ? isMiLocationsLoading : isCompetitorsLoading
+    return commonLoaders || apiLoaders
   })()
 
   const widgets = useMemo(() => {
@@ -320,7 +318,7 @@ const MarketInsights = () => {
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders

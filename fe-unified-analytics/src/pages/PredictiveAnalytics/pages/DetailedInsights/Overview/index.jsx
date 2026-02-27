@@ -47,7 +47,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
 
   const {
     data: { data: { nestedDashboard: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
@@ -70,7 +70,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
 
   const {
     data: { data: { data: analytics = [] } = {} } = {},
-    isLoading: isDetailedInsightsLoading
+    isPending: isDetailedInsightsLoading
   } =
     useFetchWidgetData(buildPayload({
       widgetId: overviewWidget?.widgetId,
@@ -84,7 +84,7 @@ const Overview = ({ insight, onSearchTableTextChange, setShouldScrollToTable }) 
 
   const {
     data: { data: { data: timeline = [] } = {} } = {},
-    isLoading: isTimelineLoading
+    isPending: isTimelineLoading
   } =
     useFetchWidgetData(buildPayload({
       widgetId: timelineWidget?.widgetId,

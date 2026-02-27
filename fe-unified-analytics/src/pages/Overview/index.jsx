@@ -59,7 +59,7 @@ const Overview = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: OVERVIEW_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: OVERVIEW_IDENTIFIERS.productKey })
@@ -129,7 +129,7 @@ const Overview = () => {
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders

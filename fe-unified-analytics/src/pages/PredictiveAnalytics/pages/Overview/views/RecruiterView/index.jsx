@@ -228,7 +228,7 @@ const RecruiterView = ({ selectedPersona }) => {
     const insightsWidgetId = allWidgets.find(w => w.widgetId?.includes('recruiter_insights'))?.widgetId;
     const insightsApiIndex = insightsWidgetId ? widgetsForApi.findIndex(w => w.widgetId === insightsWidgetId) : -1;
     const isInsightsLoading = insightsApiIndex >= 0
-      ? (apiResponse[insightsApiIndex]?.isLoading || apiResponse[insightsApiIndex]?.isIdle)
+      ? (apiResponse[insightsApiIndex]?.isPending || apiResponse[insightsApiIndex]?.isIdle)
       : false;
 
     const widgetLoaders = allWidgets.reduce((acc, { widgetId }, index) => {
@@ -240,7 +240,7 @@ const RecruiterView = ({ selectedPersona }) => {
       // Find the corresponding index in widgetsForApi
       const apiIndex = widgetsForApi.findIndex(w => w.widgetId === widgetId);
       if (apiIndex >= 0) {
-        const isWidgetLoading = apiResponse[apiIndex]?.isLoading || apiResponse[apiIndex]?.isIdle;
+        const isWidgetLoading = apiResponse[apiIndex]?.isPending || apiResponse[apiIndex]?.isIdle;
         return { ...acc, [widgetId]: !!isWidgetLoading };
       }
       return { ...acc, [widgetId]: false };

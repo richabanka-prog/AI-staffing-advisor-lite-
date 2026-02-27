@@ -106,13 +106,13 @@ const PredictiveAnalytics = () => {
   const hasInitializedPersonaRef = useRef(false);
   const {
     data: { data: suggestions = {} } = {},
-    isLoading: isSuggestionsLoading
+    isPending: isSuggestionsLoading
   } =
     useFetchPredictiveAnalyticsSuggestions(buildSuggestionsPayload({ filters: globalFilters }));
 
   const {
     data: { data: { data: clientDateRange = [] } = {} } = {},
-    isLoading: isDateRangeLoading
+    isPending: isDateRangeLoading
   } =
     useFetchPredictiveAnalyticsDateRange(buildDateRangePayload({ filters: globalFilters }));
 
@@ -167,7 +167,7 @@ const PredictiveAnalytics = () => {
     if (managerWidgetIndex === -1) return [];
 
     const response = dataWidgetResponses[managerWidgetIndex];
-    if (response?.isLoading || !response?.data) return [];
+    if (response?.isPending || !response?.data) return [];
 
     const data = response?.data?.data?.data || [];
 
@@ -185,7 +185,7 @@ const PredictiveAnalytics = () => {
     if (recruiterWidgetIndex === -1) return [];
 
     const response = dataWidgetResponses[recruiterWidgetIndex];
-    if (response?.isLoading || !response?.data) return [];
+    if (response?.isPending || !response?.data) return [];
 
     const data = response?.data?.data?.data || [];
 

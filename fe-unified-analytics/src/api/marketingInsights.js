@@ -1,4 +1,4 @@
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 
 import { getItemFromLocalStorage } from "../helpers/localStorageHelpers";
 import { LOCAL_STORAGE_KEYS } from "../constants/AppConstants";
@@ -7,31 +7,27 @@ import { getCategories, getMarketInsightsLocations } from "../apiHandlers/market
 export const useFetchCategories = (payload, apiEnabled) => {
   const enabled = apiEnabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)
 
-  return useQuery(
-    ["categories", { ...payload?.filters }],
-    () => (
+  return useQuery({
+    queryKey: ["categories", { ...payload?.filters }],
+    queryFn: () => (
       getCategories(payload)
     ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled
-    },
-  );
+    staleTime: Infinity,
+    retry: 1,
+    enabled
+  });
 }
 
 export const useFetchMarketLocations = (payload, apiEnabled) => {
   const enabled = apiEnabled && !!payload?.filters && !!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN);
 
-  return useQuery(
-    ["marketLocations", { ...payload?.filters }],
-    () => (
+  return useQuery({
+    queryKey: ["marketLocations", { ...payload?.filters }],
+    queryFn: () => (
       getMarketInsightsLocations(payload)
     ),
-    {
-      staleTime: Infinity,
-      retry: 1,
-      enabled
-    },
-  );
+    staleTime: Infinity,
+    retry: 1,
+    enabled
+  });
 }

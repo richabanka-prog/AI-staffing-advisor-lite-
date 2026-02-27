@@ -100,7 +100,7 @@ const CareerAndJobSite = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId })
@@ -108,7 +108,7 @@ const CareerAndJobSite = () => {
 
   const {
     data: { data: { data: campaigns } = [] } = {},
-    isLoading: isCampaignsLoading
+    isPending: isCampaignsLoading
   } =
     useFetchCampaigns(
       buildPayloadForDashboard({ filters: globalFilters, selectedTab })
@@ -116,7 +116,7 @@ const CareerAndJobSite = () => {
 
   const {
     data: { data: { data: sources } = [] } = {},
-    isLoading: isSourcesLoading
+    isPending: isSourcesLoading
   } =
     useFetchSources(
       buildPayloadForDashboard({ filters: globalFilters, selectedTab })
@@ -187,7 +187,7 @@ const CareerAndJobSite = () => {
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders

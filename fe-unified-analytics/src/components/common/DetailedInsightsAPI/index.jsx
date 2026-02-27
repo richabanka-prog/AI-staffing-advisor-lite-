@@ -55,7 +55,7 @@ const DetailedInsightsAPI = ({
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PROGRAMMATIC_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
@@ -77,7 +77,7 @@ const DetailedInsightsAPI = ({
 
   const {
     data: { data: { data: filterDataRes = [] } = {} } = {},
-    isLoading: isFilterDataLoading
+    isPending: isFilterDataLoading
   } = useFetchFilters(
     buildFilterPayload({
       filters: combinedFilters,
@@ -134,7 +134,7 @@ const DetailedInsightsAPI = ({
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading
+        const isLoading = apiResponse[index]?.isPending
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders

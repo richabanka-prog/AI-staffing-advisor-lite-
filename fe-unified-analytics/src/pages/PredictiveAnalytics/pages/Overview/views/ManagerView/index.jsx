@@ -299,7 +299,7 @@ const ManagerView = ({ selectedPersona }) => {
       // Find the corresponding index in widgetsForApi
       const apiIndex = widgetsForApi.findIndex(w => w.widgetId === widgetId);
       if (apiIndex >= 0) {
-        const isWidgetLoading = apiResponse[apiIndex]?.isLoading || apiResponse[apiIndex]?.isIdle;
+        const isWidgetLoading = apiResponse[apiIndex]?.isPending || apiResponse[apiIndex]?.isIdle;
         return { ...acc, [widgetId]: !!isWidgetLoading };
       }
       return { ...acc, [widgetId]: false };
@@ -316,10 +316,10 @@ const ManagerView = ({ selectedPersona }) => {
         : -1;
 
       const isRedeploymentLoading = redeploymentIndex >= 0
-        ? (apiResponse[redeploymentIndex]?.isLoading || apiResponse[redeploymentIndex]?.isIdle)
+        ? (apiResponse[redeploymentIndex]?.isPending || apiResponse[redeploymentIndex]?.isIdle)
         : false;
       const isAssignmentEndLoading = assignmentEndIndex >= 0
-        ? (apiResponse[assignmentEndIndex]?.isLoading || apiResponse[assignmentEndIndex]?.isIdle)
+        ? (apiResponse[assignmentEndIndex]?.isPending || apiResponse[assignmentEndIndex]?.isIdle)
         : false;
 
       widgetLoaders[redeploymentRadarWidgetId] = isRedeploymentLoading || isAssignmentEndLoading;

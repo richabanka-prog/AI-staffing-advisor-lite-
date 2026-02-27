@@ -7,7 +7,7 @@ import Loader from "../Loader";
 import {
   logoutFromUAApp,
   setLocalStorageFromCookies,
-  handleFetchAndSaveAccessToken
+  fetchAndSaveAccessToken
 } from "../../../helpers/authHelpers";
 import {
   getItemFromLocalStorage,
@@ -31,33 +31,22 @@ const AuthenticatedRoute = ({ children }) => {
       logoutFromUAApp();
       return;
     }
-    toggleLoggedIn(true);
-  }, []);
-
-  useEffect(() => {
     const checkTokenValidityAndRefresh = async () => {
-      const accessToken = getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN);
-      if (!!accessToken) {
-        const tokenExpirationTime = getTokenExpirationTime(accessToken);
-        const timeDiff = tokenExpirationTime - Date.now();
-        if (timeDiff <= THIRTY_MINUTES && timeDiff > 0) {
-          try {
-            removeItemFromLocalStorage("accessToken");
-            await handleFetchAndSaveAccessToken();
-          } catch (error) {
-            console.error("Failed to refresh access token:", error);
-          }
-        }
+      try {
+        removeItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN);
+        await fetchAndSaveAccessToken();
+        toggleLoggedIn(true);
+      } catch (error) {
+        console.error("Failed to fetch access token:", error);
+        toggleLoggedIn(false);
       }
     };
-
-    const tokenRefreshInterval = setInterval(
-      checkTokenValidityAndRefresh,
-      THIRTY_MINUTES
-    );
-
-    return () => clearInterval(tokenRefreshInterval);
-  }, []);
+    if (!getItemFromLocalStorage(LOCAL_STORAGE_KEYS.ACCESS_TOKEN)) {
+      checkTokenValidityAndRefresh();
+    } else {
+      toggleLoggedIn(true);
+    }
+  }, [])
 
   if (!isLoggedIn) {
     return (

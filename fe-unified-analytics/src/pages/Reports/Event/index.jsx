@@ -32,7 +32,7 @@ const EventReport = ({
 
   const {
     data: { data: { data: data = [] } = {} } = {},
-    isLoading,
+    isPending: isLoading,
     isError,
   } = useFetchReportData(
     buildApi({

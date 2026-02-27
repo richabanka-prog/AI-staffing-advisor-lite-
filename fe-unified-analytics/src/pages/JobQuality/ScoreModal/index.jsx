@@ -60,7 +60,7 @@ const ScoreModal = ({
   const {
     data: { data: jobScore = {} } = {},
     error: jobScoreError,
-    isLoading: isJobsScoreLoading,
+    isPending: isJobsScoreLoading,
     isError: isError
   } = useFetchJobScore(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID], job?.[JOBS_BREAKDOWN_JOB_ID_KEY]);
 

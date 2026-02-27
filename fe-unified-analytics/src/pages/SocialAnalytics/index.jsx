@@ -32,12 +32,12 @@ import { buildPayload, getAdvancedFilterOptions, getLocalFilters, getOrderedWidg
 import { getSelectedEntityName, searchHierarchyAcrossProducts } from "../../utils/searchHelpers";
 import { parseDateToCurrentTimezone } from "../../utils/dateHelpers";
 import { getDashboardIdForProduct, parseFilterExpressions } from "../../utils/helpers";
-import { useFetchCampaigns, useFetchSocialAnalyticsWidgetData, useFetchSocialAnalyticsWidgetsData, useFetchSuggestions } from "../../api/socialAnalytics";
+import { useFetchCampaigns, useFetchSocialAnalyticsWidgetData, useFetchSuggestions } from "../../api/socialAnalytics";
 
 import { DOWNLOAD_FORMAT_OPTIONS } from "../../components/common/DetailedInsightsAPI/helpers";
 import { downloadWidget } from "../../apiHandlers/common";
 import { WIDGET_IDENTIFIER as PERFORMANCE_WIDGET_IDENTIFIER, processTotalData } from "./apiBuilders/Performance";
-import { useFetchWidgetsForDashboard } from "../../api/common";
+import { useFetchWidgetsData, useFetchWidgetsForDashboard } from "../../api/common";
 
 const SOCIAL_ANALYTICS_BANNER = "SocialAnalytics.png"
 
@@ -73,7 +73,7 @@ const SocialAnalytics = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: SOCIAL_ANALYTICS_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: SOCIAL_ANALYTICS_IDENTIFIERS.productKey })
@@ -81,7 +81,7 @@ const SocialAnalytics = () => {
 
   const {
     data: { data: segments = [] } = {},
-    isLoading: isSegmentsLoading
+    isPending: isSegmentsLoading
   } =
     useFetchSuggestions({
       accountId: globalFilters?.[GLOBAL_FILTER_KEYS.ACCOUNT_ID],
@@ -91,7 +91,7 @@ const SocialAnalytics = () => {
 
   const {
     data: { data: campaigns = [] } = {},
-    isLoading: isCampaignsLoading
+    isPending: isCampaignsLoading
   } =
     useFetchCampaigns(globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID]);
 
@@ -173,7 +173,7 @@ const SocialAnalytics = () => {
     })?.[0] || null
   );
 
-  const apiResponse = useFetchSocialAnalyticsWidgetsData(buildPayload({
+  const apiResponse = useFetchWidgetsData(buildPayload({
     filters: combinedFilters,
     advancedFilterOptions,
     widgets: widgets?.flatMap(row => row),
@@ -185,9 +185,9 @@ const SocialAnalytics = () => {
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         if (widgetId.startsWith(PERFORMANCE_WIDGET_IDENTIFIER)) {
-          return { ...acc, [widgetId]: apiResponse[index]?.isLoading || apiResponse[index]?.isIdle || isPerformanceTotalDataLoading }
+          return { ...acc, [widgetId]: apiResponse[index]?.isPending || apiResponse[index]?.isIdle || isPerformanceTotalDataLoading }
         }
         return { ...acc, [widgetId]: !!isLoading }
       }, {})

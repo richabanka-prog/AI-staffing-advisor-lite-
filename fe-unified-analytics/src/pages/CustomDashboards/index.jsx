@@ -27,7 +27,7 @@ const CustomDashboards = () => {
 
   const {
     data: { data: { embedUrl } = {} } = {},
-    isLoading: isEmbedUrlLoading,
+    isPending: isEmbedUrlLoading,
   } = useFetchEmbeddedUrl(
     PROGRAMMATIC_IDENTIFIERS.apiIdentifierKey,
     buildEmbedUrlParams({ filters: globalFilters, dashboardId }),

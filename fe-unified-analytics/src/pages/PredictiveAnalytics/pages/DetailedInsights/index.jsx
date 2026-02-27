@@ -74,7 +74,7 @@ const DetailedInsights = ({ data, onClose }) => {
 
   const {
     data: { data: { nestedDashboard: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PREDICTIVE_ANALYTICS_IDENTIFIERS.productKey })
@@ -82,7 +82,7 @@ const DetailedInsights = ({ data, onClose }) => {
 
   const {
     data: { data: { data: table = [] } = {} } = {},
-    isLoading: isDetailedInsightsTableLoading
+    isPending: isDetailedInsightsTableLoading
   } =
     useFetchWidgetData(buildPayload({
       widgetId: getDetailedInsightsTableWidgetId(widgetList),

@@ -489,7 +489,7 @@ const Reports = ({
 
   const {
     data: { data: { data: conversionMetricKeys = [] } = {} } = {},
-    isLoading: isConversionMetricsLoading,
+    isPending: isConversionMetricsLoading,
     status: conversionMetricsStatus
   } = useFetchConversionMetrics(
     buildConversionMetricsPayload({ filters: combinedFilters, enabled: isConversionMetricsEnabled }),

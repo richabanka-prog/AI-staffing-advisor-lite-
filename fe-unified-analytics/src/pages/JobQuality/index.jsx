@@ -106,7 +106,7 @@ const JobQuality = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PROGRAMMATIC_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
@@ -131,7 +131,7 @@ const JobQuality = () => {
 
   const {
     data: { data: { data: jobsAggregated = [] } = {} } = {},
-    isLoading: isJobsAggregationLoading,
+    isPending: isJobsAggregationLoading,
     isIdle: isJobsAggregationIdle,
   } = useFetchWidgetData(
     buildPayload({
@@ -144,7 +144,7 @@ const JobQuality = () => {
 
   const {
     data: { data: { data: jobScore = [] } = {} } = {},
-    isLoading: isJobsScoreLoading,
+    isPending: isJobsScoreLoading,
     isIdle: isJobsScoreIdle,
   } = useFetchWidgetData(
     buildPayload({
@@ -157,7 +157,7 @@ const JobQuality = () => {
 
   const {
     data: { data: { data: jobInsights = [] } = {} } = {},
-    isLoading: isJobsInsightsLoading,
+    isPending: isJobsInsightsLoading,
     isIdle: isJobsInsightsIdle,
   } = useFetchWidgetData(
     buildPayload({

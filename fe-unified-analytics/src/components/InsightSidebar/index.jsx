@@ -47,7 +47,7 @@ const InsightSidebar = ({ onClose, params }) => {
 
   const {
     data: insights,
-    isLoading: isInsightsLoading,
+    isPending: isInsightsLoading,
     refetch: refetchInsights,
   } = useFetchInsights(buildInsightPayload());
 

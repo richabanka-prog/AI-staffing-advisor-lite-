@@ -113,11 +113,11 @@ const SaveOrSchedule = ({
     }
   }, [viewMode])
 
-  const { mutateAsync: createFilter, isLoading: isCreateFilterLoading } = useCreateFilter();
-  const { mutateAsync: updateFilter, isLoading: isUpdateFilterLoading } = useEditFilter();
-  const { mutateAsync: scheduleReport, isLoading: isScheduleLoading } = useScheduleReport();
-  const { mutateAsync: scheduleReportForReports, isLoading: isScheduleReportForReportsLoading } = useScheduleReportForReports();
-  const { mutateAsync: editSchedule, isLoading: isEditScheduleLoading } = useEditScheduleReport()
+  const { mutateAsync: createFilter, isPending: isCreateFilterLoading } = useCreateFilter();
+  const { mutateAsync: updateFilter, isPending: isUpdateFilterLoading } = useEditFilter();
+  const { mutateAsync: scheduleReport, isPending: isScheduleLoading } = useScheduleReport();
+  const { mutateAsync: scheduleReportForReports, isPending: isScheduleReportForReportsLoading } = useScheduleReportForReports();
+  const { mutateAsync: editSchedule, isPending: isEditScheduleLoading } = useEditScheduleReport()
 
   const handleSaveFilterForReports = async (payload) => {
     const config = REPORTS_CONFIG_MAP[selectedTab]

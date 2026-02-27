@@ -44,10 +44,10 @@ const Schedules = () => {
 
   const {
     data: { data: schedules = [] } = {},
-    isLoading: isSchedulesLoading
+    isPending: isSchedulesLoading
   } = useFetchSchedules({})
 
-  const { mutateAsync: deleteSchedule, isLoading: isDeleteScheduleLoading } =
+  const { mutateAsync: deleteSchedule, isPending: isDeleteScheduleLoading } =
     useDeleteScheduleReport();
 
   const productFilterOptions = useMemo(() => {

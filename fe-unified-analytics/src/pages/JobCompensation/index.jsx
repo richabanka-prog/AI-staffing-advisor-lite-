@@ -96,7 +96,7 @@ const JobCompensation = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PROGRAMMATIC_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
@@ -122,7 +122,7 @@ const JobCompensation = () => {
 
   const {
     data: { data: { data: filterDataRes = [] } = {} } = {},
-    isLoading: isFilterDataLoading
+    isPending: isFilterDataLoading
   } = useFetchFilters(
     buildFilterPayload({
       filters: combinedFilters,
@@ -165,7 +165,7 @@ const JobCompensation = () => {
 
   const {
     data: { data: { data: vsTotalData = [] } = {} } = {},
-    isLoading: isVsTotalDataLoading,
+    isPending: isVsTotalDataLoading,
   } = useFetchWidgetData(
     buildVsPayload({
       filters: combinedFilters,
@@ -180,9 +180,9 @@ const JobCompensation = () => {
       .reduce((acc, { widgetId }, index) => {
         const isLoading = (() => {
           if (widgetId.startsWith(WIDGET_IDENTIFIER_COMPENSATION_VS)) {
-            return apiResponse[index]?.isLoading || apiResponse[index]?.isIdle || isVsTotalDataLoading
+            return apiResponse[index]?.isPending || apiResponse[index]?.isIdle || isVsTotalDataLoading
           }
-          return apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+          return apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         })()
         return { ...acc, [widgetId]: !!isLoading }
       }, {})

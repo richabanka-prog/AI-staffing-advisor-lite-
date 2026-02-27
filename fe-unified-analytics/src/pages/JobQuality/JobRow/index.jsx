@@ -138,7 +138,7 @@ const JobRow = ({
 
   const {
     data: { data: { data: jobs = [] } = {} } = {},
-    isLoading: isJobsLoading,
+    isPending: isJobsLoading,
   } = useFetchWidgetData(
     buildPayload({
       filters,

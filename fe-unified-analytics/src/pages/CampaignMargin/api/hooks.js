@@ -1,6 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from "react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { LOCAL_STORAGE_KEYS } from "../../../constants/AppConstants";
 import { addCampaign, fetchCampaigns, updateCampaignsMargin } from "./queries";
+import { getItemFromLocalStorage } from "../../../helpers/localStorageHelpers";
 
 export const useFetchCampaigns = ({ clientId, enabled = true } = {}) => {
   return useQuery({

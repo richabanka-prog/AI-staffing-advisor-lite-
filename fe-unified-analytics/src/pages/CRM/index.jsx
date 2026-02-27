@@ -65,7 +65,7 @@ const CRM = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: CRM_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: CRM_IDENTIFIERS.productKey })
@@ -73,7 +73,7 @@ const CRM = () => {
 
   const {
     data: { data: { data: campaigns } = [] } = {},
-    isLoading: isCampaignsLoading
+    isPending: isCampaignsLoading
   } =
     useFetchCampaigns(
       buildPayloadForDashboard({ filters: globalFilters })
@@ -81,7 +81,7 @@ const CRM = () => {
 
   const {
     data: { data: { data: locations } = [] } = {},
-    isLoading: isLocationsLoading
+    isPending: isLocationsLoading
   } =
     useFetchLocations(
       buildPayloadForDashboard({ filters: globalFilters })
@@ -144,7 +144,7 @@ const CRM = () => {
     const allWidgets = widgets?.flatMap(row => row)
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading || apiResponse[index]?.isIdle
+        const isLoading = apiResponse[index]?.isPending || apiResponse[index]?.isIdle
         return { ...acc, [widgetId]: !!isLoading }
       }, {})
     return widgetLoaders

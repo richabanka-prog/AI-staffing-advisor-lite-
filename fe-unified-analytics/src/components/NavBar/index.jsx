@@ -75,8 +75,8 @@ const NavBar = ({
   const [animateCopilot, toggleAnimateCopilot] = useState(false);
   const [animateBgIcon, toggleAnimateBgIcon] = useState(false);
 
-  const { mutateAsync: editFilter, isLoading: isEditLoading } = useEditFilter();
-  const { mutateAsync: deleteFilter, isLoading: isDeleteLoading } = useDeleteFilter();
+  const { mutateAsync: editFilter, isPending: isEditLoading } = useEditFilter();
+  const { mutateAsync: deleteFilter, isPending: isDeleteLoading } = useDeleteFilter();
 
   const handleViewOptionChange = async (opt, payload) => {
     try {

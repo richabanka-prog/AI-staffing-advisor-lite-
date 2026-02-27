@@ -148,11 +148,9 @@ const Pages = () => {
   const [isChatbotOpenInitially, setIsChatbotOpenInitially] = useState(true);
   const prevFilters = useRef(null);
 
-  useFetchAccessToken(buildAccessTokenPayload());
-
   const {
     data: { data: userDetailsRes = {} } = {},
-    isLoading: isUserDetailsLoading,
+    isPending: isUserDetailsLoading,
     isError: isUserDetailsError,
   } = useFetchUserDetails();
 
@@ -160,18 +158,18 @@ const Pages = () => {
     data: { data: productsRes = [] } = {},
     isError: isProductsError,
     status: productsStatus,
-    isLoading: isProductsLoading,
+    isPending: isProductsLoading,
   } = useFetchProducts();
 
   const {
     data: { data: userMetadata = null } = {},
-    isLoading: isUserMetadataLoading,
+    isPending: isUserMetadataLoading,
     isError: isUserMetadataError,
   } = useFetchUserMetadata();
 
   const {
     data: { data: dashboardsRes = null } = {},
-    isLoading: isDashboardsLoading,
+    isPending: isDashboardsLoading,
     isError: isDashboardsError,
   } = useFetchDashboards();
 
@@ -179,7 +177,7 @@ const Pages = () => {
 
   const {
     data: { data: filtersData = [] } = {},
-    isLoading: isFiltersLoading
+    isPending: isFiltersLoading
   } = useFetchFilters();
 
   const isRoadmapRoute = location.pathname === ROADMAP_ROUTE;

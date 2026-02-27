@@ -81,7 +81,7 @@ const Settings = ({
 
   const {
     data: { data: settings = {} } = {},
-    isLoading: isSettingsLoading
+    isPending: isSettingsLoading
   } = useFetchPredictiveAnalyticsClientSettings(
     {
       [GLOBAL_FILTER_KEYS.CLIENT_ID]: globalFilters?.[GLOBAL_FILTER_KEYS.CLIENT_ID],
@@ -90,7 +90,7 @@ const Settings = ({
 
   const {
     data: { data: suggestions = [] } = {},
-    isLoading: isSuggestionsLoading
+    isPending: isSuggestionsLoading
   } =
     useFetchPredictiveAnalyticsSuggestions(
       buildSuggestionsPayload({ filters: globalFilters }),
@@ -99,7 +99,7 @@ const Settings = ({
       }
     );
 
-  const { mutateAsync: updateSettings, isLoading: isUpdateSettingsLoading } =
+  const { mutateAsync: updateSettings, isPending: isUpdateSettingsLoading } =
     useUpdatePredictiveAnalyticsSettings();
 
   const handleNavClick = (item) => {

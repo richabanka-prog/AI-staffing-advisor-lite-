@@ -49,7 +49,7 @@ const CampaignManager = () => {
     marginStatus: "all"
   });
 
-  const { data: campaignsResponse, isLoading } = useFetchCampaigns({
+  const { data: campaignsResponse, isPending } = useFetchCampaigns({
     clientId: globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID], // Pass actual clientId, not boolean
     enabled: !!globalFilters[GLOBAL_FILTER_KEYS.CLIENT_ID] // Only enable when clientId exists
   });
@@ -89,7 +89,7 @@ const CampaignManager = () => {
     });
   }, [campaigns, filters]);
 
-  const { mutate: updateMargin, isLoading: isUpdatingMargin } = useUpdateCampaignsMargin({
+  const { mutate: updateMargin, isPending: isUpdatingMargin } = useUpdateCampaignsMargin({
     onSuccess: () => {
       toast({
         title: "Success",
@@ -98,7 +98,7 @@ const CampaignManager = () => {
       setSelectedCampaigns([]);
     }
   });
-  const { mutate: addCampaign, isLoading: isAddingCampaign } = useAddCampaign({
+  const { mutate: addCampaign, isPending: isAddingCampaign } = useAddCampaign({
     onSuccess: () => {
       toast({
         title: "Success",

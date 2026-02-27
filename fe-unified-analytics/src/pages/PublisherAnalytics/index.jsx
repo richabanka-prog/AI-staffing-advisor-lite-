@@ -65,7 +65,7 @@ export const PublisherAnalytics = () => {
 
   const {
     data: { data: { main: widgetList = [] } = {} } = {},
-    isLoading: isWidgetsForDashboardLoading,
+    isPending: isWidgetsForDashboardLoading,
   } = useFetchWidgetsForDashboard({
     productId: PROGRAMMATIC_IDENTIFIERS.productKey,
     dashboardId: getDashboardIdForProduct({ dashboards, filters: globalFilters, productId: PROGRAMMATIC_IDENTIFIERS.productKey })
@@ -130,7 +130,7 @@ export const PublisherAnalytics = () => {
     const allWidgets = widgets?.flatMap(row => row);
     const widgetLoaders = allWidgets
       .reduce((acc, { widgetId }, index) => {
-        const isLoading = apiResponse[index]?.isLoading;
+        const isLoading = apiResponse[index]?.isPending;
         return { ...acc, [widgetId]: !!isLoading };
       }, {});
     return widgetLoaders;
