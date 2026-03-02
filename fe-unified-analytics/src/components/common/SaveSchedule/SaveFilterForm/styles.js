@@ -79,6 +79,14 @@ export const Footer = styled.div`
   ${TooltipContainer} {
     width: auto;
   }
+
+  .loading-svg {
+    img {
+      animation: rotate 3s linear infinite;
+      width: 16px;
+      height: 16px;
+    }
+  }
 `
 export const TextBox = styled.div`
   border: 1px solid #E2E8F0;

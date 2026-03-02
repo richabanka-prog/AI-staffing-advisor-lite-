@@ -207,6 +207,7 @@ const SaveFilterForm = ({
             text="Save view"
             type="submit"
             icon={isLoading && "loading"}
+            className={`${isLoading ? "loading-svg" : ""}`}
             disabled={disabled || isLoading}
             onClick={handleSubmit}
           />

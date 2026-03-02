@@ -143,6 +143,8 @@ export const Footer = styled.div`
 
     img {
       animation: rotate 3s linear infinite;
+      width: 16px;
+      height: 16px;
     }
   }
 `

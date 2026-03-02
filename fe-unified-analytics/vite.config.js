@@ -8,10 +8,20 @@ export default defineConfig({
   build: {
     outDir: "build",
     commonjsOptions: { transformMixedEsModules: true },
+    // target: "esnext",
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ["react", "react-dom", "highcharts", "highcharts-react-official"],
+        },
+      }
+    }
   },
   envPrefix: "UA_",
   server: {
     port: 3000,
+
+
     proxy: {
       "/user/v1": {
         target: "http://fna-heimdall.prod.joveo.com:8080",

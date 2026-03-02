@@ -64,6 +64,8 @@ export const Footer = styled.div`
   .loading-svg {
     img {
       animation: rotate 3s linear infinite;
+      width: 16px;
+      height: 16px;
     }
   }
 `
