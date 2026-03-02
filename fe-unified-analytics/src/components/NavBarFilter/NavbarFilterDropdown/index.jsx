@@ -77,7 +77,7 @@ const NavbarFilterDropdown = ({
 
   const filteredViews = useMemo(() => {
     if (!views?.length) return []
-    const analyticsViews = views.filter(item => item.productId !== REPORTS_IDENTIFIERS.productKey)
+    const analyticsViews = views.filter(item => item.productId !== REPORTS_IDENTIFIERS.productKey && item.productId === currentProduct?.productKey)
     const reportsViews = views.filter(item => item.productId === REPORTS_IDENTIFIERS.productKey)
     const viewsToReturn = selectedTab === VIEW_TABS[0].name ? analyticsViews : reportsViews
     return viewsToReturn.map(item => ({ ...item, product: currentProduct }))

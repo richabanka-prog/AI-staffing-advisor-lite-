@@ -62,13 +62,11 @@ const NavBar = ({
 
   const {
     hierarchy,
-    dashboards,
-    permissions
+    permissions,
   } = useGlobalDataStore(
     useShallow((state) => ({
       hierarchy: state.hierarchy,
-      dashboards: state.dashboards,
-      permissions: state.permissions,
+      permissions: state.permissions
     }))
   );
 
@@ -87,7 +85,6 @@ const NavBar = ({
         payload,
         editFilter,
         deleteFilter,
-        dashboards,
         navigate,
       });
       Mixpanel.trackEvent("Saved View Selected", {

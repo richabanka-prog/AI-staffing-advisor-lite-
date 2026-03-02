@@ -121,11 +121,9 @@ const getFiltersForView = (payload, searchParams) => {
   }
 }
 
-const getRoute = (payload, dashboards) => {
-  const dashboardId = payload?.dashboardId
-  const report = REPORTS_TABS.find(item => item.title === dashboardId)
+const getRoute = (payload) => {
+  const report = REPORTS_TABS.find(item => payload?.reportConfigs?.name?.startsWith(item.identifier))
   if (!!report) return report.route
-  if (dashboardId === dashboards[PROGRAMMATIC_IDENTIFIERS.dashboardMapIdentifierKey]?.id) return PROGRAMMATIC_IDENTIFIERS.route
   return payload.product.route
 }
 
@@ -135,15 +133,14 @@ export const filterApiUtil = async ({
   payload,
   editFilter,
   deleteFilter,
-  dashboards,
   navigate,
   setSearchParams,
 }) => {
   switch (option) {
     case "select":
       const params = getFiltersForView(payload, searchParams)
-      if (!!payload?.dashboardId) {
-        const pathname = getRoute(payload, dashboards)
+      if (!!payload?.productId) {
+        const pathname = getRoute(payload)
         navigate({
           pathname,
           search: new URLSearchParams(params).toString()
